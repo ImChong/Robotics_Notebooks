@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, stanford, realab, manipulation]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2603.00913"
 venue: "RSS 2026"
 related:
@@ -10,7 +10,10 @@ related:
   - ./paper-prism.md
   - ../tasks/manipulation.md
   - ../overview/realab-14-papers-technology-map-2026.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-240.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-240.md
   - ../../sources/papers/minimalist_compliance_arxiv_2603_00913.md
   - ../../sources/blogs/wechat_shenlan_realab_14_papers_2026.md
 summary: "Minimalist Compliance（RSS 2026）：电机电流/电压+雅可比估计外力→任务空间导纳；跨 ARX/G1/LEAP；可插 VLM/IL/模型基策略；项目页未列 GitHub。"
@@ -81,6 +84,10 @@ MCC 是「小脑层」柔顺模块：不替代策略学习，但让接触任务�
 
 **不适用**（截至 2026-08-18：无统一公开可运行代码仓库，或本文为综述/控制器论文以项目页演示为主）。
 
+## 工程实践
+
+比柔顺控制前固定接触位置和轨迹，分别记录跟踪误差、估计力和有外置参考的实际力。
+
 ## 局限与风险
 
 项目页未开源代码；电流标定与电机模型误差影响估计；未覆盖极端冲击负载。
@@ -88,6 +95,12 @@ MCC 是「小脑层」柔顺模块：不替代策略学习，但让接触任务�
 ## 与其他工作对比
 
 相对 UniFP/FACET 等 RL 力控，解析可解释、无 sim2real；相对显式 F/T，硬件成本低。
+
+### 原文核对：证据与适用边界
+
+表 I 位置用毫米、姿态用弧度；人形根俯仰是特定接触几何下的力代理，不是实际传感器的力读数。
+
+未对自锁、不反驱、显著静摩擦或回差执行器建模，迁移需另行识别。
 
 ## 关联页面
 
@@ -98,6 +111,8 @@ MCC 是「小脑层」柔顺模块：不替代策略学习，但让接触任务�
 - [Admittance Control（导纳控制）](../methods/admittance-control.md)：对照以估计外力为输入、输出参考位姿修正的任务空间导纳控制机制。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-240.md)
 
 - [minimalist_compliance_arxiv_2603_00913.md](../../sources/papers/minimalist_compliance_arxiv_2603_00913.md)
 - [wechat_shenlan_realab_14_papers_2026.md](../../sources/blogs/wechat_shenlan_realab_14_papers_2026.md)

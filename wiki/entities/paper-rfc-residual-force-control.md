@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, residual-learning, motion-imitation, deepmimic, character-animation, ppo, mujoco, cmu]
 status: complete
-updated: 2026-07-28
+updated: 2026-12-12
 arxiv: "2006.07364"
 code: https://github.com/Khrylx/RFC
 related:
@@ -13,15 +13,21 @@ related:
   - ./mimickit.md
   - ../concepts/whole-body-tracking-pipeline.md
 sources:
+  - ../../sources/papers/inbound200-20261212-265-paper-rfc-residual-force-control.md
   - ../../sources/personal/residual-policy-reading-list.md
   - ../../sources/sites/rfc-ye-yuan.md
   - ../../sources/repos/rfc-residual-force-control.md
 summary: "Residual Force Control（RFC，Yuan & Kitani，CMU，NeurIPS 2020）：把外部残差力注入动作空间补偿人体 MoCap 与仿真角色的动力学失配，显式（力+作用点）与隐式（根部残差力矩 +6 维）两变体；芭蕾三动作等 8 组高难动作收敛快于 DeepMimic 且质量更高；dual-policy 实现 Human3.6M 无限时动作合成；官方代码开源（非商用许可）。"
+original: ../../sources/papers/inbound200-20261212-265-paper-rfc-residual-force-control.md
 ---
 
 # Residual Force Control（RFC，NeurIPS 2020）
 
 **Residual Force Control for Agile Human Behavior Imitation and Extended Motion Synthesis**（Ye Yuan、Kris Kitani，CMU，NeurIPS 2020，[arXiv:2006.07364](https://arxiv.org/abs/2006.07364)，[项目页](https://www.ye-yuan.com/rfc)，[代码](https://github.com/Khrylx/RFC)）把 Residual 思想从「关节动作修正」扩展到「**动力学修正**」：在动作空间中加入作用于人形角色的**外部残差力**，作为可学习的时变动力学补偿，解决人体 MoCap 数据对仿真角色**物理不可行**的根本问题。芭蕾 pirouette/arabesque/jeté 等 DeepMimic 无法复现的动作被首次攻下；配合 CVAE 运动策略的 dual-policy 框架实现 Human3.6M 无限时动作合成。
+
+## 一句话定义
+
+在人体动作合成的物理模拟中给策略增加未建模力的残差通道，降低跟踪数据和动力学模型之间的失配。
 
 ## 英文缩写速查
 
@@ -126,6 +132,10 @@ sequenceDiagram
 | 长时合成 | dual-policy 无限时 | 单片段 | 速度命令连续 | 任务片段 |
 | 代码 | 已开源（非商用） | 开源（第三方复现多） | 未开源 | 已开源 |
 
+## 工程实践
+
+先确认比较的骨架、数据分割及度量相同，将视觉姿态重建误差与模拟轨迹可移植性分别记录。
+
 ## 关联页面
 
 - [Residual Policy Learning 方法页](../methods/residual-policy-learning.md)
@@ -142,6 +152,8 @@ sequenceDiagram
 - 补充视频：<https://youtu.be/XuzH1u78o1Y>
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-265-paper-rfc-residual-force-control.md)：表 1 的 RFC-Implicit 和 RFC-Explicit 使用 Human3.6M 与 EgoMocap 的 MAE、FAE 来衡量合成的误差；例如 EgoMocap FAE 是 0.701 和 0.710。这是人体动作物理模拟中的误差，附加虚拟残差并不是对真实人形执行器可施力的证明。
 
 - [Residual Policy / Residual RL 论文精读清单摘录](../../sources/personal/residual-policy-reading-list.md)
 - [RFC 项目页归档](../../sources/sites/rfc-ye-yuan.md)

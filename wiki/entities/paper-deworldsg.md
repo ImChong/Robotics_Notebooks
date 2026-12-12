@@ -12,7 +12,7 @@ tags:
   - kaist
   - tum
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2607.00889"
 venue: "ECCV 2026"
 related:
@@ -24,7 +24,10 @@ related:
   - ../overview/navigation-slam-autonomy-stack.md
   - ../methods/generative-world-models.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-202.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-202.md
   - ../../sources/papers/deworldsg_arxiv_2607_00889.md
   - ../../sources/sites/deworldsg-website.md
 summary: "DeWorldSG（KAIST × TUM × MCML，ECCV 2026，arXiv:2607.00889）：RGB-D 增量生成 3D 语义场景图；深度感知 3D 高斯节点 + V-JEPA 2 关系先验。3DSSG Rel./Obj./Pred. 50.2/75.0/57.3；论文宣称开源但项目页 Code 仍为 Coming Soon。"
@@ -166,6 +169,12 @@ flowchart LR
 - **复现门槛：** 等官方 repo/权重；当前仅可引用论文指标与项目页 demo。
 - **栈内位置：** 见 [导航与 SLAM 自主栈](../overview/navigation-slam-autonomy-stack.md) 场景图分支，与 SLAM 几何图、SayPlan 符号规划串联。
 
+### 原文核对：证据与适用边界
+
+表 1 的 RGB 型 MonoSSG 比较使用 RGB-D 序列密集重建后得到的预测，而非同样的传感器入口。
+
+点云和语义图质量不等同于机器人操作成功。
+
 ## 关联页面
 
 - 世界模型先验：[V-JEPA 2](./paper-vjepa2.md)
@@ -177,6 +186,8 @@ flowchart LR
 - [Visual 3D Reconstruction · 视觉三维重建流程](../methods/visual-3d-reconstruction.md)：DeWorldSG 通过实例 mask 引导深度采样、Dual-Domain 深度去噪与跨帧增量合并，从 RGB-D 观测恢复时空一致的三维语义场景表示。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-202.md)
 
 - [`sources/papers/deworldsg_arxiv_2607_00889.md`](../../sources/papers/deworldsg_arxiv_2607_00889.md) — 论文摘录与开源核查
 - [`sources/sites/deworldsg-website.md`](../../sources/sites/deworldsg-website.md) — 项目页归档

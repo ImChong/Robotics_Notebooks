@@ -2,13 +2,16 @@
 type: entity
 tags: [paper, vla, diffusion, manipulation]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2412.03293"
 related:
   - ./paper-cogact.md
   - ./paper-diffusion-policy.md
   - ./paper-pi0.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-209.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-209.md
   - ../../sources/blogs/wechat_lumina_vla_survey_part1_2026-09-20.md
 summary: "Diffusion-VLA（arXiv:2412.03293）：扩散解码的 VLA。"
 ---
@@ -16,6 +19,23 @@ summary: "Diffusion-VLA（arXiv:2412.03293）：扩散解码的 VLA。"
 # Diffusion-VLA
 
 **Diffusion-VLA**（[arXiv:2412.03293](https://arxiv.org/abs/2412.03293)）收录于 Lumina [Embodied-AI-Guide 微信专辑](../../wiki/overview/embodied-ai-guide-wechat-album-curator.md)。本页为独立详情节点；实验数字以原文为准。
+
+## 一句话定义
+
+**在 VLA 内用扩散解码动作。**
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
+| LLM | Large Language Model | 大语言模型 |
+| IL | Imitation Learning | 模仿学习 |
+| BC | Behavior Cloning | 行为克隆 |
+
+## 为什么重要
+
+分别复核分类物体、本体和视觉扰动下的同口径指标。
 
 ## 流程总览
 
@@ -35,19 +55,6 @@ flowchart LR
 ```
 
 图依据：论文 §3.1 Architecture / §3.2 Model Design Choices（reasoning injection module、Training objectives）。
-
-## 一句话定义
-
-**在 VLA 内用扩散解码动作。**
-
-## 英文缩写速查
-
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| LLM | Large Language Model | 大语言模型 |
-| IL | Imitation Learning | 模仿学习 |
-| BC | Behavior Cloning | 行为克隆 |
 
 ## 核心信息
 
@@ -82,6 +89,20 @@ Diffusion-VLA 把 DP 多峰优势带入 VLA。
 
 **不适用**
 
+## 工程实践
+
+分别复核分类物体、本体和视觉扰动下的同口径指标。
+
+## 局限与风险
+
+不能把有限实机任务推广到任意动态布局。
+
+### 原文核对：证据与适用边界
+
+DiVLA 用自回归理由指导扩散动作；多任务实机和工厂分类是分开的协议。
+
+不能把有限实机任务推广到任意动态布局。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md) — VLM 语义与推理条件进入动作模块，需用消融区分语义骨干和扩散头的收益。
@@ -92,6 +113,8 @@ Diffusion-VLA 把 DP 多峰优势带入 VLA。
 - [paper-pi0](./paper-pi0.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-209.md)
 
 - [wechat_lumina_vla_survey_part1_2026-09-20.md](../../sources/blogs/wechat_lumina_vla_survey_part1_2026-09-20.md)
 - [arXiv PDF](https://arxiv.org/pdf/2412.03293)：已通读方法部分（实验与附录以略读为准）：§3.1 Architecture、§3.2 Model Design Choices

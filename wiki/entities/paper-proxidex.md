@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'dexterous-manipulation', 'tactile', 'proximity', 'manipulation']
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2609.16586"
 related:
   - ../tasks/manipulation.md
@@ -11,11 +11,13 @@ related:
   - ./paper-stereopatch.md
   - ../overview/vla-deploy-12-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound200-20261212-259-paper-proxidex.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-14_18.md
   - ../../sources/papers/proxidex_arxiv_2609_16586.md
   - ../../sources/sites/proxidex.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md
 summary: "ProxiDex（arXiv:2609.16586）：把手—物体接近关系转为硬件无关交互表征，学习动作条件下的接近动态，补视觉不可靠时的策略信号。"
+original: ../../sources/papers/inbound200-20261212-259-paper-proxidex.md
 ---
 
 # ProxiDex（arXiv:2609.16586）
@@ -107,6 +109,14 @@ flowchart TD
 2. 核心机制：接近关系表征 + 动作条件接近动态；项目页入库日为占位模板，无有效 GitHub。…
 3. 部署前核对任务协议与硬件条件，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+表 2 未见物体下 ProxiDex 85/120，CordViP 77/120；扰动下分别是 67/90 和 56/90。附录将短、长遮挡分别测试。
+
+## 局限与风险
+
+论文指出自回归预测随遮挡时间累积误差，对象重建、跟踪及精细小部件仍可能失败。
+
 ## 关联页面
 
 - [manipulation](../tasks/manipulation.md)
@@ -115,6 +125,8 @@ flowchart TD
 - [paper-stereopatch](./paper-stereopatch.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-259-paper-proxidex.md)：表 2 未见物体下 ProxiDex 85/120，CordViP 77/120；扰动下分别是 67/90 和 56/90。附录将短、长遮挡分别测试。论文指出自回归预测随遮挡时间累积误差，对象重建、跟踪及精细小部件仍可能失败。
 
 - [proxidex_arxiv_2609_16586.md](../../sources/papers/proxidex_arxiv_2609_16586.md)
 - [wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md](../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md)
@@ -125,4 +137,3 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.16586)
 - [项目页](https://proxidex.github.io/)
-

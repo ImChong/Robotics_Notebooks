@@ -4,7 +4,7 @@ type: entity
 project_id: maniunit
 tags: [paper, manipulation, dataset, benchmark, long-horizon, skill-learning, vla, behavior-1k, njust, intellifusion, npu]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.12089"
 related:
   - ../overview/frontier-manipulation-2026-10-05-10-09.md
@@ -15,13 +15,18 @@ related:
   - ./paper-pi05-open-world-vla.md
   - ./paper-oss-detect-restore-resume.md
   - ./paper-skillweave.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-235.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-235.md
   - ../../sources/papers/maniunit_arxiv_2610_12089.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
 summary: "ManiUnit 把 50 个 BEHAVIOR-1K 活动切成 137,899 个技能片段（21 类、417 子任务），并配 1,260 实例的技能级基准；关节起始扰动使成功率降约 56%，技能策略 78.7% 对任务策略 49.3%。"
 ---
 
 # ManiUnit
+
+## 一句话定义
 
 **ManiUnit**（arXiv:2610.12089，南京理工大学 / 西北工业大学 / 云天励飞等）是面向长程移动操作的**技能级数据集 + 基准**：从 BEHAVIOR-1K 的长任务示范里切出带显式子任务指令的技能片段，并通过“恢复中间仿真状态 + 局部成功判据”让每个技能能被单独测试，不必先跑完前面的阶段。
 
@@ -123,6 +128,12 @@ StarVLA-PI、StarVLA-GR00T（Qwen3.5-2B 骨干 + 随机初始化动作头）、S
 - 作者自述：可靠的技能执行在扰动起始下仍困难，完整任务还取决于规划器的子任务选择与切换时机。
 - 全任务实验仅两个活动；片段由规则切分，边界质量依赖启发式；超参、硬件、数据发布未核实。
 
+### 原文核对：证据与适用边界
+
+表 1 Pick Up 每条件七个测试实例、各五次；π0.5 的目标位置扰动从 91.4% 降至 74.3%，改变颜色和干扰物均为 80.0%。
+
+单技能起点可恢复的评估不证明跨技能的衔接与恢复都可靠。
+
 ## 关联页面
 
 - [Manipulation 周报汇总（10.5-10.9）](../overview/frontier-manipulation-2026-10-05-10-09.md)
@@ -132,6 +143,8 @@ StarVLA-PI、StarVLA-GR00T（Qwen3.5-2B 骨干 + 随机初始化动作头）、S
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 本页提供③层技能级评测数据与协议：恢复起始状态 + 局部判据按技能分开评分，并用关节起始扰动暴露均值成功率掩盖的脆弱性
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-235.md)
 
 - [ManiUnit 论文归档](../../sources/papers/maniunit_arxiv_2610_12089.md)
 - [Manipulation 周报来源](../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md)

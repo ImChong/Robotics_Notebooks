@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, survey, test-time-intelligence, test-time-adaptation]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.01679"
 code: https://github.com/mr-eggplant/awesome_test_time_intelligence
 related:
@@ -11,10 +11,12 @@ related:
   - ../tasks/manipulation.md
   - ../overview/open-source-system-reliability-8-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-rank500-377-test-time-intelligence-survey.md
   - ../../sources/papers/test_time_intelligence_survey_arxiv_2609_01679.md
   - ../../sources/repos/mr-eggplant-awesome-test-time-intelligence.md
   - ../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-09-03.md
 summary: "TTI Survey（arXiv:2609.01679）：以 feedback-driven Test-Time Intelligence 统一 TTA/TTL/TTS；覆盖视觉、语言、多模态、生成模型、机器人与医疗；mr-eggplant/awesome_test_time_intelligence 已开源。"
+original: ../../sources/papers/health-rank500-377-test-time-intelligence-survey.md
 ---
 
 # 测试时智能综述：反馈驱动的适应、学习与扩展
@@ -63,6 +65,10 @@ flowchart TB
   tti --> rob[机器人等具身应用]
 ```
 
+## 核心原理
+
+按推理阶段的搜索、适应和反馈组织测试时智能研究。
+
 ## 评测
 
 - 综述按 **TTA / TTL / TTS** 三轴组织代表工作与开放问题。
@@ -92,6 +98,10 @@ sequenceDiagram
     Dev->>Repo: 按机器人/具身标签筛选相关工作
 ```
 
+## 工程实践
+
+比较扩展策略时区分单次推理预算、候选数和评估器。
+
 ## 局限与风险
 
 - **综述非实现** — 资源仓不提供可跑机器人栈。
@@ -106,6 +116,12 @@ sequenceDiagram
 | 机器人 Sim2Real 调查 | TTI 聚焦 **部署后推理期** 自改进 |
 | [VLA](../methods/vla.md) 训练综述 | 互补：训练期 vs 测试期 |
 
+## 一手资料复核
+
+§4.5将继续增加计算与是否能找到可靠验证信号分开讨论；论文分类还将搜索、更新与协调视为不同层级。
+
+这是概念综述，不是统一的具身闭环基准。
+
 ## 关联页面
 
 - [Reinforcement Learning](../methods/reinforcement-learning.md)
@@ -113,6 +129,8 @@ sequenceDiagram
 - [Manipulation](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-377-test-time-intelligence-survey.md)
 
 - [test_time_intelligence_survey_arxiv_2609_01679](../../sources/papers/test_time_intelligence_survey_arxiv_2609_01679.md)
 - [awesome_test_time_intelligence](../../sources/repos/mr-eggplant-awesome-test-time-intelligence.md)

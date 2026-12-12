@@ -12,6 +12,8 @@ sources:
   - ../../sources/papers/propra-fingertip-anchoring_arxiv_2609_29822.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md
 summary: "PROPRA（arXiv:2609.29822）：本体+动作片段分别锚定接近与触觉；四项真机任务检验预训练；非每项都优于图像锚定。"
+original:
+  - ../../sources/papers/next500-20261212-rank-325.md
 ---
 
 # Self-Supervised Anchoring of Fingertip Sensing to Proprioception and Proactive Actions for Robot Imitation Learning
@@ -30,6 +32,14 @@ summary: "PROPRA（arXiv:2609.29822）：本体+动作片段分别锚定接近�
 | IL | Imitation Learning | 模仿学习 |
 | SR | Success Rate | 任务成功率 |
 | WM | World Model | 世界模型 |
+
+## 工程实践
+
+感知距离/时间误差不等于最终操作成功，跨传感器需重新查标定与接触干扰。
+
+## 局限与风险
+
+感知距离/时间误差不等于最终操作成功，跨传感器需重新查标定与接触干扰。
 
 ## 为什么重要
 
@@ -112,3 +122,12 @@ flowchart TD
 
 - [arXiv:2609.29822](https://arxiv.org/abs/2609.29822)
 - [项目页](https://tomohiromotoda.github.io/nia.propra/)
+
+
+## 一手证据核对：表 I–III 与指尖观测消融
+
+直接向策略加入指尖数据和带锚定的预训练是不同消融；表 III 则比较接触前的到接触时间估计。
+
+感知距离/时间误差不等于最终操作成功，跨传感器需重新查标定与接触干扰。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-325.md)。

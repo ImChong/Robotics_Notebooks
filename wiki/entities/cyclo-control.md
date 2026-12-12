@@ -2,7 +2,7 @@
 type: entity
 tags: [framework, physical-ai, whole-body-control, ros2, open-source, robotis, qp, pinocchio]
 status: complete
-updated: 2026-09-07
+updated: 2026-12-12
 summary: "cyclo_control（ROBOTIS，Apache-2.0）：Physical AI 真机运动控制——Pinocchio 运动学 + OSQP QP + ROS 2 节点，覆盖 AI Worker/OMX/OMY 与重定向；承接 cyclo_lab/cyclo_intelligence 策略输出。"
 related:
   - ./robotis.md
@@ -14,7 +14,10 @@ related:
   - ./robotis-open-manipulator-line.md
   - ../concepts/whole-body-control.md
   - ../concepts/motion-retargeting.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-139.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-139.md
   - ../../sources/repos/cyclo_control.md
   - ../../sources/repos/cyclo.md
 ---
@@ -42,6 +45,10 @@ Cyclo 的 **Control 模块真身**：不是训练框架，而是 **WBC/轨迹跟
 - **补齐 Cyclo 闭环最后一环**：站内已有 Lab（仿真训练）与 Intelligence（BT+VLA）；缺 **官方开源控制栈** 时，读者易误以为策略容器即全栈。
 - **与 mjlab/Isaac 双路径对齐**：[cyclo_mjlab](./robotis-cyclo-mjlab.md) 导出 ONNX 后，真机仍依赖 **bringup + 本仓类控制器** 而非 DDS Sim2Real 脚本 alone。
 - **可复用优化组件**：核心衍生 **dyros_robot_controller**；重定向参考 **dex-retargeting**——便于与学术 WBC 栈对照。
+
+## 核心原理
+
+官方列出 cyclo_motion_controller 与独立 cyclo_motion_controller_core；运动学、控制与优化不是同一接口。
 
 ## 核心信息
 
@@ -113,6 +120,12 @@ flowchart LR
 - **非策略训练仓** — 不包含 RL/IL；勿与 cyclo_lab 混淆。
 - 控制器成熟度以 README 与 issue 为准，无独立 sim2real 论文数字。
 
+### 原文核对：证据与适用边界
+
+官方列出 cyclo_motion_controller 与独立 cyclo_motion_controller_core；运动学、控制与优化不是同一接口。
+
+通用软件集成入口不代表机器人实机控制效果已核验。
+
 ## 关联页面
 
 - [ROBOTIS 组织 hub](./robotis.md)
@@ -125,6 +138,8 @@ flowchart LR
 - [机器人软件系统集成](../methods/robot-software-integration.md)：对照通信、驱动与运行接口。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-139.md)
 
 - [cyclo_control 仓库摘录](../../sources/repos/cyclo_control.md)
 - [cyclo 模块索引](../../sources/repos/cyclo.md)

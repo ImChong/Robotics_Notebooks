@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-525.md
 sources:
+  - ../../sources/repos/rank500-20261212-525.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/mini-pi-plus_amp.md
 summary: "高擎机电 开源项目 Mini Pi Plus AMP（运动RL/技能训练）：高擎官方仓库提供Mini Pi Plus人形机器人的AMP运动训练与仿真工具：Isaac Lab GPU并行训练、AMP+PPO与镜像轨迹增强（pi_plus_amp_sym_flat，4096并行环境、50000迭代）、MuJoCo si…"
@@ -44,6 +46,12 @@ institutions:
 | 类别 | 运动RL/技能训练 |
 | 官方组织 | https://github.com/HighTorque-Robotics |
 
+## 原文边界核对
+
+仓内将 Mini Pi Plus 的 AMP 流程拆为训练、Isaac Lab 播放和 MuJoCo 预览；以前的 TienKung 与 Hi 环境仍保留。
+
+两引擎演示不是独立真机复现，也不能与其他机器人任务合并成绩。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `Mini Pi Plus AMP` 仓库并核对 README 许可与依赖。
@@ -53,7 +61,7 @@ institutions:
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 源码运行时序图
 
@@ -105,6 +113,8 @@ sequenceDiagram
 - [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-525.md)
 
 - [Mini Pi Plus AMP 源码归档](../../sources/repos/mini-pi-plus_amp.md)（<https://github.com/HighTorque-Robotics/Mini-Pi-Plus_AMP>）
 

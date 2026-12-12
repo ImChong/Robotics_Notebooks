@@ -2,7 +2,7 @@
 type: entity
 tags: [software, cad, parametric-modeling, rust, open-source, mechanical-design, 3d-printing, independent-maintainer]
 status: complete
-updated: 2026-10-16
+updated: 2026-12-12
 project_id: solidcraft-parametric-cad
 project: https://bherbruck.github.io/solidcraft/
 code: https://github.com/bherbruck/solidcraft
@@ -12,13 +12,19 @@ related:
   - ./openscad.md
   - ../concepts/urdf-robot-description.md
 sources:
+  - ../../sources/repos/health-rank500-415-solidcraft.md
   - ../../sources/sites/solidcraft.md
   - ../../sources/repos/solidcraft.md
+original: ../../sources/repos/health-rank500-415-solidcraft.md
 ---
 
 # SolidCraft（Rust 参数化 CAD）
 
 **一句话定义**：SolidCraft 是一款用 Rust 构建的开源参数化 3D CAD，用户可绘制并约束草图、添加实体特征，再通过修改尺寸驱动时间线重建模型。
+
+## 一句话定义
+
+提供可浏览器体验的参数化三维建模工具。
 
 ## 英文缩写速查
 
@@ -114,6 +120,12 @@ sequenceDiagram
 
 图依据：bherbruck/solidcraft@6bca7d2，读过 `README.md`（开头部分）、`apps/solidcraft-cli/src/main.rs`（`main` 的命令分发、`cmd_run` 中的脚本执行与 `--out`、`--save` 处理、`load_with`）、`crates/engine/src/lib.rs`（`run_script`、`run_script_timed`、`run_script_with` 的步骤循环、`execute` 的查找与前置检查分支）、`crates/engine/src/cmd/script.rs`（`script_steps`，仅看到函数签名）。命令实现 `crates/engine/src/cmd/` 的具体内容未读；`check_command` 与 `catch_unwind` 的细节只依据分支概括。未运行代码。
 
+## 一手资料复核
+
+SolidCraft 的代码支持 MIT 或 Apache-2.0，但商标、文字标志与图标另有品牌许可。
+
+许可证声明不能外推至全部项目内容，显示正确不能替代外部 CAD 校核。
+
 ## 关联页面
 
 - [FreeCAD（开源参数化机械 CAD）](./freecad.md) — 对照成熟 B-rep、STEP 与工程化工作流。
@@ -123,6 +135,8 @@ sequenceDiagram
 - [Robot Model Description and Asset Integration · 机器人模型描述与资产接入](../methods/robot-model-description-workflow.md)：作为机器人硬件设计的上游几何建模工具，其建立的零件模型在进入仿真前仍需补充连杆、关节与惯量等机器人描述信息。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/repos/health-rank500-415-solidcraft.md)
 
 - [SolidCraft 官方项目页与使用文档](../../sources/sites/solidcraft.md)
 - [SolidCraft 官方源码仓库归档](../../sources/repos/solidcraft.md)

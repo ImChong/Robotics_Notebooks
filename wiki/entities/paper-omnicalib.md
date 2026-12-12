@@ -8,7 +8,7 @@ tags:
   - proprioception
   - perception
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2609.19582"
 related:
   - ./paper-contact-constrained-joint-offset-calibration.md
@@ -17,9 +17,11 @@ related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/papers/inbound200-20261212-251-paper-omnicalib.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
   - ../../sources/papers/omnicalib_arxiv_2609_19582.md
 summary: "OmniCalib（arXiv:2609.19582）：免标定板任务结构化人形自校准——上肢 14 零位+RGB-D 外参、下肢 12 零位、头部多相机 rig；AGIBOT A3 Ultra 验证，ICP 2.09 mm、下肢 RMS 0.063°。"
+original: ../../sources/papers/inbound200-20261212-251-paper-omnicalib.md
 ---
 
 # OmniCalib（arXiv:2609.19582）
@@ -41,7 +43,7 @@ summary: "OmniCalib（arXiv:2609.19582）：免标定板任务结构化人形自
 | VO | Visual Odometry | 视觉里程计 |
 | tf | Transform | ROS 坐标变换树 |
 
-## 核心信息
+## 核心原理：核心信息
 
 | 字段 | 内容 |
 |------|------|
@@ -139,6 +141,8 @@ flowchart TB
 - [Robot Sensor Interface and Integration · 机器人传感器接口与集成](../methods/robot-sensor-integration.md)：对照多路 RGB-D 与头部相机外参标定及系统坐标变换（tf）核对的传感器集成流程。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-251-paper-omnicalib.md)：§IV 的上肢零偏是采样前在硬件注入；下肢是四个双支撑姿态上的离线注入。头部三段独立行走重复性报告最大标准差 0.140°。0.140° 是跨序列重复性，不是对 Kalibr 参考的绝对精度；头部模块没有估计平移外参。
 
 - [omnicalib_arxiv_2609_19582.md](../../sources/papers/omnicalib_arxiv_2609_19582.md)
 - [arXiv:2609.19582](https://arxiv.org/abs/2609.19582)

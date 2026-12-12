@@ -2,14 +2,17 @@
 type: entity
 tags: [humanoid, sdk, agibot, ros2, open-source]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 related:
   - ./cn-os-aimrt.md
   - ./cn-os-agibot-x2-urdf.md
   - ./agibot-agile.md
   - ./paper-sonic-transfer.md
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
+original:
+  - ../../sources/sites/next200-health-326.md
 sources:
+  - ../../sources/sites/next200-health-326.md
   - ../../sources/sites/x2-aimdk-agibot.md
   - ../../sources/repos/aimrt.md
 summary: "AimDK X2 是智元面向灵犀 X2 的任务编程与扩展框架：基于 ROS 2 提供 Python/C++ 双语言 API，覆盖控制、感知、交互与开发者模式；SDK 随文档站分发，与开源运行时 AimRT 分工不同。"
@@ -127,6 +130,9 @@ sequenceDiagram
 - [SONIC-Transfer（X2 Ultra WBC 迁移）](./paper-sonic-transfer.md)
 
 ## 参考来源
+
+- [原文核对](../../sources/sites/next200-health-326.md)
+- 开发计算单元的容器要求是文档对 v1.2.0 起的版本声明；不能把它套到 v1.1.0 或外接计算单元的部署协议。
 
 - [x2-aimdk.agibot.com 文档站归档](../../sources/sites/x2-aimdk-agibot.md)（<https://x2-aimdk.agibot.com/zh-cn/latest/index.html>）
 - [AimRT 源码归档](../../sources/repos/aimrt.md)（<https://github.com/AimRT/AimRT>）

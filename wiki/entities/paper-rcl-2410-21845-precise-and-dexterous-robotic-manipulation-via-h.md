@@ -22,6 +22,8 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
   - ../../sources/repos/lerobot.md
+original:
+  - ../../sources/papers/next500-20261212-rank-333.md
 ---
 
 # Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcemen...
@@ -40,6 +42,14 @@ RCL Awesome WAM 清单收录（Foundational work）；细节以原文 PDF / 项�
 | VLA | Vision-Language-Action | 视觉–语言–动作策略 |
 | IDM | Inverse Dynamics Model | 先预测未来再反推动作 |
 | WM | World Model | 环境前向预测模型 |
+
+## 工程实践
+
+展示中的前期人类纠偏与后续自主成功须分开，不能当作免监督开箱执行。
+
+## 局限与风险
+
+展示中的前期人类纠偏与后续自主成功须分开，不能当作免监督开箱执行。
 
 ## 为什么重要
 
@@ -192,3 +202,12 @@ sequenceDiagram
 
 - [Awesome World-Action Models (RCL) 仓库](https://github.com/rcl-robotics/Awesome-World-Action-Models)
 - [原文](https://www.science.org/doi/10.1126/scirobotics.ads5033)
+
+
+## 一手证据核对：表 1、训练曲线及实验协议
+
+论文在所列任务的实机迭代中报告约 1–2.5 小时内达到研究目标；表 1(a) 的模仿学习对照与表 1(b) 的其他经验比较协议不同。
+
+展示中的前期人类纠偏与后续自主成功须分开，不能当作免监督开箱执行。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-333.md)。

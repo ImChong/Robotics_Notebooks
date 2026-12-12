@@ -11,7 +11,7 @@ tags:
   - ppo
   - mujoco
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.20852"
 code: https://github.com/andireposit/Stand-Up-Motion-on-Compliant-Surface-for-Humanoid
 related:
@@ -22,7 +22,10 @@ related:
   - ./unitree-g1.md
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-231.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-231.md
   - ../../sources/papers/g1_compliant_surface_standup_arxiv_2608_20852.md
   - ../../sources/repos/stand_up_compliant_surface_humanoid.md
 summary: "IIT Kanpur：硬地人形起身演示 + PPO 残差跟踪与显式恢复奖励，两阶段 MuJoCo 软接触（solref/solimp）适配使 29-DoF G1 在仿真软地起身；评测脚本与软地权重已开源，完整训练管线未发布。"
@@ -178,6 +181,12 @@ sequenceDiagram
 | 参考 | `stand_up_lying_R_002__A475_new.csv` |
 | 视频 | [YouTube 演示](https://youtu.be/c04fnMCDdd8) |
 
+### 原文核对：证据与适用边界
+
+表 II 代表轨迹上跟踪误差 0.1571 对 0.1560 rad 接近，但终态骨盆高度为 0.059 对 0.792 m。
+
+软接触仿真结果不能据此推出所有真实软地面均可起身。
+
 ## 关联页面
 
 - [Balance Recovery](../tasks/balance-recovery.md)、[Locomotion](../tasks/locomotion.md)
@@ -185,6 +194,8 @@ sequenceDiagram
 - [Unitree G1](./unitree-g1.md)、[Sim2Real](../concepts/sim2real.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-231.md)
 
 - [论文摘录](../../sources/papers/g1_compliant_surface_standup_arxiv_2608_20852.md)
 - [GitHub 仓库归档](../../sources/repos/stand_up_compliant_surface_humanoid.md)

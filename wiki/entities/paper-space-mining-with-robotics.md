@@ -8,7 +8,7 @@ tags:
   - autonomous-systems
   - casia
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.21358"
 code: https://github.com/OpenSpace-Lab/Space-Mining-with-Robotics-List
 related:
@@ -18,11 +18,13 @@ related:
   - ../overview/open-source-8-papers-technology-map.md
   - ./paper-reward-free-continual-adaptation-space.md
 sources:
+  - ../../sources/papers/inbound200-20261212-276-paper-space-mining-with-robotics.md
   - ../../sources/papers/space_mining_with_robotics_arxiv_2608_21358.md
   - ../../sources/sites/space-mining-openspace-lab.md
   - ../../sources/repos/space-mining-with-robotics-list.md
   - ../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-08-25.md
 summary: "太空采矿机器人综述（arXiv:2608.21358，CASIA/OpenSpace Lab）：六阶段勘探–采样–提取架构 + 开放研究清单；强调跨阶段自主与验证基础设施。"
+original: ../../sources/papers/inbound200-20261212-276-paper-space-mining-with-robotics.md
 ---
 
 # Space Mining with Robotics：太空采矿机器人综述
@@ -50,7 +52,7 @@ summary: "太空采矿机器人综述（arXiv:2608.21358，CASIA/OpenSpace Lab�
 - **工程可迁移：** 地球露天采矿自主化提供部分范式，但微重力、粉尘、辐射与稀缺试验环境带来根本差异。
 - **开放清单价值：** 论文配套 GitHub 清单聚合政策、文献、任务数据与仿真入口，降低领域入门与 lint 跟进成本。
 
-## 核心信息
+## 核心原理：核心信息
 
 | 项 | 内容 |
 |----|------|
@@ -115,7 +117,7 @@ flowchart LR
 |----|------|
 | **源码运行时序图** | **不适用**（开放清单为策展仓，非可运行训练/仿真管线） |
 
-## 与其他页面的关系
+## 关联页面与其他工作的关系
 
 - [Sim2Real](../concepts/sim2real.md) — 地外验证与域随机化语境
 - [manipulation](../tasks/manipulation.md) — 采样与抓取子能力
@@ -124,6 +126,8 @@ flowchart LR
 - [无奖励持续适应](./paper-reward-free-continual-adaptation-space.md) — 地外故障后无奖励在线适应（DreamerV3 × SRB）
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-276-paper-space-mining-with-robotics.md)：表 1 按月球、火星和近地天体区分环境与操作条件；后文提到世界模型作为可能的建模方向，不是已进行的太空采矿试验。综述引用的样机不可加总为六阶段贯通，概念上的全链条不证明工程成熟度或经济可行性。
 
 - [space_mining_with_robotics_arxiv_2608_21358](../../sources/papers/space_mining_with_robotics_arxiv_2608_21358.md)
 - [space-mining-openspace-lab](../../sources/sites/space-mining-openspace-lab.md)

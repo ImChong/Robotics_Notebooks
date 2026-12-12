@@ -5,12 +5,14 @@ project: https://claude.com/solutions/legal
 code: https://github.com/anthropics/claude-for-legal
 tags: [llm-agents, agent-infrastructure, skills, anthropic, legal-tech]
 status: complete
-updated: 2026-10-16
+updated: 2026-12-12
 related:
   - ./anthropic-claude-api-skill.md
   - ./deep-agents.md
   - ./anthropic-frontend-design-skill.md
+original: ../../sources/repos/rank500-20261212-466.md
 sources:
+  - ../../sources/repos/rank500-20261212-466.md
   - ../../sources/repos/anthropics-claude-for-legal.md
   - ../../sources/sites/claude-com-solutions-legal.md
 summary: "Claude for Legal 是 Anthropic 面向法律工作流的插件集合，将执业领域配置、skills、数据连接器与代理工作流组合起来；其可借鉴点是垂直领域 agent 的模块化交付，法律输出仍需专业人员审阅。"
@@ -50,6 +52,12 @@ summary: "Claude for Legal 是 Anthropic 面向法律工作流的插件集合，
 | Managed-agent cookbooks | 为需要后台或事件驱动执行的工作流提供参考配置。 |
 
 项目 README 当前将仓库概括为 12 个领域插件、5 份 managed-agent cookbook 和 16 个以上连接器；具体清单会随默认分支变化，应以仓库 README 为准。
+
+## 原文边界核对
+
+原始 README 将执业领域插件、定时代理 cookbook 与 MCP 连接器分开，并规定生成件只能作为供律师审阅的草稿。
+
+不将插件工作流写成法律结论或等同专业审阅；未启动连接器或访问任何客户数据。
 
 ## 工程实践
 
@@ -128,6 +136,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/repos/rank500-20261212-466.md)
+
 - [Claude for Legal 官方仓库归档](../../sources/repos/anthropics-claude-for-legal.md)
 - [Claude 法律行业官方产品页归档](../../sources/sites/claude-com-solutions-legal.md)
 - 源码核对（2026-11-02）：anthropics/claude-for-legal@4a6c651，读过 scripts/orchestrate.py、scripts/deploy-managed-agent.sh、scripts/validate.py（文件头）、scripts/test-cookbooks.sh（文件头）、仓库文件清单；时序图依据 orchestrate.py 与 deploy-managed-agent.sh，未运行代码。
@@ -136,3 +146,8 @@ sequenceDiagram
 
 - [Claude for Legal GitHub README](https://github.com/anthropics/claude-for-legal/blob/main/README.md) — 插件、skills、agent cookbook 与连接器的完整清单。
 - [Claude for Legal Quickstart](https://github.com/anthropics/claude-for-legal/blob/main/QUICKSTART.md) — 插件安装与初始化步骤。
+
+
+## 核心原理
+
+原始 README 将执业领域插件、定时代理 cookbook 与 MCP 连接器分开，并规定生成件只能作为供律师审阅的草稿。

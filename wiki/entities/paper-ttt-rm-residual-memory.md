@@ -8,7 +8,7 @@ tags:
   - long-horizon
   - policy
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.04701"
 project: https://hatchetproject.github.io/tttrm/
 related:
@@ -17,10 +17,12 @@ related:
   - ./paper-robottt-test-time-training-vla-context.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-rank500-384-ttt-rm-residual-memory.md
   - ../../sources/papers/ttt_rm_residual_memory_arxiv_2610_04701.md
   - ../../sources/sites/ttt-rm-residual-memory.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
 summary: "TTT-RM（arXiv:2610.04701）：用历史重建残差监督快速权重，只保存当前上下文解释不了的信息，为有限记忆库补充。"
+original: ../../sources/papers/health-rank500-384-ttt-rm-residual-memory.md
 ---
 
 # TTT-RM（arXiv:2610.04701）
@@ -95,6 +97,20 @@ flowchart TD
 2. 核心机制：记忆任务与真机收纳。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+比较时保持显式记忆策略不变，并单独记录计数、持续性、引用和模仿。
+
+## 局限与风险
+
+不同分支和任务的收益并不一致，基准平均不是部署保底。
+
+## 一手资料复核
+
+表1在 RoboMME 的 FrameSamp＋Modul 条件下，显式基线平均42.8±1.9%，加残差记忆后45.4±1.0%。
+
+不同分支和任务的收益并不一致，基准平均不是部署保底。
+
 ## 关联页面
 
 - [imitation-learning](../methods/imitation-learning.md)
@@ -104,6 +120,8 @@ flowchart TD
 - [Manipulation](../tasks/manipulation.md)：对照面向长时程记忆依赖与真机收纳等操作任务的策略记忆补偿需求。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-384-ttt-rm-residual-memory.md)
 
 - [ttt_rm_residual_memory_arxiv_2610_04701.md](../../sources/papers/ttt_rm_residual_memory_arxiv_2610_04701.md)
 - [wechat_embodied_station_34_papers_mulligan_2026-10-13.md](../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md)

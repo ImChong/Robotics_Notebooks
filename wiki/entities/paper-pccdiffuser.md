@@ -14,6 +14,8 @@ sources:
   - ../../sources/papers/pccdiffuser_arxiv_2609_09745.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vlm_manipulation_2026-09-10.md
 summary: "条件扩散生成连续体机器人多模态配置空间路径；障碍物图网络+解析微分运动学；混合测试集 91% 成功率。"
+original:
+  - ../../sources/papers/next500-20261212-rank-309.md
 ---
 
 # PccDiffuser（arXiv:2609.09745）
@@ -34,6 +36,14 @@ summary: "条件扩散生成连续体机器人多模态配置空间路径；障�
 | RL | Reinforcement Learning | 强化学习 |
 | CEM | Cross-Entropy Method | 采样优化动作/轨迹的规划器 |
 | DoF | Degrees of Freedom | 自由度 |
+
+## 工程实践
+
+路径可行依赖连续体模型和接触约束，仿真成功不保证真实部署安全。
+
+## 局限与风险
+
+路径可行依赖连续体模型和接触约束，仿真成功不保证真实部署安全。
 
 ## 为什么重要
 
@@ -116,3 +126,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2609.09745)
 
 - [GitHub](https://github.com/qiuke-qiuke/pcc_diffuser)
+
+
+## 一手证据核对：仿真与硬件对照、路径评价
+
+论文将可行路径覆盖率、成功率与规划时间分开，并用同个目标的多条候选路径检验生成器是否只输出一个构型。
+
+路径可行依赖连续体模型和接触约束，仿真成功不保证真实部署安全。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-309.md)。

@@ -23,6 +23,8 @@ sources:
   - ../../sources/papers/groot_drifting_action_head_arxiv_2609_18108.md
   - ../../sources/repos/lerobot-groot-drifting.md
 summary: "GR00T N1.7 Drifting action head（arXiv:2609.18108）：单步替换 flow-matching DiT，action head 45.3→5.0 ms、backbone+head 70→30.6 ms，但 LIBERO 三套件成功率系统性下降（Spatial 64±4% 等）；LeRobot fork + HF 权重已开源，定位为 speed–success 审计。"
+original:
+  - ../../sources/papers/next500-20261212-rank-246.md
 ---
 
 # GR00T Drifting Action Head：单步 VLA 速度–成功率审计
@@ -193,3 +195,12 @@ sequenceDiagram
 
 - [arXiv:2609.18108 PDF](https://arxiv.org/pdf/2609.18108)
 - [Drifting 文档（feat/drif-ov）](https://github.com/RealManShao/lerobot/blob/feat/drif-ov/docs/source/drifting.mdx)
+
+
+## 一手证据核对：表 II–III 与 §V
+
+DrifOv 在 LIBERO-Long 动作头模型前向约 5.04 ms，对照约 45.18 ms，但成功率为 26.0% 对 74.5%，后者只有两个种子。Object 的新方案成功率缺失。
+
+前向不含预处理、后处理和控制开销；不要从动作头提速推断端到端延迟或性能无损。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-246.md)。

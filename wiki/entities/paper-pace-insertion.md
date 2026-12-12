@@ -17,11 +17,17 @@ sources:
   - ../../sources/papers/pace_arxiv_2610_16308.md
   - ../../sources/sites/pace-insertion.md
 summary: "PACE（arXiv:2610.16308）将触觉分作持续接触状态、突发接触事件与未来接触后果三种时间角色，在五个真机插入任务平均成功率 90.7%；截至 2026-10-26，代码、模型和数据仍未公开。"
+original:
+  - ../../sources/papers/next500-20261212-rank-304.md
 ---
 
 # PACE：让触觉承担三种时间角色
 
 **PACE（Phase-Aware Contact-Event Conditioning）把触觉流拆成状态条件、事件纠正和后果预测三条互补路径：状态稳定动作块生成，事件修正动作块，预测目标则在训练中塑造动作表示。**
+
+## 一句话定义
+
+PACE 在报告的精密插入实机任务平均为 90.7%；表 2 的消融分开测试触觉条件介入动作块的时机。
 
 ## 英文缩写速查
 
@@ -148,3 +154,12 @@ PACE 的可迁移证据来自将框架用于 Diffusion Policy 与替代物理反
 
 - [PACE 项目页](https://pace-insertion.github.io/)
 - [ForeTac](./paper-foretac.md)
+
+
+## 一手证据核对：表 1–2 与文末局限
+
+PACE 在报告的精密插入实机任务平均为 90.7%；表 2 的消融分开测试触觉条件介入动作块的时机。
+
+该结论只覆盖指定插入任务与接触阶段；不能推广到未测试的接触型操作。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-304.md)。

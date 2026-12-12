@@ -3,14 +3,16 @@ type: entity
 project_id: cadcraft-native-open-source-cad
 tags: [cad, cadcraft, rust, mcp, dxf, wasm, agent-tools, parametric-cad]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 project: https://getartcraft.com/apps/cadcraft
 code: https://github.com/storytold/cadcraft
 related:
   - ./cad-skills.md
   - ../concepts/text-to-cad.md
   - ../concepts/humanoid-mechanical-layout-design.md
+original: ../../sources/repos/rank500-20261212-463.md
 sources:
+  - ../../sources/repos/rank500-20261212-463.md
   - ../../sources/sites/cadcraft-artcraft.md
   - ../../sources/repos/storytold-cadcraft.md
 summary: "CADCraft 是 Rust / egui 开源 CAD 应用，提供原生绘图、DXF/DWG IO、参数约束及可由 cadcraft-cli 和 MCP 驱动的命令 / 检查 / 渲染接口；它是 CAD 编辑器本体，不是单纯的生成模型或 MCP 桥接器。"
@@ -19,6 +21,10 @@ summary: "CADCraft 是 Rust / egui 开源 CAD 应用，提供原生绘图、DXF/
 # CADCraft：可由 Agent 驱动的原生开源 CAD
 
 **CADCraft**（[官方项目页](https://getartcraft.com/apps/cadcraft)，[GitHub](https://github.com/storytold/cadcraft)）是 Rust / egui 实现的 CAD 编辑器，提供桌面、命令行与 WebAssembly 入口，并把绘图命令、图纸检查和渲染能力暴露给 AI agent。
+
+## 一句话定义
+
+README 区分原生 DXF 编辑、运行中应用桥接和无界面 MCP。
 
 ## 英文缩写速查
 
@@ -121,6 +127,8 @@ Headless MCP 方式为 `cadcraft-cli mcp`；连接 GUI 的方式是以 `--contro
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/repos/rank500-20261212-463.md)
+
 - [CADCraft 官方项目页](../../sources/sites/cadcraft-artcraft.md)
 - [storytold/cadcraft 官方仓库](../../sources/repos/storytold-cadcraft.md)
 
@@ -129,3 +137,24 @@ Headless MCP 方式为 `cadcraft-cli mcp`；连接 GUI 的方式是以 `--contro
 - [CADCraft 官方项目页与下载](https://getartcraft.com/apps/cadcraft)
 - [storytold/cadcraft GitHub](https://github.com/storytold/cadcraft)
 - [CADCraft Releases](https://github.com/storytold/cadcraft/releases)
+
+
+## 为什么重要
+
+README 区分原生 DXF 编辑、运行中应用桥接和无界面 MCP。
+
+
+## 核心原理
+
+README 区分原生 DXF 编辑、运行中应用桥接和无界面 MCP。
+
+
+## 原文边界核对
+
+README 区分原生 DXF 编辑、运行中应用桥接和无界面 MCP。
+
+格式导入不是全部复杂对象保真；只做静态对照，未经现场工作流验收。
+
+## 工程实践
+
+格式导入不是全部复杂对象保真；只做静态对照，未经现场工作流验收。

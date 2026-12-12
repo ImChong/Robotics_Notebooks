@@ -13,6 +13,8 @@ sources:
   - ../../sources/sites/hint2-github-io.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_vla_predict_grasp_2026-08-24.md
 summary: "hint²（arXiv:2608.13678，Purdue）：高低层世界模型在推理时引导短视野扩散策略满足 LTL 活性与安全；CALVIN 与 UR5e 验证；代码待发布。"
+original:
+  - ../../sources/papers/next500-20261212-rank-254.md
 ---
 
 # hint²：层级世界模型推理时 LTL 引导
@@ -124,3 +126,12 @@ flowchart TB
 
 - [arXiv:2608.13678](https://arxiv.org/abs/2608.13678)
 - [hint² 补充材料站](https://anonymous-hint2.github.io/)
+
+
+## 一手证据核对：表 1 和 §6
+
+原文将每个时序逻辑约束配对到具体指导任务；严格指导信号只证明给定 MDP 中对重复状态不敏感的 LTL 子类。
+
+比较时固定世界模型与时序规范；不能把部分 LTL 指导的结论外推至任意事件顺序或反馈时延。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-254.md)。

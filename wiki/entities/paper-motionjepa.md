@@ -17,6 +17,8 @@ sources:
   - ../../sources/repos/motion-jepa.md
   - ../../sources/sites/motion-jepa-project-page.md
 summary: "MotionJEPA（arXiv:2609.23881，Oxford/vivo 等）：DISReg 在隐空间捕获视觉变化、平衡静/动态特征，缓解 JEPA 时间坍塌；三游戏 probing 唯一全组 NMSE≤0.1；LeWM 四任务静态干扰 CEM 25/50 步均值 81.8%/70.3%。mkarmann/motion-jepa 已开源。"
+original:
+  - ../../sources/papers/next500-20261212-rank-285.md
 ---
 
 # MotionJEPA：在隐空间捕获视觉变化以防止时间特征坍塌
@@ -218,3 +220,12 @@ sequenceDiagram
 - [arXiv:2609.23881](https://arxiv.org/abs/2609.23881)
 - [项目页（表格与可视化）](https://mkarmann.github.io/motion-jepa-project-page/)
 - [LeWM 论文](https://arxiv.org/abs/2603.19312)
+
+
+## 一手证据核对：表 1–3、5 与附录种子记录
+
+表 1 用探针检测表征保留的特征，表 2 测潜路径几何，表 3 则单列静态背景规划成功率；三种指标不可互代。
+
+复测需固定探针容量与场景背景，不能由探针分数直接推出跨动态背景的实机规划效果。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-285.md)。

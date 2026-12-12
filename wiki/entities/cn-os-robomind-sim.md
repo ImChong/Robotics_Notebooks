@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-544.md
 sources:
+  - ../../sources/repos/rank500-20261212-544.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/robomind-sim.md
 summary: "北京人形机器人创新中心 开源项目 RoboMIND-Sim（仿真环境）：官方仿真环境与模型接入：联调、策略回放与 Sim2Sim 验证…"
@@ -44,6 +46,12 @@ institutions:
 | 类别 | 仿真环境 |
 | 官方组织 | https://github.com/Open-X-Humanoid |
 
+## 原文边界核对
+
+原始 README 将策略推理服务和 Isaac Sim 基准启动列为两个独立入口，并有 TienKung 等任务配置。
+
+启动推理服务不代表基准已完成；需要单独确认任务资源和仿真尺寸。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `RoboMIND-Sim` 仓库并核对 README 许可与依赖。
@@ -53,7 +61,7 @@ institutions:
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 源码运行时序图
 
@@ -104,6 +112,8 @@ sequenceDiagram
 - [机器人软件系统集成](../methods/robot-software-integration.md)：对照仿真与软件模块的接口。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-544.md)
 
 - [RoboMIND-Sim 源码归档](../../sources/repos/robomind-sim.md)（<https://github.com/Open-X-Humanoid/RoboMIND-Sim>）
 

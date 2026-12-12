@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, imitation-learning, real-time, diffusion-policy, sfu, penn]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.10915"
 code: https://kianhk6.github.io/IMLE-VLA/
 related:
@@ -13,7 +13,10 @@ related:
   - ../overview/dexterous-wm-humanoid-14-papers-technology-map.md
   - ./paper-dlsrl.md
   - ./paper-show-harness.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-227.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-227.md
   - ../../sources/papers/imle-vla_arxiv_2609_10915.md
   - ../../sources/sites/imle-vla-github-io.md
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
@@ -131,6 +134,20 @@ flowchart LR
 4. **开源（2026-09-12 再核）：** 仍 **待发布**；arXiv 无 v2。
 5. **工程落点：** 在现有 π₀.₅ 栈上 **只换动作头训练** 的路径清晰，等官方代码后易对标。
 
+## 工程实践
+
+将模型单次调用、动作块长度、执行刷新率和相机采样分别打时间戳。
+
+## 局限与风险
+
+固定 GPU 与仿真工作负荷下的频率不能替代真实硬件闭环延迟。
+
+### 原文核对：证据与适用边界
+
+表 I 在 L40S 上 50 回合、10 个 LIBERO-Long 任务测得约 55 Hz；定义是每秒 VLA 前向次数，不是机械臂端到端控制频率。
+
+固定 GPU 与仿真工作负荷下的频率不能替代真实硬件闭环延迟。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
@@ -139,6 +156,8 @@ flowchart LR
 - [DLSRL](./paper-dlsrl.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-227.md)
 
 - [imle-vla_arxiv_2609_10915.md](../../sources/papers/imle-vla_arxiv_2609_10915.md)
 - [imle-vla 项目页归档](../../sources/sites/imle-vla-github-io.md)

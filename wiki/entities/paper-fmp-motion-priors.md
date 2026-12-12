@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, imitation-learning, motion-prior, unitree, tsinghua, iscas]
 status: complete
-updated: 2026-09-16
+updated: 2026-12-12
 arxiv: "2609.15631"
 related:
   - ../methods/amp-reward.md
@@ -10,7 +10,10 @@ related:
   - ../overview/humanoid-amp-motion-prior-survey.md
   - ./unitree-g1.md
   - ./paper-ressafe.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-224.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-224.md
   - ../../sources/papers/fmp_motion_priors_arxiv_2609_15631.md
 summary: "FMP（arXiv:2609.15631，清华/中科院软所）：熵正则 OT 耦合 rollout 与专家库，在线 flow matching 学标量运动先验奖励；G1 示范重置 0.727 m/s、固定姿态 0.338 m/s；截至入库日代码未开源。"
 ---
@@ -90,6 +93,10 @@ flowchart LR
 | [ResSafe](./paper-ressafe.md) | 同 G1 生态，但 ResSafe 解 **安全过滤**，FMP 解 **运动先验奖励** — 问题正交 |
 | [X-WBC](./paper-x-wbc.md) | 跨本体 WBC 基础模型；FMP 是单本体 IL 奖励机制 |
 
+## 工程实践
+
+保持动作轨迹、采样与环境相同再比较自然性和任务回报。
+
 ## 局限与风险
 
 - **代码未开源：** 复现需等官方仓库或自行实现 OT+FM 奖励环。
@@ -106,6 +113,12 @@ flowchart LR
 4. **与 AMP 谱系联读** — 见 [人形 AMP 综述](../overview/humanoid-amp-motion-prior-survey.md)。
 5. **开源跟进** — 无仓库前只作方法选型参考，不作复现承诺。
 
+### 原文核对：证据与适用边界
+
+作者指出直接平均不同步态相位的匹配后继容易弱化关节运动，故区别输运目标与重心平均。
+
+该先验并不替代实际运动控制或硬件稳定性验证。
+
 ## 关联页面
 
 - [AMP 奖励](../methods/amp-reward.md)
@@ -119,5 +132,7 @@ flowchart LR
 - [AMP 原始论文摘录](../../sources/papers/amp.md) — 判别器先验背景
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-224.md)
 
 - [FMP 论文摘录](../../sources/papers/fmp_motion_priors_arxiv_2609_15631.md)

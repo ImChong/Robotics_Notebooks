@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-133.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-133.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/robomind-dataset-utils.md
 summary: "北京人形机器人创新中心 开源项目 RoboMIND-dataset-utils（数据集/Benchmark）：数据采集/转换工具：同步记录并可转入 LeRobot/RLDS 训练栈…"
@@ -89,6 +92,12 @@ sequenceDiagram
 
 图依据：Open-X-Humanoid/RoboMIND-dataset-utils@77d7b31，读过 `README.md`、`robomind_check/scan_robomind_quality.py`、`robomind_check/robomind_data_check.py`、`eepose/example.py`、`eepose/joint2pose.py`。`full_report.csv` 与各 URDF 文件内容未读。
 
+### 原文核对：证据与适用边界
+
+作者列出三类几乎恒定的 EE 字段分组，并把采集端阻塞表述为推测而非已证实根因。
+
+检查结论限于列出的 benchmark 版本和数据组。
+
 ## 关联页面
 
 - [国内具身开源全景技术地图](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md)
@@ -99,6 +108,8 @@ sequenceDiagram
 - [机器人学习数据管线](../methods/robot-learning-data-pipelines.md)：了解采集、同步与数据质量检查。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-133.md)
 
 - [RoboMIND-dataset-utils 源码归档](../../sources/repos/robomind-dataset-utils.md)（<https://github.com/Open-X-Humanoid/RoboMIND-dataset-utils>）
 

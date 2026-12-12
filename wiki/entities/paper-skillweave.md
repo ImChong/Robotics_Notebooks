@@ -3,7 +3,7 @@ type: entity
 project_id: skillweave
 tags: [paper, manipulation, dexterous-hand, long-horizon, kinesthetic-teaching, teleoperation, diffusion-policy, cmu, keio, berkeley, bosch]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.12046"
 project: http://skillweave-authors.github.io
 venue: "IROS 2026 Workshop on Haptics and Dexterous Manipulation · arXiv"
@@ -15,15 +15,21 @@ related:
   - ./paper-oss-detect-restore-resume.md
   - ./paper-maniunit.md
 sources:
+  - ../../sources/papers/health-rank500-364-skillweave.md
   - ../../sources/papers/skillweave_arxiv_2610_12046.md
   - ../../sources/sites/skillweave-project.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
 summary: "SkillWeave 按交互类型混用遥操作（到达/搬运）与动觉示教（接触灵巧），用物体掩码条件扩散策略消除示教者入镜，再用后继感知终端引导对齐交接；xArm7+LEAP 三任务端到端 27%，组合效率 87%。"
+original: ../../sources/papers/health-rank500-364-skillweave.md
 ---
 
 # SkillWeave
 
 **SkillWeave**（arXiv:2610.12046，CMU / Keio / UC Berkeley / Bosch 等，作者含 Jeffrey Ichnowski、Jonathan Francis 等）把长程灵巧操作拆为子技能，按交互类型选择示范方式：粗略到达和搬运用遥操作，接触密集的灵巧动作用动觉示教；再用**物体掩码条件扩散策略**处理动觉画面里的示教者，用**后继感知终端引导**让前驱策略的终点落进后继策略见过的起始状态。
+
+## 一句话定义
+
+用按子任务选择的示范模态和条件输入组织长时操作。
 
 ## 英文缩写速查
 
@@ -127,6 +133,12 @@ Cube Reorientation（遥操作取放 + 动觉手内旋转，至少 90 度）、N
 - 终端引导的关键超参与 lambda 未披露；无代码，难以复现；端到端绝对值 27% 仍低。
 - 该工作发表于 IROS 2026 workshop，未见同行评审版本。
 
+## 一手资料复核
+
+表Ⅰ的长时任务用多个分技能分别设成功条件，表Ⅱ每策略在随机物体条件下做20次自动试验。
+
+按子任务拆分的收益仍依赖当前物体与示范分布。
+
 ## 关联页面
 
 - [Manipulation 周报汇总（10.5-10.9）](../overview/frontier-manipulation-2026-10-05-10-09.md)
@@ -135,6 +147,8 @@ Cube Reorientation（遥操作取放 + 动觉手内旋转，至少 90 度）、N
 - [Diffusion Policy](../methods/diffusion-policy.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-364-skillweave.md)
 
 - [SkillWeave 论文归档](../../sources/papers/skillweave_arxiv_2610_12046.md)
 - [SkillWeave 项目页归档](../../sources/sites/skillweave-project.md)

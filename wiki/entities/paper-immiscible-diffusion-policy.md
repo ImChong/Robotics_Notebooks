@@ -17,11 +17,17 @@ related:
 sources:
   - ../../sources/papers/immiscible_dp_arxiv_2610_09369.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
+original:
+  - ../../sources/papers/next500-20261212-rank-263.md
 ---
 
 # Immiscible Diffusion Policy
 
 **Immiscible Diffusion Policy**（arXiv:2610.09369，Berkeley / Princeton / UT Austin 作者单位）指出 Diffusion Policy 即使在示范模态均衡时也常坍缩到单一模态，原因是训练时动作与噪声独立配对导致扩散路径混合；它在每个 mini-batch 内用匈牙利算法重新分配噪声，让各动作的噪声来源互不“混溶”，是一个**不改网络、不改推理、无需模态标签**的训练插件。
+
+## 一句话定义
+
+作者同时量化生成动作模式占比与任务成功率，并另对照 Push-T 中分配目标的激活时点。
 
 ## 英文缩写速查
 
@@ -117,3 +123,12 @@ flowchart LR
 
 - [Diffusion Policy（Chi et al.）](https://diffusion-policy.cs.columbia.edu/)
 - [arXiv HTML：Immiscible Diffusion Policy](https://arxiv.org/html/2610.09369v1)
+
+
+## 一手证据核对：表 I–III 与模态保留实验
+
+作者同时量化生成动作模式占比与任务成功率，并另对照 Push-T 中分配目标的激活时点。
+
+成功率与动作多模态覆盖不是同一指标；更均衡的输出不保证整体成功率单调提高。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-263.md)。

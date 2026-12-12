@@ -3,7 +3,7 @@ type: entity
 project_id: ultratext-bench
 tags: [paper, benchmark, image-generation, visual-text, evaluation, arxiv, westlake]
 status: complete
-updated: 2026-10-11
+updated: 2026-12-12
 arxiv: "2610.09823"
 project: https://lins-lab.github.io/UltraText_Bench/
 code: https://github.com/LINs-lab/UltraText_Bench
@@ -11,15 +11,21 @@ related:
   - ./paper-kandinsky-6-video.md
   - ../concepts/diffusion-model.md
 sources:
+  - ../../sources/papers/health-rank500-385-ultratext-bench.md
   - ../../sources/papers/ultratext_bench_arxiv_2610_09823.md
   - ../../sources/sites/ultratext-bench.md
   - ../../sources/repos/ultratext-bench.md
 summary: "UltraText Bench（arXiv:2610.09823）：432 个双语密集文本 prompt、24 类场景及 2,926 个区域，分别评测忠实度、清晰度、空间和场景质量。"
+original: ../../sources/papers/health-rank500-385-ultratext-bench.md
 ---
 
 # UltraText Bench：图像生成中的双语视觉文本评测
 
 UltraText Bench 测试模型能否在整张图中准确呈现中英文密集文本，而不是只生成漂亮但内容错误的标题。
+
+## 一句话定义
+
+用双语场景提示衡量文本生成图像时的字符可辨识性。
 
 ## 英文缩写速查
 
@@ -104,6 +110,12 @@ sequenceDiagram
 
 Q-Judger 可能存在读取和 rubric 偏差；人工评测参与者为 10 人。全量图像档案与 judge checkpoint 未随仓库提供。L1/L2/L3 是不同 prompt 组，不是同场景严格控变量的递进版本。
 
+## 一手资料复核
+
+每个等级汇总72个提示，每种语言为216个；同提示生成的多张图不是相互独立样本，论文仅报描述性均值。
+
+视觉语言判分器的最高分不等于逐字符正确率；未报告定量的人类判分一致性。
+
 ## 关联页面
 
 - [Kandinsky 6.0 Video](./paper-kandinsky-6-video.md) — 多模态生成模型
@@ -113,6 +125,8 @@ Q-Judger 可能存在读取和 rubric 偏差；人工评测参与者为 10 人�
 - [YOLO26-Text + PP-OCRv6：场景与文档 OCR](../methods/yolo26-ocr-document-parsing.md)：可与基于 OCR 的文本识别与版面评估思路对照理解图像文字忠实度与空间质量评测。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-385-ultratext-bench.md)
 
 - [论文摘录](../../sources/papers/ultratext_bench_arxiv_2610_09823.md)
 - [项目页归档](../../sources/sites/ultratext-bench.md)

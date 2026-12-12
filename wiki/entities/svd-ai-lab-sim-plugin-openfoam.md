@@ -8,9 +8,12 @@ tags:
   - caa-cfd
   - mcp
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "sim-plugin-openfoam（svd-ai-lab/sim-plugin-openfoam）是sim-cli 的 OpenFOAM 外置驱动插件，提供运行算例、检查结果和可回放 CFD 产物的代理接口"
+original:
+  - ../../sources/repos/rank500-20261212-416.md
 sources:
+  - ../../sources/repos/rank500-20261212-416.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/svd-ai-lab-sim-plugin-openfoam.md
 ---
@@ -34,6 +37,8 @@ sim-plugin-openfoam（svd-ai-lab/sim-plugin-openfoam）是sim-cli 的 OpenFOAM �
 对 CAE 自动化而言，代理能否稳定完成任务，取决于工程步骤是否清楚、工具边界是否明确、结果是否保留可审查证据。sim-cli 的 OpenFOAM 外置驱动插件，提供运行算例、检查结果和可回放 CFD 产物的代理接口；它与 sim-cli 主仓分属不同仓库。
 
 ## 核心原理
+
+SVD AI Lab 作者在 PyPI 发布的 0.1.0 明确以 Python entry_points 作为 sim-cli 的外置 OpenFOAM 驱动入口，使用项目环境判定可用插件。
 
 **项目自身范围：** OpenFOAM driver plugin for sim-cli that runs cases and inspects results.
 
@@ -64,6 +69,8 @@ flowchart LR
 
 ## 局限与风险
 
+PyPI 作者发布说明可查但原 GitHub 本次无法取文件，未运行安装、求解器或验证其 CFD 数值。
+
 插件不包含 OpenFOAM 许可证问题，但需安装兼容 OpenFOAM 与 sim-cli；测试与可重复性以插件仓库为准。
 
 源码状态核验：该 GitHub 仓库于 2026-10-07 可公开访问。仓库 API 报告许可证为 Apache-2.0。 
@@ -76,6 +83,8 @@ flowchart LR
 - [Agent Tool-use Interface · 智能体工具调用接口](../methods/agent-tool-use-interface.md)：其作为 sim-cli 的外置驱动插件，为智能体注册并提供了标准化调用 OpenFOAM 求解与结果检查的工具接口。
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-416.md)
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/svd-ai-lab-sim-plugin-openfoam.md)

@@ -18,6 +18,8 @@ sources:
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "One-Step Euler FM：何时一步就够：Flow Matching 策略中欧拉积分的实证研究（arXiv:2610.30735）：系统研究欧拉积分步数对生成式机器人策略的影响，重点分析单步积分在不同条件下的适用性。论文已被 CoRL 2026 接收。"
+original:
+  - ../../sources/papers/next500-20261212-rank-298.md
 ---
 
 # One-Step Euler FM：何时一步就够：Flow Matching 策略中欧拉积分的实证研究
@@ -34,6 +36,14 @@ summary: "One-Step Euler FM：何时一步就够：Flow Matching 策略中欧拉
 |------|----------|----------|
 | VLA | Vision-Language-Action | 视觉–语言–动作模型 |
 | IL | Imitation Learning | 模仿学习 |
+
+## 工程实践
+
+所谓等效以作者界定的裕度和条件为准；不把未测任务视为一阶一步已足够。
+
+## 局限与风险
+
+所谓等效以作者界定的裕度和条件为准；不把未测任务视为一阶一步已足够。
 
 ## 为什么重要
 
@@ -112,3 +122,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.30735)
+
+
+## 一手证据核对：§3.3、表 2–3 与策略轨迹分析
+
+仿真表 2 用 TOST 检验等效，表 3 实机每项 100 次、四项合并 400 次；少步生成可能减少策略多样性，即使成功率仍接近。
+
+所谓等效以作者界定的裕度和条件为准；不把未测任务视为一阶一步已足够。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-298.md)。

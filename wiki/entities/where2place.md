@@ -5,7 +5,7 @@ tags:
   - embodied-reasoning
   - affordance
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./light-origins.md
@@ -14,9 +14,11 @@ related:
   - ./light-react.md
   - ./paper-light-loco-parkour.md
 sources:
+  - ../../sources/papers/health-rank500-425-where2place.md
   - ../../sources/papers/where2place_lightnav_2026.md
   - ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
 summary: "Where2Place：LightNav-ER 八项评测之一；与可通行点 / 落脚点推理相关。"
+original: ../../sources/papers/health-rank500-425-where2place.md
 ---
 
 # Where2Place
@@ -79,6 +81,12 @@ flowchart LR
 
 - **局限与风险：** 本条目基于当前可公开访问的一手资料与策展归档编译，具体参数、接口开放度与长期维护状态仍以官方后续发布为准。
 
+## 一手资料复核
+
+表2 Where2Place 以落在目标掩码内的预测点比例计分，未见关系子集另外列为 (h)；不是抓放执行分数。
+
+单视图中的自由空间标注不提供碰撞、抓取与接触时序约束。
+
 ## 关联页面
 
 - [亮源新创（Light Origins）](./light-origins.md)
@@ -90,6 +98,8 @@ flowchart LR
 - [视觉–语言导航（Vision-and-Language Navigation, VLN）](../tasks/vision-language-navigation.md)：为视觉–语言导航中的可通行点推理与 Point CoT 监督提供空间位置基准支撑。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-425-where2place.md)
 
 - [where2place_lightnav_2026.md](../../sources/papers/where2place_lightnav_2026.md)
 - [lightorigins_lightnav_0_2026-09-01.md](../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md)

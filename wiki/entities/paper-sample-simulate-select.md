@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, text-to-motion, physics-in-the-loop, bonn]
 status: complete
-updated: 2026-09-24
+updated: 2026-12-12
 arxiv: "2609.26420"
 related:
   - ./nvidia-sonic.md
@@ -11,10 +11,12 @@ related:
   - ../entities/paper-predactor.md
   - ../entities/unitree-g1.md
 sources:
+  - ../../sources/papers/inbound200-20261212-270-paper-sample-simulate-select.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
   - ../../sources/papers/sample_simulate_select_arxiv_2609_26420.md
   - ../../sources/sites/sample-simulate-select-memmesheimer.md
 summary: "S³（arXiv:2609.26420）：零训练 text-to-motion→G1 IK→SONIC 物理 rollout 选优；HumanML3D 直立 89.5%@N=8；177/177 真机 gate 站立；代码未开源。"
+original: ../../sources/papers/inbound200-20261212-270-paper-sample-simulate-select.md
 ---
 
 # Sample, Simulate, Select（S³，arXiv:2609.26420）
@@ -113,6 +115,10 @@ flowchart LR
 4. **Sim 可信** — r=0.94 支撑用 SONIC rollout 做 gate。
 5. 与 [PredActor](./paper-predactor.md) 对照：端到端 learned joint diffusion vs **无训练** MoMask+SONIC 桥。
 
+## 局限与风险
+
+验证只考虑平地、无道具的开环动作，系统不看周围场景，不能外推需要接触家具或处理物体的指令。
+
 ## 关联页面
 
 - [SONIC](./nvidia-sonic.md)
@@ -126,6 +132,8 @@ flowchart LR
 - [arXiv:2609.26420](https://arxiv.org/abs/2609.26420)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-270-paper-sample-simulate-select.md)：对同一批动作短片，文中报告仿真与实测误差相关性 Pearson r=0.94；不稳定分类实验比较的是同一组 21 段不稳定和 156 段稳定短片的盆骨倾角等指标。验证只考虑平地、无道具的开环动作，系统不看周围场景，不能外推需要接触家具或处理物体的指令。
 
 - [S³ 论文归档](../../sources/papers/sample_simulate_select_arxiv_2609_26420.md)
 - [S³ 项目页归档](../../sources/sites/sample-simulate-select-memmesheimer.md)

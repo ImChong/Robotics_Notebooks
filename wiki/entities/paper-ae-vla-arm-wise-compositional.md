@@ -3,7 +3,7 @@ type: entity
 project_id: ae-vla-acg-bench
 tags: [paper, manipulation, bimanual, vla, compositional-generalization, lora, benchmark, pi05, so101]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.06184"
 venue: "arXiv 2026 (Technical Report)"
 summary: "ACG-Bench（8 任务族、23 条件）+ AE-VLA（臂 token 分组 + SkillLoRA + 臂间注意力阻断，建于 π0.5）：未见组合泛化 CCSR 21.53% 对单 π0.5 的 2.94%，SO101 双臂真机五个未见条件 39% 对最强基线 10%。"
@@ -15,12 +15,17 @@ related:
   - ../concepts/mixture-of-experts.md
   - ./paper-pi05-open-world-vla.md
   - ./paper-core-collaboration-role-experts.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-168.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-168.md
   - ../../sources/papers/ae_vla_acg_bench_arxiv_2610_06184.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
 ---
 
 # AE-VLA 与 ACG-Bench
+
+## 一句话定义
 
 **AE-VLA / ACG-Bench**（arXiv:2610.06184，Zhang 等，通讯方向含 Huchuan Lu）把“双臂已分别学会单臂技能，能否按臂重新组合”定义为 **arm-wise compositional generalization**，提供 ACG-Bench 基准，并在 π0.5 上用**臂 token 分组、SkillLoRA、Arm-wise Attention** 组合出 AE-VLA。
 
@@ -98,6 +103,12 @@ flowchart LR
 - Dual 的碰撞成功被人工记 0，Single/MA-VLA 日志重新评分；评测主观性需留意。
 - 无代码、无项目页；机构单位未在页面中列出（未核实）。
 
+### 原文核对：证据与适用边界
+
+23 个任务–条件来自 8 个任务族，其中 17 个未见组合；每个模拟条件每法 100 回合。
+
+CCSR 还要求物理里程碑及顺序或时间约束；不是动作完成率。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md) — 臂 token 分组、SkillLoRA 与注意力阻断修改 π0.5 的动作专家，需按未见组合协议评估。
@@ -109,6 +120,8 @@ flowchart LR
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 本页 ACG-Bench 属③策略任务成功率层：以 CCSR 衡量双臂按臂重组技能的未见组合泛化，是跨组合分档而非单任务均值
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-168.md)
 
 - [ae_vla_acg_bench_arxiv_2610_06184.md](../../sources/papers/ae_vla_acg_bench_arxiv_2610_06184.md)
 - [frontier_manipulation_2026_10_05_10_09.md](../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md) — 周报线索

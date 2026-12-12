@@ -1,16 +1,18 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-10-12
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/sites/rank500-20261212-484.md
 sources:
+  - ../../sources/sites/rank500-20261212-484.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/bumblebee.md
-summary: "智在无界 开源项目 BumbleBee（全身动作跟踪/技能训练）：全身动作跟踪策略（带仿真/真机验证）…"
+summary: "BumbleBee：动作簇专家和蒸馏的全身跟踪研究，有仿真定量和真机展示，公开仓仍未给可运行实现。"
 institutions:
   - beingbeyond
 ---
@@ -19,7 +21,7 @@ institutions:
 
 ## 一句话定义
 
-**BumbleBee** 是 [智在无界](https://github.com/BeingBeyond) 公开的 **全身动作跟踪/技能训练** 开源项目：全身动作跟踪策略（带仿真/真机验证）
+BumbleBee 用动作簇专家与通用策略蒸馏研究人形全身动作跟踪；项目报告与实现发布状态分开。
 
 ## 英文缩写速查
 
@@ -61,6 +63,12 @@ flowchart LR
 
 **不适用。** 经核查 [BeingBeyond/BumbleBee](https://github.com/BeingBeyond/BumbleBee)（`main` 分支，共 40 个文件），仓库仅包含 `.gitignore`、`README.md` 与 `docs/` 下的静态项目主页资源（`docs/index.html`、CSS/JS、配图、`docs/pdfs/` 及演示视频）；`README.md` 在 `## Code` 节声明“We will release our code soon.”，仓库内尚无动作聚类、Expert RL 训练、Delta Action 建模或蒸馏控制器的可运行源码与脚本入口，无法绘制基于源码的运行时序图。
 
+## 原文边界核对
+
+表 1 报告 BB 在 Isaac Gym 和 MuJoCo 的成功率为 89.58% 与 66.84%；两列来自不同仿真器，不能写成真机成功率。
+
+作者有真实展示，但论文限制提到缺少高精度定位；仓库 README 仍说代码后续发布。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `BumbleBee` 仓库并核对 README 许可与依赖。
@@ -70,7 +78,7 @@ flowchart LR
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 关联页面
 
@@ -82,6 +90,8 @@ flowchart LR
 - [机器人策略学习流程](../methods/robot-policy-learning.md)：对照动作策略训练与评估。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/sites/rank500-20261212-484.md)
 
 - [BumbleBee 源码归档](../../sources/repos/bumblebee.md)（<https://github.com/BeingBeyond/BumbleBee>）
 

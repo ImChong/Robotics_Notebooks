@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-130.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-130.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/mini-pi-plus_beyondmimic.md
 summary: "高擎机电 开源项目 Mini-Pi-Plus_BeyondMimic（全身动作跟踪/技能训练）：全身动作跟踪策略（带仿真/真机验证）…"
@@ -114,6 +117,12 @@ sequenceDiagram
 
 图依据：HighTorque-Robotics/Mini-Pi-Plus_BeyondMimic@df3fcf1，读过 README.md、scripts/csv_to_npz.py、scripts/rsl_rl/train.py、scripts/rsl_rl/play.py、scripts/sim2sim.py、scripts/bvh_to_robot.py（仅入口）、source/whole_body_tracking/whole_body_tracking/utils/my_on_policy_runner.py、tasks/tracking/config/pi_plus/__init__.py 与 flat_env_cfg.py、tasks/tracking/tracking_env_cfg.py、tasks/tracking/mdp/commands.py（仅类/函数签名）。
 
+### 原文核对：证据与适用边界
+
+HighTorque 版本改自 BeyondMimic，上游方法与 Mini Pi Plus 机体配置资产是两部分。
+
+原作者的迁移实验不能替代本机型、本版本的部署验证。
+
 ## 关联页面
 
 - [国内具身开源全景技术地图](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md)
@@ -124,6 +133,8 @@ sequenceDiagram
 - [机器人策略学习流程](../methods/robot-policy-learning.md)：对照动作策略训练与评估。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-130.md)
 
 - [Mini-Pi-Plus_BeyondMimic 源码归档](../../sources/repos/mini-pi-plus_beyondmimic.md)（<https://github.com/HighTorque-Robotics/Mini-Pi-Plus_BeyondMimic>）
 

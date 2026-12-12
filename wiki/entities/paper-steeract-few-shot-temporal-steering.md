@@ -3,7 +3,7 @@ type: entity
 project_id: steeract-few-shot-temporal-steering
 tags: [paper, action-model, activation-steering, few-shot-adaptation]
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.25632"
 project: "https://steeract.github.io"
 related:
@@ -11,10 +11,12 @@ related:
   - ../entities/paper-hint-robot-manipulation.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound200-20261212-279-paper-steeract-few-shot-temporal-steering.md
   - ../../sources/papers/steeract_arxiv_2610_25632.md
   - ../../sources/sites/steeract.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "SteerAct 从每任务 24 条带结果标签的 rollout 中选择稀疏特征，以时间描述符在推理时调节冻结动作模型激活；论文摘要报告成功率较未引导模型提高约 10%。"
+original: ../../sources/papers/inbound200-20261212-279-paper-steeract-few-shot-temporal-steering.md
 ---
 
 # SteerAct：少样本时间维动作引导
@@ -112,6 +114,8 @@ flowchart TD
 - [Manipulation](../tasks/manipulation.md)：该工作在 RoboTwin 2.0、DexJoCo 及真机操作任务上利用每任务 24 条标注轨迹提升了操作策略成功率。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-279-paper-steeract-few-shot-temporal-steering.md)：表 2 冻结 π0.5 后，三项实机任务汇总成功率由 Base 的 31.1% 提升到 Enc 的 52.2%，强对照 DrVLA 为 40.0%；Dec 是 33.3%。这比较的是所评三项任务与具体引导位置，不表明所有新任务都能采用相同时间扰动。
 
 - [SteerAct 论文摘录](../../sources/papers/steeract_arxiv_2610_25632.md)
 - [SteerAct 项目页归档](../../sources/sites/steeract.md)

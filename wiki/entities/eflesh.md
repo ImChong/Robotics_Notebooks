@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, repo, tactile-sensing, magnetic-tactile, visuo-tactile, manipulation, nyu]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 project_id: eflesh
 arxiv: "2506.09994"
 code: https://github.com/notvenky/eFlesh
@@ -13,7 +13,10 @@ related:
   - ../concepts/visuo-tactile-fusion.md
   - ./paper-vtap-gripper.md
   - ./paper-taco-tactile-sensor-benchmark.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-142.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-142.md
   - ../../sources/papers/eflesh_arxiv_2506_09994.md
   - ../../sources/repos/eflesh.md
   - ../../sources/sites/eflesh-project.md
@@ -89,10 +92,34 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-142.md)
+
 - [eFlesh 论文归档](../../sources/papers/eflesh_arxiv_2506_09994.md)
 - [eFlesh 官方仓库归档](../../sources/repos/eflesh.md)
 - [eFlesh 官方项目页归档](../../sources/sites/eflesh-project.md)
 - [论文](https://arxiv.org/abs/2506.09994)、[官方仓库](https://github.com/notvenky/eFlesh)、[项目页](https://e-flesh.com/)
+
+## 为什么重要
+
+在相同材料结构、安装和任务下比较模态。
+
+## 核心原理
+
+表 1 的成功统计按三个评测批次、每批十次 rollout 汇总，且分开报告视觉及磁触觉输入。
+
+## 工程实践
+
+在相同材料结构、安装和任务下比较模态。
+
+## 局限与风险
+
+单任务策略结果不证明任意几何或工况的传感性能。
+
+### 原文核对：证据与适用边界
+
+表 1 的成功统计按三个评测批次、每批十次 rollout 汇总，且分开报告视觉及磁触觉输入。
+
+单任务策略结果不证明任意几何或工况的传感性能。
 
 ## 关联
 
@@ -102,3 +129,14 @@ sequenceDiagram
 - [触觉感知](../concepts/tactile-sensing.md)：磁性形变传感与力/滑移估计。
 - [视触觉融合](../concepts/visuo-tactile-fusion.md)：触觉闭环如何补足视觉遮挡。
 - 来源：[论文](../../sources/papers/eflesh_arxiv_2506_09994.md)、[仓库](../../sources/repos/eflesh.md)、[项目页](../../sources/sites/eflesh-project.md)。
+
+
+## 关联页面
+
+- [关联条目](../concepts/tactile-sensing.md)
+- [关联条目](../concepts/visuo-tactile-fusion.md)
+- [关联条目](./paper-vtap-gripper.md)
+
+## 推荐继续阅读
+
+- [固定版论文原文](https://arxiv.org/pdf/2506.09994v1)

@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-132.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-132.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/rdk_model_zoo.md
 summary: "地瓜机器人 开源项目 rdk_model_zoo（SDK/驱动）：提供在RDK平台部署的模型示例与转换入口，覆盖机器人感知和边缘推理任务。…"
@@ -97,6 +100,12 @@ sequenceDiagram
 
 图依据：D-Robotics/rdk_model_zoo@7a97c17，读过 `README.md`、`samples/vision/ultralytics_yolo/README.md`、`runtime/python/main.py`、`runtime/python/cli.py`（`prepare_runtime_model` 及入口函数签名）、`runtime/python/detect.py`（`YoloDetect`）、`runtime/python/backend.py`（`ModelRunner`、`build_runner`）；`RuntimeSession`（`utils/py_utils/runtime`）与 `hbm_runtime` 内部未读；`present_result` 内部、YOLO26/分割/姿态等分支未读，图中仅按 `YoloDetect`（DFL 检测）画出。
 
+### 原文核对：证据与适用边界
+
+仓库区分预编译模型下载、Python BPU 运行时和原生 C++ 路径；兼容信息按板卡与模型组合登记。
+
+示例延迟不能推广到其他芯片或输入分辨率。
+
 ## 关联页面
 
 - [国内具身开源全景技术地图](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md)
@@ -107,6 +116,8 @@ sequenceDiagram
 - [机器人视觉感知流程](../methods/robot-visual-perception.md)：对照相关方法与适用场景。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-132.md)
 
 - [rdk_model_zoo 源码归档](../../sources/repos/rdk_model_zoo.md)（<https://github.com/D-Robotics/rdk_model_zoo>）
 

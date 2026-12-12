@@ -14,6 +14,8 @@ sources:
   - ../../sources/papers/modpack_arxiv_2607_19479.md
   - ../../sources/blogs/wechat_shenlan_realab_14_papers_2026.md
 summary: "ModPack（arXiv:2607.19479）：可穿戴背包集成算力/电源/通信；Vision Pro/iPhone/主手等即插模块；ARX5 与 Rainbow RB-Y1m 验证；遥操作软件+硬件已开源。"
+original:
+  - ../../sources/papers/next500-20261212-rank-282.md
 ---
 
 # ModPack（arXiv:2607.19479）
@@ -32,6 +34,10 @@ summary: "ModPack（arXiv:2607.19479）：可穿戴背包集成算力/电源/通
 | AVP | Apple Vision Pro | 主动感知模块示例 |
 | DoF | Degrees of Freedom | 主手自由度配置 |
 | IL | Imitation Learning | 下游策略训练 |
+
+## 工程实践
+
+示范采集工具和下游操作策略的测量不同；需固定配件、末端动作和评估时限。
 
 ## 为什么重要
 
@@ -97,3 +103,12 @@ sequenceDiagram
 
 - 论文：<https://arxiv.org/abs/2607.19479>
 - 项目页：<https://modpack-robotics.github.io/>
+
+
+## 一手证据核对：表 1、3–4 与遥操作实验
+
+ModPack 是可扩展遥操作接口；表 3 按任务配置划分示范和回合，表 4 进一步区分货架目标设置。
+
+示范采集工具和下游操作策略的测量不同；需固定配件、末端动作和评估时限。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-282.md)。

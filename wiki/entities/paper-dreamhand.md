@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, egocentric-vision, hand-reconstruction, video-diffusion, manipulation-data, sjtu]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.20308"
 related:
   - ../methods/macrodata-egocentric-hand-action.md
@@ -11,7 +11,10 @@ related:
   - ../methods/generative-world-models.md
   - ../overview/video-contact-control-10-papers-technology-map.md
   - ../overview/open-source-8-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-212.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-212.md
   - ../../sources/papers/dreamhand_arxiv_2608_20308.md
   - ../../sources/sites/dreamhand-ggxxii.md
   - ../../sources/repos/dreamhand.md
@@ -40,6 +43,10 @@ summary: "DreamHand（arXiv:2608.20308）：将 VDM 重用为确定性几何编�
 
 - 纳入 [具身智能小站 2026-08-22 十篇盘点](../../sources/blogs/wechat_embodied_station_video_contact_control_10_papers_2026-08-22.md) 的「视频→接触→控制→VLA 持续学习」主线。
 - 开源状态（入库日）：**待发布**。
+
+## 核心原理
+
+表 1 MPJPE+OOS 纳入画内与离开视野的手，但 HOI4D 无离画真值因此该列空缺。
 
 ## 核心信息
 
@@ -95,6 +102,8 @@ flowchart LR
 
 ## 参考来源
 
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-212.md)
+
 - [dreamhand_arxiv_2608_20308](../../sources/papers/dreamhand_arxiv_2608_20308.md)
 - [dreamhand-ggxxii](../../sources/sites/dreamhand-ggxxii.md)
 - [dreamhand](../../sources/repos/dreamhand.md)
@@ -104,3 +113,24 @@ flowchart LR
 ## 推荐继续阅读
 
 - [arXiv:2608.20308](https://arxiv.org/abs/2608.20308)
+
+## 工程实践
+
+跨数据集比较先固定真值可见条件和后处理。
+
+## 局限与风险
+
+几何手轨迹不直接等价于机器人控制示范。
+
+
+### 原文核对：证据与适用边界
+
+表 1 MPJPE+OOS 纳入画内与离开视野的手，但 HOI4D 无离画真值因此该列空缺。
+
+几何手轨迹不直接等价于机器人控制示范。
+
+## 关联页面
+
+- [关联条目](../methods/macrodata-egocentric-hand-action.md)
+- [关联条目](../tasks/manipulation.md)
+- [关联条目](./paper-hand-visibility-detector.md)

@@ -16,6 +16,8 @@ related:
 sources:
   - ../../sources/papers/i3l_arxiv_2610_17748.md
 summary: "I3L（arXiv:2610.17748，斯坦福大学）：用 JoyLo+ 让操作者跟随策略并按需接管，将干预帧聚合为 HG-DAgger 纠正数据，迭代更新全身移动操作策略；论文报告相同轨迹预算下平均成功率提升 35.6 个百分点。"
+original:
+  - ../../sources/papers/next500-20261212-rank-260.md
 ---
 
 # I3L：机器人犯错后，怎样用纠正数据提升全身移动操作
@@ -36,6 +38,10 @@ summary: "I3L（arXiv:2610.17748，斯坦福大学）：用 JoyLo+ 让操作者�
 | DAgger | Dataset Aggregation | 在策略访问到的状态上收集专家监督并迭代训练 |
 | VLA | Vision-Language-Action | R1 Pro 实验使用的预训练视觉-语言-动作策略 |
 | DP | Diffusion Policy | Franka 与 A1 实验使用的扩散策略 |
+
+## 局限与风险
+
+在同采集预算下记录干预次数和自主完成率，并注明反馈与全身操作接口。
 
 ## 为什么重要
 
@@ -143,3 +149,12 @@ I3L 的差异化在于把 JoyLo+ 全身接管硬件与多轮 HG-DAgger 协议一
 
 - [DAgger 原论文](https://arxiv.org/abs/1011.0686) — 理解在策略访问状态上聚合专家标注的理论起点
 - [AutoIntervene](./paper-autointervene.md) — 对比动作块策略的监控触发与双向控制权切换
+
+
+## 一手证据核对：表 II–III 与 JoyLo+ 实验
+
+真机表 II 比较基础、增加数据和迭代纠偏训练，表 III 另报告模拟纠偏对比；长时成功不能用回正动作次数代替。
+
+在同采集预算下记录干预次数和自主完成率，并注明反馈与全身操作接口。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-260.md)。

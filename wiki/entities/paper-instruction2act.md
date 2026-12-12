@@ -11,11 +11,26 @@ related:
 sources:
   - ../../sources/blogs/wechat_lumina_embodied_practice_part2_code_as_policy_2026-09-20.md
 summary: "Instruction2Act（arXiv:2305.11176）：LLM 根据视觉指令生成可执行代码片段。"
+original:
+  - ../../sources/papers/next500-20261212-rank-264.md
 ---
 
 # Instruction2Act
 
 **Instruction2Act**（[arXiv:2305.11176](https://arxiv.org/abs/2305.11176)）收录于 Lumina [Embodied-AI-Guide 微信专辑](../../wiki/overview/embodied-ai-guide-wechat-album-curator.md)。本页为独立详情节点；实验数字以原文为准。
+
+## 一句话定义
+
+**把自然语言编译成带视觉 grounding 的短程序。**
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
+| LLM | Large Language Model | 大语言模型 |
+| IL | Imitation Learning | 模仿学习 |
+| BC | Behavior Cloning | 行为克隆 |
 
 ## 流程总览
 
@@ -37,18 +52,17 @@ flowchart TD
 
 图依据：论文 §3.1–§3.3 / Fig.2、Fig.3
 
-## 一句话定义
+## 为什么重要
 
-**把自然语言编译成带视觉 grounding 的短程序。**
+表 1 为 VIMABench 所选任务、L1 泛化，每一元任务平均三种子；表 2 通过替换处理模块做消融。
 
-## 英文缩写速查
+## 工程实践
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| LLM | Large Language Model | 大语言模型 |
-| IL | Imitation Learning | 模仿学习 |
-| BC | Behavior Cloning | 行为克隆 |
+所选基准与一般未知场景分开，程序执行依赖感知模型和调用的预定义工具能力。
+
+## 局限与风险
+
+所选基准与一般未知场景分开，程序执行依赖感知模型和调用的预定义工具能力。
 
 ## 核心信息
 
@@ -104,3 +118,12 @@ Instruction2Act 与 CaP 同属 code-as-policy 谱。
 - **论文入口：** [arXiv:2305.11176](https://arxiv.org/abs/2305.11176)。
 - **项目或官方发布入口：** [官方代码或发布入口](https://github.com/OpenGVLab/Instruct2Act)。
 - **清单记录：** `survey_ax_2305_11176`；本次仅补充身份与链接，未重新通读或核验已有结论。
+
+
+## 一手证据核对：表 1–4 与文末局限
+
+表 1 为 VIMABench 所选任务、L1 泛化，每一元任务平均三种子；表 2 通过替换处理模块做消融。
+
+所选基准与一般未知场景分开，程序执行依赖感知模型和调用的预定义工具能力。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-264.md)。

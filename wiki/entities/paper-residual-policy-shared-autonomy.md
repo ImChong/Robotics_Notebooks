@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, residual-learning, shared-autonomy, human-robot-interaction, ppo, constrained-mdp, ttic]
 status: complete
-updated: 2026-08-17
+updated: 2026-12-12
 arxiv: "2004.05097"
 code: https://github.com/cbschaff/rsa
 related:
@@ -12,15 +12,21 @@ related:
   - ../tasks/teleoperation.md
   - ./paper-nestdex.md
 sources:
+  - ../../sources/papers/inbound200-20261212-264-paper-residual-policy-shared-autonomy.md
   - ../../sources/personal/residual-policy-reading-list.md
   - ../../sources/sites/rsa-ttic.md
   - ../../sources/repos/rsa-shared-autonomy.md
 summary: "Residual Policy Learning for Shared Autonomy（Schaff & Walter，TTIC，ICRA 2020）：把人当作 base policy，a=a_h+a_r，copilot 用约束 PPO 学习最小干预修正，只需目标无关约束（不坠毁/不出界）而无需目标空间/动力学/人的模型；Lunar Lander 人测平均成功率约 90%，16 人实验定性定量均显著优于安慰剂；官方代码开源。"
+original: ../../sources/papers/inbound200-20261212-264-paper-residual-policy-shared-autonomy.md
 ---
 
 # Residual Policy Learning for Shared Autonomy（RSA，ICRA 2020）
 
 **Residual Policy Learning for Shared Autonomy**（Charles Schaff、Matthew R. Walter，Toyota Technological Institute at Chicago，ICRA 2020，[arXiv:2004.05097](https://arxiv.org/abs/2004.05097)，[项目页](https://ttic.uchicago.edu/~cbschaff/rsa/)，[代码](https://github.com/cbschaff/rsa)）把 Residual Policy 的 base 从控制器换成**人**：$a=a_h+a_r$，智能体（copilot）学习对人的动作做**最小干预**的加性修正，仅在需要满足「不坠毁、不出界」等**目标无关约束**时介入。无需知道环境动力学、目标空间或人的意图，即可在连续控制任务中显著提升新手操作成功率。
+
+## 一句话定义
+
+在已有操作者动作上增加受约束的残差，使辅控承担通用稳定性而操作者仍指定任务目标。
 
 ## 英文缩写速查
 
@@ -119,6 +125,10 @@ sequenceDiagram
 | 动作空间 | 连续 | 离散 | 连续 | 连续 |
 | 按人微调 | 无 | 有 | — | — |
 
+## 工程实践
+
+论文将 Lunar Lander、Lunar Reacher 和 Drone Reacher 都作为连续控制仿真任务，真人研究也是参与者操作仿真器。
+
 ## 关联页面
 
 - [Residual Policy Learning 方法页](../methods/residual-policy-learning.md)
@@ -134,6 +144,8 @@ sequenceDiagram
 - Reddy et al.（共享自治对照）：<https://arxiv.org/abs/1804.10154>
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-264-paper-residual-policy-shared-autonomy.md)：论文将 Lunar Lander、Lunar Reacher 和 Drone Reacher 都作为连续控制仿真任务，真人研究也是参与者操作仿真器。训练阶段依赖对人类操作者的模型；作者注明操作者会适应辅助策略，不能用仿真结果代替真机人因验证。
 
 - [Residual Policy / Residual RL 论文精读清单摘录](../../sources/personal/residual-policy-reading-list.md)
 - [RSA 项目页归档](../../sources/sites/rsa-ttic.md)

@@ -18,11 +18,17 @@ sources:
   - ../../sources/sites/huge-humanoid-vla.md
   - ../../sources/repos/huge-humanoid-vla.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
+original:
+  - ../../sources/papers/next500-20261212-rank-258.md
 ---
 
 # HuGe: Scaling Humanoid Generalist Vision-Language-Action Models with Egocentric Experience
 
 **一句话定义：** 超过 2000 小时第一视角人类及机器人数据经人称预训练、人形适配、下游微调三个阶段处理；仿真回放构造伪本体感觉，微调时重渲染手臂外观。VLA 输出运动 token 与手部控制信号，由预训练全身控制器执行。
+
+## 一句话定义
+
+HuGe 将伪本体量在第一视角预训练中作为可消融条件；表 2 是无预训练子设定，表 3 另外比较伪本体量影响。
 
 ## 英文缩写速查
 
@@ -97,3 +103,12 @@ README 提供 scripts/train/train_huge.sh 三阶段训练与 scripts/eval/humano
 ## 推荐继续阅读
 
 - [论文原文](https://arxiv.org/abs/2610.34186)
+
+
+## 一手证据核对：表 1–3 与 §5
+
+HuGe 将伪本体量在第一视角预训练中作为可消融条件；表 2 是无预训练子设定，表 3 另外比较伪本体量影响。
+
+应对齐策略骨干、预训练和真机的设置；跨三阶段的时长和结果不能直接当作任意本体泛化。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-258.md)。

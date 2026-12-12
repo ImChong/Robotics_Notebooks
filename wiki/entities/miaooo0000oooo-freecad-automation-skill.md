@@ -7,9 +7,12 @@ tags:
   - caa-cfd
   - cad
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "FreeCAD Automation Skill（miaooo0000OOOO）（miaooo0000OOOO/freecad-automation-skill）是与 Cai-aa 的同名仓库是不同实现：该仓库描述含 FreeCAD 宏、Hermes Agent MCP、Spreadsheet 参数驱动，以及 Part/PartDesign、装配、TechDraw、STEP/STL"
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-156.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-156.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/miaooo0000oooo-freecad-automation-skill.md
 ---
@@ -89,6 +92,12 @@ sequenceDiagram
 
 图依据：miaooo0000OOOO/freecad-automation-skill@e68f4ee，实际读过 README.md、examples/README.md、examples/04_batch_export.py、setup.py；未运行代码。
 
+### 原文核对：证据与适用边界
+
+参数化建模由 FreeCAD API 驱动；MCP 集成依赖单独的 freecad-mcp 组件。
+
+特性列表不是每种 CAD 工作台都具备同等支持的承诺。
+
 ## 关联页面
 
 - [CAE / CFD 代理工具项目总览](../overview/cae-cfd-agent-skills-landscape.md)
@@ -98,6 +107,8 @@ sequenceDiagram
 - [智能体技能封装](../methods/agent-skill-packaging.md)：了解任务指引、可复用资源与边界。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-156.md)
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/miaooo0000oooo-freecad-automation-skill.md)

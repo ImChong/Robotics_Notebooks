@@ -6,16 +6,18 @@ tags:
   - manipulation
   - memory
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2609.28429"
 related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../concepts/world-action-models.md
 sources:
+  - ../../sources/papers/health-rank500-393-watch-recall-act-concurrent-streams.md
   - ../../sources/papers/watch-recall-act-concurrent-streams_arxiv_2609_28429.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-21_25.md
 summary: "Watch, Recall, Act（arXiv:2609.28429）：π0.5 上三轻量模块压缩持续视觉/状态/历史动作为可读 context；感知记忆动作异步。"
+original: ../../sources/papers/health-rank500-393-watch-recall-act-concurrent-streams.md
 ---
 
 # Watch, Recall, Act（arXiv:2609.28429）
@@ -92,6 +94,20 @@ flowchart TD
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+报告并发任务时分别记录前台延续、后台中断和重入成功。
+
+## 局限与风险
+
+经验上界来自专家遥操；不同系统不一定具有等价观测和记忆。
+
+## 一手资料复核
+
+表2在线 ARMS 数据上完整模型的组合任务成功为45%，无记忆为32%，人类操作者为85%；召回和并发不干扰另外计分。
+
+经验上界来自专家遥操；不同系统不一定具有等价观测和记忆。
+
 ## 关联页面
 
 - [manipulation](../tasks/manipulation.md)
@@ -99,6 +115,8 @@ flowchart TD
 - [world-action-models](../concepts/world-action-models.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-393-watch-recall-act-concurrent-streams.md)
 
 - [watch-recall-act-concurrent-streams_arxiv_2609_28429.md](../../sources/papers/watch-recall-act-concurrent-streams_arxiv_2609_28429.md)
 - [wechat_senlanke_weekly_manipulation_2026-09-21_25.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-21_25.md)

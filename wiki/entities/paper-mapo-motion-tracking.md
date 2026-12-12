@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, reinforcement-learning, motion-tracking, kaist]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 project_id: mapo-humanoid-motion-tracking
 arxiv: "2611.02613"
 project: https://mapo-corl2026.github.io/MAPO/
@@ -13,7 +13,10 @@ related:
   - ../concepts/mixture-of-experts.md
   - ../methods/teacher-student-dagger-training.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-236.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-236.md
   - ../../sources/papers/mapo_arxiv_2611_02613.md
   - ../../sources/sites/mapo-project.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
@@ -152,6 +155,12 @@ MAPO 改的是**更新目标**而非网络结构，因此与结构侧的 MoE 设
 - **种子与统计。** 主表与图 4 基于单一种子；多种子结果只覆盖 MAPO 与 PPO with MoE 两种方法。
 - **代码与复现（未核实）。** 项目页静态抓取未得到正文，也未在 arXiv 页面或项目页脚本中发现代码仓库链接。截至入库日，代码、权重与数据开放状态均未核实，复现前需再次确认。
 
+### 原文核对：证据与适用边界
+
+表 1 训练集主结果 MAPO 86.60%、PPO MoE 83.38%；多种子补充是另一统计层次。多数位置误差下降，但并非所有根姿态指标最优。
+
+带标签的专家划分及仿真参考轨迹边界不能推出任意技能划分和真机同等优势。
+
 ## 关联页面
 
 - [YAHMP](./paper-yahmp.md)
@@ -161,6 +170,8 @@ MAPO 改的是**更新目标**而非网络结构，因此与结构侧的 MoE 设
 - [教师-学生 DAgger 训练](../methods/teacher-student-dagger-training.md) — 本文的教师到学生蒸馏流程
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-236.md)
 
 - [论文归档及 v1 原文](../../sources/papers/mapo_arxiv_2611_02613.md)
 - [项目页归档](../../sources/sites/mapo-project.md)

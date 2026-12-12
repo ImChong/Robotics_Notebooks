@@ -7,14 +7,17 @@ tags:
   - manipulation
   - sim2real
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.12433"
 related:
   - ../concepts/sim2real.md
   - ../tasks/manipulation.md
   - ./paper-datafarm.md
   - ../overview/vla-tamp-planning-11-papers-technology-map.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-215.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-215.md
   - ../../sources/papers/foldnet-plus-plus_arxiv_2609_12433.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
 summary: "6 种机器人、1K T 恤、1K 环境资产、120K episode 合成数据；测试纯合成训练的视觉运动策略跨机器人与未见衣物部署。"
@@ -110,6 +113,20 @@ flowchart TD
 2. 开源结论：**待发布** — 以项目页实际链接为准（入库日 2026-09-14）。
 3. 横向对照见 [11 篇技术地图](../overview/vla-tamp-planning-11-papers-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 工程实践
+
+报告零样本、少样本及专门修复抓取的三种设置，并记录布料几何与初始铺放变化。
+
+## 局限与风险
+
+抓取前纠正不能说明其他布料属性和折叠阶段均消除失败。
+
+### 原文核对：证据与适用边界
+
+表 1 的 FTRD-Grasp 微调重点覆盖抓取前的状态，针对实机在相近布料区域反复抓取的失败，不等同零样本部署。
+
+抓取前纠正不能说明其他布料属性和折叠阶段均消除失败。
+
 ## 关联页面
 
 - [11 篇技术地图](../overview/vla-tamp-planning-11-papers-technology-map.md)
@@ -118,6 +135,8 @@ flowchart TD
 - [Manipulation](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-215.md)
 
 - [foldnet-plus-plus_arxiv_2609_12433.md](../../sources/papers/foldnet-plus-plus_arxiv_2609_12433.md)
 - [wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md](../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md)

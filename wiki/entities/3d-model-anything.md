@@ -5,12 +5,14 @@ project: https://wesbos.github.io/3d-model-anything/
 code: https://github.com/wesbos/3d-model-anything
 tags: [3d-reconstruction, lidar, threejs, real2sim, open-source]
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 summary: "3D Model Anything 结合 LiDAR、照片和编程智能体，迭代重建可编辑的 Three.js 室内场景。"
 related:
   - ./paper-3dcodeverse.md
   - ./gitingest.md
+original: ../../sources/repos/rank500-g-450.md
 sources:
+  - ../../sources/repos/rank500-g-450.md
   - ../../sources/repos/3d-model-anything.md
   - ../../sources/sites/3d-model-anything.md
 ---
@@ -99,7 +101,25 @@ sequenceDiagram
 - [Visual 3D Reconstruction · 视觉三维重建流程](../methods/visual-3d-reconstruction.md)：结合 LiDAR 几何采集与多视角照片比对，是可编辑室内三维重建的一条工程路径。
 - [Robot Simulation Scene Generation · 机器人仿真场景生成](../methods/robot-simulation-scene-generation.md)：可为机器人仿真场景生成提供真实室内几何布局，接入物理仿真前需补充碰撞体与物理参数。
 
+## 为什么重要
+
+建模可较快形成演示资产，但不能把视觉效果与物理精度混为一谈。
+
+## 核心原理
+
+几何数据与照片作为描述和外观输入；编码阶段据此搭建场景，查看器负责交互展示。
+
+## 工程实践
+
+先用同一房间的观测与结果做对照，检查遗漏物体和尺寸。
+
+## 局限与风险
+
+演示非测量验证；不把交互场景当碰撞模型。
+
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/rank500-g-450.md)。README 把 iPhone 的几何与照片采集、办公室示范、Three.js 查看器和供编码智能体使用的 skill 分开。 可编辑场景并不证明尺寸误差或接触几何已满足机器人仿真，需要另行标定与验证。
 
 - [官方仓库归档](../../sources/repos/3d-model-anything.md)
 - [在线演示归档](../../sources/sites/3d-model-anything.md)

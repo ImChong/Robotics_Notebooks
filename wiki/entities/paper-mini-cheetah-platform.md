@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, quadruped, hardware, platform, mpc, mit, actuator]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 venue: "ICRA 2019"
 related:
   - ./mit-mini-cheetah.md
@@ -12,7 +12,10 @@ related:
   - ../concepts/srbd-convex-mpc-wbc.md
   - ../comparisons/open-source-qdd-actuator-projects.md
   - ../queries/actuator-drive-chain-selection-loop.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-239.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-239.md
   - ../../sources/papers/mini_cheetah_platform_icra_2019.md
   - ../../sources/blogs/robot_daycare_mini_cheetah_2019.md
   - ../../sources/repos/cheetah-software.md
@@ -119,6 +122,12 @@ sequenceDiagram
 - IEEE 全文可能付费；摘要与实验室材料可作入门。
 - 「inexpensive」是相对液压大狗而言，自建全套仍需机加与电控能力。
 
+### 原文核对：证据与适用边界
+
+计算、状态估计和执行器通信回路均以 1 kHz 调度；§II-C 特别说明步态控制通常不在每一次循环执行。
+
+论文的 2.45 m/s 是给定控制器与场地的动态步态展示，不是负载或所有地面下的速度保证。
+
 ## 关联页面
 
 - [腿足运动控制](../tasks/locomotion.md) — 延伸阅读，理解腿足移动任务。
@@ -129,6 +138,8 @@ sequenceDiagram
 - [执行器驱动链选型闭环知识链](../queries/actuator-drive-chain-selection-loop.md) — Mini Cheetah 的可背驱模块化执行器是驱动链 **①EDA 自研驱动板 / ②FOC 固件** 层的社区基线硬件
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-239.md)
 
 - [平台论文归档](../../sources/papers/mini_cheetah_platform_icra_2019.md)
 - [Robot Daycare 博文](../../sources/blogs/robot_daycare_mini_cheetah_2019.md)

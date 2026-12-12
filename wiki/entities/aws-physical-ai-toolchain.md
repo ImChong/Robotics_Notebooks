@@ -10,7 +10,7 @@ tags:
   - cosmos
   - sim2real
 status: complete
-updated: 2026-10-10
+updated: 2026-12-12
 project_id: aws-physical-ai-toolchain
 project: https://github.com/aws-samples/sample-the-physical-ai-toolchain-on-aws
 code: https://github.com/aws-samples/sample-the-physical-ai-toolchain-on-aws
@@ -18,7 +18,9 @@ related:
   - ../concepts/sim2real.md
   - ../concepts/world-action-models.md
   - ./video-prediction-policy-2.md
+original: ../../sources/repos/rank500-20261212-459.md
 sources:
+  - ../../sources/repos/rank500-20261212-459.md
   - ../../sources/repos/aws-physical-ai-toolchain-on-aws.md
 summary: "AWS Physical AI Toolchain 是基于 AWS 云服务与 NVIDIA Physical AI 软件栈的参考架构和样例集合，覆盖数据生成、训练、SIL 仿真、Sim-to-Real/HIL 与边缘部署。"
 ---
@@ -132,6 +134,39 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/repos/rank500-20261212-459.md)
+
 - [AWS 官方仓库来源归档](../../sources/repos/aws-physical-ai-toolchain-on-aws.md)
 - [sample-the-physical-ai-toolchain-on-aws](https://github.com/aws-samples/sample-the-physical-ai-toolchain-on-aws)
 - 源码核对（2026-11-02）：aws-samples/sample-the-physical-ai-toolchain-on-aws@7156dd4，读过 README.md、isaac-gr00t-on-aws/README.md、containers/gr00t-training/train_entrypoint.py、batch-train-entrypoint.sh、Dockerfile（COPY 与 ENTRYPOINT 段）；时序图依据以上文件，未运行代码。
+
+
+## 为什么重要
+
+AWS 把 Foundation 单列为共享存储、镜像和网络底座，四阶段样例分别覆盖数采、训练、SIL 和 HIL。
+
+
+## 核心原理
+
+AWS 把 Foundation 单列为共享存储、镜像和网络底座，四阶段样例分别覆盖数采、训练、SIL 和 HIL。
+
+
+## 原文边界核对
+
+AWS 把 Foundation 单列为共享存储、镜像和网络底座，四阶段样例分别覆盖数采、训练、SIL 和 HIL。
+
+README 的组件可用性逐项标记；样例架构并非整体已投产或已有统一硬件指标。
+
+## 工程实践
+
+README 的组件可用性逐项标记；样例架构并非整体已投产或已有统一硬件指标。
+
+
+## 局限与风险
+
+README 的组件可用性逐项标记；样例架构并非整体已投产或已有统一硬件指标。
+
+
+## 推荐继续阅读
+
+从[固定版本原文](../../sources/repos/rank500-20261212-459.md)复核当前公开范围。

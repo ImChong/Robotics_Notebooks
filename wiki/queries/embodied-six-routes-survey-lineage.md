@@ -2,7 +2,7 @@
 type: query
 tags: [query, taxonomy, survey, vla, world-model, reinforcement-learning, imitation-learning, shenlan, embodied-ai, tamp]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 related:
   - ./embodied-six-routes-holes.md
   - ../comparisons/robot-learning-five-paradigms-taxonomy.md
@@ -12,7 +12,9 @@ related:
   - ../methods/generative-world-models.md
   - ../concepts/behavior-tree-vla-orchestration.md
   - ../methods/trajectory-optimization.md
+original: ../../sources/blogs/rank500-g-442.md
 sources:
+  - ../../sources/blogs/rank500-g-442.md
   - ../../sources/blogs/wechat_shenlan_embodied_six_routes_survey_lineage_2026-09-20.md
   - ../../sources/raw/wechat_shenlan_embodied_six_routes_survey_lineage_2026-09-20.md
   - ../../sources/papers/wm_robot_survey_arxiv_2605_00080.md
@@ -131,6 +133,8 @@ flowchart LR
 - [行为树 × VLA 编排](../concepts/behavior-tree-vla-orchestration.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/blogs/rank500-g-442.md)。第 13 篇按模块化规划、技能编排、模仿学习、强化学习、VLA、世界模型分组，并给读者提供综述入口。 已核对的是原文的导读和分组，不是对所有引用综述或各技术路线的完整验证。
 
 - [深蓝六条路线综述补课公众号归档](../../sources/blogs/wechat_shenlan_embodied_six_routes_survey_lineage_2026-09-20.md)
 - [公众号原文抓取](../../sources/raw/wechat_shenlan_embodied_six_routes_survey_lineage_2026-09-20.md)

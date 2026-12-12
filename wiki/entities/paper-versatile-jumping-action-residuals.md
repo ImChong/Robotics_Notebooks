@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, residual-learning, quadruped, jumping, locomotion, ars, whole-body-control, unitree-go1, uw, google, sim2real]
 status: complete
-updated: 2026-07-28
+updated: 2026-12-12
 arxiv: "2304.08663"
 related:
   - ../methods/residual-policy-learning.md
@@ -11,14 +11,20 @@ related:
   - ../concepts/whole-body-control.md
   - ./paper-multimodal-legged-arrl.md
 sources:
+  - ../../sources/papers/health-rank500-390-versatile-jumping-action-residuals.md
   - ../../sources/personal/residual-policy-reading-list.md
   - ../../sources/sites/learning-to-jump-google-sites.md
 summary: "Continuous Versatile Jumping Using Learned Action Residuals（Yang et al.，UW/Google，L4DC 2022）：分层框架中 stance 控制器 = 手工加速度控制器 + ARS 残差策略，低层 WBC 转电机指令；Go1 真机连续全向跳最高约 50 cm、最远约 60 cm、转向跳约 90°；端到端 RL 需约 10× 样本且回报更低；官方代码未开源。"
+original: ../../sources/papers/health-rank500-390-versatile-jumping-action-residuals.md
 ---
 
 # Continuous Versatile Jumping Using Learned Action Residuals（L4DC 2022）
 
 **Continuous Versatile Jumping Using Learned Action Residuals**（Yuxiang Yang, Xiangyun Meng, Wenhao Yu, Tingnan Zhang, Jie Tan, Byron Boots；University of Washington / Google，L4DC 2022，PMLR 211，[论文页](https://proceedings.mlr.press/v211/yang23b.html)，[arXiv:2304.08663](https://arxiv.org/abs/2304.08663)，[项目页](https://sites.google.com/view/learning-to-jump)）在分层控制框架中把**手工加速度控制器**与**学习残差策略**叠加为高层 stance 控制器：加速度控制器基于单质点模型保证足够起跳速度（warm start），残差策略微调机身姿态命令以稳定全程。仿真训练后**零微调**部署到 Unitree Go1，实现连续全向跳跃（最高约 **50 cm**、最远约 **60 cm**、单次转向跳约 **90°**）。
+
+## 一句话定义
+
+在四足基础跳跃控制上学习抵消模型误差的动作残差。
 
 ## 英文缩写速查
 
@@ -108,6 +114,16 @@ flowchart TB
 | 真机 | Go1 连续跳 | Mini Cheetah 双足走 | 视工作 | 单次跳规划 |
 | 开源 | 否 | 是（三仓） | 部分 | 部分 |
 
+## 工程实践
+
+核对起跳、落地与停止条件，同时记录未满足目标却未摔倒的情况。
+
+## 一手资料复核
+
+表1每个条件仅5次，成功定义为不触发提前终止；图6将纯策略与控制器加残差策略的俯仰分别画出。
+
+少量特定跳跃试验不能作地形或高冲击安全承诺。
+
 ## 关联页面
 
 - [Residual Policy Learning 方法页](../methods/residual-policy-learning.md)
@@ -123,6 +139,8 @@ flowchart TB
 - 底层 WBC 原始文献（Kim et al. 2019）：<https://arxiv.org/abs/1909.06586>
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-390-versatile-jumping-action-residuals.md)
 
 - [Residual Policy / Residual RL 论文精读清单摘录](../../sources/personal/residual-policy-reading-list.md)
 - [learning-to-jump 项目页归档](../../sources/sites/learning-to-jump-google-sites.md)

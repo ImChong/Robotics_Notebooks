@@ -6,7 +6,7 @@ tags:
   - data-collection
   - evaluation
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.38221"
 code: https://github.com/jiuyixu25/CuraEval
 related:
@@ -15,7 +15,10 @@ related:
   - ../methods/imitation-learning.md
   - ../concepts/simulation-evaluation-infrastructure.md
   - ../overview/embodied-station-2026-10-30-28-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-198.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-198.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/papers/curaeval_arxiv_2610_38221.md
   - ../../sources/repos/curaeval.md
@@ -90,6 +93,20 @@ sequenceDiagram
 2. 核心机制：CuraEval 在混合技能数据上控制子集大小与训练预算，比较筛选、随机抽样和全量训练。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+先固定训练及数据量，再报告与随机子集、全量示范的两种对照。
+
+## 局限与风险
+
+与示范长度相关的选择分不是跨任务因果指标。
+
+### 原文核对：证据与适用边界
+
+表 1 方块任务每训练种子 200 个最终 rollout；显著性比较相对等规模随机子集并作 Holm 校正。
+
+与示范长度相关的选择分不是跨任务因果指标。
+
 ## 关联页面
 
 - [Behavior Cloning（行为克隆）](../methods/behavior-cloning.md) — 示范筛选与随机抽样应在相同监督接口、子集规模和训练预算下比较，避免将数据量收益误算成筛选收益。
@@ -101,6 +118,8 @@ sequenceDiagram
 - [Query：具身大模型评测基准选型](../queries/embodied-eval-benchmark-selection-loop.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-198.md)
 
 - [curaeval_arxiv_2610_38221.md](../../sources/papers/curaeval_arxiv_2610_38221.md)
 - [wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)

@@ -2,8 +2,8 @@
 type: entity
 project_id: rollback-world-model
 tags: [paper, robotics, world-model, manipulation, reinforcement-learning]
-status: draft
-updated: 2026-11-18
+status: complete
+updated: 2026-12-12
 arxiv: "2610.36068"
 project: https://rollback-wm.github.io/
 related:
@@ -11,9 +11,11 @@ related:
   - ../tasks/manipulation.md
   - ./paper-e05-geometry-world-action.md
 sources:
+  - ../../sources/papers/health-rank500-350-rollback-world-model.md
   - ../../sources/papers/rollback_arxiv_2610_36068.md
   - ../../sources/sites/rollback-wm.md
 summary: "Rollback 在世界模型中回溯关键决策并比较反事实分支，用真实机器人反馈校准动力学以改进策略。"
+original: ../../sources/papers/health-rank500-350-rollback-world-model.md
 ---
 
 # Rollback：世界模型经验回溯
@@ -88,6 +90,12 @@ flowchart TD
 
 项目页截至 2026-10-29 访问失败，代码、权重和数据状态待核实；当前摘要不足以判断复现成本及各任务细节。
 
+## 一手资料复核
+
+表1在共享 GE-Sim2 的对照上，三项真机操作的平均成功率为 57.93%，相比论文重实现 RISE 的 46.72%。
+
+搜索的想象分支仍受世界模型误差限制；与重实现对照的差异不等于原论文跨平台复现结果。
+
 ## 关联页面
 
 - [Model-Based RL（基于模型的强化学习）](../methods/model-based-rl.md) — 世界模型比较反事实动作分支，真机转移再校准模型，需区分监督生成和实际策略改进。
@@ -97,6 +105,8 @@ flowchart TD
 - [E0.5](./paper-e05-geometry-world-action.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-350-rollback-world-model.md)
 
 - [论文摘录](../../sources/papers/rollback_arxiv_2610_36068.md)
 - [项目页核查](../../sources/sites/rollback-wm.md)

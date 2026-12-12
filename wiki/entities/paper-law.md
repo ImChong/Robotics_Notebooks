@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/law.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "LAW（arXiv:2610.23334）：以语义子任务进度为共同接口，闭环连接 VLM 规划、WAM 候选动作生成与异步完成检测；RoboTwin 50 任务均值成功率 94.21%，OpenWAM 后端 95.56%，三项真实机器人任务均值完成率 65%。"
+original:
+  - ../../sources/papers/next500-20261212-rank-272.md
 ---
 
 # LAW：以语义子任务进度统一语言、动作与世界建模
@@ -157,3 +159,12 @@ sequenceDiagram
 - [LAW 项目页](https://hey-cjj.github.io/LAW-project/)
 - [LAW 官方代码仓](https://github.com/hey-cjj/LAW)
 - [LAW 论文 HTML](https://arxiv.org/html/2610.23334v1)
+
+
+## 一手证据核对：表 2–4 和失败样本消融
+
+作者分别报告 RoboTwin 各策略成功率及 RoboDojo 五维能力的跨种子结果；失败经验与分层记忆还进入单独消融。
+
+OpenWAM-α 结果属于指定 RoboTwin 设定，不能代替 LAW 全栈真机评测。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-272.md)。

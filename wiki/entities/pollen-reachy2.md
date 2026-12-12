@@ -3,7 +3,7 @@
 type: entity
 tags: [humanoid, mobile-manipulator, open-source, pollen, reachy, embodied-ai, huggingface]
 status: complete
-updated: 2026-08-28
+updated: 2026-12-12
 related:
   - ./humanoid-robot.md
   - ./pollen-microduck.md
@@ -11,8 +11,10 @@ related:
   - ../tasks/loco-manipulation.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/repos/inbound200-20261212-297-pollen-reachy2.md
   - ../../sources/blogs/wechat_jixie_robot_open_source_treasury_issue02_10_robots.md
 summary: "Pollen Robotics Reachy2：面向具身 AI 的开源模块化移动人形，双臂 + 全向底盘 + VR 遥操作；官方文档、GitHub 组织与 Hugging Face 模型/数据集并列维护。"
+original: ../../sources/repos/inbound200-20261212-297-pollen-reachy2.md
 ---
 
 # Pollen Reachy2
@@ -78,5 +80,7 @@ flowchart LR
 - Pollen 官方文档中 **Simulation / Teleoperation** 章节（版本以站点为准）
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/repos/inbound200-20261212-297-pollen-reachy2.md)：官方 Python SDK 的 README 分开描述带 mock 的离线测试和需要连接仿真机器人的在线测试，并明确常规 CI 运行离线组。CI 通过不说明已执行仿真或真机；本次核对 Python SDK 的公开接入，不声称读过所有 ROS 2 和硬件固件。
 
 - [wechat_jixie_robot_open_source_treasury_issue02_10_robots.md](../../sources/blogs/wechat_jixie_robot_open_source_treasury_issue02_10_robots.md)

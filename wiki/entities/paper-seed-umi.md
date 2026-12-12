@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-manipulation, teleoperation, imitation-learning]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.11753"
 code: https://github.com/Tengbo-Yu/SEED-UMI
 related:
@@ -11,9 +11,11 @@ related:
   - ../tasks/manipulation.md
   - ../overview/dexterous-wm-humanoid-14-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-rank500-357-seed-umi.md
   - ../../sources/papers/seed-umi_arxiv_2609_11753.md
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
 summary: "人与机器人共享外骨骼做一对一灵巧示范；关节编码器 + 腕部相机配对跨具身监督。"
+original: ../../sources/papers/health-rank500-357-seed-umi.md
 ---
 
 # SEED-UMI（arXiv:2609.11753）
@@ -94,6 +96,20 @@ sequenceDiagram
 2. 开源结论：**已开源** — 以项目页实际链接为准（入库日 2026-09-11）。
 3. 横向对照见 [14 篇技术地图](../overview/dexterous-wm-humanoid-14-papers-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 工程实践
+
+将手部映射标定数据与策略训练示范分开记账。
+
+## 局限与风险
+
+各策略用的是任务特定的100条示范；配对标定针对特定物体与手部接口。
+
+## 一手资料复核
+
+表1每个条目做20次自主机器人试验；三类条件分别是机器人遥操作、人类示范但不做配对微调、人类示范并做配对微调。
+
+各策略用的是任务特定的100条示范；配对标定针对特定物体与手部接口。
+
 ## 关联页面
 
 - [14 篇技术地图](../overview/dexterous-wm-humanoid-14-papers-technology-map.md)
@@ -102,6 +118,8 @@ sequenceDiagram
 - [Manipulation](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-357-seed-umi.md)
 
 - [seed-umi_arxiv_2609_11753.md](../../sources/papers/seed-umi_arxiv_2609_11753.md)
 - [wechat 14篇盘点](../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md)

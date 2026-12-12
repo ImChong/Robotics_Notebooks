@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/retrieve-to-act.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "Retrieve to Act（arXiv:2610.37215）：把成功示范构成时空运动基元图，推理时检索兼容轨迹，并用逐维门控与冻结策略融合。"
+original:
+  - ../../sources/papers/next500-20261212-rank-339.md
 ---
 
 # Retrieve to Act（arXiv:2610.37215）
@@ -38,6 +40,14 @@ summary: "Retrieve to Act（arXiv:2610.37215）：把成功示范构成时空运
 | VLA | Vision-Language-Action | 视觉–语言–动作策略 |
 | GNN | Graph Neural Network | 在动作基元图中定位与检索 |
 | OOD | Out of Distribution | 分布外的视觉变化 |
+
+## 工程实践
+
+检索得到的候选动作不保证可安全执行；要对齐扰动、策略骨干、图版本和任务分母。
+
+## 局限与风险
+
+检索得到的候选动作不保证可安全执行；要对齐扰动、策略骨干、图版本和任务分母。
 
 ## 为什么重要
 
@@ -119,3 +129,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.37215)
 - [项目页](https://retrieve2act.github.io/r2a/)
+
+
+## 一手证据核对：表 1–3、实机示例与局限
+
+表 1–2 分别比较 LIBERO-Plus、RoboTwin2.0-Plus 扰动类型；摘要的 56.8%→66.2% 属于作者所述平均设定，而真机任务另有小规模样本。
+
+检索得到的候选动作不保证可安全执行；要对齐扰动、策略骨干、图版本和任务分母。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-339.md)。

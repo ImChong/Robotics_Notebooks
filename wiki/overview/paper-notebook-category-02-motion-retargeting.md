@@ -2,15 +2,22 @@
 type: overview
 tags: [humanoid-paper-notebooks, paper-index, overview]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 related:
   - ./humanoid-paper-notebooks-index.md
+original: ../../sources/sites/rank500-g-436.md
+sources:
+  - ../../sources/sites/rank500-g-436.md
 summary: "Paper Notebooks 分类 02：运动重定向（4 篇深读笔记索引）。"
 ---
 
 # Paper Notebooks · Motion Retargeting
 
 **Motion Retargeting**（`02_Motion_Retargeting`）是 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html) 主页面的第 **02** 类。Bridging human motion data and humanoid policies — geometric IK, learned retargeting, and the engineering choices that determine downstream policy quality
+
+## 一句话定义
+
+上游动作重定向目录与本站四项入口的对应。
 
 ## 英文缩写速查
 
@@ -45,12 +52,30 @@ flowchart LR
     CON --> POL
 ```
 
-## 与其他页面的关系
+## 关联页面
 
 - 总索引：[humanoid-paper-notebooks-index.md](./humanoid-paper-notebooks-index.md)
 - 笔记主页：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html>
 
+## 为什么重要
+
+人类动作数据转入机器人策略时，阅读入口应区分资产、转换方法与跟踪控制。
+
+## 核心原理
+
+按照目录 02 保留论文索引和站内导航，各条方法的实验与原始代码仍在独立节点核对。
+
+## 工程实践
+
+先选择对应的目标本体与任务，再核对每项方法需要的动作数据与约束。
+
+## 局限与风险
+
+该目录没有对四项工作进行统一复现实验。
+
 ## 参考来源
+
+- [一手原文核对](../../sources/sites/rank500-g-436.md)。目录快照中 02 是动作重定向，四项分别落入论文实体、方法或关联实现入口。 目录条目数不等于四个站点独立深读页面，更不是四份方法在同一评测下的比较。
 
 - [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)
 - 站点来源归档：[humanoid-robot-learning-paper-notebooks](../../sources/sites/humanoid-robot-learning-paper-notebooks.md)

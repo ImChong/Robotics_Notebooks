@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [paper, loco-manipulation, humanoid, whole-body-control, mujoco, scu, meituan]
-status: draft
-updated: 2026-12-09
+status: complete
+updated: 2026-12-12
 project_id: sparsetobody
 arxiv: "2612.09664"
 project: https://chongyang-99.github.io/SparseToBody/
@@ -12,10 +12,11 @@ related:
   - ../methods/whole-body-motion-tracking.md
   - ../methods/robot-agent-harness.md
 sources:
+  - ../../sources/papers/health-rank500-368-sparsetobody.md
   - ../../sources/papers/sparsetobody-arxiv-2612-09664.md
   - ../../sources/repos/sparsetobody-live-studio.md
-original:
-  - ../../sources/papers/sparsetobody-arxiv-2612-09664.md
+
+original: ../../sources/papers/health-rank500-368-sparsetobody.md
 ---
 
 # SParseToBody：用智能体与稀疏全身控制自动生成移动操作 / SParseToBody: Automated Loco-Manipulation Generation via Agentic Sparse Whole-Body Control
@@ -112,7 +113,15 @@ sequenceDiagram
 - 把 52 个仿真组合与真实设备统计分开；记录重试策略和失败案例。
 - 浏览器回放和可见的后端源码不能作为完整训练或部署的复现凭据。
 
+## 一手资料复核
+
+作者以 SparseToBody 命名，图1中的被冻结 50 Hz 控制器按稀疏关键点与手指协同控制各角色；仿真使用刚体接触与固定库仑摩擦。
+
+不将无需臂IK或粘性抓取的仿真构造外推到未实测的环境。
+
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-368-sparsetobody.md)
 
 - [全文及作者归档](../../sources/papers/sparsetobody-arxiv-2612-09664.md)
 - [官方演示运行源码与发布边界](../../sources/repos/sparsetobody-live-studio.md)

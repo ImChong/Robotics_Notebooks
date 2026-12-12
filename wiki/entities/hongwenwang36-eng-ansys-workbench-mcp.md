@@ -7,9 +7,12 @@ tags:
   - caa-cfd
   - mcp
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "ANSYS Workbench MCP（hongwenwang36-eng/ANSYS-Workbench-mcp）是中文 Workbench 本地桥接项目：以 Workbench journal 和文件队列作为进程间通信，MAPDL 采用批处理方式，适合需要可重放本地流程的场景"
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-149.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-149.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/hongwenwang36-eng-ansys-workbench-mcp.md
 ---
@@ -95,6 +98,12 @@ sequenceDiagram
 
 图依据：hongwenwang36-eng/ANSYS-Workbench-mcp@2950add，实际读过 `mcp_server.py`（工具注册、`_send_command`、`_run_process`、`start_workbench_bridge`、`stop_workbench_bridge`、`run_workbench_journal` 等调用点）、`ansys_workbench_bridge.wbjn`（`poll_once`、`handle_command`、`mcp_loop`）、`README.md`、`LICENSE`；未在 Windows / Ansys 环境实际运行，未读 ICEM / Fluent / CFX 桥接的完整分支。
 
+### 原文核对：证据与适用边界
+
+双向流固算例给出固定网格及时间步的收敛记录，作者明确未做网格和时间步独立性验证。
+
+非 Ansys 官方产品；单个算例不足以推广设施准确性。
+
 ## 关联页面
 
 - [CAE / CFD 代理工具项目总览](../overview/cae-cfd-agent-skills-landscape.md)
@@ -103,6 +112,8 @@ sequenceDiagram
 - [Engineering Simulation and Verification Workflow · 工程仿真建模与验证流程](../methods/engineering-simulation-workflow.md)：面向 CAE 工程仿真工作流，通过 journal 脚本实现可重放的批处理求解与结果提取。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-149.md)
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/hongwenwang36-eng-ansys-workbench-mcp.md)

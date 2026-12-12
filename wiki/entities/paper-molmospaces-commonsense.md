@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/molmospaces_commonsense.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "MolmoSpaces-CommonSense（arXiv:2610.41377）：MolmoSpaces-CommonSense 将遮挡、容纳、支撑和抓取部位等常识纳入操作基准，暴露通用策略在杂乱环境中的弱点，适合补充纯动作执行评测。"
+original:
+  - ../../sources/papers/next500-20261212-rank-283.md
 ---
 
 # MolmoSpaces-CommonSense（arXiv:2610.41377）
@@ -35,6 +37,14 @@ summary: "MolmoSpaces-CommonSense（arXiv:2610.41377）：MolmoSpaces-CommonSens
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | MolmoSpaces-CommonSense | MolmoSpaces-CommonSense: Evaluating Commonsense in Robotic Manipulation Policies | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+动作技能完成不代表物体选择正确；不能将总分归因于感知或语言中的某一单独环节。
+
+## 局限与风险
+
+动作技能完成不代表物体选择正确；不能将总分归因于感知或语言中的某一单独环节。
 
 ## 为什么重要
 
@@ -107,3 +117,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.41377)
 - [https://github.com/allenai/molmospaces](https://github.com/allenai/molmospaces)
+
+
+## 一手证据核对：表 II、IV 及实机/仿真区分
+
+常识操作实验把相似物理动作放入要求选对对象的语义设置；仿真与真实成功率在表内独立列出。
+
+动作技能完成不代表物体选择正确；不能将总分归因于感知或语言中的某一单独环节。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-283.md)。

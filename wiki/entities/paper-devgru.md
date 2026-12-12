@@ -9,7 +9,7 @@ tags:
   - collision-avoidance
   - topological-map
 status: complete
-updated: 2026-10-17
+updated: 2026-12-12
 project_id: devgru
 arxiv: "2608.18470"
 project: https://graphics.ewha.ac.kr/projects/details/devgru/
@@ -19,7 +19,10 @@ related:
   - ./paper-notebook-nomad-goal-masked-diffusion-policies-for-navigat.md
   - ./paper-notebook-navdp-learning-sim-to-real-navigation-diffusion.md
   - ../overview/navigation-slam-autonomy-stack.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-201.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-201.md
   - ../../sources/papers/devgru.md
   - ../../sources/sites/devgru.md
   - ../../sources/repos/devgru.md
@@ -162,6 +165,16 @@ sequenceDiagram
   ROS->>Policy: Next observation
 ```
 
+## 局限与风险
+
+室内场景均值不代表所有布局或安全部署。
+
+### 原文核对：证据与适用边界
+
+表 I 汇总九个场景；不同基线的输入与目标模态不同，模型参数和时延另在表 III 比较。
+
+室内场景均值不代表所有布局或安全部署。
+
 ## 关联页面
 
 - [导航论文归档](../overview/paper-notebook-category-08-navigation.md) — 导航方向的论文索引
@@ -174,7 +187,13 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-201.md)
+
 - [DevGRU 论文归档](../../sources/papers/devgru.md)
 - [DevGRU 官方项目页](../../sources/sites/devgru.md)
 - [DevGRU 官方代码仓库](../../sources/repos/devgru.md)
 - 论文：<https://arxiv.org/abs/2608.18470>
+
+## 推荐继续阅读
+
+- [固定版论文原文](https://arxiv.org/pdf/2608.18470v1)

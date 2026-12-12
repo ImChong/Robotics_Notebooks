@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/roboauto.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "RoboAuto（arXiv:2610.36533）：围绕物体、场景与交互建立分层知识和场景落地机制，通过自设计实验检查阶段效果。"
+original:
+  - ../../sources/papers/next500-20261212-rank-344.md
 ---
 
 # RoboAuto（arXiv:2610.36533）
@@ -35,6 +37,14 @@ summary: "RoboAuto（arXiv:2610.36533）：围绕物体、场景与交互建立�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | RoboAuto | RoboAuto: Autonomous Robot Program Search through Multi-Level Physical Understanding | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+程序搜索产物可检查并不证明所有生成代码正确，完整任务成功与中间阶段分数不可合并。
+
+## 局限与风险
+
+程序搜索产物可检查并不证明所有生成代码正确，完整任务成功与中间阶段分数不可合并。
 
 ## 为什么重要
 
@@ -125,3 +135,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.36533)
 - [项目页](https://roboauto-ai.github.io/)
+
+
+## 一手证据核对：表 1–2、4 与分阶段验证
+
+表 1 的真实机器人结果是平均阶段达成分，摘要中的 73.4% 与基线 30.8% 属另一汇总试验；表 2 记场景种子和回合预算。
+
+程序搜索产物可检查并不证明所有生成代码正确，完整任务成功与中间阶段分数不可合并。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-344.md)。

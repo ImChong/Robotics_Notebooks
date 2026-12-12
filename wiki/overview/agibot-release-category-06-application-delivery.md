@@ -2,13 +2,15 @@
 type: overview
 tags: [agibot, deployment, robotics-platform, category-hub, survey]
 status: complete
-updated: 2026-06-26
+updated: 2026-12-12
 summary: "智元 2026-06 发布 · 06 应用编排与交付 — Genie Studio Agent 如何把机器人能力封装为可部署流程？"
 related:
   - ./agibot-june-2026-release-technology-map.md
   - ./agibot-release-category-05-body-foundations.md
   - ../entities/genie-studio-agent.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md
 sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md
 ---
@@ -83,6 +85,9 @@ flowchart LR
 - [Sim2Real](../concepts/sim2real.md)
 
 ## 参考来源
+
+- [原文核对](../../sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md)
+- 原刊 Genie Studio Agent 小节把任务自主规划、调试与工作流编排放在应用层；这是产物分层，不是开放版已交付全部能力的证明。
 
 - [wechat_embodied_ai_lab_agibot_june_2026_release.md](../../sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md)
 

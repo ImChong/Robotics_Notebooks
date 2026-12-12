@@ -7,9 +7,12 @@ tags:
   - caa-cfd
   - mcp
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "Ansys MCP Server（多产品版）（knewnothing-git/ansys-mcp-server）是与 vorobjewsen30-max 的同名项目是不同仓库"
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-153.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-153.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/knewnothing-git-ansys-mcp-server.md
 ---
@@ -96,6 +99,12 @@ sequenceDiagram
 
 说明：`run_mapdl_commands` 为模拟实现（源码注释 "For demo purposes"），`create_*_session` 未保存返回的会话对象。`ansys_interface = AnsysInterface()` 在模块导入时即在当前目录创建 `ansys_work/`。
 
+### 原文核对：证据与适用边界
+
+Fluent、MAPDL、Mechanical 和 Geometry 分别对应不同的 PyAnsys 接口，需安装相匹配的商业组件。
+
+MCP 接口不提供独立的 Ansys 许可证或工程验证。
+
 ## 关联页面
 
 - [CAE / CFD 代理工具项目总览](../overview/cae-cfd-agent-skills-landscape.md)
@@ -104,6 +113,8 @@ sequenceDiagram
 - [Engineering Simulation and Verification Workflow · 工程仿真建模与验证流程](../methods/engineering-simulation-workflow.md)：将代理任务流接入 Ansys 工程仿真建模与会话管理流程，实际数值求解需核对工具实现边界。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-153.md)
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/knewnothing-git-ansys-mcp-server.md)

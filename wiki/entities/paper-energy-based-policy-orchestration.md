@@ -6,7 +6,7 @@ tags:
   - reward-model
   - policy-learning
 status: complete
-updated: 2026-11-04
+updated: 2026-12-12
 arxiv: "2611.02546"
 project: https://yewr.github.io/epo/
 related:
@@ -14,7 +14,10 @@ related:
   - ../methods/imitation-learning.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-216.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-216.md
   - ../../sources/papers/energy_based_policy_orchestration_arxiv_2611_02546.md
   - ../../sources/sites/energy-based-policy-orchestration.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
@@ -80,6 +83,20 @@ flowchart LR
 2. 核心机制：为每个低层策略学习可行性与目标误差相关的能量，运行时联合挑选策略和子目标；支持模块化接入，在人形移动操作中检验切换与目标修正。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+分别计量细化、推理、调度与实际执行周期。
+
+## 局限与风险
+
+仿真测试的生存率不能推断整栈闭环频率。
+
+### 原文核对：证据与适用边界
+
+表 1 的 Max Hz 是单机器人所有策略细化与评分的中位时延倒数；不含策略推理或选择器更新。
+
+仿真测试的生存率不能推断整栈闭环频率。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -88,6 +105,8 @@ flowchart LR
 - [embodied-station-2026-11-04-57-papers-technology-map](../overview/embodied-station-2026-11-04-57-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-216.md)
 
 - [energy_based_policy_orchestration_arxiv_2611_02546.md](../../sources/papers/energy_based_policy_orchestration_arxiv_2611_02546.md)
 - [wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)

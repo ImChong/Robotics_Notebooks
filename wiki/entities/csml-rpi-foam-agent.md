@@ -7,9 +7,12 @@ tags:
   - caa-cfd
   - cfd
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "Foam-Agent（csml-rpi/Foam-Agent）是多智能体 CFD 工作流框架（文章指出发表于 CMAME），不是单个 SKILL.md"
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-138.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-138.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/csml-rpi-foam-agent.md
 ---
@@ -96,6 +99,12 @@ sequenceDiagram
 
 图依据：csml-rpi/Foam-Agent@8f23d39，实际读过 README.md、foambench_main.py（全文）、src/main.py（图构建与 main 段）、src/router_func.py（路由函数段）、src/nodes/planner_node.py、src/nodes/input_writer_node.py、src/nodes/local_runner_node.py、src/nodes/visualization_node.py、src/nodes/meshing_node.py（仅开头）、src/nodes/reviewer_node.py（开头段）、src/services/plan.py、src/services/input_writer.py、src/services/run_local.py、src/services/review.py（函数签名与 llm 调用处）。未画 meshing 分支（自定义网格与 gmsh 路径）与 hpc_runner；FAISS 检索的内部实现与 LLM 客户端 global_llm_service 未读。
 
+### 原文核对：证据与适用边界
+
+默认目标为 Foundation v10，OpenCFD v2006 是独立目标；准备、求解、结果审查是可分开验证的环节。
+
+完成一个求解任务并不证明物理建模、网格和参数有效。
+
 ## 关联页面
 
 - [CAE / CFD 代理工具项目总览](../overview/cae-cfd-agent-skills-landscape.md)
@@ -105,6 +114,8 @@ sequenceDiagram
 - [工程仿真建模与验证](../methods/engineering-simulation-workflow.md)：对照模型设置、求解与验证。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-138.md)
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/csml-rpi-foam-agent.md)

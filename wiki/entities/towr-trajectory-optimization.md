@@ -10,7 +10,7 @@ tags:
   - ros
   - eth
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 code: https://github.com/ethz-adrl/towr
 related:
   - ../methods/model-predictive-control.md
@@ -18,9 +18,11 @@ related:
   - ../entities/quadruped-robot.md
   - ../overview/quadruped-open-source-projects-technology-map.md
 sources:
+  - ../../sources/repos/health-rank500-420-towr-trajectory-optimization.md
   - ../../sources/repos/towr_trajectory_optimization.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
 summary: "TOWR（ETH ADRL）是轻量、可扩展的足式机器人轨迹优化 C++ 库：提供一套变量、代价与约束基础集合，可组合出单足跳、双足行走与完整四足小跑循环，并同时优化步态与步时长（论文称 100 ms 内）。"
+original: ../../sources/repos/health-rank500-420-towr-trajectory-optimization.md
 ---
 
 # TOWR
@@ -57,6 +59,24 @@ summary: "TOWR（ETH ADRL）是轻量、可扩展的足式机器人轨迹优化 
 - **文章：** 文章仅在附录清单列出（1049 星）。
 - **README / 核查：** README 称借助 ifopt 可用 Ipopt、Snopt 高性能求解器，已用于生成单足跳、双足行走和四足小跑；仓库带 BSD-3 许可徽章，最近提交 2021-03-29。
 - **差异与保留：** 仓库近年无更新（最近提交 2021-03-29）。
+
+## 核心原理
+
+为足式机器人的运动与步态合成提供可组合优化项。
+
+## 工程实践
+
+测试优化器时分开检查求解可行性与真正跟踪误差。
+
+## 局限与风险
+
+规划轨迹可行不保证硬件执行，ROS 包装也不是优化算法本身。
+
+## 一手资料复核
+
+纯 CMake 的 TOWR 提供变量、成本与约束；ROS 包装为交互和 RViz 展示层。README 明确示例组合可被增补。
+
+规划轨迹可行不保证硬件执行，ROS 包装也不是优化算法本身。
 
 ## 关联页面
 
@@ -109,7 +129,13 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手资料与原文核对](../../sources/repos/health-rank500-420-towr-trajectory-optimization.md)
+
 - [towr_trajectory_optimization.md](../../sources/repos/towr_trajectory_optimization.md)
 - [wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md](../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/pRGoPm41qYCNyHPWR6Dl6A)
 - 源码核对（2026-11-02）：ethz-adrl/towr@d6c6787，读过 README.md、towr/test/hopper_example.cc、towr/include/towr/nlp_formulation.h、towr/src/nlp_formulation.cc（仅 GetVariableSets/GetConstraints/GetCosts 定义）；时序图依据以上文件，未运行代码。
+
+## 推荐继续阅读
+
+- [固定一手材料](https://github.com/ethz-adrl/towr/blob/d6c6787aba07302b44cb6e19b9356abdb34be594/README.md)

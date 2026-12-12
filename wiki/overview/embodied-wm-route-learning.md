@@ -2,12 +2,14 @@
 type: overview
 tags: [world-models, category-hub, survey, embodied-wm-six-routes]
 status: complete
-updated: 2026-08-25
+updated: 2026-12-12
 summary: "具身世界模型六路线 · 学习主导型 — 训练时在想象经验中优化另一套策略。"
 related:
   - ./embodied-wm-six-routes-technology-map.md
   - ../methods/generative-world-models.md
+original: ../../sources/blogs/rank500-g-432.md
 sources:
+  - ../../sources/blogs/rank500-g-432.md
   - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
 ---
 
@@ -86,6 +88,8 @@ flowchart TD
 - [Generative World Models](../methods/generative-world-models.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/blogs/rank500-g-432.md)。学习主导型利用世界模型生成训练信号或交互轨迹，关注所得策略的学习效果；这不是把规划时的每次在线推演视为同一用法。 分类描述世界模型在系统内的角色，不保证在所有任务中优于在线规划，指标需回到论文协议。
 
 - [wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md](../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md)
 

@@ -2,7 +2,7 @@
 type: overview
 tags: [humanoid, motion-control, architecture, vla, bfm, navigation, planning, controller]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 related:
   - ./humanoid-motion-control-know-how-technology-map.md
   - ./humanoid-motion-control-trends.md
@@ -11,7 +11,9 @@ related:
   - ../concepts/behavior-foundation-model.md
   - ../entities/nvidia-sonic.md
   - ../concepts/motion-retargeting.md
+original: ../../sources/blogs/rank500-g-433.md
 sources:
+  - ../../sources/blogs/rank500-g-433.md
   - ../../sources/raw/feishu_humanoid_motion_control_know_how_full_2026-07-14.md
   - ../../sources/papers/humanoid_motion_control_know_how.md
 summary: "飞书 Know-How「技术框架路线展望」：传统 Navigation–Planning–Controller–Estimator 栈 vs 端到端 RL，并给出五条未来路线思考（遥操作+VLA、上下肢分离、解耦 N+P+C、轮足、Physics-first）。"
@@ -107,7 +109,17 @@ flowchart TD
 - [Motion Retargeting](../concepts/motion-retargeting.md)
 - [BFM](../concepts/behavior-foundation-model.md)
 
+## 为什么重要
+
+硬件假设、模型误差与仿真分布的不同，会让同名控制框架在不同机器人上表现迥异。
+
+## 核心原理
+
+把运动生成、控制求解和执行接口分开，再比较模型约束、学习策略及二者融合；五种路线不能视作同一实验。
+
 ## 参考来源
+
+- [一手原文核对](../../sources/blogs/rank500-g-433.md)。飞书全文将建模与求解、仿真到现实分列，且同时保留基于模型与基于学习的路线。 文中的五条展望是作者观点，不是跨机器人公开基准。
 
 - [飞书 Know-How 全文](../../sources/raw/feishu_humanoid_motion_control_know_how_full_2026-07-14.md)
 - [humanoid_motion_control_know_how.md](../../sources/papers/humanoid_motion_control_know_how.md)

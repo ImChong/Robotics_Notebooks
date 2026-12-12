@@ -8,14 +8,17 @@ tags:
   - cuhk
   - oxford
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.01260"
 code: https://github.com/verayannn/System-1-and-System-2-in-Motion-Planning
 related:
   - ../methods/trajectory-optimization.md
   - ../tasks/locomotion.md
   - ../overview/contact-rich-manipulation-7-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-214.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-214.md
   - ../../sources/papers/dual_process_motion_planning_arxiv_2609_01260.md
   - ../../sources/blogs/wechat_embodied_station_7_papers_contact_manipulation_2026-09-02.md
   - ../../sources/repos/verayannn-dual-process-motion-planning.md
@@ -45,6 +48,10 @@ summary: "Dual Process Motion Planning（arXiv:2609.01260，CUHK-SZ / Oxford）�
 - 经典规划有保证但效率受限；纯学习快但难保安全/精度——Dual-MP 显式建模 **调度** 问题。
 - 多类非线性 benchmark 上效率、准确性与泛化性均有稳定增益。
 - **已开源** 评测与实现代码。
+
+## 核心原理
+
+作者用固定随机种子打乱 500 个评测实例，按五个顺序阶段分析慢系统反馈。
 
 ## 核心信息
 
@@ -102,6 +109,10 @@ sequenceDiagram
     S2-->>Dev: 轨迹与安全证书
 ```
 
+## 工程实践
+
+比较快慢路径时分别记录时间、可行性和更新次数。
+
 ## 局限与风险
 
 - **benchmark 域：** 以非线性规划环境为主，高维全身人形规划外推需谨慎。
@@ -122,6 +133,12 @@ sequenceDiagram
 - **与固定级联的差别在自适应**：热启动式混合栈的求解器开销是恒定的；Dual-MP 的收益恰恰来自在容易的状态上**跳过** S2，因此其效率增益强依赖 benchmark 中简单/困难状态的混合比例，换分布需重测。
 - **外推边界**：验证域为非线性规划 benchmark，高维全身人形规划的实时仲裁未在本文覆盖（见「局限与风险」）。
 
+### 原文核对：证据与适用边界
+
+作者用固定随机种子打乱 500 个评测实例，按五个顺序阶段分析慢系统反馈。
+
+固定顺序的学习曲线不能替代多顺序和真实硬件评估。
+
 ## 关联页面
 
 - [Trajectory Optimization](../methods/trajectory-optimization.md)
@@ -136,6 +153,8 @@ sequenceDiagram
 - [System-1-and-System-2-in-Motion-Planning](https://github.com/verayannn/System-1-and-System-2-in-Motion-Planning)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-214.md)
 
 - [dual_process_motion_planning_arxiv_2609_01260](../../sources/papers/dual_process_motion_planning_arxiv_2609_01260.md)
 - [具身智能小站 2026-09-02 七篇盘点](../../sources/blogs/wechat_embodied_station_7_papers_contact_manipulation_2026-09-02.md)

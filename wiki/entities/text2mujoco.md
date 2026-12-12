@@ -2,7 +2,7 @@
 type: entity
 tags: [mujoco, mjcf, agent-skills, coding-agents, simulation, manipulation, open-source, llm-agents]
 status: complete
-updated: 2026-09-19
+updated: 2026-12-12
 code: https://github.com/ShawnJoeng/Text2Mujoco
 related:
   - ./mujoco.md
@@ -13,8 +13,10 @@ related:
   - ../concepts/sim2real.md
   - ../methods/reinforcement-learning.md
 sources:
+  - ../../sources/repos/health-rank500-419-text2mujoco.md
   - ../../sources/repos/text2mujoco.md
 summary: "Text2MuJoCo（ShawnJoeng/Text2Mujoco，MIT）是 Codex/Claude Code Agent Skill：NL→可验证 MuJoCo 3 包（spec+MJCF+environment.py+manifest+smoke tests），八场景 showcase 含 RGB-D 证据链；已开源。"
+original: ../../sources/repos/health-rank500-419-text2mujoco.md
 ---
 
 # Text2MuJoCo
@@ -115,6 +117,12 @@ sequenceDiagram
 - **Showcase 覆盖**：八场景偏 manipulation / 导航 micro-task；**不** 替代 [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) 机器人 URDF/MJCF 资产库。
 - **04 等场景** 未必各有独立 `TEST_REPORT.md`；以各目录 `output/*.json` 与 showcase 汇总 [model_audit_report.json](https://github.com/ShawnJoeng/Text2Mujoco/blob/main/showcase/output/model_audit_report.json) 为准。
 
+## 一手资料复核
+
+仓库将任务规格、MJCF 与交互清单作为同一输出包；每包含 physics_smoke.py 与 render_smoke.py，接触检查另由例程报告。
+
+演示通过仿真接触、布置与观测回归，不是实机可行性。
+
 ## 关联页面
 
 - [MuJoCo](./mujoco.md) — 底层引擎与 MJCF 文化
@@ -126,6 +134,8 @@ sequenceDiagram
 - [Robot Simulation Scene Generation · 机器人仿真场景生成](../methods/robot-simulation-scene-generation.md)：对照 Text2MuJoCo 从自然语言规格生成可校验 MJCF 模型、交互清单与冒烟测试证据的仿真场景生成工作流。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/repos/health-rank500-419-text2mujoco.md)
 
 - [text2mujoco.md](../../sources/repos/text2mujoco.md)
 - [Text2MuJoCo GitHub](https://github.com/ShawnJoeng/Text2Mujoco)

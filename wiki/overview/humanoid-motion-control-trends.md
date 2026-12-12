@@ -2,14 +2,16 @@
 type: overview
 tags: [humanoid, motion-control, trends, bfm, mpc, reinforcement-learning]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 related:
   - ./humanoid-motion-control-framework-outlook.md
   - ./humanoid-motion-control-know-how-technology-map.md
   - ./humanoid-rl-motion-control-body-system-stack.md
   - ../concepts/behavior-foundation-model.md
   - ../../roadmap/depth-bfm.md
+original: ../../sources/blogs/rank500-g-434.md
 sources:
+  - ../../sources/blogs/rank500-g-434.md
   - ../../sources/papers/humanoid_motion_control_know_how.md
   - ../../sources/raw/feishu_humanoid_motion_control_know_how_2026-07-14.md
 summary: "飞书 Know-How 开篇趋势判断：三年从 MPC 传统栈到 BFM 运控大模型；硬件/数据/算法/benchmark 四重挑战并存。"
@@ -77,7 +79,13 @@ flowchart TD
 - [Behavior Foundation Model](../concepts/behavior-foundation-model.md)
 - [运动小脑 64 篇地图](./humanoid-motion-cerebellum-technology-map.md)
 
+## 核心原理
+
+传统与学习路线都要把任务目标映射为可执行动作，并应在接触、执行器限制和观测缺失下分别验证；不能把控制频率等同于稳健性。
+
 ## 参考来源
+
+- [一手原文核对](../../sources/blogs/rank500-g-434.md)。飞书全文在传统与强化学习运动控制学习路线后，分别列出建模求解及 Sim2Real。 趋势主要来自作者对技术路线的判断，未做同协议的市场采用率或控制指标比较。
 
 - [humanoid_motion_control_know_how.md](../../sources/papers/humanoid_motion_control_know_how.md)
 - [feishu 抓取摘录](../../sources/raw/feishu_humanoid_motion_control_know_how_2026-07-14.md)

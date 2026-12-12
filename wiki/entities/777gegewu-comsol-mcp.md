@@ -7,9 +7,12 @@ tags:
   - caa-cfd
   - mcp
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "COMSOL MCP（777gegewu/comsol-mcp）是非官方 COMSOL MCP 学习项目，通过 Java Shell 控制已经打开的 COMSOL Desktop GUI"
+original:
+  - ../../sources/repos/next200-health-325.md
 sources:
+  - ../../sources/repos/next200-health-325.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/777gegewu-comsol-mcp.md
 ---
@@ -94,6 +97,9 @@ sequenceDiagram
 - [Agent Tool-use Interface · 智能体工具调用接口](../methods/agent-tool-use-interface.md)：通过 MCP 协议与 Java Shell 桥接正在运行的桌面客户端，为智能体暴露 CAE 仿真工具接口。
 
 ## 参考来源
+
+- [原文核对](../../sources/repos/next200-health-325.md)
+- 固定源码在默认 Java Shell 分支检查模型语句并拒绝保存动作；它依赖 GUI 焦点，返回结果不代表模型文件已写入。
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/777gegewu-comsol-mcp.md)

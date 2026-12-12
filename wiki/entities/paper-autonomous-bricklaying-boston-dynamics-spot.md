@@ -5,7 +5,7 @@ tags:
   - quadruped
   - locomotion
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.27472"
 project_id: autonomous-bricklaying-boston-dynamics-spot
 related:
@@ -13,7 +13,10 @@ related:
   - ../tasks/locomotion.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-174.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-174.md
   - ../../sources/papers/autonomous-bricklaying-boston-dynamics-spot_arxiv_2610_27472.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
@@ -98,6 +101,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+记录高度层级及偶发位置离群，不用平均节拍掩盖。
+
+## 局限与风险
+
+这是四足搭载机械臂的概念验证，不是工地交付节拍。
+
+### 原文核对：证据与适用边界
+
+表 1 取砖、走向装配区和放置分别为 9.18、15.46、9.68 秒，是测试均值。
+
+这是四足搭载机械臂的概念验证，不是工地交付节拍。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map](../overview/senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map.md)
@@ -105,6 +122,8 @@ flowchart TD
 - [reinforcement-learning](../methods/reinforcement-learning.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-174.md)
 
 - [autonomous-bricklaying-boston-dynamics-spot_arxiv_2610_27472.md](../../sources/papers/autonomous-bricklaying-boston-dynamics-spot_arxiv_2610_27472.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md)

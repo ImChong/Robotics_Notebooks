@@ -16,6 +16,8 @@ sources:
   - ../../sources/sites/groundanything-project.md
   - ../../sources/repos/groundanything.md
 summary: "GroundAnything 是一个 4B 视觉 grounding 模型，以分块扩散和熵引导并行解码提升定位效率，并提供独立的自回归 VLM checkpoint。"
+original:
+  - ../../sources/papers/next500-20261212-rank-247.md
 ---
 
 # GroundAnything：以并行解码实现精确视觉 Grounding
@@ -153,3 +155,12 @@ sequenceDiagram
 - [GroundAnything DLM 权重](https://huggingface.co/GroundingPI/GroundAnything)
 - [GroundAnything-VLM 自回归权重](https://huggingface.co/GroundingPI/GroundAnything-VLM)
 - [Hugging Face 论文页](https://huggingface.co/papers/2609.39600)
+
+
+## 一手证据核对：表 1–4、10–11 与附录
+
+定位作者区分框、点及 OCR/布局等任务与评价；训练流程表中 GroundAnything 四阶段、GroundAnything-VLM 三阶段。
+
+外部基线部分照录而非同机重跑；不可混用不同指标或外推至具身控制。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-247.md)。

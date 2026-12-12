@@ -3,7 +3,7 @@
 type: entity
 tags: [imitation, locomotion, placo, reference-motion, open-source, biped, disney, open-duck]
 status: complete
-updated: 2026-09-07
+updated: 2026-12-12
 related:
   - ./open-duck-mini.md
   - ./open-duck-playground.md
@@ -11,12 +11,17 @@ related:
   - ../concepts/reward-design.md
   - ../methods/disney-olaf-character-robot.md
   - ./open-duck-mini-viewer.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-160.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-160.md
   - ../../sources/repos/open_duck_reference_motion_generator.md
 summary: "Open Duck Reference Motion Generator 用 Rhoban Placo 参数化生成双足参考步态，批量 sweep 后拟合多项式系数，供 Playground 模仿奖励与 Isaac Gym 训练栈消费。"
 ---
 
 # Open Duck Reference Motion Generator
+
+## 一句话定义
 
 **Open Duck Reference Motion Generator** 为 Open Duck 生态提供 **可批量再生的参考运动**：基于 [Placo](https://github.com/Rhoban/placo) 的自动步态引擎生成 JSON 轨迹，再拟合为 `polynomial_coefficients.pkl`，供 RL 模仿奖励读取。
 
@@ -99,9 +104,25 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-160.md)
+
 - [sources/repos/open_duck_reference_motion_generator.md](../../sources/repos/open_duck_reference_motion_generator.md)
 - [apirrone/Open_Duck_reference_motion_generator](https://github.com/apirrone/Open_Duck_reference_motion_generator)
 - 源码核对（2026-11-02）：apirrone/Open_Duck_reference_motion_generator@3d7bc6f，读过 README.md、scripts/auto_waddle.py、open_duck_reference_motion_generator/gait_generator.py、open_duck_reference_motion_generator/placo_walk_engine.py；时序图依据以上文件，未运行代码。
+
+## 核心原理
+
+auto_waddle 针对多种 Duck 机体生成参考轨迹，README 的两个下游强化学习项目是独立实现。
+
+## 工程实践
+
+选资产后检查 LFS 模型、关节顺序和轨迹采样。
+
+### 原文核对：证据与适用边界
+
+auto_waddle 针对多种 Duck 机体生成参考轨迹，README 的两个下游强化学习项目是独立实现。
+
+参考运动库不是训练后策略，不保证物理机器人稳定。
 
 ## 关联页面
 

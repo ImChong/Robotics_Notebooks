@@ -6,7 +6,7 @@ tags:
   - manipulation
   - contact-rich
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.35852"
 project: https://diffcontact.github.io/
 related:
@@ -14,7 +14,10 @@ related:
   - ../concepts/contact-rich-manipulation.md
   - ../concepts/dexterous-kinematics.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-208.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-208.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
   - ../../sources/papers/differentiable_contact_legged_arxiv_2610_35852.md
   - ../../sources/sites/differentiable-contact-legged.md
@@ -94,6 +97,20 @@ flowchart LR
 2. 核心机制：只在反向传播替换摩擦接触灵敏度，前向仍使用硬接触求解。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+验证有限差分时同时检查接触模式是否发生改变。
+
+## 局限与风险
+
+一阶近似不是所有接触模式切换上真实光滑导数。
+
+### 原文核对：证据与适用边界
+
+原文区分当前接触模式内的精确灵敏度和跨邻近模式需要的可用一阶信号。
+
+一阶近似不是所有接触模式切换上真实光滑导数。
+
 ## 关联页面
 
 - [Trajectory Optimization（轨迹优化）](../methods/trajectory-optimization.md) — 前向硬接触与反向平滑灵敏度承担不同职责，跨接触模式优化仍需检查真实执行。
@@ -104,6 +121,8 @@ flowchart LR
 - [embodied-station-2026-10-28-59-papers-technology-map](../overview/embodied-station-2026-10-28-59-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-208.md)
 
 - [differentiable_contact_legged_arxiv_2610_35852.md](../../sources/papers/differentiable_contact_legged_arxiv_2610_35852.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, locomotion, brachiation, reinforcement-learning]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.10283"
 code: https://github.com/TTBray/SwingBot
 related:
@@ -11,9 +11,11 @@ related:
   - ../tasks/manipulation.md
   - ../overview/vlm-manipulation-11-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound200-20261212-281-paper-swingbot.md
   - ../../sources/papers/swingbot_arxiv_2609_10283.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vlm_manipulation_2026-09-10.md
 summary: "人形全身荡杠：生物启发关键帧 + privileged transition；单次摆动成功率约 88–94%，连续八次 40–60%。"
+original: ../../sources/papers/inbound200-20261212-281-paper-swingbot.md
 ---
 
 # SwingBot（arXiv:2609.10283）
@@ -107,6 +109,14 @@ flowchart TD
 2. 开源结论：**待发布** — 项目页已上线；GitHub 仓截至入库日无可运行 README/训练入口。。
 3. 选型时对照 [11 篇地图](../overview/vlm-manipulation-11-papers-technology-map.md) 中相邻节点，避免重复造页。
 
+## 工程实践
+
+表 2 名义工况单摆是 26/28，完整八摆 3/5；由于遇首次失败即停止，单摆和整段分母不同。
+
+## 局限与风险
+
+论文指出重复摆荡可能因肩电机过热失败；不使用外感知也限制了杆距可泛化的范围。
+
 ## 关联页面
 
 - [VLM 与操作 11 篇技术地图](../overview/vlm-manipulation-11-papers-technology-map.md)
@@ -115,6 +125,8 @@ flowchart TD
 - [Manipulation](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-281-paper-swingbot.md)：表 2 名义工况单摆是 26/28，完整八摆 3/5；由于遇首次失败即停止，单摆和整段分母不同。论文指出重复摆荡可能因肩电机过热失败；不使用外感知也限制了杆距可泛化的范围。
 
 - [swingbot_arxiv_2609_10283.md](../../sources/papers/swingbot_arxiv_2609_10283.md)
 - [wechat 11篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_vlm_manipulation_2026-09-10.md)

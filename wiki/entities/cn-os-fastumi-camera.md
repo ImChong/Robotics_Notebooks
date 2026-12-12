@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/next500-20261212-0124-cn-os-fastumi-camera.md
 sources:
+  - ../../sources/repos/next500-20261212-0124-cn-os-fastumi-camera.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/fastumi_camera.md
 summary: "鹿明机器人 开源项目 FastUMI_Camera（数据集/Benchmark）：提供FastUMI板载相机工具，承担第一视角视频采集与设备接入。…"
@@ -100,6 +103,8 @@ sequenceDiagram
 - [机器人学习数据管线](../methods/robot-learning-data-pipelines.md)：了解采集、同步与数据质量检查。
 
 ## 参考来源
+
+- [固定原文核对](../../sources/repos/next500-20261212-0124-cn-os-fastumi-camera.md)：公开 readimage.py 用 V4L2 请求 YU12，再把 I420 平面缓冲转为 BGR；100 fps 是配置目标，不是实测，驱动可能忽略缓冲区设定。
 
 - [FastUMI_Camera 源码归档](../../sources/repos/fastumi_camera.md)（<https://github.com/LumosRobot/FastUMI_Camera>）
 

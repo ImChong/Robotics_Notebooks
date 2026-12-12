@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, imitation-learning, motion-tracking, reinforcement-learning, hkust-gz, g1, mujoco]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 project_id: mimicx
 project: https://nebulis-lab.com/MimicX
 code: https://github.com/NEBULIS-Lab/MimicX
@@ -14,7 +14,10 @@ related:
   - ../entities/gvhmr.md
   - ../entities/unitree-g1.md
   - ../overview/frontier-humanoid-quadruped-2026-10-05-10-09.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-238.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-238.md
   - ../../sources/papers/mimicx_arxiv_2610_09055.md
   - ../../sources/sites/mimicx-nebulis-lab.md
   - ../../sources/repos/mimicx.md
@@ -23,6 +26,8 @@ summary: "MimicX（arXiv:2610.09055）：从视频重建并重定向人形动作
 ---
 
 # MimicX（策略在环的视频驱动人形动作跟踪监督精炼）
+
+## 一句话定义
 
 **MimicX**（*Policy-in-the-Loop Supervision Refinement for Video-Driven Humanoid Motion Tracking*，[arXiv:2610.09055](https://arxiv.org/abs/2610.09055)，[项目页](https://nebulis-lab.com/MimicX)、[官方代码](https://github.com/NEBULIS-Lab/MimicX)）把策略执行失败作为新的监督信号：定位困难时间窗和身体误差，再联合调整跟踪目标与 reset curriculum，训练后通过重复 rollout 验证候选策略是否值得保留。
 
@@ -170,6 +175,12 @@ sequenceDiagram
 - **基线结论须守协议：** 25.7% 与 255.6% 是论文报告的任务均值，不是任意视频的效果承诺。
 - **自动精炼需要可审计门槛：** 若输入、种子、预算或 tracking guard 随候选改变，选择结果就难以归因。
 
+### 原文核对：证据与适用边界
+
+表 1 跟踪和可执行时域在限定任务上比较；附录区分共享热启动的续训种子与最终评估种子，不能混成独立重复数。
+
+作者的任务集合不证明任意人类视频可变成可执行动作；不提供对抗动作复现。
+
 ## 关联页面
 
 - [SONIC 规模化人形运动跟踪](./nvidia-sonic.md)
@@ -190,8 +201,9 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-238.md)
+
 - [MimicX 论文归档](../../sources/papers/mimicx_arxiv_2610_09055.md)
 - [MimicX 项目页归档](../../sources/sites/mimicx-nebulis-lab.md)
 - [MimicX 官方代码仓归档](../../sources/repos/mimicx.md)
 - [【10.5-10.9前沿论文动态】人形/四足44篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md)
-

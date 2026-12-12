@@ -7,11 +7,13 @@ tags:
   - caa-cfd
   - mcp
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "AnsysAgent（sduwby/AnsysAgent）是不是单个 Skill 或 MCP，而是包含专业子代理和大量工具的工程助手"
 sources:
+  - ../../sources/repos/health-rank500-410-sduwby-ansysagent.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/sduwby-ansysagent.md
+original: ../../sources/repos/health-rank500-410-sduwby-ansysagent.md
 ---
 
 # AnsysAgent（sduwby/AnsysAgent）
@@ -104,6 +106,12 @@ sequenceDiagram
 
 图依据：sduwby/AnsysAgent@5c56ad1，读过 `README.md`（开头部分）、`main.py`（文件头、`_stream_response`、REPL 中 `command_registry.dispatch` 分支、click 命令入口）、`agent/chat_agent.py`（`_execute_tool`、`chat_stream`、工具定义的组装）、`agent/dispatcher.py`（`delegate_to_agent`）、`agent/sub_agent_base.py`（`execute`、`run`、`_call_llm`、`_execute_tool`）。工作流循环的停止条件由 `OmAgentWorkflow` 驱动，该运行时未读，图中只依据注释与分支概括；`command_registry` 的内部分发未读。
 
+## 一手资料复核
+
+AnsysAgent 的准备、求解、结果读取分属不同后端，例如 PyAEDT 的核心仿真与 PyDPF 的结果分析职责并不相同。
+
+工具可调用不是材料模型、网格独立性和物理可靠性证明。
+
 ## 关联页面
 
 - [CAE / CFD 代理工具项目总览](../overview/cae-cfd-agent-skills-landscape.md)
@@ -113,6 +121,8 @@ sequenceDiagram
 - [工程仿真建模与验证](../methods/engineering-simulation-workflow.md)：对照模型设置、求解与验证。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/repos/health-rank500-410-sduwby-ansysagent.md)
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/sduwby-ansysagent.md)

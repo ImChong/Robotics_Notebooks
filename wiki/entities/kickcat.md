@@ -4,13 +4,16 @@ project_id: kickcat
 code: "https://github.com/leducp/KickCAT"
 tags: [ethercat, fieldbus, open-source, master, embedded, realtime]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 related:
   - ./soem.md
   - ./ethercat-virtual-slave-sim.md
   - ../concepts/ethercat-protocol.md
   - ../overview/ethercat-opensource-libs-wechat.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-151.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-151.md
   - ../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md
   - ../../sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md
 summary: "KickCAT：C++ 面向对象的 EtherCAT 主站库，自带软件模拟从站，适合上位机开发调试。"
@@ -103,6 +106,12 @@ sequenceDiagram
 - **推测/待核查：** 文章中「EtherCAT Master Sim」被注明 KickCAT 自带，见 [EtherCAT 虚拟从站仿真](./ethercat-virtual-slave-sim.md)；二者关系以仓库为准（推测，未核查）。
 - EtherCAT 协议本身不开源，协议栈代码开源，ESC 硬件芯片需单独购买（文章避坑提醒）。
 
+### 原文核对：证据与适用边界
+
+单进程示例把主站和模拟从站一起运行，不需要物理总线。
+
+模拟总线通过不能代表现场网络实时性或安全性。
+
 ## 关联页面
 
 - [soem](./soem.md)
@@ -113,6 +122,8 @@ sequenceDiagram
 - [Robot Software System Integration · 机器人软件系统集成](../methods/robot-software-integration.md)：集成面向对象的 EtherCAT 主从协议栈与软件模拟从站，支持脱离硬件的上位机联调。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-151.md)
 
 - [sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md](../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md)
 - [sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md](../../sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md)

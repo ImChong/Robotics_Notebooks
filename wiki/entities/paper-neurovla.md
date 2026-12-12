@@ -15,6 +15,8 @@ sources:
   - ../../sources/repos/alphabrain.md
   - ../../sources/blogs/wechat_shenlan_embodied_three_layer_control_2026-09-16.md
 summary: "NeuroVLA（arXiv:2601.14628）：皮层 Qwen-VL+Q-Former、自适应小脑与 LIF 脉冲脊髓的脑启发 VLA；AlphaBrain 开源训练/评测，报告真机抖动抑制、亚 20 ms 反射与神经形态低功耗。"
+original:
+  - ../../sources/papers/next500-20261212-rank-290.md
 ---
 
 # NeuroVLA：脑启发流体反射具身控制
@@ -177,3 +179,12 @@ sequenceDiagram
 
 - [AlphaBrain 文档](https://alphabraingroup.github.io/AlphaBrain/) — NeuroVLA quickstart 与 API
 - [arXiv:2601.14628](https://arxiv.org/abs/2601.14628) — 论文全文
+
+
+## 一手证据核对：体系设计与反射评测
+
+研究区分跨模态状态整合和快速反射阶段，并报告不同任务的响应；不是由同一个频率数字概括整个系统管线。
+
+复测须对齐任务触发和输出的时间定义，不将反射时延等同于整任务成功或实时安全。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-290.md)。

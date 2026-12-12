@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, motion-planning, tensor, anytime, homotopy, manipulation, purdue, vinuni, tu-darmstadt]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.25830"
 code: https://github.com/CoMMALab/anytime_gtmp
 related:
@@ -10,7 +10,10 @@ related:
   - ./moveit2.md
   - ../tasks/manipulation.md
   - ../methods/trajectory-optimization.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-171.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-171.md
   - ../../sources/papers/anytime_gtmp_arxiv_2608_25830.md
   - ../../sources/repos/anytime_gtmp.md
 summary: "Anytime GTMP（arXiv:2608.25830）：把 GTMP 层状张量图接到黑盒局部规划器；Anytime-GTMP 固定预算随机重启覆盖同伦类，AO-GTMP 知情扩张几乎必然收敛代价。MBM 60s Anytime-SEV 成功率约 85%。已开源 MIT。"
@@ -143,6 +146,12 @@ MotionBenchMaker **60 s** 预算：
 - **局部器预算不是免费的：** 超过平台区只烧 CPU/GPU。
 - **评测是仿真 MBM / 2D 占用栅格**，不是真机闭环。
 
+### 原文核对：证据与适用边界
+
+表 I 中各机器人–规划器问题统计 100 次；路径代价只在指定参考法共同解决的试例上汇总。
+
+不能把共同子集长度与全部案例长度直接比较。
+
 ## 关联页面
 
 - [cuRobo](./curobo.md) — GPU 低延迟规划对照
@@ -151,6 +160,8 @@ MotionBenchMaker **60 s** 预算：
 - [轨迹优化](../methods/trajectory-optimization.md) — 可作为本框架的局部连接器
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-171.md)
 
 - [Anytime GTMP 论文摘录](../../sources/papers/anytime_gtmp_arxiv_2608_25830.md)
 - [Anytime GTMP 仓归档](../../sources/repos/anytime_gtmp.md)

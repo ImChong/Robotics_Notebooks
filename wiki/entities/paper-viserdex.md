@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, dexterous-manipulation, sim2real, eth-zurich, nvidia]
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 project_id: viserdex
 arxiv: "2604.11138"
 project: https://rffr.leggedrobotics.com/works/viserdex/
@@ -12,10 +12,12 @@ related:
   - ../tasks/manipulation.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/papers/health-rank500-392-viserdex.md
   - ../../sources/papers/viserdex.md
   - ../../sources/sites/viserdex.md
   - ../../sources/repos/viserdex.md
 summary: "ViserDex 用三维高斯泼溅及渲染前增强训练单目物体姿态估计器，再将其接入课程强化学习和教师学生蒸馏得到的手内重定向策略。"
+original: ../../sources/papers/health-rank500-392-viserdex.md
 ---
 
 # ViserDex: Visual Sim-to-Real for Robust Dexterous In-hand Reorientation / 鲁棒灵巧手内重定向的视觉仿真到真实迁移
@@ -32,6 +34,10 @@ ViserDex 用三维高斯泼溅及渲染前增强训练单目物体姿态估计�
 | RL | Reinforcement Learning | 强化学习 |
 | PPO | Proximal Policy Optimization | 教师策略优化算法 |
 | Sim2Real | Simulation to Reality | 仿真到真机迁移 |
+
+## 为什么重要
+
+以可控三维渲染合成用于灵巧操作的视觉训练数据。
 
 ## 核心信息
 
@@ -116,6 +122,12 @@ ViserDex 表明视觉随机化与足够快的位姿反馈可支持多种实例�
 
 视觉遮挡和接触力不可直接观测；论文指出物体实例泛化仍需研究。药瓶标签摩擦未建模导致性能下降。公开数据集 [ViserDexSplats](https://huggingface.co/datasets/leggedrobotics/ViserDexSplats) 为 CC BY-NC 4.0，代码仓为 BSD-3-Clause。
 
+## 一手资料复核
+
+表Ⅱ每种方法平均五个种子，报告 ADD 及小于10mm和10°的严格准确率；立方体和打印玩具分别核对。
+
+这是位姿估计指标，不是整套操作成功率。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，理解策略训练的优化目标。
@@ -125,6 +137,12 @@ ViserDex 表明视觉随机化与足够快的位姿反馈可支持多种实例�
 
 ## 参考来源
 
+- [一手资料与原文核对](../../sources/papers/health-rank500-392-viserdex.md)
+
 - [论文归档](../../sources/papers/viserdex.md)
 - [项目页归档](../../sources/sites/viserdex.md)
 - [源码归档](../../sources/repos/viserdex.md)
+
+## 推荐继续阅读
+
+- [固定一手材料](https://arxiv.org/pdf/2604.11138v1)

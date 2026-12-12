@@ -9,7 +9,7 @@ tags:
   - tencent
   - tsinghua
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2607.17523"
 code: https://github.com/BRZ911/Thinking-in-Video
 related:
@@ -23,10 +23,12 @@ related:
   - ./ewmbench.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
 sources:
+  - ../../sources/papers/inbound200-20261212-284-paper-thinking-in-video.md
   - ../../sources/papers/thinking_in_video_arxiv_2607_17523.md
   - ../../sources/repos/thinking-in-video.md
   - ../../sources/blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md
 summary: "Thinking in Video（arXiv:2607.17523，中南大学×腾讯×清华）：CGDJ 双轨审计视频生成器世界模型一致性——Flatten Temporal Video 显式因果感知 + 隐式生成预测；揭示 Perception-Prediction Gap；代码与 HF 数据已开源。"
+original: ../../sources/papers/inbound200-20261212-284-paper-thinking-in-video.md
 ---
 
 # Thinking in Video（视频生成器能否对真实世界做因果推理？）
@@ -203,6 +205,8 @@ sequenceDiagram
 - [视频生成与编辑](../methods/video-generation-workflow.md)：了解生成条件与时间一致性。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-284-paper-thinking-in-video.md)：表 2 的 A 是原生视频输入、B 是时间序列展开成图像输入；文中用两套输入比较显式因果理解，再另外测视频生成的时间演进。显式答题能力与生成结果中的物理一致性不是同一指标；作者没有用漂亮画面证明可闭环预测真机接触。
 
 - [Thinking in Video 论文归档（arXiv:2607.17523）](../../sources/papers/thinking_in_video_arxiv_2607_17523.md)
 - [BRZ911/Thinking-in-Video 代码索引](../../sources/repos/thinking-in-video.md)

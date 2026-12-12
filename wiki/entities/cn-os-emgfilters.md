@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-497.md
 sources:
+  - ../../sources/repos/rank500-20261212-497.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/emgfilters.md
 summary: "傲意科技 开源项目 EMGFilters（工程与工具）：肌电信号滤波算法库…"
@@ -44,6 +46,12 @@ institutions:
 | 类别 | 工程与工具 |
 | 官方组织 | https://github.com/oymotion |
 
+## 原文边界核对
+
+上游将滤波库和输出平方 sEMG 包络的示例程序分开；README 明确使用标准 C++ 不依赖外部库。
+
+信号包络不是诊断或生理量验证；仅按开源信号处理范围收录。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `EMGFilters` 仓库并核对 README 许可与依赖。
@@ -53,7 +61,7 @@ institutions:
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 关联页面
 
@@ -113,6 +121,8 @@ sequenceDiagram
 图依据：oymotion/EMGFilters@2808974，读过 `README.md`、`EMGFilters.h`（全文）、`EMGFilters.cpp`（滤波器系数表、`FILTER_2nd` / `FILTER_4th` 的 `init` 与 `update`、`EMGFilters::init` 与 `EMGFilters::update` 段）、`examples/SimpleEMGFilters/SimpleEMGFilters.ino`（`setup` 与 `loop` 段）。未编译或烧录，未运行代码。时序图依据以上文件。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-497.md)
 
 - [EMGFilters 源码归档](../../sources/repos/emgfilters.md)（<https://github.com/oymotion/EMGFilters>）
 

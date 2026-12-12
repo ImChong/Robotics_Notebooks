@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-129.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-129.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/lite3_rl_deploy.md
 summary: "云深处科技 开源项目 Lite3 RL Deploy（仿真环境）：把训练得到的PyTorch策略转换为ONNX，并通过策略运行器、机器人接口和Idle、StandUp、RL、JointDamping状态机接入MuJoCo或PyBullet；切换编译平台与网络配置后可连接Lite3运动主机，形成仿真检查到实…"
@@ -94,6 +97,12 @@ sequenceDiagram
 
 图依据：DeepRoboticsLab/Lite3_rl_deploy@1c4a8f1，读过 `README.md`、`main.cpp`、`state_machine/state_machine.hpp`、`state_machine/rl_control_state_onnx.hpp`、`run_policy/lite3_test_policy_runner_onnx.hpp`（`GetRobotAction` 及成员声明）、`interface/robot/simulation/simulation_interface.hpp`（Start 与 UDP 收发片段）、`interface/robot/simulation/mujoco_simulation.py`（`start`、`_udp_receiver` 片段）；`IdleState`/`StandUpState` 等具体动作、`HardwareInterface` 与 `third_party/Lite3_MotionSDK` 内部、`pybullet_simulation.py`、`policy/pt2onnx.py` 未读。`Sim->>RI` 的观测数据包布局与 `SimulationInterface` 接收线程的对应关系依代码中 UDP 绑定/`recvfrom` 的存在推断，未逐字段核对。
 
+### 原文核对：证据与适用边界
+
+README 通过 BUILD_SIM 区分模拟器与硬件构建，并单独区分 x86 和机器人 ARM 平台。
+
+仿真通过不代表没有状态、延迟或驱动标定差异。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
@@ -103,6 +112,8 @@ sequenceDiagram
 - [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-129.md)
 
 - [Lite3 RL Deploy 源码归档](../../sources/repos/lite3_rl_deploy.md)（<https://github.com/DeepRoboticsLab/Lite3_rl_deploy>）
 

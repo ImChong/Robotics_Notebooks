@@ -1,16 +1,18 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-467.md
 sources:
+  - ../../sources/repos/rank500-20261212-467.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/abot-3dworld.md
-summary: "阿里巴巴 开源项目 ABot-3DWorld（世界模型）：文本/图像/多视图/视频生成可探索 3D 世界（高德 ABot 系列）…"
+summary: "阿里高德发布的多模态世界生成项目；当前公开核对的是主页和 Studio 入口，未取得生成器源码。"
 institutions:
   - alibaba
 ---
@@ -19,7 +21,7 @@ institutions:
 
 ## 一句话定义
 
-**ABot-3DWorld** 是 [阿里巴巴](https://github.com/amap-cvlab) 公开的 **世界模型** 开源项目：文本/图像/多视图/视频生成可探索 3D 世界（高德 ABot 系列）
+ABot-3DWorld 是高德 AMAP CV Lab 的多模态可探索世界生成项目；可核实的仓库内容是静态项目主页，不是生成器代码。
 
 ## 英文缩写速查
 
@@ -54,6 +56,12 @@ flowchart LR
 
 **不适用。** 经核查 [amap-cvlab/ABot-3DWorld](https://github.com/amap-cvlab/ABot-3DWorld)（`main` 分支，共 20 个文件），仓库仅包含 `.gitignore`、`index.html`、`css/style.css`、`js/main.js` 及 `assets/imgs/`、`assets/video/demo.mp4` 等静态项目主页资源（页面提供 Tech Report 与 `https://abot-world.amap.com/plaza` Studio 外部入口）；仓库内不包含 3D 世界模型推理/训练源码、Spatial Generative Primitive (SGP) 实现或可执行脚本入口，无法绘制基于源码的运行时序图。
 
+## 原文边界核对
+
+固定提交的公开入口是静态项目页，页面导向外部 Studio 和技术报告。
+
+主页代码公开不等于 3D 生成推理和训练实现已发布。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `ABot-3DWorld` 仓库并核对 README 许可与依赖。
@@ -63,7 +71,7 @@ flowchart LR
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 关联页面
 
@@ -75,6 +83,8 @@ flowchart LR
 - [视觉表征学习](../methods/visual-representation-learning.md)：对照图像特征与下游视觉任务。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-467.md)
 
 - [ABot-3DWorld 源码归档](../../sources/repos/abot-3dworld.md)（<https://github.com/amap-cvlab/ABot-3DWorld>）
 

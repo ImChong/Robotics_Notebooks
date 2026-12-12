@@ -4,12 +4,15 @@ tags:
   - paper
   - vla
 status: complete
-updated: 2026-09-26
+updated: 2026-12-12
 arxiv: "2608.14047"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part3-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-172.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-172.md
   - ../../sources/papers/art-vla-on-the-fly-tool-use_arxiv_2608_14047.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part3.md
 summary: "ART（arXiv:2608.14047）：为 VLA 配备视觉识别、操作判断等工具并学习何时/如何串联调用，减少直接在巨大连续动作空间盲搜；较少数据完成仿真与真机任务。CVPR 2026。…"
@@ -90,12 +93,28 @@ flowchart TD
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [第三篇技术地图](../overview/vla-weekly-trends-2026-08-10-part3-technology-map.md)。
 
+## 工程实践
+
+记录每次工具调用与执行动作对结果的独立影响。
+
+## 局限与风险
+
+真机示范和仿真不同协议，不能把工具表现当底层执行泛化。
+
+### 原文核对：证据与适用边界
+
+表 1 分开报告 LIBERO 泛化和 Astribot 场景迁移；工具能力由训练调优接入基础 VLA。
+
+真机示范和仿真不同协议，不能把工具表现当底层执行泛化。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
 - [一周 VLA 趋势技术地图（第三篇）](../overview/vla-weekly-trends-2026-08-10-part3-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-172.md)
 
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part3.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part3.md)
 - [arXiv:2608.14047](https://arxiv.org/abs/2608.14047)

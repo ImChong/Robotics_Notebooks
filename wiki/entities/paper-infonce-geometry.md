@@ -9,7 +9,7 @@ tags:
   - theory
   - adelaide
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 arxiv: "2601.19597"
 venue: "ICML 2026"
 code: https://github.com/YichaoCai1/InfoNCE_Geometry
@@ -18,7 +18,10 @@ related:
   - ../methods/vla.md
   - ../methods/dial-instruction-augmentation.md
   - ../entities/gencad.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-228.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-228.md
   - ../../sources/papers/infonce_geometry_arxiv_2601_19597.md
   - ../../sources/sites/infonce-geometry-project.md
   - ../../sources/repos/infonce-geometry.md
@@ -50,6 +53,10 @@ summary: "InfoNCE Geometry（ICML 2026，AIML/Adelaide）：大 batch InfoNCE �
 - **精炼 alignment–uniformity：** 单模态下 entropy 更精确是 **aligned basin 内的 entropic dispersion**；多模态下 **pairwise alignment 不足以控制 cross-modal marginal**。
 - **可检验预测：** 合成实验 + 预训练 CLIP + MS-COCO **语义 plausible corruption** 系统性放大 gap — 与「加强 pairwise 对齐即可闭合 gap」的直觉相悖。
 - **工程启示：** 闭 gap 可能需要 **显式 distribution-level regularization**，不能单靠更多 positive pairs。
+
+## 核心原理
+
+理论区分对比目标的对齐作用和有限几何中的模态间隔；结论明确说大批量、单位球面约束是结果最清楚的条件。
 
 ## 核心方法结构
 
@@ -145,6 +152,12 @@ sequenceDiagram
 5. **工程上** 若 VLA/VLM 依赖 CLIP 式对齐，应单独监控 **模态边际** 而非只看 downstream retrieval。
 6. **复现** 从 `numerical_val/` 玩具实验起步，再跑 `coco_experiments/` 需 COCO 与 open_clip 环境。
 
+### 原文核对：证据与适用边界
+
+理论区分对比目标的对齐作用和有限几何中的模态间隔；结论明确说大批量、单位球面约束是结果最清楚的条件。
+
+不把渐近推导外推到任意小批量或未归一化神经网络，也没有机器人实机验证。
+
 ## 关联页面
 
 - [Skeleton Action Recognition（CLIP 对齐语境）](../methods/skeleton-action-recognition.md)
@@ -153,6 +166,8 @@ sequenceDiagram
 - [GenCAD](./gencad.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-228.md)
 
 - [infonce_geometry_arxiv_2601_19597.md](../../sources/papers/infonce_geometry_arxiv_2601_19597.md)
 - [infonce geometry 项目页归档](../../sources/sites/infonce-geometry-project.md)

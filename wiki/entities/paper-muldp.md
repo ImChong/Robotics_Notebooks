@@ -11,6 +11,8 @@ related:
   - ./paper-contact-guided-exploration-locomanipulation.md
 sources:
   - ../../sources/papers/muldp_arxiv_2609_03984.md
+original:
+  - ../../sources/papers/next500-20261212-rank-286.md
 ---
 
 # MulDP：四足跑酷自主导航扩散策略
@@ -117,3 +119,12 @@ flowchart LR
 ## 推荐继续阅读
 
 - [https://arxiv.org/abs/2609.03984](https://arxiv.org/abs/2609.03984)
+
+
+## 一手证据核对：表 I–II 与真机迁移
+
+MulDP 在指定路线评测报告 89.7% 对 NavDP* 的 59.0%；表 II 另用拿掉本体感知因素的对比测输入贡献。
+
+不同难度和地形需分层报告；四足地形测试不等同于任意巡检路线的安全通行。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-286.md)。

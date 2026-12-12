@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, in-context-learning, manipulation, retrieval, whu]
 status: complete
-updated: 2026-09-18
+updated: 2026-12-12
 arxiv: "2609.07581"
 venue: "arXiv 2026"
 related:
@@ -13,7 +13,10 @@ related:
   - ./paper-behavior-prompting-policy.md
   - ./paper-robottt-test-time-training-vla-context.md
   - ../comparisons/wam-ttt-robottt-stellavla-zero-wam-embodied-icl.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-226.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-226.md
   - ../../sources/papers/ici_vla_arxiv_2609_07581.md
 summary: "ICI-VLA（arXiv:2609.07581，武汉大学）：固定 Qwen3-VL-4B text-action 策略 + DTW 监督 RD-Encoder 检索子任务 micro-demonstration；Target Action Masking 防抄录；LIBERO 97.7%、RoboTwin 2.0 60.4%、真机 83.2%；截至入库日无官方代码。"
 ---
@@ -125,6 +128,12 @@ flowchart TB
 | [RoboTTT](./paper-robottt-test-time-training-vla-context.md) | TTT fast weights | visuomotor 流 / 人视频 prefix | 需梯度更新，可 8K 步记忆 |
 | VLA-0 | 任务微调 | 无 ICL | 每任务梯度更新；本文在其上 + 检索 ICL |
 
+### 原文核对：证据与适用边界
+
+每个 ICI-VLA 仿真任务 10 个初始化回合，套件对任务取平均；同检索上下文的无目标动作掩码对照不同于跨论文引用成绩。
+
+引用其他工作公开结果不是在同硬件、同训练预算下逐次重跑。
+
 ## 关联页面
 
 - [机器人 In-Context Learning](../concepts/robot-in-context-learning.md) — 真 ICL vs TTT taxonomy
@@ -134,6 +143,8 @@ flowchart TB
 - [四路线 ICL 对比](../comparisons/wam-ttt-robottt-stellavla-zero-wam-embodied-icl.md) — WAM-TTT / RoboTTT / StellaVLA / Zero-WAM 坐标系
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-226.md)
 
 - [ICI-VLA 论文摘录](../../sources/papers/ici_vla_arxiv_2609_07581.md)
 

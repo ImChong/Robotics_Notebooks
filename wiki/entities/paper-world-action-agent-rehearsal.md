@@ -6,16 +6,18 @@ tags:
   - manipulation
   - agent
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2609.29964"
 related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../concepts/world-action-models.md
 sources:
+  - ../../sources/papers/health-rank500-396-world-action-agent-rehearsal.md
   - ../../sources/papers/world-action-agent-rehearsal_arxiv_2609_29964.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-21_25.md
 summary: "World Action Agent（arXiv:2609.29964）：Visual action workspace；Action Rehearsal 预览修改候选动作；in-view correction；LIBERO-Pro 75.6%。"
+original: ../../sources/papers/health-rank500-396-world-action-agent-rehearsal.md
 ---
 
 # World Action Agent（arXiv:2609.29964）
@@ -93,6 +95,20 @@ flowchart TD
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+分别记录建议修改次数、规划器拒绝和执行结果。
+
+## 局限与风险
+
+有效转移取决于规划器支持和技能库覆盖，不推出任意实机可靠。
+
+## 一手资料复核
+
+方法先将每个动作写成可修改建议，规划器验证可执行后才允许向环境提交；从 LIBERO-90 演进出的技能与迁移评测任务分开。
+
+有效转移取决于规划器支持和技能库覆盖，不推出任意实机可靠。
+
 ## 关联页面
 
 - [manipulation](../tasks/manipulation.md)
@@ -100,6 +116,8 @@ flowchart TD
 - [world-action-models](../concepts/world-action-models.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-396-world-action-agent-rehearsal.md)
 
 - [world-action-agent-rehearsal_arxiv_2609_29964.md](../../sources/papers/world-action-agent-rehearsal_arxiv_2609_29964.md)
 - [wechat_senlanke_weekly_manipulation_2026-09-21_25.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-21_25.md)

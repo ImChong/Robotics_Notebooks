@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, failure-detection, anomaly-detection, graph-neural-network, object-centric, manipulation, corl-2026, cea, inria]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.13403"
 project_id: robot-watchdog
 project: https://cea-list.github.io/Robot-WATCHDOG/
@@ -13,10 +13,12 @@ related:
   - ./paper-foresight-action-conditioned-failure-monitoring.md
   - ./aloha.md
 sources:
+  - ../../sources/papers/health-rank500-348-robot-watchdog-object-graph-failure-detection.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
   - ../../sources/papers/robot_watchdog_arxiv_2610_13403.md
   - ../../sources/sites/robot_watchdog_project_page.md
 summary: "Robot-WATCHDOG（arXiv:2610.13403，CEA List / Inria，CoRL 2026）：只用正常示范，把操作场景转成物体中心时空图，用非参数 TPC 与 GATv2+Transformer 的 GnnT 两种失败分数检测语义/交互错误；TPC 在 BotFails 与新数据集上 AUPR 0.811/0.810，SAM2+TPC 端到端 33.6 FPS；无公开代码。"
+original: ../../sources/papers/health-rank500-348-robot-watchdog-object-graph-failure-detection.md
 ---
 
 # Robot-WATCHDOG：用对象关系图检测操作失败
@@ -111,6 +113,12 @@ flowchart LR
 | FIDeL | 本文主要图像基线 |
 | [ALOHA](./aloha.md) | 新数据集摆桌任务采集平台 |
 
+## 一手资料复核
+
+附录表1将同一数据集上的全局视觉特征、无图轨迹与对象关系图分开对照，并同时报告 TPR、TNR、AUPR 和 MCC。
+
+关系图对对象相对构型决定的失败更有价值；垃圾分拣中的单对象偏差由轨迹已能部分识别。
+
 ## 关联页面
 
 - [34 篇空间落地技术图谱（汇总页）](../overview/embodied-station-34-papers-spatial-grounding-technology-map.md)
@@ -123,6 +131,8 @@ flowchart LR
 - [机器人视觉感知](../methods/robot-visual-perception.md)：对照视觉观测与机器人接口。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-348-robot-watchdog-object-graph-failure-detection.md)
 
 - [公众号盘点：具身智能小站 34 篇](../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md)
 - [robot_watchdog_arxiv_2610_13403.md](../../sources/papers/robot_watchdog_arxiv_2610_13403.md)

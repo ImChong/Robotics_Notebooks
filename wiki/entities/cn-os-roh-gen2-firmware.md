@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-550.md
 sources:
+  - ../../sources/repos/rank500-20261212-550.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/roh_gen2_firmware.md
 summary: "傲意科技 开源项目 roh_gen2_firmware（工程与工具）：ROHand Gen2 固件与文档…"
@@ -55,6 +57,12 @@ flowchart LR
   ROS --> DEMO["应用示例 (roh_gen2_demos / roh_with_rm65 机械臂联调)"]
   DOCS["UserManual / FAQs (用户手册与常见问题)"] --> APP
 ```
+
+## 原文边界核对
+
+官方入口区分 ROH-AP001/002 的固件、协议和桌面软件，ROS/ROS2 与 URDF 另提供仓。
+
+接口、机型与固件对应关系按各语言详细说明核对；未给硬件刷写。
 
 ## 工程实践
 
@@ -108,7 +116,7 @@ sequenceDiagram
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 关联页面
 
@@ -119,6 +127,8 @@ sequenceDiagram
 - [Direct Force Feedback Control（直接力反馈控制）](../methods/direct-force-feedback-control.md)：参考上位机基于 Modbus-RTU 目标力与力传感器寄存器实现的直接力反馈控制。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-550.md)
 
 - [roh_gen2_firmware 源码归档](../../sources/repos/roh_gen2_firmware.md)（<https://github.com/oymotion/roh_gen2_firmware>）
 

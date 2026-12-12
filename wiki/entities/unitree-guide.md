@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, unitree, unitreerobotics, control, quadruped, gazebo, education]
 status: complete
-updated: 2026-07-24
+updated: 2026-12-12
 related:
   - ./unitree.md
   - ./unitree-ros.md
@@ -11,9 +11,11 @@ related:
   - ../methods/model-predictive-control.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/repos/health-rank500-422-unitree-guide.md
   - ../../sources/repos/unitree_guide.md
   - ../../sources/repos/unitree.md
 summary: "unitree_guide 是配套《四足机器人控制算法》的开源四足控制器示例：在 Gazebo 中用 FSM 从 Passive→FixedStand→Trotting，适合入门经典控制而非现代 RL 主线。"
+original: ../../sources/repos/health-rank500-422-unitree-guide.md
 ---
 
 # unitree_guide
@@ -114,6 +116,12 @@ sequenceDiagram
 
 图依据：unitree_guide@fdf4d23，读过 `README.md`、`CMakeLists.txt`（入口与 `COMPILE_WITH_SIMULATION` 等宏）、`unitree_guide/src/main.cpp`、`src/control/ControlFrame.cpp`、`src/FSM/FSM.cpp`、`src/interface/IOROS.cpp`、`src/interface/KeyBoard.cpp`、`src/FSM/State_Passive.cpp`、`src/FSM/State_FixedStand.cpp`、`src/FSM/State_Trotting.cpp`（部分）、`include/control/CtrlComponents.h`（grep 片段）、`include/interface/IOInterface.h`（grep 片段）。`Estimator`、`WaveGenerator` 内部实现未读，图中只画调用关系。
 
+## 一手资料复核
+
+固定 README 将 Gazebo 快速入门与更完整开发文档分开，测试平台及 ROS 启动环境属于该示例。
+
+官方模拟示例不是机器人的实时运控或实机安全验收。
+
 ## 关联页面
 
 - [unitree_ros](./unitree-ros.md)
@@ -123,6 +131,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手资料与原文核对](../../sources/repos/health-rank500-422-unitree-guide.md)
+
 - [sources/repos/unitree_guide.md](../../sources/repos/unitree_guide.md)
 - 上游：<https://github.com/unitreerobotics/unitree_guide>
 - 源码核对（2026-11-02）：unitreerobotics/unitree_guide@fdf4d23，读过 README.md、unitree_guide/CMakeLists.txt、unitree_guide/src/main.cpp、unitree_guide/src/control/ControlFrame.cpp、unitree_guide/src/FSM/FSM.cpp、unitree_guide/src/interface/IOROS.cpp、unitree_guide/src/interface/KeyBoard.cpp、unitree_guide/src/FSM/State_Passive.cpp、unitree_guide/src/FSM/State_FixedStand.cpp、unitree_guide/src/FSM/State_Trotting.cpp（部分）、unitree_guide/include/control/CtrlComponents.h（grep 片段）、unitree_guide/include/interface/IOInterface.h（grep 片段）；时序图依据以上文件，未运行代码。
@@ -130,4 +140,3 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - 开发者站点算法实践：<https://support.unitree.com/home/zh/Algorithm_Practice>
-

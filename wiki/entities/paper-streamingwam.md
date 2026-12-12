@@ -9,7 +9,7 @@ tags:
   - streaming
   - manipulation
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 arxiv: "2610.15585"
 project: https://renshaojie233.github.io/StreamingWAM/
 code: https://github.com/renshaojie233/StreamingWAM
@@ -20,11 +20,13 @@ related:
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound200-20261212-280-paper-streamingwam.md
   - ../../sources/papers/streamingwam_arxiv_2610_15585.md
   - ../../sources/repos/streamingwam.md
   - ../../sources/sites/streamingwam.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "StreamingWAM（arXiv:2610.15585）：把整块生成改为滚动动作缓冲 + 阶梯式分块噪声 + 历史条件，新观察到达后持续细化未来动作，同时压低响应延迟与跨块顿挫。"
+original: ../../sources/papers/inbound200-20261212-280-paper-streamingwam.md
 ---
 
 # StreamingWAM（arXiv:2610.15585）
@@ -97,6 +99,14 @@ sequenceDiagram
 2. 核心机制：滚动缓冲中的动作按时间距离分配不同噪声层级（staircase），前缀延续已承诺动作，历史记忆作为条件；每来一帧新观察即对缓冲做一次流匹配细化。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+附录的主要时延口径是稳态重规划，首轮启动的填充成本另外记；真机操控每任务 50 试次，与击打亮按钮的 50×30 秒会话不是相同分母。
+
+## 局限与风险
+
+研究仅验证 Fast-WAM 这一族骨架；没有大型具身预训练，在 RoboTwin 随机初始化协议下仍与预训练 π0.5 有差距。
+
 ## 关联页面
 
 - [world-action-models](../concepts/world-action-models.md)
@@ -106,6 +116,8 @@ sequenceDiagram
 - [embodied-station-2026-10-14-41-papers-technology-map](../overview/embodied-station-2026-10-14-41-papers-technology-map.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-280-paper-streamingwam.md)：附录的主要时延口径是稳态重规划，首轮启动的填充成本另外记；真机操控每任务 50 试次，与击打亮按钮的 50×30 秒会话不是相同分母。研究仅验证 Fast-WAM 这一族骨架；没有大型具身预训练，在 RoboTwin 随机初始化协议下仍与预训练 π0.5 有差距。
 
 - [streamingwam_arxiv_2610_15585.md](../../sources/papers/streamingwam_arxiv_2610_15585.md)
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)

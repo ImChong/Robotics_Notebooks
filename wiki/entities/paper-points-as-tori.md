@@ -9,7 +9,7 @@ tags:
   - reconstruction
   - cmu
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2607.16946"
 venue: "SIGGRAPH 2026 / ACM TOG"
 code: https://github.com/nzfeng/points-as-tori
@@ -23,10 +23,12 @@ related:
   - ../entities/paper-puma-lidar-mesh-odometry.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/papers/inbound200-20261212-258-paper-points-as-tori.md
   - ../../sources/papers/points_as_tori_arxiv_2607_16946.md
   - ../../sources/repos/points-as-tori.md
   - ../../sources/sites/points-as-tori.md
 summary: "PAT（CMU, SIGGRAPH 2026）：局部环面闭式 SDF + 预训练小网络，从带法向点云直接做点级 SDF 查询，无需体素或全局优化；MIT 官方实现含推理 API 与训练脚本。"
+original: ../../sources/papers/inbound200-20261212-258-paper-points-as-tori.md
 ---
 
 # Points as Tori（PAT）
@@ -167,7 +169,7 @@ sequenceDiagram
 - **与 cuRobo 等分工：** GPU 体素 SDF 擅长已知 mesh 障碍批量规划；PAT 擅长 **传感器点云直接距离化**。
 - **开源：** MIT 仓含推理与训练；不是「将开源」状态。
 
-## 与其他页面的关系
+## 关联页面与其他工作的关系
 
 - [Query：机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — PAT 落在该闭环的「几何表示」一层：从传感器点云直接得到可查询距离场，是体素 ESDF 之外的另一条落地路径
 - [Collision Distance Optimization](../concepts/collision-distance-optimization.md) — SDF 在规划优化中的角色
@@ -178,6 +180,8 @@ sequenceDiagram
 - [PUMA](./paper-puma-lidar-mesh-odometry.md) — PSR 用于 **在线 LiDAR mesh 地图** 与 scan-to-mesh 配准（几何 SLAM）
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-258-paper-points-as-tori.md)：§2.3 区分仅适于闭合几何的 screened 变换与用于点云的新构造；论文还说明可选迭代朝向步骤需要一些内外方向线索。若输入法向广泛不一致，带符号距离预测不能视作可靠；重建曲面观感不能替代符号和几何误差的独立核验。
 
 - [`sources/papers/points_as_tori_arxiv_2607_16946.md`](../../sources/papers/points_as_tori_arxiv_2607_16946.md) — 论文摘录与开源核查
 - [`sources/repos/points-as-tori.md`](../../sources/repos/points-as-tori.md) — 官方仓库入口与 API

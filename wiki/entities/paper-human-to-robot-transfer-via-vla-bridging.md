@@ -21,6 +21,8 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "Human-to-Robot Transfer via VLA Bridging（arXiv:2611.04391）：同时对齐几何表征与动作潜空间，让未配对的人类和机器人演示共同适配VLA；分离动作解码器，减少跨形态监督对原有控制先验的干扰。"
+original:
+  - ../../sources/papers/next500-20261212-rank-259.md
 ---
 
 # Human-to-Robot Transfer via VLA Bridging（arXiv:2611.04391）
@@ -37,6 +39,14 @@ summary: "Human-to-Robot Transfer via VLA Bridging（arXiv:2611.04391）：同�
 |------|----------|----------|
 | Human-to-Robot Transfer via VLA Bridging | Human-to-Robot Transfer via Bridging Representation and Action Space in VLAs | 本文方法 / 基准的简称 |
 | VLA | Vision-Language-Action | 视觉–语言–动作策略 |
+
+## 工程实践
+
+比较时锁住真实本体、物体/动作切分及可用监督量，域内上限不是人类演示本身的效果。
+
+## 局限与风险
+
+比较时锁住真实本体、物体/动作切分及可用监督量，域内上限不是人类演示本身的效果。
 
 ## 为什么重要
 
@@ -102,3 +112,12 @@ flowchart LR
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.04391)
 - [项目页](https://junhyeong-park.me/h2rb/)
+
+
+## 一手证据核对：表 1–3 和 §6
+
+对象、技能两类迁移表均区分用相应机器人数据训练的域内对照和跨人到机器人条件；共享潜空间配本体特定解码器。
+
+比较时锁住真实本体、物体/动作切分及可用监督量，域内上限不是人类演示本身的效果。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-259.md)。

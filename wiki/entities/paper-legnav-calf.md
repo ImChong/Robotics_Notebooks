@@ -15,6 +15,8 @@ sources:
   - ../../sources/papers/legnav_calf_social_navigation_arxiv_2607_27922.md
   - ../../sources/repos/legnav-sim.md
 summary: "LegNav/CALF（arXiv:2607.27922，锡耶纳大学）：踝高 2D LiDAR 腿部感知 + Planted-Foot 仿真 + CALF CNN-Attention-RL；JAX ~30 min 单卡可训；TurtleBot 4 零样本；otr-ebla/LegNav-Sim 已开源含 checkpoints。"
+original:
+  - ../../sources/papers/next500-20261212-rank-273.md
 ---
 
 # LegNav / CALF：从感知人腿学习社交机器人导航
@@ -173,3 +175,12 @@ sequenceDiagram
 - [arXiv:2607.27922](https://arxiv.org/abs/2607.27922)
 - [GitHub: otr-ebla/LegNav-Sim](https://github.com/otr-ebla/LegNav-Sim)
 - [实验视频](https://youtu.be/P6gFTvi3k7w)
+
+
+## 一手证据核对：表 1–4、社交布局仿真与实测
+
+论文用跟踪到的腿部位置描述行人，并同时记录到达表现和运动平顺性；活跃运动约束影响成功率与路径长度的取舍。
+
+不要仅凭到达率推断人群安全；需固定测试布局及脚部检测可见性。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-273.md)。

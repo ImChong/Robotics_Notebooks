@@ -8,7 +8,7 @@ tags:
   - control
   - dynamics
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 related:
   - ./damped-systems.md
   - ./eigenvalues-eigenvectors.md
@@ -18,7 +18,9 @@ related:
   - ../methods/inverse-dynamics-control.md
   - ../methods/sim2real-joint-sysid-experiment-design.md
   - ../formalizations/adjoint-sensitivity-analysis.md
+original: ../../sources/blogs/rank500-g-428.md
 sources:
+  - ../../sources/blogs/rank500-g-428.md
   - ../../sources/blogs/wechat_ode_solving_methods_decision_chain_2026-09-20.md
   - ../../sources/raw/wechat_ode_solving_methods_decision_chain_2026-09-20.md
 summary: "常微分方程求解：先诊断阶数/线性/存在唯一性，再沿一阶或高阶解析决策链识别结构；解析不可行时选数值格式——精度阶、A/L-稳定性、刚性、自适应步长与保守系统辛结构。"
@@ -167,6 +169,8 @@ flowchart TD
 - [sim2real-joint-sysid-experiment-design](../methods/sim2real-joint-sysid-experiment-design.md) — 辨识实验中的动态响应
 
 ## 参考来源
+
+- [一手原文核对](../../sources/blogs/rank500-g-428.md)。文章从判定方程阶数和结构入手，把换元归结为是否闭合且能逆回原变量，再转向数值积分。 RK4 在适当光滑条件下的阶数结论不保证刚性问题的数值稳定性。
 
 - [wechat_ode_solving_methods_decision_chain_2026-09-20.md](../../sources/blogs/wechat_ode_solving_methods_decision_chain_2026-09-20.md)
 - [wechat_ode_solving_methods_decision_chain_2026-09-20.md（raw）](../../sources/raw/wechat_ode_solving_methods_decision_chain_2026-09-20.md)

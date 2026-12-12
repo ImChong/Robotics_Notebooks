@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/progress-probes-p2-vla-runtime-monitoring_arxiv_2610_31613.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
 summary: "Progress Probes P²：进度探针 P²：面向视觉语言动作模型的轻量化运行时监测（arXiv:2610.31613）：引入轻量级进度监测模块，在策略运行时评估任务执行状态，为动作继续执行、重新规划和失败检测提供反馈。"
+original:
+  - ../../sources/papers/next500-20261212-rank-324.md
 ---
 
 # Progress Probes P²：进度探针 P²：面向视觉语言动作模型的轻量化运行时监测
@@ -32,6 +34,14 @@ summary: "Progress Probes P²：进度探针 P²：面向视觉语言动作模�
 |------|----------|----------|
 | VLA | Vision-Language-Action | 视觉–语言–动作模型 |
 | IL | Imitation Learning | 模仿学习 |
+
+## 工程实践
+
+有效定位失败不等于能恢复或防撞；阈值、延迟与漏报都需按任务协议审查。
+
+## 局限与风险
+
+有效定位失败不等于能恢复或防撞；阈值、延迟与漏报都需按任务协议审查。
 
 ## 为什么重要
 
@@ -122,3 +132,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.31613)
+
+
+## 一手证据核对：表 I–III、检测时间和局限
+
+表 I 的 AUROC 属于仿真失败识别；第二表衡量检测时间，第三表另报告真实硬件的状态级结果。
+
+有效定位失败不等于能恢复或防撞；阈值、延迟与漏报都需按任务协议审查。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-324.md)。

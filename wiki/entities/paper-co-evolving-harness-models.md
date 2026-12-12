@@ -3,7 +3,7 @@ type: entity
 project_id: co-evolving-harness-models
 tags: [paper, llm-agent, harness, fine-tuning, on-policy, imitation-learning, enterprise-agent, arxiv, salesforce]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2609.09134"
 related:
   - ../overview/waytoagi-top-ai-papers-2026-09-07-09-13-technology-map.md
@@ -11,7 +11,10 @@ related:
   - ../concepts/ai-agent-evaluation.md
   - ../methods/dagger.md
   - ../methods/imitation-learning.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-187.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-187.md
   - ../../sources/papers/co_evolving_harness_models_arxiv_2609_09134.md
   - ../../sources/blogs/waytoagi_feishu_top_ai_papers_2026-09-07-09-13.md
 summary: "arXiv:2609.09134（Salesforce AI）：演化后 harness 下用专家完整轨迹模仿微调弱模型，七项企业任务全部下降（平均 78.0 到 63.1）；改为专家只重写弱模型自身失败的那一轮，平均升到 79.7；无代码。"
@@ -115,6 +118,12 @@ flowchart LR
 - 与完整轨迹蒸馏对比，见 [多专家蒸馏](../methods/multi-expert-distillation.md)；与 [DAgger](../methods/dagger.md) 同属“学生分布上取专家标签”。
 - 同批 [Codebook Agent](./paper-codebook-agent-topology-design.md) 优化多智能体拓扑，本文优化单智能体 harness 与模型。
 
+### 原文核对：证据与适用边界
+
+表 1 七项企业任务测试分数为三次运行的均值与 SEM；适配差值的参照行因实验而异。
+
+企业基准证据不代表真实机器人动作或具身持续学习。
+
 ## 关联页面
 
 - [WaytoAGI 本周顶级 AI 论文技术地图](../overview/waytoagi-top-ai-papers-2026-09-07-09-13-technology-map.md)
@@ -123,6 +132,8 @@ flowchart LR
 - [DAgger](../methods/dagger.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-187.md)
 
 - [co_evolving_harness_models_arxiv_2609_09134.md](../../sources/papers/co_evolving_harness_models_arxiv_2609_09134.md) — 论文摘录
 - [WaytoAGI 周报来源](../../sources/blogs/waytoagi_feishu_top_ai_papers_2026-09-07-09-13.md) — 线索来源

@@ -5,7 +5,7 @@ tags:
   - world-action-model
   - manipulation
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.30991"
 project_id: uniflowwam-semantics-4d-geometry-world-action-model
 project: https://kksham111.github.io/UniFlowWAM_ProjectPage/
@@ -15,10 +15,12 @@ related:
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-rank500-386-uniflowwam-semantics-4d-geometry-world-action-model.md
   - ../../sources/papers/uniflowwam-semantics-4d-geometry-world-action-model_arxiv_2610_30991.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "UniFlowWAM：融合视觉语义与四维几何的统一世界动作模型（arXiv:2610.30991）：将视觉语义与四维几何信息统一引入世界动作建模，使模型能够同时利用场景语义和时空几何结构生成动作。"
+original: ../../sources/papers/health-rank500-386-uniflowwam-semantics-4d-geometry-world-action-model.md
 ---
 
 # UniFlowWAM：融合视觉语义与四维几何的统一世界动作模型
@@ -105,6 +107,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+分开检查流标签质量、背景分割、推理闭环与动作成功。
+
+## 局限与风险
+
+看似平滑的流不意味着正确控制，局限受伪标签和分支规模影响。
+
+## 一手资料复核
+
+§5写明三维流伪标签可能出现单帧方向反转；三维流中训约1200小时，新增分支不代表已与视觉动作骨干做同规模联合预训练。
+
+看似平滑的流不意味着正确控制，局限受伪标签和分支规模影响。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-19-23-manipulation-technology-map](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)
@@ -112,6 +128,8 @@ flowchart TD
 - [vla](../methods/vla.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-386-uniflowwam-semantics-4d-geometry-world-action-model.md)
 
 - [uniflowwam-semantics-4d-geometry-world-action-model_arxiv_2610_30991.md](../../sources/papers/uniflowwam-semantics-4d-geometry-world-action-model_arxiv_2610_30991.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md)

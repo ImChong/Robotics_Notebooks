@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-deployment
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2611.00283"
 project: https://huggingface.co/datasets/fysical/greenball_pool_225_v1
 related:
@@ -15,10 +15,12 @@ related:
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-rank500-389-validation-loss-vs-real-robot-success.md
   - ../../sources/papers/validation_loss_vs_real_robot_success_arxiv_2611_00283.md
   - ../../sources/sites/validation-loss-vs-real-robot-success.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "Validation Loss vs Real-Robot Success（arXiv:2611.00283）：在低成本机械臂上比较多类模仿策略的离线误差与闭环成功表现，揭示静止不动等失败无法由专家示范验证集充分暴露，提醒慎用损失跨模型排名。"
+original: ../../sources/papers/health-rank500-389-validation-loss-vs-real-robot-success.md
 ---
 
 # Validation Loss vs Real-Robot Success（arXiv:2611.00283）
@@ -82,6 +84,20 @@ flowchart LR
 2. 核心机制：在低成本机械臂上比较多类模仿策略的离线误差与闭环成功表现，揭示静止不动等失败无法由专家示范验证集充分暴露，提醒慎用损失跨模型排名。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+比较验证损失时记录真实反复试验和各策略预测时域，不凭最低损失选部署权重。
+
+## 局限与风险
+
+仅一台 SO-101、一个抓放任务和一个实验室，不是普遍规律。
+
+## 一手资料复核
+
+§9说明大多数检查点只有10次真机试验，单个检查点离散不确定度约±15个百分点，且各策略动作预测时域为24到100步。
+
+仅一台 SO-101、一个抓放任务和一个实验室，不是普遍规律。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -90,6 +106,8 @@ flowchart LR
 - [embodied-station-2026-11-03-49-papers-technology-map](../overview/embodied-station-2026-11-03-49-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-389-validation-loss-vs-real-robot-success.md)
 
 - [validation_loss_vs_real_robot_success_arxiv_2611_00283.md](../../sources/papers/validation_loss_vs_real_robot_success_arxiv_2611_00283.md)
 - [wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)

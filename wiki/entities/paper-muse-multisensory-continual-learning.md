@@ -15,6 +15,8 @@ sources:
   - ../../sources/papers/muse_arxiv_2606_30988.md
   - ../../sources/blogs/wechat_shenlan_realab_14_papers_2026.md
 summary: "MuSe（arXiv:2606.30988）：多阶段融合+多感官未来预测+经验回放，把 F/T 接入预训练视觉策略而不遗忘；真机接触任务与顺应控制。"
+original:
+  - ../../sources/papers/next500-20261212-rank-288.md
 ---
 
 # Multisensory Continual Learning（arXiv:2606.30988）
@@ -33,6 +35,10 @@ summary: "MuSe（arXiv:2606.30988）：多阶段融合+多感官未来预测+经
 | F/T | Force/Torque | 六维力矩传感 |
 | UVA | Unified Video-Action | 被扩展的预训练视觉–动作骨干示例 |
 | CL | Continual Learning | 新模态增量学习设定 |
+
+## 工程实践
+
+若只观察新任务成功率，会漏掉旧任务退化；需要保持真机传感模态与演示预算一致。
 
 ## 为什么重要
 
@@ -110,3 +116,12 @@ flowchart TD
 
 - 论文：<https://arxiv.org/abs/2606.30988>
 - 项目页：<https://jadenvc.github.io/multisensory-continual-learning/>
+
+
+## 一手证据核对：表 1–5 与真实操作
+
+表 1 比较接触适应，表 2 比较相同传感条件下的扩散策略基线，表 3–4 则分开衡量正向与反向迁移。
+
+若只观察新任务成功率，会漏掉旧任务退化；需要保持真机传感模态与演示预算一致。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-288.md)。

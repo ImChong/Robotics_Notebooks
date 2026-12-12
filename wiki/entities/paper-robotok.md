@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-manipulation, data-engine, web-video, retrieval, nvidia]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.03199"
 code: https://github.com/Rice-RobotPI-Lab/RoboTok-Code
 related:
@@ -12,11 +12,13 @@ related:
   - ../overview/embodied-resources-reliability-9-papers-technology-map.md
   - ./paper-r2s-eval.md
 sources:
+  - ../../sources/papers/health-rank500-349-robotok.md
   - ../../sources/papers/robotok_arxiv_2609_03199.md
   - ../../sources/sites/robotok.md
   - ../../sources/repos/robotok.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_2026-09-06.md
 summary: "RoboTok（arXiv:2609.03199，Rice/NVIDIA）：躯干相对 3D 手部轨迹嵌入索引互联网人类视频，DTW 监督检索跨视角示范；VTDexManip 下游策略显著超 STRAP 等基线；GitHub RoboTok-Code 已开源。"
+original: ../../sources/papers/health-rank500-349-robotok.md
 ---
 
 # RoboTok：互联网规模人类示范检索引擎
@@ -91,6 +93,14 @@ flowchart TB
 
 **最短复现路径：** clone 官方仓 → 按 README 配置环境与数据 → 训练轨迹编码器 → 检索示范 → 接入 VTDexManip 策略训练。
 
+## 核心原理
+
+以动作检索嵌入找到可用于机器人学习的相似人类示范。
+
+## 工程实践
+
+拆分离线嵌入、在线近邻检索与下游策略试验三方面。
+
 ## 局限与风险
 
 - **真机未公开** — 外推需谨慎。
@@ -105,6 +115,12 @@ flowchart TB
 | MimicGen / GRAIL | 生成式扩数据；RoboTok 从互联网持续检索 |
 | [DemoMimic](./paper-demomimic.md) | 单示范接触几何泛化；RoboTok 解决示范来源规模 |
 
+## 一手资料复核
+
+表2以 DTW 代理相关性定义前20候选，在未见查询上的 mAP@20 为 0.3531；AssemblyHands 是另一外部语料。
+
+DTW 是运动匹配的代理而非语义真值，检索得分也不是灵巧策略成功率。
+
 ## 关联页面
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，理解示范数据如何用于策略训练。
@@ -114,6 +130,8 @@ flowchart TB
 - [具身资源与可靠性 9 篇地图](../overview/embodied-resources-reliability-9-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-349-robotok.md)
 
 - [robotok_arxiv_2609_03199.md](../../sources/papers/robotok_arxiv_2609_03199.md)
 - [robotok 项目页](../../sources/sites/robotok.md)

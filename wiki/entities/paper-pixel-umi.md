@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/pixel-umi.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "Pixel-UMI（arXiv:2611.03647）：把重建场景几何加入人体到机器人的全身重定向，再处理视角误差与动作时延；通过在线人工纠正补足接触信息，适合受限空间中的双臂任务。"
+original:
+  - ../../sources/papers/next500-20261212-rank-315.md
 ---
 
 # Pixel-UMI（arXiv:2611.03647）
@@ -35,6 +37,14 @@ summary: "Pixel-UMI（arXiv:2611.03647）：把重建场景几何加入人体到
 |------|----------|----------|
 | Pixel-UMI | Pixel-UMI: Learning Environment-Aware Whole-Body Manipulation from Sensorized Human Demonstrations | 本文方法 / 基准的简称 |
 | UMI | Universal Manipulation Interface | 手持通用操作采集接口 |
+
+## 工程实践
+
+示范设备的可达性与下游机器人本体限制必须分别核对；不能从采集质量推断通用部署。
+
+## 局限与风险
+
+示范设备的可达性与下游机器人本体限制必须分别核对；不能从采集质量推断通用部署。
 
 ## 为什么重要
 
@@ -101,3 +111,12 @@ flowchart LR
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.03647)
 - [项目页](https://pixel-robot.com/pixel-umi)
+
+
+## 一手证据核对：传感示范设计、训练与机器人评测
+
+Pixel-UMI 的人类示范采集提供机身与环境线索，再用于移动操作策略；采集端与机器人执行端是不同系统。
+
+示范设备的可达性与下游机器人本体限制必须分别核对；不能从采集质量推断通用部署。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-315.md)。

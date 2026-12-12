@@ -6,12 +6,15 @@ tags:
   - trajectory
   - manipulation
 status: complete
-updated: 2026-09-19
+updated: 2026-12-12
 arxiv: "2608.01265"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-222.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-222.md
   - ../../sources/papers/hermite-curves-vla-trajectory-priors_arxiv_2608_01265.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
 summary: "用 Hermite 曲线作 VLA 轨迹先验：训练阶段引导动作接近平滑曲线即可提升成功率，部署无额外计算；对比直接预测/曲线修正等变体，训练期曲线引导最实用。"
@@ -99,6 +102,20 @@ flowchart TD
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [技术地图](../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 工程实践
+
+记录预测块边界位置和速度连续性，再用相同控制周期比较物理执行与仅轨迹指标。
+
+## 局限与风险
+
+样条平滑本身不保证约束可行或接触安全；真机只涵盖文中四项操作。
+
+### 原文核对：证据与适用边界
+
+论文比较多种 Hermite 先验接入方式，并分开计算任务成功率和 SPARC 平滑度；标准 LIBERO 的 95.9%→98.7% 属同表 π0.5 比较。
+
+样条平滑本身不保证约束可行或接触安全；真机只涵盖文中四项操作。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
@@ -106,6 +123,8 @@ flowchart TD
 - [Generative World Models](../methods/generative-world-models.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-222.md)
 
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part1.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md)
 - [arXiv:2608.01265](https://arxiv.org/abs/2608.01265)

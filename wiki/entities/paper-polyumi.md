@@ -14,6 +14,8 @@ sources:
   - ../../sources/repos/polyumi-platform.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md
 summary: "PolyUMI（arXiv:2609.29760）：手持 VisTA 同步视触听+本体采集并迁移感知手指；滑移控制视触听 8/10 vs 纯视觉 2/10（80 条示范）；polyumi/PolyUMI-platform 已开源。"
+original:
+  - ../../sources/papers/next500-20261212-rank-321.md
 ---
 
 # PolyUMI
@@ -32,6 +34,18 @@ summary: "PolyUMI（arXiv:2609.29760）：手持 VisTA 同步视触听+本体采
 | IL | Imitation Learning | 模仿学习 |
 | SR | Success Rate | 任务成功率 |
 | WM | World Model | 世界模型 |
+
+## 核心原理
+
+PolyUMI 同时采集视觉、触觉、音频；表 III 记录硬件成本和组装时间，而任务/物体推断精度属于另一部分。
+
+## 工程实践
+
+不同模态可能有异步与噪声；采集模组成本不是数据质量或下游性能保证。
+
+## 局限与风险
+
+不同模态可能有异步与噪声；采集模组成本不是数据质量或下游性能保证。
 
 ## 为什么重要
 
@@ -108,3 +122,12 @@ sequenceDiagram
 
 - [arXiv:2609.29760](https://arxiv.org/abs/2609.29760)
 - [项目页](https://polyumi-vista.github.io/)
+
+
+## 一手证据核对：表 I、III与多模态感知评测
+
+PolyUMI 同时采集视觉、触觉、音频；表 III 记录硬件成本和组装时间，而任务/物体推断精度属于另一部分。
+
+不同模态可能有异步与噪声；采集模组成本不是数据质量或下游性能保证。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-321.md)。

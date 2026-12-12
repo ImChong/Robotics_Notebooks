@@ -7,9 +7,12 @@ tags:
   - caa-cfd
   - cad
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "FreeCAD MCP（Tessalabs）（tessalabs-space/freecad-mcp）是提供 FreeCAD 工程 MCP，包括参数扫描、绘图/渲染和可选 CAE 交接"
+original:
+  - ../../sources/repos/rank500-20261212-418.md
 sources:
+  - ../../sources/repos/rank500-20261212-418.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/tessalabs-space-freecad-mcp.md
 ---
@@ -33,6 +36,8 @@ FreeCAD MCP（Tessalabs）（tessalabs-space/freecad-mcp）是提供 FreeCAD 工
 对 CAE 自动化而言，代理能否稳定完成任务，取决于工程步骤是否清楚、工具边界是否明确、结果是否保留可审查证据。提供 FreeCAD 工程 MCP，包括参数扫描、绘图/渲染和可选 CAE 交接；交接可涉及 defeaturing、材料/边界标签以及 Elmer、CalculiX、OpenFOAM、DEM。
 
 ## 核心原理
+
+Tessa Labs 作者在 PyPI 发布 freecad-mcp-whitelist 0.2.1，明确区分 MCP 服务及独立安装且运行的 FreeCAD addon；可选 CAE 输出在工具层单列。
 
 **项目自身范围：** Engineering MCP for FreeCAD with parametric sweeps and optional CAE handoff.
 
@@ -62,6 +67,8 @@ flowchart LR
 
 ## 局限与风险
 
+只核对同作者同项目包版公开合同；现有 GitHub README 无法读取。服务发现工具并不等同于模型创建成功或有限元结果经过验证。
+
 CAE 交接是可选能力且依赖外部软件；边界标签和缺陷简化需要领域专家确认。
 
 源码状态核验：该 GitHub 仓库于 2026-10-07 可公开访问。仓库 API 报告许可证为 NOASSERTION。 涉及商业软件时，安装包和有效许可证需由使用者自行提供。
@@ -75,6 +82,8 @@ CAE 交接是可选能力且依赖外部软件；边界标签和缺陷简化需�
 - [工程仿真建模与验证](../methods/engineering-simulation-workflow.md)：了解模型设置、求解与验证。
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/repos/rank500-20261212-418.md)
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/tessalabs-space-freecad-mcp.md)

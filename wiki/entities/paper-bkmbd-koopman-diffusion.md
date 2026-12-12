@@ -2,12 +2,15 @@
 type: entity
 tags: [paper, model-based, diffusion, koopman, mpc]
 status: complete
-updated: 2026-09-27
+updated: 2026-12-12
 arxiv: "2609.28920"
 related:
   - ../overview/embodied-research-12-papers-recover-wam-technology-map.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-177.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-177.md
   - ../../sources/papers/bkmbd_koopman_diffusion_arxiv_2609_28920.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md
 summary: "BK-MBD（2609.28920）：Koopman 升维 + 双线性动力学批量推演扩散规划候选，面向实时控制。"
@@ -92,12 +95,28 @@ flowchart TD
 2. 开源为 **待发布** 时从项目页/GitHub 再核实一次再写复现计划。
 3. 涉及异步 WAM 或恢复评测时，同时记录 **正常起点 SR** 与 **偏差后恢复率**（若适用）。
 
+## 工程实践
+
+比较采样规划时间时锁定候选数、阶段和控制周期。
+
+## 局限与风险
+
+模拟 drone 与物理操纵臂是不同验证，不推广到其他具体载具。
+
+### 原文核对：证据与适用边界
+
+表 I 两平台的仿真控制周期均设 50 ms；表 II 的 oracle 行采用真实动力学模型滚动。
+
+模拟 drone 与物理操纵臂是不同验证，不推广到其他具体载具。
+
 ## 关联页面
 
 - [具身研究 12 篇（恢复/WAM）技术地图](../overview/embodied-research-12-papers-recover-wam-technology-map.md)
 - [Manipulation](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-177.md)
 
 - [论文归档](../../sources/papers/bkmbd_koopman_diffusion_arxiv_2609_28920.md)
 - [公众号 12 篇清单](../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md)
@@ -107,4 +126,3 @@ flowchart TD
 
 - [arXiv:2609.28920](https://arxiv.org/abs/2609.28920)
 - [项目页](https://rcilab.khu.ac.kr/bkmbd/)
-

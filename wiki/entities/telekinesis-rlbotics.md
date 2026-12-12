@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, framework, reinforcement-learning, telekinesis, gymnasium, mjlab, isaac-lab, onnx, sim2real, open-source]
 status: complete
-updated: 2026-09-10
+updated: 2026-12-12
 summary: "Telekinesis RLbotics：Telekinesis Agentic OS 下的跨后端 RL 技能库，以单 YAML 驱动 Gymnasium/mjlab/Isaac Lab 的 PPO 训练，导出 policy.onnx，部署仅需 NumPy + onnxruntime。"
 related:
   - ./mjlab.md
@@ -14,13 +14,19 @@ related:
   - ../concepts/sim2real.md
   - ../methods/reinforcement-learning.md
 sources:
+  - ../../sources/repos/health-rank500-417-telekinesis-rlbotics.md
   - ../../sources/repos/telekinesis-rlbotics.md
   - ../../sources/sites/telekinesis-docs-rlbotics.md
+original: ../../sources/repos/health-rank500-417-telekinesis-rlbotics.md
 ---
 
 # Telekinesis RLbotics
 
 **Telekinesis RLbotics**（[`telekinesis-ai/telekinesis-rlbotics`](https://github.com/telekinesis-ai/telekinesis-rlbotics)，Apache-2.0，PyPI `telekinesis-rlbotics`）是 **Telekinesis GmbH** 在 Agentic Skill Library 中发布的 **跨仿真后端 RL 训练与 ONNX 部署框架**：用 **一份 YAML** 描述 `env`（framework / task / 并行数 / device）与 `runner`（PPO、网络、日志、checkpoint），同一 `training_example.py` 覆盖 **Gymnasium、mjlab、Isaac Lab** 三条线。
+
+## 一句话定义
+
+组织 Gymnasium、mjlab 与 Isaac Lab 的强化学习工作流。
 
 ## 英文缩写速查
 
@@ -127,6 +133,12 @@ sequenceDiagram
 - 部署以 **`policy.onnx` + `Policy.get_action`** 为锚点，真机前仍须核对观测归一化与控制接口。
 - 生态处于早期（~33★），生产选型建议与 [unitree_rl_mjlab](./unitree-rl-mjlab.md)、[robot_lab](./robot-lab.md) 等成熟仓并列评估。
 
+## 一手资料复核
+
+Gymnasium、mjlab 与 Isaac Lab 三个示例的环境要求不同，Gymnasium 不要求 GPU，后两项示例有 NVIDIA GPU 条件。
+
+文档的支持列表不保证在所有环境、机器人和配置上复现。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，理解策略训练的优化目标。
@@ -136,6 +148,8 @@ sequenceDiagram
 - [Sim2Real](../concepts/sim2real.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/repos/health-rank500-417-telekinesis-rlbotics.md)
 
 - [telekinesis-rlbotics.md](../../sources/repos/telekinesis-rlbotics.md)
 - [telekinesis-docs-rlbotics.md](../../sources/sites/telekinesis-docs-rlbotics.md)

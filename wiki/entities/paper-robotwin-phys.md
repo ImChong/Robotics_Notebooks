@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, benchmark, manipulation, physics-diversity, pku, memo, wam, vla]
 status: complete
-updated: 2026-09-24
+updated: 2026-12-12
 arxiv: "2609.26292"
 related:
   - ../entities/robotwin.md
@@ -11,8 +11,10 @@ related:
   - ../entities/paper-ego2robot.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
 sources:
+  - ../../sources/papers/inbound200-20261212-267-paper-robotwin-phys.md
   - ../../sources/papers/robotwin_phys_arxiv_2609_26292.md
 summary: "RoboTwin-Phys（arXiv:2609.26292）：RoboTwin 2.0 上 13 维 episode 级物理参数连续采样；5000+ 标注 demo；WAM/VLA 物理鲁棒性显著低于视觉 DR。"
+original: ../../sources/papers/inbound200-20261212-267-paper-robotwin-phys.md
 ---
 
 # RoboTwin-Phys（arXiv:2609.26292）
@@ -114,6 +116,10 @@ flowchart LR
 4. **官方包待跟进** — 入库日仅技术报告与 arXiv。
 5. 评测选型见 [embodied-eval 闭环](../queries/embodied-eval-benchmark-selection-loop.md)。
 
+## 局限与风险
+
+结论是这五个模型在指定仿真物性变化下受损；不能从外观随机结果替代接触物理鲁棒性或真机验收。
+
 ## 关联页面
 
 - [RoboTwin 2.0](./robotwin.md)
@@ -129,5 +135,7 @@ flowchart LR
 - [RoboTwin 2.0 论文](https://arxiv.org/abs/2506.18088)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-267-paper-robotwin-phys.md)：表 1 Physical Random 在原有随机维度上再抽样 13 个物性参数；Fast-WAM 成功率 44.24%，π0.5 为 31.60%。结论是这五个模型在指定仿真物性变化下受损；不能从外观随机结果替代接触物理鲁棒性或真机验收。
 
 - [RoboTwin-Phys 论文归档](../../sources/papers/robotwin_phys_arxiv_2609_26292.md)

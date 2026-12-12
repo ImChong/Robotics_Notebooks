@@ -2,14 +2,17 @@
 type: entity
 tags: ['paper', 'manipulation', 'bimanual', 'long-horizon', 'assembly']
 status: complete
-updated: 2026-09-24
+updated: 2026-12-12
 arxiv: "2609.28281"
 related:
   - ../tasks/manipulation.md
   - ../methods/imitation-learning.md
   - ../concepts/contact-dynamics.md
   - ../overview/embodied-13-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-179.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-179.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-21_25.md
   - ../../sources/papers/brickcraft-duo_arxiv_2609_28281.md
   - ../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md
@@ -93,6 +96,20 @@ flowchart TD
 2. 核心机制：对称共享与角色分配学 reusable skills；稳定性推理组合 skill graph；HITL 修正薄弱步骤。…
 3. 部署前核对任务协议与硬件条件，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+分别统计装配阶段和完整结构，固定回合与干预协议。
+
+## 局限与风险
+
+极少量结构和试次不能代表长程装配稳定性。
+
+### 原文核对：证据与适用边界
+
+表 I 的短任务 Snake 初始技能组合为 5/5，更长结构成功明显降低，作者对欠佳步骤局部补示范。
+
+极少量结构和试次不能代表长程装配稳定性。
+
 ## 关联页面
 
 - [Manipulation](../tasks/manipulation.md)
@@ -101,6 +118,8 @@ flowchart TD
 - [Embodied 13 Papers Technology Map](../overview/embodied-13-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-179.md)
 
 - [13 篇盘点（公众号）](../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md)
 - [BrickCraft-Duo: Efficient Dual-Arm Skill Learning and Refinement for Compositional Long-Horizon Assembly](../../sources/papers/brickcraft-duo_arxiv_2609_28281.md)

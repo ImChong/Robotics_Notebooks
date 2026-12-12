@@ -3,7 +3,7 @@ type: entity
 project_id: dsp-supervised-play
 tags: [paper, dexterous-manipulation, world-model, behavior-cloning, mpc]
 status: complete
-updated: 2026-10-19
+updated: 2026-12-12
 arxiv: "2610.22340"
 project: https://play-policy.github.io/
 code: https://github.com/FAR-hands/play_policy
@@ -12,7 +12,10 @@ related:
   - ../methods/generative-world-models.md
   - ../concepts/contact-rich-manipulation.md
   - ./paper-vam-value-as-memory.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-213.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-213.md
   - ../../sources/papers/dsp_arxiv_2610_22340.md
   - ../../sources/sites/dsp-play-policy.md
   - ../../sources/repos/dsp-play-policy.md
@@ -90,6 +93,10 @@ sequenceDiagram
 
 演示视频中的朝向球、日历和点阵是示意或类比元素，视频已标注；不应当作方法中的独立模块或实际测量工具。
 
+## 工程实践
+
+把示范训练、自动采集、模型预测控制分别计量。
+
 ## 局限与风险
 
 - 公开仓库重点是模拟手内方块重定向，不应把仿真代码覆盖范围等同于所有论文真实机器人设置。
@@ -116,6 +123,12 @@ DSP 的独特处在于 play policy 同时承担“采数据”和“给 MPC 提�
 3. 阅读数据效率数字时，确认 RL 基线、任务与交互预算是否匹配。
 4. 目前应把官方公开实现理解为仿真复现入口；真实机器人结果仍需按论文协议评估。
 
+### 原文核对：证据与适用边界
+
+表 I Push-T 成功标准用两个重叠阈值，表 II RGB 重定向用姿态误差；两表不可混比。
+
+最初人类试玩不是全部训练交互；结果依赖模型及任务。
+
 ## 关联页面
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，理解示范数据如何用于策略训练。
@@ -125,6 +138,8 @@ DSP 的独特处在于 play policy 同时承担“采数据”和“给 MPC 提�
 - [接触丰富操作](../concepts/contact-rich-manipulation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-213.md)
 
 - [DSP 论文归档](../../sources/papers/dsp_arxiv_2610_22340.md)
 - [项目页与开源状态](../../sources/sites/dsp-play-policy.md)

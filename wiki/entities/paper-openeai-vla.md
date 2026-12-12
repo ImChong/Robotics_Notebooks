@@ -21,6 +21,8 @@ sources:
   - ../../sources/repos/openeai_vla.md
   - ../../sources/blogs/wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md
 summary: "OpenEAI-VLA（arXiv:2606.03392）：开源 6+1 DoF OpenEAI-Arm + Qwen3-VL-4B Diffusion Transformer VLA；两阶段仅用公开数据集预训练/后训练，对标 π₀ 成功率。"
+original:
+  - ../../sources/papers/next500-20261212-rank-301.md
 ---
 
 # OpenEAI-VLA（arXiv:2606.03392）
@@ -39,6 +41,14 @@ summary: "OpenEAI-VLA（arXiv:2606.03392）：开源 6+1 DoF OpenEAI-Arm + Qwen3
 | VLA | Vision-Language-Action | 视觉–语言–动作策略 |
 | DoF | Degrees of Freedom | 自由度 |
 | VLM | Vision-Language Model | 视觉–语言骨干 |
+
+## 工程实践
+
+平台材料可复现性与动作成功率是独立问题，须固定桌面任务版本与采集本体。
+
+## 局限与风险
+
+平台材料可复现性与动作成功率是独立问题，须固定桌面任务版本与采集本体。
 
 ## 为什么重要
 
@@ -127,3 +137,12 @@ flowchart TD
 - [arXiv PDF](https://arxiv.org/pdf/2606.03392)
 - [代码](https://github.com/sii-research/ORoboSoul)
 
+
+
+## 一手证据核对：表 1、3–5 与硬件数据
+
+OpenEAI-Platform 同时介绍开放硬件、采集数据与策略；表 3 固定 OpenEAI-Arm 采集的桌面任务，表 4–5 另评插值与架构。
+
+平台材料可复现性与动作成功率是独立问题，须固定桌面任务版本与采集本体。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-301.md)。

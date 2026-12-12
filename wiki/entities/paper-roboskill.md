@@ -10,19 +10,23 @@ tags:
   - skill-learning
   - open-source
 status: complete
-updated: 2026-10-30
+updated: 2026-12-12
 related:
   - ../tasks/manipulation.md
   - ../methods/reinforcement-learning.md
 sources:
+  - ../../sources/papers/health-rank500-346-roboskill.md
   - ../../sources/papers/roboskill_arxiv_2609_37810.md
   - ../../sources/repos/roboskill.md
 summary: "RoboSkill 将具身智能体的探索、执行反馈与技能库进化接成闭环，并用触觉和可复用代码帮助后续任务降低探索与执行开销。"
+original: ../../sources/papers/health-rank500-346-roboskill.md
 ---
 
 # RoboSkill：Explore, Execute, Evolve
 
-**一句话定义：** RoboSkill 让具身智能体把任务探索和执行经验整理成可复用技能，再用于后续任务的探索与执行，形成“探索—执行—进化”循环。
+## 一句话定义
+
+RoboSkill 让具身智能体把任务探索和执行经验整理成可复用技能，再用于后续任务的探索与执行，形成“探索—执行—进化”循环。
 
 ## 英文缩写速查
 
@@ -137,12 +141,20 @@ sequenceDiagram
 - 仓库是论文执行路径的 source-only 发布。完整数值复现还需要相应模型版本和等效 GPU 资源；实验结果、视频和生成技能不在仓库中。
 - 触觉反馈与代码复用分别带来传感器、执行安全和代码验证方面的工程要求；摘要没有提供这些细节的完整实现说明。
 
+## 一手资料复核
+
+§3.4 在会话结束时集中回顾执行记录，技能包同时保存文字、实际代码和支持记录；实验每个新任务最多选 3 个相关包。
+
+同任务换种子的主结果不代表跨任务迁移；代码、技能与实验历史的发布范围不同。
+
 ## 关联页面
 
 - [Manipulation 操作任务](../tasks/manipulation.md)
 - [Reinforcement Learning 强化学习](../methods/reinforcement-learning.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-346-roboskill.md)
 
 - [论文来源归档](../../sources/papers/roboskill_arxiv_2609_37810.md)
 - [官方仓库导航](../../sources/repos/roboskill.md)

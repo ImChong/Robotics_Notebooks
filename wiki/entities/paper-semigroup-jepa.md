@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-models, jepa, physics-generalization, mujoco]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.10464"
 code: https://github.com/sg-jepa/sg-jepa
 related:
@@ -11,9 +11,11 @@ related:
   - ../tasks/manipulation.md
   - ../overview/vlm-manipulation-11-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound200-20261212-274-paper-semigroup-jepa.md
   - ../../sources/papers/semigroup-jepa_arxiv_2609_10464.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vlm_manipulation_2026-09-10.md
 summary: "重力条件化 latent rollout + SIGReg，测试零样本物理泛化；sg-jepa/sg-jepa 与 HF 权重已开源。"
+original: ../../sources/papers/inbound200-20261212-274-paper-semigroup-jepa.md
 ---
 
 # Semigroup-JEPA（arXiv:2609.10464）
@@ -98,6 +100,14 @@ sequenceDiagram
 2. 开源结论：**已开源**。
 3. 选型时对照 [11 篇地图](../overview/vlm-manipulation-11-papers-technology-map.md) 中相邻节点，避免重复造页。
 
+## 工程实践
+
+附录 H.3 的反例区分了在已覆盖控制条件上的半群一致性与未见控制条件外推；Theorem H.9 明确仅加入条件输入不能保证外推。
+
+## 局限与风险
+
+不能把半群一致或单步误差好直接当作任意预测步长的稳定性证明，也不能据此假定长预测一定改进。
+
 ## 关联页面
 
 - [VLM 与操作 11 篇技术地图](../overview/vlm-manipulation-11-papers-technology-map.md)
@@ -106,6 +116,8 @@ sequenceDiagram
 - [Manipulation](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-274-paper-semigroup-jepa.md)：附录 H.3 的反例区分了在已覆盖控制条件上的半群一致性与未见控制条件外推；Theorem H.9 明确仅加入条件输入不能保证外推。不能把半群一致或单步误差好直接当作任意预测步长的稳定性证明，也不能据此假定长预测一定改进。
 
 - [semigroup-jepa_arxiv_2609_10464.md](../../sources/papers/semigroup-jepa_arxiv_2609_10464.md)
 - [wechat 11篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_vlm_manipulation_2026-09-10.md)

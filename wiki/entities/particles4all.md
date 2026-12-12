@@ -2,7 +2,7 @@
 type: entity
 tags: [software, simulation, webgpu, pbd, particle-physics, fluid, rigid-body, browser, open-source, independent-maintainer]
 status: complete
-updated: 2026-09-13
+updated: 2026-12-12
 code: https://github.com/matsuoka-601/Particles4All
 related:
   - ./tidewater.md
@@ -12,8 +12,10 @@ related:
   - ../concepts/differentiable-simulation.md
   - ./genesis-world-10.md
 sources:
+  - ../../sources/repos/inbound200-20261212-296-particles4all.md
   - ../../sources/repos/particles4all.md
 summary: "Particles4All：浏览器 WebGPU 实时统一粒子物理——流体与刚体同为粒子，在同一 PBD 约束环中求解；含浮力、表面张力、各向异性核流体表面与 screen-space narrow-range 渲染；零构建 ES modules + WGSL。"
+original: ../../sources/repos/inbound200-20261212-296-particles4all.md
 ---
 
 # Particles4All
@@ -125,6 +127,8 @@ sequenceDiagram
 - [Engineering Simulation and Verification Workflow · 工程仿真建模与验证流程](../methods/engineering-simulation-workflow.md)：Particles4All 在同一 PBD 约束环中建模刚体与流体粒子的浮力和接触耦合，可用于实时工程物理原型验证。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/repos/inbound200-20261212-296-particles4all.md)：README 将液体与刚体作为粒子集合在一套约束求解器中处理；平滑液面另经屏幕空间重建。index.html 的质量档控制逐像素 pass 分辨率而非改变液体动力学。原文明确有实现文档 TODO；浏览器中视觉上的浮力不能替代链接给出的流体方法的数值验证。
 
 - [Particles4All 仓库归档](../../sources/repos/particles4all.md)
 

@@ -14,6 +14,8 @@ sources:
   - ../../sources/repos/lcroy-tod4ir.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-09-04.md
 summary: "IRWOZ 2.0（arXiv:2609.04030，奥尔堡大学）：LLM 增强 + 人工修正的工业机器人任务型对话数据，4 域 390 段；GPT-2 BLEU-4 0.1651→0.5604；数据在 IEEE Dataport，旧 ToD4IR 仓仍停留在 2022。"
+original:
+  - ../../sources/papers/next500-20261212-rank-265.md
 ---
 
 # IRWOZ 2.0：工业机器人对话数据集
@@ -41,6 +43,10 @@ summary: "IRWOZ 2.0（arXiv:2609.04030，奥尔堡大学）：LLM 增强 + 人�
 | 模态 | 文本对话 + dialogue state 标注（非视觉/运动） |
 | 许可证 | IEEE Dataport 发布；以平台页为准 |
 | 重定向就绪度 | 不适用（语言槽位数据，无人体/机器人运动轨迹） |
+
+## 核心原理
+
+句长统计分别按用户发言、任务规划等文本单元展示，第三表才比较三个模型架构的表现。
 
 ## 为什么重要
 
@@ -144,3 +150,12 @@ IRWOZ 2.0 官方数据包以 IEEE Dataport 为准。
 
 - [arXiv:2609.04030](https://arxiv.org/abs/2609.04030)
 - [ToD4IR GitHub](https://github.com/lcroy/ToD4IR)
+
+
+## 一手证据核对：表 1–3 与数据构建说明
+
+句长统计分别按用户发言、任务规划等文本单元展示，第三表才比较三个模型架构的表现。
+
+对话语料和模型输出不等于工业机器人控制器的实际执行验证；需记录拆分维度与场景覆盖。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-265.md)。

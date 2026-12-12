@@ -10,13 +10,16 @@ tags:
   - datasets
   - llm-agents
 status: complete
-updated: 2026-10-23
+updated: 2026-12-12
 related:
   - ./paper-player-1.md
   - ../concepts/ai-agent-evaluation.md
   - ../concepts/deep-rl-game-milestones.md
   - ./paper-gamescaling.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-233.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-233.md
   - ../../sources/papers/gamehorizon_suite_arxiv_2609_25001.md
   - ../../sources/sites/gamehorizon-suite.md
   - ../../sources/repos/tencentarc-gamehorizon.md
@@ -108,6 +111,12 @@ flowchart TD
 - MCQ 测量选择题中的理解，不等价于连续实际控制；在线任务的成功也受模型、提示、动作接口和游戏状态影响。
 - 多步骤任务失败可能来自感知、记忆、分解、动作执行或环境噪声。分层指标帮助定位，但不自动识别唯一因果原因。
 
+### 原文核对：证据与适用边界
+
+表 1 汇总 21 款游戏共约 5,000 小时的录屏；标注有效率是过滤后的比例，并非代理游戏成功率。
+
+游戏结果不等于真实环境机器人行为。
+
 ## 关联页面
 
 - [Player-1：从合成经验中学习游戏控制](paper-player-1.md)
@@ -118,6 +127,8 @@ flowchart TD
 - [Embodied Agent Benchmarking · 具身智能体评测方法](../methods/embodied-agent-benchmarking.md)：GameHorizon Suite 将短时操作、中期目标与长程策略拆分为可逐层核验的任务，为具身及交互智能体的分层评测设计提供对照参考。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-233.md)
 
 - [GameHorizon Suite 论文来源归档](../../sources/papers/gamehorizon_suite_arxiv_2609_25001.md)
 - [GameHorizon Suite 项目页归档](../../sources/sites/gamehorizon-suite.md)

@@ -1,16 +1,18 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-10-12
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/sites/rank500-20261212-481.md
 sources:
+  - ../../sources/sites/rank500-20261212-481.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/being-m0.md
-summary: "智在无界 开源项目 Being-M0（动作重定向）：动作重定向：人体/MoCap 动作映射为目标本体训练参考…"
+summary: "Being-M0：百万级人体动作数据及大模型文本动作生成研究，公开论文，仓库说明计划释放实现与部分数据。"
 institutions:
   - beingbeyond
 ---
@@ -19,7 +21,7 @@ institutions:
 
 ## 一句话定义
 
-**Being-M0** 是 [智在无界](https://github.com/BeingBeyond) 公开的 **动作重定向** 开源项目：动作重定向：人体/MoCap 动作映射为目标本体训练参考
+Being-M0 是基于 MotionLib 与离散动作表示的文本动作生成研究，不等同于目标本体重定向工具。
 
 ## 英文缩写速查
 
@@ -54,6 +56,12 @@ flowchart LR
 
 **不适用。** 经核查 [BeingBeyond/Being-M0](https://github.com/BeingBeyond/Being-M0)（`main` 分支，共 103 个文件），仓库仅包含 `README.md` 与 `docs/` 下的静态项目主页资源（`docs/index.html`、CSS/JS、配图与展示 GIF）；`README.md` 在 `## Code` 节声明“We will release our code and part of our dataset soon.”，仓库内尚无动作生成、动作重定向、数据预处理或模型推理的可运行代码与脚本入口，无法绘制基于源码的运行时序图。
 
+## 原文边界核对
+
+ICML 2025 表 2 中 13B 条件下 MotionLib-eval 的 R@1 从 0.124（0.08M）增至 0.185（1.2M）；同样训练量下的 7B 为 0.171。
+
+这是该基准的动作检索对齐指标，不是机器人跟踪。项目仓说明代码和部分数据计划释放，不把论文公开等同于全量可复现。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `Being-M0` 仓库并核对 README 许可与依赖。
@@ -63,7 +71,7 @@ flowchart LR
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 关联页面
 
@@ -75,6 +83,8 @@ flowchart LR
 - [GMR 动作重定向](../methods/motion-retargeting-gmr.md)：对照跨本体的运动映射。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/sites/rank500-20261212-481.md)
 
 - [Being-M0 源码归档](../../sources/repos/being-m0.md)（<https://github.com/BeingBeyond/Being-M0>）
 

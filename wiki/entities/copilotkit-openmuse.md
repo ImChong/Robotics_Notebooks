@@ -9,12 +9,15 @@ tags:
   - copilotkit
   - ag-ui
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 related:
   - ./hermes-agent.md
   - ./deep-agents.md
   - ./openclaw.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-137.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-137.md
   - ../../sources/repos/copilotkit-openmuse.md
 summary: "OpenMuse 是 CopilotKit 构建的开源个人代理应用：以 AG-UI 连接跨端客户端和服务端 agent runtime，通过持久任务 worker、浏览器、可选 Linux 工作区及行动审阅执行多步工作；Alpha 阶段，面向机器人可作上层任务代理架构参考，不提供机器人控制能力。"
 ---
@@ -36,6 +39,10 @@ summary: "OpenMuse 是 CopilotKit 构建的开源个人代理应用：以 AG-UI 
 | PDF | Portable Document Format | OpenMuse 可导入、填写、预览和导出的文档格式 |
 | OAuth | Open Authorization | Gmail / Calendar 等 Google 连接器使用的授权机制 |
 
+## 为什么重要
+
+区分历史项目、OpenBot 外观组件和当前运行能力。
+
 ## 核心结构
 
 官方 README 将实现划分为跨端客户端、服务端 agent runtime、持久任务 worker、数据存储、浏览器 worker、可选 Linux computer 与连接器：
@@ -55,6 +62,10 @@ summary: "OpenMuse 是 CopilotKit 构建的开源个人代理应用：以 AG-UI 
 OpenMuse 将短交互式对话与可恢复的后台任务放在同一应用中。一个典型闭环是：用户提交目标，agent 需要时请求输入或提出行动，worker 使用浏览器/文件等工具执行，系统记录进度与结果，用户可以审阅并接续工作。
 
 对机器人开发者，它适合作为**高层任务代理与交互工作台**的架构参考，例如任务委派、浏览器/文档工具、行动审阅和执行收据。它本身不包含 ROS、机器人感知、运动规划或实时控制接口；真机能力需要另行开发并置于独立安全边界内。
+
+## 核心原理
+
+维护者标注独立 OpenFuse 已停更并作为外观合入 OpenBot；历史 README 保留独立浏览器与容器机制。
 
 ## 工程实践
 
@@ -111,6 +122,16 @@ sequenceDiagram
 
 图依据：CopilotKit/OpenMuse@a4944f4，读过 README.md、package.json（scripts）、apps/server/src/index.ts、agent.ts、app.ts（路由与 /api/copilotkit 段）、engine/conversation.ts（run 起始与 browse_web / search_web 等工具定义片段）、engine/tanstack-agent.ts（函数清单）、engine/worker.ts（tick / run 开头）、browser.ts（fetch 处）、apps/worker/src/index.ts、server.ts（路由）、browser.ts（chromium 启动处）；任务 worker 如何调用具体浏览器/计算机工具、ConversationAgent.run 的完整流程及 mobile 端调用未读，故未画。
 
+## 局限与风险
+
+同一入口发生改名及迁移，不能用历史演示证明新版的所有能力。
+
+### 原文核对：证据与适用边界
+
+维护者标注独立 OpenFuse 已停更并作为外观合入 OpenBot；历史 README 保留独立浏览器与容器机制。
+
+同一入口发生改名及迁移，不能用历史演示证明新版的所有能力。
+
 ## 关联页面
 
 - [Hermes Agent](./hermes-agent.md)
@@ -120,6 +141,8 @@ sequenceDiagram
 - [Agent Tool-use Interface · 智能体工具调用接口](../methods/agent-tool-use-interface.md)：参考通过 AG-UI、浏览器 worker 与隔离 Linux 工作区向智能体提供受控工具接口。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-137.md)
 
 - [OpenMuse 仓库归档](../../sources/repos/copilotkit-openmuse.md)
 - [OpenMuse 官方 README](https://github.com/CopilotKit/OpenMuse/blob/main/README.md)

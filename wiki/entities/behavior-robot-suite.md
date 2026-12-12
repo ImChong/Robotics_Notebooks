@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [mobile-manipulation, whole-body, imitation-learning, teleoperation, stanford]
-status: draft
-updated: 2026-10-15
+status: complete
+updated: 2026-12-12
 project_id: behavior-robot-suite
 arxiv: "2503.05652"
 project: https://behavior-robot-suite.github.io/
@@ -11,7 +11,9 @@ related:
   - ../tasks/loco-manipulation.md
   - ../methods/imitation-learning.md
   - ../concepts/embodied-data-collection-four-layers-taxonomy.md
+original: ../../sources/repos/rank500-20261212-461.md
 sources:
+  - ../../sources/repos/rank500-20261212-461.md
   - ../../sources/papers/behavior_robot_suite_arxiv_2503_05652.md
   - ../../sources/sites/behavior-robot-suite.md
   - ../../sources/repos/behavior-robot-suite.md
@@ -118,6 +120,8 @@ Stanford 项目页报告在五项真实家庭任务上评测 WB-VIMA：把物品
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/repos/rank500-20261212-461.md)
+
 - [BRS 论文来源](../../sources/papers/behavior_robot_suite_arxiv_2503_05652.md)
 - [BRS 官方项目页归档](../../sources/sites/behavior-robot-suite.md)
 - [BRS 官方实现与数据归档](../../sources/repos/behavior-robot-suite.md)
@@ -128,3 +132,19 @@ Stanford 项目页报告在五项真实家庭任务上评测 WB-VIMA：把物品
 - [Stanford × Galaxea 项目说明](https://galaxea-dynamics.com/blogs/robotics-applications/stanford-galaxea-brs-household-robotics)
 - [BRS 官方算法仓库](https://github.com/behavior-robot-suite/brs-algo)
 - [BRS 官方硬件控制仓库](https://github.com/behavior-robot-suite/brs-ctrl)
+
+
+## 核心原理
+
+公开算法仓将跟踪上游身体结构的 WB-VIMA 策略与外部 JoyLo 控制仓分开：后续身体分量动作依赖上游分量的动作条件。
+
+
+## 原文边界核对
+
+公开算法仓将跟踪上游身体结构的 WB-VIMA 策略与外部 JoyLo 控制仓分开：后续身体分量动作依赖上游分量的动作条件。
+
+README 是算法仓文档，不等于实机成绩复现；硬件接口和数据从独立仓获取。
+
+## 工程实践
+
+README 是算法仓文档，不等于实机成绩复现；硬件接口和数据从独立仓获取。

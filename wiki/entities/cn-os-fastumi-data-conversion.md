@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-499.md
 sources:
+  - ../../sources/repos/rank500-20261212-499.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/fastumi_data_conversion.md
 summary: "鹿明机器人 开源项目 FastUMI_Data_Conversion（数据集/Benchmark）：把FastUMI采集结果转换成下游训练或分析所需格式，连接原始记录与策略训练数据。…"
@@ -44,6 +46,12 @@ institutions:
 | 类别 | 数据集/Benchmark |
 | 官方组织 | https://github.com/LumosRobot |
 
+## 原文边界核对
+
+上游脚本以分目录的原始轨迹为输入，文档明确标出预期目录结构。
+
+转换前应分别检查相机帧和轨迹文件完整性；能转格式不代表策略可直接训练。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `FastUMI_Data_Conversion` 仓库并核对 README 许可与依赖。
@@ -53,7 +61,7 @@ institutions:
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 源码运行时序图
 
@@ -104,6 +112,8 @@ sequenceDiagram
 - [机器人策略学习流程](../methods/robot-policy-learning.md)：了解任务、训练信号与策略评估。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-499.md)
 
 - [FastUMI_Data_Conversion 源码归档](../../sources/repos/fastumi_data_conversion.md)（<https://github.com/LumosRobot/FastUMI_Data_Conversion>）
 

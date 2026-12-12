@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, visual-rl, sac, architecture, kaist, deepmind]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.07870"
 code: https://github.com/DAVIAN-Robotics/V-Simba
 related:
@@ -11,10 +11,12 @@ related:
   - ../concepts/rl-runner.md
   - ./paper-speedtuning.md
 sources:
+  - ../../sources/papers/health-rank500-388-v-simba.md
   - ../../sources/papers/v_simba_arxiv_2608_07870.md
   - ../../sources/repos/v-simba.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_2026-08-17.md
 summary: "V-Simba（RLC 2026，KAIST 等）：把 Simba 归一化与 pointwise conv 接到带数据增强的视觉 SAC。DMC / Adroit / Meta-World 对齐或超过 SOTA，算力低于 DrQ-v2。Apache-2.0 已开源。"
+original: ../../sources/papers/health-rank500-388-v-simba.md
 ---
 
 # V-Simba：视觉 RL 的样本效率也可以来自网络结构
@@ -127,6 +129,12 @@ sequenceDiagram
 - Adroit/Meta-World 依赖旧版 mujoco-py，环境安装比 DMC 脆。
 - 架构收益是否迁移到真机视觉操作未在本文验证。
 
+## 一手资料复核
+
+表1的消融各用三个种子，DMC 是回报、Adroit 和 MetaWorld 是成功率；去除归一化层使综合分下降。
+
+不能把不同量纲合成指标当作单个环境的成功率。
+
 ## 关联页面
 
 - [SAC](../methods/sac.md)
@@ -135,6 +143,8 @@ sequenceDiagram
 - [SpeedTuning](./paper-speedtuning.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-388-v-simba.md)
 
 - [V-Simba 论文摘录](../../sources/papers/v_simba_arxiv_2608_07870.md)
 - [代码仓归档](../../sources/repos/v-simba.md)

@@ -2,15 +2,17 @@
 type: entity
 tags: [paper, humanoid, locomotion]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2610.00718"
 related:
   - ../tasks/locomotion.md
   - ../tasks/loco-manipulation.md
   - ../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md
 sources:
+  - ../../sources/papers/health-rank500-381-toward-humanoid-robots-in-construction.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "结合XR上身控制与脚踏式行走控制，在工具运输和墙面涂刷任务中进行量化验证"
+original: ../../sources/papers/health-rank500-381-toward-humanoid-robots-in-construction.md
 ---
 
 # 迈向建筑施工人形机器人：遥操作可行性研究
@@ -93,6 +95,12 @@ flowchart LR
 | 方法主线 | 结合XR上身控制与脚踏式行走控制，在工具运输和墙面涂刷任务中进行量化验证 | 直接策略、模型/规划或学习式控制基线 |
 | 证据边界 | 综述提要；以原文评测表和消融为准 | 相同机器人、相同场景、相同成功标准 |
 
+## 一手资料复核
+
+表Ⅱ按每名操作者10次汇报；两名操作者运输工具均100%、刷漆均80%，刷漆成功要求覆盖至少90%纸面。
+
+两名操作者、两个受控任务的试验不能外推到建筑工地自治与安全。
+
 ## 关联页面
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇](../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md)
@@ -100,6 +108,8 @@ flowchart LR
 - [Loco-manipulation](../tasks/loco-manipulation.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-381-toward-humanoid-robots-in-construction.md)
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md)
 - [arXiv:2610.00718](https://arxiv.org/abs/2610.00718)

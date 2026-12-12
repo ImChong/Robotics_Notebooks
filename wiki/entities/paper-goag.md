@@ -2,14 +2,17 @@
 type: entity
 tags: [paper, dexterous-grasping, object-agnostic, generative-model, cea-list]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.19759"
 related:
   - ../concepts/dexterous-kinematics.md
   - ./paper-cotograsp.md
   - ../tasks/manipulation.md
   - ../overview/video-contact-control-10-papers-technology-map.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-218.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-218.md
   - ../../sources/papers/goag_arxiv_2608_19759.md
   - ../../sources/sites/goag-cea-list.md
   - ../../sources/blogs/wechat_embodied_station_video_contact_control_10_papers_2026-08-22.md
@@ -36,6 +39,10 @@ summary: "GOAG（arXiv:2608.19759，IROS 2026）：只学夹爪接触流形，�
 
 - 纳入 [具身智能小站 2026-08-22 十篇盘点](../../sources/blogs/wechat_embodied_station_video_contact_control_10_papers_2026-08-22.md) 的「视频→接触→控制→VLA 持续学习」主线。
 - 开源状态（入库日）：**未开源**。
+
+## 核心原理
+
+GOAG 在训练时学习抓手可接触表面分布，物体几何在推理时参与匹配；图 5 的实物实验采用 Allegro Hand。
 
 ## 核心信息
 
@@ -86,11 +93,27 @@ flowchart LR
 - [manipulation](../tasks/manipulation.md)
 - [视频–接触–控制 10 篇技术地图](../overview/video-contact-control-10-papers-technology-map.md)
 
+## 工程实践
+
+换抓手时记录训练所面向的运动学结构，并分别评估候选几何可行性、实物稳定性。
+
+## 局限与风险
+
+对未见物体的结果不等于无需任何适配即可换不同指型或执行器。
+
+### 原文核对：证据与适用边界
+
+GOAG 在训练时学习抓手可接触表面分布，物体几何在推理时参与匹配；图 5 的实物实验采用 Allegro Hand。
+
+对未见物体的结果不等于无需任何适配即可换不同指型或执行器。
+
 ## 关联页面
 
 - [机器人操作系统与末端执行器](../methods/robotic-manipulation-systems.md)：了解机械臂、末端与控制接口。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-218.md)
 
 - [goag_arxiv_2608_19759](../../sources/papers/goag_arxiv_2608_19759.md)
 - [goag-cea-list](../../sources/sites/goag-cea-list.md)

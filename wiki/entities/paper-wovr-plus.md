@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, world-model, reinforcement-learning, grpo, flow-matching, robotwin, pi05, tsinghua]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-12
 topic: world-models
 project_id: wovr-plus
 arxiv: "2610.17922"
@@ -15,9 +15,11 @@ related:
   - ../concepts/flow-matching-embodied-policy.md
   - paper-rcl-2602-13977-wovr-world-models-as-reliable-simulators-for-pos.md
 sources:
+  - ../../sources/papers/health-rank500-399-wovr-plus.md
   - ../../sources/papers/wovr_plus_arxiv_2610_17922.md
   - ../../sources/sites/wovr-plus-project.md
 summary: "WoVR+（arXiv:2610.17922）：多视角 + 本体感觉对齐的动作条件世界模型当模拟器，块级共享噪声保持探索又限抖动，阶段局部想象训练做长程 VLA 的 GRPO；RoboTwin +21.09%、真机六任务 39.2%→55.8%、手机包装 30%→75%；项目页无代码链接。"
+original: ../../sources/papers/health-rank500-399-wovr-plus.md
 ---
 
 # WoVR+：把世界模型当作可靠模拟器优化 VLA
@@ -25,6 +27,10 @@ summary: "WoVR+（arXiv:2610.17922）：多视角 + 本体感觉对齐的动作�
 **WoVR+ 用动作条件视频世界模型替代真机交互，在想象里对 π0.5 这类流式 VLA 做 GRPO；靠 VLA 对齐的多视角 / 本体感觉接口、动作块级噪声、阶段局部训练，抑制幻觉与长程误差累积。**
 
 论文 *WoVR+: World Model as Reliable Simulator for Versatile VLA Policy Optimization with RL*（[arXiv:2610.17922](https://arxiv.org/abs/2610.17922)，[项目页](https://youmo445.github.io/WoVR_Plus.github.io/)）。前作索引见 [WoVR 清单页](paper-rcl-2602-13977-wovr-world-models-as-reliable-simulators-for-pos.md)。
+
+## 一句话定义
+
+把长时任务按阶段拆分以减少全局世界模型滚动误差。
 
 ## 英文缩写速查
 
@@ -129,6 +135,12 @@ flowchart TB
 - 世界模型幻觉仍可能在分布外状态出现（推测，论文以相关性间接验证）。
 - 开源缺口：截至 2026-10-17 无仓库。
 
+## 一手资料复核
+
+论文将 WoVR 的 KIR 单任务级关键帧作为对照；后续阶段化方法只对局部有效片段计入策略目标。
+
+模型生成状态随时间漂移，局部回合不能保证长时闭环。
+
 ## 关联页面
 
 - [VLA](../methods/vla.md) — 被优化的策略族
@@ -139,6 +151,8 @@ flowchart TB
 - [WoVR 前作清单页](paper-rcl-2602-13977-wovr-world-models-as-reliable-simulators-for-pos.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-399-wovr-plus.md)
 
 - [wovr_plus_arxiv_2610_17922.md](../../sources/papers/wovr_plus_arxiv_2610_17922.md) — 论文摘录与开源核查
 - [wovr-plus-project.md](../../sources/sites/wovr-plus-project.md) — 项目页归档

@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-547.md
 sources:
+  - ../../sources/repos/rank500-20261212-547.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/robosplatter.md
 summary: "地平线 开源项目 RoboSplatter（仿真环境）：官方仿真环境与模型接入：联调、策略回放与 Sim2Sim 验证…"
@@ -44,6 +46,12 @@ institutions:
 | 类别 | 仿真环境 |
 | 官方组织 | https://github.com/HorizonRobotics |
 
+## 原文边界核对
+
+上游将 3D Gaussian splatting 渲染与 RGB/深度等仿真传感器分开提供，资产另外下载。
+
+渲染外观和接触动力学是两项指标；未验证真机迁移。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `RoboSplatter` 仓库并核对 README 许可与依赖。
@@ -53,7 +61,7 @@ institutions:
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 源码运行时序图
 
@@ -104,6 +112,8 @@ sequenceDiagram
 - [机器人软件系统集成](../methods/robot-software-integration.md)：对照仿真与软件模块的接口。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-547.md)
 
 - [RoboSplatter 源码归档](../../sources/repos/robosplatter.md)（<https://github.com/HorizonRobotics/RoboSplatter>）
 

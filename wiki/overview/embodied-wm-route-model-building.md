@@ -2,11 +2,13 @@
 type: overview
 tags: [world-models, category-hub, survey, embodied-wm-six-routes]
 status: complete
-updated: 2026-08-25
+updated: 2026-12-12
 summary: "具身世界模型六路线 · 模型构建型 — 学习并验证世界预测器本身；输出侧重预测精度、物理一致性与 rollout。"
 related:
   - ./embodied-wm-six-routes-technology-map.md
   - ../methods/generative-world-models.md
+original:
+  - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
 sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
 ---
@@ -84,6 +86,9 @@ flowchart LR
 - [Generative World Models](../methods/generative-world-models.md)
 
 ## 参考来源
+
+- [原文核对](../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md)
+- 原刊模型构建型一节按结构化动力学、动作条件视频、世界先验串起代表类别；Matrix-Game 3.5 的相机条件可交互不等于机器人动作闭环。
 
 - [wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md](../../sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md)
 

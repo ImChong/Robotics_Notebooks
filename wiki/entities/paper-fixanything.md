@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, cmu, novel-view-synthesis, 3dgs, nerf, video-diffusion, eccv-2026]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.23549"
 code: https://github.com/kvuong2711/fix-anything
 related:
@@ -11,7 +11,10 @@ related:
   - ../methods/generative-world-models.md
   - ../concepts/video-as-simulation.md
   - ./paper-legs-embodied-gaussian-splatting-vla.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-222.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-222.md
   - ../../sources/papers/fixanything_arxiv_2608_23549.md
   - ../../sources/sites/fix-anything-github-io.md
   - ../../sources/repos/fix-anything.md
@@ -41,6 +44,10 @@ summary: "FixAnything（ECCV 2026，arXiv:2608.23549，CMU）：Wan2.1-I2V-14B +
 - **统一 specialist 族：** 以往 3DGS-Enhancer、Difix3D+、ViewCrafter 等多针对单一表示或需定制架构；FixAnything **同一 LoRA** 处理 NeRF / 3DGS / mesh / 稀疏 COLMAP 点云。
 - **数据与算力友好：** 依赖 [Wan2.1-I2V-14B](./paper-wan-video.md) 预训练先验，**20 条配对视频** 即可有效清理；SFT 3000 iter 单卡 H100。
 - **机器人 / Real2Sim 读法：** 稀疏捕获的 3DGS / mesh 渲染质量直接限制 [LEGS](./paper-legs-embodied-gaussian-splatting-vla.md)、[R2S-EGO](./paper-r2s-ego.md) 等管线的视觉资产上限；本文提供 **后处理增强** 路径，与「重建阶段正则」正交。
+
+## 核心原理
+
+表 1 的四种输入表示含 NeRF、3DGS、网格与稀疏 SfM 点；一个共享视频生成模型执行修复。
 
 ## 核心信息
 
@@ -157,6 +164,21 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-222.md)
+
 - [FixAnything 论文摘录](../../sources/papers/fixanything_arxiv_2608_23549.md)
 - [FixAnything 项目页](../../sources/sites/fix-anything-github-io.md)
 - [kvuong2711/fix-anything 代码仓](../../sources/repos/fix-anything.md)
+
+
+### 原文核对：证据与适用边界
+
+表 1 的四种输入表示含 NeRF、3DGS、网格与稀疏 SfM 点；一个共享视频生成模型执行修复。
+
+视觉一致性不是物理模型或几何真值。
+
+## 关联页面
+
+- [关联条目](./paper-wan-video.md)
+- [关联条目](./paper-r2s-ego.md)
+- [关联条目](../methods/generative-world-models.md)

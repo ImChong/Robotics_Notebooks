@@ -19,11 +19,17 @@ sources:
   - ../../sources/papers/omnidex_arxiv_2610_11194.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
 summary: "OmniDex（arXiv:2610.11194）：seed-and-filter 生成 2.6M 杂乱场景、0.4B 场景级抓取真值的 Shadow Hand 基准；扩散抓取模型加 Soft WTA、可微物理损失与物理排序，D_std 已见/未见物体 SR_scene 33.60/40.15；无公开代码。"
+original:
+  - ../../sources/papers/next500-20261212-rank-294.md
 ---
 
 # OmniDex
 
 **OmniDex**（*Scaling Dexterous Hand Grasping to Diverse Cluttered Scenes*，arXiv:2610.11194）同时给出一个杂乱场景灵巧抓取基准（超过 2.6M 场景、约 0.4B 场景级抓取真值）和一个扩散式抓取模型：用 Soft Winner-Takes-All 处理抓取多模态，用可微物理损失和推理期物理排序修正末端接触。
+
+## 一句话定义
+
+作者注明表 3 的对手在相同 OmniDex 划分上重训，并非零样本；表 4 才固定方法比较不同训练集比例。
 
 ## 英文缩写速查
 
@@ -146,3 +152,12 @@ flowchart TB
 - [arXiv HTML 全文](https://arxiv.org/html/2610.11194v1)
 - [DexGraspNet 页](./paper-rcl-2210-02697-dexgraspnet-a-large-scale-robotic-dexterous-gras.md)
 - [OpenDexGrasp 页](./paper-opendexgrasp.md)
+
+
+## 一手证据核对：表 1–5 与基准分割
+
+作者注明表 3 的对手在相同 OmniDex 划分上重训，并非零样本；表 4 才固定方法比较不同训练集比例。
+
+需要统一视角、场景难度与抓取成功定义；仿真布置上的灵巧手抓取不等于一般真机性能。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-294.md)。

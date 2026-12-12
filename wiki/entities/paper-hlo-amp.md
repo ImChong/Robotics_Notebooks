@@ -12,9 +12,9 @@ related:
   - ../methods/hierarchical-reinforcement-learning.md
 sources:
   - ../../sources/papers/hlo_amp_arxiv_2611_05113.md
-original:
-  - ../../sources/papers/hlo_amp_arxiv_2611_05113.md
 summary: "HLO-AMP：在物体参与的场景中训练低层运动先验，再用高层策略完成 G1 双手箱体搬运。"
+original:
+  - ../../sources/papers/next500-20261212-rank-255.md
 ---
 
 # HLO-AMP: Hierarchical Loco-Manipulation from Object-Aware Motion Priors（基于物体感知运动先验的分层移动操作）
@@ -181,3 +181,12 @@ $$
 
 - [作者视频](https://youtu.be/viR_ULnRDQQ)
 - [ZEST: Zero-shot embodied skill transfer for athletic robot control（低层 LL 训练所依据的方法，DOI）](https://doi.org/10.1126/scirobotics.aec7695)
+
+
+## 一手证据核对：表 1、3、5 与 §5
+
+物体参与低层模仿训练；表 3 分开统计 20 秒协议的起吊阶段过渡与整项执行，而表 5 的部署状态可由机载传感或动捕取得。
+
+对照时记录是否用了动捕、物体几何以及载荷；不能把模仿阶段提升解释成任意物体的零样本鲁棒性。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-255.md)。

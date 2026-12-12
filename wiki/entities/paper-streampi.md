@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, streaming, temporal-modeling, libero, hku, ace-robotics]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.26067"
 related:
   - ../methods/vla.md
@@ -11,10 +11,12 @@ related:
   - ../overview/wam-vla-cross-embodiment-9-papers-technology-map.md
   - ./paper-pi05-open-world-vla.md
 sources:
+  - ../../sources/papers/health-rank500-371-streampi.md
   - ../../sources/papers/streampi_arxiv_2608_26067.md
   - ../../sources/sites/streampi.md
   - ../../sources/blogs/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md
 summary: "StreamPI（arXiv:2608.26067）：不增加参数，为单帧 VLA 注入流式时间记忆；LIBERO T=5 达 98.3%；官方仓计划 2026-08-30 公开。"
+original: ../../sources/papers/health-rank500-371-streampi.md
 ---
 
 # StreamPI
@@ -58,6 +60,10 @@ flowchart TB
   act[动作 chunk]
   unit --> bi --> ca --> kv --> act
 ```
+
+## 核心原理
+
+通过流式时间表征让 VLA 利用连续观测。
 
 ## 工程实践
 
@@ -104,6 +110,12 @@ flowchart TB
 - 相对 [π0.5](./paper-pi05-open-world-vla.md) 单帧范式：同权重可切单帧/多帧推理。
 - LIBERO 上相对 MemoryVLA / ST-π 的读法：StreamPI 报最高平均，但对比表来自项目页而非统一复现。
 
+## 一手资料复核
+
+表1按四个 LIBERO 子套件报告成败，表2的 CALVIN 指标是连续序列的分步成功概率，不是同一个平均。
+
+公开基准结果不能保证部署在不同硬件上的实时延迟与稳定性。
+
 ## 关联页面
 
 - [VLA](../methods/vla.md)
@@ -112,6 +124,8 @@ flowchart TB
 - [WAM / VLA / 跨本体 9 篇技术地图](../overview/wam-vla-cross-embodiment-9-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-371-streampi.md)
 
 - [streampi_arxiv_2608_26067](../../sources/papers/streampi_arxiv_2608_26067.md)
 - [streampi 项目页](../../sources/sites/streampi.md)

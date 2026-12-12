@@ -4,7 +4,7 @@ tags: [software, digital-human, streaming, webrtc, tts, llm, open-source, speech
 institutions:
   - independent-maintainer
 status: complete
-updated: 2026-10-01
+updated: 2026-12-12
 code: https://github.com/lipku/LiveTalking
 related:
   - ./metahuman.md
@@ -12,7 +12,10 @@ related:
   - ../tasks/teleoperation.md
   - ../concepts/character-animation-vs-robotics.md
   - ../concepts/motion-retargeting.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-155.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-155.md
   - ../../sources/repos/livetalking.md
   - ../../sources/sites/livetalking-ai.md
 summary: "LiveTalking（lipku，Apache-2.0）：实时流式交互数字人——LLM/TTS/口型推理/WebRTC 推流一体化；社区版已开源，预训练权重网盘分发，商业版闭源增强。"
@@ -42,6 +45,10 @@ summary: "LiveTalking（lipku，Apache-2.0）：实时流式交互数字人—�
 2. **与 3D 数字人路线对照：** [MetaHuman](./metahuman.md) 强调 **UE 内高保真 3D rig + MoCap**；LiveTalking 强调 **2D 视频 avatar + 实时口型**，部署门槛更低、GPU 推理路径清晰，但 **几何与物理不一致**。
 3. **全双工交互工程样本：** **可打断**、session 级 `sessionid`、动作编排（idle 视频）对设计 **语音助手 / 共语手势**（参见 [DiffSHEG](./paper-diffsheg.md) 的数字人语境）有参考价值。
 4. **开源边界清晰：** 社区版 **Apache-2.0 代码已开放**；权重与 avatar **网盘分发**；商业版能力（透明背景、唤醒词全语音等）**不在主仓**——选型时需按 [character-animation-vs-robotics](../concepts/character-animation-vs-robotics.md) 区分 **视觉层** 与 **控制层**。
+
+## 为什么重要
+
+分别记录音频、视频帧和输出传输的实际延迟。
 
 ## 核心信息
 
@@ -142,6 +149,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-155.md)
+
 - [LiveTalking 仓库归档](../../sources/repos/livetalking.md)
 - [LiveTalking.ai 项目页归档](../../sources/sites/livetalking-ai.md)
 - GitHub：<https://github.com/lipku/LiveTalking>
@@ -153,3 +162,16 @@ sequenceDiagram
 - [项目 FAQ](https://doc.livetalking.ai/docs/faq/) — 安装与 CUDA 常见问题
 - [MetaHuman](./metahuman.md) — 高保真 3D 数字人资产对照
 - [Wav2Lip 原论文](https://arxiv.org/abs/2008.10010) — 口型同步 baseline 背景
+
+
+### 原文核对：证据与适用边界
+
+支持的渲染后端与 WebRTC、RTMP 或虚拟摄像头传输是两个独立配置层。
+
+项目所列多并发不构成特定硬件上的性能保证。
+
+## 关联页面
+
+- [关联条目](./metahuman.md)
+- [关联条目](./paper-diffsheg.md)
+- [关联条目](../tasks/teleoperation.md)

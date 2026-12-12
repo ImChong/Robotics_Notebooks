@@ -25,6 +25,8 @@ sources:
   - ../../sources/repos/phyfilter.md
   - ../../sources/blogs/wechat_embodied_station_7_papers_vla_intent_space_2026-08-26.md
 summary: "PhyFilter（arXiv:2608.22701，NTU/北航/NUS）：用可插拔物理低通滤波修正 RL/SL 残差，参数可自动学；四足平地策略泛化到未见地形，无人机风扰 MAE↓30%，空中操作厘米级抓取；代码已开源。"
+original:
+  - ../../sources/papers/next500-20261212-rank-312.md
 ---
 
 # PhyFilter：用物理滤波换数据规模
@@ -154,3 +156,12 @@ sequenceDiagram
 
 - [arXiv:2608.22701](https://arxiv.org/abs/2608.22701)
 - [GitHub JIAjindou/PhyFilter](https://github.com/JIAjindou/PhyFilter)
+
+
+## 一手证据核对：主文泛化测试与补充表 S1
+
+作者把 0.92–1.00 的地形难度设为训练范围外测试；表 S1 列训练随机化范围，与评价地形难度是两套定义。
+
+同环境中的外分布地形不代表对任意材料和传感故障都稳健；比较需明确训练与测试分割。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-312.md)。

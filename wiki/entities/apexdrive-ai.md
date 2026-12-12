@@ -2,13 +2,15 @@
 type: entity
 tags: [entity, simulator, autonomous-driving, neuroevolution, genetic-algorithm, educational, pygame, open-source, independent-maintainer]
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 related:
   - ../methods/reinforcement-learning.md
   - ../overview/racing-drift-rl-open-source-landscape.md
   - ./f1tenth-gym.md
   - ../concepts/simulation-evaluation-infrastructure.md
+original: ../../sources/repos/rank500-g-455.md
 sources:
+  - ../../sources/repos/rank500-g-455.md
   - ../../sources/repos/selfdriving-car.md
 summary: "ApexDrive AI：纯 NumPy/Pygame 2D 自动驾驶仿真，13 维射线感知 + 手写 MLP，经遗传算法在多赛道联合适应度下进化连续转向/油门，零深度学习框架依赖。"
 ---
@@ -144,6 +146,8 @@ sequenceDiagram
 - [仿真评测基础设施](../concepts/simulation-evaluation-infrastructure.md) — 闭环 benchmark 设计背景
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/rank500-g-455.md)。README 的结果来自 2D 自行驾驶教学仿真；轻量 MLP 的参数由神经进化搜索，不是监督学习或道路实验。 即便同一仿真内部有赛道对比，也不能推断真实车辆的安全或跨域泛化。
 
 - [sources/repos/selfdriving-car.md](../../sources/repos/selfdriving-car.md)
 

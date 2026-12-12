@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-models, generative-world-models, autonomous-driving, multi-camera, video-diffusion, closed-loop, vla]
 status: complete
-updated: 2026-09-24
+updated: 2026-12-12
 arxiv: "2609.21712"
 related:
   - ../methods/generative-world-models.md
@@ -15,9 +15,11 @@ related:
   - ./paper-sa-2506-24113-epona-autoregressive-diffusion-world-model-for-a.md
   - ../overview/robot-world-models-training-loop-taxonomy.md
 sources:
+  - ../../sources/papers/health-rank500-402-zyt-world.md
   - ../../sources/papers/zyt_world_arxiv_2609_21712.md
   - ../../sources/sites/zyt-world-zyt-aim-github-io.md
 summary: "ZYT-World（ZYT AI Team，arXiv:2609.21712）：量产 7 摄鱼眼+针孔原生分辨率的一步因果驾驶 WM，4 FPS/双 GPU 闭环仿真；TF/CD/DMD/RigCritic 蒸馏 + TinyVAE + 隐式 memory；截至入库日项目页未开源代码。"
+original: ../../sources/papers/health-rank500-402-zyt-world.md
 ---
 
 # ZYT-World：闭环智驾实时可控世界模型
@@ -180,6 +182,12 @@ flowchart TB
 - **生成式保真 ≠ 物理正确：** 闭环策略分数改善不等价于安全证明。
 - **机构信息稀疏：** 论文作者栏为 **ZYT AI Team**；`schema/institutions.json` 暂无注册条目，tag 未写机构 alias。
 
+## 一手资料复核
+
+表3的相对加速只统计生成器首潜变量，不包含 TinyVAE、W8A8 和推理引擎；表2记忆对照是一套不同评测。
+
+局部模型推理速度不是端到端自动驾驶延迟或安全证明。
+
 ## 关联页面
 
 - [Generative World Models](../methods/generative-world-models.md) — 驾驶视频 WM 谱系
@@ -191,6 +199,8 @@ flowchart TB
 - [Robot WM 训练闭环 taxonomy](../overview/robot-world-models-training-loop-taxonomy.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-402-zyt-world.md)
 
 - [ZYT-World 论文摘录](../../sources/papers/zyt_world_arxiv_2609_21712.md)
 - [ZYT-World 项目页归档](../../sources/sites/zyt-world-zyt-aim-github-io.md)

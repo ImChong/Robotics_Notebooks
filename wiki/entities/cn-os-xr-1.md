@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-136.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-136.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/xr-1.md
 summary: "北京人形机器人创新中心 开源项目 XR-1（VLA/操作模型）：三阶段流程先学习统一视觉—运动离散表征，再在异构视觉与机器人数据上预训练，最后按具体本体微调动作策略；官方实现统一LeRobot 2.1数据加载、跨数据集训练、权重和Franka/UR/AgileX部署脚本，并给出天工2.0适配入口。…"
@@ -95,6 +98,12 @@ sequenceDiagram
 
 图依据：Open-X-Humanoid/XR-1@0141fc6，读过 `README.md`、`scripts/xr1_stage1_pretrain.sh`、`xr1_stage2_pretrain.sh`、`xr1_stage3_finetune.sh`、`lerobot/scripts/train_humanoid_multigpu.py`、`lerobot/common/policies/factory.py`（`get_policy_class`）、`modeling_xr1_stage1.py`（方法清单、`forward`、量化器构造）、`modeling_xr1_stage2.py`（`__init__`、`forward`、`select_action`、`Stage2Model.sample_actions` 等）、`deploy/real_robot/xr1_deploy.py`、`xr1_inference.py`。Stage 1 各分支内部损失、数据集工厂实现与 `cross_stage_function/` 未细读；`stage2_model.forward` 内部的流匹配损失构成未逐行读。注意 `xr1_deploy.py` 用随机伪造观测演示，且 `__main__` 中只设了变量、未调用 `xr1_deploy()`（见源码）。
 
+### 原文核对：证据与适用边界
+
+训练实现对齐 LeRobot 数据集 v2.1；公开列表明确将真机部署示例留为未完成。
+
+训练代码和权重开放不等于真机接口部署范例已发布。
+
 ## 关联页面
 
 - [国内具身开源全景技术地图](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md)
@@ -105,6 +114,8 @@ sequenceDiagram
 - [机器人学习数据管线](../methods/robot-learning-data-pipelines.md)：了解采集、同步与数据质量检查。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-136.md)
 
 - [XR-1 源码归档](../../sources/repos/xr-1.md)（<https://github.com/Open-X-Humanoid/XR-1>）
 

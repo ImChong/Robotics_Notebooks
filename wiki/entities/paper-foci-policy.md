@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'manipulation', 'relational', 'object-centric']
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.08743"
 venue: "ICRA 2026 Beyond Teleoperation Workshop"
 related:
@@ -13,7 +13,10 @@ related:
   - ../methods/diffusion-policy.md
   - ../concepts/contact-rich-manipulation.md
   - ./paper-3dway.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-225.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-225.md
   - ../../sources/papers/foci_policy_arxiv_2609_08743.md
   - ../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
 summary: "FOCI Policy（arXiv:2609.08743）：从演示提取紧凑交互片段，用任务相关物体间相对 SE(3) 轨迹表示关系操作；RLBench + 真机 one-shot。"
@@ -112,6 +115,20 @@ flowchart TD
 2. **次要代价：** 预印本/待开源项需独立复现验证。
 3. **部署读法：** 未开源 — 先读 README 或项目页再接真机/智能体栈。
 
+## 工程实践
+
+先确认任务相关物体可可靠识别，再比较样本数和时间。
+
+## 局限与风险
+
+相对位姿表示的收益依赖稳定的目标物感知。
+
+### 原文核对：证据与适用边界
+
+表 1 的 RLBench 报告八项关系型操作，25 个未见测试，跨三次运行；训练时间口径为单张 RTX 2080 Ti。
+
+相对位姿表示的收益依赖稳定的目标物感知。
+
 ## 关联页面
 
 - [视觉聚焦与数据效率 10 篇技术地图](../overview/visual-focus-data-efficiency-10-papers-technology-map.md)
@@ -122,6 +139,8 @@ flowchart TD
 - [接触密集操作](../concepts/contact-rich-manipulation.md) — 几何关系表达不到的那部分
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-225.md)
 
 - [foci_policy_arxiv_2609_08743.md](../../sources/papers/foci_policy_arxiv_2609_08743.md)
 - [具身智能小站 10 篇盘点（2026-09-09）](../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md)

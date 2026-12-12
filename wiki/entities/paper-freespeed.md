@@ -3,7 +3,7 @@ type: entity
 project_id: freespeed
 tags: [paper, manipulation, action-chunking, speed-control, imitation-learning, control]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.05734"
 project: https://yuxuanhu9.github.io/FreeSpeed/
 related:
@@ -12,7 +12,10 @@ related:
   - ../methods/diffusion-policy.md
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-230.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-230.md
   - ../../sources/papers/freespeed_arxiv_2610_05734.md
   - ../../sources/sites/freespeed_project_page.md
   - ../../sources/repos/freespeed.md
@@ -21,6 +24,8 @@ summary: "FreeSpeed 在冻结的生成式策略上推理时重采样动作块，
 ---
 
 # FreeSpeed：不重训策略，按动作方向自适应调速
+
+## 一句话定义
 
 **FreeSpeed** 是训练时不改权重、在推理时调整动作块执行速度的方法：方向变化小的动作段可以更积极地调速，抓取和放置等关键段则保留更多原策略的步长。
 
@@ -128,6 +133,12 @@ flowchart LR
 - 官方代码、数据入口及许可证尚未发布，当前不具备一键复现实验的条件。
 - 速度后处理只改变已有动作块的执行尺度，不能纠正目标识别、抓取点或策略输出本身的错误。
 
+### 原文核对：证据与适用边界
+
+FreeSpeed 在冻结策略预测块内计算相邻动作的余弦不一致性，按指令调整时间尺度。
+
+给定的 LIBERO 测试无法保证任意真机速度范围都有效。
+
 ## 关联页面
 
 - [Action Chunking](../methods/action-chunking.md) — 基座策略输出的动作块接口与滚动执行
@@ -136,6 +147,8 @@ flowchart LR
 - [Manipulation](../tasks/manipulation.md) — 抓取、放置等操作任务背景
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-230.md)
 
 - [FreeSpeed 论文归档](../../sources/papers/freespeed_arxiv_2610_05734.md)
 - [FreeSpeed 项目页归档](../../sources/sites/freespeed_project_page.md)

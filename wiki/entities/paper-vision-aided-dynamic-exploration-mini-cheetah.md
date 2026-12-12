@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, quadruped, vision, locomotion, perception, mit, exploration]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 venue: "ICRA 2020"
 related:
   - ../queries/robot-perception-stack-selection-loop.md
@@ -12,9 +12,11 @@ related:
   - ../concepts/footstep-planning.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/papers/inbound200-20261212-292-paper-vision-aided-dynamic-exploration-mini-cheetah.md
   - ../../sources/papers/vision_aided_dynamic_exploration_mini_cheetah_icra_2020.md
   - ../../sources/blogs/robot_daycare_mini_cheetah_2019.md
 summary: "Kim et al. ICRA 2020：Mini Cheetah 双 RealSense + 轻量落脚/避障评估，动态 trot 与跳跃探索非结构地形。"
+original: ../../sources/papers/inbound200-20261212-292-paper-vision-aided-dynamic-exploration-mini-cheetah.md
 ---
 
 # Vision Aided Dynamic Exploration of Unstructured Terrain
@@ -115,6 +117,8 @@ flowchart LR
 - [楼梯与障碍 Locomotion（感知 / 盲走中心节点）](../tasks/stair-obstacle-perceptive-locomotion.md)：基于轻量点云滤波与落脚点可通行性评估调整步态以跨越不规则障碍与台阶地形。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-292-paper-vision-aided-dynamic-exploration-mini-cheetah.md)：§VI 先分开测试障碍和粗糙地面，再在一次整合运行中通过，报告可跨越约 10 cm 高障碍，并跳上 13 cm 平台；有给定路径／方向。这些是特定地形与机体的集成演示；不能由定性通过推断任意环境可靠率，也不能把另篇 IROS 的层级导航附在这篇上。
 
 - [论文归档](../../sources/papers/vision_aided_dynamic_exploration_mini_cheetah_icra_2020.md)
 - [博文清单](../../sources/blogs/robot_daycare_mini_cheetah_2019.md)

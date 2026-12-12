@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/pakt.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md
 summary: "PAKT（arXiv:2609.25630）：导纳控制把人施加力映射为动作，经与策略相同运动学限制的参考轨迹 + 1 kHz 阻抗控制执行。"
+original:
+  - ../../sources/papers/next500-20261212-rank-307.md
 ---
 
 # PAKT（arXiv:2609.25630）
@@ -38,6 +40,14 @@ summary: "PAKT（arXiv:2609.25630）：导纳控制把人施加力映射为动�
 | RL | Reinforcement Learning | 强化学习 |
 | HIL-SERL | Human-in-the-Loop SERL | 人机协同 SERL 基线 |
 | TCP | Tool Center Point | 工具中心点 |
+
+## 工程实践
+
+复测应固定机器人、接触工具及观测接口；指定任务成功率不能视为人机接触安全保证。
+
+## 局限与风险
+
+复测应固定机器人、接触工具及观测接口；指定任务成功率不能视为人机接触安全保证。
 
 ## 为什么重要
 
@@ -114,3 +124,12 @@ flowchart TD
 - [arXiv PDF](https://arxiv.org/pdf/2609.25630)
 - [项目页](https://pakt-website.github.io/pakt-website)
 
+
+
+## 一手证据核对：表 1–4 与真机接触实验
+
+表 2 分开统计控制器追踪误差与接触力，表 3 才比较 HIL-SERL、混合与 PAKT 四任务表现。
+
+复测应固定机器人、接触工具及观测接口；指定任务成功率不能视为人机接触安全保证。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-307.md)。

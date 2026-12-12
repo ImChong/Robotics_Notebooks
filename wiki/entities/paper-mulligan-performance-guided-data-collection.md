@@ -24,6 +24,8 @@ sources:
   - ../../sources/sites/mulligan-performance-guided-data-collection.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
 summary: "Mulligan（arXiv:2610.05882）：先评测再采集：优先重试失败起点、补足未探索状态，策略用成功人类片段训练、价值函数利用全部交互。"
+original:
+  - ../../sources/papers/next500-20261212-rank-287.md
 ---
 
 # Mulligan（arXiv:2610.05882）
@@ -41,6 +43,14 @@ summary: "Mulligan（arXiv:2610.05882）：先评测再采集：优先重试失�
 | HiL | Human-in-the-Loop | 人在回路 |
 | IDQL | Implicit Diffusion Q-Learning | 离线 RL 算法 |
 | HG-DAgger | Human-Gated DAgger | 人工门控数据聚合 |
+
+## 工程实践
+
+作者记录 2,550 个盲测留出回合的范围；不能把该回合数当作新增示范数或无人工成本的证据。
+
+## 局限与风险
+
+作者记录 2,550 个盲测留出回合的范围；不能把该回合数当作新增示范数或无人工成本的证据。
 
 ## 为什么重要
 
@@ -114,3 +124,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.05882)
 - [项目页](https://mulligan.page/)
 - [https://github.com/ankile/mulligan](https://github.com/ankile/mulligan)
+
+
+## 一手证据核对：方法、图 3与评测协议
+
+性能引导采集把偏向模型实际失误的示范再加入训练；三个层面分开描述采集、质量评估和在独立留出回合测量。
+
+作者记录 2,550 个盲测留出回合的范围；不能把该回合数当作新增示范数或无人工成本的证据。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-287.md)。

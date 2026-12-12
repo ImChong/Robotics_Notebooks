@@ -14,6 +14,8 @@ sources:
   - ../../sources/papers/gta-2_arxiv_2609_09808.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vlm_manipulation_2026-09-10.md
 summary: "四 VLM 分工任务拆解/技能生成/控制器参数/RGB-D grounding，确定性编译器输出 ROS 程序；零样本技能合成。"
+original:
+  - ../../sources/papers/next500-20261212-rank-249.md
 ---
 
 # GTA-2（arXiv:2609.09808）
@@ -34,6 +36,14 @@ summary: "四 VLM 分工任务拆解/技能生成/控制器参数/RGB-D groundin
 | RL | Reinforcement Learning | 强化学习 |
 | CEM | Cross-Entropy Method | 采样优化动作/轨迹的规划器 |
 | DoF | Degrees of Freedom | 自由度 |
+
+## 工程实践
+
+程序可通过验证不代表物理执行成功；比较时区分合成和执行两个分母。
+
+## 局限与风险
+
+程序可通过验证不代表物理执行成功；比较时区分合成和执行两个分母。
 
 ## 为什么重要
 
@@ -126,3 +136,12 @@ flowchart TD
 - [arXiv PDF](https://arxiv.org/pdf/2609.09808)
 - [项目页](https://gta2-project.github.io/)
 
+
+
+## 一手证据核对：表 I–II、仿真及实机评测
+
+GTA-2 从图像和任务生成几何任务轴，再由与任务轴绑定的控制库执行；原文另统计程序通过迭代验证的比例。
+
+程序可通过验证不代表物理执行成功；比较时区分合成和执行两个分母。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-249.md)。

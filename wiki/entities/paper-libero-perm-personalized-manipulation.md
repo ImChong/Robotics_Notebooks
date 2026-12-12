@@ -3,7 +3,7 @@ type: entity
 project_id: libero-perm-personalized-manipulation
 tags: [paper, benchmark, personalized-manipulation, vla, uc-riverside, yale, georgia-tech, university-of-michigan, utoronto]
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.22372"
 project: https://libero-perm.github.io/
 related:
@@ -11,7 +11,10 @@ related:
   - ../methods/vla.md
   - ./paper-fast-vla-once-per-episode.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-231.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-231.md
   - ../../sources/papers/libero_perm_arxiv_2610_22372.md
   - ../../sources/sites/libero-perm.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
@@ -36,6 +39,10 @@ summary: "LIBERO-PeRM 在 LIBERO 仿真中独立评测策略能否按用户偏�
 ## 为什么重要
 
 传统成功率只回答机器人是否完成任务，不回答它是否遵循用户偏好的动作风格、技能或对象选择。偏好学习若和任务目标混为一谈，模型可能通过改变目标取巧。LIBERO-PeRM 在仿真中把偏好设为可单独控制、可自动评分的变量。
+
+## 核心原理
+
+312 个任务来自五个套件，任务完成和偏好满足是不同评分。作者对所选表达进行初步人类验证，没有用真实用户历史替代评分规则。
 
 ## 方法与基准设计
 
@@ -68,6 +75,10 @@ flowchart LR
 - 混合训练较顺序适配更能保留无偏好能力；上下文提示有帮助，但运动偏好学习可能变弱。
 - 跨任务泛化、偏好分解和冲突处理仍较困难。
 
+## 工程实践
+
+以同一个任务目标比较不同偏好，并同时记任务是否做成、偏好是否满足和冲突时的取舍。
+
 ## 局限与风险
 
 - 偏好限定为可用语言表达、可在 LIBERO 中实例化且不改变任务目标的情况。
@@ -94,6 +105,12 @@ flowchart LR
 3. 跨布局和跨任务测试，避免只记住场景中的偏好线索。
 4. 对冲突偏好单独评估，不能用单偏好训练结果推断组合能力。
 
+### 原文核对：证据与适用边界
+
+312 个任务来自五个套件，任务完成和偏好满足是不同评分。作者对所选表达进行初步人类验证，没有用真实用户历史替代评分规则。
+
+偏好是预定义、用语言表达且可自动检查的类别，不是开放式人类偏好。
+
 ## 关联页面
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，理解示范数据如何用于策略训练。
@@ -102,6 +119,8 @@ flowchart LR
 - [Fast-VLA：在 LIBERO 上评测的高效策略](./paper-fast-vla-once-per-episode.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-231.md)
 
 - [LIBERO-PeRM 论文归档](../../sources/papers/libero_perm_arxiv_2610_22372.md)
 - [项目页及代码/数据入口](../../sources/sites/libero-perm.md)

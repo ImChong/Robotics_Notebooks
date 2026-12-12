@@ -2,14 +2,17 @@
 type: entity
 tags: [software, windows, workstation, open-source, dev-environment, privacy, performance, community-maintainer]
 status: complete
-updated: 2026-09-24
+updated: 2026-12-12
 related:
   - ../tasks/teleoperation.md
   - ./winui.md
   - ./onnxruntime.md
   - ./agent-lightning.md
   - ./openclaw.md
+original:
+  - ../../sources/repos/next200-health-328.md
 sources:
+  - ../../sources/repos/next200-health-328.md
   - ../../sources/repos/atlas_os_atlas.md
   - ../../sources/sites/atlasos.md
 summary: "Atlas OS（Atlas-OS/Atlas，GPL-3.0）是经 AME Wizard Playbook 应用的 Windows 优化方案：debloat、隐私与性能 tweak，不重打包 ISO；CI 在 sxsc 变更时自动构建 CAB 并 bot 回推 PR；适合机器人栈里 Windows 工控机/开发机的宿主系统选型。"
@@ -122,7 +125,14 @@ flowchart LR
 - [Contribution Guidelines — Playbook 构建](https://docs.atlasos.net/contributing/contribution-guidelines/)
 - [TrustedUninstaller CLI（MIT）](https://github.com/Ameliorated-LLC/trusted-uninstaller-cli)
 
+## 为什么重要
+
+台式与移动调试设备的 Windows 主机优化，不替代机器人实时栈。
+
 ## 参考来源
+
+- [原文核对](../../sources/repos/next200-health-328.md)
+- 官方 README 指出效果随硬件和工作负载变化，并提供只读状态核查；不能把宿主体验优化等同于 ROS 控制周期或延迟承诺。
 
 - [Atlas-OS/Atlas 仓库归档](../../sources/repos/atlas_os_atlas.md)
 - [AtlasOS 项目站摘录](../../sources/sites/atlasos.md)

@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, unitree, unitreerobotics, arm, manipulation, z1]
 status: complete
-updated: 2026-07-24
+updated: 2026-12-12
 related:
   - ./unitree.md
   - ./unifolm-world-model-action.md
@@ -10,12 +10,14 @@ related:
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
 sources:
+  - ../../sources/repos/inbound200-20261212-308-z1-sdk.md
   - ../../sources/repos/z1_sdk.md
   - ../../sources/repos/z1_ros.md
   - ../../sources/repos/z1_controller.md
   - ../../sources/repos/z1_joystick.md
   - ../../sources/repos/unitree.md
 summary: "Unitree Z1 机械臂软件栈总页：以 z1_sdk 为入口，合并 z1_ros / z1_controller / z1_joystick 等配套仓说明，避免四个重复 stub 节点；详细 API 以 Z1 开发者文档为准。"
+original: ../../sources/repos/inbound200-20261212-308-z1-sdk.md
 ---
 
 # Unitree Z1 软件栈（z1_sdk 等）
@@ -113,6 +115,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [原文核对摘要](../../sources/repos/inbound200-20261212-308-z1-sdk.md)：固定 SDK 示例与头文件显示状态机切换、轨迹请求、关节位置速度力矩的状态读出彼此分开；顶层 README 把安装和正式说明交给开发者文档。SDK 接口静态核对不等于实机迁移，外部控制器部署、仿真与固件行为须分别验证。
+
 - [sources/repos/z1_sdk.md](../../sources/repos/z1_sdk.md)
 - [sources/repos/z1_ros.md](../../sources/repos/z1_ros.md)
 - [sources/repos/z1_controller.md](../../sources/repos/z1_controller.md)
@@ -123,4 +127,3 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - 英文文档：<https://support.unitree.com/home/en/Z1_developer>
-

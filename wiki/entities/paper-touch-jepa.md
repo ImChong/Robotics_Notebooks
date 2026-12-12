@@ -6,7 +6,7 @@ tags:
   - tactile
   - manipulation
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.28519"
 project: https://touch-jepa.github.io
 related:
@@ -15,10 +15,12 @@ related:
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-rank500-380-touch-jepa.md
   - ../../sources/papers/touch_jepa_arxiv_2610_28519.md
   - ../../sources/sites/touch-jepa.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "Touch-JEPA（arXiv:2610.28519）：Touch-JEPA在手部几何上预测被遮蔽的视觉特征，用少量触觉标注校准表示；覆盖三个人手基准与机器人迁移，触觉幅值不等于跨传感器力标定。"
+original: ../../sources/papers/health-rank500-380-touch-jepa.md
 ---
 
 # Touch-JEPA（arXiv:2610.28519）
@@ -96,6 +98,20 @@ flowchart TD
 2. 核心机制：Touch-JEPA在手部几何上预测被遮蔽的视觉特征，用少量触觉标注校准表示；覆盖三个人手基准与机器人迁移，触觉幅值不等于跨传感器力标定。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+跨数据集汇总前分别报告二元接触和量级/排名指标。
+
+## 局限与风险
+
+触觉幅度不能在无标定传感器之间直接当作统一物理量。
+
+## 一手资料复核
+
+表1联合训练在 OpenTouch 的接触 AUROC 为0.862；表2的 PVDB 目标是名义压力，而另两数据集是未校准传感量。
+
+触觉幅度不能在无标定传感器之间直接当作统一物理量。
+
 ## 关联页面
 
 - [tactile-sensing](../concepts/tactile-sensing.md)
@@ -106,6 +122,8 @@ flowchart TD
 - [具身智能体评测方法](../methods/embodied-agent-benchmarking.md)：对照任务设置、接口与评估指标。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-380-touch-jepa.md)
 
 - [touch_jepa_arxiv_2610_28519.md](../../sources/papers/touch_jepa_arxiv_2610_28519.md)
 - [wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)

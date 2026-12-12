@@ -2,14 +2,16 @@
 type: query
 tags: [perception, vla, multimodal, sensors, machine-learning]
 status: complete
-updated: 2026-10-19
+updated: 2026-12-12
 related:
   - ../formalizations/cross-modal-attention.md
   - ../concepts/tactile-sensing.md
   - ../concepts/visuo-tactile-fusion.md
   - ../methods/vla.md
   - ./dexterous-data-collection-guide.md
+original: ../../sources/papers/rank500-g-445.md
 sources:
+  - ../../sources/papers/rank500-g-445.md
   - ../../sources/papers/perception.md
 summary: "多模态融合技巧：探讨了在具身智能模型中如何高效整合视觉、语言、本体感受和触觉信号，涵盖了早期融合、晚期融合及基于交叉注意力的特征对齐方法。"
 ---
@@ -85,5 +87,7 @@ flowchart TD
 - [灵巧操作数据采集指南](./dexterous-data-collection-guide.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/papers/rank500-g-445.md)。作者把对齐、融合和协同学习分开；融合可按与模型无关的早期／晚期／混合途径，或模型内部机制组织。 原文主要综述自然语言、图像及声音，不在同一视觉、触觉、IMU 数据集上给出全局最优权重；机器人建议是选型假设。
 - [sources/papers/perception.md](../../sources/papers/perception.md)
 - Reed, S., et al. (2022). *A Generalist Agent (Gato)*.

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, continual-learning, self-supervision, uiuc]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.19490"
 related:
   - ../methods/vla.md
@@ -12,10 +12,12 @@ related:
   - ./paper-reflexvla.md
   - ../overview/vla-predict-grasp-9-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound200-20261212-273-paper-self-supervised-control.md
   - ../../sources/papers/self_supervised_control_arxiv_2608_19490.md
   - ../../sources/sites/self-supervised-control-pages-dev.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_vla_predict_grasp_2026-08-24.md
 summary: "Self-Demonstrated Generative Control（arXiv:2608.19490，UIUC）：零样本 VLA 在线 rollout 作自监督微调数据，在 ALOHA 与 RoboTwin 上保留先验并高效学新技能；截至入库日项目页无代码。"
+original: ../../sources/papers/inbound200-20261212-273-paper-self-supervised-control.md
 ---
 
 # Self-Demonstrated Generative Control：VLA 跨本体微调的自生成回放
@@ -120,6 +122,8 @@ flowchart LR
 - [VLA·预测·抓取 9 篇技术地图](../overview/vla-predict-grasp-9-papers-technology-map.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-273-paper-self-supervised-control.md)：作者给出失败反例：质量较低的自示范经过不佳的语义筛选后，相同多任务设置反而低于只用专家示范的结果。目标机体的提示与筛选仍有人工策展；结果只验证 π0.5，不能把数据生成或迁移称为完全自主或跨任意基座。
 
 - [self_supervised_control_arxiv_2608_19490](../../sources/papers/self_supervised_control_arxiv_2608_19490.md)
 - [self-supervised-control-pages-dev](../../sources/sites/self-supervised-control-pages-dev.md)

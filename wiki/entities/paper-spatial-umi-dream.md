@@ -6,7 +6,7 @@ tags:
   - world-model
   - video-generation
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 arxiv: "2611.07229"
 project: https://weiduoyuan.com/spatial-umi-dream/
 related:
@@ -17,10 +17,12 @@ related:
   - ../tasks/teleoperation.md
   - ../overview/embodied-station-2026-11-06-20-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-rank500-369-spatial-umi-dream.md
   - ../../sources/papers/spatial_umi_dream_arxiv_2611_07229.md
   - ../../sources/sites/spatial-umi-dream.md
   - ../../sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md
 summary: "Spatial-UMI-Dream（arXiv:2611.07229）：夹爪靠近目标时，画面变化既来自物体，也来自相机自身。"
+original: ../../sources/papers/health-rank500-369-spatial-umi-dream.md
 ---
 
 # Spatial-UMI-Dream（arXiv:2611.07229）
@@ -84,6 +86,20 @@ flowchart LR
 2. 核心机制：夹爪靠近目标时，画面变化既来自物体，也来自相机自身。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+记录进度分与成功分的各自标准，并锁定微调示范来源。
+
+## 局限与风险
+
+训练从不同预训练权重开始，不能将结果归因于单个模块或外推至任意任务。
+
+## 一手资料复核
+
+表Ⅰ在六项真机任务分别列完整回合成功率和平均进度；Spatial-UMI-Dream 交接成功 80.0%，装包/关袋成功 60.0%。
+
+训练从不同预训练权重开始，不能将结果归因于单个模块或外推至任意任务。
+
 ## 关联页面
 
 - [world-action-models](../concepts/world-action-models.md)
@@ -94,6 +110,8 @@ flowchart LR
 - [embodied-station-2026-11-06-20-papers-technology-map](../overview/embodied-station-2026-11-06-20-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-369-spatial-umi-dream.md)
 
 - [spatial_umi_dream_arxiv_2611_07229.md](../../sources/papers/spatial_umi_dream_arxiv_2611_07229.md)
 - [wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md](../../sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md)

@@ -3,12 +3,15 @@ type: entity
 project_id: beckhoff-ssc
 tags: [ethercat, fieldbus, open-source, slave, embedded, realtime]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 related:
   - ./soes.md
   - ../concepts/ethercat-protocol.md
   - ../overview/ethercat-opensource-libs-wechat.md
+original:
+  - ../../sources/sites/next500-20261212-0117-beckhoff-ssc.md
 sources:
+  - ../../sources/sites/next500-20261212-0117-beckhoff-ssc.md
   - ../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md
   - ../../sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md
 summary: "Beckhoff SSC (EtherCAT Slave Stack Code)：倍福官方 EtherCAT 从站栈源码，ETG 会员免费获取，不在公开 GitHub 仓库发布。"
@@ -31,15 +34,11 @@ summary: "Beckhoff SSC (EtherCAT Slave Stack Code)：倍福官方 EtherCAT 从�
 ## 为什么重要
 
 - 在 [EtherCAT 开源库清单](../overview/ethercat-opensource-libs-wechat.md) 中属于「从站协议栈」一栏，是机器人关节总线工具链的一环。
-- 要通过 EtherCAT 一致性测试或做量产从站时的主流选择；原型阶段可先用 [SOES](./soes.md)。
+- 可作为开发 EtherCAT 从站的参考实现；原型阶段可先用 [SOES](./soes.md)。
 
 ## 核心原理
 
-文章对该项目的描述（以下均为文章声明，未独立核查）：
-
-- 文章称为官方从站栈，ETG 会员免费获取源码，工业标准、功能最全。
-- 文章称需搭配 ESC 芯片，商用项目首选。
-- 文章明确：非 GitHub 公开仓库，需在 ETG 官网申请。
+Beckhoff 的 ET9300 产品说明将 ANSI C 从站参考栈、硬件访问层与 SSC Tool 分开：工具面向具体设备配置生成栈代码与 ESI，驱动应用仍需实现自身对象和过程数据。官方功能列表包括从站状态机、CoE、AoE、EoE、FoE、分布式时钟及同步看门狗；CiA402 明确列作示例，而非量产伺服器的完整功能保证。
 
 ```mermaid
 flowchart LR
@@ -50,20 +49,18 @@ flowchart LR
 
 ## 源码运行时序图
 
-**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+**不适用**：ETG 将 SSC 包限制在会员渠道；这次只核对公开的 ET9300 产品说明和官方下载条件，没有拿到或审查源码，不绘制猜测的调用时序。
 
 ## 工程实践
 
-- 适用场景：要通过 EtherCAT 一致性测试或做量产从站时的主流选择；原型阶段可先用 [SOES](./soes.md)。
-- 官方地址：文章未给出，本页不臆造 URL
+- 适用场景：可作为开发 EtherCAT 从站的参考实现；原型阶段可先用 [SOES](./soes.md)。
+- 官方入口：[Beckhoff ET9300 产品说明](https://www.beckhoff.com/en-us/products/i-o/ethercat-development-products/etxxxx-software/et9300.html) · [ETG SSC 下载](https://www.ethercat.org/ssc/)
 - 协议背景见 [EtherCAT 协议基础](../concepts/ethercat-protocol.md)；主站实时调优见 [主站优化指南](../queries/ethercat-master-optimization.md)。
 
 ## 局限与风险
 
-- **开源状态：** **源码受限分发**：非公开仓库，ETG 会员向官网申请（文章声明）。
-- **推测/待核查：** 「倍福」为 Beckhoff 中文名，由我补充；SSC 的具体授权条款以 ETG 协议为准（未核查）。
-- **推测/待核查：** 按步骤 2.5 口径应归类为「源码受限分发」而非「已开源」。
-- EtherCAT 协议本身不开源，协议栈代码开源，ESC 硬件芯片需单独购买（文章避坑提醒）。
+- **开放范围：** Beckhoff 提供用该栈的许可入口，ETG 下载须会员资格；不能据此将源码归为公众可匿名获取的开源仓库。
+- 公开页面列举协议功能和设备类型，但没有独立核实特定 ESC 的固件版本或周期性能；参考栈的可用性不替代自有从站的一致性测试和认证。
 
 ## 关联页面
 
@@ -75,6 +72,8 @@ flowchart LR
 - [MIT 模式模拟 CSP：前馈优先的内环整定与五关验证](../methods/mit-mode-csp-emulation-tuning.md) — 对照 CSP 位置目标到关节阻抗目标的接口适配，先核实 PDO/控制模式，不能由 SSC 存在推断伺服能力。
 
 ## 参考来源
+
+- [固定原文核对](../../sources/sites/next500-20261212-0117-beckhoff-ssc.md)：SSC Tool 可针对配置生成栈代码和 ESI；CiA402 在功能清单列为示例。ETG 下载要求会员资格，公开厂商资料不是开放授权，也不证明特定从站可通过测试。
 
 - [sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md](../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md)
 - [sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md](../../sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md)

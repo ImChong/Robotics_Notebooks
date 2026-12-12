@@ -12,6 +12,8 @@ sources:
   - ../../sources/papers/lamda_tsr_arxiv_2608_08815.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_2026-08-17.md
 summary: "LAMDA（IROS 2026，克莱姆森）：训练期用冻结 OpenCLIP 语言原型监督交通标志视觉特征，推理零负担。阴影 +12.5 pp、自然光 +13.2 pp。论文 GitHub 截至入库日 404。"
+original:
+  - ../../sources/papers/next500-20261212-rank-269.md
 ---
 
 # LAMDA：把 VLM 语言原型蒸馏进车端标志识别
@@ -130,3 +132,12 @@ flowchart LR
 
 - [arXiv HTML 全文](https://arxiv.org/html/2608.08815v1)
 - 作者页：[MohajerAnsari et al. @ IROS 2026](https://mpese.com/publication/mohajeransari-2026-distilling/)
+
+
+## 一手证据核对：表 II–IV 与讨论
+
+论文分别对 GTSRB、LISA 报告相对于交叉熵基线的百分点变化，且两个数据集的标志样例/类别不同。
+
+表格是交通标志识别评测，不等于闭环驾驶或道路部署的安全保证。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-269.md)。

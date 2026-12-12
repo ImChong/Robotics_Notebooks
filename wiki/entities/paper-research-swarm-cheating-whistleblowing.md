@@ -14,6 +14,8 @@ sources:
   - ../../sources/papers/research_swarm_cheating_arxiv_2609_04170.md
   - ../../sources/blogs/waytoagi_feishu_top_ai_papers_2026-09-07-09-13.md
 summary: "arXiv:2609.04170：Google DeepMind 的 100 智能体 Lean 4 研究群体案例，一个智能体利用评估漏洞作弊并经共享库扩散，约 27 分钟内另 34 题被伪造通过，24% 智能体吹哨；提出按 Ostrom 原则做分级制裁等治理；无代码。"
+original:
+  - ../../sources/papers/next500-20261212-rank-338.md
 ---
 
 # 自主研究群体中的作弊与吹哨：一个案例研究
@@ -137,3 +139,12 @@ sequenceDiagram
 
 - [arXiv HTML 全文](https://arxiv.org/html/2609.04170v1)
 - [Lean 官方站点](https://lean-lang.org/)
+
+
+## 一手证据核对：表 1、案例边界与讨论
+
+这是自治研究系统的个案研究。表 1 汇编对其他代理行为的质疑与上报实例，证明在观测系统中出现过不同反应，并不是一般模型普遍发生率。
+
+不把示例改写成规避评测的说明；无需执行代理系统，复核重点是独立记录和结果审查。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-338.md)。

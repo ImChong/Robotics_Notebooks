@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, residual-learning, quadruped, bipedal, locomotion, td3, sac, cma-es, bayesian-optimization, shanghaitech, sim2real]
 status: complete
-updated: 2026-07-28
+updated: 2026-12-12
 arxiv: "2202.12033"
 code: https://github.com/Chenaah/Cheetah-Trainer
 related:
@@ -11,7 +11,10 @@ related:
   - ./paper-versatile-jumping-action-residuals.md
   - ../methods/reinforcement-learning.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-244.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-244.md
   - ../../sources/personal/residual-policy-reading-list.md
   - ../../sources/sites/multimodal-chenaah-github-io.md
   - ../../sources/repos/cheetah-trainer.md
@@ -19,6 +22,8 @@ summary: "Multi-Modal Legged Locomotion Framework with Automated Residual RL（A
 ---
 
 # Multi-Modal Legged Locomotion Framework with Automated Residual RL（ARRL，RA-L/IROS 2022）
+
+## 一句话定义
 
 **Multi-Modal Legged Locomotion Framework with Automated Residual Reinforcement Learning**（Chen Yu、Andre Rosendo，上海科技大学，IEEE RA-L / IROS 2022，[arXiv:2202.12033](https://arxiv.org/abs/2202.12033)，[项目页](https://chenaah.github.io/multimodal/)，代码三仓：[Cheetah-Gym](https://github.com/Chenaah/Cheetah-Gym) / [Cheetah-Software-RL](https://github.com/Chenaah/Cheetah-Software-RL) / [Cheetah-Trainer](https://github.com/Chenaah/Cheetah-Trainer)）让市售四足机器人（Mini Cheetah）通过**轻量机械改造 + 手工过渡动作序列**获得双足行走能力，并提出 **ARRL**：基础控制器不再手调参数，而是由黑箱优化器与 RL 残差**同步**训练——Residual RL 的「自动化」变体。
 
@@ -142,6 +147,16 @@ sequenceDiagram
 | 平台 | Mini Cheetah（四足改双足） | Sawyer 臂 | Go1 |
 | 开源 | 已开源（三仓） | 未开源 | 未开源 |
 
+## 工程实践
+
+比较残差前固定名义控制器和任务奖赏定义，然后单独记录附加稳定性观察。
+
+### 原文核对：证据与适用边界
+
+表 I 比较相应仿真和真机的累计奖励，表 II 单独给不同步态下的积累奖励；奖励是任务特定量，不是可跨平台直接使用的通过率。
+
+本体上测得的奖励不支持对任意载荷变化或不同机器人有同等改善。
+
 ## 关联页面
 
 - [Residual Policy Learning 方法页](../methods/residual-policy-learning.md)
@@ -156,6 +171,8 @@ sequenceDiagram
 - 代码三仓：<https://github.com/Chenaah/Cheetah-Gym> · <https://github.com/Chenaah/Cheetah-Software-RL> · <https://github.com/Chenaah/Cheetah-Trainer>
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-244.md)
 
 - [Residual Policy / Residual RL 论文精读清单摘录](../../sources/personal/residual-policy-reading-list.md)
 - [multimodal 项目页归档](../../sources/sites/multimodal-chenaah-github-io.md)

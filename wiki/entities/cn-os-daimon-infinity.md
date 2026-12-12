@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/next500-20261212-0122-cn-os-daimon-infinity.md
 sources:
+  - ../../sources/repos/next500-20261212-0122-cn-os-daimon-infinity.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/daimon-infinity.md
 summary: "戴盟机器人 开源项目 Daimon-Infinity（数据集/Benchmark）：公开包含高分辨率触觉在内的全模态机器人数据集入口，用于Physical AI的数据预训练与操作研究。…"
@@ -83,6 +86,8 @@ flowchart TD
 - [机器人学习数据管线](../methods/robot-learning-data-pipelines.md)：了解采集、同步与数据质量检查。
 
 ## 参考来源
+
+- [固定原文核对](../../sources/repos/next500-20261212-0122-cn-os-daimon-infinity.md)：README 把占位值 9930 定义为缺失维度提示，不是物理量；观测同步应以 episode 与 frame 索引对齐，RGB、手部姿态和触觉不能仅靠同名文件关联。
 
 - [Daimon-Infinity 源码归档](../../sources/repos/daimon-infinity.md)（<https://github.com/dmrobot-admin/Daimon-Infinity>）
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, navigation, conformal-prediction, vlm, semantic-map, safety, quadruped, unitree-go2, sjtu, fudan, shanghai-innovation-institute]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-12
 project_id: cosmo
 arxiv: "2610.18321"
 code: https://github.com/Yangming911/CoSMO
@@ -12,7 +12,10 @@ related:
   - ../tasks/zero-shot-object-navigation.md
   - ../concepts/safety-filter.md
   - ../entities/habitat-sim.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-193.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-193.md
   - ../../sources/papers/cosmo_arxiv_2610_18321.md
   - ../../sources/sites/cosmo-project.md
   - ../../sources/repos/cosmo.md
@@ -20,6 +23,8 @@ summary: "CoSMO（arXiv:2610.18321，CoRL 2026）：把 VLM 嵌入校准为带�
 ---
 
 # CoSMO：用共形预测给开放世界语义地图配安全边距
+
+## 一句话定义
 
 **CoSMO 把 VLM 的地图嵌入转成带覆盖保证的标签集合，再据此给不同类别的障碍物设不同的膨胀半径；安全词典随新危险类别只增不减，阈值由延迟的专家反馈在线更新。**
 
@@ -151,6 +156,12 @@ sequenceDiagram
 - **真机规模小：** 30 次、两个场景；SR 46.67% 仍偏低。
 - **开源边界：** 仅仿真代码（2026-10-17 核查）；项目页仍写论文 "Coming soon"，与 arXiv 已发布不一致。
 
+### 原文核对：证据与适用边界
+
+表 1 是 MP3D val 的 2195 回合，图 4 的各设定折衷仅来自 330 回合消融。
+
+给定校准条件下的覆盖不是现实场景的安全担保。
+
 ## 关联页面
 
 - [具身语义认知地图](../concepts/embodied-semantic-cognitive-map.md) — 语义地图的上位概念
@@ -160,6 +171,8 @@ sequenceDiagram
 - [Habitat-Sim](../entities/habitat-sim.md) — 仿真评测平台
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-193.md)
 
 - [cosmo_arxiv_2610_18321.md](../../sources/papers/cosmo_arxiv_2610_18321.md) — 论文摘录与开源核查
 - [cosmo-project.md](../../sources/sites/cosmo-project.md) — 项目页归档

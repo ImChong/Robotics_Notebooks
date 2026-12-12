@@ -11,6 +11,8 @@ related:
 sources:
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "分开维护人类流程和机器人任务，只重规划受变化影响的任务后缀，并统一监督导航、交接 和全身执行"
+original:
+  - ../../sources/papers/next500-20261212-rank-342.md
 ---
 
 # RoboAssist：面向长时手术辅助的交互式人—人形规划
@@ -107,3 +109,12 @@ flowchart LR
 
 - [arXiv 原文](https://arxiv.org/abs/2609.39384)
 - [Locomotion任务页](../tasks/locomotion.md)
+
+
+## 一手证据核对：表 I、任务结果与讨论
+
+表 I 单独比较请求顺序变化时的适应和规划开销；整任务成功还受物体执行和环境观测影响。
+
+研究原型只验证文中的模拟/实验协助流程，不用于真实临床决策或作为手术安全证明。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-342.md)。

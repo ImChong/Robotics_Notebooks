@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, surgical-robotics, hardware, adapter, teleoperation, da-vinci, unitree-g1, franka, ucsd]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 project_id: dash-da-vinci-adapter
 arxiv: "2610.05792"
 venue: "arXiv 2026"
@@ -15,12 +15,17 @@ related:
   - ./paper-tdhd-surgical-dual-arm.md
   - ./unitree-g1.md
   - ./franka-research-3.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-199.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-199.md
   - ../../sources/papers/dash_arxiv_2610_05792.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 ---
 
 # DASH：面向串联机械臂与人形机器人的达芬奇器械适配器
+
+## 一句话定义
 
 **DASH**（*A da Vinci Adapter for Serial-link and Humanoid Robots as an Accessible Platform for Surgical Robotics Research*，arXiv:2610.05792，UCSD Michael Yip 团队）是一套**机械–电气适配器 + 软件**：不改装达芬奇 Classic 与 Xi 器械，就能把它们装到通用机械臂（Franka Emika Panda）和人形机器人（Unitree G1）上，并通过 NFC 识别器械类型、自动载入对应运动学，让通用机器人参与腹腔镜/手术机器人研究。
 
@@ -132,6 +137,12 @@ sequenceDiagram
 - [LapSurgie](./paper-notebook-lapsurgie-humanoid-robots-performing-surgery-via.md)：前作人形腹腔镜遥操作，本文用其作延迟与画圆的对比基线（156 ms；49.83 mm）。
 - [TDHD 手术双臂](./paper-tdhd-surgical-dual-arm.md)：专用双臂手术系统，DASH 面向通用平台。
 
+### 原文核对：证据与适用边界
+
+DASH 讨论机器人与手术工具的机械适配；设计约束与精度检查不等于临床验证。
+
+不依据实验器材或任务演示给出临床使用判断。
+
 ## 关联页面
 
 - [机器人操作](../tasks/manipulation.md) — 延伸阅读，对照机器人操作任务。
@@ -141,6 +152,8 @@ sequenceDiagram
 - [Franka Research 3](./franka-research-3.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-199.md)
 
 - [DASH 论文归档](../../sources/papers/dash_arxiv_2610_05792.md)
 - [人形/四足周报来源](../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md)

@@ -6,7 +6,7 @@ tags:
   - world-model
   - latent-action
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.36840"
 project: https://trace-wam.github.io/
 related:
@@ -15,11 +15,13 @@ related:
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-rank500-382-trace-wam.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/papers/trace_wam_arxiv_2610_36840.md
   - ../../sources/sites/trace-wam.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "Trace-WAM（arXiv:2610.36840）：在视频预测与动作生成之外加入未来三维点运动预测，以三分支模型突出交互动力学。"
+original: ../../sources/papers/health-rank500-382-trace-wam.md
 ---
 
 # Trace-WAM（arXiv:2610.36840）
@@ -96,6 +98,20 @@ flowchart TD
 2. 核心机制：在视频预测与动作生成之外加入未来三维点运动预测，以三分支模型突出交互动力学。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+同质任务和扰动任务分别记录，检查未来运动与视觉分支各自贡献。
+
+## 局限与风险
+
+模拟基准成功率不能直接替代真机风险和鲁棒性测试。
+
+## 一手资料复核
+
+表2 LIBERO 四套件 Trace-WAM 汇总98.7%，Fast-WAM 为97.6%；表3 LIBERO-Plus 是无另行适配的分布外评测。
+
+模拟基准成功率不能直接替代真机风险和鲁棒性测试。
+
 ## 关联页面
 
 - [world-action-models](../concepts/world-action-models.md)
@@ -104,6 +120,8 @@ flowchart TD
 - [embodied-station-2026-10-28-59-papers-technology-map](../overview/embodied-station-2026-10-28-59-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-382-trace-wam.md)
 
 - [trace_wam_arxiv_2610_36840.md](../../sources/papers/trace_wam_arxiv_2610_36840.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)

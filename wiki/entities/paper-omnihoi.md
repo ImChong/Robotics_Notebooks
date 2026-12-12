@@ -3,7 +3,7 @@ type: entity
 project_id: omnihoi
 tags: [paper, manipulation, dexterous-hand, human-video, retargeting, hand-object-interaction, bimanual, mujoco, zju, hku, sjtu, shanghai-ai-lab]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.10855"
 venue: "arXiv 2026"
 project: https://hydrofoooil.github.io/OmniHOI/
@@ -16,15 +16,21 @@ related:
   - ../methods/toporetarget-interaction-preserving-dexterous-retargeting.md
   - ./paper-hrl-stack-03-omniretarget.md
 sources:
+  - ../../sources/papers/inbound200-20261212-252-paper-omnihoi.md
   - ../../sources/papers/omnihoi_arxiv_2610_10855.md
   - ../../sources/sites/omnihoi-project.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
 summary: "OmniHOI（arXiv:2610.10855）：单目 RGB 手物交互视频经关键帧重建、接触感知重定向、MuJoCo+CMA-ES 物理回路精修，在 5 种 6–22 DoF 灵巧手上动捕迁移成功率 39–89%（SPIDER/OmniRetarget 等最高 31%），60 段视频 53% 对 28%；代码截至 2026-10-12 未发布。"
+original: ../../sources/papers/inbound200-20261212-252-paper-omnihoi.md
 ---
 
 # OmniHOI
 
 **OmniHOI**（*Dexterous Hand-Object Interaction from Monocular Human Video*，arXiv:2610.10855）把一段单目 RGB 手物交互视频转成可驱动灵巧手的物体轨迹：先重建手与物体，再按接触几何重定向到机器人手，最后在 MuJoCo 物理回路里用 CMA-ES 修正，使物体真正被「推着走」。它是优化型流水线，不训练神经策略。
+
+## 一句话定义
+
+由单目 RGB 重建手与物体的关键帧，用接触约束把人体示范迁移到机器人手，再在物理仿真中精修。
 
 ## 英文缩写速查
 
@@ -146,6 +152,8 @@ sequenceDiagram
 - [灵巧手运动学](../concepts/dexterous-kinematics.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-252-paper-omnihoi.md)：表 3 的端到端评估只取 60 个遮挡较少、手和物体覆盖面积较大的片段（TACO 51、OakInk2 9），使用 XHand。论文因重建限制未纳入 ARCTIC 铰接物体；展示的实机执行是开环，不是遮挡下的闭环控制。
 
 - [omnihoi_arxiv_2610_10855.md](../../sources/papers/omnihoi_arxiv_2610_10855.md) — 论文归档
 - [omnihoi-project.md](../../sources/sites/omnihoi-project.md) — 项目页核查

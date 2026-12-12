@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/guild.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "GUILD（arXiv:2611.05368）：让人反复演示同一类抓取，未必能帮机器人应付部署现场。"
+original:
+  - ../../sources/papers/next500-20261212-rank-250.md
 ---
 
 # GUILD（arXiv:2611.05368）
@@ -34,6 +36,14 @@ summary: "GUILD（arXiv:2611.05368）：让人反复演示同一类抓取，未�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | GUILD | GUILD: Guided Iterative Data Collection for Imitation Learning | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+最终聚合数据上的表现是指定任务参数空间与采集迭代下的结果；复测需锁定预算。
+
+## 局限与风险
+
+最终聚合数据上的表现是指定任务参数空间与采集迭代下的结果；复测需锁定预算。
 
 ## 为什么重要
 
@@ -98,3 +108,12 @@ flowchart LR
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.05368)
 - [项目页](https://robin-lab.cs.utexas.edu/guild2026/)
+
+
+## 一手证据核对：表 1–3 与 §6
+
+作者交替做任务提议、收集、策略诊断；用 VLM 的语义可取性引导候选，但之后还要靠数据评价决定是否再采。
+
+最终聚合数据上的表现是指定任务参数空间与采集迭代下的结果；复测需锁定预算。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-250.md)。

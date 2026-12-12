@@ -13,7 +13,7 @@ tags:
   - sfu
   - agibot
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.26821"
 related:
   - ./paper-pi05-open-world-vla.md
@@ -26,8 +26,10 @@ related:
   - ./paper-eventvla-visual-evidence-memory.md
   - ./paper-sparkvla.md
 sources:
+  - ../../sources/papers/health-rank500-376-temporalflow-vla.md
   - ../../sources/papers/temporalflow_vla_arxiv_2608_26821.md
 summary: "TemporalFlow-VLA（arXiv:2608.26821，港科大广州/浙大/SFU/智元）：π₀.₅ 上两 chunk 对齐时序 query 以机器人表面流作训练期物理监督；LIBERO 97.63%、RoboTwin 85.5/84.2%；长程 H=3 优势最大；截至入库日未列官方代码。"
+original: ../../sources/papers/health-rank500-376-temporalflow-vla.md
 ---
 
 # TemporalFlow-VLA：物理接地执行历史
@@ -181,12 +183,22 @@ flowchart TB
 | 物理监督 | 机器人表面流 | 无 | 轨迹可视化 | 运动学峰选帧 |
 | 长程亮点 | RoboTwin H=3 +14.5 pt | 易顺序不敏感 | 强空间轨迹 | 真机记忆 +23.6 pt |
 
+## 工程实践
+
+区分单次推理服务器耗时与采集、通信、执行后的端到端耗时。
+
 ## 局限与风险
 
 - **无公开代码：** 复现依赖 π₀.₅ 与离线流标签栈，工程门槛高。
 - **固定历史尺度：** 论文未 exhaustive 搜索帧数与间隔；跨任务最优窗可能不同。
 - **机器人流标签：** 监督侧重 **本体运动在 RGB 的投影**；纯物体运动阶段变化可能仍需 action 损失补足。
 - **训练开销：** 时序模块与流解码器使墙钟 **+~20%**。
+
+## 一手资料复核
+
+表Ⅰ RoboTwin 2.0 上的干净与随机化成功率均值分别为85.5%和84.2%；异步缓存复用历史视觉编码以降低关键路径开销。
+
+表Ⅰ模拟随机化不是任意外观或机器人实体的保底表现。
 
 ## 关联页面
 
@@ -198,6 +210,8 @@ flowchart TB
 - [Manipulation](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-376-temporalflow-vla.md)
 
 - [TemporalFlow-VLA 论文摘录](../../sources/papers/temporalflow_vla_arxiv_2608_26821.md)
 

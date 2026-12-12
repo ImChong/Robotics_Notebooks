@@ -12,7 +12,7 @@ tags:
   - snu
   - rlwrld
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2607.22535"
 related:
   - ../methods/generative-world-models.md
@@ -24,10 +24,12 @@ related:
   - ../overview/world-model-physics-fidelity-outputs.md
   - ./paper-dit4dit-video-action-model.md
 sources:
+  - ../../sources/papers/inbound200-20261212-269-paper-rofacto.md
   - ../../sources/papers/rofacto_arxiv_2607_22535.md
   - ../../sources/sites/rofacto-github-io.md
   - ../../sources/repos/rofacto.md
 summary: "Rofacto（arXiv:2607.22535，SNU×RLWRLD）：把动作实现与 URDF 渲染外提到 WM 之外——名义轨迹→网格 RGB+EEF/场景深度；Wan 上相对 AdaLN 向量条件 DROID PSNR 18.57→21.87；宣称开源仓 404。"
+original: ../../sources/papers/inbound200-20261212-269-paper-rofacto.md
 ---
 
 # Rofacto（Robot-Factored World Models · arXiv:2607.22535）
@@ -186,6 +188,8 @@ flowchart TB
 - [世界模型物理保真输出轴](../overview/world-model-physics-fidelity-outputs.md) — 按输出读物理
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-269-paper-rofacto.md)：表 2 是平衡成功和失败样本的结果分类准确率，不是机器人任务成功率。作者预先由机器人本地控制模型生成名义轨迹并渲染其相机对齐几何。需要已知 URDF、相机标定和本地控制模型；名义回放不移除已记录闭环动作的结果相关性，自动视频裁判不验证实际控制改进。
 
 - [Rofacto 论文归档](../../sources/papers/rofacto_arxiv_2607_22535.md)
 - [Rofacto 项目页](../../sources/sites/rofacto-github-io.md)

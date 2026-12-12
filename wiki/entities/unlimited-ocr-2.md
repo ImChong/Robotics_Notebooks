@@ -7,18 +7,24 @@ tags:
   - document-parsing
   - vlm
 status: complete
-updated: 2026-10-27
+updated: 2026-12-12
 related:
   - ./paper-teleocr.md
   - ../concepts/llm-wiki-karpathy.md
 sources:
+  - ../../sources/papers/inbound200-20261212-303-unlimited-ocr-2.md
   - ../../sources/repos/unlimited-ocr-2.md
 summary: "百度 Unlimited OCR Works 2：以稀疏引用滑动窗口注意力解析多页长文档，提供推理入口与模型权重。"
+original: ../../sources/papers/inbound200-20261212-303-unlimited-ocr-2.md
 ---
 
 # Unlimited OCR Works 2
 
 Unlimited OCR Works 2 是百度发布的长文档解析模型，使用稀疏引用滑动窗口注意力处理跨页上下文，可作为论文、手册等资料入库的文档解析工具。
+
+## 一句话定义
+
+以有界的稀疏视觉参考窗口解析超长文档，保留局部跨页信息但不逐步重复关注全部页面。
 
 ## 英文缩写速查
 
@@ -91,6 +97,10 @@ sequenceDiagram
 
 图依据：unlimited-ocr-2 对应仓库 baidu/Unlimited-OCR@ea42e6d，读过 `README.md`（推理与服务启动命令、`infer_multi` 示例）、`infer.py`（模块说明、`plan`、`build_payload`、`request_one`、`main`）、`utils/process_unlimitedOCR2.py`（文件头说明、`convert`、`main` 的参数，部分）。README 中 Transformers 的 `infer_multi` 调用在 Hugging Face 模型端的远程代码中，仓库内未包含，未读；`_parse_blocks` 等内部函数只读了签名与片段，渲染细节未逐行核对。未运行代码。
 
+## 为什么重要
+
+长手册的正文跨页时，窗口上限影响每步解码计算，但不能完全消除文档规模和输出长度的资源成本。
+
 ## 关联页面
 
 - [OXR](./somark-oxr.md)（可替换版面分析的文档解析模型）
@@ -101,6 +111,8 @@ sequenceDiagram
 - [AI Model Inference and Serving · AI 模型推理与服务部署](../methods/ai-model-serving-inference.md)：官方通过 SGLang 服务端与客户端脚本部署推理流程，体现了长上下文多模态模型的服务化运行架构。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-303-unlimited-ocr-2.md)：在百页设置论文报告相对全注意力、相对 R-SWA 的单解码步分别为 7.0 倍与 5.6 倍加速；表 1–2 另行衡量整文档的解析质量。每步速度不代表端到端时延恒定；图片加载、视觉编码、总生成 token 数及阅读顺序都影响完整处理。
 
 - [Unlimited OCR 仓库归档](../../sources/repos/unlimited-ocr-2.md)
 - 源码核对（2026-11-02）：baidu/Unlimited-OCR@ea42e6d，读过 README.md、infer.py、utils/process_unlimitedOCR2.py（部分）；时序图依据以上文件，未运行代码。

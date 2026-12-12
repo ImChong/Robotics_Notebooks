@@ -22,6 +22,8 @@ sources:
   - ../../sources/sites/gsbr.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "GSBR（arXiv:2611.05295）：GSBR 用基础策略采样的动作估计可行范围，范围内允许策略挑出表现更好的动作，越过边界才逐渐加重惩罚。"
+original:
+  - ../../sources/papers/next500-20261212-rank-248.md
 ---
 
 # GSBR（arXiv:2611.05295）
@@ -37,6 +39,14 @@ summary: "GSBR（arXiv:2611.05295）：GSBR 用基础策略采样的动作估计
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | GSBR | GSBR: Geometric Support Behavior Regularization for Online RL | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+该对照需要匹配基础策略与交互预算；成功率接近时，吞吐收益仍需单列，不能跨任务普遍外推。
+
+## 局限与风险
+
+该对照需要匹配基础策略与交互预算；成功率接近时，吞吐收益仍需单列，不能跨任务普遍外推。
 
 ## 为什么重要
 
@@ -110,3 +120,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2611.05295)
 - [项目页](https://charlesxu0124.github.io/gsbr/)
 - [https://github.com/charlesxu0124/gsbr](https://github.com/charlesxu0124/gsbr)
+
+
+## 一手证据核对：表 1 与 §6
+
+在线强化学习借助基础策略的几何支持集而非固定动作复制；作者表 1 汇总三种子，所选设置从基础策略平均 33% 至 95%。
+
+该对照需要匹配基础策略与交互预算；成功率接近时，吞吐收益仍需单列，不能跨任务普遍外推。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-248.md)。

@@ -8,7 +8,7 @@ tags:
   - space-robotics
   - uni-luxembourg
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.22976"
 code: https://github.com/snt-spacer/RAFT
 related:
@@ -19,10 +19,12 @@ related:
   - ../entities/isaac-gym-isaac-lab.md
   - ../overview/open-source-7-papers-system-structure-technology-map.md
 sources:
+  - ../../sources/papers/inbound200-20261212-261-paper-raft-thruster-fault.md
   - ../../sources/papers/raft_thruster_fault_arxiv_2608_22976.md
   - ../../sources/repos/raft_snt_spacer.md
   - ../../sources/blogs/wechat_embodied_station_7_papers_vla_intent_space_2026-08-26.md
 summary: "RAFT（arXiv:2608.22976，卢森堡大学）：非对称 PPO，critic 训练时看见推进器退化向量，GRU actor 部署无故障传感器；四故障同时 70.2% SR，弥合 VAN→Oracle 差距的 84%；代码与评测脚本已开源。"
+original: ../../sources/papers/inbound200-20261212-261-paper-raft-thruster-fault.md
 ---
 
 # RAFT：特权 Critic 塑造无传感器推进器容错
@@ -160,6 +162,8 @@ sequenceDiagram
 - [策略优化](../methods/policy-optimization.md)：了解策略训练目标。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-261-paper-raft-thruster-fault.md)：作者的讨论将无记忆 VAN-MLP-AC 与递归方案的差异用于隔离特权 critic 的贡献；前者在所设对照中弥合性能差距的 79%。所有算法实验来自仿真，执行策略不观察模拟的故障真值；不是推进器容错真机验收。
 
 - [论文摘录](../../sources/papers/raft_thruster_fault_arxiv_2608_22976.md)
 - [RAFT 仓库](../../sources/repos/raft_snt_spacer.md)

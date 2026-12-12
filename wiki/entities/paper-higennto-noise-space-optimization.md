@@ -15,6 +15,8 @@ sources:
   - ../../sources/papers/higennto-noise-space-optimization_arxiv_2609_22611.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
 summary: "HIGenNTO（arXiv:2609.22611）：优化预训练文本动作模型的初始噪声而非动作序列，满足接触/避碰/支撑约束。"
+original:
+  - ../../sources/papers/next500-20261212-rank-253.md
 ---
 
 # HIGenNTO（arXiv:2609.22611）
@@ -32,6 +34,14 @@ summary: "HIGenNTO（arXiv:2609.22611）：优化预训练文本动作模型的�
 | RL | Reinforcement Learning | 强化学习 |
 | WBC | Whole-Body Control | 全身控制 |
 | MPC | Model Predictive Control | 模型预测控制 |
+
+## 工程实践
+
+区分约束优化可执行、跟踪回放及仅用机载感知的策略部署三种证据。
+
+## 局限与风险
+
+区分约束优化可执行、跟踪回放及仅用机载感知的策略部署三种证据。
 
 ## 为什么重要
 
@@ -104,3 +114,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.22611)
+
+
+## 一手证据核对：真机部署、任务生成与总结
+
+噪声优化使用阶段化约束组织全身轨迹；八项评测中的三项由编码代理编写任务规范，不能泛化为自动生成全部任务。
+
+区分约束优化可执行、跟踪回放及仅用机载感知的策略部署三种证据。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-253.md)。

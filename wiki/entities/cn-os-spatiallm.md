@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-134.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-134.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/spatiallm.md
 summary: "群核科技 开源项目 SpatialLM（世界模型）：空间智能大模型（NeurIPS 2025）：点云→结构化室内场景理解（墙体/门窗/物体 3D 框与语义），Llama-1B 与 Qwen-0.5B 两档，训练代码与 12,328 场景合成数据公开，常被用于机器人场景理解与仿真资产生成…"
@@ -94,6 +97,12 @@ sequenceDiagram
 
 图依据：SpatialLM@8913c44，`inference.py`（main、preprocess_point_cloud、generate_layout）、`spatiallm/model/spatiallm_qwen.py`（forward_point_cloud、forward 中点特征插入段）、`spatiallm/layout/layout.py`（from_str、undiscretize_and_unnormalize、translate 等签名）、`spatiallm/pcd/pcd_loader.py`（函数签名）、`README.md`（Inference 段）；未运行代码。SceneScript 与 Sonata 两条编码分支仅按源码分支示意，未核对两种 checkpoint 的权重差异。
 
+### 原文核对：证据与适用边界
+
+SpatialLM1.1 与 1.0 的点云分辨率和模型骨干不同，1.1 有 Llama-1B 与 Qwen-0.5B 两个公开变种。
+
+空间布局恢复不等同于动态规划或真实机器人导航性能。
+
 ## 关联页面
 
 - [国内具身开源全景技术地图](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md)
@@ -104,6 +113,8 @@ sequenceDiagram
 - [机器人视觉感知](../methods/robot-visual-perception.md)：对照视觉观测与机器人接口。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-134.md)
 
 - [SpatialLM 源码归档](../../sources/repos/spatiallm.md)（<https://github.com/manycore-research/SpatialLM>）
 

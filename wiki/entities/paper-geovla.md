@@ -23,6 +23,8 @@ sources:
   - ../../sources/repos/geovla.md
   - ../../sources/blogs/wechat_ai_tech_review_iros_2026_six_trends_2026-09-25.md
 summary: "GeoVLA（arXiv:2508.09071，IROS 2026）：深度点云 PEN + 3D-enhanced Action Expert 补 VLA 几何；LIBERO/ManiSkill2 强仿真 + 真机视角/尺度鲁棒；已开源 geovla.code。"
+original:
+  - ../../sources/papers/next500-20261212-rank-236.md
 ---
 
 # GeoVLA：为 VLA 补全 3D 几何表示
@@ -31,7 +33,7 @@ summary: "GeoVLA（arXiv:2508.09071，IROS 2026）：深度点云 PEN + 3D-enhan
 
 ## 一句话定义
 
-**VLA 不应只读 2D 像素——GeoVLA 把深度几何当作与语言并列的硬约束输入，专门修复高度、尺度和视角变化下的抓取失败。**
+**VLA 不应只读 2D 像素——GeoVLA 把深度几何作为与语言并列的学习输入，专门修复高度、尺度和视角变化下的抓取失败。**
 
 ## 英文缩写速查
 
@@ -42,6 +44,14 @@ summary: "GeoVLA（arXiv:2508.09071，IROS 2026）：深度点云 PEN + 3D-enhan
 | PEN | Point Embedding Network | 点云几何编码器 |
 | VLM | Vision-Language Model | 视觉–语言骨干 |
 | SR | Success Rate | 任务成功率 |
+
+## 工程实践
+
+对照时记录是否提供深度、点云坐标及传感器标定；几何嵌入是学习条件，而不是硬可行域约束。
+
+## 局限与风险
+
+对照时记录是否提供深度、点云坐标及传感器标定；几何嵌入是学习条件，而不是硬可行域约束。
 
 ## 为什么重要
 
@@ -113,3 +123,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2508.09071)
 - [GeoVLA 项目页](https://linsun449.github.io/GeoVLA)
+
+
+## 一手证据核对：§4、表1–2与真机扰动实验
+
+原文以深度点云几何专家补充 RGB–语言支路；仿真分别报告 LIBERO 与 ManiSkill2，八项真机任务均值 86.3% 属于作者指定的硬件、传感与扰动设置。
+
+对照时记录是否提供深度、点云坐标及传感器标定；几何嵌入是学习条件，而不是硬可行域约束。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-236.md)。

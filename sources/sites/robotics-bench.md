@@ -1,7 +1,7 @@
 # Robotics Bench（交互式机器人硬件学习演示）
 
-- **核对范围：** 受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。
-- **通读：** 未完成
+- **核对范围：** 访问原始交互站，读完整导航与 Arduino／LED 两个代表模块；未运行电路求解或审查底层源码。
+- **通读：** 已完成
 
 - **类型：** 浏览器交互式硬件教学演示
 - **项目页：** https://robotics-engineer.vercel.app/
@@ -16,7 +16,7 @@
 
 项目页面的搜索索引标题为 “Arduino Uno R3”，页面文字包含 “Pick & place SMD”“Solder joints”等交互操作，并标注 “Made with Colorfigures”。[Colorfigures 作者页面](https://april-zhu.com/colorfigures)将其描述为生成可交互、可旋转的等距 HTML 图形的 skill；生成结果可在浏览器打开。
 
-用户提供的截图展示了 Raspberry Pi 5 模型和按步骤进行 PCB、SMD、焊点、电源插拔等交互。画面侧栏还列出 Arduino Uno R3、ESP32-S3 DevKit、TB6612FNG、L298N、A4988、PCA9685、MPU-6050、HC-SR04 等条目。截图文案称内含 13 款模型；本次未从项目页面文本中独立核实全部 13 款。
+用户提供的截图展示了 Raspberry Pi 5 模型和按步骤进行 PCB、SMD、焊点、电源插拔等交互。画面侧栏还列出 Arduino Uno R3、ESP32-S3 DevKit、TB6612FNG、L298N、A4988、PCA9685、MPU-6050、HC-SR04 等条目。官网导航实测有 13 幅教学图；Arduino Uno R3 面板有元件、焊接、USB 和示例草图的交互，LED + resistor 面板另有电流估算、练习与测验。两者属于界面教学演示，不能证明 SPICE、电路热学求解或硬件测试。
 
 ## 开源与复现边界
 

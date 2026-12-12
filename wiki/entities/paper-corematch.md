@@ -6,7 +6,7 @@ tags:
   - world-model
   - perception
 status: complete
-updated: 2026-11-04
+updated: 2026-12-12
 arxiv: "2611.03932"
 code: https://github.com/edge-cv/CoReMatch
 related:
@@ -15,7 +15,10 @@ related:
   - ../methods/vla.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-192.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-192.md
   - ../../sources/papers/corematch_arxiv_2611_03932.md
   - ../../sources/repos/corematch.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
@@ -89,6 +92,20 @@ sequenceDiagram
 2. 核心机制：不再只在固定网格上预测匹配置信度，而是循环细化连续坐标；面向定位、建图与导航，在室内外基准和边缘硬件上比较精度与运行效率。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+报告两数据集 AUC 和目标硬件时间，别混用不同批量。
+
+## 局限与风险
+
+GPU 优化结果不自动外推到其他加速器。
+
+### 原文核对：证据与适用边界
+
+表 1 时间是在 AGX Orin、batch 1、FP16 测得；训练统一使用 MegaDepth，评测含 ScanNet。
+
+GPU 优化结果不自动外推到其他加速器。
+
 ## 关联页面
 
 - [FlexGlue：稀疏到稠密特征匹配与视觉消歧](paper-flexglue.md)
@@ -100,6 +117,8 @@ sequenceDiagram
 - [机器人视觉感知栈选型闭环（知识链）](../queries/robot-perception-stack-selection-loop.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-192.md)
 
 - [corematch_arxiv_2611_03932.md](../../sources/papers/corematch_arxiv_2611_03932.md)
 - [wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)

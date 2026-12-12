@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-manipulation, hardware, end-effector, in-hand-manipulation, duke, parallel-gripper]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-12
 arxiv: "2609.25696"
 related:
   - ../tasks/manipulation.md
@@ -10,7 +10,10 @@ related:
   - ./humanoid-robot.md
   - ./yale-openhand.md
   - ../comparisons/wbc-vs-rl.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-182.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-182.md
   - ../../sources/papers/cartesian-hand-linear-fingers_arxiv_2609_25696.md
   - ../../sources/sites/cartesian-hand-v1-generalroboticslab.md
   - ../../sources/repos/cartesian_hand.md
@@ -135,6 +138,16 @@ sequenceDiagram
 4. 做人形 bimanual 时，把「每只手一条任务链」与臂级协调分开调试；论文展示的是 **同一原语跨 embodiment**。
 5. 与 [Manipulation](../tasks/manipulation.md) 里 VLA/多指路线互补：适合 **实验室铰接工具** 与 **低 DoF 可维护** 末端选型。
 
+## 局限与风险
+
+不以工具静态自由度推断任意物体能稳定操作。
+
+### 原文核对：证据与适用边界
+
+表 I 将同类基座和辅助爪的互换动作归入一个操作原语族；末端使用线性自由度承载手内重定位。
+
+不以工具静态自由度推断任意物体能稳定操作。
+
 ## 关联页面
 
 - [Manipulation](../tasks/manipulation.md)
@@ -142,6 +155,8 @@ sequenceDiagram
 - [模仿学习](../methods/imitation-learning.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-182.md)
 
 - [cartesian-hand-linear-fingers_arxiv_2609_25696.md](../../sources/papers/cartesian-hand-linear-fingers_arxiv_2609_25696.md)
 - [cartesian-hand-v1-generalroboticslab.md](../../sources/sites/cartesian-hand-v1-generalroboticslab.md)

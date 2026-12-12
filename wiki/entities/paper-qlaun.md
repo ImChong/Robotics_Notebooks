@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'quadruped', 'hardware', 'open-source', 'quasi-direct-drive']
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.03623"
 summary: "黎巴嫩美国大学（arXiv:2609.03623）：15 kg/12 DoF 全 3D 打印 QDD 四足；RAPID 可换腿；宣称将开源；截至入库日未见仓库。"
 related:
@@ -10,7 +10,9 @@ related:
   - ./paper-ebert-nonlinear-normal-modes.md
   - ./odri-solo-and-bolt.md
 sources:
+  - ../../sources/papers/inbound200-20261212-260-paper-qlaun.md
   - ../../sources/papers/qlaun_arxiv_2609_03623.md
+original: ../../sources/papers/inbound200-20261212-260-paper-qlaun.md
 ---
 
 # QLAUN：模块化准直驱 3D 打印四足
@@ -110,6 +112,8 @@ QLAUN 定位 **科研向低价力矩四足**；开源承诺待落地后更新本
 - [机器人控制系统架构](../methods/robot-control-architecture.md)：对照相关方法与适用场景。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-260-paper-qlaun.md)：论文报告 15 kg、每腿三个自由度的实物，主要打印材料是 PLA，脚部使用 TPU-95A；髋和膝的执行器设计可解耦。这里的模块可替换性是结构方案与样机验证，不等于定量寿命或任意地形泛化。
 
 - [qlaun_arxiv_2609_03623.md](../../sources/papers/qlaun_arxiv_2609_03623.md)
 - [公众号周更策展](../../sources/blogs/wechat_shenlan_weekly_papers_2026-09-04.md)

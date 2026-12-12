@@ -5,7 +5,7 @@ tags:
   - vlm
   - video-understanding
 status: complete
-updated: 2026-09-21
+updated: 2026-12-12
 related:
   - ./light-origins.md
   - ../overview/lightorigins-3blogs-technology-map.md
@@ -13,9 +13,11 @@ related:
   - ./light-react.md
   - ./paper-light-loco-parkour.md
 sources:
+  - ../../sources/papers/health-rank500-411-seed2-0.md
   - ../../sources/papers/seed2_0_bytedance_2026.md
   - ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
 summary: "Seed2.0：LightNav 引擎用 Seed2.0 生成并验证导航指令（模板/视频 VLM → 语义筛选 → 终点画面验证）。"
+original: ../../sources/papers/health-rank500-411-seed2-0.md
 ---
 
 # Seed2.0
@@ -79,6 +81,12 @@ flowchart LR
 
 - **局限与风险：** 本条目基于当前可公开访问的一手资料与策展归档编译，具体参数、接口开放度与长期维护状态仍以官方后续发布为准。
 
+## 一手资料复核
+
+模型卡 §2 对开发用途分布与交互代价分析，§3 才给评测方法；Graphwalks 使用作者分词流程，作者注明与外部实现存在口径差异。
+
+通用语言、多模态评测不代表闭环机器人导航已验证；闭源模型权重不因此公开。
+
 ## 关联页面
 
 - [亮源新创（Light Origins）](./light-origins.md)
@@ -89,6 +97,8 @@ flowchart LR
 - [Auto-labeling Pipelines (自动化标注流水线)](../methods/auto-labeling-pipelines.md)：该闭源 VLM 在 Real2Sim2Real 管线中承担模板与视频指令生成、语义筛选及终点画面验证的自动化标注角色。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-411-seed2-0.md)
 
 - [seed2_0_bytedance_2026.md](../../sources/papers/seed2_0_bytedance_2026.md)
 - [lightorigins_lightnav_0_2026-09-01.md](../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md)

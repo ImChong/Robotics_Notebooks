@@ -4,8 +4,8 @@ tags:
   - paper
   - world-action-model
   - manipulation
-status: draft
-updated: 2026-11-06
+status: complete
+updated: 2026-12-12
 arxiv: "2610.31474"
 project_id: skeleton-grounded-latent-action-model
 project: https://aopolin-lv.github.io/SkeLAM/
@@ -14,14 +14,14 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
-original:
-  - ../../sources/papers/skeleton-grounded-latent-action-model_arxiv_2610_31474.md
 sources:
+  - ../../sources/papers/health-rank500-363-skeleton-grounded-latent-action-model.md
   - ../../sources/sites/skelam.md
   - ../../sources/papers/skeleton-grounded-latent-action-model_arxiv_2610_31474.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "Skeleton Latent Action：面向机器人世界模型的骨架约束潜在动作模型（arXiv:2610.31474）：将机器人骨架信息引入潜在动作学习，利用运动结构为世界模型提供更明确的动作表示。"
+original: ../../sources/papers/health-rank500-363-skeleton-grounded-latent-action-model.md
 ---
 
 # Skeleton Latent Action：面向机器人世界模型的骨架约束潜在动作模型
@@ -114,6 +114,20 @@ flowchart TD
 2. DROID 的收益不能直接推广到 AgiBot 或真机闭环任务。
 3. 推理使用当前 RGB 与机器人动作，残差条件置零；训练期间的骨架监督不意味着推理需要骨架输入。
 
+## 工程实践
+
+把几何动作轨迹误差与画面相似度分别统计。
+
+## 局限与风险
+
+骨架条件与图像潜变量的结果依赖测试的观测表示，非闭环策略成功率。
+
+## 一手资料复核
+
+表1将文本条件模型列为视觉参照，动作或几何条件的模型另列；不能用同一视觉分数解释动作可控性。
+
+骨架条件与图像潜变量的结果依赖测试的观测表示，非闭环策略成功率。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-19-23-manipulation-technology-map](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)
@@ -121,6 +135,8 @@ flowchart TD
 - [vla](../methods/vla.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-363-skeleton-grounded-latent-action-model.md)
 
 - [SkeLAM 官方项目页归档](../../sources/sites/skelam.md)
 

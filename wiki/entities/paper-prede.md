@@ -21,6 +21,8 @@ sources:
   - ../../sources/repos/prede.md
   - ../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md
 summary: "Predict Before You Deploy（arXiv:2609.19441）：PreDE 用少量闭环开发数据校准离线动作偏差阈值，提前接受/拒绝 WAM 量化配置；28 配置覆盖 75%。"
+original:
+  - ../../sources/papers/next500-20261212-rank-323.md
 ---
 
 # Predict Before You Deploy（arXiv:2609.19441）
@@ -40,6 +42,14 @@ summary: "Predict Before You Deploy（arXiv:2609.19441）：PreDE 用少量闭�
 | SR | Success Rate | 任务成功率 |
 | IL | Imitation Learning | 模仿学习 |
 | GS | Gaussian Splatting | 高斯溅射三维表示 |
+
+## 工程实践
+
+预测指标只能作为上线前筛查，不替代闭环任务实测，也不能把比特宽度当成全平台时延。
+
+## 局限与风险
+
+预测指标只能作为上线前筛查，不替代闭环任务实测，也不能把比特宽度当成全平台时延。
 
 ## 为什么重要
 
@@ -117,3 +127,12 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.19441)
+
+
+## 一手证据核对：表 I–III 与离线预测
+
+表 I 含 33 个量化模型与基准配对并各自对齐 bf16；不同量化配置的闭环下降另与离线预测比较。
+
+预测指标只能作为上线前筛查，不替代闭环任务实测，也不能把比特宽度当成全平台时延。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-323.md)。

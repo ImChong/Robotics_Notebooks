@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-126.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-126.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/hy-embodied.md
 summary: "腾讯机器人实验室 开源项目 HY-Embodied（VLA/操作模型）：仓库汇总HY-Embodied系列模型、数据、训练和评测入口，使读者能够从统一位置追踪VLA、世界模型和跨本体版本之间的关系。…"
@@ -108,6 +111,12 @@ sequenceDiagram
 
 图依据：HY-Embodied@16289e9，`Hy-Embodied-VLM-1.0/inference/vllm/serve.sh`、`pyproject.toml`、`hy_embodied_vllm/__init__.py`、`example_client.py`（前 80 行）。
 
+### 原文核对：证据与适用边界
+
+官方入口明确区分 Hy-Embodied-VLM-1.0、HY-VLA-0.5 和 HY-Embodied-0.5；VLM 的总参数与每 token 激活参数并非同一个数。
+
+仓库是系列入口，不等于所有历史模型、数据和训练步骤均采用同一发布契约。
+
 ## 关联页面
 
 - [视觉–语言–动作模型](../methods/vla.md) — 延伸阅读，理解视觉与语言条件化策略。
@@ -117,6 +126,8 @@ sequenceDiagram
 - [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-126.md)
 
 - [HY-Embodied 源码归档](../../sources/repos/hy-embodied.md)（<https://github.com/Tencent-Hunyuan/HY-Embodied>）
 

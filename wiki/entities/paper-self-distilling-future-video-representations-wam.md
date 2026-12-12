@@ -5,7 +5,7 @@ tags:
   - world-action-model
   - manipulation
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.30320"
 project_id: self-distilling-future-video-representations-wam
 project: https://huiwon-jang.github.io/FRED/
@@ -15,10 +15,12 @@ related:
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-rank500-358-self-distilling-future-video-representations-wam.md
   - ../../sources/papers/self-distilling-future-video-representations-wam_arxiv_2610_30320.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "Self-Distilling WAM：面向世界动作模型的未来视频表示自蒸馏（arXiv:2610.30320）：研究未来视频表示的自蒸馏，使模型通过蒸馏学习未来视觉特征，并将这些表示用于世界动作建模。"
+original: ../../sources/papers/health-rank500-358-self-distilling-future-video-representations-wam.md
 ---
 
 # Self-Distilling WAM：面向世界动作模型的未来视频表示自蒸馏
@@ -99,6 +101,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+核对是否换骨干、是否只用 DROID，并对每个任务类型用原文统计量。
+
+## 局限与风险
+
+任务进度不是成功率，不可混在同一按点提升的说法里。
+
+## 一手资料复核
+
+表1的域内长时任务报告进度均值、其他类别报告成功率；14B 骨干对应的域外成功率为 52.1%，5B 为 37.5%。
+
+任务进度不是成功率，不可混在同一按点提升的说法里。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-19-23-manipulation-technology-map](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)
@@ -106,6 +122,8 @@ flowchart TD
 - [vla](../methods/vla.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-358-self-distilling-future-video-representations-wam.md)
 
 - [self-distilling-future-video-representations-wam_arxiv_2610_30320.md](../../sources/papers/self-distilling-future-video-representations-wam_arxiv_2610_30320.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md)

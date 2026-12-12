@@ -11,9 +11,11 @@ related:
   - ../methods/generative-world-models.md
   - ../concepts/latent-imagination.md
 sources:
+  - ../../sources/papers/inbound200-20261212-278-paper-state-readout-decoupling.md
   - ../../sources/papers/srd_state_readout_decoupling.md
   - ../../sources/sites/agentic-intelligence-lab-srd.md
 summary: "SRD（Agentic Intelligence Lab PDF）：用规划视界 GRU hidden state 承载 rollout、latent 仅作读出头，消除 state–readout coupling；LeWM/PLDM 四任务 8 设定中 7 组提成功率，预测器参数 −53~58%、评测时间平均 −44%。截至入库日未开源。"
+original: ../../sources/papers/inbound200-20261212-278-paper-state-readout-decoupling.md
 ---
 
 # SRD：latent 世界模型的状态–读数解耦
@@ -145,6 +147,10 @@ h_0=F_\phi(h^{\text{init}},u_0),\quad h_k=F_\phi(h_{k-1},u_k),\quad \hat z_{t+k+
 - 无官方代码，复现与超参对齐成本高。
 - 仅评估目标条件 CEM 四任务，未覆盖视频生成 WM 或真机 VLA。
 
+## 工程实践
+
+表 1 LeWM 的 PushT 从 AR 94.67% 降到 SRD 87.33%，虽然平均评测时间从 33.78 秒降到 17.12 秒；PLDM 的 PushT 则从 78.00% 升到 84.67%。
+
 ## 关联页面
 
 - [LeWM](./paper-lewm.md)
@@ -154,6 +160,8 @@ h_0=F_\phi(h^{\text{init}},u_0),\quad h_k=F_\phi(h_{k-1},u_k),\quad \hat z_{t+k+
 - [生成式世界模型](../methods/generative-world-models.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-278-paper-state-readout-decoupling.md)：表 1 LeWM 的 PushT 从 AR 94.67% 降到 SRD 87.33%，虽然平均评测时间从 33.78 秒降到 17.12 秒；PLDM 的 PushT 则从 78.00% 升到 84.67%。读数不回灌并不是所有骨干和任务都会提升成功率，也不能把评测耗时当是真机控制周期。
 
 - [SRD 论文归档](../../sources/papers/srd_state_readout_decoupling.md)
 - [Agentic Intelligence Lab 归档](../../sources/sites/agentic-intelligence-lab-srd.md)

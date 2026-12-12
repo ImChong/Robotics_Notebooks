@@ -3,7 +3,7 @@ type: entity
 project_id: soma-muscle-anatomy
 tags: [paper, computer-vision, biomechanics, anatomy, soft-tissue, multi-view, motion-capture, blendshape, dataset, max-planck, eccv-2026]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-12
 arxiv: "2606.09246"
 venue: "ECCV 2026"
 project: https://vcai.mpi-inf.mpg.de/projects/SOMA/
@@ -18,10 +18,12 @@ related:
   - ../concepts/motion-retargeting-pipeline.md
   - ../overview/paper-notebook-category-14-human-motion.md
 sources:
+  - ../../sources/papers/inbound200-20261212-275-paper-soma-surface-observations-muscle-anatomy.md
   - ../../sources/papers/soma_arxiv_2606_09246.md
   - ../../sources/sites/vcai-mpi-inf-soma.md
   - ../../sources/repos/soma-surface-muscle.md
 summary: "SOMA（arXiv:2606.09246，ECCV 2026，MPI-INF）：从体表观测（marker 残余 / 多视角 RGB 设定）学习个体化肌肉层时空形变；级联 U-Net + 生物力学正则替代 FEM；发布 SKIM 五被试多层解剖数据集与可训练开源管线。"
+original: ../../sources/papers/inbound200-20261212-275-paper-soma-surface-observations-muscle-anatomy.md
 ---
 
 # SOMA：从体表观测到肌肉解剖
@@ -211,6 +213,8 @@ sequenceDiagram
 - [Visual 3D Reconstruction · 视觉三维重建流程](../methods/visual-3d-reconstruction.md)：该工作面向多视角视觉与动捕体表观测，重建具有解剖一致性的三维多层肌肉与皮肤形变几何。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-275-paper-soma-surface-observations-muscle-anatomy.md)：表 2 比较未见动作序列上的皮肤可见结果及内部组织指标，作者区分未作 pose corrective 的 LBS 与所提出的层级计算模型。§6 明确模型目前是个体特定的，初始模板依赖体积拟合、采集需要标记服；不是只凭普通视频就可泛化到任意体型，也不是医学诊断工具。
 
 - [SOMA 论文摘录（arXiv:2606.09246）](../../sources/papers/soma_arxiv_2606_09246.md)
 - [SOMA 项目页归档](../../sources/sites/vcai-mpi-inf-soma.md)

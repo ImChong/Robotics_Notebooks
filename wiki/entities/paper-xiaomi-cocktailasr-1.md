@@ -11,7 +11,7 @@ tags:
   - open-source
   - xiaomi
 status: complete
-updated: 2026-09-26
+updated: 2026-12-12
 arxiv: "2609.11274"
 code: https://github.com/xiaomi-research/xiaomi-cocktailasr-1
 related:
@@ -20,10 +20,12 @@ related:
   - ../queries/humanoid-voice-interaction-pipeline.md
   - ./openless.md
 sources:
+  - ../../sources/papers/inbound200-20261212-294-paper-xiaomi-cocktailasr-1.md
   - ../../sources/papers/xiaomi_cocktailasr_1_arxiv_2609_11274.md
   - ../../sources/repos/xiaomi-cocktailasr-1.md
   - ../../sources/sites/xiaomi-cocktailasr-1-hf.md
 summary: "Xiaomi-CocktailASR-1（arXiv:2609.11274，小米）：LLM 端到端 TS-ASR，参考语音作声纹提示、无分离前端；单人/多人统一、负样本拒识与 CoT；GitHub+HF 已开源。"
+original: ../../sources/papers/inbound200-20261212-294-paper-xiaomi-cocktailasr-1.md
 ---
 
 # Xiaomi-CocktailASR-1（目标说话人 LLM-ASR）
@@ -191,6 +193,8 @@ sequenceDiagram
 - [OpenLess](./openless.md) — 桌面 ASR 口述工作流（非 TS-ASR）
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-294-paper-xiaomi-cocktailasr-1.md)：表 1 和表 2 分开报不同来源的 WER，任务是根据给定的目标说话人参考对重叠语音做目标识别。该数字不是无参考的说话人分离性能、身份验证准确率，部署前还要验证不同语言和录音条件。
 
 - [论文摘录 · arXiv:2609.11274](../../sources/papers/xiaomi_cocktailasr_1_arxiv_2609_11274.md)
 - [官方仓库 xiaomi-research/xiaomi-cocktailasr-1](../../sources/repos/xiaomi-cocktailasr-1.md)

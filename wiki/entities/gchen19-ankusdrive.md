@@ -7,9 +7,12 @@ tags:
   - caa-cfd
   - cad
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "AnkusDrive（gchen19/AnkusDrive）是把 FreeCAD 变成机械设计工作台，提供 CLI 和 MCP，覆盖参数化 CAD、工程图、FEM/CFD 仿真与制造检查"
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-145.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-145.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/gchen19-ankusdrive.md
 ---
@@ -106,6 +109,12 @@ sequenceDiagram
 
 图依据：gchen19/AnkusDrive@bcbfab3，实际读过 `README.md`（grep 安装与 CLI 用法）、`ankusdrive/__main__.py`、`ankusdrive/cli.py`（模块说明、`cmd_box`、`cmd_mcp`、`main`，局部阅读）、`ankusdrive/client.py`（`Worker.__init__` 的 Popen 与 `call`，局部与 grep）、`ankusdrive/worker.py`（`handler` 装饰器、`_respond`、`add_primitive` / `save_document` 注册处、`_main` 的分派与 shutdown 分支，局部阅读）、`ankusdrive/mcp_server.py`（`_ensure_worker`、`_call`、`run`，grep 与局部阅读）。handler 内的几何实现，以及 `mainthread` 与 `_cases` 的并发细节未展开。
 
+### 原文核对：证据与适用边界
+
+CLI 面向终端调用，MCP 暴露给客户，但执行最终依赖 FreeCAD 内嵌 Python。
+
+软件调用成功不意味着几何、网格或载荷设定已独立审查。
+
 ## 关联页面
 
 - [CAE / CFD 代理工具项目总览](../overview/cae-cfd-agent-skills-landscape.md)
@@ -115,6 +124,8 @@ sequenceDiagram
 - [工程仿真建模与验证](../methods/engineering-simulation-workflow.md)：了解模型设置、求解与验证。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-145.md)
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/gchen19-ankusdrive.md)

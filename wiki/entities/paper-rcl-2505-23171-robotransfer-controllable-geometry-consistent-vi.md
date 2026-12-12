@@ -28,6 +28,8 @@ sources:
   - ../../sources/repos/awesome-world-action-models-rcl.md
   - ../../sources/repos/robotransfer.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+original:
+  - ../../sources/papers/next500-20261212-rank-334.md
 ---
 
 # RoboTransfer
@@ -47,6 +49,10 @@ sources:
 | IDM | Inverse Dynamics Model | 先预测未来再反推动作 |
 | WM | World Model | 环境前向预测模型 |
 | VAE | Variational Autoencoder | 联合编码多视角图像与几何引导图的潜空间编解码器 |
+
+## 局限与风险
+
+生成视频视觉一致性不能直接推出真实动力学或执行稳定。
 
 ## 为什么重要
 
@@ -199,3 +205,12 @@ sequenceDiagram
 - [地平线 官方组织](https://github.com/HorizonRobotics)
 - [Awesome World-Action Models (RCL) 仓库](https://github.com/rcl-robotics/Awesome-World-Action-Models)
 - [原文](https://arxiv.org/abs/2505.23171)
+
+
+## 一手证据核对：表 1–3 与几何/外观迁移
+
+表 1 改变几何条件，表 2 改变外观条件；表 3 将各测试条件下的策略结果分开。
+
+生成视频视觉一致性不能直接推出真实动力学或执行稳定。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-334.md)。

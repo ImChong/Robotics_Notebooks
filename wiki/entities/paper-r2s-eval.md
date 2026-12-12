@@ -16,6 +16,8 @@ sources:
   - ../../sources/sites/r2s-eval.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_2026-09-06.md
 summary: "R2S-Eval（arXiv:2609.03276，NJU/同济/清华等）：真实—仿真校准生成 rollout 视频，VLM 成对偏好 + Bradley–Terry 排名策略；减少硬件重复试验并揭示成功标签遗漏的行为质量差异；官方实现待发布。"
+original:
+  - ../../sources/papers/next500-20261212-rank-328.md
 ---
 
 # R2S-Eval：真实—仿真校准 + VLM 的机器人策略评测
@@ -35,6 +37,14 @@ summary: "R2S-Eval（arXiv:2609.03276，NJU/同济/清华等）：真实—仿�
 | VLA | Vision-Language-Action | 被评测的通用操作策略族 |
 | BT | Bradley–Terry Model | 聚合成对偏好为策略分数 |
 | Sim2Real | Simulation to Real | 仿真与真机对齐校准 |
+
+## 核心原理
+
+VLM 对实景与仿真差异作校准；表 II 展示有时间顺序的帧，任务成功率基于另设的完整回合。
+
+## 工程实践
+
+视觉匹配改善不能保证摩擦、接触与控制闭环等价；按仿真/真机分别保留分母。
 
 ## 为什么重要
 
@@ -117,3 +127,12 @@ flowchart TB
 
 - [arXiv:2609.03276](https://arxiv.org/abs/2609.03276)
 - [R2S-Eval 项目页](https://r2s-eval.github.io/)
+
+
+## 一手证据核对：表 II、IV–VI 与校准协议
+
+VLM 对实景与仿真差异作校准；表 II 展示有时间顺序的帧，任务成功率基于另设的完整回合。
+
+视觉匹配改善不能保证摩擦、接触与控制闭环等价；按仿真/真机分别保留分母。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-328.md)。

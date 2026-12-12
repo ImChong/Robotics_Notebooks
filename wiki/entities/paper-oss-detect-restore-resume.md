@@ -3,7 +3,7 @@ type: entity
 project_id: oss-detect-restore-resume
 tags: [paper, manipulation, long-horizon, skill-chaining, failure-recovery, imitation-learning, unc]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.10810"
 related:
   - ../overview/frontier-manipulation-2026-10-05-10-09.md
@@ -15,14 +15,20 @@ related:
   - ./paper-pi05-open-world-vla.md
   - ./paper-maniunit.md
 sources:
+  - ../../sources/papers/inbound200-20261212-255-paper-oss-detect-restore-resume.md
   - ../../sources/papers/oss_seam_recovery_arxiv_2610_10810.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
 summary: "诊断长程技能串联失败源于场景残留状态（开着的抽屉、被挪动的物体）而非机器人关节；提出 Detect-Restore-Resume，在 BOSS-44 上把三技能链成功率从 7.6% 提到 26.5%（约 oracle 的 51%）。"
+original: ../../sources/papers/inbound200-20261212-255-paper-oss-detect-restore-resume.md
 ---
 
 # Detect-Restore-Resume（OSS 技能衔接恢复）
 
 **Diagnosing and Recovering from Observation-Space Shift at Long-Horizon Skill Seams**（arXiv:2610.10810，UNC Chapel Hill，Mingyu Ding 组）指出：串联多个独立训练技能时，失败集中在“衔接处”，原因是上一个技能把场景留在下游技能没见过的状态（观测空间偏移，OSS），主因是**场景残留状态**而非机器人自身关节；因此提出“检测停滞 -> 学习式恢复场景 -> 继续原技能”的 Detect-Restore-Resume。
+
+## 一句话定义
+
+检测前后技能衔接时的分布外状态，把已知状态恢复到下游技能可接管的区域，再恢复执行。
 
 ## 英文缩写速查
 
@@ -149,6 +155,8 @@ sequenceDiagram
 - [LIBERO 基准](./libero-benchmark.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-255-paper-oss-detect-restore-resume.md)：论文真实场景演示沿用外部相机监测，作者指出没有腕部或夹具感知就不能观察某些抓取失败。定量结果以仿真为主；恢复模块定义于抽屉衔接，若第二个衔接导致自由物体移位则不能自动复位。
 
 - [OSS 技能衔接恢复论文归档](../../sources/papers/oss_seam_recovery_arxiv_2610_10810.md)
 - [Manipulation 周报来源](../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md)

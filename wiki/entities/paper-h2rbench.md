@@ -13,11 +13,17 @@ sources:
   - ../../sources/blogs/humanoid_motion_intelligence_day6_engineering_deployment_2026_10_07.md
   - ../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md
 summary: "H2RBench把人类视频到机器人操作的迁移放进统一real-to-sim评测协议。"
+original:
+  - ../../sources/papers/next500-20261212-rank-251.md
 ---
 
 # H2RBench: A Real-to-Sim Benchmark for Evaluating Human-to-Robot Transfer
 
 H2RBench把人类视频到机器人操作的迁移放进统一real-to-sim评测协议。
+
+## 一句话定义
+
+基准包含四项操作任务；表 3 的跨种子结果是在机器人与最大人类示范预算的特定组合，而非零机器人演示。
 
 ## 英文缩写速查
 
@@ -106,3 +112,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [Day 6 导读](../overview/humanoid-motion-intelligence-day6-engineering-deployment.md)
+
+
+## 一手证据核对：表 1–3 与 §6
+
+基准包含四项操作任务；表 3 的跨种子结果是在机器人与最大人类示范预算的特定组合，而非零机器人演示。
+
+同协议比较应区分演示来源、末端动作域和仿真评估；不能作为无缝实机迁移证据。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-251.md)。

@@ -3,13 +3,16 @@ type: entity
 tags: [paper, humanoid, locomotion, neuroscience, hkust, ntu, polyu]
 topic: [locomotion]
 status: complete
-updated: 2026-10-04
+updated: 2026-12-12
 arxiv: "2609.27001"
 related:
   - ../tasks/humanoid-locomotion.md
   - ../concepts/gait-generation.md
   - ../methods/reinforcement-learning.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-224.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-224.md
   - ../../sources/papers/humanoid-fly-inspired-rnn_arxiv_2609_27001.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
 summary: "在 MuJoCo G1 中分析果蝇神经元标签启发的 3,609 状态循环控制器；评测为 61/63 个固定仿真条件，清零循环状态后名义 yaw 成功由 19/21 降至 0/21。"
@@ -116,6 +119,16 @@ flowchart TD
 5. **机制分析与架构优势是两种问题：** 需要普通 RNN、不同图结构与参数/算力匹配对照，才能检验连接组拓扑是否带来收益。
 6. **复现目前受公开性限制：** 公开论文有接口与结果说明，但完整模型包、图提取流程和训练配置没有公开链接。
 
+## 局限与风险
+
+对一个训练出的循环控制器做干预不等同于证明果蝇神经回路的真实机制。
+
+### 原文核对：证据与适用边界
+
+对照在 21 次试验中 19 次成功，干预后 0/21；同文用身体／指令信息的测试将循环网络因果干预和关联性观察分开。
+
+对一个训练出的循环控制器做干预不等同于证明果蝇神经回路的真实机制。
+
 ## 关联页面
 
 - [人类上丘的感觉预测与反应](./paper-human-superior-colliculus-predictive-7t.md)：人类神经成像研究，与本文的机器人仿真机制分析互补。
@@ -125,6 +138,8 @@ flowchart TD
 - [强化学习](../methods/reinforcement-learning.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-224.md)
 
 - [论文与一手资料归档](../../sources/papers/humanoid-fly-inspired-rnn_arxiv_2609_27001.md)
 - [senlanke 人形/四足运控周更](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md)

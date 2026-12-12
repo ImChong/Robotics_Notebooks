@@ -28,6 +28,8 @@ sources:
   - ../../sources/repos/puffin.md
   - ../../sources/sites/puffin-world-project.md
 summary: "Puffin-World（arXiv:2609.04196，NTU×Michigan×BJTU 等）：用 physics/geometry/appearance 三类原生 3D 世界状态统一 LLM 理解与扩散生成；Omni-Camera 9 通道条件 + 物理传播；Puffin-16M 规模化；代码/权重/数据已开源。"
+original:
+  - ../../sources/papers/next500-20261212-rank-326.md
 ---
 
 # Puffin-World（原生 3D 世界状态统一多模态世界模型 · arXiv:2609.04196）
@@ -203,3 +205,12 @@ sequenceDiagram
 - [项目页](https://kangliao929.github.io/projects/puffin-world/)
 - [GitHub — Puffin-World/](https://github.com/KangLiao929/Puffin/tree/main/Puffin-World)
 - [Puffin-16M 数据页](https://kangliao929.github.io/projects/puffin-16m/)
+
+
+## 一手证据核对：表 1–5、相机控制与三维重建
+
+训练阶段的冻结/可训练部件和用量在表 1；表 4 评相机可控性，表 5 评三维世界生成，两者任务不同。
+
+不同文生或相机生成任务下的视觉质量不能代替机器人物理交互或闭环验证。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-326.md)。

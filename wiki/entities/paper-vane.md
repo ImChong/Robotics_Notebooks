@@ -6,15 +6,17 @@ tags:
   - test-time-training
   - deployment
 status: complete
-updated: 2026-09-19
+updated: 2026-12-12
 arxiv: "2608.09448"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md
 sources:
+  - ../../sources/papers/inbound200-20261212-290-paper-vane.md
   - ../../sources/papers/vane_arxiv_2608_09448.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
 summary: "可靠 VLA 测试时训练：在独立「试用区」结合当前画面与指令提出调整，观察执行结果确认有帮助才启用，否则撤回，减轻跨任务 TTT 干扰与未验证更新破坏闭环控制。"
+original: ../../sources/papers/inbound200-20261212-290-paper-vane.md
 ---
 
 # VANE（arXiv:2608.09448）
@@ -101,6 +103,14 @@ flowchart TD
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [技术地图](../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 工程实践
+
+表 2 的 MMD 比较当前表征与 RT-1/Bridge 混合分布的偏移；作者注明不能把这样的视觉距离读作动作误差。
+
+## 局限与风险
+
+阈值触发案例的可视化不是定量事件检测基准，离线排名及仿真适配收益不等价于部署真机安全。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
@@ -108,6 +118,8 @@ flowchart TD
 - [Generative World Models](../methods/generative-world-models.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-290-paper-vane.md)：表 2 的 MMD 比较当前表征与 RT-1/Bridge 混合分布的偏移；作者注明不能把这样的视觉距离读作动作误差。阈值触发案例的可视化不是定量事件检测基准，离线排名及仿真适配收益不等价于部署真机安全。
 
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part1.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md)
 - [arXiv:2608.09448](https://arxiv.org/abs/2608.09448)

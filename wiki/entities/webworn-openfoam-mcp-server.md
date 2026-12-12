@@ -7,11 +7,13 @@ tags:
   - caa-cfd
   - cfd
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "OpenFOAM MCP Server（webworn/openfoam-mcp-server）是OpenFOAM 执行层 MCP 服务，突出苏格拉底式教学问答：带用户逐步搭建算例并解释边界条件选择，同时提供报错排查"
 sources:
+  - ../../sources/repos/health-rank500-424-webworn-openfoam-mcp-server.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/webworn-openfoam-mcp-server.md
+original: ../../sources/repos/health-rank500-424-webworn-openfoam-mcp-server.md
 ---
 
 # OpenFOAM MCP Server（webworn/openfoam-mcp-server）
@@ -94,6 +96,12 @@ sequenceDiagram
 图依据：webworn/openfoam-mcp-server@8d14e20，实际读过 `README.md`（运行与 MCP 配置说明）、`src/main.cpp`（`main`）、`src/mcp/server.cpp`（`handleToolsCall`、`processStdinMessage`）、`src/mcp/json_rpc.cpp`（`processMessage` 开头）、`src/tools/pipe_flow_tool.cpp`（`execute` 与注册入口）、`src/openfoam/pipe_flow.cpp`（`analyze` 与求解器名设置）、`src/openfoam/case_manager.cpp`（`runCase` 中 `blockMesh` 与求解器两次 `executeCommand` 调用；`executeCommand` 经 `/bin/sh -c`）。图中只画了管道流工具这一条调用链，其余工具未展开；`processResults` 内部解析与 `formatResultsForUser` 的细节未逐行追踪。未编译，未运行 OpenFOAM 算例。
 
 
+## 一手资料复核
+
+README 能力表区别已经实现的管流求解例与不完全的其他案例；项目的理论曲线对照与模型调用是不同功能。
+
+案例通过不意味着能验证任意几何、湍流设定或网格。
+
 ## 关联页面
 
 - [CAE / CFD 代理工具项目总览](../overview/cae-cfd-agent-skills-landscape.md)
@@ -102,6 +110,8 @@ sequenceDiagram
 - [Agent Tool-use Interface · 智能体工具调用接口](../methods/agent-tool-use-interface.md)：通过 MCP 接口向大模型代理开放 OpenFOAM 执行层工具与教学式诊断交互。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/repos/health-rank500-424-webworn-openfoam-mcp-server.md)
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/webworn-openfoam-mcp-server.md)

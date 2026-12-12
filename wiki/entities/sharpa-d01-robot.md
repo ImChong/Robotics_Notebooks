@@ -1,7 +1,7 @@
 ---
 type: entity
-status: draft
-updated: 2026-10-22
+status: complete
+updated: 2026-12-12
 project_id: sharpa-d01
 tags: [hardware, sharpa-robotics, dexterous-manipulation, tactile]
 related:
@@ -12,9 +12,11 @@ related:
   - ./sharpa-w02-hand.md
   - ./craftnet.md
 sources:
+  - ../../sources/sites/inbound200-20261212-300-sharpa-d01-robot.md
   - ../../sources/sites/sharpa-iros-2026-d01-w02-ae01.md
   - ../../sources/blogs/wechat_tiannan_sharpa_academic_route_2026-10-22.md
 summary: "Sharpa D01：IROS 2026 发布的整机，Sharpa Wave 手 + 7 DoF 臂 + 全身电子皮肤；末端速度 >10.5 m/s、重复精度 0.2 mm（公司自报）；文章称其把触觉扩到机器人身体。"
+original: ../../sources/sites/inbound200-20261212-300-sharpa-d01-robot.md
 ---
 
 # Sharpa D01 整机
@@ -89,6 +91,8 @@ flowchart LR
 - [Tactile Impedance Control（基于触觉反馈的阻抗控制）](../methods/tactile-impedance-control.md)：其全身电子皮肤提供 100 Hz 采样与 0.2 N 力分辨率的接触反馈，可用于支持高频接触感知与柔顺控制。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/sites/inbound200-20261212-300-sharpa-d01-robot.md)：产品页将全身电子皮肤的 100 Hz 采样与运动系统最高 1000 Hz 控制频率列为独立指标，0.2 mm 是末端重复精度。这是供应商披露的规格，并非外部实验对端到端反应时延、定位精度或高频稳定性的验证。
 
 - [Sharpa IROS 2026 新闻稿归档](../../sources/sites/sharpa-iros-2026-d01-w02-ae01.md)
 - [天南具身公园：Sharpa 学术路线](../../sources/blogs/wechat_tiannan_sharpa_academic_route_2026-10-22.md)

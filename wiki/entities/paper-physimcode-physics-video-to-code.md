@@ -23,6 +23,8 @@ sources:
   - ../../sources/sites/physimcode-physics-video-to-code.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "PhySimCode（arXiv:2610.15722）：要求模型从原始视频恢复物理规律、参数并生成可运行仿真代码；分别评规律、仿真等价性、可执行性与参数恢复。"
+original:
+  - ../../sources/papers/next500-20261212-rank-313.md
 ---
 
 # PhySimCode（arXiv:2610.15722）
@@ -40,6 +42,14 @@ summary: "PhySimCode（arXiv:2610.15722）：要求模型从原始视频恢复�
 | V2C | Video-to-Code | 视频到代码生成 |
 | Sim | Simulation | 仿真 |
 | LLM | Large Language Model | 大语言模型 |
+
+## 工程实践
+
+单一视觉指标与正确物理机制不可互代；模型裁判的一致性也不等同于真实物理验证。
+
+## 局限与风险
+
+单一视觉指标与正确物理机制不可互代；模型裁判的一致性也不等同于真实物理验证。
 
 ## 为什么重要
 
@@ -115,3 +125,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.15722)
 - [项目页](https://sourajakundu.github.io/PhySimCode/)
 - [https://github.com/SourajaKundu/PhySimCode](https://github.com/SourajaKundu/PhySimCode)
+
+
+## 一手证据核对：表 1–5 与评判协议
+
+物理视频到代码评测将视觉复现、物理合理性和参数拟合分别评价，还使用人类判断与模型评审两套口径。
+
+单一视觉指标与正确物理机制不可互代；模型裁判的一致性也不等同于真实物理验证。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-313.md)。

@@ -17,6 +17,8 @@ sources:
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "One Policy Many Styles：一个策略、多种风格：可引导人形控制应在何处聚合偏好？（arXiv:2610.28925）：建立偏好响应度、覆盖率和效用联合指标，系统比较奖励、优势、损失及 PCGrad 层面的目标聚合；揭示早期聚合响应范围更大，后期聚合控制更精确。"
+original:
+  - ../../sources/papers/next500-20261212-rank-297.md
 ---
 
 # One Policy Many Styles：一个策略、多种风格：可引导人形控制应在何处聚合偏好？
@@ -33,6 +35,14 @@ summary: "One Policy Many Styles：一个策略、多种风格：可引导人形
 |------|----------|----------|
 | RL | Reinforcement Learning | 强化学习 |
 | WBC | Whole-Body Control | 全身控制 |
+
+## 工程实践
+
+不同奖励维度的折衷并不均匀，不宜把能耗、风格和跟踪准确率压成单个普适优势。
+
+## 局限与风险
+
+不同奖励维度的折衷并不均匀，不宜把能耗、风格和跟踪准确率压成单个普适优势。
 
 ## 为什么重要
 
@@ -115,3 +125,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.28925)
+
+
+## 一手证据核对：表 1–5 与偏好消融
+
+表 1 的 ProtoMotions G1 对比为同预算三种子；表 2 的 MimicKit 是固定方向偏好，而表 5 还按风格维度分解排序。
+
+不同奖励维度的折衷并不均匀，不宜把能耗、风格和跟踪准确率压成单个普适优势。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-297.md)。

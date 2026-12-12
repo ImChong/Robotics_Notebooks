@@ -2,7 +2,7 @@
 type: overview
 tags: [open-source, curated-index, reinforcement-learning, imitation-learning, vla, wechat-curator, locomotion]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 related:
   - ../entities/rsl-rl.md
   - ../entities/tienkung-lab.md
@@ -22,7 +22,9 @@ related:
   - ../entities/awesome-physical-ai-natnew.md
   - ../entities/paper-amp-survey-01-amp.md
   - ../tasks/locomotion.md
+original: ../../sources/blogs/rank500-g-438.md
 sources:
+  - ../../sources/blogs/rank500-g-438.md
   - ../../sources/blogs/wechat_robot_yanfa_opensource_algorithms_compendium.md
   - ../../sources/raw/wechat_robot_yanfa_opensource_algorithms_2026.md
 summary: "微信公众号「机器人研发工程师」16 项开源算法/框架索引：每项独立 wiki 详情节点 + 经 2026-09-19 核查的可点击 GitHub 链接（文内失效链已校正）。"
@@ -95,7 +97,25 @@ flowchart LR
 - [Imitation Learning](../methods/imitation-learning.md)
 - [VLA](../methods/vla.md)
 
+## 为什么重要
+
+术语近似的模型、资产和求解器常落在不同接口层，选型前宜先分层。
+
+## 核心原理
+
+仓库和站内条目逐项映射，按七类查找；没有把名单当作统一软件。
+
+## 工程实践
+
+先查目标项目的版本、硬件接口、许可证和一个最小案例。
+
+## 局限与风险
+
+索引的项目分类不代表接口或许可统一。
+
 ## 参考来源
+
+- [一手原文核对](../../sources/blogs/rank500-g-438.md)。原始索引将 Pinocchio 与 acados 归在动力学部分，将 Menagerie 与 unitree_mujoco 单列为仿真资产／仿真入口。 项目在同一索引不代表接口、数据或评测兼容；不声称已通读 16 个实现。
 
 - [wechat_robot_yanfa_opensource_algorithms_compendium.md](../../sources/blogs/wechat_robot_yanfa_opensource_algorithms_compendium.md)
 - [wechat_robot_yanfa_opensource_algorithms_2026.md](../../sources/raw/wechat_robot_yanfa_opensource_algorithms_2026.md)

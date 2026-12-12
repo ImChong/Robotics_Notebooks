@@ -3,7 +3,7 @@ type: entity
 project_id: frognano-4b-coding-agent
 tags: [paper, llm-agents, coding-agents, reinforcement-learning, synthetic-data, small-models, microsoft]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2609.07925"
 project: https://microsoft.github.io/debug-gym/#frognano
 code: https://github.com/microsoft/FrogNano
@@ -13,7 +13,10 @@ related:
   - ../concepts/ai-agent-evaluation.md
   - ../concepts/curriculum-learning.md
   - ../methods/grpo.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-217.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-217.md
   - ../../sources/papers/frognano_arxiv_2609_07925.md
   - ../../sources/sites/frognano.md
   - ../../sources/repos/frognano.md
@@ -150,6 +153,12 @@ sequenceDiagram
 | [Procedural Graphs](paper-procedural-graphs-self-evolving-llm-agents.md) | 同期周报论文：改外部结构 vs 改模型权重 |
 | [EmbodiedSWE](paper-embodiedswe.md) | wiki 内涉及软件工程智能体的另一页，可对照 SWE 任务设定 |
 
+### 原文核对：证据与适用边界
+
+图 1 按轮比较 TaskPilot 在线合成任务的普通 SWE-bench Verified 曲线；作者将训练集 SWE 环境与在线任务数分列，不把二者合成解决率。
+
+这里只核对一般软件维护评测；任务内测试通过不等于生产正确，也不讨论漏洞复现。
+
 ## 关联页面
 
 - [WaytoAGI 本周顶级 AI 论文技术地图](../overview/waytoagi-top-ai-papers-2026-09-07-09-13-technology-map.md)
@@ -159,6 +168,8 @@ sequenceDiagram
 - [GRPO](../methods/grpo.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-217.md)
 
 - [frognano_arxiv_2609_07925.md](../../sources/papers/frognano_arxiv_2609_07925.md) — 论文摘录
 - [frognano.md（站点）](../../sources/sites/frognano.md) — 项目页核查

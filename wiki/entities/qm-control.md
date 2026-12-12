@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, quadruped, loco-manipulation, mpc, wbc, ocs2, ros, gazebo, sim2real, open-source, hit]
 status: complete
-updated: 2026-09-24
+updated: 2026-12-12
 code: https://github.com/skywoodsz/qm_control
 summary: "qm_control：四足机械臂 OCS2 NMPC + WBC 开源栈（ROS Noetic/Gazebo）；main 全身规划与末端跟踪，分支覆盖力扰动稳定、全身柔顺与真机；IROS 2024 合规控制论文配套实现。"
 related:
@@ -13,7 +13,9 @@ related:
   - ./ocs2.md
   - ./legbot-mpc-wbc.md
 sources:
+  - ../../sources/repos/health-rank500-406-qm-control.md
   - ../../sources/repos/qm_control.md
+original: ../../sources/repos/health-rank500-406-qm-control.md
 ---
 
 # qm_control（四足机械臂 OCS2 MPC + WBC）
@@ -133,6 +135,12 @@ sequenceDiagram
 - **真机边界：** 硬件实现集中在 **`feature-real`**；主分支以仿真为主。
 - **机构/论文：** 学位论文与 IROS 文与代码分支对应关系需读各分支说明，勿仅凭 `main` 复现论文全部实验。
 
+## 一手资料复核
+
+官方明确区分默认仿真流程与 feature-real 实机分支；末端稳定性测试一节属于仿真。
+
+默认仿真的演示不代表同份配置经实机验证。
+
 ## 关联页面
 
 - [OCS2](./ocs2.md)
@@ -142,6 +150,8 @@ sequenceDiagram
 - [legbot-mpc-wbc](./legbot-mpc-wbc.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/repos/health-rank500-406-qm-control.md)
 
 - [qm_control 来源归档](../../sources/repos/qm_control.md)
 - GitHub：<https://github.com/skywoodsz/qm_control>

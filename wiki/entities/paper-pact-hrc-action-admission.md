@@ -15,6 +15,8 @@ sources:
   - ../../sources/repos/zekaij-pact.md
   - ../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-09-03.md
 summary: "PACT（arXiv:2609.01662）：provenance-conserving 多视角融合 + typed action admission；区分计算重复与可计数证据；48 簇 31,200 次评估 ncsAURC 0.0861；ZekaiJ/PACT 已开源。"
+original:
+  - ../../sources/papers/next500-20261212-rank-305.md
 ---
 
 # PACT：溯源守恒的多视角融合与动作准入
@@ -33,6 +35,10 @@ summary: "PACT（arXiv:2609.01662）：provenance-conserving 多视角融合 + t
 | HRC | Human-Robot Collaboration | 人机协作 |
 | ncsAURC | Normalized Cost-Sensitive AURC | 论文报告的风险敏感指标 |
 | VLM | Vision-Language Model | 离线 HRC 实验用 Qwen3-VL-32B |
+
+## 核心原理
+
+论文的输入不仅是置信值，还包含证据来源；表 4 比较不同融合方式，区分来自一个物理事件的重复证据与独立印证。
 
 ## 为什么重要
 
@@ -131,3 +137,12 @@ sequenceDiagram
 
 - [arXiv:2609.01662](https://arxiv.org/abs/2609.01662)
 - [PACT GitHub](https://github.com/ZekaiJ/PACT)
+
+
+## 一手证据核对：融合规则、表 1–5 与审计局限
+
+论文的输入不仅是置信值，还包含证据来源；表 4 比较不同融合方式，区分来自一个物理事件的重复证据与独立印证。
+
+来源记录准确是前提；合规的准入决定不是物理安全性的完整认证。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-305.md)。

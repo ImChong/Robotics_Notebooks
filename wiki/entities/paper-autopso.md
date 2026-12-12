@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, pso, evolutionary-computing, neuroevolution, sustech]
 status: complete
-updated: 2026-10-10
+updated: 2026-12-12
 arxiv: "2608.07539"
 code: https://github.com/EMI-Group/AutoPSO
 related:
@@ -10,7 +10,10 @@ related:
   - ../methods/reinforcement-learning.md
   - ../overview/contact-predict-adapt-10-papers-technology-map.md
   - ./paper-nav-ps-balance.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-175.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-175.md
   - ../../sources/papers/autopso_arxiv_2608_07539.md
   - ../../sources/repos/autopso.md
   - ../../sources/blogs/wechat_embodied_station_contact_predict_adapt_10_papers_2026-08-18.md
@@ -119,6 +122,12 @@ CEC2022 对六种经典 PSO，20D 每 run 120s、31 次平均。论文另报神�
 - 组件池仍是作者策展，不是任意 PSO 文献的超集。
 - 神经进化控制细节以论文正文为准，示例入口是 CEC。
 
+### 原文核对：证据与适用边界
+
+AutoPSO 研究变体设计而非单个固定粒子群：调度、拓扑和更新规则可分离比较。
+
+不能把已筛选目标的收益推广到未知目标函数。
+
 ## 关联页面
 
 - [PSO（粒子群优化）](../methods/particle-swarm-optimization.md) — 从 pbest / 邻域记忆到惯性、收缩因子与 SPSO 标准基线；先读基础，再看双层设计
@@ -127,6 +136,8 @@ CEC2022 对六种经典 PSO，20D 每 run 120s、31 次平均。论文另报神�
 - [接近–安全跟随](./paper-nav-ps-balance.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-175.md)
 
 - [AutoPSO 论文摘录](../../sources/papers/autopso_arxiv_2608_07539.md)
 - [官方仓归档](../../sources/repos/autopso.md)

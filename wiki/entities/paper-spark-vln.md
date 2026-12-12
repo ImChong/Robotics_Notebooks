@@ -13,7 +13,7 @@ tags:
   - nus
   - zju
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2607.16806"
 summary: "SPARK-VLN（arXiv:2607.16806）：动态社会 VLN 快慢双系统——VILA-8B 逐 token 流出隐状态经 8-slot Bridge 实时条件化 rectified flow-matching 快规划器；配套 Idealized/Realistic 人中心基准；Realistic SR 34.8%、相对 Wait-then-Act +10 pp、延迟 0.185 s；截至入库日确认未开源。"
 related:
@@ -26,8 +26,10 @@ related:
   - ../methods/vla.md
   - ../overview/vln-open-source-repro-paradigms.md
 sources:
+  - ../../sources/papers/health-rank500-367-spark-vln.md
   - ../../sources/papers/spark_vln_arxiv_2607_16806.md
   - ../../sources/sites/spark-vln.md
+original: ../../sources/papers/health-rank500-367-spark-vln.md
 ---
 
 # SPARK-VLN（动态社会视觉–语言导航）
@@ -170,6 +172,12 @@ flowchart TB
 | **FSD-VLN** | VLSF 缓冲 + DiT 快路 | 空中长程；未见动态行人 | 未开源 |
 | **SPARK-VLN（本文）** | **逐 token 隐状态 slot** + flow 轨迹 | **Idealized/Realistic 人中心 suite** | **未开源** |
 
+## 一手资料复核
+
+表Ⅰ区分推理时暂停行人的阻塞模拟和推理时行人仍运动的连续模拟；同一模型在两种协议内应分别报告。
+
+模拟社交分数不直接说明真人环境接受度或部署安全。
+
 ## 关联页面
 
 - [视觉–语言导航（VLN）](../tasks/vision-language-navigation.md) — 任务总览；本页补 **动态社会 + 非阻塞推理评测**
@@ -189,6 +197,8 @@ flowchart TB
 - [StreamVLN（arXiv:2507.05240）](https://arxiv.org/abs/2507.05240) — SlowFast 流式 VLN 对照
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-367-spark-vln.md)
 
 - [SPARK-VLN 论文摘录（arXiv:2607.16806）](../../sources/papers/spark_vln_arxiv_2607_16806.md)
 - [SPARK-VLN 项目页归档](../../sources/sites/spark-vln.md)

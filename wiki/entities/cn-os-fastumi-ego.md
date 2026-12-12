@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-501.md
 sources:
+  - ../../sources/repos/rank500-20261212-501.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/fastumi_ego.md
 summary: "鹿明机器人 开源项目 FastUMI_Ego（数据集/Benchmark）：提供FastUMI第一视角数据采集入口，记录人类操作过程以服务机器人模仿学习数据构建。…"
@@ -44,6 +46,12 @@ institutions:
 | 类别 | 数据集/Benchmark |
 | 官方组织 | https://github.com/LumosRobot |
 
+## 原文边界核对
+
+官方将第一视角采集的 ROS 记录和手部位姿估计作为两个阶段，摄像头依赖 FastUMI 硬件 SDK。
+
+录到图像不表示已有正确位姿；不把 SDK 和硬件授予推断为通用相机支持。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `FastUMI_Ego` 仓库并核对 README 许可与依赖。
@@ -53,7 +61,7 @@ institutions:
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 源码运行时序图
 
@@ -105,6 +113,8 @@ sequenceDiagram
 - [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-501.md)
 
 - [FastUMI_Ego 源码归档](../../sources/repos/fastumi_ego.md)（<https://github.com/LumosRobot/FastUMI_Ego>）
 

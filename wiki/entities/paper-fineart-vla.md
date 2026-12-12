@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dataset, vla, bimanual-manipulation, subtask-planning, lerobot]
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 project_id: fineart-vla
 arxiv: "2609.36416"
 code: https://github.com/huggingface/lerobot
@@ -13,7 +13,10 @@ related:
   - ./lerobot-humanoid.md
   - ./lerobot.md
   - ./paper-pi05-open-world-vla.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-214.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-214.md
   - ../../sources/papers/fineart_arxiv_2609_36416.md
   - ../../sources/repos/lerobot.md
 ---
@@ -27,7 +30,7 @@ sources:
 - **作者：** Jade Choghari、Pepijn Kooijmans、Mansi Agarwal、Yusuf Umut Ciftci、Aseem Doriwala、Catherine Weaver、Mouli Sivapurapu、Kai Yang、Jackson Lee、Thomas Wolf、Pragna Mannam
 - **实现状态：** FineART-VLA 已集成在 LeRobot；给定 GitHub 链接是通用实现仓库，不是单独的 FineART 仓库。
 
-## 一句话理解
+## 一句话定义
 
 **数据把长任务拆成有时间边界的语言子任务；模型先预测下一步做什么，再据此生成双臂动作。**
 
@@ -40,6 +43,10 @@ sources:
 | FAST | Frequency-space Action Sequence Tokenization | 将连续动作序列编码为离散 token 的方法。 |
 | DROID | Distributed Robot Interaction Dataset | 论文使用的多任务机器人操作数据来源之一。 |
 | π0.5 | Physical Intelligence π0.5 | FineART-VLA 中期训练所基于的机器人策略模型。 |
+
+## 为什么重要
+
+区分自预测、逐步人工指示与整条回合一条指令，分别统计任务完成。
 
 ## 流程总览
 
@@ -151,6 +158,20 @@ sequenceDiagram
 - **跨机器人结论受协议约束：** “约 1/10 数据”基于论文指定的新机器人微调对比。
 - **开源状态：** 论文称完整数据、权重和训练代码开放；代码实现集成在 LeRobot。模型文件托管及当前配置以论文和 LeRobot 最新文档为准。
 
+## 工程实践
+
+区分自预测、逐步人工指示与整条回合一条指令，分别统计任务完成。
+
+## 局限与风险
+
+主数据集来自单个平台；人类指导结果不能当无人闭环成功率。
+
+### 原文核对：证据与适用边界
+
+共 40,543 回合、533,913 个子任务；未见长程任务的 16.0%→76.0% 使用的是逐步人类子任务指导，不是自主规划的增益。
+
+主数据集来自单个平台；人类指导结果不能当无人闭环成功率。
+
 ## 关联页面
 
 - [VLA 方法](../methods/vla.md)
@@ -166,8 +187,14 @@ FineART-VLA 的关键不是单纯扩大动作模型，而是把子任务边界�
 
 ## 参考来源
 
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-214.md)
+
 - [FineART arXiv 论文](https://arxiv.org/abs/2609.36416)
 - [lerobot.md](../../sources/repos/lerobot.md)：固定提交 9e5ee98 的 `docs/source/fineart_vla.mdx` 与 `src/lerobot/policies/fineart_vla/`
 - [FineART-VLA 在 LeRobot 的官方实现说明](https://github.com/huggingface/lerobot/blob/main/docs/source/fineart_vla.mdx)
 - [LeRobot 仓库](https://github.com/huggingface/lerobot)
 - [FineART-VLA base checkpoint](https://huggingface.co/lerobot/fineart_vla_base)
+
+## 推荐继续阅读
+
+- [固定版论文原文](https://arxiv.org/pdf/2609.36416v1)

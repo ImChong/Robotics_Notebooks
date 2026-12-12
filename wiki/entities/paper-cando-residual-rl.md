@@ -6,7 +6,7 @@ tags:
   - reward-model
   - policy-learning
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 arxiv: "2611.04543"
 project: https://cando-rl.github.io/
 related:
@@ -15,7 +15,10 @@ related:
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-181.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-181.md
   - ../../sources/papers/cando_residual_rl_arxiv_2611_04543.md
   - ../../sources/sites/cando-residual-rl.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
@@ -83,6 +86,20 @@ flowchart LR
 2. 核心机制：把噪声方向调整与动作残差结合，保留生成式策略先验并进行在线改进；以保守价值估计和门控执行约束探索，适合残差强化学习研究。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+保持初始生成策略一致，分开报告残余学习成本与基础模型训练。
+
+## 局限与风险
+
+结果依赖已有生成策略，不能视为从零学习。
+
+### 原文核对：证据与适用边界
+
+CANDO 在冻结生成策略的噪声空间优化轻量残余，方向性约束控制对原行为先验的偏离。
+
+结果依赖已有生成策略，不能视为从零学习。
+
 ## 关联页面
 
 - [vla](../methods/vla.md)
@@ -91,6 +108,8 @@ flowchart LR
 - [embodied-station-2026-11-04-57-papers-technology-map](../overview/embodied-station-2026-11-04-57-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-181.md)
 
 - [cando_residual_rl_arxiv_2611_04543.md](../../sources/papers/cando_residual_rl_arxiv_2611_04543.md)
 - [wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)

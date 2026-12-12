@@ -7,9 +7,12 @@ tags:
   - caa-cfd
   - engineering
 status: complete
-updated: 2026-10-27
+updated: 2026-12-12
 summary: "CAE Agent Hub（Cai-aa/CAE-Agent-Hub）是面向工程仿真的代理工具集合，将 Skill 工作流与 MCP 软件接口分层"
+original:
+  - ../../sources/repos/next500-20261212-0119-cai-aa-cae-agent-hub.md
 sources:
+  - ../../sources/repos/next500-20261212-0119-cai-aa-cae-agent-hub.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/cai-aa-cae-agent-hub.md
 ---
@@ -101,6 +104,8 @@ sequenceDiagram
 - [智能体技能封装](../methods/agent-skill-packaging.md)：了解任务指引、可复用资源与边界。
 
 ## 参考来源
+
+- [固定原文核对](../../sources/repos/next500-20261212-0119-cai-aa-cae-agent-hub.md)：Adams 验证页仅报告两个受限原生批处理样例，四杆与驱动箱体分别导出 51 与 101 个力值采样（包含初始点）；live listener 不可用，工具把结果导出不等于已验证在线集成。
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/cai-aa-cae-agent-hub.md)

@@ -5,7 +5,7 @@ tags:
   - long-horizon
   - manipulation
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.31427"
 project_id: fastharness-experience-driven-review-scheduling
 code: https://github.com/FastHarness/fast-harness
@@ -15,7 +15,10 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-219.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-219.md
   - ../../sources/papers/fastharness-experience-driven-review-scheduling_arxiv_2610_31427.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
   - ../../sources/repos/fastharness.md
@@ -106,6 +109,20 @@ sequenceDiagram
 2. 复查节省应同时结合成功率、错误发现延迟和恢复动作衡量。
 3. 结果来自仿真；部署前需评估任务变化和真机安全边界。
 
+## 工程实践
+
+复测同时记录审查次数、运行耗时和未恢复偏差。
+
+## 局限与风险
+
+模拟调度收益不等价于真机通信或实时控制指标。
+
+### 原文核对：证据与适用边界
+
+附录 B1 的 RoboDojo 在 NVIDIA H20 上运行，物理模拟走 CPU；审查调度不改变底层模型权重。
+
+模拟调度收益不等价于真机通信或实时控制指标。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-19-23-manipulation-technology-map](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)
@@ -113,6 +130,8 @@ sequenceDiagram
 - [vla](../methods/vla.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-219.md)
 
 - [fastharness-experience-driven-review-scheduling_arxiv_2610_31427.md](../../sources/papers/fastharness-experience-driven-review-scheduling_arxiv_2610_31427.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md)

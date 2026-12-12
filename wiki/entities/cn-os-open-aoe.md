@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-131.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-131.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/open-aoe.md
 summary: "蚂蚁集团 开源项目 Open-AoE（数据集/Benchmark）：把消费级手机视频接到数据质检、相机与手部运动恢复、原子动作标注、可视化、跨本体重定向、机器人回放、模型格式转换和VLA或世界模型训练配方。…"
@@ -103,6 +106,12 @@ sequenceDiagram
 
 图依据：ant-research/Open-AoE@a993546，读过 README.md、aoe-visualization/README.md、aoe-visualization/visualize.py、aoe-visualization/aoe_vis/render.py（_RenderContext、compose、_write_video、render_sample）；keypoints.py 与 sample.py 仅核对了函数定义与 import。gl_render.py、mesh.py、shading.py、trajectory.py、overlays.py、mano_layer.py 未读内容，图中相关调用仅依据 render.py 的 import 与调用处。未运行代码。
 
+### 原文核对：证据与适用边界
+
+数据层提供手机第一视角视频、同步手/相机运动和双语动作标签；可视化、重定向、训练为分开的工具。
+
+约 2,000 小时指特定发布的第一视角数据，不是真机动作长度或成功率。
+
 ## 关联页面
 
 - [国内具身开源全景技术地图](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md)
@@ -113,6 +122,8 @@ sequenceDiagram
 - [具身智能体评测方法](../methods/embodied-agent-benchmarking.md)：对照任务设置、接口与评估指标。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-131.md)
 
 - [Open-AoE 源码归档](../../sources/repos/open-aoe.md)（<https://github.com/ant-research/Open-AoE>）
 

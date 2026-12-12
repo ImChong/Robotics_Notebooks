@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, recovery, rollout, critic, survival-model, gr00t, pi05, simpler-env, robocasa, franka, kaist, snu]
 status: complete
-updated: 2026-10-15
+updated: 2026-12-12
 project_id: acro
 arxiv: "2610.19677"
 code: https://github.com/JunHoo-Lee/ACRO
@@ -12,12 +12,17 @@ related:
   - ../concepts/receding-horizon-policy-execution.md
   - ../concepts/safe-real-world-rl-fine-tuning.md
   - ../concepts/robot-safety-state-machine.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-165.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-165.md
   - ../../sources/papers/acro_arxiv_2610_19677.md
 summary: "ACRO（arXiv:2610.19677）：固定 VLA 之上的恢复层，Critic 决定何时中止、退回哪里（Trajectory Retraction），同一 VLA 续做；回退计入物理预算；SimplerEnv +10.4、RoboCasa +7.3、Franka 真机 +21.7 pp；代码 JunHoo-Lee/ACRO 公开核心包与 mock 示例，检查点与基准集成未随附。"
 ---
 
 # ACRO：让固定 VLA 从更有希望的状态重试
+
+## 一句话定义
 
 **ACRO 在固定 VLA 外加一层执行编排：用从策略 rollout 学到的 Critic 判断何时中止、回退到哪个已访问状态（Trajectory Retraction），再让同一 VLA 从新观测继续，并把回退动作计入物理执行预算。**
 
@@ -156,6 +161,12 @@ sequenceDiagram
 - **公开代码边界：** mock 示例为几何模拟，不代表机器人基准结果。
 - **真机样本小：** 文章转述合计 60 次测试，结论需更多重复。
 
+### 原文核对：证据与适用边界
+
+恢复动作也计入物理步限制；Bridge 标准上限 300 步，而 RoboCasa 使用任务各自登记的上限。
+
+池化总体成功率不是单任务、固定 300 步的统一分母。
+
 ## 关联页面
 
 - [VLA](../methods/vla.md) — 被恢复的策略族
@@ -164,6 +175,8 @@ sequenceDiagram
 - [机器人安全状态机](../concepts/robot-safety-state-machine.md) — 中止与恢复的工程语境
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-165.md)
 
 - [acro_arxiv_2610_19677.md](../../sources/papers/acro_arxiv_2610_19677.md) — 论文摘录与开源核查
 - [arXiv:2610.19677](https://arxiv.org/abs/2610.19677) — 原文

@@ -6,16 +6,18 @@ tags:
   - image-classification
   - deep-learning
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 summary: "LeNet-5 是早期卷积分类网络（约 1998）：卷积+池化+全连接完成手写数字识别，奠定现代 CNN 分层特征提取范式。"
 related:
   - ../concepts/convolutional-neural-network.md
   - ./dataset-mnist.md
   - ../entities/transformer-cv-curriculum.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-154.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-154.md
   - ../../sources/papers/lecun_gradient_based_learning_1998.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
-original: ../../sources/papers/lecun_gradient_based_learning_1998.md
 ---
 
 # LeNet-5
@@ -64,6 +66,12 @@ flowchart LR
 
 容量极小，无法拟合 ImageNet 级任务；仅作结构教学与单元测试网络。
 
+### 原文核对：证据与适用边界
+
+LeNet-5 交替采用卷积和可训练的下采样，最终使用输出距离编码；与将历史模型直接描述成现代 softmax 分类器不同。
+
+手写数字结果不能解释为通用图像或机器人感知性能。
+
 ## 关联页面
 
 - [CNN](../concepts/convolutional-neural-network.md)
@@ -75,6 +83,8 @@ flowchart LR
 - [Robot Visual Perception · 机器人视觉感知流程](../methods/robot-visual-perception.md)：对照将图像像素映射为可识别视觉输出的基础视觉感知流水线与卷积骨干演进脉络。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-154.md)
 
 - [LeCun et al. 文档识别梯度学习（1998）](../../sources/papers/lecun_gradient_based_learning_1998.md)
 - [Transformer 视觉应用课程大纲](../../sources/courses/transformer_cv_applications_syllabus.md)

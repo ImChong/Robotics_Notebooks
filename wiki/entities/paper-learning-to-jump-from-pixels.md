@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, rl, vision, locomotion, quadruped, sim2real, mit, jumping]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2110.15344"
 related:
   - ./mit-mini-cheetah.md
@@ -11,7 +11,10 @@ related:
   - ../concepts/sim2real.md
   - ../methods/reinforcement-learning.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-230.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-230.md
   - ../../sources/papers/learning_to_jump_from_pixels_arxiv_2110_15344.md
   - ../../sources/sites/jumping-from-pixels.md
 summary: "Margolis et al. arXiv:2110.15344：像素级视觉引导 Mini Cheetah 在间断地形（沟/障）上规划并执行敏捷跳跃。"
@@ -102,6 +105,12 @@ flowchart LR
 - 无代码仓。
 - 跳跃失败对硬件冲击大。
 
+### 原文核对：证据与适用边界
+
+表 1 的评测沟宽为训练最大沟宽减 5 cm；高度图、深度图以及不同步态不全是同一输入和训练条件。
+
+实验台架上的高度差和跨沟表现不代表野外湿滑或传感遮挡下的概率。
+
 ## 关联页面
 
 - [强化学习](../methods/reinforcement-learning.md) — 从任务奖励和观测设计理解视觉跳跃策略。
@@ -112,6 +121,8 @@ flowchart LR
 - [MIT Mini Cheetah](./mit-mini-cheetah.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-230.md)
 
 - [论文归档](../../sources/papers/learning_to_jump_from_pixels_arxiv_2110_15344.md)
 - [项目页归档](../../sources/sites/jumping-from-pixels.md)

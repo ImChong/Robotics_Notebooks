@@ -7,7 +7,7 @@ tags:
   - llm-agents
   - manipulation
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.29896"
 code: https://github.com/EMERGE-Policy/EMERGE-Policy
 related:
@@ -15,7 +15,10 @@ related:
   - ../methods/vla.md
   - ../entities/paper-mistypilot.md
   - ../overview/open-source-system-loop-7-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-215.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-215.md
   - ../../sources/papers/emerge_policy_arxiv_2608_29896.md
   - ../../sources/blogs/wechat_embodied_station_7_papers_open_source_system_loop_2026-09-01.md
   - ../../sources/sites/emerge-policy.md
@@ -45,6 +48,10 @@ summary: "EMERGE-Policy（arXiv:2608.29896）：图结构多智能体编排；Ma
 - **无需额外微调** 即在多 benchmark 与真机展示突出系统级表现。
 - **角色隔离上下文** 控制信息负载，避免单窗口塞满全栈日志。
 - **已开源** 官方仓库。
+
+## 核心原理
+
+表 1 w/o WM 使用 π0.5 执行，w/ WM 启用 Cosmos Policy 世界模型路径，二者不是同一执行配置。
 
 ## 核心信息
 
@@ -107,6 +114,10 @@ sequenceDiagram
     Main-->>Dev: 任务级决策与恢复
 ```
 
+## 工程实践
+
+在同一执行后端下再分开比较验证、记忆、恢复。
+
 ## 局限与风险
 
 - **编排复杂度：** 图结构与 Skill 路由需工程维护。
@@ -127,6 +138,12 @@ sequenceDiagram
 - **与 MistyPilot 的差别在证据流**：两者都做多角色编排，本文更强调 Main Agent 只保留决策相关证据的上下文预算控制，以及 Branch Stack 的局部恢复语义。
 - **成本方向相反**：免微调换来的是每次任务的推理调用开销，长时程任务上 token 与链路延迟会成为主约束。
 
+### 原文核对：证据与适用边界
+
+表 1 w/o WM 使用 π0.5 执行，w/ WM 启用 Cosmos Policy 世界模型路径，二者不是同一执行配置。
+
+编排系统在 LIBERO 的结果不等于独立低层新策略。
+
 ## 关联页面
 
 - [MistyPilot](./paper-mistypilot.md) — 同主题多智能体技能编排
@@ -140,6 +157,8 @@ sequenceDiagram
 - [arXiv:2608.29896](https://arxiv.org/abs/2608.29896)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-215.md)
 
 - [emerge_policy_arxiv_2608_29896.md](../../sources/papers/emerge_policy_arxiv_2608_29896.md)
 - [具身智能小站 2026-09-01 七篇盘点](../../sources/blogs/wechat_embodied_station_7_papers_open_source_system_loop_2026-09-01.md)

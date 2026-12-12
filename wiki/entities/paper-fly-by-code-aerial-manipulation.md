@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, aerial-manipulation, uav, coding-agent, llm-agent, active-perception, isaac-lab, sim2real, snu, cmu, umd, kyung-hee]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.12549"
 project_id: fly-by-code
 project: https://fly-by-code.github.io/
@@ -14,7 +14,10 @@ related:
   - ./isaac-lab.md
   - ./gym-pybullet-drones.md
   - ./paper-prior-evolution-aerial-grasping.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-223.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-223.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
   - ../../sources/papers/fly_by_code_arxiv_2610_12549.md
   - ../../sources/sites/fly-by-code-project.md
@@ -128,6 +131,12 @@ flowchart TB
 | 迁移 | 保持仿真/真机 API 一致，避免改源码 |
 | 成本控制 | 先用无诊断判定“证据足够”，再启用 Probe |
 
+### 原文核对：证据与适用边界
+
+§4.2 与图 5 的比较覆盖六种模拟任务，每条件 60 次；§6 说明诊断阶段在模拟中进行。
+
+模拟诊断加真机重放不是在真实场地开展任意诊断交互的安全保证。
+
 ## 关联页面
 
 - [34 篇空间落地论文技术地图](../overview/embodied-station-34-papers-spatial-grounding-technology-map.md) — 本文所在盘点
@@ -140,6 +149,8 @@ flowchart TB
 - [Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)：对照仿真与真实环境的迁移验证。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-223.md)
 
 - [微信盘点：具身智能小站 34 篇（2026-10-12）](../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md)
 - [fly_by_code_arxiv_2610_12549.md](../../sources/papers/fly_by_code_arxiv_2610_12549.md) — 论文摘录

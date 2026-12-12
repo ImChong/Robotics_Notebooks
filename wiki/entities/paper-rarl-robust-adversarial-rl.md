@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 summary: "训练对手网络施加扰动力，与策略对抗以提升鲁棒性。"
+original:
+  - ../../sources/papers/next500-20261212-rank-332.md
 ---
 
 # Robust adversarial reinforcement learning
@@ -34,6 +36,14 @@ summary: "训练对手网络施加扰动力，与策略对抗以提升鲁棒性�
 | RARL | Robust Adversarial Reinforcement Learning | 本文方法 |
 | RL | Reinforcement Learning | 强化学习 |
 | DR | Domain Randomization | 域随机化 |
+
+## 工程实践
+
+不是给出实机攻击或入侵办法；仿真扰动分布中的收益不能推广到未见硬件失效。
+
+## 局限与风险
+
+不是给出实机攻击或入侵办法；仿真扰动分布中的收益不能推广到未见硬件失效。
 
 ## 为什么重要
 
@@ -114,3 +124,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/1703.02702)
 - [44 篇 Sim2Real 技术地图](../overview/freedof-sim2real-44-papers-technology-map.md)
+
+
+## 一手证据核对：表 1 与扰动鲁棒评测
+
+原文对地面机器人仿真策略内外条件下的稳健性进行比较；表 1 是最好策略的均值与标准差。
+
+不是给出实机攻击或入侵办法；仿真扰动分布中的收益不能推广到未见硬件失效。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-332.md)。

@@ -14,6 +14,8 @@ related:
 sources:
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
   - ../../sources/papers/phase_conditioned_loco_manipulation_arxiv_2610_36270.md
+original:
+  - ../../sources/papers/next500-20261212-rank-311.md
 ---
 
 # Learning Multi-Phase Robot Loco-Manipulation via Phase-Conditioned Policy Optimization / 基于阶段条件策略优化的多阶段机器人移动操作学习
@@ -31,6 +33,18 @@ sources:
 | IK | Inverse Kinematics | 为低层初始化生成可行姿态关键帧 |
 | WBC | Whole-Body Control | 低层协调腿和躯干运动 |
 | ONNX | Open Neural Network Exchange | G1 策略导出格式 |
+
+## 为什么重要
+
+表 II 逐一记录任务自己的行为阶段；切换到后续阶段不是等价于训练不同机器人的共享安全规约。
+
+## 核心原理
+
+表 II 逐一记录任务自己的行为阶段；切换到后续阶段不是等价于训练不同机器人的共享安全规约。
+
+## 局限与风险
+
+复测需标注相位条件、切换事件和平台差异，并区分单阶段与完整链成功。
 
 ## 核心信息
 
@@ -114,3 +128,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [论文原文及消融](https://arxiv.org/pdf/2610.36270)
+
+
+## 一手证据核对：表 II 与多平台实机演示
+
+表 II 逐一记录任务自己的行为阶段；切换到后续阶段不是等价于训练不同机器人的共享安全规约。
+
+复测需标注相位条件、切换事件和平台差异，并区分单阶段与完整链成功。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-311.md)。

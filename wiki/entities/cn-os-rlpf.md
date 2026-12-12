@@ -1,16 +1,18 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-10-12
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/sites/rank500-20261212-539.md
 sources:
+  - ../../sources/sites/rank500-20261212-539.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/rlpf.md
-summary: "智在无界 开源项目 RLPF（全身动作跟踪/技能训练）：全身动作跟踪策略（带仿真/真机验证）…"
+summary: "RLPF：用物理和对齐反馈微调文本动作生成，分开评估生成和仿真跟踪；仓库仍注明待释出代码。"
 institutions:
   - beingbeyond
 ---
@@ -19,7 +21,7 @@ institutions:
 
 ## 一句话定义
 
-**RLPF** 是 [智在无界](https://github.com/BeingBeyond) 公开的 **全身动作跟踪/技能训练** 开源项目：全身动作跟踪策略（带仿真/真机验证）
+RLPF 把冻结的全身跟踪器与语义/动作对齐反馈用于微调文本动作生成模型，公开的是论文与项目资料。
 
 ## 英文缩写速查
 
@@ -62,6 +64,12 @@ flowchart LR
 
 **不适用。** 经核查 [BeingBeyond/RLPF](https://github.com/BeingBeyond/RLPF)（`main` 分支，共 64 个文件），仓库仅包含 `README.md` 与 `docs/` 下的静态项目主页资源（`docs/index.html`、CSS/JS、配图与动作对比 GIF）；`README.md` 在 `## Code` 节声明“We will release our code soon.”，仓库内尚无文本条件动作生成、物理可行性跟踪评估或对齐验证的可运行源码与脚本入口，无法绘制基于源码的运行时序图。
 
+## 原文边界核对
+
+表 2 的 CMU 跟踪中 RLPF-MA 在 IsaacGym 为 0.95、MuJoCo 为 0.75；RLPF-TA 在两者分别为 0.97 和 0.61。
+
+属于低层仿真跟踪，不能替代文本到动作质量指标或硬件测试；论文声明泛化受冻结跟踪器约束。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `RLPF` 仓库并核对 README 许可与依赖。
@@ -71,7 +79,7 @@ flowchart LR
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 关联页面
 
@@ -83,6 +91,8 @@ flowchart LR
 - [机器人策略学习流程](../methods/robot-policy-learning.md)：对照动作策略训练与评估。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/sites/rank500-20261212-539.md)
 
 - [RLPF 源码归档](../../sources/repos/rlpf.md)（<https://github.com/BeingBeyond/RLPF>）
 

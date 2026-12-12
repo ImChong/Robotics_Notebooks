@@ -5,7 +5,7 @@ tags:
   - legged-robot
   - locomotion
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.26550"
 project_id: wheel-motion-uncertainty-degeneracy-aware-lio
 project: https://weihairuo.github.io/wheel-motion-uncertainty/
@@ -14,10 +14,12 @@ related:
   - ../tasks/locomotion.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-rank500-395-wheel-motion-uncertainty-degeneracy-aware-lio.md
   - ../../sources/papers/wheel-motion-uncertainty-degeneracy-aware-lio_arxiv_2610_26550.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "Wheel Uncertainty LIO：面向四足轮腿机器人的轮运动不确定性学习与退化感知激光—惯性里程计（arXiv:2610.26550）：从本体历史为每个轮子学习方向相关过程协方差，在可微滤波器中训练；同时抑制激光雷达几何弱方向的约束，使轮运动和激光约束根据各自退化程度自适应加权。"
+original: ../../sources/papers/health-rank500-395-wheel-motion-uncertainty-degeneracy-aware-lio.md
 ---
 
 # Wheel Uncertainty LIO：面向四足轮腿机器人的轮运动不确定性学习与退化感知激光—惯性里程计
@@ -99,6 +101,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+对照方向退化时分开记录纯轮里程计、激光融合及最终漂移。
+
+## 局限与风险
+
+滑移、全轮离地或换硬件时必须复测，不把端到端漂移与 RMSE 混作同一量。
+
+## 一手资料复核
+
+表Ⅱ对极退化走廊采用端到端漂移，而其余多条序列采用位置 RMSE；图9在指定 CPU 上给出时延分解。
+
+滑移、全轮离地或换硬件时必须复测，不把端到端漂移与 RMSE 混作同一量。
+
 ## 关联页面
 
 - [里程计与激光雷达融合定位](../methods/lidar-odometry-fusion.md) — 轮运动协方差与激光弱方向共同调节融合权重，需按打滑和几何退化条件分别检验。
@@ -107,6 +123,8 @@ flowchart TD
 - [locomotion](../tasks/locomotion.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-395-wheel-motion-uncertainty-degeneracy-aware-lio.md)
 
 - [wheel-motion-uncertainty-degeneracy-aware-lio_arxiv_2610_26550.md](../../sources/papers/wheel-motion-uncertainty-degeneracy-aware-lio_arxiv_2610_26550.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md)

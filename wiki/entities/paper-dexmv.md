@@ -2,13 +2,16 @@
 type: entity
 tags: [paper, dexterous-manipulation, imitation-learning, motion-retargeting, ucsd]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2108.05877"
 code: https://github.com/yzqin/dexmv-sim
 related:
   - ../concepts/motion-retargeting.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-204.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-204.md
   - ../../sources/blogs/humanoid_motion_intelligence_day1_data_retargeting_2026_10_02.md
   - ../../sources/repos/dexmv-sim.md
   - ../../sources/sites/dexmv-project.md
@@ -33,6 +36,10 @@ summary: "DexMV 从视频估计人手与物体姿态，把示范转成机器人�
 ## 为什么重要
 
 灵巧手单靠稀疏奖励很难探索到“靠近—抓稳—操作—松开”的完整轨迹。视频提供动作顺序，但必须先对齐手与物体，再适配机器人手的关节范围。
+
+## 核心原理
+
+表 1 重定位成功由物体与目标距离判定，五种物体，三个种子、100 次试验的协议。
 
 ## 方法
 
@@ -79,6 +86,12 @@ sequenceDiagram
 
 这对应两仓 README 的模块职责；具体命令和数据路径见[代码归档](../../sources/repos/dexmv-sim.md)。
 
+### 原文核对：证据与适用边界
+
+表 1 重定位成功由物体与目标距离判定，五种物体，三个种子、100 次试验的协议。
+
+重定向可行不代表真实灵巧手迁移。
+
 ## 关联页面
 
 - [Imitation Learning (IL, 模仿学习)](../methods/imitation-learning.md) — 人手与物体姿态先转换为机器人示范，再结合任务反馈训练，需保留手–物相对关系并区分仿真与真机能力。
@@ -87,6 +100,8 @@ sequenceDiagram
 - [操作任务](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-204.md)
 
 - [Day 1 文章逐篇索引](../../sources/blogs/humanoid_motion_intelligence_day1_data_retargeting_2026_10_02.md)
 - [官方两仓与运行入口](../../sources/repos/dexmv-sim.md)

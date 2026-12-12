@@ -2,13 +2,16 @@
 type: entity
 tags: [vibe-coding, coding-agents, visualization, web, software-engineering]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 summary: "Astra Games 与 Awesome GPT-6 Astra 是同一社区目录的展示站和仓库，适合参考浏览器交互、AI 协作记录与验证方法；展示站及部分作品源码公开，不能作为机器人动力学或模型能力基准。"
 related:
   - ./easy-vibe.md
   - ../concepts/agentic-coding-software-fundamentals.md
   - ./robot-viewer.md
+original:
+  - ../../sources/repos/next200-health-327.md
 sources:
+  - ../../sources/repos/next200-health-327.md
   - ../../sources/repos/awesome-gpt-6-astra.md
   - ../../sources/sites/astra-games.md
 ---
@@ -152,6 +155,9 @@ sequenceDiagram
 - [Robot Simulation Integration · 机器人仿真环境集成](../methods/robot-simulation-integration.md)：区分前端参数交互展示效果与真实机器人仿真物理环境验证的工程职责。
 
 ## 参考来源
+
+- [原文核对](../../sources/repos/next200-health-327.md)
+- 仓库固定快照首页为 184 个互动作品；较早 165 是历史目录数。在线站点与目录里的提交者归因不构成模型实测。
 
 - [Awesome GPT-6 Astra 仓库归档](../../sources/repos/awesome-gpt-6-astra.md)：README、作品文档、许可与代码入口。
 - [Astra Games 站点归档](../../sources/sites/astra-games.md)：首页、目录关系和展示站开放核查。

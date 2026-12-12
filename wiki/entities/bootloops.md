@@ -4,13 +4,16 @@ title: BootLoops：可核验的精确科学计算工具箱
 tags: [ai-auto-research, scientific-computing, llm-agents, open-source]
 status: complete
 summary: "BootLoops 1.0 用科学计算工具、逐包验收测试和独立验证协议支持模型驱动的定量研究；固定 commit 归档通用 toolkit 与发布边界。"
-updated: 2026-10-02
+updated: 2026-12-12
 code: https://github.com/BootLoops-ai/bootloops
 related:
   - ./claude-shaped-science.md
   - ../concepts/ai-auto-research.md
   - ./sciencediscovery.md
+original:
+  - ../../sources/repos/next500-20261212-0118-bootloops.md
 sources:
+  - ../../sources/repos/next500-20261212-0118-bootloops.md
   - ../../sources/repos/bootloops.md
   - ../../sources/sites/anthropic-claude-shaped-science.md
 ---
@@ -18,6 +21,10 @@ sources:
 # BootLoops：可核验的精确科学计算工具箱
 
 **BootLoops 1.0** 是 Matthew D. Schwartz 维护、模型无关的科学计算 harness：让代理调用有文档、误差口径和验收测试的工具，生成能独立检查的计算结果。
+
+## 一句话定义
+
+BootLoops 把科学计算工具的适用范围、验收测试与可保存的结果并列管理，便于独立复核计算过程。
 
 ## 英文缩写速查
 
@@ -137,6 +144,8 @@ sequenceDiagram
 - [Agent Tool-use Interface · 智能体工具调用接口](../methods/agent-tool-use-interface.md)：对照以逐包 GUIDE 文档、误差口径与自检清单规范代理调用科学计算工具的接口设计。
 
 ## 参考来源
+
+- [固定原文核对](../../sources/repos/next500-20261212-0118-bootloops.md)：自测汇总分开记录 FAIL 与数据门禁 REFUSED；某包按预期拒绝并不导致整体非零退出，因此绿色汇总不能代替逐包验证。
 
 - [BootLoops 固定版本仓库归档](../../sources/repos/bootloops.md)
 - [客座研究文章归档](../../sources/sites/anthropic-claude-shaped-science.md)

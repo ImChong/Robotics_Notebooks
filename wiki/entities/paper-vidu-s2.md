@@ -9,7 +9,7 @@ tags:
   - shengshu
   - tsinghua
 status: complete
-updated: 2026-09-26
+updated: 2026-12-12
 arxiv: "2609.11638"
 venue: "arXiv 2026"
 project: https://vidu.com/vidu-stream
@@ -24,15 +24,21 @@ related:
   - ../concepts/world-action-models.md
   - ../overview/gwm-closed-loop-5-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound200-20261212-291-paper-vidu-s2.md
   - ../../sources/papers/vidu_s2_arxiv_2609_11638.md
   - ../../sources/sites/vidu_s2_stream.md
   - ../../sources/repos/vidu-s.md
 summary: "Vidu S2（2609.11638，清华×生数）：720p Avatar 25–42 FPS + Self-Replay Forcing；S2-Editing 流式四参考图；spatial stereo；TurboDiffusion/TurboServe；Demo/API + GitHub 文档仓，权重与本地推理栈未开源。"
+original: ../../sources/papers/inbound200-20261212-291-paper-vidu-s2.md
 ---
 
 # Vidu S2：实时交互、可编辑与空间视频生成
 
 **Vidu S2**（Zhang et al., [arXiv:2609.11638](https://arxiv.org/abs/2609.11638)，[项目页 / Demo](https://vidu.com/vidu-stream)）由 **清华大学** 与 **生数科技** 提出，包含 **Vidu S2-Avatar**（实时交互数字角色）与 **Vidu S2-Editing**（实时视频流编辑），并探索 **实时 spatial video generation**（同步立体视图，沉浸显示 / VR）。相对 **Vidu S1**，Avatar 升至 **720p（25–42 FPS）**、流中 **动态参考图** 与更强 **指令跟随**（如跳舞）；Editing 对 **视频流** 连续做风格、人物、背景与虚拟试衣编辑。方法侧强调 **Self-Replay Forcing**（长时流式稳定）与 **TurboDiffusion + TurboServe**（低成本 GPU 实时推理）。产品侧提供 [在线 Demo](https://vidu.com/vidu-stream)、[API](https://platform.vidu.com/vidu-stream/doc) 与官方文档仓 [shengshu-ai/Vidu-S](https://github.com/shengshu-ai/Vidu-S)；**模型权重与本地 train/infer 栈截至 2026-09-26 未公开**。
+
+## 一句话定义
+
+将实时因果视频／音频生成与条件化场景编辑放在同一产品报告内，分别验证不同任务。
 
 ## 英文缩写速查
 
@@ -189,6 +195,8 @@ sequenceDiagram
 - [GWM 闭环五篇地图](../overview/gwm-closed-loop-5-papers-technology-map.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-291-paper-vidu-s2.md)：表 1 的 StreamAV-Bench 仅在 Gemini-MLLM 子集汇报可用的指标；表 2 的 Sparkle-Bench 则将编辑效果拆成全局指令、全局视觉和前景、背景指标。流式音视频肖像生成与场景编辑的分数不能互换，未将生成的变化用作实机传感或控制验证。
 
 - [Vidu S2 论文摘录](../../sources/papers/vidu_s2_arxiv_2609_11638.md)
 - [vidu.com/vidu-stream 项目页归档](../../sources/sites/vidu_s2_stream.md)

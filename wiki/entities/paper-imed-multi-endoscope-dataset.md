@@ -24,6 +24,8 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "iMED（arXiv:2611.04755）：用同步双内镜数据评估跨视角几何泛化，避免把沿单一路径的图像插值当成三维理解；覆盖不同组织与运动条件，适合手术视觉评测。"
+original:
+  - ../../sources/papers/next500-20261212-rank-262.md
 ---
 
 # iMED（arXiv:2611.04755）
@@ -40,6 +42,14 @@ summary: "iMED（arXiv:2611.04755）：用同步双内镜数据评估跨视角�
 |------|----------|----------|
 | iMED | iMED: A Multi-Endoscope Dataset for Surgical 3D Perception | 本文方法 / 基准的简称 |
 | 3D | 3D | 三维 |
+
+## 工程实践
+
+离体视频中的镜头是手引导而非手术机器人自主执行；视觉基准不能当临床性能或安全证明。
+
+## 局限与风险
+
+离体视频中的镜头是手引导而非手术机器人自主执行；视觉基准不能当临床性能或安全证明。
 
 ## 为什么重要
 
@@ -106,3 +116,12 @@ flowchart TD
 - [arXiv PDF](https://arxiv.org/pdf/2611.04755)
 - [项目页](https://imed-challenge.github.io/)
 - [https://github.com/surgical-vision/imed](https://github.com/surgical-vision/imed)
+
+
+## 一手证据核对：表 2–5 与文末局限
+
+论文分别记录标签的生成来源，跨内窥镜新视角合成以在设备 2 训练、设备 1 测试为一类划分；姿态估计与匹配结果另表报告。
+
+离体视频中的镜头是手引导而非手术机器人自主执行；视觉基准不能当临床性能或安全证明。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-262.md)。

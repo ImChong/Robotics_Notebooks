@@ -17,6 +17,8 @@ sources:
   - ../../sources/sites/hop.md
   - ../../sources/repos/hop_horizon_optimal_tutorial.md
 summary: "HOP 把离散规划时域也纳入最优控制搜索：以 LFT 形式重用 Riccati 递推，将 HOP-LQR 的时域搜索从朴素 O(N²) 降到 O(N)，并扩展为处理非线性动力学的 HOP-DDP。"
+original:
+  - ../../sources/papers/next500-20261212-rank-256.md
 ---
 
 # HOP: Fast Differential Dynamic Programming for Horizon-Optimal Trajectory Planning（HOP：用于时域最优轨迹规划的快速微分动态规划）
@@ -36,6 +38,14 @@ HOP（Horizon-Optimal Planning）在求控制轨迹时也搜索规划时域：�
 | DDP | Differential Dynamic Programming | 利用局部动力学和代价近似改进控制轨迹的方法 |
 | LFT | Linear Fractional Transformation | 线性分式变换；用于表达并组合 Riccati 递推 |
 | RSS | Robotics: Science and Systems | 机器人学会议 RSS；本文发表于 RSS XXII（2026） |
+
+## 核心原理
+
+图 4(c) 的成功要求代价收敛且终端状态误差不超过给定阈值；Cartpole 对初始线性近似选择时域特别敏感，论文报告部分参考法更快但解质量较差。
+
+## 局限与风险
+
+时域选择、运行时间和终端可达性应分开记录；这是指定动力学仿真实验，不是所有轨迹规划都能得到同等倍数提速。
 
 ## 论文信息
 
@@ -165,3 +175,12 @@ sequenceDiagram
 - [RSS XXII 在线论文录：HOP](https://roboticsproceedings.org/rss22/p186.html)
 - [RAP Lab 项目页](https://rap-lab.github.io/research/hop)
 - [官方 HOP Python tutorial](https://github.com/rap-lab-org/public_HOP_horizon_optimal_tutorial)
+
+
+## 一手证据核对：§算法与图4的时域选择实验
+
+图 4(c) 的成功要求代价收敛且终端状态误差不超过给定阈值；Cartpole 对初始线性近似选择时域特别敏感，论文报告部分参考法更快但解质量较差。
+
+时域选择、运行时间和终端可达性应分开记录；这是指定动力学仿真实验，不是所有轨迹规划都能得到同等倍数提速。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-256.md)。

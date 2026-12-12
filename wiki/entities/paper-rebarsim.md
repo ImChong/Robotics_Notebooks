@@ -21,6 +21,8 @@ sources:
   - ../../sources/sites/rebarsim.md
   - ../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md
 summary: "Visual Sim-to-Real Learning for Robotic Insertion under Geometric Variations（arXiv:2609.20477）：RebarSim：特权 RL teacher → 视觉 student 蒸馏 + DAgger；1.4 mm 间隙；真机零样本插入 SR 91.3%。"
+original:
+  - ../../sources/papers/next500-20261212-rank-335.md
 ---
 
 # Visual Sim-to-Real Learning for Robotic Insertion under Geometric Variations（arXiv:2609.20477）
@@ -40,6 +42,14 @@ summary: "Visual Sim-to-Real Learning for Robotic Insertion under Geometric Vari
 | SR | Success Rate | 任务成功率 |
 | IL | Imitation Learning | 模仿学习 |
 | GS | Gaussian Splatting | 高斯溅射三维表示 |
+
+## 工程实践
+
+已知几何和硬件范围外需要新评估；仿真策略迁移不等于任意工位可用。
+
+## 局限与风险
+
+已知几何和硬件范围外需要新评估；仿真策略迁移不等于任意工位可用。
 
 ## 为什么重要
 
@@ -122,3 +132,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.20477)
+
+
+## 一手证据核对：表 II–III 和钢筋安装试验
+
+钢筋安装实机表按成功次数除以回合报告，试验专门改变几何设置检验插入。
+
+已知几何和硬件范围外需要新评估；仿真策略迁移不等于任意工位可用。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-335.md)。

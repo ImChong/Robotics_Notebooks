@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/nit_trajmamba.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "NIT-TrajMamba（arXiv:2610.33916）：统一训练与部署中的姿态检测、深度反投影和平滑流程，再用双向 Mamba 与解码器预测短期速度。"
+original:
+  - ../../sources/papers/next500-20261212-rank-292.md
 ---
 
 # NIT-TrajMamba（arXiv:2610.33916）
@@ -35,6 +37,14 @@ summary: "NIT-TrajMamba（arXiv:2610.33916）：统一训练与部署中的姿�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | NIT-TrajMamba | Real-Time Human Trajectory Prediction from RGB-D for Mobile Robots Using Bi-Mamba | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+轨迹误差是预测指标，不测机器人规划的碰撞/停障；比较时固定预测时域、观察段与对齐方法。
+
+## 局限与风险
+
+轨迹误差是预测指标，不测机器人规划的碰撞/停障；比较时固定预测时域、观察段与对齐方法。
 
 ## 为什么重要
 
@@ -107,3 +117,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.33916)
 - [https://github.com/basheeraltawil/NIT-TrajMamba](https://github.com/basheeraltawil/NIT-TrajMamba)
+
+
+## 一手证据核对：表 I 与 RGB-D 部署测试
+
+ETH/UCY 的 ADE/FDE 用米表示，论文另外讨论移动机器人上的深度输入和运行表现。
+
+轨迹误差是预测指标，不测机器人规划的碰撞/停障；比较时固定预测时域、观察段与对齐方法。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-292.md)。

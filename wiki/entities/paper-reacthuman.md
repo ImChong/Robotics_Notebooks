@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, benchmark, humanoid, mllm]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.10895"
 code: https://huggingface.co/datasets/Alan123/reacthuman-benchmark-scaled
 related:
@@ -11,9 +11,11 @@ related:
   - ../tasks/manipulation.md
   - ../overview/dexterous-wm-humanoid-14-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound200-20261212-262-paper-reacthuman.md
   - ../../sources/papers/reacthuman_arxiv_2609_10895.md
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
 summary: "17 类事件、1000+ 可复现情景；240 Hz 刚体仿真生成真值；五项诊断指标。"
+original: ../../sources/papers/inbound200-20261212-262-paper-reacthuman.md
 ---
 
 # ReactHuman（arXiv:2609.10895）
@@ -98,6 +100,14 @@ flowchart TD
 2. 开源结论：**部分开源** — 以项目页实际链接为准（入库日 2026-09-11）。
 3. 横向对照见 [14 篇技术地图](../overview/dexterous-wm-humanoid-14-papers-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 工程实践
+
+表 1 的被试模型来自对 306 个场景的评测；给定单次冻结观测，模型提交不可中途重规划的动作方案。
+
+## 局限与风险
+
+真值来自刚体仿真，不含破碎和形变；有动作物理回放不等于实机闭环测评。
+
 ## 关联页面
 
 - [14 篇技术地图](../overview/dexterous-wm-humanoid-14-papers-technology-map.md)
@@ -108,6 +118,8 @@ flowchart TD
 - [仿真 vs 真机评测差距](../concepts/sim-vs-real-eval-gap.md) — 仿真真值口径下引用分数的折扣读法
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-262-paper-reacthuman.md)：表 1 的被试模型来自对 306 个场景的评测；给定单次冻结观测，模型提交不可中途重规划的动作方案。真值来自刚体仿真，不含破碎和形变；有动作物理回放不等于实机闭环测评。
 
 - [reacthuman_arxiv_2609_10895.md](../../sources/papers/reacthuman_arxiv_2609_10895.md)
 - [wechat 14篇盘点](../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md)

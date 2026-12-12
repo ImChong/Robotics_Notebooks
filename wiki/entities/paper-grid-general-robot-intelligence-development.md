@@ -15,7 +15,7 @@ tags:
 - sim2real
 - deployment
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: '2310.00887'
 code: https://github.com/GenRobo/GRID-playground
 related:
@@ -32,13 +32,16 @@ related:
 - ../methods/behavior-cloning.md
 - ../methods/imitation-learning.md
 - ./nvidia-warp.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-220.md
 sources:
-- ../../sources/papers/grid_arxiv_2310_00887.md
-- ../../sources/sites/generalrobotics-grid-product.md
-- ../../sources/sites/grid-open-platform.md
-- ../../sources/repos/grid-playground.md
-- ../../sources/blogs/generalrobotics_auto_engineering_2026-09-09.md
-- ../../sources/sites/generalrobotics-company.md
+  - ../../sources/papers/next-inbound-health-20261212-220.md
+  - 1papers/grid_arxiv_2310_00887.md
+  - 1sites/generalrobotics-grid-product.md
+  - 1sites/grid-open-platform.md
+  - 1repos/grid-playground.md
+  - 1blogs/generalrobotics_auto_engineering_2026-09-09.md
+  - 1sites/generalrobotics-company.md
 summary: arXiv:2310.00887（Scaled Foundations / General Robotics）：GRID 以 Foundation Mosaic（多域 FM + LLM 编排）与 AirGen 仿真缓解机器人数据稀缺，演示 aerial 零样本着陆、RGB 安全导航与巡检数据生成；Open GRID + GRID-playground 提供可审计入门，Enterprise 闭源。
 project_id: grid-general-robot-intelligence-development
 ---
@@ -280,6 +283,12 @@ flowchart TB
 
 **Playground 时序见** [论文实体页](#项目资源与工程补充) — Enterprise monorepo 仍 **不适用**；上文 harness Mermaid 为 **产品架构读图**。
 
+### 原文核对：证据与适用边界
+
+GRID 论文把编排器放在模型与机器接口之间，分别讨论仿真数据与真实采集、模型适配和技能执行。
+
+架构论文的工程愿景不能证明现行产品支持全部插件或设备。
+
 ## 关联页面
 
 - [真机策略 autoresearch 闭环](../queries/real-robot-policy-autoresearch-harness.md)
@@ -298,6 +307,8 @@ flowchart TB
 - [nvidia-warp](./nvidia-warp.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-220.md)
 
 - [grid_arxiv_2310_00887.md](../../sources/papers/grid_arxiv_2310_00887.md)
 - [generalrobotics-grid-product.md](../../sources/sites/generalrobotics-grid-product.md)
