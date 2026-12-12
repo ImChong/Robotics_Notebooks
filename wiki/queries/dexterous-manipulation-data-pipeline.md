@@ -179,3 +179,14 @@ flowchart TD
 ## Flora：多模态视频标注与奖励
 
 - [Flora：机器人数据引擎模型套件](../entities/flora-robotics-data-engine.md) — 组合时间戳动作描述与过程/结果奖励标签，供数据筛选、训练和评估使用。
+
+## 按数据契约挑选近期材料
+
+| 需求 | 一手详情 | 必须先检查 |
+| --- | --- | --- |
+| 收集真实作业的第一视角视频 | [HubEgo-100K](../entities/hubego-100k.md) | 头戴 RGB+IMU，不含机器人命令；区分预印本与累计发布量 |
+| 把外部录像转成第一视角 | [Casual Exo2Ego](../entities/paper-casual-exo2ego.md) | 渲染逼真不等于几何精确或动作标签可靠 |
+| 获取人体与物体同步的米制轨迹 | [FORM-HOI](../entities/dataset-form-hoi.md) | 区分论文规模、公开子集、仿真策略和真机数据 |
+| 为手部运动学示范补机器人命令 | [GAS](../entities/paper-gas-generative-action-synthesis.md) | 需来自遥操作的命令／实测残差；补标用未来帧，不是实时控制 |
+| 取得实物触觉和同步动作 | [BAAI VTLA](../entities/baai-vtla-dataset.md) | 434 轨迹来自两个任务；视觉触觉通道不等同力传感器真值 |
+| 对现有轨迹加帧级标签或子任务 | [FACET](../entities/facet.md)、[VAGA](../entities/paper-vaga.md) | 前者输出筛选和多模态衍生标注，后者重点是子任务时间边界；分别核对上游数据权限与下游评测 |
