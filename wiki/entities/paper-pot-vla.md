@@ -16,7 +16,7 @@ tags:
   - deepcybo
   - zgca
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2607.18016"
 related:
   - ../methods/vla.md
@@ -27,7 +27,9 @@ related:
   - ./paper-loco-manip-161-057-being-0.md
   - ./paper-eventvla-visual-evidence-memory.md
   - ./paper-harness-vla.md
+original: ../../sources/papers/ranked-health-20261212-174.md
 sources:
+  - ../../sources/papers/ranked-health-20261212-174.md
   - ../../sources/papers/pot_vla_arxiv_2607_18016.md
 summary: "POT-VLA（arXiv:2607.18016v2，北航/中关村学院/天大/DeepCybo/ZGCI）：Persistent Object Tokenization 用 RGB-D 维护角色索引持久 3D 对象记录，同一状态条件化 GR00T-N1.7 全身动作并做几何谓词验收；Unitree G1 八类真机 39/80→71/80，Being-0 对齐 44/50；截至 2026-07-29 仍未开源。"
 ---
@@ -191,6 +193,10 @@ flowchart TB
 - **Typed-subtask 仍需规划脚手架：** 角色、谓词阈值与重试预算由任务文件/VLM 给出，不是端到端从语言涌现。
 - **开源缺口：** 无法直接复现 POT 侧车与谓词环；读者易误把公开 GR00T 当作本系统可跑实现。
 
+### 原文实证边界
+
+表 1A 同本体、骨干与执行条件下，39/80 对 71/80；表 1B Being-0 的 37/50 与本文 44/50 来自外部任务对齐，不是作者重跑 Being-0。
+
 ## 关联页面
 
 - [VLA](../methods/vla.md) — 视觉–语言–动作方法总览
@@ -202,6 +208,8 @@ flowchart TB
 - [Harness VLA](./paper-harness-vla.md) — 冻结 VLA + 编排闭环对照
 
 ## 参考来源
+
+- [固定版本论文原文及核对](../../sources/papers/ranked-health-20261212-174.md)
 
 - [POT-VLA 论文归档](../../sources/papers/pot_vla_arxiv_2607_18016.md)
 - [arXiv:2607.18016](https://arxiv.org/abs/2607.18016)

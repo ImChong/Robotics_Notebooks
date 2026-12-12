@@ -6,12 +6,14 @@ code: https://github.com/NVlabs/DiffRL
 arxiv: "2204.07137"
 tags: [paper, differentiable-simulation, reinforcement-learning, humanoid, policy-optimization, nvidia, mit, usyd, utoronto]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-12
 related:
   - ../concepts/differentiable-simulation.md
   - ../methods/reinforcement-learning.md
   - ../tasks/locomotion.md
+original: ../../sources/papers/health-next200-126-shac.md
 sources:
+  - ../../sources/papers/health-next200-126-shac.md
   - ../../sources/papers/accelerated_policy_learning_shac_iclr_2022.md
   - ../../sources/sites/short-horizon-actor-critic.md
   - ../../sources/repos/nvlabs-diffrl.md
@@ -21,6 +23,10 @@ summary: "SHAC（ICLR 2022）在并行可微仿真上进行短视界 actor-criti
 # SHAC：并行可微仿真加速策略学习
 
 **一句话定义：** SHAC（Short-Horizon Actor-Critic）在 GPU 并行可微仿真上反传短视界轨迹梯度，并由 critic 近似窗口外的长期价值。
+
+## 一句话定义
+
+通过短时间窗口反传可微物理梯度并用价值函数估计余下回报。
 
 ## 英文缩写速查
 
@@ -99,6 +105,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-126-shac.md)
+
 - [SHAC 论文来源归档](../../sources/papers/accelerated_policy_learning_shac_iclr_2022.md)
 - [官方项目页归档](../../sources/sites/short-horizon-actor-critic.md)
 - [官方实现归档](../../sources/repos/nvlabs-diffrl.md)
@@ -107,3 +115,13 @@ sequenceDiagram
 
 - [SHAC 官方项目页](https://short-horizon-actor-critic.github.io/)
 - [NVlabs/DiffRL](https://github.com/NVlabs/DiffRL)
+
+## 工程实践
+
+统一并行环境数与硬件，分别测学习样本效率和训练墙钟。
+
+## 原文核对：评测口径
+
+图 4 每条曲线按五个随机种子汇总，分别按环境步与墙钟时间展现；一些简单环境中无模型基线的墙钟表现仍具竞争力。
+
+所测任务依赖可微物理，梯度窗口长度影响稳定性和计算开销。

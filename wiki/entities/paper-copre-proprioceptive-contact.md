@@ -2,15 +2,17 @@
 type: entity
 tags: [paper, manipulation, contact, proprioception, low-cost-arms]
 status: complete
-updated: 2026-09-27
+updated: 2026-12-12
 arxiv: "2609.27381"
 related:
   - ../overview/embodied-research-12-papers-recover-wam-technology-map.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/papers/inbound-next200-089-paper-copre-proprioceptive-contact.md
   - ../../sources/papers/copre_proprioceptive_contact_arxiv_2609_27381.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md
 summary: "CoPRE（2609.27381）：学习无接触力矩响应 + 噪声加权残差，提升低成本臂本体轻微接触检测灵敏度。"
+original: ../../sources/papers/inbound-next200-089-paper-copre-proprioceptive-contact.md
 ---
 
 # CoPRE
@@ -95,6 +97,20 @@ flowchart TD
 2. 开源为 **部分/待核实代码** 时从项目页/GitHub 再核实一次再写复现计划。
 3. 涉及异步 WAM 或恢复评测时，同时记录 **正常起点 SR** 与 **偏差后恢复率**（若适用）。
 
+## 工程实践
+
+先用无接触动作做阈值标定，再分别报告无接触报警时间占比与接触事件召回。
+
+## 局限与风险
+
+检测事件不是直接估计三维接触力；阈值随关节扭矩估计、动作与校准条件变化，不能直接作为安全停机认证。
+
+## 一手资料复核
+
+图 4 在 G1 上的弱接触 pooled recall 为 82.2%，动力学和神经基线为 42.2%/16.3%；5.5 N 是测试参考阻力下达到至少 90% 检测的阈值条件。
+
+检测事件不是直接估计三维接触力；阈值随关节扭矩估计、动作与校准条件变化，不能直接作为安全停机认证。
+
 ## 关联页面
 
 - [具身研究 12 篇（恢复/WAM）技术地图](../overview/embodied-research-12-papers-recover-wam-technology-map.md)
@@ -103,6 +119,8 @@ flowchart TD
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-089-paper-copre-proprioceptive-contact.md)
 - [论文归档](../../sources/papers/copre_proprioceptive_contact_arxiv_2609_27381.md)
 - [公众号 12 篇清单](../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md)
 - [arXiv PDF](https://arxiv.org/pdf/2609.27381)：已通读方法部分（实验与附录以略读为准）：摘要、§I 引言、§III 问题定义、§IV 方法（A–C）、§V 实验（A–D，含消融与下游演示）
@@ -111,4 +129,3 @@ flowchart TD
 
 - [arXiv:2609.27381](https://arxiv.org/abs/2609.27381)
 - [项目页](https://copre-arm.github.io/)
-

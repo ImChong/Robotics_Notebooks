@@ -1,8 +1,9 @@
 ---
+original: ../../sources/papers/inbound-health-200-r196-paper-dash-opsd.md
 type: entity
 tags: [paper, llm-reasoning, self-distillation, opsd, rlvr, grpo, math-reasoning, evermind, shanda, casia, ucas, whu, wuhan-ai-research]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.06243"
 code: https://github.com/DBtxy/DASH-OPSD
 related:
@@ -12,6 +13,7 @@ related:
   - ../concepts/ai-auto-research.md
   - ../methods/reinforcement-learning.md
 sources:
+  - ../../sources/papers/inbound-health-200-r196-paper-dash-opsd.md
   - ../../sources/papers/dash_opsd_arxiv_2608_06243.md
   - ../../sources/repos/dash-opsd.md
 summary: "DASH（arXiv:2608.06243，CASIA / EverMind / 盛大等）：OPSD 上用序列相对分歧间隙做自适应传播门与反向多步聚合；三尺度数学推理全面超匹配 OPSD；代码 DBtxy/DASH-OPSD + HF LoRA。"
@@ -161,6 +163,8 @@ sequenceDiagram
 - [GRPO（Group Relative Policy Optimization）](../methods/grpo.md)：对照同为推理后训练的可验证奖励策略优化基线 GRPO 与自蒸馏监督差异。
 
 ## 参考来源
+
+- [一手资料核对](../../sources/papers/inbound-health-200-r196-paper-dash-opsd.md)。表 1 Qwen3-1.7B 的三基准宏平均，OPSD 41.87 到 DASH 45.07；每题独立抽 12 个回答计算 Avg@12，不是任意一个答对。 检查点按 200 步内的同组基准宏平均选取，不能当作独立留出验证；外部引用基线和作者复跑行有区别。
 
 - [dash_opsd_arxiv_2608_06243.md](../../sources/papers/dash_opsd_arxiv_2608_06243.md) — 论文摘录与开源核查
 - [dash-opsd.md](../../sources/repos/dash-opsd.md) — GitHub 仓归档

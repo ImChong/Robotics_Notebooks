@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, vla, world-model, li-auto, technology-map]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 related:
   - ../entities/paper-me-brain-1-0.md
   - ../entities/paper-me-vlm.md
@@ -11,15 +11,17 @@ related:
   - ../concepts/world-action-models.md
   - ../methods/vla.md
 sources:
+  - ../../sources/blogs/inbound-next200-065-li-auto-machembodied-4-papers-technology-map.md
   - ../../sources/blogs/wechat_li_auto_me_brain_vlm_u0_dex_2026-09-25.md
 summary: "理想 MachEmbodied 2026-09-25 四篇：记忆–认知–动作、统一 VLM、理解–生成 WAM、触觉 WAM；4/4 独立 paper 节点。"
+original: ../../sources/blogs/inbound-next200-065-li-auto-machembodied-4-papers-technology-map.md
 ---
 
 # 理想 MachEmbodied 四篇：记忆、认知、生成与触觉
 
 > **本页定位**：为 [具身智能研究室 · 理想四篇盘点](https://mp.weixin.qq.com/s/UVSRMDa8Aq2oJtqkRUU_EA)（2026-09-25）提供按 **系统分层** 组织的阅读坐标。
 
-## 一句话观点
+## 一句话定义
 
 **车企具身基座不是单模型，而是「记经验 → 定计划 → 生成动作 → 读触觉未来」四层；四篇 arXiv 各守一层，共享 MachEmbodied 品牌与部分代码栈。**
 
@@ -31,6 +33,10 @@ summary: "理想 MachEmbodied 2026-09-25 四篇：记忆–认知–动作、统
 | MoT | Mixture-of-Transformers | ME-U0 / ME-Dex 多专家结构 |
 | VLM | Vision-Language Model | ME-VLM 认知与 Agent 核 |
 | VLWA | Vision-Language-World-Action | Focus-VLWA 动作模型 |
+
+## 为什么重要
+
+选用模型时按历史、语义、未来与接触这四种输入输出需求匹配，再到各论文实体查看受控设置。
 
 ## 节点索引（4/4 独立）
 
@@ -71,6 +77,20 @@ flowchart TB
 - **开源梯度**：U0 **已开源**；Brain / ME-Dex **部分**；ME-VLM **待发布** 权重与推理。
 - **记忆分工**：Brain 显式长程记忆 vs U0 RoboDojo 记忆维 **~7%** — 选型时先问任务是否需要 **跨 episode 经验库**。
 
+## 工程实践
+
+选用模型时按历史、语义、未来与接触这四种输入输出需求匹配，再到各论文实体查看受控设置。
+
+## 局限与风险
+
+该页核对的是策展原稿，不能据此声称四篇论文都按本文级别新复现、基线重跑，或证明高频闭环力控。
+
+## 一手资料复核
+
+原文把 ME-Brain 的长历史作用与 ME-U0 的条件生成区分；ME-U0 的标准 LIBERO 99.0% 与视角改变的 70.2% 不属于同一测试项。文末指出 ME-Dex 在线触觉主要在动作片段间使用。
+
+该页核对的是策展原稿，不能据此声称四篇论文都按本文级别新复现、基线重跑，或证明高频闭环力控。
+
 ## 关联页面
 
 - [ME-Brain 1.0](../entities/paper-me-brain-1-0.md)
@@ -81,6 +101,8 @@ flowchart TB
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/blogs/inbound-next200-065-li-auto-machembodied-4-papers-technology-map.md)
 - [wechat_li_auto_me_brain_vlm_u0_dex_2026-09-25.md](../../sources/blogs/wechat_li_auto_me_brain_vlm_u0_dex_2026-09-25.md)
 
 ## 推荐继续阅读

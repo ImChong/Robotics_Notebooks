@@ -28,6 +28,7 @@ sources:
   - ../../sources/sites/lightsplat.md
   - ../../sources/repos/lightsplat.md
 summary: "LightSplat（UNIST/POSTECH，CVPR 2026）：training-free 开放词汇 3D 理解；2-byte 语义索引 + 簇级 CLIP；FD ~5 s、64× 更低内存；LERF/DL3DV/ScanNet 上作者报告领先；官方代码待发布。"
+original: ../../sources/papers/lightsplat_cvpr_2026_arxiv_2603_24146.md
 ---
 
 # LightSplat
@@ -66,7 +67,7 @@ summary: "LightSplat（UNIST/POSTECH，CVPR 2026）：training-free 开放词汇
 | 栈 | 3D Gaussian 场景 + SAM 掩码 + CLIP；training-free 索引注入与单步 3D 聚类 |
 | 开源（截至 2026-09-27） | **待发布**：[`vision3d-lab/lightsplat`](https://github.com/vision3d-lab/lightsplat) README 为「Code will be released soon」；维护者称 2026 年 6–7 月发码 |
 
-## 方法与核心结构
+## 核心机制与方法
 
 | 模块 | 作用 |
 |------|------|
@@ -102,6 +103,8 @@ flowchart TB
 **不适用**（截至 2026-09-27：官方仓 [`vision3d-lab/lightsplat`](https://github.com/vision3d-lab/lightsplat) 无训练/推理脚本；维护者在 [issue #1](https://github.com/vision3d-lab/lightsplat/issues/1) 称代码将于 2026 年 6–7 月发布。见 [`sources/repos/lightsplat.md`](../../sources/repos/lightsplat.md)。）
 
 ## 工程实践
+
+**原文复核（[arXiv:2603.24146v1 全文](https://arxiv.org/pdf/2603.24146v1)）：** 附录 §F 指出 SAM 边界不足、CLIP 容易混淆语义相近物体；约五秒说的是既有 3DGS 上的特征注入，不含重建和全部前处理。应分别记录原始 3DGS 的拟合耗时、2D 语义库存构建及注入耗时。
 
 | 项 | 建议 / 论文与项目页口径 |
 |----|-------------------------|
@@ -153,6 +156,10 @@ flowchart TB
 - 簇级语义可能不够支撑精细操作（把手、按钮级）。
 
 ## 关联页面
+
+- [zero-shot-object-navigation](../tasks/zero-shot-object-navigation.md)：可结合此入口区分任务、方法与实验边界。
+
+- [generative-world-models](../methods/generative-world-models.md)：可结合此入口区分任务、方法与实验边界。
 
 - [2D→3D 语义提升 Gap](../concepts/2d-to-3d-semantic-lifting-gap.md)
 - [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)

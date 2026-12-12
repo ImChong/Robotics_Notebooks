@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dataset, hri, egocentric, social-navigation, inria, cea]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.11051"
 code: https://github.com/hucebot/HUI360-Baselines
 related:
@@ -10,7 +10,9 @@ related:
   - ./paper-icrowdnav.md
   - ../overview/ego-9-papers-technology-map.md
   - ../tasks/vision-language-navigation.md
+original: ../../sources/papers/health-next200-105-hui360.md
 sources:
+  - ../../sources/papers/health-next200-105-hui360.md
   - ../../sources/papers/hui360_arxiv_2608_11051.md
   - ../../sources/sites/hucebot-hui360.md
   - ../../sources/repos/hui360-baselines.md
@@ -132,6 +134,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-105-hui360.md)
+
 - [HUI360 论文摘录](../../sources/papers/hui360_arxiv_2608_11051.md)
 - [项目页归档](../../sources/sites/hucebot-hui360.md)
 - [基线仓归档](../../sources/repos/hui360-baselines.md)
@@ -141,3 +145,9 @@ sequenceDiagram
 
 - [HUI360 项目页](https://hucebot.github.io/hui360/)
 - [Hugging Face rlorlou/HUI360](https://huggingface.co/datasets/rlorlou/HUI360)
+
+## 原文核对：评测口径
+
+表 III 的跨域检验中，LSTM 在 HUI360 同域 AUC 0.91，改用 SSUP-A 训练下降至 0.84。
+
+两测试集正负比约 0.19 和 0.03，AUC 排序质量不直接给出实际使用时的误报率。

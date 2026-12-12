@@ -1,4 +1,5 @@
 ---
+original: ../../sources/papers/inbound-health-200-r192-paper-coref-gs.md
 type: entity
 tags:
   - paper
@@ -6,7 +7,7 @@ tags:
   - multi-agent
   - scene-understanding
 status: complete
-updated: 2026-09-18
+updated: 2026-12-12
 arxiv: "2609.20586"
 code: https://github.com/ruojiruoli17/CoRef-GS
 related:
@@ -16,6 +17,7 @@ related:
   - ../concepts/model-context-protocol.md
   - ../overview/contact-wm-10-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound-health-200-r192-paper-coref-gs.md
   - ../../sources/papers/coref_gs_arxiv_2609_20586.md
   - ../../sources/repos/coref-gs.md
   - ../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md
@@ -108,6 +110,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手资料核对](../../sources/papers/inbound-health-200-r192-paper-coref-gs.md)。表 1 用旋转误差、平移方向误差与对齐 ATE 评价 3DGS 地图配准，表 2 用目标掩码 mIoU/mAcc 评价语言定位；前者不等价于后者。 相似变换对齐后的 ATE 不证明无需坐标恢复；采集原文仍报告共享视觉触发后的残余同步误差。
+
 - [coref_gs_arxiv_2609_20586.md](../../sources/papers/coref_gs_arxiv_2609_20586.md)
 - [wechat_embodied_station_10_papers_contact_wm_2026-09-18.md](../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md)
 - [arXiv:2609.20586](https://arxiv.org/abs/2609.20586)
@@ -115,3 +119,13 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.20586)
+
+
+## 工程实践
+
+以[一手资料核对](../../sources/papers/inbound-health-200-r192-paper-coref-gs.md)为基准，先核对实验或接口配置，再比较结果。相似变换对齐后的 ATE 不证明无需坐标恢复；采集原文仍报告共享视觉触发后的残余同步误差。
+
+
+## 局限与风险
+
+相似变换对齐后的 ATE 不证明无需坐标恢复；采集原文仍报告共享视觉触发后的残余同步误差。

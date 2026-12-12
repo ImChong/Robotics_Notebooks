@@ -3,14 +3,17 @@ type: entity
 title: Yobotics HumanoidE3 外接算法模板（LCM）
 tags: [humanoid, lcm, onnx, pytorch, template, jackhan-sdu, yobotics]
 summary: "提供 AlgorithmBase：ONNX 或 PyTorch 加载、LCM 订阅/发布、50Hz 策略线程 + 500Hz 发令线程与锁；开发者实现 compute_observation / process_action 即可接入 WalkE3-Controller 的 DEVELOPMENT 模式。"
-updated: 2026-11-13
+updated: 2026-12-12
 status: complete
 related:
+  - ../methods/robot-control-architecture.md
   - ./jackhan-walke3-controller.md
   - ./jackhan-walke3-e3-ecosystem.md
   - ../methods/reinforcement-learning.md
 sources:
+  - ../../sources/repos/inbound-next200-079-jackhan-yobotics-e3-algorithm-template.md
   - ../../sources/repos/jackhan-algorithm-template-for-developer.md
+original: ../../sources/repos/inbound-next200-079-jackhan-yobotics-e3-algorithm-template.md
 ---
 
 # Yobotics HumanoidE3 外接算法模板（LCM）
@@ -19,6 +22,10 @@ sources:
 
 **定位**：把「**状态机内 RL**」与「**外接 Python 算法**」解耦：模板通过 **LCM** 订阅 `development_state_t`、发布 `development_command_t`，并在 `AlgorithmBase` 内固定 **50Hz 推理 + 500Hz 指令刷新** 的双线程节奏；示例 `dance_algorithm` 演示 ONNX + `.npz` 动作序列混合管线。
 
+## 一句话定义
+
+这是 Yobotics E3 的算法接入模板，将用户策略的观测和动作连接到 LCM 通信层。
+
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
@@ -26,6 +33,10 @@ sources:
 | ONNX | Open Neural Network Exchange | 跨框架神经网络模型交换格式 |
 | RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略的范式 |
 | LCM | Lightweight Communications and Marshalling | 状态订阅与控制命令发布的通信接口 |
+
+## 为什么重要
+
+先在文档给出的 MuJoCo 路径验证收发接口、关节映射和时钟，检查输出范围，再评估是否进入真实设备流程。
 
 ## 核心机制（工程切片）
 
@@ -83,6 +94,10 @@ sequenceDiagram
 - **最短复现路径：** 先启动 `python dance_algorithm/mujoco_simulator.py`，再在另一终端启动 `python dance_algorithm/run_algorithm.py --config config.yaml`（须确保 `config.yaml` 中 `state_channel`、`command_channel`、`robot_id` 与宿主一致）。
 - **已核查仓库文件（`JackHan-Sdu/Algorithm_Template_For_Developer` @ `main`）：** `README.md`、`algorithm_base.py`、`lcm_interface.py`、`dance_algorithm/run_algorithm.py`、`dance_algorithm/mujoco_simulator.py`、`lcm-types/development_state_t.lcm`、`lcm-types/development_command_t.lcm`。
 
+## 工程实践
+
+先在文档给出的 MuJoCo 路径验证收发接口、关节映射和时钟，检查输出范围，再评估是否进入真实设备流程。
+
 ## 常见误区或局限
 
 - **2026-11-13 维护复核：** [官方 README（6b7243c）](https://github.com/JackHan-Sdu/Algorithm_Template_For_Developer/blob/6b7243c43823718a834dc4b1db79c59366242d8d/README.md) 将接收主线程、可配置策略推理线程（示例 50 Hz）与 500 Hz 发令线程分开；50 Hz 是推荐配置，并非所有算法固定频率。通道、robot_id 与关节顺序须匹配控制器。本次未运行模板。
@@ -94,12 +109,22 @@ sequenceDiagram
 - **[WalkE3 控制器](./jackhan-walke3-controller.md)**：模板所对接的宿主进程与模式切换语义。
 - **[强化学习](../methods/reinforcement-learning.md)**：策略侧常见输出为关节目标或残差，本模板聚焦部署壳而非训练。
 
+## 一手资料复核
+
+README 将状态接收、可设频率的策略推理和 500 Hz 发令分成不同环节；21 维关节顺序示例要求与具体模型映射并核对。
+
+例子中的 50 Hz 是配置备选而不是所有算法固定值；不能据 README 推断真实机上的尾延迟或模式切换安全。
+
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/repos/inbound-next200-079-jackhan-yobotics-e3-algorithm-template.md)
 - [Algorithm_Template_For_Developer 仓库归档](../../sources/repos/jackhan-algorithm-template-for-developer.md)
 
 ## 关联页面
 
+
+- [robot-control-architecture](../methods/robot-control-architecture.md)
 - [WalkE3-Controller（人形 RL 部署与 FSM）](./jackhan-walke3-controller.md)
 - [JackHan-Sdu WalkE3 / HumanoidE3 工具链生态](./jackhan-walke3-e3-ecosystem.md)
 - [强化学习](../methods/reinforcement-learning.md)

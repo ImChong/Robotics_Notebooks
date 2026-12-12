@@ -31,6 +31,7 @@ sources:
   - ../../sources/sites/omni-clap-github-io.md
   - ../../sources/blogs/wechat_embodied_station_clap_9_papers_open_source_2026-08-31.md
 summary: "CLAP（arXiv:2608.27406，Princeton）：跨本体动作条件视频 WM；LAM→EE 课程吃 OXE+EgoDex，零样本规划 π0.5/MolmoAct-2，few-shot 出双臂 YAM 与 G1 权重；代码与检查点已开源。"
+original: ../../sources/papers/clap_arxiv_2608_27406.md
 ---
 
 # CLAP：跨本体视频世界模型当零样本物理模拟器
@@ -156,6 +157,8 @@ sequenceDiagram
 
 ## 工程实践
 
+**原文复核（[arXiv:2608.27406v2 全文](https://arxiv.org/pdf/2608.27406v2)）：** 论文区分规划阶段的零样本应用与对目标机体再适配；不能将双臂 YAM 或人形 G1 的少量适配称为完全无目标机器人数据。§5 明确视频预测仍可能产生幻觉，尤其不宜把生成画面里的接触与成功直接作为真实机器人的验收依据。
+
 | 项 | 建议 |
 |----|------|
 | 选型 | 要跨本体先验 + 开源权重 → `clap-curr`；只要 DROID 闭环 → 先比 [Ctrl-World](./paper-ctrl-world.md) |
@@ -201,6 +204,8 @@ sequenceDiagram
 - **项目页 BibTeX 未定稿** — 引用用 arXiv:2608.27406，不要复制页上的 Coming soon。
 
 ## 关联页面
+
+- [manipulation](../tasks/manipulation.md)：可结合此入口区分任务、方法与实验边界。
 
 - [Generative World Models](../methods/generative-world-models.md) — 视频 WM 方法谱系
 - [Ctrl-World](./paper-ctrl-world.md) — 单本体多视角闭环对照

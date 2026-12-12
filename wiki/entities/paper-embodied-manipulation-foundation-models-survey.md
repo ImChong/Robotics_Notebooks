@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, survey, manipulation, foundation-models, vla, planning, imitation-learning, hkust-gz, westlake, pku, baai, xjtu, sydney, zju, casia]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2512.22983"
 venue: "arXiv 2025"
 related:
@@ -11,7 +11,10 @@ related:
   - ./paper-vla-survey-embodied.md
   - ./paper-robustness-robotic-manipulation-survey.md
   - ../concepts/foundation-policy.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-206.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-206.md
   - ../../sources/papers/embodied_robot_manipulation_fm_survey_2512_22983.md
   - ../../sources/repos/awesome-robotics-manipulation.md
   - ../../sources/sites/awesome-robotics-manipulation.md
@@ -130,6 +133,12 @@ flowchart TB
 - Table I 代表性方法 **不能** 直接外推为全库 SOTA；作者亦强调各路线有鲜明失败模式（如 LLM 规划物理不可行、2D VLA 缺几何接地）。
 - Awesome 列表由社区维护，链接时效性依赖 upstream；入库结论以 **2026-09-01** 项目页核查为准。
 
+### 原文核对：证据与适用边界
+
+作者按规划、表征学习、策略学习划层；同一物体的部件级可供性是连接感知与可执行技能的中层接口，不是新的统一控制器。
+
+综述综合异构论文，不能当成统一数据、机器和成功判据下的排行榜。
+
 ## 关联页面
 
 - [Manipulation（任务页）](../tasks/manipulation.md)
@@ -149,6 +158,8 @@ flowchart TB
 | 配套资源 | <https://github.com/BaiShuanghao/Awesome-Robotics-Manipulation> |
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-206.md)
 
 - [embodied_robot_manipulation_fm_survey_2512_22983.md](../../sources/papers/embodied_robot_manipulation_fm_survey_2512_22983.md)
 - [awesome-robotics-manipulation.md](../../sources/repos/awesome-robotics-manipulation.md)

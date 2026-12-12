@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'vla', 'action-chunking', 'manipulation', 'long-horizon']
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.16172"
 code: https://github.com/huhuhushou/SparkVLA
 related:
@@ -10,7 +10,9 @@ related:
   - ../methods/action-chunking.md
   - ../tasks/manipulation.md
   - ../overview/vla-robustness-9-papers-technology-map.md
+original: ../../sources/papers/health-next200-129-sparkvla.md
 sources:
+  - ../../sources/papers/health-next200-129-sparkvla.md
   - ../../sources/papers/sparkvla_arxiv_2608_16172.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-08-23.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-17_part1.md
@@ -65,6 +67,10 @@ flowchart LR
 
 - 数据出处：[ingest 摘录](../../sources/papers/sparkvla_arxiv_2608_16172.md)。
 
+## 对比
+
+同一 RoboCerebra 评测中，SPARK-VLA 的 47.12% 可与层级执行对照 30.57% 比较。三项真机平均属于另一实验设置，不能与前述模拟基准直接相减。
+
 ## 结论
 
 **长视野层级 VLA 的接口决策应把 Stop 与所有 action-prefix 放进同一排序问题。**
@@ -91,7 +97,7 @@ sequenceDiagram
     Eval-->>Dev: 成功率/延迟指标
 ```
 
-## 与其他页面的关系
+## 关联页面
 
 - [vla](../methods/vla.md)
 - [action-chunking](../methods/action-chunking.md)
@@ -99,6 +105,8 @@ sequenceDiagram
 - [vla-robustness-9-papers-technology-map](../overview/vla-robustness-9-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/papers/health-next200-129-sparkvla.md)
 
 - [sparkvla_arxiv_2608_16172](../../sources/papers/sparkvla_arxiv_2608_16172.md)
 - [sparkvla](../../sources/sites/sparkvla.md)
@@ -109,3 +117,21 @@ sequenceDiagram
 
 - [arXiv:2608.16172](https://arxiv.org/abs/2608.16172)
 - [官方代码](https://github.com/huhuhushou/SparkVLA)
+
+## 核心原理
+
+由停止感知的高层决策和可调整动作块的低层策略组成长程 VLA。
+
+## 工程实践
+
+对照固定和自适应动作块时同时统计暂停决策、后续重新规划、实际执行步数。
+
+## 局限与风险
+
+微平均受各条件试验数影响，不表示在任意真实长程操作任务上同等提升。
+
+## 原文核对：评测口径
+
+表 1 RoboCerebra 汇总成功率 47.12%，是所列全部条件的微平均；Dynamic、Memory 和 Mix 等分组应分开解释。
+
+微平均受各条件试验数影响，不表示在任意真实长程操作任务上同等提升。

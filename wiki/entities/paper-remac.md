@@ -9,7 +9,7 @@ tags:
   - uic
   - cisco-research
 status: complete
-updated: 2026-09-30
+updated: 2026-12-12
 arxiv: "2601.20130"
 code: https://github.com/hatchetProject/REMAC
 related:
@@ -19,7 +19,9 @@ related:
   - ./paper-training-time-real-time-chunking.md
   - ./paper-futurertc.md
   - ./paper-wam-realtime-async.md
+original: ../../sources/papers/ranked-health-20261212-176.md
 sources:
+  - ../../sources/papers/ranked-health-20261212-176.md
   - ../../sources/papers/remac_arxiv_2601_20130.md
   - ../../sources/sites/remac-async-github-io.md
   - ../../sources/repos/remac.md
@@ -117,6 +119,14 @@ sequenceDiagram
 - 与 VLASH / T-RTC / FutureRTC 等同屏对比时，注意各方法 **是否改 base 权重、是否加 adapter**。
 - UCF 等机构 tag 未全量进 [`institutions.json`](../../schema/institutions.json)；正文以机构表为准。
 
+## 工程实践
+
+复测前选定最大延迟，并将部署观测时间戳、历史已执行动作及控制步对齐；不要把 d=4 直接换算成无关硬件的毫秒数。
+
+### 原文实证边界
+
+表 1 模拟延迟 d=4 时完整方案 0.779，朴素 0.451，只加前缀遮罩 0.636、再加课程 0.710；这些是该仿真消融中的解题率。
+
 ## 关联页面
 
 - [视觉–语言–动作模型](../methods/vla.md) — 从 VLA 动作执行接口理解预测块内部及跨块一致性。
@@ -126,6 +136,8 @@ sequenceDiagram
 - [Action Chunking](../methods/action-chunking.md)
 
 ## 参考来源
+
+- [固定版本论文原文及核对](../../sources/papers/ranked-health-20261212-176.md)
 
 - [remac_arxiv_2601_20130](../../sources/papers/remac_arxiv_2601_20130.md)
 - [remac-async-github-io](../../sources/sites/remac-async-github-io.md)

@@ -8,7 +8,7 @@ tags:
   - planning
   - hust
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 venue: "ICCV 2023"
 arxiv: "2303.12077"
 code: https://github.com/hustvl/VAD
@@ -20,10 +20,12 @@ related:
   - ./paper-m4world.md
   - ../methods/vla.md
 sources:
+  - ../../sources/papers/inbound-next200-054-paper-vad-vectorized-scene.md
   - ../../sources/blogs/wechat_shenlan_ai_ad_e2e_top10.md
   - ../../sources/papers/e2e_ad_vad_vectorized_scene.md
   - ../../sources/repos/hustvl_vad.md
 summary: "VAD（arXiv:2303.12077，ICCV 2023）：把驾驶场景压成边界/车道/运动/自车四类向量，在向量空间做交互与规划，摆脱密集栅格渲染。 开源：已开源。"
+original: ../../sources/papers/inbound-next200-054-paper-vad-vectorized-scene.md
 ---
 
 # VAD（VAD: Vectorized Scene Representation for Efficient Autonomous Driving · arXiv:2303.12077）
@@ -149,6 +151,12 @@ sequenceDiagram
 - 向量化质量受地图/检测上游影响；开环指标外推需谨慎。
 - 与纯语言 / VLM 路线正交，不直接解决开放世界常识。
 
+## 一手资料复核
+
+表 1 在 nuScenes 验证集且不输入 ego status 时，VAD-Tiny / Base 的平均轨迹 L2 为 0.78 / 0.72，碰撞代理为 0.38 / 0.22。带 ‡ 的 Ego 状态结果是另行输入设置。
+
+nuScenes 开环碰撞代理不是真实道路安全率；论文另有闭环仿真，不与开环行混报。
+
 ## 关联页面
 
 - [e2e-autonomous-driving-top10-algorithms](../overview/e2e-autonomous-driving-top10-algorithms.md) — 十大盘点父节点
@@ -160,6 +168,8 @@ sequenceDiagram
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-054-paper-vad-vectorized-scene.md)
 - [深蓝AI：端到端自动驾驶十大前沿算法盘点](../../sources/blogs/wechat_shenlan_ai_ad_e2e_top10.md)
 - [e2e_ad_vad_vectorized_scene.md](../../sources/papers/e2e_ad_vad_vectorized_scene.md) — 论文 source
 - arXiv: [2303.12077](https://arxiv.org/abs/2303.12077)

@@ -1,7 +1,8 @@
 ---
+original: ../../sources/notes/inbound-health-200-r166-craftnet.md
 type: entity
 status: complete
-updated: 2026-10-22
+updated: 2026-12-12
 project_id: sharpa-craftnet
 project_distinction: "Sharpa 的 CES 2026 分层 VTLA 模型；与 arXiv 2609.07002 的 WM-CraftNet 是不同项目"
 tags: [model, vtla, hierarchical, tactile, dexterous-manipulation, sharpa-robotics]
@@ -14,10 +15,11 @@ related:
   - ./paper-tacbpm.md
   - ../methods/vla.md
 sources:
+  - ../../sources/notes/inbound-health-200-r166-craftnet.md
   - ../../sources/sites/sharpa-craftnet-ces-2026.md
   - ../../sources/blogs/wechat_tiannan_sharpa_academic_route_2026-10-22.md
 summary: "CraftNet：Sharpa 在 CES 2026 发布的端到端分层 VTLA 模型，官方新闻稿点名 System 0（交互）与 System 1（运动）；天南文章补充 System 2 约 1 Hz、System 1 含约 2 Hz 世界模型与约 10 Hz 动作专家、System 0 约 100 Hz；闭源，无论文或代码。"
-original: ../../sources/sites/sharpa-craftnet-ces-2026.md
+
 ---
 
 # CraftNet：Sharpa 的分层视觉-触觉-语言-动作模型
@@ -93,6 +95,8 @@ flowchart TB
 - [Sharpa 学术路线三条主线（阅读坐标）](../overview/sharpa-academic-route-three-lines.md)
 
 ## 参考来源
+
+- [一手资料核对](../../sources/notes/inbound-health-200-r166-craftnet.md)。新闻稿给模型定位为面向接触操作的视觉、触觉、语言与动作系统，只点名 Interaction Brain 与 Motion Brain。 活动演示没有逐项给出模型归属、任务分母和成功判据；本文不据新闻稿补写 System 2 或开放权重。
 
 - [CraftNet CES 2026 新闻稿归档](../../sources/sites/sharpa-craftnet-ces-2026.md)
 - [天南具身公园：Sharpa 学术路线](../../sources/blogs/wechat_tiannan_sharpa_academic_route_2026-10-22.md)

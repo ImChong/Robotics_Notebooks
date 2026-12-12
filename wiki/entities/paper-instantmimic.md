@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, reinforcement-learning, gpu-training, motion-tracking, humanoid, snu, deepmimic]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.09821"
 code: https://github.com/Scripter36/InstantMimic
 related:
@@ -10,7 +10,9 @@ related:
   - ../methods/beyondmimic.md
   - ./paper-swingbot.md
   - ../overview/vlm-manipulation-11-papers-technology-map.md
+original: ../../sources/papers/health-next200-107-instantmimic.md
 sources:
+  - ../../sources/papers/health-next200-107-instantmimic.md
   - ../../sources/papers/instantmimic_arxiv_2609_09821.md
   - ../../sources/sites/instantmimic-github-io.md
   - ../../sources/repos/instantmimic.md
@@ -124,6 +126,8 @@ Built on a **GPU-native physics backend**，四模块在同一执行流内衔接
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-107-instantmimic.md)
+
 - [instantmimic_arxiv_2609_09821.md](../../sources/papers/instantmimic_arxiv_2609_09821.md)
 - [instantmimic 项目页归档](../../sources/sites/instantmimic-github-io.md)
 - [instantmimic 仓库归档](../../sources/repos/instantmimic.md)
@@ -134,3 +138,17 @@ Built on a **GPU-native physics backend**，四模块在同一执行流内衔接
 - [arXiv PDF](https://arxiv.org/pdf/2609.09821)
 - [项目页](https://scripter36.github.io/projects/instantmimic/)
 - [GitHub](https://github.com/Scripter36/InstantMimic)
+
+## 工程实践
+
+把单次训练墙钟时间和完整超参搜索预算分开；分别记录编译冷启动、仿真步与策略迭代。
+
+## 局限与风险
+
+秒级结果绑定并行模拟、硬件和成功判据，不代表任意机器人或任务。
+
+## 原文核对：评测口径
+
+正文与附录给出某运动任务优化器搜索的 80 周期记录：单次活跃训练时间从 18.77 秒到 2.17 秒，搜索本身并未缩短到两秒。
+
+秒级结果绑定并行模拟、硬件和成功判据，不代表任意机器人或任务。

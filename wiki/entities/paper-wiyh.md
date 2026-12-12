@@ -18,7 +18,7 @@ tags:
   - open-source
   - china-embodied-opensource
 status: complete
-updated: 2026-09-16
+updated: 2026-12-12
 arxiv: "2512.24310"
 code: https://github.com/tars-robotics/World-In-Your-Hands
 related:
@@ -36,7 +36,9 @@ related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/papers/health-next200-140-wiyh.md
 sources:
+  - ../../sources/papers/health-next200-140-wiyh.md
   - ../../sources/papers/wiyh_arxiv_2512_24310.md
   - ../../sources/sites/wiyh-tars-ai.md
   - ../../sources/datasets/wiyh.md
@@ -242,6 +244,8 @@ WIYH 是当前少有的 **野外千小时级、3D 动作+触觉+VLM 标注对齐
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-140-wiyh.md)
+
 - [WIYH 论文归档](../../sources/papers/wiyh_arxiv_2512_24310.md)
 - [项目页归档](../../sources/sites/wiyh-tars-ai.md)
 - [HF 数据集归档](../../sources/datasets/wiyh.md)
@@ -253,3 +257,9 @@ WIYH 是当前少有的 **野外千小时级、3D 动作+触觉+VLM 标注对齐
 - [WIYH 项目页](https://wiyh.tars-ai.com/) — 场景统计、下载与交互教程
 - [arXiv:2512.24310](https://arxiv.org/abs/2512.24310) — 完整实验与附录
 - [Hugging Face 数据集](https://huggingface.co/datasets/tars-robotics/WIYH) — 分片下载与 JSON 字段规范
+
+## 原文核对：评测口径
+
+表 3 的动态图像指标中，CogVideo 不用和使用 WiYH 时分别 62.9 与 78.5；DynamiCrafter 为 74.8 与 89.6。这些是预测视频指标。
+
+作者研究的控制实验限定为所列桌面任务，不证明所有野外灵巧技能迁移。

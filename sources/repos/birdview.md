@@ -1,5 +1,11 @@
 # Birdview（Qiuner/birdview）
 
+- **核对范围：** 固定提交 5dfc2d31b98a30491207a606f89ea790e80eec69：[README.md](https://github.com/Qiuner/birdview/blob/5dfc2d31b98a30491207a606f89ea790e80eec69/README.md), [SKILL.md](https://github.com/Qiuner/birdview/blob/5dfc2d31b98a30491207a606f89ea790e80eec69/SKILL.md), [src/birdview.mts](https://github.com/Qiuner/birdview/blob/5dfc2d31b98a30491207a606f89ea790e80eec69/src/birdview.mts), [src/deliver.mts](https://github.com/Qiuner/birdview/blob/5dfc2d31b98a30491207a606f89ea790e80eec69/src/deliver.mts), [src/validate.mts](https://github.com/Qiuner/birdview/blob/5dfc2d31b98a30491207a606f89ea790e80eec69/src/validate.mts), [src/render.mts](https://github.com/Qiuner/birdview/blob/5dfc2d31b98a30491207a606f89ea790e80eec69/src/render.mts), [LICENSE](https://github.com/Qiuner/birdview/blob/5dfc2d31b98a30491207a606f89ea790e80eec69/LICENSE)；静态阅读，未执行 Skill 或 CLI。
+- **通读：** 已完成
+
+**复核要点：** 固定版本的交付路径先读文件并校验，再按选择编译受审约束或走纯架构分支，提前准备所有产物后才写入。交付回执明确把视觉审查标注为未执行、实现验证标注为未核实；HTML 生成成功不代表范围之外无改动。
+
+
 > 来源归档
 
 - **标题：** Birdview — Map the architecture before every AI code change

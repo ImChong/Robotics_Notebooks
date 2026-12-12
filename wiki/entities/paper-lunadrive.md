@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, hardware, motor-driver, gan, foc, flat-bldc, dynamic-robot, u-tokyo, iros-2026]
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 arxiv: "2609.21818"
 venue: "IROS 2026"
 related:
@@ -12,7 +12,9 @@ related:
   - ../queries/actuator-drive-chain-selection-loop.md
   - ../overview/hub-actuator-drive-chain.md
   - ../tasks/locomotion.md
+original: ../../sources/papers/health-next200-111-lunadrive.md
 sources:
+  - ../../sources/papers/health-next200-111-lunadrive.md
   - ../../sources/papers/lunadrive_arxiv_2609_21818.md
   - ../../sources/sites/lunadrive-woodrobo-github-io.md
   - ../../sources/sites/nikhilkr_x_lunadrive_2026.md
@@ -135,6 +137,8 @@ flowchart TB
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-111-lunadrive.md)
+
 - [lunadrive_arxiv_2609_21818.md](../../sources/papers/lunadrive_arxiv_2609_21818.md)
 - [lunadrive-woodrobo-github-io.md](../../sources/sites/lunadrive-woodrobo-github-io.md)
 - [nikhilkr_x_lunadrive_2026.md](../../sources/sites/nikhilkr_x_lunadrive_2026.md)
@@ -145,3 +149,9 @@ flowchart TB
 - [LunaDrive 项目页](https://woodrobo.github.io/lunadrive/)
 - [Katz 低成本模块化执行器](./paper-low-cost-modular-actuator-katz.md)
 - [执行器驱动链选型闭环](../queries/actuator-drive-chain-selection-loop.md)
+
+## 原文核对：评测口径
+
+96 V 的空载加速试验中，角度补偿前后分别约 5760 与 8890 rpm；48 V 条件下补偿未带来同样差异。
+
+空载上限和指定线驱负载试验不等价，不能将 96 V 超额定试验用作一般工作建议。

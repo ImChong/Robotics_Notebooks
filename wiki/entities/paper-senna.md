@@ -8,7 +8,7 @@ tags:
   - planning
   - hust
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 venue: "arXiv 2024"
 arxiv: "2410.22313"
 code: https://github.com/hustvl/Senna
@@ -19,7 +19,9 @@ related:
   - ./paper-s-squared-vla.md
   - ./paper-m4world.md
   - ../methods/vla.md
+original: ../../sources/papers/health-next200-125-senna.md
 sources:
+  - ../../sources/papers/health-next200-125-senna.md
   - ../../sources/blogs/wechat_shenlan_ai_ad_e2e_top10.md
   - ../../sources/papers/e2e_ad_senna.md
   - ../../sources/repos/hustvl_senna.md
@@ -156,6 +158,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-125-senna.md)
+
 - [深蓝AI：端到端自动驾驶十大前沿算法盘点](../../sources/blogs/wechat_shenlan_ai_ad_e2e_top10.md)
 - [e2e_ad_senna.md](../../sources/papers/e2e_ad_senna.md) — 论文 source
 - arXiv: [2410.22313](https://arxiv.org/abs/2410.22313)
@@ -166,3 +170,9 @@ sequenceDiagram
 - 论文 PDF：<https://arxiv.org/pdf/2410.22313.pdf>
 - 官方代码：<https://github.com/hustvl/Senna>
 - 项目页/博客：<https://github.com/hustvl/Senna>
+
+## 原文核对：评测口径
+
+表 III 单列 DriveX 验证集的低频轨迹选项，并注明复现 DriveVLM 与 Senna 使用同一视觉编码器和 LLM。
+
+DriveX 验证集与 nuScenes 轨迹指标不是实车闭环安全评估。

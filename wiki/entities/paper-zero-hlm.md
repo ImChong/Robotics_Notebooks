@@ -3,7 +3,7 @@ type: entity
 project_id: zero-hlm
 tags: [paper, humanoid, loco-manipulation, sim2real, vla]
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.35075"
 project: https://young-bit.github.io/zero-hlm/
 summary: "Zero-HLM 结合真实场景重建和仿真示范扩增，用执行反馈修正交互几何，训练人形移动操作策略。"
@@ -11,7 +11,9 @@ related:
   - ../tasks/loco-manipulation.md
   - ./isaac-gr00t.md
   - ./nvidia-sonic.md
+original: ../../sources/papers/health-next200-143-zero-hlm.md
 sources:
+  - ../../sources/papers/health-next200-143-zero-hlm.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
   - ../../sources/papers/zero_hlm_arxiv_2610_35075.md
@@ -32,6 +34,10 @@ Zero-HLM 从手机场景采集和少量仿真遥操作示范出发，通过场�
 | VLA | Vision-Language-Action | 输入视觉和语言并预测动作的策略 |
 | IK | Inverse Kinematics | 逆运动学，用于求解手臂关节目标 |
 | PD | Proportional-Derivative | 比例微分低层控制 |
+
+## 为什么重要
+
+附录 Table 13 区分模拟器中的中间技能独立诊断与全任务成功，单模型—任务组各 100 回合；Table 12 的真机共同训练对照每列 20 回合。
 
 ## 核心信息
 
@@ -101,6 +107,8 @@ Zero-HLM 展示了以物理验证和执行反馈扩增仿真示范并迁移到�
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-143-zero-hlm.md)
+
 - [论文归档](../../sources/papers/zero_hlm_arxiv_2610_35075.md)
 - [项目页归档](../../sources/sites/zero-hlm.md)
 
@@ -108,3 +116,17 @@ Zero-HLM 展示了以物理验证和执行反馈扩增仿真示范并迁移到�
 
 - [论文全文](https://arxiv.org/html/2610.35075v1)
 - [项目页](https://young-bit.github.io/zero-hlm/)
+
+## 工程实践
+
+把零真机数据训练、实物部署测试、加入少量实物数据协同训练三种协议分开。
+
+## 局限与风险
+
+中间阶段的独立成功率不能相乘估计真实长程成功；作者指出视觉差异是协同训练限制。
+
+## 原文核对：评测口径
+
+附录 Table 13 区分模拟器中的中间技能独立诊断与全任务成功，单模型—任务组各 100 回合；Table 12 的真机共同训练对照每列 20 回合。
+
+中间阶段的独立成功率不能相乘估计真实长程成功；作者指出视觉差异是协同训练限制。

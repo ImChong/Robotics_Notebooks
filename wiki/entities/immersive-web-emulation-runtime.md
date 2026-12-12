@@ -1,8 +1,9 @@
 ---
+original: ../../sources/notes/inbound-health-200-r174-immersive-web-emulation-runtime.md
 type: entity
 tags: [software, webxr, xr, teleoperation, meta, meta-quest, typescript, browser, middleware, simulation]
 status: complete
-updated: 2026-09-27
+updated: 2026-12-12
 code: https://github.com/meta-quest/immersive-web-emulation-runtime
 related:
   - ../tasks/teleoperation.md
@@ -10,6 +11,7 @@ related:
   - ./isaac-teleop.md
   - ./paper-xrobotoolkit.md
 sources:
+  - ../../sources/notes/inbound-health-200-r174-immersive-web-emulation-runtime.md
   - ../../sources/repos/meta_quest_immersive_web_emulation_runtime.md
   - ../../sources/sites/meta-quest-iwer-docs.md
 summary: "IWER（npm iwer）：Meta Quest 开源的 WebXR Device API 仿真运行时，让无原生 WebXR 的桌面浏览器可跑 WebXR 应用；含输入重映射、XR 交互录制回放，及 @iwer/devui / @iwer/sem 配套。"
@@ -111,6 +113,8 @@ sequenceDiagram
 - [Robot Simulation Integration · 机器人仿真环境集成](../methods/robot-simulation-integration.md)：可在桌面浏览器中仿真 WebXR 输入与环境交互，辅助 Web 端机器人遥操作与仿真界面回归测试。
 
 ## 参考来源
+
+- [一手资料核对](../../sources/notes/inbound-health-200-r174-immersive-web-emulation-runtime.md)。基础 iwer 包负责 WebXR API 仿真，开发界面和合成环境分包；原生 Android/OpenXR 包另标实验性 alpha。 浏览器接口可模拟不是传感器模型精确性或设备运行性能验证。
 
 - [meta-quest/immersive-web-emulation-runtime 归档](../../sources/repos/meta_quest_immersive_web_emulation_runtime.md)
 - [IWER 官方文档站归档](../../sources/sites/meta-quest-iwer-docs.md)

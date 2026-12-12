@@ -13,7 +13,10 @@ related:
   - ../concepts/whole-body-control.md
   - ../concepts/mpc-wbc-integration.md
   - ../overview/hub-wbc.md
+original:
+  - ../../sources/papers/health_20261212_rank_132_sentis.md
 sources:
+  - ../../sources/papers/health_20261212_rank_132_sentis.md
   - ../../sources/papers/sentis_khatib_icra_2006_whole_body_control_framework.md
 ---
 
@@ -90,6 +93,10 @@ flowchart TB
 
 **读数提醒：** 本文、IJHR 2004 与 [OSF 1987](./paper-operational-space-formulation.md) 之间没有共同基准，不存在可横比的量化指标；要量化，应在 [ControlIt!](./controlit.md) / TSID 等开源栈上用同一机器人与同一任务集重测。与学习型 WBC 比较时更要小心——评测协议根本不同，见 [wbc-vs-rl](../comparisons/wbc-vs-rl.md)。
 
+## 对比
+
+与仅求解末端轨迹的任务控制相比，这篇工作还显式处理全身约束与姿态行为的层级。后续开源实现可供代码层对读，但论文的 SAI 示例不能直接对比现代求解器的频率或硬件性能。
+
 ## 工程实践
 
 | 项 | 内容 |
@@ -118,7 +125,7 @@ flowchart TB
 5. **浮基+支撑接触必须进模型** — 跳过人形接触切换会低估框架难度。
 6. **与 MPC 分层可组合** — 高层规划（步态/接触力）+ 本文类 WBC 执行，见 [mpc-wbc-integration](../concepts/mpc-wbc-integration.md)。
 
-## 与其他页面的关系
+## 关联页面
 
 - 系统化起点：[paper-khatib-sentis-ijhr-2004-whole-body-dynamic-behavior.md](./paper-khatib-sentis-ijhr-2004-whole-body-dynamic-behavior.md)
 - 理论源头：[paper-operational-space-formulation.md](./paper-operational-space-formulation.md)
@@ -127,7 +134,10 @@ flowchart TB
 - [Humanoid Locomotion (人形机器人移动)](../tasks/humanoid-locomotion.md)：该框架通过浮基动力学与支撑接触建模将操作空间全身控制扩展至人形机器人移动与平衡场景。
 - [Robot Control System Architecture · 机器人控制系统架构](../methods/robot-control-architecture.md)：论文确立了约束、操作任务与姿态三层优先级及运行时可行性监测机制，是分层机器人控制系统架构的经典范式。
 
+
 ## 参考来源
+
+- [版本固定的原文核对](../../sources/papers/health_20261212_rank_132_sentis.md)：§III–IV 分开处理非接触运动约束和浮基支撑接触；Fig. 5 的有效惯量演示是仿真，Fig. 10 同样是实时仿真的绕墙伸手示例，不能合并成通过率。§V 总结框架而非认证；支撑变化、模型估计和不可行约束还需单独验证。
 
 - [sentis_khatib_icra_2006_whole_body_control_framework.md](../../sources/papers/sentis_khatib_icra_2006_whole_body_control_framework.md)
 - PDF：<https://khatib.stanford.edu/publications/pdfs/Sentis_2006_ICRA.pdf>

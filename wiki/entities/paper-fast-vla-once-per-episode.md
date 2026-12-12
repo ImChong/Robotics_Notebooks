@@ -3,7 +3,7 @@ type: entity
 project_id: fast-vla-once-per-episode-task-memory
 tags: [paper, vla, efficient-inference, task-memory, manipulation, huawei]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.21389"
 project: https://garfield-kh.github.io/FastVLA/
 code: https://github.com/Garfield-kh/FastVLA
@@ -11,7 +11,10 @@ related:
   - ../methods/vla.md
   - ../concepts/transformer.md
   - ./paper-libero-perm-personalized-manipulation.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-212.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-212.md
   - ../../sources/papers/fast_vla_arxiv_2610_21389.md
   - ../../sources/sites/fast-vla.md
   - ../../sources/repos/fast-vla.md
@@ -113,6 +116,12 @@ Fast-VLA 的取舍是用“记忆不刷新”换低摊销延迟；在场景中�
 3. 区分在线常驻内存和 VLM prefill 峰值显存/内存。
 4. 在长时程任务上同时测量任务成功率、扰动泛化和记忆失配影响。
 
+### 原文核对：证据与适用边界
+
+任务记忆在回合初始化时构建并固定，执行端仍接收实时观测；并未测试回合中动态改指令。
+
+单次规划不能等同完全开环，但也不证明在线重规划能力。
+
 ## 关联页面
 
 - [Action Chunking（动作块输出）](../methods/action-chunking.md) — 在线 actor 仍按当前观测生成动作块；只缓存一次 VLM 不等于整回合开环执行。
@@ -122,6 +131,8 @@ Fast-VLA 的取舍是用“记忆不刷新”换低摊销延迟；在场景中�
 - [LIBERO-PeRM 个性化基准](./paper-libero-perm-personalized-manipulation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-212.md)
 
 - [Fast-VLA 论文归档](../../sources/papers/fast_vla_arxiv_2610_21389.md)
 - [项目页与资源](../../sources/sites/fast-vla.md)

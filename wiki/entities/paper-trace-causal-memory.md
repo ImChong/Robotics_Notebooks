@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, imitation-learning, memory, visuomotor, act, diffusion-policy, long-horizon, zeno-ai, zju, zjut, usyd]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-12
 arxiv: "2606.14551"
 related:
   - ../methods/imitation-learning.md
@@ -11,7 +11,9 @@ related:
   - ./paper-sai-sequential-asymmetric-imitation.md
   - ./paper-zeno-1-collaborative-intelligence.md
   - ../../sources/repos/corl-trace.md
+original: ../../sources/papers/health-next200-135-trace-causal-memory.md
 sources:
+  - ../../sources/papers/health-next200-135-trace-causal-memory.md
   - ../../sources/papers/trace_causal_memory_arxiv_2606_14551.md
   - ../../sources/sites/trace.md
   - ../../sources/repos/corl-trace.md
@@ -167,6 +169,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-135-trace-causal-memory.md)
+
 - [TRACE 论文摘录](../../sources/papers/trace_causal_memory_arxiv_2606_14551.md)
 - [TRACE 项目页归档](../../sources/sites/trace.md)
 - [corl-trace 仓库归档](../../sources/repos/corl-trace.md)
@@ -177,3 +181,9 @@ sequenceDiagram
 - [arXiv:2606.14551](https://arxiv.org/abs/2606.14551)
 - [TRACE 项目页](https://jeong-zju.github.io/trace/)
 - [GitHub: Jeong-zju/corl-trace](https://github.com/Jeong-zju/corl-trace)
+
+## 原文核对：评测口径
+
+表 1 真机延迟证据五任务上，TRACE Regression 平均阶段进度 69.23%±3.65，π0.5 为 50.47%±1.47；这是阶段进度而非整任务成功。
+
+不同延迟证据分布和视觉遮挡的适用性需要另测。

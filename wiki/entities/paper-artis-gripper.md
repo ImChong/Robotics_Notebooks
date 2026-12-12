@@ -17,6 +17,7 @@ sources:
   - ../../sources/repos/romanmykhailyshyn-artis.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-09-04.md
 summary: "ARTiS（arXiv:2609.03362，大阪大学/AIST，TASE）：三指拆解夹爪，掌部 active jamming + 指尖 fin-ray，7-DoF 朝向不同表面；项目页提供 CAD/BOM/hardware，仓为站点镜像。"
+original: ../../sources/papers/artis_gripper_arxiv_2609_03362.md
 ---
 
 # ARTiS：面向拆解的自适应工具夹爪
@@ -42,7 +43,7 @@ summary: "ARTiS（arXiv:2609.03362，大阪大学/AIST，TASE）：三指拆解�
 - 把「抓住工具」和「用完还能放回去」写成同一评测。
 - 项目页给出 CAD / 采购清单 / 硬件教程，机械复现门槛低于纯论文图。
 
-## 方法
+## 核心原理与方法
 
 | 项 | 内容 |
 |----|------|
@@ -83,6 +84,8 @@ flowchart TB
 
 ## 工程实践
 
+**原文复核（[arXiv:2609.03362v2 全文](https://arxiv.org/pdf/2609.03362v2)）：** v2 补充的 YCB 实验只验证取得稳定抓握并抬升部分物体；作者明确没有评估 YCB 物件的广泛功能性工具使用。拆解场景里，工具的握持、沿工作方向传力和完成拆解三个条件应分别验收，不把静态抬起直接写成可用该工具进行拆解。
+
 | 项 | 建议 |
 |----|------|
 | 复现顺序 | 采购清单 → CAD → 硬件教程 |
@@ -104,6 +107,8 @@ flowchart TB
 | 纯软体夹爪 | 适应强、承载弱；本设计显式加刚性路径 |
 
 ## 关联页面
+
+- [mit-joint-impedance-mode-tuning](../methods/mit-joint-impedance-mode-tuning.md)：可结合此入口区分任务、方法与实验边界。
 
 - [Manipulation](../tasks/manipulation.md)
 - [VTAP Gripper](./paper-vtap-gripper.md)

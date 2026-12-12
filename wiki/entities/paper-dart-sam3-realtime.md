@@ -1,8 +1,9 @@
 ---
+original: ../../sources/papers/inbound-health-200-r195-paper-dart-sam3-realtime.md
 type: entity
 tags: [paper, open-vocabulary, detection, sam3, tensorrt, real-time, computer-vision, deployment]
 status: complete
-updated: 2026-09-29
+updated: 2026-12-12
 arxiv: "2603.11441"
 code: https://github.com/mkturkcan/DART
 related:
@@ -14,6 +15,7 @@ related:
   - ../queries/go2-3d-semantic-mapping-sam-pipeline.md
   - ../concepts/2d-to-3d-semantic-lifting-gap.md
 sources:
+  - ../../sources/papers/inbound-health-200-r195-paper-dart-sam3-realtime.md
   - ../../sources/papers/dart_arxiv_2603_11441.md
   - ../../sources/repos/dart-sam3.md
 summary: "DART（arXiv:2603.11441）：免重训将 SAM3 转为实时多类别开放词汇检测；共享 class-agnostic 骨干 + 批量解码 + TensorRT FP16；COCO 55.8 AP @ 15.8 FPS（RTX 4080）。"
@@ -158,6 +160,8 @@ DART 把 SAM3 的开放词汇能力从「研究级延迟」推到「多类实时
 - [机器人感知栈选型](../queries/robot-perception-stack-selection-loop.md)
 
 ## 参考来源
+
+- [一手资料核对](../../sources/papers/inbound-health-200-r195-paper-dart-sam3-realtime.md)。RTX 4080 1008×1008、三类设定中，表 1 的延时从朴素 336 ms 降至 60 ms；骨干复用、批处理和 TensorRT 是逐级累加。 流水 FPS、单帧计算时延和传感器到执行器延时是不同口径；小对象召回与输入分辨率仍有折衷。
 
 - [DART 论文摘录（arXiv:2603.11441）](../../sources/papers/dart_arxiv_2603_11441.md)
 - [DART 代码仓](../../sources/repos/dart-sam3.md)

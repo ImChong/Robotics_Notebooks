@@ -23,6 +23,7 @@ sources:
   - ../../sources/sites/purdue-tracelab-humanoid-locomotion-survey.md
   - ../../sources/repos/humanoid-locomotion-survey.md
   - ../../sources/sites/jerry-cheng-locomotion-reading-companion.md
+original: ../../sources/papers/evolution_humanoid_locomotion_control_scirobotics_2026.md
 ---
 
 # Evolution of Humanoid Locomotion Control（Science Robotics 2026 Review）
@@ -141,6 +142,8 @@ flowchart LR
 - **勿混淆官方与伴侣站：** [locomotion.html](https://thejerrycheng.github.io/locomotion.html) 便于 **检索 280 refs**，引用仍以 **DOI + companion** 为准。
 
 ## 工程实践
+
+**一手资料复核：** 作者在结论把近期敏捷性进展归到高保真接触仿真、表达力足够的模型、物理引导训练和非对称训练协同，而不是学习控制直接替代经典控制。选型时单独验证低层执行界面和恢复行为；综述汇总的跨论文演示不构成同工况排序。
 
 | 项 | 建议 |
 |----|------|

@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/kiwi_arxiv_2609_22809.md
   - ../../sources/sites/lingfeng-moe-kiwi.md
 summary: "KIWI（arXiv:2609.22809，Autel US）用仅 Insta360 360° 相机的模块化双臂采数套件：后镜头建共享地图、前镜头录操作，离线 IMU 融合；导出双手 6-DoF、夹爪与 3DGS 场景；硬件/软件待官网开源。"
+original: ../../sources/papers/kiwi_arxiv_2609_22809.md
 ---
 
 # KIWI（Kinematic Interface for the Wild）
@@ -110,6 +111,8 @@ flowchart TB
 
 ## 工程实践（截至代码发布前）
 
+**原文复核（[arXiv:2609.22809v1 全文](https://arxiv.org/pdf/2609.22809v1)）：** 文中前视双手特征对齐丢失的是查询帧定位（24.8%），不是控制任务失败；KIWI 用双目/多相机布置加 IMU 增强离线定位，不能将“仅用 360° 相机”理解为无惯性测量或无相机间标定。
+
 | 步骤 | 说明 |
 |------|------|
 | 硬件 | 2× X5 + 打印件快装；筷子夹爪已展示，平行爪/腕带页标 **Soon** |
@@ -141,6 +144,8 @@ KIWI 把 **UMI 式无机器人示教** 推到 **room-scale 双臂 + 3DGS**，关
 - 机器人侧已展示 **Franka / YAM / OpenArm** 法兰适配；换平台只需 **新法兰 + 相机–尖端外参**，但需复用 **同一相机模块标定**。
 
 ## 关联页面
+
+- [robot-motion-retargeting-workflow](../methods/robot-motion-retargeting-workflow.md)：可结合此入口区分任务、方法与实验边界。
 
 - [机器人操作](../tasks/manipulation.md) — 延伸阅读，理解操作任务与工具接口。
 - [双臂操作](../tasks/bimanual-manipulation.md) — 延伸阅读，理解双臂协调。

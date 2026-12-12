@@ -3,7 +3,7 @@ type: entity
 project_id: omniinteract-dual-humanoids
 tags: [paper, humanoid, dual-humanoid, physical-interaction, whole-body-control, motion-retargeting, flow-matching, sim2real]
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.26043"
 project: https://calvinyhli.github.io/omniinteract.github.io/
 related:
@@ -13,11 +13,13 @@ related:
   - ./paper-decentralized-multi-humanoid-pickup.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
 sources:
+  - ../../sources/papers/next200-health-20261212-039-omniinteract.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
   - ../../sources/papers/omniinteract_arxiv_2610_26043.md
   - ../../sources/sites/omniinteract-project.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "OmniInteract（arXiv:2610.26043）：以表面接触感知重定向和冻结 SONIC 先验上的流匹配残差控制，实现双 Unitree G1 的多样全身交互；项目页未列可运行代码。"
+original: ../../sources/papers/next200-health-20261212-039-omniinteract.md
 ---
 
 # OmniInteract：双人形全身交互控制
@@ -94,11 +96,15 @@ flowchart LR
 2. 学习双机协作时，可先复用稳定单机全身控制，再让策略学习伙伴条件化的残差。
 3. 流匹配统一策略在论文仿真多动作设定中优于所列的统一 MLP 和从零 RL 对照；数字只适用于相同数据与评测定义。
 4. 真机部分证明了双 G1 的 High-Five、拥抱和肩部交互可执行，但单任务试验数不大，尚不足以证明长时连续运行可靠性。
-5. 截至入库日，官方项目页没有可运行源码入口；复现前需等待作者公开代码与模型/数据说明。
+5. 收录时官方项目页未列可运行源码入口；复现前需等待作者公开代码与模型/数据说明。
 
 ## 源码运行时序图
 
 **不适用：** 截至 2026-10-24，官方项目页与论文未提供可访问的训练、推理或部署代码仓库，因此没有可核对的源码运行入口。
+
+## 工程实践
+
+复核表 3 时固定双机起始相对位姿、指定接触关键帧及任务分母；击掌、拥抱与搭肩不能合成未经说明的通用成功率。另记录接触建立时刻与配准偏差，避免把定性抗扰示例当成标准化计分。
 
 ## 局限与风险
 
@@ -116,6 +122,8 @@ flowchart LR
 - [残差策略学习](../methods/residual-policy-learning.md)：对照基础策略上的动作修正。
 
 ## 参考来源
+
+- [一手资料核对归档](../../sources/papers/next200-health-20261212-039-omniinteract.md)
 
 - [论文归档](../../sources/papers/omniinteract_arxiv_2610_26043.md)
 - [官方项目页归档](../../sources/sites/omniinteract-project.md)

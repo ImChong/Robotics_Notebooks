@@ -20,7 +20,10 @@ related:
   - ../concepts/video-as-simulation.md
   - ../overview/hub-wbt.md
   - ../methods/diffusion-motion-generation.md
+original:
+  - ../../sources/papers/health_20261212_rank_136_2607_09581.md
 sources:
+  - ../../sources/papers/health_20261212_rank_136_2607_09581.md
   - ../../sources/papers/wan_dancer_arxiv_2607_09581.md
   - ../../sources/repos/wan-dancer.md
   - ../../sources/sites/wan-dancer-project.md
@@ -193,7 +196,10 @@ sequenceDiagram
 - [WBT 枢纽](../overview/hub-wbt.md) — 全身跟踪：参考运动如何进物理策略
 - [Diffusion-based Motion Generation](../methods/diffusion-motion-generation.md) — 运动生成方法对照（多为骨架/轨迹，非像素舞蹈）
 
+
 ## 参考来源
+
+- [版本固定的原文核对](../../sources/papers/health_20261212_rank_136_2607_09581.md)：§4 Tables 1–3 分开评估舞蹈动作、常规视频品质和提示一致性，不应把不同条件模态的设置当同一任务。§5 局限涉及更长视频等未解决问题；分钟级演示不能当作任意音轨下无漂移的保证。
 
 - [Wan-Dancer 论文摘录](../../sources/papers/wan_dancer_arxiv_2607_09581.md)
 - [Wan-Dancer 官方仓库](../../sources/repos/wan-dancer.md)

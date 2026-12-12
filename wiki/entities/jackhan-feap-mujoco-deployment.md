@@ -3,15 +3,18 @@ type: entity
 title: FEAP MuJoCo 部署（E3 ONNX）
 tags: [humanoid, mujoco, onnx, feap, locomotion, terrain, jackhan-sdu]
 summary: "论文 FEAP（Feature-Enhanced Adversarial Priors）配套：在 MuJoCo 用 HumanEncodernet.onnx + HumanActornet.onnx 驱动 E3，多地形与多风格运动；支持键盘/手柄互斥输入、扰动测试与终端状态条。"
-updated: 2026-11-13
+updated: 2026-12-12
 status: complete
 related:
+  - ../methods/robot-simulation-integration.md
   - ./jackhan-walke3-e3-ecosystem.md
   - ./jackhan-feapvision-mujoco-deployment.md
   - ../tasks/locomotion.md
   - ./mujoco.md
 sources:
+  - ../../sources/repos/inbound-next200-078-jackhan-feap-mujoco-deployment.md
   - ../../sources/repos/jackhan-feap-mujoco-deployment.md
+original: ../../sources/repos/inbound-next200-078-jackhan-feap-mujoco-deployment.md
 ---
 
 # FEAP MuJoCo 部署（E3 ONNX）
@@ -20,6 +23,10 @@ sources:
 
 **定位**：README 声明本仓是论文 **FEAP** 的 **部署与验证框架**：把训练好的 **双 ONNX**（Encoder + Actor）放入 `policy/`，用 `scripts/feap_e3_mujoco_deploy.py` 加载 `configs/e3.yaml` 中的场景与输入设备配置，在 MuJoCo 中做 omnidirectional walking / high-speed running / 地形与扰动测试。
 
+## 一句话定义
+
+FEAP MuJoCo 部署以两阶段 ONNX 策略复核 Yobotics E3 的仿真运动控制。
+
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
@@ -27,6 +34,10 @@ sources:
 | MuJoCo | Multi-Joint dynamics with Contact | 接触丰富的刚体物理仿真引擎 |
 | ONNX | Open Neural Network Exchange | 跨框架神经网络模型交换格式 |
 | Locomotion | Robot Locomotion | 足式/人形等无轮移动能力的总称 |
+
+## 为什么重要
+
+验收优先做模拟器静态接口对拍，分别核查两模型输入、关节映射及 PD 参数。
 
 ## 核心机制（工程切片）
 
@@ -91,6 +102,10 @@ sequenceDiagram
 
 - **关键复现路径**：从仓库根目录执行 `python scripts/feap_e3_mujoco_deploy.py configs/e3.yaml`；MuJoCo 以 500 Hz（`dt=0.002`）执行 `pd_control` 与 `mj_step`，每 10 步（50 Hz）串联执行 `HumanEncodernet.onnx` 与 `HumanActornet.onnx`（均维护独立 LSTM 隐状态 `h0/c0`）刷新关节目标位置。
 
+## 工程实践
+
+验收优先做模拟器静态接口对拍，分别核查两模型输入、关节映射及 PD 参数。
+
 ## 常见误区或局限
 
 - **2026-11-13 维护复核：** [官方 README（59035b8）](https://github.com/JackHan-Sdu/Feap_Mujoco_deployment/blob/59035b8d5bd3e4f3ee1c56b3ec95ade1b6d00b01/README.md) 仍明确为部署与验证框架；入口为 `python scripts/feap_e3_mujoco_deploy.py configs/e3.yaml`，模型为 Encoder + Actor 两个 ONNX，键盘和手柄配置互斥。本次核对文档，未运行策略或验证速度/地形性能。
@@ -103,12 +118,22 @@ sequenceDiagram
 - **[Locomotion](../tasks/locomotion.md)**：README 强调的多地形、多风格与扰动测试直接服务 locomotion 论文复现。
 - [Humanoid Locomotion (人形机器人移动)](../tasks/humanoid-locomotion.md)：对照双足人形机器人在多地形与多风格下的平衡与移动任务需求。
 
+## 一手资料复核
+
+入口读取 configs/e3.yaml，用 Encoder 与 Actor 两个 ONNX，键盘和手柄互斥。文档区分策略与模拟器步，配置中 simulation_dt 的示例为 0.002。
+
+这仓提供仿真部署和验证，没有复现论文训练或真机性能。
+
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/repos/inbound-next200-078-jackhan-feap-mujoco-deployment.md)
 - [Feap_Mujoco_deployment 仓库归档](../../sources/repos/jackhan-feap-mujoco-deployment.md)
 
 ## 关联页面
 
+
+- [robot-simulation-integration](../methods/robot-simulation-integration.md)
 - [JackHan-Sdu WalkE3 / HumanoidE3 工具链生态](./jackhan-walke3-e3-ecosystem.md)
 - [FEAP Vision MuJoCo 部署](./jackhan-feapvision-mujoco-deployment.md)
 - [MuJoCo (物理引擎)](./mujoco.md)

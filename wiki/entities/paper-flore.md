@@ -6,7 +6,7 @@ tags:
   - manipulation
   - contact-rich
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 arxiv: "2610.35862"
 project: https://louis-leee.github.io/FLoRe/
 code: https://github.com/amazon-far/FLoRe
@@ -18,6 +18,7 @@ related:
   - ../concepts/motion-retargeting.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound-next200-099-paper-flore.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
   - ../../sources/papers/flore_arxiv_2610_35862.md
@@ -25,6 +26,7 @@ sources:
   - ../../sources/repos/flore.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "FLoRe（arXiv:2610.35862）：用带力传感的手持夹爪与身体追踪器采集示范，策略联合预测动作和双手力命令。"
+original: ../../sources/papers/inbound-next200-099-paper-flore.md
 ---
 
 # FLoRe: Learning Force-Reactive Humanoid Loco-Manipulation（力反馈响应式人形移动操作学习）
@@ -125,6 +127,20 @@ sequenceDiagram
 2. 核心机制：用带力传感的手持夹爪与身体追踪器采集示范，策略联合预测动作和双手力命令。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+同一控制器评价位姿跟踪时保留误差分项；力阶跃单测，不将姿态跟踪误差当外力误差。
+
+## 局限与风险
+
+表 I 属 sim-to-sim，地面摩擦、部署传感器和真机外力不在此量化协议内。
+
+## 一手资料复核
+
+表 I 在留出 ROOT-90 上，FLoRe 平均手端力误差 1.05 N，而 SONIC+admittance 为 7.89 N；与此同时全局 root 误差为 0.374 对 0.317 m，非所有轨迹指标都更好。
+
+表 I 属 sim-to-sim，地面摩擦、部署传感器和真机外力不在此量化协议内。
+
 ## 关联页面
 
 - [CARD](./paper-card-contact-anchored-retargeting.md) — 通过显式接触目标和触觉跟踪重定向灵巧示范。
@@ -138,6 +154,8 @@ sequenceDiagram
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-099-paper-flore.md)
 - [flore_arxiv_2610_35862.md](../../sources/papers/flore_arxiv_2610_35862.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)
 - [arXiv:2610.35862](https://arxiv.org/abs/2610.35862)

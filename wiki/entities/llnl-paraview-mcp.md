@@ -7,11 +7,16 @@ tags:
   - caa-cfd
   - cad
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "ParaView MCP（llnl/paraview_mcp）是LLNL 的多模态可视化 MCP：代理调用 ParaView 命令并观察渲染视口，形成“执行—观察—调整”反馈"
 sources:
+  - ../../sources/repos/inbound-next200-082-llnl-paraview-mcp.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/llnl-paraview-mcp.md
+original: ../../sources/repos/inbound-next200-082-llnl-paraview-mcp.md
+related:
+  - ../methods/engineering-simulation-workflow.md
+  - ../methods/agent-tool-use-interface.md
 ---
 
 # ParaView MCP（llnl/paraview_mcp）
@@ -91,8 +96,17 @@ sequenceDiagram
 
 图依据：llnl/paraview_mcp@30242a0，实际读过 README.md、paraview_mcp_server.py、paraview_manager.py、requirements.txt；未运行代码。
 
+## 一手资料复核
+
+当前 main/dev 连接依赖 pvserver 与 ParaView 客户端同步，README 明示新版本已经弃用这一同步特性，客户端视口可能不显示服务器侧内容。
+
+这是研究代码，不证明支持任意版本或能替代独立数值求解与后处理检验。
+
 ## 关联页面
 
+
+- [engineering-simulation-workflow](../methods/engineering-simulation-workflow.md)
+- [agent-tool-use-interface](../methods/agent-tool-use-interface.md)
 - [CAE / CFD 代理工具项目总览](../overview/cae-cfd-agent-skills-landscape.md)
 - [viznoir](./kimimgo-viznoir.md)
 
@@ -101,6 +115,8 @@ sequenceDiagram
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/repos/inbound-next200-082-llnl-paraview-mcp.md)
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/llnl-paraview-mcp.md)
 - [llnl/paraview_mcp 官方仓库](<https://github.com/llnl/paraview_mcp>)

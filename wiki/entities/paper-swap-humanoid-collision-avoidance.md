@@ -3,7 +3,7 @@ type: entity
 project_id: swap-humanoid-collision-avoidance
 tags: [paper, humanoid, whole-body-control, collision-avoidance, diffusion-policy, reinforcement-learning]
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.25711"
 project: "https://iscoyizj.github.io/SWAP-steerable-humanoid-oa-website/"
 related:
@@ -12,7 +12,9 @@ related:
   - ../concepts/whole-body-control.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
+original: ../../sources/papers/health-next200-132-swap-humanoid-collision-avoidance.md
 sources:
+  - ../../sources/papers/health-next200-132-swap-humanoid-collision-avoidance.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
   - ../../sources/papers/swap_humanoid_oa_arxiv_2610_25711.md
   - ../../sources/sites/swap-steerable-humanoid-oa-website.md
@@ -129,6 +131,8 @@ SWAP 将候选生成、动作稳定和目标选择分别放在不同环节；是
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-132-swap-humanoid-collision-avoidance.md)
+
 - [SWAP 论文摘录（arXiv:2610.25711）](../../sources/papers/swap_humanoid_oa_arxiv_2610_25711.md)
 - [SWAP 项目页归档](../../sources/sites/swap-steerable-humanoid-oa-website.md)
 
@@ -136,3 +140,9 @@ SWAP 将候选生成、动作稳定和目标选择分别放在不同环节；是
 
 - Yi et al., [SWAP: Test-Time Steerable Humanoid Whole-Body Collision Avoidance](https://arxiv.org/abs/2610.25711)
 - [项目页与 G1 演示](https://iscoyizj.github.io/SWAP-steerable-humanoid-oa-website/)
+
+## 原文核对：评测口径
+
+表 2 的仿真侧行中完全版成功率 88.4%±2.4、碰撞率 2.2%±0.8；去 steering 版分别为 72.5%±3.8、12.3%±2.9，按三个种子汇总。
+
+端到端扩散对照在多数移动任务难以平衡；组间碰撞率不能脱离完成率解读。

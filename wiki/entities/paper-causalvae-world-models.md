@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/causalvae_arxiv_2604_07712.md
   - ../../sources/repos/causalvae-world-models.md
 summary: "CausalVAE（arXiv:2604.07712 / ECCV 2026，清华深研院/HKU）：latent WM 外挂 DAG 因果层，三阶段训练保事实预测、抬升反事实检索；Physics 上 8 组基线 CF-H@1 平均 +102.5%。MIT 官方代码 Dzyy123/CausalVAE-World-Models。"
+original: ../../sources/papers/causalvae_arxiv_2604_07712.md
 ---
 
 # CausalVAE：latent 世界模型的可插拔因果结构模块
@@ -150,11 +151,17 @@ sequenceDiagram
 
 ## 关联页面
 
+- [manipulation](../tasks/manipulation.md)：可结合此入口区分任务、方法与实验边界。
+
 - [State–Readout Decoupling](./paper-state-readout-decoupling.md)
 - [Traj-LeWM](./paper-traj-lewm.md)
 - [LeWM](./paper-lewm.md)
 - [生成式世界模型](../methods/generative-world-models.md)
 - [物理保真输出轴](../overview/world-model-physics-fidelity-outputs.md)
+
+## 工程实践
+
+§4.4 区分事实检索与反事实检索：Physics 上 GNN_NLL 的 CF-H@1 从 11.0 升至 41.0，但 Chemistry 中部分组合的事实检索下降。表 3 缺失对齐目标或融合门可明显损害事实检索，因此接入新骨干时要同时保留两组验证，不应仅按反事实均值选型。
 
 ## 参考来源
 

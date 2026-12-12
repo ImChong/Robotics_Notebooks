@@ -15,6 +15,7 @@ related:
 sources:
   - ../../sources/blogs/wechat_shenlan_motion_retargeting_three_routes_2026-09-07.md
   - ../../sources/raw/wechat_shenlan_motion_retargeting_three_routes_2026-09-07.md
+original: ../../sources/blogs/wechat_shenlan_motion_retargeting_three_routes_2026-09-07.md
 ---
 
 > **Query 产物**：本页由以下问题触发：「运动重定向有哪几条技术路线？深蓝 ICRA 2026 长文里每篇论文/项目分别是什么？」
@@ -84,6 +85,10 @@ flowchart TD
 4. **AdaMorph ≠ UMR** — 同名「Unified Retargeting」不同论文；见 [UMR 消歧](../entities/paper-umr-unified-motion-retargeting.md)。
 5. **历史起点** — Gleicher 1998 奠定 retargeting 问题表述；见 [Motion Retargeting 概念](../concepts/motion-retargeting.md)。
 6. **脚滑修补是三路共有的下游工序** — 无论走哪条路线，接触段足位漂移都要单独处理，不要指望重定向本身消掉：动画侧的可复现配方（趾速阈值标接触 → 两骨 IK → 惯性化锁定 → 可选离线 PBD 修正）见 [足锁 IK（Orange Duck 配方）](../methods/foot-locking-ik-orangeduck.md)，它是**纯运动学修正**、不保证动力学可行；机器人侧对照 [CoRe](../entities/paper-core.md) / [KDMR](../entities/paper-kdmr.md)。
+
+## 工程判据：三路不能互相替代
+
+深蓝学院[官网同文](https://www.shenlanxueyuan.com/news/detail/123)把三路按约束优化、学习及物理交互组织。横向复核时，应尽量固定源动作、目标本体和地形，依次检查几何误差、接触滑移/穿透与闭环跟踪。更低的几何误差不等于减少足滑，也不能代替有接触的控制回放。各原始论文的实验范围与开源状态以独立节点为准。
 
 ## 结论（可操作）
 

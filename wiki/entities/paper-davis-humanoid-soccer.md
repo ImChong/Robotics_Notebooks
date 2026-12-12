@@ -1,4 +1,5 @@
 ---
+original: ../../sources/papers/inbound-health-200-r197-paper-davis-humanoid-soccer.md
 type: entity
 tags:
   - paper
@@ -11,7 +12,7 @@ tags:
   - noetix
   - tsinghua
 status: complete
-updated: 2026-09-27
+updated: 2026-12-12
 arxiv: "2609.28175"
 related:
   - ../tasks/humanoid-soccer.md
@@ -20,6 +21,7 @@ related:
   - ./paper-vision-dribbling-humanoid-soccer-privileged-representation.md
   - ../overview/embodied-13-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound-health-200-r197-paper-davis-humanoid-soccer.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
   - ../../sources/papers/davis-humanoid-soccer_arxiv_2609_28175.md
   - ../../sources/sites/davis-thusi-lab.md
@@ -137,6 +139,8 @@ flowchart TB
 
 ## 参考来源
 
+- [一手资料核对](../../sources/papers/inbound-health-200-r197-paper-davis-humanoid-soccer.md)。表 I 深度输入策略的三档真机罚球结果为 26/38、28/49、33/60；仿真 penalty 汇总 0.85 是不同协议。 射门要求一次触球越过球门线，盘带要求人形不摔且球与机器人都接近目标，不能把两个成功率合并。
+
 - [`davis-humanoid-soccer_arxiv_2609_28175.md`](../../sources/papers/davis-humanoid-soccer_arxiv_2609_28175.md)
 - [`davis-thusi-lab.md`](../../sources/sites/davis-thusi-lab.md)
 - Jin et al., *DAVIS: A Depth-Only End-to-End Active-Vision Framework for Humanoid Soccer Skills*, arXiv:2609.28175, 2026
@@ -145,3 +149,13 @@ flowchart TB
 
 - [项目页](https://thusi-lab.github.io/DAVIS/)
 - [arXiv PDF](https://arxiv.org/pdf/2609.28175)
+
+
+## 工程实践
+
+以[一手资料核对](../../sources/papers/inbound-health-200-r197-paper-davis-humanoid-soccer.md)为基准，先核对实验或接口配置，再比较结果。射门要求一次触球越过球门线，盘带要求人形不摔且球与机器人都接近目标，不能把两个成功率合并。
+
+
+## 局限与风险
+
+射门要求一次触球越过球门线，盘带要求人形不摔且球与机器人都接近目标，不能把两个成功率合并。

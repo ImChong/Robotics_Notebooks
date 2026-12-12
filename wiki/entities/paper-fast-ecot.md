@@ -10,7 +10,7 @@ tags:
   - ucl
   - uni-freiburg
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2506.07639"
 code: https://github.com/kevinDuan1/Fast-ECoT
 related:
@@ -20,9 +20,11 @@ related:
   - ../methods/action-chunking.md
   - ./paper-flashvla.md
 sources:
+  - ../../sources/papers/inbound-next200-097-paper-fast-ecot.md
   - ../../sources/papers/fast_ecot_arxiv_2506_07639.md
   - ../../sources/repos/fast-ecot.md
 summary: "Fast ECoT（arXiv:2506.07639）：推理时缓存复用高层 ECoT、并行生成模块化推理步、异步调度解耦动作解码；无需改模型或重训，LIBERO+真机最高 7.5× 降延迟；MIT 代码已开源。"
+original: ../../sources/papers/inbound-next200-097-paper-fast-ecot.md
 ---
 
 # Fast ECoT：思维复用的高效具身链式推理
@@ -161,6 +163,12 @@ sequenceDiagram
 - **vLLM / 显存**：并行 batching 仍吃 GPU；16 GB+ 推荐。
 - **无独立项目页**：文档以 GitHub 为准，需跟上游 ECoT 版本对齐。
 
+## 一手资料复核
+
+表 I 的 LIBERO 三类平均成功率：Fast ECoT 68.3%，其异步版 65.3%，原 ECoT 64.0%。平均单步耗时是 2479、716、5556 ms，单步延迟与回合墙钟时间不同。
+
+加速并非无代价：同步版的成功率与异步版并不相同，仿真数值不用于概括实机。
+
 ## 关联页面
 
 - [ECoT](./paper-ecot.md) — 被加速的奠基论文
@@ -170,6 +178,8 @@ sequenceDiagram
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-097-paper-fast-ecot.md)
 - [fast_ecot_arxiv_2506_07639](../../sources/papers/fast_ecot_arxiv_2506_07639.md)
 - [fast-ecot 仓库](../../sources/repos/fast-ecot.md)
 

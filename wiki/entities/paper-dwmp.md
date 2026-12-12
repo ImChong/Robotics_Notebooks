@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, world-model, perceptive-locomotion, teacher-student, koopman, rssm, depth, sim2real, unitree-g1, mujoco, sjtu, tongji, zju, shanghai-innovation-institute]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.12347"
 related:
   - ../tasks/humanoid-locomotion.md
@@ -13,7 +13,10 @@ related:
   - ./paper-wm-loco.md
   - ./paper-p3.md
   - ./unitree-g1.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-203.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-203.md
   - ../../sources/papers/dwmp_arxiv_2609_12347.md
 summary: "DWMP（arXiv:2609.12347）：Koopman 本体 WM + RSSM 深度 WM 双路表征，教师探索数据预训后与学生策略共训；MuJoCo 五类障碍 SR 0.85–0.95，G1 真机随机布局通过率最高 0.95；截至入库日无公开代码。"
 ---
@@ -128,6 +131,20 @@ flowchart TB
 3. **部署读法：** 仅深度 + 本体，无离线地图；真机布局随机化通过仍建议核对障碍类型与 PD 增益是否与论文一致。
 4. **复现边界：** **未开源** — 复现前只能依据 PDF 复现 MuJoCo 障碍生成与两阶段损失权重。
 
+## 工程实践
+
+分开记录本体状态预测、视觉预测消融与最终跨障通过率，复测先对齐障碍类型与对照策略。
+
+## 局限与风险
+
+布局扰动不能代表任意动态环境和长程规划，后者被列为后续工作。
+
+### 原文核对：证据与适用边界
+
+Unitree G1 真机测的是 Ceil、Mceilbar、Narrow 三类随机摆放障碍；对照是从 HumanoidPF 特权教师直接蒸馏的策略。
+
+布局扰动不能代表任意动态环境和长程规划，后者被列为后续工作。
+
 ## 关联页面
 
 - [Humanoid Locomotion](../tasks/humanoid-locomotion.md)
@@ -138,6 +155,8 @@ flowchart TB
 - [Unitree G1](./unitree-g1.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-203.md)
 
 - [dwmp_arxiv_2609_12347.md](../../sources/papers/dwmp_arxiv_2609_12347.md)
 - [arXiv:2609.12347](https://arxiv.org/abs/2609.12347)

@@ -16,7 +16,10 @@ related:
   - ../entities/paper-seeker.md
   - ../concepts/contact-rich-manipulation.md
   - ../methods/generative-world-models.md
+original:
+  - ../../sources/blogs/health_20261212_rank_138_map_primary.md
 sources:
+  - ../../sources/blogs/health_20261212_rank_138_map_primary.md
   - ../../sources/blogs/wechat_embodied_station_contact_predict_adapt_10_papers_2026-08-18.md
   - ../../sources/raw/wechat_embodied_station_contact_predict_adapt_10_papers_2026-08-18.md
 summary: "依据具身智能小站 2026-08-18 十篇盘点，把近期具身工作读成接触 / 预测 / 适应三组：力与边界、动作忠实与交互意图、技能与规范迁移。"
@@ -26,7 +29,7 @@ summary: "依据具身智能小站 2026-08-18 十篇盘点，把近期具身工�
 
 > **本页定位**：为 [具身智能小站 · 10 篇盘点](https://mp.weixin.qq.com/s/IxmKI4_JYy1KBfp_JCZFLw)（2026-08-18）提供 **按三类问题组织的阅读坐标**；不复述每篇方法细节。姊妹近期盘点见 [具身智能小站 9 篇（2026-08-17）](../../sources/blogs/wechat_embodied_station_9_papers_2026-08-17.md)。
 
-## 一句话观点
+## 一句话定义
 
 **具身智能下一站不是更大的「看懂」，而是接触时能调力、预测时忠实于动作、适应时能带着技能与规范迁移。**
 
@@ -40,7 +43,7 @@ summary: "依据具身智能小站 2026-08-18 十篇盘点，把近期具身工�
 | VQ-VAE | Vector Quantized VAE | 适应组 BooST 技能码本 |
 | ROI | Region of Interest | 适应组 Seeker 的动作监督瓶颈 |
 
-## 为什么单独做这张地图
+## 为什么重要
 
 - 公众号把 10 篇放在同一叙事里：从视觉–语言理解继续接到物理交互、约束、时序与社会上下文。
 - 站内已有触觉链、世界模型闭环、社交导航页面；这张 **横切面** 把 10 篇与它们放在一起对照。
@@ -107,6 +110,10 @@ flowchart TB
 3. 做少样本策略：[BooST](../entities/paper-boost-skill-transfer.md) 管技能码，[Seeker](../entities/paper-seeker.md) 管视觉瓶颈。
 4. 做视频 WM：用 [DreamX-Phi](../entities/paper-dreamx-phi.md) 对照「动作忠实 vs 真实感」，权重未开时只当坐标。
 
+## 工程实践
+
+阅读时先标出接触观测、预测对象与失败后的适应动作；只有实验包含对应闭环，才能引用成实机恢复证据。
+
 ## 局限与风险
 
 - 公众号是二手综述；数字以各论文/项目页为准。
@@ -121,6 +128,8 @@ flowchart TB
 - [机器人世界模型训练闭环](./robot-world-models-training-loop-taxonomy.md)
 
 ## 参考来源
+
+- [原文快照与核对记录](../../sources/blogs/health_20261212_rank_138_map_primary.md)：全文以接触、预测、适应组织十篇文章，并在末尾附 01–10 的各自论文链接。策展稿对每篇的工程定位不替代论文的主文、补充材料与评测口径。
 
 - [微信盘点归档](../../sources/blogs/wechat_embodied_station_contact_predict_adapt_10_papers_2026-08-18.md)
 - [原始抓取](../../sources/raw/wechat_embodied_station_contact_predict_adapt_10_papers_2026-08-18.md)

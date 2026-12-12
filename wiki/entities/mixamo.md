@@ -60,6 +60,8 @@ Mixamo 是 Adobe 运营的在线角色与动画库：提供预设绑定角色、
 
 ## 工程实践
 
+**一手资料复核：** Adobe 官方材料说明自动绑定和动画库面向双足人形，不提供原始接触力或关节载荷。FAQ 当时明确中国区国家码和企业/联合账号有可用性限制；个人、商业项目里可用资产不等于可分发原始动画库。把 FBX 骨骼当作视觉参考，机器人落脚、限位与动力学另验。
+
 - **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
 - **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
 
@@ -82,6 +84,8 @@ Mixamo 是 Adobe 运营的在线角色与动画库：提供预设绑定角色、
 - Mixamo 官网：<https://www.mixamo.com>
 
 ## 关联页面
+
+- [机器人运动重定向流程](../methods/robot-motion-retargeting-workflow.md)：用于比较美术骨骼输出与机器人关节参考之间的处理边界。
 
 - [Motion Retargeting](../concepts/motion-retargeting.md)
 - [MetaHuman](./metahuman.md)

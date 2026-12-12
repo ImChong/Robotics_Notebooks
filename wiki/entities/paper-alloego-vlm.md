@@ -1,4 +1,5 @@
 ---
+original: ../../sources/papers/inbound-health-200-r182-paper-alloego-vlm.md
 type: entity
 tags:
   - paper
@@ -6,7 +7,7 @@ tags:
   - spatial-reasoning
   - embodied-ai
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.15605"
 code: https://github.com/CKL9001/AlloEgo-VLM
 related:
@@ -14,6 +15,7 @@ related:
   - ../tasks/manipulation.md
   - ../overview/clap-cross-embodiment-vla-wm-9-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound-health-200-r182-paper-alloego-vlm.md
   - ../../sources/papers/alloego_vlm_arxiv_2608_15605.md
   - ../../sources/blogs/wechat_embodied_station_clap_9_papers_open_source_2026-08-31.md
   - ../../sources/repos/ckl9001-alloego-vlm.md
@@ -120,6 +122,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手资料核对](../../sources/papers/inbound-health-200-r182-paper-alloego-vlm.md)。表 2 的 VAR 统计无指定视角时回答也省略视角的比例，Qwen2.5-VL 7B 为 94.57%，不是空间答案正确率。 带视角答案的 VSA 在小样本上人工核对；不把语言消歧结果直接外推为闭环动作率。
+
 - [alloego_vlm_arxiv_2608_15605](../../sources/papers/alloego_vlm_arxiv_2608_15605.md)
 - [ckl9001-alloego-vlm](../../sources/repos/ckl9001-alloego-vlm.md)
 - [wechat_embodied_station_clap_9_papers_open_source_2026-08-31](../../sources/blogs/wechat_embodied_station_clap_9_papers_open_source_2026-08-31.md)
@@ -128,3 +132,13 @@ sequenceDiagram
 
 - [arXiv:2608.15605](https://arxiv.org/abs/2608.15605)
 - [AlloEgo-VLM 仓库](https://github.com/CKL9001/AlloEgo-VLM)
+
+
+## 核心原理
+
+表 2 的 VAR 统计无指定视角时回答也省略视角的比例，Qwen2.5-VL 7B 为 94.57%，不是空间答案正确率。
+
+
+## 工程实践
+
+以[一手资料核对](../../sources/papers/inbound-health-200-r182-paper-alloego-vlm.md)为基准，先核对实验或接口配置，再比较结果。带视角答案的 VSA 在小样本上人工核对；不把语言消歧结果直接外推为闭环动作率。

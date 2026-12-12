@@ -25,6 +25,7 @@ sources:
   - ../../sources/papers/e2e_ad_drivevlm.md
   - ../../sources/sites/drivevlm-mars-lab.md
 summary: "DriveVLM（arXiv:2402.12289，CoRL 2025）：用 VLM 做场景描述→分析→层次化规划的类人 Chain-of-Thought，并以 Dual 架构把低频深度思考与高频控制结合。 开源：部分开放（项目页）。"
+original: ../../sources/papers/e2e_ad_drivevlm.md
 ---
 
 # DriveVLM（DriveVLM: The Convergence of Autonomous Driving and Large Vision-Language Models · arXiv:2402.12289）
@@ -115,6 +116,8 @@ flowchart TB
 
 ## 工程实践
 
+**原文复核（[arXiv:2402.12289v5 全文](https://arxiv.org/pdf/2402.12289v5)）：** §6 的两颗 OrinX 分别运行高频端到端驾驶系统与低频 DriveVLM，作者报告后者平均推理 410 ms；这是指定部署的模型推理而非端到端制动时间，不能用离线碰撞指标或车载展示替代道路安全验收。
+
 | 维度 | 记录 |
 |------|------|
 | 典型评测 | nuScenes / NAVSIM / Bench2Drive / Waymo Open（依论文） |
@@ -139,6 +142,8 @@ flowchart TB
 - 开源边界以项目页为准，复现成本高。
 
 ## 关联页面
+
+- [model-predictive-control](../methods/model-predictive-control.md)：可结合此入口区分任务、方法与实验边界。
 
 - [e2e-autonomous-driving-top10-algorithms](../overview/e2e-autonomous-driving-top10-algorithms.md) — 十大盘点父节点
 - [自动驾驶核心算法盘点专辑](../overview/autonomous-driving-core-algorithms-series.md) — 模块化栈姊妹篇

@@ -11,7 +11,7 @@ tags:
   - caltech
   - amazon
 status: complete
-updated: 2026-10-01
+updated: 2026-12-12
 arxiv: "2609.19272"
 related:
   - ../overview/navigation-slam-autonomy-stack.md
@@ -24,7 +24,9 @@ related:
   - ./paper-passage.md
   - ./unitree-g1.md
   - ../overview/contact-wm-10-papers-technology-map.md
+original: ../../sources/papers/health-next200-123-rom-nav.md
 sources:
+  - ../../sources/papers/health-next200-123-rom-nav.md
   - ../../sources/papers/rom_nav_arxiv_2609_19272.md
   - ../../sources/sites/rom-nav.md
   - ../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md
@@ -72,7 +74,7 @@ summary: "RoM-Nav（arXiv:2609.19272，Caltech + Amazon SAF）：RoM+LiDAR 导�
 - **安全与成功率解耦：** 学习策略无碰撞保证；**Poisson CBF** 仅改速度命令，OOD 环境 **10/10 成功且 0 碰撞**（代价是到达时间方差增大）。
 - **与 Caltech  locomotion 线互补：** 同组 [GTI](./paper-generate-track-improve.md) 解决 **感知 locomotion 生成+跟踪**；本文假设 **locomotion 已冻结**，专攻 **长程无地图导航 + 安全滤波**。
 
-## 方法
+## 核心原理：方法
 
 | 模块 | 作用 |
 |------|------|
@@ -176,6 +178,8 @@ flowchart TB
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-123-rom-nav.md)
+
 - [rom_nav_arxiv_2609_19272.md](../../sources/papers/rom_nav_arxiv_2609_19272.md)
 - [rom-nav 项目页核查](../../sources/sites/rom-nav.md)
 - [arXiv:2609.19272](https://arxiv.org/abs/2609.19272)
@@ -184,3 +188,9 @@ flowchart TB
 
 - [项目页方法与硬件视频](https://wdc3iii.github.io/rom-nav/)
 - [arXiv PDF](https://arxiv.org/pdf/2609.19272)
+
+## 原文核对：评测口径
+
+表 II 的训练后人形评测中，RoM-Nav 的 SR@45 是 82.3%、SR@120 是 92.8%，单阶段对照分别 62.2% 和 81.7%。
+
+表 II 的圆柱简化模型行使用简化动力学评测，不能直接解释为真实人形的更高成功率。

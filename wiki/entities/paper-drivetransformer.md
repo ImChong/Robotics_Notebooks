@@ -8,7 +8,7 @@ tags:
   - parallel
   - sjtu
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 venue: "ICLR 2025"
 arxiv: "2503.07656"
 code: https://github.com/Thinklab-SJTU/DriveTransformer
@@ -20,10 +20,12 @@ related:
   - ./paper-m4world.md
   - ../methods/vla.md
 sources:
+  - ../../sources/papers/inbound-next200-092-paper-drivetransformer.md
   - ../../sources/blogs/wechat_shenlan_ai_ad_e2e_top10.md
   - ../../sources/papers/e2e_ad_drivetransformer.md
   - ../../sources/repos/drivetransformer.md
 summary: "DriveTransformer（arXiv:2503.07656，ICLR 2025）：检测/预测/建图/规划 Query 在同一 Transformer 块内并行交互，打破感知→预测→规划级联，提升扩展性与训练稳定性。 开源：已开源。"
+original: ../../sources/papers/inbound-next200-092-paper-drivetransformer.md
 ---
 
 # DriveTransformer（DriveTransformer: Unified Transformer for Scalable End-to-End Autonomous Driving · arXiv:2503.07656）
@@ -149,6 +151,12 @@ sequenceDiagram
 - 闭环仿真成功不自动等于真机。
 - 与稀疏实例路线的算力曲线不同，需按芯片选型。
 
+## 一手资料复核
+
+表 1 的 DriveTransformer-Large 闭环驾驶分 63.46、成功率 35.01%；VAD 为 42.35/15.00%。211.7 ms 来自 A6000 上 CARLA 推理步，不是传感器到控制总时延。
+
+闭环结果是 CARLA；开放环平均 L2 使用两秒 2 Hz 预测，不能代替真实道路安全。
+
 ## 关联页面
 
 - [e2e-autonomous-driving-top10-algorithms](../overview/e2e-autonomous-driving-top10-algorithms.md) — 十大盘点父节点
@@ -160,6 +168,8 @@ sequenceDiagram
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-092-paper-drivetransformer.md)
 - [深蓝AI：端到端自动驾驶十大前沿算法盘点](../../sources/blogs/wechat_shenlan_ai_ad_e2e_top10.md)
 - [e2e_ad_drivetransformer.md](../../sources/papers/e2e_ad_drivetransformer.md) — 论文 source
 - arXiv: [2503.07656](https://arxiv.org/abs/2503.07656)

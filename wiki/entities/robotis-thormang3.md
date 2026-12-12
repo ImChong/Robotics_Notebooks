@@ -2,13 +2,15 @@
 type: entity
 tags: [humanoid, hardware, open-source, robotis, ros, full-size]
 status: complete
-updated: 2026-09-05
+updated: 2026-12-12
 related:
   - ./humanoid-robot.md
   - ../overview/robot-open-source-wechat-issue01-curator.md
   - ./robotis-op3.md
   - ../concepts/ros2-basics.md
+original: ../../sources/papers/health-next200-146-robotis-thormang3.md
 sources:
+  - ../../sources/papers/health-next200-146-robotis-thormang3.md
   - ../../sources/blogs/wechat_jixie_robot_open_source_treasury_issue01_10_robots.md
 summary: "ROBOTIS THORMANG3：全尺寸人形开源平台，文档与资源在 eManual；手册 Markdown 位于 ROBOTIS-GIT/emanual 的 thormang3 目录。"
 ---
@@ -73,4 +75,12 @@ flowchart LR
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-146-robotis-thormang3.md)
+
 - [wechat_jixie_robot_open_source_treasury_issue01_10_robots.md](../../sources/blogs/wechat_jixie_robot_open_source_treasury_issue01_10_robots.md)
+
+## 原文核对：评测口径
+
+厂家规格表列 29 DOF、137.5 cm、42 kg；Intel RealSense 与 Hokuyo 列为可选件，不是标准配置的承诺。
+
+该文档为厂家配置参考，不是现代 ROS 2 兼容或所有选配件可购的保证。

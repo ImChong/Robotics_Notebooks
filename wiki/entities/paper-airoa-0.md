@@ -1,4 +1,5 @@
 ---
+original: ../../sources/papers/inbound-health-200-r181-paper-airoa-0.md
 type: entity
 project_id: airoa-0
 tags:
@@ -6,7 +7,7 @@ tags:
   - data-collection
   - cross-embodiment
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 arxiv: "2611.03815"
 project: https://a-0.airoa.io/
 code: https://github.com/airoa-org/AIRoA-0
@@ -17,6 +18,7 @@ related:
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound-health-200-r181-paper-airoa-0.md
   - ../../sources/papers/airoa_0_arxiv_2611_03815.md
   - ../../sources/repos/airoa_0.md
   - ../../sources/sites/airoa-0.md
@@ -27,6 +29,10 @@ summary: "AIRoA-0 使用手持 YUBI 双夹爪数据训练长程双臂操作策�
 # AIRoA-0：从手持数据学习长程精细跨本体操作
 
 **AIRoA-0** 以手持 YUBI 夹爪数据进行预训练和任务后训练，并在配备相同夹爪与腕部相机的机器人上执行双臂任务。本文依据 [arXiv v1](https://arxiv.org/html/2611.03815v1) 整理，全文（正文、实验、相关工作与附录 A）已于 2026-11-06 通读。
+
+## 一句话定义
+
+表 1 在 10 个任务上每项 15 次，A-0 单一后训练配方的均值为 78%，π0.5 对照均值 27%；耳机任务仅 30%。
 
 ## 英文缩写速查
 
@@ -180,6 +186,8 @@ sequenceDiagram
 - [具身智能小站阅读坐标](../overview/embodied-station-2026-11-04-57-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料核对](../../sources/papers/inbound-health-200-r181-paper-airoa-0.md)。表 1 在 10 个任务上每项 15 次，A-0 单一后训练配方的均值为 78%，π0.5 对照均值 27%；耳机任务仅 30%。 对照为每任务选出的设置，不等于都使用同一模型配置；表中平均任务成绩不能视作未见本体或未见任务的成功率。
 
 - [论文来源归档](../../sources/papers/airoa_0_arxiv_2611_03815.md)
 - [项目页归档](../../sources/sites/airoa-0.md)

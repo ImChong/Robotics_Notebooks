@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'humanoid', 'hardware', 'actuator', 'iit', 'parallel-elastic-actuator']
 status: complete
-updated: 2026-09-19
+updated: 2026-12-12
 arxiv: "2608.30832"
 summary: "IIT HHCM（arXiv:2608.30832）：2-DoF 踝 PEA 用双凸轮+单气弹簧同时补偿 pitch/roll；耦合模型+凸轮优化；FEA 验证；无软件发布。"
 related:
@@ -11,7 +11,10 @@ related:
   - ../concepts/embodied-foundation-model-hardware-codesign.md
   - ../queries/actuator-drive-chain-selection-loop.md
   - ../concepts/torque-source-abstraction-gap.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-202.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-202.md
   - ../../sources/papers/dual_cam_parallel_elastic_ankle_arxiv_2608_30832.md
 ---
 
@@ -100,6 +103,12 @@ flowchart LR
 
 仿真/FEA 为主；未报告长时行走耐久与摩擦建模误差。
 
+### 原文核对：证据与适用边界
+
+论文用 4 kg 参考负载对两个凸轮做静态有限元，峰值次表面 von Mises 应力约 500 MPa；结论将单腿样机与能效实测列作后续工作。
+
+静态有限元不能证明循环疲劳寿命，也不是步行节能实测。
+
 ## 关联页面
 
 - [humanoid-locomotion](../tasks/humanoid-locomotion.md)
@@ -111,6 +120,8 @@ flowchart LR
 - [Engineering Simulation and Verification Workflow · 工程仿真建模与验证流程](../methods/engineering-simulation-workflow.md)：对照双凸轮与踝部结构件在工程仿真建模及有限元静力验证中的分析流程。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-202.md)
 
 - [dual_cam_parallel_elastic_ankle_arxiv_2608_30832.md](../../sources/papers/dual_cam_parallel_elastic_ankle_arxiv_2608_30832.md)
 - [公众号周更策展](../../sources/blogs/wechat_shenlan_weekly_papers_2026-09-04.md)

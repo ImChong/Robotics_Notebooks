@@ -1,5 +1,11 @@
 # lightsplat_cvpr_2026_arxiv_2603_24146
 
+- **核对范围：** [arXiv:2603.24146v1 全文](https://arxiv.org/pdf/2603.24146v1)（PDF 16 页）；CVPR 2026 对应 arXiv v1 正文、表 1–4 和随附补充材料 A–F，重点核对不同耗时口径与分割限制。
+- **通读：** 已完成
+
+**复核要点：** 附录 §F 指出 SAM 边界不足、CLIP 容易混淆语义相近物体；约五秒说的是既有 3DGS 上的特征注入，不含重建和全部前处理。应分别记录原始 3DGS 的拟合耗时、2D 语义库存构建及注入耗时。
+
+
 > 来源归档（ingest）
 
 - **标题：** LightSplat: Fast and Memory-Efficient Open-Vocabulary 3D Scene Understanding in Five Seconds

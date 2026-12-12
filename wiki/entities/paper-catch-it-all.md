@@ -1,4 +1,5 @@
 ---
+original: ../../sources/papers/inbound-health-200-r189-paper-catch-it-all.md
 type: entity
 project_id: catch-it-all
 tags:
@@ -6,7 +7,7 @@ tags:
   - manipulation
   - dexterous
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.39044"
 project: https://arth-shukla.github.io/catch-it-all/
 code: https://github.com/arth-shukla/catch-it-all
@@ -17,6 +18,7 @@ related:
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-10-30-28-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound-health-200-r189-paper-catch-it-all.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
   - ../../sources/papers/catch_it_all_arxiv_2610_39044.md
@@ -105,6 +107,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手资料核对](../../sources/papers/inbound-health-200-r189-paper-catch-it-all.md)。表 III 的九个真实物体整体结果为欠手式 38.9%、过手式 36.1%；不是仿真表 I 的成功率。 遥操作基线的 3/44 属于另一设置；不能据此估计人的自然接球能力或认为可任意速度部署。
+
 - [catch_it_all_arxiv_2610_39044.md](../../sources/papers/catch_it_all_arxiv_2610_39044.md)
 - [wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)
 - [arXiv:2610.39044](https://arxiv.org/abs/2610.39044)
@@ -114,3 +118,13 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.39044)
 - [项目页](https://arth-shukla.github.io/catch-it-all/)
 - [https://github.com/arth-shukla/catch-it-all](https://github.com/arth-shukla/catch-it-all)
+
+
+## 工程实践
+
+以[一手资料核对](../../sources/papers/inbound-health-200-r189-paper-catch-it-all.md)为基准，先核对实验或接口配置，再比较结果。遥操作基线的 3/44 属于另一设置；不能据此估计人的自然接球能力或认为可任意速度部署。
+
+
+## 局限与风险
+
+遥操作基线的 3/44 属于另一设置；不能据此估计人的自然接球能力或认为可任意速度部署。

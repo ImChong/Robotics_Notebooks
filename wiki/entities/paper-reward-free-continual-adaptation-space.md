@@ -8,7 +8,7 @@ tags:
   - dreamerv3
   - uni-luxembourg
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.23452"
 code: https://github.com/AndrejOrsula/space_robotics_bench
 related:
@@ -20,11 +20,13 @@ related:
   - ../entities/isaac-gym-isaac-lab.md
   - ../overview/open-source-7-papers-system-structure-technology-map.md
 sources:
+  - ../../sources/papers/next200-health-20261212-046-reward-free-space.md
   - ../../sources/papers/reward_free_continual_adaptation_space_arxiv_2608_23452.md
   - ../../sources/sites/space-robotics-bench.md
   - ../../sources/repos/space_robotics_bench.md
   - ../../sources/blogs/wechat_embodied_station_7_papers_vla_intent_space_2026-08-26.md
 summary: "无奖励持续适应（arXiv:2608.23452，卢森堡大学）：冻结 DreamerV3 编码器与奖励头，只更新 RSSM 转移动态，用想象轨迹适应轮/推进器/工具严重退化；仿真 60 分钟窗有初期恢复但后期衰减；代码在 Space Robotics Bench。"
+original: ../../sources/papers/next200-health-20261212-046-reward-free-space.md
 ---
 
 # 无奖励持续适应：太空机器人的潜奖励景观
@@ -106,6 +108,8 @@ sequenceDiagram
 
 ## 实验与评测读法
 
+**预算解释（§3.2）：** 60 分钟是单一模拟环境中的交互时间，作者每任务重复三种种子；不表示 60 分钟墙钟重训练或实际在轨验证。
+
 三任务均在 SRB / Isaac Lab，形态故障在适应前未建模：
 
 | 任务 | 故障 | 控制频率 |
@@ -157,6 +161,8 @@ sequenceDiagram
 - [Robot Simulation Integration · 机器人仿真环境集成](../methods/robot-simulation-integration.md)：全部预训练与行星穿越、轨道导航、螺丝装配三类故障适应验证均集成在基于 Isaac Lab 的 Space Robotics Bench 仿真环境中。
 
 ## 参考来源
+
+- [一手资料核对归档](../../sources/papers/next200-health-20261212-046-reward-free-space.md)
 
 - [论文摘录](../../sources/papers/reward_free_continual_adaptation_space_arxiv_2608_23452.md)
 - [SRB 文档站](../../sources/sites/space-robotics-bench.md)

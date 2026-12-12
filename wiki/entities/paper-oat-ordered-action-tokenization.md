@@ -8,7 +8,7 @@ tags:
   - imitation-learning
   - rss2026
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2602.04215"
 venue: RSS 2026
 related:
@@ -18,7 +18,9 @@ related:
   - ../tasks/manipulation.md
   - ../methods/flashsac.md
 code: https://github.com/Chaoqi-LIU/oat
+original: ../../sources/papers/health-next200-114-oat-ordered-action-tokenization.md
 sources:
+  - ../../sources/papers/health-next200-114-oat-ordered-action-tokenization.md
   - ../../sources/blogs/wechat_shenlan_rss2026_eight_papers_2026-07-24.md
   - ../../sources/papers/oat_ordered_action_tokenization_arxiv_2602_04215.md
   - ../../sources/repos/oat-ordered-action-tokenization.md
@@ -154,6 +156,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-114-oat-ordered-action-tokenization.md)
+
 - [深蓝具身智能：RSS 2026 Final List 八篇盘点](../../sources/blogs/wechat_shenlan_rss2026_eight_papers_2026-07-24.md)
 - [OAT 论文摘录（arXiv:2602.04215）](../../sources/papers/oat_ordered_action_tokenization_arxiv_2602_04215.md)
 - [官方仓库归档](../../sources/repos/oat-ordered-action-tokenization.md)
@@ -165,3 +169,9 @@ sequenceDiagram
 - [项目页](https://ordered-action-tokenization.github.io/) — 演示与 **OAT Code / VLA Code** 入口
 - [GitHub: Chaoqi-LIU/oat](https://github.com/Chaoqi-LIU/oat) — 训练与 LIBERO 评测
 - Chi et al., [*Diffusion Policy*](https://arxiv.org/abs/2303.04137) — 主要对比基线
+
+## 原文核对：评测口径
+
+图 5 在 LIBERO 分别改变执行的动作数量与解码的有序 token 数；表 III 打乱排序后表现下降。
+
+表 II 以一张 A100 上的单次策略推理计时，不是控制总延迟。

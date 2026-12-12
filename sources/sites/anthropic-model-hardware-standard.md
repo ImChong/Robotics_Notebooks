@@ -1,5 +1,11 @@
 # Previewing the Model Hardware Standard（Anthropic 公告）
 
+- **核对范围：** Anthropic 官方[研究预览全文](https://www.anthropic.com/news/model-hardware-standard-research-preview)，包括接口定位、合作案例、研究预览、适用限制和致谢；未获取申请制规范/SDK 或运行任何设备。
+- **通读：** 已完成
+
+**复核要点：** 这份公开公告不是规范本身。对机床、机械臂等工业设备做评审时，把驱动文档公开性、设备可编程性、真实命令写入授权和本地控制器联锁分开验收。预览案例不能推导出任意设备的兼容性，也不能替代控制权限和硬件急停。
+
+
 > 来源归档
 
 - **标题：** Previewing the Model Hardware Standard

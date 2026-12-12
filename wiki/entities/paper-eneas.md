@@ -9,7 +9,7 @@ tags:
   - vlm
   - 3d-reconstruction
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.03756"
 code: https://github.com/speridlabs/eneas
 related:
@@ -23,10 +23,12 @@ related:
   - ../queries/go2-3d-semantic-mapping-sam-pipeline.md
   - ../queries/robot-perception-stack-selection-loop.md
 sources:
+  - ../../sources/papers/inbound-next200-096-paper-eneas.md
   - ../../sources/papers/eneas_arxiv_2609_03756.md
   - ../../sources/repos/eneas.md
   - ../../sources/sites/speridlabs-eneas.md
 summary: "ENEAS（arXiv:2609.03756，SperidLabs）：文本可提示实例跟踪与语义发现统一方法；SeC 时序记忆 + 嵌入/VLM 验证层过滤 doppelganger；SA-Co/VEval 上相对 SAM 3 略优；Apache 2.0 已开源。"
+original: ../../sources/papers/inbound-next200-096-paper-eneas.md
 ---
 
 # ENEAS：文本提示实例跟踪与语义发现
@@ -173,6 +175,12 @@ sequenceDiagram
 - **非 3D 原生输出** — 仍输出 2D 掩码；提升 3D 需外部多视图融合。
 - **机构未入注册表** — SperidLabs 暂不在 `schema/institutions.json`；正文机构表已写明。
 
+## 一手资料复核
+
+作者用 Church Statues 在 person 提示下区分真人与雕塑，其语义正确性以 Precision/Recall/F1 衡量；并另用图 4–5 的主题画及雕塑演示解析误分。
+
+雕塑场景不代表一般追踪准确率，且不能用语义样例演示替代时序追踪定量。
+
 ## 关联页面
 
 - [SAM 3](./paper-sam3.md) — 主要对照与 SA-Co 评测语境
@@ -185,6 +193,8 @@ sequenceDiagram
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-096-paper-eneas.md)
 - [eneas_arxiv_2609_03756](../../sources/papers/eneas_arxiv_2609_03756.md)
 - [eneas 仓库](../../sources/repos/eneas.md)
 - [SperidLabs 项目页](../../sources/sites/speridlabs-eneas.md)

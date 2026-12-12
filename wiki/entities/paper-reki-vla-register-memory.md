@@ -3,7 +3,7 @@ type: entity
 project_id: reki-register-memory-vla
 tags: [paper, vla, memory, flow-matching, efficient-inference]
 status: complete
-updated: 2026-10-19
+updated: 2026-12-12
 arxiv: "2610.22178"
 project: https://kyutai.org/reki/
 code: https://github.com/kyutai-labs/reki
@@ -11,7 +11,9 @@ related:
   - ../methods/vla.md
   - ../concepts/diffusion-transformer.md
   - ./paper-spark-0-spatial-tactile-pretraining.md
+original: ../../sources/papers/health-next200-118-reki-vla-register-memory.md
 sources:
+  - ../../sources/papers/health-next200-118-reki-vla-register-memory.md
   - ../../sources/papers/reki_arxiv_2610_22178.md
   - ../../sources/sites/reki.md
   - ../../sources/repos/reki.md
@@ -119,6 +121,8 @@ REKI 与 Fast-VLA 都报告 LIBERO-Plus 与 RoboTwin 结果，但模型规模、
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-118-reki-vla-register-memory.md)
+
 - [REKI 论文归档](../../sources/papers/reki_arxiv_2610_22178.md)
 - [官方项目页与权重许可](../../sources/sites/reki.md)
 - [代码仓库与模型说明](../../sources/repos/reki.md)
@@ -128,3 +132,9 @@ REKI 与 Fast-VLA 都报告 LIBERO-Plus 与 RoboTwin 结果，但模型规模、
 - [REKI 项目页](https://kyutai.org/reki/)
 - [REKI 代码](https://github.com/kyutai-labs/reki)
 - [REKI 模型集合](https://huggingface.co/collections/kyutai/reki-6ac371366b3da8cdece73ce2)
+
+## 原文核对：评测口径
+
+附录图 10 说明新一帧进入时丢弃最旧帧的寄存器；表 8 将记忆窗口 K=3 作为对应的微调设定。
+
+缓存只覆盖有限历史，不能把当前实验中的近期记忆推广为无界任务记忆。

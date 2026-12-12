@@ -10,7 +10,7 @@ tags:
   - bim
   - mechanical-design
 status: complete
-updated: 2026-09-07
+updated: 2026-12-12
 related:
   - ../concepts/text-to-cad.md
   - ./cad-skills.md
@@ -19,8 +19,10 @@ related:
   - ./gencad.md
   - ./tinkercad.md
 sources:
+  - ../../sources/sites/inbound-next200-075-cad-1000-hours-dataset.md
   - ../../sources/datasets/cad-1000-hours-markov-ai.md
-summary: "Markov AI CAD 1000 Hours（HF）：1,021h / 597 工作流 / 10 款 CAD·BIM 软件的录屏+键鼠+任务+rubric+工程交付物；面向 computer-use agent，非机器人关节轨迹。"
+summary: "Markov AI CAD 1000 Hours（HF）：Open v2 1,018.1229 h / 509 工作流 / 7 类 CAD·BIM 软件的录屏+键鼠+任务+rubric+工程交付物；面向 computer-use agent，非机器人关节轨迹。"
+original: ../../sources/sites/inbound-next200-075-cad-1000-hours-dataset.md
 ---
 
 # CAD 1000 Hours（Markov AI）
@@ -29,7 +31,7 @@ summary: "Markov AI CAD 1000 Hours（HF）：1,021h / 597 工作流 / 10 款 CAD
 
 ## 一句话定义
 
-**把真实 CAD 桌面操作录成可训练的「屏幕 + 事件 + 任务 + 成品文件」闭环，覆盖 AutoCAD / SOLIDWORKS / Revit 等 10 款软件约一千小时——是 GUI agent 与 text-to-CAD 的数据层，不是机器人遥操作轨迹。**
+**把真实 CAD 桌面操作录成可训练的「屏幕 + 事件 + 任务 + 成品文件」闭环，覆盖 AutoCAD / SOLIDWORKS / Revit 等七类软件约一千小时（Open v2）——是 GUI agent 与 text-to-CAD 的数据层，不是机器人遥操作轨迹。**
 
 ## 英文缩写速查
 
@@ -55,20 +57,20 @@ summary: "Markov AI CAD 1000 Hours（HF）：1,021h / 597 工作流 / 10 款 CAD
 | 字段 | 内容 |
 |------|------|
 | 发布方 | Markov AI（`markov-ai` on Hugging Face） |
-| 规模 | **1,021.64 h** · **597** workflows · **8,973** files · **~257 GiB** |
-| 软件 | AutoCAD、SOLIDWORKS、CATIA、Siemens NX、SketchUp、Revit Architecture/Structure、STAAD.Pro、V-Ray、D5 Render |
+| 规模 | **1,018.1229 h** · **509** workflows · **5,455** public task objects · **207.18 GiB**（Open v2） |
+| 软件 | AutoCAD、Revit、SOLIDWORKS、SketchUp、CATIA V5、Siemens NX、V-Ray |
 | 模态 | 录屏 mp4 + events JSON + narration + PDF 任务说明 + CAD 工程/导出 |
 | HF | <https://huggingface.co/datasets/markov-ai/cad-1000-hours> |
-| 许可 | Hub 卡片 **未声明** SPDX；下载前须核对 Hub Terms |
+| 许可 | Open v2 卡片标注 CC BY-NC 4.0；商用需另核授权 |
 | 开源核查 | **数据已公开**（ungated）；**无** 官方训练/评测代码仓 |
 
 ### 数据集速查
 
 | 维度 | 内容 |
 |------|------|
-| **规模** | 1,021.64 h / 597 workflows / 10 软件 |
+| **规模** | 1,018.1229 h / 509 workflows / 7 类软件 |
 | **模态** | Screen + keyboard/mouse + NL narration + task/rubric + CAD deliverables |
-| **许可证** | **未在 HF 卡片写明**；商用/再分发前须人工确认 |
+| **许可证** | **CC BY-NC 4.0**；商用需另核授权 |
 | **重定向就绪度** | **不适用**：桌面 GUI 轨迹，**无** 机器人关节 / 手姿 / 仿真资产字段 |
 
 ## 流程总览
@@ -96,7 +98,7 @@ flowchart TB
 | **下载** | `huggingface-cli download markov-ai/cad-1000-hours`；按 `autocad/`、`solidworks/` 等子树增量拉取 |
 | **对齐** | 用 `frame_events.json` 将 `events.json` 与 `clip.mp4` 帧对齐；`narration.json` 可作语言监督 |
 | **验收** | `rubrics.json` + `output_files/` 支持 **结果级** 评测，不仅看动作序列 |
-| **许可** | 卡片无 SPDX → 企业训练前走法务；勿默认等同 CC-BY |
+| **许可** | Open v2 为 CC BY-NC 4.0；勿默认等同 CC BY |
 | **与 CAD Skills 分工** | 若要 **STEP 真值 + inspect 闭环**，仍优先 [CAD Skills](./cad-skills.md)；本集适合训 **GUI 操作分布** |
 | **同族数据集** | [cad-environments](https://huggingface.co/datasets/markov-ai/cad-environments) 更小但更偏结构化 benchmark（51 任务 / 99 h） |
 
@@ -117,12 +119,18 @@ flowchart TB
 
 ## 局限与风险
 
-- **许可不透明：** HF 未标 SPDX；大规模商用训练前必须核对条款。
+- **商用边界：** Open v2 卡片标注 CC BY-NC 4.0，大规模商用训练前须另核授权。
 - **体量大：** 全量 256+ GiB，需分软件/工作流增量下载与存储规划。
 - **无 Viewer：** `viewer: false`，探索成本高于带 parquet 索引的数据集。
 - **GUI 脆弱性：** 分辨率、主题、软件版本漂移会导致策略 OOD；与 CLI/API 路线相比维护成本高。
 - **非制造级审图：** 录屏展示操作流程，**不保证** 每条 `output_files/` 均达生产放行标准。
 - **机器人距离：** 对人形/操纵主线是 **上游设计工具链数据**；进仿真仍要经过 CAD→mesh/URDF 管线（见 [text-to-cad](../concepts/text-to-cad.md)）。
+
+## 一手资料复核
+
+官方 v2 为 509 条 Windows 单显示器 CAD 任务，1,018.1229 小时、5,455 个公开任务对象、207.18 GiB；许可 CC BY-NC 4.0。时长以 metadata.total_duration_ms 为准，和视频帧数不是同一个聚合口径。
+
+此版本已声明非商用许可，旧版摘要计数保留仅作历史。没有实物机器人状态动作，本次未下载全库。
 
 ## 关联页面
 
@@ -137,6 +145,8 @@ flowchart TB
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/sites/inbound-next200-075-cad-1000-hours-dataset.md)
 - [`sources/datasets/cad-1000-hours-markov-ai.md`](../../sources/datasets/cad-1000-hours-markov-ai.md)
 - Hugging Face：<https://huggingface.co/datasets/markov-ai/cad-1000-hours>
 

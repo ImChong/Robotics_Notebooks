@@ -22,6 +22,7 @@ sources:
   - ../../sources/sites/pelican-sim-1.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
 summary: "28 维统一动作 + URDF 渲染动作视频 + 稀疏 MoE + 四步 rollout；约百万轨迹；RoboTwin 50+500 轨迹 70%→93%；官方仓 ZouShilong1024/Pelican-Sim1.0（占位，训练栈待发布）。"
+original: ../../sources/papers/pelican-sim_arxiv_2609_12036.md
 ---
 
 # Pelican-Sim 1.0（arXiv:2609.12036）
@@ -120,11 +121,21 @@ flowchart TB
 
 ## 关联页面
 
+- [manipulation](../tasks/manipulation.md)：可结合此入口区分任务、方法与实验边界。
+
 - [11 篇技术地图](../overview/vla-tamp-planning-11-papers-technology-map.md)
 - [Generative World Models](../methods/generative-world-models.md)
 - [World Action Models](../concepts/world-action-models.md)
 - [DATAFARM](./paper-datafarm.md)
 - [RoboTwin](./robotwin.md)
+
+## 局限与风险
+
+§5 指出视频模拟器给出预测画面，微调 VLM 评估器再根据任务条件提供信号，由外部算法做选择或更新。应把视频预测分数、策略排名一致性和真机实际成功率拆开，不用单一 VLM 分数替代闭环硬件验证。
+
+## 工程实践
+
+§5 指出视频模拟器给出预测画面，微调 VLM 评估器再根据任务条件提供信号，由外部算法做选择或更新。应把视频预测分数、策略排名一致性和真机实际成功率拆开，不用单一 VLM 分数替代闭环硬件验证。
 
 ## 参考来源
 

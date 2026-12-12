@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid, text-driven-control, flow-matching, safety, samsung, unitree-g1]
 status: complete
-updated: 2026-11-25
+updated: 2026-12-12
 arxiv: "2603.23983"
 venue: "arXiv 2026"
 summary: "SafeFlow（arXiv:2603.23983，三星 Future Robot AI Group）：VAE 潜空间物理引导整流流 + Reflow 单步采样，叠加训练无关三阶段安全门，在 Unitree G1 上相对 TextOp 将关节越界 43.14%→3.08%、成功率 80.6%→98.5%，完整管线约 67.7 Hz；截至 2026-08-31 未开源。"
@@ -15,7 +15,9 @@ related:
   - ../methods/pi0-policy.md
   - ./paper-loco-manip-161-022-textop.md
   - ./unitree-g1.md
+original: ../../sources/papers/health-next200-110-loco-manip-161-104-safeflow.md
 sources:
+  - ../../sources/papers/health-next200-110-loco-manip-161-104-safeflow.md
   - ../../sources/papers/safeflow_arxiv_2603_23983.md
   - ../../sources/sites/safeflow-hanbyelcho.md
   - ../../sources/papers/loco_manip_161_survey_104_safeflow.md
@@ -147,6 +149,10 @@ flowchart TB
 - **不稳定分数 \(\mathcal{R}\)：** ID/OOD 序列上，10 帧窗口平均跟踪 MPJPE 随 \(\mathcal{R}\) 分位单调上升，支持 Stage 2 作为 leading indicator。
 - **真机：** 含高风险 prompt「double backflip」；安全门拦截后机器人保持平衡并继续后续指令。
 
+## 对比
+
+同表 TextOp 的成功率为 80.6%，完整 SafeFlow 为 98.5%。这组数字与表中的关节越界、自碰及跟踪误差属于论文评测口径，不能作为任意指令可安全执行的保证。
+
 ## 结论
 
 **SafeFlow 把「实时文本人形控制」从语义生成问题推进为「可部署的物理+安全」问题：物理引导整流流负责把参考拉进可跟踪流形，三阶段安全门负责在开放域输入下拒执不可信生成，二者缺一不可。**
@@ -165,7 +171,7 @@ flowchart TB
 - **安全门非万能：** 训练无关筛查可降低 OOD 风险，但不能替代硬件急停与操作员监督。
 - **表达性边界：** 物理引导可能抑制极端高难度动作；「double backflip」类指令被设计为拒执对象。
 
-## 与其他页面的关系
+## 关联页面
 
 - 技术地图：[humanoid-loco-manip-161-papers-technology-map.md](../overview/humanoid-loco-manip-161-papers-technology-map.md)
 - 分类 hub：[loco-manip-161-category-04-generative-language-trajectory.md](../overview/loco-manip-161-category-04-generative-language-trajectory.md)
@@ -174,6 +180,8 @@ flowchart TB
 - 流匹配方法族：[π₀ Policy](../methods/pi0-policy.md)
 
 ## 参考来源
+
+- [固定版本原文核对](../../sources/papers/health-next200-110-loco-manip-161-104-safeflow.md)
 
 - [safeflow_arxiv_2603_23983.md](../../sources/papers/safeflow_arxiv_2603_23983.md) — arXiv 论文归档
 - [safeflow-hanbyelcho.md](../../sources/sites/safeflow-hanbyelcho.md) — 项目页与开源核查
@@ -186,3 +194,9 @@ flowchart TB
 - [arXiv:2603.23983](https://arxiv.org/abs/2603.23983)
 - [TextOp 实体页](./paper-loco-manip-161-022-textop.md) — 直接基线与流式接口对照
 - [Loco-Manipulation 任务页](../tasks/loco-manipulation.md)
+
+## 原文核对：评测口径
+
+实验中 TextOp 的关节限位违规率 JV 为 43.14%；论文逐步加入限位相关机制，单步生成版本报告 3.08%。
+
+一阶采样的限位违规率并非零，动作生成约束也不能证明接触与实机安全。

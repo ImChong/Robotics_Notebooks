@@ -3,14 +3,16 @@ type: entity
 project_id: holi-world
 tags: [paper, spatial-intelligence, perception]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.26549"
 project: "https://ropedia.github.io/holi-world/"
 code: "https://github.com/Ropedia/holi-world"
 related:
   - ./paper-ropedia-w0.md
   - ./paper-donic.md
+original: ../../sources/papers/health-next200-102-holi-world.md
 sources:
+  - ../../sources/papers/health-next200-102-holi-world.md
   - ../../sources/papers/holi-world.md
   - ../../sources/sites/holi-world.md
   - ../../sources/repos/holi-world.md
@@ -59,6 +61,10 @@ flowchart TD
 | VL | Vision-Language | 视觉语言模型 |
 | AP | Average Precision | 目标检测指标 |
 
+## 为什么重要
+
+表 2 中动态追踪 HOTA 在 ADT 为 54.31%、在 HoliWorld-Bench 为 43.14%，采用 0.1 m 轨迹容差；不能直接比较未统一容差的数值。
+
 ## 核心原理
 
 Foundry 结合静态场景感知和动态对象跟踪，生成关联几何、语义和交互历史的世界记录；Data 提供约 100 个场景和约 8 万条问答，VL-4B 学习时空推理，Bench 使用独立人工标注评估。
@@ -104,6 +110,8 @@ ScanNet AP50 只衡量静态检测；若关心动态物体与时序推理，应�
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-102-holi-world.md)
+
 - [论文归档](../../sources/papers/holi-world.md)
 - [项目页归档](../../sources/sites/holi-world.md)
 - [官方仓库归档](../../sources/repos/holi-world.md)
@@ -113,3 +121,9 @@ ScanNet AP50 只衡量静态检测；若关心动态物体与时序推理，应�
 
 - [论文原文](https://arxiv.org/abs/2610.26549)
 - [官方仓库](https://github.com/Ropedia/holi-world)
+
+## 原文核对：评测口径
+
+表 2 中动态追踪 HOTA 在 ADT 为 54.31%、在 HoliWorld-Bench 为 43.14%，采用 0.1 m 轨迹容差；不能直接比较未统一容差的数值。
+
+动态追踪分数只涵盖测试集和阈值，不代替机器人动作任务的闭环评测。

@@ -12,7 +12,7 @@ tags:
   - hku
   - ut-austin
 status: complete
-updated: 2026-10-01
+updated: 2026-12-12
 arxiv: "2609.24981"
 code: https://github.com/TencentARC/GAE-GeometricAutoEncoder
 related:
@@ -23,7 +23,9 @@ related:
   - ./paper-dreamwam.md
   - ./paper-wan-video.md
   - ../tasks/vision-language-navigation.md
+original: ../../sources/papers/health-next200-101-gae-geometry-native-autoencoder.md
 sources:
+  - ../../sources/papers/health-next200-101-gae-geometry-native-autoencoder.md
   - ../../sources/papers/gae_arxiv_2609_24981.md
   - ../../sources/sites/gae-github-io.md
   - ../../sources/repos/gae-geometric-autoencoder.md
@@ -200,6 +202,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-101-gae-geometry-native-autoencoder.md)
+
 - [GAE 论文摘录](../../sources/papers/gae_arxiv_2609_24981.md)
 - [GAE 项目页归档](../../sources/sites/gae-github-io.md)
 - [GAE GitHub 仓归档](../../sources/repos/gae-geometric-autoencoder.md)
@@ -209,3 +213,9 @@ sequenceDiagram
 - 原文 PDF：<https://arxiv.org/pdf/2609.24981>
 - 项目页交互 demo：<https://jiah-cloud.github.io/GAE.github.io/>
 - Depth Anything 3：<https://arxiv.org/abs/2511.10647>
+
+## 原文核对：评测口径
+
+表 1 中 DA3-GIANT 的 token-only 潜空间关系保真 SRSS 是 0.030，加结构损失后是 0.553；跨视角 xLNC 也从 0.580 升到 0.591。
+
+表 5 的几何参照包括 Pi3 估计的深度和点图，不是所有像素的传感器真值；相机轨迹用数据集位姿。

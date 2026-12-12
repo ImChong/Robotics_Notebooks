@@ -1,8 +1,9 @@
 ---
+original: ../../sources/notes/inbound-health-200-r176-laya-coreml.md
 type: entity
 tags: [framework, system-one, decision-engine, coreml, apple-silicon, open-source, convai, llm-agents, neural-engine]
 status: complete
-updated: 2026-09-26
+updated: 2026-12-12
 related:
   - ./fluiduse.md
   - ./laya.md
@@ -10,6 +11,7 @@ related:
   - ./typesafe-jev.md
   - ../concepts/llm-robotics-control-interfaces.md
 sources:
+  - ../../sources/notes/inbound-health-200-r176-laya-coreml.md
   - ../../sources/repos/laya-coreml-fluidinference.md
   - ../../sources/repos/laya-coreml-python.md
   - ../../sources/sites/madewithlaya-laya-coreml.md
@@ -137,6 +139,8 @@ sequenceDiagram
 - [AI Model Compression and Inference Optimization · AI 模型压缩与推理优化](../methods/ai-model-compression.md)：对应其通过 FP16 与 e8 嵌入优化及短序列 bucket 调优来降低端侧延迟和能耗的实践。
 
 ## 参考来源
+
+- [一手资料核对](../../sources/notes/inbound-health-200-r176-laya-coreml.md)。Python 社区实现用一个双向前向输出 choice、score 或判断概率；M3 Max 4.98 ms 是短决策中位数。 这不等同 Swift/FluidInference 版本的性能；也不等同移动端 UI 操作端到端时间或生成式吞吐。
 
 - [laya-coreml-fluidinference.md](../../sources/repos/laya-coreml-fluidinference.md)
 - [laya-coreml-python.md](../../sources/repos/laya-coreml-python.md)

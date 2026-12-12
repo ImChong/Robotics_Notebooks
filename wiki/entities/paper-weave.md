@@ -15,7 +15,7 @@ tags:
   - dut
   - cuhk
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2609.16683"
 related:
   - ../tasks/loco-manipulation.md
@@ -27,7 +27,9 @@ related:
   - ./paper-halomi-humanoid-loco-manipulation.md
   - ./paper-loco-manip-161-074-pro-hoi.md
   - ./unitree-g1.md
+original: ../../sources/papers/health-next200-139-weave.md
 sources:
+  - ../../sources/papers/health-next200-139-weave.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-14_18.md
   - ../../sources/papers/weave_arxiv_2609_16683.md
   - ../../sources/sites/weave-xiaohu-art.md
@@ -187,6 +189,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-139-weave.md)
+
 - [WEAVE 论文归档](../../sources/papers/weave_arxiv_2609_16683.md)
 - [WEAVE 项目页](../../sources/sites/weave-xiaohu-art.md)
 - [WEAVE 仓库归档](../../sources/repos/weave.md)
@@ -195,3 +199,9 @@ sequenceDiagram
 
 - [arXiv:2609.16683 PDF](https://arxiv.org/pdf/2609.16683)
 - [项目页四阶段演示](https://xiaohu-art.github.io/Weave/)
+
+## 原文核对：评测口径
+
+作者报告统一策略在九物体训练交互上 92.5%，无需额外训练的未见交互序列协议为 65.0%；作者在局限明确全部评测为仿真。
+
+控制器依赖全身与物体真值状态；真实传感和闭环部署没有由这些结果验证。

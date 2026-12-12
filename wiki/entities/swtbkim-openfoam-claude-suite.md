@@ -7,9 +7,11 @@ tags:
   - caa-cfd
   - cfd
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "OpenFOAM Claude Suite（swtbkim/openfoam-claude-suite）是拆分为 of-sim、of-post、of-doctor、of-setup：覆盖算例规划/运行、残差与力系数/y+后处理、FATAL 错误诊断，以及新机器环境探测"
+original: ../../sources/papers/health-next200-148-swtbkim-openfoam-claude-suite.md
 sources:
+  - ../../sources/papers/health-next200-148-swtbkim-openfoam-claude-suite.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/swtbkim-openfoam-claude-suite.md
 ---
@@ -103,6 +105,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-148-swtbkim-openfoam-claude-suite.md)
+
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/swtbkim-openfoam-claude-suite.md)
 - [swtbkim/openfoam-claude-suite 官方仓库](<https://github.com/swtbkim/openfoam-claude-suite>)
@@ -111,3 +115,8 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [项目 README](<https://github.com/swtbkim/openfoam-claude-suite/blob/main/README.md>)
+## 原文核对：评测口径
+
+README 明确 of-post 可监视正在运行的案例，of-doctor 以故障签名做诊断；of-sim 将模拟流程分段设置验证闸门。
+
+验证闸门仅为工具支持，不能证明任意边界条件、网格和物理模型都正确。

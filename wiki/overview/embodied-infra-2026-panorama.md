@@ -13,7 +13,10 @@ related:
   - ../entities/xiaomi-robotics-u0.md
   - ../entities/paper-tau0-vla.md
   - ../entities/paper-robosynchallenge.md
+original:
+  - ../../sources/blogs/health_20261212_rank_139_map_primary.md
 sources:
+  - ../../sources/blogs/health_20261212_rank_139_map_primary.md
   - ../../sources/blogs/wechat_lumina_embodied_infra_2026-09-03.md
   - ../../sources/raw/wechat_lumina_embodied_infra_2026-09-03.md
 summary: "依据 Lumina 2026-09-03 Infra 长文：具身竞争力看记录-学习-检查-复盘的闭环周转时间；30 条参考文献逐条给出站内对应页，暂无详情页的条目也标了出来。"
@@ -23,7 +26,7 @@ summary: "依据 Lumina 2026-09-03 Infra 长文：具身竞争力看记录-学�
 
 > **本页定位**：编译 [Lumina · 2026 具身智能 Infra 全景](https://mp.weixin.qq.com/s/qVqpihnA4GezsE2MIJjKDw) 的阅读坐标。文内论文 **能复用的独立详情节点一律复用**；未建页的标「待升格」，**不**为凑齐 30 篇而复制摘要成空壳。
 
-## 一句话观点
+## 一句话定义
 
 **模型像发动机；Infra 决定燃料、监控、上线测试和可追溯维修要几天还是几分钟。**
 
@@ -85,6 +88,8 @@ COBALT、AXIS、MagicSim、ManipulationNet、HELP、AtomVLA、LifeLong-RFT 等�
 - [Query：具身时代 SLAM 精华与糟粕](../queries/slam-second-spring-embodied.md) — Infra 之外：几何基准 vs VLA 复读的选型纪要
 
 ## 参考来源
+
+- [原文快照与核对记录](../../sources/blogs/health_20261212_rank_139_map_primary.md)：原文 §01–06 从货架失败案例出发，分别讨论数据、模型、评测、后训练和公共规则；[26]–[30] 只是文末引用，不是一次共同对照实验。
 
 - [wechat_lumina_embodied_infra_2026-09-03](../../sources/blogs/wechat_lumina_embodied_infra_2026-09-03.md)
 - [raw 抓取](../../sources/raw/wechat_lumina_embodied_infra_2026-09-03.md)

@@ -1,5 +1,11 @@
 # Evolution of Humanoid Locomotion Control（Science Robotics, 2026）
 
+- **核对范围：** 作者维护的[公开 companion PDF](https://github.com/purdue-tracelab/Humanoid-Locomotion-Survey/blob/main/Evolution_of_Humanoid_Locomotion_Control_20260819.pdf)（2026-08-19 文件名，66 页），章节从经典控制、学习控制到生成式方法，加实践建议、结论、图表及参考文献；归档区分该作者版本与期刊页面。
+- **通读：** 已完成
+
+**复核要点：** 作者在结论把近期敏捷性进展归到高保真接触仿真、表达力足够的模型、物理引导训练和非对称训练协同，而不是学习控制直接替代经典控制。选型时单独验证低层执行界面和恢复行为；综述汇总的跨论文演示不构成同工况排序。
+
+
 > 来源归档（ingest）
 
 - **标题：** Evolution of Humanoid Locomotion Control

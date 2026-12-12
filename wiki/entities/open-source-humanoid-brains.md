@@ -2,25 +2,26 @@
 type: entity
 tags: [humanoid, hardware, brain, computer, embedded, nvidia]
 status: complete
-updated: 2026-09-26
+updated: 2026-12-12
 related:
   - ./humanoid-robot.md
   - ../queries/real-time-control-middleware-guide.md
   - ../../roadmap/motion-control.md
   - ../comparisons/robot-policy-deployment-dev-board-selection.md
 sources:
+  - ../../sources/sites/next200-health-20261212-019-host-compute.md
   - ../../sources/papers/humanoid_hardware.md
-summary: "主流开源人形机器人“大脑”（主控电脑）选型：对比了 NVIDIA Jetson Orin、高性能 X86 工控机及国产边缘算力平台的性能边界与适用场景。"
-original: ../../sources/papers/humanoid_hardware.md
+summary: "主流开源人形机器人“大脑”（主控电脑）选型：对比了 NVIDIA Jetson Orin、x86 主机/工控机及国产边缘算力平台的性能边界与适用场景。"
+original: ../../sources/sites/next200-health-20261212-019-host-compute.md
 ---
 
 # 开源人形机器人“大脑” (主控电脑) 选型
 
-对于人形机器人，其“大脑”需要承担两类截然不同的计算任务：一是需要极高确定性的底层 **运控循环 (1kHz+)**；二是需要海量算力的 **感知与大模型推理 (5-30Hz)**。
+主控选型需区分底层闭环的周期确定性与感知、推理吞吐；回路频率随机器人、驱动器、推理模型和验收指标变化。
 
 ## 一句话定义
 
-**开源人形机器人“大脑” (主控电脑) 选型**：主流开源人形机器人“大脑”（主控电脑）选型：对比了 NVIDIA Jetson Orin、高性能 X86 工控机及国产边缘算力平台的性能边界与适用场景。
+**开源人形机器人“大脑” (主控电脑) 选型**：主流开源人形机器人“大脑”（主控电脑）选型：对比了 NVIDIA Jetson Orin、x86 主机/工控机及国产边缘算力平台的性能边界与适用场景。
 
 ## 英文缩写速查
 
@@ -38,34 +39,33 @@ original: ../../sources/papers/humanoid_hardware.md
 
 | 类别 | 代表方案 | 优势 | 劣势 | 推荐场景 |
 |------|---------|------|------|---------|
-| **高性能 X86 工控机** | Intel NUC 13/14, 各种迷你 PC | CPU 单核主频极高，适合运行复杂的 WBC/MPC 优化 | 功耗较高 (60W-120W)，体积略大 | 纯运控、复杂动力学求解 |
-| **NVIDIA Jetson** | Jetson Orin AGX / Nano | GPU 算力极其强大，原生支持 TensorRT 部署 VLA | 实时内核适配相对繁琐 (L4T) | 视觉感知、端到端学习部署 |
-| **国产边缘算力平台** | 地平线旭日, 瑞芯微 RK3588 | 性价比极高，体积紧凑 | 算法生态相对封闭 | 简单 Locomotion、量产低成本方案 |
+| **x86 主机/工控机** | ASUS NUC 14 Pro 等 | 可作为 CPU 优化求解候选 | 整机功耗、散热、网口按具体 SKU 核实 | 纯运控、复杂动力学求解 |
+| **NVIDIA Jetson** | Jetson Orin AGX / Nano | Jetson 软件生态支持 NVIDIA 推理栈 | 实时内核适配相对繁琐 (L4T) | 视觉感知、端到端学习部署 |
+| **国产边缘算力平台** | 瑞芯微 RK3588 | SoC 含专用推理单元 | 需核实转换工具链、算子与量化兼容性 | 已验证模型兼容性的边缘推理 |
 
-## 1. 为什么主频（Single-core Performance）对运控至关重要
+## 1. 为什么尾延迟比主频更重要
 
-足式机器人的 [WBC](../concepts/whole-body-control.md) 往往涉及大规模稀疏矩阵的 QR 分解。这类计算很难在 GPU 上并行，而是极度依赖 CPU 的单核性能。
-- **推荐**：使用 i7-13700H 或更高级别的 X86 处理器作为运控核心。
+CPU 选型用实际 WBC/MPC 求解与 I/O 混合负载测控制周期 P99、最大值和超期数；看求解器、约束变化、实时内核和网卡驱动，而不是仅凭主频或默认推荐某一 CPU。ASUS NUC 14 Pro 部分整机规格只有一个 RJ45，双网隔离须核实整机形态，不能用 SoC 理论接口数代替。
 
 ## 2. 混合计算架构 (Hybrid Architecture)
 
-目前最成熟的方案通常是“双大脑”或“分片大脑”：
+下面是一个可选的计算分工示例，不是唯一成熟架构：
 
 - **大脑 (Vision/Language)**：跑在 NVIDIA Orin AGX 上，负责处理深度相机数据和 VLA 策略推理。
 - **小脑 (Control/WBC)**：跑在高性能 X86 IPC 上，通过 [LCM/共享内存](../comparisons/ros2-vs-lcm.md) 接收大脑下发的 Action Chunk。
 
 ```mermaid
 flowchart LR
-    Cam["感知相机与传感器"] -->|"千兆网口隔离"| Brain["大脑: NVIDIA Jetson Orin (TensorRT VLA 推理 5-30Hz)"]
-    Brain -->|"LCM / 共享内存 Action Chunk"| Cerebellum["小脑: 高性能 X86 IPC + PREEMPT_RT (WBC / MPC 1kHz+)"]
+    Cam["感知相机与传感器"] -->|"千兆网口隔离"| Brain["大脑: NVIDIA Jetson Orin (TensorRT 推理)"]
+    Brain -->|"LCM / 共享内存 Action Chunk"| Cerebellum["小脑: 高性能 X86 IPC + PREEMPT_RT (WBC / MPC)"]
     Cerebellum -->|"独立 EtherCAT 主站网口"| Act["关节电机与执行器"]
-    Edge["国产边缘平台备选 (地平线旭日 / RK3588)"] -.->|"低成本紧凑型简单 Locomotion"| Act
+    Edge["边缘推理备选 (RK3588)"] -.->|"另行验证模型与控制接口"| Brain
 ```
 
 ## 3. 选型 Checklist
 
-- [ ] **物理接口**：是否具备双千兆网口（用于 EtherCAT 主站与感知相机分离）。
-- [ ] **供电电压**：是否能直接支持 12V-48V 宽压输入，避免因电机启动压降导致重启。
+- [ ] **物理接口**：所选拓扑需要几个独立网口；核对载板与驱动实际支持。
+- [ ] **供电电压**：核对具体整机输入范围和负载瞬态，不把单一电压范围当成通用指标。
 - [ ] **实时补丁兼容性**：该主板是否能稳定运行带有 `PREEMPT_RT` 的 Linux 内核。
 - [ ] **散热设计**：人形机器人机身封闭，主控是否带有强制主动散热方案。
 
@@ -76,7 +76,7 @@ flowchart LR
 
 ## 核心机制
 
-主流开源人形机器人“大脑”（主控电脑）选型：对比了 NVIDIA Jetson Orin、高性能 X86 工控机及国产边缘算力平台的性能边界与适用场景。
+主流开源人形机器人“大脑”（主控电脑）选型：对比了 NVIDIA Jetson Orin、x86 主机/工控机及国产边缘算力平台的性能边界与适用场景。
 
 ## 源码运行时序图
 
@@ -101,8 +101,10 @@ flowchart LR
 - [Humanoid Locomotion (人形机器人移动)](../tasks/humanoid-locomotion.md)：关联人形机器人移动任务，理解双足平衡与高频控制环对主控单核性能、总线延迟及双脑通信的具体约束。
 
 ## 参考来源
+
+- [一手资料核对归档](../../sources/sites/next200-health-20261212-019-host-compute.md)
 - [humanoid_hardware.md](../../sources/papers/humanoid_hardware.md)
-- 各主流机器人公司（如 Unitree, Digit）公开的技术规格书。
+- 板卡、芯片、整机和实时控制文档的核对范围见上方原文归档。
 
 ## 推荐继续阅读
 

@@ -2,16 +2,17 @@
 type: entity
 tags: [infrastructure, gpu-cloud, training, international, aws, enterprise]
 status: complete
-updated: 2026-07-02
+updated: 2026-12-12
 related:
   - ./google-cloud-gpu.md
   - ./lambda-cloud.md
   - ../comparisons/international-gpu-cloud-platforms.md
   - ./isaac-lab.md
 sources:
+  - ../../sources/sites/inbound-next200-074-aws-ec2-gpu.md
   - ../../sources/sites/aws-ec2-gpu.md
 summary: "AWS EC2 GPU 实例（g4dn/g5/p4d/p5 等）按秒计费，可与 Spot、Reserved 及 SageMaker 集成；适合数据与合规已在 AWS 的企业级训练与推理。"
-original: ../../sources/sites/aws-ec2-gpu.md
+original: ../../sources/sites/inbound-next200-074-aws-ec2-gpu.md
 ---
 
 # AWS EC2 GPU
@@ -82,6 +83,12 @@ AWS EC2 GPU 实例（g4dn/g5/p4d/p5 等）按秒计费，可与 Spot、Reserved 
 - **自己管环境**：除非用 Deep Learning AMI 或 SageMaker。
 - **Spot 可中断**：长跑需 checkpoint（与 Vast 类似逻辑）。
 
+## 一手资料复核
+
+AWS 的 p5.4xlarge 为 1 张 H100、80 GB HBM3、100 Gbps EFA，不支持 GPUDirect RDMA；p5.48xlarge 为 8 张 H100、640 GB HBM3、3,200 Gbps EFA，并列出 900 GB/s NVSwitch。
+
+网页列出的峰值不等于模型训练吞吐或实际库存；本次未租用实例，也未验证计费。
+
 ## 关联页面
 
 - [国外 GPU 云平台选型](../comparisons/international-gpu-cloud-platforms.md)
@@ -97,4 +104,6 @@ AWS EC2 GPU 实例（g4dn/g5/p4d/p5 等）按秒计费，可与 Spot、Reserved 
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/sites/inbound-next200-074-aws-ec2-gpu.md)
 - [AWS EC2 GPU 归档](../../sources/sites/aws-ec2-gpu.md)

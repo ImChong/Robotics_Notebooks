@@ -8,7 +8,7 @@ tags:
   - bev
   - horizon-robotics
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 venue: "arXiv 2024"
 arxiv: "2405.19620"
 code: https://github.com/swc-17/SparseDrive
@@ -19,7 +19,9 @@ related:
   - ./paper-s-squared-vla.md
   - ./paper-m4world.md
   - ../methods/vla.md
+original: ../../sources/papers/ranked-health-20261212-181.md
 sources:
+  - ../../sources/papers/ranked-health-20261212-181.md
   - ../../sources/blogs/wechat_shenlan_ai_ad_e2e_top10.md
   - ../../sources/papers/e2e_ad_sparsedrive.md
   - ../../sources/repos/sparsedrive.md
@@ -145,6 +147,10 @@ sequenceDiagram
 - 与稠密占用/开放词汇感知的结合仍需工程取舍。
 - 开环指标外推到闭环控制需额外验证。
 
+### 原文实证边界
+
+nuScenes 验证集表 2 的 SparseDrive-B 平均计划 L2 为 0.58 m，碰撞代理指标 0.06%；双方采用相同报告协议时才有可比性，数字来自离线数据。
+
 ## 关联页面
 
 - [e2e-autonomous-driving-top10-algorithms](../overview/e2e-autonomous-driving-top10-algorithms.md) — 十大盘点父节点
@@ -155,6 +161,8 @@ sequenceDiagram
 - [VLA](../methods/vla.md)
 
 ## 参考来源
+
+- [固定版本论文原文及核对](../../sources/papers/ranked-health-20261212-181.md)
 
 - [深蓝AI：端到端自动驾驶十大前沿算法盘点](../../sources/blogs/wechat_shenlan_ai_ad_e2e_top10.md)
 - [e2e_ad_sparsedrive.md](../../sources/papers/e2e_ad_sparsedrive.md) — 论文 source

@@ -1,9 +1,10 @@
 ---
+original: ../../sources/notes/inbound-health-200-r172-geo-sleuth.md
 type: entity
 project_id: geo-sleuth
 tags: [agent-skills, geolocation, geospatial, osint, computer-vision, open-source]
 status: complete
-updated: 2026-10-13
+updated: 2026-12-12
 code: https://github.com/Oldcircle/geo-sleuth
 related:
   - ./osiris-global-osint.md
@@ -11,6 +12,7 @@ related:
   - ./meshroom.md
   - ./agent-skills-addyosmani.md
 sources:
+  - ../../sources/notes/inbound-health-200-r172-geo-sleuth.md
   - ../../sources/repos/geo-sleuth.md
 summary: "geo-sleuth 是可装入 Claude Code、Codex 等代理的开源 Agent Skill：用 Python 工具链从照片元数据、文本、地形/地图几何和影像中生成并核验拍摄地点候选；精度取决于线索与交叉验证，不承诺普遍米级定位。"
 ---
@@ -18,6 +20,10 @@ summary: "geo-sleuth 是可装入 Claude Code、Codex 等代理的开源 Agent S
 # geo-sleuth：可核验的照片地理定位 Agent Skill
 
 **一句话定义：** geo-sleuth 把照片地理定位拆成“代理提出/判断假设，脚本采集线索、枚举候选、计算几何并排序”的工作流，要求结论能够回指实际运行的命令和产物，而不是凭模型印象猜地点。
+
+## 一句话定义
+
+官方把案例演示与基准分栏，同时区分仓库代码许可和衍生地理表格许可。
 
 ## 英文缩写速查
 
@@ -28,6 +34,10 @@ summary: "geo-sleuth 是可装入 Claude Code、Codex 等代理的开源 Agent S
 | OSM | OpenStreetMap | 开放地图数据；用于查询道路、铁路、桥梁、POI 等地物 |
 | DEM | Digital Elevation Model | 数字高程模型；用于地形剖面、地平线和山脊线匹配 |
 | OSINT | Open-Source Intelligence | 对公开来源信息的整理分析；公开数据不等于完整或准确 |
+
+## 为什么重要
+
+文档演示不证明对任意照片都能可靠判定位置；不使用或归档无权限的个人敏感素材。
 
 ## 项目概况
 
@@ -144,6 +154,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手资料核对](../../sources/notes/inbound-health-200-r172-geo-sleuth.md)。官方把案例演示与基准分栏，同时区分仓库代码许可和衍生地理表格许可。 文档演示不证明对任意照片都能可靠判定位置；不使用或归档无权限的个人敏感素材。
+
 - [geo-sleuth 官方仓库来源归档](../../sources/repos/geo-sleuth.md)
 - [GitHub 仓库](https://github.com/Oldcircle/geo-sleuth)
 - [英文 README](https://github.com/Oldcircle/geo-sleuth/blob/main/README.md)
@@ -156,3 +168,13 @@ sequenceDiagram
 - [Agent Skills 规范](https://agentskills.io/)
 - [OpenStreetMap](https://www.openstreetmap.org/)
 - [AWS Terrain Tiles / Terrarium 数据格式](https://registry.opendata.aws/terrain-tiles/)
+
+
+## 工程实践
+
+以[一手资料核对](../../sources/notes/inbound-health-200-r172-geo-sleuth.md)为基准，先核对实验或接口配置，再比较结果。文档演示不证明对任意照片都能可靠判定位置；不使用或归档无权限的个人敏感素材。
+
+
+## 局限与风险
+
+文档演示不证明对任意照片都能可靠判定位置；不使用或归档无权限的个人敏感素材。

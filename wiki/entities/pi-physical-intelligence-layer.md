@@ -3,8 +3,7 @@ type: entity
 tags: [company, vla, deployment, manipulation, physical-intelligence]
 title: The Physical Intelligence Layer
 status: complete
-updated: 2026-11-21
-original: ../../sources/blogs/pi_physical_intelligence_layer_2026-02-24.md
+updated: 2026-12-12
 related:
   - ../methods/pi0-policy.md
   - ./paper-pi05-open-world-vla.md
@@ -12,9 +11,11 @@ related:
   - ../methods/pi07-policy.md
   - ./physical-intelligence-pi-api.md
 sources:
+  - ../../sources/blogs/inbound-next200-059-pi-physical-intelligence-layer.md
   - ../../sources/blogs/pi_physical_intelligence_layer_2026-02-24.md
   - ../../sources/sites/pi-website-technical-articles.md
 summary: "2026-02-24 博客：把 π₀ 到 π*₀.₆ 称为可复用的物理智能层。Weave 与 Ultra 自述现场洗衣和打包；伙伴数据进预训练能减少干预。不是新模型，也未开源伙伴配方。"
+original: ../../sources/blogs/inbound-next200-059-pi-physical-intelligence-layer.md
 ---
 
 # The Physical Intelligence Layer：伙伴现场里的模型层
@@ -69,6 +70,12 @@ Ultra 写美国客户仓库的订单打包。一段连续镜头标注自主率 *
 - 42%、50%、96.4% 是伙伴自述。任务、夹爪、干预定义与 [π\*₀.₆](./paper-rcl-2511-14759-0-6-a-vla-that-learns-from-experience.md)、[π₀.₇](../methods/pi07-policy.md) 的实验不同，不能横比吞吐。
 - 图表里没写进正文的柱高不要从截图估成精确百分比。
 
+## 一手资料复核
+
+Weave 的 WPT 同时比较 π₀.₆ 用/不用伙伴数据预训练，按一整批衣物统计，连续漏抓序列少 42%、干预少 50%。Ultra 的 96.4% 是一个真实班次的自治时间比例，图中每小时打包量是另一项指标。
+
+这篇是伙伴联合发布的现场报告，不是独立随机化对照，也未发布合作训练配方。
+
 ## 关联页面
 
 - [π₀](../methods/pi0-policy.md)
@@ -79,6 +86,8 @@ Ultra 写美国客户仓库的订单打包。一段连续镜头标注自主率 *
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/blogs/inbound-next200-059-pi-physical-intelligence-layer.md)
 - [pi_physical_intelligence_layer_2026-02-24](../../sources/blogs/pi_physical_intelligence_layer_2026-02-24.md)
 - [PI 官网技术文章索引](../../sources/sites/pi-website-technical-articles.md)
 

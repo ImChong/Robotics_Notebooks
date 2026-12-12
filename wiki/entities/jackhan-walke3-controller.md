@@ -1,9 +1,10 @@
 ---
+original: ../../sources/notes/inbound-health-200-r175-jackhan-walke3-controller.md
 type: entity
 title: WalkE3-Controller（人形 RL 部署与 FSM）
 tags: [humanoid, onnx, lcm, fsm, mujoco, sim2real, jackhan-sdu, walke3]
 summary: "Ubuntu 20.04 上通过 conda 脚本装配依赖；一侧运行 MuJoCo 仿真，另一侧启动控制算法，支持 ONNX RL 策略、多模式状态机与安全检查，并可用游戏手柄切换 RL_HYBRID / RL_WALK / DEVELOPMENT 等模式。"
-updated: 2026-11-13
+updated: 2026-12-12
 status: complete
 related:
   - ./jackhan-walke3-e3-ecosystem.md
@@ -11,6 +12,7 @@ related:
   - ../concepts/sim2real.md
   - ../methods/reinforcement-learning.md
 sources:
+  - ../../sources/notes/inbound-health-200-r175-jackhan-walke3-controller.md
   - ../../sources/repos/jackhan-walke3-controller.md
 ---
 
@@ -20,6 +22,10 @@ sources:
 
 **定位**：把「**仿真进程** + **控制进程**」拆开的 **人形通用部署框架**：README 强调 **Ubuntu 20.04**、conda 一键环境、MuJoCo 侧 `mujoco_simulator.py` 与 `run_controller.sh` 启动的算法侧可加载 **ONNX RL**，并用 **FSM** 组织 RL_HYBRID / RL_WALK / DEVELOPMENT / PASSIVE 等模式。
 
+## 一句话定义
+
+MuJoCo 模拟器与控制器是不同进程；控制模式表和配置是判定仿真/实机接口差异的依据。
+
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
@@ -28,6 +34,10 @@ sources:
 | Sim2Real | Simulation to Real | 把仿真中学到的策略迁移落地真机的工程主线 |
 | MuJoCo | Multi-Joint dynamics with Contact | 接触丰富的刚体物理仿真引擎 |
 | ONNX | Open Neural Network Exchange | 跨框架神经网络模型交换格式 |
+
+## 为什么重要
+
+README 的切换序列与模式表命名不必一一吻合；不能把文档的启动成功推断为任意机型可切换运行。
 
 ## 核心机制（工程切片）
 
@@ -108,6 +118,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手资料核对](../../sources/notes/inbound-health-200-r175-jackhan-walke3-controller.md)。MuJoCo 模拟器与控制器是不同进程；控制模式表和配置是判定仿真/实机接口差异的依据。 README 的切换序列与模式表命名不必一一吻合；不能把文档的启动成功推断为任意机型可切换运行。
+
 - [WalkE3-Controller 仓库归档](../../sources/repos/jackhan-walke3-controller.md)
 
 ## 关联页面
@@ -121,3 +133,8 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - 上游仓库 README：<https://github.com/JackHan-Sdu/WalkE3-Controller>
+
+
+## 工程实践
+
+以[一手资料核对](../../sources/notes/inbound-health-200-r175-jackhan-walke3-controller.md)为基准，先核对实验或接口配置，再比较结果。README 的切换序列与模式表命名不必一一吻合；不能把文档的启动成功推断为任意机型可切换运行。

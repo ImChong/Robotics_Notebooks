@@ -8,17 +8,21 @@ tags:
   - perception
   - heilbronn
 status: complete
-updated: 2026-12-01
+updated: 2026-12-12
 arxiv: "2608.22965"
 code: https://github.com/nhessenthaler/simple-evrgb-cal
 venue: "BMVC 2026"
 related:
+  - ../methods/robot-visual-perception.md
+  - ../methods/robot-sensor-integration.md
   - ./paper-microsaccade-inspired-event-camera.md
   - ./paper-sa-2603-06228-low-latency-event-based-object-detection-with.md
   - ./paper-co-calib-multi-fisheye-calibration.md
   - ../queries/robot-perception-stack-selection-loop.md
   - ../overview/open-source-7-papers-system-structure-technology-map.md
+original: ../../sources/papers/ranked-health-20261212-180.md
 sources:
+  - ../../sources/papers/ranked-health-20261212-180.md
   - ../../sources/papers/simple_evrgb_cal_arxiv_2608_22965.md
   - ../../sources/repos/simple-evrgb-cal.md
   - ../../sources/blogs/wechat_embodied_station_7_papers_vla_intent_space_2026-08-26.md
@@ -132,6 +136,10 @@ sequenceDiagram
 - OpenEB 在 Windows 需从源码编。
 - 精度声明绑该立体基线与显示器像素密度。
 
+### 原文实证边界
+
+表 1 的 0.384 px 是单设置、100% 屏幕亮度的重投影误差；表 2 二十次重复，RGB 模态 0.142 px、事件 0.449 px；两块表的统计量不是同一实验。
+
 ## 关联页面
 
 - [AMI-EV](./paper-microsaccade-inspired-event-camera.md) — 事件相机静止纹理
@@ -143,6 +151,8 @@ sequenceDiagram
 - [Robot Visual Perception · 机器人视觉感知流程](../methods/robot-visual-perception.md)：低重投影误差的事件–RGB 立体标定为动态视觉感知与后续手眼标定提供精确几何基础。
 
 ## 参考来源
+
+- [固定版本论文原文及核对](../../sources/papers/ranked-health-20261212-180.md)
 
 - [论文摘录](../../sources/papers/simple_evrgb_cal_arxiv_2608_22965.md)
 - [仓库归档](../../sources/repos/simple-evrgb-cal.md)

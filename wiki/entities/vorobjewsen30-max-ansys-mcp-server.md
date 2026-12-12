@@ -7,9 +7,11 @@ tags:
   - caa-cfd
   - mcp
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "Ansys MCP Server（PyAnsys）（vorobjewsen30-max/ansys-mcp-server）是PyAnsys 路线的 Ansys MCP 服务，文章概述约 24 个工具，覆盖 CFD、FEA、网格和后处理，并提供多语言文档"
+original: ../../sources/papers/health-next200-149-vorobjewsen30-max-ansys-mcp-server.md
 sources:
+  - ../../sources/papers/health-next200-149-vorobjewsen30-max-ansys-mcp-server.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/vorobjewsen30-max-ansys-mcp-server.md
 ---
@@ -95,6 +97,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-149-vorobjewsen30-max-ansys-mcp-server.md)
+
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/vorobjewsen30-max-ansys-mcp-server.md)
 - [vorobjewsen30-max/ansys-mcp-server 官方仓库](<https://github.com/vorobjewsen30-max/ansys-mcp-server>)
@@ -103,3 +107,8 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [项目 README](<https://github.com/vorobjewsen30-max/ansys-mcp-server/blob/main/README.md>)
+## 原文核对：评测口径
+
+README 明确通过 stdio MCP 接入，并复用 LiveAnsysSession；真实求解器流程要求有匹配的 Ansys 安装及许可。
+
+未启动 Ansys 求解器或验证许可证环境；配置与求解物理合理性需要独立确认。

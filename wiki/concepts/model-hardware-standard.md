@@ -18,6 +18,7 @@ sources:
   - ../../sources/sites/anthropic-model-context-protocol.md
   - ../../sources/repos/agnes-harness.md
 summary: "Model Hardware Standard（MHS）是 Anthropic 与 HHMI Janelia 提出的、让 AI agent 安全操作可编程物理设备的共享驱动规范：read/write 原语、可发现设备、自然语言特性标签，经 MCP / CLI / API 三条通路编排。2026-08 起研究预览，宣称将开源，入库日无公开仓。"
+original: ../../sources/sites/anthropic-model-hardware-standard.md
 ---
 
 # Model Hardware Standard（MHS）
@@ -79,6 +80,8 @@ flowchart TB
 HHMI Janelia 的 Arco Bast 先做 **共享内存字典**，让异厂商激光、电动调焦、相机以内存速度互通；再与 Anthropic Beneficial Deployments 的 Alek Kemeny 把模型接进该接口。这是「先统一设备，再接 LLM」，不是「让 Claude 直接讲厂商私有协议」。
 
 ## 工程实践
+
+**一手资料复核：** 这份公开公告不是规范本身。对机床、机械臂等工业设备做评审时，把驱动文档公开性、设备可编程性、真实命令写入授权和本地控制器联锁分开验收。预览案例不能推导出任意设备的兼容性，也不能替代控制权限和硬件急停。
 
 | 步骤 | 建议 |
 |------|------|

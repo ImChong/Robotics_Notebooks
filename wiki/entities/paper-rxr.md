@@ -7,7 +7,7 @@ tags:
   - multilingual
   - navigation
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 arxiv: "2010.07954"
 related:
   - ./light-origins.md
@@ -15,7 +15,9 @@ related:
   - ./paper-lightnav-0.md
   - ./light-react.md
   - ./paper-light-loco-parkour.md
+original: ../../sources/papers/health-next200-124-rxr.md
 sources:
+  - ../../sources/papers/health-next200-124-rxr.md
   - ../../sources/papers/rxr_emnlp_2020.md
   - ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
 summary: "RxR：多语言 VLN 数据集与 dense spatiotemporal grounding；LightNav-0 SFT 数据池组分之一。"
@@ -119,6 +121,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-124-rxr.md)
+
 - [rxr_emnlp_2020.md](../../sources/papers/rxr_emnlp_2020.md)
 - [lightorigins_lightnav_0_2026-09-01.md](../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md)
 - [Tech Blog](https://www.lightorigins.com/blog/lightnav-0)
@@ -128,3 +132,17 @@ flowchart TD
 
 - [Light Origins 官网](https://www.lightorigins.com/)
 - [3 篇技术地图](../overview/lightorigins-3blogs-technology-map.md)
+
+## 工程实践
+
+比较导航代理时固定语言、环境划分和轨迹监督，并分开跟踪成功率与路径指标。
+
+## 局限与风险
+
+Matterport 数字环境中的语言导航实验不是物理机器人避障测试。
+
+## 原文核对：评测口径
+
+表 5 在 RxR 未见验证划分中比较单语、多语、翻译扩增及视觉监督；Guide 加 Follower 轨迹为各语种带来收益，交叉翻译额外增广却没有一致改善。
+
+Matterport 数字环境中的语言导航实验不是物理机器人避障测试。

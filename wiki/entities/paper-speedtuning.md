@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, imitation-learning, lightweight-rl, manipulation, stanford]
 status: complete
-updated: 2026-10-08
+updated: 2026-12-12
 arxiv: "2608.09138"
 code: https://github.com/DaivdYuan/SpeedTuning
 related:
@@ -13,11 +13,13 @@ related:
   - ./paper-v-simba.md
   - ./paper-freespeed.md
 sources:
+  - ../../sources/papers/inbound-next200-051-paper-speedtuning.md
   - ../../sources/papers/speedtuning_arxiv_2608_09138.md
   - ../../sources/sites/speed-tuning-github-io.md
   - ../../sources/repos/speedtuning.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_2026-08-17.md
 summary: "SpeedTuning（ICRA 2025，斯坦福）：冻结模仿基座，轻量 RL 只预测执行速度倍率；不额外采数据，倒/抛/取上超过 2.4× 加速。仿真复现仓 MIT 已开源。"
+original: ../../sources/papers/inbound-next200-051-paper-speedtuning.md
 ---
 
 # SpeedTuning：给冻结模仿策略加一层速度倍率
@@ -127,6 +129,12 @@ sequenceDiagram
 - 离散倍率网格过粗时，精细插入仍可能被「最近的慢档」绑死。
 - 仿真接触与真机摩擦不同，加速度奖励需要按实机重标。
 
+## 一手资料复核
+
+图 5 的杏仁倾倒案例从 500 控制步减到 200 步，倍率约 2.5×；关键倾倒阶段策略反而减速。图 4 真机每个固定速率评估 20 回合，SpeedTuning 亦评估 20 回合；仿真分布基于 2,000 回合。
+
+单个案例的控制步数倍率不是全部任务的平均倍数，也不是策略推理耗时；作者称真机 RL 未训至完全收敛。
+
 ## 关联页面
 
 - [模仿学习](../methods/imitation-learning.md)
@@ -139,6 +147,8 @@ sequenceDiagram
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-051-paper-speedtuning.md)
 - [SpeedTuning 论文摘录](../../sources/papers/speedtuning_arxiv_2608_09138.md)
 - [项目页归档](../../sources/sites/speed-tuning-github-io.md)
 - [仿真仓归档](../../sources/repos/speedtuning.md)

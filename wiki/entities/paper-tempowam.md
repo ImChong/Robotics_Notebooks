@@ -7,7 +7,7 @@ tags:
   - replanning
   - execution
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2608.09492"
 related:
   - ../concepts/world-action-models.md
@@ -15,7 +15,9 @@ related:
   - ./paper-fast-wam.md
   - ./paper-memorywam.md
   - ../overview/embodied-frontier-algorithms-technology-map.md
+original: ../../sources/papers/health-next200-133-tempowam.md
 sources:
+  - ../../sources/papers/health-next200-133-tempowam.md
   - ../../sources/papers/tempowam_arxiv_2608_09492.md
   - ../../sources/blogs/wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md
 summary: "TempoWAM（arXiv:2608.09492）：RPM 监测任务进度 + AEP 按需重规划，替换 WAM 固定 action-chunk 执行步数；真机易任务 WAM 推理 −26.9%，难任务成功率 +13.3 pp。"
@@ -113,6 +115,8 @@ flowchart TD
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-133-tempowam.md)
+
 - [tempowam_arxiv_2608_09492.md](../../sources/papers/tempowam_arxiv_2608_09492.md)
 - [wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md](../../sources/blogs/wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md)
 - [arXiv:2608.09492](https://arxiv.org/abs/2608.09492)
@@ -121,3 +125,17 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2608.09492)
+
+## 工程实践
+
+记录调用次数、生成候选样本数和实际执行步数，不以调用次数替代 GPU 计算量。
+
+## 局限与风险
+
+效果绑定所选 WAM 和基准；较少调用并不直接证明总时延或真机负载降低。
+
+## 原文核对：评测口径
+
+表 3 单独比较 LIBERO 四套件的推理调用数与成功率；论文明确 AAC 一次决策可在同一次前向内抽取五个样本。
+
+效果绑定所选 WAM 和基准；较少调用并不直接证明总时延或真机负载降低。

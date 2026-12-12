@@ -1,4 +1,5 @@
 ---
+original: ../../sources/papers/inbound-health-200-r193-paper-correctvla.md
 type: entity
 tags:
   - paper
@@ -8,7 +9,7 @@ tags:
   - manipulation
   - cmu
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.29967"
 code: https://github.com/owenk3/correct_vla
 related:
@@ -16,6 +17,7 @@ related:
   - ../tasks/manipulation.md
   - ../overview/open-source-system-loop-7-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound-health-200-r193-paper-correctvla.md
   - ../../sources/papers/correctvla_arxiv_2608_29967.md
   - ../../sources/blogs/wechat_embodied_station_7_papers_open_source_system_loop_2026-09-01.md
   - ../../sources/sites/correctvla.md
@@ -134,7 +136,19 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手资料核对](../../sources/papers/inbound-health-200-r193-paper-correctvla.md)。底座移动导致原策略失败，表 II 的罐子 pick-and-place 在三类转移条件按一次任务级修正评估，不是每回合人工示教或重训。 只有能表达为执行偏差的失败是主对象；语义理解错误和策略本身缺技能不应混作同一可修复范围。
+
 - [correctvla_arxiv_2608_29967.md](../../sources/papers/correctvla_arxiv_2608_29967.md)
 - [具身智能小站 2026-09-01 七篇盘点](../../sources/blogs/wechat_embodied_station_7_papers_open_source_system_loop_2026-09-01.md)
 - [CorrectVLA 项目页](../../sources/sites/correctvla.md)
 - [owenk3/correct_vla](../../sources/repos/owenk3-correct-vla.md)
+
+
+## 核心原理
+
+底座移动导致原策略失败，表 II 的罐子 pick-and-place 在三类转移条件按一次任务级修正评估，不是每回合人工示教或重训。
+
+
+## 工程实践
+
+以[一手资料核对](../../sources/papers/inbound-health-200-r193-paper-correctvla.md)为基准，先核对实验或接口配置，再比较结果。只有能表达为执行偏差的失败是主对象；语义理解错误和策略本身缺技能不应混作同一可修复范围。

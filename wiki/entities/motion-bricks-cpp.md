@@ -2,9 +2,10 @@
 type: entity
 tags: [repo, cpp, ggml, gguf, deployment, motion-generation, motionbricks, localai, vulkan, unitree-g1, sonic, mujoco]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 code: https://github.com/localai-org/motion-bricks.cpp
 related:
+  - ../methods/whole-body-motion-tracking.md
   - ../methods/motionbricks.md
   - ./paper-motionbricks.md
   - ./crowdbricks.md
@@ -15,11 +16,13 @@ related:
   - ./unitree-g1.md
   - ./protomotions.md
 sources:
+  - ../../sources/repos/inbound-next200-084-motion-bricks-cpp.md
   - ../../sources/repos/motion-bricks-cpp.md
   - ../../sources/sites/motionbricks-project.md
   - ../../sources/papers/motionbricks.md
   - ../../sources/repos/gr00t_wholebodycontrol.md
 summary: "motion-bricks.cpp 是 LocalAI 对 NVIDIA MotionBricks G1 推理路径的 C++/GGML 移植：CPU 或 Vulkan 加载 GGUF，用 Smart-Primitive 式 movement/facing/style 命令经 root 规划、pose-token 与 VQ 解码输出 34 关节运动；可选 GGML SONIC + MuJoCo 物理跟踪与 Kimodo 动画回放。"
+original: ../../sources/repos/inbound-next200-084-motion-bricks-cpp.md
 ---
 
 # motion-bricks.cpp（C++/GGML 本地 MotionBricks 运行时）
@@ -114,8 +117,16 @@ sequenceDiagram
 - **能力子集**：Smart Object 全作者工具链、Kimodo GLB 直转 style、量化 GGUF **尚未实现**；复杂物体交互仍走 Python 预览栈。
 - **与 [kimodo.cpp](./kimodo-cpp.md) 勿混用**：前者 **命令式 locomotion**，后者 **文本扩散**；选型见 [MotionBricks](../methods/motionbricks.md) vs [Kimodo](./kimodo.md)。
 
+## 一手资料复核
+
+固定 README 把路径分为 MotionBricks 动画、GGML SONIC＋MuJoCo 物理，以及两种模型共享的 opaque handle 入口。已有 mb_agent_plan_batch 可给共享模型的多 agent 规划，不表示一次状态预测就会完成真实跟踪。
+
+CPU/Vulkan parity 与 MuJoCo 演示都不是机器人硬件闭环实验；源码和权重遵循不同许可。
+
 ## 关联页面
 
+
+- [whole-body-motion-tracking](../methods/whole-body-motion-tracking.md)
 - [MotionBricks（方法页）](../methods/motionbricks.md) — Smart Primitives 与 GR00T 角色
 - [paper-motionbricks](./paper-motionbricks.md) — 论文与官方开源边界
 - [Kimodo](./kimodo.md) — Demo 可选动画来源；文本约束生成仍走官方 Python
@@ -126,6 +137,8 @@ sequenceDiagram
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/repos/inbound-next200-084-motion-bricks-cpp.md)
 - [sources/repos/motion-bricks-cpp.md](../../sources/repos/motion-bricks-cpp.md)
 - [sources/sites/motionbricks-project.md](../../sources/sites/motionbricks-project.md)
 - [MotionBricks-G1-GGML（HF）](https://huggingface.co/LocalAI-io/MotionBricks-G1-GGML)

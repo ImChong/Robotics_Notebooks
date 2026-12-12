@@ -21,11 +21,13 @@ related:
   - ./paper-zeva-ego.md
   - ./paper-memcompiler-state-conditioned-memory.md
 sources:
+  - ../../sources/papers/inbound-next200-057-paper-zeva.md
   - ../../sources/papers/zeva_arxiv_2608_30880.md
   - ../../sources/blogs/wechat_embodied_station_7_papers_open_source_system_loop_2026-09-01.md
   - ../../sources/sites/zeva.md
   - ../../sources/repos/air-embodied-brain-zeva.md
 summary: "Zeva（arXiv:2608.30880，清华 AIR 等）：冻结策略 + 因果交互提取与双时间尺度记忆实现部署期 in-context 学习；RoboCasa365-Atomic5 平均 76.8%；ChemLab-Evo 真机 Level-1 83.3%；air-embodied-brain/Zeva 已开源。"
+original: ../../sources/papers/inbound-next200-057-paper-zeva.md
 ---
 
 # Zeva：上下文因果学习用于可泛化具身操作
@@ -76,6 +78,10 @@ flowchart TB
   prompt --> next[下一动作]
 ```
 
+## 核心原理
+
+表 II 的家庭仿真 RoboCasa365-Atomic5 上，Zeva 五任务宏平均 76.8%，Fast-WAM 为 72.4%；Zeva 并非五项都最好，例如电水壶任务为 78%，Fast-WAM 为 88%。
+
 ## 评测
 
 | 基准 | 结果（读法） |
@@ -115,6 +121,10 @@ sequenceDiagram
     end
 ```
 
+## 工程实践
+
+记忆消融需固定冻结策略、缓存更新规则和重置协议；取宏平均时还要保留各任务分项，避免遮住负迁移。
+
 ## 局限与风险
 
 - **记忆容量与检索噪声：** 错误因果信号可能误导后续尝试。
@@ -136,6 +146,12 @@ sequenceDiagram
 - **与语言纠错互补而非竞争**：CorrectVLA 靠人一次反馈修幅度，Zeva 靠自身交互积累因果经验；前者即时、后者随时间增值，可叠加。
 - **跨基准数字不可横比**：RoboCasa365-Atomic5（仿真）与 ChemLab-Evo（真机实验室）任务域差异大，83.3% 与 76.8% 不构成同一坐标上的高低。
 
+## 一手资料复核
+
+表 II 的家庭仿真 RoboCasa365-Atomic5 上，Zeva 五任务宏平均 76.8%，Fast-WAM 为 72.4%；Zeva 并非五项都最好，例如电水壶任务为 78%，Fast-WAM 为 88%。
+
+家庭操作仿真不能替代真实部署验证；本文档这里只记录家庭仿真，不外推至其他环境。
+
 ## 关联页面
 
 - [Manipulation](../tasks/manipulation.md)
@@ -154,6 +170,8 @@ sequenceDiagram
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-057-paper-zeva.md)
 - [zeva_arxiv_2608_30880.md](../../sources/papers/zeva_arxiv_2608_30880.md)
 - [具身智能小站 2026-09-01 七篇盘点](../../sources/blogs/wechat_embodied_station_7_papers_open_source_system_loop_2026-09-01.md)
 - [Zeva 项目页](../../sources/sites/zeva.md)

@@ -7,11 +7,16 @@ tags:
   - caa-cfd
   - fea
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "Abaqus Agent Skills（1348109517/abaqus-agent-skills）是提供约 17–19 个可复用 Abaqus 工作流技能与静态契约审计器"
 sources:
+  - ../../sources/repos/inbound-next200-071-1348109517-abaqus-agent-skills.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/1348109517-abaqus-agent-skills.md
+original: ../../sources/repos/inbound-next200-071-1348109517-abaqus-agent-skills.md
+related:
+  - ../methods/engineering-simulation-workflow.md
+  - ../methods/agent-skill-packaging.md
 ---
 
 # Abaqus Agent Skills（1348109517/abaqus-agent-skills）
@@ -87,8 +92,17 @@ sequenceDiagram
 
 图依据：1348109517/abaqus-agent-skills@a8295b9，读过 `scripts/run_demo.py`、`abaqus_agent_demo/cli.py`、`contract.py`、`report.py`、`findings.py`、`checks.py`（函数清单与 `audit_contract`）、`docs/demo.md`。该入口只做静态 JSON 契约审计，不调用 Abaqus 求解器；`skills/` 下的技能是供代理读取的 SKILL.md，无独立运行入口。
 
+## 一手资料复核
+
+示例静态合同审计的故意错误场景仍可能成功产出报告并退出 0；例如 mapped-load-gap 检查映射载荷遗漏，实际判定应读报告里的 findings。
+
+项目不包含 Abaqus 求解器或 ODB 验证；合成 demo 不证明仿真已经执行或结果可信。
+
 ## 关联页面
 
+
+- [engineering-simulation-workflow](../methods/engineering-simulation-workflow.md)
+- [agent-skill-packaging](../methods/agent-skill-packaging.md)
 - [CAE / CFD 代理工具项目总览](../overview/cae-cfd-agent-skills-landscape.md)
 - [FEMIS Skill](./test1card-femis-skill.md)
 
@@ -97,6 +111,8 @@ sequenceDiagram
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/repos/inbound-next200-071-1348109517-abaqus-agent-skills.md)
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/1348109517-abaqus-agent-skills.md)
 - [1348109517/abaqus-agent-skills 官方仓库](<https://github.com/1348109517/abaqus-agent-skills>)

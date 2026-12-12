@@ -2,13 +2,15 @@
 type: entity
 tags: [paper, llm, planning, manipulation]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2304.11477"
 related:
   - ./paper-autotamp.md
   - ./paper-saycan.md
   - ../concepts/llm-robotics-control-interfaces.md
+original: ../../sources/papers/health-next200-109-llm-p.md
 sources:
+  - ../../sources/papers/health-next200-109-llm-p.md
   - ../../sources/blogs/wechat_lumina_embodied_practice_part1_llm_planner_2026-09-20.md
 summary: "LLM+P（arXiv:2304.11477）：LLM 生成 PDDL 问题描述，交给经典符号规划器求可执行计划。"
 ---
@@ -44,6 +46,10 @@ flowchart LR
 | LLM | Large Language Model | 大语言模型 |
 | IL | Imitation Learning | 模仿学习 |
 | BC | Behavior Cloning | 行为克隆 |
+
+## 为什么重要
+
+表 1 比较直接由语言模型生成动作、缺领域上下文的 LLM+P 和有上下文的 LLM+P；缺上下文的 LLM+P 在这些题上完全失败。
 
 ## 核心信息
 
@@ -89,9 +95,25 @@ LLM+P 适合需要可验证规划的长程任务；代价是 PDDL 建模与状�
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-109-llm-p.md)
+
 - [wechat_lumina_embodied_practice_part1_llm_planner_2026-09-20.md](../../sources/blogs/wechat_lumina_embodied_practice_part1_llm_planner_2026-09-20.md)
 - [arXiv PDF](https://arxiv.org/pdf/2304.11477)：已通读方法部分（实验与附录以略读为准）：§I 引言、§II 背景、§III Method、§V-B 实验设置
 
 ## 推荐继续阅读
 
 - [arXiv:2304.11477](https://arxiv.org/abs/2304.11477)
+
+## 工程实践
+
+排查时先检验生成问题是否满足 PDDL 领域定义，再把符号搜索失败和动作接地失败分别记账。
+
+## 局限与风险
+
+实验是给定领域模型的规划题，不说明自然语言任务自动接地或闭环感知已解决。
+
+## 原文核对：评测口径
+
+表 1 比较直接由语言模型生成动作、缺领域上下文的 LLM+P 和有上下文的 LLM+P；缺上下文的 LLM+P 在这些题上完全失败。
+
+实验是给定领域模型的规划题，不说明自然语言任务自动接地或闭环感知已解决。

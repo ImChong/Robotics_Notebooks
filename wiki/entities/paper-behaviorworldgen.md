@@ -1,8 +1,9 @@
 ---
+original: ../../sources/papers/inbound-health-200-r184-paper-behaviorworldgen.md
 type: entity
 tags: [paper, autonomous-driving, world-model, traffic-flow, navsim, closed-loop, afari, megvii]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2608.22187"
 related:
   - ../methods/generative-world-models.md
@@ -14,6 +15,7 @@ related:
   - ./paper-worldscore.md
   - ../overview/e2e-autonomous-driving-top10-algorithms.md
 sources:
+  - ../../sources/papers/inbound-health-200-r184-paper-behaviorworldgen.md
   - ../../sources/papers/behaviorworldgen_arxiv_2608_22187.md
   - ../../sources/sites/behaviorworldgen-github-io.md
 summary: "BehaviorWorldGen（arXiv:2608.22187，AFARI/千里科技 × MEGVII）：用 meta-action 条件交通流 BehaviorFlow 生成交互一致的多智能体轨迹，再经 world simulator 渲染多视角观测反哺驾驶动作模型；NAVSIM 上 DiffusionDrive PDMS 87.7→88.6，低分交互场景增益最大；截至入库日未开源。"
@@ -199,6 +201,8 @@ BehaviorWorldGen 说明驾驶 **action–world 自改进闭环** 的瓶颈往往
 - [端到端自动驾驶十大算法](./../overview/e2e-autonomous-driving-top10-algorithms.md) — 产业 E2E 地图
 
 ## 参考来源
+
+- [一手资料核对](../../sources/papers/inbound-health-200-r184-paper-behaviorworldgen.md)。表 1 的 93 帧、10 FPS 设定中，在八张 H100 上因果版本约 0.3 s/生成帧，对照双向版本约 20 s/生成帧；10 FPS 是输出视频帧率。 所用私有视频数据和条件化 HD 地图使数据复现需另核；生成速度不等于可安全闭环驾驶。
 
 - [BehaviorWorldGen arXiv 归档](../../sources/papers/behaviorworldgen_arxiv_2608_22187.md)
 - [BehaviorWorldGen 项目页归档](../../sources/sites/behaviorworldgen-github-io.md)

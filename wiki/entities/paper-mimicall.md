@@ -11,11 +11,14 @@ related:
   - ../concepts/robot-simulation-three-layers.md
 sources:
   - ../../sources/papers/mimicall_arxiv_2610_33508.md
+original: ../../sources/papers/mimicall_arxiv_2610_33508.md
 ---
 
 # MimicAll: Structured Embodiment Conditioning for Cross-Humanoid Whole-Body Motion Tracking
 
-**一句话定义：** 将机体结构描述编码为全局和逐关节条件，与观测历史及匹配机体的参考动作一起预测关节目标偏移。
+## 一句话定义
+
+ 将机体结构描述编码为全局和逐关节条件，与观测历史及匹配机体的参考动作一起预测关节目标偏移。
 
 ## 流程总览
 
@@ -86,6 +89,10 @@ flowchart TD
 
 ## 关联页面
 
+- [locomotion](../tasks/locomotion.md)：可结合此入口区分任务、方法与实验边界。
+
+- [whole-body-motion-tracking](../methods/whole-body-motion-tracking.md)：可结合此入口区分任务、方法与实验边界。
+
 - [DeepMimic: 示例引导的技能学习](../methods/deepmimic.md) — 以参考动作跟踪背景理解机体条件与关节目标偏移，需分别检验结构泛化和单机型跟踪质量。
 - [Humanoid Locomotion (人形机器人移动)](../tasks/humanoid-locomotion.md) — 跨人形共享跟踪仍需对应每个机体的接触、限位和执行器约束，不能只比较平均姿态误差。
 
@@ -96,6 +103,14 @@ flowchart TD
 
 - [相关方法](./paper-yahmp.md)
 - [机器人仿真三层结构](../concepts/robot-simulation-three-layers.md)
+
+## 为什么重要
+
+不同人形机体的结构不能只靠固定维度的一组关节角兼容；同时使用全局条件和逐关节条件，让共享策略有机会区分同名动作在不同结构下的执行要求。
+
+## 工程实践
+
+附录表 IX–XI 将同类随机 G1、名义 G1 与外部 100STYLE 动作拆开。共享预训练和名义机体专门化用了不同的阶段；专门化增益不能直接当作对任意新本体的零样本提升。建议按本体与动作来源分别报告跟踪结束与完成长度。
 
 ## 参考来源
 

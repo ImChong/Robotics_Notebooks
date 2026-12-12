@@ -16,6 +16,7 @@ sources:
   - ../../sources/repos/fiatlux.md
   - ../../sources/datasets/fiatlux-teleoperation.md
 summary: "Fiatlux：Isaac Lab 中 G1 搬梯、攀梯、换灯与处置的十二子任务长时程基准；代码/数据公开，八项有成功遥操作、四项攀爬仍欠可达性验证，整链尚未解决。"
+original: ../../sources/papers/fiatlux_arxiv_2609_38216.md
 ---
 
 # Fiatlux：G1 攀梯换灯长时程基准
@@ -88,6 +89,8 @@ sequenceDiagram
 
 ## 工程实践
 
+**一手资料复核：** §V-B 说明成功门通过的遥操作轨迹只覆盖八个非攀爬子任务；四个攀爬子任务没有达到门槛的轨迹，灯泡装配也以状态机而非真实连接几何建模。零动作与 GR00T N1.7 的难度加权分相近，不可把得分解释为完成换灯。
+
 先固定 `uv.lock` 依赖并获取资产，再检查环境注册与场景，最后用 random/zero 录制并离线评分。包含相机的任务需 `--enable_cameras`。README 目前仅为完整 Replace 提供 PPO 配置；子任务存在不代表每个都配好同一训练入口。
 
 GR00T 服务需外部 PolicyServer 与授权权重；遥操作需要额外 SONIC/VR 栈。优先从八个有成功示范的子任务排查接口，再研究攀爬与持续技能切换。本次只核查源码和文档，未运行 Isaac 仿真。
@@ -123,6 +126,8 @@ GR00T N1.7 零样本、zero、random 在十二个子任务、各四个布局种�
 四项攀爬可达性未充分证明，三组已发布自主基线均未完成子任务。仿真灯泡连接、独立子任务 reset 与真机接触仍有差距；当前结果不能外推为真机自动攀梯换灯。公开的是代码、资产与 rollout，不是已经训练成功的全程控制器。
 
 ## 关联页面
+
+- [人形步行](../tasks/humanoid-locomotion.md)：对照以人形接触能力为中心的步行与攀爬约束。
 
 - [遥操作](../tasks/teleoperation.md) — 延伸阅读，理解操作员与机器人之间的控制接口。
 - [Loco-Manipulation](../tasks/loco-manipulation.md)

@@ -1,4 +1,5 @@
 ---
+original: ../../sources/papers/inbound-health-200-r185-paper-better-curriculum.md
 type: entity
 tags:
   - paper
@@ -7,7 +8,7 @@ tags:
   - demonstration
   - act
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 arxiv: "2609.25887"
 related:
   - ../methods/imitation-learning.md
@@ -16,6 +17,7 @@ related:
   - ./paper-me-dex-1-0.md
   - ../overview/collab-wm-12-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound-health-200-r185-paper-better-curriculum.md
   - ../../sources/papers/better-curriculum_arxiv_2609_25887.md
   - ../../sources/sites/better-curriculum.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md
@@ -102,6 +104,8 @@ flowchart TD
 
 ## 参考来源
 
+- [一手资料核对](../../sources/papers/inbound-health-200-r185-paper-better-curriculum.md)。表 1 同对象同配方：使用由触觉控制器塑形的演示，ACT 在策略单独部署时稳定 19/20；视觉筛选手工演示对照为 3/20。 把仲裁器加给手工对照后稳定 10/20，但掉落仍是 6/20；采集时塑形和部署时加仲裁器不是同一个干预。
+
 - [better-curriculum_arxiv_2609_25887.md](../../sources/papers/better-curriculum_arxiv_2609_25887.md)
 - [wechat_embodied_station_12_papers_collab_wm_2026-09-23.md](../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md)
 - [arXiv:2609.25887](https://arxiv.org/abs/2609.25887)
@@ -113,3 +117,13 @@ flowchart TD
 - [arXiv PDF](https://arxiv.org/pdf/2609.25887)
 - [项目页](https://shayfeng.github.io/better-curriculum/)
 
+
+
+## 工程实践
+
+以[一手资料核对](../../sources/papers/inbound-health-200-r185-paper-better-curriculum.md)为基准，先核对实验或接口配置，再比较结果。把仲裁器加给手工对照后稳定 10/20，但掉落仍是 6/20；采集时塑形和部署时加仲裁器不是同一个干预。
+
+
+## 局限与风险
+
+把仲裁器加给手工对照后稳定 10/20，但掉落仍是 6/20；采集时塑形和部署时加仲裁器不是同一个干预。

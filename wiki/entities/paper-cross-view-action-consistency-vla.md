@@ -1,4 +1,5 @@
 ---
+original: ../../sources/papers/inbound-health-200-r194-paper-cross-view-action-consistency-vla.md
 type: entity
 tags:
   - paper
@@ -6,12 +7,13 @@ tags:
   - camera-robustness
   - flow-matching
 status: complete
-updated: 2026-09-19
+updated: 2026-12-12
 arxiv: "2608.06965"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md
 sources:
+  - ../../sources/papers/inbound-health-200-r194-paper-cross-view-action-consistency-vla.md
   - ../../sources/papers/cross-view-action-consistency-vla_arxiv_2608_06965.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
 summary: "相机鲁棒流式 VLA：仅用场景 RGB+语言+本体，屏蔽腕部相机；对正常与扰动视角渲染同一机器人状态并约束流匹配速度一致，提升未见相机位姿成功率。"
@@ -110,6 +112,8 @@ flowchart TD
 
 ## 参考来源
 
+- [一手资料核对](../../sources/papers/inbound-health-200-r194-paper-cross-view-action-consistency-vla.md)。表 1 同一批重渲染数据、相同训练预算：三种子均值在 camera track 从 79.8±0.8% 变为 87.2±0.4%，标称相机两行均值同为 95.0%。 这里隔离的是同一状态重渲染视角的动作流约束；不能据此证明任意摄像机安装或遮挡变化均可泛化。
+
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part1.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md)
 - [arXiv:2608.06965](https://arxiv.org/abs/2608.06965)
 - [arXiv PDF](https://arxiv.org/pdf/2608.06965)：已通读方法部分（实验与附录以略读为准）：§1 引言、§3 Cross-View Action-Flow Consistency、§4.1 实验设置、§4.2 主结果
@@ -118,3 +122,13 @@ flowchart TD
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2608.06965)
+
+
+## 工程实践
+
+以[一手资料核对](../../sources/papers/inbound-health-200-r194-paper-cross-view-action-consistency-vla.md)为基准，先核对实验或接口配置，再比较结果。这里隔离的是同一状态重渲染视角的动作流约束；不能据此证明任意摄像机安装或遮挡变化均可泛化。
+
+
+## 局限与风险
+
+这里隔离的是同一状态重渲染视角的动作流约束；不能据此证明任意摄像机安装或遮挡变化均可泛化。

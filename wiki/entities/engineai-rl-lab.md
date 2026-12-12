@@ -1,8 +1,9 @@
 ---
+original: ../../sources/notes/inbound-health-200-r168-engineai-rl-lab.md
 type: entity
 tags: [whole-body-tracking, humanoid, rl, hmi-opensource-table, repo, engineai]
-status: draft
-updated: 2026-11-18
+status: complete
+updated: 2026-12-12
 summary: "engineai_rl_lab：单段参考轨迹进入Isaac Lab的PPO跟踪任务，PM01与T800配置特权Critic、失败片段采样和全身奖励。T800额外随机化执行延迟，导出的MNN策略可接配套SDK，但仓库没有VAE与扩散阶段。"
 related:
   - ../concepts/whole-body-control.md
@@ -10,6 +11,7 @@ related:
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/hmi-opensource-projects-coverage.md
 sources:
+  - ../../sources/notes/inbound-health-200-r168-engineai-rl-lab.md
   - ../../sources/repos/engineai-rl-lab.md
   - ../../sources/repos/humanoid-motion-intelligence.md
   - ../../sources/repos/engineai_rl_lab.md
@@ -123,6 +125,8 @@ sequenceDiagram
 - [开源主表覆盖索引](../queries/hmi-opensource-projects-coverage.md)
 
 ## 参考来源
+
+- [一手资料核对](../../sources/notes/inbound-health-200-r168-engineai-rl-lab.md)。作者说明开发基于 Isaac Lab 2.3.2 指定提交，并把大型资产下载与 Python 包安装分开；PM01 与 T800 各有训练环境。 不把不同 Isaac 版本视为即插即用；训练环境、参考动作结构和 MuJoCo 重放均须匹配。
 
 - [engineai_rl_lab 源码归档](../../sources/repos/engineai_rl_lab.md)（<https://github.com/engineai-robotics/engineai_rl_lab>）
 

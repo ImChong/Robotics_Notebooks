@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, mbzuai, pku, tsinghua, 3d-reconstruction, foundation-model, slam, streaming-perception, pose-estimation, open-source]
 status: complete
-updated: 2026-09-24
+updated: 2026-12-12
 arxiv: "2609.15795"
 code: https://github.com/RCL-Robotics/SURE-map
 related:
@@ -16,7 +16,9 @@ related:
   - ../overview/vggt-geometric-state-survey.md
   - ../overview/navigation-slam-autonomy-stack.md
   - ../queries/robot-perception-stack-selection-loop.md
+original: ../../sources/papers/health-next200-131-sure-map.md
 sources:
+  - ../../sources/papers/health-next200-131-sure-map.md
   - ../../sources/papers/sure_map_arxiv_2609_15795.md
   - ../../sources/sites/sure-map-mingkai-liu-github-io.md
   - ../../sources/repos/sure-map.md
@@ -188,6 +190,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文核对](../../sources/papers/health-next200-131-sure-map.md)
+
 - [SURE-Map 论文摘录](../../sources/papers/sure_map_arxiv_2609_15795.md)
 - [SURE-Map 项目页归档](../../sources/sites/sure-map-mingkai-liu-github-io.md)
 - [SURE-Map 官方仓库](../../sources/repos/sure-map.md)
@@ -200,3 +204,9 @@ sequenceDiagram
 - 演示视频：<https://www.youtube.com/watch?v=vIKJFzLCtMc>
 - LingBot-Map 骨干：<https://github.com/Robbyant/lingbot-map>
 - FlashInfer：<https://github.com/flashinfer-ai/flashinfer>
+
+## 原文核对：评测口径
+
+表 II 的 VBR 平均 ATE-RMSE 由 LingBot-Map 31.37 m 到 SURE-Map 28.58 m，加入回环后作者报告 22.12 m。
+
+ATE 只量轨迹误差；静态深度、稠密重建和动态障碍下可靠性需另外评价。

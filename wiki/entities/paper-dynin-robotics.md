@@ -7,7 +7,7 @@ tags:
   - diffusion
   - manipulation
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.13053"
 code: https://github.com/AIDASLab/Dynin-Robotics
 related:
@@ -15,7 +15,10 @@ related:
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
   - ../overview/vla-tamp-planning-11-papers-technology-map.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-204.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-204.md
   - ../../sources/papers/dynin-robotics_arxiv_2609_13053.md
   - ../../sources/repos/dynin-robotics.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
@@ -99,6 +102,20 @@ sequenceDiagram
 2. 开源结论：**已开源** — 以项目页实际链接为准（入库日 2026-09-14）。
 3. 横向对照见 [11 篇技术地图](../overview/vla-tamp-planning-11-papers-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 工程实践
+
+统一 FR3 工作区和操作协议，把依赖语言约束的任务与同场景自由任务分开报告。
+
+## 局限与风险
+
+优势并非每一列都成立；同一工作区内的四种任务条件不证明跨机器人等效。
+
+### 原文核对：证据与适用边界
+
+四条件真机宏平均 78.4%，π0.5 为 76.9%；按颜色顺序叠放是 68.5% 对 64.0%，但自由叠放是 62.0% 对 63.5%。
+
+优势并非每一列都成立；同一工作区内的四种任务条件不证明跨机器人等效。
+
 ## 关联页面
 
 - [11 篇技术地图](../overview/vla-tamp-planning-11-papers-technology-map.md)
@@ -107,6 +124,8 @@ sequenceDiagram
 - [Manipulation](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-204.md)
 
 - [dynin-robotics_arxiv_2609_13053.md](../../sources/papers/dynin-robotics_arxiv_2609_13053.md)
 - [wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md](../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md)

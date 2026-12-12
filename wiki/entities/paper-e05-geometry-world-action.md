@@ -3,7 +3,7 @@ type: entity
 project_id: e05-geometry-world-action
 tags: [paper, robotics, world-model, manipulation]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 arxiv: "2610.36011"
 project_url: https://www.x-era.ai/e05/index.html
 code: https://github.com/X-EraAI/e05
@@ -12,11 +12,13 @@ related:
   - ../tasks/manipulation.md
   - ./paper-rollback-world-model.md
 sources:
+  - ../../sources/papers/inbound-next200-094-paper-e05-geometry-world-action.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/papers/e05_arxiv_2610_36011.md
   - ../../sources/sites/e05_project.md
   - ../../sources/repos/e05.md
 summary: "E0.5 用 3D 基础模型联合预测未来几何与动作，探索几何原生世界动作建模。"
+original: ../../sources/papers/inbound-next200-094-paper-e05-geometry-world-action.md
 ---
 
 # E0.5：几何原生世界动作模型
@@ -159,6 +161,12 @@ sequenceDiagram
 - **论文未给出独立的局限章节**：以上条目为依据正文与附录整理，不代表作者的完整自我评估。
 - **部署风险**：具身预训练 VGGT 权重与处理后数据体积大（官方 README 称处理后 RoboTwin 数据约 378 GiB），且 VGGT-Omega 含非商业研究条款，商用前须核实许可。
 
+## 一手资料复核
+
+表 1 在 XPolicyLab RoboTwin clean-only 后训练下，E0.5 清洁/扰动分别 89.30%/79.90%，平均 84.60%。标为 3.14B 的是策略核心，不包含冻结文本编码器、VAE 等全部部件。
+
+该表是仿真扰动口径，不能用成全部真机任务的平均结果，也不能按策略核心估算全系统显存。
+
 ## 关联页面
 
 - [世界动作模型](../concepts/world-action-models.md)
@@ -170,6 +178,8 @@ sequenceDiagram
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-094-paper-e05-geometry-world-action.md)
 - [E0.5 论文摘录](../../sources/papers/e05_arxiv_2610_36011.md)（arXiv:2610.36011 全文已于 2026-11-06 通读）
 - [官方仓库记录](../../sources/repos/e05.md)
 - [项目主页记录](../../sources/sites/e05_project.md)

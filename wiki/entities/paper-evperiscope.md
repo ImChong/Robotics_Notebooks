@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, perception, aerial, event-camera]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.11920"
 code: https://github.com/grasp-lyrl/evperiscope
 related:
@@ -11,7 +11,10 @@ related:
   - ../tasks/manipulation.md
   - ../overview/dexterous-wm-humanoid-14-papers-technology-map.md
   - ../overview/vla-tamp-planning-11-papers-technology-map.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-209.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-209.md
   - ../../sources/papers/evperiscope_arxiv_2609_11920.md
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
@@ -96,6 +99,20 @@ sequenceDiagram
 2. 开源结论：**已开源** — 以项目页实际链接为准（入库日 2026-09-11）。
 3. 横向对照见 [14 篇技术地图](../overview/dexterous-wm-humanoid-14-papers-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 工程实践
+
+评估时把定位误差、光照条件和是否使用外部状态信息作为三个单独记录字段。
+
+## 局限与风险
+
+单一平台和夜间辅助观测不能证明通用弱光自主能力。
+
+### 原文核对：证据与适用边界
+
+表 1 报相对定位 RMSE，不是自动停靠成功率；夜间试验用 GPS 辅助状态估计，白天对照与夜间条件不可直接混用。
+
+单一平台和夜间辅助观测不能证明通用弱光自主能力。
+
 ## 关联页面
 
 - [14 篇技术地图](../overview/dexterous-wm-humanoid-14-papers-technology-map.md)
@@ -107,6 +124,8 @@ sequenceDiagram
 - [微扫视启发事件相机（AMI-EV）](./paper-microsaccade-inspired-event-camera.md) — 事件相机传感器侧改造对照
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-209.md)
 
 - [evperiscope_arxiv_2609_11920.md](../../sources/papers/evperiscope_arxiv_2609_11920.md)
 - [wechat 14篇盘点](../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md)

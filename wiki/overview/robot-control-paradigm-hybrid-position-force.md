@@ -8,7 +8,7 @@ tags:
   - contact-rich
   - manipulation
 status: complete
-updated: 2026-07-18
+updated: 2026-12-12
 summary: "力控体系解决纯位置控制在接触时的冲击问题，涵盖阻抗、导纳、力位混合与直接力反馈。"
 related:
   - ../comparisons/robot-control-eight-paradigms-taxonomy.md
@@ -18,7 +18,9 @@ related:
   - ../methods/direct-force-feedback-control.md
   - ../overview/hub-contact-force-control.md
 sources:
+  - ../../sources/blogs/inbound-next200-067-robot-control-paradigm-hybrid-position-force.md
   - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+original: ../../sources/blogs/inbound-next200-067-robot-control-paradigm-hybrid-position-force.md
 ---
 
 
@@ -77,6 +79,12 @@ flowchart TD
 
 力传感噪声与延迟限制带宽；高刚度环境仍需准确环境模型或柔顺策略。
 
+## 一手资料复核
+
+混合控制示例是环境约束方向做力闭环、可运动方向跟踪位置；导纳另以测得外力映射成运动参考，不能与选择受约束子空间的混合方法视为同一件事。
+
+接触方向可能因姿态或环境切换，固定正交分轴只是示例，不代表任意曲面下稳定或已通过实机验证。
+
 ## 关联页面
 
 - [Impedance Control](../concepts/impedance-control.md)
@@ -84,9 +92,10 @@ flowchart TD
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/blogs/inbound-next200-067-robot-control-paradigm-hybrid-position-force.md)
 - [wechat_shenlan_robot_control_eight_paradigms.md](../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md) — 深蓝具身智能《机器人控制算法八大体系详解：从 PID 到强化学习》（<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>）
 
 ## 推荐继续阅读
 
 - 深蓝具身智能原文：<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>
-

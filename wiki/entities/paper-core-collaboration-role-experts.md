@@ -3,7 +3,7 @@ type: entity
 project_id: core-collaboration-role-experts
 tags: [paper, manipulation, multi-robot, mixture-of-experts, decentralized, imitation-learning, usyd, pair-lab]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.07752"
 project: https://aus.bot/research/core/
 venue: "arXiv 2026"
@@ -18,15 +18,21 @@ related:
   - ./paper-ae-vla-arm-wise-compositional.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound-next200-090-paper-core-collaboration-role-experts.md
   - ../../sources/papers/core_collab_role_experts_arxiv_2610_07752.md
   - ../../sources/sites/core-collab-role-experts-project.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
+original: ../../sources/papers/inbound-next200-090-paper-core-collaboration-role-experts.md
 ---
 
 # CoRE（Collaboration-Role Experts）
 
 **CoRE**（arXiv:2610.07752，Sydney PAIR Lab 的 Zhou / … / Weiming Zhi）研究**去中心化协同操作**：每个机器人运行同一网络，只用自己的视觉观测和本体感觉，没有任务提示、身份标签或机器人间通信；通过**协作角色专家 + 局部路由 + 无标签对齐损失**在共享参数里学出互补角色。注意：与 [paper-core.md](./paper-core.md)（另一篇同缩写的人形论文）无关。
+
+## 一句话定义
+
+CoRE 用共享合作策略和按角色路由的专家模块为多台机器人输出动作。
 
 ## 英文缩写速查
 
@@ -107,6 +113,12 @@ flowchart LR
 - 代码待发布。
 - 中心化回归 90.4 > CoRE 84.2，说明去中心化仍有信息损失。
 
+## 一手资料复核
+
+表 I 中一套 CoRE 策略在 DuoBench 为 47.6%、BiCoord 为 75.5%、RoboFactory 为 84.2%；中央回归基线在最后一个基准仍以 90.4% 更高。
+
+DuoBench 用 SSR，另外两项使用最多 100 次无重试的任务成功率，不能拼成单个总分。
+
 ## 关联页面
 
 - [Action Chunking（动作块输出）](../methods/action-chunking.md) — Transformer 输出动作块并以 CVAE 和角色路由训练，需核对局部观测、块时域及时间集成。
@@ -118,6 +130,8 @@ flowchart LR
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/papers/inbound-next200-090-paper-core-collaboration-role-experts.md)
 - [core_collab_role_experts_arxiv_2610_07752.md](../../sources/papers/core_collab_role_experts_arxiv_2610_07752.md)
 - [core-collab-role-experts-project.md](../../sources/sites/core-collab-role-experts-project.md) — 项目页核查
 - [frontier_manipulation_2026_10_05_10_09.md](../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md) — 周报线索

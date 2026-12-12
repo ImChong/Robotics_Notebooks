@@ -1,5 +1,11 @@
 # DriveVLM: DriveVLM: The Convergence of Autonomous Driving and Large Vision-Language Models（arXiv:2402.12289）
 
+- **核对范围：** [arXiv:2402.12289v5 全文](https://arxiv.org/pdf/2402.12289v5)（PDF 30 页）；§§1–7 与附录 A–C，重点核对表 2、表 6–9、车载双处理器配置和评估协议。
+- **通读：** 已完成
+
+**复核要点：** §6 的两颗 OrinX 分别运行高频端到端驾驶系统与低频 DriveVLM，作者报告后者平均推理 410 ms；这是指定部署的模型推理而非端到端制动时间，不能用离线碰撞指标或车载展示替代道路安全验收。
+
+
 > 来源归档（ingest）
 
 - **标题：** DriveVLM: The Convergence of Autonomous Driving and Large Vision-Language Models

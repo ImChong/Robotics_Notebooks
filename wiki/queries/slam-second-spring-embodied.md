@@ -1,14 +1,16 @@
 ---
+original: ../../sources/notes/inbound-health-200-r157-slam-second-spring-embodied.md
 type: query
 tags: [query, slam, vla, embodied-ai, salon]
 status: complete
-updated: 2026-09-04
+updated: 2026-12-12
 related:
   - ../methods/vla.md
   - ../overview/hub-state-estimation.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
   - ../overview/embodied-infra-2026-panorama.md
 sources:
+  - ../../sources/notes/inbound-health-200-r157-slam-second-spring-embodied.md
   - ../../sources/blogs/wechat_shenlan_slam_second_spring_2026-09-02.md
   - ../../sources/raw/wechat_shenlan_slam_second_spring_2026-09-02.md
 summary: "Query：具身时代 SLAM 该留什么？综合深蓝学院 2026-08-28 沙龙纪要与站内 VLA/状态估计页——VLA naive scaling 不是两年终局；SLAM 留时空基准，丢掉给人看的工程中间图。"
@@ -95,6 +97,8 @@ flowchart TD
 - [FOCUS 连续足部里程计](../entities/paper-focus-foot-observation-confidence.md)
 
 ## 参考来源
+
+- [一手资料核对](../../sources/notes/inbound-health-200-r157-slam-second-spring-embodied.md)。原文将定位、局部几何与长期地图的需求分开；能否不建图取决于机器人需要保留何种空间知识，不等于所有具身任务继续沿用传统 SLAM 完整流水线。 这是一次主题活动记录而非独立基准或嘉宾当前官方技术路线；选型仍要用实际任务、场景变化和恢复要求验证。
 
 - [wechat_shenlan_slam_second_spring_2026-09-02](../../sources/blogs/wechat_shenlan_slam_second_spring_2026-09-02.md)
 - [raw 抓取](../../sources/raw/wechat_shenlan_slam_second_spring_2026-09-02.md)

@@ -1,8 +1,9 @@
 ---
+original: ../../sources/notes/inbound-health-200-r151-humanoid-eight-capabilities-technology-map.md
 type: overview
 tags: [humanoid, perception, grasping, wbc, balance, vla, world-model, simulation, data, survey, mozhai]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 related:
   - ../concepts/humanoid-cognitive-reliability-gap.md
   - ../entities/humanoid-robot.md
@@ -28,6 +29,7 @@ related:
   - ../entities/figure-ai.md
   - ../concepts/open-x-embodiment.md
 sources:
+  - ../../sources/notes/inbound-health-200-r151-humanoid-eight-capabilities-technology-map.md
   - ../../sources/blogs/wechat_mozhai_humanoid_8_capabilities_2026-09-09.md
   - ../../sources/raw/wechat_mozhai_humanoid_8_capabilities_2026-09-09.md
 summary: "依据魔方AI空间 2026-09 长文，用「红杯入水槽」串起人形八大能力：感知/抓取/全身控制/平衡为身体底座，VLA/世界模型为智能中枢，数据/仿真为工程飞轮；主判断：Demo 只证明一次成功，真实部署看恢复、安全与跨场景成功率。"
@@ -37,8 +39,7 @@ summary: "依据魔方AI空间 2026-09 长文，用「红杯入水槽」串起�
 
 > **本页定位**：为微信公众号 [**魔方AI空间**](https://mp.weixin.qq.com/s/-33IGrRqnxM6ALuI5ynODg)（猫先生M · 【从零走向 AGI】系列）提供 **八大能力阅读坐标**；不复述厂商 Demo 细节，只保留 **能力分工、层间依赖、按缺口选入口** 与和本库实体页的挂接。与 [身体系统栈](./humanoid-rl-motion-control-body-system-stack.md)（42 篇 RL 综述视角）**互补**：本页更偏 **产业科普 + 全栈鸟瞰**。若关心 **VLA 已会抓仍缺「过马路」式认知可靠性**，见 [人形认知可靠性鸿沟](../concepts/humanoid-cognitive-reliability-gap.md)（**不同「八种能力」框架**，勿混读）。
 
-## 一句话观点
-
+## 一句话定义
 人形机器人把红杯放进水槽，难的不在「拿起」瞬间，而在 **看清—抓稳—全身协同—不摔—听懂任务—预判后果—靠数据与仿真持续纠错** 的整条链；VLA 与世界模型是身体 API 成熟后的加速器，不是跳过感知与接触控制的捷径。
 
 ## 英文缩写速查
@@ -54,7 +55,7 @@ summary: "依据魔方AI空间 2026-09 长文，用「红杯入水槽」串起�
 | OXE | Open X-Embodiment | 跨本体机器人演示数据协作项目 |
 | HOI | Human-Object Interaction | 人-物交互与操作数据语境 |
 
-## 为什么按「八大能力」而不是「单点 Demo」
+## 为什么重要
 
 文内用 **红杯入水槽** 动机：需识别杯位与朝向、规划抓取力、弯腰时防重心前冲、遇人避让再恢复。线上 Demo 常只展示几秒流畅片段；工厂与家庭更关心 **换一批物体、换一个场地、加一点干扰后还能不能把活干完**，以及出了问题能否自己恢复、与人共事是否安全。
 
@@ -185,6 +186,8 @@ Isaac Sim/Lab、RoboCasa、Habitat 覆盖物理、日常操作与空间导航等
 - [GR00T-WBC](../entities/gr00t-wholebodycontrol.md)
 
 ## 参考来源
+
+- [一手资料核对](../../sources/notes/inbound-health-200-r151-humanoid-eight-capabilities-technology-map.md)。作者把感知、抓取、全身控制和平衡归为基础能力，数据和仿真列作工程底座，世界模型和 VLA 列作智能中枢。 八项是阅读框架，不是统一打分标准；展示成功不替代物体、场地及干扰变化下的恢复、碰撞和延迟记录。
 
 - [魔方AI空间八大能力公众号归档](../../sources/blogs/wechat_mozhai_humanoid_8_capabilities_2026-09-09.md)
 - [公众号原文抓取](../../sources/raw/wechat_mozhai_humanoid_8_capabilities_2026-09-09.md)

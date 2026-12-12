@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, hardware, open-source, lerobot, huggingface, biped, robstride, sim2real]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 related:
   - ./lerobot.md
   - ./humanoid-robot.md
@@ -15,6 +15,7 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/repos/inbound-next200-081-lerobot-humanoid.md
   - ../../sources/blogs/wechat_lerobot_humanoid_open_stack_2026-09-28.md
   - ../../sources/repos/lerobot_humanoid_hardware.md
   - ../../sources/repos/lerobot_humanoid_runtime.md
@@ -22,6 +23,7 @@ sources:
   - ../../sources/repos/lerobot_humanoid_identification.md
   - ../../sources/repos/lerobot.md
 summary: "LeRobot Humanoid 是 Hugging Face 生态下的开源 12-DoF 双足平台（当前迭代无双臂）：四仓覆盖 BOM/CAD 制造、MuJoCo+CAN 运行时、MJLab RL 训练与 MJWarp 参数辨识，并可接入 LeRobot 采数与策略部署。"
+original: ../../sources/repos/inbound-next200-081-lerobot-humanoid.md
 ---
 
 # LeRobot Humanoid
@@ -155,6 +157,12 @@ LeRobot 主仓安装与硬件集成见 [官方文档](https://huggingface.co/doc
 - **预训练策略**：legged-zoo 明确 **no pretrained policies**；复现行走需自训或跟踪社区发布。
 - **辨识范围**：identification 仓 **不含** 真机延迟/采集全套工具，需与 runtime `data_acquisition` 等配合。
 
+## 一手资料复核
+
+运行时把 MuJoCo SimBipedalRobotController 和面向 CAN 的 BipedalRobotController 分开；模型 runner 支持 ONNX/Torch。硬件仓有独立 CAD/BOM，机械资产不等于已训练策略。
+
+当前平台为无臂 12-DoF 双足，不能按完整人形操作平台来选型；未自行调试真机。
+
 ## 关联页面
 
 - [Joint Actuator Parameter Identification（关节执行器参数辨识）](../methods/joint-actuator-parameter-identification.md) — MJWarp 参数辨识应和实际 12-DoF 本体、CAN 运行时及部署增益对齐，不能由 LeRobot 名称推断双臂能力。
@@ -168,6 +176,8 @@ LeRobot 主仓安装与硬件集成见 [官方文档](https://huggingface.co/doc
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/repos/inbound-next200-081-lerobot-humanoid.md)
 - [微信公众号策展归档：LeRobot Humanoid 开源栈](../../sources/blogs/wechat_lerobot_humanoid_open_stack_2026-09-28.md)
 - [lerobot-humanoid-hardware 归档](../../sources/repos/lerobot_humanoid_hardware.md)
 - [lerobot-humanoid-runtime 归档](../../sources/repos/lerobot_humanoid_runtime.md)

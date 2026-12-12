@@ -7,11 +7,16 @@ tags:
   - caa-cfd
   - cad
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "CAD CAE Copilot（armpro24-blip/cad-cae-copilot）是以自然语言生成 CAD/CAE 任务，使用 build123d 与 OpenCASCADE 创建真实可编辑几何，包含参数、稳定拓扑引用、确定性检查和 MCP 工具"
 sources:
+  - ../../sources/repos/inbound-next200-072-armpro24-blip-cad-cae-copilot.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/armpro24-blip-cad-cae-copilot.md
+original: ../../sources/repos/inbound-next200-072-armpro24-blip-cad-cae-copilot.md
+related:
+  - ../methods/parametric-cad-workflow.md
+  - ../methods/engineering-simulation-workflow.md
 ---
 
 # CAD CAE Copilot（armpro24-blip/cad-cae-copilot）
@@ -93,8 +98,17 @@ sequenceDiagram
 
 图依据：armpro24-blip/cad-cae-copilot@b98b4d5，读过 `README.md`、`aieng-ui/backend/pyproject.toml`、`aieng_workbench_mcp/__main__.py`、`app/mcp_server.py`、`app/main.py`、`app/runtime.py`、`app/routers/cad_live.py`、`app/cad_generation.py`（部分段落）。
 
+## 一手资料复核
+
+文档把最终交付组织成 .aieng 包，可包含 CAD、求解设定与验证证据；几何有效、仿真命令成功、选定约束是否通过，应作为不同检查。
+
+打包证据不等于外部工程认证，README 的示例和量化结果不能推及任意材料或工况。
+
 ## 关联页面
 
+
+- [parametric-cad-workflow](../methods/parametric-cad-workflow.md)
+- [engineering-simulation-workflow](../methods/engineering-simulation-workflow.md)
 - [CAE / CFD 代理工具项目总览](../overview/cae-cfd-agent-skills-landscape.md)
 - [AnkusDrive](./gchen19-ankusdrive.md)
 
@@ -103,6 +117,8 @@ sequenceDiagram
 
 ## 参考来源
 
+
+- [固定一手资料与原文核对](../../sources/repos/inbound-next200-072-armpro24-blip-cad-cae-copilot.md)
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/armpro24-blip-cad-cae-copilot.md)
 - [armpro24-blip/cad-cae-copilot 官方仓库](<https://github.com/armpro24-blip/cad-cae-copilot>)

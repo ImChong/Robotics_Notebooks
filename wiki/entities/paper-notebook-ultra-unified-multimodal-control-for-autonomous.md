@@ -27,6 +27,7 @@ sources:
   - ../../sources/repos/ultra-humanoid.md
   - ../../sources/papers/humanoid_pnb_ultra-unified-multimodal-control-for-autonomous.md
 summary: "ULTRA（arXiv:2603.03279，IROS 2026）：UIUC 开源的统一多模态 G1 loco-manipulation——RL 神经重定向规模化 OMOMO→机器人轨迹，privileged teacher 蒸馏为可吃稠密参考/稀疏目标/egocentric 点云的单一 student，RL finetune 后无测试时参考亦可 goal following。"
+original: ../../sources/papers/ultra_arxiv_2603_03279.md
 ---
 
 # ULTRA：统一多模态人形全身 loco-manipulation
@@ -145,6 +146,8 @@ sequenceDiagram
 
 ## 工程实践
 
+**原文复核（[arXiv:2603.03279v3 全文](https://arxiv.org/pdf/2603.03279v3)）：** v3 补充限制分别给出三类失败：重度遮挡使点云缺少关键几何信息，动捕标记遮挡令物体位姿抖动或漂移，不连续或当前接触下不可达的人类指令会令控制失稳。验收时按传感链与指令来源分别统计，不把同一套权重解释为任意输入下都可安全执行。
+
 | 项 | 建议 |
 |----|------|
 | 环境 | Python 3.8 + Isaac Gym Preview 4 + `requirements.txt`；sim2sim 另装 MuJoCo |
@@ -179,6 +182,18 @@ sequenceDiagram
 - 方法栈：[Imitation Learning](../methods/imitation-learning.md)、[Reinforcement Learning](../methods/reinforcement-learning.md)、[DAgger](../methods/dagger.md)
 - 同机构线：[InterPrior](./paper-interprior.md)、[InterMimic（BFM-15）](./paper-bfm-15-intermimic.md)
 - Paper Notebooks 索引：[04_Loco-Manipulation_and_WBC](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)
+
+## 关联页面
+
+- [模仿学习](../methods/imitation-learning.md)：蒸馏时需区分教师轨迹分布与实际闭环访问状态。
+
+## 局限与风险
+
+v3 补充限制分别给出三类失败：重度遮挡使点云缺少关键几何信息，动捕标记遮挡令物体位姿抖动或漂移，不连续或当前接触下不可达的人类指令会令控制失稳。验收时按传感链与指令来源分别统计，不把同一套权重解释为任意输入下都可安全执行。
+
+## 推荐继续阅读
+
+[移动操作](../tasks/loco-manipulation.md)说明底盘、上肢与可达空间之间的约束，可对照本文稀疏目标控制设置。
 
 ## 参考来源
 
