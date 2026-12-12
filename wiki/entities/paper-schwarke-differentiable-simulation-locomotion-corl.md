@@ -6,12 +6,14 @@ tags:
   - locomotion
   - sim2real
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2404.02887"
 related:
   - ../comparisons/sim2real-four-routes-identifiability.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/papers/freedof_sim2real_41_schwarke-differentiable-simulation-locomotion-corl.md
 sources:
   - ../../sources/papers/freedof_sim2real_41_schwarke-differentiable-simulation-locomotion-corl.md
   - ../../sources/papers/freedof_sim2real_44_catalog.md
@@ -95,6 +97,14 @@ flowchart TD
 1. 文内角色：可微仿真 路线上的参考节点，非重复 arXiv 页面。
 2. 机制要点：兼顾梯度信息量与物理保真的接触模型 + 端到端策略优化。…
 3. 部署/复现前请对照原文与项目页，勿直接外推公众号数字。
+
+## 局限与风险
+
+表 1 硬接触评估中，软接触训练的策略回报 325±250、时长 1.58±1.15 s；平滑接触训练为 2255±99、9.73±0.25 s，是真机前的模型对照。
+
+## 工程实践
+
+作者将可微仿真训练策略转到 ANYmal D；SHAC 的样本利用率与更贵的单迭代时间要分别比较，简单 PD 驱动模型也不保证高精度机型迁移。
 
 ## 关联页面
 

@@ -3,7 +3,7 @@ type: entity
 project_id: ragnarok-radar-visual-kinematic-inertial-slam
 tags: [paper, quadruped, slam, state-estimation, radar, legged-robot, visual-inertial, spot, snu, tum, eth]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-12
 arxiv: "2610.11531"
 code: https://github.com/hanjun815/RAGNAROK
 project: https://ragnarok-rvki-slam.github.io/RAGNAROK/
@@ -15,6 +15,7 @@ related:
   - ../methods/lidar-odometry-fusion.md
   - ./paper-dsert-roll.md
   - ../comparisons/kalman-filter-vs-optimization-based-estimation.md
+original: ../../sources/papers/ragnarok_arxiv_2610_11531.md
 sources:
   - ../../sources/papers/ragnarok_arxiv_2610_11531.md
   - ../../sources/sites/ragnarok-rvki-slam.md
@@ -191,6 +192,14 @@ sequenceDiagram
 - **计算：** 大回环优化 589.3 ms；SLAM 变体需要 GPU 做深度融合。
 - **开源：** 已开源但数据需申请；项目页发布状态文字滞后。
 - **项目页汇总数字**（ATE 1.172 → 0.379 m，−67.7%）与论文表口径不同，选型引用请以论文表为准。
+
+### 复现时区分的接口
+
+公开 Co-RaL/GaRLILEO 无相机，这些结果只评 RKI；与自采 Spot 的全模态 SLAM 口径分开。
+
+### 原文证据核对
+
+Terrace 并行前后端 49.5 ms/帧、端到端输出延迟 105.5 ms，15 Hz 相机输入丢一帧；FloorGyre 64.8 ms/帧、回环平均 589.3 ms。吞吐和尾时延不能互换。
 
 ## 关联页面
 

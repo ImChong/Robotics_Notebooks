@@ -11,17 +11,20 @@ tags:
   - isaac-ros
   - multi-camera
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 arxiv: "2506.04359"
 venue: "arXiv 2025"
 code: https://github.com/nvidia-isaac/cuVSLAM
 related:
+  - ../methods/lidar-odometry-fusion.md
+  - ../methods/robot-visual-perception.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
   - ../overview/navigation-slam-autonomy-stack.md
   - ./isaac-ros-visual-slam.md
   - ./isaac-ros-nvblox.md
   - ./orb-slam3.md
   - ./paper-ultra-fusion-multi-sensor-slam.md
+original: ../../sources/papers/cuvslam_arxiv_2506_04359.md
 sources:
   - ../../sources/papers/cuvslam_arxiv_2506_04359.md
   - ../../sources/sites/nvidia-cuvslam.md
@@ -70,7 +73,7 @@ summary: "cuVSLAM（arXiv:2506.04359，NVIDIA）：CUDA 加速模块化 VSLAM，
 - **工程免调参叙事：** 库内算法 **默认自适应**，复现门槛主要是 **标定 + rig 描述**（与 ORB-SLAM3 / OpenVINS 的手动调参文化形成对比）。
 - **性能主张：** 技术报告称 **KITTI 平均轨迹误差 <1%**、**EuRoC 位置误差 <5 cm**，并在 Jetson 上 **实时**；Multi-Stereo 在难序列上优于单立体（见论文 §3）。
 
-## 方法与核心结构
+## 核心原理
 
 | 模块 | 作用 |
 |------|------|
@@ -181,6 +184,14 @@ sequenceDiagram
 1. **混淆 cuVSLAM 与 isaac_ros_visual_slam** — 后者是 **ROS 2 封装**，算法库是 **cuVSLAM**。
 2. **以为单目可米级绝对尺度** — Mono 模式 **尺度模糊**，需立体 / 深度 / VI 或外部尺度。
 3. **忽略同步** — Multicamera 联合 PnP 需要 **时间对齐** 的多路图像。
+
+### 复现时区分的接口
+
+前端里程计连续性与闭环后全局图一致性不同；反馈给控制器前先确认使用的是连续 odom 还是允许跳变的 map 坐标，并区分 ROS 封装和底层算法。
+
+### 原文证据核对
+
+§3.1 表 1 的 Track 调用只测跟踪函数；Orin AGX 64GB MAXN 上立体 1.8 ms、立体惯性 3.8 ms、单目深度 15.1 ms，不能当作相机到 ROS 位姿的尾时延。
 
 ## 关联页面
 

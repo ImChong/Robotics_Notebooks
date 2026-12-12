@@ -6,9 +6,11 @@ tags:
   - contact-model
   - sim2real
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2110.00541"
 related:
+  - ../tasks/humanoid-locomotion.md
+  - ../methods/model-based-rl.md
   - ../comparisons/sim2real-four-routes-identifiability.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
   - ../concepts/sim2real.md
@@ -17,6 +19,7 @@ sources:
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 summary: "用方块抛落与 Cassie 跳跃落地真机冲击数据检验 Drake/MuJoCo/Bullet。"
+original: ../../sources/papers/freedof_sim2real_21_acosta-validating-simulators-real-world-impacts.md
 ---
 
 # Validating robotics simulators on real-world impacts
@@ -74,7 +77,7 @@ flowchart TD
 
 ## 源码运行时序图
 
-**不适用（待核实）** — 截至 2026-09-20 以项目页/论文 Code availability 为准；入库未核验可运行入口。
+**不适用**：这张页仅核对论文中的系统标定与误差协议，不将图表解释成软件已复跑。
 
 
 ## 实验与评测
@@ -106,6 +109,18 @@ flowchart TD
 - [Sim2Real](../concepts/sim2real.md)
 - [Sim2Real Joint SysID Experiment Design（关节动力学辨识实验设计）](../methods/sim2real-joint-sysid-experiment-design.md) — 对照辨识实验设计中的参数纠缠问题；本文辨识对象是接触参数，不能直接照搬单关节实验。
 - [Locomotion](../tasks/locomotion.md) — Cassie 落地冲击是足式任务的验证场景，结论需与方块抛落实验分开解释。
+
+## 工程实践
+
+接触项先按系统和冲击时间窗标定；无滑移的 Cassie 记录不能识别动摩擦。方块落在不同面会放大转角方差，分别检查平动、转动和碰撞持续时间。
+
+## 局限与风险
+
+两种系统不足以给出引擎通用排名；Cassie 某些后跟先着地记录，点接触近似未捕捉接触斑的法向力矩。
+
+### 固定版本证据
+
+方块位置误差（边长归一化）Drake 13.5%、Bullet 14.9%、MuJoCo 25.1%；Cassie 是另一协议，比较 Drake/MuJoCo 骨盆速度与关节速度，不能把方块排名外推。
 
 ## 参考来源
 

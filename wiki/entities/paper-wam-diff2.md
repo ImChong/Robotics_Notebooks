@@ -12,6 +12,8 @@ arxiv: "2608.01035"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md
+original:
+  - ../../sources/papers/wam-diff2_arxiv_2608_01035.md
 sources:
   - ../../sources/papers/wam-diff2_arxiv_2608_01035.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
@@ -75,8 +77,10 @@ flowchart TD
 
 ## 实验与评测
 
+**原文核对：** v4 报告 22.7→1.5 ms/token 的解码路径，并同时报告 NAVSIM v1 的 87.44 PDMS；二者口径既非完整轨迹规划延迟，也非公共道路测试。
+
 - **文内口径：** NAVSIM、Bench2Drive、LingoQA、DriveBench、COCO
-- **读法：** 本页为 [公众号策展](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md) 摘要；逐项指标以 **原文 PDF** 为准。
+- **读法：** [公众号策展](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md) 只作发现线索；量化结论以本页所列的原文版本与试验设置为准。
 
 ## 与其他工作对比
 
@@ -96,6 +100,14 @@ flowchart TD
 1. 核心贡献：层次 AR→扩散蒸馏的高效智驾 VLA：分块适配/蒸馏/跨尺度整模蒸馏，将自回归预训练转为离散扩散 VLA，并行解码减轻暴露偏差。
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [技术地图](../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md)，避免与同 arXiv 重复造页。
+
+## 工程实践
+
+做选型时把块大小、去噪步数和推理后端固定，分别对齐输出任务的量测；端到端预算应另纳入输入预填充和后处理。
+
+## 局限与风险
+
+离散动作 token 可能有量化误差；语义能力受训练教师约束。公开数据基准不能推出真实驾驶安全结论。
 
 ## 关联页面
 

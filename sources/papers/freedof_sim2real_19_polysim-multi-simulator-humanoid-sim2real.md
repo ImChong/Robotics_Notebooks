@@ -1,5 +1,8 @@
 # PolySim: bridging the sim-to-real gap for humanoid control via multi-simulator dynamics randomization
 
+- **核对范围：** [arXiv 2510.01708v3 PDF](https://arxiv.org/pdf/2510.01708v3)，共 8 页；核对§I–VI、表 I–II、图 1–7 及参考文献。
+- **通读：** 已完成
+
 > 来源归档（paper / 自由度FreeDof Sim2Real 44 篇参考文献 [19/44]）
 
 - **标题：** PolySim: bridging the sim-to-real gap for humanoid control via multi-simulator dynamics randomization
@@ -22,3 +25,9 @@
 - [paper-polysim-multi-simulator-humanoid-sim2real](../../wiki/entities/paper-polysim-multi-simulator-humanoid-sim2real.md)
 - [freedof-sim2real-44-papers-technology-map](../../wiki/overview/freedof-sim2real-44-papers-technology-map.md)
 - [sim2real-four-routes-identifiability](../../wiki/comparisons/sim2real-four-routes-identifiability.md)
+
+## 复核补记 · 2026-12-12
+
+- 表 I 同任务的未见 MuJoCo 中三训练引擎为 56.4%，单 Isaac Gym 为 50.0%；不同单引擎差异大，不能说多引擎配置对每格平均指标均最优。
+- 复现时先对齐关节参数、接触、控制周期与奖励、终止语义，然后记录模拟器混合比例以及未知引擎是否真的不进训练。真实部署展示不能替代正交的仿真对照组。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-polysim-multi-simulator-humanoid-sim2real.md)。

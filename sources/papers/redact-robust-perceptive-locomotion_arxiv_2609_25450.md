@@ -1,5 +1,8 @@
 # REDACT（arXiv:2609.25450）
 
+- **核对范围：** [arXiv 2609.25450v1 PDF](https://arxiv.org/pdf/2609.25450v1)，共 8 页；核对§I–V、算法 1、表 I–IV、图 1–6 和参考文献。
+- **通读：** 已完成
+
 > 来源归档（paper）
 
 - **标题：** REDACT: Robust Perceptive Locomotion under Unseen Visual Corruption
@@ -29,3 +32,9 @@
 - [项目页与资料状态](../sites/redact-gatjungk-github-io.md)
 - [项目网站源码仓](../repos/gatjungk-redact.md)
 - [策展周更](../blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md)
+
+## 复核补记 · 2026-12-12
+
+- 表 IV 的四种真机场景依次 5/5、5/5、7/10、7/10；未执行的对照标为缺测，不能当作失败。表 II 同时报告 SR 检查点全通过与 MXD 完成比例。
+- 保持干净观测训练与测试期腐蚀的边界；阈值过滤若会移除超过 18 个单元，降级只去掉得分最高的 6 个，仍可能保留坏证据。应报告每类损坏单项，不将 Perlin 与高斯合并成一次泛化保证。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-redact-robust-perceptive-locomotion.md)。

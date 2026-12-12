@@ -1,5 +1,11 @@
 # VLA Depth Decodability（arXiv:2608.08904）
 
+- **原文版本：** [arXiv:2608.08904v2 PDF](https://arxiv.org/pdf/2608.08904v2)
+- **核对范围：** 17 页原文；重点 §3.2–3.3、§4.1–4.3、表 2–3、§5 和附录的逐层读数与探针设置。
+- **通读：** 已完成
+
+**复核要点：** Molmo2-ER 与 MolmoAct2-LIBERO 在相同 LIBERO 帧上用容量配平的探针比较；表 2 的 L35 深度 δ₁ 为 0.752 / 0.506，末段斜率在两者间反向。
+
 > 来源归档（paper）
 
 - **标题：** VLA Depth Decodability

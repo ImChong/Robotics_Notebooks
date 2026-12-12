@@ -6,16 +6,19 @@ tags:
   - manipulation
   - contact-rich
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.37582"
 project: https://ego-thumb.github.io/
 code: https://github.com/JayeFu/ego_thumb_firmware
 related:
   - ../tasks/manipulation.md
+  - ../methods/imitation-learning.md
   - ../concepts/contact-rich-manipulation.md
   - ../concepts/dexterous-kinematics.md
   - ../concepts/tactile-sensing.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original:
+  - ../../sources/papers/egothumb_arxiv_2610_37582.md
 sources:
   - ../../sources/papers/egothumb_arxiv_2610_37582.md
   - ../../sources/repos/egothumb.md
@@ -82,6 +85,14 @@ sequenceDiagram
 ## 与其他工作对比
 
 - 横向索引见 [潜在动作、免渲染事件仿真与机器人评测：具身智能小站 10-28 期 59 篇阅读坐标](../overview/embodied-station-2026-10-28-59-papers-technology-map.md)；同 arXiv 不重复造页。
+
+## 工程实践
+
+在部署前先校准图像裁剪区域和传感器时延；论文表 IV 改动单项时保持数据与模型不变，去掉任一环节都使该测试从 0.7 降到 0。
+
+## 局限与风险
+
+长时任务、较大起止位置变化和快速手部运动仍有困难；每条件十次二元试验不能衡量抓握时机、舒适度或轨迹平滑性。
 
 ## 结论
 

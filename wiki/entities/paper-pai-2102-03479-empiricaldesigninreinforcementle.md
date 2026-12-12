@@ -1,139 +1,104 @@
 ---
 type: entity
-tags: [curated-index, physical-ai, awesome-physical-ai, paper, paper]
+tags: [curated-index, physical-ai, awesome-physical-ai, paper]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2304.01315"
-summary: "Guidance on experimental design choices that materially affect reported results."
+summary: "明确性能假设后再选择对照、评价指标、训练预算和统计单位，避免把一次系统演示当成算法因果证据。"
 related:
+  - ../methods/reinforcement-learning.md
+  - ../methods/policy-optimization.md
   - ../entities/awesome-physical-ai-natnew.md
   - ../overview/awesome-physical-ai-technology-map.md
   - ../methods/vla.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/papers/pai-audit-2304-01315.md
 sources:
+  - ../../sources/papers/pai-audit-2304-01315.md
   - ../../sources/papers/pai_awesome_2102_03479_empirical-design-in-reinforcement-le.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
 ---
 
-# Empirical Design in Reinforcement Learning
-
-**Empirical Design in Reinforcement Learning** 收录于 awesome-physical-ai（natnew）**第 108/384** 条，分组 **Evaluation Methodology**。本页是 **清单索引**：给出它在清单中的位置与官方入口，细节以官方文档 / 原文为准。
+# 强化学习的经验实验设计 | Empirical Design in Reinforcement Learning
 
 ## 一句话定义
 
-Guidance on experimental design choices that materially affect reported results.
+明确性能假设后再选择对照、评价指标、训练预算和统计单位，避免把一次系统演示当成算法因果证据。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| PAI | Physical AI | 具身/物理智能策展主题 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| RFM | Robotics Foundation Model | 机器人基础模型 |
-| Sim2Real | Simulation to Real | 仿真到真机迁移 |
+|---|---|---|
+| RL | Reinforcement Learning | 交互式强化学习 |
+| CI | Confidence Interval | 估计不确定性的置信区间 |
+| AUC | Area Under the Curve | 学习曲线下面积 |
 
 ## 为什么重要
 
-- Guidance on experimental design choices that materially affect reported results.
-- 想横向对照同一分组的其他工作，可以从 [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md) 逐条展开。
-- 两份清单合并去重：同一条目只有这一页，出处见下方「参考来源」。
+与仅汇报最高奖励或最佳种子的做法相比，这种协议能暴露调参偏差和跨任务聚合的脆弱性。
+
+## 核心机制（归纳）
+
+作者把训练中的在线曲线、冻住策略后的独立评估和模型选择区分开。跨环境用尺度兼容的统计聚合；训练种子对应独立实验重复，同一训练种子下的多条回放不是额外的独立训练。
 
 ## 流程总览
 
 ```mermaid
-flowchart TD
-  INTRO["1 引言：区分「科学研究」与「工程系统演示」；本文是 RL 实验设计的 cookbook"] --> S2
-  subgraph S2["2 Observational experiments（单个智能体 × 单个环境）"]
-    S21["2.1 实验一：一个演示"] --> S22["2.2 刻画性能的变化"]
-    S22 --> S23["2.3 分布很重要"]
-    S23 --> S24["2.4 报告性能变化"]
-    S24 --> S25["2.5 报告性能估计的置信度"]
-    S25 --> S26["2.6 真的需要更多次运行吗"]
-    S26 --> S27["2.7 决定实验长度"]
-  end
-  S2 --> S3["3 处理超参数：敏感性 / 理想化性能 / 面向部署的评估"]
-  S3 --> S4["4 比较多个算法：设计者诅咒、校准基线、排名、显著性比较"]
-  S4 --> S5["5 选择环境：诊断环境 / 基准环境 / 新环境不一定更好"]
-  S5 --> S6["6 案例研究：重新评估已有工作"]
-  S6 --> S7["7 RL 实验中的常见错误"]
-  S7 --> S8["8 结论"]
+flowchart LR
+  A["写可证伪假设"]
+  B["统一训练与调参预算"]
+  C["按独立种子测量"]
+  D["分任务汇报效应和区间"]
+  A --> B --> C --> D
 ```
-
-图依据：论文 §1 末段的章节路线图（Introduction 中「We begin by discussing ... We conclude with ... Section 7」）与 Fig. 1（两阶段比较流程图）所链接的各节；节标题取自正文。属教程文章组织结构图，不含实验结论。
 
 ## 核心信息
 
 | 字段 | 内容 |
-|------|------|
-| 编号 | 108/384 |
-| 分组 | Evaluation Methodology |
-| 来源清单 | natnew |
-| 主链接 | <https://arxiv.org/abs/2304.01315> |
+|---|---|
+| 作者 | Andrew Patterson、Samuel Neumann、Martha White、Adam White |
 | arXiv | 2304.01315 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Guidance on experimental design choices that materially affect reported results.
-
-本页不复述论文公式与完整实验表；工程落地请回到原文 / 项目页，并对照站内 VLA、Sim2Real 或任务页。
+| 原文 | [核对版本](https://jmlr.org/papers/volume25/23-0183/23-0183.pdf) |
+| 策展入口 | [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md) |
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2304.01315) 为准。
-- 横向对照请回到 [技术地图](../overview/awesome-physical-ai-technology-map.md) 同分组条目。
+这是方法学论文；作者通过统计与实证例子说明性能变化、稳定性和调参的影响，并不提供机器人成功率榜单。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比，只给出清单坐标。
-- 与站内 **深度论文实体** 的分界：深度页承载机构、实验表与源码运行时序；本页只承载清单导读锚点。同一 arXiv 若已存在深度页，应以深度页为准。
-- 两份同名清单可能对同一工作给出不同链接（项目页 / arXiv / GitHub）；以本页主链接与技术地图为准。
+与仅汇报最高奖励或最佳种子的做法相比，这种协议能暴露调参偏差和跨任务聚合的脆弱性。
+
+## 工程实践
+
+预先固定环境版本、总交互步数、评估采样时间和随机种子；同一预先指定调参预算公平比较；保留每种子的原始学习曲线，给出效应量和不确定性，不从最终测试追选最佳超参数。
 
 ## 结论
 
-**这一页能给你的是「Empirical Design in Reinforcement Learning」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+明确性能假设后再选择对照、评价指标、训练预算和统计单位，避免把一次系统演示当成算法因果证据。
 
-1. **策展坐标** — 分组 **Evaluation Methodology**，来源 natnew。
-2. **适用边界** — 本页不能替代原文 PDF / 官方文档；开源状态以项目页实际链接为准。
-3. **以深读页为准** — 若站内已有这篇的深读页，以那一页为准；本页只是清单入口。
-4. **怎么深读** — 要深读这篇，建议直接从原文入手。
-
-## 源码运行时序图
-
-**不适用**（本页未逐仓核对 README 里的训练 / 推理入口；清单标注的仓库链接可能滞后，复现前请先打开项目页核对）。
+- 复现时落实输入与协议：预先固定环境版本、总交互步数、评估采样时间和随机种子；同一预先指定调参预算公平比较；保留每种子的原始学习曲线，给出效应量和不确定性，不从最终测试追选最佳超参数。
+- 对外引用分清证据口径：这是方法学论文；作者通过统计与实证例子说明性能变化、稳定性和调参的影响，并不提供机器人成功率榜单。
+- 不外推超出原文的结论：置信区间依赖采样与测量假设；少量种子和高方差任务可能不足以支持稳定排名。多任务平均可以掩盖某些任务退化。
 
 ## 局限与风险
 
-- 不要把 Awesome 摘要当成完整方法证明或合规结论。
-- 同名 GitHub 仓（natnew vs aichr）条目链接可能不同；以本页主链接与技术地图为准。
-- 清单中的实验室 / 硬件 / 人物条目偶发链到错误 org，复现或引用前先打开官方页核对。
+置信区间依赖采样与测量假设；少量种子和高方差任务可能不足以支持稳定排名。多任务平均可以掩盖某些任务退化。
 
 ## 关联页面
 
-- [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
-- [强化学习](../methods/reinforcement-learning.md) — 延伸阅读，了解基于奖励的策略训练。
-- [awesome-physical-ai（natnew）](../entities/awesome-physical-ai-natnew.md)
-- [awesome-physical-ai（aichr）](../entities/awesome-physical-ai-aichr.md)
+- [方法入口](../methods/reinforcement-learning.md)
+- [任务或方法入口](../methods/policy-optimization.md)
 - [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md)
-- [Physical AI 策展清单对比](../comparisons/awesome-physical-ai-curated-lists.md)
 
 ## 参考来源
 
-- [`sources/papers/pai_awesome_2102_03479_empirical-design-in-reinforcement-le.md`](../../sources/papers/pai_awesome_2102_03479_empirical-design-in-reinforcement-le.md) — 本条目策展摘录
-- [`sources/repos/awesome-physical-ai-union-catalog.md`](../../sources/repos/awesome-physical-ai-union-catalog.md) — 双清单并集目录
-- [sources/repos/awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
-- [sources/repos/awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
-- 主链接：<https://arxiv.org/abs/2304.01315>
-- [arXiv PDF](https://arxiv.org/pdf/2304.01315)：已通读摘要、§1 引言（章节路线图与 Fig. 1 说明）及 §2-§8 各节标题；各节正文与附录以略读为准（图为论文自身章节结构，Fig. 1 流程图仅依据其图注文字）
+- [原文核对归档](../../sources/papers/pai-audit-2304-01315.md)
+- [原策展索引归档](../../sources/papers/pai_awesome_2102_03479_empirical-design-in-reinforcement-le.md)，仅保留索引来源。
 
 ## 推荐继续阅读
 
-- [natnew/awesome-physical-ai](https://github.com/natnew/awesome-physical-ai)
-- [aichr/awesome-physical-ai](https://github.com/aichr/awesome-physical-ai)
-- [原文 / 官方入口](https://arxiv.org/abs/2304.01315)
-
-- 核对（2026-11-02）：原 arXiv 编号 2102.03479 对应的是另一篇论文，已按 arXiv 官方记录（API 标题、作者、提交日期）更正为 2304.01315。
+- [核对版本全文](https://jmlr.org/papers/volume25/23-0183/23-0183.pdf)

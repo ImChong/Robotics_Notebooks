@@ -12,6 +12,8 @@ related:
   - ../concepts/lora.md
   - ./libero-benchmark.md
   - ./jetson-openpi-pi05-on-thor.md
+original:
+  - ../../sources/papers/vla_zo_arxiv_2610_06271.md
 sources:
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
   - ../../sources/papers/vla_zo_arxiv_2610_06271.md
@@ -65,6 +67,8 @@ flowchart LR
 
 ## 实验与评测
 
+**原文核对：** 表 1 固定 q=64 时，适应耗时 153,220 s→4,709 s（32.54×，计入冷缓存填充），平均成功率 63.77%→63.58%；加速不是机器人在线推理加速。
+
 LIBERO 相机视角偏移（40 任务，Small/Medium/Large 三档，1,600 回合/条件），π0.5：
 
 | 方法 | q | 平均成功率 | 耗时（s） | 加速 |
@@ -88,6 +92,8 @@ LIBERO 相机视角偏移（40 任务，Small/Medium/Large 三档，1,600 回合
 
 ## 工程实践
 
+核对固定 q 值、缓存冷启动、适应目标和权重更新范围；把视觉语言前缀的可复用性与动作专家的每次查询开销分开计时。
+
 - 先把前缀缓存做对：π0.5 每样本 17 MiB 级，5 条演示的缓存很小，但演示观测多时主机内存线性增长。
 - q 是速度/精度旋钮：q=16 → 64 成功率 58.17%→63.58%，耗时 1,504 s→4,709 s。
 - 预取必须只搬运已完整缓存的批，且不跑模型。
@@ -105,6 +111,8 @@ LIBERO 相机视角偏移（40 任务，Small/Medium/Large 三档，1,600 回合
 5. 评测仅 LIBERO 仿真、单种子，需真机和更多种子验证。
 
 ## 局限与风险
+
+视角及合成组合扰动的证据来自 LIBERO，并非真实机队硬件长期在线适应；耗时在对应模型与查询计划下才可比。
 
 - 无专门局限小节；仅 LIBERO 仿真、seed 0、单一任务组合。
 - Small 偏移增益不随 q 一致增加。

@@ -5,12 +5,14 @@ tags:
   - humanoid
   - locomotion
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2609.27003"
 related:
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/papers/runway-expressive-locomotion_arxiv_2609_27003.md
 sources:
   - ../../sources/papers/runway-expressive-locomotion_arxiv_2609_27003.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
@@ -89,6 +91,14 @@ flowchart TD
 1. 开源：**待发布**；勿凭公众号摘要臆断可复现性。
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限与风险
+
+§IV–V 的 5 m 走道在 Booster K1 实机比较；标准步态 12 步宽 5.1–11.4 cm，学习步态 23 步宽 −0.8–1.8 cm，负值表示内交叉。
+
+## 工程实践
+
+源视频帧节拍、足底接触对齐和垂向漂移校正决定参考质量；论文用 BeyondMimic 在 Booster 栈训练，再由部署控制器跑 MuJoCo。走秀直道单平台小样本，没有转弯、多速度受控指标。
 
 ## 关联页面
 

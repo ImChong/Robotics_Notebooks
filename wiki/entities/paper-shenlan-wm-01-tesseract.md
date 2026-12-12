@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, world-models, shenlan-survey, open-source, hkust]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2504.20995"
 venue: ICCV 2025
 summary: "首个开源通用 4D 机器人 WM：RGB+深度+法线视频与动作预测，跨域泛化优于 2D 视频 WM。"
@@ -107,6 +107,10 @@ flowchart TD
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+- **对比 2D 视频世界模型**：TesserAct 将预测空间从 2D RGB 视频扩展至 4D（RGB + 深度 + 法线）几何与动态预测，在跨场景、跨机器人形态泛化上优于纯 2D 视频世界模型；详细量化对比以原文 PDF 与同栈总览页为准。
 
 ## 关联页面
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, stanford, realab, manipulation]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2603.10263"
 venue: "ICML 2026"
 code: https://github.com/real-stanford/dice-rl
@@ -15,6 +15,7 @@ sources:
   - ../../sources/papers/dice_rl_arxiv_2603_10263.md
   - ../../sources/blogs/wechat_shenlan_realab_14_papers_2026.md
 summary: "DICE-RL（ICML 2026）：把 RL 视为分布收缩算子，选择性行为正则+价值引导精炼扩散/flow BC 先验；Robomimic 与真机长周期操作；代码+HF 数据已开源。"
+original: ../../sources/papers/dice_rl_arxiv_2603_10263.md
 ---
 
 # From Prior to Pro（arXiv:2603.10263）
@@ -88,6 +89,14 @@ sequenceDiagram
 - [paper-df-expense](./paper-df-expense.md)
 - [manipulation](../tasks/manipulation.md)
 - [REALab 14 篇技术地图](../overview/realab-14-papers-technology-map-2026.md)
+
+## 工程实践
+
+固定预训练 BC、记录微调介入的真实回合数与成功定义；对接触前/接触中分别比较动作分布，避免把稳定性当作无条件收缩。
+
+### 固定版本证据
+
+带价值的分布收缩在可靠成功动作模式附近加强采样，而非统一降低探索噪声。图 8 实机的插入与皮带任务按在线回合报告，与 Robomimic 仿真不同。
 
 ## 参考来源
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, repo, reinforcement-learning, grpo, rlvr, llm, reasoning, post-training, ucla, princeton]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2606.04036"
 venue: "arXiv 2026"
 code: https://github.com/lauyikfung/SDPG
@@ -17,6 +17,7 @@ sources:
   - ../../sources/repos/sdpg-lauyikfung.md
   - ../../sources/sites/sdpg-lauyikfung-website.md
 summary: "UCLA 等 SDPG：GRPO/DAPO 稀疏 verifier 优势 + 全词表 privileged on-policy 自蒸馏（reverse KL）+ reference KL；正优势门控与 β 调度；verl 上 Qwen3-4B 数学推理已开源。"
+original: ../../sources/papers/sdpg_self_distilled_policy_gradient_arxiv_2606_04036.md
 ---
 
 # SDPG（自蒸馏策略梯度 · LLM RLVR）
@@ -175,6 +176,14 @@ sequenceDiagram
 - [Reinforcement Learning](../methods/reinforcement-learning.md)
 - [Prism-GRPO](./paper-prism-grpo.md)（VLA 侧 GRPO 改进）
 - [SDPG 视觉 RL](./paper-sdpg-visual-rl-stochastic-decoupled.md)（同名消歧）
+
+### 工程复核
+
+教师同一模型但条件中有答案与解法，学生只见题目；离线评价不能泄露教师特权信息。KL 的方向及正优势门控是可分开的消融轴。
+
+### 固定版本证据
+
+Qwen3-4B 400 步表 1：AIME25 最后一步 GRPO 0.242、SDPG-UFKL 0.327；最佳检查点 0.279 与 0.335。区别固定训练末点与扫描出的峰值，不是机器人执行成功率。
 
 ## 参考来源
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, eth, egocentric, hand-object-interaction, contact, force-estimation, manipulation, eccv2026]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.13014"
 venue: "ECCV 2026"
 code: https://github.com/eth-siplab/EgoPHI
@@ -15,6 +15,8 @@ related:
   - ../tasks/bimanual-manipulation.md
   - ./paper-interprior.md
   - ./paper-egoexomocap.md
+original:
+  - ../../sources/papers/egophi_arxiv_2608_13014.md
 sources:
   - ../../sources/papers/egophi_arxiv_2608_13014.md
   - ../../sources/sites/egophi-siplab.md

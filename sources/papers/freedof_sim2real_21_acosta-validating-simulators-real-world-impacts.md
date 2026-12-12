@@ -22,3 +22,15 @@
 - [paper-acosta-validating-simulators-real-world-impacts](../../wiki/entities/paper-acosta-validating-simulators-real-world-impacts.md)
 - [freedof-sim2real-44-papers-technology-map](../../wiki/overview/freedof-sim2real-44-papers-technology-map.md)
 - [sim2real-four-routes-identifiability](../../wiki/comparisons/sim2real-four-routes-identifiability.md)
+
+## 一手全文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2110.00541v3>
+- **核对范围：** §III–VI、表 IV–VI、图 3–6：真实冲击记录、拟合与敏感性。
+- **通读：** 已完成
+
+方块位置误差（边长归一化）Drake 13.5%、Bullet 14.9%、MuJoCo 25.1%；Cassie 是另一协议，比较 Drake/MuJoCo 骨盆速度与关节速度，不能把方块排名外推。
+
+工程边界：接触项先按系统和冲击时间窗标定；无滑移的 Cassie 记录不能识别动摩擦。方块落在不同面会放大转角方差，分别检查平动、转动和碰撞持续时间。
+
+[对应节点](../../wiki/entities/paper-acosta-validating-simulators-real-world-impacts.md)。

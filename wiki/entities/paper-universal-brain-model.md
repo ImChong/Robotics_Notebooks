@@ -3,7 +3,7 @@ type: entity
 project_id: universal-brain-model
 tags: [paper, meta, multimodal, neuroscience]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 project: https://aidemos.atmeta.com/universal-brain/
 code: https://github.com/facebookresearch/universal-brain
 original:
@@ -61,6 +61,19 @@ flowchart TD
 - 论文预训练语料为 **113.1k 小时、526 项公开研究**，表 S6 的 38.1k 为逐研究计数，不能当作全量去重人数。
 - NeuralBench 包含 **74 项不同任务、132 个任务 × 设备组合**，对比 60 个模型。论文 large 版在全量微调协议下五个设备分榜的综合分均第一，73% 的任务 × 设备组合进入前三。综合分以无信息基线及完美预测归一化，再按任务类别平均；不是准确率，也不能跨设备横比。
 - 部分任务的同源数据出现在预训练语料中，作者按协议保留测试数据；不能把全榜当作从研究来源到受试者均全新。临床类别除 fNIRS 外并非各项领先。
+
+## 与其他工作的对比
+
+- **对比单模态或重采样统一输入的脑模型**：保留五类脑信号（EEG、MEG、iEEG、fMRI、fNIRS）各自的空间、时间与设备专用前端分块投影，再交由共享 Transformer 编码器建模，不强制同期采集或重采样为同构信号。
+- **对比 NeuralBench 60 个基线模型**：论文 `large` 版在全量微调协议下五个设备分榜综合分均居首位，并在 **73%** 的任务 × 设备组合中进入前三（但在临床类别除 fNIRS 外并非各项领先）。
+
+## 结论
+
+保留传感器专用输入前端并共享主干编码器的掩码预训练范式，能够在异构人脑记录模态间实现有效迁移，但仍受限于预训练语料分布与下游任务边界。
+
+- 对机器人多传感器建模的启发在于「前端分设备时空编码 + 共享表征空间」，而非强行对齐采样率。
+- 使用公开 Hugging Face 权重（`xtiny` 至 `base` v0.1，CC BY-NC 4.0）时，需注意其并非论文主榜 `large` 检查点，且须分别核对代码 MIT 与上游数据许可。
+- 仅限受控研究任务表征分析，不可用于临床诊断、监测或个体意图还原。
 
 ## 源码运行时序图
 

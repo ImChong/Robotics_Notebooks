@@ -26,3 +26,15 @@
 **对 wiki 的映射**
 
 - [paper-echo-visual-rl-off-policy-experience](../../wiki/entities/paper-echo-visual-rl-off-policy-experience.md)
+
+## 一手全文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2610.37865v1>
+- **核对范围：** 原文 §3–7 和超参数表 1；离策略价值、训练吞吐及失败边界。
+- **通读：** 已完成
+
+三项移动与两项灵巧手为 Genesis 仿真；相对 SDPG 到参考回报的耗时平均下降 60% 与 56%，是作者配置下的训练壁钟口径，不是部署延迟。
+
+工程边界：应区分渲染 rollout 与不渲染辅助策略 rollout 的池；状态输入策略反向蒸馏视觉策略，然后共享特权 critic 更新视觉策略，部署仍以视觉策略为准。
+
+[对应节点](../../wiki/entities/paper-echo-visual-rl-off-policy-experience.md)。

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vln, semantic-navigation, ros2, nav2, rgb-d, mobile-robot, turtlebot, unitree-go2, upo]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2607.13624"
 venue: "arXiv 2026"
 related:
@@ -14,9 +14,10 @@ related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ./paper-da-nav.md
   - ./paper-fsd-vln.md
+original: ../../sources/papers/language_to_navigation_goals_arxiv_2607_13624.md
 sources:
   - ../../sources/papers/language_to_navigation_goals_arxiv_2607_13624.md
-summary: "Language-to-Navigation-Goals（arXiv:2607.13624，UPO）：ROS 2 模块化 VLM+RGB-D→Nav2 语义导航；TurtleBot3 端到端导航误差 0.70 m；Go2 真机定位误差 0.51 m；代码待论文接收后开源。"
+summary: "Language-to-Navigation-Goals（arXiv:2607.13624，UPO）：ROS 2 模块化 VLM+RGB-D→Nav2 语义导航；TurtleBot3 端到端导航误差 0.70 m；Go2 真机定位误差 0.51 m；v2 已提供作者仓库入口，完整复现未运行。"
 ---
 
 # Language-to-Navigation-Goals（RGB-D 语义导航）
@@ -47,7 +48,7 @@ summary: "Language-to-Navigation-Goals（arXiv:2607.13624，UPO）：ROS 2 模�
 | **仿真** | Gazebo + TurtleBot3 Waffle + ROS 2 + Nav2 |
 | **真机** | Unitree Go2 + Intel RealSense RGB-D |
 | **VLM** | 远程 VLM 服务（论文未固定单一 checkpoint 名称） |
-| **开源** | **待发布**：正文写 *upon acceptance* 开源；截至 2026-08-23 **无官方仓库/项目页** |
+| **开源** | v2 给出作者 ROS 2 仓库，核对固定提交 `cc27b1b8`；未实跑 |
 
 ## 为什么重要
 
@@ -130,11 +131,29 @@ flowchart LR
 - Go2 真机语义定位平均误差 **0.51 m**，与仿真管线可迁移。
 - 模块化设计利于 TurtleBot3 / Go2 等多平台，只适配传感与 cmd_vel 接口。
 - 深度偏移 \(\delta\) 需按目标类别手工设定；未来工作提到自适应偏移与多步子任务。
-- **代码待论文接收后开源**；当前无法复现完整 ROS 2 包。
+- v2 提供公开 ROS 2 管线；复现仍需准备相机配置、坐标变换、Nav2 和有授权的 VLM 服务。仅静态查阅，不代表部署验收。
 
 ## 源码运行时序图
 
-**不适用** — 论文写明接收后开源，截至 **2026-08-23** arXiv 无 GitHub/项目页。工程对照可读 [Navigation2](./navigation2.md) 与 ROS 2 Nav2 文档，但 **本文 VLM 通信与感知模块无公开入口**。
+对齐作者发布 [`cc27b1b8`](https://github.com/jmarfaj10/Vision-Language-Approach-for-Semantic-Navigation/tree/cc27b1b83fd88bb451021d59b07ab95605c84a10) 的四个 ROS 2 节点。VLM 目标选择不直接生成电机控制。
+
+```mermaid
+sequenceDiagram
+  participant W as RobotWebSocket
+  participant C as RobotCommunication
+  participant V as VLMProcessing
+  participant M as RobotMovement
+  participant N as Nav2
+  W->>C: 发布用户请求
+  C->>V: 请求与配对 RGB-D
+  V->>V: 解析目标框，深度投影并变换到地图
+  V-->>C: 发布导航目标
+  C->>M: 发送 Move action
+  M->>N: 发送导航目标
+  N-->>M: 导航反馈和结果
+  M-->>C: Move 状态
+  C-->>W: 发布最终状态
+```
 
 ## 与其他页面的关系
 
@@ -144,6 +163,18 @@ flowchart LR
 - [Unitree Go2](./autonomy-stack-go2.md) — 真机验证平台
 - [DA-Nav](./paper-da-nav.md) — 另一类语言→导航工程路线（城市户外 VLM）
 - [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — ③ 2D→3D 提升层：VLM bbox + 深度邻域最小值 + 针孔反投影 → ④ 下游消费：地图系目标直供 Nav2
+
+## 工程实践
+
+在相机坐标投影后校对深度有效区、外参和目标偏移；将 VLM 未定位、坐标变换失败、Nav2 路径失败分别统计。
+
+## 局限与风险
+
+Go2 实验只是感知模块概念验证；没有全栈真机到达统计。模拟误差对着物体位置计算，包含刻意留出的接近偏移，不等于导航控制器定位噪声。
+
+### 原文证据核对
+
+表 III 的六次端到端结果来自模拟 TurtleBot3（平均误差 0.704 m、26.0 s）；表 IV 是 Go2 真机上四次感知目标投影（平均误差 0.51 m），不是 Go2 到达目标。
 
 ## 关联页面
 

@@ -5,11 +5,13 @@ tags:
   - quadruped
   - locomotion
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2609.22073"
 related:
   - ../tasks/locomotion.md
   - ../methods/reinforcement-learning.md
+original:
+  - ../../sources/papers/duty-factor-quadruped-robustness_arxiv_2609_22073.md
 sources:
   - ../../sources/papers/duty-factor-quadruped-robustness_arxiv_2609_22073.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
@@ -88,6 +90,14 @@ flowchart TD
 1. 开源：**待发布**；勿凭公众号摘要臆断可复现性。
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限与风险
+
+§V-C 表 IV 的 Go2 实机 0.15 m 窄梁共 45 次，0.75 占空比 walk 和 trot 各 15/15，0.5 trot 为 12/15；速度横跨 0.3、0.4 和 0.5 m/s。
+
+## 工程实践
+
+在相同梁宽及速度条件下才比较占空比。试验只覆盖 walk 和 trot，周期、摆腿轨迹和机身高度也可能交互，不宜把占空比当成唯一决定量。
 
 ## 关联页面
 

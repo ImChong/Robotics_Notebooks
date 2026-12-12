@@ -25,3 +25,15 @@
 
 - [paper-tmrl-diffusion-timestep-pretraining](../../wiki/entities/paper-tmrl-diffusion-timestep-pretraining.md)
 - [第二篇技术地图](../../wiki/overview/vla-weekly-trends-2026-08-10-part2-technology-map.md)
+
+## 一手全文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2605.12236v2>
+- **核对范围：** §IV–VII、图 4/6、算法 1–2、附录理论及真机训练细节。
+- **通读：** 已完成
+
+预训练对条件输入加已知强度的噪声，冻结条件平滑的基础策略，微调时高层共同选 z 和条件平滑幅度 σ。理论以条件分布距离为平滑对象，区别每帧给执行动作加白噪声。
+
+工程边界：先核对基策略预训练时学习了噪声条件；只有推理端临时加噪不是复刻此方法。检查相邻上下文的动作覆盖及无噪声时的辨别能力。
+
+[对应节点](../../wiki/entities/paper-tmrl-diffusion-timestep-pretraining.md)。

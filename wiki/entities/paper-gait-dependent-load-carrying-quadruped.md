@@ -2,12 +2,14 @@
 type: entity
 tags: [paper, quadruped, load-carrying, iit]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.11059"
 related:
   - ../tasks/locomotion.md
   - ../tasks/hybrid-locomotion.md
   - ./paper-qlaun.md
+original:
+  - ../../sources/papers/gait_dependent_load_carrying_quadruped_arxiv_2609_11059.md
 sources:
   - ../../sources/papers/gait_dependent_load_carrying_quadruped_arxiv_2609_11059.md
 summary: "Gait-Dependent Load Carrying（arXiv:2609.11059）：gait-load-stiffness-damping design map; crawl ZMP margin vs trot dynamic excitation；截至入库日未见官方代码。"
@@ -60,6 +62,8 @@ flowchart LR
 
 ## 工程实践
 
+沿用相同 MPC，检查步态—质量—被动臂匹配，不将 0.05 m 近边界阈值当成绝对失稳线。只比较两组被动参数，未得连续最优值，也未上机验证。
+
 | 项 | 说明 |
 |----|------|
 | 开源状态 | 未见官方仓库；以 arXiv 为准 |
@@ -88,6 +92,8 @@ flowchart LR
 | 主动配重 | 机构更复杂 |
 
 ## 局限与风险
+
+试验矩阵是四步态 × 四载荷 × 两组臂阻尼刚度 × 三次重复，全部平地仿真。Trot 对角支撑退化为两点，不纳入对支撑多边形 ZMP 裕度的直接比较。
 
 未与 RL 策略联合优化；地形多样性有限。
 

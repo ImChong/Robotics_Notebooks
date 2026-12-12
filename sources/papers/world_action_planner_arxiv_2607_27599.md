@@ -1,5 +1,11 @@
 # World Action Planner: Generalizable Decision-Making with Action-Conditioned World Models（arXiv:2607.27599）
 
+- **原文版本：** [arXiv:2607.27599v2 PDF](https://arxiv.org/pdf/2607.27599v2)
+- **核对范围：** 60 页原文；重点 方法与泛化实验、表 3、附录 D.2 的逐任务协议及两种训练制度表 13。
+- **通读：** 已完成
+
+**复核要点：** 表 3 仿真三种外推结果分别是 72.0%、82.0%、78.0%；真机新任务 65.0% 基于两项任务、各 20 次。
+
 > 来源归档（ingest）
 
 - **标题：** World Action Planner: Generalizable Decision-Making with Action-Conditioned World Models

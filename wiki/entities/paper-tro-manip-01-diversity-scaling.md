@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, tro-manip-survey, imitation-learning, data-scaling, hku, agibot, buaa]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2507.06219"
 summary: "实证任务/本体/演示者三维数据多样性对操作 scaling 的影响；分布去偏得 GO-1-Pro（+15%，等效 2.5× 预训练数据）。"
 related:
@@ -104,6 +104,10 @@ flowchart TD
 ## 实验与评测
 
 - 多机器人平台上的大量实验；具体 benchmark 与消融以原文为准（见 [参考来源](#参考来源)）。
+
+## 与其他工作的对比
+
+- **对比单纯扩大数据量与未去偏预训练基线**：在任务、本体与演示者三维多样性受控实验基础上，通过分布去偏得到 GO-1-Pro（相对基线 **+15%**，等效约 **2.5×** 预训练数据效率），说明数据多样性结构比盲目堆量更关键；完整消融以原文 PDF 为准。
 
 ## 关联页面
 

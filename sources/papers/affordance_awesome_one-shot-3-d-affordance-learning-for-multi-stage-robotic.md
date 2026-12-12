@@ -1,7 +1,5 @@
 # One-Shot 3-D Affordance Learning for Multi-Stage Robotic Manipulation
 
-- **核对范围：** 受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。
-- **通读：** 未完成
 
 > 来源归档（Awesome-Affordance-Learning 策展索引级）
 
@@ -16,6 +14,10 @@
 - **沉淀到 wiki：** [`wiki/entities/paper-aff-one-shot-3-d-affordance-learning-for-multi-stage-robotic.md`](../../wiki/entities/paper-aff-one-shot-3-d-affordance-learning-for-multi-stage-robotic.md)
 
 ---
+- **作者接收稿（全文）：** <https://www.researchgate.net/publication/403597793_One-shot_3D_Affordance_Learning_for_Multi-stage_Robotic_Manipulation>
+- **正式 DOI：** <https://doi.org/10.1109/ACCESS.2026.3681732>
+- **核对范围：** IEEE Access 作者接收稿（10.1109/ACCESS.2026.3681732） 一手全文，核对作者公开全文和附录、表 1–5、实验限制；稿头有期刊模板旧 DOI，实际 DOI 由正式引文脚注与首尔大学书目交叉核验。
+- **通读：** 已完成
 
 ## 开源边界（步骤 2.5）
 

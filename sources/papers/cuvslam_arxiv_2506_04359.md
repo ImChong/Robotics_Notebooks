@@ -11,7 +11,6 @@
 - **代码：** <https://github.com/nvidia-isaac/cuVSLAM>
 - **ROS 2：** <https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_visual_slam>
 - **入库日期：** 2026-09-24
-- **通读：** 已完成
 - **一句话说明：** CUDA 全栈加速的模块化 VSLAM：前端低延迟里程计 + 异步后端 PGO/回环；1–32 相机与 VI/RGB-D 模式；KITTI / EuRoC 等基准上报告 SOTA 级精度与 Jetson 实时性。
 
 ## 核心摘录（面向 wiki 编译）
@@ -52,3 +51,13 @@
 - [x] 要点摘录与 wiki 映射
 - [x] 开源状态（项目页 + GitHub 已核）
 - [x] 实体页与全站索引（ingest 任务内同步）
+
+## 官方全文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2506.04359v3>
+- **核对范围：** §2 前后端和各传感器模式、§3 表 1–2、§4–5、附录 A 的基准与参数。
+- **通读：** 已完成
+
+§3.1 表 1 的 Track 调用只测跟踪函数；Orin AGX 64GB MAXN 上立体 1.8 ms、立体惯性 3.8 ms、单目深度 15.1 ms，不能当作相机到 ROS 位姿的尾时延。
+
+工程读法：前端里程计连续性与闭环后全局图一致性不同；反馈给控制器前先确认使用的是连续 odom 还是允许跳变的 map 坐标，并区分 ROS 封装和底层算法。

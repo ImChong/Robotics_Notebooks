@@ -8,7 +8,10 @@ updated: 2026-09-26
 arxiv: "2608.13474"
 related:
   - ../methods/vla.md
+  - ../tasks/manipulation.md
   - ../overview/vla-weekly-trends-2026-08-10-part3-technology-map.md
+original:
+  - ../../sources/papers/vla-representation-task-progress_arxiv_2608_13474.md
 sources:
   - ../../sources/papers/vla-representation-task-progress_arxiv_2608_13474.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part3.md
@@ -70,8 +73,10 @@ flowchart TD
 
 ## 实验与评测
 
-- **文内口径：** VLABench
-- **读法：** 本页为 [公众号策展](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part3.md) 摘要；逐项指标以 **原文 PDF** 为准。
+**原文核对：** 表 1 的按回合 OOD AUROC 在未见任务上为 0.851，监督 SAFE-MLP 为 0.917；而表 2 的未见扰动类别实验得到 0.960，两个划分分开读。
+
+- **文内口径：** π0.x 的仿真 rollout；任务划分及扰动注入见 §4 和附录
+- **读法：** [公众号策展](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part3.md) 只作发现线索；量化结论以本页所列的原文版本与试验设置为准。
 
 ## 与其他工作对比
 
@@ -88,7 +93,17 @@ flowchart TD
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [第三篇技术地图](../overview/vla-weekly-trends-2026-08-10-part3-technology-map.md)。
 
+## 工程实践
+
+复测先分任务留出与扰动类别留出，单次重规划和回合级聚合分表。用成功示范归一化时间训练读出探针，把响应指令替换和注入残差的行为效应分别记录。
+
+## 局限与风险
+
+进度标签是成功演示的归一化时间，替换指令时采用零进度代理；实验限于 π0.x 仿真，单层、单方向、固定幅度注入的负结果不能排除其他可控方向。
+
 ## 关联页面
+
+- [机器人操作](../tasks/manipulation.md)：监控信号须另用操作回合的成败检验。
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
 - [一周 VLA 趋势技术地图（第三篇）](../overview/vla-weekly-trends-2026-08-10-part3-technology-map.md)

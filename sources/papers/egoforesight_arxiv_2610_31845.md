@@ -1,5 +1,8 @@
 # EgoForesight（arXiv:2610.31845）
 
+- **核对范围：** arXiv [2610.31845v1](https://arxiv.org/pdf/2610.31845v1) 固定 PDF，共 33 页；核对方法、实验表、讨论和随文附录（如有）。未运行源码或复现实验。
+- **通读：** 已完成
+
 > 来源归档（paper）
 
 - **标题：** EgoForesight: Effectively Scaling Policy Learning with Noisy Egocentric Actions

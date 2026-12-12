@@ -1,5 +1,8 @@
 # FORGE（arXiv:2610.37974）
 
+- **核对范围：** [arXiv 2610.37974v1 PDF](https://arxiv.org/pdf/2610.37974v1)，共 8 页；核对§I–VII、表 I、图 1–6 和参考文献。
+- **通读：** 已完成
+
 > 来源归档（paper）
 
 - **标题：** FORGE: Feasible Online Reduced-Order Reference Generation and Whole-Body Execution for Agile Humanoid Locomotion
@@ -26,3 +29,9 @@
 **对 wiki 的映射**
 
 - [paper-forge-humanoid-reduced-order-reference](../../wiki/entities/paper-forge-humanoid-reduced-order-reference.md)
+
+## 复核补记 · 2026-12-12
+
+- §VI-B 在 G1 上发 3.0 m/s 前进指令，用 15 英尺路段计时测得约 2.8 m/s；4.0 m/s 与持续跳跃只在仿真展示。
+- 参考生成器使用单刚体动力学及完整运动学，跟踪器在全阶模型训练；对比时报告两层执行接口以及实际测量速度，不拿命令值代替结果。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-forge-humanoid-reduced-order-reference.md)。

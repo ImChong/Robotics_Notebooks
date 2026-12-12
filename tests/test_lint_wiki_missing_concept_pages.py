@@ -348,7 +348,7 @@ def test_atlas_entity_homonyms_do_not_mask_missing_mechanism(tmp_path, monkeypat
             "`pytest`、`roslaunch`、`Dockerfile`、`CPU`（`BSD` 许可，详见 `README` 与 `source`），"
             "运行 **Runner** / `AMPOnPolicyRunner` 在 **Go1** / **Go2** 上做 `localization` 与 `RGBD` 接入，经 `tf`、"
             "`Encoder`、`datasets`、`simulator`、`launch`、`test`、`finish`、`sample`、`query`、`Tools`、`service`、"
-            "`xyzw`、`dt`、`floor`、`fps`、`delta` 与 `torch` 完成。"
+            "`xyzw`、`dt`、`floor`、`fps`、`delta`、`Analyze` 与 `torch` 完成。"
         ),
     ],
 )

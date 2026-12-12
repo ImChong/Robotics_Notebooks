@@ -6,7 +6,7 @@ tags:
   - data-collection
   - demonstration
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.31845"
 project: https://lin-shan.com/EgoForesight
 code: https://github.com/LinShan-Bin/EgoForesight
@@ -15,6 +15,8 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/teleoperation.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original:
+  - ../../sources/papers/egoforesight_arxiv_2610_31845.md
 sources:
   - ../../sources/papers/egoforesight_arxiv_2610_31845.md
   - ../../sources/repos/egoforesight.md
@@ -81,6 +83,14 @@ sequenceDiagram
 ## 与其他工作对比
 
 - 横向索引见 [多样成功示范、触觉工具链与预见式感知：具身智能小站 10-29 期 58 篇阅读坐标](../overview/embodied-station-2026-10-29-58-papers-technology-map.md)；同 arXiv 不重复造页。
+
+## 工程实践
+
+保留来源标签，在相同动作表示和机器人微调预算下比较预训练方案；分别检查按来源配置的噪声、权重以及带特权未来的教师。
+
+## 局限与风险
+
+附录 F 指出源级可靠度不能纠正系统性重定向偏移；源内变化及未见物体、技能和场景的组合泛化也未证实。
 
 ## 结论
 

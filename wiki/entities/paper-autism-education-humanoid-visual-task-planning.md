@@ -4,13 +4,14 @@ tags:
   - paper
   - humanoid
 status: complete
-updated: 2026-10-26
+updated: 2026-12-12
 arxiv: "2610.27162"
 project_id: autism-education-humanoid-visual-task-planning
 related:
   - ../overview/senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map.md
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
+original: ../../sources/papers/autism-education-humanoid-visual-task-planning_arxiv_2610_27162.md
 sources:
   - ../../sources/papers/autism-education-humanoid-visual-task-planning_arxiv_2610_27162.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
@@ -104,6 +105,18 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 工程实践
+
+将 PDDL 语法有效、与图像语义一致、求解计划可执行和失败后状态更新四项分开验收。
+
+## 局限与风险
+
+状态更新实验包含人工移动物件；没有用此结果验证教育疗效或广泛的儿童人群适用性。
+
+### 原文评测口径
+
+六种盒式配对任务各 10 次，4o 的各任务均时 8.5–12.0 s、GPT-5 为 40.7–86.4 s；4o 在形状角数任务十次把六边形写成五边形，名称准确性要另测。
 
 ## 关联页面
 

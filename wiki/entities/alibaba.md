@@ -3,7 +3,7 @@ type: entity
 project_id: alibaba-robotics
 title: 阿里巴巴（Alibaba）
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 project: https://damo.alibaba.com/
 institutions:
 - alibaba
@@ -151,7 +151,7 @@ flowchart TB
 
 1. **内部多团队并进带来的接口与命名分散：** 达摩院（Rynn）、高德（ABot / DreamX）、通义（Qwen-Robot）各有骨干偏好（Chameleon / Cosmos3 / Wan2.1 / Wan2.2 / Qwen）与不同仓库规范，直接拼接跨线权重需核查动作维数、VAE 分辨率与许可证。
 2. **许可证及门控组件混杂：** 个别开源仓（如 RynnVLA-002、ABot-PhysWorld）根目录缺标准 `LICENSE` 文件；RynnUnify 与 RynnWorld-Latent 分别涉及 NVIDIA OpenMDW-1.1、HF `license:other` 或 NVIDIA 门控 `Cosmos3-Edge` 底座，商业交付前须逐项法务核查。
-3. **部分前瞻架构或最新权重尚未完全落地：** Qwen-Robot 系列、ABot-AgentOS 等偏重技术报告验证与闭环概念验证；实机评测多数分布在自建或少数双臂/单臂台架（SO100、Marvin-WUJI、Astribot-S1、Unitree G1）。
+3. **部分前瞻架构或权重尚未完全开源落地：** Qwen-Robot 系列、ABot-AgentOS 等偏重技术报告验证与闭环概念验证；实机评测多数分布在自建或少数双臂/单臂台架（SO100、Marvin-WUJI、Astribot-S1、Unitree G1）。
 
 ## 结论
 

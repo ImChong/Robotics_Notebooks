@@ -15,10 +15,12 @@ tags:
   - nudt
   - ant-group
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2609.17387"
 venue: "arXiv 2026"
 related:
+  - ../methods/lidar-odometry-fusion.md
+  - ../methods/robot-visual-perception.md
   - ../concepts/state-estimation.md
   - ../overview/hub-state-estimation.md
   - ../overview/navigation-slam-autonomy-stack.md
@@ -28,6 +30,7 @@ related:
   - ./paper-wid3r.md
   - ./paper-i3dgs-immediate-3dgs-unordered.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
+original: ../../sources/papers/panogs_slam_arxiv_2609_17387.md
 sources:
   - ../../sources/papers/panogs_slam_arxiv_2609_17387.md
 summary: "PanoGS-SLAM（ZJU 等，arXiv:2609.17387）：首个球面域 3DGS 全景稠密 SLAM；L_pano 面积一致光度 + DGIS 深度引导插入；PALVIO/SynPano 轨迹与渲染 SOTA，15 iter 前端收敛；代码待发布。"
@@ -74,7 +77,7 @@ summary: "PanoGS-SLAM（ZJU 等，arXiv:2609.17387）：首个球面域 3DGS 全
 | 深度先验 | 首帧 **BiFuse** 全景单目深度 [31] |
 | 开源（截至 2026-09-20） | **待发布**：论文写 code will be publicly available；**无** 项目页与 GitHub URL |
 
-## 方法与核心结构
+## 核心原理
 
 | 模块 | 作用 |
 |------|------|
@@ -163,6 +166,14 @@ flowchart TB
 - **单目尺度：** 与 MonoGS 同类，依赖初始化与窗口优化；IMU 未融合（PALVIO 基准含 VIO 系基线但本文方法未用 IMU）。
 - **传感器依赖：** 需要可靠 **360° ERP 或 PAL** 输入与标定；针孔机器人栈需额外环视硬件。
 - **深度网络偏置：** BiFuse 误差会传导到 DGIS 初始化质量。
+
+### 复现时区分的接口
+
+等距柱状像素面积随纬度变化，球面一致损失不能直接换成普通 ERP L1；对比基线留意虚拟针孔裁切、原生全景和是否用 IMU 的差异。
+
+### 原文证据核对
+
+SynPano 表 IV，完整方法 ATE 0.78 cm，去掉球面光度项 5.19 cm，去掉深度引导初始化 1.27 cm；这些是该仿真基准的消融，不是所有全景相机的外场精度。
 
 ## 关联页面
 

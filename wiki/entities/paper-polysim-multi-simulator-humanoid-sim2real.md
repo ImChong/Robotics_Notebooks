@@ -7,12 +7,14 @@ tags:
   - domain-randomization
   - polysim
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2510.01708"
 related:
   - ../comparisons/sim2real-four-routes-identifiability.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/papers/freedof_sim2real_19_polysim-multi-simulator-humanoid-sim2real.md
 sources:
   - ../../sources/papers/freedof_sim2real_19_polysim-multi-simulator-humanoid-sim2real.md
   - ../../sources/papers/freedof_sim2real_44_catalog.md
@@ -118,6 +120,14 @@ flowchart LR
 1. 文内角色：域随机化 路线上的参考节点，非重复 arXiv 页面。
 2. 机制要点：多异构仿真器并行 rollout + 结构层 DR。…
 3. 部署/复现前请对照原文与项目页，勿直接外推公众号数字。
+
+## 局限与风险
+
+表 I 同任务的未见 MuJoCo 中三训练引擎为 56.4%，单 Isaac Gym 为 50.0%；不同单引擎差异大，不能说多引擎配置对每格平均指标均最优。
+
+## 工程实践
+
+复现时先对齐关节参数、接触、控制周期与奖励、终止语义，然后记录模拟器混合比例以及未知引擎是否真的不进训练。真实部署展示不能替代正交的仿真对照组。
 
 ## 关联页面
 

@@ -1,5 +1,8 @@
 # FMHP（arXiv:2609.17946）
 
+- **核对范围：** [arXiv 2609.17946v1 PDF](https://arxiv.org/pdf/2609.17946v1)，共 8 页；核对§I–VI、表 I–IV、图 1–6 和参考文献。
+- **通读：** 已完成
+
 > 来源归档（paper）
 
 - **标题：** Feedback-Modulated Harmonic Policies for Quadruped Locomotion
@@ -21,3 +24,9 @@
 **对 wiki 的映射**
 
 - [paper-fmhp-quadruped-harmonic-policies](../../wiki/entities/paper-fmhp-quadruped-harmonic-policies.md)
+
+## 复核补记 · 2026-12-12
+
+- §V 的 3.67 m/s 是机载估计峰值；负载试验最高增加 5.883 kg，不能把两者写成同一回合。表 IV 记录超出守卫阈值的动作，不是跌倒计数。
+- 比较谐波策略和直接输出时固定指令阶梯与截取区间。Full 与 Rate + Slip 同时改了多项训练代价，实机电池功率差不能归于单独的滑移项；训练代理不等于真实电池瓦数。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-fmhp-quadruped-harmonic-policies.md)。

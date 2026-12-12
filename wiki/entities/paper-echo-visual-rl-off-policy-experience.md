@@ -5,10 +5,11 @@ tags:
   - legged-robot
   - locomotion
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.37865"
 project_id: echo-visual-rl-off-policy-experience
 related:
+  - ../methods/reinforcement-learning.md
   - ../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md
   - ../tasks/locomotion.md
 sources:
@@ -16,6 +17,7 @@ sources:
   - ../../sources/papers/echo-visual-rl-off-policy-experience_arxiv_2610_37865.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
 summary: "Echo（离策略视觉 RL）：Echo：利用离策略经验扩展视觉强化学习（arXiv:2610.37865）：让状态输入辅助策略反向模仿持续更新的视觉策略，并采集无需渲染的廉价经验；这些经验通过共享特权 Critic 参与离策略价值学习，直接更新视觉策略。该工作目前为初步仿真实验。"
+original: ../../sources/papers/echo-visual-rl-off-policy-experience_arxiv_2610_37865.md
 ---
 
 # Echo（离策略视觉 RL）：Echo：利用离策略经验扩展视觉强化学习
@@ -102,6 +104,18 @@ flowchart TD
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，理解策略训练的优化目标。
 - [senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map](../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md)
 - [locomotion](../tasks/locomotion.md)
+
+## 工程实践
+
+应区分渲染 rollout 与不渲染辅助策略 rollout 的池；状态输入策略反向蒸馏视觉策略，然后共享特权 critic 更新视觉策略，部署仍以视觉策略为准。
+
+## 局限与风险
+
+§6 的初步研究只覆盖所测 FastTD3 实例；无渲染样本的分布取决于反向蒸馏跟上视觉策略的速度，不能把加速比例外推到不同渲染/仿真配置。
+
+### 固定版本证据
+
+三项移动与两项灵巧手为 Genesis 仿真；相对 SDPG 到参考回报的耗时平均下降 60% 与 56%，是作者配置下的训练壁钟口径，不是部署延迟。
 
 ## 参考来源
 

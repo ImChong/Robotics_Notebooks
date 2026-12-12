@@ -5,13 +5,15 @@ tags:
   - quadruped
   - locomotion
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.36537"
 project_id: trainable-cpg-quadruped-locomotion
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md
   - ../tasks/locomotion.md
   - ../methods/reinforcement-learning.md
+original:
+  - ../../sources/papers/trainable-cpg-quadruped-locomotion_arxiv_2610_36537.md
 sources:
   - ../../sources/papers/trainable-cpg-quadruped-locomotion_arxiv_2610_36537.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
@@ -20,7 +22,7 @@ summary: "面向四足运动的可训练中央模式发生器框架（arXiv:2610
 
 # 面向四足运动的可训练中央模式发生器框架
 
-**可训练 CPG**（*A Trainable CPG Framework for Quadruped Locomotion*，[arXiv:2610.36537](https://arxiv.org/abs/2610.36537)）收录于 senlanke「具身运控lab」10-26–10-30 前沿论文动态（人形/四足）。本页依据**周报条目 + arXiv 摘要页**整理，流程图依据论文方法部分（见参考来源），未逐页核对实验数字；指标与结论以论文为准。
+**可训练 CPG**（*A Trainable CPG Framework for Quadruped Locomotion*，[arXiv:2610.36537](https://arxiv.org/abs/2610.36537)）收录于 senlanke「具身运控lab」10-26–10-30 前沿论文动态（人形/四足）。本页已对照论文全文复核，周报作为发现入口。
 
 ## 一句话定义
 
@@ -98,6 +100,14 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限与风险
+
+§IV 表 IV(a) 的转换规则对照即便没做转换训练也达到 98.0–99.5%；继续加入转换样本主要缩短速度进入容差的时间，而不只是提高已接近饱和的成功率。
+
+## 工程实践
+
+同步记载转换规则、速度误差积分及进入容差时间，分清相位连续生成和关节动作守卫。20 种有向步态切换的数字对应文内仿真测试标准，不是任意地形或真机通过率。
 
 ## 关联页面
 

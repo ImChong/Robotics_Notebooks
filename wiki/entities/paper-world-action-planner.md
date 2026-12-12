@@ -28,6 +28,8 @@ related:
   - ./paper-wan-video.md
   - ./paper-kairos-native-world-model-stack.md
   - ./tau0-world-model.md
+original:
+  - ../../sources/papers/world_action_planner_arxiv_2607_27599.md
 sources:
   - ../../sources/papers/world_action_planner_arxiv_2607_27599.md
   - ../../sources/sites/worldactionplanner-github-io.md
@@ -152,6 +154,8 @@ sequenceDiagram
 
 ## 工程实践
 
+复测时单列已训技能、任务组合间过渡与动作条件预测。比较策略基线须说明是否对底层目标任务训练，并同时报告搜索预算。
+
 | 项 | 内容 |
 |----|------|
 | 环境安装 | `pip install -e environments/{robomimic,robosuite,LIBERO}` + `pip install -e wm_client` |
@@ -163,6 +167,8 @@ sequenceDiagram
 | 开源状态 | **已开源**（代码 + 权重）；项目页 HF 按钮曾写 Coming soon，HF 仓已可下 |
 
 ## 评测要点
+
+**原文核对：** 表 3 仿真三种外推结果分别是 72.0%、82.0%、78.0%；真机新任务 65.0% 基于两项任务、各 20 次。
 
 | 场景 | 指标（论文报告） |
 |------|------------------|
@@ -192,6 +198,8 @@ sequenceDiagram
 - 复现优先跑通 `server.py` + `demo.ipynb`，再替换为自己的 Agent/控制器。
 
 ## 局限与风险
+
+搜索收益依赖候选动作、判别器和世界模型覆盖；两项真机任务不能代表通用自主演示或任意新布局。
 
 - 主文规划实验在 **仿真**（LIBERO / Robosuite）；真机闭环未作主结果。
 - 依赖强 VLM（Gemini）与多轮想象，**延迟与 API 成本**高。

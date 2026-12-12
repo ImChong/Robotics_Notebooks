@@ -2,13 +2,15 @@
 type: entity
 tags: [paper, humanoid, locomotion]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2609.37070"
 related:
   - ../tasks/locomotion.md
   - ../tasks/loco-manipulation.md
   - ../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md
+original: ../../sources/papers/predictive-safety-curricula-for-robust_arxiv_2609_37070.md
 sources:
+  - ../../sources/papers/predictive-safety-curricula-for-robust_arxiv_2609_37070.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "使用安全Critic预测未来安全代价，据此重采样地形和历史随机事件；ANYmal-D胫部碰撞率 降低63%"
 ---
@@ -92,6 +94,10 @@ flowchart LR
 | 方法主线 | 使用安全Critic预测未来安全代价，据此重采样地形和历史随机事件；ANYmal-D胫部碰撞率 降低63% | 直接策略、模型/规划或学习式控制基线 |
 | 证据边界 | 综述提要；以原文评测表和消融为准 | 相同机器人、相同场景、相同成功标准 |
 
+### 原文评测口径
+
+作者报告 ANYmal-D 在三个实地条件的胫部碰撞发生下降 63%（相对学习进度课程）；脚擦碰未进入人工成本，不能由此推出所有碰撞风险降低。
+
 ## 关联页面
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇](../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md)
@@ -99,6 +105,8 @@ flowchart LR
 - [Loco-manipulation](../tasks/loco-manipulation.md)
 
 ## 参考来源
+
+- [论文全文与评测归档](../../sources/papers/predictive-safety-curricula-for-robust_arxiv_2609_37070.md)
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md)
 - [arXiv:2609.37070](https://arxiv.org/abs/2609.37070)

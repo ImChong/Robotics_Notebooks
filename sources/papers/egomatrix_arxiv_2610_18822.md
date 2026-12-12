@@ -1,5 +1,8 @@
 # EgoMatrix: Physically Faithful Dexterous Robot Demonstrations from Egocentric Human Videos（arXiv:2610.18822）
 
+- **核对范围：** arXiv [2610.18822v1](https://arxiv.org/pdf/2610.18822v1) 固定 PDF，共 22 页；核对方法、实验表、讨论和随文附录（如有）。未运行源码或复现实验。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** EgoMatrix: Physically Faithful Dexterous Robot Demonstrations from Egocentric Human Videos

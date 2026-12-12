@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/deep-robotics-sdk2.md
-summary: "云深处科技 开源项目 deep-robotics-sdk2（SDK/驱动）：官方 SDK：真机控制与状态读取的统一接入层…"
+summary: "提供机器人运行接入及 DR02 Pro 状态机示例，区分用户命令、状态管理和策略执行。"
 institutions:
   - deeprobotics
+original:
+  - ../../sources/repos/deep-robotics-sdk2.md
 ---
 
-# deep-robotics-sdk2
+# Deep Robotics SDK2｜云深处机器人 SDK
 
 ## 一句话定义
 
-**deep-robotics-sdk2** 是 [云深处科技](https://github.com/DeepRoboticsLab) 公开的 **SDK/驱动** 开源项目：官方 SDK：真机控制与状态读取的统一接入层
+提供机器人运行接入及 DR02 Pro 状态机示例，区分用户命令、状态管理和策略执行。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| SDK | Software Development Kit | 设备及策略接入 |
+| FSM | Finite State Machine | 运行状态机 |
+| AMP | Adversarial Motion Priors | 示例中的动作先验控制状态 |
 
 ## 为什么重要
 
+能启动策略并不等价于已经走完进入、退出和异常交接的验证。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第一层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+DR02 Pro 示例通过入口创建状态机；运行状态和策略适配由各自接口组织。 可执行入口以 DR2PRO 实例运行 Start、Run、Stop。状态机源码设置 2 ms 循环计时器；这是目标周期，不是实测抖动。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `deep-robotics-sdk2` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+确认机器人型号、控制周期和策略输入输出，分别观察状态切换与低层读写。
+
+固定 [源码快照](https://github.com/DeepRoboticsLab/deep-robotics-sdk2/tree/c8925238614e785fa95483b49b5c4818004af85e) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+本次静态核对并未在 DR02 Pro 上执行，也不以样例状态机推断所有平台行为。
+
+许可：根目录 BSD 3-Clause，模型及外部依赖的条款另查。 本次仅静态核对。
 
 ## 源码运行时序图
 
@@ -112,7 +116,7 @@ sequenceDiagram
 - [deep-robotics-sdk2 源码归档](../../sources/repos/deep-robotics-sdk2.md)（<https://github.com/DeepRoboticsLab/deep-robotics-sdk2>）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-- 源码核对（2026-11-02）：DeepRoboticsLab/deep-robotics-sdk2@c892523，读过 README.md、src/dr02_pro/docs/STATE_MACHINE.md、src/dr02_pro/state_machine/{main.cpp,humanoid_state_machine.hpp}、interface/{robot_interface,user_command_interface}.hpp、state/rl_control_amp_state.hpp（部分）、run_policy/amp_policy_runner.hpp（部分）；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 ## 推荐继续阅读
 

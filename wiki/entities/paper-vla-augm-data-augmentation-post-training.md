@@ -18,6 +18,8 @@ related:
   - ../methods/generative-data-augmentation.md
   - ./paper-dissect-vla-post-training.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
+original:
+  - ../../sources/papers/vla_augm_data_augmentation_post_training_arxiv_2610_05994.md
 sources:
   - ../../sources/papers/vla_augm_data_augmentation_post_training_arxiv_2610_05994.md
   - ../../sources/repos/vla_augm_data_augmentation_post_training.md
@@ -80,6 +82,8 @@ sequenceDiagram
 
 ## 实验与评测
 
+**原文核对：** 仅训练时增强 critic 输入、让 actor 在采样和更新保留干净图像，相对无增强的 LIBERO-Plus 增益分别为 π0.5 +7.8、GR00T N1.5 +10.0 个百分点。
+
 - 以原文为准。
 - **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
 
@@ -94,6 +98,14 @@ sequenceDiagram
 1. 开源边界：**已开源** — 项目页链接的 GitHub 仓库可达（基于 RLinf）。
 2. 核心机制：两种 VLA 与仿真基准。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+记录图像变换施加在 actor rollout、actor update、critic rollout 或 critic update 哪一处。若结论针对 critic 更新，就冻结其余增强位置和 PPO 配方，按扰动维度列出任务成功率。
+
+## 局限与风险
+
+覆盖两模型的一种仿真基准和一种 RL 算法；每种配置只有一个训练种子，测试回合多不等价于训练重复多。未测真机或语言、本体观测增强。
 
 ## 关联页面
 

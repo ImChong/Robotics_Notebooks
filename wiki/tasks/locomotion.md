@@ -2,7 +2,7 @@
 type: task
 tags: [locomotion, bipedal, humanoid, rl, control]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-12
 related:
   - ../concepts/whole-body-control.md
   - ../concepts/sim2real.md

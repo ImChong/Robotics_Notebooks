@@ -2,14 +2,16 @@
 type: entity
 project_id: horizon-hwm-0
 tags: [horizon-robotics, world-action-models, wam, manipulation, joint-modeling, egocentric-video, flow-matching]
-status: draft
-updated: 2026-12-09
+status: complete
+updated: 2026-12-12
 project: https://horizonrobotics.github.io/HWM/
-weights: https://huggingface.co/HorizonRobotics/HWM-0-Preview-RoboDojo
-summary: "地平线 HWM-0 用视觉语言条件连接视频与动作专家，先在混合视频上学世界预测，再联合训练视频和动作；完整报告与新版运行源码尚未核实。"
+code: https://github.com/HorizonRobotics/HWM
+weights: https://huggingface.co/collections/HorizonRobotics/hwm
+summary: "地平线 HWM-0 用视觉语言条件连接视频与动作专家，先在混合视频上学习世界预测，再联合训练视频与动作。官方技术报告区分仿真成功率、DROID 真机进展与完整任务成功率。"
 original:
-  - ../../sources/sites/hwm-0-horizon-robotics.md
+  - ../../sources/papers/hwm-0-technical-report.md
 sources:
+  - ../../sources/papers/hwm-0-technical-report.md
   - ../../sources/sites/hwm-0-horizon-robotics.md
   - ../../sources/repos/horizonrobotics-hwm.md
   - ../../sources/models/hwm-0-preview-robodojo.md
@@ -45,8 +47,8 @@ HWM-0 是地平线世界模型团队的机器人操作模型，共用视觉语�
 ## 核心原理
 
 1. **理解先学。** 第一个阶段监督微调理解分支，覆盖具身识别、空间定位、子任务和进度预测。
-2. **视频先训练。** 在混合人、机、仿真视频上用流匹配建模未来；视频专家不读动作 token，因此该阶段不需要机器人动作标签。项目页给出的约十万小时是混合语料量，不是已开放的数据。
-3. **视频与动作联合训练。** 冻结的 VLM 对两个专家提供条件。动作专家的查询在选定层读取当前与加噪未来的视觉 K/V；视频专家不读取动作 token。视频分支不必先把潜变量解码成可观看的 RGB，动作分支就能使用其特征。公开架构图还区分视频内部的时空位置编码与视频–动作注意力的时间对齐，不代表两个分支以相同频率采样。
+2. **视频先训练。** 在混合人、机、仿真视频上用流匹配建模未来；视频专家不读动作 token，因此该阶段不需要机器人动作标签。报告表 1 记载人类第一视角视频 **98,904.64 小时**、真机 **7,029.42 小时**、仿真 **2,221.34 小时**，共 **108,155.40 小时**、约 568 万回合。它们是语料的唯一计量，不是训练采样权重、运行时长或已开放数据集。
+3. **视频与动作联合训练。** 冻结的 VLM 对两个专家提供条件。动作专家的查询在选定层读取当前与加噪未来的视觉 K/V；视频专家不读取动作 token。视频分支不必先把潜变量解码成可观看的 RGB，动作分支就能使用其特征。公开架构图还区分视频内部的时空位置编码与视频–动作注意力的时间对齐，不代表两个分支以相同频率采样。共享动作将人和机器人统一到手腕原点，用当前观测帧的相机坐标表示整段末端轨迹；机器人原生控制由独立输入投影和输出头保留。
 
 ```mermaid
 flowchart LR
@@ -64,24 +66,47 @@ flowchart LR
 
 ## 源码运行时序图
 
-**不适用（本次未核实同版可运行源码）。** 官方 HWM 仓库只有说明与媒体。HF 公开的是另有明确版本的 RoboDojo Preview 权重；模型卡引用的配套适配器未在所核对的 XPolicyLab 快照中找到。上图仅解释项目页公布的模块边界，不是 Python 调用链。
+固定到官方 RoboCasa365 评测提交 [`ed2e126c`](https://github.com/HorizonRobotics/HWM/tree/ed2e126c0a2e99ae3f5c680e3ecf5c54144cf122)，这是公开的仿真评测路径，不是 DROID 真机或衣物演示的控制代码；未运行。
+
+```mermaid
+sequenceDiagram
+    participant Launch as run.sh
+    participant Eval as evaluation.runner
+    participant Server as policy.serve
+    participant Model as HWM-0 policy
+    participant Sim as RoboCasa365
+    Launch->>Eval: 启动评测进程
+    Eval->>Eval: local_servers 准备校验权重
+    Eval->>Server: 每张选用 GPU 启动本地策略服务
+    Eval->>Server: GET /ready
+    Eval->>Sim: 用任务和 seed 初始化回合
+    loop 闭环重新规划
+        Sim-->>Eval: 相机、状态与任务指令
+        Eval->>Server: POST /action，含观察历史与独立模型种子
+        Server->>Model: 合批 model.predict
+        Model-->>Eval: 经服务返回 48 × 11 动作块
+        Eval->>Sim: 重采样并最多执行 16 步 env.step
+    end
+    Eval->>Eval: 写入 episodes.jsonl 和 summary.json
+```
 
 ## 工程实践
 
-| 证据 | 官方报告口径 | 使用时要核对 |
+| 场景 | 报告结果 | 请勿混用 |
 |---|---|---|
-| RoboDojo Sim 40.89% | 五类任务 SR 的平均，含 Open | 项目页分数，不能自动归给旧版 Preview 检查点 |
-| 人视频规模实验 | 机器人数据固定；目标 2k→100k 小时组的域内 RoboCasa Atomic SR 为 33.67%→40.89% | 这是扩展曲线，和项目页 RoboCasa365 全任务汇总不是同一口径；曲线并非所有基准都单调 |
-| 真机灵巧操作 | 60 回合，PS 84.5%、SR 65.0% | 进度不等同整项成功，保留衣物和灯泡条件分组 |
-| 八项真机通用操作 | PS 75.75%、SR 35.0% | 与 60 回合灵巧操作是两个实验；页面对照的 GR00T 1.7 SR 为 37.5% |
+| RoboTwin 2.0（表 6） | Clean **93.08%**、Random **89.62%**，均值 **91.35%** | 均值在该表领先，Clean 并未拿第一；同一检查点用 Clean 示范训练 |
+| LIBERO-Plus（图 5 / 表 8） | 图 5 与表 8 的 Reported 列为 **94.2%**；七类扰动等权重算 **94.5%** | 该等权指标低于 Motubrain 2.0 的 **95.4%**，不能据图概括所有基准全面第一 |
+| RoboDojo Sim（表 2） | 五类任务平均 SR **40.89%** | 不等于同数值的 RoboCasa 原子任务扩展曲线，也不能自动归给旧 Preview 权重 |
+| DROID 八项真机通用操作（§4.4.1） | **进展 75.75%，完整成功 35.0%（28/80）** | 每任务同样十个初始布局；GR00T 1.7 完整成功 37.5%，HWM-0 在 30 个组合回合中仅完成 4 个 |
+| Wuji 双臂灵巧操作（表 16） | 三项 **39/60**；其中挂衣 **17/20**，灯泡安装 **6/20** | 每项另外用 3–6 小时遥操作数据适配；不是只看人类视频后零样本真机挂衣 |
 
-复现时先确认**评测用的检查点和适配器能否配对**。旧版 Preview 模型卡写明 ARX X5、头和双腕相机、14 维绝对关节目标、输出 48 步而默认 30 步后重规划。约 32 GiB 只计权重，不能用来估计整套显存或延迟。没有下载或运行模型。
+复现优先选**源码和权重成对发布**的配置：[RoboCasa365](https://github.com/HorizonRobotics/HWM/tree/ed2e126c0a2e99ae3f5c680e3ecf5c54144cf122) 独立于 [Mind2Act World](https://github.com/HorizonRobotics/HWM/tree/779b9229d3c3506a164f720849d7a1f3c3cca3aa)。前者模拟器客户端每轮检查 `48 × 11`，重采样后至多执行 16 步；后者文档明确 ARX X5 的三路 RGB、joint14 和 48 步预测 / 30 步执行。不能跨配置复用动作归一化、权重或硬件需求。旧 [RoboDojo Preview](https://huggingface.co/HorizonRobotics/HWM-0-Preview-RoboDojo) 另有自身模型卡和适配器口径。
 
 ## 局限与风险
 
-- 技术报告和 API 尚标待发布；模块细节、特定实验的训练/测试重叠、控制节拍和误差条不从项目宣传推断。
+- 官方已发布 34 页技术报告预览及部分评测实现和检查点；API 仍标待发布。报告末注说更完整的实现细节、评测协议与补充实验留待后续版本。不能把公开评测分支当完整的预训练代码、语料或 DROID 真机发布包。
 - 方案利用多种数据，但独立机器人动作监督并未消失。开环动作 MSE、生成视频是否合理、闭环完成率应分开验证。
-- 团队演示的 Agent-guided execution 描述外部智能体下发子任务、HWM-0 执行动作；这些演示不证明模型自身含通用长程规划器。
+- 报告区分内置 VLM planner 的 HWM-E2E 与使用独立外部智能体的 HWM-Agent。后者在六项 RoboDojo 仿真任务上把直接执行 SR 从 13.67% 升至 48.37%，同时使用额外推理；两项真机演示不是仿真定量结果。
 - HF 同集合还含 CogWAM、Ego4WAM，不能把它们的代码、权重或分数算到 HWM-0 名下。
 
 ## 结论
@@ -99,11 +124,13 @@ flowchart LR
 
 ## 参考来源
 
+- [34 页官方技术报告预览及读后核对](../../sources/papers/hwm-0-technical-report.md)
 - [HWM-0 官方项目页归档](../../sources/sites/hwm-0-horizon-robotics.md)
 - [HorizonRobotics/HWM 仓库核对](../../sources/repos/horizonrobotics-hwm.md)
 - [HWM-0-Preview-RoboDojo 模型卡与快照核对](../../sources/models/hwm-0-preview-robodojo.md)
 
 ## 推荐继续阅读
 
+- [官方技术报告预览（固定提交 PDF）](https://github.com/HorizonRobotics/HWM/blob/1a7f3770a58c3701a25dd1177054421b55a381e2/assets/hwm-0-technical-report-preview.pdf)
 - [HWM-0 官方架构与评测面板](https://horizonrobotics.github.io/HWM/#model)
 - [RoboDojo Preview 模型卡](https://huggingface.co/HorizonRobotics/HWM-0-Preview-RoboDojo)：单独核对动作表示、观察输入和检查点范围。

@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/hesailidar_ros_2_0.md
-summary: "禾赛科技 开源项目 HesaiLidar_ROS_2.0（工程与工具）：把禾赛激光雷达接入ROS与ROS2，发布点云和设备状态供机器人系统使用。…"
+summary: "把禾赛 SDK 的帧转换成 ROS 点云，在配置中将设备输入与输出主题分开。"
 institutions:
   - hesai
+original:
+  - ../../sources/repos/hesailidar_ros_2_0.md
 ---
 
-# HesaiLidar_ROS_2.0
+# HesaiLidar ROS 2.0 Driver｜禾赛激光雷达 ROS 驱动
 
 ## 一句话定义
 
-**HesaiLidar_ROS_2.0** 是 [禾赛科技](https://github.com/HesaiTechnology) 公开的 **工程与工具** 开源项目：把禾赛激光雷达接入ROS与ROS2，发布点云和设备状态供机器人系统使用。
+把禾赛 SDK 的帧转换成 ROS 点云，在配置中将设备输入与输出主题分开。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| SDK | Software Development Kit | 主机端雷达接口 |
+| PCAP | Packet Capture | 原始包录制文件 |
+| PTP | Precision Time Protocol | 设备时间同步协议 |
 
 ## 为什么重要
 
+采包、解码和 ROS 发布是不同阶段，定位时不要只看最终点云是否有消息。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第五层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+节点按配置初始化传感器源；帧回调从 SDK 获取解码结果，再由 ROS 适配代码构建点云消息。 该驱动树的 SDK gitlink 指向 357ff14c，不是旧图注所引用的另一快照；本页验证 ROS 封装，不将子模块内部线程或解码过程当作当前快照已核实行为。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `HesaiLidar_ROS_2.0` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+分别记录设备/回放输入、帧号和所用时钟；多雷达并用时核对主题与坐标系。
+
+固定 [源码快照](https://github.com/HesaiTechnology/HesaiLidar_ROS_2.0/tree/3d54078a3d770004ef30ec2cacc26673f4172b22) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+不提供建图、里程计或无损传输保证；点云时标语义还受 SDK、设备与配置影响。
+
+许可：Hesai 代码用修改版 BSD 条款；第三方组件的说明与 SDK 子模块单列。 本次仅静态核对。
 
 ## 源码运行时序图
 
@@ -75,17 +79,16 @@ sequenceDiagram
     S->>SDK: RegRecvCallback(SendPointCloud 等)；driver_ptr_->Init(driver_param)
     N->>M: Start()
     M->>S: Start()
-    S->>SDK: HesaiLidarSdk::Start()：等待初始化完成后起 Run 线程
+    S->>SDK: HesaiLidarSdk::Start()
     loop SDK 的 Run 线程
-        SDK->>SDK: GetOnePacket → DecodePacket → ComputeXYZI，凑满一帧 scan_complete
-        SDK-->>S: point_cloud_cb_(frame) 即 SendPointCloud(frame)
+        SDK-->>S: 回调交付解码帧，封装调用 SendPointCloud(frame)
         S->>ROS: pub_->publish(ToRosMsg(frame, frame_id))，字段 x y z intensity ring timestamp
     end
     N->>N: 主线程循环等待 IsPlayEnded() 或 SIGINT
     N->>M: Stop()，进而 SourceDriver::Stop → HesaiLidarSdk::Stop
 ```
 
-图依据：HesaiTechnology/HesaiLidar_ROS_2.0@3d54078（SDK 子模块未随浅克隆拉取，SDK 内部调用以 HesaiLidar_SDK_2.0@fbcd94a 的 `driver/hesai_lidar_sdk.hpp` 核对），读过 README.md、config/config.yaml、launch/start.py、node/hesai_ros_driver_node.cc、src/manager/node_manager.cc、src/manager/source_driver_ros2.hpp、.gitmodules。`hesai_ros_driver_node.cu`（GPU 版）、`source_driver_ros1.hpp` 与 pcap / rosbag / 串口数据源分支未细读，图中未画。
+图依据：HesaiTechnology/HesaiLidar_ROS_2.0@3d54078 的 ROS 端入口、管理器、配置与 SourceDriver；SDK gitlink 为 357ff14c0b4486d21ac0de0b218e34546276cacb，仅画到 SDK 边界。
 
 ## 关联页面
 
@@ -101,7 +104,7 @@ sequenceDiagram
 - [HesaiLidar_ROS_2.0 源码归档](../../sources/repos/hesailidar_ros_2_0.md)（<https://github.com/HesaiTechnology/HesaiLidar_ROS_2.0>）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-- 源码核对（2026-11-02）：HesaiTechnology/HesaiLidar_ROS_2.0@3d54078，读过 README.md、config/config.yaml、launch/start.py、node/hesai_ros_driver_node.cc、src/manager/node_manager.cc、src/manager/source_driver_ros2.hpp、.gitmodules；SDK 子模块调用另核对 HesaiLidar_SDK_2.0@fbcd94a 的 driver/hesai_lidar_sdk.hpp；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 ## 推荐继续阅读
 

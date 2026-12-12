@@ -4,13 +4,15 @@ tags:
   - paper
   - humanoid
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.36452"
 project_id: stochastic-motion-tokenization-humanoid-wbc
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
+original:
+  - ../../sources/papers/stochastic-motion-tokenization-humanoid-wbc_arxiv_2610_36452.md
 sources:
   - ../../sources/papers/stochastic-motion-tokenization-humanoid-wbc_arxiv_2610_36452.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
@@ -19,7 +21,7 @@ summary: "随机动作标记化全身控制：基于随机动作标记化的人�
 
 # 随机动作标记化全身控制：基于随机动作标记化的人形全身控制
 
-**随机动作标记化全身控制**（*Whole-Body Humanoid Control via Stochastic Motion Tokenization*，[arXiv:2610.36452](https://arxiv.org/abs/2610.36452)）收录于 senlanke「具身运控lab」10-26–10-30 前沿论文动态（人形/四足）。本页依据**周报条目 + arXiv 摘要页**整理，流程图依据论文方法部分（见参考来源），未逐页核对实验数字；指标与结论以论文为准。
+**随机动作标记化全身控制**（*Whole-Body Humanoid Control via Stochastic Motion Tokenization*，[arXiv:2610.36452](https://arxiv.org/abs/2610.36452)）收录于 senlanke「具身运控lab」10-26–10-30 前沿论文动态（人形/四足）。本页已对照论文全文复核，周报作为发现入口。
 
 ## 一句话定义
 
@@ -91,6 +93,14 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限与风险
+
+匹配码率后 DAPS 在 BONES-SEED/LAFAN1 的关节位置 MSE 分别 7.1±0.3、14.4±1.0（×10⁻³）。温度从 0 到 1 改变 74.8% token 位置，重建 RMSE 从 0.2476 到 0.2488，不是实机成功率。
+
+## 工程实践
+
+分清 0.8 秒参考块和低层跟踪反馈；高层预排的 token 不读低层实测机器人状态，故不是全系统实时重规划。验证新目标路径还需单独加全局条件。
 
 ## 关联页面
 

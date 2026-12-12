@@ -6,9 +6,11 @@ tags:
   - sim2real
   - bayesian-optimization
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2003.02471"
 related:
+  - ../methods/reinforcement-learning.md
+  - ../methods/model-based-rl.md
   - ../comparisons/sim2real-four-routes-identifiability.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
   - ../concepts/sim2real.md
@@ -17,6 +19,7 @@ sources:
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 summary: "用贝叶斯优化调 DR 分布，只需成功率等稀疏表现信号，无需逐时刻轨迹对齐。"
+original: ../../sources/papers/freedof_sim2real_15_muratore-bayesian-optimization-domain-randomization.md
 ---
 
 # Data-efficient domain randomization with Bayesian optimization
@@ -103,6 +106,18 @@ flowchart TD
 - [Sim2Real](../concepts/sim2real.md)
 - [Sim-to-Real Transfer Workflow · Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)：BayRn 利用目标域稀疏回报通过贝叶斯优化迭代更新域随机化分布，以系统性缩小 Sim2Real 迁移差距。
 - [Reinforcement Learning (RL, 强化学习)](../methods/reinforcement-learning.md)：该方法将下层随机化仿真中的强化学习策略优化嵌入上层高斯过程与采集函数驱动的黑盒调参闭环。
+
+## 工程实践
+
+要分别计算每个候选在仿真内训练的开销和贝叶斯优化外环的真实评估成本；实机随机种子和安全停止条件应固定。
+
+## 局限与风险
+
+外环仍需要真机交互和事先给定的分布参数化范围；随参数维数与有噪真实评价扩展未在两平台小维度实验中证实。
+
+### 固定版本证据
+
+BayRn 以随机化分布参数为贝叶斯优化输入，以该分布内仿真训练所得策略的真机累计回报为观测；在 Furuta 摆和 Barrett WAM 接球验证，不需要逐时刻真机轨迹对齐。
 
 ## 参考来源
 

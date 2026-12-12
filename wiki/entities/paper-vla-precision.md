@@ -13,6 +13,8 @@ related:
   - ./paper-openvla.md
   - ./paper-checkvla-execution-time-verification.md
   - ./paper-dreamsteer-vla-deployment-steering.md
+original:
+  - ../../sources/papers/vla_precision_arxiv_2609_04355.md
 sources:
   - ../../sources/papers/vla_precision_arxiv_2609_04355.md
   - ../../sources/sites/vla-precision-github-io.md
@@ -56,7 +58,7 @@ summary: "VLA-Precision（arXiv:2609.04355，USTC）：ACoB 非对称共自举 +
 - **九任务四机型：** 移液枪、比色皿、试管刷、灯芯熄灭等 **接触丰富/轻/无/双臂** 四类；非玩具 pick-place。
 - **时间与成功率并重：** **98.3%** 成功率 + episode **27.6 s**（快于 VLA/RL 基线 **1.2× / 1.8×**）。
 
-## 核心结构与方法
+## 核心原理与方法
 
 | 模块 | 方法要点 |
 |------|----------|
@@ -80,6 +82,8 @@ flowchart LR
 ```
 
 ## 实验要点
+
+**原文核对：** 把真机任务表中的毫米级容差及示范配置与对应评测分开读；不把资源预算或手动干预回合当作自主成功计数。
 
 | 轴 | 报告口径（以论文为准） |
 |----|------------------------|
@@ -135,6 +139,8 @@ sequenceDiagram
 
 ## 工程实践
 
+复现实验先隔离稀疏奖励判定、人工交互、在线策略采样及训练更新的成本；同时报告同一任务的初始分布和成功公差。
+
 | 项 | 建议 |
 |----|------|
 | 环境 | `uv sync --group stage1|stage2|real-robot` |
@@ -145,6 +151,8 @@ sequenceDiagram
 | 扩展 | 见 `docs/EXTENDING.md` 新机器人/任务 |
 
 ## 局限与风险
+
+实验基于论文所配精密操作任务、数据和设备；在线训练时有人工纠错或示范，并非上线即零样本自动学习。
 
 - 任务域为 **实验室化学精密操纵**；泛化到其他工业场景需重采集与重训。
 - 在线 RL 仍依赖 **干预/安全** 与硬件一致性；多机部署需按 deployment yaml 调网络与 GPU。

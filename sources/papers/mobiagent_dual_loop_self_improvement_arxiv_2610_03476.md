@@ -26,3 +26,11 @@
 
 - [paper-mobiagent-dual-loop-self-improvement](../../wiki/entities/paper-mobiagent-dual-loop-self-improvement.md)
 - [失败导向采集与可组合世界动作模型：具身智能小站 10-13 期 34 篇阅读坐标](../../wiki/overview/embodied-station-2026-10-13-34-papers-technology-map.md)
+
+## 官方原文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2610.03476v1>
+- **核对范围：** §3–5 的内外循环和局限、表 1–2、附录执行错误分析。
+- **通读：** 已完成
+
+表 1 RoboCasa 从 7.50% 到峰值 27.50%，末轮 26.25% 并非单调；四个 BEHAVIOR-1K 任务平均 65.0% 对 42.5%，另在 Astribot S1 报告两轮更新 32.5%→57.5%。

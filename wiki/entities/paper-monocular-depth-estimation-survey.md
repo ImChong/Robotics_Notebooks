@@ -8,7 +8,7 @@ tags:
   - foundation-models
   - hku
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.01172"
 code: https://github.com/CVMI-Lab/Depth_Survey
 related:
@@ -18,6 +18,8 @@ related:
   - ./paper-adm-ba.md
   - ./paper-pointdit.md
   - ../overview/contact-rich-manipulation-7-papers-technology-map.md
+original:
+  - ../../sources/papers/monocular_depth_survey_arxiv_2609_01172.md
 sources:
   - ../../sources/papers/monocular_depth_survey_arxiv_2609_01172.md
   - ../../sources/blogs/wechat_embodied_station_7_papers_contact_manipulation_2026-09-02.md
@@ -73,6 +75,14 @@ flowchart LR
 
 - 综述对比代表模型的定量与定性表现，并讨论视频深度延展。
 - 数据出处：[ingest 摘录](../../sources/papers/monocular_depth_survey_arxiv_2609_01172.md)。
+
+## 核心原理
+
+原文先区分相对深度与有物理单位的米制深度，再按判别式直接估计和生成式条件预测比较基础模型，最后单列视频的时序一致性与机器人应用。
+
+## 工程实践
+
+用于机器人点云前先明确权重是否预测米制量和相机内参契约；尺度对齐后的误差不能作为米制精度的直接保证，持续闭环另外看跨帧闪烁。
 
 ## 结论
 

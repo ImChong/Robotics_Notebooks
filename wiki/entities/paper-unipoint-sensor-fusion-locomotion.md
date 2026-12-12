@@ -6,13 +6,15 @@ tags:
   - perception
   - lidar
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2609.23666"
 related:
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/papers/unipoint-sensor-fusion-locomotion_arxiv_2609_23666.md
 sources:
   - ../../sources/papers/unipoint-sensor-fusion-locomotion_arxiv_2609_23666.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
@@ -91,6 +93,14 @@ flowchart TD
 1. 开源：**待发布**；勿凭公众号摘要臆断可复现性。
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限与风险
+
+§IV 模拟点丢失 25% 时 UniPoint 仍为 81%；足底扫描去除后石块踏点约 79%→68%。表 VI 单独报告实机各配置每项 20 次，不应用消融仿真百分比替代。
+
+## 工程实践
+
+跨传感器点融合先对齐时间和机器人坐标系，再用相同训练与检测协议对比深度、LiDAR、足底扫描；0.1 m token 网格是小结构分辨率与机载延迟间的折中。
 
 ## 关联页面
 

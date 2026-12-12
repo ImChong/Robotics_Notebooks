@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, gaussian-splatting, world-model, tuojing, casia, ucas]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.25659"
 code: https://github.com/TuojingAI/GaussianDream
 related:
@@ -11,6 +11,8 @@ related:
   - ../methods/vla.md
   - ./libero-benchmark.md
   - ../overview/wam-vla-cross-embodiment-9-papers-technology-map.md
+original:
+  - ../../sources/papers/gaussiandream_plusplus_arxiv_2608_25659.md
 sources:
   - ../../sources/papers/gaussiandream_plusplus_arxiv_2608_25659.md
   - ../../sources/sites/gaussiandream-series.md
@@ -79,6 +81,10 @@ flowchart TB
 | **真机** | 平均成功率 复现 π0.5 **29.2%** → **52.5%** |
 
 - 数据出处：[ingest 摘录「评测」](../../sources/papers/gaussiandream_plusplus_arxiv_2608_25659.md) 与 arXiv HTML 摘要。
+
+## 核心原理
+
+训练阶段用 3D 高斯重建约束策略内部的 20 个世界令牌，让它们表示交互相关几何；推理阶段仍保留这些令牌，但移除渲染器、高斯解码头和 VGGT/TGE 分支，不在部署端生成高斯场景。
 
 ## 结论
 

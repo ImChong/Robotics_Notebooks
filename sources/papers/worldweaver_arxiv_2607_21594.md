@@ -1,5 +1,11 @@
 # Streaming Multi-Agent Autoregressive Diffusion Model with World State Registers（WorldWeaver / W²，arXiv:2607.21594）
 
+- **原文版本：** [arXiv:2607.21594v1 PDF](https://arxiv.org/pdf/2607.21594v1)
+- **核对范围：** 19 页原文；重点 状态寄存器与训练机制、表 1–3、讨论及附录约束。
+- **通读：** 已完成
+
+**复核要点：** 表 2 比较有无显式状态监督的寄存器；监督来自模拟环境维护的状态，不是从不带状态标注的真实画面自然获得。
+
 > 来源归档（ingest）
 
 - **标题：** Streaming Multi-Agent Autoregressive Diffusion Model with World State Registers

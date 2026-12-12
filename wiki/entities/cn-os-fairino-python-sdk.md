@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/fairino-python-sdk.md
-summary: "法奥意威 开源项目 fairino-python-sdk（SDK/驱动）：提供法奥意威协作机器人Python控制SDK，支持状态读取、运动命令和应用程序集成。…"
+summary: "把法奥控制器命令与状态读取包装为 Python RPC 接口，并包含 Linux 与 Windows 客户端入口。"
 institutions:
   - fair-innovation
+original:
+  - ../../sources/repos/fairino-python-sdk.md
 ---
 
-# fairino-python-sdk
+# FAIRINO Python SDK｜法奥协作机器人 Python 接口
 
 ## 一句话定义
 
-**fairino-python-sdk** 是 [法奥意威](https://github.com/FAIR-INNOVATION) 公开的 **SDK/驱动** 开源项目：提供法奥意威协作机器人Python控制SDK，支持状态读取、运动命令和应用程序集成。
+把法奥控制器命令与状态读取包装为 Python RPC 接口，并包含 Linux 与 Windows 客户端入口。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| SDK | Software Development Kit | 厂商 Python 客户端 |
+| RPC | Remote Procedure Call | 远程命令调用 |
+| TLS | Transport Layer Security | 加密连接分支 |
 
 ## 为什么重要
 
+命令通道和状态接收通道分离，连接一方成功并不代表另一方已更新。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第五层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+Linux RPC 初始化连接 CNDE 状态通道，再验证服务器并启动相关接收；关节动作请求之前读取客户端可见的安全状态。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `fairino-python-sdk` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+按控制器版本核对 SDK，分别验证状态更新和 RPC 返回；命令成功要与目标到达分开。
+
+固定 [源码快照](https://github.com/FAIR-INNOVATION/fairino-python-sdk/tree/89204483fb250a06094151c45fe2476f7a02ee04) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+客户端安全状态检查不能代替实机安全验证；控制器固件、Windows 和 TLS/UDP 支路不在本次通读范围。
+
+许可：根目录 Apache-2.0；控制器固件不在该公告范围。 本次仅静态核对。
 
 ## 关联页面
 
@@ -104,7 +108,7 @@ sequenceDiagram
 - [fairino-python-sdk 源码归档](../../sources/repos/fairino-python-sdk.md)（<https://github.com/FAIR-INNOVATION/fairino-python-sdk>）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-- 源码核对（2026-11-02）：FAIR-INNOVATION/fairino-python-sdk@8920448，读过 README.md、linux/fairino/README.txt、linux/fairino/Robot.py（RPC.__init__、FRCNDEClient.connect、RobotEnable、MoveJ、GetSafetyCode 等）、linux/example/TestBasicCommand.py（头部）；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 ## 推荐继续阅读
 

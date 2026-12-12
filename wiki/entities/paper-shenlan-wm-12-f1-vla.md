@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, world-models, shenlan-survey, open-source, hit, shanghai-ai-lab]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: "2509.06951"
 venue: —
 summary: "MoE 三模块：感知、视觉预见、控制；下一尺度预测 + 预见引导 IDM。"
@@ -121,6 +121,10 @@ sequenceDiagram
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+- **对比单体式 VLA 与纯像素预见基线**：F1-VLA 采用感知、视觉预见与控制三专家 MoE 分工，结合下一尺度预测与预见引导逆动力学模型（IDM），避免单体骨干在视觉生成与低层动作控制间的能力冲突；具体定量对比以原文 PDF 与同栈总览页为准。
 
 ## 关联页面与关系
 

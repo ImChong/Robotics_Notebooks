@@ -16,6 +16,8 @@ related:
   - ../methods/reinforcement-learning.md
   - ../tasks/bimanual-manipulation.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
+original:
+  - ../../sources/papers/vla_fabric_arxiv_2610_23018.md
 sources:
   - ../../sources/papers/vla_fabric_arxiv_2610_23018.md
   - ../../sources/repos/vla_fabric.md
@@ -77,6 +79,8 @@ sequenceDiagram
 
 ## 实验与评测
 
+**原文核对：** 表 3 真机三臂传递 16%→56%，四臂共同操作框架 36%→60%；每个硬件任务收集 50 条示范，每策略配置 25 次实机试验。
+
 - 公众号未给具体数字，本页不引用。
 - **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
 
@@ -91,6 +95,14 @@ sequenceDiagram
 1. 开源边界：**已开源** — 仓库可达（git ls-remote）。项目页 HTTP 200。
 2. 核心机制：VLA-Fabric保留各臂独立感知和动作输出，在模型内部学习跨策略通信；两种架构及三、四臂任务验证协作，强调通信机制需要随骨干重新实现。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+把共享视觉、私有 K/V、动作交互逐项做固定权重关闭，而另训独立局部策略应单列。真机测试按机械臂物理耦合区分，避免仅按臂数量解释增益。
+
+## 局限与风险
+
+推理屏蔽是对已训练模型的干预，不等同于去掉模块重新训练。真机只覆盖四项任务、每配置 25 次，较耦合的 Relay3 和 Frame4 完整模型也仅 56% 和 60%。
 
 ## 关联页面
 

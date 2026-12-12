@@ -2,12 +2,13 @@
 type: entity
 tags: [paper, manipulation, vla, agent, simulation]
 status: complete
-updated: 2026-09-26
+updated: 2026-12-12
 arxiv: "2609.30249"
 related:
   - ../overview/embodied-research-12-papers-technology-map.md
   - ../methods/vla.md
   - ../tasks/manipulation.md
+original: ../../sources/papers/rapid-agentic-programming_arxiv_2609_30249.md
 sources:
   - ../../sources/papers/rapid-agentic-programming_arxiv_2609_30249.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md
@@ -66,7 +67,7 @@ flowchart TD
 | **代码** | 截至入库日未列 |
 | **开源** | **待发布** |
 
-## 实验与评测（公众号口径）
+## 实验与评测（含历史二手线索）
 
 - 指标与消融以 [公众号盘点](../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md) 与 **原文 PDF** 为准；本页不复制整表。
 - 读复现前先核对：样本规模、是否仿真/真机、是否允许多次 attempt。
@@ -92,6 +93,18 @@ flowchart TD
 | [HarnessPAI](./paper-harnesspai.md) | 演化代码 harness 去组织已有动作模型；RAPID 的原语本身是 **轨迹优化程序**，用对象级关系约束组合，面向接触丰富的非抓取操作 |
 | [Code-as-World](./paper-code-as-world.md) | 用可执行代码表示 **物理世界** 做推理；RAPID 用代码表示 **策略**，强调对象中心关系表示以泛化到物体位姿/形状/材质与环境变化 |
 | [LIBERO](./libero-benchmark.md) | 抓取类任务在 LIBERO-Pro 上评测；八个非抓取任务另在 Franka 真机全部部署 |
+
+## 工程实践
+
+把每个优化原语配上对象关系和可执行成功谓词，留出新位置与新任务布局评估，不只查看生成代码是否能启动。
+
+## 局限与风险
+
+接触丰富实验以模拟为主，真机有限且未证明可泛化到灵巧手。
+
+### 原文评测口径
+
+表 III LIBERO-Pro 不使用示范，RAPID 仅接收文字及 1 个调试场景，ASPIRE 使用每任务 15 个；libero-spatial 的任务扰动为 0.81 对 0.60，不能用来证明单示范模块的净收益。
 
 ## 关联页面
 

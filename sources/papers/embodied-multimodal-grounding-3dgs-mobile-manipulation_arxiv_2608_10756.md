@@ -24,3 +24,13 @@
 
 - [paper-embodied-multimodal-grounding-3dgs-mobile-manipulation](../../wiki/entities/paper-embodied-multimodal-grounding-3dgs-mobile-manipulation.md)
 - [第二篇技术地图](../../wiki/overview/vla-weekly-trends-2026-08-10-part2-technology-map.md)
+
+## 官方全文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2608.10756v1>
+- **核对范围：** §1–5、表 1–4、消融和运行开销、限制。
+- **通读：** 已完成
+
+表 1 的真机长程任务每法 50 次，完整方法 30/50、PointVLA 20/50、DexVLA 14/50；完整方法 95% Wilson 区间 46.2%–72.4%。实验每项适配用 10 条真机示范。
+
+工程读法：腕相机四视图更新局部语义高斯。从目标热图、障碍与紧凑语义渲染和目标相对姿态得到条件向量，仅注入最后五个扩散块；不要把场景构建延迟计入仅策略调用后又拿后者作为端到端时延。

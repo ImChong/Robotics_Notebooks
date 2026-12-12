@@ -2,12 +2,14 @@
 type: entity
 tags: [paper, low-cost-robotics, computer-vision, manipulation]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.15968"
 code: https://github.com/Anirudhpro/4DoF_vision_robotic_pen_sorting
 related:
   - ../tasks/manipulation.md
   - ../overview/vla-predict-grasp-9-papers-technology-map.md
+original:
+  - ../../sources/papers/4dof_pen_sorting_arxiv_2608_15968.md
 sources:
   - ../../sources/papers/4dof_pen_sorting_arxiv_2608_15968.md
   - ../../sources/repos/4dof-vision-robotic-pen-sorting.md
@@ -49,59 +51,34 @@ summary: "4-DoF 视觉笔具分拣（arXiv:2608.15968）：约 200 美元 RoArm-
 
 ## 核心原理
 
-```mermaid
-flowchart LR
-  cam["俯视 RGB"]
-  det["YOLO11n-OBB\n朝向+位置"]
-  cal["像素→机器人坐标"]
-  strat{"朝向判断"}
-  grab["直接抓取"]
-  sweep["纠偏扫动"]
-  bin["颜色分拣"]
-  cam --> det --> cal --> strat
-  strat -->|近对齐| grab --> bin
-  strat -->|大角度| sweep --> grab
-```
-
-- **直接抓取** — 朝向接近固定进给方向。
-- **纠偏扫动** — 侧向轻推逐步转到可抓姿态（最高 **90°** 错位）。
+单台顶视相机通过 ArUco 配准到工作台，OBB 输出细长物体轴向，固定腕部朝向的四自由度臂对偏角较大的笔先做桌面推扫，重拍后再抓，解除缺少独立腕转轴的限制。
 
 ## 源码运行时序图
 
+固定仓库提交 d76d72012ab0a23df23ce472ab73e71589c4ab1e，按 `full_run.py` 静态核对（短模式直接进入相机串流）：
+
 ```mermaid
 sequenceDiagram
-    autonumber
-    actor Cam as 俯视相机
-    participant Det as YOLO11n-OBB
-    participant Cal as 标定/ArUco
-    participant Plan as 运动策略
-    participant Arm as RoArm-M2-S
-    Cam->>Det: RGB 帧
-    Det->>Cal: OBB 中心+角度
-    Cal->>Plan: 机器人坐标+颜色
-    alt 朝向可直抓
-        Plan->>Arm: 接近+夹取
-    else 需纠偏
-        Plan->>Arm: 纠偏扫动序列
-        Plan->>Arm: 再抓取
-    end
-    Arm-->>Plan: 放入对应颜色盒
+  participant U as 操作者
+  participant F as full_run.py
+  participant C as camera_capture.py
+  participant A as aruco_pose.py
+  participant S as camera_stream.py
+  U->>F: 进入完整模式
+  F->>U: 可选调整 ArUco
+  F->>C: 选择相机并留存标定照片
+  C-->>F: 返回采集状态
+  F->>A: 估计 ArUco 位姿，失败则退出
+  F->>S: 启动相机流与机器人控制
 ```
-
-关键复现路径：仓库内感知脚本 → 标定配置 → 分拣主循环（见 GitHub README）。
 
 ## 工程实践
 
-| 项 | 建议 |
-|----|------|
-| 何时引用 | 低成本臂 + 结构化桌面分拣 + 缺腕旋 |
-| 日志规模 | 326 动作：196 直抓 + 130 纠偏 |
-| 局限 | 任务与布局强结构化；非通用 pick-place |
+核对同一平面外参与夹爪允许角度，而不要把一次点动当作分拣试次。输出应分列检测、抓持保持、同色归箱或预设路由。
 
 ## 实验与评测
 
-- **7 种笔具**；四色收纳盒（蓝/红/绿/灰）。
-- **326 次 logged motion**；90° 最大纠偏角。
+最终版表 1 共 196 次抓取试次，另有 130 次纠正扫动，不合并作试次。正确入箱 176/196；直接抓 92/98，先扫再抓 84/98。色域外三种物体以预设箱路由成功作为正确。
 
 ## 结论
 
@@ -123,9 +100,7 @@ sequenceDiagram
 
 ## 局限与风险
 
-- **任务专用** — 笔具形状与俯视假设强。
-- **无力控** — 纠偏扫动依赖摩擦与几何，材质变化需调参。
-- **学生项目规模** — 统计来自单平台日志，非大规模 benchmark。
+仅固定桌面和平面、七种笔及四类色箱；细笔滑脱、镜面反光和色调近邻使失败分布不均。正确入箱率不是开放类别的检测准确率。
 
 ## 关联页面
 

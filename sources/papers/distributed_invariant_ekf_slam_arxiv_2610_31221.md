@@ -15,7 +15,7 @@
 
 - **项目页未列 GitHub**（步骤 2.5 核查，2026-10-29）：公众号给出的是 anonymous.4open.science 匿名链接，无法核查为完整公开仓库。
 
-## 核心摘录（公众号转述，未核验原文表格）
+## 历史摘录（原二手线索，原文核对见下）
 
 - 多机器人共享地图时保留估计一致性。
 - Joint-CI在接收机器人的误差坐标中构造位姿与公共特征联合估计，再做部分状态协方差交集；仿真及真实数据派生实验检验精度与不确定性一致性。
@@ -25,3 +25,13 @@
 
 - [paper-distributed-invariant-ekf-slam](../../wiki/entities/paper-distributed-invariant-ekf-slam.md)
 - [多样成功示范、触觉工具链与预见式感知：具身智能小站 10-29 期 58 篇阅读坐标](../../wiki/overview/embodied-station-2026-10-29-58-papers-technology-map.md)
+
+## 官方全文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2610.31221v1>
+- **核对范围：** §II–IV 误差坐标构造和一阶一致性、§V 表 I–II、§VI。
+- **通读：** 已完成
+
+表 I 普通点图的双机位置 RMSE 为 1.49/0.55 m（Joint-CI），对照 Pose-CI 为 1.55/0.67 m；每方向每事件消息 4,792 B 对 216 B。
+
+工程读法：只发送公共特征子集可控消息随共同特征数的平方增长。评测同时记录 NEES 和覆盖率：小 RMSE 不代表协方差可信。

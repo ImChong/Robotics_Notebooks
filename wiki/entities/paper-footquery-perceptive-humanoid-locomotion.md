@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, locomotion, perceptive-locomotion, depth, depth-history, cross-attention, touchdown-prediction, ppo, sim2real, unitree-g1, tsinghua, ustb, ntu, stairs, gaps, platforms]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2609.21447"
 venue: arXiv 2026
 related:
@@ -20,6 +20,8 @@ related:
   - ./paper-notebook-dpl-depth-only-perceptive-humanoid-locomotion-vi.md
   - ./paper-hrl-stack-22-perceptive-humanoid-parkour.md
   - ./unitree-g1.md
+original:
+  - ../../sources/papers/footquery_arxiv_2609_21447.md
 sources:
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
   - ../../sources/papers/footquery_arxiv_2609_21447.md
@@ -125,6 +127,8 @@ flowchart TB
 
 ## 工程实践
 
+训练用实际触地点监督历史检索，部署只能用预测落点。需分开测历史帧有效深度覆盖和真正的越障成功，不能把 GT-best-head 命中率作为部署检索精度。
+
 | 项 | 内容 |
 |----|------|
 | 算法 | 非对称 actor–critic + **PPO**；可选 AMP 与任务奖励混合 |
@@ -135,6 +139,8 @@ flowchart TB
 | 对照实现 | 仿真对比 **HPL**、[MoRE](https://arxiv.org/abs/2506.08840)、[Hiking](https://arxiv.org/abs/2601.07718) 官方 checkpoint；MuJoCo 同物理与力矩上限 |
 
 ## 局限与风险
+
+表 II 的 7.82% 是当前帧可见率、67.89% 是保留历史任一帧可见率；评估的是未来落点邻域，不是通过率。表 I 另报告同物理参数下的 MuJoCo 迁移。
 
 - **无开源复现入口：** 无项目页/代码/权重；工程细节（深度帧率、历史长度、sim 栈）需读 PDF 全文。
 - **与 elevation 路线互补非替代：** 不做显式 2.5D 地图；极端几何若从未进入历史窗口仍可能失败（论文报告 **32.11%** 楼梯样本在保留窗口内仍不可见）。
@@ -177,7 +183,11 @@ flowchart TB
 5. **选型对照：** 要 **显式高程图** 看 SOLO/DPL；要 **当前帧 query** 看 CReF；要 **开放世界长程** 看 SSR。
 6. **复现阻塞：** 截至入库日 **无代码**；关注 AIR/清华后续是否发布项目页。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+纯当前帧深度策略看不见已被身体遮住的未来落点；FootQuery 有选择地从保留帧取证，而不是假定附近的地形已全部重建。表 I 是 MuJoCo 下统一仿真配置的比较，表 II 是模型内部检索诊断，二者不是同一指标。
+
+## 关联页面
 
 - [PPO（Proximal Policy Optimization）](../methods/ppo.md) — 非对称 PPO 的特权 critic 与部署 actor 输入不同，落脚查询监督和策略奖励应分别核对。
 

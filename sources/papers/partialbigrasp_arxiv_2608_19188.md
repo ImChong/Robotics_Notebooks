@@ -13,6 +13,8 @@
 - **发表 / 上传：** 2026-08-21（arXiv v1）
 - **入库日期：** 2026-08-21
 - **索引来源：** [具身智能小站 8 篇综述](../blogs/wechat_embodied_station_8_papers_world_model_memory_2026-08-21.md)（<https://mp.weixin.qq.com/s/30hu9SRxbRNXJcGLnNwl_g>）
+- **核对范围：** arXiv 2608.19188v2 一手全文，§1–6、表 1–3、图 6 及对照定义。
+- **通读：** 已完成
 
 ## 开源状态（步骤 2.5，2026-08-21）
 

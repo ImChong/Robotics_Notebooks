@@ -7,15 +7,17 @@ tags:
   - pretraining
   - rl
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2605.12236"
 related:
+  - ../methods/reinforcement-learning.md
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part2-technology-map.md
 sources:
   - ../../sources/papers/tmrl-diffusion-timestep-pretraining_arxiv_2605_12236.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md
 summary: "TMRL（arXiv:2605.12236）：BC 预训练后 RL 微调时，对输入加噪扩展可采样动作，微调阶段再调节探索幅度，少数据适应复杂真机操作。"
+original: ../../sources/papers/tmrl-diffusion-timestep-pretraining_arxiv_2605_12236.md
 ---
 
 # TMRL（arXiv:2605.12236）
@@ -100,7 +102,21 @@ flowchart TD
 - [VLA（Vision-Language-Action）](../methods/vla.md)
 - [一周 VLA 趋势技术地图（第二篇）](../overview/vla-weekly-trends-2026-08-10-part2-technology-map.md)
 
+## 工程实践
+
+先核对基策略预训练时学习了噪声条件；只有推理端临时加噪不是复刻此方法。检查相邻上下文的动作覆盖及无噪声时的辨别能力。
+
+## 局限与风险
+
+加大 σ 会削弱对条件的区分，探索增益也受示范动作覆盖限制；图 4 二维单位圆说明机制，不是上机结果或保证。
+
+### 固定版本证据
+
+预训练对条件输入加已知强度的噪声，冻结条件平滑的基础策略，微调时高层共同选 z 和条件平滑幅度 σ。理论以条件分布距离为平滑对象，区别每帧给执行动作加白噪声。
+
 ## 参考来源
+
+- [已核对的一手论文归档](../../sources/papers/tmrl-diffusion-timestep-pretraining_arxiv_2605_12236.md)
 
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part2.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md)
 - [arXiv:2605.12236](https://arxiv.org/abs/2605.12236)

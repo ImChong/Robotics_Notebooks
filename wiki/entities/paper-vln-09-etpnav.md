@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, ucas]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: "2304.03047"
 summary: "连续环境 VLN-CE 下拓扑建图、跨模态规划与底层控制（含避障）三模块串联的端到端框架。"
 related:
@@ -136,6 +136,10 @@ sequenceDiagram
 
 - 本页在公众号/survey **策展编译**基础上补充机制归纳；**量化 benchmark、消融与实机指标以原文 PDF / 项目页为准**（链接见 [参考来源](#参考来源)）。
 - 与同栈姊妹篇对照时，请回到对应 **技术地图 / 42 篇栈 / BFM 地图 / VLN 地图** 总览中的实验段落。
+
+## 与其他工作的对比
+
+- **对比连续环境端到端像素-动作策略与离散图拓扑基线**：ETPNav 将连续环境 VLN-CE 拆解为「拓扑建图 → 跨模态规划 → 底层避障控制」三段串联架构，在 R2R-CE 与 RxR-CE 上报告大幅性能提升，成为 VLN-CE 常用规划骨干（连续环境与离散图设定不可直接混比）。
 
 ## 关联页面与关系
 

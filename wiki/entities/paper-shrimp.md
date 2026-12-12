@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, hri, task-planning, llm, isaac-sim, uw-madison]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.08884"
 code: https://github.com/Wisc-HCI/SHRIMP
 related:
@@ -10,6 +10,7 @@ related:
   - ../methods/imitation-learning.md
   - ./paper-speedtuning.md
   - ./paper-sg-wam-semantic-guidance.md
+original: ../../sources/papers/shrimp_arxiv_2608_08884.md
 sources:
   - ../../sources/papers/shrimp_arxiv_2608_08884.md
   - ../../sources/sites/shrimp-wisc-hci.md
@@ -131,6 +132,10 @@ sequenceDiagram
 - 依赖特定双臂与夹爪；换本体要重写 `robot-stack`。
 - LLM 仍可能生成语义错误计划，界面只能降低、不能消除歧义。
 - 用户研究场景是桌面厨房，外推到医疗/农业需另做协议。
+
+### 原文评测口径
+
+研究中 35 人对仿真里可预览与可改计划的配置进行交互；不等同证明复杂作业物理执行可靠。论文报告提示超过 100 词时规划可能耗时约 1.5 分钟。
 
 ## 关联页面
 

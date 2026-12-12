@@ -15,6 +15,8 @@ related:
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+original:
+  - ../../sources/papers/vla_corruption_failure_attribution_arxiv_2610_27277.md
 sources:
   - ../../sources/papers/vla_corruption_failure_attribution_arxiv_2610_27277.md
   - ../../sources/sites/vla-corruption-failure-attribution.md
@@ -81,6 +83,8 @@ flowchart TD
 
 ## 实验与评测
 
+**原文核对：** 合并扰动时，反事实归因 MAE 对 OpenVLA / π0.5 分别为 0.101 / 0.064；识别某个扰动存在不等同于知道清除它会使失败风险下降多少。
+
 - 公众号未给具体数字，本页不引用。
 - **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
 
@@ -95,6 +99,14 @@ flowchart TD
 1. 开源边界：**项目页未列 GitHub** — 项目页 HTTP 200，未见 GitHub 链接或 coming soon 字样。
 2. 核心机制：将场景与扰动表征分离，以潜空间干预估计移除扰动的收益；仿真和Franka实验支持风险归因，当前仍依赖训练时已知扰动及其标签。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+验证时成对保留原始配置与只移除一种扰动的回合，比较经验风险变化、估计误差和选择错误修正的 regret，再分开记录真机监测。
+
+## 局限与风险
+
+模型需对已知扰动有训练期存在性标签；潜变量掩码仅是在特定模型下估计反事实，论文没有证明自动恢复或对未知机械故障泛化。
 
 ## 关联页面
 

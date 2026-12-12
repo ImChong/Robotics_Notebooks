@@ -3,7 +3,7 @@ type: entity
 project_id: scaling-laws-neural-language-models
 tags: [paper, scaling-laws, nlp, foundation-model, openai, machine-learning]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-12
 arxiv: "2001.08361"
 venue: "arXiv 2020"
 related:

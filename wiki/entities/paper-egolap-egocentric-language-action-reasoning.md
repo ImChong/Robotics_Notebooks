@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, manipulation, bimanual, egocentric, human-video, cross-embodiment, language-action, reasoning, pretraining, princeton]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.08726"
 project_id: egolap
 project: https://ego-lap.github.io/
@@ -16,6 +16,8 @@ related:
   - ./paper-egowam-egocentric-human-wam-co-training.md
   - ./paper-lambda0-egocentric-human-pretraining.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
+original:
+  - ../../sources/papers/egolap_arxiv_2610_08726.md
 sources:
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
   - ../../sources/papers/egolap_arxiv_2610_08726.md

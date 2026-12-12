@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bimanual-grasping, 3d-perception, partial-point-cloud, force-closure]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.19188"
 related:
   - ../tasks/manipulation.md
@@ -11,6 +11,8 @@ related:
   - ./paper-mango-grasp.md
   - ../queries/robot-perception-stack-selection-loop.md
   - ../overview/vla-predict-grasp-9-papers-technology-map.md
+original:
+  - ../../sources/papers/partialbigrasp_arxiv_2608_19188.md
 sources:
   - ../../sources/papers/partialbigrasp_arxiv_2608_19188.md
   - ../../sources/sites/partialbigrasp-github-io.md
@@ -55,6 +57,8 @@ summary: "PartialBiGrasp（arXiv:2608.19188，IIIT Hyderabad）：局部点云�
 
 ## 核心原理
 
+全局占据编码把稀疏点云变成物体条件表示，并生成双手成对抓取候选；抓取对齐的局部占据在候选附近估计遮挡几何，再以轻量采样优化改善接触和碰撞。没有先完整重建整件物体。
+
 ### 管线
 
 ```mermaid
@@ -75,22 +79,31 @@ flowchart LR
 
 ## 源码运行时序图
 
-**不适用** — 截至 **2026-08-21** [codebase](https://github.com/partialbigrasp/codebase) 标注 in progress，无权重/推理 notebook/环境脚本。发布后预期：点云预处理 → 占据推理 → pairing + refinement → 仿真/实机执行。
+代码仅为部分模型。固定提交 [b0d2f009](https://github.com/partialbigrasp/codebase/tree/b0d2f00914f0c78570adb3a41de37d12fa8229dc) 中 `src/models/model.py` 的表示和查询接口如下；未见完整推理入口、权重、训练或环境。
+
+```mermaid
+sequenceDiagram
+  participant U as 模型调用方
+  participant M as src/models/model.py
+  participant E as 全局视觉编码器
+  participant D as vision_decoder
+  U->>M: set_latent 输入局部可见点云
+  M->>E: 产生全局三平面表示
+  E-->>M: 缓存全局表示
+  U->>M: 可独立调用 set_local_latent 构造局部表示
+  U->>M: grasp_forward_dual_classification 输入候选对
+  M->>D: 查询候选控制点的全局潜特征
+  D-->>M: 返回控制点特征
+  M-->>U: 双抓取分类器得分
+```
 
 ## 工程实践
 
-| 项 | 建议 |
-|----|------|
-| 何时引用 | 双臂 + **partial view** + 需 FC 保证，而非单臂 top-down grasp |
-| 与完整重建对比 | 若只需接触区几何，优先局部占据而非全局 mesh |
-| 实机 | 11 物体 RealSense 集验证；迁移到新物体需查 DG16M 覆盖域 |
-| 复现 | 跟踪 codebase README TODO 清单 |
+模型生成阶段不显式处理特定双臂的可达性和路径碰撞，上机仍应由规划器筛选。记录每视角的合格候选与末端开口能力，例如文中公文包侧面厚度超过夹爪最大开口。
 
 ## 实验与评测
 
-- **仿真：** DG16M 上 ~**55%** FC vs baseline ~**22%**。
-- **实机：** 11 物体 RealSense D455 新物体实验（项目页/PDF 细节）。
-- **指标：** 解析 grasp 指标 + FC 成功率。
+表 1 的 DG16M 条件力闭合 55.16%、模拟抬升 67.87%、碰撞 17.48%；真实采样点云集上的模拟抬升 81.54% 不是实机。表 3 对每对象 3 视角×3 个排序靠前的可达抓取试验，异构 xArm 双臂六对象合计 39/54 约 72%。
 
 ## 结论
 
@@ -115,10 +128,7 @@ flowchart LR
 
 ## 局限与风险
 
-- **部分开源** — 权重、数据集、推理路径未发布。
-- **对象域** — 大/重/几何复杂物体为主；小物体或极端遮挡需另验证。
-- **双臂标定** — 双视角/双臂外参误差会放大局部几何误差。
-- **与单臂 pipeline 对比** — 计算与规划复杂度高于单 gripper top-down。
+遮挡处占据依赖训练几何先验，缺少显式不确定性刻画；分布外形状与运动规划失败可能限制转移。代码仓公开不等于权重、数据和完整运行环境均可用。
 
 ## 关联页面
 

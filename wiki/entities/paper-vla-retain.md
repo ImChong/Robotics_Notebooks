@@ -15,6 +15,8 @@ related:
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+original:
+  - ../../sources/papers/vla_retain_arxiv_2610_27698.md
 sources:
   - ../../sources/papers/vla_retain_arxiv_2610_27698.md
   - ../../sources/repos/vla_retain.md
@@ -75,6 +77,8 @@ sequenceDiagram
 
 ## 实验与评测
 
+**原文核对：** 同测 10,030 个 LIBERO-Plus 回合。表 3 中相机视角调优使 InternVLA-A1.5 目标轴 +2.6 pp、最差非目标轴 −12.4 pp、总体 −4.2 pp。
+
 - 公众号转述：五种VLA在七类扰动、每配置10,030回合上比较；十个模型—适配域组合中，8个出现非目标维度平均收益为负。
 - **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
 
@@ -89,6 +93,14 @@ sequenceDiagram
 1. 开源边界：**已开源** — 仓库可达（git ls-remote）。
 2. 核心机制：换相机或降噪后的成功率变高，仍可能牺牲其他场景。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+微调前后逐一复用任务、初始条件和扰动。验收同时记目标收益、非目标均值、最差非目标轴与总体；按 40 个源任务做成对聚类自举，而不是把一万回合当独立任务。
+
+## 局限与风险
+
+配对稳定控制环境差异，不构成硬件迁移验证。针对某个模型和视觉微调策略的退化不能视作所有 VLA 的普遍代价。
 
 ## 关联页面
 

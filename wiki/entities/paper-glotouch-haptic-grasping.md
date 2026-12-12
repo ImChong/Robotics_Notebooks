@@ -6,12 +6,14 @@ tags:
   - grasping
   - manipulation
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2609.27695"
 related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../concepts/world-action-models.md
+original:
+  - ../../sources/papers/glotouch-haptic-grasping_arxiv_2609_27695.md
 sources:
   - ../../sources/papers/glotouch-haptic-grasping_arxiv_2609_27695.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-21_25.md
@@ -59,11 +61,7 @@ flowchart TD
 
 ## 核心机制
 
-| 项 | 内容 |
-|----|------|
-| **arXiv** | [2609.27695](https://arxiv.org/abs/2609.27695) |
-| **开源** | **待发布**（步骤 2.5，2026-09-28） |
-| **方法摘要** | Global probe search then local visuotactile model matching. |
+平行夹爪先握球头被动探针，依靠力接触做容器覆盖搜索和粗轮廓/高度估计；归还探针后用双侧视触觉采集候选物在多个高度上的局部接触，根据给定的目标 STL 网格比较有限窗口形状与夹爪量。外部相机未参与决策，指尖内部成像仍是触觉信号来源。
 
 ## 源码运行时序图
 
@@ -71,8 +69,7 @@ flowchart TD
 
 ## 实验与评测
 
-- 黑暗/低光无视觉抓取（以 PDF 为准）。
-- 读法：先对齐任务设定、传感器与成功定义，再解读 headline 数字。
+表 IV 在五对象开发集合的 60 组目标/相位样本上匹配 top-1 为 90.0%；完整五物体检索是仿真 84/100、真机 38/50。表 V 中苹果 10/10、火车 5/10；识别相近形状与夹持倾倒不是同一类错误。
 
 ## 与其他工作对比
 
@@ -88,6 +85,14 @@ flowchart TD
 1. 开源：**待发布**；勿凭公众号摘要臆断可复现性。
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 工程实践
+
+验证时保留场景基数、探针偏置、收集模式和夹爪宽度的标定；将首次接触、目标识别和夹持稳定分别记录，避免只用完整试验数掩盖失败环节。真机参数在试验前冻结，不按物体重调。
+
+## 局限与风险
+
+任务给定目标 STL 及已知场景对象个数，五种对象是打印模型；触探可能转动物体，局部接触近似的火车和卡车容易混淆。不是未知开放场景的无模型搜物。
 
 ## 关联页面
 

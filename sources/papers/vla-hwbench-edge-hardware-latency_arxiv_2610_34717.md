@@ -1,5 +1,11 @@
 # VLA-HWBench（arXiv:2610.34717）
 
+- **原文版本：** [arXiv:2610.34717v2 PDF](https://arxiv.org/pdf/2610.34717v2)
+- **核对范围：** 21 页原文；重点 §3–6、图 5–6 及附录的分阶段延迟、优化配置和动作一致性。
+- **通读：** 已完成
+
+**复核要点：** 图 5 同设备优化后 π0.5 从 318 到 44 ms，GR00T N1.7 从 119 到 46 ms；GR00T 的未优化 CPU 预处理占比由 12% 升至 39%。
+
 > 来源归档（paper）
 
 - **标题：** VLA-HWBench: Where the Time Goes When VLA Models Run on Edge Hardware

@@ -12,7 +12,7 @@ tags:
 - world-model
 - alibaba
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 arxiv: '2511.17502'
 venue: arXiv preprint
 code: https://github.com/alibaba-damo-academy/RynnVLA-002
@@ -139,6 +139,11 @@ sequenceDiagram
 - **Place the block inside the circle（248 demos）：** Single-Target 90.0% / Multi-Target 90.0% / w/ Distractors 80.0%（同数据微调的 `π0.5` 为 90.0% / 60.0% / 80.0%）。
 - **Place strawberries into the cup（249 demos）：** Single-Target 80.0% / Multi-Target 80.0% / w/ Distractors 50.0%（`π0.5` 为 70.0% / 70.0% / 50.0%）。
 - **互增强与世界模型预训练消融（Table 5 / 6 / 8）：** 引入联合 WM 目标在真机上使总体成功率相对无 WM 基线提升 50%；用 WM 预训练冷启动 VLA 在 LIBERO Goal/Object/Spatial/Long 上分别从 67.3/82.9/77.8/23.0 提升至 73.1/84.0/79.8/30.2；连续头 + 单步推理在 LIBERO Goal / Long 上的控制频率较离散无并行头显著加快。
+
+## 与其他工作的对比
+
+- **对比含大规模机器人预训练的外部 VLA 基线**：RynnVLA-002-Continuous 在**无机器人预训练**条件下于 LIBERO 四套件取得 **97.4%** 平均成功率（高于离散版 93.3%），与含大规模机器人预训练的 `π0.5`（96.9%）、OpenVLA-OFT（97.1%）及 X-VLA（98.1%）/ EO-1（98.2%）处于同一水平。
+- **对比 `π0.5` 真机微调与无世界模型基线**：在 LeRobot SO100 两项真机任务中，多目标设置分别达到 **90.0%**（`π0.5` 60.0%）与 **80.0%**（`π0.5` 70.0%）；引入联合世界模型目标使真机总体成功率相对无 WM 基线提升 **50%**，连续头+单步推理控制频率也显著高于离散无并行头。
 
 ## 工程实践与开源状态
 

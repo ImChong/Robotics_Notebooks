@@ -1,5 +1,8 @@
 # LOADNav（arXiv:2610.14596）
 
+- **核对范围：** [arXiv 2610.14596v1 PDF](https://arxiv.org/pdf/2610.14596v1)，共 19 页；核对正文方法、表 1–2、实机、局限和附录。
+- **通读：** 已完成
+
 > 来源归档（paper）
 
 - **标题：** Load-Aware Quadruped Navigation with Online Contact-based Geometry Estimation
@@ -26,3 +29,9 @@
 
 - [paper-loadnav-load-aware-quadruped-navigation](../../wiki/entities/paper-loadnav-load-aware-quadruped-navigation.md)
 - [流式动作块与世界模型记忆：具身智能小站 10-14 期 41 篇阅读坐标](../../wiki/overview/embodied-station-2026-10-14-41-papers-technology-map.md)
+
+## 复核补记 · 2026-12-12
+
+- 表 2 每场景 20 次；真机平均已知载荷几何 98.33%，未知几何 CoGE 81.67%、优化后 90.00%。初始轻触有时为估计提供信息，不是无接触避障保证。
+- 真机不平地上的持续摆动来自与平地训练的分布差异。把在线几何估计误差、是否触碰以及终点到达分别记录，不能只看成功率。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-loadnav-load-aware-quadruped-navigation.md)。

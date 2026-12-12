@@ -1,5 +1,8 @@
 # REACH（arXiv:2610.36546）
 
+- **核对范围：** [arXiv 2610.36546v1 PDF](https://arxiv.org/pdf/2610.36546v1)，共 8 页；核对§I–VI、图 1–5、表 I–IV、附录和参考文献。
+- **通读：** 已完成
+
 > 来源归档（paper）
 
 - **标题：** REACH: An RL-based Hierarchical Humanoid Crawling Framework for Adaptable Confined Space Traversal
@@ -26,3 +29,9 @@
 **对 wiki 的映射**
 
 - [paper-reach-humanoid-crawling-confined-space](../../wiki/entities/paper-reach-humanoid-crawling-confined-space.md)
+
+## 复核补记 · 2026-12-12
+
+- 图 5 的每个起/落转换方向为 25 次，虚线柱对应定型策略不改动上 G1，其余消融在 MuJoCo；图 4 的误差四分位是描述统计。
+- 规划接口决策地形相对高度与速度，低层的爬行、行走及转换策略是分开的。低跟踪误差不一定表示有前进：作者指出某些爬行消融没有课程进展。低净空演示不是通用未知狭窄空间保证。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-reach-humanoid-crawling-confined-space.md)。

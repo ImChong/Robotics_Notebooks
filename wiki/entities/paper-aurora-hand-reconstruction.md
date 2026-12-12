@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'in-hand-manipulation', 'reconstruction', 'active-perception']
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.08493"
 venue: "arXiv 2026"
 related:
@@ -11,6 +11,8 @@ related:
   - ../methods/stereo-matching-foundation-models.md
   - ../concepts/2d-to-3d-semantic-lifting-gap.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/papers/aurora_hand_reconstruction_arxiv_2609_08493.md
 sources:
   - ../../sources/papers/aurora_hand_reconstruction_arxiv_2609_08493.md
   - ../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
@@ -90,6 +92,14 @@ flowchart TD
 | [立体匹配基础模型与基准生态](../methods/stereo-matching-foundation-models.md) | 被动路线的对照：靠更强的双目/深度前端把**同一视角**的几何做准；AURORA 不改前端，改的是**观测序列**。遮挡区在被动路线里是缺失数据，在 AURORA 里是可以主动消除的 |
 | [2D→3D 语义提升 Gap](../concepts/2d-to-3d-semantic-lifting-gap.md) | 该页归纳的尺度/遮挡歧义正是 AURORA 的动机来源；区别是该页讲误差怎么来，本页讲用主动视角把它减掉 |
 | [视觉聚焦与数据效率 10 篇技术地图](../overview/visual-focus-data-efficiency-10-papers-technology-map.md) | 同批盘点的横向位置；本页属「主动改变观测」一支，而非「同样观测下更省数据」一支 |
+
+## 工程实践
+
+在固定 30 秒预算下同时比较重建完整度与规划开销；先记录目标的 6D 位姿追踪中断，再把旋转失败与下一视角评分失败分开统计。
+
+## 局限与风险
+
+论文 §5 指出弱纹理和重遮挡会放大位姿误差；固定六秒重规划不随置信度变化，且仍有滑移和掉落。
 
 ## 结论
 

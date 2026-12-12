@@ -2,7 +2,7 @@
 type: concept
 tags: [control, redundancy, inverse-kinematics, impedance-control, wbc, jacobian, manipulation]
 status: complete
-updated: 2026-11-07
+updated: 2026-12-12
 original:
   - ../../sources/papers/dietrich_null_space_projections_ijrr_2015.md
   - ../../sources/papers/mayr_cartesian_impedance_joss_2024.md

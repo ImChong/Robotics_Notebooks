@@ -6,7 +6,7 @@ tags:
   - tactile
   - dexterous
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 arxiv: "2611.03779"
 project: https://lute-corp.github.io/soft-yubi-site/
 code: https://github.com/lute-corp/soft-yubi
@@ -17,6 +17,8 @@ related:
   - ../concepts/embodied-data-collection-four-layers-taxonomy.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
+original:
+  - ../../sources/papers/robot_matched_soft_fingers_for_umi_arxiv_2611_03779.md
 sources:
   - ../../sources/papers/robot_matched_soft_fingers_for_umi_arxiv_2611_03779.md
   - ../../sources/repos/robot_matched_soft_fingers_for_umi.md
@@ -44,43 +46,35 @@ summary: "Robot-Matched Soft Fingers for UMI（arXiv:2611.03779）：让手持�
 ## 为什么重要
 
 - 把软指形变变成可见的接触线索。
-- 开源结论：**已开源**（步骤 2.5，2026-11-04）。仓库可达（git ls-remote）。项目页 HTTP 200。
+- 开放范围：公开夹指设计及数据转换实现；不等于提供策略训练和真机程序。
 - 同期同组工作见 [VLM 奖励评估、动作动力学与开放权重机器人智能体：具身智能小站 11-04 期 57 篇阅读坐标](../overview/embodied-station-2026-11-04-57-papers-technology-map.md)。
 
 ## 核心机制
 
-| 项 | 内容 |
-|----|------|
-| **arXiv** | [2611.03779](https://arxiv.org/abs/2611.03779) |
-| **开源** | **已开源** |
-| **要点** | 让手持采集器使用与机器人匹配的柔软斜置夹指，通过可见形变传达接触线索；用多物体抓放研究相机配置与中间训练对新物体适配的影响。 |
-| **文内指标** | 公众号未给具体数字，本页不引用。 |
+采集端与机器人端复用夹指几何、材质和相机位置；软指形变是 RGB 可观察的接触代理，不是校准力测。相对位姿和各自重力方向构成 17 维状态；每次动作块相对当前执行器位姿锚定，而非固定到录像原点。
 
 ## 源码运行时序图
 
-以下为按仓库入口（`lute-corp/soft-yubi`）推断的通用运行链路；入库日仅核实仓库可达，未逐文件阅读，具体脚本名以 README 为准。
+固定仓库 172165782ba17ed3517b9382880d16cd4eb80fee 的 `src/soft_yubi/cli.py` 是数据转换入口，不是策略推理：
 
 ```mermaid
 sequenceDiagram
-  participant U as 用户
-  participant R as lute-corp/soft-yubi
-  participant E as 环境 / 数据
-  participant M as 模型 / 策略
-  U->>R: clone + 安装依赖（README）
-  U->>E: 准备基准 / 数据集或真机接口
-  U->>R: 训练或加载预训练权重
-  R->>M: 构建 Robot-Matched Soft Fingers for UMI 模型
-  U->>R: 运行评测脚本
-  R->>E: 重置环境、取观测
-  E-->>M: 观测
-  M-->>E: 动作 / 预测
-  R-->>U: 指标与日志
+  participant C as soft-yubi CLI
+  participant W as 转换 worker
+  participant F as UMI 规则
+  participant M as LeRobot 合并
+  C->>C: 枚举 MCAP 与同目录 meta.json
+  C->>W: 转换为单轨迹数据
+  W-->>C: 返回转换结果和错误
+  C->>F: 过滤轨迹
+  F-->>C: 返回通过集合
+  C->>M: 合并至临时目录
+  C->>C: 重命名为请求的输出目录
 ```
 
 ## 实验与评测
 
-- 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+53 个物体的整体数据报告 99.7 小时；中训物体集合的原始录制是 100.99 小时，筛后保留 92.03 小时。R1 Pro 上五种分布内物体比较，保留顶相机时 60%、移除时 47%；在四个留出物体做数据微调后，多任务中训对照由 35% 至 57%。R1 Lite 主要用于其本身遥操数据条件，不能合并解释。
 
 ## 与其他工作对比
 
@@ -90,9 +84,17 @@ sequenceDiagram
 
 **把软指形变变成可见的接触线索：让手持采集器使用与机器人匹配的柔软斜置夹指，通过可见形变传达接触线索；用多物体抓放研究相机配置与中间训练对新物体适配的影响。**
 
-1. 开源边界：**已开源** — 仓库可达（git ls-remote）。项目页 HTTP 200。
+1. 开放边界：作者公开的是硬件与数据处理；当前时序只验证转换代码。
 2. 核心机制：让手持采集器使用与机器人匹配的柔软斜置夹指，通过可见形变传达接触线索；用多物体抓放研究相机配置与中间训练对新物体适配的影响。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+把 MCAP 同步到 30 Hz 并检查传感流断续、工具中心、视角缺失、夹爪开合和工作空间。留出对象之外的泛化不能凭采集量推断：既要匹配夹指，也要验证目标平台可达。
+
+## 局限与风险
+
+手指形变是间接接触信号。顶视实验和少量留出对象不能证明任意新手、平台或物体的泛化；R1 Lite 工作空间对同批 UMI 数据覆盖不足。
 
 ## 关联页面
 

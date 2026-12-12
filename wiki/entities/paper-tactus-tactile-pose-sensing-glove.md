@@ -5,13 +5,15 @@ tags:
   - cross-embodiment
   - manipulation
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.39076"
 project_id: tactus-tactile-pose-sensing-glove
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/tactus-tactile-pose-sensing-glove_arxiv_2610_39076.md
 sources:
   - ../../sources/papers/tactus-tactile-pose-sensing-glove_arxiv_2610_39076.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
@@ -66,18 +68,7 @@ flowchart TD
 
 ## 核心机制
 
-| 项 | 内容 |
-|----|------|
-| **arXiv** | [2610.39076](https://arxiv.org/abs/2610.39076) · [PDF](https://arxiv.org/pdf/2610.39076) |
-| **作者（arXiv）** | Guan, Li, Granberry, Rachael, Aseeri, Sahar, Rostami, Sahar, Niehues, Taylor, Marri, Sai Dhanooshi, Huang, Mia, Zhang, Dingtian et al. |
-| **机构（周报所述，未逐条核实）** | Meta Reality Labs Research。 |
-| **arXiv 评论栏** | （无） |
-| **开源** | arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布）（2026-11-02） |
-| **周报所述创新点** | 提出织物集成式传感手套，结合电容触觉阵列与 IMU 姿态跟踪。系统包含 47 个触觉传感位置和 16 个六轴 IMU，并提供跨设备标定流程。在操作过程中，指尖关键点相对误差约 11.0 mm，可用于接触感知机器人策略的数据采集。 |
-
-### arXiv 摘要节选（英文原文）
-
-> Collecting naturalistic human manipulation demonstrations with accurate contact force and hand pose is essential for robot dexterous manipulation policy and foundational world model learning - yet no existing wearable platform provides both calibrated fingertip force sensing and occlusion-resilient hand tracking in a form factor that preserves natural manipulation behavior. We present Tactus, a textile-integrated sensing glove that co-optimizes three design pillars: (1) a thin, conformal 3D-knit form factor (1.5 mm fingertip stackup) designed to minimize interference with natural manipulation, (2) strategically placed capacitive tactile sensors at manipulation-relevant regions informed by empirical contact studies, and (3) IMU-fused pose tracking that maintains accuracy through the hand-object occlusions where manipulation data is most valuable.
+薄型 3D 针织把电容触觉贴合到指端和其他关键表面，指尖是 4×2 阵列；另用相机与稀疏 IMU 融合估计姿态，在线与离线长序列求解是不同工作点。
 
 ## 源码运行时序图
 
@@ -85,8 +76,7 @@ flowchart TD
 
 ## 实验与评测
 
-- 周报与摘要给出的数字/场景已写入上表「创新点」与摘要节选；其余实验细节、基线与成功率定义请回到论文正文。
-- 读法：先对齐任务设定、传感器与成功定义（仿真/真机），再解读 headline 数字，勿跨论文直接比较。
+表 II 是 5 位参与者、23 项任务的组内研究，Tactus 相对徒手中位/汇总完成用时比 1.06、任务成功 100%，徒手亦为 100%；未说明使用同数据训练机器人后的收益。表 I、III–V 的触觉和手部姿态证据与该任务成绩分开。
 
 ## 与其他工作对比
 
@@ -102,6 +92,14 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 工程实践
+
+按会话归零并记录不同佩戴者和不同手套的标定；分别报告手套自身对操作的影响、触感标定的误差及遮挡时骨架误差，不能用单一任务成功率代替。
+
+## 局限与风险
+
+小规模用户研究及所选任务不足以外推每种人手、织物磨损或日常任务；视觉/IMU 的遮挡应按离线及实时配置分别比较，不把手套原型当成已开放的大规模机器人训练数据。
 
 ## 关联页面
 

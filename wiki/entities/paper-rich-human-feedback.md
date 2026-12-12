@@ -6,12 +6,14 @@ tags:
   - computer-vision
   - generative
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2312.10240"
 code: https://github.com/google-research/google-research/tree/master/richhf_18k
 related:
+  - ../methods/robot-visual-perception.md
   - ../methods/generative-world-models.md
   - ../overview/cv-best-papers-2023-2026-technology-map.md
+original: ../../sources/papers/rich_human_feedback_arxiv_2312_10240.md
 sources:
   - ../../sources/papers/rich_human_feedback_arxiv_2312_10240.md
   - ../../sources/repos/rich_human_feedback.md
@@ -87,6 +89,18 @@ sequenceDiagram
 1. 开源边界：**已开源** — arXiv 摘要页链接 google-research/richhf_18k（数据集）；母仓库 google-research/google-research 经 git ls-remote 可达，子目录内容未逐文件核对。
 2. 核心机制：标注数据集 RichHF-18K，并训练多模态 Transformer 预测富反馈，用于挑选训练数据、微调生成模型或做区域修复（arXiv 摘要）。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+为标注区分图内异常与缺失内容，并保留总分和区域标签；跨基础生成器要用新的提示和人工复核。
+
+## 局限与风险
+
+主要标注源是 Pick-a-Pic 的 Stable Diffusion 变体；图片评价不直接等于机器人策略反馈。
+
+### 原文评测口径
+
+作者训练区域热图与全局分数预测器；图文错配的区域信号比不合理区域更难，缺失物体本身就未必有可圈区域。用 Muse 演示时从每个 12,564 提示生成的 8 个样本中按评分筛选。
 
 ## 关联页面
 

@@ -1,8 +1,8 @@
 ---
 type: entity
-tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+tags: [repo, china-embodied-opensource, project]
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/rm_api2.md
-summary: "睿尔曼智能 开源项目 RM_API2（SDK/驱动）：提供睿尔曼机器人新一代控制API，使上层应用读取状态并发送机械臂控制命令。…"
+summary: "以多语言封装和预编译 C 库接入睿尔曼机械臂，提供创建连接、状态查询和运动 API。"
 institutions:
   - realman
+original:
+  - ../../sources/repos/rm_api2.md
 ---
 
-# RM_API2
+# RealMan RM API 2｜睿尔曼机械臂开发接口
 
 ## 一句话定义
 
-**RM_API2** 是 [睿尔曼智能](https://github.com/RealManRobot) 公开的 **SDK/驱动** 开源项目：提供睿尔曼机器人新一代控制API，使上层应用读取状态并发送机械臂控制命令。
+以多语言封装和预编译 C 库接入睿尔曼机械臂，提供创建连接、状态查询和运动 API。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| API | Application Programming Interface | 上位机调用接口 |
+| DLL | Dynamic-Link Library | Windows 动态库 |
+| ABI | Application Binary Interface | 绑定层与预编译库的二进制接口 |
 
 ## 为什么重要
 
+成功取得连接句柄、单条 API 返回零和完整轨迹验收是三件事。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第五层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+Python 示例先初始化线程模式、创建句柄并读取型号和版本，再按型号选取示教点，经 ctypes 路径调用预编译接口。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `RM_API2` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+先检查句柄和设备型号；阻塞参数控制客户端何时返回，不能替代对独立状态和外部安全限制的检查。
+
+固定 [源码快照](https://github.com/RealManRobot/RM_API2/tree/a810b9fdea29e3567c5e9155794e6ef9cc17be62) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+本次仅核对示例和 Python 包装；厂商二进制内部、控制器协议及跨机型实时性没有验证。
+
+许可：固定快照的根目录未见许可证；公开示例和预编译库不等于已授予再分发权。 本次仅静态核对。
 
 ## 源码运行时序图
 
@@ -103,7 +107,7 @@ sequenceDiagram
 - [RM_API2 源码归档](../../sources/repos/rm_api2.md)（<https://github.com/RealManRobot/RM_API2>）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-- 源码核对（2026-11-02）：RealManRobot/RM_API2@a810b9f，读过 README.md、Python/Robotic_Arm/rm_robot_interface.py 与 rm_ctypes_wrap.py（部分）、Demo/RMDemo_Python/RMDemo_SimpleProcess 的 readme.md、src/main.py、src/core/demo_simple_process.py；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 ## 推荐继续阅读
 

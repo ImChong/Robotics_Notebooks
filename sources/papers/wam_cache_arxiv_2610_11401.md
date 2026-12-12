@@ -1,5 +1,11 @@
 # WAM-Cache 论文来源归档
 
+- **原文版本：** [arXiv:2610.11401v1 PDF](https://arxiv.org/pdf/2610.11401v1)
+- **核对范围：** 19 页原文；重点 序列缓存策略、RoboTwin/LIBERO 评测、表 1–3 与论文附录。
+- **通读：** 已完成
+
+**复核要点：** RoboTwin 2.0 干净观测中，视频 DiT prefill FLOPs 减少 41.6% 的配置使成功率从 90.16% 到 88.36%；增加更新预算则 90.08%，代价是 FLOPs 仅减 28.2%。
+
 ## 元数据
 
 - **题目：** WAM-Cache: Staleness-Bounded KV Reuse for Efficient World Action Models

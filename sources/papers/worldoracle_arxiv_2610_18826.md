@@ -1,5 +1,11 @@
 # WorldOracle: Benchmarking Action-Conditioned World Models against Real-World Executions
 
+- **原文版本：** [arXiv:2610.18826v5 PDF](https://arxiv.org/pdf/2610.18826v5)
+- **核对范围：** 42 页原文；重点 指标方法、表 2–3 的持续时长和策略轨迹分布、补充 E–F。
+- **通读：** 已完成
+
+**复核要点：** 表 2 中 AgiBot G2 上 Ctrl-World 的 WorldOracle-SV 从前 30 秒 49.59 降至全回合 30.40；这里是比较执行视频的一致性分数，不是策略成功百分比。
+
 > 来源归档（paper）
 
 - **类型：** paper / benchmark

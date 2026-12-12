@@ -7,12 +7,14 @@ tags:
   - depth
   - sim2real
 status: complete
-updated: 2026-10-04
+updated: 2026-12-12
 arxiv: "2609.25450"
 related:
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/papers/redact-robust-perceptive-locomotion_arxiv_2609_25450.md
 sources:
   - ../../sources/papers/redact-robust-perceptive-locomotion_arxiv_2609_25450.md
   - ../../sources/sites/redact-gatjungk-github-io.md
@@ -93,6 +95,14 @@ flowchart TD
 1. 项目页提供方法图、实验材料和技术细节；网站源码仓不等于算法实现仓。
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 官方仓库未声明许可证，也没有公开训练 / 推理实现；复现前要先取得代码与数据授权条件。
+
+## 局限与风险
+
+表 IV 的四种真机场景依次 5/5、5/5、7/10、7/10；未执行的对照标为缺测，不能当作失败。表 II 同时报告 SR 检查点全通过与 MXD 完成比例。
+
+## 工程实践
+
+保持干净观测训练与测试期腐蚀的边界；阈值过滤若会移除超过 18 个单元，降级只去掉得分最高的 6 个，仍可能保留坏证据。应报告每类损坏单项，不将 Perlin 与高斯合并成一次泛化保证。
 
 ## 关联页面
 

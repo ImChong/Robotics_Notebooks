@@ -11,7 +11,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 arxiv: '2301.04104'
 venue: Nature
 related:

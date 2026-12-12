@@ -1,8 +1,8 @@
 ---
 type: entity
-tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+tags: [repo, china-embodied-opensource, project]
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/motor-sdk.md
-summary: "达妙科技 开源项目 motor-sdk（SDK/驱动）：提供达妙电机设备控制与通信示例，服务关节执行器调试和机器人底层接入。…"
+summary: "给达妙驱动器提供 CAN 转接与主机控制例程，文档区分电机 ID、反馈 ID 与命令模式。"
 institutions:
   - dmbots
+original:
+  - ../../sources/repos/motor-sdk.md
 ---
 
-# motor-sdk
+# Damiao Motor SDK｜达妙驱动器通信示例
 
 ## 一句话定义
 
-**motor-sdk** 是 [达妙科技](https://github.com/dmBots) 公开的 **SDK/驱动** 开源项目：提供达妙电机设备控制与通信示例，服务关节执行器调试和机器人底层接入。
+给达妙驱动器提供 CAN 转接与主机控制例程，文档区分电机 ID、反馈 ID 与命令模式。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| SDK | Software Development Kit | 主机端接口和例程 |
+| CAN | Controller Area Network | 电机通信总线 |
+| USB | Universal Serial Bus | 上位机到转接器的接口 |
 
 ## 为什么重要
 
+同一物理 CAN 总线不意味着所有驱动器使用相同的模式、位宽或单位。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第一层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+u2can Python 示例把发送、帧编码和状态解析分在工具类与测试脚本中。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `motor-sdk` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+调试时选择匹配的硬件和型号范围；命令与反馈分别验收，避免由收包直接推断闭环质量。
+
+固定 [源码快照](https://github.com/dmBots/motor-sdk/tree/0b2ede457bdbf0882e29ab9958ab8fda047b7f4a) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+示例不能保证其他转接器、固件或总线负载下的时延。
+
+许可：只核到 u2can 子目录 MIT，未发现根目录许可，不能推及所有子项目。 本次仅静态核对。
 
 ## 源码运行时序图
 
@@ -113,7 +117,7 @@ sequenceDiagram
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
 
-- 源码核对（2026-11-02）：dmBots/motor-sdk@0b2ede4，读过 README.md、Python例程/README.md、Python例程/u2can/README.md、Python例程/u2can/USAGE.md、Python例程/u2can/DM_Motor_Test.py、Python例程/u2can/DM_CAN.py；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 ## 推荐继续阅读
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, transparent-object, grasping, depth-completion, laboratory-automation, manipulation, graspnet, pku, sjtu, sustech]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2607.29567"
 venue: "2026 · arXiv"
 related:
@@ -14,6 +14,8 @@ related:
   - ../overview/hub-grasp.md
   - ../methods/object-detection.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/papers/transgraspnet_arxiv_2607_29567.md
 sources:
   - ../../sources/papers/transgraspnet_arxiv_2607_29567.md
 summary: "TransGraspNet（arXiv:2607.29567，PKU/SJTU/SUSTech）：用边界一致分割、表面一致深度补全与物理一致抓取重打分，打通含液透明实验器皿的感知→抓取→运液闭环；AUBO i5 真机 clutter 86%、0.5 m/s 运液零洒出；截至入库日未开源。"
@@ -102,24 +104,11 @@ flowchart TB
 
 ## 工程实践
 
-| 项 | 做法 |
-|----|------|
-| 深度金标 | 对透明器皿做 **不透明涂层**，用 RealSense 采近无噪声深度作 GT（仅 200 场景） |
-| 成功判据（真机） | 识别定位 → 抬升 30 cm 持握 3 s → 水平移 20 cm → 直立放置无倾倒 |
-| 运液测试 | 50 ml 锥形瓶 + 100 ml 玻璃瓶，各半满染色液体；轨迹 30 cm，$v=0.5\,\mathrm{m/s}$，$a=1.0\,\mathrm{m/s^2}$ |
-| 算力 | RTX 4090；PyTorch；AdamW batch 8（深度阶段） |
-| 与现有栈拼接 | GraspNet 候选可替换为 [AnyGrasp](./anygrasp.md) 等 SDK；关键是保留 **质心/直立/wrench** 重排 |
+将分割掩码、深度误差、候选抓取排序和执行失效分别记录。无论开源状态，作者的透明容器位姿结果不能用作任意容器、介质或平台的安全许可。
 
 ## 实验与评测
 
-| 评测面 | 结果（文内） |
-|--------|--------------|
-| RobotSci-Glass 分割消融 | Full：APmask **78.5%**，Boundary F **65.3%**（相对基线 +6.0 / +17.1） |
-| ClearGrasp 分割 | Boundary F **65.1%**（Mask R-CNN 52.1 / TransLab 58.6） |
-| ClearGrasp Test-Real 深度 | RMSE **0.043 m**，δ&lt;1.25 **91.5%**（优于 ClearGrasp / NLSPN / TDCNet-Base） |
-| Top-1 抓取几何质量 | Succ **98%**，角度误差 **3.8°**，偏心 **8.5 mm**（视觉置信基线 94% / 22.5° / 35.2 mm） |
-| 真机闭环（各 50 次） | Simple **96%**，Clutter **86%**，平均 **91%** |
-| 动态运液 | **零洒出**（0.5 m/s） |
+论文在透明实例分割与深度补全数据上独立对照；真机在杂乱透明对象组报告 86%，另在规定的 30 cm、0.5 m/s 运输条件报告未发生洒漏，两组条件不能互换。
 
 ## 与其他工作对比
 
@@ -142,10 +131,11 @@ flowchart TB
 
 ## 局限与风险
 
-- **未开源：** 无法复现权重/数据集；工程落地需自建透明器皿数据与打分标定。
-- **末端假设：** 平行夹爪 + 侧抓烧杯叙事；多指/倾倒倒液技能不在本文范围。
-- **场景域：** 实验室桌面 clutter；户外强光、严重遮挡与未知化学品形态需另做域适应。
-- **评分线性标定：** 200 条启发式拟合，换夹爪/摩擦条件应重标定，勿当作通用力闭环控制器。
+训练/评测几何依赖原始场景及传感器。液体运输是指定配置中的结果，不说明在未知填充量或任意轨迹上安全；未取得作者可执行实现及专有数据。
+
+## 核心机制
+
+以实例轮廓为下游先验，边界感知门控减少深度跨边界串漏；局部法向与补全表面用于候选抓取排序，再对重心对齐、容器轴向和力旋量稳定性打分。研究处理的问题是透明物体折射造成的感知误差如何传到执行。
 
 ## 关联页面
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, quadruped, reinforcement-learning, mixture-of-experts, sim2real, locomotion, unitree-go2, xjtu, humanoid-paper-notebooks]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-12
 arxiv: "2602.00678"
 venue: "RSS 2026"
 code: https://github.com/wty-yy/go2_rl_gym
@@ -14,6 +14,8 @@ related:
   - ./paper-cmoe.md
   - ../overview/paper-notebook-category-05-locomotion.md
   - ../overview/humanoid-paper-notebooks-index.md
+original:
+  - ../../sources/papers/humanoid_pnb_toward-reliable-sim-to-real-predictability-for-m.md
 sources:
   - ../../sources/sites/robogauge.md
   - ../../sources/blogs/wechat_pinkrobot_robogauge_rss2026_2026-09-15.md
@@ -114,6 +116,8 @@ flowchart TB
 
 ## 工程实践
 
+作者用跨引擎评分筛查 checkpoint 不是给硬件安全做证明。v4 附录表 XII 的更多配置应与正文单模型对比分开读；命令类型、地形难度及归一化改变时不移用绝对分数。
+
 | 组件 | 仓库 | 状态 |
 |------|------|------|
 | 训练 `go2_rl_gym` | [wty-yy/go2_rl_gym](https://github.com/wty-yy/go2_rl_gym) | **已开源** |
@@ -163,6 +167,8 @@ sequenceDiagram
 - 开源三件套（训练/评估/部署）使 RSS 主张可独立复现 demo。
 
 ## 局限与风险
+
+表 III 针对一个训练时表现高、落地退化的模型，RoboGauge/MuJoCo 到真机的平均 tracking/safety/quality 分数差为 0.0558/0.0117/0.0120，训练 Isaac Gym 为 0.0883/0.0333/0.0380。
 
 - Sim-to-Sim **不等价** Sim-to-Real；RoboGauge 是保守 proxy，不能替代最终真机验收。
 - 平台与感知设定为四足 + proprio-only；视觉/人形需重新标定指标与阈值。

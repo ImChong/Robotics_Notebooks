@@ -1,5 +1,11 @@
 # VLA Corruption Failure Attribution（arXiv:2610.27277）
 
+- **原文版本：** [arXiv:2610.27277v1 PDF](https://arxiv.org/pdf/2610.27277v1)
+- **核对范围：** 8 页原文；重点 正文方法与实验、表 I–IV、图 5–7 及结论。
+- **通读：** 已完成
+
+**复核要点：** 合并扰动时，反事实归因 MAE 对 OpenVLA / π0.5 分别为 0.101 / 0.064；识别某个扰动存在不等同于知道清除它会使失败风险下降多少。
+
 > 来源归档（paper）
 
 - **标题：** What Would Removing This Corruption Change? Failure Attribution for Vision-Language-Action Models

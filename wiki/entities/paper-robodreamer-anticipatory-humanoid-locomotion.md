@@ -2,12 +2,14 @@
 type: entity
 tags: [paper, humanoid, world-model, mamba, teacher-student, ntu, baai, pku, nju]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.07096"
 related:
   - ../tasks/humanoid-locomotion.md
   - ../methods/generative-world-models.md
   - ./paper-wm-loco.md
+original:
+  - ../../sources/papers/robodreamer_arxiv_2609_07096.md
 sources:
   - ../../sources/papers/robodreamer_arxiv_2609_07096.md
 summary: "RoboDreamer（arXiv:2609.07096）：two-stage Teacher-Student; random masking; next-obs consistency; Mamba long sequence; action refinement at inference；截至入库日未见官方代码。"
@@ -60,6 +62,8 @@ flowchart LR
 
 ## 工程实践
 
+先区分遮蔽训练/蒸馏与 Mamba 骨干的增益。部署可用同一遮蔽接口推断缺失历史及动作块，不等于所有动作必须开环执行或所有状态都能补回。
+
 | 项 | 说明 |
 |----|------|
 | 开源状态 | 未见官方仓库；以 arXiv 为准 |
@@ -88,6 +92,8 @@ RoboDreamer 用 Mamba PSSM 与推理细化把人形行走从反应式推向前�
 | 纯 PPO 行走 | 无显式前瞻预测 |
 
 ## 局限与风险
+
+表 1 的 FineDance/LAFAN1 是 IsaacLab 和 MuJoCo 动作误差，均不是真机通过率。G1 实机没有系统注入感知扰动，不能把模拟丢帧对照当作真实故障验证。
 
 推理细化增加算力；极端感知失效时 PSSM 误差仍累积。
 

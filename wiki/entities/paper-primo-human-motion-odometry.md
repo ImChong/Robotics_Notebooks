@@ -5,13 +5,14 @@ tags:
   - humanoid
   - state-estimation
 status: complete
-updated: 2026-10-18
+updated: 2026-12-12
 arxiv: "2609.23610"
 related:
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-10-18-26-papers-technology-map.md
+original: ../../sources/papers/primo-human-motion-odometry_arxiv_2609_23610.md
 sources:
   - ../../sources/papers/primo-human-motion-odometry_arxiv_2609_23610.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
@@ -89,6 +90,18 @@ flowchart TD
 1. 开源：**待发布**；勿凭公众号摘要臆断可复现性。
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 工程实践
+
+回放不只读取 BVH，而是冻结跟踪器驱动模拟机器生成关节和 IMU 流。按策略 A/B 与动态动作分组，并在相同参考、初始化与对齐下比里程计。
+
+## 局限与风险
+
+证据来自 AgiBot A3 Ultra；动态真机角速度尾部可超出训练集，不能直接推断另一机器人无须再采集/校准，也不等于有回环的全局 SLAM。
+
+### 原文证据核对
+
+表 I 的 Real-Walk 为 22 条真机轨迹，Real-Dynamic 为 10 条；PRIMO 的 1 m 相对位移误差为 0.058 m 和 0.131 m，绝对误差另列，真机只用于测试。
 
 ## 关联页面
 

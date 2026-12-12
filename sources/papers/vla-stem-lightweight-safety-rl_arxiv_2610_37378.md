@@ -1,5 +1,11 @@
 # VLA-Stem（arXiv:2610.37378）
 
+- **原文版本：** [arXiv:2610.37378v1 PDF](https://arxiv.org/pdf/2610.37378v1)
+- **核对范围：** 12 页原文；重点 方法、仿真与真机实验、表 I–II、图 3–4 和讨论。
+- **通读：** 已完成
+
+**复核要点：** PickCube 仿真中静态障碍时，VLSA-ARM 的碰撞率 22.53%，略低于 VLA-Stem 的 23.16%，但无碰撞任务成功率是 15.16% 对 52.19%。
+
 > 来源归档（paper）
 
 - **标题：** VLA-Stem: A Lightweight Safety Mechanism for Vision-Language-Action Models via Reinforcement Learning

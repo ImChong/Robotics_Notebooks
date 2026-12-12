@@ -3,7 +3,7 @@ type: entity
 project_id: qf3-filtered-q-gradients
 tags: [paper, reinforcement-learning, flow-matching, off-policy, humanoid-locomotion, motion-tracking, manipulation]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.08789"
 project: https://qf3-rl.github.io/
 related:
@@ -17,6 +17,7 @@ sources:
   - ../../sources/sites/qf3-project.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
 summary: "QF3 是在线离策略流策略强化学习算法：把 critic 的动作梯度反传进 flow policy，但只更新与 replay action 足够接近的动作维度，以降低不可靠梯度造成的策略漂移。"
+original: ../../sources/papers/qf3_arxiv_2610_08789.md
 ---
 
 # QF3：用过滤后的 Q 梯度训练流策略
@@ -37,6 +38,10 @@ summary: "QF3 是在线离策略流策略强化学习算法：把 critic 的动�
 | FPO++ | Flow Policy Optimization++ | 论文对比的 on-policy flow RL 方法 |
 | ABC-Sim | ABC Simulation benchmark | 论文用于操纵策略微调的仿真任务集之一 |
 
+## 为什么重要
+
+训练 actor 不需要积分或反传穿过 flow ODE；一步去噪预测上的 Q 查询与回放动作保持距离约束。图 7 的 Robomimic 在线微调用同一 BC 检查点、3 种子；ABC-VLA 双臂任务结果是仿真，与 G1 跟踪移植不同。
+
 ## 核心信息
 
 | 项目 | 内容 |
@@ -46,7 +51,7 @@ summary: "QF3 是在线离策略流策略强化学习算法：把 critic 的动�
 | 项目页 | [QF3](https://qf3-rl.github.io/) |
 | 代码状态 | arXiv 条目提供项目页链接，但未列算法仓库；截至 2026-10-08 未核验到可确认的官方训练/部署代码 URL，因此不将其标为已开源实现。 |
 
-## 方法流程
+## 核心原理与方法流程
 
 1. **Flow policy 提出动作。** 根据状态与噪声输入，在 flow matching 轨迹上预测动作。
 2. **Critic 评估并给出 Q 梯度。** 通过 flow 的一步预测，将 critic 对动作的梯度传回策略。
@@ -114,6 +119,14 @@ flowchart TB
 - [VLA](../methods/vla.md) — 预训练 flow-based policy 微调的背景
 - [Humanoid Locomotion](../tasks/humanoid-locomotion.md) — locomotion 与 motion tracking 评测场景
 - [Manipulation](../tasks/manipulation.md) — ABC-Sim / Robomimic 操纵任务
+
+### 工程复核
+
+把方案的探索采样器、单步训练梯度和部署采样步数分开报告；不能用无需在训练中反传 ODE 推断推理没有迭代。
+
+### 固定版本证据
+
+训练 actor 不需要积分或反传穿过 flow ODE；一步去噪预测上的 Q 查询与回放动作保持距离约束。图 7 的 Robomimic 在线微调用同一 BC 检查点、3 种子；ABC-VLA 双臂任务结果是仿真，与 G1 跟踪移植不同。
 
 ## 参考来源
 

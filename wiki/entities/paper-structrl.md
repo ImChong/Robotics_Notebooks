@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'vla', 'reinforcement-learning', 'flow-matching', 'online-rl']
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.15139"
 related:
   - ../methods/vla.md
@@ -15,6 +15,7 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-08-23.md
   - ../../sources/sites/structrl.md
 summary: "StructRL（arXiv:2608.15139）：动作空间结构化探索缓解 flow-VLA 在线 RL 的 Structured Noise Dilution；项目页无 GitHub。"
+original: ../../sources/papers/structrl_arxiv_2608_15139.md
 ---
 
 # StructRL
@@ -77,12 +78,37 @@ flowchart LR
 
 **不适用**（截至 **2026-08-23**）：项目页未列可运行代码仓库。
 
+## 与其他工作对比
+
+与对每个去噪阶段注入随机量的做法相比，StructRL 的主要变量是执行动作块里的扰动位置。与同一位置的独立高斯扰动对照才用于估计相关结构的额外贡献。
+
 ## 与其他页面的关系
 
 - [vla](../methods/vla.md)
 - [reinforcement-learning](../methods/reinforcement-learning.md)
 - [probability-flow](../formalizations/probability-flow.md)
 - [vla-robustness-9-papers-technology-map](../overview/vla-robustness-9-papers-technology-map.md)
+
+## 工程实践
+
+保持 flow 解码确定性，把时间相关与分组噪声加在已生成动作块；保存最后一步以对应动作空间似然更新。对照必须固定示范、交互预算和人介入规则。
+
+## 局限与风险
+
+真机为同一 FR3 两项任务和少量干预；动作分组依赖本体接口，不能把一步复用解释成无须再次校准。
+
+## 核心原理
+
+保持 flow 解码确定性，把时间相关与分组噪声加在已生成动作块；保存最后一步以对应动作空间似然更新。对照必须固定示范、交互预算和人介入规则。
+
+## 关联
+
+- [vla](../methods/vla.md)
+- [reinforcement-learning](../methods/reinforcement-learning.md)
+
+### 固定版本证据
+
+FR3 拿香蕉任务相同 10 条示范，60 分钟后结构化探索 21/25 对高斯噪声 14/25；插充电头另设不同动作维数与块长度。仿真消融中注入位置主要改善 OOD，结构化主要改善学习效率。
 
 ## 参考来源
 

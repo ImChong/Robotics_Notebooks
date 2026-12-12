@@ -3,7 +3,7 @@ type: entity
 project_id: walk-like-this-stylized-locomotion
 tags: [paper, humanoid, locomotion, diffusion, motion-generation, reinforcement-learning, sim2real, disney, eth-zurich]
 status: complete
-updated: 2026-10-19
+updated: 2026-12-12
 arxiv: "2610.18147"
 venue: "CoRL 2026 / arXiv:2610.18147"
 related:
@@ -11,6 +11,8 @@ related:
   - ../methods/diffusion-motion-generation.md
   - ../methods/reinforcement-learning.md
   - ./paper-humble-human-motion-driven-behavior.md
+original:
+  - ../../sources/papers/walk_like_this_corl2026.md
 sources:
   - ../../sources/papers/walk_like_this_corl2026.md
   - ../../sources/sites/disneyresearch-walk-like-this.md
@@ -20,6 +22,10 @@ summary: "Walk Like This（CoRL 2026 / arXiv:2610.18147，Disney Research Züric
 # Walk Like This：示例驱动的风格化人形行走
 
 **一句话定义：** Walk Like This 将任意时长的动作示例编码为风格条件，用自回归扩散生成可由 joystick 控速的运动参考，再由强化学习跟踪策略转成物理可执行动作；论文在 Unitree G1 上演示了零样本部署。
+
+## 一句话定义
+
+利用短运动例子编码风格、用摇杆命令控制速度，再通过因果扩散生成参考、交给强化学习跟踪器执行。
 
 ## 英文缩写速查
 
@@ -81,6 +87,8 @@ flowchart LR
 
 ## 局限与风险
 
+表 2 中 Ours + Bias 的风格识别为 96.3%、脚滑 0.93 cm/帧；无 bias 为 88.1%、0.66 cm/帧。未见风格行的 93.0% 也是风格分类，不是真机成功率。
+
 - 使用生成模型自身过去预测作为条件更利于维持风格，但不让扩散生成器根据真实机器人状态闭环纠偏；较大扰动仍会降低运动质量并增加跌倒。
 - 对 moonwalk、侧手翻等与移动方向紧密耦合的风格，需要匹配 joystick 指令；与速度指令冲突的根部旋转风格优先服从用户指令。
 - 风格由隐式向量表达，目前难以只迁移上身或下身等局部属性。
@@ -89,6 +97,10 @@ flowchart LR
 ## 与其他工作对比
 
 相较 CAMDM 的离散已知风格标签，本文用参考动作编码器支持未见风格；相较纯运动生成模型，加入 RL tracking policy 实现物理执行。与 [HUMBLE](paper-humble-human-motion-driven-behavior.md) 一样以人类动作驱动机器人行为，但本工作聚焦可交互风格化行走，并以 joystick 控速、扩散生成和 G1 实机跟踪构成主要链路。
+
+## 工程实践
+
+实验的机载 Thor 扩散推理约 11 ms，命令到运动输出约 17 ms，两口径不同。强方向相关风格必须与摇杆速度匹配；若参考根轨迹和人工命令冲突，作者优先满足命令。
 
 ## 关联页面
 

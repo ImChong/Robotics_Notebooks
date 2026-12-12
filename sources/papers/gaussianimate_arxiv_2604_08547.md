@@ -1,5 +1,8 @@
 # GaussiAnimate: Reconstruct and Rig Animatable Categories with Level of Dynamics
 
+- **核对范围：** arXiv [2604.08547v2](https://arxiv.org/pdf/2604.08547v2) 固定 PDF，共 17 页；核对方法、实验表、讨论和随文附录（如有）。未运行源码或复现实验。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** GaussiAnimate: Reconstruct and Rig Animatable Categories with Level of Dynamics

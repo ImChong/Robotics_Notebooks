@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, multimodal-robustness, tactile, regularization, unc]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.03142"
 code: https://github.com/YY-GX/EGR
 related:
@@ -11,6 +11,8 @@ related:
   - ../overview/embodied-resources-reliability-9-papers-technology-map.md
   - ./paper-hint-robot-manipulation.md
   - ./paper-sa-wam.md
+original:
+  - ../../sources/papers/egr_arxiv_2609_03142.md
 sources:
   - ../../sources/papers/egr_arxiv_2609_03142.md
   - ../../sources/sites/egr.md
@@ -52,7 +54,7 @@ summary: "EGR（arXiv:2609.03142，UNC/MERL）：证据门控不变性+充分性
 | **平台** | 双臂 Kinova ×3 RGB；MELFA ASSISTA + GelSight ×2 |
 | **开源** | 仓 [YY-GX/EGR](https://github.com/YY-GX/EGR) 存在；README **Coming soon** |
 
-### 流程总览
+## 流程总览
 
 ```mermaid
 flowchart TB
@@ -72,6 +74,10 @@ flowchart TB
 | 仿真 MAN UsefulOnly | 2.8% → **6.1%** |
 | 双臂 RealDistractor | 30% → **85%** |
 | 视触 SingleUseful | 40% → **90%** |
+
+## 工程实践
+
+分别记录无关模态扰动后的动作偏差、保留充分模态时的任务完成率；前者是离线策略诊断，不等同于闭环成功率。
 
 ## 结论
 

@@ -13,6 +13,8 @@ related:
   - ./ewmbench.md
   - ./paper-worldscore.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+original:
+  - ../../sources/papers/worldoracle_arxiv_2610_18826.md
 sources:
   - ../../sources/papers/worldoracle_arxiv_2610_18826.md
   - ../../sources/sites/worldoracle-benchmark.md
@@ -23,6 +25,10 @@ summary: "WorldOracle 以相同初始观测和低层动作序列为条件，将�
 # WorldOracle（动作条件世界模型真机执行基准）
 
 WorldOracle 把预测 rollout 与相同初始观测、相同低层动作序列下的配对真机执行对齐，判断模型是否复现真实物理后果与任务状态转移。
+
+## 一句话定义
+
+用同一动作条件下真实执行的视频作为对照，量测生成世界模型的物理、空间、关键操作区和多视角一致性。
 
 ## 英文缩写速查
 
@@ -72,6 +78,8 @@ flowchart LR
 
 ## 实验与评测
 
+**原文核对：** 表 2 中 AgiBot G2 上 Ctrl-World 的 WorldOracle-SV 从前 30 秒 49.59 降至全回合 30.40；这里是比较执行视频的一致性分数，不是策略成功百分比。
+
 论文摘要报告评测 **7 个代表性动作条件世界模型**，并分析不同模型的优势与失败模式。官方 README 说明论文物理状态评测使用 GPT-5.5；live leaderboard 将基线和新提交统一用 GPT-5.6 Luna 重评，因此在线榜与论文表格数值可能不同。横向比较时应对齐 embodiment、动作分布、视角、时长和数据拆分。
 
 ## 与其他基准对比
@@ -106,12 +114,16 @@ sequenceDiagram
 
 ## 工程实践
 
+同一执行轨迹配对生成参考与真实视频，单列前 30 秒、全回合、视角和数据分布；模型对 v5 轨道的成绩不能跟不同数据口径直接横比。
+
 - **代码与数据：** 官方评测仓库已公开（Apache-2.0）；项目页链接 Hugging Face 数据入口。评测前确认 inference 与 ground-truth 数据包权限和版本。
 - **运行起点：** Linux / Python 3.10，按 setup_env.sh 安装依赖，配置 V-JEPA2、DINOv3 权重后用 python evaluate.py --help 检查入口。
 - **预测目录：** task_id/episode_id/video/view/frame_*.png；标准指标要求 top_head，MVAC 还需同步的 hand_left 与 hand_right。
 - **评测成本：** PSC 依赖 OpenAI-compatible VLM endpoint；大规模评测需预估 API 成本并保持模型、解码设置一致。
 
 ## 局限与风险
+
+三平台、四类任务，且 AgiBot 有专用训练集、YAM 用存在域差的公开数据、人手零样本；按平台分榜，不把分数差全归于模型。
 
 - 基准测量特定任务和协议下的预测执行一致性，单凭分数不能证明模型是安全可用的物理仿真器。
 - 单次配对执行可能受真实交互随机性影响；应检查任务覆盖和重复执行稳定性。

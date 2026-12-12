@@ -1,5 +1,8 @@
 # Feeling Through the Load 论文来源归档
 
+- **核对范围：** [arXiv 2610.08637v1 PDF](https://arxiv.org/pdf/2610.08637v1)，共 9 页；核对§I–VII、表 I–IV、相关图和参考文献。
+- **通读：** 已完成
+
 ## 元数据
 
 - **题目：** Feeling Through the Load: Compliant Quadruped Locomotion under Payload Interactions
@@ -50,3 +53,9 @@
 - arXiv 摘要：<https://arxiv.org/abs/2610.08637>
 - arXiv HTML 全文：<https://arxiv.org/html/2610.08637v1>
 - 项目页：<https://feelthroughload.github.io/>
+
+## 复核补记 · 2026-12-12
+
+- §V 的 77.1% clearance、76.9% compliance 是 Oracle 可解条件集的仿真结果；真实扰动和人引导由 §VI 另行用载荷、机身位移记录。
+- 先以特权载荷交互力训练顺应策略，再从机器人状态估计交互力并带该估计器微调。上机时不能把仿真 Oracle 当作可测传感器；面内摩擦耦合不刻画离台后的载荷损失。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-feeling-through-the-load-compliant-quadruped.md)。

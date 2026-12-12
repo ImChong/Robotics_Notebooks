@@ -1,5 +1,11 @@
 # VLA-Precision（arXiv:2609.04355）
 
+- **原文版本：** [arXiv:2609.04355v3 PDF](https://arxiv.org/pdf/2609.04355v3)
+- **核对范围：** 17 页原文；重点 方法、真机评测、附录与算法实现细节，重点表 I–III 的任务和分阶段配置。
+- **通读：** 已完成
+
+**复核要点：** 把真机任务表中的毫米级容差及示范配置与对应评测分开读；不把资源预算或手动干预回合当作自主成功计数。
+
 > 来源归档（ingest）
 
 - **标题：** VLA-Precision: Asymmetric Co-Bootstrapping for Efficient Real-World Online RL of Vision-Language-Action Models

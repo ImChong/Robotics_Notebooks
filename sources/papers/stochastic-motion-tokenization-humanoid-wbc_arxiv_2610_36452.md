@@ -1,5 +1,8 @@
 # 随机动作标记化全身控制（arXiv:2610.36452）
 
+- **核对范围：** [arXiv 2610.36452v1 PDF](https://arxiv.org/pdf/2610.36452v1)，共 8 页；核对正文分词、条件生成、控制、仿真与 G1 实机、附录及参考文献。
+- **通读：** 已完成
+
 > 来源归档（paper）
 
 - **标题：** Whole-Body Humanoid Control via Stochastic Motion Tokenization
@@ -26,3 +29,9 @@
 **对 wiki 的映射**
 
 - [paper-stochastic-motion-tokenization-humanoid-wbc](../../wiki/entities/paper-stochastic-motion-tokenization-humanoid-wbc.md)
+
+## 复核补记 · 2026-12-12
+
+- 匹配码率后 DAPS 在 BONES-SEED/LAFAN1 的关节位置 MSE 分别 7.1±0.3、14.4±1.0（×10⁻³）。温度从 0 到 1 改变 74.8% token 位置，重建 RMSE 从 0.2476 到 0.2488，不是实机成功率。
+- 分清 0.8 秒参考块和低层跟踪反馈；高层预排的 token 不读低层实测机器人状态，故不是全系统实时重规划。验证新目标路径还需单独加全局条件。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-stochastic-motion-tokenization-humanoid-wbc.md)。

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, locomotion, perception, world-model, unitree-g1, fudan, tars, hit, sjtu]
 status: complete
-updated: 2026-09-17
+updated: 2026-12-12
 arxiv: "2609.11553"
 code: https://github.com/Hoshi-No-Ai/CAP
 related:
@@ -13,6 +13,8 @@ related:
   - ./paper-evperiscope.md
   - ./unitree-g1.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/papers/cap-perception-blind-humanoid_arxiv_2609_11553.md
 sources:
   - ../../sources/papers/cap-perception-blind-humanoid_arxiv_2609_11553.md
   - ../../sources/sites/cap-github-io.md
@@ -86,6 +88,8 @@ flowchart TB
 
 ## 工程实践
 
+单策略通过共活跃感知和本体支路平滑降级，不等于全盲仍能跨需外感的障碍；深度去噪也不能代替相机外参漂移检测。
+
 | 环节 | 要点 |
 |------|------|
 | **感知前端** | 损坏深度进 **WM 去噪器** 重建稳定表征；勿假设深度始终 in-distribution |
@@ -95,6 +99,8 @@ flowchart TB
 | **复现入口** | 截至 2026-09-17 仅论文 PDF + 项目页视频；代码待 [Hoshi-No-Ai/CAP](https://github.com/Hoshi-No-Ai/CAP) 发布 |
 
 ## 局限与风险
+
+真机每地形每条件 5 次；无遮挡 20/20、部分遮挡 19/20、全遮挡 5/20，后者仅楼梯 5/5，其余平台、沟和混合场景均 0/5。
 
 - **完全遮挡：** 依赖前向深度的地形（**gap、platform**）仍会失败 — 项目页受控试验：Full cover 下 Platform/Gap/Mixed **0/5**；Stair 仍 **5/5**。
 - **单策略 vs 切换：** 相对 [VB-Com](./paper-notebook-vb-com-learning-vision-blind-composite-humanoid.md) 等 **双策略路由**，CAP 赌 **连续退化训练** 能吃掉中间态；切换边界更软但 full-blind 前向地形仍难。

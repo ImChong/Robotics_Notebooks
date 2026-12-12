@@ -9,6 +9,8 @@
 - **项目页：** <https://arm-aware-dexgrasp.github.io/>（归档见 [`sources/sites/arm-aware-dexgrasp-github-io.md`](../sites/arm-aware-dexgrasp-github-io.md)）
 - **入库日期：** 2026-08-24
 - **索引来源：** [具身智能小站 9 篇盘点](../blogs/wechat_embodied_station_9_papers_vla_predict_grasp_2026-08-24.md)
+- **核对范围：** arXiv 2608.16351v1 一手全文，§ I–V、表 I–VI、附录 A–D（约束梯度、真实失败与 IK 候选）。
+- **通读：** 已完成
 
 ## 开源状态（步骤 2.5，2026-08-24）
 

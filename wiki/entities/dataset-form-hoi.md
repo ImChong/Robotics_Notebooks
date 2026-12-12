@@ -2,14 +2,16 @@
 type: entity
 tags: [dataset, human-object-interaction, multiview, 4d-reconstruction, nvidia, robot-learning]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 project_id: form-hoi
+arxiv: "2612.15683"
 project: https://huggingface.co/datasets/nvidia/form-hoi
 code: https://github.com/nvidia-isaac/video_to_data
 code_scope: "docs/form-hoi/、reconstruction/（MV-HOI 多视角标定与 4D 重建导出管线）及 robotic_grounding/（SOMA 重定向）"
 project_distinction: "FORM-HOI 多视角 4D 人–物交互数据集实体（Hugging Face nvidia/form-hoi）；使用 video_to_data 的 MV-HOI 重建与导出流水线生成数据，有别于同仓内面向灵巧手接触力旋量 RL 的 CHORD 论文实体（paper-chord-contact-wrench-dexterous-manipulation，arXiv:2607.00033）。"
 summary: "FORM-HOI：NVIDIA 四视角标定 RGB-D 人–物交互多模态数据集；清洗发布集含 4,135 段、约 29.144 小时、61 个对象与 22 名参与者，提供 SOMA/MHR 人体姿态、SE(3) 物体位姿与质量评估段（CC BY 4.0）。"
 original:
+  - ../../sources/papers/form-hoi_arxiv_2612_15683.md
   - ../../sources/datasets/form_hoi_nvidia.md
   - ../../sources/repos/video_to_data_form_hoi.md
 related:
@@ -24,12 +26,13 @@ related:
   - ../tasks/manipulation.md
   - ../tasks/loco-manipulation.md
 sources:
+  - ../../sources/papers/form-hoi_arxiv_2612_15683.md
   - ../../sources/datasets/form_hoi_nvidia.md
   - ../../sources/repos/video_to_data_form_hoi.md
   - ../../sources/sites/cari4d-project-page.md
 ---
 
-# FORM-HOI（Foundry for Reconstruction from Multiview HOI）
+# FORM-HOI: A Large-Scale 4D Dataset and Markerless Pipeline for Human-Object Interactions（多视角无标记 4D 人–物交互数据）
 
 ## 一句话定义
 
@@ -80,7 +83,11 @@ flowchart LR
 
 ## 实验与评测
 
-- **公开质检与混合评估机制：** `nvidia/form-hoi` 截至 v0.1.0 数据卡发布日标注「Technical report is in progress」，尚未公开单独的基线训练精度表格；数据质量通过三类信号共同刻画并写入 `failure_segments.json`：
+- **论文与公开子集不是同一个分母：** [论文 v1 §5](https://arxiv.org/html/2612.15683v1) 报告采集总量为 5,325 段、43.6 小时、50 人、96 个物体；此前的 HF v0.1.0 清洗发布统计为 4,135 段、约 29.144 小时、22 人、61 个物体，不含预留物体序列。不能用前者描述当前可下载内容。
+- **论文下游证据：** Table 2 是另取样本与标记式动捕比对，不是全量精度保证。Table 3 未见 InterCap 组合倒角距离由 12.88 降至 10.64 cm（CARI4D 加 FORM）；人形跟踪与策略结果来自物理仿真。公开的 V2D 重建、导出与重定向不等于完整复现论文 PPO 策略，也没有真机成功率。
+
+
+- **公开质检与混合评估机制：** `nvidia/form-hoi` 截至 v0.1.0 数据卡发布日标注「Technical report is in progress」，当时技术报告仍在准备；其后已发布 arXiv:2612.15683v1。数据质量通过三类信号共同刻画并写入 `failure_segments.json`：
   1. **Human QC：** 审校人员直接查看渲染网格重投影叠加图像，人工标出与观测明显不符的伪真值帧区间；
   2. **Chamfer distance：** 比较重建人体/物体表面与观测深度点云的几何偏差（数据卡指出实践中高频触发多由原始深度图噪声引起，未必代表姿态错误）；
   3. **Silhouette bounding box containment：** 检验三维投影轮廓与分割掩码外接框是否越界失配（可能受掩码噪声或重建误差双重影响）。
@@ -161,6 +168,8 @@ sequenceDiagram
 - [运动重定向管线](../concepts/motion-retargeting-pipeline.md)
 
 ## 参考来源
+
+- [论文原文、官方主页与版本核对](../../sources/papers/form-hoi_arxiv_2612_15683.md)
 
 - [FORM-HOI 数据集来源归档（NVIDIA Hugging Face v0.1.0）](../../sources/datasets/form_hoi_nvidia.md) — 本文规模统计、模态契约、质检规则与发布边界核对自此一次来源。
 - [nvidia-isaac/video_to_data 官方管线来源归档（MV-HOI 重建与导出）](../../sources/repos/video_to_data_form_hoi.md) — 本文两阶段入口、18 步容器调用时序、OSMO 生产门禁与本地诊断边界核对自此官方源码。

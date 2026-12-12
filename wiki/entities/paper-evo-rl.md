@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, reinforcement-learning, real-world-rl, human-in-the-loop, vla, value-function, dataset, sjtu, csu, scnu, boden-ai]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.13345"
 project_id: evo-rl
 code: https://github.com/MINT-SJTU/Evo-RL
@@ -24,6 +24,7 @@ sources:
   - ../../sources/sites/huggingface-co-mint-sjtu-rw-rl-dataset.md
   - ../../sources/repos/evo-rl.md
 summary: "Evo-RL（arXiv:2610.13345，SJTU 等）：以 π0.5 为底座，把人类接管的成功片段与价值模型筛出的正优势片段迭代并入训练；PiperX 螺钉插入成功率 88.24%（RECAP 57.78%），配套 RW-RL-Dataset 多本体真机数据已在 HF 发布，代码为 LeRobot 分支但论文的片段选择入口未核实。"
+original: ../../sources/papers/evo_rl_arxiv_2610_13345.md
 ---
 
 # Evo-RL：从有选择的经验中迭代改进真机策略
@@ -157,6 +158,14 @@ sequenceDiagram
 - [基于价值的强化学习](../methods/value-based-reinforcement-learning.md)
 - [安全真机 RL 微调](../concepts/safe-real-world-rl-fine-tuning.md)
 - [LeRobot](./lerobot.md)
+
+### 工程复核
+
+收集日志分别标记人工实际控制时间、总机器时间和成功轨迹；优势选择依据片段起点的优势，不是给高状态价值帧简单排序。当前公开仓库可用性仍按仓库记录，不把论文等同已公开的全部产物。
+
+### 固定版本证据
+
+v4 图 6：PiperX 第一次与第二次更新的 ASR 为 88.24% 和 92.16%；SO-101 折衣由 55.56% 增至 76.67%。图 5 人控预算对照与图 6 消融分别使用不同 SFT 基座，不能交叉比较百分数。
 
 ## 参考来源
 

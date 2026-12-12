@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/flexiv_ros2.md
-summary: "非夕科技 开源项目 flexiv_ros2（工程与工具）：把Flexiv RDK接入ROS2，为感知、规划和控制应用提供标准中间件接口。…"
+summary: "非夕 RDK 的 ROS 2 集成层，把硬件插件、状态发布和轨迹控制放在同一个启动配置中。"
 institutions:
   - flexiv
+original:
+  - ../../sources/repos/flexiv_ros2.md
 ---
 
-# flexiv_ros2
+# Flexiv ROS 2 integration｜非夕机械臂 ROS 2 集成
 
 ## 一句话定义
 
-**flexiv_ros2** 是 [非夕科技](https://github.com/flexivrobotics) 公开的 **工程与工具** 开源项目：把Flexiv RDK接入ROS2，为感知、规划和控制应用提供标准中间件接口。
+非夕 RDK 的 ROS 2 集成层，把硬件插件、状态发布和轨迹控制放在同一个启动配置中。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| RDK | Robotic Development Kit | 厂商机械臂接口 |
+| ROS | Robot Operating System | 软件中间件 |
+| URDF | Unified Robot Description Format | 机器人描述 |
 
 ## 为什么重要
 
+规划端不应直接假设每次 RDK 调用都是 ROS 轨迹指令。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第五层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+启动文件生成机器人描述并启动控制器管理器；硬件插件通过 RDK 读取状态，按配置选择关节位置或关节力矩的流式命令。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `flexiv_ros2` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+核对机型、控制模式和是否使用假硬件；状态接口、控制接口和夹爪加载须与控制器配置匹配。
+
+固定 [源码快照](https://github.com/flexivrobotics/flexiv_ros2/tree/a165e88a2b41cb7e09b46aa1bfb842718ee783b1) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+假硬件可验证节点和接口接线，不验证实机动力学、控制器固件或实时性。
+
+许可：根目录 Apache-2.0，外部 RDK 按另行说明。 本次仅静态核对。
 
 ## 源码运行时序图
 
@@ -119,7 +123,7 @@ sequenceDiagram
 
 - [flexiv_ros2 源码归档](../../sources/repos/flexiv_ros2.md)（<https://github.com/flexivrobotics/flexiv_ros2>）
 
-- 源码核对（2026-11-02）：flexivrobotics/flexiv_ros2@a165e88，读过 README.md、flexiv_bringup/launch/flexiv.launch.py、flexiv_bringup/config/flexiv_controllers.yaml（节选）、flexiv_hardware/src/flexiv_hardware_interface.cpp（节选）；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
 

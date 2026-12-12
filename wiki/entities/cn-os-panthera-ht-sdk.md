@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/panthera-ht_sdk.md
-summary: "高擎机电 开源项目 Panthera-HT_SDK（SDK/驱动）：官方 SDK：真机控制与状态读取的统一接入层…"
+summary: "高擎 Panthera 机械臂的上位机示例，包含 Python 封装及 C++ 底层实现。"
 institutions:
   - hightorque
+original:
+  - ../../sources/repos/panthera-ht_sdk.md
 ---
 
-# Panthera-HT_SDK
+# Panthera HT SDK｜高擎机械臂开发包
 
 ## 一句话定义
 
-**Panthera-HT_SDK** 是 [高擎机电](https://github.com/HighTorque-Robotics) 公开的 **SDK/驱动** 开源项目：官方 SDK：真机控制与状态读取的统一接入层
+高擎 Panthera 机械臂的上位机示例，包含 Python 封装及 C++ 底层实现。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| SDK | Software Development Kit | 设备开发接口 |
+| CAN | Controller Area Network | 底层设备总线 |
+| URDF | Unified Robot Description Format | 机器人的描述资产格式 |
 
 ## 为什么重要
 
+脚本层关节目标、底层电机接口和连接适配是不同层次。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第一层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+关节示例经 Python 包调用绑定的 C++ 对象；本页旧时序以这条入口为范围。 被核对的脚本在动作前请求刷新电机状态，使用弧度位置，按 duration 设定 moveJ。示例调用阻塞选项不意味着实际所有关节严格同步到达。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `Panthera-HT_SDK` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+先核对目标型号与单位、串行驱动和实际电机映射，不从示例参数推断通用默认值。
+
+固定 [源码快照](https://github.com/HighTorque-Robotics/Panthera-HT_SDK/tree/7c506f88155109eccb156287b4a1263f5e8b8ed0) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+未验证全部 C++ 例程，也未上机测量通信时延或控制精度。
+
+许可：根目录 MIT；外部设备固件独立核对。 本次仅静态核对。
 
 ## 源码运行时序图
 
@@ -118,7 +122,7 @@ sequenceDiagram
 - [Panthera-HT_SDK 源码归档](../../sources/repos/panthera-ht_sdk.md)（<https://github.com/HighTorque-Robotics/Panthera-HT_SDK>）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-- 源码核对（2026-11-02）：HighTorque-Robotics/Panthera-HT_SDK@7c506f8，读过 README.md、panthera_python/README.md、panthera_python/scripts/1_moveJ_control.py、scripts/Panthera_lib/Panthera.py、panthera_python/src/bindings.cpp、panthera_cpp/motor_cpp/src/hardware/{robot,motor,canboard,canport}.cpp、src/serial_driver.cpp（局部）；C++ 例程未逐行核对；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 ## 推荐继续阅读
 
