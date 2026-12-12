@@ -3,6 +3,7 @@ type: entity
 status: complete
 updated: 2026-12-12
 project_id: talk-fan-shi-simulation-is-back-tcoptrob-2026
+institutions: [nus]
 tags: [seminar, simulation, deformable, contact-rich, manipulation, sim2real]
 summary: "Fan Shi 的 IEEE RAS TCOptRob 讲座：扩展柔性物体长程操作需要分别解决接触物理保真、任务覆盖和进度奖励；分别讨论训练数据、推理优化和策略后训练。"
 original:
