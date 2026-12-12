@@ -4,7 +4,7 @@ tags: [reinforcement-learning, llm, policy-optimization, grpo]
 status: complete
 original:
   - ../../sources/papers/deepseekmath_grpo_2024.md
-updated: 2026-12-05
+updated: 2026-12-12
 related:
   - ./policy-optimization.md
   - ./ppo.md

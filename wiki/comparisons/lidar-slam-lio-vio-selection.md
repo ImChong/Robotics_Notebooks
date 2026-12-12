@@ -2,7 +2,7 @@
 type: comparison
 tags: [slam, lidar, vio, lio, selection, ros]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 related:
   - ../concepts/lidar-slam-survey-2026.md
   - ../queries/slam-second-spring-embodied.md

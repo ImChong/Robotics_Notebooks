@@ -16,7 +16,7 @@ tags:
   - cqu
   - scu
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 arxiv: "2606.21223"
 venue: "arXiv 2026"
 related:

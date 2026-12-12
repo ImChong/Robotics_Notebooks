@@ -2,7 +2,7 @@
 type: concept
 tags: [rl, reward, locomotion, humanoid, policy-optimization]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-12
 related:
   - ../formalizations/mdp.md
   - ../methods/reinforcement-learning.md

@@ -2,7 +2,7 @@
 type: formalization
 tags: [math, probability, generative-ai, flow-matching, diffusion]
 status: complete
-updated: 2026-11-20
+updated: 2026-12-12
 related:
   - ../concepts/flow-matching-embodied-policy.md
   - ../methods/hy-motion-1.md

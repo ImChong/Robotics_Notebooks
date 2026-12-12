@@ -2,7 +2,7 @@
 type: method
 tags: [path-planning, search, navigation, graph-search, mobile-robot]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-12
 related:
   - ./rrt.md
   - ./dwa.md

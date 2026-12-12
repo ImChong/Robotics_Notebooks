@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, review, bioinspired, multimodal-locomotion, soft-robotics, morphable-robot, physical-intelligence, science-robotics, buaa, tsinghua, dut, epfl]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 venue: "Science Robotics 2026"
 summary: "Science Robotics 2026 Review：仿生多模态机器人（≥2 模态或移动+操作、可切换）的三阶段历史、六大设计权衡、五项量化指标（含样机数值）与「全局规划/执行/感知」三模块架构；主张物理×计算智能融合。"
 original: ../../sources/blogs/wechat_robot_lecture_bioinspired_multimodal_2026-07-25.md

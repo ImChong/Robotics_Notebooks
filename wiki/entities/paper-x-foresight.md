@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, world-models, predictive-world-model, autonomous-driving, causal-forecasting, xpeng]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 arxiv: "2605.24892"
 summary: "X-Foresight（arXiv:2605.24892，小鹏）：把预测式世界模型嵌进驾驶 VLA，用长视界 chunk-wise 自回归 + 课程/TIS + 扩散 Renderer 联合学动作与未来；28 万小时车端数据；项目页截至入库日未开源。"
 original: ../../sources/papers/x_foresight_arxiv_2605_24892.md

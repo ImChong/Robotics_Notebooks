@@ -12,7 +12,7 @@ sources:
   - ../../sources/papers/robocompiler_humanoids_composable_dynamics_arxiv_2610_14237.md
   - ../../sources/blogs/wechat_shenlan_mpc_floating_base_derivation_2026-11-16.md
 summary: "Floating Base Dynamics 描述底座不固定机器人在自由空间和接触条件下的整体动力学组织方式。"
-updated: 2026-11-30
+updated: 2026-12-12
 ---
 
 # Floating Base Dynamics
@@ -277,7 +277,7 @@ $$\begin{bmatrix} M_{ff} & M_{fj} \\ M_{jf} & M_{jj} \end{bmatrix} \begin{bmatri
 
 WBC/TSID 的核心任务就是在满足此 EOM 和接触约束的前提下分配 $\tau$ 和 $f$。
 
-**浮动基行 = 整机牛顿–欧拉方程。** 把方程按驱动行与浮动基行拆开（Herzog et al. 2016 式 12–14）：浮动基的 6 行 $M_l\ddot q+N_l=J_{c,l}^\top\lambda$ 不含 $\tau$，正是整个系统的动量变化 = 外力（接触力 + 重力）；关节力矩只出现在驱动行，$\tau=M_u\ddot q+N_u-J_{c,u}^\top\lambda$ 由 $\ddot q,\lambda$ 唯一决定，所以可以从优化变量里消去（变量数从 $2n+6+6c$ 降到 $n+6+6c$，该论文因此让层级逆动力学跑进 1 kHz）。物理上说就是：你只能通过接触力 $\lambda$ 和关节运动间接改变基座，无法直接命令基座加速度。
+**浮动基行 = 整机牛顿–欧拉方程。** 把方程按驱动行与浮动基行拆开（Herzog et al. 2016 式 12–14）：浮动基的 6 行 $M_l\ddot q+N_l=J_{c,l}^\top\lambda$ 不含 $\tau$，正是整个系统的动量变化 = 外力（接触力 + 重力）；关节力矩只出现在驱动行，$\tau=M_u\ddot q+N_u-J_{c,u}^\top\lambda$ 由 $\ddot q,\lambda$ 唯一决定，所以可以从优化变量里消去（变量数从 $2n+6+6c$ 降到 $n+6+6c$，该论文因此在 14 DoF 真机控制环跑进 1 kHz；25 DoF 仿真计时另计）。物理上说就是：你只能通过接触力 $\lambda$ 和关节运动间接改变基座，无法直接命令基座加速度。
 
 **姿态参数化陷阱：** 若基座姿态用四元数，则 $n_q=n_v+1$，$\dot q$ 里的四元数导数不是角速度 $\omega$，二者由四元数率与角速度的线性关系联系（Diebel 2006 §6.7）；教材用 $\dot RR^{-1}=[\omega_s]$、$R^{-1}\dot R=[\omega_b]$ 区分空间 / 体角速度。动力学方程里的 $\dot q$ 实际是广义速度 $v$。
 

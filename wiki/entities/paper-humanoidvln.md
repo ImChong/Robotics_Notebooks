@@ -17,7 +17,7 @@ tags:
   - vinmotion
   - usc
 status: complete
-updated: 2026-11-21
+updated: 2026-12-12
 project_id: humanoidvln-benchmark
 arxiv: "2608.12860"
 related:
