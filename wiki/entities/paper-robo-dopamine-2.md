@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/robo-dopamine-2_arxiv_2608_15680.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part4.md
 summary: "Robo-Dopamine 2.0（arXiv:2608.15680）：历史条件 + OOD 感知的视觉过程奖励：对照参考过程判断继续/变化/失败/恢复，先学顺序再学进度并用异常轨迹校验，辅助 RL 改进 VLA。"
+original:
+  - ../../sources/papers/next500-20261212-rank-341.md
 ---
 
 # Robo-Dopamine 2.0（arXiv:2608.15680）
@@ -35,6 +37,14 @@ summary: "Robo-Dopamine 2.0（arXiv:2608.15680）：历史条件 + OOD 感知的
 | RL | Reinforcement Learning | 强化学习 |
 | PRM | Process Reward Model | 过程/进度奖励模型 |
 | OOD | Out-of-Distribution | 分布外场景或轨迹 |
+
+## 工程实践
+
+奖励模型对错误进度的判断依赖历史及分布检测，不能代替物理约束与退出条件。
+
+## 局限与风险
+
+奖励模型对错误进度的判断依赖历史及分布检测，不能代替物理约束与退出条件。
 
 ## 为什么重要
 
@@ -116,3 +126,12 @@ flowchart TD
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2608.15680)
+
+
+## 一手证据核对：表 1、3 与历史/OOD 诊断
+
+轨迹级进度奖励和 RoboTwin 下游任务成功率是不同评估；表 1 检查奖励打分，表 3 才用它做策略实验。
+
+奖励模型对错误进度的判断依赖历史及分布检测，不能代替物理约束与退出条件。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-341.md)。

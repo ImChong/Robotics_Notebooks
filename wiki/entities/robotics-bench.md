@@ -74,6 +74,8 @@ flowchart LR
 
 ## 参考来源
 
+- 2026-12-12 官网实测导航与模块：官网导航实测有 13 幅教学图；Arduino Uno R3 面板有元件、焊接、USB 和示例草图的交互，LED + resistor 面板另有电流估算、练习与测验。两者属于界面教学演示，不能证明 SPICE、电路热学求解或硬件测试。 [Arduino](https://robotics-engineer.vercel.app/#uno) · [LED](https://robotics-engineer.vercel.app/#led)
+
 - [Robotics Bench 项目页资料归档](../../sources/sites/robotics-bench.md)
 - [Robotics Bench 在线演示](https://robotics-engineer.vercel.app/)
 - [Colorfigures 官方说明](https://april-zhu.com/colorfigures)

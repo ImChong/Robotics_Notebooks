@@ -7,7 +7,7 @@ tags:
   - real-time
   - embodied-ai
 status: complete
-updated: 2026-09-19
+updated: 2026-12-12
 arxiv: "2609.20034"
 code: https://github.com/Astronex-Robotics/Astronex-World
 related:
@@ -16,7 +16,10 @@ related:
   - ../overview/sun-awesome-wm-technology-map.md
   - ./paper-sa-2604-08995-matrix-game-3-0-real-time-and-streaming-interact.md
   - ../tasks/locomotion.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-173.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-173.md
   - ../../sources/papers/astronex_world_arxiv_2609_20034.md
   - ../../sources/sites/astronex-world.md
   - ../../sources/repos/astronex-world.md
@@ -42,6 +45,10 @@ summary: "Astronex-World 1.0（arXiv:2609.20034）：5B Wan2.2 可控视频世�
 | KV | Key-Value Cache | 因果块缓存加速自回归扩散 |
 | DMD | Distribution Matching Distillation | 分布匹配蒸馏（Stage V） |
 | WM | World Model | 环境前向预测模型 |
+
+## 核心原理
+
+表 1 区分双向控制模型及因果少步模型；同一干路纳入 64 维连续动作及具身 ID。
 
 ## 核心信息
 
@@ -147,6 +154,12 @@ sequenceDiagram
 | [Model-Based RL](../methods/model-based-rl.md) | 可作 imagined rollout **视觉层**；需另接 action post-train 才进 MBRL 闭环 |
 | YUME 1.5 / LongCat / Helios | 同 Wan 系或更大模型；Astronex 用 **更少 GPU** 换接近的 WBench Full |
 
+### 原文核对：证据与适用边界
+
+表 1 区分双向控制模型及因果少步模型；同一干路纳入 64 维连续动作及具身 ID。
+
+作者列出的急转、暗光和长时漂移未被消除。
+
 ## 关联页面
 
 - [Generative World Models](../methods/generative-world-models.md)
@@ -156,6 +169,8 @@ sequenceDiagram
 - [Locomotion](../tasks/locomotion.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-173.md)
 
 - [astronex_world_arxiv_2609_20034.md](../../sources/papers/astronex_world_arxiv_2609_20034.md)
 - [astronex-world.md（项目页）](../../sources/sites/astronex-world.md)

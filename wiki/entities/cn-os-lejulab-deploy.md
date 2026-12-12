@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-128.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-128.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/lejulab-deploy.md
 summary: "乐聚机器人 开源项目 LejuLab-Deploy（运动RL/技能训练）：策略部署运行时：加载训练策略、下发关节命令…"
@@ -103,6 +106,12 @@ sequenceDiagram
 
 图依据：LejuLab-Deploy@212353e，读过 `README.md`、`src/leju_launch/launch/load_mujoco_sim.launch`、`load_real.launch`（节点列表）、`src/leju-controllers/leju-rl-controller/src/main.cpp`、`src/runtime/control_loop.cpp`（run、tick、publishRobotCmd）、`src/controllers/controller_manager.cpp`（update，约第 525 至 680 行）、`src/controllers/generic_rl_controller.cpp`（updateImpl、updateRobotCmd、submitObservationForInference、inferActions、inferenceThreadLoop）、`config/46/controller_manager.yaml`（头部）。SDK 内部（`lejusdk-lowlevel`）、模型加载细节、`mimic` 等其他控制器分支未读；`SIM`/`SDK` 之间的数据流向依据 README 架构图与 `installed/` 二进制清单推断，未读其源码。
 
+### 原文核对：证据与适用边界
+
+乐聚列出 Roban、Kuavo 多版本；MuJoCo 后端与实物 I/O 分开，CycloneDDS/iceoryx 负责进程间通信。
+
+项目声明的机型支持不是各型号的统一实测性能。
+
 ## 关联页面
 
 - [国内具身开源全景技术地图](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md)
@@ -113,6 +122,8 @@ sequenceDiagram
 - [机器人策略学习流程](../methods/robot-policy-learning.md)：对照运动策略训练与评估。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-128.md)
 
 - [LejuLab-Deploy 源码归档](../../sources/repos/lejulab-deploy.md)（<https://github.com/LejuRobotics/LejuLab-Deploy>）
 

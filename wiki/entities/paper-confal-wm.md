@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, active-learning, confidence, tsinghua]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.25572"
 code: https://github.com/ConfAL-WM/ConfAL-WM
 related:
@@ -11,7 +11,10 @@ related:
   - ../overview/wam-vla-cross-embodiment-9-papers-technology-map.md
   - ./paper-gaussiandream-plusplus.md
   - ./paper-zero-wam.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-188.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-188.md
   - ../../sources/papers/confal_wm_arxiv_2608_25572.md
   - ../../sources/sites/confal-wm.md
   - ../../sources/repos/confal-wm.md
@@ -40,6 +43,10 @@ summary: "ConfAL-WM（arXiv:2608.25572）：稠密置信度风险图驱动动作
 
 - 纳入 [具身智能小站 2026-08-28 九篇盘点](../../sources/blogs/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md)：置信度直接指导世界模型补课。
 - 开源状态（入库日）：**已开源**。
+
+## 核心原理
+
+表 1 patch、frame、episode 的 Spearman 分别为 0.540、0.590、0.595，是排序而非概率校准。
 
 ## 核心信息
 
@@ -120,6 +127,12 @@ sequenceDiagram
 - 相对标量奖励 / 进度 / LLM judge 选数据：稠密图能加权到接触区。
 - 相对 [GaussianDream++](./paper-gaussiandream-plusplus.md)：一个补**后训练数据效率**，一个把世界塞进**策略令牌**。
 
+### 原文核对：证据与适用边界
+
+表 1 patch、frame、episode 的 Spearman 分别为 0.540、0.590、0.595，是排序而非概率校准。
+
+有用的序数风险信号不能当绝对失败概率。
+
 ## 关联页面
 
 - [生成式世界模型](../methods/generative-world-models.md)
@@ -129,6 +142,8 @@ sequenceDiagram
 - [机器人学习数据管线 · Robot Learning Data Pipelines](../methods/robot-learning-data-pipelines.md)：对照基于稠密置信度风险图进行候选轨迹预筛选、数据划分与加权再训练的数据管线机制。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-188.md)
 
 - [confal_wm_arxiv_2608_25572](../../sources/papers/confal_wm_arxiv_2608_25572.md)
 - [confal-wm 项目页](../../sources/sites/confal-wm.md)

@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'world-model', 'video-generation', 'manipulation', 'westlake']
 status: complete
-updated: 2026-09-17
+updated: 2026-12-12
 arxiv: "2609.18430"
 code: https://github.com/westlakedi-awomo/StrucPhysVideo
 related:
@@ -11,10 +11,12 @@ related:
   - ../tasks/manipulation.md
   - ../overview/perception-action-transfer-9-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-rank500-372-strucphysvideo.md
   - ../../sources/papers/strucphysvideo_arxiv_2609_18430.md
   - ../../sources/repos/strucphysvideo.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md
 summary: "StrucPhysVideo（arXiv:2609.18430）：结构化物理 caption 训练 TI2V/IA2V；Physics-IQ Verified 45.5%；GitHub 已开源。"
+original: ../../sources/papers/health-rank500-372-strucphysvideo.md
 ---
 
 # StrucPhysVideo（arXiv:2609.18430）
@@ -93,6 +95,20 @@ sequenceDiagram
 2. 45.5% Physics-IQ 仍远非饱和，宜作相对 baseline 而非绝对部署保证。
 3. 与 [DeformSmith](./paper-deformsmith.md) 同属「物理可信数据/生成」方向，一个偏资产，一个偏视频 dynamics。
 
+## 工程实践
+
+比较动作条件视频时，固定源相机、初始观测、动作来源和后续长度。
+
+## 局限与风险
+
+画面质量或轨迹一致均不是动作控制成功率。
+
+## 一手资料复核
+
+表2的5千片段评测排除条件首帧；表3为与 A2World 对齐重新裁切头部相机并统一前21帧、5 fps 与256分辨率。
+
+画面质量或轨迹一致均不是动作控制成功率。
+
 ## 关联页面
 
 - [generative-world-models](../methods/generative-world-models.md)
@@ -101,6 +117,8 @@ sequenceDiagram
 - [9 篇技术地图](../overview/perception-action-transfer-9-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-372-strucphysvideo.md)
 
 - [strucphysvideo_arxiv_2609_18430.md](../../sources/papers/strucphysvideo_arxiv_2609_18430.md)
 - [wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md](../../sources/blogs/wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md)

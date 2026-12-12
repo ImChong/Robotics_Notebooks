@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/pixel.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "Pixel（arXiv:2611.03648）：围绕全栈协同设计连接轮式人形硬件、手持采集、全身控制和策略训练；展示主动感知与移动双臂协作，适合系统团队检查各层之间的能力错配。"
+original:
+  - ../../sources/papers/next500-20261212-rank-316.md
 ---
 
 # Pixel（arXiv:2611.03648）
@@ -34,6 +36,14 @@ summary: "Pixel（arXiv:2611.03648）：围绕全栈协同设计连接轮式人�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Pixel | Pixel: A Co-Designed Full-Stack Robot System for Learning General-Purpose Mobile Manipulation | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+真实结果以指定机体、感知和工具为条件；不能据全栈设计优劣保证部署安全。
+
+## 局限与风险
+
+真实结果以指定机体、感知和工具为条件；不能据全栈设计优劣保证部署安全。
 
 ## 为什么重要
 
@@ -98,3 +108,12 @@ flowchart LR
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.03648)
 - [项目页](https://pixel-robot.com/pixel/)
+
+
+## 一手证据核对：整机协同设计、表 I–VII 和局限
+
+Pixel 将机体、传感、数据与模型接口联合设计并报告多任务实验；相关表把单项动作和移动操作任务分开比较。
+
+真实结果以指定机体、感知和工具为条件；不能据全栈设计优劣保证部署安全。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-316.md)。

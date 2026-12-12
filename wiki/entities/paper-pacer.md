@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, human-in-the-loop, disassembly, sft, reweighting, ur5e, pi05, texas-am, uc-riverside, georgia-tech]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-12
 project_id: pacer
 arxiv: "2610.19248"
 code: https://github.com/ChangChrisLiu/PACER
@@ -13,10 +13,12 @@ related:
   - ../methods/dagger.md
   - ../methods/imitation-learning.md
 sources:
+  - ../../sources/papers/inbound200-20261212-256-paper-pacer.md
   - ../../sources/papers/pacer_arxiv_2610_19248.md
   - ../../sources/sites/pacer-project.md
   - ../../sources/repos/pacer.md
 summary: "PACER（arXiv:2610.19248）：用过程证据（进展、终端进入、停止/交接、操作员标签）给 VLA 自身 rollout 与人工纠正的动作块重加权，只改逐行损失权重；UR5e 主板拆解 approach-and-handoff 87/100，对比 vanilla post-SFT 54/100、固定几何加权 79/100；MIT 仓库仅含框架与合成示例。"
+original: ../../sources/papers/inbound200-20261212-256-paper-pacer.md
 ---
 
 # PACER：按过程证据给人工纠正与 rollout 加权的 VLA 后训练
@@ -24,6 +26,10 @@ summary: "PACER（arXiv:2610.19248）：用过程证据（进展、终端进入�
 **PACER 在 VLA 的监督微调之上，不改骨干与损失形式，只依据每个动作块的过程证据（是否朝目标推进、是否进入终端区域、停止/交接是否一致、操作员如何标注）重新分配逐行权重，让自身 rollout、近失误与人工纠正都能被有区别地利用。**
 
 论文 *PACER: Process-Aware VLA Policy Learning from Human Corrections for Robotic Disassembly*（[arXiv:2610.19248](https://arxiv.org/abs/2610.19248)，[代码](https://github.com/ChangChrisLiu/PACER)，[项目页](https://pacer-corl.github.io/)）。
+
+## 一句话定义
+
+从干预与策略 rollout 的过程证据构造监督权重，再用独立验证选择权重方案来后训练 VLA。
 
 ## 英文缩写速查
 
@@ -160,6 +166,8 @@ sequenceDiagram
 - [模仿学习](../methods/imitation-learning.md) — SFT 的上位方法
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-256-paper-pacer.md)：表 1 每个部件有两种留出配置，每配置十次，合计每方法 100 次；八套加权规则的选择依据过程验证分数，而不是拿此真机测试集筛选。§6 尚未证明对广泛几何和其他过程标签错误的鲁棒性，不应将单一受控扰动外推。
 
 - [pacer_arxiv_2610_19248.md](../../sources/papers/pacer_arxiv_2610_19248.md) — 论文摘录与开源核查
 - [pacer-project.md](../../sources/sites/pacer-project.md) — 项目页归档

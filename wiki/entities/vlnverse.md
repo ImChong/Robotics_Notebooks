@@ -5,7 +5,7 @@ tags:
   - navigation
   - vln
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 related:
   - ./light-origins.md
   - ../overview/lightorigins-3blogs-technology-map.md
@@ -13,9 +13,11 @@ related:
   - ./light-react.md
   - ./paper-light-loco-parkour.md
 sources:
+  - ../../sources/papers/health-rank500-423-vlnverse.md
   - ../../sources/papers/vlnverse_lightnav_2026.md
   - ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
 summary: "VLNVerse：INSIGHT-Bench 训练 8.0% 片段来源；丰富视觉外观与空间结构。"
+original: ../../sources/papers/health-rank500-423-vlnverse.md
 ---
 
 # VLNVerse
@@ -80,6 +82,12 @@ flowchart LR
 
 - **局限与风险：** 本条目基于当前可公开访问的一手资料与策展归档编译，具体参数、接口开放度与长期维护状态仍以官方后续发布为准。
 
+## 一手资料复核
+
+§3区分可参数化机体、受物理约束连续运控和模块化感知装置；表2按指令–轨迹对统计数据，而不是把每个采样帧当一个导航回合。
+
+物理仿真能力不等于所有机型都有可迁移策略，基准需和真实试验分报。
+
 ## 关联页面
 
 - [亮源新创（Light Origins）](./light-origins.md)
@@ -90,6 +98,8 @@ flowchart LR
 - [Robot Simulation Scene Generation · 机器人仿真场景生成](../methods/robot-simulation-scene-generation.md)：作为 LightNav Real2Sim2Real 数据引擎的多源场景资产来源之一，为仿真环境生成与任务构建提供结构化室内场景。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-423-vlnverse.md)
 
 - [vlnverse_lightnav_2026.md](../../sources/papers/vlnverse_lightnav_2026.md)
 - [lightorigins_lightnav_0_2026-09-01.md](../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md)

@@ -22,6 +22,8 @@ sources:
   - ../../sources/sites/open-world-robot-autonomy.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "Open-world Robot Autonomy（arXiv:2610.34649）：构建家庭布局与分层任务，覆盖任务发现、上下文推理、操作、恢复和鲁棒性，并以开放场景检验组合能力。"
+original:
+  - ../../sources/papers/next500-20261212-rank-300.md
 ---
 
 # Open-world Robot Autonomy（arXiv:2610.34649）
@@ -37,6 +39,14 @@ summary: "Open-world Robot Autonomy（arXiv:2610.34649）：构建家庭布局�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Open-world Robot Autonomy | Towards Open-world Robot Autonomy | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+开放任务的覆盖率、进度和完全完成不是同一指标；真机相较仿真下降不能直接归于单一模块。
+
+## 局限与风险
+
+开放任务的覆盖率、进度和完全完成不是同一指标；真机相较仿真下降不能直接归于单一模块。
 
 ## 为什么重要
 
@@ -116,3 +126,12 @@ sequenceDiagram
 - **论文入口：** [arXiv:2610.34649](https://arxiv.org/abs/2610.34649)。
 - **项目或官方发布入口：** [项目页](https://aetherlabsai.github.io/RobotAgentBench/)。
 - **清单记录：** `survey_ax_2610_34649`；本次仅补充身份与链接，未重新通读或核验已有结论。
+
+
+## 一手证据核对：表 1–4 与真实/模拟匹配
+
+RobotAgentBench 表 1 分开报告任务发现、情境推理和恢复，表 3 才比较相同子集的仿真与真实成绩。
+
+开放任务的覆盖率、进度和完全完成不是同一指标；真机相较仿真下降不能直接归于单一模块。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-300.md)。

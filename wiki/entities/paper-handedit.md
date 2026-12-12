@@ -25,6 +25,8 @@ sources:
   - ../../sources/sites/handedit-github-io.md
   - ../../sources/repos/handedit.md
 summary: "HandEdit（arXiv:2608.12122）：200M+ URDF 条件 egocentric 人→灵巧机器人图像编辑；Hand-only/Hand-Arm 双轨；11 编辑器横评；评测工具链与 HF 数据集已开源。"
+original:
+  - ../../sources/papers/next500-20261212-rank-252.md
 ---
 
 # HandEdit（arXiv:2608.12122）
@@ -43,6 +45,10 @@ summary: "HandEdit（arXiv:2608.12122）：200M+ URDF 条件 egocentric 人→�
 | ROI | Region of Interest | 人手+机器人 mask 并集上的局部指标 |
 | VLM | Vision-Language Model | 用于编辑质量判断的多模态模型 |
 | LPIPS | Learned Perceptual Image Patch Similarity | 感知相似度（越低越好） |
+
+## 局限与风险
+
+编辑图像的视觉/结构分数不测策略执行，不能替代机器人闭环试验。
 
 ## 为什么重要
 
@@ -149,3 +155,12 @@ sequenceDiagram
 
 - [HandEdit Hugging Face 数据集](https://huggingface.co/datasets/HandEdit/HandEdit)
 - [arXiv PDF](https://arxiv.org/pdf/2608.12122)
+
+
+## 一手证据核对：表 3–5 和 §5
+
+手部与手臂联合编辑分开评估；其中手部轨道还区分全图、背景和手部局部的像素相似性，以及具身感知指标。
+
+编辑图像的视觉/结构分数不测策略执行，不能替代机器人闭环试验。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-252.md)。

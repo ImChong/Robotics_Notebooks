@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/plat-sparse-keyframe-tracking_arxiv_2609_25754.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
 summary: "PLAT（arXiv:2609.25754）：稠密动作专家→DAgger 学 latent 转移先验→RL 只修正 latent 转移；部署仅需稀疏关键帧+到达时间。"
+original:
+  - ../../sources/papers/next500-20261212-rank-317.md
 ---
 
 # PLAT（arXiv:2609.25754）
@@ -33,6 +35,14 @@ summary: "PLAT（arXiv:2609.25754）：稠密动作专家→DAgger 学 latent �
 | RL | Reinforcement Learning | 强化学习 |
 | WBC | Whole-Body Control | 全身控制 |
 | MPC | Model Predictive Control | 模型预测控制 |
+
+## 工程实践
+
+复测应同时记录关键帧间隔、过渡质量和姿势误差；关键帧到达不确保中间动作稳定。
+
+## 局限与风险
+
+复测应同时记录关键帧间隔、过渡质量和姿势误差；关键帧到达不确保中间动作稳定。
 
 ## 为什么重要
 
@@ -104,3 +114,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.25754)
+
+
+## 一手证据核对：潜在转移、稀疏轨迹和表 II
+
+方法将稠密参考的特权信息用于训练，部署跟踪带时间戳的稀疏关键帧；不能把训练输入写成运行时需要完整序列。
+
+复测应同时记录关键帧间隔、过渡质量和姿势误差；关键帧到达不确保中间动作稳定。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-317.md)。

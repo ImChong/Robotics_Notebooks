@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'humanoid', 'rl', 'motion-tracking', 'safety']
 status: complete
-updated: 2026-09-24
+updated: 2026-12-12
 arxiv: "2609.28378"
 code: https://github.com/Zili1000/ForgetMimic
 related:
@@ -10,7 +10,10 @@ related:
   - ../tasks/locomotion.md
   - ./unitree-g1.md
   - ../overview/embodied-13-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-228.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-228.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
   - ../../sources/papers/forgetmimic_arxiv_2609_28378.md
   - ../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md
@@ -85,6 +88,20 @@ sequenceDiagram
 2. 核心机制：对目标动作施加 anti-reward，并关闭会补偿失败的训练机制；保留集 motion 的 tracking reward 与成功率维持。…
 3. 部署前核对任务协议与硬件条件，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+将应保留行为用独立测试子集跟踪。
+
+## 局限与风险
+
+目标动作分数下降不能视为彻底擦除所有相关行为。
+
+### 原文核对：证据与适用边界
+
+表 1 分开报告应遗忘动作和应保留动作的跟踪、成功、长度；辅助力与参考状态采样也分别消融。
+
+目标动作分数下降不能视为彻底擦除所有相关行为。
+
 ## 关联页面
 
 - [Reinforcement Learning](../methods/reinforcement-learning.md)
@@ -93,6 +110,8 @@ sequenceDiagram
 - [Embodied 13 Papers Technology Map](../overview/embodied-13-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-228.md)
 
 - [13 篇盘点（公众号）](../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md)
 - [ForgetMimic: Motion Unlearning for Reinforcement Learning Humanoid Control](../../sources/papers/forgetmimic_arxiv_2609_28378.md)

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, streaming-tts, causal-generation, human-robot-interaction, low-latency, x-square-robot]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.18661"
 related:
   - ../tasks/teleoperation.md
@@ -10,9 +10,11 @@ related:
   - ./paper-shrimp.md
   - ./paper-wall-ss.md
 sources:
+  - ../../sources/papers/inbound200-20261212-293-paper-x2streaming-tts.md
   - ../../sources/papers/x2streaming_tts_arxiv_2608_18661.md
   - ../../sources/blogs/wechat_embodied_station_8_papers_world_model_memory_2026-08-21.md
 summary: "X2Streaming-TTS（arXiv:2608.18661，X Square Robot）：令牌级因果 TTS + 语音状态继承；首音频令牌 15.8 ms。论文 cited 仓库 404，待发布。"
+original: ../../sources/papers/inbound200-20261212-293-paper-x2streaming-tts.md
 ---
 
 # X2Streaming-TTS：令牌级因果流式语音合成
@@ -125,6 +127,8 @@ flowchart LR
 - [人形机器人智能语音交互](../methods/humanoid-voice-interaction.md)：对照相关方法与适用场景。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-293-paper-x2streaming-tts.md)：表 1 首行和末行使用相同底模和权重，仅改变增量输入与提交方式；八项可懂度条件中三项变好，其余最大下降 0.62 个百分点。表 2 的固定预算和在线重放属于两种分段协议；不把误差率或分段总数换算成任意设备首音时延。
 
 - [X2Streaming-TTS 论文归档](../../sources/papers/x2streaming_tts_arxiv_2608_18661.md)
 - [具身智能小站 8 篇综述](../../sources/blogs/wechat_embodied_station_8_papers_world_model_memory_2026-08-21.md)

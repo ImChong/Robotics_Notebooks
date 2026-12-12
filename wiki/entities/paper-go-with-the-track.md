@@ -30,6 +30,8 @@ sources:
   - ../../sources/sites/eyeline-go-with-the-track.md
   - ../../sources/repos/go-with-the-track.md
 summary: "Go-with-the-Track（arXiv:2606.20891，SIGGRAPH 2026，Eyeline Labs / Netflix 等）：在 Wan2.2 上引入 reference-anchored point-tracks，统一多参考图合成与轨迹运动控制；spatially-aware embedder + track adapter；官方 Apache-2.0 仓 + HF 模型/评测集。"
+original:
+  - ../../sources/papers/next500-20261212-rank-241.md
 ---
 
 # Go-with-the-Track
@@ -50,6 +52,18 @@ summary: "Go-with-the-Track（arXiv:2606.20891，SIGGRAPH 2026，Eyeline Labs / 
 | HF | Hugging Face | 模型与数据集托管平台 |
 | PCA | Principal Component Analysis | 点轨迹嵌入空间可视化 |
 | GT | Ground Truth | 合成/静态场景中的精确轨迹标注 |
+
+## 关联页面
+
+[机器人操作](../tasks/manipulation.md)：对照具身策略输入、动作执行和任务指标。
+
+## 工程实践
+
+作者明确指出依赖点轨迹质量，快速运动及遮挡会影响结果；这是视频控制，不等于动力学可执行。
+
+## 局限与风险
+
+作者明确指出依赖点轨迹质量，快速运动及遮挡会影响结果；这是视频控制，不等于动力学可执行。
 
 ## 为什么重要
 
@@ -170,3 +184,12 @@ sequenceDiagram
 - [项目页 demo](https://eyeline-labs.github.io/Go-with-the-Track/)
 - [Wan 实体页](./paper-wan-video.md)
 - [HF 评测数据集](https://huggingface.co/datasets/Eyeline-Labs/Go-with-the-Track)
+
+
+## 一手证据核对：表 1–4 和结论局限
+
+表 2 把点轨迹的空间嵌入、适配器和混合训练分开消融；表 3 单独改变参考图像数量，而非把参考图数量和追踪质量混在一个因素里。
+
+作者明确指出依赖点轨迹质量，快速运动及遮挡会影响结果；这是视频控制，不等于动力学可执行。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-241.md)。

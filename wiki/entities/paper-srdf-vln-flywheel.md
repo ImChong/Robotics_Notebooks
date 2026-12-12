@@ -6,7 +6,7 @@ tags:
   - data-generation
   - navigation
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 arxiv: "2412.08467"
 related:
   - ./light-origins.md
@@ -15,9 +15,11 @@ related:
   - ./light-react.md
   - ./paper-light-loco-parkour.md
 sources:
+  - ../../sources/papers/inbound200-20261212-277-paper-srdf-vln-flywheel.md
   - ../../sources/papers/srdf_vln_flywheel_2024.md
   - ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
 summary: "SRDF：Self-Refining Data Flywheel 导航数据自举；LightNav SFT 数据池 4.7M 样本来源之一（博客脚注 SRDF）。"
+original: ../../sources/papers/inbound200-20261212-277-paper-srdf-vln-flywheel.md
 ---
 
 # SRDF
@@ -102,6 +104,14 @@ flowchart TD
 2. 与 [Light REACT](./light-react.md) / [LightNav-0](./paper-lightnav-0.md) / [Light-Loco-Parkour](./paper-light-loco-parkour.md) 按能力轴交叉阅读。
 3. 定量指标以原文 PDF 为准；本页为博客 ingest 级摘要。
 
+## 工程实践
+
+论文的训练数据消融指出，在其文本生成任务中加入 ScaleVLN 未观察到提升，更多环境来源的 F D2G 则在其划分中持续改善。
+
+## 局限与风险
+
+这不是对其他评测模型或真实导航环境的保证；在所用划分中，样本规模和环境多样性不是同一干预。
+
 ## 关联页面
 
 - [亮源新创（Light Origins）](./light-origins.md)
@@ -112,6 +122,8 @@ flowchart TD
 - [Auto-labeling Pipelines (自动化标注流水线)](../methods/auto-labeling-pipelines.md)：该方法利用 VLM 指令生成器自动为无标注导航轨迹生成并筛选指令，是自动化标注流水线在导航中的具体应用。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-277-paper-srdf-vln-flywheel.md)：论文的训练数据消融指出，在其文本生成任务中加入 ScaleVLN 未观察到提升，更多环境来源的 F D2G 则在其划分中持续改善。这不是对其他评测模型或真实导航环境的保证；在所用划分中，样本规模和环境多样性不是同一干预。
 
 - [srdf_vln_flywheel_2024.md](../../sources/papers/srdf_vln_flywheel_2024.md)
 - [lightorigins_lightnav_0_2026-09-01.md](../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md)

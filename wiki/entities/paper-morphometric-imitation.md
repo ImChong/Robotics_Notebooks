@@ -11,7 +11,7 @@ tags:
   - single-demo
   - berkeley
 status: complete
-updated: 2026-09-29
+updated: 2026-12-12
 arxiv: "2609.28660"
 code: https://github.com/tsadja/morphometric
 venue: "arXiv 2026"
@@ -24,7 +24,10 @@ related:
   - ./paper-demomimic.md
   - ./paper-dexmachina.md
   - ./paper-notebook-object-centric-dexterous-manipulation-from-human.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-242.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-242.md
   - ../../sources/papers/morphometric_imitation_arxiv_2609_28660.md
   - ../../sources/sites/morphometricimitation-github-io.md
   - ../../sources/repos/morphometric.md
@@ -134,6 +137,16 @@ flowchart TB
 | [OmniRetarget](./paper-hrl-stack-03-omniretarget.md) | Omni 偏 **全身 loco-manip interaction mesh**；Morphometric 专注 ** tabletop 灵巧 HOI + visuomotor 真机** |
 | [DexMachina](./paper-dexmachina.md) | DexMachina 动态 retarget + IL 但 sim-real gap 大；Morphometric 报告 **更高真机 zero-shot SR** 与 **接触保真上游** |
 
+## 局限与风险
+
+真实抓取失败包括遮挡或形态变化导致预抓取不足，现阶段不等于多任务统一策略。
+
+### 原文核对：证据与适用边界
+
+论文部署按物体类别训练单独视觉策略，目前真实硬件评估限一套机械臂／手组合；不能把仿真多手结果当多手真机结果。
+
+真实抓取失败包括遮挡或形态变化导致预抓取不足，现阶段不等于多任务统一策略。
+
 ## 关联页面
 
 - [Manipulation](../tasks/manipulation.md)
@@ -143,6 +156,8 @@ flowchart TB
 - [DemoMimic（单次示范灵巧 IL）](./paper-demomimic.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-242.md)
 
 - [morphometric_imitation_arxiv_2609_28660.md](../../sources/papers/morphometric_imitation_arxiv_2609_28660.md)
 - [morphometricimitation-github-io.md](../../sources/sites/morphometricimitation-github-io.md)

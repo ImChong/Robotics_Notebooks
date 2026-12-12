@@ -17,6 +17,8 @@ sources:
   - ../../sources/repos/jeplo.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md
 summary: "JEPLO（arXiv:2609.15770）：PE-JEPA 学局部地形 latent，CJTS 教师—学生接到四足运动策略；强调遮挡/稀疏/噪声感知退化下的鲁棒 sim-to-real。"
+original:
+  - ../../sources/papers/next500-20261212-rank-266.md
 ---
 
 # JEPLO（arXiv:2609.15770）
@@ -35,6 +37,14 @@ summary: "JEPLO（arXiv:2609.15770）：PE-JEPA 学局部地形 latent，CJTS �
 | JEPA | Joint-Embedding Predictive Architecture | 联合嵌入预测表征学习 |
 | LiDAR | Light Detection and Ranging | 激光雷达外感知 |
 | Sim2Real | Simulation to Real | 仿真到真机迁移 |
+
+## 工程实践
+
+比较时固定传感输入、指令分布和行走路线；仿真随机化的分布范围不是实地环境的安全边界。
+
+## 局限与风险
+
+比较时固定传感输入、指令分布和行走路线；仿真随机化的分布范围不是实地环境的安全边界。
 
 ## 为什么重要
 
@@ -104,3 +114,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2609.15770)
 - [https://github.com/ASIG-X/JEPLO](https://github.com/ASIG-X/JEPLO)
 
+
+
+## 一手证据核对：训练奖励、历史预测与域随机化表
+
+主方法以 LiDAR 为输入在潜表征预测里支持足式运动；表 III 的指令生成设定，与表 IV 训练域随机化是两类不同条件。
+
+比较时固定传感输入、指令分布和行走路线；仿真随机化的分布范围不是实地环境的安全边界。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-266.md)。

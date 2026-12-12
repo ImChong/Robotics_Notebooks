@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.31670"
 project: https://yunfeixie233.github.io/s2/
 code: https://github.com/yunfeixie233/sensorimotor-alignment
@@ -17,11 +17,13 @@ related:
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
 sources:
+  - ../../sources/papers/health-rank500-359-sensorimotor-alignment.md
   - ../../sources/papers/sensorimotor_alignment_arxiv_2610_31670.md
   - ../../sources/repos/sensorimotor_alignment.md
   - ../../sources/sites/sensorimotor-alignment.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "Sensorimotor Alignment（arXiv:2610.31670）：Sensorimotor Alignment比较感知表征与末端轨迹的几何结构，为昂贵闭环评测提供离线筛选信号；跨模型相关性值得参考，但不能替代真实任务成功率。"
+original: ../../sources/papers/health-rank500-359-sensorimotor-alignment.md
 ---
 
 # Sensorimotor Alignment（arXiv:2610.31670）
@@ -91,6 +93,20 @@ sequenceDiagram
 2. 核心机制：Sensorimotor Alignment比较感知表征与末端轨迹的几何结构，为昂贵闭环评测提供离线筛选信号；跨模型相关性值得参考，但不能替代真实任务成功率。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+用离线 S² 筛候选后仍应做统一闭环测试。
+
+## 局限与风险
+
+模型、任务和真机设置有限，相同 S² 也可能有不同成功率。
+
+## 一手资料复核
+
+§6把传感动作对齐 S² 与任务成功的关系明确限定为跨已测模型的相关性，尚未验证把 S² 当训练目标就能提升成功率。
+
+模型、任务和真机设置有限，相同 S² 也可能有不同成功率。
+
 ## 关联页面
 
 - [simulation-evaluation-infrastructure](../concepts/simulation-evaluation-infrastructure.md)
@@ -100,6 +116,8 @@ sequenceDiagram
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 评测基准在选型闭环中的定位与取舍
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-359-sensorimotor-alignment.md)
 
 - [sensorimotor_alignment_arxiv_2610_31670.md](../../sources/papers/sensorimotor_alignment_arxiv_2610_31670.md)
 - [wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)

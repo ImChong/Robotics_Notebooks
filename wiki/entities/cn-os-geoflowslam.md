@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/next500-20261212-0125-cn-os-geoflowslam.md
 sources:
+  - ../../sources/repos/next500-20261212-0125-cn-os-geoflowslam.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/geoflowslam.md
 summary: "地平线 开源项目 GeoFlowSlam（感知/导航）：感知/定位/建图模块：为导航与控制提供环境状态…"
@@ -107,6 +110,8 @@ sequenceDiagram
 - [机器人导航与路径执行](../methods/robot-navigation-workflow.md)：对照导航目标、规划与执行。
 
 ## 参考来源
+
+- [固定原文核对](../../sources/repos/next500-20261212-0125-cn-os-geoflowslam.md)：发布 README 区分 RGBD/IMU/里程计回放和 ROS2 示例；G1 回放脚本为图像关联生成 associate.txt 后交给 RGB-D-Inertial 可执行文件。公开回放执行不代表用于控制，也不是同步误差实测。
 
 - [GeoFlowSlam 源码归档](../../sources/repos/geoflowslam.md)（<https://github.com/HorizonRobotics/GeoFlowSlam>）
 

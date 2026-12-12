@@ -2,7 +2,7 @@
 type: entity
 tags: [manipulator, open-source, parol6, source-robotics, education, ros]
 status: complete
-updated: 2026-07-21
+updated: 2026-12-12
 related:
   - ../tasks/manipulation.md
   - ../overview/robot-open-source-wechat-issue02-curator.md
@@ -10,8 +10,10 @@ related:
   - ./elephantrobotics-mycobot-320.md
   - ./rebot-devarm.md
 sources:
+  - ../../sources/sites/health-rank500-403-parol6-source-robotics.md
   - ../../sources/blogs/wechat_jixie_robot_open_source_treasury_issue02_10_robots.md
 summary: "Source Robotics PAROL6：开源桌面六轴机械臂；官网产品页、PAROL-docs 文档站与作者 PCrnjak GitHub 上的硬件/代码仓库。"
+original: ../../sources/sites/health-rank500-403-parol6-source-robotics.md
 ---
 
 # PAROL6（Source Robotics）
@@ -67,6 +69,12 @@ flowchart LR
 
 - **局限与风险：** 本条目基于当前可公开访问的一手资料与策展归档编译，具体参数、接口开放度与长期维护状态仍以官方后续发布为准。
 
+## 一手资料复核
+
+手册将硬件 v1.1、控制板 v2.0 与 Python API v0.9.1 列为同版适用边界；以版本选择器为准，不把浏览器路径 latest 当固件最新。
+
+官方手册不等于不同自行打印结构与负载都已实测。
+
 ## 关联页面
 
 - [Manipulation](../tasks/manipulation.md)
@@ -82,5 +90,7 @@ flowchart LR
 - PAROL-docs 中 **ROS bringup** 章节（以站点版本为准）
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/sites/health-rank500-403-parol6-source-robotics.md)
 
 - [wechat_jixie_robot_open_source_treasury_issue02_10_robots.md](../../sources/blogs/wechat_jixie_robot_open_source_treasury_issue02_10_robots.md)

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, manipulation, imitation-from-observation, motion-retargeting, ut-austin, fourier]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-12
 arxiv: "2410.11792"
 venue: "CoRL 2024 (oral)"
 code: https://github.com/UT-Austin-RPL/OKAMI
@@ -15,7 +15,10 @@ related:
   - ../methods/action-chunking.md
   - ./paper-notebook-mimicdroid-in-context-learning-for-humanoid-robo.md
   - ./paper-host-one-shot-human-video.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-248.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-248.md
   - ../../sources/papers/humanoid_pnb_okami.md
 summary: "研究从单段视频演示模仿来教人形机器人操作技能。OKAMI 从单段 RGB-D 视频生成操作计划并导出可执行策略。其核心是物体感知重定向（object-aware retargeting）：让人形复现视频中的人类动作，同时在部署时适应不同物体位置。OKAMI 用开放世界视觉模型识别任务相关物体，并分别重定向身体动作与手部姿态。实验表明 OKAMI 在多变视觉与空间条件下强泛化，在开放世界从观察模仿（imitation from observation）上超越 SOTA 基线。进一步地，用 OKAMI 的 rollout 轨迹训练闭环视觉运动策略，在无需费力遥操作的情况下达平均 79.2% 成功率。"
 ---
@@ -131,6 +134,10 @@ sequenceDiagram
 - 能力边界已在实验中显形：演示动作过快会让人体重建变噪、成功率下降；ORION 对照则说明去掉人体姿态条件后，抓取方向与手腕旋转就会出错。
 - 与 MimicDroid、Masquerade 同属「从人类视频学操作」路线（同 UT / Yuke Zhu 系），差别在 OKAMI 走单视频 + 物体感知重定向，而非上下文学习。
 
+## 工程实践
+
+复现实验分别检查上身映射、目标定位与低层插值，记录每任务成功和初始条件。
+
 ## 局限与风险
 
 - **仅上半身、桌面场景**：只重定向手臂与手指，用关节位置控制；不含下肢与行走，扩展到 loco-manipulation 需换全身控制器（论文自述）。
@@ -139,7 +146,13 @@ sequenceDiagram
 - **外部依赖**：计划生成调用 GPT-4V（需 `OPENAI_API_KEY`）、Grounded-SAM、Cutie、CoTracker、HaMeR 等多套视觉模型，环境需两个 conda env。
 - **开源边界**：代码覆盖计划生成、仿真重定向与 ACT 训练 / 仿真评测；真机 GR1 部署链未在 README 中给出。
 
-## 与其他页面的关系
+### 原文核对：证据与适用边界
+
+实机关节命令以 40 Hz 计算，再插值供 400 Hz 关节位置控制；两个节拍不是同一计算进程频率。
+
+原方法聚焦上半身操作；不由此推出全身移动操作能力。
+
+## 关联页面
 
 - 分类父节点：[paper-notebook-category-06-manipulation](../overview/paper-notebook-category-06-manipulation.md)
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
@@ -151,6 +164,8 @@ sequenceDiagram
 - 单条人类视频习得操作的对照：[paper-host-one-shot-human-video](./paper-host-one-shot-human-video.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-248.md)
 
 - [humanoid_pnb_okami.md](../../sources/papers/humanoid_pnb_okami.md)
 - 深读笔记：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/06_Manipulation/OKAMI__Teaching_Humanoid_Robots_Manipulation_Skills_through_Single_Video_Imitation/OKAMI__Teaching_Humanoid_Robots_Manipulation_Skills_through_Single_Video_Imitation.html>

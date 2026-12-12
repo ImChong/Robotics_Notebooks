@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'reinforcement-learning', 'human-in-the-loop', 'manipulation', 'safety']
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.15707"
 code: https://github.com/nuomizai/HIL-RL
 related:
@@ -10,7 +10,10 @@ related:
   - ../tasks/manipulation.md
   - ./paper-autointervene.md
   - ../overview/vla-robustness-9-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-232.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-232.md
   - ../../sources/papers/gains_arxiv_2608_15707.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-08-23.md
   - ../../sources/sites/gains-hil.md
@@ -38,6 +41,10 @@ summary: "GAINS（arXiv:2608.15707）：分布 RL 建模不一致人类干预；
 
 - 纳入 [具身智能小站 2026-08-23 九篇盘点](../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-08-23.md) 的「长视野 VLA → 动作分布 → 真实交互」主线。
 - 开源状态（入库日）：**已开源**。
+
+## 核心原理
+
+论文将干预动作不一致和干预时机偏差分开，比较不同质量的人类反馈。
 
 ## 核心信息
 
@@ -99,6 +106,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-232.md)
+
 - [gains_arxiv_2608_15707](../../sources/papers/gains_arxiv_2608_15707.md)
 - [gains-hil](../../sources/sites/gains-hil.md)
 - [hil-rl](../../sources/repos/hil-rl.md)
@@ -108,3 +117,24 @@ sequenceDiagram
 
 - [arXiv:2608.15707](https://arxiv.org/abs/2608.15707)
 - [官方代码](https://github.com/nuomizai/HIL-RL)
+
+## 工程实践
+
+复测区分缺失标记、迟到标记与动作错误。
+
+## 局限与风险
+
+效果依赖操作者、任务和反馈协议，不能当作安全监督替代。
+
+
+### 原文核对：证据与适用边界
+
+论文将干预动作不一致和干预时机偏差分开，比较不同质量的人类反馈。
+
+效果依赖操作者、任务和反馈协议，不能当作安全监督替代。
+
+## 关联页面
+
+- [关联条目](../methods/reinforcement-learning.md)
+- [关联条目](../tasks/manipulation.md)
+- [关联条目](./paper-autointervene.md)

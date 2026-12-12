@@ -5,7 +5,7 @@ tags:
   - cross-embodiment
   - manipulation
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 arxiv: "2610.27794"
 project_id: multi-view-latent-action-pretraining-cross-embodiment
 project: https://learnsyslab.github.io/multiview_latent_action_pretraining/
@@ -14,7 +14,10 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-243.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-243.md
   - ../../sources/sites/multi-view-latent-action-pretraining.md
   - ../../sources/papers/multi-view-latent-action-pretraining-cross-embodiment_arxiv_2610_27794.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
@@ -108,6 +111,20 @@ flowchart TD
 2. 真机人手视频与目标机器人示范的作用互补。
 3. 复现前仍需核对原始 PDF、附录及未来发布的代码。
 
+## 工程实践
+
+固定目标本体示范预算，同时控制多视角相机覆盖，再比较潜动作预训练对迁移的影响。
+
+## 局限与风险
+
+该方法不意味着在目标机器人完全没有动作标注就可部署。
+
+### 原文核对：证据与适用边界
+
+图 2 的横轴是目标本体每任务的动作标注演示数，去掉其它本体不是同一项数据规模消融；台架评测与 LIBERO 套件另列。
+
+该方法不意味着在目标机器人完全没有动作标注就可部署。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-19-23-manipulation-technology-map](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)
@@ -115,6 +132,8 @@ flowchart TD
 - [vla](../methods/vla.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-243.md)
 
 - [项目页核查](../../sources/sites/multi-view-latent-action-pretraining.md)
 

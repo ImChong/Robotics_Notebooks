@@ -14,6 +14,8 @@ sources:
   - ../../sources/papers/mhpc_arxiv_2010_08881.md
   - ../../sources/repos/roam-lab-nd-hs-ddp-matlab.md
 summary: "Li, Frei & Wensing arXiv:2010.08881：MHPC——在单一优化问题中嵌入模型层级的多相预测控制，而非串行层级 MPC。"
+original:
+  - ../../sources/papers/next500-20261212-rank-280.md
 ---
 
 # Model Hierarchy Predictive Control (MHPC)
@@ -134,3 +136,12 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - arXiv：<https://arxiv.org/abs/2010.08881>
+
+
+## 一手证据核对：模型层次、MPC 过渡约束与实验
+
+方法在同一有限时域中让较高与较低保真动力学占据不同阶段，并对模型切换处状态作衔接；不是分别拟合独立轨迹后拼起来。
+
+域划分越激进越依赖低阶模型近似；控制周期与动态可行性需按系统配置分别复核。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-280.md)。

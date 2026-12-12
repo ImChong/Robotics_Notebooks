@@ -2,19 +2,38 @@
 type: entity
 tags: [paper, llm, planning, manipulation]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2303.12153"
 related:
   - ./paper-llm-p.md
   - ./paper-autotamp.md
 sources:
+  - ../../sources/papers/health-rank500-378-text2motion.md
   - ../../sources/blogs/wechat_lumina_embodied_practice_part1_llm_planner_2026-09-20.md
 summary: "Text2Motion（arXiv:2303.12153）：LLM 提出技能序列、几何可行性规划验证并选择，构造任务级+运动级计划。"
+original: ../../sources/papers/health-rank500-378-text2motion.md
 ---
 
 # Text2Motion
 
 **Text2Motion**（[arXiv:2303.12153](https://arxiv.org/abs/2303.12153)）收录于 Lumina [Embodied-AI-Guide 微信专辑](../../wiki/overview/embodied-ai-guide-wechat-album-curator.md)。本页为独立详情节点；实验数字以原文为准。
+
+## 一句话定义
+
+**自然语言指令 → LLM 预测符号目标并提出技能序列（shooting / greedy-search 混合）→ 几何可行性规划验证，返回已验证可达目标的技能序列（依据 arXiv:2303.12153v5 摘要、§4）。**
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
+| LLM | Large Language Model | 大语言模型 |
+| IL | Imitation Learning | 模仿学习 |
+| BC | Behavior Cloning | 行为克隆 |
+
+## 为什么重要
+
+将自然语言整理成可检验的机器人技能计划。
 
 ## 流程总览
 
@@ -42,19 +61,6 @@ flowchart TD
 ```
 
 图依据：论文 §3.2–3.3、§4（Fig. 2、Fig. 3、Algorithm 3）、§4.5。
-
-## 一句话定义
-
-**自然语言指令 → LLM 预测符号目标并提出技能序列（shooting / greedy-search 混合）→ 几何可行性规划验证，返回已验证可达目标的技能序列（依据 arXiv:2303.12153v5 摘要、§4）。**
-
-## 英文缩写速查
-
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| LLM | Large Language Model | 大语言模型 |
-| IL | Imitation Learning | 模仿学习 |
-| BC | Behavior Cloning | 行为克隆 |
 
 ## 核心信息
 
@@ -89,6 +95,20 @@ Text2Motion 与 LLM+P/AutoTAMP 在站内同属 LLM 辅助规划（论文本身�
 
 **不适用**
 
+## 工程实践
+
+分别核对符号目标是否合题、几何参数是否可行、执行后是否真达成。
+
+## 局限与风险
+
+有限技能库及启发量依赖任务环境，不能把语言合理性视为物理成功。
+
+## 一手资料复核
+
+方法为语言推断出的符号目标生成候选策略，利用技能可行性启发量约束可执行性，并检验规划是否达到目标。
+
+有限技能库及启发量依赖任务环境，不能把语言合理性视为物理成功。
+
 ## 关联页面
 
 - [paper-llm-p](./paper-llm-p.md)
@@ -97,6 +117,8 @@ Text2Motion 与 LLM+P/AutoTAMP 在站内同属 LLM 辅助规划（论文本身�
 - [Agent Planning and Feedback Loops · 智能体规划与反馈执行](../methods/agent-planning-feedback.md)：该框架由 LLM 预测目标并提出技能序列，再结合几何可行性规划器反馈迭代筛选出可执行的混合规划方案。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-378-text2motion.md)
 
 - [wechat_lumina_embodied_practice_part1_llm_planner_2026-09-20.md](../../sources/blogs/wechat_lumina_embodied_practice_part1_llm_planner_2026-09-20.md)
 - 核对（2026-11-02）：对照 arXiv:2303.12153v5（Autonomous Robots 特刊）摘要、§4–§5：原「文本→结构化运动目标→经典规划器求轨迹」改为 LLM 提技能序列+几何可行性规划；补机构（斯坦福）与项目页；「对照工作」改为论文实际基线 SayCan / Inner Monologue；流程图与论文一致（含 shooting 失败转 greedy-search、LLM 预测目标状态），未改。

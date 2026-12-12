@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, llm-agents, benchmark, evaluation, code-as-policy, auto-research, vla, libero, robosuite, recursive-self-improvement]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-12
 project_id: sear
 arxiv: "2610.18792"
 code: https://github.com/Self-Evolving-Agentic-Robotics/SEAR
@@ -13,10 +13,12 @@ related:
   - ../concepts/ai-agent-evaluation.md
   - ../entities/libero-benchmark.md
 sources:
+  - ../../sources/papers/health-rank500-356-sear.md
   - ../../sources/papers/sear_arxiv_2610_18792.md
   - ../../sources/sites/sear-project.md
   - ../../sources/repos/sear.md
 summary: "SEAR（arXiv:2610.18792）：用对照组检验语言模型智能体在机器人上是真学习还是多试几次；三种模式（写控制代码、实时决策、微调 VLA），330 个仿真任务加 5 个真机任务，7 个模型；代码仓库截至 2026-10-17 仅占位。"
+original: ../../sources/papers/health-rank500-356-sear.md
 ---
 
 # SEAR：机器人智能体到底有没有在学习
@@ -24,6 +26,10 @@ summary: "SEAR（arXiv:2610.18792）：用对照组检验语言模型智能体�
 **SEAR 是一个框架加基准：让语言模型智能体以写控制代码、在控制回路中实时行动、或微调 VLA 三种方式改进机器人行为，并用对照组把「保留下来的经验」与「重复尝试、熟悉任务、特权状态、更大预算、运气」拆开。**
 
 论文 *SEAR: Self-Evolving Agentic Robotics*（[arXiv:2610.18792](https://arxiv.org/abs/2610.18792)，[代码](https://github.com/Self-Evolving-Agentic-Robotics/SEAR)，[项目页](https://sear.bot/)）。
+
+## 一句话定义
+
+以预算匹配和封存评测识别机器人智能体的真实改进。
 
 ## 英文缩写速查
 
@@ -136,6 +142,12 @@ flowchart TB
 - 部分模型因下线只覆盖部分任务（DeepSeek-v4-flash RoboLab 仅 58 任务）；A.8 完整局限未核实。
 - 代码未发布，结果无法独立复现；模型名称与分数均来自论文，未经本库复核。
 
+## 一手资料复核
+
+表2区分长会话与拆成3次尝试的最佳结果，测试状态不向智能体展示，并用3次完全独立运行记录运气因素。
+
+既有系统未遵循完全相同协议；表1的核对清单不能当作统一排行榜。
+
 ## 关联页面
 
 - [AI 自动科研](../concepts/ai-auto-research.md) — 智能体自主做研究循环的总体框架
@@ -149,6 +161,8 @@ flowchart TB
 - [机器人智能体执行框架](../methods/robot-agent-harness.md)：对照规划、工具调用与反馈的系统边界。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-356-sear.md)
 
 - [sear_arxiv_2610_18792.md](../../sources/papers/sear_arxiv_2610_18792.md) — 论文摘录与开源核查
 - [sear-project.md](../../sources/sites/sear-project.md) — 项目页归档

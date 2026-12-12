@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/latent_noise_representation_bridging.md
   - ../../sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md
 summary: "Latent Noise Representation Bridging（arXiv:2611.07275）：同一动作可能由不同噪声生成，直接给噪声打分容易学偏。"
+original:
+  - ../../sources/papers/next500-20261212-rank-271.md
 ---
 
 # Latent Noise Representation Bridging（arXiv:2611.07275）
@@ -34,6 +36,14 @@ summary: "Latent Noise Representation Bridging（arXiv:2611.07275）：同一动
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Latent Noise Representation Bridging | Efficient Diffusion Policy Fine Tuning with Latent Noise Representation Bridging | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+固定离线初始检查点与在线互动预算后才能解读微调贡献；仿真操作任务不能外推至所有实机设置。
+
+## 局限与风险
+
+固定离线初始检查点与在线互动预算后才能解读微调贡献；仿真操作任务不能外推至所有实机设置。
 
 ## 为什么重要
 
@@ -105,3 +115,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.07275)
 - [https://github.com/Maincode-Research/LARBRID](https://github.com/Maincode-Research/LARBRID)
+
+
+## 一手证据核对：表 1–3 与离线到在线微调
+
+OGBench 表 1 对比离线训练任务成功率，表 2 才衡量用在线互动微调后的变化；主方法连接潜噪声表示与策略调整。
+
+固定离线初始检查点与在线互动预算后才能解读微调贡献；仿真操作任务不能外推至所有实机设置。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-271.md)。

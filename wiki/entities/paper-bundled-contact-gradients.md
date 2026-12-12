@@ -2,18 +2,23 @@
 type: entity
 tags: [paper, robotics, robot-learning]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 project_id: bundled-contact-gradients
 arxiv: "2609.30951"
 related:
   - ../overview/humanoid-motion-intelligence-day6-engineering-deployment.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-180.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-180.md
   - ../../sources/blogs/humanoid_motion_intelligence_day6_engineering_deployment_2026_10_07.md
 summary: "该方法处理可微仿真强接触事件附近梯度不稳定的问题。"
 ---
 
 # Bundled Contact Gradients: Stabilizing Differentiable Simulation for Deployable Dynamic Tasks
+
+## 一句话定义
 
 该方法处理可微仿真强接触事件附近梯度不稳定的问题。
 
@@ -79,6 +84,12 @@ flowchart TD
 
 不等于消除接触模型误差；稳定梯度不自动保证真实动力学正确。 当前导读以用户提供的文章和预印本题录为索引；详细配置与结果应核对论文全文。
 
+### 原文核对：证据与适用边界
+
+表 1 的跌倒事件定义为转到 MuJoCo 后根高低于 0.3 m，按五次中的次数报告。
+
+仿真器间迁移成功不自动证明真机硬接触鲁棒性。
+
 ## 关联页面
 
 - [Day 6 导读](../overview/humanoid-motion-intelligence-day6-engineering-deployment.md)
@@ -87,6 +98,8 @@ flowchart TD
 - [ADD: 对抗性微分判别器](../methods/add.md) — 本文流程中的 ADD 模仿奖励与 bundled 接触梯度承担不同职责，可分别核对。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-180.md)
 
 - [Day 6 原文归档](../../sources/blogs/humanoid_motion_intelligence_day6_engineering_deployment_2026_10_07.md)
 - [arXiv:2609.30951](https://arxiv.org/abs/2609.30951)

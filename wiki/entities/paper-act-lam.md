@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, latent-action, visual-planning, planning]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2609.15189"
 code: https://github.com/DingjieFu/ACT-LAM
 related:
@@ -11,7 +11,10 @@ related:
   - ../tasks/manipulation.md
   - ./paper-wem-world-ego-modeling.md
   - ../overview/embodied-resources-10-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-166.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-166.md
   - ../../sources/papers/act_lam_arxiv_2609_15189.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md
 summary: "ACT-LAM（arXiv:2609.15189）：AQ-IDM 门控聚合动作线索 + AT-FDM action token 持续调制状态演化；VP² 聚合成功率 49.04%（+7.6%）；DingjieFu/ACT-LAM 已开源。"
@@ -129,6 +132,12 @@ sequenceDiagram
 - 结论主要覆盖论文列出的视频集与 VP² 协议。
 - 长时像素重建弱意味着不能当 generative video world model 替代品。
 
+### 原文核对：证据与适用边界
+
+表 1 单列特征处理参数，DiLA 为 51M、ACT-LAM 为 1M；不是全模型参数。
+
+长期自回归中像素重建仍受限，不能将动作表征收益解释为通用视频预测。
+
 ## 关联页面
 
 - [Generative World Models (生成式世界模型)](../methods/generative-world-models.md) — 潜动作须真正调制预测动态；视频重建改善不自动意味着动作可控性和下游效果改善。
@@ -138,6 +147,8 @@ sequenceDiagram
 - [十篇资源技术地图](../overview/embodied-resources-10-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-166.md)
 
 - [ACT-LAM 论文摘录](../../sources/papers/act_lam_arxiv_2609_15189.md)
 - [具身智能小站 2026-09-15 盘点](../../sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md)

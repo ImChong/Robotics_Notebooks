@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, humanoid, unitree-g1, motion-tracking, teleoperation, sim2real, onnx, mujoco]
 status: complete
-updated: 2026-10-13
+updated: 2026-12-12
 project_id: grit-v0-0-1
 code: https://github.com/mrzuang/GRIT_teleop_deploy
 summary: "GRIT v0.0.1 是一个全身人形动作跟踪策略发布；配套 G1 部署仓库提供 50 Hz ONNX runtime、MuJoCo sim2sim、PICO 遥操作与 SDK2 真机桥接。"
@@ -11,11 +11,18 @@ related:
   - ../tasks/teleoperation.md
   - ./grit-deploy-onboard-g1.md
   - ./egalahad-sim2real.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-147.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-147.md
   - ../../sources/repos/grit-v0-0-1-deployment.md
 ---
 
 # GRIT v0.0.1
+
+## 一句话定义
+
+该仓公开 v0.0.1 ONNX 与部署实现，训练和数据生成明确不在范围内。.
 
 ## 英文缩写速查
 
@@ -80,8 +87,32 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-147.md)
+
 - [GRIT v0.0.1 部署仓库归档](../../sources/repos/grit-v0-0-1-deployment.md)
 - [官方 GRIT v0.0.1 仓库](https://github.com/mrzuang/GRIT_teleop_deploy)
+
+## 为什么重要
+
+复核策略的观测布局并区分 MuJoCo 路径与硬件桥。
+
+## 核心原理
+
+该仓公开 v0.0.1 ONNX 与部署实现，训练和数据生成明确不在范围内。
+
+## 工程实践
+
+复核策略的观测布局并区分 MuJoCo 路径与硬件桥。
+
+## 局限与风险
+
+50 Hz Python 循环和硬件看门狗不代表所有网络时延下安全。
+
+### 原文核对：证据与适用边界
+
+该仓公开 v0.0.1 ONNX 与部署实现，训练和数据生成明确不在范围内。
+
+50 Hz Python 循环和硬件看门狗不代表所有网络时延下安全。
 
 ## 关联页面
 
@@ -89,3 +120,7 @@ sequenceDiagram
 - [遥操作](../tasks/teleoperation.md) — 延伸阅读，理解操作员与机器人之间的控制接口。
 - [GRIT Deploy Onboard G1](./grit-deploy-onboard-g1.md) — 另一套部署实现，仓库来源不同。
 - [EGalahad/sim2real leaderboard](./egalahad-sim2real.md) — 该策略的统一动作跟踪评测入口。
+
+## 推荐继续阅读
+
+- [固定版论文原文](https://github.com/mrzuang/GRIT_teleop_deploy/blob/main/README.md)

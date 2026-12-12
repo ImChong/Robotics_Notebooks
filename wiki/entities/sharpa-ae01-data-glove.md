@@ -1,7 +1,7 @@
 ---
 type: entity
-status: draft
-updated: 2026-11-18
+status: complete
+updated: 2026-12-12
 project_id: sharpa-ae01
 tags: [hardware, sharpa-robotics, dexterous-manipulation, tactile]
 related:
@@ -12,9 +12,11 @@ related:
   - ./sharpa-w02-hand.md
   - ./paper-uvta-human-tactile-dexterous-manipulation.md
 sources:
+  - ../../sources/sites/health-rank500-412-sharpa-ae01-data-glove.md
   - ../../sources/sites/sharpa-iros-2026-d01-w02-ae01.md
   - ../../sources/blogs/wechat_tiannan_sharpa_academic_route_2026-10-22.md
 summary: "Sharpa AE01：触觉外骨骼数据手套，22 DoF/22 编码器、每指尖 256 级振动反馈，用于遥操作与第一视角数据采集（公司自报）；天南文章称其把操作者动作与触觉反馈带进采集。"
+original: ../../sources/sites/health-rank500-412-sharpa-ae01-data-glove.md
 ---
 
 # Sharpa AE01 触觉数据手套
@@ -63,7 +65,7 @@ flowchart LR
 
 ### 源码运行时序图
 
-**不适用**：硬件产品或商业传感系统，公开资料中未提供开源控制固件、SDK 或可运行算法仓库。
+**不适用**：硬件产品或商业传感系统，公开资料中官方已发布固件和桌面工具下载，但未见开放源码控制固件或可对齐的算法主仓。
 
 ## 结论
 
@@ -75,7 +77,13 @@ flowchart LR
 ## 常见误区与局限
 
 - 规格均为公司自报；第三方页面出现的 “Dexa D01 / Wave W02 / Avatar AE01” 等名称与官方稿不一致，本库以官方稿为准。
-- 开源状态：硬件产品，无开源设计或 SDK 信息（2026-10-22 未见）。
+- 开源状态：硬件产品，可从 [官方 Downloads](https://www.sharpa.com/pages/downloads) 查固件与应用；下载成品不等于源码开放。
+
+## 一手资料复核
+
+官方规格称指尖重复性小于1 mm，标称数据输出为有线500 Hz或无线150 Hz；最短延迟、有线采样频率和下游机器人动作执行频率是不同指标。
+
+官方可提供固件下载不等于源码开放；规格不是独立的遥操作最终精度评测。
 
 ## 关联页面
 
@@ -87,6 +95,8 @@ flowchart LR
 - [触觉感知](../concepts/tactile-sensing.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/sites/health-rank500-412-sharpa-ae01-data-glove.md)
 
 - [Sharpa IROS 2026 新闻稿归档](../../sources/sites/sharpa-iros-2026-d01-w02-ae01.md)
 - [天南具身公园：Sharpa 学术路线](../../sources/blogs/wechat_tiannan_sharpa_academic_route_2026-10-22.md)

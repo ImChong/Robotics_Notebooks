@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, motion-tracking, whole-body, reinforcement-learning, mixture-of-experts, fastsac, off-policy, unitree-g1, deepmirror, hkust, mbzuai, loopermuscle]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.00820"
 venue: "2026 · arXiv"
 code: https://github.com/LooperMuscle/Code
@@ -17,7 +17,10 @@ related:
   - ./unitree-g1.md
   - ../queries/humanoid-motion-tracking-method-selection.md
   - ../overview/humanoid-rl-motion-control-body-system-stack.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-233.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-233.md
   - ../../sources/papers/loopermuscle_arxiv_2608_00820.md
   - ../../sources/sites/loopermuscle-github-io.md
   - ../../sources/repos/loopermuscle-code.md
@@ -192,6 +195,12 @@ sequenceDiagram
 | GMT | PPO + Motion MoE | 软 MoE | 长 | 单策略大规模 MoCap，不同算法族 |
 | KungfuBot2 | PPO + Orth. MoE | 正交 MoE | 长 | 追求通用性而非 per-task 快训 |
 
+### 原文核对：证据与适用边界
+
+受控仿真曲线比较跟踪质量与训练时间；论文明确指出部署策略在现实可用观测接口下重新训练，高效对比与部署不是同一控制条件。
+
+不把受控模拟收益解释为真机各任务普遍收益；本记录不涉及打斗动作或部署复现。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，理解策略训练的优化目标。
@@ -205,6 +214,8 @@ sequenceDiagram
 - [Unitree G1](./unitree-g1.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-233.md)
 
 - [loopermuscle_arxiv_2608_00820.md](../../sources/papers/loopermuscle_arxiv_2608_00820.md)
 - [loopermuscle-github-io.md](../../sources/sites/loopermuscle-github-io.md)

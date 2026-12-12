@@ -17,11 +17,17 @@ sources:
   - ../../sources/sites/nidar-project.md
   - ../../sources/repos/nidar.md
 summary: "NIDAR 合成仿真点云的 LiDAR 强度样信号：由 RGB 估计伪 NIR，经内禀分解、点云投影和数据集校准生成；免逐场景强度标签拟合，但不是绝对回波功率或传感器无关反射率。"
+original:
+  - ../../sources/papers/next500-20261212-rank-291.md
 ---
 
 # NIDAR：用伪 NIR 与内禀分解合成 LiDAR 强度
 
 **NIDAR**（*NIR-Guided Intrinsic Decomposition for Scalable Scene-Agnostic LiDAR Intensity Reconstruction*，arXiv:2609.36878，IROS 2026）把 RGB 外观与 LiDAR 几何结合，为已有点云补充强度样信号；部署时不需要目标场景强度标签或逐场景梯度优化。
+
+## 一句话定义
+
+nuScenes 和 Waymo 重建结果分别报告；表 V 控制中间伪 NIR 表征以检查它并非单纯增加通道。
 
 ## 英文缩写速查
 
@@ -33,6 +39,10 @@ summary: "NIDAR 合成仿真点云的 LiDAR 强度样信号：由 RGB 估计伪 
 | STN | Spatial Transformer Network | 官方工件中的 RGB 到伪 NIR 模型 |
 | IRNet | Intrinsic Decomposition Network | 预测内禀分量并提供默认路线所需 R |
 | SLAM | Simultaneous Localization and Mapping | 论文下游仿真评测的定位与建图任务 |
+
+## 工程实践
+
+重建强度和距离不是同一观测，外推到新传感器前需对照波段/点云与强度校准。
 
 ## 为什么重要
 
@@ -143,3 +153,12 @@ arXiv 摘要报告学习组件以 Waymo 数据离线训练，并固定权重与�
 - [NIDAR 项目页](https://nidar-web.github.io/)
 - [NIDAR 官方 GitHub](https://github.com/Zjj587/NIDAR)
 - [NIDAR Hugging Face 模型卡](https://huggingface.co/zhangjunjie587/NIDAR)
+
+
+## 一手证据核对：表 II–VI 及反射强度重建
+
+nuScenes 和 Waymo 重建结果分别报告；表 V 控制中间伪 NIR 表征以检查它并非单纯增加通道。
+
+重建强度和距离不是同一观测，外推到新传感器前需对照波段/点云与强度校准。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-291.md)。

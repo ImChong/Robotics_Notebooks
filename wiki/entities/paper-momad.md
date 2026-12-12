@@ -9,7 +9,7 @@ tags:
   - horizon-robotics
   - tsinghua
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 venue: "CVPR 2025"
 arxiv: "2503.03125"
 code: https://github.com/adept-thu/MomAD
@@ -20,7 +20,10 @@ related:
   - ./paper-s-squared-vla.md
   - ./paper-m4world.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-241.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-241.md
   - ../../sources/blogs/wechat_shenlan_ai_ad_e2e_top10.md
   - ../../sources/papers/e2e_ad_momad.md
   - ../../sources/repos/momad.md
@@ -146,6 +149,12 @@ sequenceDiagram
 - 开环一致性不自动保证闭环控制品质。
 - Turning 子集构造细节影响可比性。
 
+### 原文核对：证据与适用边界
+
+主表 nuScenes 结果明确标记 UniAD 口径和外部引用结果；转弯子集另外报告，不能把两个协议的 L2／碰撞代理指标拼接。
+
+离线轨迹与碰撞代理不能证明实际道路部署安全。
+
 ## 关联页面
 
 - [e2e-autonomous-driving-top10-algorithms](../overview/e2e-autonomous-driving-top10-algorithms.md) — 十大盘点父节点
@@ -156,6 +165,8 @@ sequenceDiagram
 - [VLA](../methods/vla.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-241.md)
 
 - [深蓝AI：端到端自动驾驶十大前沿算法盘点](../../sources/blogs/wechat_shenlan_ai_ad_e2e_top10.md)
 - [e2e_ad_momad.md](../../sources/papers/e2e_ad_momad.md) — 论文 source

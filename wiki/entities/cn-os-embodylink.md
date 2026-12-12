@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-496.md
 sources:
+  - ../../sources/repos/rank500-20261212-496.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/embodylink.md
 summary: "越疆科技 开源项目 Embodylink（数据集/Benchmark）：面向越疆机器人提供数据采集、标注、模型训练管理和遥操作工具入口。…"
@@ -44,6 +46,12 @@ institutions:
 | 类别 | 数据集/Benchmark |
 | 官方组织 | https://github.com/embodied-dobot、https://github.com/Dobot-Arm |
 
+## 原文边界核对
+
+上游文档分别说明 Qt 和 Python 环境，再描述 EmbodyLink 主程序打包。
+
+打包成功与硬件或数据链路运行是两个验收项，未做运行核验。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `Embodylink` 仓库并核对 README 许可与依赖。
@@ -53,7 +61,7 @@ institutions:
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 源码运行时序图
 
@@ -106,6 +114,8 @@ sequenceDiagram
 - [具身智能体评测方法](../methods/embodied-agent-benchmarking.md)：对照任务设置、接口与评估指标。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-496.md)
 
 - [Embodylink 源码归档](../../sources/repos/embodylink.md)（<https://github.com/Dobot-Arm/Embodylink>）
 

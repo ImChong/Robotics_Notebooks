@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/maniskillformer_arxiv_2609_16331.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-14_18.md
 summary: "ManiSkillFormer（arXiv:2609.16331）：Task-Conditioned Geometric Contract 声明 keypoint/normal 等 primitive；LLM 生成 contract+模板，视觉定位后实例化；Galaxea R1-Lite 无示范 Pick-"
+original:
+  - ../../sources/papers/next500-20261212-rank-277.md
 ---
 
 # ManiSkillFormer（arXiv:2609.16331）
@@ -34,6 +36,14 @@ summary: "ManiSkillFormer（arXiv:2609.16331）：Task-Conditioned Geometric Con
 | LLM | Large Language Model | 大语言模型 |
 | BC | Behavior Cloning | 行为克隆 |
 | EE | End-Effector | 末端执行器 |
+
+## 工程实践
+
+几何契约按可观测关键点构建；在物体遮挡和对接误差下需单独复核。
+
+## 局限与风险
+
+几何契约按可观测关键点构建；在物体遮挡和对接误差下需单独复核。
 
 ## 为什么重要
 
@@ -126,3 +136,12 @@ flowchart TD
 - **论文入口：** [arXiv:2609.16331](https://arxiv.org/abs/2609.16331)。
 - **项目或官方发布入口：** [项目页](https://patricia1019.github.io/ManiSkillFormer/)。
 - **清单记录：** `survey_ax_2609_16331`；本次仅补充身份与链接，未重新通读或核验已有结论。
+
+
+## 一手证据核对：表 II–IV 与几何任务契约
+
+论文把单物体抓放、功能操作、长程完整任务拆为不同表；长程成功要求整序完成，而非只完成局部几何动作。
+
+几何契约按可观测关键点构建；在物体遮挡和对接误差下需单独复核。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-277.md)。

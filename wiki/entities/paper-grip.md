@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/grip.md
   - ../../sources/repos/prism-dataset.md
 summary: "GRIP（arXiv:2603.16233，CVPR 2026）：4 IMU + 鞋垫压力经 KinematicsNet 与 Isaac Gym DynamicsNet（State Difference + PPO）重建物理 plausible 全局人体运动；发布 PRISM 多模态数据集；代码 RyosukeHori/GRIP + PRISM 已开源。"
+original:
+  - ../../sources/papers/next500-20261212-rank-244.md
 ---
 
 # GRIP：稀疏 IMU + 鞋垫压力的物理仿真人体 MoCap
@@ -222,3 +224,12 @@ sequenceDiagram
 - 论文 PDF：<https://arxiv.org/pdf/2603.16233>
 - 官方项目页（视频与对比表）：<https://ryosukehori.github.io/grip-project/>
 - GlobalPose 基线（6 IMU + 物理优化）：<https://github.com/Xinyu-Yi/GlobalPose>
+
+
+## 一手证据核对：表 2–4 和 §5
+
+PRISM 消融逐项改变 IMU 数目与是否加入鞋垫压力，表 4 又单独改变 DynamicsNet 观察配置；无跌倒序列比例与 MPJPE 是不同口径。
+
+作者把更高动量动作的稳定识别、减少漂移与多人场景列为后续问题；勿将标定协议下精度当作自由场景稳定性。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-244.md)。

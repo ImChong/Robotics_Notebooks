@@ -5,7 +5,7 @@ tags:
   - vla
   - manipulation
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.28814"
 project_id: t-wla-slow-vision-fast-touch
 project: https://anonymous-submission-20.github.io/T-WLA.github.io/
@@ -15,10 +15,12 @@ related:
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-rank500-374-t-wla-slow-vision-fast-touch.md
   - ../../sources/papers/t-wla-slow-vision-fast-touch_arxiv_2610_28814.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "T-WLA：连接低频视觉与高频触觉（arXiv:2610.28814）：T-WLA 研究低频视觉与高频触觉的联合建模，使机器人在利用视觉进行任务级决策的同时，能够通过快速触觉信息响应接触变化。"
+original: ../../sources/papers/health-rank500-374-t-wla-slow-vision-fast-touch.md
 ---
 
 # T-WLA：连接低频视觉与高频触觉
@@ -103,6 +105,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+固定视觉历史、动作块和试验任务，只改变触觉输入，比较真机成功率和延迟。
+
+## 局限与风险
+
+4.2的离线未来手部动作预测指标与4.3的真机成功率不同。
+
+## 一手资料复核
+
+表2真机对比中，有触觉为51.0%，无触觉配置44.25%；基线23%是另一条件，不能把全部提升归给触觉。
+
+4.2的离线未来手部动作预测指标与4.3的真机成功率不同。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-19-23-manipulation-technology-map](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)
@@ -110,6 +126,8 @@ flowchart TD
 - [vla](../methods/vla.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-374-t-wla-slow-vision-fast-touch.md)
 
 - [t-wla-slow-vision-fast-touch_arxiv_2610_28814.md](../../sources/papers/t-wla-slow-vision-fast-touch_arxiv_2610_28814.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md)

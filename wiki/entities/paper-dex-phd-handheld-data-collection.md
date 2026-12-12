@@ -4,14 +4,17 @@ tags:
   - paper
   - humanoid
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.35462"
 project_id: dex-phd-handheld-data-collection
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-203.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-203.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/papers/dex-phd-handheld-data-collection_arxiv_2610_35462.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
@@ -94,6 +97,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+验证手持记录到机器人坐标的工作域，并分开记录感知和灵巧手动作。
+
+## 局限与风险
+
+便携性和动作覆盖不证明任意硬件可直接复现。
+
+### 原文核对：证据与适用边界
+
+便携手持示范保留连续分指控制；标记轨迹如在机器人工作域外，作者讨论用偏置变换重新对齐。
+
+便携性和动作覆盖不证明任意硬件可直接复现。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map](../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md)
@@ -101,6 +118,8 @@ flowchart TD
 - [reinforcement-learning](../methods/reinforcement-learning.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-203.md)
 
 - [dex-phd-handheld-data-collection_arxiv_2610_35462.md](../../sources/papers/dex-phd-handheld-data-collection_arxiv_2610_35462.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md)

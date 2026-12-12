@@ -18,6 +18,8 @@ sources:
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "Laparoscopic Distillation：重新研究腹腔镜机器人操作中从状态到视觉的策略蒸馏分布匹配（arXiv:2610.31010）：重新研究 State-to-Vision Policy Distillation 中的分布匹配问题，重点关注教师与学生之间的状态分布差异对蒸馏效果的影响。"
+original:
+  - ../../sources/papers/next500-20261212-rank-270.md
 ---
 
 # Laparoscopic Distillation：重新研究腹腔镜机器人操作中从状态到视觉的策略蒸馏分布匹配
@@ -34,6 +36,14 @@ summary: "Laparoscopic Distillation：重新研究腹腔镜机器人操作中从
 |------|----------|----------|
 | VLA | Vision-Language-Action | 视觉–语言–动作模型 |
 | IL | Imitation Learning | 模仿学习 |
+
+## 工程实践
+
+腹腔镜研究任务及指定评估协议只支持实验平台对照；不构成临床操作指引或治疗性能结论。
+
+## 局限与风险
+
+腹腔镜研究任务及指定评估协议只支持实验平台对照；不构成临床操作指引或治疗性能结论。
 
 ## 为什么重要
 
@@ -118,3 +128,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.31010)
+
+
+## 一手证据核对：表 II 与视觉蒸馏比较
+
+论文将教师状态策略与蒸馏后的视觉学生分开；对简单任务与复杂操作，分布匹配的收益并不以相同幅度出现。
+
+腹腔镜研究任务及指定评估协议只支持实验平台对照；不构成临床操作指引或治疗性能结论。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-270.md)。

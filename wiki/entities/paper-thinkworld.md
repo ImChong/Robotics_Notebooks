@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, world-model, manipulation, nvidia, kaist]
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 project_id: thinkworld
 arxiv: "2610.37666"
 project: https://thinkworld-project.github.io/
@@ -12,10 +12,12 @@ related:
   - ./paper-dial-latent-world-vla.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound200-20261212-285-paper-thinkworld.md
   - ../../sources/papers/thinkworld_arxiv_2610_37666.md
   - ../../sources/sites/thinkworld.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "ThinkWorld 用世界想象强化跨具身的动作动力学链，从无动作标注的视频中学习，探索人类经验向机器人技能组合迁移。"
+original: ../../sources/papers/inbound200-20261212-285-paper-thinkworld.md
 ---
 
 # ThinkWorld
@@ -101,6 +103,10 @@ ThinkWorld 展示了利用视频中的状态变化增强动作推理，并在特
 
 不适用：项目页无法访问，尚未核实官方可运行代码及入口。
 
+## 为什么重要
+
+分清训练时的未来动态监督与部署时的动作生成，有助于解释成功率提升是否以推理时间增长为代价。
+
 ## 关联页面
 
 - [E0.5](./paper-e05-geometry-world-action.md) — 以三维基础模型联合预测未来几何与动作。
@@ -113,6 +119,8 @@ ThinkWorld 展示了利用视频中的状态变化增强动作推理，并在特
 - [Generative World Models](../methods/generative-world-models.md)：对照相关方法与适用场景。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-285-paper-thinkworld.md)：实机试次表给出 120 次总试次，区分按各设置平均的 Macro SR 和合并试次的 Micro SR。正文的 CoD 学习阶段与部署策略执行阶段也明确分开。其延迟以受测配置为准；训练期想象链不表示部署时还在运行同样的视频世界模型。
 
 - [论文摘录](../../sources/papers/thinkworld_arxiv_2610_37666.md)
 - [项目页核查记录](../../sources/sites/thinkworld.md)

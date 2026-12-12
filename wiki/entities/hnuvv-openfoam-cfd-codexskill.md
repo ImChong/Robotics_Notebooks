@@ -7,9 +7,12 @@ tags:
   - caa-cfd
   - cfd
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "OpenFOAM CFD Codex Skill（HNUVV/openfoam-CFD-codexskill）是文章将它作为中文 Codex Skill 入门模板"
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-148.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-148.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/hnuvv-openfoam-cfd-codexskill.md
 ---
@@ -88,6 +91,12 @@ sequenceDiagram
 
 图依据：HNUVV/openfoam-CFD-codexskill@0c65b4b，读过 README.md、SKILL.md、agents/openai.yaml、scripts/setup_case.py、scripts/run_batch.py，并 grep 了 assets/templates 中的 `REPLACE_*` 占位符。`scripts/of_postprocess_matlab.m` 未细读，图中未画。
 
+### 原文核对：证据与适用边界
+
+官方技能将结构网格和复杂表面网格归入不同入口；网格检查与随后求解是两个步骤。
+
+项目的流程技能不代替网格独立性或物理准确度验证。
+
 ## 关联页面
 
 - [CAE / CFD 代理工具项目总览](../overview/cae-cfd-agent-skills-landscape.md)
@@ -97,6 +106,8 @@ sequenceDiagram
 - [智能体技能封装](../methods/agent-skill-packaging.md)：了解任务指引、可复用资源与边界。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-148.md)
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/hnuvv-openfoam-cfd-codexskill.md)

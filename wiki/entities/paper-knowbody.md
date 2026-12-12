@@ -13,6 +13,8 @@ sources:
   - ../../sources/repos/knowbody.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md
 summary: "KnowBody（2609.28530）：为冻结 VLM 提供可查询/可修订身体关系模型，用交互证据连接语言指令与实际控制效果。"
+original:
+  - ../../sources/papers/next500-20261212-rank-268.md
 ---
 
 # KnowBody
@@ -31,6 +33,14 @@ summary: "KnowBody（2609.28530）：为冻结 VLM 提供可查询/可修订身�
 | WAM | World Action Model | 联合预测未来观测与动作 |
 | VLA | Vision-Language-Action | 视觉-语言-动作策略 |
 | RL | Reinforcement Learning | 强化学习 |
+
+## 工程实践
+
+公开结果仅覆盖论文所用设备、任务与控制接口；模型理解身体表征不是底层防撞保证。
+
+## 局限与风险
+
+公开结果仅覆盖论文所用设备、任务与控制接口；模型理解身体表征不是底层防撞保证。
 
 ## 为什么重要
 
@@ -117,3 +127,12 @@ flowchart TD
 - [项目页](https://loule0-0.github.io/KnowBody/)
 - [GitHub 仓库](https://github.com/Loule0-0/KnowBody)
 
+
+
+## 一手证据核对：Harness 架构、真机对照与讨论
+
+披露身体接口的 harness 让视觉语言模型读机器人自身状态并获取执行反馈；生成控制与利用失败经验后续改进是两个阶段。
+
+公开结果仅覆盖论文所用设备、任务与控制接口；模型理解身体表征不是底层防撞保证。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-268.md)。

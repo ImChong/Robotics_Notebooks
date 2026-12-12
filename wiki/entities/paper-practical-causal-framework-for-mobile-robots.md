@@ -23,6 +23,8 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "Practical Causal Framework for Mobile Robots（arXiv:2611.04027）：将仿真中学到的因果结构迁移到人类共享环境，仅用少量真机观测更新参数；在移动机器人上验证，适合研究社会导航的适配与可解释决策。"
+original:
+  - ../../sources/papers/next500-20261212-rank-322.md
 ---
 
 # Practical Causal Framework for Mobile Robots（arXiv:2611.04027）
@@ -38,6 +40,14 @@ summary: "Practical Causal Framework for Mobile Robots（arXiv:2611.04027）：�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Practical Causal Framework for Mobile Robots | A Practical Causal Framework for Autonomous Mobile Robots: From Simulation to Real-World Human Environments | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+因果结论受图结构、混杂变量与干预假设限制，不等于任意场景下能自主验证。
+
+## 局限与风险
+
+因果结论受图结构、混杂变量与干预假设限制，不等于任意场景下能自主验证。
 
 ## 为什么重要
 
@@ -110,3 +120,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2611.04027)
 - [项目页](https://lcastri.github.io/causal-sim2real/)
 - [https://github.com/lcastri/causal-sim2real](https://github.com/lcastri/causal-sim2real)
+
+
+## 一手证据核对：方法、模拟与真人环境实验
+
+因果框架在模拟与人类环境间分开分析行动导致的变化，避免把环境协变量的相关关系直接解释为机器人作用。
+
+因果结论受图结构、混杂变量与干预假设限制，不等于任意场景下能自主验证。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-322.md)。

@@ -7,7 +7,7 @@ tags:
   - classifier-free-guidance
   - reinforcement-learning
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.14936"
 project: https://zhy-liu.github.io/cfg-policy-page
 related:
@@ -15,7 +15,10 @@ related:
   - ../methods/reinforcement-learning.md
   - ../concepts/diffusion-model.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-183.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-183.md
   - ../../sources/papers/cfg_policy_unified_diffusion_policy_arxiv_2610_14936.md
   - ../../sources/sites/cfg-policy-unified-diffusion-policy.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
@@ -93,6 +96,20 @@ flowchart TD
 2. 核心机制：在线与离线转在线设置冻结的分支不同。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+冻结兼容 backbone 后单测自适应探索和能力保留。
+
+## 局限与风险
+
+方法适用限于兼容的生成式强化学习主干与评测设置。
+
+### 原文核对：证据与适用边界
+
+表 1 的勾、三角与叉是探索、解耦和能力保留的支持分类，非各方法实验成功率。
+
+方法适用限于兼容的生成式强化学习主干与评测设置。
+
 ## 关联页面
 
 - [diffusion-policy](../methods/diffusion-policy.md)
@@ -101,6 +118,8 @@ flowchart TD
 - [embodied-station-2026-10-14-41-papers-technology-map](../overview/embodied-station-2026-10-14-41-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-183.md)
 
 - [cfg_policy_unified_diffusion_policy_arxiv_2610_14936.md](../../sources/papers/cfg_policy_unified_diffusion_policy_arxiv_2610_14936.md)
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)

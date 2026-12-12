@@ -5,7 +5,7 @@ tags:
   - legged-robot
   - locomotion
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.25962"
 project_id: skatenav-passive-wheel-quadruped-skating
 project: https://ktw1404.github.io/SkateNav/
@@ -14,10 +14,12 @@ related:
   - ../tasks/locomotion.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-rank500-362-skatenav-passive-wheel-quadruped-skating.md
   - ../../sources/papers/skatenav-passive-wheel-quadruped-skating_arxiv_2610_25962.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "SkateNav：通过自适应滑行学习被动轮四足机器人的高能效导航（arXiv:2610.25962）：把导航改写为带时间预算的到达目标任务，使策略联合决定转向、蹬地和滑行时长；通过可逐控制周期调频的滑行动作循环适应环境，并零样本迁移到带被动轮的 Mini Cheetah。"
+original: ../../sources/papers/health-rank500-362-skatenav-passive-wheel-quadruped-skating.md
 ---
 
 # SkateNav：通过自适应滑行学习被动轮四足机器人的高能效导航
@@ -99,6 +101,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+相同路点和地形下同时记录效率、到达和失稳。
+
+## 局限与风险
+
+被动轮的接触机制与主动驱动轮不同；有限路线实证不覆盖任意坡度或附着条件。
+
+## 一手资料复核
+
+表Ⅱ把路点到达与滑行步态列为任务奖励，滑行约束和躯干稳定分别属于正则。
+
+被动轮的接触机制与主动驱动轮不同；有限路线实证不覆盖任意坡度或附着条件。
+
 ## 关联页面
 
 - [混合运动](../tasks/hybrid-locomotion.md) — 将交替蹬地和滑行与主动轮驱动的混合运动路线对照。
@@ -106,6 +122,8 @@ flowchart TD
 - [locomotion](../tasks/locomotion.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-362-skatenav-passive-wheel-quadruped-skating.md)
 
 - [skatenav-passive-wheel-quadruped-skating_arxiv_2610_25962.md](../../sources/papers/skatenav-passive-wheel-quadruped-skating_arxiv_2610_25962.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md)

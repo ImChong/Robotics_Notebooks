@@ -15,6 +15,8 @@ sources:
   - ../../sources/papers/online-sim2real-closed-loop-modeling_arxiv_2609_28878.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
 summary: "在线闭环 Sim2Real（arXiv:2609.28878）：把机器人+已部署策略视为闭环系统，学指令–响应关系；在线只改给控制器的参考，不改策略参数。"
+original:
+  - ../../sources/papers/next500-20261212-rank-299.md
 ---
 
 # 在线闭环 Sim2Real（arXiv:2609.28878）
@@ -32,6 +34,14 @@ summary: "在线闭环 Sim2Real（arXiv:2609.28878）：把机器人+已部署�
 | RL | Reinforcement Learning | 强化学习 |
 | WBC | Whole-Body Control | 全身控制 |
 | MPC | Model Predictive Control | 模型预测控制 |
+
+## 工程实践
+
+标注可用测量和观测时延；闭环适应结果不能代表未知硬件或在失效条件下有安全保证。
+
+## 局限与风险
+
+标注可用测量和观测时延；闭环适应结果不能代表未知硬件或在失效条件下有安全保证。
 
 ## 为什么重要
 
@@ -105,3 +115,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.28878)
+
+
+## 一手证据核对：表 II–III 与闭环适配实验
+
+作者分开比较在线动态建模与变化后轨迹跟踪误差；表 III 的速度 MAE 基于指定车辆运行设定。
+
+标注可用测量和观测时延；闭环适应结果不能代表未知硬件或在失效条件下有安全保证。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-299.md)。

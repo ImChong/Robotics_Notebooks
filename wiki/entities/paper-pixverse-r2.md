@@ -9,7 +9,7 @@ tags:
   - audiovisual
   - pixverse
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 venue: "PixVerse Technical Report 2026"
 related:
   - ../methods/generative-world-models.md
@@ -19,11 +19,13 @@ related:
   - ./paper-sa-2602-02393-infinite-world-scaling-interactive-world-models.md
   - ./paper-triworldbench.md
 sources:
+  - ../../sources/sites/inbound200-20261212-257-paper-pixverse-r2.md
   - ../../sources/papers/pixverse_r2_technical_report_2026.md
   - ../../sources/sites/pixverse-r2.md
   - ../../sources/repos/pixverse-ai.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md
 summary: "PixVerse R2：Omni Causal AR 持续扩展实时音视频世界模型，Multi-Timescale Memory + Error Bank + DDMD/稀疏注意力/金字塔蒸馏实现 ultra-few-step 交互。"
+original: ../../sources/sites/inbound200-20261212-257-paper-pixverse-r2.md
 ---
 
 # PixVerse R2：Scaling Real-Time Omni World Models
@@ -50,7 +52,7 @@ summary: "PixVerse R2：Omni Causal AR 持续扩展实时音视频世界模型�
 - **工程路线：** 把多阶段能力迁移压成 **两过程**（持续预训练 + 同骨干加速），降低 stage boundary 上的质量与长程稳定性损失。
 - **记忆与恢复：** Sink / Rolling / Object 三通道记忆 + **Error Bank** 把部署失败写回训练——对长程亮度漂移等漂移指标报告 **−35.8%**（内部 stage eval）。
 
-## 核心信息
+## 核心原理：核心信息
 
 | 项 | 内容 |
 |----|------|
@@ -141,6 +143,8 @@ flowchart TB
 - [TriWorldBench](./paper-triworldbench.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/sites/inbound200-20261212-257-paper-pixverse-r2.md)：原文报告 Error Bank 阶段长时亮度漂移下降 35.8%，注意力稀疏率超过 90% 则来自当前内部评测，涉及四个报告维度。亮度漂移与稀疏率不是端到端首帧延迟或闭环真实控制成功率；未见第三方可跑同样口径的评估。
 
 - [pixverse_r2_technical_report_2026.md](../../sources/papers/pixverse_r2_technical_report_2026.md)
 - [pixverse-r2.md](../../sources/sites/pixverse-r2.md)

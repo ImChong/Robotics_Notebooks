@@ -7,9 +7,12 @@ tags:
   - caa-cfd
   - cad
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "viznoir（kimimgo/viznoir）是面向 VTK 的 22 工具可视化 MCP，可做渲染、切片、等值面、体渲染及 OpenFOAM 动画"
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-152.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-152.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/kimimgo-viznoir.md
 ---
@@ -94,6 +97,12 @@ sequenceDiagram
 
 图依据：kimimgo/viznoir@e3255c0，读过 `README.md`、`pyproject.toml`、`src/viznoir/__main__.py`、`src/viznoir/server.py`（`render`、`main`）、`src/viznoir/tools/render.py`、`src/viznoir/pipeline/engine.py`（`execute_pipeline`）、`src/viznoir/core/compiler.py`（`compile`）、`src/viznoir/core/runner.py`（`execute`、`_detect_mode`）；`core/output.py` 仅确认 `parse` 签名。未运行代码。
 
+### 原文核对：证据与适用边界
+
+工具在无 GUI 条件下调用 VTK；网格和合成处理分别有可选依赖。
+
+写出图像不能证实仿真或物理结论。
+
 ## 关联页面
 
 - [CAE / CFD 代理工具项目总览](../overview/cae-cfd-agent-skills-landscape.md)
@@ -102,6 +111,8 @@ sequenceDiagram
 - [Engineering Simulation and Verification Workflow · 工程仿真建模与验证流程](../methods/engineering-simulation-workflow.md)：用于 CAE/CFD 仿真后处理的可视化证据生成与自动化报告流水线。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-152.md)
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/kimimgo-viznoir.md)

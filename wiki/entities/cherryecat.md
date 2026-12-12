@@ -3,13 +3,15 @@ type: entity
 project_id: cherryecat
 tags: [ethercat, fieldbus, open-source, master, embedded, realtime]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 related:
   - ./igh-ethercat-master.md
   - ./soem.md
   - ../concepts/ethercat-protocol.md
   - ../overview/ethercat-opensource-libs-wechat.md
+original: ../../sources/repos/rank500-20261212-465.md
 sources:
+  - ../../sources/repos/rank500-20261212-465.md
   - ../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md
   - ../../sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md
 summary: "CherryECAT：面向 MCU + RTOS 裁剪的轻量 EtherCAT 主站，文章称基于 IgH 改造。"
@@ -53,6 +55,12 @@ flowchart LR
 
 **不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
 
+## 原文边界核对
+
+官方 README 用 HPM6800EVK + flash XIP 举例报告约 3 μs 的 DC 抖动，同时明确 PDO 周期下限与硬件条件。
+
+同步抖动示例不是任意主从站组态的端到端延迟；商用邮箱部分与公开代码范围需分别核对。
+
 ## 工程实践
 
 - 适用场景：想在 MCU 上直接做 EtherCAT 主站（无 Linux）时的候选；与 [IgH](./igh-ethercat-master.md) 的血缘关系见上。
@@ -77,6 +85,8 @@ flowchart LR
 - [ethercat-opensource-libs-wechat](../overview/ethercat-opensource-libs-wechat.md)
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-465.md)
 
 - [sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md](../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md)
 - [sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md](../../sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md)

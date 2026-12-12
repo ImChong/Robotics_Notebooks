@@ -3,7 +3,7 @@ type: entity
 project_id: artisan-physically-grounded-articulated-3d-assets
 tags: [3d-generation, articulated-objects, multi-agent-systems, simulation, benchmark, embodied-ai]
 status: complete
-updated: 2026-10-25
+updated: 2026-12-12
 arxiv: "2610.13947"
 project: https://physicalvision.github.io/artisan/
 code: https://github.com/physicalvision/artisan
@@ -14,7 +14,9 @@ related:
   - ./sapien.md
   - ../concepts/sim2real.md
   - ../tasks/manipulation.md
+original: ../../sources/repos/rank500-20261212-456.md
 sources:
+  - ../../sources/repos/rank500-20261212-456.md
   - ../../sources/papers/artisan_arxiv_2610_13947.md
   - ../../sources/sites/artisan-project.md
   - ../../sources/repos/physicalvision-artisan.md
@@ -108,6 +110,12 @@ README 提供 `./run.sh run`、`./run.sh viewer` 和 benchmark 脚本入口；�
 4. 运行官方生成管线需配置模型 API；复现成本应考虑推理预算、数据下载和依赖安装。
 5. 项目与 [Articraft](./articraft.md) 的关系可理解为相邻工作：Artisan 在类似程序化生成基础上明确强调独立审查和物理反馈。
 
+## 原文边界核对
+
+公开实现把资产生成和可视化分开，基准另列动态稳定性和质量评估。
+
+仿真质量检查不是批量制造或真实机构验证；核对的是源码发行说明，不等于复跑案例。
+
 ## 工程实践与开源状态
 
 截至 2026-10-25，项目页链接官方代码仓库和 benchmark 数据页。仓库 README 提供 Ubuntu/Debian x86_64 安装脚本、文本加可选图像生成 CLI、本地 viewer 及评估脚本。其默认模型配置和每案例费用预算可能变化，实际运行前检查上游配置并按自己的模型 API 预算调整。
@@ -135,6 +143,8 @@ README 提供 `./run.sh run`、`./run.sh viewer` 和 benchmark 脚本入口；�
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/repos/rank500-20261212-456.md)
+
 - [Artisan 论文归档（arXiv:2610.13947）](../../sources/papers/artisan_arxiv_2610_13947.md)
 - [Artisan 项目主页](../../sources/sites/artisan-project.md)
 - [Artisan 官方仓库](../../sources/repos/physicalvision-artisan.md)
@@ -144,3 +154,8 @@ README 提供 `./run.sh run`、`./run.sh viewer` 和 benchmark 脚本入口；�
 - 论文全文：https://arxiv.org/html/2610.13947
 - 项目主页：https://physicalvision.github.io/artisan/
 - 官方仓库：https://github.com/physicalvision/artisan
+
+
+## 核心原理
+
+公开实现把资产生成和可视化分开，基准另列动态稳定性和质量评估。

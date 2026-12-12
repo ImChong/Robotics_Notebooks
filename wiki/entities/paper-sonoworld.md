@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, ultrasound, medical-robotics, video-diffusion, distillation, pose-control, wan2-1]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-12
 topic: [world-models]
 project_id: sonoworld
 arxiv: "2610.19327"
@@ -13,9 +13,11 @@ related:
   - ../concepts/functional-taxonomy-world-models.md
   - ../concepts/world-action-models.md
 sources:
+  - ../../sources/papers/health-rank500-366-sonoworld.md
   - ../../sources/papers/sonoworld_arxiv_2610_19327.md
   - ../../sources/sites/sonoworld-project.md
 summary: "SonoWorld（arXiv:2610.19327）：先在约 690 万帧无标注多器官超声视频上学潜动作视频扩散，再用 42 名受试者的 EM 追踪甲状腺扫描对齐到 6-DoF 探头位姿，最后蒸馏成因果自回归生成器（单卡 H100 约 40.6 fps）；模型式动作判别最高 74.76%；代码与数据均标注 Coming Soon。"
+original: ../../sources/papers/health-rank500-366-sonoworld.md
 ---
 
 # SonoWorld：可用探头位姿控制的超声世界模型
@@ -23,6 +25,10 @@ summary: "SonoWorld（arXiv:2610.19327）：先在约 690 万帧无标注多器�
 **SonoWorld 是一个因果的超声视频世界模型：先从大量无位姿标注的临床超声视频里学"画面怎么动"，再用少量带电磁追踪的徒手扫描把动作绑定到 6-DoF 探头位姿，最后蒸馏为可长程自回归生成的因果模型。**
 
 论文 *SonoWorld: Towards Interactive Pose-Controllable Ultrasound World Models*（[arXiv:2610.19327](https://arxiv.org/abs/2610.19327)，[项目页](https://iclr2027anonymous.github.io/SonoWorld/)）。
+
+## 一句话定义
+
+以空间位姿条件控制超声视频预测的生成模型。
 
 ## 英文缩写速查
 
@@ -117,6 +123,12 @@ flowchart TB
 - 项目页帧数（6.7M）与论文（6.9M）不一致。
 - 论文 HTML 约 24k 字符（末段）本次未读，可能遗漏附录细节（未核实）。
 
+## 一手资料复核
+
+表1将原轨迹、零运动、倍速与往返命令分列，零运动的参照是首帧，并非另一段新采集超声。
+
+回放实验使用电磁跟踪参照，结果不代表临床诊断验证或任意身体部位泛化。
+
 ## 关联页面
 
 - [生成式世界模型](../methods/generative-world-models.md) — 方法族背景
@@ -127,6 +139,8 @@ flowchart TB
 - [视频生成与编辑](../methods/video-generation-workflow.md)：对照生成条件与时间一致性。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-366-sonoworld.md)
 
 - [sonoworld_arxiv_2610_19327.md](../../sources/papers/sonoworld_arxiv_2610_19327.md) — 论文摘录与开源核查
 - [sonoworld-project.md](../../sources/sites/sonoworld-project.md) — 项目页归档

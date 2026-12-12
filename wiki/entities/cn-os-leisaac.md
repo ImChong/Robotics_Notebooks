@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-127.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-127.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/leisaac.md
 summary: "光轮智能 开源项目 LeIsaac（数据集/Benchmark）：在Isaac Lab中接入SO-101 Leader完成遥操作、数据采集、格式转换和后续策略训练，连接示范输入与机器人学习数据。…"
@@ -98,6 +101,12 @@ sequenceDiagram
 
 图依据：LightwheelAI/LeIsaac@24d3bcd，读过 README.md、scripts/environments/teleoperation/teleop_se3_agent.py、scripts/evaluation/policy_inference.py、scripts/convert/isaaclab2lerobot.py（仅头部与函数清单）、source/leisaac/leisaac/policy/base.py。
 
+### 原文核对：证据与适用边界
+
+SO101Leader 提供遥操作输入，HDF5 轨迹经另一脚本转换为 LeRobot 数据集；进入 GR00T 训练不是自动步骤。
+
+仿真采集与真实硬件部署是不同验证环节。
+
 ## 关联页面
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，理解示范数据如何用于策略训练。
@@ -107,6 +116,8 @@ sequenceDiagram
 - [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-127.md)
 
 - [LeIsaac 源码归档](../../sources/repos/leisaac.md)（<https://github.com/LightwheelAI/LeIsaac>）
 

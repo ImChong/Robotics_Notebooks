@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, manipulation, memory]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.11875"
 code: https://github.com/JiuTian-VL/UniMPA
 related:
@@ -11,9 +11,11 @@ related:
   - ../tasks/manipulation.md
   - ../overview/dexterous-wm-humanoid-14-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound200-20261212-289-paper-unimpa.md
   - ../../sources/papers/unimpa_arxiv_2609_11875.md
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
 summary: "进度流 + 转移关键像素 + 视觉—动作记忆库统一记忆-预测-动作；LIBERO/RoboTwin 2.0/VLABench/双臂真机评测。"
+original: ../../sources/papers/inbound200-20261212-289-paper-unimpa.md
 ---
 
 # UniMPA（arXiv:2609.11875）
@@ -94,6 +96,14 @@ sequenceDiagram
 2. 开源结论：**已开源** — 以项目页实际链接为准（入库日 2026-09-11）。
 3. 横向对照见 [14 篇技术地图](../overview/dexterous-wm-humanoid-14-papers-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 工程实践
+
+附录 G 的异步记忆只在完整 rollout 结束后入库，追加的视觉—动作和动作—视觉条目供下一个 rollout 使用。
+
+## 局限与风险
+
+未做到当前执行中在线追加和使用这次经验；固定未来偏移和动作时域也可能无法兼顾快速接触变化和慢的自由运动。
+
 ## 关联页面
 
 - [14 篇技术地图](../overview/dexterous-wm-humanoid-14-papers-technology-map.md)
@@ -102,6 +112,8 @@ sequenceDiagram
 - [Manipulation](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-289-paper-unimpa.md)：附录 G 的异步记忆只在完整 rollout 结束后入库，追加的视觉—动作和动作—视觉条目供下一个 rollout 使用。未做到当前执行中在线追加和使用这次经验；固定未来偏移和动作时域也可能无法兼顾快速接触变化和慢的自由运动。
 
 - [unimpa_arxiv_2609_11875.md](../../sources/papers/unimpa_arxiv_2609_11875.md)
 - [wechat 14篇盘点](../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md)

@@ -7,7 +7,7 @@ tags:
   - teaching
   - dataset
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.21083"
 related:
   - ../methods/reinforcement-learning.md
@@ -15,10 +15,12 @@ related:
   - ./paper-gains.md
   - ../overview/open-source-8-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound200-20261212-286-paper-toss-framework.md
   - ../../sources/papers/toss_framework_arxiv_2608_21083.md
   - ../../sources/sites/toss-framework-osf.md
   - ../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-08-25.md
 summary: "TOSS（arXiv:2608.21083，Leiden/VU Amsterdam）：Triggers-Objectives-Signals-Strategies 四维人类教学决策框架 + OSF 开放数据；34 人 204 条直觉反应。"
+original: ../../sources/papers/inbound200-20261212-286-paper-toss-framework.md
 ---
 
 # TOSS Framework：人类教学决策的过程模型
@@ -46,7 +48,7 @@ summary: "TOSS（arXiv:2608.21083，Leiden/VU Amsterdam）：Triggers-Objectives
 - **非交互基线：** 脱离高压学习环，揭示未被「策略性补偿」掩盖的直觉教学逻辑。
 - **开放数据：** OSF 提供可复用的 realistic oracle 与算法评测基础。
 
-## 核心信息
+## 核心原理：核心信息
 
 | 项 | 内容 |
 |----|------|
@@ -103,7 +105,7 @@ flowchart LR
 |----|------|
 | **源码运行时序图** | **不适用**（实证/HRI 框架研究 + OSF 数据，无可运行机器人训练仓） |
 
-## 与其他页面的关系
+## 关联页面与其他工作的关系
 
 - [reinforcement-learning](../methods/reinforcement-learning.md)
 - [imitation-learning](../methods/imitation-learning.md)
@@ -111,6 +113,8 @@ flowchart LR
 - [open-source-8-papers-technology-map](../overview/open-source-8-papers-technology-map.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-286-paper-toss-framework.md)：作者把引发反馈的触发因素、教学目标、所发信号拆成三部分；§F 指出触发因素可能彼此重叠，主观判断空间也未与技术特征一一对应。这是解释人类教学决策的定性框架，不宜把分类读成互斥规则或已经实现的机器人教学控制器。
 
 - [toss_framework_arxiv_2608_21083](../../sources/papers/toss_framework_arxiv_2608_21083.md)
 - [toss-framework-osf](../../sources/sites/toss-framework-osf.md)

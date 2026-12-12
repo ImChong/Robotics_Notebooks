@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/raipal.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "RAIPAL（arXiv:2611.04334）：RAIPAL 依据人臂执行任务时的力量、速度和耐久需求设计关节。"
+original:
+  - ../../sources/papers/next500-20261212-rank-331.md
 ---
 
 # RAIPAL（arXiv:2611.04334）
@@ -35,6 +37,14 @@ summary: "RAIPAL（arXiv:2611.04334）：RAIPAL 依据人臂执行任务时的�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | RAIPAL | RAIPAL: A Powerful and Agile Humanoid Arm for Human Tasks | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+负载、速度与稳定性须在作者注明姿态和电机限制下比较；不是安全认证。
+
+## 局限与风险
+
+负载、速度与稳定性须在作者注明姿态和电机限制下比较；不是安全认证。
 
 ## 为什么重要
 
@@ -107,3 +117,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.04334)
 - [https://github.com/donghyuk1/RAIPAL_SOEM](https://github.com/donghyuk1/RAIPAL_SOEM)
+
+
+## 一手证据核对：表 II–IV、机臂设计与演示
+
+RAIPAL 将人形手臂的机械指标、运行能力和任务例子拆分；选电机与拓扑指标不能替代闭环控制实验。
+
+负载、速度与稳定性须在作者注明姿态和电机限制下比较；不是安全认证。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-331.md)。

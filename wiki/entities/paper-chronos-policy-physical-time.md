@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, imitation-learning, diffusion-policy, rope, asynchronous-inference, latency, multisensory, stanford]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.13929"
 project_id: chronos-policy-physical-time
 project: https://changhaowang.github.io/chronospolicy/
@@ -14,7 +14,10 @@ related:
   - ./paper-diffusion-policy.md
   - ./paper-real-time-chunking.md
   - ./paper-chronos.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-184.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-184.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
   - ../../sources/papers/chronos_policy_arxiv_2610_13929.md
   - ../../sources/sites/chronospolicy-github-io.md
@@ -113,6 +116,12 @@ flowchart LR
 | [Chronos（Mamba 记忆）](./paper-chronos.md) | 同名不同论文，关注长时程记忆而非物理时间 |
 | [具身基础模型的延迟/泛化权衡](../concepts/embodied-fm-latency-generalization-tradeoff.md) | 站内对推理延迟的整体讨论背景 |
 
+### 原文核对：证据与适用边界
+
+表 1 仿真统一 20 Hz、动作预测窗 16；常规、输送带和枢转任务仍使用不同图像裁剪尺寸。
+
+20 Hz 是列出的仿真配置，不是任意真实硬件的控制频率。
+
 ## 关联页面
 
 - [34 篇空间落地技术地图（汇总页）](../overview/embodied-station-34-papers-spatial-grounding-technology-map.md)
@@ -122,6 +131,8 @@ flowchart LR
 - [具身基础模型延迟与泛化权衡](../concepts/embodied-fm-latency-generalization-tradeoff.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-184.md)
 
 - [具身智能小站 34 篇周报](../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md) — 线索来源
 - [chronos_policy_arxiv_2610_13929.md](../../sources/papers/chronos_policy_arxiv_2610_13929.md) — 论文摘录

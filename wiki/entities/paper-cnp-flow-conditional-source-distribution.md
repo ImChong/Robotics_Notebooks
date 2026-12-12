@@ -9,14 +9,17 @@ tags:
   - planning
   - ntu
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.05349"
 project: https://embodiedai-ntu.github.io/cnpflow/index.html
 related:
   - ../concepts/flow-matching-embodied-policy.md
   - ./paper-delta-flow-matching-robot-foundation-models.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-186.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-186.md
   - ../../sources/papers/cnp_flow_conditional_source_distribution_arxiv_2610_05349.md
   - ../../sources/sites/cnp-flow-conditional-source-distribution.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
@@ -88,6 +91,20 @@ flowchart TD
 2. 核心机制：与 Δ-Flow 同属「改起点」路线。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+在相同推理预算下比较固定与条件源，并分开视频预测和插值。
+
+## 局限与风险
+
+每种任务采用固定形式的时间条件，较长上下文尚未验证。
+
+### 原文核对：证据与适用边界
+
+表 1 的 CNP-Flow 视频结果为三种子平均；源分布学习替代固定源，并非把视频任务等同控制。
+
+每种任务采用固定形式的时间条件，较长上下文尚未验证。
+
 ## 关联页面
 
 - [flow-matching-embodied-policy](../concepts/flow-matching-embodied-policy.md)
@@ -98,6 +115,8 @@ flowchart TD
 - [机器人操作系统与末端执行器](../methods/robotic-manipulation-systems.md)：了解机械臂、末端与控制接口。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-186.md)
 
 - [cnp_flow_conditional_source_distribution_arxiv_2610_05349.md](../../sources/papers/cnp_flow_conditional_source_distribution_arxiv_2610_05349.md)
 - [wechat_embodied_station_34_papers_mulligan_2026-10-13.md](../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md)

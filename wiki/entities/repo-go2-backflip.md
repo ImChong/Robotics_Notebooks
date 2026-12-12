@@ -2,7 +2,7 @@
 type: entity
 tags: [quadruped, unitree-go2, reinforcement-learning, sim2real, open-source, locomotion, acrobatics]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 code: https://github.com/Robot-Nav/GO2_backflip/tree/PPO-backflip
 related:
   - ../methods/deepmimic.md
@@ -14,9 +14,11 @@ related:
   - ./legbot-mpc-wbc.md
   - ./isaac-gym-isaac-lab.md
 sources:
+  - ../../sources/repos/health-rank500-407-repo-go2-backflip.md
   - ../../sources/repos/go2-backflip.md
   - ../../sources/blogs/wechat_pinkrobot_go2_backflip_ppo_2026-09-15.md
 summary: "Robot-Nav 开源：Isaac Lab 相位条件 PPO 训练 Unitree Go2 后空翻；60D 可部署 Actor、电机包络与时延 DR；ONNX→MuJoCo→SDK2 50/500 Hz 分层真机部署。"
+original: ../../sources/repos/health-rank500-407-repo-go2-backflip.md
 ---
 
 # GO2 Backflip（Robot-Nav / PPO-backflip）
@@ -117,6 +119,12 @@ sequenceDiagram
 - **硬件绑定：** 针对 Go2 12 DoF 与 SDK2；迁移他机型需重调 PD、包络与观测。
 - **非论文工作：** 无同行评审指标；以社区 demo 与代码可读性为主。
 
+## 一手资料复核
+
+README 区分部署可用的 actor 观测和含模拟真值的 critic 观测，分别为60维和165维，说明并非全部训练观测都来自机载传感。
+
+运动成功的仿真演示不代替硬件资格和安全验证。
+
 ## 关联页面
 
 - [legbot-MPC-WBC](./legbot-mpc-wbc.md)（同 Robot-Nav 维护）
@@ -129,6 +137,8 @@ sequenceDiagram
 - [GitHub: Robot-Nav/GO2_backflip](https://github.com/Robot-Nav/GO2_backflip/tree/PPO-backflip)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/repos/health-rank500-407-repo-go2-backflip.md)
 
 - [sources/repos/go2-backflip.md](../../sources/repos/go2-backflip.md)
 - [PinkRobot 原理到代码长文](../../sources/blogs/wechat_pinkrobot_go2_backflip_ppo_2026-09-15.md)

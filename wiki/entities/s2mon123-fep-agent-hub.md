@@ -7,11 +7,13 @@ tags:
   - caa-cfd
   - fea
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "FEP Agent Hub（S2mon123/FEP-Agent-Hub）是将 FreeCAD 参数化 CAD、Elmer FEM 网格/求解和 ParaView 无头后处理串成免费三件套，并以多个独立 MCP 与共享内核管理工作区隔离、进程白名单、任务状态和证据哈希"
 sources:
+  - ../../sources/repos/inbound200-20261212-298-s2mon123-fep-agent-hub.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/s2mon123-fep-agent-hub.md
+original: ../../sources/repos/inbound200-20261212-298-s2mon123-fep-agent-hub.md
 ---
 
 # FEP Agent Hub（S2mon123/FEP-Agent-Hub）
@@ -100,6 +102,8 @@ sequenceDiagram
 - [参数化 CAD 建模](../methods/parametric-cad-workflow.md)：了解几何参数、约束与可编辑模型。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/repos/inbound200-20261212-298-s2mon123-fep-agent-hub.md)：项目把 FreeCAD、Elmer 和 ParaView 暴露成三个独立本地 STDIO MCP；README 总矩阵有 52 次契约调用通过，同时三项不适用调用按约定返回 BLOCKED。工具按约定拒绝不是相应计算成功；维护者的热传导和结构基准不能外推至其他几何、物理耦合或精度。
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/s2mon123-fep-agent-hub.md)

@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'humanoid', 'calibration', 'agibot', 'proprioception', 'contact']
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.02306"
 summary: "WHU/AgiBot（arXiv:2609.02306）：双支撑脚间 SE(3) 变换离散度最小化标定 12 维偏置；Hessian 分析 pitch 轴耦合；A3 足高 RMS 4.26→2.20 mm；未开源。"
 related:
@@ -10,7 +10,10 @@ related:
   - ../formalizations/ekf.md
   - ../overview/hub-state-estimation.md
   - ./paper-bridge-humanoid.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-189.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-189.md
   - ../../sources/papers/contact_constrained_joint_offset_calibration_arxiv_2609_02306.md
 ---
 
@@ -103,6 +106,12 @@ flowchart LR
 
 弱 pitch 方向仍先验依赖；需多静态站姿激励。
 
+### 原文核对：证据与适用边界
+
+方法使用机载编码器和重力读数估计接触一致的关节偏置；作者指出单独的俯仰偏置仍可能依赖先验。
+
+偏置不是所有关节独立可辨识的真实机械零位。
+
 ## 关联页面
 
 - [paper-focus-foot-observation-confidence.md](./paper-focus-foot-observation-confidence.md)
@@ -113,6 +122,8 @@ flowchart LR
 - [关节执行器参数辨识](../methods/joint-actuator-parameter-identification.md) — 驱动侧辨识对照
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-189.md)
 
 - [contact_constrained_joint_offset_calibration_arxiv_2609_02306.md](../../sources/papers/contact_constrained_joint_offset_calibration_arxiv_2609_02306.md)
 - [公众号周更策展](../../sources/blogs/wechat_shenlan_weekly_papers_2026-09-04.md)

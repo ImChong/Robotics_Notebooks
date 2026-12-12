@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/mavp.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md
 summary: "MAVP（arXiv:2609.26378）：从遥操作示范重建共享静态地图，策略显式预测 map-frame 底盘目标，前馈 + 位姿误差反馈跟踪。"
+original:
+  - ../../sources/papers/next500-20261212-rank-278.md
 ---
 
 # MAVP（arXiv:2609.26378）
@@ -38,6 +40,14 @@ summary: "MAVP（arXiv:2609.26378）：从遥操作示范重建共享静态地�
 | FF | Feedforward | 前馈底盘目标跟踪 |
 | FB | Feedback | 位姿误差反馈修正 |
 | ACT | Action Chunking Transformer | 动作分块 Transformer 策略 |
+
+## 工程实践
+
+固定地图与姿态来源，区分底盘和末端跟踪；标定位姿良好的实机结果不能直接代表漂移场景。
+
+## 局限与风险
+
+固定地图与姿态来源，区分底盘和末端跟踪；标定位姿良好的实机结果不能直接代表漂移场景。
 
 ## 为什么重要
 
@@ -120,3 +130,12 @@ flowchart TD
 - [arXiv PDF](https://arxiv.org/pdf/2609.26378)
 - [项目页](https://123qwedsa123.github.io/mavp/)
 
+
+
+## 一手证据核对：表 I–III、V 与控制消融
+
+六个移动操作任务要求整序完成；表 III 注入位姿噪声用于稳健性对照，不能和表 V 的同任务策略骨干结果混在一起。
+
+固定地图与姿态来源，区分底盘和末端跟踪；标定位姿良好的实机结果不能直接代表漂移场景。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-278.md)。

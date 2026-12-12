@@ -2,12 +2,15 @@
 type: entity
 tags: [paper, manipulation, keypoints, diffusion-policy, generalization]
 status: complete
-updated: 2026-09-27
+updated: 2026-12-12
 arxiv: "2609.28818"
 related:
   - ../overview/embodied-research-12-papers-recover-wam-technology-map.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-229.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-229.md
   - ../../sources/papers/keygen_arxiv_2609_28818.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md
 summary: "KeyGen（2609.28818）：点云无监督 3D 关键点 + 物体中心几何条件化扩散策略，测类别内新实例泛化。"
@@ -97,6 +100,20 @@ flowchart TD
 2. 开源为 **待发布** 时从项目页/GitHub 再核实一次再写复现计划。
 3. 涉及异步 WAM 或恢复评测时，同时记录 **正常起点 SR** 与 **偏差后恢复率**（若适用）。
 
+## 工程实践
+
+统一可见／未见对象类别与扰动配置，按任务分开记录成功率。
+
+## 局限与风险
+
+类别内留出实例与彻底未见任务不是同一层级，不能把前者称为任意物体迁移。
+
+### 原文核对：证据与适用边界
+
+每种策略用一件对象训练，每配置评估 20 回合；Hard 同时改变位置和朝向，而 Easy 主要改变位置。
+
+类别内留出实例与彻底未见任务不是同一层级，不能把前者称为任意物体迁移。
+
 ## 关联页面
 
 - [扩散策略](../methods/diffusion-policy.md) — 延伸阅读，生成条件动作。
@@ -104,6 +121,8 @@ flowchart TD
 - [Manipulation](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-229.md)
 
 - [论文归档](../../sources/papers/keygen_arxiv_2609_28818.md)
 - [公众号 12 篇清单](../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md)

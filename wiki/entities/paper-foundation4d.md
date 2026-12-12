@@ -7,18 +7,19 @@ tags:
   - perception
   - reconstruction
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 arxiv: "2610.30340"
 project: https://research.nvidia.com/labs/sil/projects/foundation4d/
 related:
   - ../entities/paper-instant-nurec.md
   - ../entities/nvidia-nurec.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-229.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-229.md
   - ../../sources/papers/foundation4d_arxiv_2610_30340.md
   - ../../sources/sites/foundation4d.md
-original:
-  - ../../sources/papers/foundation4d_arxiv_2610_30340.md
 summary: "Foundation4D 以共享多相机时空特征联合估计几何、三维目标、语义占据和 Gaussian 场景；视频级处理提供轨迹与跟踪结果。"
 ---
 
@@ -162,6 +163,12 @@ $$T_{t,c} = T^{\mathrm{ego}}(\tau_{t,c})\,T^{\mathrm{rig}}_{c}$$
 
 不适用：截至 2026-11-06，官方项目页与 arXiv 摘要页均未列出可核实的模型源码或运行入口，无法绘制基于实际仓库的运行时序图。
 
+### 原文核对：证据与适用边界
+
+PAI–Foundation4D 提供 1,253 段驾驶视频的密集深度和语义占据，教师用于跨窗整理几何与轨迹。
+
+多摄像头 4D 感知不是驾驶决策闭环或安全性验证。
+
 ## 关联页面
 
 - [Instant NuRec](paper-instant-nurec.md)
@@ -171,6 +178,8 @@ $$T_{t,c} = T^{\mathrm{ego}}(\tau_{t,c})\,T^{\mathrm{rig}}_{c}$$
 - [Visual 3D Reconstruction · 视觉三维重建流程](../methods/visual-3d-reconstruction.md)：Foundation4D 从多相机视频预测动态三维高斯场景并通过位姿图优化组装长程轨迹，属于动态场景的三维与四维视觉重建路线。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-229.md)
 
 - [论文归档](../../sources/papers/foundation4d_arxiv_2610_30340.md)
 - [官方项目页归档](../../sources/sites/foundation4d.md)

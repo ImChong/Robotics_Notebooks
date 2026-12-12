@@ -7,11 +7,13 @@ tags:
   - caa-cfd
   - cad
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "SolidWorks Automation Skill（wzyn20051216/solidworks-automation-skill）是桌面 CAD 自动化工具箱，将 SolidWorks 操作封装为 Agent Skill 与 MCP 工具"
 sources:
+  - ../../sources/repos/health-rank500-426-wzyn20051216-solidworks-automation-skill.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/wzyn20051216-solidworks-automation-skill.md
+original: ../../sources/repos/health-rank500-426-wzyn20051216-solidworks-automation-skill.md
 ---
 
 # SolidWorks Automation Skill（wzyn20051216/solidworks-automation-skill）
@@ -100,6 +102,12 @@ sequenceDiagram
 
 图依据：wzyn20051216/solidworks-automation-skill@9ba848e，mcp-server/server.py（部分）、scripts/sw_connect.py（部分）、mcp-server/artifact_access.py（仅 publish 签名）、README.md。
 
+## 一手资料复核
+
+固定版本的同一能力清单用于技能包、MCP 和本机桌面；作者明确将回归验收与真实用户成功率分开，换机后需要自检。
+
+能力探针通过和某个本机用例完成都不是跨机或生产承诺。
+
 ## 关联页面
 
 - [CAE / CFD 代理工具项目总览](../overview/cae-cfd-agent-skills-landscape.md)
@@ -109,6 +117,8 @@ sequenceDiagram
 - [智能体技能封装](../methods/agent-skill-packaging.md)：了解任务指引、可复用资源与边界。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/repos/health-rank500-426-wzyn20051216-solidworks-automation-skill.md)
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/wzyn20051216-solidworks-automation-skill.md)

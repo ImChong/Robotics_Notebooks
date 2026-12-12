@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/memforest_arxiv_2609_08273.md
   - ../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
 summary: "MemForest（arXiv:2609.08273）：EventTree 分区 + 渐进合并压缩智能体记忆；50% 压缩下 Mem0 保留 97.1% 性能、检索 1.89× 加速。"
+original:
+  - ../../sources/papers/next500-20261212-rank-279.md
 ---
 
 # MemForest
@@ -34,6 +36,14 @@ summary: "MemForest（arXiv:2609.08273）：EventTree 分区 + 渐进合并压�
 | LLM | Large Language Model | 智能体骨干 |
 | MST | Maximum Spanning Tree | EventTree 渐进合并 |
 | RAG | Retrieval-Augmented Generation | 记忆检索上下文 |
+
+## 工程实践
+
+同成功率比较需控制外部记忆大小；检索问答指标不等于机器人闭环决策可靠。
+
+## 局限与风险
+
+同成功率比较需控制外部记忆大小；检索问答指标不等于机器人闭环决策可靠。
 
 ## 为什么重要
 
@@ -114,3 +124,12 @@ sequenceDiagram
 
 - [原文 PDF](https://arxiv.org/pdf/2609.08273)
 - [项目/代码](https://github.com/Celina-love-sweet/MemForest)
+
+
+## 一手证据核对：表 1–6 与压缩实验
+
+EventTree 分区和渐进合并通过不同压缩比例在 Mem0 和 M3-Agent 评估；中间消融把分区和节点处理拆开。
+
+同成功率比较需控制外部记忆大小；检索问答指标不等于机器人闭环决策可靠。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-279.md)。

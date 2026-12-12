@@ -19,11 +19,17 @@ sources:
   - ../../sources/repos/mmau.md
   - ../../sources/papers/mmau_arxiv_2410_19168.md
 summary: "MMAU 是覆盖语音、音乐和环境声音的音频理解与推理选择题基准；需区分数据版本与 test/test-mini。"
+original:
+  - ../../sources/papers/next500-20261212-rank-281.md
 ---
 
 # MMAU：音频理解与推理基准
 
 MMAU 使用音频与选择题评估音频语言模型的感知、知识提取和推理，不直接测试机器人动作。
+
+## 一句话定义
+
+原文按声音、音乐、语音等题型比较音频模型；表 3 来自所述测试子集，不是所有音频任务的总体评估。
 
 ## 英文缩写速查
 
@@ -172,3 +178,12 @@ MMAU 适合诊断音频感知与推理，结果需带版本、数据划分和有
 - [MMAU 项目页与榜单](https://sakshi113.github.io/mmau_homepage/)
 - [官方代码](https://github.com/Sakshi113/MMAU)
 - [arXiv 论文 PDF](https://arxiv.org/pdf/2410.19168)
+
+
+## 一手证据核对：表 2–3 与基准划分
+
+原文按声音、音乐、语音等题型比较音频模型；表 3 来自所述测试子集，不是所有音频任务的总体评估。
+
+跨论文对照时须记录使用的 MMAU 拆分、音频访问机制与答案格式。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-281.md)。

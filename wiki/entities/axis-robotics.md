@@ -2,7 +2,7 @@
 type: entity
 tags: [physical-ai, data-engine, teleoperation, sim2real, manipulation, axis-robotics, company, china-embodied]
 status: complete
-updated: 2026-10-13
+updated: 2026-12-12
 topic: [manipulation]
 related:
   - ./axis-composable-capability-library.md
@@ -12,7 +12,10 @@ related:
   - ../methods/vla.md
   - ../methods/multi-expert-distillation.md
   - ../overview/embodied-infra-2026-panorama.md
+original:
+  - ../../sources/papers/next200-health-329.md
 sources:
+  - ../../sources/papers/next200-health-329.md
   - ../../sources/sites/axisrobotics-ai.md
   - ../../sources/sites/axisrobotics-techreport.md
   - ../../sources/sites/axisaiorg-github-io.md
@@ -154,7 +157,14 @@ sequenceDiagram
 - [VLA](../methods/vla.md) · [Multi-Expert Distillation](../methods/multi-expert-distillation.md)
 - [2026 具身 infra 全景](../overview/embodied-infra-2026-panorama.md)
 
+## 核心原理
+
+报告表 I 黑碗任务处理后 jerk 为 1.3363（原 2.6425），位置偏移 0.0235 m、移除 6.46%；只属于该离线轨迹的清洗指标。
+
 ## 参考来源
+
+- [原文核对](../../sources/papers/next200-health-329.md)
+- 报告表 I 黑碗任务处理后 jerk 为 1.3363（原 2.6425），位置偏移 0.0235 m、移除 6.46%；只属于该离线轨迹的清洗指标。
 
 - [Axis Robotics 官网归档](../../sources/sites/axisrobotics-ai.md)
 - [Axis Robotics Platform 技术报告项目页核查](../../sources/sites/axisrobotics-techreport.md)

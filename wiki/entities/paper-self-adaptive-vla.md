@@ -8,7 +8,7 @@ tags:
   - sim2real
   - genesis-ai
 status: complete
-updated: 2026-09-26
+updated: 2026-12-12
 arxiv: "2609.30092"
 venue: "arXiv 2026"
 related:
@@ -19,10 +19,12 @@ related:
   - ./paper-dreamsteer-vla-deployment-steering.md
   - ./paper-rtcf.md
 sources:
+  - ../../sources/papers/inbound200-20261212-272-paper-self-adaptive-vla.md
   - ../../sources/papers/self_adaptive_vla_arxiv_2609_30092.md
   - ../../sources/sites/self-adaptive-vla-github-io.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md
 summary: "Self-Adaptive VLA（arXiv:2609.30092）：用失败 rollout 的 context token（AdaLN）适应硬件漂移；shift 预补偿专家示范训练；测试时 ensemble token；四项精密任务恢复 base >80% 性能；代码待发布。"
+original: ../../sources/papers/inbound200-20261212-272-paper-self-adaptive-vla.md
 ---
 
 # Self-Adaptive VLA（部署期硬件漂移自适应）
@@ -121,6 +123,10 @@ flowchart TB
 | [DynaWM](./paper-dynawm-vla-online-correction.md) | 在线 **流匹配重写** 动作；Self-Adaptive VLA **冻结 VLM**、只调 AdaLN 条件 |
 | Fleet RL / RECAP | 更新 **整策略权重**；Self-Adaptive VLA **轻量 plug-in**，token **每 trial 一次** |
 
+## 局限与风险
+
+报告口径不是一次即成功的概率；测试针对设定的执行偏差和编码器偏移，不等于跨任意机械故障迁移。
+
 ## 关联页面
 
 - [VLA](../methods/vla.md)
@@ -129,6 +135,8 @@ flowchart TB
 - [DreamSteer VLA deployment steering](./paper-dreamsteer-vla-deployment-steering.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-272-paper-self-adaptive-vla.md)：作者将每次可重置场景的最多六个试次合成一个 episode，并在任一次成功时计一个成功；表 I 的恢复率据此按各任务的名义与错位基线折算。报告口径不是一次即成功的概率；测试针对设定的执行偏差和编码器偏移，不等于跨任意机械故障迁移。
 
 - [self_adaptive_vla_arxiv_2609_30092.md](../../sources/papers/self_adaptive_vla_arxiv_2609_30092.md)
 - [self-adaptive-vla-github-io.md](../../sources/sites/self-adaptive-vla-github-io.md)

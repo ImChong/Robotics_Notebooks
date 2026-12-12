@@ -2,12 +2,14 @@
 type: overview
 tags: [microduck, rust, onnx, ort, tutorial, wechat-curator, deployment-rehearsal]
 status: complete
-updated: 2026-10-02
+updated: 2026-12-12
 related:
   - ./zhixing-microduck-primer-part3b-ppo-logs-onnx-export.md
   - ../entities/pollen-microduck.md
   - ../concepts/sim2real.md
+original: ../../sources/blogs/rank500-g-441.md
 sources:
+  - ../../sources/blogs/rank500-g-441.md
   - ../../sources/blogs/wechat_zhixing_microduck_primer_part4_rust_runtime_onnx_2026-10-02.md
   - ../../sources/raw/wechat_zhixing_microduck_primer_part4_rust_runtime_onnx_2026-10-02.md
 summary: "智践行专辑第④篇（正文抓取）：本机 Rust duck-control policy-rehearsal 加载 ONNX，ORT load-dynamic，mock 轨迹推理并与 Python CSV 对齐至 1e-9。"
@@ -69,6 +71,8 @@ sequenceDiagram
 - [③下 ONNX 导出](./zhixing-microduck-primer-part3b-ppo-logs-onnx-export.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/blogs/rank500-g-441.md)。文章要求对同一输入比较 Rust 与训练侧输出；先用 mock 隔离解析和接口错误，再讨论上机器人。 mock 的输入输出对齐不验证实体舵机的安全、稳定性与闭环时延。
 
 - [wechat_zhixing_microduck_primer_part4_rust_runtime_onnx_2026-10-02.md](../../sources/blogs/wechat_zhixing_microduck_primer_part4_rust_runtime_onnx_2026-10-02.md)
 - [抓取全文 raw](../../sources/raw/wechat_zhixing_microduck_primer_part4_rust_runtime_onnx_2026-10-02.md)

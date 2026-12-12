@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-135.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-135.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/wuji-hand-teleop.md
 summary: "舞肌科技 开源项目 wuji-hand-teleop（遥操作与数据采集）：通过ROS2接入多种人体输入设备并实时控制Wuji Hand和机器人手臂，为示范采集和操作闭环提供统一入口。…"
@@ -90,6 +93,12 @@ sequenceDiagram
 
 图依据：wuji-hand-teleop@6478013，README.md（启动方式与节点表）、src/wuji_teleop_bringup/launch/wuji_teleop_hand.launch.py（完整读过）、src/controller/controller/wujihand_node.py（__init__、_teleop_loop 与手套分支、main 段）、src/controller/setup.py（仅 grep console_scripts）、src/output_devices/wujihand_output/wujihand_output/wujihand_controller.py（set_keypoints 与 retarget）、_internal/hand_interface.py（仅 grep 与 set_joint_positions 片段）。launch 文件经 launch_utils.read_input_source 读取 input_source，该函数未读。wuji_teleop_monitor 未读。未运行代码。
 
+### 原文核对：证据与适用边界
+
+手套数据由独立 wuji-retargeting 映射到手部目标，ROS 2 驱动是另一个上游；公开仓库明确不提供积极维护或售后。
+
+双手演示不证明替换手套或机器人后可直接使用。
+
 ## 关联页面
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，理解示范数据如何用于策略训练。
@@ -99,6 +108,8 @@ sequenceDiagram
 - [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-135.md)
 
 - [wuji-hand-teleop 源码归档](../../sources/repos/wuji-hand-teleop.md)（<https://github.com/wuji-technology/wuji-hand-teleop>）
 

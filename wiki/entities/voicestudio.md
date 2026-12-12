@@ -11,16 +11,18 @@ tags:
   - open-source
   - hri
 status: complete
-updated: 2026-10-11
+updated: 2026-12-12
 related:
   - ../methods/humanoid-voice-interaction.md
   - ../queries/humanoid-voice-interaction-pipeline.md
   - ./openless.md
   - ../entities/paper-moss-transcribe-diarize.md
 sources:
+  - ../../sources/repos/inbound200-20261212-306-voicestudio.md
   - ../../sources/repos/voicestudio.md
   - ../../sources/sites/voicestudio.md
 summary: "VoiceStudio（debpalash）：全本地语音克隆/TTS/转写/配音 Electron 工作台，多引擎可切换，Local API 与 MCP 供 Agent；可作人形语音闭环的开发机侧 TTS·ASR 栈，真机仍需 ROS/SDK 与 barge-in。"
+original: ../../sources/repos/inbound200-20261212-306-voicestudio.md
 ---
 
 # VoiceStudio
@@ -147,6 +149,8 @@ sequenceDiagram
 - [Unitree G1 软件服务栈](./unitree-g1-software-stack.md) — 真机语音指令需接到的底层服务示例
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/repos/inbound200-20261212-306-voicestudio.md)：固定 speech-platform 文档明确旧的 Native Dictation Control 接口已退役；桌面控制与 Python 数据服务应分开理解。模型可用性由本机模型、运行后端和配置决定，不代表所有语音和文本被固定为仅本地处理；授权、样本同意与部署设置需独立确认。
 
 - [voicestudio.md（仓库归档）](../../sources/repos/voicestudio.md)
 - [voicestudio.md（站点归档）](../../sources/sites/voicestudio.md)

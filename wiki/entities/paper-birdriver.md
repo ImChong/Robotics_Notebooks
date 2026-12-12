@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, autonomous-driving, motion-planning, end-to-end, vlm, bev, nuplan, long-tail, iclr2026, tsinghua, huawei, ucas, casia]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 venue: "ICLR 2026"
 openreview: TuU95FWkyH
 related:
@@ -12,7 +12,10 @@ related:
   - ./paper-drivevlm.md
   - ./paper-senna.md
   - ./paper-drivetransformer.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-176.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-176.md
   - ../../sources/papers/birdriver_iclr_2026.md
   - ../../sources/sites/birdriver-iclr-2026-proceedings.md
 summary: "BIRDriver（ICLR 2026）：单帧 BEV + Qwen2.5VL-3B 输出 ≤3 相对 key points，经 PLUTO 规划器闭环出轨迹；三任务加权 SFT 提升数值精度；InterPlan 长尾 SOTA；截至 2026-09-20 官方代码未发布。"
@@ -168,6 +171,8 @@ flowchart TB
 
 ## 参考来源
 
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-176.md)
+
 - [birdriver_iclr_2026.md](../../sources/papers/birdriver_iclr_2026.md) — ICLR 2026 论文摘录、Table 1 与开源核查
 - [birdriver-iclr-2026-proceedings.md](../../sources/sites/birdriver-iclr-2026-proceedings.md) — OpenReview / Proceedings 入口
 
@@ -177,3 +182,20 @@ flowchart TB
 - [Senna](./paper-senna.md) — 语言决策与数值规划解耦
 - PLUTO 基座论文与代码：<https://github.com/jchengai/pluto>
 - OpenReview：<https://openreview.net/forum?id=TuU95FWkyH> · [PDF](https://openreview.net/pdf?id=TuU95FWkyH)
+
+## 局限与风险
+
+论文指出机载部署的推理负担，闭环模拟不能代替上路安全验证。
+
+
+### 原文核对：证据与适用边界
+
+表 1 分开调查 InterPlan 长尾与 Test14-random 模拟分集；CLS-NR 的 Test14-random 一项不是最佳结果。
+
+论文指出机载部署的推理负担，闭环模拟不能代替上路安全验证。
+
+## 关联页面
+
+- [关联条目](../overview/e2e-autonomous-driving-top10-algorithms.md)
+- [关联条目](../overview/autonomous-driving-core-algorithms-series.md)
+- [关联条目](../methods/vla.md)

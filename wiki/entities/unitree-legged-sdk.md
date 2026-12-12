@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, unitree, unitreerobotics, sdk, legacy, quadruped, ros1]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 related:
   - ./unitree.md
   - ./unitree-sdk2.md
@@ -10,9 +10,11 @@ related:
   - ./unitree-guide.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/repos/inbound200-20261212-302-unitree-legged-sdk.md
   - ../../sources/repos/unitree_legged_sdk.md
   - ../../sources/repos/unitree.md
 summary: "unitree_legged_sdk 是旧代腿式 UDP SDK（当前文档主支持 Go1）；新机型应优先 unitree_sdk2。保留本页是为了维护 ROS1 真机桥与历史复现，而不是推荐新项目默认依赖。"
+original: ../../sources/repos/inbound200-20261212-302-unitree-legged-sdk.md
 ---
 
 # unitree_legged_sdk
@@ -121,6 +123,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [原文核对摘要](../../sources/repos/inbound200-20261212-302-unitree-legged-sdk.md)：示例的控制回调从 UDP 缓冲取 LowState，再在输出阶段使用安全检查，接收、控制、发送由不同周期线程建立。可核对示例与头文件接口，不声称阅读预编译库内部；对固件不同或采用 SDK2 的设备不做兼容性假定。
+
 - [sources/repos/unitree_legged_sdk.md](../../sources/repos/unitree_legged_sdk.md)
 - 上游：<https://github.com/unitreerobotics/unitree_legged_sdk>
 - 源码核对（2026-11-02）：unitreerobotics/unitree_legged_sdk@4539a6c，读过 README.md、CMakeLists.txt、example/example_position.cpp、include/unitree_legged_sdk/loop.h、udp.h（grep）、safety.h（grep）、comm.h（grep）、unitree_legged_sdk.h；时序图依据以上文件，未运行代码。
@@ -128,4 +132,3 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - 开发者文档中 SDK 代际说明：<https://support.unitree.com/home/zh/developer>
-

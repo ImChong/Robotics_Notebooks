@@ -2,7 +2,7 @@
 type: entity
 tags: [foundation-model, agent, rl, multimodal, moe, open-source, xiaomi-mimo, physical-ai]
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 related:
   - ./xiaomi-robotics-1.md
   - ./robodojo.md
@@ -10,7 +10,10 @@ related:
   - ../concepts/simulation-evaluation-infrastructure.md
   - ../tasks/manipulation.md
   - ./robo-bench.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-157.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-157.md
   - ../../sources/papers/mimo_v2_6_technical_report_2026.md
   - ../../sources/blogs/mimo_v2_6_release_2026-09-22.md
   - ../../sources/repos/mimo-v2-6.md
@@ -89,6 +92,10 @@ flowchart LR
 
 AA Intelligence Index **46**（发布说明：开源 SOTA 叙事；仍落后部分闭源）。
 
+## 核心原理
+
+报告把扩大 RL 批量、环境覆盖和评分器算力作为三条轴；每步约 25K 序列不是独立任务数。
+
 ## 工程实践
 
 | 场景 | 建议 |
@@ -134,6 +141,12 @@ sequenceDiagram
 - **成本数字：** 报告 **$2.6M/$0.9M** 与发布说明 **$262万/$85万** 为同一量级不同表述；引用时注明来源。
 - **Reward hacking：** 虽有多层防线，长程 Agent RL 仍可能存在未审计捷径；报告强调离线轨迹审计与 grader fallback。
 
+### 原文核对：证据与适用边界
+
+报告把扩大 RL 批量、环境覆盖和评分器算力作为三条轴；每步约 25K 序列不是独立任务数。
+
+核对只总结一般模型设计、发布与评估边界，不提供安全测试自动化或工具操作路径。
+
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
@@ -149,6 +162,8 @@ sequenceDiagram
 - [HF 集合 mimo-v26](https://huggingface.co/collections/XiaomiMiMo/mimo-v26)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-157.md)
 
 - [技术报告归档](../../sources/papers/mimo_v2_6_technical_report_2026.md)
 - [发布说明归档](../../sources/blogs/mimo_v2_6_release_2026-09-22.md)

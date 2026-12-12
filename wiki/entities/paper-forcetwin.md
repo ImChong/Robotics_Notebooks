@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, digital-twin, articulated-objects, system-identification, impedance-control, interactive-perception, eth, nvidia, microsoft, bonn, spot, franka]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-12
 arxiv: "2609.21751"
 summary: "ForceTwin（ETH/NVIDIA 等，arXiv:2609.21751）：手持力传感夹爪采集人类探激轨迹，半参数识别铰接物体惯性/摩擦与机制残差，导出物理孪生；阻抗前馈 87% 目标完成（9 对 object–embodiment）；项目页未见代码。"
 related:
@@ -12,7 +12,10 @@ related:
   - ./paper-simfoundry-real2sim-scene-generation.md
   - ./paper-contact-guided-exploration-locomanipulation.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-226.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-226.md
   - ../../sources/papers/forcetwin_arxiv_2609_21751.md
   - ../../sources/sites/forcetwin-website.md
 ---
@@ -122,6 +125,12 @@ flowchart TB
 - 几何注册与多体场景级孪生未在本页展开；长序列策略仍受 sim2real gap 约束。
 - **无可公开代码** 时，辨识与导出格式需读原文自行复现。
 
+### 原文核对：证据与适用边界
+
+表 I 的轴误差针对 12 条激光扫描标注轴；表 II 用固定控制器评估 6 秒内的真机跟踪。
+
+几何估计准确不等于闭门器等动力学已辨识。
+
 ## 关联页面
 
 - [Manipulation](../tasks/manipulation.md) — 操作仿真资产与接触力学上下文
@@ -134,6 +143,8 @@ flowchart TB
 - [机器人操作系统与末端执行器](../methods/robotic-manipulation-systems.md)：了解机械臂、末端与控制接口。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-226.md)
 
 - [forcetwin_arxiv_2609_21751.md](../../sources/papers/forcetwin_arxiv_2609_21751.md)
 - [forcetwin-website.md](../../sources/sites/forcetwin-website.md)

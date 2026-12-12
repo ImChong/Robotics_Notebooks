@@ -10,7 +10,7 @@ tags:
   - lerobot
   - open-source
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 arxiv: "2203.04955"
 code: https://github.com/nicklashansen/tdmpc
 related:
@@ -21,9 +21,11 @@ related:
   - ./paper-planet-latent-dynamics.md
   - ./lerobot.md
 sources:
+  - ../../sources/papers/health-rank500-375-tdmpc-temporal-difference-model-predictive-control.md
   - ../../sources/papers/tdmpc_arxiv_2203_04955.md
   - ../../sources/repos/lerobot.md
 summary: "TD-MPC（arXiv:2203.04955，ICML 2022）：用 TD 学习联合训练任务导向潜空间动力学、奖励与终端价值，推理时在潜空间做 MPPI 短视距规划。LeRobot 的 policies/tdmpc 实际按 FOWM（arXiv:2310.16029）变体实现训练损失，需与原版区分。"
+original: ../../sources/papers/health-rank500-375-tdmpc-temporal-difference-model-predictive-control.md
 ---
 
 # TD-MPC：用时序差分学习训练模型预测控制
@@ -152,6 +154,10 @@ sequenceDiagram
 - **目标网络更新：** 源码注释称 FOWM 原代码每 2 步更新一次（衰减 0.99），LeRobot 改为每步更新并把动量调成 0.995。
 - **硬件参考：** `docs/source/hardware_guide.mdx` 把 `tdmpc` 归入轻量级（约 2 至 6GB）。
 
+## 工程实践
+
+比较样本效率时同时锁环境步、梯度更新和动作离散化口径。
+
 ## 局限与风险
 
 - LeRobot 训练复现性未经 FOWM 验证（上游自述）。
@@ -167,6 +173,12 @@ sequenceDiagram
 | [PlaNet](./paper-planet-latent-dynamics.md) | 潜动力学 + 在线规划 | 更早的潜空间规划工作 |
 | FOWM（本库无独立页） | 离线预训练世界模型加在线微调 | LeRobot 实际参照的变体 |
 
+## 一手资料复核
+
+表1报告像素 DMControl 100k 协议、10次运行的均值及标准差，并注明 MuZero、EfficientZero 使用离散动作且 EfficientZero 多做2万步梯度更新。
+
+像素模拟结果不是硬件控制效果。
+
 ## 关联页面
 
 - [Model-Based RL](../methods/model-based-rl.md)
@@ -178,9 +190,15 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手资料与原文核对](../../sources/papers/health-rank500-375-tdmpc-temporal-difference-model-predictive-control.md)
+
 - [tdmpc_arxiv_2203_04955](../../sources/papers/tdmpc_arxiv_2203_04955.md)
 - [lerobot](../../sources/repos/lerobot.md) — 固定提交 9e5ee98 的 `policies/tdmpc/` 与文档
 - [arXiv:2203.04955](https://arxiv.org/abs/2203.04955)
 - [FOWM arXiv:2310.16029](https://arxiv.org/abs/2310.16029)（仅读摘要）
 - [项目页](https://nicklashansen.github.io/td-mpc)
 - [LeRobot TDMPC 文档](https://github.com/huggingface/lerobot/blob/9e5ee9859480e425a97a6836bb3fee479539beb5/docs/source/policy_tdmpc_README.md)
+
+## 推荐继续阅读
+
+- [固定一手材料](https://arxiv.org/pdf/2203.04955v1)

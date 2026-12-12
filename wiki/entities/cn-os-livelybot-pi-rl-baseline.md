@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-517.md
 sources:
+  - ../../sources/repos/rank500-20261212-517.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/livelybot_pi_rl_baseline.md
 summary: "高擎机电 开源项目 livelybot_pi_rl_baseline（运动RL/技能训练）：并行 RL 运动训练框架（含仿真任务与策略导出链路）…"
@@ -44,6 +46,12 @@ institutions:
 | 类别 | 运动RL/技能训练 |
 | 官方组织 | https://github.com/HighTorque-Robotics |
 
+## 原文边界核对
+
+原仓地址重定向到 Mini_Pi_RL_Baseline；官方 README 将 Isaac Gym Preview 4 的训练和后续 sim2sim/sim2real 分开。
+
+训练仓公开不表示真机回路已复现，不应将旧引用名称当另一独立上游。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `livelybot_pi_rl_baseline` 仓库并核对 README 许可与依赖。
@@ -53,7 +61,7 @@ institutions:
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 源码运行时序图
 
@@ -120,6 +128,8 @@ sequenceDiagram
 - [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-517.md)
 
 - [livelybot_pi_rl_baseline 源码归档](../../sources/repos/livelybot_pi_rl_baseline.md)（<https://github.com/HighTorque-Robotics/livelybot_pi_rl_baseline>）
 

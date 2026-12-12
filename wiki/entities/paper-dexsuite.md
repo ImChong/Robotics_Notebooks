@@ -6,7 +6,7 @@ tags:
   - manipulation
   - dexterous
 status: complete
-updated: 2026-10-30
+updated: 2026-12-12
 arxiv: "2610.37799"
 project: https://dexsuiteorg.github.io/
 related:
@@ -14,7 +14,10 @@ related:
   - ../concepts/dexterous-kinematics.md
   - ../concepts/contact-rich-manipulation.md
   - ../overview/embodied-station-2026-10-30-28-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-206.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-206.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/papers/dexsuite_arxiv_2610_37799.md
   - ../../sources/sites/dexsuite.md
@@ -99,6 +102,20 @@ flowchart TD
 2. 核心机制：DexSuite 基于 Genesis 整合任务、机器人组合、遥操作与模拟触觉，并提供示范和基准。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+固定手臂、末端和任务阶段定义，再比较策略。
+
+## 局限与风险
+
+配置可组合并不等价于全组合都做了真机实验。
+
+### 原文核对：证据与适用边界
+
+DexSuite 组合 10 种手臂及 12 种末端、提供 30 项任务；表 II 区分回合终止阶段。
+
+配置可组合并不等价于全组合都做了真机实验。
+
 ## 关联页面
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，理解示范数据如何用于策略训练。
@@ -108,6 +125,8 @@ flowchart TD
 - [embodied-station-2026-10-30-28-papers-technology-map](../overview/embodied-station-2026-10-30-28-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-206.md)
 
 - [dexsuite_arxiv_2610_37799.md](../../sources/papers/dexsuite_arxiv_2610_37799.md)
 - [wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)

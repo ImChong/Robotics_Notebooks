@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, manipulation, multi-gripper, dataset, open-source, physical-intelligence, hust, u-tokyo, mbzuai]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.24603"
 venue: "ECCV 2026"
 code: https://github.com/airvlab/G-VLA
@@ -15,7 +15,10 @@ related:
   - ./lerobot.md
   - ./vla-sota-leaderboard.md
   - ../overview/wam-vla-cross-embodiment-9-papers-technology-map.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-221.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-221.md
   - ../../sources/papers/gvla_arxiv_2608_24603.md
   - ../../sources/sites/g-vla-github-io.md
   - ../../sources/repos/g-vla.md
@@ -47,6 +50,10 @@ summary: "GVLA（arXiv:2608.24603，ECCV 2026）：MiGA 103K 五类夹爪数据�
 - **方法轴：** 相对 MLP/VQ-VAE/语言 prompt 的 gripper token，三级 soft prompt 在 embedding 空间 **按 type 聚类**（论文 Fig. 2）；dual MoA 在 **action expert 末层** 做计算级调制。
 - **评测：** 仿真四任务平均 **66.0%**（\(\pi_{0.5}\)+GVLA），超 OpenVLA-OFT / \(\pi_{0.5}\) 等；真机 UR5+Robotiq **10 demo + 20k FT** 跨域优于 \(\pi_{0.5}\)。
 - **开源边界：** **MiGA 已 HF 发布**（Apache-2.0，LeRobot）；**GVLA 训练代码与权重截至入库日未发布**（见 [工程实践](#工程实践)）。
+
+## 核心原理
+
+数据按夹爪类型刻画同一任务的执行差异，例如某些任务平行夹爪需先改变物体姿态，不能用单一目标动作代表多夹爪监督。
 
 ## 核心信息
 
@@ -154,6 +161,12 @@ flowchart TB
 | X-VLA（arXiv:2510.10274） | Per-embodiment soft prompt | 跨平台 | 偏 robot-level，非 end-effector morphology |
 | VacuumVLA 等 | 单类吸盘扩展 | 专用数据 | 单 gripper 线 vs MiGA 五类对照 |
 
+### 原文核对：证据与适用边界
+
+数据按夹爪类型刻画同一任务的执行差异，例如某些任务平行夹爪需先改变物体姿态，不能用单一目标动作代表多夹爪监督。
+
+所覆盖的五种夹爪不等于所有结构或任意场景的通用工具适配。
+
 ## 关联页面
 
 - [VLA](../methods/vla.md) — foundation policy 主线与 cross-embodiment 分支
@@ -163,6 +176,8 @@ flowchart TB
 - [\(\pi_{0.5}\)](./paper-pi05-open-world-vla.md) — GVLA 默认骨干
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-221.md)
 
 - [GVLA 论文摘录（arXiv:2608.24603）](../../sources/papers/gvla_arxiv_2608_24603.md)
 - [GVLA 项目页归档](../../sources/sites/g-vla-github-io.md)

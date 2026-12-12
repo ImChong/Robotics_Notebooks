@@ -4,7 +4,7 @@ project_id: worldline-visual-simulator
 tags: [paper, world-models, manipulation, video-generation, simulation, hkust, pku, cuhk]
 topic: [world-models, manipulation]
 status: complete
-updated: 2026-10-15
+updated: 2026-12-12
 arxiv: "2609.38059"
 project: https://zhengsh123.github.io/WorldLine/
 code: https://github.com/Zhengsh123/WorldLine
@@ -15,14 +15,20 @@ related:
   - ../concepts/world-action-models.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/papers/health-rank500-398-worldline-action-driven-visual-simulation.md
   - ../../sources/papers/worldline_arxiv_2609_38059.md
   - ../../sources/sites/worldline-project.md
   - ../../sources/repos/worldline.md
+original: ../../sources/papers/health-rank500-398-worldline-action-driven-visual-simulation.md
 ---
 
 # WorldLine：动作驱动的机器人操纵视觉仿真
 
 **WorldLine**（*Action-Driven Visual Simulation for Robotic Manipulation*，arXiv:2609.38059）是一种动作条件视频模拟器：先从大规模无动作标注机器人视频学习可迁移的机器人–物体动态，再将不同机器人的控制映射到共享图像空间，用预测 rollout 评估策略与筛选候选动作。
+
+## 一句话定义
+
+以动作序列条件预测机器人视觉轨迹，作为规划用模拟器候选。
 
 ## 英文缩写速查
 
@@ -83,6 +89,10 @@ flowchart LR
 5. **四步蒸馏的代价仍高。** 21 秒生成 129 帧表明其适用于慢速、离线候选筛选，不适合直接接入毫秒级控制环。
 6. **开源边界限制复现。** 官方公开页面与视频 demo，但训练和推理代码尚未发布；论文数字目前应作为作者报告结果读取。
 
+## 工程实践
+
+分开记录画面质量、失败识别准确率与最终执行分数。
+
 ## 局限与风险
 
 - 预测视频而非显式物理状态或力/接触量；视觉上合理的 rollout 不能代替物理约束、碰撞检测或安全验证。
@@ -90,6 +100,12 @@ flowchart LR
 - 四步版本在若干任务上保留大部分收益，但细微状态差别可能被蒸馏抹去，造成相似候选排序错误。
 - 论文提出后续探索将其作为 RL 环境和加强不确定性估计；这些能力不是当前实验已证明的功能。
 - 官方仓库当前无可运行训练/推理实现，无法独立核验数据构造、训练配方和端到端 rollout。
+
+## 一手资料复核
+
+表2对未见 AgiBotWorld 的成功或失败轨迹用同一初始观测和记录动作测视频预测；“成功预测”和基于想象的规划在有区别的协议中验证。
+
+开环预测所用动作来自记录，非真实闭环控制。
 
 ## 关联页面
 
@@ -99,6 +115,8 @@ flowchart LR
 - [机器人操纵](../tasks/manipulation.md) — 操纵任务、数据和评价维度
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-398-worldline-action-driven-visual-simulation.md)
 
 - [论文与核心摘录](../../sources/papers/worldline_arxiv_2609_38059.md)
 - [官方项目页归档](../../sources/sites/worldline-project.md)

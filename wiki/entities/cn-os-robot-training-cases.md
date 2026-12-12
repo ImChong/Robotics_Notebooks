@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-549.md
 sources:
+  - ../../sources/repos/rank500-20261212-549.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/robot_training_cases.md
 summary: "云深处科技 开源项目 Robot_Training_Cases（运动RL/技能训练）：并行 RL 运动训练框架（含仿真任务与策略导出链路）…"
@@ -98,6 +100,12 @@ sequenceDiagram
 
 图依据：`DeepRoboticsLab/Robot_Training_Cases`（`main` 分支）`.gitmodules`、`README.md`、`Case2/README.md`、`Case7/README.md`，以及所挂载子模块 `DeepRoboticsLab/Lite3_rl_training`（`legged_gym/legged_gym/scripts/train.py`、`play.py`、`gen_pt.py`、`legged_gym/utils/helpers.py`、`task_registry.py`、`envs/lite3/lite3_config.py`）与 `DeepRoboticsLab/Lite3_rl_deploy`（`policy/pt2onnx.py`、`main.cpp`、`state_machine/state_machine.hpp`、`state_machine/rl_control_state_onnx.hpp`、`run_policy/lite3_test_policy_runner_onnx.hpp`）。注：`Lite3_rl_training` 上游 README 已标注不再维护，新版 Isaac Lab 训练链路可参见 [Deep Robotics rl_training](./deeprobotics-rl-training.md)。
 
+## 原文边界核对
+
+实训案例表按基础操作、仿真部署、感知、单关节和 VMC 等分章节。
+
+案例集合包含子模块；仅核对入口和覆盖分类，不把教学案例当性能报告。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `Robot_Training_Cases` 仓库并核对 README 许可与依赖。
@@ -107,7 +115,7 @@ sequenceDiagram
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 关联页面
 
@@ -118,6 +126,8 @@ sequenceDiagram
 - [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-549.md)
 
 - [Robot_Training_Cases 源码归档](../../sources/repos/robot_training_cases.md)（<https://github.com/DeepRoboticsLab/Robot_Training_Cases>）
 

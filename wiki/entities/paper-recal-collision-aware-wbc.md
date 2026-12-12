@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/recal-collision-aware-wbc_arxiv_2609_16405.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
 summary: "RECAL（arXiv:2609.16405）：RECAL 交叉注意力层用机器人/物体/环境点云修正冻结 WBC；特权 Teacher→观测 Student，Digit V3 兼顾跟踪、行走与局部避碰。"
+original:
+  - ../../sources/papers/next500-20261212-rank-336.md
 ---
 
 # RECAL（arXiv:2609.16405）
@@ -34,6 +36,14 @@ summary: "RECAL（arXiv:2609.16405）：RECAL 交叉注意力层用机器人/物
 | WBC | Whole-Body Control | 全身控制 |
 | RL | Reinforcement Learning | 强化学习 |
 | TS | Teacher–Student | 特权–观测蒸馏 |
+
+## 工程实践
+
+需要固定目标定义、可观测状态和与身体几何有关的约束，不能把一个触达场景当全面实机安全保证。
+
+## 局限与风险
+
+需要固定目标定义、可观测状态和与身体几何有关的约束，不能把一个触达场景当全面实机安全保证。
 
 ## 为什么重要
 
@@ -127,3 +137,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [arXiv PDF](https://arxiv.org/pdf/2609.16405)
+
+
+## 一手证据核对：表 I、设计与触达评测
+
+表 I 为静态触达条件的对照；论文区分跟踪目标本身有误与机体碰撞约束产生的执行修正。
+
+需要固定目标定义、可观测状态和与身体几何有关的约束，不能把一个触达场景当全面实机安全保证。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-336.md)。

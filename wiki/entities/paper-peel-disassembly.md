@@ -15,6 +15,8 @@ sources:
   - ../../sources/repos/peel-disassembly.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_2026-08-17.md
 summary: "PEEL（arXiv:2608.08773）：尺度不变采样 + MAB-RRT 求窄缝逃逸，并行批次赛跑得到多件拆解顺序。76 装配体 100%，Fetch 真机 10–17 件。代码在 anonymous.4open.science。"
+original:
+  - ../../sources/papers/next500-20261212-rank-310.md
 ---
 
 # PEEL：长程拆解要同时解决顺序、尺度和逃逸路径
@@ -150,3 +152,12 @@ sequenceDiagram
 
 - [PEEL 项目页](https://peel-disassembly.surge.sh/)
 - [Assemble-Them-All](https://github.com/yunshengtian/Assemble-Them-All) — 文内对照
+
+
+## 一手证据核对：表 I–II、V 与拆卸验证
+
+表 I 的 76 个是无碰撞实例；表 II 又要求全部部件拆卸完成，以此统计整体成功率及超时。
+
+两类分母不能合并；实际拆卸还受摩擦、零件弹性及硬件可达性影响。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-310.md)。

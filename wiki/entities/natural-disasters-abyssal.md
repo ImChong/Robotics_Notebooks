@@ -2,7 +2,7 @@
 type: entity
 tags: [simulation, procedural-generation, graphics, webgl, open-source, ocean, weather]
 status: complete
-updated: 2026-09-07
+updated: 2026-12-12
 summary: "ABYSSAL / natural-disasters（MIT）：浏览器内零资产程序化海洋——多级联 FFT JONSWAP 海浪、Bruneton 大气、体积云与飓风/海啸/水龙卷灾害场；Three.js/WebGL2，~400KB；非物理引擎，可作程序化环境可视化参考。"
 related:
   - ../concepts/procedural-terrain-generation.md
@@ -11,7 +11,10 @@ related:
   - ./img2threejs.md
   - ./arnis.md
   - ../methods/generative-world-models.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-159.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-159.md
   - ../../sources/repos/natural_disasters.md
 ---
 
@@ -110,6 +113,12 @@ ABYSSAL 是 **图形学向的程序化海洋+极端天气参考实现**——若
 - **WebGL2 依赖** — 老旧浏览器/无 GPU 环境不可用。
 - 物理参数为 **视觉可信** 而非 CFD 标定。
 
+### 原文核对：证据与适用边界
+
+作者区分程序化视效的自动序列播放和 Sandbox 交互，两者不输出经校准的气象预报。
+
+电影级自然灾害视效不是灾害预测模型。
+
 ## 关联页面
 
 - [Procedural Terrain Generation](../concepts/procedural-terrain-generation.md)
@@ -120,6 +129,8 @@ ABYSSAL 是 **图形学向的程序化海洋+极端天气参考实现**——若
 - [Robot Simulation Scene Generation · 机器人仿真场景生成](../methods/robot-simulation-scene-generation.md)：对照基于参数化场生成复杂环境与仿真场景的技术思路。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-159.md)
 
 - [natural_disasters 仓库摘录](../../sources/repos/natural_disasters.md)
 

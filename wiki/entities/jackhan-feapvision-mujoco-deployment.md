@@ -3,18 +3,23 @@ type: entity
 title: FEAP Vision MuJoCo 部署（深度 + TorchScript）
 tags: [humanoid, mujoco, depth, torchscript, vision, locomotion, jackhan-sdu]
 summary: "在 MuJoCo 渲染 named 深度相机 depth_cam，经 OpenCV 侧可视化与观测构造，将本体状态与深度拼入 TorchScript（.pt）策略，经 PD 与手柄速度指令驱动 E3 21-DoF 场景；README 声明研究用途许可。"
-updated: 2026-11-13
+updated: 2026-12-12
 status: complete
 related:
   - ./jackhan-feap-mujoco-deployment.md
   - ./jackhan-walke3-e3-ecosystem.md
   - ../concepts/sim2real.md
   - ./mujoco.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-150.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-150.md
   - ../../sources/repos/jackhan-feapvision-mujoco-deployment.md
 ---
 
 # FEAP Vision MuJoCo 部署（深度 + TorchScript）
+
+## 一句话定义
 
 本仓库在 MuJoCo 中渲染深度相机、拼接本体观测并加载 TorchScript 策略，经 PD 与手柄指令驱动 E3 类 21-DoF 人形。
 
@@ -32,6 +37,10 @@ sources:
 | ONNX | Open Neural Network Exchange | 跨框架神经网络模型交换格式 |
 | GPU | Graphics Processing Unit | 图形处理器，大规模并行仿真训练的算力基础 |
 | CPU | Central Processing Unit | 中央处理器 |
+
+## 为什么重要
+
+按模型的深度尺寸和本体观测顺序验证推理。
 
 ## 核心机制（工程切片）
 
@@ -115,7 +124,19 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-150.md)
+
 - [FeapVision_Mujoco_deployment 仓库归档](../../sources/repos/jackhan-feapvision-mujoco-deployment.md)
+
+## 工程实践
+
+按模型的深度尺寸和本体观测顺序验证推理。
+
+### 原文核对：证据与适用边界
+
+观测同时包含本体、深度图和手柄速度命令；可视化部署基于 MuJoCo。
+
+仓库标题的部署是仿真证据，不代表真机部署。
 
 ## 关联页面
 

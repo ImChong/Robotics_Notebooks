@@ -9,7 +9,7 @@ tags:
   - manipulation
   - tsinghua
 status: complete
-updated: 2026-09-29
+updated: 2026-12-12
 arxiv: "2609.24411"
 code: https://github.com/air-embodied-brain/Zeva/tree/feature/zeva_ego
 related:
@@ -19,10 +19,12 @@ related:
   - ./paper-pi05-open-world-vla.md
   - ./paper-zetta.md
 sources:
+  - ../../sources/papers/health-rank500-401-zeva-ego.md
   - ../../sources/papers/zeva_ego_arxiv_2609_24411.md
   - ../../sources/sites/zeva-ego.md
   - ../../sources/repos/air-embodied-brain-zeva.md
 summary: "Zeva-Ego（arXiv:2609.24411，清华 AIR 等）：π0.5 上 ACE 将 10K+ 小时 egocentric 视频 mid-training 为物理先验，再冻结 VLM、ICCL 条件化 Action Expert；RoboTwin 上 Ego:Robot 数据约 4–5:1，部署四次尝试 58%→89%；代码在 air-embodied-brain/Zeva 的 feature/zeva_ego 分支。"
+original: ../../sources/papers/health-rank500-401-zeva-ego.md
 ---
 
 # Zeva-Ego：第一人称 mid-training 与 ICCL 机器人操作
@@ -77,6 +79,10 @@ flowchart TB
   act --> deploy
 ```
 
+## 核心原理
+
+让具身策略吸收第一人称视频和人类操作先验。
+
 ## 评测
 
 | 基准 / 设置 | 结果（读法） |
@@ -118,6 +124,10 @@ sequenceDiagram
     end
 ```
 
+## 工程实践
+
+锁定规则与任务集合，不把选择子集平均当全套分数。
+
 ## 局限与风险
 
 - **分支与权重：** 代码在 **`feature/zeva_ego`**，与 [Zeva](./paper-zeva.md) main 上 RoboCasa HF 权重 **不是同一发布包**；mid-training 算力与数据准备成本高。
@@ -134,6 +144,12 @@ sequenceDiagram
 | 基座 | **π0.5 VLA** | 通用 foundation policy | 冻结 VLA + ζ 运行时 |
 | 开源入口 | **`feature/zeva_ego`** | main + HF RoboCasa | Zetta-Embodiment |
 
+## 一手资料复核
+
+表1只摘 RoboTwin 2.0 Hard 中十项任务，并注明每法每任务100回合，50项完整结果另在附录B。
+
+模拟强化扰动协议与真机连续实验需要分别验证。
+
 ## 关联页面
 
 - [Zeva](./paper-zeva.md) — ICCL 原论文与 RoboCasa 线
@@ -149,6 +165,8 @@ sequenceDiagram
 - [GitHub feature/zeva_ego](https://github.com/air-embodied-brain/Zeva/tree/feature/zeva_ego)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-401-zeva-ego.md)
 
 - [zeva_ego_arxiv_2609_24411.md](../../sources/papers/zeva_ego_arxiv_2609_24411.md)
 - [Zeva-Ego 项目页](../../sources/sites/zeva-ego.md)

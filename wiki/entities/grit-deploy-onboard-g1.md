@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, humanoid, unitree-g1, locomotion, teleoperation, sim2real]
 status: complete
-updated: 2026-10-13
+updated: 2026-12-12
 project_id: grit-deploy-onboard-g1
 code: https://github.com/KurokoWeidong/GRIT_Deploy_Onboard_G1
 summary: "Unitree G1 机载 C++ 部署栈：集成 GRIT 全身遥操作跟踪、AMP locomotion 与 NPZ 轨迹播放。"
@@ -13,11 +13,16 @@ related:
   - ../tasks/locomotion.md
   - ../tasks/teleoperation.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-146.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-146.md
   - ../../sources/repos/grit-deploy-onboard-g1.md
 ---
 
 # GRIT Deploy Onboard G1
+
+## 一句话定义
 
 **一句话定义：** [GRIT_Deploy_Onboard_G1](https://github.com/KurokoWeidong/GRIT_Deploy_Onboard_G1) 是 Unitree G1 的机载 C++ 部署与多模式控制工程，把 locomotion、VR 全身跟踪和 NPZ 轨迹回放集成到一个运行时；它的重点是策略接入、通信和真机控制，不是训练新策略。
 
@@ -108,6 +113,14 @@ sequenceDiagram
 - **已核对源码路径：** `sim2real/teleop/serve_xrobot_teleop.py`、`g1_sim2real/scripts/run_vr_onboard.sh`、`g1_sim2real/scripts/run_npz_onboard.sh`、`g1_sim2real/scripts/run_bridge.sh`、`g1_sim2real/src/g1_udp_bridge.cpp`、`g1_sim2real/src/g1_npz_policy.cpp`、`g1_sim2real/src/vr_motion_client.cpp`。
 - **关键工程细节：** `run_bridge.sh` 使用 `flock` 与 `pgrep -x g1_udp_bridge` 防止双桥进程同时写 DDS；`g1_npz_policy.cpp` 在退出或异常捕获时调用 `send_damping()` 下发零力矩/阻尼命令，在 `vr_timeout_ms` 超时（默认 300 ms）后调用 `grit_policy.stop_vr()` 退回站立姿态。
 
+## 为什么重要
+
+按控制模式确认观测、关节映射和动作来源。
+
+## 核心原理
+
+50 Hz 是项目所列机载 C++ 推理/控制循环；行走模型来自另一项目，与 GRIT 跟踪权重不可互换。
+
 ## 工程实践
 
 - **硬件与依赖：** 目标是 Unitree G1；机载 C++17/CMake 程序使用 Unitree SDK2 和 ARM64 ONNX Runtime。VR PC Server 需要 Ubuntu 22.04/24.04 x86_64、Python 3.10、`uv` 与 XRoboToolkit 服务。
@@ -135,6 +148,12 @@ sequenceDiagram
 4. 复现前校验 ONNX 来源、关节与轨迹契约、时钟频率和 SDK 接口。
 5. 先仿真，再支撑保护下测试；始终保留可触达的物理急停。
 
+### 原文核对：证据与适用边界
+
+50 Hz 是项目所列机载 C++ 推理/控制循环；行走模型来自另一项目，与 GRIT 跟踪权重不可互换。
+
+项目静态说明不是对特定机体做的复现或安全认证。
+
 ## 关联页面
 
 - [HEFT / Axellwppr motion_tracking](./axellwppr-motion-tracking.md) — VR 重定向和 sim2real 参考实现
@@ -143,6 +162,8 @@ sequenceDiagram
 - [Sim2Real](../concepts/sim2real.md) — 策略迁移与硬件部署
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-146.md)
 
 - [GRIT Deploy Onboard G1 仓库归档](../../sources/repos/grit-deploy-onboard-g1.md)
 - [项目 README](https://github.com/KurokoWeidong/GRIT_Deploy_Onboard_G1)

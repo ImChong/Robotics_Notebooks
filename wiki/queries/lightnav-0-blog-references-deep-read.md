@@ -2,7 +2,7 @@
 type: query
 tags: [query, light-origins, navigation, vlm, embodied-reasoning, real2sim2real, benchmark]
 status: complete
-updated: 2026-09-22
+updated: 2026-12-12
 related:
   - ../overview/lightorigins-3blogs-technology-map.md
   - ../overview/spatial-reasoning-benchmarks-technology-map.md
@@ -12,7 +12,9 @@ related:
   - ../entities/light-origins.md
   - ../tasks/vision-language-navigation.md
   - ../methods/grpo.md
+original: ../../sources/blogs/rank500-g-444.md
 sources:
+  - ../../sources/blogs/rank500-g-444.md
   - ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
   - ../../sources/papers/lightnav0_arxiv_2608_30935.md
 summary: "LightNav-0 官方 Tech Blog 全部引用项的深读坐标：三阶段管线、R2S2R 数据引擎、ER 八基准、场景源、VLN 数据、评测与对照基线。"
@@ -201,6 +203,8 @@ Stage II 可用池 vs 实际采样：**ObjectNav 4.7M、Tracking 2.8M、VQA 5.2M
 - [zero-shot-object-navigation](../tasks/zero-shot-object-navigation.md)
 
 ## 参考来源
+
+- [一手原文核对](../../sources/blogs/rank500-g-444.md)。官方明确将 ER 中期训练、具身 SFT、在线 RL 分开；据其说明，来自场景的交互数据由仿真产生，并非 4000 多小时真机遥操作。 本站只把博客的原始引用与所在阶段对上，引用分组不代表其所有论文均被重新通读或同协议复现。
 
 - [lightorigins_lightnav_0_2026-09-01.md](../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md)
 - [lightnav0_arxiv_2608_30935.md](../../sources/papers/lightnav0_arxiv_2608_30935.md)

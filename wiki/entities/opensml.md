@@ -3,14 +3,17 @@ type: entity
 project_id: opensml
 code: "https://github.com/feecat/OpenSML"
 tags: [ethercat, fieldbus, open-source, servo, embedded, realtime]
-status: draft
-updated: 2026-11-18
+status: complete
+updated: 2026-12-12
 related:
   - ./ecat-servo.md
   - ./soem.md
   - ../concepts/ethercat-protocol.md
   - ../overview/ethercat-opensource-libs-wechat.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-161.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-161.md
   - ../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md
   - ../../sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md
 summary: "OpenSML：适配 CiA402 的轻量 SoftMotion 运动控制库，提供点位与插补。"
@@ -92,6 +95,12 @@ sequenceDiagram
 - **推测/待核查：** 未核查其语言、许可证与依赖的主站（是否基于 SOEM/IgH）。
 - EtherCAT 协议本身不开源，协议栈代码开源，ESC 硬件芯片需单独购买（文章避坑提醒）。
 
+### 原文核对：证据与适用边界
+
+项目面向 CODESYS 或 TwinCAT3 的简单 CiA402 轴运动；README 区分这一范围与复杂多轴插补。
+
+不能等同于 PLC 安全标准认证或完整 SoftMotion 替代。
+
 ## 关联页面
 
 - [Time-Optimal Path Parameterization（TOPP）](../methods/time-optimal-path-parameterization.md) — 点位和插补可与路径时间参数化分层对照，支持插补不代表提供时间最优求解。
@@ -103,6 +112,8 @@ sequenceDiagram
 - [ethercat-opensource-libs-wechat](../overview/ethercat-opensource-libs-wechat.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-161.md)
 
 - [sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md](../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md)
 - [sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md](../../sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md)

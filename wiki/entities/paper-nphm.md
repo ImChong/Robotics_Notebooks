@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, computer-vision, 3dmm, neural-fields, head-model, face-reconstruction, cvpr-2023, open-source, tum, ucl, synthesia]
 status: complete
-updated: 2026-09-18
+updated: 2026-12-12
 arxiv: "2212.02761"
 venue: "CVPR 2023"
 code: https://github.com/SimonGiebenhain/NPHM
@@ -14,7 +14,10 @@ related:
   - ./paper-uma.md
   - ../queries/humanoid-training-data-pipeline.md
   - ../concepts/visual-representation-for-policy.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-250.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-250.md
   - ../../sources/papers/nphm_arxiv_2212_02761.md
   - ../../sources/sites/nphm-simongiebenhain-github-io.md
   - ../../sources/repos/simongiebenhain-nphm.md
@@ -205,6 +208,12 @@ NPHM 是 **完整人头神经 morphable model** 的 CVPR 2023 代表作：用 **
 - **工程入口：** Drive **预训练 + fitting demo** 即可验证；从零训练先确认数据集审批与磁盘。
 - ** lineage：** 同 Nießner 系 [DynHair](./paper-dynhair.md) 把头发从 Gaussian 纹理中解耦——NPHM 提供更早的 **静态参数化头几何** 基座。
 
+### 原文核对：证据与适用边界
+
+扫描系统以约 16 FPS 采集，建模前将原始头部几何做对齐与配准；该频率不是模型渲染速度。
+
+采集协议采用头部外表面有限覆盖，不能据此判断任意发型或不可见内部结构恢复效果。
+
 ## 关联页面
 
 - [Teleoperation](../tasks/teleoperation.md) — telepresence / 数字人上游几何
@@ -215,6 +224,8 @@ NPHM 是 **完整人头神经 morphable model** 的 CVPR 2023 代表作：用 **
 - [Visual 3D Reconstruction · 视觉三维重建流程](../methods/visual-3d-reconstruction.md)：对照从三维扫描与点云观测重建参数化三维几何表示的三维重建流程。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-250.md)
 
 - [NPHM arXiv 归档](../../sources/papers/nphm_arxiv_2212_02761.md)
 - [NPHM 项目页归档](../../sources/sites/nphm-simongiebenhain-github-io.md)

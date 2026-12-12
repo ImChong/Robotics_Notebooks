@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, unitree, unitreerobotics, lidar, perception, ros2]
 status: complete
-updated: 2026-07-24
+updated: 2026-12-12
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ./unitree.md
@@ -10,10 +10,12 @@ related:
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/repos/inbound200-20261212-301-unilidar-sdk2.md
   - ../../sources/repos/unilidar_sdk2.md
   - ../../sources/repos/unilidar_sdk.md
   - ../../sources/repos/unitree.md
 summary: "Unitree UniLidar SDK 总页：以 L2 的 unilidar_sdk2 为主（C++/ROS/ROS2），并收录 L1 的 unilidar_sdk 差异；提供点云与 IMU、工作模式配置与坐标定义，供 Point-LIO 等算法对接。"
+original: ../../sources/repos/inbound200-20261212-301-unilidar-sdk2.md
 ---
 
 # UniLidar SDK（L1 / L2）
@@ -122,6 +124,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [原文核对摘要](../../sources/repos/inbound200-20261212-301-unilidar-sdk2.md)：官方 SDK2 根文档明确该仓支持 L2，分别给出 C++、ROS、ROS2 入口，L 和 I 坐标轴平行但原点不同。与另仓 L1 的传输接口或安装系不能混用；数据手册中的平移值是该型号定义，不可扩展应对其他硬件。
+
 - [sources/repos/unilidar_sdk2.md](../../sources/repos/unilidar_sdk2.md)
 - [sources/repos/unilidar_sdk.md](../../sources/repos/unilidar_sdk.md)
 - 产品页：<https://www.unitree.com/LiDAR>
@@ -131,4 +135,3 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - L2 中文 README：`README_CN.md`
-

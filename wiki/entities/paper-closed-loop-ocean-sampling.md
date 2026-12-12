@@ -6,7 +6,7 @@ tags:
   - world-model
   - control
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 arxiv: "2611.05776"
 code: https://github.com/UMich-RobotExploration/closed-loop-sampling
 related:
@@ -14,7 +14,10 @@ related:
   - ../methods/generative-world-models.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-185.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-185.md
   - ../../sources/papers/closed_loop_ocean_sampling_arxiv_2611_05776.md
   - ../../sources/repos/closed_loop_ocean_sampling.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
@@ -88,6 +91,20 @@ sequenceDiagram
 2. 核心机制：多台海洋机器人依据洋流挑选能到达、又有望降低预报不确定性的采样点。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+对齐初始日期、观测数与预报时域，另报集合不确定性排序质量。
+
+## 局限与风险
+
+生成海洋模型上的闭环试验不是海上观测平台部署。
+
+### 原文核对：证据与适用边界
+
+表 I 汇总十个留出日期与三个配对种子，误差取最后八个周期；自编码重建参照不是同样的采集策略。
+
+生成海洋模型上的闭环试验不是海上观测平台部署。
+
 ## 关联页面
 
 - [world-action-models](../concepts/world-action-models.md)
@@ -96,6 +113,8 @@ sequenceDiagram
 - [embodied-station-2026-11-05-43-papers-technology-map](../overview/embodied-station-2026-11-05-43-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-185.md)
 
 - [closed_loop_ocean_sampling_arxiv_2611_05776.md](../../sources/papers/closed_loop_ocean_sampling_arxiv_2611_05776.md)
 - [wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md](../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md)

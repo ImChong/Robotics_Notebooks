@@ -9,21 +9,27 @@ tags:
   - benchmark
   - video
   - evaluation
-status: draft
-updated: 2026-10-30
+status: complete
+updated: 2026-12-12
 related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./paper-daily-omni.md
   - ./embspatial.md
 sources:
+  - ../../sources/papers/health-rank500-379-timelens.md
   - ../../sources/sites/multimodal-four-benchmarks-20261030.md
   - ../../sources/repos/timelens.md
 summary: "TimeLens-Bench 是修订三个视频时序定位数据集的评测套件；TimeLens 研究时间编码及 RLVR 训练。"
+original: ../../sources/papers/health-rank500-379-timelens.md
 ---
 
 # TimeLens 与 TimeLens-Bench
 
 TimeLens 研究视频时序定位：根据视频和文字查询预测事件的起止时间。TimeLens-Bench 是经过人工审校的评测套件。
+
+## 一句话定义
+
+训练视频语言模型理解事件发生时间与顺序。
 
 ## 英文缩写速查
 
@@ -33,6 +39,10 @@ TimeLens 研究视频时序定位：根据视频和文字查询预测事件的�
 | IoU | Intersection over Union | 预测和真值时间区间的交并比 |
 | RLVR | Reinforcement Learning with Verifiable Rewards | 使用可验证奖励的强化学习 |
 | GRPO | Group Relative Policy Optimization | 组相对策略优化 |
+
+## 为什么重要
+
+训练视频语言模型理解事件发生时间与顺序。
 
 ## 流程总览
 
@@ -96,6 +106,16 @@ TimeLens 强调定位指标依赖标注质量，榜单比较应同时核查数�
 2. 同时报告不同 IoU 阈值和各子集分数。
 3. 记录帧采样、分辨率、模型版本及失败输出的处理方法。
 
+## 工程实践
+
+模型对比固定采帧和时间编码，避免把输入变化算成训练收益。
+
+## 一手资料复核
+
+表2对比原始时间值与帧索引，并在各类编码方法中评估；交织原始时间值在这组设定最有效。
+
+部分消融使用降低的帧分辨率；定位分数不能外推到在线控制。
+
 ## 关联页面
 
 - [Daily-Omni](./paper-daily-omni.md)：音视频跨模态时序推理。
@@ -105,6 +125,8 @@ TimeLens 强调定位指标依赖标注质量，榜单比较应同时核查数�
 - [GRPO（Group Relative Policy Optimization）](../methods/grpo.md)：模型采用基于时间交并比可验证奖励的强化学习（含 GRPO 路线）优化时序区间预测。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-379-timelens.md)
 
 - [官方仓库归档](../../sources/repos/timelens.md)
 

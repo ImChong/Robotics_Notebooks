@@ -4,7 +4,7 @@ tags:
   - paper
   - humanoid
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.26170"
 project_id: feature-level-lfd-prompt-detection-nao
 related:
@@ -12,7 +12,10 @@ related:
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-220.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-220.md
   - ../../sources/papers/feature-level-lfd-prompt-detection-nao_arxiv_2610_26170.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
@@ -99,6 +102,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+区分人工任务特征设计与策略训练成本。
+
+## 局限与风险
+
+低示范数量结论受特征、任务和观测可得性约束。
+
+### 原文核对：证据与适用边界
+
+示范的人体和物体信号被压缩为特定任务特征；模拟坐标参考平面与 Kinect 对齐以复用预处理。
+
+低示范数量结论受特征、任务和观测可得性约束。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map](../overview/senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map.md)
@@ -106,6 +123,8 @@ flowchart TD
 - [reinforcement-learning](../methods/reinforcement-learning.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-220.md)
 
 - [feature-level-lfd-prompt-detection-nao_arxiv_2610_26170.md](../../sources/papers/feature-level-lfd-prompt-detection-nao_arxiv_2610_26170.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md)

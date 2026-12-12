@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-522.md
 sources:
+  - ../../sources/repos/rank500-20261212-522.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/magiclab_gmr.md
 summary: "魔法原子 开源项目 Magiclab_GMR（动作重定向）：把人体或其他动作源重定向到MagicBot Z1本体，为Mimic训练构建目标机器人参考动作。…"
@@ -44,6 +46,12 @@ institutions:
 | 类别 | 动作重定向 |
 | 官方组织 | https://github.com/MagiclabRobotics |
 
+## 原文边界核对
+
+Magiclab 上游将支持机型、人体动作来源与重定向流程分别说明，并要求另准备 SMPL-X 与机器人资产。
+
+模型许可与代码许可须分别读，重定向结果不是已通过真机跟踪验证。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `Magiclab_GMR` 仓库并核对 README 许可与依赖。
@@ -53,7 +61,7 @@ institutions:
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 源码运行时序图
 
@@ -100,6 +108,8 @@ sequenceDiagram
 - [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-522.md)
 
 - [Magiclab_GMR 源码归档](../../sources/repos/magiclab_gmr.md)（<https://github.com/MagiclabRobotics/Magiclab_GMR>）
 

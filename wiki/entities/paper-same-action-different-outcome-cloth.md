@@ -3,7 +3,7 @@ type: entity
 project_id: cloth-var
 tags: [paper, manipulation, deformable, cloth, dynamic-manipulation, benchmark, dataset, simulation, sim2real]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.10801"
 venue: "arXiv 2026"
 project: https://cloth-var.github.io
@@ -17,15 +17,21 @@ related:
   - ./paper-foldex-deformable-clothes-benchmark.md
   - ./paper-clothtransformer-unified-latent-cloth-simulation.md
 sources:
+  - ../../sources/papers/health-rank500-355-same-action-different-outcome-cloth.md
   - ../../sources/papers/cloth_variability_arxiv_2610_10801.md
   - ../../sources/sites/cloth-var-project.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
 summary: "Same Action, Different Outcome（arXiv:2610.10801，IRI CSIC-UPC）：Franka 双臂在 4 个动态布料任务、3 种布上重复同一轨迹共 269 回合，终态变化比机器人重复性高 1–3 个数量级，布料性质解释 61% 方差；四个布料仿真器均无法复现幅度与排序；数据仅发布样例。"
+original: ../../sources/papers/health-rank500-355-same-action-different-outcome-cloth.md
 ---
 
 # Same Action, Different Outcome
 
 **Same Action, Different Outcome**（arXiv:2610.10801，西班牙 IRI CSIC-UPC）是一项**测量研究**而非新算法：让两台 Franka 在四个动态布料任务上，用三种物理性质差异大的布重复执行同一轨迹，共 269 个真实回合，用动捕标记量化终态变化，再把真实回合放进四个布料仿真器比较。
+
+## 一句话定义
+
+量化动态布料操作中同一轨迹产生不同终态的现象。
 
 ## 英文缩写速查
 
@@ -124,6 +130,12 @@ Clothilde、Isaac Lab（PhysX）、Genesis（PBD）、Newton（VBD），各用 9
 - [Point It, Strike It](./paper-point-it-strike-it.md)：绳的动态挥击，用 8 次真实校准缩小 sim2real 差距；本文说明布料在动态下该差距更大。
 - [物理保真度缺口](../concepts/physics-fidelity-sim2real-gap.md)：本文属于其动态布料案例。
 
+## 一手资料复核
+
+表Ⅰ三种布料质量、摩擦、各向弹性不同；表Ⅱ四项操作共27种设置，重复执行后按对应标记终态的平均距离量化变化。
+
+相同轨迹并不确保相同形态，结论仍限于所测布及任务。
+
 ## 关联页面
 
 - [Manipulation 周报汇总（2026-10-05 至 10-09）](../overview/frontier-manipulation-2026-10-05-10-09.md)
@@ -132,6 +144,8 @@ Clothilde、Isaac Lab（PhysX）、Genesis（PBD）、Newton（VBD），各用 9
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 本页属④ sim↔real 校准层：同一轨迹的真机布料终态离散度远超机器人重复性，四个布料仿真器复现不了幅度与排序（测离散度而非任务成功率）
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-355-same-action-different-outcome-cloth.md)
 
 - [cloth_variability_arxiv_2610_10801.md](../../sources/papers/cloth_variability_arxiv_2610_10801.md) — 论文归档
 - [cloth-var-project.md](../../sources/sites/cloth-var-project.md) — 项目页核查

@@ -2,15 +2,17 @@
 type: entity
 tags: [paper, vla, action-chunking, manipulation]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.09925"
 related:
   - ../tasks/manipulation.md
   - ../tasks/bimanual-manipulation.md
   - ./paper-openwam.md
 sources:
+  - ../../sources/papers/inbound200-20261212-283-paper-tfgca-chunked-vla.md
   - ../../sources/papers/tfgca_chunked_vla_arxiv_2609_09925.md
 summary: "TFGCA（arXiv:2609.09925）：TFGCA module; stationary wavelet + geometric cross-attention; zero-init residual; LIBERO-Plus +6.3, RoboTwin +28.5, AgiB；截至入库日未见官方代码。"
+original: ../../sources/papers/inbound200-20261212-283-paper-tfgca-chunked-vla.md
 ---
 
 # TFGCA（arXiv:2609.09925）
@@ -97,6 +99,8 @@ TFGCA 在时频几何域增强 chunked VLA，多基准一致上涨。
 - [./paper-openwam.md](./paper-openwam.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-283-paper-tfgca-chunked-vla.md)：附录区分论文主表的复现基线和自行在相同协议中重测的设置；长动作块的时间与频率分析依赖步数和任务设置。论文限制段明确指出短时域下频率解释变弱，不能把时间/频率表达等同于真实执行中的结构保证。
 
 - [tfgca_chunked_vla_arxiv_2609_09925.md](../../sources/papers/tfgca_chunked_vla_arxiv_2609_09925.md)
 - [公众号周更策展](../../sources/blogs/wechat_shenlan_weekly_manipulation_2026-09-14.md)

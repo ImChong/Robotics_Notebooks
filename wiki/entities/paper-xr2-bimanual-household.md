@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, bimanual, household, dataset, pku]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.03591"
 related:
   - ../methods/vla.md
@@ -11,10 +11,12 @@ related:
   - ./paper-minerva-libero.md
   - ../overview/open-source-reproducibility-9-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound200-20261212-295-paper-xr2-bimanual-household.md
   - ../../sources/papers/xr2_bimanual_household_arxiv_2609_03591.md
   - ../../sources/sites/hf-challenge-2026.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-09-04.md
 summary: "XR-2 / 1500 小时双臂家务（arXiv:2609.03591，PrimeBot × 北大）：开放多样化双臂示范并训练 XR-2 VLA；示范规模与实时 DAgger 修正均呈稳定成功率提升；HF 数据集已开源，策略代码未见。"
+original: ../../sources/papers/inbound200-20261212-295-paper-xr2-bimanual-household.md
 ---
 
 # XR-2：1500 小时双臂家务到在线修正
@@ -49,7 +51,7 @@ summary: "XR-2 / 1500 小时双臂家务（arXiv:2609.03591，PrimeBot × 北大
 - 把家务双臂从「小数据集拟合」推到可画 scaling 曲线。
 - 数据集以 LeRobot 格式公开，便于第三方复训。
 
-## 方法
+## 核心原理：方法
 
 | 项 | 内容 |
 |----|------|
@@ -118,6 +120,8 @@ flowchart LR
 - [开源可复现性 9 篇地图](../overview/open-source-reproducibility-9-papers-technology-map.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-295-paper-xr2-bimanual-household.md)：图 5 将可用示范时长与叠衣任务的成功率对应；作者观察到数据量增大后的残余失败更多出现在只有执行到现场才出现的状态。这一图不是所有家务的统一缩放律；公开 1500 小时录制规模也不代表每个任务都获得相同覆盖或相同成功率。
 
 - [xr2_bimanual_household_arxiv_2609_03591](../../sources/papers/xr2_bimanual_household_arxiv_2609_03591.md)
 - [HF challenge-2026](../../sources/sites/hf-challenge-2026.md)

@@ -5,19 +5,25 @@ project: https://hackaday.io/project/207129
 code: https://github.com/CoretechR/PicoLab
 tags: [hardware, embedded, debugging, oscilloscope, logic-analyzer, raspberry-pi]
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 related:
   - ../concepts/uart-serial-communication.md
   - ./wokwi.md
 sources:
+  - ../../sources/repos/health-rank500-405-picolab.md
   - ../../sources/repos/picolab.md
   - ../../sources/sites/picolab.md
 summary: "Pico.Lab 是以 Raspberry Pi Pico 为核心、通过 USB 虚拟网卡提供浏览器界面的开源嵌入式调试工具；专用板另提供电源控制和电流监测。"
+original: ../../sources/repos/health-rank500-405-picolab.md
 ---
 
 # Pico.Lab
 
 **Pico.Lab** 是面向嵌入式板卡 bring-up 的开源多功能工具，集成示波、逻辑分析、总线通信和浏览器界面；专用板还提供电源控制及电流监测。
+
+## 一句话定义
+
+在微控制器上托管网页交互，为教学测量和接口操作提供一体化入口。
 
 ## 英文缩写速查
 
@@ -92,6 +98,12 @@ sequenceDiagram
 
 图依据：CoretechR/PicoLab@5eb5e11，读过 README.md、firmware/main.c（main、core1_entry 起始与循环片段、cgi_handlers 表、cgi_scope_handler 开头、sse_telemetry_task）、firmware/html/app.js（fetch / EventSource 调用处）；core1_entry 中间段（约 1000–1060 行）、各 cgi 处理函数内部与 PCB/电源控制部分未读，DMA、触发等细节只标注到函数名级别。
 
+## 一手资料复核
+
+Pico.Lab 将浏览器交互界面由设备直接托管，无需 WebUSB；README 分列示波、电路控制和逻辑分析的能力，不能混用采样率与模拟带宽。
+
+零依赖浏览器 UI 不表示测量精度达到台架仪器。
+
 ## 关联页面
 
 - [UART 与串行通信](../concepts/uart-serial-communication.md)
@@ -100,6 +112,8 @@ sequenceDiagram
 - [Robot Software System Integration · 机器人软件系统集成](../methods/robot-software-integration.md)：Pico.Lab 将下位机总线通信诊断、GPIO/PWM 信号观测和电源监测集成到机器人嵌入式联调流程中。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/repos/health-rank500-405-picolab.md)
 
 - [官方源码归档](../../sources/repos/picolab.md)
 - [Hackaday 项目页归档](../../sources/sites/picolab.md)

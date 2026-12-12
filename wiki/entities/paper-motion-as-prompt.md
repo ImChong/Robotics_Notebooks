@@ -15,6 +15,8 @@ sources:
   - ../../sources/repos/motion-as-prompt.md
   - ../../sources/blogs/wechat_embodied_station_world_model_exec_10_papers_2026-08-19.md
 summary: "MaP（arXiv:2608.11655）：轨迹画在帧间作 visual prompt；冻结 MLLM；CLEVRER/SSv2 运动推理涨点。GitHub 框架已开源，无 MaP 专用权重。"
+original:
+  - ../../sources/papers/next500-20261212-rank-284.md
 ---
 
 # Motion-as-Prompt：先把运动画给 MLLM 看
@@ -133,3 +135,12 @@ CLEVRER / Something-Something-v2 运动推理准确率提升；GPT-5.5 分别 **
 - [MaP GitHub](https://github.com/SunVictor23/MaP)
 - [arXiv:2608.11655](https://arxiv.org/abs/2608.11655)
 - [CoTracker](https://github.com/facebookresearch/co-tracker)
+
+
+## 一手证据核对：表 1 与运动提示消融
+
+作者将帧选择（Sel.）和跨帧视觉标记（Mark.）分别消融，并在 CLEVRER 和 SSv2 上报告推理表现。
+
+统计依赖帧采样及运动跟踪质量；模型答题准确性不是物理轨迹预测或真实动作成功率。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-284.md)。

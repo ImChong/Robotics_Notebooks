@@ -7,11 +7,13 @@ tags:
   - caa-cfd
   - mcp
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "COMSOL Multiphysics MCP（wjc9011/COMSOL_Multiphysics_MCP）是面向 COMSOL 多物理场软件的 MCP 接口"
 sources:
+  - ../../sources/repos/inbound200-20261212-307-wjc9011-comsol-multiphysics-mcp.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/wjc9011-comsol-multiphysics-mcp.md
+original: ../../sources/repos/inbound200-20261212-307-wjc9011-comsol-multiphysics-mcp.md
 ---
 
 # COMSOL Multiphysics MCP（wjc9011/COMSOL_Multiphysics_MCP）
@@ -98,6 +100,8 @@ sequenceDiagram
 - [Agent Tool-use Interface · 智能体工具调用接口](../methods/agent-tool-use-interface.md)：基于 Model Context Protocol 为 AI 代理提供调用 COMSOL 多物理场建模与仿真工具的标准化接口。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/repos/inbound200-20261212-307-wjc9011-comsol-multiphysics-mcp.md)：仓库文档区分 MCP 几何／边界建模、网格求解和后处理接口，真实求解依赖独立的 COMSOL Multiphysics 与 Java/MPh 环境。软件 README 描述了公开封装的边界，不复述同行论文尚未核实的性能主张；工具调用成功不是仿真物理正确。
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/wjc9011-comsol-multiphysics-mcp.md)

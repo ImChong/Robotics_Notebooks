@@ -8,7 +8,7 @@ tags:
   - diffusion
   - scalability
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.14248"
 project: https://akule-diff.github.io/
 code: https://github.com/akule-diff/Akule
@@ -17,7 +17,10 @@ related:
   - ../methods/trajectory-optimization.md
   - ../concepts/diffusion-model.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-170.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-170.md
   - ../../sources/papers/akule_sparse_interaction_diffusion_arxiv_2610_14248.md
   - ../../sources/repos/akule_sparse_interaction_diffusion.md
   - ../../sources/sites/akule-sparse-interaction-diffusion.md
@@ -94,6 +97,20 @@ sequenceDiagram
 2. 核心机制：应比较完整规划流程而非仅生成器。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+同一机器人计数下报告选边密度、碰撞和规划时间。
+
+## 局限与风险
+
+两两修正组合不能作为复杂真实场景里的安全保证。
+
+### 原文核对：证据与适用边界
+
+Akule 冻结单机器人运动先验，只学习可复用的两两修正及交互边选择。
+
+两两修正组合不能作为复杂真实场景里的安全保证。
+
 ## 关联页面
 
 - [marl](../methods/marl.md)
@@ -102,6 +119,8 @@ sequenceDiagram
 - [embodied-station-2026-10-14-41-papers-technology-map](../overview/embodied-station-2026-10-14-41-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-170.md)
 
 - [akule_sparse_interaction_diffusion_arxiv_2610_14248.md](../../sources/papers/akule_sparse_interaction_diffusion_arxiv_2610_14248.md)
 - [wechat_embodied_station_41_papers_streamingwam_2026-10-14.md](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)

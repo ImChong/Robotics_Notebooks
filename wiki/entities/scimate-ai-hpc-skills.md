@@ -7,11 +7,13 @@ tags:
   - caa-cfd
   - engineering
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "HPC-Skills（SciMate-AI/HPC-Skills）是覆盖 OpenFOAM、SU2、LS-DYNA、FEniCS、CalculiX、ElmerFEM、LAMMPS、GROMACS、VASP、ParaView、Gmsh 等二十余个求解器/工具，并延伸到 MPI、GPU、Spack、集群调度"
 sources:
+  - ../../sources/repos/health-rank500-409-scimate-ai-hpc-skills.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/scimate-ai-hpc-skills.md
+original: ../../sources/repos/health-rank500-409-scimate-ai-hpc-skills.md
 ---
 
 # HPC-Skills（SciMate-AI/HPC-Skills）
@@ -99,6 +101,12 @@ sequenceDiagram
 
 图依据：SciMate-AI/HPC-Skills@4ea8069，读过 `README.md`、`skills-index.md`（开头部分）、`skills/hpc-orchestration/SKILL.md`（开头部分）、`skills/hpc-orchestration/references/tools-and-scripts.md`、`skills/hpc-orchestration/scripts/hpc_job_submitter.py`（全文）；`hpc_job_monitor.py`、`hpc_log_tracker.py`、`hpc_slurm_deploy.py` 仅核对了入口与参数，未画入图中。未运行代码。
 
+## 一手资料复核
+
+README 的安装模式区分插件布局与按模块分发，列出基础环境、MPI 和工具链技能；这是文档与工具使用说明，不是自动运行 MPI 求解器。
+
+技能存在不代表任何设施均可提交作业或实验成功。
+
 ## 关联页面
 
 - [CAE / CFD 代理工具项目总览](../overview/cae-cfd-agent-skills-landscape.md)
@@ -107,6 +115,8 @@ sequenceDiagram
 - [Engineering Simulation and Verification Workflow · 工程仿真建模与验证流程](../methods/engineering-simulation-workflow.md)：该技能集辅助智能体规范调用 OpenFOAM、LS-DYNA 等求解器并生成作业提交脚本，服务于工程仿真建模与核验流程。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/repos/health-rank500-409-scimate-ai-hpc-skills.md)
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/scimate-ai-hpc-skills.md)

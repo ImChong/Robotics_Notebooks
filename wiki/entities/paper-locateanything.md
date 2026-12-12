@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vlm, visual-grounding, object-detection, open-vocabulary, gui-grounding, ocr, nvidia, parallel-decoding]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2605.27365"
 code: https://github.com/NVlabs/Eagle/tree/main/Embodied
 related:
@@ -16,7 +16,10 @@ related:
   - ./paper-eneas.md
   - ./paper-green-for-go-vla-nav-grounding.md
   - ./nvidia-warp.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-232.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-232.md
   - ../../sources/papers/locateanything_arxiv_2605_27365.md
   - ../../sources/sites/nvidia-locate-anything.md
   - ../../sources/repos/eagle_embodied_locateanything.md
@@ -209,6 +212,12 @@ sequenceDiagram
 4. **许可先行** — 研究复现友好；商业机器人产品需单独处理 NVIDIA 模型许可。
 5. **部署读法** — 2D 框输出后必须接坐标后处理与（如需）3D 提升，勿把 mean F1 直接等同导航成功率。
 
+### 原文核对：证据与适用边界
+
+表 1 将 LVIS、COCO 独立列出；加速针对可并行解码的边界框坐标，不能用语言模型总延迟替代。
+
+原文以监督微调为主，不以通用具身任务闭环成功率验证定位质量。
+
 ## 关联页面
 
 - [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)
@@ -218,6 +227,8 @@ sequenceDiagram
 - [零样本目标导航](../tasks/zero-shot-object-navigation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-232.md)
 
 - [locateanything 论文摘录](../../sources/papers/locateanything_arxiv_2605_27365.md)
 - [NVIDIA 项目页归档](../../sources/sites/nvidia-locate-anything.md)

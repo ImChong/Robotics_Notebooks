@@ -2,16 +2,18 @@
 type: entity
 tags: [paper, manipulation, multi-robot, planning, assembly]
 status: complete
-updated: 2026-09-26
+updated: 2026-12-12
 arxiv: "2609.29407"
 related:
   - ../overview/embodied-research-12-papers-technology-map.md
   - ../methods/vla.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/papers/health-rank500-400-wrap-wrench-aware-assembly.md
   - ../../sources/papers/wrap-wrench-aware-assembly_arxiv_2609_29407.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md
 summary: "Wrap（arXiv:2609.29407）：无夹具多机装配；联动 wrench、抓取、交接与运动规划；需零件几何与装配依赖。"
+original: ../../sources/papers/health-rank500-400-wrap-wrench-aware-assembly.md
 ---
 
 # Wrap
@@ -96,6 +98,20 @@ flowchart TD
 | [VT-Refine](./paper-sa-2510-14930-vt-refine-learning-bimanual-assembly-with-visuo.md) | 学习式双臂装配（扩散策略 + 触觉仿真 RL 精修）；Wrap 是 **规划式**，执行时再拆成接触丰富装配技能与自由空间运动 |
 | [Isaac Lab UR10e 装配](./nvidia-isaac-lab-ur10e-industrial-assembly-sim2real.md) | 单臂 RL 插入 + 阻抗环；Wrap 面向尺寸、运动学各异的 **机器人群组** 与多部件装配 |
 
+## 工程实践
+
+比较搜索速度时必须同时给代价、超时和内存溢出。
+
+## 局限与风险
+
+时间和代价受所用映射及装配任务影响，不能只挑快的一列概括。
+
+## 一手资料复核
+
+表Ⅱ在 Stool 上本文首次求解1.60±0.02秒且代价32，Optimistic 为14.42±0.09秒且代价20；精确填补变体另外报告。
+
+时间和代价受所用映射及装配任务影响，不能只挑快的一列概括。
+
 ## 关联页面
 
 - [具身研究 12 篇技术地图](../overview/embodied-research-12-papers-technology-map.md)
@@ -103,6 +119,8 @@ flowchart TD
 - [VLA](../methods/vla.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-400-wrap-wrench-aware-assembly.md)
 
 - [wrap-wrench-aware-assembly 论文归档](../../sources/papers/wrap-wrench-aware-assembly_arxiv_2609_29407.md)
 - [公众号 12 篇清单](../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md)

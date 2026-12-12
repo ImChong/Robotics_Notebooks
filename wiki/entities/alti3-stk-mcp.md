@@ -7,9 +7,11 @@ tags:
   - caa-cfd
   - mcp
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "STK MCP（alti3/stk-mcp）是将 Ansys/AGI Systems Tool Kit 的任务工程能力暴露给 MCP 客户端，仓库含 CLI、Desktop/Engine 模式和轨道、覆盖、可见性分析能力"
+original: ../../sources/repos/rank500-g-454.md
 sources:
+  - ../../sources/repos/rank500-g-454.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/alti3-stk-mcp.md
 ---
@@ -99,6 +101,8 @@ sequenceDiagram
 - [Agent Tool-use Interface · 智能体工具调用接口](../methods/agent-tool-use-interface.md)：通过 MCP 与 CLI 为智能体暴露控制 STK Desktop/Engine 情景与分析能力的工具接口。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/rank500-g-454.md)。README 界定 Desktop 为 Windows，Engine 可在 Windows 和 Linux；项目是后端适配层而不是仿真内核。 需要独立安装 STK 及兼容 Python API；不由适配器存在推断模型已验证。
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/alti3-stk-mcp.md)

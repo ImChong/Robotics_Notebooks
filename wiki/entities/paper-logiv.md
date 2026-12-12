@@ -24,6 +24,8 @@ sources:
   - ../../sources/sites/logiv.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 summary: "LOGIV（arXiv:2610.40016）：把动作完成与条件仍然有效分开记录，沿任务图定位需要恢复的支持条件。"
+original:
+  - ../../sources/papers/next500-20261212-rank-275.md
 ---
 
 # LOGIV（arXiv:2610.40016）
@@ -39,6 +41,14 @@ summary: "LOGIV（arXiv:2610.40016）：把动作完成与条件仍然有效分�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | LOGIV | LOGIV: Graph-Verified Execution with Causal Local Repair for Long-Horizon Robot Tasks | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+局部纠正成功依赖正确定位失败；复测需避免把部分任务进展计作完全成功。
+
+## 局限与风险
+
+局部纠正成功依赖正确定位失败；复测需避免把部分任务进展计作完全成功。
 
 ## 为什么重要
 
@@ -113,3 +123,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.40016)
 - [项目页](https://enqiao-lu.github.io/logiv-project/)
 - [https://github.com/Enqiao-Lu/LOGIV](https://github.com/Enqiao-Lu/LOGIV)
+
+
+## 一手证据核对：表 II、真机对照与实验分析
+
+图验证将错误定位到可局部修复的动作链；作者报告真机对照从 12/30 到 17/30，仿真结果另外分列。
+
+局部纠正成功依赖正确定位失败；复测需避免把部分任务进展计作完全成功。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-275.md)。

@@ -2,13 +2,16 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 arxiv: "2512.07998"
 code: "https://gitlab.nvision.eecs.yorku.ca/robots/dijit-pub"
 related:
   - ../overview/paper-notebook-category-12-hardware-design.md
   - ../overview/humanoid-paper-notebooks-index.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-247.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-247.md
   - ../../sources/papers/humanoid_pnb_dijit-a-robotic-head-for-an-active-observer.md
 summary: "DIJIT 的核心是：不把相机当成被动取景器，而是当成会「主动注视」的眼睛——给每只相机 3 个机械自由度 + 4 个光学自由度、再给脖子 3 个自由度，凑齐了会聚立体视觉所需的 vergence（聚散）/ version（共轭转动）/ cyclotorsion（眼球扭转），并实现了速度达人类峰值扫视 85% 以上、精度与人相当的仿生扫视，从而能在真实平台上对照「人眼-头-颈协同」与「现有计算机视觉」的差距。"
 ---
@@ -185,12 +188,20 @@ sequenceDiagram
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
 - 会聚深度算法：[Convergent Binocular Stereo（CBS）](./paper-convergent-binocular-stereo.md)，同实验室；DIJIT 提供 vergence/version/cyclotorsion 的硬件基础，CBS 提供会聚几何下的 metric 深度与 CBS-BM 基准。
 
+### 原文核对：证据与适用边界
+
+双目头的图像采集配置约 59 fps，IMU 与 ROS 回路文中为 60 Hz；两个数不等同一条同步后端的端到端频率。
+
+部分几何控制方法未处理机械边界；公开结构不能证明任意视点可达。
+
 ## 关联页面
 
 - [立体匹配](../methods/stereo-matching-foundation-models.md)：了解双目深度估计方法。
 - [机器人视觉感知](../methods/robot-visual-perception.md)：对照视觉观测与机器人接口。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-247.md)
 
 - [humanoid_pnb_dijit-a-robotic-head-for-an-active-observer.md](../../sources/papers/humanoid_pnb_dijit-a-robotic-head-for-an-active-observer.md)
 - [dijit-binocular-robotic-head.md](../../sources/repos/dijit-binocular-robotic-head.md)（GitLab 工程仓归档）

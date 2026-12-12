@@ -6,13 +6,16 @@ tags:
   - loco-manipulation
   - rl
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2609.25486"
 related:
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-178.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-178.md
   - ../../sources/papers/brace-yourself-environmental-bracing_arxiv_2609_25486.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
 summary: "Brace Yourself（arXiv:2609.25486）：Supporting Hand Strategy：任务手操作、支撑手找环境支撑点；双 RL 同步；G1 最大 60 N vs 无支撑 13.5 N。"
@@ -94,6 +97,20 @@ flowchart TD
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+报告支撑可及性与自由操作动作误差，不只终端完成。
+
+## 局限与风险
+
+已验证接触，不能当作通用人机协作安全保证。
+
+### 原文核对：证据与适用边界
+
+SHS 把环境支撑配置作为任务条件，支撑侧与操作侧由同步策略协调。
+
+已验证接触，不能当作通用人机协作安全保证。
+
 ## 关联页面
 
 - [humanoid-locomotion](../tasks/humanoid-locomotion.md)
@@ -101,6 +118,8 @@ flowchart TD
 - [sim2real](../concepts/sim2real.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-178.md)
 
 - [brace-yourself-environmental-bracing_arxiv_2609_25486.md](../../sources/papers/brace-yourself-environmental-bracing_arxiv_2609_25486.md)
 - [wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md)

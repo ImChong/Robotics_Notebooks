@@ -11,11 +11,17 @@ related:
 sources:
   - ../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md
 summary: "RACaP把推理、行动和编码作为可演进机器人学习策略的一部分。"
+original:
+  - ../../sources/papers/next500-20261212-rank-329.md
 ---
 
 # RACaP: Agentic Reasoning, Acting, and Coding as Policies for Evolvable Robot Learning
 
 RACaP把推理、行动和编码作为可演进机器人学习策略的一部分。
+
+## 一句话定义
+
+代码产物冻结后在 LIBERO-PRO 的零样本成功率与运行时间另列；系统分层表区分提议、执行及结果检查。
 
 ## 英文缩写速查
 
@@ -110,3 +116,12 @@ flowchart TD
 - **论文入口：** [arXiv:2609.29394](https://arxiv.org/abs/2609.29394)。
 - **项目或官方发布入口：** [官方代码或发布入口](https://github.com/Robo-Harness/racap)。
 - **清单记录：** `survey_ax_2609_29394`；本次仅补充身份与链接，未重新通读或核验已有结论。
+
+
+## 一手证据核对：表 1–3 与职责边界
+
+代码产物冻结后在 LIBERO-PRO 的零样本成功率与运行时间另列；系统分层表区分提议、执行及结果检查。
+
+软件接口组织不证明所有生成代码可运行；部署必须限制已授权技能和版本。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-329.md)。

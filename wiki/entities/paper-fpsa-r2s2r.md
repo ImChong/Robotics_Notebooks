@@ -2,14 +2,17 @@
 type: entity
 tags: ['paper', 'sim2real', 'manipulation', 'data-generation']
 status: complete
-updated: 2026-09-17
+updated: 2026-12-12
 arxiv: "2609.18293"
 related:
   - ../concepts/sim2real.md
   - ../tasks/manipulation.md
   - ./paper-deformsmith.md
   - ../overview/perception-action-transfer-9-papers-technology-map.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-216.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-216.md
   - ../../sources/papers/fpsa_r2s2r_arxiv_2609_18293.md
   - ../../sources/sites/fpsa-r2s2r.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md
@@ -88,6 +91,20 @@ flowchart LR
 2. 零样本声明不含真机 fine-tuning，部署时需核对视觉扰动协议。
 3. 匿名作者阶段，优先跟踪项目页是否释出代码与资产格式。
 
+## 工程实践
+
+改变形状时同时检查功能接触面和碰撞代理；分开比较几何泛化与材质／灯光随机化。
+
+## 局限与风险
+
+功能约束需随任务定义，保住一种接触关系不表示对任意装配可靠。
+
+### 原文核对：证据与适用边界
+
+Real2Sim2Real 路径先校验几何变体能否保持任务工作界面，再生成接触有效的数据；直接缩放的视觉相似程度不是接触有效性。
+
+功能约束需随任务定义，保住一种接触关系不表示对任意装配可靠。
+
 ## 关联页面
 
 - [sim2real](../concepts/sim2real.md)
@@ -97,6 +114,8 @@ flowchart LR
 - [Sim-to-Real Transfer Workflow · Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)：对照从真实资产重建、功能保持形变增广与仿真 rollout 到零样本真机部署的 Sim2Real 迁移工作流。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-216.md)
 
 - [fpsa_r2s2r_arxiv_2609_18293.md](../../sources/papers/fpsa_r2s2r_arxiv_2609_18293.md)
 - [wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md](../../sources/blogs/wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md)

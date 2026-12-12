@@ -2,14 +2,17 @@
 type: entity
 tags: [paper, vla, manipulation, agent, long-horizon]
 status: complete
-updated: 2026-09-26
+updated: 2026-12-12
 arxiv: "2609.29204"
 code: https://github.com/Haaareally/AdaHVLA-Adaptive_Harness_VLA
 related:
   - ../overview/embodied-research-12-papers-technology-map.md
   - ../methods/vla.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-167.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-167.md
   - ../../sources/papers/adahvla_arxiv_2609_29204.md
   - ../../sources/repos/adahvla.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md
@@ -38,6 +41,10 @@ summary: "AdaHVLA（arXiv:2609.29204）：长程 VLA 的显式 harness（记忆/
 - 纳入 [12 篇具身研究清单](../../wiki/overview/embodied-research-12-papers-technology-map.md) 主线，与同期 VLA / 接触 / 规划 / 安全论文可横向对照。
 - 公众号强调的可操作读法：先看 **任务信息需求**（如 PolyUMI 旋灯泡仍以视觉最优）与 **评测口径**（如 Self-Adaptive 多 trial、BeyondRetarget 仿真片段非真机 SR）。
 - 开源状态（步骤 2.5）：**已开源**。
+
+## 核心原理
+
+持久上下文保留历史和完成状态，VLA 接管局部动作；代码适配的是执行 harness，而非底层策略网络。
 
 ## 核心信息
 
@@ -87,6 +94,20 @@ sequenceDiagram
 | [NaVILA](./paper-notebook-navila-legged-robot-vision-language-action-model.md) | 腿式 VLN 的 VLA 基线；摘要报告 AdaHVLA 在 NaVILA-LH 上把平均测试成功率从 **22.5%** 提到最高 **57.5%** |
 | [Self-Adaptive VLA](./paper-self-adaptive-vla.md) | 在策略内部（失败 rollout context token）做部署适应；AdaHVLA **不改 VLA 权重**，只改外层 harness，三种 VLA 骨干操作成功率较初始 harness 最多 **+30.8 pp** |
 
+## 工程实践
+
+先冻结执行策略，逐轮单独记录规划/局部动作及纠偏次数。
+
+## 局限与风险
+
+长任务实验不替代任意新操作能力或持续学习的验证。
+
+### 原文核对：证据与适用边界
+
+持久上下文保留历史和完成状态，VLA 接管局部动作；代码适配的是执行 harness，而非底层策略网络。
+
+长任务实验不替代任意新操作能力或持续学习的验证。
+
 ## 关联页面
 
 - [具身研究 12 篇技术地图](../overview/embodied-research-12-papers-technology-map.md)
@@ -95,10 +116,11 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-167.md)
+
 - [adahvla 论文归档](../../sources/papers/adahvla_arxiv_2609_29204.md)
 - [公众号 12 篇清单](../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md)
 
 ## 推荐继续阅读
 
 - [arXiv:2609.29204](https://arxiv.org/abs/2609.29204)
-

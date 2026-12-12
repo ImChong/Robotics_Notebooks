@@ -9,7 +9,7 @@ tags:
   - unitree
   - osaka
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.28090"
 related:
   - ../tasks/humanoid-locomotion.md
@@ -19,8 +19,10 @@ related:
   - ./paper-roller-skating-amp-humanoid-passive-wheels.md
   - ./paper-g1-confined-space-wbp.md
 sources:
+  - ../../sources/papers/health-rank500-370-stay-seated.md
   - ../../sources/papers/stay_seated_arxiv_2608_28090.md
 summary: "Stay Seated（arXiv:2608.28090，大阪大学）：在 mjlab 上扩展站立速度跟踪环境，学习 Unitree G1 于被动万向椅上的全向坐姿速度跟踪；非对称 AC（actor 无接触传感）零样本 sim2real；$2^3$ 因子揭示 FS 单独易陷静止局部最优。"
+original: ../../sources/papers/health-rank500-370-stay-seated.md
 ---
 
 # Stay Seated：G1 被动椅上的全向坐姿移动
@@ -147,11 +149,23 @@ flowchart TB
 - [Sim2Real](../concepts/sim2real.md) — 非对称训练部署范式
 - [Roller skating AMP](./paper-roller-skating-amp-humanoid-passive-wheels.md) — 另一类脚–被动轮耦合移动
 
+## 局限与风险
+
+坐姿是受限的控制条件，文中比较并非在论证优于站姿。
+
+## 一手资料复核
+
+模拟网格的每种固定指令维持10秒，每格做20个回合；图以轴误差的 RMSE 之和与低于阈值的命令面积刻画。
+
+坐姿是受限的控制条件，文中比较并非在论证优于站姿。
+
 ## 关联页面
 
 - [机器人策略学习](../methods/robot-policy-learning.md)：了解策略训练与仿真到真机评估。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-370-stay-seated.md)
 
 - [stay_seated_arxiv_2608_28090.md](../../sources/papers/stay_seated_arxiv_2608_28090.md)
 

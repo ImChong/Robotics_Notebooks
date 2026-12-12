@@ -8,7 +8,7 @@ tags:
   - finetuning
   - prior
 status: complete
-updated: 2026-10-18
+updated: 2026-12-12
 arxiv: "2609.27070"
 project: https://cxu-tri.github.io/non_gaussian_FT/
 related:
@@ -16,7 +16,10 @@ related:
   - ../methods/imitation-learning.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-18-26-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-234.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-234.md
   - ../../sources/papers/gaussian_is_enough_flow_matching_priors_arxiv_2609_27070.md
   - ../../sources/sites/gaussian-is-enough-flow-matching-priors.md
   - ../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md
@@ -92,6 +95,20 @@ flowchart TD
 2. 核心机制：系统比较高斯与非高斯先验在多种行为模型上的微调表现。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+固定预训练权重、数据和采样预算再对比。
+
+## 局限与风险
+
+结论依赖所列动作生成主干和任务。
+
+### 原文核对：证据与适用边界
+
+与从头训练的非高斯收益不同，论文案旨在检验预训练条件下先验改变是否仍必要，而非脱离训练设置比较表达力。
+
+结论依赖所列动作生成主干和任务。
+
 ## 关联页面
 
 - [flow-matching-embodied-policy](../concepts/flow-matching-embodied-policy.md)
@@ -100,6 +117,8 @@ flowchart TD
 - [embodied-station-2026-10-18-26-papers-technology-map](../overview/embodied-station-2026-10-18-26-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-234.md)
 
 - [gaussian_is_enough_flow_matching_priors_arxiv_2609_27070.md](../../sources/papers/gaussian_is_enough_flow_matching_priors_arxiv_2609_27070.md)
 - [wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md](../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md)

@@ -5,12 +5,14 @@ project: "https://getcartwheel.com/model/comic"
 code: "https://github.com/Cartwhl/cartwheel-mcp"
 tags: [mocap, human-motion, monocular-video, motion-data, animation, physical-ai]
 status: complete
-updated: 2026-10-09
+updated: 2026-12-12
 related:
   - ../concepts/motion-retargeting.md
   - ../methods/motion-retargeting-gmr.md
   - ../overview/loco-manip-161-category-05-mocap-human-video.md
+original: ../../sources/repos/rank500-20261212-464.md
 sources:
+  - ../../sources/repos/rank500-20261212-464.md
   - ../../sources/sites/cartwheel-comic.md
   - ../../sources/repos/cartwheel-mcp.md
 summary: "Cartwheel Comic 从单目视频估计人体三维动作与地面接触等运动信息；可通过云端产品、API 或官方 MCP 接入动画与机器人数据流程。"
@@ -62,6 +64,12 @@ Comic 官方说明其会从单目视频估计深度、人体姿态、尺度、�
 | 扩展 | 对象与环境捕捉在模型页标为 Research；不要假设当前产品已提供通用场景重建 |
 
 官方 Comic 模型页的历史 EMDB 数据列出 Comic 4 foot-skate 为 **4.41 mm**，同时声明该组结果早于后续 MHR 审核修正。Comic 4.2 发布帖的“亚毫米落点”是另一版本的产品声明；两者版本与度量口径不同，不能直接互相证明或否定。
+
+## 原文边界核对
+
+公开 MCP 是本地 stdio 适配器；Comic 4 视频动捕由 Cartwheel 服务完成，Blender 只用于渲染或后处理示例。
+
+适配器开源不代表模型权重开源；API 能力和并发随账号方案变化。
 
 ## 工程实践
 
@@ -160,6 +168,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/repos/rank500-20261212-464.md)
+
 - [Cartwheel Comic 产品资料归档](../../sources/sites/cartwheel-comic.md)
 - [Cartwheel MCP 源码归档](../../sources/repos/cartwheel-mcp.md)
 - 源码核对（2026-11-02）：Cartwheel/cartwheel-mcp@31dfadb，读过 package.json、src/index.mjs、src/server.mjs；时序图依据以上文件，未运行代码。
@@ -172,3 +182,8 @@ sequenceDiagram
 
 - [Cartwheel Comic 官方 API 文档](https://api-docs.getcartwheel.com/api/motion-from-video/)
 - [Cartwheel MCP 开源仓库](https://github.com/Cartwhl/cartwheel-mcp)
+
+
+## 核心原理
+
+公开 MCP 是本地 stdio 适配器；Comic 4 视频动捕由 Cartwheel 服务完成，Blender 只用于渲染或后处理示例。

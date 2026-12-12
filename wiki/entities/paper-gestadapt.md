@@ -10,6 +10,8 @@ related:
 sources:
   - ../../sources/blogs/humanoid_motion_intelligence_day1_data_retargeting_2026_10_02.md
 summary: "GestAdapt 让语音手势生成考虑双腕可达工作空间；降低越界但节拍同步与空间适配有取舍。"
+original:
+  - ../../sources/papers/next500-20261212-rank-237.md
 ---
 
 # GestAdapt：Workspace-Conditioned Co-Speech Gesture Generation for Humanoid Robots
@@ -99,3 +101,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - [GestAdapt arXiv](https://arxiv.org/abs/2609.38400)
+
+
+## 一手证据核对：机器人用户研究与 §VI
+
+三组机器人动作经过相同的工作空间约束重定向和控制；完整方法有 69.7% 排名第一，而不使用生成期工作空间输入的变体为 19.7%。
+
+偏好结果并不表明整机无碰撞，论文明确只约束手腕空间，不提供全身碰撞保证。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-237.md)。

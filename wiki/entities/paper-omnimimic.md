@@ -7,7 +7,7 @@ tags:
   - rl
   - sim2real
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2609.20566"
 
 related:
@@ -17,11 +17,13 @@ related:
   - ./paper-recmorph.md
   - ../overview/contact-wm-10-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound200-20261212-253-paper-omnimimic.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
   - ../../sources/papers/omnimimic_arxiv_2609_20566.md
   - ../../sources/sites/omnimimic.md
   - ../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md
 summary: "OmniMimic（arXiv:2609.20566）：时间反转 + 动力学补全 + 矢状面反射扩展四足步态监督；共享 actor + 软门控残差专家；仿真 RMSE −63.1%，真机无微调部署。"
+original: ../../sources/papers/inbound200-20261212-253-paper-omnimimic.md
 ---
 
 # OmniMimic（arXiv:2609.20566）
@@ -106,6 +108,14 @@ flowchart TD
 3. 若做工程选型，先对齐传感器栈与任务是否匹配文内设定。
 4. 关注项目页/arXiv 版本更新与代码发布。
 
+## 工程实践
+
+在同一指令网格和终止条件下分别复测姿态跟踪误差及各速度分量的 RMSE；把实机定性展示与网格统计分开。
+
+## 局限与风险
+
+这些对照在设定速度网格、提前终止约定及受测步态中成立；不能用一致度推断野外避障成功。
+
 ## 关联页面
 
 - [locomotion](../tasks/locomotion.md)
@@ -115,6 +125,8 @@ flowchart TD
 - [10 篇技术地图](../overview/contact-wm-10-papers-technology-map.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-253-paper-omnimimic.md)：§IV 对更细命令网格按各分量的最大命令归一化 RMSE 后换算成一致度，文中明确这不是成功率；相对 APEX 的网格命令 RMSE 降幅为 63.1%。这些对照在设定速度网格、提前终止约定及受测步态中成立；不能用一致度推断野外避障成功。
 
 - [omnimimic_arxiv_2609_20566.md](../../sources/papers/omnimimic_arxiv_2609_20566.md)
 - [wechat_embodied_station_10_papers_contact_wm_2026-09-18.md](../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md)

@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-488.md
 sources:
+  - ../../sources/repos/rank500-20261212-488.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/data_tools.md
 summary: "松灵机器人 开源项目 data_tools（数据集/Benchmark）：数据采集/转换工具：同步记录并可转入 LeRobot/RLDS 训练栈…"
@@ -44,6 +46,12 @@ institutions:
 | 类别 | 数据集/Benchmark |
 | 官方组织 | https://github.com/agilexrobotics |
 
+## 原文边界核对
+
+仓库对 ALOHA、单 Pika 和双 Pika 分别给采集方式，并另外列目录转换和数据同步。
+
+格式转换并不验证图像和动作已精确同步，变更平台时仍要检查时间戳。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `data_tools` 仓库并核对 README 许可与依赖。
@@ -53,7 +61,7 @@ institutions:
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 关联页面
 
@@ -97,6 +105,8 @@ sequenceDiagram
 图依据：agilexrobotics/data_tools@58d0ec7，读过 `README.md`、`launch/run_data_capture.launch`、`launch/run_data_sync.launch`、`launch/run_data_publish.launch`、`src/dataCapture.cpp`（`main`、`run`、`cameraColorHandler`、`cameraColorSaving`、`keyboardInterruptChecking`/`shutdown`、订阅段）、`scripts/data_sync.py` 与 `scripts/data_to_hdf5.py`（仅看类/函数签名与参数，内部细节未读）。`dataSync.cpp`、`dataPublish.cpp`、`data_publish.py`、`hdf5_to_lerobot.py` 等未读，也未画入。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-488.md)
 
 - [data_tools 源码归档](../../sources/repos/data_tools.md)（<https://github.com/agilexrobotics/data_tools>）
 

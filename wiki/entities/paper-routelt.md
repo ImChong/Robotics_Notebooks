@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, rl, routing, manipulation, utoronto]
 status: complete
-updated: 2026-09-24
+updated: 2026-12-12
 arxiv: "2609.26467"
 related:
   - ../methods/vla.md
@@ -10,9 +10,11 @@ related:
   - ../methods/behavior-cloning.md
   - ../entities/paper-steam-advantage-modeling.md
 sources:
+  - ../../sources/papers/health-rank500-351-routelt.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-21_25.md
   - ../../sources/papers/routelt_arxiv_2609_26467.md
 summary: "RouteRLT（arXiv:2609.26467）：从冻结 SmolVLA latent 学习何时切换哪枚 RL specialist；LIBERO 92.22%、真机 insertion 35.0%；代码未列链接。"
+original: ../../sources/papers/health-rank500-351-routelt.md
 ---
 
 # RouteRLT（arXiv:2609.26467）
@@ -114,6 +116,16 @@ flowchart LR
 4. **开源未明** — 选型先当方法论文，勿假设可复现。
 5. 与 [VLA](../methods/vla.md) 中 RECAP/advantage 微调对照：RouteRLT **不改 VLA 权重**，只 **换执行控制器**。
 
+## 局限与风险
+
+受控相位的提升不能推广到任意开放任务，提前触发不一定是实际失败。
+
+## 一手资料复核
+
+表Ⅱ图像单输入与完整图文路由分开评估；相位边界前一两步的部分触发虽被严格标注计为错位，但许多仍完成任务。
+
+受控相位的提升不能推广到任意开放任务，提前触发不一定是实际失败。
+
 ## 关联页面
 
 - [VLA](../methods/vla.md)
@@ -126,5 +138,7 @@ flowchart LR
 - [arXiv:2609.26467](https://arxiv.org/abs/2609.26467)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-351-routelt.md)
 
 - [RouteRLT 论文归档](../../sources/papers/routelt_arxiv_2609_26467.md)

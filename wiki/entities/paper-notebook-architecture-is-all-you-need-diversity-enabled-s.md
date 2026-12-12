@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, locomotion, layered-control, reinforcement-learning, unitree, caltech, sim2real]
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 arxiv: "2510.14947"
 venue: "arXiv 2025"
 related:
@@ -12,7 +12,10 @@ related:
   - ../methods/reinforcement-learning.md
   - ./paper-yahmp.md
   - ../concepts/whole-body-control.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-245.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-245.md
   - ../../sources/papers/humanoid_pnb_architecture-is-all-you-need-diversity-enabled-s.md
 summary: "Architecture Is All You Need（arXiv:2510.14947）：LCA 高速 proprio 稳定器 + 低速 11×11 高度图；两阶段 blind→vision 课程在 G1 楼梯/ledge 上显著优于 one-stage 感知策略。"
 ---
@@ -153,6 +156,12 @@ flowchart TB
 - **50 Hz 策略 + 1 kHz PD** — 极端冲击下延迟与 PD 调参仍敏感。
 - **奖励与地形随机化** 细节影响绝对成功率，但 **不改变** LCA vs monolithic 的相对排序（论文主张）。
 
+### 原文核对：证据与适用边界
+
+表 I 的两项仿真任务同时用任务成功、每步接触和跟踪误差评价，硬件只部署架构对照的部分候选。
+
+训练得分不能证明任意障碍跨越；部署子集也不能视为所有仿真格子的实验支持。
+
 ## 关联页面
 
 - [腿足运动控制](../tasks/locomotion.md) — 对照楼梯和凸台任务所需的足端地形反馈。
@@ -162,6 +171,8 @@ flowchart TB
 - 对照消融框架：[paper-yahmp.md](./paper-yahmp.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-245.md)
 
 - [humanoid_pnb_architecture-is-all-you-need-diversity-enabled-s.md](../../sources/papers/humanoid_pnb_architecture-is-all-you-need-diversity-enabled-s.md)
 - 论文：<https://arxiv.org/abs/2510.14947>

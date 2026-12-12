@@ -3,14 +3,17 @@ type: entity
 project_id: ecat-servo
 code: "https://github.com/kubabuda/ecat_servo"
 tags: [ethercat, fieldbus, open-source, servo, embedded, realtime]
-status: draft
-updated: 2026-11-18
+status: complete
+updated: 2026-12-12
 related:
   - ./soes.md
   - ./opensml.md
   - ../concepts/ethercat-protocol.md
   - ../overview/ethercat-opensource-libs-wechat.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-141.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-141.md
   - ../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md
   - ../../sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md
 summary: "ecat_servo：实现 CiA402 伺服状态机的 EtherCAT 伺服配套库。"
@@ -101,6 +104,12 @@ sequenceDiagram
 - **推测/待核查：** 从文章描述推测其面向从站侧（做伺服驱动器的 EtherCAT 固件），是否同时提供主站侧封装需读仓库（推测，未核查）。
 - EtherCAT 协议本身不开源，协议栈代码开源，ESC 硬件芯片需单独购买（文章避坑提醒）。
 
+### 原文核对：证据与适用边界
+
+状态机输出的是状态和动作旗标，由应用决定如何映射为实际驱动行为。
+
+协议状态并不是电气保护或安全认证。
+
 ## 关联页面
 
 - [PID Control（比例-积分-微分控制）](../methods/pid-control.md) — CiA402 状态机管理伺服使能与模式，电机反馈环仍需应用或驱动器实现。
@@ -112,6 +121,8 @@ sequenceDiagram
 - [ethercat-opensource-libs-wechat](../overview/ethercat-opensource-libs-wechat.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-141.md)
 
 - [sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md](../../sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md)
 - [sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md](../../sources/raw/wechat_ethercat_opensource_libs_qt_adventure_2026-10-14.md)

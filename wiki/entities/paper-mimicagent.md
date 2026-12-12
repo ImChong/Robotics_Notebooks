@@ -2,14 +2,17 @@
 type: entity
 tags: [paper, quadruped, imitation-learning, llm-agents, example-guided-rl, sim2real, cmu]
 status: complete
-updated: 2026-10-30
+updated: 2026-12-12
 arxiv: "2609.24145"
 related:
   - ../methods/reinforcement-learning.md
   - ../tasks/hybrid-locomotion.md
   - ../concepts/sim2real.md
   - ../concepts/ai-auto-research.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-237.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-237.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
   - ../../sources/papers/mimicagent_arxiv_2609_24145.md
   - ../../sources/sites/mimic-agent-github-io.md
@@ -147,6 +150,12 @@ sequenceDiagram
 - **人形：** G1 预览为运动学参考，不能证明控制器可跟踪；人形真机未作为主结果。
 - **LLM 依赖：** prompt / 模型版本变更会影响 87% 对齐率的可复现性。
 
+### 原文核对：证据与适用边界
+
+参考轨迹生成质量和跟踪后的策略成功是两类指标；图 5 的部署取通过筛选后再蒸馏的策略，不是文字直接映射关节命令。
+
+作者的定性实机展示不替代逐任务、按种子统计的仿真成功率。
+
 ## 关联页面
 
 - [reinforcement-learning](../methods/reinforcement-learning.md)
@@ -155,6 +164,8 @@ sequenceDiagram
 - [ai-auto-research](../concepts/ai-auto-research.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-237.md)
 
 - [mimicagent_arxiv_2609_24145.md](../../sources/papers/mimicagent_arxiv_2609_24145.md)
 - [mimic-agent-github-io.md](../../sources/sites/mimic-agent-github-io.md)

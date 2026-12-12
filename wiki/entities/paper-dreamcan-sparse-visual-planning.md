@@ -3,14 +3,17 @@ type: entity
 project_id: dreamcan-sparse-visual-planning
 tags: [paper, robot-manipulation, long-horizon-planning, video-model]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.24981"
 project: "https://dreamcan.github.io"
 related:
   - ../entities/paper-hint-robot-manipulation.md
   - ../entities/unifolm-world-model-action.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-211.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-211.md
   - ../../sources/papers/dreamcan_arxiv_2610_24981.md
   - ../../sources/sites/dreamcan.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
@@ -97,6 +100,12 @@ flowchart TD
 - 真实双臂任务展示了应用潜力，但摘要未给出足够细节来评估跨任务泛化范围。
 - 未核实源码前，不应将论文指标视作开箱可复现性能。
 
+### 原文核对：证据与适用边界
+
+表 I 用 LT 与 LIBERO-Long 的图像生成指标评视觉计划；后续执行结果另测。
+
+像素保真不是可执行或实际成功的充分条件。
+
 ## 关联页面
 
 - [Generative World Models (生成式世界模型)](../methods/generative-world-models.md) — 视频模型提供稀疏视觉子目标，需区分可达性/效用估计与低层动作执行。
@@ -106,6 +115,8 @@ flowchart TD
 - [UnifoLM 世界模型动作](../entities/unifolm-world-model-action.md) — 世界模型与动作策略的结合路线
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-211.md)
 
 - [DreamCan 论文摘录](../../sources/papers/dreamcan_arxiv_2610_24981.md)
 - [DreamCan 项目页归档](../../sources/sites/dreamcan.md)

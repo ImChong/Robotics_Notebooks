@@ -10,7 +10,7 @@ tags:
   - open-source
   - sensenova
 status: complete
-updated: 2026-08-03
+updated: 2026-12-12
 code: https://github.com/OpenSenseNova/SenseNova-U1
 related:
   - ../methods/unified-multimodal-tokens.md
@@ -21,10 +21,12 @@ related:
   - ./vision-banana.md
   - ./genception.md
 sources:
+  - ../../sources/repos/inbound200-20261212-299-sensenova-u1-5.md
   - ../../sources/repos/sensenova-u1.md
   - ../../sources/sites/huggingface-sensenova-u1-5-8b-mot-preview.md
   - ../../sources/sites/modelscope-sensenova-u1-5-8b-mot-preview.md
 summary: "SenseNova-U1.5-8B-MoT (Preview)（商汤，2026-07-31，Apache-2.0）是 NEO-unify 架构的原生统一多模态模型：无视觉编码器与 VAE，理解与生成共用一条 token 序列（文本自回归 + 像素 flow matching），MoT 双通路各约 8B、总参 17.55B；U1.5 把逐 patch MLP 像素头换成 ConvDecoder 以支撑原生 4K，中文 T2I 与中英编辑均大幅超越 U1。"
+original: ../../sources/repos/inbound200-20261212-299-sensenova-u1-5.md
 ---
 
 # SenseNova-U1.5（Preview · NEO-unify）
@@ -228,6 +230,8 @@ sequenceDiagram
 - [GenCeption](./genception.md) — 视频侧生成式视觉预训练对照
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/repos/inbound200-20261212-299-sensenova-u1-5.md)：官方 Preview 专页注明 Preview 有独立权重，常规 U1.5 的八步 V2 LoRA 不能套用；ConvDecoder 将 token 重排后逐步推高空间分辨率，避免逐 patch 独立重建。示例是官方展示；画面连贯并不意味着能稳定拼接任意层级的 JSON 版式指令。
 
 - [GitHub OpenSenseNova/SenseNova-U1 归档](../../sources/repos/sensenova-u1.md)
 - [HF sensenova/SenseNova-U1.5-8B-MoT-Preview 归档](../../sources/sites/huggingface-sensenova-u1-5-8b-mot-preview.md)

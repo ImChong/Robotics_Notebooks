@@ -6,7 +6,7 @@ tags:
   - world-model
   - representation
 status: complete
-updated: 2026-10-30
+updated: 2026-12-12
 arxiv: "2610.39232"
 project: https://gensight-rbs.github.io/
 related:
@@ -14,7 +14,10 @@ related:
   - ../methods/generative-world-models.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-30-28-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-235.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-235.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/papers/gensight_arxiv_2610_39232.md
   - ../../sources/sites/gensight.md
@@ -97,6 +100,20 @@ flowchart TD
 2. 核心机制：GenSight 统一视频、深度、机器人分割及相对光流表示，支持未来生成和观测视频感知。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+分别报告原始视觉结果及依赖教师估计的指标。
+
+## 局限与风险
+
+生成和稠密感知质量不等于策略闭环成功。
+
+### 原文核对：证据与适用边界
+
+统一 DiT 预测视频、深度、具身分割与起始帧相对流；表 1 的深度和流通过 VGGT-Ω 与 AllTracker 评分。
+
+生成和稠密感知质量不等于策略闭环成功。
+
 ## 关联页面
 
 - [world-action-models](../concepts/world-action-models.md)
@@ -105,6 +122,8 @@ flowchart TD
 - [embodied-station-2026-10-30-28-papers-technology-map](../overview/embodied-station-2026-10-30-28-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-235.md)
 
 - [gensight_arxiv_2610_39232.md](../../sources/papers/gensight_arxiv_2610_39232.md)
 - [wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)

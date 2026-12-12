@@ -1,9 +1,8 @@
 ---
-
 type: entity
 tags: [paper, humanoid, loco-manipulation, video-imitation, motion-retargeting, contact-aware, reinforcement-learning, ppo, isaac-lab, sim2real, berkeley]
 status: complete
-updated: 2026-10-13
+updated: 2026-12-12
 arxiv: "2610.13079"
 project_id: vicar-video-imitation-contact-aware-retargeting
 project: https://ember-center-berkeley.github.io/VICAR/
@@ -15,10 +14,12 @@ related:
   - ./paper-notebook-visualmimic.md
   - ./paper-core.md
 sources:
+  - ../../sources/papers/health-rank500-391-vicar-contact-aware-video-imitation.md
   - ../../sources/papers/vicar_arxiv_2610_13079.md
   - ../../sources/sites/vicar.md
   - ../../sources/repos/vicar.md
 summary: "VICAR 从第三人称视频恢复人体动作与任务相关场景几何，以全局接触位姿、末端速度和避障代价重定向到 Unitree G1，再训练可接收可移动接触点的动作生成器与 PPO 跟踪策略；论文在 10 项技能上评测，4 类技能完成真机部署。"
+original: ../../sources/papers/health-rank500-391-vicar-contact-aware-video-imitation.md
 ---
 
 # VICAR：面向人形交互技能的视频模仿与接触感知重定向
@@ -80,6 +81,10 @@ VICAR 的重点在“参考生成层”：将需达成的接触显式写成世�
 
 论文使用 Isaac Lab + Unitree G1，物理步长 5 ms、动作 decimation 4，对应名义策略频率 50 Hz；另测试 25 Hz 变体。每轮并行 4,096 个环境，PPO 最多训练 30,000 iterations；观测含参考命令、anchor 与身体相对姿态/速度、关节状态、前一动作。接触/摩擦、关节偏置、质心及随机推扰用于域随机化。
 
+## 为什么重要
+
+把接触变化保留到视频示范的动作重定向与生成。
+
 ## 流程总览
 
 ```mermaid
@@ -138,6 +143,10 @@ flowchart TB
 - 真机部署依赖 motion-capture 提供全局球/物体位姿，且按技能手工标注与场景重建不可免标注跨任务迁移。
 - 仿真成功率不能代替真机成功率（爬梯尤甚），实际复现与硬件迁入须先核对传感器边界与许可范围。
 
+## 工程实践
+
+验证对象接触点及机器人身体坐标，不只比较姿态重建误差。
+
 ## 局限与风险
 
 - 高权重 contact/collision penalty 不等于硬约束；不可达或冲突标注仍会产生残差。
@@ -146,6 +155,12 @@ flowchart TB
 - motion-capture 提供球/物体全局位置，故不能宣传成“只靠普通单目相机即可真机执行”。
 - 当前接触位姿目标没有显式力、滑动或接触模式；灵巧操作仍受手模型能力限制。
 - 对场景深度误差、语义分割或 GPT-4o mini 选区幻觉的鲁棒性不在本文贡献范围内。
+
+## 一手资料复核
+
+§IV分别问接触误差、场景碰撞、动作平滑、对新接触点的适应和实际可跟踪性；跟踪回合的高度阈值另立条件。
+
+接触保持、参考跟踪与真实任务完成不能使用同一指标。
 
 ## 关联页面
 
@@ -156,6 +171,8 @@ flowchart TB
 - [CoRe](./paper-core.md) — 另一类接触感知人形运动优化路线，方法目标不同。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-391-vicar-contact-aware-video-imitation.md)
 
 - [VICAR 论文摘录](../../sources/papers/vicar_arxiv_2610_13079.md)
 - [VICAR 官方项目页归档](../../sources/sites/vicar.md)

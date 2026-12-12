@@ -12,6 +12,8 @@ sources:
   - ../../sources/papers/iflax_arxiv_2606_06877.md
   - ../../sources/blogs/wechat_iros_2026_awards_9_papers_2026-10-02.md
 summary: "iFlax（arXiv:2606.06877，IROS 2026 ReS AI WS 最佳论文）：在线双层优化学物体重要性 + 3R 符号规划恢复；MazeNamo 失败率 −80%、规划时间 −57%；Spot 移动操作验证；代码待发布。"
+original:
+  - ../../sources/papers/next500-20261212-rank-261.md
 ---
 
 # iFlax（Imperative neuro-symbolic Flax）
@@ -30,6 +32,14 @@ summary: "iFlax（arXiv:2606.06877，IROS 2026 ReS AI WS 最佳论文）：在�
 | 3R | Repair, Restart, Rollback | 下层规划恢复策略 |
 | WS | Workshop | IROS 研讨会论文 |
 | Spot | Boston Dynamics Spot | 四足移动操作验证平台 |
+
+## 工程实践
+
+符号规划中的有效性取决于编码的世界状态和规则，不等于底层连续运动已安全完成。
+
+## 局限与风险
+
+符号规划中的有效性取决于编码的世界状态和规则，不等于底层连续运动已安全完成。
 
 ## 为什么重要
 
@@ -109,3 +119,12 @@ flowchart TD
 ## 推荐继续阅读
 
 - 项目页：<https://sairlab.org/iflax/>
+
+
+## 一手证据核对：长时域复合约束设置与表 II–IV
+
+论文先用神经模块处理任务表示与候选行为，再用符号规划处理约束；不同表评价场景和约束条件下的任务结果。
+
+符号规划中的有效性取决于编码的世界状态和规则，不等于底层连续运动已安全完成。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-261.md)。

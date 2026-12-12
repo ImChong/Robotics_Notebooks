@@ -2,12 +2,15 @@
 type: entity
 tags: [paper, workshop, hci, accessibility, cps]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.19422"
 related:
   - ../tasks/manipulation.md
   - ../overview/vla-predict-grasp-9-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-194.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-194.md
   - ../../sources/papers/cps4all_arxiv_2608_19422.md
   - ../../sources/sites/cps4all-github-io.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_vla_predict_grasp_2026-08-24.md
@@ -120,6 +123,12 @@ flowchart TD
 - **无可复现代码或基准** — 不能支撑工程选型中的性能对比。
 - **工作坊性质** — 具体技术路线需读分会场论文与 demo，非本文范围。
 
+### 原文核对：证据与适用边界
+
+文章把可穿戴、机器人、扩展现实及智能环境作为辅助能力的 CPS 设计空间，而非单一系统排行榜。
+
+没有统一临床样本或跨辅助方案的受控收益比较。
+
 ## 关联页面
 
 - [Manipulation](../tasks/manipulation.md)
@@ -127,6 +136,8 @@ flowchart TD
 - [Embodied Agent Benchmarking · 具身智能体评测方法](../methods/embodied-agent-benchmarking.md)：对照辅助机器人与赛博物理系统在真实场景长期可用性评估和具身评测协议上的关注维度。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-194.md)
 
 - [cps4all_arxiv_2608_19422](../../sources/papers/cps4all_arxiv_2608_19422.md)
 - [cps4all-github-io](../../sources/sites/cps4all-github-io.md)

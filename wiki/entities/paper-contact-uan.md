@@ -10,7 +10,7 @@ tags:
   - unitree-g1
   - arxiv
 status: complete
-updated: 2026-10-16
+updated: 2026-12-12
 arxiv: "2610.18991"
 project: "https://contact-uan.csail.mit.edu/"
 code: "https://github.com/nolie-rolie/contact-uan"
@@ -22,7 +22,10 @@ related:
   - ../concepts/implicit-explicit-actuator-modeling.md
   - ../entities/unitree-g1.md
   - ../queries/actuator-drive-chain-selection-loop.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-190.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-190.md
   - ../../sources/papers/contact_uan_arxiv_2610_18991.md
   - ../../sources/sites/contact-uan-csail-mit-edu.md
   - ../../sources/repos/nolie-rolie-contact-uan.md
@@ -30,6 +33,8 @@ summary: "Contact-UAN（arXiv:2610.18991）以约 6.5 分钟 G1 行走数据学�
 ---
 
 # Contact-UAN（G1 执行器残差 Sim2Real）
+
+## 一句话定义
 
 **Contact-UAN**（*Unsupervised Actuator Networks as a Residual World Model for Humanoid Control*，[arXiv:2610.18991](https://arxiv.org/abs/2610.18991)）针对人形机器人接触任务的执行器 Sim2Real 差距：从短时真机本体感知数据学习关节命令残差，保留仿真器的刚体、接触和数值积分先验。
 
@@ -127,6 +132,12 @@ Contact-UAN 对 [执行器网络](../concepts/implicit-explicit-actuator-modelin
 - **仿真参数仍重要：** UAN 补偿执行器命令差异，不替代正确的接触、地面摩擦和机器人模型；下游训练仍随机化地形、摩擦与外力。
 - **结果按论文协议解读：** 论文和项目页数据是研究结果，不构成其他硬件平台的性能保证。
 
+### 原文核对：证据与适用边界
+
+作者用 6.5 分钟真实本体观测训练残差模型；重置时的支撑接触误差须与执行器动力学误差区分。
+
+模型未涵盖执行器耦合和电机温度依赖，不能用同一残差覆盖全部硬件状态。
+
 ## 关联页面
 
 - [Sim2Real](../concepts/sim2real.md)
@@ -140,6 +151,8 @@ Contact-UAN 对 [执行器网络](../concepts/implicit-explicit-actuator-modelin
 - [Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)：对照仿真与真实环境的迁移验证。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-190.md)
 
 - [Contact-UAN 论文来源](../../sources/papers/contact_uan_arxiv_2610_18991.md)
 - [Contact-UAN 项目页核查](../../sources/sites/contact-uan-csail-mit-edu.md)

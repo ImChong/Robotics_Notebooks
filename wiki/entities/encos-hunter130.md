@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, hardware, open-source, encos, encostech, ros2, isaac-lab, deployment, locomotion, bridgedp]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 related:
   - ./humanoid-robot.md
   - ./open-source-humanoid-hardware.md
@@ -12,7 +12,10 @@ related:
   - ../concepts/sim2real.md
   - ../tasks/locomotion.md
   - ../concepts/ros2-basics.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-143.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-143.md
   - ../../sources/repos/hunter130_collection.md
   - ../../sources/sites/encos.cn.md
 summary: "EncosTech Hunter V2（EC H130-V2）130 cm 级开源人形：CERN-OHL 硬件、Encos 驱动/关节 SDK、Isaac Lab PPO+AMP 训练与 ROS 2 Jazzy ONNX 部署，聚合入口 hunter130_collection。"
@@ -117,8 +120,16 @@ flowchart LR
 
 ## 参考来源
 
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-143.md)
+
 - [sources/repos/hunter130_collection.md](../../sources/repos/hunter130_collection.md)
 - [sources/sites/encos.cn.md](../../sources/sites/encos.cn.md)
+
+### 原文核对：证据与适用边界
+
+硬件仓提供 25 DoF 机器人描述、机械与电气资料；训练和部署软件是另一个发布入口。
+
+Git LFS 中的机械模型、装配手册不是已训练控制策略。
 
 ## 关联页面
 

@@ -4,7 +4,7 @@ type: entity
 project_id: sando
 tags: [paper, repo, uav, multirotor, trajectory-planning, obstacle-avoidance, safety, ros2, mit-acl, mit]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-12
 arxiv: "2604.07599"
 project: https://kotakondo.github.io/projects/sando/
 code: https://github.com/mit-acl/sando
@@ -15,10 +15,12 @@ related:
   - ./px4-autopilot.md
   - ../overview/multirotor-simulation-planning-control-stack.md
 sources:
+  - ../../sources/papers/inbound200-20261212-271-paper-sando.md
   - ../../sources/papers/sando_arxiv_2604_07599.md
   - ../../sources/sites/sando-project.md
   - ../../sources/repos/sando.md
 summary: "SANDO（arXiv:2604.07599 v3，MIT ACL）：以时空安全飞行走廊和硬约束 MIQP 处理动态未知环境中的四旋翼规划；定理保证依赖有界障碍运动、估计误差与跟踪误差等假设，真机实验需与形式保证分开解读。"
+original: ../../sources/papers/inbound200-20261212-271-paper-sando.md
 ---
 
 # SANDO：动态未知环境中的安全轨迹规划
@@ -39,7 +41,7 @@ summary: "SANDO（arXiv:2604.07599 v3，MIT ACL）：以时空安全飞行走廊
 | AEKF | Adaptive Extended Kalman Filter | 估计和预测动态障碍状态的自适应扩展卡尔曼滤波器 |
 | T-RO | IEEE Transactions on Robotics | 作者主页和代码 README 标注的期刊状态 |
 
-## 核心信息
+## 核心原理：核心信息
 
 | 项 | 内容 |
 |----|------|
@@ -140,6 +142,10 @@ sequenceDiagram
 4. **安全读法：** 定理依赖速度、尺寸、估计与跟踪边界；作者明确指出这些条件未在真实平台上被完全满足。
 5. **复现判断：** 源码、仿真与 ROS 2 Humble 入口公开；优化器许可及硬件接口是实际复现前置条件。
 
+## 工程实践
+
+定理 1 是有限时域的条件性结论，论文讨论明确移动子目标没有递归可行性保证。
+
 ## 关联页面
 
 - [EGO-Planner Swarm](./ego-planner-swarm.md) — B-spline 局部规划与多机扩展
@@ -150,6 +156,8 @@ sequenceDiagram
 - [Robot Navigation Workflow · 机器人导航与路径执行](../methods/robot-navigation-workflow.md)：该系统将动态障碍物自适应状态估计、全局引导与局部轨迹优化串联为无人机在未知动态环境中的闭环导航流程。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-271-paper-sando.md)：定理 1 是有限时域的条件性结论，论文讨论明确移动子目标没有递归可行性保证。动态障碍速度、估计误差、跟踪误差有界等假设在论文硬件中也没有精确满足，不能把仿真或演示结果当安全认证。
 
 - [SANDO 论文来源归档](../../sources/papers/sando_arxiv_2604_07599.md)
 - [SANDO 项目页归档](../../sources/sites/sando-project.md)

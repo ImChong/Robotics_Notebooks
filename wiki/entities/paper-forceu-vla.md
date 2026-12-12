@@ -7,13 +7,16 @@ tags:
   - force
   - ultrasound
 status: complete
-updated: 2026-09-27
+updated: 2026-12-12
 arxiv: "2608.15009"
 code: https://github.com/VMVLab/ForceU-VLA
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part4-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-227.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-227.md
   - ../../sources/papers/forceu-vla_arxiv_2608_15009.md
   - ../../sources/repos/forceu-vla.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part4.md
@@ -88,12 +91,28 @@ sequenceDiagram
 2. 开源结论：**已开源** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [第四篇技术地图](../overview/vla-weekly-trends-2026-08-10-part4-technology-map.md)。
 
+## 工程实践
+
+比较研究结果时分开报告规划用步数、力跟踪与图像评估。
+
+## 局限与风险
+
+实验不能替代临床验证；不提供操作或诊断建议。
+
+### 原文核对：证据与适用边界
+
+表 1 衡量完成五种任务所用扫描步数，不是临床诊断准确率。
+
+实验不能替代临床验证；不提供操作或诊断建议。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
 - [一周 VLA 趋势技术地图（第四篇）](../overview/vla-weekly-trends-2026-08-10-part4-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-227.md)
 
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part4.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part4.md)
 - [arXiv:2608.15009](https://arxiv.org/abs/2608.15009)

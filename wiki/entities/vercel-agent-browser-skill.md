@@ -10,7 +10,7 @@ tags:
   - vercel
   - open-source
 status: complete
-updated: 2026-09-30
+updated: 2026-12-12
 related:
   - ./browserskill.md
   - ./agent-reach.md
@@ -20,9 +20,11 @@ related:
   - ../concepts/llm-wiki-karpathy.md
   - ../../schema/ingest-workflow.md
 sources:
+  - ../../sources/repos/inbound200-20261212-305-vercel-agent-browser-skill.md
   - ../../sources/repos/vercel-labs-agent-browser.md
   - ../../sources/sites/skills-sh-agent-browser.md
 summary: "agent-browser 是 Vercel Labs 的 Rust 浏览器自动化 CLI：CDP + 无障碍树 @eN 引用；Agent Skill 为 stub，真实工作流经 agent-browser skills get 与安装版本同步，含 Electron/Slack/dogfood 等专项。"
+original: ../../sources/repos/inbound200-20261212-305-vercel-agent-browser-skill.md
 ---
 
 # agent-browser（Vercel Labs Skill）
@@ -48,7 +50,7 @@ summary: "agent-browser 是 Vercel Labs 的 Rust 浏览器自动化 CLI：CDP + 
 - **与 Agent Reach 分工：** [Agent Reach](agent-reach.md) 聚合 **只读 CLI/MCP 检索**；本工具做 **交互与 DOM 级操作**。
 - **技能分发：** 经 [find-skills](find-skills-skill.md) 同一 `npx skills` 生态安装；README 宣称优先于 harness 内置 browser 工具。
 
-## 核心结构
+## 核心原理：核心结构
 
 | 层次 | 内容 |
 |------|------|
@@ -102,6 +104,8 @@ sequenceDiagram
 - [智能体技能封装](../methods/agent-skill-packaging.md)：了解任务指引、可复用资源与边界。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/repos/inbound200-20261212-305-vercel-agent-browser-skill.md)：固定 README 和同版 Skill 文档描述：快照给出当时元素引用，页面导航或 DOM 改变后应重新取快照；复核重点是普通 UI 验收语义。快照仅代表采样时页面结构，不证明操作已生效，也不涵盖认证绕过或安全测试。
 
 - [agent-browser 仓库归档（本站）](../../sources/repos/vercel-labs-agent-browser.md)
 - [skills.sh 页核查](../../sources/sites/skills-sh-agent-browser.md)

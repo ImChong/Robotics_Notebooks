@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, iros, vla, world-model, humanoid, manipulation, embodied-ai]
 status: complete
-updated: 2026-09-25
+updated: 2026-12-12
 related:
   - ../entities/paper-geovla.md
   - ../entities/paper-shallow-pi.md
@@ -13,7 +13,10 @@ related:
   - ../concepts/world-action-models.md
   - ../tasks/loco-manipulation.md
   - ../queries/vla-deployment-guide.md
+original:
+  - ../../sources/blogs/next200-health-315.md
 sources:
+  - ../../sources/blogs/next200-health-315.md
   - ../../sources/blogs/wechat_ai_tech_review_iros_2026_six_trends_2026-09-25.md
   - ../../sources/papers/iros_2026_ai_tech_review_six_trends_cited_papers_catalog.md
 summary: "AI科技评论 · IROS 2026（1933 篇）六趋势：AI 嵌入传统栈、VLA 补短板、中间层复兴、Manipulation、loco-manipulation、WM 向控制过渡；代表论文索引 + 2 新建实体。"
@@ -26,6 +29,10 @@ summary: "AI科技评论 · IROS 2026（1933 篇）六趋势：AI 嵌入传统�
 ## 一句话观点
 
 **大模型没有「吃掉」机器人学——学习、感知、规划、控制与操作以更高密度交织；VLA 从 scaling 转向效率/几何/记忆/系统壳，World Model 仍少（~1%）但更贴近控制环。**
+
+## 一句话定义
+
+将媒体的多标签会议观察与可单独验证的论文结果分开。
 
 ## 英文缩写速查
 
@@ -117,7 +124,22 @@ flowchart TB
 - [VLA](../methods/vla.md)
 - [loco-manipulation](../tasks/loco-manipulation.md)
 
+## 为什么重要
+
+将媒体的多标签会议观察与可单独验证的论文结果分开。
+
+## 核心原理
+
+原刊用多标签描述议程，机器人学习约 809 篇与导航约 564 篇可重叠；论文案例和会议总体比例不能互相代替。
+
+## 工程实践
+
+拿会议趋势做路线选择时，同时查原论文协议和分类是否重叠。
+
 ## 参考来源
+
+- [原文核对](../../sources/blogs/next200-health-315.md)
+- 原刊用多标签描述议程，机器人学习约 809 篇与导航约 564 篇可重叠；论文案例和会议总体比例不能互相代替。
 
 - [wechat_ai_tech_review_iros_2026_six_trends_2026-09-25.md](../../sources/blogs/wechat_ai_tech_review_iros_2026_six_trends_2026-09-25.md)
 - [iros_2026_ai_tech_review_six_trends_cited_papers_catalog.md](../../sources/papers/iros_2026_ai_tech_review_six_trends_cited_papers_catalog.md)

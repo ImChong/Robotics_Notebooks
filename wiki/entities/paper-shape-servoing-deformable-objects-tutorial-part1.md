@@ -5,7 +5,7 @@ tags:
   - deformable-manipulation
   - manipulation
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2610.40559"
 project_id: shape-servoing-deformable-objects-tutorial-part1
 related:
@@ -14,10 +14,12 @@ related:
   - ../methods/vla.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-rank500-360-shape-servoing-deformable-objects-tutorial-part1.md
   - ../../sources/papers/shape-servoing-deformable-objects-tutorial-part1_arxiv_2610_40559.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "可变形物体形状伺服教程（一）：基础原理（arXiv:2610.40559）：系统介绍基于形变雅可比矩阵的形状伺服方法，包括形状表示、离线估计、在线 Broyden 更新、闭环控制律及局部稳定性分析。使用双臂操作弹性杆的仿真实例解释完整控制流程。"
+original: ../../sources/papers/health-rank500-360-shape-servoing-deformable-objects-tutorial-part1.md
 ---
 
 # 可变形物体形状伺服教程（一）：基础原理
@@ -100,6 +102,20 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 工程实践
+
+控制前分析观测维数、执行自由度与局部条件数。
+
+## 局限与风险
+
+只在局部模型有效且秩不突变的区域成立，非任意变形的全局保证。
+
+## 一手资料复核
+
+表Ⅱ的局部收敛先决条件随雅可比秩与误差可控方向而变；已知满秩雅可比的特例可写成 0<αΔt<2。
+
+只在局部模型有效且秩不突变的区域成立，非任意变形的全局保证。
+
 ## 关联页面
 
 - [senlanke-weekly-2026-10-26-30-manipulation-technology-map](../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md)
@@ -107,6 +123,8 @@ flowchart TD
 - [vla](../methods/vla.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-360-shape-servoing-deformable-objects-tutorial-part1.md)
 
 - [shape-servoing-deformable-objects-tutorial-part1_arxiv_2610_40559.md](../../sources/papers/shape-servoing-deformable-objects-tutorial-part1_arxiv_2610_40559.md)
 - [wechat_senlanke_weekly_manipulation_2026-10-26_30.md](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md)

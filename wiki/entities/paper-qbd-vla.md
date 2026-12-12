@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/qbd_vla.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 summary: "QbD-VLA（arXiv:2610.38661）：QbD-VLA 用短程闭环成功率选择混合精度，考虑模块之间的相互影响。"
+original:
+  - ../../sources/papers/next500-20261212-rank-327.md
 ---
 
 # QbD-VLA（arXiv:2610.38661）
@@ -36,6 +38,14 @@ summary: "QbD-VLA（arXiv:2610.38661）：QbD-VLA 用短程闭环成功率选择
 |------|----------|----------|
 | QbD-VLA | Quantize by Doing: Task-Guided Mixed-Precision Quantization of Vision-Language-Action Models | 本文方法 / 基准的简称 |
 | VLA | Vision-Language-Action | 视觉–语言–动作策略 |
+
+## 工程实践
+
+量化降低权重位宽不保证设备吞吐收益；需连同原精度运行时与成功率一起核验。
+
+## 局限与风险
+
+量化降低权重位宽不保证设备吞吐收益；需连同原精度运行时与成功率一起核验。
 
 ## 为什么重要
 
@@ -107,3 +117,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.38661)
 - [https://github.com/jiuyixu25/QbD-VLA](https://github.com/jiuyixu25/QbD-VLA)
+
+
+## 一手证据核对：表 1、3–5 与量化配置迁移
+
+量化分配在 LIBERO-Spatial 选择后，表 1 复用配置比较四套任务；表 5 才把冻结配置移至 FR3 评测。
+
+量化降低权重位宽不保证设备吞吐收益；需连同原精度运行时与成功率一起核验。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-327.md)。

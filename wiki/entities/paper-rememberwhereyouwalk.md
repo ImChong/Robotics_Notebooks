@@ -23,6 +23,8 @@ sources:
   - ../../sources/sites/rememberwhereyouwalk.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "RememberWhereYouWalk（arXiv:2610.37203）：以位置索引的局部空间矩阵记忆替代单纯循环状态，在迷宫探索中保留离开视野的布局信息。"
+original:
+  - ../../sources/papers/next500-20261212-rank-337.md
 ---
 
 # RememberWhereYouWalk（arXiv:2610.37203）
@@ -38,6 +40,14 @@ summary: "RememberWhereYouWalk（arXiv:2610.37203）：以位置索引的局部�
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | RememberWhereYouWalk | Remember Where You Walk: Learning Spatial Memory for End-to-End Legged Robot Exploration | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+环境覆盖率与路径效率不是同一口径；不要从指定地图的探索估计未见地形的安全性。
+
+## 局限与风险
+
+环境覆盖率与路径效率不是同一口径；不要从指定地图的探索估计未见地形的安全性。
 
 ## 为什么重要
 
@@ -111,3 +121,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.37203)
 - [项目页](https://leonmgns.github.io/RememberWhereYouWalkWebiste/)
 - [https://github.com/LeonMGNS/RememberWhereYouWalk](https://github.com/LeonMGNS/RememberWhereYouWalk)
+
+
+## 一手证据核对：探索策略记忆消融、表 I–II
+
+研究用记忆支持足式探索；表 I 为训练共享参数，表 II 为奖励项，量化结果还按环境测试。
+
+环境覆盖率与路径效率不是同一口径；不要从指定地图的探索估计未见地形的安全性。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-337.md)。

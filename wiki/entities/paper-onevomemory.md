@@ -6,15 +6,17 @@ tags:
   - memory
   - long-horizon
 status: complete
-updated: 2026-09-19
+updated: 2026-12-12
 arxiv: "2608.08749"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md
 sources:
+  - ../../sources/papers/inbound200-20261212-254-paper-onevomemory.md
   - ../../sources/papers/onevomemory_arxiv_2608_08749.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
 summary: "为预训练机器人策略加入价值引导记忆模块：保存近期、高价值与重要状态变化，离线示范初始化、在线成败轨迹调整取舍，提升长时序任务阶段识别与防重复操作（EMR@ECCV 2026）。"
+original: ../../sources/papers/inbound200-20261212-254-paper-onevomemory.md
 ---
 
 # OnEvoMemory（arXiv:2608.08749）
@@ -104,6 +106,14 @@ flowchart TD
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [技术地图](../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 工程实践
+
+表 1 中冻结 QwenOFT 的 LIBERO-Long-10 均值分别为 86.2%、离线初始化 88.6%、加一轮在线更新 90.2%。RMBench 的 SwapT 对应 0%、8%、10%。
+
+## 局限与风险
+
+正向结果不代表基础策略权重做了更新；在更难任务上，加入记忆后的绝对成功率仍很有限。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
@@ -111,6 +121,8 @@ flowchart TD
 - [Generative World Models](../methods/generative-world-models.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-254-paper-onevomemory.md)：表 1 中冻结 QwenOFT 的 LIBERO-Long-10 均值分别为 86.2%、离线初始化 88.6%、加一轮在线更新 90.2%。RMBench 的 SwapT 对应 0%、8%、10%。正向结果不代表基础策略权重做了更新；在更难任务上，加入记忆后的绝对成功率仍很有限。
 
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part1.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md)
 - [arXiv:2608.08749](https://arxiv.org/abs/2608.08749)

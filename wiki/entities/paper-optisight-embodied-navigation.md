@@ -16,11 +16,17 @@ sources:
   - ../../sources/sites/optisight-iri-tr-26-02.md
   - ../../sources/repos/optisight-python-multimodal-cot.md
 summary: "OptiSight（arXiv:2608.23354，IRI-TR-26-02）：在 AI Habitat 中把 VLM 关键点语义推理与 Grounded-SAM、相机投影几何和确定性视觉伺服结合，目标是以有限状态 CoT 实现低开销的零样本室内导航。"
+original:
+  - ../../sources/papers/next500-20261212-rank-302.md
 ---
 
 # OptiSight：语义推理与几何控制结合的具身导航
 
 **OptiSight**（[arXiv:2608.23354](https://arxiv.org/abs/2608.23354)；IRI 技术报告 **IRI-TR-26-02**）是 CSIC-UPC 的室内具身导航框架：VLM 在关键决策点解释语义目标，Grounded-SAM 与相机投影几何将目标转为导航指令，连续运动交由确定性视觉伺服执行。
+
+## 一句话定义
+
+Qwen3.5-2B 与 Moondream2-2B 分别列于两个实验表，不同场景中失败率差异很大；恢复动作由语义推理与几何控制共同影响。
 
 ## 英文缩写速查
 
@@ -31,6 +37,10 @@ summary: "OptiSight（arXiv:2608.23354，IRI-TR-26-02）：在 AI Habitat 中把
 | FSM | Finite-State Machine | 管理语义决策和导航阶段的有限状态架构 |
 | SAM | Segment Anything Model | 与开放词汇检测组合的目标分割模型家族 |
 | IRI | Institut de Robòtica i Informàtica Industrial | CSIC-UPC 的工业机器人与计算机视觉研究所 |
+
+## 工程实践
+
+应对齐场景、传感与“成功”定义后比较同一设置；观察到无碰撞不代表成功到达。
 
 ## 为什么重要
 
@@ -116,3 +126,12 @@ sequenceDiagram
 - [论文 arXiv 页面](https://arxiv.org/abs/2608.23354) — 查看完整论文与版本信息
 - [IRI-TR-26-02 官方记录](https://www.iri.upc.edu/publications/show/3160) — 查看机构摘要和正式引用
 - [作者代码仓库](https://github.com/avanalperen/OptiSight-Python-Multimodal-CoT-for-Visual-Reasoning) — 查看当前实现和运行要求
+
+
+## 一手证据核对：表 I–II 与场景失败分析
+
+Qwen3.5-2B 与 Moondream2-2B 分别列于两个实验表，不同场景中失败率差异很大；恢复动作由语义推理与几何控制共同影响。
+
+应对齐场景、传感与“成功”定义后比较同一设置；观察到无碰撞不代表成功到达。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-302.md)。

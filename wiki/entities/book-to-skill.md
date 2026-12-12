@@ -8,12 +8,14 @@ tags:
   - knowledge-management
   - learning
 status: complete
-updated: 2026-10-19
+updated: 2026-12-12
 related:
   - ../concepts/llm-wiki-karpathy.md
   - ./get-it-study-companion.md
   - ./paper-wikiskill.md
+original: ../../sources/repos/rank500-20261212-462.md
 sources:
+  - ../../sources/repos/rank500-20261212-462.md
   - ../../sources/repos/virgiliojr94-book-to-skill.md
 summary: "book-to-skill 将技术书籍、文档目录或研究资料转换为符合 Agent Skills 标准的技能包，并以章节文件和术语、模式、速查资料支持代理按需读取；它适合资料级复用，与 LLM Wiki 的跨来源持续策展互补。"
 ---
@@ -103,6 +105,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/repos/rank500-20261212-462.md)
+
 - [book-to-skill 仓库归档](../../sources/repos/virgiliojr94-book-to-skill.md)
 - [项目 README](https://github.com/virgiliojr94/book-to-skill/blob/master/README.md)
 - 源码核对（2026-11-02）：virgiliojr94/book-to-skill@e7bb659，读过 docs/architecture.md、book_to_skill/__main__.py、book_to_skill/cli.py、book_to_skill/utils.py（main、parse_arguments、resolve_input_files、extract_single_file 的 PDF 分支等段）；grep 过 pyproject.toml、book_to_skill/config.py、SKILL.md（仅 Step 标题）；时序图依据以上文件，未运行代码。
@@ -120,3 +124,24 @@ sequenceDiagram
 
 - [book-to-skill 使用说明](https://github.com/virgiliojr94/book-to-skill/blob/master/docs/usage.md)
 - [book-to-skill 性能测量](https://github.com/virgiliojr94/book-to-skill/blob/master/docs/performance.md)
+
+
+## 核心原理
+
+生成物拆成常驻 SKILL.md 和按需载入的章节，另有术语表、模式索引及速查清单。
+
+
+## 原文边界核对
+
+生成物拆成常驻 SKILL.md 和按需载入的章节，另有术语表、模式索引及速查清单。
+
+模型抽取不能替代原书；核查引用、章号和授权，不用输出长度判断抽取质量。
+
+## 工程实践
+
+模型抽取不能替代原书；核查引用、章号和授权，不用输出长度判断抽取质量。
+
+
+## 局限与风险
+
+模型抽取不能替代原书；核查引用、章号和授权，不用输出长度判断抽取质量。

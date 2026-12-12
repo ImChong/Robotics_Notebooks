@@ -2,7 +2,7 @@
 type: entity
 tags: [biped, education, open-source, arduino, 3d-printing]
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 project_id: otto-diy-biped
 code: https://github.com/OttoDIY/OttoDIYLib
 summary: "Otto DIY：面向教育的低成本 Arduino 兼容开源双足机器人，全 3D 打印，4 舵机基本版，Blockly 图形编程，MIT/GPL 为主。"
@@ -11,7 +11,10 @@ related:
   - ./open-source-humanoid-hardware.md
   - ../overview/robot-open-source-wechat-githubstore-18-projects.md
   - ../overview/open-source-buildable-humanoids-19-technology-map.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-162.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-162.md
   - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
   - ../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
 ---
@@ -41,6 +44,10 @@ sources:
 - Arduino 兼容，结构件全 3D 打印；基本版使用 4 个舵机控制腿部，可扩展传感器和表情模块。
 - 提供完整 3D 文件、Arduino 库（OttoDIYLib）、Blockly 图形化编程、教程和纸模；衍生版本 Otto Ninja 支持行走+滚动。
 - GitHub 上有多个活跃仓库（OttoDIYLib、OttoDIY 组织、Open-Hardware-Leaders/OttoDIY），许可证以 MIT/GPL 为主。
+
+## 核心原理
+
+官方主要面向 Arduino Nano 系列；其他微控制器适配为可能，ESP32 仍标开发中。
 
 ## 工程实践
 
@@ -96,6 +103,12 @@ sequenceDiagram
 - 本页仅基于一篇第三方公众号文章，规格数字可能随版本变化。
 - 仓库迁移、分叉和许可证以官方当前状态为准。
 
+### 原文核对：证据与适用边界
+
+官方主要面向 Arduino Nano 系列；其他微控制器适配为可能，ESP32 仍标开发中。
+
+库的示例并不验证全部 DIY 机构和改装件。
+
 ## 关联页面
 
 - [humanoid-robot](./humanoid-robot.md)
@@ -109,5 +122,7 @@ sequenceDiagram
 - [OttoDIY 组织](https://github.com/OttoDIY)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-162.md)
 
 - [wechat_githubstore_18_open_source_robot_projects.md](../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md)

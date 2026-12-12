@@ -12,7 +12,7 @@ tags:
   - unreal-engine
   - open-source
 status: complete
-updated: 2026-09-30
+updated: 2026-12-12
 related:
   - ./superpowers-obra.md
   - ./cli-anything.md
@@ -23,7 +23,10 @@ related:
   - ../concepts/agentic-coding-software-fundamentals.md
   - ../concepts/llm-wiki-karpathy.md
   - ../overview/racing-drift-rl-open-source-landscape.md
+original:
+  - ../../sources/repos/next500-20261212-0120-claude-code-game-studios.md
 sources:
+  - ../../sources/repos/next500-20261212-0120-claude-code-game-studios.md
   - ../../sources/repos/claude_code_game_studios.md
 summary: "Claude Code Game Studios（Donchitos）是可克隆的 Claude Code 游戏工作室模板：49 子代理、74 slash skills、hooks 与路径规则，经 project.yaml 的 modes.rigor 调节 GDD/QA/评审重量；强调人决策与可视化 QA 证据，覆盖 Godot/Unity/UE5 引擎专家代理。"
 ---
@@ -55,7 +58,7 @@ summary: "Claude Code Game Studios（Donchitos）是可克隆的 Claude Code 游
 - **Rigor 是可测的工程旋钮：** README 公开 **首行游戏代码前的文档成本** 与 **盲评游玩质量** 叙事——对「agent 写文档是否值得」给出 **可讨论的数据点**，与 [Agentic Coding 时代的软件工程基础](../concepts/agentic-coding-software-fundamentals.md) 的 **取舍语言** 同构：流程不是越重越好。
 - **视觉 QA 与机器人可视化：** 要求 **跑起来并截图** 才关故事，与 sim/teleop 里「日志通过 ≠ 行为正确」的判断一致；适合作为 **agent 交付可观测性** 的参考模式（证据目录 `production/qa/evidence/`）。
 
-## 核心结构
+## 核心原理：协作结构
 
 | 层次 | 内容 |
 |------|------|
@@ -185,6 +188,8 @@ sequenceDiagram
 - [智能体技能封装](../methods/agent-skill-packaging.md)：了解任务指引、可复用资源与边界。
 
 ## 参考来源
+
+- [固定原文核对](../../sources/repos/next500-20261212-0120-claude-code-game-studios.md)：同一游戏简报的作者示例中，最轻和标准流程写代码前分别产出 1 份与 30 份文档；标准流程在该次试玩评审未胜出。README 仍要求视觉改动保存实际观察记录，不能用语法检查替代。
 
 - [Claude Code Game Studios 仓库源归档（本站）](../../sources/repos/claude_code_game_studios.md)
 - [Donchitos/Claude-Code-Game-Studios（GitHub）](https://github.com/Donchitos/Claude-Code-Game-Studios)

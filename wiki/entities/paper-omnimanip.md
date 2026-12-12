@@ -10,6 +10,8 @@ related:
 sources:
   - ../../sources/blogs/wechat_lumina_embodied_practice_part2_code_as_policy_2026-09-20.md
 summary: "OmniManip（arXiv:2501.03841）：3D 感知与 LLM 结合的操作规划。"
+original:
+  - ../../sources/papers/next500-20261212-rank-296.md
 ---
 
 # OmniManip
@@ -28,6 +30,18 @@ summary: "OmniManip（arXiv:2501.03841）：3D 感知与 LLM 结合的操作规�
 | LLM | Large Language Model | 大语言模型 |
 | IL | Imitation Learning | 模仿学习 |
 | BC | Behavior Cloning | 行为克隆 |
+
+## 为什么重要
+
+OmniManip 把物体中心交互几何与抓取后位姿约束用于开放词汇操作；任务描述与接触执行是相继阶段。
+
+## 工程实践
+
+比较时固定视觉信息、抓取成功和操作成功的分母；开放词汇不等于任意物体与指令均可执行。
+
+## 局限与风险
+
+比较时固定视觉信息、抓取成功和操作成功的分母；开放词汇不等于任意物体与指令均可执行。
 
 ## 流程总览
 
@@ -95,3 +109,12 @@ OmniManip 延续 VoxPoser 之后 3D+LLM 线。
 ## 推荐继续阅读
 
 - [arXiv:2501.03841](https://arxiv.org/abs/2501.03841)
+
+
+## 一手证据核对：方法、仿真与真实机器人评测
+
+OmniManip 把物体中心交互几何与抓取后位姿约束用于开放词汇操作；任务描述与接触执行是相继阶段。
+
+比较时固定视觉信息、抓取成功和操作成功的分母；开放词汇不等于任意物体与指令均可执行。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-296.md)。

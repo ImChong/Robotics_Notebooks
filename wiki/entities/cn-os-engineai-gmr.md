@@ -1,13 +1,16 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original:
+  - ../../sources/repos/next500-20261212-0123-cn-os-engineai-gmr.md
 sources:
+  - ../../sources/repos/next500-20261212-0123-cn-os-engineai-gmr.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/gmr.md
   - ../../sources/repos/cn_os_engineai_gmr.md
@@ -112,6 +115,8 @@ sequenceDiagram
 - [GMR 动作重定向](../methods/motion-retargeting-gmr.md)：对照跨本体的运动映射。
 
 ## 参考来源
+
+- [固定原文核对](../../sources/repos/next500-20261212-0123-cn-os-engineai-gmr.md)：此分支显式支持 PM01 与 T800；BVH 路线逐帧给重定向器，导出的 pkl 包含根位姿与关节运动，需按目标模型核对顺序。
 
 - [EngineAI GMR 源码归档](../../sources/repos/cn_os_engineai_gmr.md)（<https://github.com/engineai-robotics/GMR>）
 

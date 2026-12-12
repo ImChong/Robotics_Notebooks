@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-491.md
 sources:
+  - ../../sources/repos/rank500-20261212-491.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/deepthinkvla.md
 summary: "面壁智能 开源项目 DeepThinkVLA（VLA/操作模型）：模型在视觉与语言输入到动作输出之间加入与任务执行相关的推理过程，使复杂操作中的目标、状态和动作序列能够显式关联。…"
@@ -44,6 +46,12 @@ institutions:
 | 类别 | VLA/操作模型 |
 | 官方组织 | https://github.com/OpenBMB |
 
+## 原文边界核对
+
+训练说明将产生推理与动作的 SFT 冷启动和基于稀疏成功奖励的 GRPO 后训练分开；LIBERO Plus 有独立评测仓。
+
+不能把验证时策略收益归因于新增某一模块而不检查训练数据、基线和消融。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `DeepThinkVLA` 仓库并核对 README 许可与依赖。
@@ -53,7 +61,7 @@ institutions:
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 源码运行时序图
 
@@ -101,6 +109,8 @@ sequenceDiagram
 - [机器人策略学习流程](../methods/robot-policy-learning.md)：对照策略输入、训练与评估。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-491.md)
 
 - [DeepThinkVLA 源码归档](../../sources/repos/deepthinkvla.md)（<https://github.com/OpenBMB/DeepThinkVLA>）
 

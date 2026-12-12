@@ -6,7 +6,7 @@ tags:
   - locomotion
   - control
 status: complete
-updated: 2026-10-30
+updated: 2026-12-12
 arxiv: "2610.39327"
 project: https://kyry.me/sonic-k1
 code: https://github.com/Kyk0/sonic-k1
@@ -17,12 +17,14 @@ related:
   - ../concepts/motion-retargeting.md
   - ../overview/embodied-station-2026-10-30-28-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-rank500-365-sonic-k1.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
   - ../../sources/papers/sonic_k1_arxiv_2610_39327.md
   - ../../sources/repos/sonic_k1.md
   - ../../sources/sites/sonic-k1.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 summary: "SONIC-K1（arXiv:2610.39327）：SONIC-K1 将全身跟踪迁移到 Booster K1，提供策略与评测线索。"
+original: ../../sources/papers/health-rank500-365-sonic-k1.md
 ---
 
 # SONIC-K1（arXiv:2610.39327）
@@ -92,6 +94,20 @@ sequenceDiagram
 2. 核心机制：SONIC-K1 将全身跟踪迁移到 Booster K1，提供策略与评测线索。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+同步记录不同失败定义、硬件控制时延与动作类别。
+
+## 局限与风险
+
+真实 K1 只做作者列出的示例初试，不能把仿真高成功率转写为硬件结果。
+
+## 一手资料复核
+
+文中区分根部与末端高度容差的官方判据与只计起身稳定的 No-fall；延迟鲁棒性是另设仿真扰动组。
+
+真实 K1 只做作者列出的示例初试，不能把仿真高成功率转写为硬件结果。
+
 ## 关联页面
 
 - [locomotion](../tasks/locomotion.md)
@@ -101,6 +117,8 @@ sequenceDiagram
 - [embodied-station-2026-10-30-28-papers-technology-map](../overview/embodied-station-2026-10-30-28-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-365-sonic-k1.md)
 
 - [sonic_k1_arxiv_2610_39327.md](../../sources/papers/sonic_k1_arxiv_2610_39327.md)
 - [wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)

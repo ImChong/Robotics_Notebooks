@@ -15,6 +15,8 @@ sources:
   - ../../sources/repos/barabasi-networkdesign.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-09-04.md
 summary: "Design Principles for Reproducible Networks（arXiv:2609.03852，CEU/Northeastern）：用 design set + Unigraphical Design Theorem 判断局部约束何时保证唯一装配，否则走 guided assembly；应用于 3618 个系统并用 3D 打印验证；Barabasi-Lab/NetworkDesign 已开源。"
+original:
+  - ../../sources/papers/next500-20261212-rank-289.md
 ---
 
 # 可复现网络的设计原则
@@ -33,6 +35,10 @@ summary: "Design Principles for Reproducible Networks（arXiv:2609.03852，CEU/N
 | UA | Unigraphical Assembly | 约束已唯一确定结构 |
 | GA | Guided Assembly | 用时间顺序拆成可唯一步骤 |
 | CEU | Central European University | 第一作者单位 |
+
+## 核心原理
+
+补充表 S1 对每个组定义节点与边含义，S2 比较一个指定网络在标准模型中的恢复情况；结构一致性依赖观察口径。
 
 ## 为什么重要
 
@@ -136,3 +142,12 @@ sequenceDiagram
 
 - [arXiv:2609.03852](https://arxiv.org/abs/2609.03852)
 - [NetworkDesign GitHub](https://github.com/Barabasi-Lab/NetworkDesign)
+
+
+## 一手证据核对：复现原则、补充表 S1–S2
+
+补充表 S1 对每个组定义节点与边含义，S2 比较一个指定网络在标准模型中的恢复情况；结构一致性依赖观察口径。
+
+比较时对齐采样、图构建和预处理流程；不能把关联图复现性解释成因果关系验证。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-289.md)。

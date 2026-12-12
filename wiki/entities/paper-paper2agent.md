@@ -17,6 +17,8 @@ sources:
   - ../../sources/sites/paper2agent-ai.md
   - ../../sources/repos/paper2agent.md
 summary: "Paper2Agent 将论文、代码、数据和分析流程编译为可对话调用的 MCP server / paper skill，并用参考实现与示例结果验证生成工具；自动验证提高复用可信度，但不替代对新数据和科学结论的独立审查。"
+original:
+  - ../../sources/papers/next500-20261212-rank-308.md
 ---
 
 # Paper2Agent：把研究论文编译成可调用的 AI agent
@@ -35,6 +37,10 @@ summary: "Paper2Agent 将论文、代码、数据和分析流程编译为可对�
 | LLM | Large Language Model | 负责理解请求、规划步骤并调用生成工具的模型 |
 | API | Application Programming Interface | 被包装进 MCP 工具的原有代码接口或服务接口 |
 | RAG | Retrieval-Augmented Generation | 以论文、补充材料与代码作为可检索依据；仅检索本身不等于能执行方法 |
+
+## 工程实践
+
+转用于机器人数采或标定宜记录输入、输出、依赖与人工审核权限；本文不保存领域案例步骤，也未运行任何原始软件。
 
 ## 为什么重要
 
@@ -152,3 +158,12 @@ sequenceDiagram
 - [Nature 论文](https://www.nature.com/articles/s41586-026-11044-y)
 - [Paper2Agent GitHub 仓库](https://github.com/jmiao24/Paper2Agent)
 - [Paper2Agent 在线入口](https://paper2agent.ai/)
+
+
+## 一手证据核对：Nature 正文 Fig. 1、Methods 和 Discussion
+
+论文把来源确认、环境隔离、工具测试和封装区分为阶段；作者报告示例中的自动工具测试，但一次读通论文不等于工具可跨环境复现。
+
+转用于机器人数采或标定宜记录输入、输出、依赖与人工审核权限；本文不保存领域案例步骤，也未运行任何原始软件。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-308.md)。

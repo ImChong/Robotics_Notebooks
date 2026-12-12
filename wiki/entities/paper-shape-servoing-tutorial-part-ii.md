@@ -6,7 +6,7 @@ tags:
   - humanoid
   - tutorial
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 arxiv: "2611.03825"
 project: https://nachocz.github.io/tutorial_on_shape_servoing_of_deformable_objects/
 code: https://github.com/nachocz/tutorial_on_shape_servoing_of_deformable_objects
@@ -17,12 +17,14 @@ related:
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
 sources:
+  - ../../sources/papers/health-rank500-361-shape-servoing-tutorial-part-ii.md
   - ../../sources/papers/shape_servoing_tutorial_part_ii_arxiv_2611_03825.md
   - ../../sources/repos/shape_servoing_tutorial_part_ii.md
   - ../../sources/sites/shape-servoing-tutorial-part-ii.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "Shape Servoing Tutorial Part II（arXiv:2611.03825）：从变形雅可比的奇异值分析出发，解释可控性、可观测性与机械失稳；配套教程和交互演示，适合梳理双臂柔性物体形状控制的适用边界。"
+original: ../../sources/papers/health-rank500-361-shape-servoing-tutorial-part-ii.md
 ---
 
 # Shape Servoing Tutorial Part II（arXiv:2611.03825）
@@ -92,6 +94,20 @@ sequenceDiagram
 2. 核心机制：从变形雅可比的奇异值分析出发，解释可控性、可观测性与机械失稳；配套教程和交互演示，适合梳理双臂柔性物体形状控制的适用边界。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+把主要方向的子空间与单一奇异向量可重复性分开。
+
+## 局限与风险
+
+单个估计是当前机器人—物体构型附近的局部关系。
+
+## 一手资料复核
+
+示例用 SVD 的输入方向表示多轴夹爪协调动作、输出方向表示独立形状变化；相近奇异值对应的单个方向可能不稳定。
+
+单个估计是当前机器人—物体构型附近的局部关系。
+
 ## 关联页面
 
 - [locomotion](../tasks/locomotion.md)
@@ -100,6 +116,8 @@ sequenceDiagram
 - [embodied-station-2026-11-04-57-papers-technology-map](../overview/embodied-station-2026-11-04-57-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-361-shape-servoing-tutorial-part-ii.md)
 
 - [shape_servoing_tutorial_part_ii_arxiv_2611_03825.md](../../sources/papers/shape_servoing_tutorial_part_ii_arxiv_2611_03825.md)
 - [wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)

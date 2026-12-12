@@ -29,6 +29,8 @@ sources:
   - ../../sources/papers/gm_loco_arxiv_2609_10286.md
   - ../../sources/sites/humanoid-gm-loco.md
 summary: "GM-Loco（arXiv:2609.10286，Georgia Tech/Northeastern）：3D RFT 颗粒接触 + Isaac Lab/Warp 训练 + VAE Teacher-Student 地形刚度估计；Unitree G1 在玄武岩/干沙/海滩沙走跑至 2.5 m/s；代码待发布。"
+original:
+  - ../../sources/papers/next500-20261212-rank-240.md
 ---
 
 # GM-Loco：颗粒介质上的地形自适应人形 locomotion
@@ -201,3 +203,12 @@ GM-Loco 表明：**训练期显式 3D 颗粒力学 + 推理期本体历史估计
 - [arXiv:2609.10286](https://arxiv.org/abs/2609.10286)
 - [GM-Loco 项目页（视频与超参表）](https://humanoid-gm-locomotion.github.io/HUMANOID-GM/)
 - [Simulating Robotic Locomotion in Sand: RFT-SiM（arXiv:2606.19504）](https://arxiv.org/abs/2606.19504) — MuJoCo 3D RFT 开源实现，颗粒接触建模相关线
+
+
+## 一手证据核对：表 I–II 与颗粒仿真评测段
+
+表 I 把训练用接触模型与测试用 MPM 颗粒仿真区分开，以粗糙地形、平地及深砂中路径误差与任务成功分别评估；表 II 又改变颗粒材料。
+
+同口径比较应固定仿真测试材质、深度及地形；颗粒接触模型收益不是所有松散地面上的实机保证。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-240.md)。

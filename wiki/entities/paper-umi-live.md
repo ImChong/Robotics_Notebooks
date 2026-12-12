@@ -6,7 +6,7 @@ tags:
   - data-collection
   - evaluation
 status: complete
-updated: 2026-10-30
+updated: 2026-12-12
 arxiv: "2610.39385"
 project: https://umi-live.github.io/
 code: https://github.com/AfterQuery-Research/umi-live
@@ -19,12 +19,14 @@ related:
   - ../tasks/bimanual-manipulation.md
   - ../overview/embodied-station-2026-10-30-28-papers-technology-map.md
 sources:
+  - ../../sources/papers/inbound200-20261212-287-paper-umi-live.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/papers/umi_live_arxiv_2610_39385.md
   - ../../sources/repos/umi_live.md
   - ../../sources/sites/umi-live.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 summary: "UMI-Live（arXiv:2610.39385）：UMI-Live 集成相机、激光惯性定位和异步重建，连接手持采集、数据处理与策略训练。"
+original: ../../sources/papers/inbound200-20261212-287-paper-umi-live.md
 ---
 
 # UMI-Live（arXiv:2610.39385）
@@ -95,6 +97,14 @@ sequenceDiagram
 2. 核心机制：UMI-Live 集成相机、激光惯性定位和异步重建，连接手持采集、数据处理与策略训练。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+表 2 是双 i2RT YAM 将六个橙子全部入碗的单个物理任务；π0.5 的 95/5 和 90/10 UMI／遥操混合成功 9/10 和 10/10。
+
+## 局限与风险
+
+没有 UMI-only 与遥操-only 对照，每条件十次单种子，不宜分离数据源贡献，更不能称零目标机器人数据。
+
 ## 关联页面
 
 - [embodied-data-collection-four-layers-taxonomy](../concepts/embodied-data-collection-four-layers-taxonomy.md)
@@ -106,6 +116,8 @@ sequenceDiagram
 - [Query：具身大模型评测基准选型](../queries/embodied-eval-benchmark-selection-loop.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-287-paper-umi-live.md)：表 2 是双 i2RT YAM 将六个橙子全部入碗的单个物理任务；π0.5 的 95/5 和 90/10 UMI／遥操混合成功 9/10 和 10/10。没有 UMI-only 与遥操-only 对照，每条件十次单种子，不宜分离数据源贡献，更不能称零目标机器人数据。
 
 - [umi_live_arxiv_2610_39385.md](../../sources/papers/umi_live_arxiv_2610_39385.md)
 - [wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)

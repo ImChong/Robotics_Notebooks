@@ -7,7 +7,7 @@ tags:
   - manipulation
   - vla
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.12898"
 code: https://github.com/xinqiangyu/UniPart
 related:
@@ -17,10 +17,12 @@ related:
   - ../overview/vla-tamp-planning-11-papers-technology-map.md
   - ../queries/robot-perception-stack-selection-loop.md
 sources:
+  - ../../sources/papers/health-rank500-387-unipart.md
   - ../../sources/papers/unipart_arxiv_2609_12898.md
   - ../../sources/repos/unipart.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
 summary: "CLIP 文本条件化前馈 3D Transformer + LangPart-1M（8M 文本—部件对），面向开放词汇 3D 部件分割与语言条件抓取。"
+original: ../../sources/papers/health-rank500-387-unipart.md
 ---
 
 # UniPart（arXiv:2609.12898）
@@ -101,6 +103,20 @@ sequenceDiagram
 2. 开源结论：**已开源** — 以项目页实际链接为准（入库日 2026-09-14）。
 3. 横向对照见 [11 篇技术地图](../overview/vla-tamp-planning-11-papers-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 工程实践
+
+保持提示文本方式、转动设置及未见类别拆分一致。
+
+## 局限与风险
+
+部件分割分数不是抓取和操控成功。
+
+## 一手资料复核
+
+表2在 Objaverse-General 未见类别，用纯部件词提示时 mIoU 为45.23，带对象名时为41.46；两种提示是不同协议。
+
+部件分割分数不是抓取和操控成功。
+
 ## 关联页面
 
 - [11 篇技术地图](../overview/vla-tamp-planning-11-papers-technology-map.md)
@@ -110,6 +126,8 @@ sequenceDiagram
 - [机器人视觉感知栈选型闭环知识链](../queries/robot-perception-stack-selection-loop.md) — 本页属③层「3D 语义几何」一支，出的是部件级开放词汇接地
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-387-unipart.md)
 
 - [unipart_arxiv_2609_12898.md](../../sources/papers/unipart_arxiv_2609_12898.md)
 - [wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md](../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md)

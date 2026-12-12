@@ -2,7 +2,7 @@
 type: overview
 tags: [agibot, vla, manipulation, category-hub, survey]
 status: complete
-updated: 2026-06-26
+updated: 2026-12-12
 summary: "智元 2026-06 发布 · 04 语义执行基座 — GO-2 如何跨越语义规划与可执行动作之间的接口？"
 related:
   - ./agibot-june-2026-release-technology-map.md
@@ -10,6 +10,8 @@ related:
   - ../entities/go-2.md
   - ../methods/vla.md
   - ../entities/genie-sim-3.md
+original:
+  - ../../sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md
 sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md
 ---
@@ -17,6 +19,10 @@ sources:
 # 智元发布分类 04：语义执行基座
 
 > **分类页**：**04 语义到动作执行**；总地图见 [智元 2026-06 发布技术地图](./agibot-june-2026-release-technology-map.md)。
+
+## 一句话定义
+
+GO-2 位于理解任务与控制执行之间，不能替代低层运控。
 
 ## 英文缩写速查
 
@@ -61,7 +67,26 @@ flowchart LR
 - [VLA](../methods/vla.md)
 - [身体能力底座](./agibot-release-category-05-body-foundations.md)
 
+## 为什么重要
+
+GO-2 位于理解任务与控制执行之间，不能替代低层运控。
+
+## 核心原理
+
+原刊 GO-2 小节把低频高层动作意图与高频视觉对齐区分开来；BFM-2 单列为运动控制底座，不能把两者视为同一个控制接口。
+
+## 工程实践
+
+梳理作品时按高层指令、视觉修正和低层运控三个接口记录；性能数字必须回各自官方评测。
+
+## 局限与风险
+
+这里只核对作者策展原文，不新增对 GO-2 真机速度、成功率或开放权重的断言。
+
 ## 参考来源
+
+- [原文核对](../../sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md)
+- 原刊 GO-2 小节把低频高层动作意图与高频视觉对齐区分开来；BFM-2 单列为运动控制底座，不能把两者视为同一个控制接口。
 
 - [wechat_embodied_ai_lab_agibot_june_2026_release.md](../../sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md)
 

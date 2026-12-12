@@ -22,6 +22,8 @@ sources:
   - ../../sources/repos/robocombine_combinatorial_generalization.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "RoboCombine（arXiv:2610.15425）：把长程操作失败定位到子任务交接状态：分别统计有序成功率与交接成功率，区分理想触发与预测触发。"
+original:
+  - ../../sources/papers/next500-20261212-rank-345.md
 ---
 
 # RoboCombine（arXiv:2610.15425）
@@ -39,6 +41,14 @@ summary: "RoboCombine（arXiv:2610.15425）：把长程操作失败定位到子�
 | PRTI | Perturbed/Extended atomic Initial states | 扩展原子起始状态的训练策略（论文提出） |
 | SR | Success Rate | 成功率 |
 | IL | Imitation Learning | 模仿学习 |
+
+## 工程实践
+
+原文限定原子训练数据下的组合泛化；复测需分开任务顺序、进度与基础技能可靠性。
+
+## 局限与风险
+
+原文限定原子训练数据下的组合泛化；复测需分开任务顺序、进度与基础技能可靠性。
 
 ## 为什么重要
 
@@ -111,3 +121,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.15425)
 - [https://github.com/AutoLab-SAI-SJTU/RoboCombine](https://github.com/AutoLab-SAI-SJTU/RoboCombine)
+
+
+## 一手证据核对：表 1–4 与局限
+
+表 2 每项每法 20 回合，按顺序完成计成功；表 3 才在实机五回合统计均值进度，这不是同一成功口径。
+
+原文限定原子训练数据下的组合泛化；复测需分开任务顺序、进度与基础技能可靠性。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-345.md)。

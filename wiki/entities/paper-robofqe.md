@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, policy-evaluation, off-policy-evaluation, fitted-q-evaluation, offline-rl, libero, calvin, world-model, dinov3, uw-madison]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-12
 project_id: robofqe
 arxiv: "2610.18699"
 project: https://yfdeng.com/robofqe/
@@ -12,9 +12,11 @@ related:
   - ../comparisons/online-vs-offline-rl.md
   - ../entities/libero-benchmark.md
 sources:
+  - ../../sources/papers/inbound200-20261212-266-paper-robofqe.md
   - ../../sources/papers/robofqe_arxiv_2610_18699.md
   - ../../sources/sites/robofqe-project.md
 summary: "RoboFQE（arXiv:2610.18699）：在离线轨迹上做拟合 Q 评估，DINOv3 视觉编码 + 学得终端成功标注器，不做 rollout 即估计策略回报并保持排序；LIBERO ARE 2.3–5.6%，Long 上世界模型评估器 54–69%；真机 r=+0.90；项目页 Code coming soon。"
+original: ../../sources/papers/inbound200-20261212-266-paper-robofqe.md
 ---
 
 # RoboFQE：不跑 rollout，从离线轨迹评估视觉机器人策略
@@ -22,6 +24,10 @@ summary: "RoboFQE（arXiv:2610.18699）：在离线轨迹上做拟合 Q 评估�
 **RoboFQE 把「策略评估」当成离线策略评估（OPE）问题：在已有轨迹上用拟合 Q 评估（FQE）、预训练视觉编码器与一个终端成功标注器，直接估计目标策略的折扣回报并给多个策略排序，不需要新的真机/仿真 rollout，也不依赖逐帧生成的视频世界模型。**
 
 论文 *RoboFQE*（[arXiv:2610.18699](https://arxiv.org/abs/2610.18699)，[项目页](https://yfdeng.com/robofqe/)）。
+
+## 一句话定义
+
+将原先已有的离线轨迹用于拟合视觉 Q 值，不执行待测机器人策略也能估计它的相对或绝对表现。
 
 ## 英文缩写速查
 
@@ -141,6 +147,8 @@ flowchart TB
 - [机器人策略学习流程](../methods/robot-policy-learning.md)：了解任务、训练信号与策略评估。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-266-paper-robofqe.md)：§5 将价值误差和排序准确性区分：好的相对排序并不自动给出可用于部署阈值的绝对成功率；作者另以加入零成功率随机策略检查排序退化。离线数据覆盖不足或成功检测器标注错误时估计可能失准；研究未证实能可靠排序数据集中没有出现的任务。
 
 - [robofqe_arxiv_2610_18699.md](../../sources/papers/robofqe_arxiv_2610_18699.md) — 论文摘录与开源核查
 - [robofqe-project.md](../../sources/sites/robofqe-project.md) — 项目页归档

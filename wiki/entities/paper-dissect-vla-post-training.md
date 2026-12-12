@@ -2,14 +2,17 @@
 type: entity
 tags: ['paper', 'vla', 'rl', 'post-training', 'manipulation']
 status: complete
-updated: 2026-09-24
+updated: 2026-12-12
 arxiv: "2609.28161"
 related:
   - ../methods/vla.md
   - ../concepts/universal-post-training-robotics.md
   - ../tasks/manipulation.md
   - ../overview/embodied-13-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-210.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-210.md
   - ../../sources/papers/dissect-vla-post-training_arxiv_2609_28161.md
   - ../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md
 summary: "DissectVLA（arXiv:2609.28161）：把 VLA 优势引导后训练拆成 **构造 / 校准 / 利用** 三阶段，用离线诊断筛设计再少跑真机。"
@@ -92,6 +95,20 @@ flowchart TD
 2. 核心机制：Stage I：IQL + n-step TD 优势；Stage II：Value-based 分组校准（低 η²）；Stage III：连续 advantage weight（非 filter）。…
 3. 部署前核对任务协议与硬件条件，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+离线校准与成功率采用两套报告，保持优势和数据量对照。
+
+## 局限与风险
+
+不能将校准指标换算为相同幅度的真机收益。
+
+### 原文核对：证据与适用边界
+
+表 I 的 η² 是子任务解释的优势方差比例；表 II 则对每个条件每任务 20 次实机测试。
+
+不能将校准指标换算为相同幅度的真机收益。
+
 ## 关联页面
 
 - [Vla](../methods/vla.md)
@@ -100,6 +117,8 @@ flowchart TD
 - [Embodied 13 Papers Technology Map](../overview/embodied-13-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-210.md)
 
 - [13 篇盘点（公众号）](../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md)
 - [Dissecting Advantage-Guided Post-Training for Vision-Language-Action Policies](../../sources/papers/dissect-vla-post-training_arxiv_2609_28161.md)

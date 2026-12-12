@@ -7,14 +7,16 @@ tags:
   - session-replay
   - developer-tools
 status: complete
-updated: 2026-10-27
+updated: 2026-12-12
 project: https://entelligence.ai/agentplay
 code: https://github.com/Entelligence-AI/agentplay
 related:
   - ../concepts/agentic-coding-software-fundamentals.md
   - ../concepts/ai-agent-evaluation.md
   - ./open-code-review.md
+original: ../../sources/repos/rank500-g-452.md
 sources:
+  - ../../sources/repos/rank500-g-452.md
   - ../../sources/sites/entelligence-agentplay.md
   - ../../sources/repos/entelligence-agentplay.md
 summary: "AgentPlay 将 Claude Code、Codex、Cursor、Copilot 等 coding-agent 本地会话转成可回放的地图与时间线，便于检查执行过程；它是事后观察工具，不能替代测试与代码审查。"
@@ -112,6 +114,8 @@ sequenceDiagram
 图依据：Entelligence-AI/agentplay@71259d8，读过 `README.md`、`python/pyproject.toml`、`python/src/agentplay/__main__.py`、`cli.py`（cmd_build、cmd_view）、`pipeline.py`（build_all）、`server.py`（文件头 API 列表、do_GET 路由表、serve）、`discover.py`（函数签名）。`builder.py`、各 `parsers/*` 的解析细节与 `build_map` 内部未读；ST 读取索引一步依据 server.py 文档字符串推断。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/rank500-g-452.md)。导出 map 不等同于本地 viewer 展示：README 说明标题和部分详细内容只留本地，导出仍可能包含路径提示。 去标识规则不能作为零泄露保证；本次只核对公开文档，未读取或回放个人会话。
 
 - [Entelligence AgentPlay 项目页](../../sources/sites/entelligence-agentplay.md)
 - [Entelligence-AI/agentplay 源码仓](../../sources/repos/entelligence-agentplay.md)

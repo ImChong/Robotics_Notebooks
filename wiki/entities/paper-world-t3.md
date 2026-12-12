@@ -10,19 +10,38 @@ tags:
   - uic
   - brown
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.17434"
 project: https://adreamwu.github.io/World-T3/
 related:
   - ../methods/generative-world-models.md
   - ../concepts/video-as-simulation.md
 sources:
+  - ../../sources/papers/health-rank500-397-world-t3.md
   - ../../sources/papers/world_t3_arxiv_2610_17434.md
   - ../../sources/sites/world-t3.md
 summary: "World-T³ 通过测试时训练的位姿索引快速权重记忆，改善视频世界模型的长时重访一致性。"
+original: ../../sources/papers/health-rank500-397-world-t3.md
 ---
 
 # World-T³：测试时训练作为持久记忆
+
+## 一句话定义
+
+**World-T³** 是相机控制的视频世界模型：它在生成过程中将历史视觉特征写入快速权重，再按目标相机位姿读取，以改善场景重访一致性。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|---|---|---|
+| TTT | Test-Time Training | 推理期间更新记忆参数 |
+| RLS | Recursive Least Squares | 递归最小二乘，用于在线记忆更新 |
+| PSNR | Peak Signal-to-Noise Ratio | 评估重访视图的图像一致性 |
+| FPS | Frames Per Second | 每秒生成帧数 |
+
+## 为什么重要
+
+维持世界视频生成中的可回访场景记忆并降低去噪步数。
 
 ## 流程总览
 
@@ -45,19 +64,6 @@ flowchart TD
 ```
 
 图依据：论文 §3 / §3.1–3.3、Fig.3、式 (1)–(8)。
-
-## 一句话定义
-
-**World-T³** 是相机控制的视频世界模型：它在生成过程中将历史视觉特征写入快速权重，再按目标相机位姿读取，以改善场景重访一致性。
-
-## 英文缩写速查
-
-| 缩写 | 英文全称 | 简要说明 |
-|---|---|---|
-| TTT | Test-Time Training | 推理期间更新记忆参数 |
-| RLS | Recursive Least Squares | 递归最小二乘，用于在线记忆更新 |
-| PSNR | Peak Signal-to-Noise Ratio | 评估重访视图的图像一致性 |
-| FPS | Frames Per Second | 每秒生成帧数 |
 
 ## 核心信息
 
@@ -109,12 +115,20 @@ flowchart TD
 
 截至 2026-10-28，项目页未列代码、权重或数据下载链接；能否复现尚待公开资源。本文结果针对相机轨迹重访，不能直接推断真实机器人闭环表现。
 
+## 一手资料复核
+
+表1 Stage 2 用50步生成，Stage 3 用4步；回访语义一致性由0.9476变为0.9610，VBench 则从75.15变为74.52。
+
+离线回访和相机轨迹指标不能解释实际机器人策略成功。
+
 ## 关联页面
 
 - [生成式世界模型](../methods/generative-world-models.md)
 - [视频作为仿真](../concepts/video-as-simulation.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-397-world-t3.md)
 
 - [论文归档](../../sources/papers/world_t3_arxiv_2610_17434.md)
 - [项目页归档](../../sources/sites/world-t3.md)

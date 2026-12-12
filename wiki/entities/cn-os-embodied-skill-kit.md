@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-495.md
 sources:
+  - ../../sources/repos/rank500-20261212-495.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/embodied-skill-kit.md
 summary: "北京人形机器人创新中心 开源项目 embodied-skill-kit（具身Agent/规划）：具身 Agent：任务规划与技能调度…"
@@ -44,6 +46,12 @@ institutions:
 | 类别 | 具身Agent/规划 |
 | 官方组织 | https://github.com/Open-X-Humanoid |
 
+## 原文边界核对
+
+作者把二次开发教学拆为原子功能、技能包和场景三阶段，并让读者从各阶段文档进入。
+
+教程覆盖范围不是整机能力认证；不把示例任务当作场景成功率。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `embodied-skill-kit` 仓库并核对 README 许可与依赖。
@@ -53,7 +61,7 @@ institutions:
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 源码运行时序图
 
@@ -100,6 +108,8 @@ sequenceDiagram
 - [智能体规划与反馈执行](../methods/agent-planning-feedback.md)：了解技能被调用时的任务流程与反馈。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-495.md)
 
 - [embodied-skill-kit 源码归档](../../sources/repos/embodied-skill-kit.md)（<https://github.com/Open-X-Humanoid/embodied-skill-kit>）
 

@@ -11,7 +11,7 @@ tags:
   - vlm
   - zju
 status: complete
-updated: 2026-09-29
+updated: 2026-12-12
 arxiv: "2609.19824"
 related:
   - ../tasks/vision-language-navigation.md
@@ -22,8 +22,10 @@ related:
   - ./paper-fsd-vln.md
   - ./paper-wnm-3d-vln.md
 sources:
+  - ../../sources/papers/inbound200-20261212-282-paper-tadreamer.md
   - ../../sources/papers/tadreamer_arxiv_2609_19824.md
 summary: "TADreamer（arXiv:2609.19824，浙大）：零样本 VLM+Wan 视频想象 + DA3 重建 + 实测点云两阶段标定，服务陆空双模机器人语言 3D 导航；七场景真机；相对 NavDreamer 深度误差降约 87%；截至入库日未列官方代码。"
+original: ../../sources/papers/inbound200-20261212-282-paper-tadreamer.md
 ---
 
 # TADreamer
@@ -48,7 +50,7 @@ summary: "TADreamer（arXiv:2609.19824，浙大）：零样本 VLM+Wan 视频想
 | MARDE | Mean Absolute Relative Depth Error | 相对深度误差（%） |
 | PX4 | PX4 Autopilot | 飞行控制栈 |
 
-## 核心信息
+## 核心原理：核心信息
 
 | 项 | 内容 |
 |----|------|
@@ -137,6 +139,10 @@ flowchart TB
 - **人工评估：** 视频可用性与模式标签部分依赖有经验的操作员参照。
 - **无公开代码：** 标定与 planner 耦合细节暂不可审计。
 
+## 工程实践
+
+论文按时间戳给轨迹的地面与空中区间标运动模式；若画面中没有着陆，不会凭后续不存在的画面补一段地面标签。
+
 ## 关联页面
 
 - 任务：[视觉–语言导航（VLN）](../tasks/vision-language-navigation.md)
@@ -145,6 +151,8 @@ flowchart TB
 - 概念：[World Action Models](../concepts/world-action-models.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-282-paper-tadreamer.md)：论文按时间戳给轨迹的地面与空中区间标运动模式；若画面中没有着陆，不会凭后续不存在的画面补一段地面标签。该标注规则依赖可见的模式切换，不能据此推断闭环飞行安全、跨载体部署或真实障碍下的可执行性。
 
 - [tadreamer_arxiv_2609_19824.md](../../sources/papers/tadreamer_arxiv_2609_19824.md)
 - 论文：<https://arxiv.org/abs/2609.19824>

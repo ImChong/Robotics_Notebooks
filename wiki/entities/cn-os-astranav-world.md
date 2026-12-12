@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-476.md
 sources:
+  - ../../sources/repos/rank500-20261212-476.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/astranav-world.md
 summary: "阿里巴巴 开源项目 AstraNav-World（世界模型）：用于前瞻控制与一致性导航的世界模型…"
@@ -44,6 +46,12 @@ institutions:
 | 类别 | 世界模型 |
 | 官方组织 | https://github.com/amap-cvlab、https://github.com/alibaba-damo-academy |
 
+## 原文边界核对
+
+作者将预测及一致性议题与动作预测的 Action-Former 权重入口分列。
+
+仅有权重入口不能把预测模型等同整个导航策略；没有实机复现。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `AstraNav-World` 仓库并核对 README 许可与依赖。
@@ -53,7 +61,7 @@ institutions:
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 关联页面
 
@@ -107,6 +115,8 @@ sequenceDiagram
 图依据：amap-cvlab/AstraNav-World@734dc04，读过 README.md、infer_ovon/eval_ovon.sh、infer_ovon/run_infer_ovon.py、infer_ovon/agent/waypoint_agent_ovon.py、world/wan/future_frames.py（build_navigation_model、predict）、world/wan/checkpoint.py（函数列表）。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-476.md)
 
 - [AstraNav-World 源码归档](../../sources/repos/astranav-world.md)（<https://github.com/amap-cvlab/AstraNav-World>）
 

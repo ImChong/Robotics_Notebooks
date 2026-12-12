@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-479.md
 sources:
+  - ../../sources/repos/rank500-20261212-479.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/atom-locomotion-deploy.md
 summary: "越疆科技 开源项目 atom-locomotion-deploy（仿真环境）：把ATOM运动策略接入仿真或真机运行时，处理机器人状态、策略推理与控制命令输出。…"
@@ -44,6 +46,12 @@ institutions:
 | 类别 | 仿真环境 |
 | 官方组织 | https://github.com/embodied-dobot、https://github.com/Dobot-Arm |
 
+## 原文边界核对
+
+配置指南把 500 Hz 控制循环与 100 Hz 推理循环分列；Dobot SDK 需另行获取而非随仓打包。
+
+配置频率不是测得的周期或尾延迟，仅核对部署入口。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `atom-locomotion-deploy` 仓库并核对 README 许可与依赖。
@@ -53,7 +61,7 @@ institutions:
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 源码运行时序图
 
@@ -114,6 +122,8 @@ sequenceDiagram
 - [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-479.md)
 
 - [atom-locomotion-deploy 源码归档](../../sources/repos/atom-locomotion-deploy.md)（<https://github.com/embodied-dobot/atom-locomotion-deploy>）
 

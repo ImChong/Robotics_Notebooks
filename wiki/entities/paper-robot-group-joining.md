@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'social-navigation', 'vlm', 'human-robot-interaction', 'navigation']
 status: complete
-updated: 2026-09-27
+updated: 2026-12-12
 arxiv: "2609.28467"
 related:
   - ../tasks/vision-language-navigation.md
@@ -11,10 +11,12 @@ related:
   - ../overview/embodied-13-papers-technology-map.md
   - ../overview/embodied-research-12-papers-recover-wam-technology-map.md
 sources:
+  - ../../sources/papers/health-rank500-347-robot-group-joining.md
   - ../../sources/papers/robot-group-joining_arxiv_2609_28467.md
   - ../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md
 summary: "Robot Group Joining（arXiv:2609.28467）：语言引导预测「社会上合适的加入站位」，而非仅几何路径到固定目标点。"
+original: ../../sources/papers/health-rank500-347-robot-group-joining.md
 ---
 
 # Robot Group Joining（arXiv:2609.28467）
@@ -98,6 +100,20 @@ flowchart LR
 2. 核心机制：群体成员 grounding + 队形先验 → 多模态加入姿态；静态/动态互动真机验证。…
 3. 部署前核对任务协议与硬件条件，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+分别记录群体识别误差、给定正确群体时的位置误差和全系统结果。
+
+## 局限与风险
+
+离线识别指标不能代替机器人在动态人群中的长期接受度与安全评估。
+
+## 一手资料复核
+
+表Ⅰ的 F1 是一致度加权的群体识别分数；论文还单列给定真实群体的目标预测和使用预测群体的串联系统。
+
+离线识别指标不能代替机器人在动态人群中的长期接受度与安全评估。
+
 ## 关联页面
 
 - [Vision Language Navigation](../tasks/vision-language-navigation.md)
@@ -106,6 +122,8 @@ flowchart LR
 - [Embodied 13 Papers Technology Map](../overview/embodied-13-papers-technology-map.md)
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-347-robot-group-joining.md)
 
 - [13 篇盘点（公众号）](../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md)
 - [Where Should I Join? Robot Group Joining via Language-Guided Goal Prediction](../../sources/papers/robot-group-joining_arxiv_2609_28467.md)

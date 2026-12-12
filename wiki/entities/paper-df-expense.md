@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, stanford, realab, manipulation]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2606.19656"
 venue: "ICML 2026"
 code: https://github.com/real-stanford/dfexpense
@@ -10,7 +10,10 @@ related:
   - ../methods/diffusion-policy.md
   - ./paper-dice-rl.md
   - ../overview/realab-14-papers-technology-map-2026.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-207.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-207.md
   - ../../sources/papers/df_expense_arxiv_2606_19656.md
   - ../../sources/blogs/wechat_shenlan_realab_14_papers_2026.md
 summary: "DF-ExpEnse（ICML 2026）：扩散策略多模态采样+critic ensemble 滤波探索，提升生成式策略 RL 微调样本效率；机群协同探索；代码已开源。"
@@ -72,6 +75,10 @@ sequenceDiagram
 
 - **最短路径：** 克隆官方仓库 → 按 README 安装依赖 → 运行训练/采集/部署入口脚本。
 
+## 工程实践
+
+数据效率对比固定动作块、交互预算及预训练策略。
+
 ## 局限与风险
 
 依赖已有 critic ensemble 与可微/可采样扩散头；极稀疏奖励任务仍需任务设计配合。
@@ -79,6 +86,12 @@ sequenceDiagram
 ## 与其他工作对比
 
 相对 ε-greedy 或纯高斯扰动，利用扩散多模态而非破坏先验流形。
+
+### 原文核对：证据与适用边界
+
+表 1 的 DSRL 中 Lift、Can、Square 三项动作块均为 4，Tool Hang 改为 8。
+
+不同任务的探索代价不能只用累计回合直接比较。
 
 ## 关联页面
 
@@ -89,6 +102,8 @@ sequenceDiagram
 - [REALab 14 篇技术地图](../overview/realab-14-papers-technology-map-2026.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-207.md)
 
 - [df_expense_arxiv_2606_19656.md](../../sources/papers/df_expense_arxiv_2606_19656.md)
 - [wechat_shenlan_realab_14_papers_2026.md](../../sources/blogs/wechat_shenlan_realab_14_papers_2026.md)

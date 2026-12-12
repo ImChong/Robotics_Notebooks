@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, contact-rich, in-context-learning, one-shot, tactile, force-torque, flow-matching, xarm7, sjtu, tars-robotics, nus, casia, fudan]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 project_id: ctp
 arxiv: "2610.18848"
 code: https://github.com/ctp-robotics/CTP
@@ -12,7 +12,10 @@ related:
   - ../concepts/contact-rich-manipulation.md
   - ../concepts/visuo-tactile-fusion.md
   - ../concepts/flow-matching-embodied-policy.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-196.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-196.md
   - ../../sources/papers/ctp_arxiv_2610_18848.md
   - ../../sources/sites/ctp-project.md
   - ../../sources/repos/ctp.md
@@ -20,6 +23,8 @@ summary: "CTP（arXiv:2610.18848）：把单条示范的运动与接触（指尖
 ---
 
 # CTP：用一条示范的接触轨迹当提示
+
+## 一句话定义
 
 **Contact Trajectory Prompting（CTP）把一条示范里的运动和接触变化（指尖力矩、力图）编成一串有序提示 token，让冻结参数的策略在线用接触反馈去检索相关片段，从而在新物体上复现该示范隐含的力度与接触模式。**
 
@@ -148,6 +153,12 @@ sequenceDiagram
 - **作者展望：** 论文未设专门局限节，结论称未来将扩展到更多任务、更丰富的时序交互与其他平台。
 - **开源边界：** 官方仓库有数据转换、训练与开环评测入口；许可证、权重、真机运行脚本未核实（2026-10-23）。
 
+### 原文核对：证据与适用边界
+
+CTP 以时序接触轨迹区分外观与运动相似而接触方式不同的行为，不在测试时更改权重。
+
+单演示指测试时提示，不是仅需一条轨迹完成整个训练。
+
 ## 关联页面
 
 - [Action Chunking（动作块输出）](../methods/action-chunking.md) — flow-matching 头输出动作块，需核对提示检索、控制频率与块执行时域。
@@ -159,6 +170,8 @@ sequenceDiagram
 - [Flow matching 具身策略](../concepts/flow-matching-embodied-policy.md) — 动作头的方法族
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-196.md)
 
 - [ctp_arxiv_2610_18848.md](../../sources/papers/ctp_arxiv_2610_18848.md) — 论文摘录与开源核查
 - [ctp-project.md](../../sources/sites/ctp-project.md) — 项目页归档

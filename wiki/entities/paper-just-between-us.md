@@ -21,6 +21,8 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "Just Between Us（arXiv:2611.04692）：通过耳内音频与侧倾头部建立定向交流通道，研究共享游戏中的可用性与公平感；实验采用研究员操控的屏幕代理，不能等同自主机器人。"
+original:
+  - ../../sources/papers/next500-20261212-rank-267.md
 ---
 
 # Just Between Us（arXiv:2611.04692）
@@ -36,6 +38,14 @@ summary: "Just Between Us（arXiv:2611.04692）：通过耳内音频与侧倾头
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Just Between Us | Just Between Us? Exploring a Wearable-Mediated Channel for Discreet Human-Agent Interaction in a Shared Game Setting | 本文方法 / 基准的简称 |
+
+## 工程实践
+
+观察与访谈依赖具体游戏和被试条件；主观保密感并不等于技术上的信息保密保证。
+
+## 局限与风险
+
+观察与访谈依赖具体游戏和被试条件；主观保密感并不等于技术上的信息保密保证。
 
 ## 为什么重要
 
@@ -107,3 +117,12 @@ sequenceDiagram
 
 - [arXiv PDF](https://arxiv.org/pdf/2611.04692)
 - [https://github.com/atikkhannilgar/Discreet_Interaction](https://github.com/atikkhannilgar/Discreet_Interaction)
+
+
+## 一手证据核对：共享游戏实验、方法与讨论
+
+该研究以可穿戴接口在共同游戏中隔离人机提示的接收通道，讨论公开互动与隐私感受的差异。
+
+观察与访谈依赖具体游戏和被试条件；主观保密感并不等于技术上的信息保密保证。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-267.md)。

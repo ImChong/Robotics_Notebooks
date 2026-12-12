@@ -7,9 +7,11 @@ tags:
   - caa-cfd
   - engineering
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "Claude Skills for Computational Designers（Abhinavbwj/Claude-skills-for-Computational-Designers）是面向建筑/AEC 计算设计者，含力密度法、动力松弛、推力网络、有限元基础、壳与张拉结构、拓扑优化和 Python 计算器"
+original: ../../sources/repos/rank500-g-451.md
 sources:
+  - ../../sources/repos/rank500-g-451.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/abhinavbwj-claude-skills-for-computational-designers.md
 ---
@@ -92,6 +94,8 @@ sequenceDiagram
 - [智能体规划与反馈执行](../methods/agent-planning-feedback.md)：了解任务分解、行动与反馈。
 
 ## 参考来源
+
+- [一手原文核对](../../sources/repos/rank500-g-451.md)。官方 README 列出相互关联的设计技能与独立计算器；技能覆盖几何、环境和生产等不同用途。 示例和工具入口不构成实际建筑、材料与结构计算的验证报告。
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/abhinavbwj-claude-skills-for-computational-designers.md)

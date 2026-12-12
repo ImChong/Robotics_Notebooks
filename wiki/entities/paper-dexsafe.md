@@ -3,14 +3,17 @@ type: entity
 project_id: dexsafe
 tags: [paper, manipulation, dexterous-manipulation, reinforcement-learning, sim2real, safety, berkeley]
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.37652"
 project: https://ian-chuang.github.io/dexsafe/
 summary: "DexSafe 在仿真训练 LEAP 手内位姿到达策略，并通过可调保守度的残差安全过滤减少真机掉落。"
 related:
   - ../tasks/manipulation.md
   - ../methods/in-hand-reorientation.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-205.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-205.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/papers/dexsafe_arxiv_2610_37652.md
   - ../../sources/sites/dexsafe.md
@@ -18,7 +21,21 @@ sources:
 
 # DexSafe：灵巧手位姿到达与安全过滤
 
+## 一句话定义
+
 **DexSafe** 在仿真训练灵巧手移动手中物体到目标位姿，并以学习式残差过滤器降低掉落风险。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|---|---|---|
+| RL | Reinforcement Learning | 仿真中训练任务策略 |
+| DoF | Degrees of Freedom | 描述物体位置和姿态的自由度 |
+| OOD | Out of Distribution | 分布外目标或扰动 |
+
+## 为什么重要
+
+分别记录掉落、首次掉落前时间和目标准确度。
 
 ## 流程总览
 
@@ -38,14 +55,6 @@ flowchart TD
 ```
 
 图依据：论文 §V / Fig.4（训练流程）、§V-B 式 (7)。
-
-## 英文缩写速查
-
-| 缩写 | 英文全称 | 简要说明 |
-|---|---|---|
-| RL | Reinforcement Learning | 仿真中训练任务策略 |
-| DoF | Degrees of Freedom | 描述物体位置和姿态的自由度 |
-| OOD | Out of Distribution | 分布外目标或扰动 |
 
 ## 核心机制
 
@@ -82,12 +91,20 @@ flowchart TD
 
 系统辨识对零样本迁移有作用；结果基于四个物体，无法据此断言泛化到所有物体。相机遮挡、动态干扰和手腕姿态均需在目标任务上重新评估。
 
+### 原文核对：证据与适用边界
+
+表 II 每行汇总六种腕朝向各 50 个连续目标，即 300 个；精确与粗略目标使用不同姿态阈值。
+
+该条件下的防掉落效果不是一般人机协作安全验证。
+
 ## 关联页面
 
 - [操作任务](../tasks/manipulation.md)
 - [手内重定向](../methods/in-hand-reorientation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-205.md)
 
 - [论文归档](../../sources/papers/dexsafe_arxiv_2610_37652.md)
 - [项目页归档](../../sources/sites/dexsafe.md)

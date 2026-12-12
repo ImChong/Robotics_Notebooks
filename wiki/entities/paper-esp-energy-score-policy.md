@@ -3,7 +3,7 @@ type: entity
 project_id: esp-energy-score-policy
 tags: [paper, manipulation, vla, flow-matching, one-step-policy, imitation-learning, pi05, gr00t, franka]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.07696"
 project: https://lilika-makabe.github.io/energy-score-policy-site/
 venue: "arXiv 2026"
@@ -17,13 +17,18 @@ related:
   - ./paper-pi05-open-world-vla.md
   - ./paper-gr00t-n1-5.md
   - ./paper-immiscible-diffusion-policy.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-217.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-217.md
   - ../../sources/papers/esp_energy_score_policy_arxiv_2610_07696.md
   - ../../sources/sites/esp-energy-score-policy-project.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
 ---
 
 # ESP（Energy-Score Policy）
+
+## 一句话定义
 
 **ESP**（arXiv:2610.07696，Makabe / Kim / Matsushita）是一种**无教师的一步多模态动作生成**方法：把策略上下文与噪声 z ~ N(0, I) 一次映射为动作块，用**能量分数**而不是 MSE 训练动作头，使单次前向既保留多模态又省掉流匹配 / 扩散的迭代去噪。
 
@@ -107,6 +112,12 @@ flowchart LR
 - 训练每步算力更高；降低训练成本留作未来工作（论文自述）。
 - 无代码，无作者单位信息（未核实）；复现门槛高于“一行换头”的宣传观感。
 
+### 原文核对：证据与适用边界
+
+论文用能量分数训练单步多模态动作头，目标是保留动作分布而不是只回归平均动作。
+
+单步网络调用不保证机器人整栈同倍提速。
+
 ## 关联页面
 
 - [Manipulation 周报汇总（2026-10-05 至 10-09）](../overview/frontier-manipulation-2026-10-05-10-09.md)
@@ -115,6 +126,8 @@ flowchart LR
 - [Manipulation 任务页](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-217.md)
 
 - [esp_energy_score_policy_arxiv_2610_07696.md](../../sources/papers/esp_energy_score_policy_arxiv_2610_07696.md)
 - [esp-energy-score-policy-project.md](../../sources/sites/esp-energy-score-policy-project.md) — 项目页核查（无代码）

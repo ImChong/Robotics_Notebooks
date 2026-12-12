@@ -17,6 +17,8 @@ sources:
   - ../../sources/papers/gripper-magbot_arxiv_2609_12883.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
 summary: "三 MagLev mover 耦合成低成本并联 6-DoF 操作器并集成 1-DoF 夹爪；仿真与真机展示 pick-and-place。"
+original:
+  - ../../sources/papers/next500-20261212-rank-245.md
 ---
 
 # Gripper MagBot（arXiv:2609.12883）
@@ -36,6 +38,14 @@ summary: "三 MagLev mover 耦合成低成本并联 6-DoF 操作器并集成 1-D
 | WM | World Model | 预测未来观测或表征的动力学模型 |
 | TAMP | Task and Motion Planning | 任务与运动规划 |
 | OOD | Out-of-Distribution | 分布外泛化评测 |
+
+## 工程实践
+
+载荷估计可能随磁悬浮平台温度改变；没有验证通用夹持与任意平台复现。
+
+## 局限与风险
+
+载荷估计可能随磁悬浮平台温度改变；没有验证通用夹持与任意平台复现。
 
 ## 为什么重要
 
@@ -120,3 +130,12 @@ flowchart TD
 - [arXiv PDF](https://arxiv.org/pdf/2609.12883)
 - [项目页](https://sites.google.com/view/gripper-magbot)
 - [https://ubi-coro.github.io/MagBotSim/magbots.html](https://ubi-coro.github.io/MagBotSim/magbots.html)
+
+
+## 一手证据核对：§VIII、定位与载荷试验
+
+默认与单轨构型以工作空间占用和稳定性作取舍；结论指出定位在多数轴表现较好，但单轨 y 轴和部分姿态轴例外。
+
+载荷估计可能随磁悬浮平台温度改变；没有验证通用夹持与任意平台复现。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-245.md)。

@@ -23,6 +23,8 @@ sources:
   - ../../sources/sites/pilot-visual-subgoal-world-model-planning.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "PILOT (Visual Subgoals)（arXiv:2610.14335）：先生成中间视觉子目标，再用策略初始化 CEM 搜索，通过动作条件世界模型滚动优化。"
+original:
+  - ../../sources/papers/next500-20261212-rank-314.md
 ---
 
 # PILOT (Visual Subgoals)（arXiv:2610.14335）
@@ -40,6 +42,14 @@ summary: "PILOT (Visual Subgoals)（arXiv:2610.14335）：先生成中间视觉�
 | CEM | Cross-Entropy Method | 交叉熵采样优化 |
 | WM | World Model | 世界模型 |
 | UR5e | Universal Robots UR5e | 机械臂平台 |
+
+## 工程实践
+
+需要对齐规划预算和动作执行窗口；仿真中的预测画面准确性不自动满足实机安全。
+
+## 局限与风险
+
+需要对齐规划预算和动作执行窗口；仿真中的预测画面准确性不自动满足实机安全。
 
 ## 为什么重要
 
@@ -116,3 +126,12 @@ flowchart TD
 
 - [arXiv PDF](https://arxiv.org/pdf/2610.14335)
 - [项目页](https://pilot-planner.github.io/)
+
+
+## 一手证据核对：视觉子目标、策略先验与规划评测
+
+PILOT 用视觉子目标指导长程搜索，再借助策略先验约束候选；结果把基线搜索和额外先验/子目标贡献分开。
+
+需要对齐规划预算和动作执行窗口；仿真中的预测画面准确性不自动满足实机安全。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-314.md)。

@@ -7,15 +7,17 @@ tags:
   - rl
   - post-training
 status: complete
-updated: 2026-09-19
+updated: 2026-12-12
 arxiv: "2608.09467"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md
 sources:
+  - ../../sources/papers/inbound200-20261212-263-paper-recoverfly-aerial-vln.md
   - ../../sources/papers/recoverfly-aerial-vln_arxiv_2608_09467.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
 summary: "空中 VLN 失败感知 RL 后训练：token 级优化、反复学习未解失败案例，分阶段长尾训练与参考策略约束，提升闭环纠错与泛化。"
+original: ../../sources/papers/inbound200-20261212-263-paper-recoverfly-aerial-vln.md
 ---
 
 # RecoverFly（arXiv:2608.09467）
@@ -98,6 +100,14 @@ flowchart TD
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [技术地图](../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 工程实践
+
+结论按三个 TravelUAV 划分报告相较初始 VLA 的成功率增加 3.12–8.37 个百分点；两阶段课程在表 4 增强未见地图，但未见物体划分下降 1.91 个百分点。
+
+## 局限与风险
+
+这些是基准内的比较，场景划分和采样预算都需要一致；没有将结果当作现实飞行或避障验证。
+
 ## 关联页面
 
 - [VLA（Vision-Language-Action）](../methods/vla.md)
@@ -105,6 +115,8 @@ flowchart TD
 - [Generative World Models](../methods/generative-world-models.md)
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-263-paper-recoverfly-aerial-vln.md)：结论按三个 TravelUAV 划分报告相较初始 VLA 的成功率增加 3.12–8.37 个百分点；两阶段课程在表 4 增强未见地图，但未见物体划分下降 1.91 个百分点。这些是基准内的比较，场景划分和采样预算都需要一致；没有将结果当作现实飞行或避障验证。
 
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part1.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md)
 - [arXiv:2608.09467](https://arxiv.org/abs/2608.09467)

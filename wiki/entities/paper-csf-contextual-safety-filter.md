@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, text-to-motion, motion-generation, safety, safety-filter, cbf, cbf-qp, caltech, nyu, unitree-g1]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.12467"
 project_id: csf-contextual-safety-filtering
 project: https://lzyang2000.github.io/csf/
@@ -12,7 +12,10 @@ related:
   - ../concepts/control-barrier-function.md
   - ./paper-pac-man-perceptive-cbf-rl.md
   - ./paper-safe-stop-humanoid.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-195.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-195.md
   - ../../sources/papers/csf_contextual_safety_filtering_arxiv_2610_12467.md
   - ../../sources/sites/csf-project-page.md
   - ../../sources/repos/lzyang2000_csf.md
@@ -172,6 +175,12 @@ sequenceDiagram
 | [PAC-MAN](./paper-pac-man-perceptive-cbf-rl.md) | 训练期把全身 CBF 写进 RL 奖励 | 球与身体的几何避碰 | 同组 CBF 路线；PAC-MAN 训练出躲避策略，CSF 不训练任何模型、只在推理期过滤 |
 | [Safe-Stop](./paper-safe-stop-humanoid.md) | 急停时的 learned stop policy + damping fallback | 当前状态能否安全停下（reach-avoid） | Safe-Stop 处理“停下”本身的可行性；CSF 处理“这个动作该不该在此场景执行”，并改写剩余参考而非急停 |
 
+### 原文核对：证据与适用边界
+
+表 I 区分各骨干模型的预测空间与适配强度；过滤不靠平移根节点躲开语境约束。
+
+条件过滤只在列出的模型和约束上验证，不构成通用物理安全保证。
+
 ## 关联页面
 
 - [Safety Filter（安全过滤器）](../concepts/safety-filter.md)
@@ -182,6 +191,8 @@ sequenceDiagram
 - [Whole-Body Motion Tracking · 人形全身动作跟踪](../methods/whole-body-motion-tracking.md)：论文在 Unitree G1 真机闭环中将过滤后的全身动作参考交由预训练 SONIC 策略跟踪执行，验证语义安全层与低层全身跟踪器的协同。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-195.md)
 
 - [CSF arXiv 论文归档](../../sources/papers/csf_contextual_safety_filtering_arxiv_2610_12467.md)
 - [CSF 官方项目页核查](../../sources/sites/csf-project-page.md)

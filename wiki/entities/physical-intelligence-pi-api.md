@@ -5,8 +5,8 @@ tags:
   - deployment
   - api
   - physical-intelligence
-status: draft
-updated: 2026-10-14
+status: complete
+updated: 2026-12-12
 project: https://www.pi.website/blog/api-beta
 related:
   - ./pi-physical-intelligence-layer.md
@@ -15,10 +15,12 @@ related:
   - ../methods/pi0-policy.md
   - ../methods/pi07-policy.md
 sources:
+  - ../../sources/sites/health-rank500-404-physical-intelligence-pi-api.md
   - ../../sources/sites/physical-intelligence-pi-api-beta.md
   - ../../sources/repos/openpi.md
 summary: Physical Intelligence Pi API beta 托管机器人模型的微调与推理工作流；beta 分批申请，公开资料尚无 API reference、服务端源码或价格信息。
 project_id: pi-api
+original: ../../sources/sites/health-rank500-404-physical-intelligence-pi-api.md
 ---
 
 # Physical Intelligence Pi API beta
@@ -82,6 +84,12 @@ flowchart LR
 
 > 边界说明：本页 `sources` 关联的 [`Physical-Intelligence/openpi`](https://github.com/Physical-Intelligence/openpi)（核读 `main` 分支 `README.md`、`docs/remote_inference.md`、`scripts/serve_policy.py`、`src/openpi/serving/websocket_policy_server.py`）是用于本地微调和自托管模型推理的开源代码仓（入口为 `scripts/serve_policy.py` → `WebsocketPolicyServer`），**并非** Pi API beta 的托管服务实现；`openpi` 自托管推理的源码运行时序图见 [π₀ 论文实体](./paper-pi0.md#源码运行时序图)。
 
+## 一手资料复核
+
+官方公告的流程是上传数据、托管微调、经网关使用所得模型，再把机器人实测失败反馈给数据采集；这与公开模型仓库是不同交付形态。
+
+完整核对的是 beta 公开公告，不是未开放的 SDK、价格、配额或服务级别。
+
 ## 关联页面
 
 - [The Physical Intelligence Layer](./pi-physical-intelligence-layer.md)
@@ -92,6 +100,8 @@ flowchart LR
 
 ## 参考来源
 
+- [一手资料与原文核对](../../sources/sites/health-rank500-404-physical-intelligence-pi-api.md)
+
 - [Physical Intelligence 官方 API beta 公告](../../sources/sites/physical-intelligence-pi-api-beta.md)
 - [Physical Intelligence 官方 openpi 仓库](../../sources/repos/openpi.md)
 
@@ -100,4 +110,3 @@ flowchart LR
 - [Pi API beta 申请页](https://www.pi.website/waitlist)
 - [官方 API beta 公告](https://www.pi.website/blog/api-beta)
 - [官方 openpi 仓库](https://github.com/Physical-Intelligence/openpi)
-

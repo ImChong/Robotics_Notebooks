@@ -3,7 +3,7 @@ type: entity
 tags: [paper, objectnav, zero-shot, real-time, asynchronous, habitat, duke]
 topic: [navigation]
 status: complete
-updated: 2026-10-24
+updated: 2026-12-12
 project_id: rtnav
 arxiv: "2608.26496"
 project: https://generalroboticslab.com/RTNav
@@ -14,10 +14,12 @@ related:
   - ../concepts/embodied-semantic-cognitive-map.md
   - ./habitat-sim.md
 sources:
+  - ../../sources/papers/health-rank500-352-rtnav.md
   - ../../sources/papers/rtnav_arxiv_2608_26496.md
   - ../../sources/sites/duke-rtnav-project.md
   - ../../sources/repos/duke-rtnav.md
 summary: "RTNav（Duke）：以 30 Hz 墙钟实时评测零样本 ObjectNav，并用异步感知、建图、规划、导航与按需 VLM 推理减少延迟损失；另提供 Stretch 3 + Jetson AGX Thor 部署仓库。"
+original: ../../sources/papers/health-rank500-352-rtnav.md
 ---
 
 # RTNav：面向实时零样本物体导航
@@ -123,6 +125,12 @@ RTNav 说明零样本 ObjectNav 的实际表现取决于计算速度与模块调
 - **任务覆盖：** 实时评测沿用 HM3D 系列目标与 Habitat 场景，无法单独证明对所有动态真实室内环境都鲁棒。
 - **部署门槛：** 实机仓库依赖 Stretch 3、Jetson AGX Thor、ROS 1/ROS 2 桥接及模型权重，迁移到其他机器人需要适配。
 
+## 一手资料复核
+
+表Ⅱ同协议 Jetson Thor 的 SR 为 72.2、SPL 为 31.4、SCT 为 12.73；与 A6000 的 72.3、30.8、13.84 是不同量纲的三个指标。
+
+模型消融中不同容量存在明显差异；三组硬件结果不是每种任务的保底时延。
+
 ## 关联页面
 
 - [零样本目标导航](../tasks/zero-shot-object-navigation.md)
@@ -133,6 +141,8 @@ RTNav 说明零样本 ObjectNav 的实际表现取决于计算速度与模块调
 - [机器人导航与路径执行](../methods/robot-navigation-workflow.md)：对照导航目标、规划与执行。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/papers/health-rank500-352-rtnav.md)
 
 - [论文摘录](../../sources/papers/rtnav_arxiv_2608_26496.md)
 - [Duke General Robotics Lab 项目页](../../sources/sites/duke-rtnav-project.md)

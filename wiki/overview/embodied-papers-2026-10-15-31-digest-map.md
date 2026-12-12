@@ -2,13 +2,15 @@
 type: overview
 tags: [overview, vla, humanoid, manipulation, tactile, navigation, digest]
 status: complete
-updated: 2026-10-15
+updated: 2026-12-12
 related:
   - ../methods/vla.md
   - ../entities/paper-morphact.md
   - ../entities/paper-acro.md
   - ../entities/paper-tacclaw-infinity.md
+original: ../../sources/blogs/rank500-g-430.md
 sources:
+  - ../../sources/blogs/rank500-g-430.md
   - ../../sources/blogs/wechat_embodied_station_robot_31_papers_2026-10-15.md
   - ../../sources/raw/wechat_embodied_station_robot_31_papers_2026-10-15.md
 summary: "2026-10-15 具身智能小站汇总的 31 篇新论文索引：按主题把每篇映射到独立 paper-* 详情节点，并标注文章的阅读优先级；开源状态以各详情页为准。"
@@ -122,7 +124,25 @@ flowchart TD
 - [VLA](../methods/vla.md) — VLA 方法概览
 - [MorphAct](../entities/paper-morphact.md) / [ACRO](../entities/paper-acro.md) — 本期深读与跟进的两篇
 
+## 为什么重要
+
+返工与评估跨越多个任务层次，需要分别定位原始证据。
+
+## 核心原理
+
+文章的主案例和跟进条目由站内分组映射到论文及复现资源，保留阅读角色。
+
+## 工程实践
+
+按深读／跟进／扫读分配时间，打开各原论文确认指标、场景和运行依赖。
+
+## 局限与风险
+
+原文抓取未保存配图，本文只核对完整可读文字。
+
 ## 参考来源
+
+- [一手原文核对](../../sources/blogs/rank500-g-430.md)。正文的返工主题引导阅读，其余条目保留论文与复现线索，其中第 31 条是受永久占用约束的管道中心线平滑。 站内深读／跟进／扫读是导读索引，不是逐篇原论文的通读或统一实证比较。
 
 - [公众号汇总归档](../../sources/blogs/wechat_embodied_station_robot_31_papers_2026-10-15.md)
 - [原始抓取](../../sources/raw/wechat_embodied_station_robot_31_papers_2026-10-15.md)

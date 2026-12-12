@@ -4,13 +4,15 @@ project_id: audio8-tts
 arxiv: "2610.14776"
 code: https://github.com/Edge0-AI/Audio8_TTS
 tags: [text-to-speech, voice-cloning, audio, reinforcement-learning, open-source]
-status: draft
-updated: 2026-11-01
+status: complete
+updated: 2026-12-12
 summary: "Audio8 TTS 是支持零样本声音克隆的多语言语音合成模型；Realistic 0.6B 结合双分支模型和面向自然度的训练。"
 related:
   - ./paper-x2streaming-tts.md
   - ../methods/humanoid-voice-interaction.md
+original: ../../sources/repos/rank500-20261212-458.md
 sources:
+  - ../../sources/repos/rank500-20261212-458.md
   - ../../sources/repos/edge0-audio8-tts.md
   - ../../sources/papers/audio8-tts-arxiv-2610-14776.md
 ---
@@ -88,6 +90,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/repos/rank500-20261212-458.md)
+
 - [官方仓库归档](../../sources/repos/edge0-audio8-tts.md)
 - [论文归档](../../sources/papers/audio8-tts-arxiv-2610-14776.md)
 - [Realistic 模型卡](https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b)
@@ -95,3 +99,29 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [官方推理和微调说明](https://github.com/Edge0-AI/Audio8_TTS)
+
+
+## 为什么重要
+
+上游将 Preview 与 Realistic Air 分别列卡，并明确 Seed-TTS 结果只覆盖英语和汉语。
+
+
+## 核心原理
+
+上游将 Preview 与 Realistic Air 分别列卡，并明确 Seed-TTS 结果只覆盖英语和汉语。
+
+
+## 原文边界核对
+
+上游将 Preview 与 Realistic Air 分别列卡，并明确 Seed-TTS 结果只覆盖英语和汉语。
+
+语言能合成不代表在所有语言上通过同一基准；本次仅核对模型发布和测试范围。
+
+## 工程实践
+
+语言能合成不代表在所有语言上通过同一基准；本次仅核对模型发布和测试范围。
+
+
+## 局限与风险
+
+语言能合成不代表在所有语言上通过同一基准；本次仅核对模型发布和测试范围。

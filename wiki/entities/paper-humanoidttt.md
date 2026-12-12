@@ -4,7 +4,7 @@ project_id: humanoid-ttt
 tags: [paper, humanoid, motion-control, motion-tracking, behavior-reuse, test-time-adaptation, pku, unitree-g1, double-dqn]
 status: complete
 topic: [locomotion]
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.00198"
 project: https://aigeeksgroup.github.io/HumanoidTTT/
 code: https://github.com/AIGeeksGroup/HumanoidTTT
@@ -13,7 +13,10 @@ related:
   - ./paper-yahmp.md
   - ./nvidia-sonic.md
   - ../concepts/behavior-foundation-model.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-225.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-225.md
   - ../../sources/papers/humanoidttt_arxiv_2610_00198.md
   - ../../sources/sites/humanoidttt-project.md
   - ../../sources/repos/humanoidttt.md
@@ -21,6 +24,8 @@ summary: "北京大学 HumanoidTTT：用入口状态证书筛选已验证完整�
 ---
 
 # HumanoidTTT：让人形机器人复用完整动作
+
+## 一句话定义
 
 **HumanoidTTT**（arXiv:2610.00198）面向重复出现的人形动作请求：系统只在当前机器人入口状态通过该完整动作的适用性认证时才重放已验证动作，并在存储容量受限时学习保留哪些动作。
 
@@ -143,12 +148,22 @@ sequenceDiagram
 4. 落地要先定义可观测入口特征、物理安全检查及成功执行判据；否则代码组件无法独立给出可靠的复用认证。
 5. 证书当前不适应持续动力学或环境变化；长期使用需处理证书失效与安全重新认证。
 
+## 工程实践
+
+把新生成耗时、缓存查询耗时和动作执行成功率独立记录，并纳入错误初始状态例。
+
 ## 局限与风险
 
 - 入口证书固定于动作首次成功执行时刻；持续变化的动力学、环境或适用区域尚未纳入证书在线适配。
 - 仿真安全判据与有限 OOD 集上未观察到不安全接受，不能外推为对所有状态分布的形式化安全保证。
 - 项目代码仓库公开方法组件和初始整合权重，但应用需自行接入生成器、HoloMotion、动作资产、资格检查和执行循环；仓库根目录未发现 LICENSE 文件，许可需进一步核实。
 - 端到端收益依赖动作请求会重复出现；复用率较低时，存储和资格检查的收益可能减小。
+
+### 原文核对：证据与适用边界
+
+图 6 的真机复用实验采用 A–B–A 序列；再次出现相同请求时还要通过进入状态可适用性检查，不能一律命中缓存。
+
+真机演示和当前缓存策略不足以支持任意初始姿态上的复用成功保证。
 
 ## 关联页面
 
@@ -161,6 +176,8 @@ sequenceDiagram
 - [Behavior Foundation Model](../concepts/behavior-foundation-model.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-225.md)
 
 - [HumanoidTTT 论文摘录](../../sources/papers/humanoidttt_arxiv_2610_00198.md)
 - [HumanoidTTT 项目页核查](../../sources/sites/humanoidttt-project.md)

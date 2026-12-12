@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, manipulation, dexterous-manipulation, egocentric, human-video, point-cloud-policy, meta, nyu, berkeley, kinova]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2511.16661"
 code: https://github.com/facebookresearch/AINA
 related:
@@ -13,7 +13,10 @@ related:
   - ./paper-notebook-in-n-on-scaling-egocentric-manipulation-with-in.md
   - ./paper-notebook-object-centric-dexterous-manipulation-from-human.md
   - ./paper-notebook-egomi-learning-active-vision-and-whole-body-mani.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-246.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-246.md
   - ../../sources/papers/humanoid_pnb_dexterity-from-smart-lenses.md
 summary: "本文提出 AINA 框架，让机器人从 Aria Gen 2 智能眼镜采集的人类演示中学操作策略——核心主张是：现在可以从任何人、任何地点、任何环境采集的数据中学多指策略，无需机器人专属数据。借助 Aria Gen 2 的高清 RGB 相机、机载 3D 头/手跟踪、立体深度估计，AINA 学一个基于 3D 点的策略架构，可直接部署——不需要在线纠正、强化学习或仿真，且对背景变化鲁棒。在9 个日常操作任务上评测，与以往人到机器人策略学习方法对比并做设计消融：仅用野外人类视频数据训练的策略即可成功迁移到多指机器人操作，无需额外机器人训练数据。"
 ---
@@ -134,12 +137,22 @@ sequenceDiagram
 - 定位上与 In-N-On、EgoDex、EgoMI 同属「从第一视角人类数据学操作」路线，差别在于 AINA 把 **采集端硬件（智能眼镜）** 当成规模化的关键变量。
 - 配方消融说明「一条场内演示」是关键粘合剂：只用野外数据 0%，只用场内数据 30% / 10%，两者按 AINA 方式组合后达 86% / 86%。
 
+## 工程实践
+
+用一致的桌高、对象可活动约束和任务指令比较同一策略的分布外表现。
+
 ## 局限与风险
 
 - **无力反馈**：仅靠手部姿态估计拿不到接触力，精细灵巧操作受限；作者建议引入 EMG 或测力手套。
 - **Aria 相机快门时差**：RGB 与 SLAM 相机快门不同步，头部快速转动会让物体像素与深度错位，目前靠要求采集者慢转头缓解。
 - **部署传感器不一致**：部署用 RealSense 而非 Aria 实时流（FoundationStereo 实时深度尚难），关键点存在轻微偏差。
 - **单臂 + 义肢手**：只验证 Kinova + Ability 手，双手与人形未覆盖；每个新场景 / 高度仍需补 1 条场内演示。
+
+### 原文核对：证据与适用边界
+
+桌面高度变化实验独立于原始分布比较；讨论举出人类示范中可移动对象与硬件安装固定之间的差异导致失败。
+
+从人类演示迁移仍受机器人场景布局和结构差异影响；并非每项视觉流均实时使用。
 
 ## 关联页面
 
@@ -157,6 +170,8 @@ sequenceDiagram
 - 可穿戴采集 + 主动视觉：[paper-notebook-egomi-learning-active-vision-and-whole-body-mani](./paper-notebook-egomi-learning-active-vision-and-whole-body-mani.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-246.md)
 
 - [humanoid_pnb_dexterity-from-smart-lenses.md](../../sources/papers/humanoid_pnb_dexterity-from-smart-lenses.md)
 - 深读笔记：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/06_Manipulation/Dexterity_from_Smart_Lenses__Multi-Fingered_Manipulation_with_In-the-Wild_Human_Demos/Dexterity_from_Smart_Lenses__Multi-Fingered_Manipulation_with_In-the-Wild_Human_Demos.html>

@@ -7,11 +7,13 @@ tags:
   - caa-cfd
   - cad
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "FreeCAD Engineering（V0v1kkk/freecad-engineering）是提供可编辑、带证据的 FreeCAD 工程技能与 MCP 配置，强调每个建模步骤保留可检查依据"
 sources:
+  - ../../sources/repos/inbound200-20261212-304-v0v1kkk-freecad-engineering.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/v0v1kkk-freecad-engineering.md
+original: ../../sources/repos/inbound200-20261212-304-v0v1kkk-freecad-engineering.md
 ---
 
 # FreeCAD Engineering（V0v1kkk/freecad-engineering）
@@ -103,6 +105,8 @@ sequenceDiagram
 - [Agent Skill Packaging · 智能体技能封装](../methods/agent-skill-packaging.md)：将 FreeCAD 工程操作规范与 MCP 工具配置打包为可复用的代理技能，限定工具调用与审阅边界。
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/repos/inbound200-20261212-304-v0v1kkk-freecad-engineering.md)：README 将项目描述为 13 个 skills，并声明依赖外部 freecad-mcp，不随插件安装；规则表把未做检查标成 not_tested。模型可编辑或分析结果通过不证明打印件卡扣耐久、材料蠕变或装配实际性能。
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/v0v1kkk-freecad-engineering.md)

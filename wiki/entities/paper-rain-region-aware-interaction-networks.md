@@ -23,6 +23,8 @@ sources:
   - ../../sources/sites/rain-region-aware-interaction-networks.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "RAIN（arXiv:2610.14039）：用动作类型 + 目标区域掩码表示子任务，结合跨视角编码、轨迹预测与完成判断；参考轨迹重定向合成新目标交互。"
+original:
+  - ../../sources/papers/next500-20261212-rank-330.md
 ---
 
 # RAIN（arXiv:2610.14039）
@@ -40,6 +42,14 @@ summary: "RAIN（arXiv:2610.14039）：用动作类型 + 目标区域掩码表�
 | RAIN | Region-Aware Interaction Network | 本文方法 |
 | LIBERO | Lifelong Robot Learning Benchmark | 操作基准 |
 | IL | Imitation Learning | 模仿学习 |
+
+## 工程实践
+
+同任务，应记目标分布、遮挡与训练集划分；不能把未见颜色泛化理解成未见任务普适鲁棒。
+
+## 局限与风险
+
+同任务，应记目标分布、遮挡与训练集划分；不能把未见颜色泛化理解成未见任务普适鲁棒。
 
 ## 为什么重要
 
@@ -112,3 +122,12 @@ sequenceDiagram
 - [arXiv PDF](https://arxiv.org/pdf/2610.14039)
 - [项目页](https://seung-hun-lee.github.io/projects/RAIN/)
 - [https://github.com/Seung-Hun-Lee/RAIN](https://github.com/Seung-Hun-Lee/RAIN)
+
+
+## 一手证据核对：表 II–V 与真实任务消融
+
+区域交互替代全图无差别建模；表 III-(a) 对组件作消融，另看未见目标色等泛化条件。
+
+同任务，应记目标分布、遮挡与训练集划分；不能把未见颜色泛化理解成未见任务普适鲁棒。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-330.md)。

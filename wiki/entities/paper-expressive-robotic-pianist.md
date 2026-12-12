@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-manipulation, music, imitation-learning]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.10844"
 code: https://github.com/yanhuhuhahei/Preference-ranking-statistics
 related:
@@ -10,7 +10,10 @@ related:
   - ../methods/generative-world-models.md
   - ../tasks/manipulation.md
   - ../overview/dexterous-wm-humanoid-14-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-218.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-218.md
   - ../../sources/papers/expressive-robotic-pianist_arxiv_2609_10844.md
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
 summary: "图结构模仿约束手指运动 + 声学模型对齐击键力度；UR5 + 灵巧手多曲风评测。"
@@ -94,6 +97,20 @@ sequenceDiagram
 2. 开源结论：**已开源** — 以项目页实际链接为准（入库日 2026-09-11）。
 3. 横向对照见 [14 篇技术地图](../overview/dexterous-wm-humanoid-14-papers-technology-map.md)，避免与同 arXiv 重复造页。
 
+## 工程实践
+
+机器人形态相似度、按键命中及音量一致性须分开观察。
+
+## 局限与风险
+
+机械手演示不相当于人类演奏的力度控制。
+
+### 原文核对：证据与适用边界
+
+作者目前使用 p、mp、mf、f 四级力度；不能覆盖 ppp 到 fff 的连续表现区间。
+
+机械手演示不相当于人类演奏的力度控制。
+
 ## 关联页面
 
 - [14 篇技术地图](../overview/dexterous-wm-humanoid-14-papers-technology-map.md)
@@ -102,6 +119,8 @@ sequenceDiagram
 - [Manipulation](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-218.md)
 
 - [expressive-robotic-pianist_arxiv_2609_10844.md](../../sources/papers/expressive-robotic-pianist_arxiv_2609_10844.md)
 - [wechat 14篇盘点](../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md)

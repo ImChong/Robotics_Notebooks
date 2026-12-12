@@ -17,6 +17,8 @@ sources:
   - ../../sources/sites/gigabrain-0-7.md
   - ../../sources/repos/giga-brain-0.md
 summary: "GigaBrain-0.7（arXiv:2608.15875，GigaAI）：三系统架构 + 37k 小时异构数据；System-3 世界模型进决策回路；代码仓已链、权重 Coming soon。"
+original:
+  - ../../sources/papers/next500-20261212-rank-239.md
 ---
 
 # GigaBrain-0.7
@@ -34,6 +36,22 @@ summary: "GigaBrain-0.7（arXiv:2608.15875，GigaAI）：三系统架构 + 37k �
 | VLA | Vision-Language-Action | 视觉-语言-动作大模型 |
 | MoT | Mixture of Tokens | 跨本体动作专家共享架构 |
 | WM | World Model | 世界模型（System-3 预演） |
+
+## 关联页面
+
+[机器人操作](../tasks/manipulation.md)：对照具身策略输入、动作执行和任务指标。
+
+## 核心原理
+
+报告分别统计 16 种本体、超过 37,000 小时轨迹；未来状态和进度的 System 3 与任务后训练和正向进度引导相关，非三系统一次联合预训练。
+
+## 工程实践
+
+时长是作者整理后语料的汇总，仿真采用报告内指定快照；不把单项结果外推到任意硬件。
+
+## 局限与风险
+
+时长是作者整理后语料的汇总，仿真采用报告内指定快照；不把单项结果外推到任意硬件。
 
 ## 为什么重要
 
@@ -109,3 +127,12 @@ sequenceDiagram
 
 - [arXiv:2608.15875](https://arxiv.org/abs/2608.15875)
 - [官方代码](https://github.com/open-gigaai/giga-brain-0)
+
+
+## 一手证据核对：§§6–7与附录 A
+
+报告分别统计 16 种本体、超过 37,000 小时轨迹；未来状态和进度的 System 3 与任务后训练和正向进度引导相关，非三系统一次联合预训练。
+
+时长是作者整理后语料的汇总，仿真采用报告内指定快照；不把单项结果外推到任意硬件。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-239.md)。

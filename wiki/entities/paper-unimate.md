@@ -12,7 +12,7 @@ tags:
   - ntu
   - siggraph-asia
 status: complete
-updated: 2026-09-30
+updated: 2026-12-12
 arxiv: "2609.05415"
 venue: "SIGGRAPH Asia 2026 Conference Papers"
 related:
@@ -23,10 +23,12 @@ related:
   - ./paper-notebook-humanml3d.md
   - ../methods/hy-motion-1.md
 sources:
+  - ../../sources/papers/inbound200-20261212-288-paper-unimate.md
   - ../../sources/papers/unimate_arxiv_2609_05415.md
   - ../../sources/sites/unimate-linzhanmou.md
   - ../../sources/repos/unimate-friedrich-m.md
 summary: "UniMate（SIGGRAPH Asia 2026，arXiv:2609.05415，Princeton 等）：TADiT flow-matching 在 rigged 资产 + 文本条件下为任意骨骼拓扑合成动作；UniML3D 13k 序列；GitHub/HF 已开源训练推理与 preview 权重。"
+original: ../../sources/papers/inbound200-20261212-288-paper-unimate.md
 ---
 
 # UniMate：跨拓扑骨骼的统一文本驱动动画基础模型
@@ -69,7 +71,7 @@ summary: "UniMate（SIGGRAPH Asia 2026，arXiv:2609.05415，Princeton 等）：T
 | 输出 | 固定窗口关节 motion 特征（训练默认 60 帧 @ 30 FPS 管线）；可导出 MP4 / `.npy` / GLB·FBX |
 | 文本编码 | 默认 `google/flan-t5-base`（可预计算 embedding 缓存） |
 
-## 核心方法结构
+## 核心原理：方法结构
 
 | 模块 | 作用 |
 |------|------|
@@ -196,6 +198,8 @@ sequenceDiagram
 - [HumanML3D](./paper-notebook-humanml3d.md) — 经典文本–人体运动基准对照
 
 ## 参考来源
+
+- [原文核对摘要](../../sources/papers/inbound200-20261212-288-paper-unimate.md)：表 6 在留出的腿部骨架上报告后处理：加脚部锁定，skating ratio 由 0.107 降至 0.023，滑动距离由 0.542 降至 0.191。这是骨骼动画后处理指标，训练集长尾以双足形态居多；不说明其他拓扑的接触力正确或机器人物理可执行。
 
 - [unimate_arxiv_2609_05415.md](../../sources/papers/unimate_arxiv_2609_05415.md)
 - [unimate-linzhanmou.md](../../sources/sites/unimate-linzhanmou.md)

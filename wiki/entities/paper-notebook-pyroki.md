@@ -11,7 +11,7 @@ tags:
   - berkeley
   - humanoid-paper-notebooks
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2505.03728"
 venue: "IROS 2025"
 code: https://github.com/chungmin99/pyroki
@@ -23,7 +23,10 @@ related:
   - ./paper-kinebench.md
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-249.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-249.md
   - ../../sources/papers/pyroki_arxiv_2505_03728.md
   - ../../sources/papers/humanoid_pnb_pyroki.md
   - ../../sources/sites/pyroki-toolkit-github-io.md
@@ -151,6 +154,20 @@ sequenceDiagram
 - 部署读法：batch retarget / 研究 benchmark 优先 PyRoki；工业无碰撞 MotionGen + 深度感知闭环优先 cuRobo / Isaac 栈。
 - 局限要正视：**无采样规划**、**碰撞性能未宣称全面领先**、**JAX shape 静态化** 影响交互式改参体验。
 
+## 工程实践
+
+复测注明批尺寸、初值数、关节限制与收敛判据；几何可行后仍做动力学和接触校验。
+
+## 局限与风险
+
+运动学优化不是执行时扭矩控制或实时避障保证，结果取决于代价与约束描述。
+
+### 原文核对：证据与适用边界
+
+工具支持机器人臂与移动底座的联合 IK；大批初值实验报告在多个候选之间挑选低损失种子，与一次固定初值的速度不能直接比较。
+
+运动学优化不是执行时扭矩控制或实时避障保证，结果取决于代价与约束描述。
+
 ## 关联页面
 
 - [动作重定向](../methods/motion-retargeting-gmr.md) — 延伸阅读，对照跨本体运动映射问题。
@@ -164,6 +181,8 @@ sequenceDiagram
 - Paper Notebooks 索引：[paper-notebook-category-04](../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-249.md)
 
 - [pyroki_arxiv_2505_03728.md](../../sources/papers/pyroki_arxiv_2505_03728.md)
 - [pyroki.md](../../sources/repos/pyroki.md)

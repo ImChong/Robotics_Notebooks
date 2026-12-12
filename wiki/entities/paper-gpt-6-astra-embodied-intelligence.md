@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 arxiv: "2610.22471"
 project: https://www.sensenova.ai/has-gpt-6-astra-achieved-embodied-intelligence
 code: https://github.com/OpenSenseNova/SenseNova-RoboRSI
@@ -16,7 +16,10 @@ related:
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-219.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-219.md
   - ../../sources/papers/gpt_6_astra_embodied_intelligence_arxiv_2610_22471.md
   - ../../sources/repos/gpt_6_astra_embodied_intelligence.md
   - ../../sources/sites/gpt-6-astra-embodied-intelligence.md
@@ -171,6 +174,12 @@ sequenceDiagram
 - 复核官方 README 的开源状态与版本（入库后可能变化），并确认模型访问方式（未核实）。
 - 深入核查评测运行时的 agent、模型与环境接口，再扩展源码时序图；验证可复现性。
 
+### 原文核对：证据与适用边界
+
+表 1 把从简单到复杂的不同真机本体用于不同问题，附录 E 分列任务；报告另有控制表示实验，直接关节角降低 5.84 个百分点。
+
+原文的受测设置不覆盖所有开放现场；本文仅整理一般机器人基准证据。
+
 ## 关联页面
 
 - [仿真评测基础设施](../concepts/simulation-evaluation-infrastructure.md)
@@ -181,6 +190,8 @@ sequenceDiagram
 - [仿真与真机评测差距](../concepts/sim-vs-real-eval-gap.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-219.md)
 
 - [论文来源归档](../../sources/papers/gpt_6_astra_embodied_intelligence_arxiv_2610_22471.md)
 - [官方项目页归档](../../sources/sites/gpt-6-astra-embodied-intelligence.md)

@@ -5,18 +5,23 @@ project: https://muscle-supermimic.beanpow.top/
 code: https://github.com/kaibohex/muscle-supermimic
 tags: [musculoskeletal, motion-tracking, world-model, imitation-learning, mujoco, reinforcement-learning]
 status: complete
-updated: 2026-10-27
+updated: 2026-12-12
 summary: "muscle-supermimic 在 mjlab 和 MuJoCo-Warp 中用可微世界模型训练肌骨人体动作跟踪策略。"
 related:
   - ./ms-human-700.md
   - ./paper-supermimic.md
   - ./embodied-human-simulation.md
+original:
+  - ../../sources/repos/next500-inbound-health-20261212-158.md
 sources:
+  - ../../sources/repos/next500-inbound-health-20261212-158.md
   - ../../sources/sites/muscle-supermimic.md
   - ../../sources/repos/muscle-supermimic.md
 ---
 
 # muscle-supermimic：肌骨人体的世界模型动作跟踪
+
+## 一句话定义
 
 **muscle-supermimic** 将 SuperMimic 风格的可微世界模型训练应用于肌肉驱动的人体仿真，策略以 100 Hz 输出肌肉激励来跟踪动作捕捉轨迹。
 
@@ -28,6 +33,14 @@ sources:
 | GPU | Graphics Processing Unit | 并行仿真与训练使用的硬件 |
 | DoF | Degrees of Freedom | 模型关节自由度 |
 | AMASS | Archive of Motion Capture as Surface Shapes | 动作数据来源 |
+
+## 为什么重要
+
+按模型和观测配置分别核对一般动作的跟踪误差。
+
+## 核心原理
+
+公开研究以统一可微分世界模型比较两种肌骨人物，目标是模拟跟踪，100 Hz 为动作采样率设定。
 
 ## 方法与模型
 
@@ -89,6 +102,12 @@ sequenceDiagram
 
 图依据：kaibohex/muscle-supermimic@d73bbcb，`src/muscle_supermimic/rl/supermimic/runner.py`（learn、collect、wm_update、policy_update、_imag_step、save）、`src/muscle_supermimic/tasks/__init__.py`、`tasks/tracking/__init__.py`、`tasks/tracking/config/myofullbody/__init__.py` 与 `rl_cfg.py`、`tasks/tracking/scripts/evaluate.py`、`pyproject.toml`、`README.md`；未运行代码。
 
+### 原文核对：证据与适用边界
+
+公开研究以统一可微分世界模型比较两种肌骨人物，目标是模拟跟踪，100 Hz 为动作采样率设定。
+
+仿真肌肉激活不是生物肌肉或真实机械关节的性能数据。
+
 ## 关联页面
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，了解从示范或参考动作学习。
@@ -98,6 +117,8 @@ sequenceDiagram
 - [具身人体仿真](./embodied-human-simulation.md)：相关仿真背景。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/repos/next500-inbound-health-20261212-158.md)
 
 - [项目页归档](../../sources/sites/muscle-supermimic.md)
 - [源码归档](../../sources/repos/muscle-supermimic.md)

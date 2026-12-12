@@ -8,16 +8,18 @@ tags:
   - bimanual
   - low-cost
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 code: https://github.com/Vector-Wangel/XLeRobot
 related:
   - ../entities/humanoid-robot.md
   - ../entities/open-source-humanoid-hardware.md
   - ../overview/open-source-buildable-humanoids-19-technology-map.md
 sources:
+  - ../../sources/repos/health-rank500-427-xlerobot.md
   - ../../sources/repos/xlerobot.md
   - ../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
 summary: "XLeRobot 是基于 LeRobot 生态的低成本双臂移动家庭机器人，README 称起步成本 $660，并提供 MuJoCo + 3DGS 网页体验与双轮底盘版本。"
+original: ../../sources/repos/health-rank500-427-xlerobot.md
 ---
 
 # XLeRobot
@@ -94,6 +96,24 @@ sequenceDiagram
 
 图依据：Vector-Wangel/XLeRobot@b017b5e，读过 README.md、software/readme.md、software/plugins/README.md、software/examples/4_xlerobot_teleop_keyboard.py、software/src/robots/xlerobot/xlerobot.py、software/src/model/SO101Robot.py（仅函数签名）。
 
+## 核心原理
+
+用开源部件与教程组织移动双臂机器人的构建和仿真。
+
+## 工程实践
+
+明确硬件版本、关节接口与仿真场景，再比对任务观测。
+
+## 局限与风险
+
+这是可构建的社区机器人方案，并未认证通用家庭任务的可靠性。
+
+## 一手资料复核
+
+README 分列双轮版本及仿真装配入口；仿真更新包含新的 URDF、控制脚本和交互设备支持，不能用某一仿真画面证明实机自治。
+
+这是可构建的社区机器人方案，并未认证通用家庭任务的可靠性。
+
 ## 关联页面
 
 - [humanoid-robot](../entities/humanoid-robot.md)
@@ -104,7 +124,13 @@ sequenceDiagram
 
 ## 参考来源
 
+- [一手资料与原文核对](../../sources/repos/health-rank500-427-xlerobot.md)
+
 - [xlerobot.md](../../sources/repos/xlerobot.md)
 - [wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md](../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/UUwUAcKdVrlo-N60Oar3Xg)
 - 源码核对（2026-11-02）：Vector-Wangel/XLeRobot@b017b5e，读过 README.md、software/readme.md、software/plugins/README.md、software/examples/4_xlerobot_teleop_keyboard.py、software/src/robots/xlerobot/xlerobot.py、software/src/model/SO101Robot.py（函数签名）；时序图依据以上文件，未运行代码。
+
+## 推荐继续阅读
+
+- [固定一手材料](https://github.com/Vector-Wangel/XLeRobot/blob/7af6d56384391a04f5e9ec4978639eb59c0bf113/README.md)

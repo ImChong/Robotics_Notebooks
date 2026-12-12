@@ -6,7 +6,7 @@ tags:
   - mobile-manipulation
   - navigation
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 arxiv: "2611.04080"
 project: https://williamshen-nz.github.io/feijoa/
 related:
@@ -15,7 +15,10 @@ related:
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-221.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-221.md
   - ../../sources/papers/feijoa_arxiv_2611_04080.md
   - ../../sources/sites/feijoa.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
@@ -83,6 +86,20 @@ flowchart LR
 2. 核心机制：根据当前指令反复查询RGB-D场景，而非依赖固定语义表示；结合可达性检查与执行验证，在Spot真机上展示开放指令下的移动操作与失败恢复。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+将语言检索、几何可达及完成后验证分开统计。
+
+## 局限与风险
+
+检索精确度不能替代整任务成功率。
+
+### 原文核对：证据与适用边界
+
+表 1 的 103 个问题覆盖四次扫描；查询时间不含预处理。Spot 真机 50 次试验另行报告。
+
+检索精确度不能替代整任务成功率。
+
 ## 关联页面
 
 - [vision-language-navigation](../tasks/vision-language-navigation.md)
@@ -91,6 +108,8 @@ flowchart LR
 - [embodied-station-2026-11-04-57-papers-technology-map](../overview/embodied-station-2026-11-04-57-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-221.md)
 
 - [feijoa_arxiv_2611_04080.md](../../sources/papers/feijoa_arxiv_2611_04080.md)
 - [wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)

@@ -7,11 +7,13 @@ tags:
   - caa-cfd
   - cfd
 status: complete
-updated: 2026-10-07
+updated: 2026-12-12
 summary: "OpenFOAM Agent Skills（twj011/openfoam-agent-skills）是作为小型 OpenFOAM Skill 集合被文章提及，与完整仿真套件或 MCP 执行服务不同，主要适合对比不同仓库如何组织代理指引"
 sources:
+  - ../../sources/repos/health-rank500-421-twj011-openfoam-agent-skills.md
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/twj011-openfoam-agent-skills.md
+original: ../../sources/repos/health-rank500-421-twj011-openfoam-agent-skills.md
 ---
 
 # OpenFOAM Agent Skills（twj011/openfoam-agent-skills）
@@ -51,6 +53,12 @@ OpenFOAM Agent Skills（twj011/openfoam-agent-skills）是作为小型 OpenFOAM 
 文章未列出具体流程和验证闸门，不能仅凭“技能集合”名称推断它可自动完成求解。
 
 源码状态核验：该 GitHub 仓库于 2026-10-07 可公开访问。仓库 API 未报告 SPDX 许可证，应检查仓库内 LICENSE 与依赖许可。 
+
+## 一手资料复核
+
+该项目自称 documentation-first，不是 MCP 服务器；明确要求用户按已安装的 OpenFOAM 发行版本核对命令与行为。
+
+静态目录核对不能证明流动边界条件与仿真结果正确。
 
 ## 关联页面
 
@@ -106,6 +114,8 @@ sequenceDiagram
 图依据：twj011/openfoam-agent-skills@10e991d，`skills/openfoam-agent/scripts/case_audit.py`（`audit_case`、`main` 及各辅助函数的调用关系）、`README.md`。未运行脚本，也未用真实算例验证。
 
 ## 参考来源
+
+- [一手资料与原文核对](../../sources/repos/health-rank500-421-twj011-openfoam-agent-skills.md)
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/twj011-openfoam-agent-skills.md)

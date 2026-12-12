@@ -6,7 +6,7 @@ tags:
   - control
   - planning
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2610.36250"
 project: https://cuarms.github.io/
 related:
@@ -14,7 +14,10 @@ related:
   - ../concepts/impedance-control.md
   - ../concepts/llm-robotics-control-interfaces.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original:
+  - ../../sources/papers/next500-inbound-health-20261212-197.md
 sources:
+  - ../../sources/papers/next500-inbound-health-20261212-197.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/papers/cuarms_arxiv_2610_36250.md
   - ../../sources/sites/cuarms.md
@@ -87,6 +90,20 @@ flowchart TB
 2. 核心机制：复用单臂多模式路线图，以延迟冲突搜索处理多臂碰撞与死锁，再联合任务分配和调度。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+固定臂数、任务数和可用离线算力再解释加速。
+
+## 局限与风险
+
+GPU 规划时延不等价于硬件风险或控制频率。
+
+### 原文核对：证据与适用边界
+
+表 II 单列 cuArms 离线路图时间和 RL 训练时间；RoboBallet 推理与总任务跨度不是同一量。
+
+GPU 规划时延不等价于硬件风险或控制频率。
+
 ## 关联页面
 
 - [Bimanual Manipulation（双臂协调操作）](../tasks/bimanual-manipulation.md) — 多臂共享工作站需联合检查碰撞、死锁、任务分配和调度，单臂路径可行不足以保证协同吞吐。
@@ -97,6 +114,8 @@ flowchart TB
 - [embodied-station-2026-10-28-59-papers-technology-map](../overview/embodied-station-2026-10-28-59-papers-technology-map.md)
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next500-inbound-health-20261212-197.md)
 
 - [cuarms_arxiv_2610_36250.md](../../sources/papers/cuarms_arxiv_2610_36250.md)
 - [wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)

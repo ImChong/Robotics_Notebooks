@@ -16,11 +16,17 @@ sources:
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
   - ../../sources/papers/graft_arxiv_2610_36507.md
   - ../../sources/sites/graft-humanoid.md
+original:
+  - ../../sources/papers/next500-20261212-rank-243.md
 ---
 
 # GRAFT：面向基础跟踪器的几何感知残差适配
 
 **GRAFT** 将冻结的全身动作跟踪器与地形感知的下肢残差策略组合，在保持参考动作接口的同时调整地形上的执行目标。本文依据 [arXiv v1 全文](https://arxiv.org/html/2610.36507v1)及[项目页](https://graft-humanoid.github.io/)整理。
+
+## 一句话定义
+
+冻结的跟踪器可以保留参考，残差适配器改变执行；图 6 的 0.10 m 台阶演示使用未修改的参考，而测试中的推车环境不在程序化训练地形中。
 
 ## 英文缩写速查
 
@@ -148,3 +154,12 @@ $$r_t = r_{\text{task},t} + r_{\text{reg},t} + \lambda_{clr}\, r_{clr,t} + \lamb
 - [GRAFT 论文 arXiv v1 全文（HTML）](https://arxiv.org/html/2610.36507v1)：方法、实验与附表的原文。
 - [GRAFT 项目页](https://graft-humanoid.github.io/)：仿真与真机视频、遥操作演示。
 - [Perceptive BFM（arXiv:2606.08059）](https://arxiv.org/abs/2606.08059)：论文中最接近的对照路线，即把地形分支与基础模型一起微调。
+
+
+## 一手证据核对：表 II–III、§实机实验、图 6
+
+冻结的跟踪器可以保留参考，残差适配器改变执行；图 6 的 0.10 m 台阶演示使用未修改的参考，而测试中的推车环境不在程序化训练地形中。
+
+公开演示以特定平台和配置为限；保留冻结跟踪器的同参考对照，不把视觉深度适配推断为任意地形安全。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-243.md)。

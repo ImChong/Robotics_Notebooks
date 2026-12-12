@@ -1,13 +1,15 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+original: ../../sources/repos/rank500-20261212-500.md
 sources:
+  - ../../sources/repos/rank500-20261212-500.md
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/fastumi_data_platform_web.md
 summary: "鹿明机器人 开源项目 FastUMI_Data_Platform_Web（数据集/Benchmark）：提供FastUMI Pro数据管理Web平台，用于查看、组织和管理采集任务与数据。…"
@@ -59,6 +61,12 @@ flowchart LR
   QA --> OPEN["data open (导出与管理用于模型训练)"]
 ```
 
+## 原文边界核对
+
+网页平台的部署说明要求另取后端二进制与硬件 SDK，并不是只下载前端即可收数。
+
+网页和二进制是独立的开放边界；未安装设备组件。
+
 ## 工程实践
 
 1. 从官方 GitHub/Gitee 组织检索 `FastUMI_Data_Platform_Web` 仓库并核对 README 许可与依赖。
@@ -105,7 +113,7 @@ sequenceDiagram
 ## 局限与风险
 
 - 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 本轮按固定提交核对公开资料；不将文档示例视为独立复现。
 
 ## 关联页面
 
@@ -117,6 +125,8 @@ sequenceDiagram
 - [机器人软件系统集成](../methods/robot-software-integration.md)：对照通信、驱动与模块接入。
 
 ## 参考来源
+
+- [固定一手资料核对](../../sources/repos/rank500-20261212-500.md)
 
 - [FastUMI_Data_Platform_Web 源码归档](../../sources/repos/fastumi_data_platform_web.md)（<https://github.com/LumosRobot/FastUMI_Data_Platform_Web>）
 

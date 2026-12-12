@@ -15,6 +15,8 @@ sources:
   - ../../sources/papers/hs_ddp_legged_arxiv_2006_08102.md
   - ../../sources/repos/roam-lab-nd-hs-ddp-matlab.md
 summary: "Li & Wensing arXiv:2006.08102：HS-DDP——冲击感知 DDP + AL 切换约束 + 切换时刻优化，用于腿足全身轨迹规划。"
+original:
+  - ../../sources/papers/next500-20261212-rank-257.md
 ---
 
 # Hybrid Systems DDP for Whole-Body Motion Planning
@@ -131,3 +133,12 @@ sequenceDiagram
 
 - arXiv：<https://arxiv.org/abs/2006.08102>
 - 代码：<https://github.com/ROAM-Lab-ND/HS-DDP-MATLAB>
+
+
+## 一手证据核对：方法与 Mini Cheetah 边界运动演示
+
+混合系统 DDP 将接触切换约束和切换时刻优化分开，并使用松弛屏障处理不等式限制。
+
+接触切换和不等式的求解证据不等于任意障碍场景有全局可行性；复测应锁定接触计划。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-257.md)。

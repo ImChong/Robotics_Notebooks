@@ -13,7 +13,7 @@ tags:
   - best-paper
   - imperial-college
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.07557"
 venue: "ECCV 2026 Best Paper · Long Oral"
 code: https://github.com/circle-group/hktex
@@ -24,7 +24,10 @@ related:
   - ./gs-playground.md
   - ./spark-3dgs-renderer.md
   - ./paper-legs-embodied-gaussian-splatting-vla.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-223.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-223.md
   - ../../sources/papers/hktex_eccv_2026_arxiv_2609_07557.md
   - ../../sources/sites/circle-group-heat-kernel-textures.md
   - ../../sources/repos/hktex.md
@@ -58,6 +61,10 @@ summary: "HKTex（Imperial，ECCV 2026 Best Paper，arXiv:2609.07557）：在三
 - **与 3DGS 机器人路线的分界：** [LEGS](./paper-legs-embodied-gaussian-splatting-vla.md)、[GS-Playground](./gs-playground.md) 用 3DGS 做 **新视角 / RL 观测**；HKTex 解决 **已知 mesh 上的紧凑纹理与材质**，更像 sim-ready 网格的 **外观层**，不是 splat 渲染器。
 - **可复现且荣誉背书：** ECCV 2026 **Best Paper**；[`circle-group/hktex`](https://github.com/circle-group/hktex) **MIT 开源**，`optimisation.py` + `configs/` 可跑 UV 拟合与多视角实验。
 - **压缩—质量权衡清晰：** 论文与项目页强调 **~1/10 UV 存储** 且 **优于 5–10× 存储** 的 MLP / Instant-NGP 式内在场、VTex 等——对需要大量物体实例的仿真库有选型意义。
+
+## 核心原理
+
+纹理拟合表在 313 个筛选的 Objaverse 网格上同时报告 PSNR、渲染和存储；评测单位是纹理拟合和视图，不是重建完整几何。
 
 ## 核心信息
 
@@ -182,6 +189,12 @@ sequenceDiagram
 - **风险：** 依赖 mesh 质量与较新 CUDA/Mitsuba 栈；跨引擎材质导出需工程胶水。
 - **跟踪：** [`circle-group/hktex`](https://github.com/circle-group/hktex) MIT 仓已完整；关注 Objaverse 批量 benchmark 脚本是否补充数值表。
 
+### 原文核对：证据与适用边界
+
+纹理拟合表在 313 个筛选的 Objaverse 网格上同时报告 PSNR、渲染和存储；评测单位是纹理拟合和视图，不是重建完整几何。
+
+表示降低纹理冗余不代表可恢复缺失几何，也不将预计算耗时当实时帧成本。
+
 ## 关联页面
 
 - [SimFoundry](./paper-simfoundry-real2sim-scene-generation.md) — Real2Sim 场景资产与纹理/背景表示选型
@@ -193,6 +206,8 @@ sequenceDiagram
 - [Sim-to-Real Transfer Workflow · Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)：HKTex 可在约十分之一存储开销下提供可微 PBR 渲染外观，面向 Real2Sim 资产重建以缩小仿真与真机之间的视觉域差距。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-223.md)
 
 - [HKTex 论文归档](../../sources/papers/hktex_eccv_2026_arxiv_2609_07557.md)
 - [Circle Group 项目页归档](../../sources/sites/circle-group-heat-kernel-textures.md)

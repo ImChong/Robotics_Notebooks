@@ -11,6 +11,8 @@ related:
 sources:
   - ../../sources/blogs/frontier_manipulation_2026_09_28_10_02.md
 summary: "Rho 是一组 5B 参数、开放权重的双臂 VLA。作者把“通用预训练 → embodiment midtraining → task adaptation”明确拆成几个阶段：先得到 Rho-base，再针对 YAM Box、UR AI Trainer、FR3 Duo 三种双 臂机器人进行本体级中间训练，最后使用少量任务数据适配。更有意思的是它的在线适应方式"
+original:
+  - ../../sources/papers/next500-20261212-rank-340.md
 ---
 
 # Rho：面向高效适应的 VLA 基础模型
@@ -107,3 +109,12 @@ flowchart LR
 
 - [arXiv 原文](https://arxiv.org/abs/2609.38164)
 - [Manipulation任务页](../tasks/manipulation.md)
+
+
+## 一手证据核对：表 1–5 与动作专家适配
+
+表 4 的动作专家形状扫描来自 40k 适配步的 RoboEval，表 5 固定宽度与头维度再做压缩；不能把全部收益只归因于总参数。
+
+比较训练预算与计算精度的同时须单独测端到端时延；模型骨干尺寸不是部署指标。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-340.md)。

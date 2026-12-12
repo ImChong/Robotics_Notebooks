@@ -2,14 +2,17 @@
 type: entity
 tags: [paper, magnetics, halbach, permanent-magnet, ampex, recording]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 venue: "IEEE Trans. Magn. 1973"
 related:
   - ../concepts/halbach-array.md
   - ./paper-halbach-permanent-multipole-magnets.md
   - ./paper-zhu-howe-halbach-pm-machines-review.md
   - ./ironless-qdd-actuator.md
+original:
+  - ../../sources/papers/next-inbound-health-20261212-234.md
 sources:
+  - ../../sources/papers/next-inbound-health-20261212-234.md
   - ../../sources/papers/mallinson_one_sided_fluxes_1973.md
 summary: "Mallinson 1973：平面结构单侧磁通磁化图案一手文；常幅旋转磁化使一侧聚磁、另一侧场消；磁带记录语境，后世平面 Halbach 直觉来源。"
 ---
@@ -35,6 +38,10 @@ summary: "Mallinson 1973：平面结构单侧磁通磁化图案一手文；常�
 - **先于** Halbach 圆柱配方，把「一侧有场、一侧几乎没有」写成可引用定理级叙述。
 - 给出 DIY 最常用的直觉图景：两套正交磁化分布叠加 → 一侧相加、一侧相消。
 - 机器人/关节语境读它，是为了分清 **平面单侧** 与 **圆柱孔径多极** 不是同一篇一手文献。
+
+## 核心原理
+
+图 1 对两种磁化分布作叠加；理想二维图给出一侧消除，而真实磁带实验报告的是 5–10 mil 波长下约 3–4 dB 的印透差异。
 
 ## 核心信息
 
@@ -99,6 +106,12 @@ flowchart TD
 - **非 OA**；摘要级 ingest 不足以替代精读公式细节。
 - 应用语境是磁带，不是关节电机——迁移需改几何与材料假设。
 
+### 原文核对：证据与适用边界
+
+图 1 对两种磁化分布作叠加；理想二维图给出一侧消除，而真实磁带实验报告的是 5–10 mil 波长下约 3–4 dB 的印透差异。
+
+磁带有限差异不是磁通完全抵消，也不是某种现代电机效率测试。
+
 ## 关联页面
 
 - [Halbach Array 概念](../concepts/halbach-array.md)
@@ -107,6 +120,8 @@ flowchart TD
 - [Parametric CAD Workflow · 参数化 CAD 建模流程](../methods/parametric-cad-workflow.md)：将平面旋转磁化规律工程化为分段永磁执行器时，需通过参数化 CAD 建模定义磁钢几何尺寸与气隙结构。
 
 ## 参考来源
+
+- [固定版原文核对](../../sources/papers/next-inbound-health-20261212-234.md)
 
 - [sources/papers/mallinson_one_sided_fluxes_1973.md](../../sources/papers/mallinson_one_sided_fluxes_1973.md)
 

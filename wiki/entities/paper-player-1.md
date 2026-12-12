@@ -20,6 +20,8 @@ sources:
   - ../../sources/sites/player-1-project.md
   - ../../sources/repos/tencentarc-player-1.md
 summary: "Player-1 以 6,044 条游戏轨迹监督微调计算机使用模型，再在 16 个带程序化可验证奖励的合成环境中用 PPO 强化学习；Player-1-9B 的 MineDojo-300 成功率从 SFT 的 10.54% 升到 38.33%，但核心代码与数据截至 2026-10-23 仍待发布。"
+original:
+  - ../../sources/papers/next500-20261212-rank-318.md
 ---
 
 # Player-1：从合成经验中学习游戏控制
@@ -124,3 +126,12 @@ MineDojo-300 含 300 个 Minecraft 目标任务，论文报告每个任务 8 次
 
 - [Player-1 论文](https://arxiv.org/abs/2610.20584)
 - [GameHorizon Suite](paper-gamehorizon-suite.md)
+
+
+## 一手证据核对：arXiv v2 §§3–6、表 2 与附录 E
+
+表 2 的 MineDojo-300 每任务八次，9B 从有监督版本的 10.54% 到 38.33%，至少四次成功的任务数从 20 到 136。
+
+这是受控数字游戏中的成功与覆盖口径；不能据此推出真实机器人、通用电脑操作或不同游戏的性能。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-318.md)。

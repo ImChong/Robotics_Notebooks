@@ -14,6 +14,8 @@ sources:
   - ../../sources/papers/goaldex.md
   - ../../sources/sites/goaldex.md
 summary: "GoalDex 将当前单目 RGB、目标图像与本体感知输入循环策略，直接输出关节目标；训练时由特权状态教师蒸馏并辅以状态重建与连续对比对齐。"
+original:
+  - ../../sources/papers/next500-20261212-rank-242.md
 ---
 
 # GoalDex: Learning Image-Goal-Conditioned Policies for Dexterous In-Hand Manipulation / 基于图像目标的灵巧手内操作策略
@@ -30,6 +32,14 @@ GoalDex 将当前单目 RGB、目标图像与本体感知输入循环策略，�
 | RL | Reinforcement Learning | 强化学习 |
 | PPO | Proximal Policy Optimization | 教师策略优化算法 |
 | Sim2Real | Simulation to Reality | 仿真到真机迁移 |
+
+## 为什么重要
+
+25 个物体是仿真训练范围，同一策略实机测试涉及五个物体；图像目标不依赖统一物体坐标系，但仍需几何资产来渲染目标视图。
+
+## 推荐继续阅读
+
+[固定版本原文](https://arxiv.org/pdf/2611.02171v1)
 
 ## 核心信息
 
@@ -106,3 +116,12 @@ flowchart TD
 
 - [论文归档](../../sources/papers/goaldex.md)
 - [项目页归档](../../sources/sites/goaldex.md)
+
+
+## 一手证据核对：§§4–6、表 4–5
+
+25 个物体是仿真训练范围，同一策略实机测试涉及五个物体；图像目标不依赖统一物体坐标系，但仍需几何资产来渲染目标视图。
+
+核对真机掌心朝上的设置、物体分割和目标图生成；不能从这些试验推出自动推广到全新类别。
+
+- [原文核对归档](../../sources/papers/next500-20261212-rank-242.md)。

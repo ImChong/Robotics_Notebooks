@@ -7,13 +7,15 @@ tags:
   - ai-robot
   - browser-control
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 code: https://github.com/timqian/bambot
 related:
   - ../entities/humanoid-robot.md
   - ../entities/open-source-humanoid-hardware.md
   - ../overview/open-source-buildable-humanoids-19-technology-map.md
+original: ../../sources/repos/rank500-20261212-460.md
 sources:
+  - ../../sources/repos/rank500-20261212-460.md
   - ../../sources/repos/bambot.md
   - ../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
 summary: "Bambot 是低成本开源 AI 机器人项目（官网 bambot.org，README 标语「Play with open-source, low-cost AI robots」），文章称含 3D 打印件、硬件清单与浏览器端控制界面。"
@@ -105,7 +107,35 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定一手资料核对](../../sources/repos/rank500-20261212-460.md)
+
 - [bambot.md](../../sources/repos/bambot.md)
 - [wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md](../../sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/UUwUAcKdVrlo-N60Oar3Xg)
 - 源码核对（2026-11-02）：timqian/bambot@eba23eb，读过 README.md、website/app/play/[slug]/page.tsx、website/components/playground/RobotLoader.tsx、website/hooks/useRobotControl.ts、website/hooks/useLeaderRobotControl.ts、feetech.js/scsServoSDK.mjs（connect、writePosition 等核心段）；grep 过 website/package.json、website/components/playground/RobotScene.tsx、website/components/playground/keyboardControl/KeyboardControl.tsx、website/components/playground/keyboardControl/RevoluteJointsTable.tsx、website/components/playground/leaderControl/LeaderControl.tsx、feetech.js/index.mjs、feetech.js/lowLevelSDK.mjs；时序图依据以上文件，未运行代码。
+
+
+## 核心原理
+
+官网关联的 GitHub 项目 README 只列演示，网站源码的 /play/[slug] 入口读取 robotConfigMap，找不到配置时返回 notFound。
+
+
+## 原文边界核对
+
+官网关联的 GitHub 项目 README 只列演示，网站源码的 /play/[slug] 入口读取 robotConfigMap，找不到配置时返回 notFound。
+
+站点入口不证明全部硬件资产和成本；本次未搭建或运行实体。
+
+## 工程实践
+
+站点入口不证明全部硬件资产和成本；本次未搭建或运行实体。
+
+
+## 局限与风险
+
+站点入口不证明全部硬件资产和成本；本次未搭建或运行实体。
+
+
+## 推荐继续阅读
+
+从[固定版本原文](../../sources/repos/rank500-20261212-460.md)复核当前公开范围。
