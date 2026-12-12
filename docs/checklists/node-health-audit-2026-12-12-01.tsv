@@ -239,7 +239,7 @@ wiki/entities/cn-os-roboorchardsim.md	2/3	2/3	待核对	12	未声明 original；
 wiki/entities/cn-os-robosplatter.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
 wiki/entities/cn-os-robot-dev-config.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
 wiki/entities/cn-os-robot-training-cases.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
-wiki/entities/cn-os-robot-urdf.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-robot-urdf.md	2/3	3/3	已补至满分	0		
 wiki/entities/cn-os-roh-demos.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
 wiki/entities/cn-os-roh-gen2-firmware.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
 wiki/entities/cn-os-rohand-ros-pkg.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
@@ -280,7 +280,7 @@ wiki/entities/cn-os-wheeldog-rl.md	2/3	2/3	待核对	12	未声明 original；sta
 wiki/entities/cn-os-wiki-grx-deploy.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
 wiki/entities/cn-os-wiki-grx-gazebo.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
 wiki/entities/cn-os-wiki-grx-gym.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
-wiki/entities/cn-os-wiki-grx-models.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-wiki-grx-models.md	2/3	3/3	已补至满分	0		
 wiki/entities/cn-os-wiki-grx-pipeline.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
 wiki/entities/cn-os-wuji-description.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
 wiki/entities/cn-os-wuji-hand-teleop.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
@@ -288,8 +288,8 @@ wiki/entities/cn-os-wuji-mjlab.md	2/3	2/3	待核对	12	未声明 original；stat
 wiki/entities/cn-os-wuji-openpi.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
 wiki/entities/cn-os-wuji-retargeting.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
 wiki/entities/cn-os-wuji-sdk.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
-wiki/entities/cn-os-wujihandpy.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
-wiki/entities/cn-os-wujihandros2.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-wujihandpy.md	2/3	3/3	已补至满分	0		
+wiki/entities/cn-os-wujihandros2.md	2/3	3/3	已补至满分	0		
 wiki/entities/cn-os-x-trainer.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
 wiki/entities/cn-os-xarm-python-sdk.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
 wiki/entities/cn-os-xarm-ros2.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md

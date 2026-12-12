@@ -1,25 +1,29 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+project_id: cn-os-robot-urdf
+code: https://github.com/HighTorque-Robotics/HT_Robot_URDF
+original:
+  - ../../sources/repos/ht_robot_urdf.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/ht_robot_urdf.md
-summary: "高擎机电 开源项目 robot_urdf（本体模型资产）：官方本体模型资产（URDF/MJCF/USD），供仿真、训练与部署引用…"
+summary: "高擎 Mini Hi、Pi 和 Pi Plus 的 URDF/MuJoCo XML、网格及 ROS 1 可视化示例。"
 institutions:
   - hightorque
 ---
 
-# robot_urdf
+# HT_Robot_URDF：高擎 Mini Hi、Pi 与 Pi Plus 模型资产
 
 ## 一句话定义
 
-**robot_urdf** 是 [高擎机电](https://github.com/HighTorque-Robotics) 公开的 **本体模型资产** 开源项目：官方本体模型资产（URDF/MJCF/USD），供仿真、训练与部署引用
+**[HT_Robot_URDF](https://github.com/HighTorque-Robotics/HT_Robot_URDF/tree/5675b9aa238d5c0431bd376f9fc708308c617d7b)**：高擎 Mini Hi、Pi 和 Pi Plus 的 URDF/MuJoCo XML、网格及 ROS 1 可视化示例。
 
 ## 英文缩写速查
 
@@ -38,26 +42,20 @@ institutions:
 
 ## 核心原理
 
-| 字段 | 内容 |
-|------|------|
-| 机构 | 高擎机电 |
-| 类别 | 本体模型资产 |
-| 官方组织 | https://github.com/HighTorque-Robotics |
+固定树有 Mini Hi 25 和 Pi 12 的 URDF/MJCF，同时有 Pi Plus 24 轴 URDF 与 20 轴 XML。RViz 路径通过 ROS 1 robot_description 和关节状态显示模型；Gazebo 另从 URDF 文件生成模型。固定树内未见 USD。
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `robot_urdf` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+- 选同一机型、同一关节集合的描述和轨迹。不要直接把 Pi Plus 24 轴 URDF 对应的动作送进 20 轴 XML。
+- Mini Hi 的 Gazebo 启动文件包含 empty_world、静态坐标变换、spawn_model -urdf、发布 /calibrated；这与 MuJoCo XML/scene 是独立的载入路径。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- RViz 中能调关节只表示模型可以被展示，不代表接触参数、惯量、关节限位或真机零位已经验收。README 中的 Pi 默认角度是训练示例，不是通用标定值。
 
 ## 源码运行时序图
 
-入口：`roslaunch hi_25dof display.launch`（`gazebo.launch` 为仿真加载流程，本图未展开）
+入口：ROS 1 的 `hi_25dof/launch/display.launch`（`gazebo.launch` 为单独的仿真加载流程，本图未展开）。
 
 ```mermaid
 sequenceDiagram
@@ -67,7 +65,7 @@ sequenceDiagram
     participant JG as joint_state_publisher_gui
     participant RSP as robot_state_publisher
     participant R as rviz (launch/urdf.rviz)
-    U->>L: roslaunch hi_25dof display.launch
+    U->>L: 加载 hi_25dof 的 display.launch
     L->>P: param robot_description 读取 urdf/hi_25dof.urdf（textfile）
     L->>JG: node joint_state_publisher_gui
     L->>RSP: node robot_state_publisher
@@ -78,7 +76,7 @@ sequenceDiagram
     R-->>U: 显示 hi_25dof 模型
 ```
 
-图依据：HighTorque-Robotics/HT_Robot_URDF@5675b9a，`hi_25dof/launch/display.launch`、`hi_25dof/launch/gazebo.launch`、`hi_25dof/CMakeLists.txt`、`README.md`。`/joint_states` 与 `/tf` 的话题约定属于 ROS 标准包行为，仓库内未读对应源码，未运行代码。
+图依据：[HighTorque-Robotics/HT_Robot_URDF@5675b9aa](https://github.com/HighTorque-Robotics/HT_Robot_URDF/tree/5675b9aa238d5c0431bd376f9fc708308c617d7b)。完整 README（双语更新日志）、固定文件树、三个 package.xml、hi_25dof 的 display.launch 与 gazebo.launch。未启动 ROS/Gazebo，也未核对每个模型的惯量值。 ROS 标准包的 /joint_states 与 /tf 是接口关系，并未逐行核查其上游实现。
 
 ## 关联页面
 
@@ -91,11 +89,11 @@ sequenceDiagram
 
 ## 参考来源
 
+- [官方仓库固定提交 `5675b9aa`](https://github.com/HighTorque-Robotics/HT_Robot_URDF/tree/5675b9aa238d5c0431bd376f9fc708308c617d7b)。三个 ROS 包清单写 BSD；固定树无根 LICENSE，不推定具体 BSD 变体或全部网格的许可。
 - [robot_urdf 源码归档](../../sources/repos/ht_robot_urdf.md)（<https://github.com/HighTorque-Robotics/HT_Robot_URDF>）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
 
-- 源码核对（2026-11-02）：HighTorque-Robotics/HT_Robot_URDF@5675b9a，读过 `README.md`、`hi_25dof/launch/display.launch`、`hi_25dof/launch/gazebo.launch`、`hi_25dof/CMakeLists.txt`；时序图依据以上文件，未运行代码。
 
 ## 推荐继续阅读
 

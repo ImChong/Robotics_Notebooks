@@ -4,7 +4,8 @@ tags:
   - paper
   - humanoid
 status: complete
-updated: 2026-11-06
+original: ../../sources/papers/humimic-human-humanoid-interaction-video_arxiv_2610_36615.md
+updated: 2026-12-12
 arxiv: "2610.36615"
 project_id: humimic-human-humanoid-interaction-video
 related:
@@ -17,7 +18,7 @@ sources:
 summary: "HumiMimic：从自然场景视频重建人类交互，以交互关系加权重定向至人形机器人。"
 ---
 
-# HumiMimic：从自然视频迁移人类—人形交互行为
+# HumiMimic：从自然视频迁移人类—人形交互行为 / HumiMimic: Mimetic Embodiment Transfer of Human–Humanoid Interaction from In-the-Wild Videos
 
 ## 一句话定义
 
@@ -175,7 +176,7 @@ $$\hat R_t=\arg\min_{R_t}\; E_{\text{interact}}(R_t,P_t,H_{\text{SMPL},t})+E_{\t
 
 - [论文来源归档](../../sources/papers/humimic-human-humanoid-interaction-video_arxiv_2610_36615.md)
 - [周报来源归档](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md)
-- [论文全文 v3 PDF](https://arxiv.org/pdf/2610.36615)：2026-11-06 核对正文方法、实验、局限与参考文献（无附录）。
+- [论文全文 v3 PDF](https://arxiv.org/pdf/2610.36615v3)：2026-11-06 核对正文方法、实验、局限与参考文献（无附录）。
 - [论文 v2 HTML](https://arxiv.org/html/2610.36615v2)：早期版本，保留作参照。
 - [官方仓库](https://github.com/AIOZNetwork/HumiMimic)：2026-11-03 记录为占位 README，本次未能复核。
 

@@ -2,7 +2,7 @@
 type: method
 tags: [rl, sampling, data-generation, humanoid, physics-feasibility, paper, motion-control, body-system-stack, bfm, behavior-foundation-model, nvidia, hku, tsinghua]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 code: https://github.com/OpenDriveLab/AMS
 venue: "2025 · arXiv"
 arxiv: "2511.17373"
@@ -29,20 +29,34 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
   - ../../sources/papers/fddc_arxiv_2608_00500.md
 summary: "AMS（Agility Meets Stability，arXiv:2511.17373）用经平衡约束过滤的合成平衡动作补充人类动捕数据，并以混合奖励（平衡先验仅用于合成数据）与自适应采样，在单一策略中兼顾敏捷与稳定。"
+original:
+  - ../../sources/papers/bfm_awesome_ams_arxiv_2511_17373.md
 ---
 
 # AMS: 物理可行性过滤与混合奖励
 
 在人形机器人动作合成与学习中，很多参考动捕数据（MoCap）由于人体与机器人的动力学差异，直接模仿会导致物理不可行。**AMS** 提供了一套系统化的数据清洗与奖励设计方法。
 
-## 核心挑战：物理不一致性
+## 一句话定义
+
+AMS 用合成的平衡参考动作填补动作捕捉的长尾，并将合成数据专属的平衡奖励与通用跟踪奖励放在同一训练管线。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 简要说明 |
+|------|----------|----------|
+| MoCap | Motion Capture | 动作捕捉，参考动作与演示数据的主要来源 |
+| CoM | Center of Mass | 质心，平衡与 locomotion 规划的核心状态量 |
+| Reward | Reward Function | 塑造强化学习策略行为的标量反馈 |
+
+## 为什么重要
 
 人体的质量分布、接触面积和平衡策略与金属构成的机器人截然不同。直接将人类“金鸡独立”或“大跨步”的轨迹映射到机器人上，往往会导致机器人因质心 (CoM) 偏移而不可避免地摔倒。
 
-## 技术方案
+## 核心机制
 
 ### 1. 物理可行性过滤 (Physics Feasibility Filtering)
-这一步作用于 AMS **自己合成的平衡动作**（论文算法 1），不是对人类动捕数据逐条清洗。合成参考经两阶段批量轨迹优化（Levenberg–Marquardt 求解）确保“能站稳”：
+这一步作用于 AMS **自己合成的平衡动作**（论文算法 1），不是对人类动捕数据逐条清洗。合成参考经两阶段批量轨迹优化（Levenberg–Marquardt 求解）增加准静态质心投影可行性，而非认证动态稳定：
 - **第一阶段：运动学修正**。位姿跟踪、软关节限位、休息姿态正则与时间平滑，确保关节角度满足限位，姿态自然。
 - **第二阶段：平衡约束惩罚**。加入惩罚 $\lambda_{bal}\sum\max(0,d_t-\epsilon)$，要求**质心投影 (CoM Projection)** 落在支撑足形成的支撑矩形内。
 - **结果**：只有 $\max_t d_t\le\epsilon$ 的合成轨迹被接受，其余丢弃。
@@ -77,7 +91,7 @@ flowchart LR
 | **奖励机制** | 混合奖励（平衡先验仅用于合成数据） | 只在合成平衡动作上施加约束，保持灵活性 |
 | **管线构建** | 运动学修正 + 物理一致性验证 | 自动生成大规模高质量合成平衡数据 |
 
-## 工程模式：数据生成管线
+## 工程实践：数据生成管线
 
 AMS 实际上定义了一个自动化的合成数据生成流程：
 1. **随机采样**：随机采样摆动足位姿、骨盆高度和初始姿态。
@@ -85,13 +99,33 @@ AMS 实际上定义了一个自动化的合成数据生成流程：
 3. **优化过滤**：通过上述的平衡约束进行物理校验。
 4. **高质量池**：形成一个物理可行的、多样化的专家动作数据库。
 
-## 英文缩写速查
+### 源码运行时序（29-DoF MotionGen，静态核对）
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| MoCap | Motion Capture | 动作捕捉，参考动作与演示数据的主要来源 |
-| CoM | Center of Mass | 质心，平衡与 locomotion 规划的核心状态量 |
-| Reward | Reward Function | 塑造强化学习策略行为的标量反馈 |
+```mermaid
+sequenceDiagram
+  participant CLI as g1_sample_sequences.main
+  participant G as g1_balance_seq
+  participant P as 每条动作 pkl
+  participant Q as auto_check
+  participant F as process_annotations_to_pkl
+  CLI->>G: 随机采样并调用 optimize_motion_sequence
+  G-->>CLI: 返回关节与根位姿序列
+  CLI->>G: validate_motion_stability 拒绝不稳样本
+  CLI->>P: joblib 写入 29 DoF 与 xyzw 四元数
+  P->>Q: MuJoCo 检查自碰撞和地面穿透
+  Q-->>F: 异常标注 JSON
+  P->>F: 按标注分组读入并合并
+```
+
+论文训练与展示用 23-DoF G1，公开生成代码用 29-DoF G1，不应混用动作维数。检查汇总脚本实际还按标签保存并单独处理未标注文件，应在导入训练前核对使用的是通过质检的输出，而不是所有归档。
+
+## 局限
+
+支撑域质心投影筛选不是完整接触动力学验证；原文指出缺少精细末端控制，RGB 遥操作的全局位姿噪声影响敏捷移动。公开仓仅能追溯生成的数据，不含发布清单中的完整训练、评估和上机部署，未运行。
+
+## 推荐继续阅读
+
+先对照原论文算法 1、混合奖励小节与表 I，再比较 [29-DoF 固定源码](https://github.com/OpenDriveLab/AMS/tree/336702a0d76a91432ef735990c9f8e3b1015f5fe/MotionGen) 的输出 schema 和论文 §IV 设置。
 
 ## Survey 坐标（策展索引）
 
@@ -113,6 +147,7 @@ AMS 实际上定义了一个自动化的合成数据生成流程：
 
 ## 参考来源
 
+- [一手论文与源码核对](../../sources/papers/bfm_awesome_ams_arxiv_2511_17373.md)
 - [sources/papers/motion_control_projects.md](../../sources/papers/motion_control_projects.md) — 飞书公开文档《开源运动控制项目》总结。
 - [AMS 项目主页 (OpenDriveLab)](https://opendrivelab.com/AMS/)
 - 原始抓取：[wechat_humanoid_rl_42_survey_2026-05-26.md](../../sources/raw/wechat_humanoid_rl_42_survey_2026-05-26.md)

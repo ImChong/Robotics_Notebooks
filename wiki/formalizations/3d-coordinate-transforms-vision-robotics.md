@@ -14,7 +14,9 @@ related:
   - ../entities/april-tag.md
   - ../entities/paper-co-calib-multi-fisheye-calibration.md
   - ../entities/vision-banana.md
+original: ../../sources/repos/opencv-412-pinhole-hand-eye.md
 sources:
+  - ../../sources/repos/opencv-412-pinhole-hand-eye.md
   - ../../sources/blogs/wechat_shenlan_3d_coordinate_transforms.md
   - ../../sources/raw/wechat_shenlan_3d_coord_transforms_2026-06-04.md
   - ../../sources/papers/vision_banana_arxiv_2604_20329.md
@@ -23,7 +25,9 @@ summary: "具身抓取与 VLA 部署的底层暗线：世界 / 相机 / 图像 /
 
 # 三维坐标变换（视觉–机器人对齐）
 
-**一句话：** 机器人要把「相机里的一团像素」变成「机械臂能执行的位姿」，必须在 **世界、相机、成像平面、像素** 四套坐标之间做可审计的刚体与投影变换；具身时代难的不是解方程，而是 **外参、深度与手眼关系从不确定感知中估计**。
+## 一句话定义
+
+机器人要把「相机里的一团像素」变成「机械臂能执行的位姿」，必须在 **世界、相机、成像平面、像素** 四套坐标之间做可审计的刚体与投影变换；具身时代难的不是解方程，而是 **外参、深度与手眼关系从不确定感知中估计**。
 
 ## 英文缩写速查
 
@@ -32,7 +36,7 @@ summary: "具身抓取与 VLA 部署的底层暗线：世界 / 相机 / 图像 /
 | VLA | Vision-Language-Action | 视觉-语言-动作多模态基础策略方向 |
 | RGB | Red-Green-Blue | 彩色图像通道，常与深度 (RGB-D) 配合 |
 
-## 为什么「已解决」的问题又变成瓶颈
+## 为什么重要：从标定到抓取
 
 | 时代 | 输入特征 | 典型能力 |
 |------|----------|----------|
@@ -52,7 +56,7 @@ summary: "具身抓取与 VLA 部署的底层暗线：世界 / 相机 / 图像 /
 
 空间点 $P$ 的旅程：$P_W \xrightarrow{[R|t]} P_C \xrightarrow{K} (u,v)$。
 
-## 针孔模型：内参与外参
+## 核心原理：针孔模型的内参与外参
 
 ### 内参 $K$（相机自身）
 
@@ -62,7 +66,7 @@ $$
 
 - $f_x = f/d_x$，$f_y = f/d_y$：焦距与像素尺寸
 - $(c_x,c_y)$：主点，常近图像中心
-- **与相机位姿无关**；出厂或标定固定
+- **与相机位姿无关**；缩放或裁剪时要按像素坐标变换更新内参；式子用于理想针孔或去畸变像素
 
 透视投影（相机坐标 $(X_c,Y_c,Z_c)$）：
 
@@ -76,7 +80,7 @@ $$
 P_C = R\, P_W + t
 $$
 
-其中 $R \in \mathrm{SO}(3)$ 为 **世界系到相机系的旋转矩阵**（$R^\top R=I$，$\det R=1$），$t \in \mathbb{R}^3$ 为相机光心在世界系下的 **平移向量**。
+其中 $R \in \mathrm{SO}(3)$ 为 **世界系到相机系的旋转矩阵**（$R^\top R=I$，$\det R=1$），$t \in \mathbb{R}^3$ 为**世界原点在相机系下的坐标**。令 $P_C=0$，得到相机光心的世界坐标 $C_W=-R^\top t$；逆变换为 $P_W=R^\top(P_C-t)$。
 
 齐次形式为 $4\times4$ **刚体变换**（与 [李群页](./lie-group-rigid-body-motions.md) 中 SE(3) 一致）：只改变位姿，不改变形状。
 
@@ -123,7 +127,7 @@ flowchart LR
 
 | 模式 | 安装 | $X$ 的性质 |
 |------|------|------------|
-| **Eye-in-Hand** | 相机在末端 | 随臂运动，每步更新复合变换 |
+| **Eye-in-Hand** | 相机在末端 | 相机到末端的 X 固定；相机到基座随臂运动 |
 | **Eye-to-Hand** | 相机固定在外部 | $X$ 一次标定，长期使用 |
 
 经典方程（多姿态）：
@@ -136,6 +140,23 @@ $A$：末端两姿态间变换；$B$：标定板在相机下的观测变换；$X
 
 与 [AprilTag](../entities/april-tag.md)、[grasp-pose-estimation](../methods/grasp-pose-estimation.md) 中「多视点融合需手眼」的表述一致。
 
+## 工程实践：OpenCV 4.12.0 调用顺序
+
+Eye-in-Hand 中，机器人给出末端到基座，PnP 给出固定标定板到相机，两种数据要对应同一采样姿态。OpenCV 求出固定的相机到末端；调用方在运行时根据当前末端位姿复合为相机到基座。至少三组测量只是入口检查，还需要绕不同轴旋转。可在留出姿态上比较标定板换算到基座后的位姿；单帧像素重投影误差不是手眼误差。
+
+```mermaid
+sequenceDiagram
+  participant U as 调用方
+  participant C as OpenCV calibrateHandEye
+  participant S as Tsai/Park 等求解器
+  U->>C: 两组同步位姿序列
+  C->>C: 检查数量并装配齐次矩阵
+  C->>S: 按 method 分派
+  S-->>C: 相机到末端变换
+  C-->>U: 输出 R 与 t
+  U->>U: 按当前末端位姿复合相机到基座
+```
+
 ## 三条链路（抓取闭环）
 
 1. **感知链**：$P_W \to P_C \to (u,v)$ — 「看见」
@@ -146,10 +167,10 @@ $A$：末端两姿态间变换；$B$：标定板在相机下的观测变换；$X
 
 **生成式单目深度（补充）：** 新兴路线如 [Vision Banana](../entities/vision-banana.md) 用图像生成模型输出 **可逆 colormap 深度图**，再经反投影得到点云——仍须用已知或估计的 **相机内参 $K$** 完成 $P_C \to P_W$ 链路；与 RGB-D 硬件路径相比，几何闭环同样依赖标定质量。
 
-## 常见误区
+## 局限与常见误区
 
 1. **「仿真里点云对就够了」** — 真机外参漂移、时间戳不对齐仍会导致抓空。
-2. **「忽略 Eye-in-Hand 的随臂变化」** — 把动态 $X$ 当常量用。
+2. **「忽略 Eye-in-Hand 的随臂变化」** — 把相机到基座当常量用，实际固定的是相机到末端。
 3. **「单目 RGB 直接回归 3D 无需 $K$」** — 网络输出须与标定一致的反投影才有物理意义。
 4. **「手眼只做一次永远够用」** — 冲击、温漂、相机松动都会使 $X$ 失效。
 
@@ -165,6 +186,8 @@ $A$：末端两姿态间变换；$B$：标定板在相机下的观测变换；$X
 - [Vision Banana](../entities/vision-banana.md) — 单目 metric depth → 点云反投影的上游示例
 
 ## 参考来源
+
+- [OpenCV 4.12.0 官方文档与实现归档](../../sources/repos/opencv-412-pinhole-hand-eye.md)
 
 - [深蓝具身智能：三维世界坐标变换（微信公众号归档）](../../sources/blogs/wechat_shenlan_3d_coordinate_transforms.md)
 - [抓取落盘摘要](../../sources/raw/wechat_shenlan_3d_coord_transforms_2026-06-04.md)

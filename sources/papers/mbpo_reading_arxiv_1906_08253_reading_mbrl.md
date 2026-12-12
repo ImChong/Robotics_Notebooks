@@ -10,6 +10,8 @@
 - **核对范围：** 通读正文 §1–§7（含 §4 三个定理、§5 算法 2、§6 全部实验与消融）、附录 A（定理 A.1–A.3 证明思路）、附录 B（引理）、附录 C（超参表 1）；证明的逐步代数推导只核对结构与结论，未逐行验算。未读 PETS、SAC、STEVE 等被引论文，相关内容仅依赖 wiki 既有页面。
 - **通读：** 已完成
 
+- **源码核对：** [作者 MBPO 固定提交 ac694ff](https://github.com/jannerm/mbpo/tree/ac694ff9f1ebb789cc5b3f164d9d67f93ed8f129)，静态读 README、`examples/config/hopper/0.py`、`mbpo/algorithms/mbpo.py` 与 `mbpo/models/fake_env.py`；未运行。
+
 ## 核心摘录（均出自原文）
 
 - **问题（§1）：** 模型精度是策略质量的瓶颈，常使 MBRL 渐近性能不如 model-free；数据生成的便利要与模型数据的偏差权衡。

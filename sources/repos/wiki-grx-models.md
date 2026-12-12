@@ -13,8 +13,15 @@
 
 ## 开源状态
 
-- **已开源**：公开仓库（以 README 与 release 为准）。
+- **状态：** 代码/资产可在官方仓库读取。固定树根 LICENSE 为 GPL v3 文本。
 
 ## 对 wiki 的映射
 
 - [wiki/entities/cn-os-wiki-grx-models.md](../../wiki/entities/cn-os-wiki-grx-models.md)
+
+## 固定官方原始资料
+
+- **提交：** [`7d96c758f048fe1bf92b3258864d94771ae0c093`](https://github.com/FFTAI/Wiki-GRx-Models/tree/7d96c758f048fe1bf92b3258864d94771ae0c093)
+- **通读：** 已完成
+- **核对范围：** 完整 README、根 LICENSE 和四个独立脚本的用法，核对 add_end_effecor.py、urdf_loader.py、urdf_parameter.py、mesh_compresser.py 的入口与输出；从树核实资产格式，不逐项验证网格或动态参数。
+- **执行验证：** 静态核对；未运行代码、仿真或机器人。

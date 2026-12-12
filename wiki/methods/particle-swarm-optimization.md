@@ -9,6 +9,8 @@ related:
   - ../queries/numerical-optimization-method-selection.md
   - ../concepts/constrained-optimization.md
   - ../concepts/system-identification.md
+original:
+  - ../../sources/papers/kennedy-eberhart-pso-icnn-1995.md
 sources:
   - ../../sources/papers/pso_foundations_1995_2012.md
   - ../../sources/sites/particle_swarm_central.md
@@ -19,6 +21,10 @@ summary: "PSO（粒子群优化）是无需目标梯度的群体搜索：每个�
 # Particle Swarm Optimization（粒子群优化，PSO）
 
 **PSO 用一群候选参数“各自试、记住最好结果、参考同伴继续移动”，只需目标函数评分，不需要目标梯度。** 粒子的位置是待优化的参数向量，不是必须真实移动的机器人；速度是参数空间的位移。
+
+## 一句话定义
+
+粒子群优化用候选解的个体历史和邻域历史引导新的黑箱函数评估。
 
 ## 英文缩写速查
 
@@ -175,7 +181,7 @@ sequenceDiagram
 
 基础 PSO 不宜被直接当作有严格时限和硬安全要求的高频控制器；在线使用必须另证最坏耗时、可行性和 fallback。原论文的“机器人任务学习”提议与现代部署验证应分开。
 
-## 常见误区与选型边界
+## 局限与常见误区
 
 - **PSO 等于 GA：** 都可用群体评分，但基本 PSO 是记忆与位移更新，不靠交叉 / 变异繁殖。
 - **gbest 是真实全局最优：** 它只是当前搜索见过的最好解；早熟与停滞仍可能发生。
@@ -192,6 +198,8 @@ sequenceDiagram
 - [约束优化](../concepts/constrained-optimization.md)、[系统辨识](../concepts/system-identification.md) — 可行性与目标设计。
 
 ## 参考来源
+
+- [一手档案：kennedy-eberhart-pso-icnn-1995](../../sources/papers/kennedy-eberhart-pso-icnn-1995.md)
 
 - [PSO 奠基论文与标准报告](../../sources/papers/pso_foundations_1995_2012.md) — 四篇原始研究与 Clerc 技术报告，包含核查层级。
 - [Particle Swarm Central](../../sources/sites/particle_swarm_central.md) — 资料站与源码开放状态。

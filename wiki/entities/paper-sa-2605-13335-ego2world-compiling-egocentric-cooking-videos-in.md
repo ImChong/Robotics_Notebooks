@@ -1,139 +1,91 @@
 ---
 type: entity
-tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
+project_id: paper-sa-2605-13335-ego2world-compiling-egocentric-cooking-videos-in
+tags: [paper, benchmark, egocentric-vision, embodied-planning, awesome-egocentric-vision]
 status: complete
-updated: 2026-10-06
-arxiv: "2605.13335"
+updated: 2026-12-12
+arxiv: "2610.02715"
 venue: "arXiv 2026"
-summary: "Turns egocentric cooking videos into executable symbolic worlds governed by graph-transition rules. Forces agents to update memory and replan without observing the true world state"
+summary: "Ego2World 将 HD-EPIC 烹饪标注编译成局部可观测的符号执行环境，以冻结任务条件分开量化目标达成、动作有效性与探索成本。"
 related:
-  - ../entities/awesome-egocentric-vision.md
+  - ./awesome-egocentric-vision.md
   - ../overview/sun-awesome-ego-technology-map.md
   - ../methods/vla.md
-  - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
-  - ../tasks/teleoperation.md
 original:
-  - ../../sources/papers/sun_awesome_ego_2605_13335_ego2world-compiling-egocentric-cooking-v.md
+  - ../../sources/papers/ego2world-arxiv-2610-02715-v1-audit.md
 sources:
+  - ../../sources/papers/ego2world-arxiv-2610-02715-v1-audit.md
   - ../../sources/papers/sun_awesome_ego_2605_13335_ego2world-compiling-egocentric-cooking-v.md
-  - ../../sources/papers/sun_awesome_ego_catalog.md
-  - ../../sources/repos/awesome-egocentric-vision.md
 ---
 
-# Ego2World
-
-**Ego2World: Compiling Egocentric Cooking Videos into Executable Worlds for Belief-State Planning** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 073/249** 篇，分组 **27 Embodied AI & Vision-Language-Action Ego-VLA**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+# Ego2World：将第一视角视频编译为可执行规划环境 | Compiling Egocentric Video into Executable Planning Environments
 
 ## 一句话定义
 
-Turns egocentric cooking videos into executable symbolic worlds governed by graph-transition rules. Forces agents to update memory and replan without observing the true world state
+把真实人类烹饪视频的标注转成可执行的符号状态、操作规则与固定目标条件，让智能体仅凭局部反馈规划，而不是看完视频复述动作。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| Ego | Egocentric Vision | 第一人称可穿戴视角感知 |
-| HOI | Hand–Object Interaction | 手–物交互理解 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| VLM | Vision-Language Model | 视觉–语言模型 |
+| 缩写 | 英文全称 | 含义 |
+| --- | --- | --- |
+| GCR | Goal Completion Ratio | 每项任务按冻结条件计算部分完成 |
+| TSR | Task Success Rate | 同时满足运行完成与全部条件 |
+| VLM | Vision-Language Model | 视觉语言模型，用于局部视觉查询 |
 
 ## 为什么重要
 
-- Turns egocentric cooking videos into executable symbolic worlds governed by graph-transition rules. Forces agents to update memory and replan without observing the true world state
-- 想横向对照同一分组的其他工作，可以从 [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md) 逐条展开。
-- 顺着列表实体 [Awesome Egocentric Vision](../entities/awesome-egocentric-vision.md) 与下方关联的方法 / 任务页，可以接回对应的学习主线。
+动作名称与示范相似不代表动作有效；动作执行成功也不代表任务完成。例如，成功拿到玻璃杯却没有把指定饮料倒进去，不能算完成。这个区别对于 [机器人操作](../tasks/manipulation.md) 与 [视觉语言动作模型](../methods/vla.md) 评测同样重要。
 
-## 流程总览
+## 核心机制
+
+- **编译：** HD-EPIC 时序旁白和对象引用先分组，再映射到类型化的区域、对象、物质、产物及 155 种可执行动作。结构校验、局部语义复核与符号回放把每步输入、绑定、前置条件、效果和成功状态串起来。
+- **执行：** 环境持有隐藏世界图；智能体只保留局部对象和区域信念。拒绝某一步不会回滚该步骤之前已经生效的操作。视觉查询返回历史区位图像与当前符号差异；信息冲突时差异优先，不会重新渲染图像。
+- **评测：** 某些任务读取终态事实，另一些读取任务内已接受的事件。排队动作全部完成仍不等于成功；严格分数要求所有条件为真，GCR 按任务计算满足条件的比例，未完成的运行记零。
+- **版本：** 原 [2605.13335v1](https://arxiv.org/abs/2605.13335v1) 在 v2 被作者撤回以避免两份稿件并存；使用当前 [2610.02715v1](https://arxiv.org/html/2610.02715v1) 的实验口径。新版正文/PDF 主标题短于 arXiv 元数据和项目页，但同为这个后续版本。
 
 ```mermaid
-flowchart TD
-  A["HD-EPIC 第一视角烹饪视频标注\n（narration）"] --> B["动作分组与归一化\nprimitive actions / skills / tasks / episodes"]
-  B --> QC["确定性 + LLM 辅助质检\n与任务目标对齐"]
-  QC --> R["转移规则库 R\n(precondition, effect)"]
-  QC --> W["隐藏可执行世界图 G^w_t\n（节点 / 边 / 属性）"]
-  W --> OBS["局部观测\n参考帧 + 文本状态差异"]
-  OBS --> BG["Agent 信念图 G^b_t\n由初始观测初始化"]
-  BG --> LLM["LLM 规划\n输出技能序列 P"]
-  LLM --> BIND["实例绑定 + 区域路由"]
-  BIND --> SIM["VCSS 执行技能\n展开为 primitive actions\n匹配规则 R 并检查前置条件"]
-  R --> SIM
-  SIM --> W
-  SIM --> FB["反馈 f_t\nSUCCESS 或 FAIL(首个违反的前置条件 c)"]
-  FB --> UPD["信念更新 U(G^b_t, o_t, f_t)"]
-  OBS --> UPD
-  UPD --> BG
-  FB -->|失败 / 信念陈旧| RP["Replan(τ, P_old, c, G^b)"]
-  RP --> LLM
-  W --> GOAL["成功判据：目标谓词 Φ_τ(G^w_t) = 1"]
+flowchart LR
+  V["HD-EPIC 旁白与对象标注"] --> C["归一化、质量校验、规则回放"]
+  C --> W["隐藏世界图与冻结任务条件"]
+  W --> O["历史画面加当前局部状态差异"]
+  O --> B["更新智能体自己的信念"]
+  B --> P["规划并绑定具体对象"]
+  P --> X["检查前置条件、执行并反馈"]
+  X --> W
+  X --> B
+  W --> S["终态或已接受事件的任务评分"]
 ```
-
-图依据：论文 §3、§4.1–4.3、附录 A.1 / Fig.1、Fig.2
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 073/249 |
-| 分组 | 27 Embodied AI & Vision-Language-Action Ego-VLA |
-| 出处 | arXiv 2026 |
-| 论文 | <https://arxiv.org/abs/2605.13335> |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Turns egocentric cooking videos into executable symbolic worlds governed by graph-transition rules. Forces agents to update memory and replan without observing the true world state
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2605.13335) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-ego-technology-map.md) 同分组条目。
-
-## 与其他工作对比
-
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-ego-technology-map.md) 的 **27 Embodied AI & Vision-Language-Action Ego-VLA** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
-
-## 结论
-
-**这一页能给你的是「Ego2World」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-- 可确证的只有清单坐标：分组 **27 Embodied AI & Vision-Language-Action Ego-VLA**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+| 设置 | 作者报告的观察 |
+| --- | --- |
+| 同协议六种规划器，固定 105 项任务 | 34 项终态、71 项事件；Gemini 3.1 Pro 在整体 GCR 为 12.31%，完成运行 69/105；GPT-5.5 动作有效性 59.34%。这不是同一指标，且任务未完成也保留在分母。 |
+| Qwen-Plus 配对保持/每组重置信念，51 项终态任务 | 保持时动作有效性 41.79% → 45.94%，视觉查询尝试 976 → 95，归因至动作组的 token 23.58M → 27.14M；两组严格成功同为 6/51。 |
 
 ## 工程实践
 
-- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
-
-### 源码运行时序图
-
-**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
+实验评测的是**符号烹饪环境**，不是接触动力学、视频世界建模、机器人真机执行或安全认证。视觉查询次数降低也不能直接兑换成费用或延迟降低。论文附录 F 将冻结记录的离线表格再生与从头运行策略分开：后者另需基准编译器、执行器、初始状态、任务合同以及合法原始数据和 API 访问。作者项目页的交互展示不是完整编译器；不据此绘制可运行实现源码时序，也未执行任何 API 或仿真。
 
 ## 常见误区与局限
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
-## 关联页面
+覆盖的实际世界为符号厨房。控制器提供了局部观测、分组指令、动作提示和有限修复，因此模型差异不能独立归因于规划时长。配对记忆结论也不能扩展到未测模型。
 
-- 列表实体：[Awesome Egocentric Vision](../entities/awesome-egocentric-vision.md)
-- 技术地图：[Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)
-- 方法/任务：[vla.md](../methods/vla.md)、[manipulation.md](../tasks/manipulation.md)
+## 与其他工作对比
 
-## 参考来源
+HD-EPIC 提供真实静态记录；Ego2World 让新动作改变内部状态，额外需要整理绑定规则与任务合同。它的变化通过限定字段的符号差异表达，不以视觉渲染为标准。
 
-- [`sources/papers/sun_awesome_ego_2605_13335_ego2world-compiling-egocentric-cooking-v.md`](../../sources/papers/sun_awesome_ego_2605_13335_ego2world-compiling-egocentric-cooking-v.md) — 本条目策展摘录
-- [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
-- [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)
-- 论文：<https://arxiv.org/abs/2605.13335>
-- [arXiv PDF](https://arxiv.org/pdf/2605.13335)：已通读方法部分（实验与附录以略读为准）：摘要、§3、§4.1–4.3、附录 A.1 构建流程；§5 仅略读
+## 结论
+
+持续信念在既定设置减少了视觉查询并提高动作有效性，代价是更长上下文，严格任务完成没有检出提升。
 
 ## 推荐继续阅读
 
-- [Awesome Egocentric Vision 仓库](https://github.com/sun254667/awesome-egocentric-vision)
-- [原文](https://arxiv.org/abs/2605.13335)
+- [当前全文](https://arxiv.org/html/2610.02715v1) · [作者项目](https://sj-li.com/projects/ego2world/index.html)
+
+## 关联页面与参考来源
+
+- [论文正文与项目页核对](../../sources/papers/ego2world-arxiv-2610-02715-v1-audit.md)
+- [Awesome Egocentric Vision](./awesome-egocentric-vision.md) 历史清单第 073 项
+- [机器人操作](../tasks/manipulation.md) · [VLA](../methods/vla.md)

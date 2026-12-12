@@ -12,9 +12,20 @@
 - **入库日期：** 2026-10-26
 - **一句话说明：** LocoPilot：面向移动操作策略学习的单人双向遥操作。
 
+- **通读：** 已完成
+- **核对范围：** [arXiv v2 固定全文](https://arxiv.org/pdf/2610.27998v2)；8 页，第 I–VI 节、图 1–5、表 I–II、参考文献。
+- **PDF SHA-256：** `41a489782fffbfd2196b7a37bfaf34fbe1473839f25dd2bffb9feb4444eae104`
+- **公开实现：** [IIT 官方 ROS 2 工程固定提交 `93c48fc`](https://github.com/iit-DLSLab/LocoPilot/tree/93c48fc3ff12de4ee5b96b7d64644454ea7b0d48)（顶层 MIT；子模块另行核对）。
+- **静态核对：** `p2p_teleoperation.py`、`export_lerobot.py`、`vla_arm_controllers.launch.py` 和发布说明；在所核对的 Python 耦合节点中未见论文无源性控制器、未执行硬件或训练。
+## 原文复核与适用边界
+
+- 第 III 节：相同 11 维动作格式用于录制与策略执行；主从位置通道与无力传感器接触反馈分离。
+- 第 IV 节：真机采集 289 段、258 段微调和 31 段验证；其中 259 段是抓取，30 段是推动。部署使用 5 Hz MolmoAct2，主要是真机定性验证。
+- 第 V 节：浮动底座加速度和摩擦/惯量建模偏差可被残差误认作接触；没有定量比较顺序与同时操控的效率。
+
 ## 开源状态
 
-- arXiv 摘要页/评论给出 GitHub 链接（https://github.com/iit-DLSLab/LocoPilot；仅核对到链接存在，未核验仓库内容）（2026-10-26，仅核对 arXiv 摘要页）
+- arXiv 摘要页/评论给出 GitHub 链接（https://github.com/iit-DLSLab/LocoPilot；当前 ROS 2 组件已静态核对，未运行硬件）（2026-10-26，仅核对 arXiv 摘要页）
 
 ## 核心摘录
 

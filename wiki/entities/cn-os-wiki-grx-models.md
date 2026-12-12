@@ -1,25 +1,29 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+project_id: cn-os-wiki-grx-models
+code: https://github.com/FFTAI/Wiki-GRx-Models
+original:
+  - ../../sources/repos/wiki-grx-models.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/wiki-grx-models.md
-summary: "傅利叶智能 开源项目 Wiki-GRx-Models（本体模型资产）：官方本体模型资产（URDF/MJCF/USD），供仿真、训练与部署引用…"
+summary: "傅利叶 GRx 本体的 URDF、网格和部分 GR2/GR3 的 MuJoCo MJCF，另附组装、预览、参数导出和网格简化脚本。"
 institutions:
   - fourier
 ---
 
-# Wiki-GRx-Models
+# Wiki-GRx-Models：傅利叶 GRx 本体模型资产
 
 ## 一句话定义
 
-**Wiki-GRx-Models** 是 [傅利叶智能](https://github.com/FFTAI) 公开的 **本体模型资产** 开源项目：官方本体模型资产（URDF/MJCF/USD），供仿真、训练与部署引用
+**[Wiki-GRx-Models](https://github.com/FFTAI/Wiki-GRx-Models/tree/7d96c758f048fe1bf92b3258864d94771ae0c093)**：傅利叶 GRx 本体的 URDF、网格和部分 GR2/GR3 的 MuJoCo MJCF，另附组装、预览、参数导出和网格简化脚本。
 
 ## 英文缩写速查
 
@@ -38,22 +42,16 @@ institutions:
 
 ## 核心原理
 
-| 字段 | 内容 |
-|------|------|
-| 机构 | 傅利叶智能 |
-| 类别 | 本体模型资产 |
-| 官方组织 | https://github.com/FFTAI |
+先选 GR-1/2/3 的具体机型和末端组合；URDF 描述连杆和关节，MeshCat 预览及质量、限值导出是离线工具，不属于训练或控制链。固定树可见部分 GR2/GR3 的 MJCF，不见 USD 资产。
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `Wiki-GRx-Models` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+- 对照机型与末端版本选 URDF，检查左右末端链接、网格 URI 和关节顺序。脚本把手部根链接以 fixed joint 装到对应 end-effector link，并复制 STL。
+- 预览时传本地 --package-dirs，避免脚本默认路径指向作者机器。网格简化脚本用 PyMeshLab 做二次误差边折叠；改网格后另核对碰撞几何。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 独立脚本之间没有代码调用；时序表示人工工作流。无左右匹配文件时装手脚本的解包可能失败；没有从可加载模型推断惯量或真机对齐正确。
 
 ## 关联页面
 
@@ -91,14 +89,14 @@ sequenceDiagram
     UP->>FS: 解析 URDF，写出 {urdf 名}_parameters.json（质量、力矩、限位、速度）
 ```
 
-图依据：FFTAI/Wiki-GRx-Models@7d96c75，读过 `README.md`、`scripts/scripts_usage.md`、`scripts/add_end_effecor.py`、`scripts/urdf_loader.py`、`scripts/urdf_parameter.py`（主体）。`scripts/mesh_compresser.py` 只读了文档描述，未读代码；URDF / MJCF 资产本身没有运行时调用链，未画。三个脚本之间没有代码级调用，上图的串联顺序来自 `scripts_usage.md` 的 Common Workflows。
+图依据：[FFTAI/Wiki-GRx-Models@7d96c758](https://github.com/FFTAI/Wiki-GRx-Models/tree/7d96c758f048fe1bf92b3258864d94771ae0c093)。完整 README、根 LICENSE 和四个独立脚本的用法，核对 add_end_effecor.py、urdf_loader.py、urdf_parameter.py、mesh_compresser.py 的入口与输出；从树核实资产格式，不逐项验证网格或动态参数。 上图为人工串接步骤；未运行代码。
 
 ## 参考来源
 
+- [官方仓库固定提交 `7d96c758`](https://github.com/FFTAI/Wiki-GRx-Models/tree/7d96c758f048fe1bf92b3258864d94771ae0c093)。固定树根 LICENSE 为 GPL v3 文本。
 - [Wiki-GRx-Models 源码归档](../../sources/repos/wiki-grx-models.md)（<https://github.com/FFTAI/Wiki-GRx-Models>）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-- 源码核对（2026-11-02）：FFTAI/Wiki-GRx-Models@7d96c75，读过 README.md、scripts/scripts_usage.md、scripts/add_end_effecor.py、scripts/urdf_loader.py、scripts/urdf_parameter.py；scripts/mesh_compresser.py 仅读文档；时序图依据以上文件，未运行代码。
 
 ## 推荐继续阅读
 

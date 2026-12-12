@@ -4,7 +4,8 @@ tags:
   - paper
   - humanoid
 status: complete
-updated: 2026-10-26
+original: ../../sources/papers/isomorphic-teleop-skill-routing-humanoid_arxiv_2610_26169.md
+updated: 2026-12-12
 arxiv: "2610.26169"
 project_id: isomorphic-teleop-skill-routing-humanoid
 related:
@@ -17,9 +18,9 @@ sources:
 summary: "G1Exo 组合操作：基于同构遥操作与独立技能路由的组合式人形操作（arXiv:2610.26169）：提出共享专家池、左右臂独立语义路由的扩散策略；设计 G1Exo 同构外骨骼直接采集关节级接触操作数据，并通过语义调度器交替执行操作与身体重定位。"
 ---
 
-# G1Exo 组合操作：基于同构遥操作与独立技能路由的组合式人形操作
+# G1Exo：同构遥操作与独立技能路由 / Compositional Humanoid Manipulation through Isomorphic Teleoperation and Independent Skill Routing
 
-**G1Exo 组合操作**（*Compositional Humanoid Manipulation through Isomorphic Teleoperation and Independent Skill Routing*，[arXiv:2610.26169](https://arxiv.org/abs/2610.26169)）收录于 senlanke「具身运控lab」10-19–10-23 前沿论文动态（人形/四足）。本页依据**周报条目 + arXiv 摘要页**整理，流程图依据论文方法部分（见参考来源），未逐页核对实验数字；指标与结论以论文为准。
+**G1Exo 组合操作**（*Compositional Humanoid Manipulation through Isomorphic Teleoperation and Independent Skill Routing*，[arXiv:2610.26169](https://arxiv.org/abs/2610.26169)）收录于 senlanke「具身运控lab」10-19–10-23 前沿论文动态（人形/四足）。本页以 [arXiv v1 全文](https://arxiv.org/pdf/2610.26169v1) 为准；周报仅为发现线索。
 
 ## 一句话定义
 
@@ -71,23 +72,22 @@ flowchart TD
 |----|------|
 | **arXiv** | [2610.26169](https://arxiv.org/abs/2610.26169) · [PDF](https://arxiv.org/pdf/2610.26169) |
 | **作者（arXiv）** | Yiming Wang, Peixian Yang, Lifeng Zhuo, Lai Wei, Xinling Du, Kun Song, Weiming Wang, Daolin Ma |
-| **机构（周报所述，未逐条核实）** | 上海交通大学、香港大学、Xense Robotics、复旦大学 |
+| **机构（论文首页）** | 上海交通大学、香港大学、Xense Robotics、复旦大学 |
 | **arXiv 评论栏** | （无） |
 | **开源** | arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布）（2026-10-26） |
 | **周报所述创新点** | 提出共享专家池、左右臂独立语义路由的扩散策略；设计 G1Exo 同构外骨骼直接采集关节级接触操作数据，并通过语义调度器交替执行操作与身体重定位。 |
 
-### arXiv 摘要节选（英文原文）
-
-> Humanoid manipulation requires reusable arm skills, yet demonstrating every possible skill combination is impractical. We present Humanoid Semantic Mixture-of-Experts Diffusion Policy (HS-MoDP), which composes separately demonstrated arm skills through independent semantic routing over a shared expert pool.
-
 ## 源码运行时序图
 
-**不适用**：arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布），无可对齐的官方代码流程。
+**暂无可核对的实现。** 原文第 I 节将 G1Exo 硬件设计及 HS-MoDP 代码发布列为审稿后的计划；目前未定位可对齐此论文的团队仓库。本页流程图为论文机制，不是运行时序。
+
+## 工程实践
+
+明确区分采集接口和部署策略：采集时通过同构外骨骼直接控制关节；部署时 HS-MoDP 依据各臂语义条件分别选择共享专家的组合，VLM 调度器验证当前技能是否完成再切换到重定位或下一段操作。比较不同策略时既要固定采集接口，也要单列各接口数据。
 
 ## 实验与评测
 
-- 周报与摘要给出的数字/场景已写入上表「创新点」与摘要节选；其余实验细节、基线与成功率定义请回到论文正文。
-- 读法：先对齐任务设定、传感器与成功定义（仿真/真机），再解读 headline 数字，勿跨论文直接比较。
+表 I：真机 Unitree G1 上，HS-MoDP 的七个双臂组合为 60%–85%，对照大多为 0%，其中 π0.5 双臂提篮报告 5%。图 6 的操作者评估是另一实验：每接口、每任务 10 名操作者各 10 次。表 II：完整柜体流程中，同一 HS-MoDP 使用 G1Exo 数据成功率 65%，用 VR-IK 数据为 35%；这不是上述七项技能组合的平均结果。
 
 ## 与其他工作对比
 
@@ -100,9 +100,13 @@ flowchart TD
 
 **G1Exo 组合操作：基于同构遥操作与独立技能路由的组合式人形操作。**
 
-1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
+1. 当前结论依据 v1 论文；复现仍需等待可核对的硬件图纸、训练与部署实现。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限与风险
+
+按指令切换阶段仍依赖任务完成判定；双臂共同提篮的成功率低于任一单臂基本技能，说明共享负载的协调不能由独立技能的成功率推断。样本与环境固定，不能外推至任意动态场景或操作者。
 
 ## 关联页面
 
