@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, computational-imaging, uc-riverside, cmu]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
+project_id: coprime-psi
 arxiv: "2604.03564"
 venue: "ECCV 2026 Oral"
 code: https://github.com/CSIPlab/coprime-psi-code
@@ -11,6 +12,7 @@ related:
   - ../methods/object-detection.md
   - ../concepts/perception-coordinate-postprocessing.md
   - ../methods/stereo-matching-foundation-models.md
+original: ../../sources/papers/coprime_psi_wavefront_sensing_arxiv_2604_03564.md
 sources:
   - ../../sources/papers/coprime_psi_wavefront_sensing_arxiv_2604_03564.md
   - ../../sources/sites/coprime-psi.md
@@ -98,6 +100,8 @@ flowchart LR
 - 与 [Stereo Matching Foundation Models](../methods/stereo-matching-foundation-models.md) 等深度感知方法对照，明确 Coprime-PSI 解决的是**物理波前**而非 RGB 深度估计。
 
 ## 工程实践
+
+原仓把模拟测量、恢复、汇总分开，适合固定噪声口径后逐阶段核对。真实数据还需区分光路、物镜、相位步进校准与仿真参数，不能用单张清晰重聚焦图推断普遍误差。
 
 | 项 | 建议 |
 |----|------|

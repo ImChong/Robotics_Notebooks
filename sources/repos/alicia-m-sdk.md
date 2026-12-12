@@ -18,3 +18,10 @@
 ## 对 wiki 的映射
 
 - [wiki/entities/cn-os-alicia-m-sdk.md](../../wiki/entities/cn-os-alicia-m-sdk.md)
+
+## 固定官方原始资料
+
+- **提交：** [52dc617774a856fffa004cbf90f430e08f06ef29](https://github.com/Synria-Robotics/Alicia-M-SDK/tree/52dc617774a856fffa004cbf90f430e08f06ef29)
+- **通读：** 已完成
+- **核对范围：** 完整 README、根 LICENSE、关节 PV 示例、入口／门面、JointController 的模式与 move_pv、设备 PV 封包和连接接口。
+- **执行验证：** 未运行代码、仿真或真机；覆盖所述代码路径而非全仓。

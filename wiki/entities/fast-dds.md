@@ -18,6 +18,8 @@ sources:
   - ../../sources/repos/rmw.md
   - ../../sources/sites/ros2-rmw-middleware-vendors.md
 summary: "eProsima Fast DDS：OMG DDS/RTPS 的 Apache-2.0 C++ 实现；ROS 2 默认 RMW 之一（rmw_fastrtps）；双层 API、UDP/TCP/SHM 与 Discovery Server。"
+original:
+  - ../../sources/repos/fast-dds.md
 ---
 
 # Fast DDS（eProsima）

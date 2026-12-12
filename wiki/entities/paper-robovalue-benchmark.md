@@ -26,6 +26,8 @@ related:
   - ./paper-prm-as-a-judge.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
+original:
+  - ../../sources/papers/robo_value_benchmark_arxiv_2610_26663.md
 sources:
   - ../../sources/papers/robo_value_benchmark_arxiv_2610_26663.md
   - ../../sources/sites/robovalue-benchmark.md
@@ -93,6 +95,8 @@ sequenceDiagram
 
 ## 工程实践
 
+跨数据域复测时保持相同 held-out 测试集与轨迹条件，分别看回退、失败定位和一致性，不能用前向进度代替。
+
 | 项 | 说明 |
 |----|------|
 | 评测轨道 | Zero-Shot 与 One-Shot 有论文结果；Full-Shot 允许在完整训练拆分上训练或微调，报告中尚无 Full-Shot 结果 |
@@ -102,6 +106,8 @@ sequenceDiagram
 | 数据访问 | Hugging Face 发布训练子集；测试轨迹不公开下载 |
 
 ## 实验与评测
+
+**原文证据核对：** 表 2 的零样本汇总 Flora 为 52.95，GPT-6.1 Sol 在时间进度 89.97 高于 Flora 的 81.44。单样本与零样本榜分开，Full-Shot 只定义协议。
 
 论文将分数按域内与可用的域外设置汇总，分别发布 Zero-Shot 和 One-Shot 排行榜。Zero-Shot 总榜由 RoboMeter-4B 领先（60.05）；One-Shot 总榜由 Robo-Dopamine 2.0-8B Preview 领先（58.33）。能力分项揭示排名之外的差异：RynnValue-4B 的任务状态理解更强，Robo-Dopamine 2.0-8B Preview 在其余三项领先。即使头部模型，失败恢复推理和价值一致性仍有不足。环境变化导致较广泛的性能下降；本体变化下模型通常更能保持域内优势。
 
@@ -127,6 +133,8 @@ sequenceDiagram
 5. **注意正式评测边界：** 代码和训练子集公开，但保留测试集由维护方运行，公开 mock 测试并非官方模型分数。
 
 ## 局限与风险
+
+表格为归一化反馈质量而非物理成功率；高任务状态分也不能推出误差恢复或部署安全。
 
 - 评测覆盖双臂操作任务；结果不能直接外推到移动操作、腿足运动或任意机器人控制任务。
 - 测试集由维护方保留，外部团队难以独立复算排行榜分数，正式比较依赖协议版本与维护方运行流程。

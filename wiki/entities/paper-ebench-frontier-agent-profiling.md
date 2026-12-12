@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 arxiv: "2610.35832"
 project: https://internrobotics.github.io/EBench-Astra-Tech-Report/
 related:
@@ -15,6 +15,7 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original: ../../sources/papers/ebench_frontier_agent_profiling_arxiv_2610_35832.md
 sources:
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/papers/ebench_frontier_agent_profiling_arxiv_2610_35832.md
@@ -91,6 +92,18 @@ flowchart TB
 1. 开源边界：**已开源** — 公众号未给代码链接；项目页链接的 InternRobotics/EBench 经 git ls-remote 可达。
 2. 核心机制：在统一视觉和本体观测协议下，比较直接控制与调用专用策略两种配置。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+对同一批场景评估直接控制、单独策略与组合，分层报告精度、移动和任务时长，避免总体提高掩盖高精度任务下滑。
+
+## 局限与风险
+
+测的是一个前沿模型在给定提示、动作原语及模拟器条件下的能力，不是真机安全证明。
+
+### 原文评测口径
+
+表 2 在 510 个回合上由直接控制 SR 46.7% 提升到 InternW0-Δ harness 的 56.0%，但四个高精度任务的组均值 12.5% 低于单用该策略的 16.3%。
 
 ## 关联页面
 

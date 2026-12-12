@@ -26,3 +26,13 @@
 **对 wiki 的映射**
 
 - [paper-tactile-aware-hand-representations-human-hoi](../../wiki/entities/paper-tactile-aware-hand-representations-human-hoi.md)
+
+## 作者全文核对
+
+- **固定全文：** <https://arxiv.org/pdf/2610.27995v1>
+- **核对范围：** 9 页作者全文；方法、实验协议、结果与适用边界，表格或补充细节见下。
+- **通读：** 已完成
+
+表 I 为 9 次运行的 Macro-F1 均值；Revo2 域内抓取预测最终轮从 Scratch 的 88.23 增至 HOI 加机器人中期训练的 93.29，OOD 标准差约 9.52；最后轮与按每 10 轮平均两列不可混用。
+
+拟接触不包含完整物理接触量，且输入要求手和物体网格。论文限制在 Revo2 双臂平台，下游感知 F1 不能当作闭环操作成功率。

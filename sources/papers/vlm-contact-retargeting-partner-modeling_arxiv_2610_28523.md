@@ -1,5 +1,10 @@
 # VLM 接触重定向（arXiv:2610.28523）
 
+- **通读：** 已完成
+- **核对范围：** [arXiv 2610.28523v1 正文](https://arxiv.org/html/2610.28523v1)：§1–5、附录 A–H 和表 1–11；HTML 快照 SHA-256 `df636d15ef0f2018093e311924f9f5dbc27734b2efb67710fa12fe33247f4b9b`。未运行仿真、训练或硬件。
+- **原文口径：** 表 4 以每类各 10 次、每类独立学生合计 31/50。握手和击掌按手靠近至约 15 cm 判定，其他动作要求靠近并完成指定接触，不能视为同一种接触精度。附录 A 的连续三次拥抱仅是一次展示；附录 B 的技能选择不能替代表 4 的逐项评测。
+- **公开实现边界：** 作者项目页已链接 [REACT-HHI](https://github.com/YutoShibata07/REACT-HHI)，但仓库根仅 assets 与 README，未见可运行训练、推理或部署源码。
+
 > 来源归档（paper）
 
 - **标题：** VLM-Guided Contact Retargeting and Generative Partner Modeling for Humanoid-Human Interaction

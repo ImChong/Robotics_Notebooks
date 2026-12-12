@@ -26,3 +26,13 @@
 **对 wiki 的映射**
 
 - [paper-adaptive-traversal-tubes-bipedal-navigation](../../wiki/entities/paper-adaptive-traversal-tubes-bipedal-navigation.md)
+
+## 固定原文核对
+
+- **原文版本：** <https://arxiv.org/pdf/2610.27688v1>（8 页）
+- **核对范围：** 全文 §I–V、姿态约束与 ATT/IVH 控制接口、计划中的评估协议和定性示意图。
+- **通读：** 已完成
+
+§IV 明说 v1 未报告定量成功率或时延；两阶段 G1 实验计划与 Fig.3 必须分开。示范视频仅说明作者展示了系统，不提供样本规模和统计显著性。
+
+边界：前提是规划走廊和姿态代理能描述可通行宽度；有动态交会时还要独立验证控制响应。当前结果不足以断言成功率提高或人体安全。

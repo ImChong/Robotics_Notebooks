@@ -6,14 +6,15 @@ tags:
   - navigation
   - planning
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.31221"
 code: https://anonymous.4open.science/r/Joint-CI-for-Distributed-RI-EKF-SLAM-E14B/
 related:
-  - ../tasks/locomotion.md
+  - ../methods/lidar-odometry-fusion.md
   - ../tasks/vision-language-navigation.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original: ../../sources/papers/distributed_invariant_ekf_slam_arxiv_2610_31221.md
 sources:
   - ../../sources/papers/distributed_invariant_ekf_slam_arxiv_2610_31221.md
   - ../../sources/repos/distributed_invariant_ekf_slam.md
@@ -87,9 +88,21 @@ flowchart TD
 2. 核心机制：Joint-CI在接收机器人的误差坐标中构造位姿与公共特征联合估计，再做部分状态协方差交集；仿真及真实数据派生实验检验精度与不确定性一致性。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+只发送公共特征子集可控消息随共同特征数的平方增长。评测同时记录 NEES 和覆盖率：小 RMSE 不代表协方差可信。
+
+## 局限与风险
+
+一致性分析是一阶且要求本地后验一致。YCB-Video 以同条记录的相机轨迹分三段，观测再加噪，不是三台移动机器人的在线数据实跑。
+
+### 原文证据核对
+
+表 I 普通点图的双机位置 RMSE 为 1.49/0.55 m（Joint-CI），对照 Pose-CI 为 1.55/0.67 m；每方向每事件消息 4,792 B 对 216 B。
+
 ## 关联页面
 
-- [locomotion](../tasks/locomotion.md)
+- [locomotion](../methods/lidar-odometry-fusion.md)
 - [vision-language-navigation](../tasks/vision-language-navigation.md)
 - [sim2real](../concepts/sim2real.md)
 - [embodied-station-2026-10-29-58-papers-technology-map](../overview/embodied-station-2026-10-29-58-papers-technology-map.md)

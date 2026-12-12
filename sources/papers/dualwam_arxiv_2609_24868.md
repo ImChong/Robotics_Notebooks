@@ -38,3 +38,13 @@
 
 - 新建：[paper-dualwam](../../wiki/entities/paper-dualwam.md)
 - 交叉：[world-action-models](../../wiki/concepts/world-action-models.md)、[vla](../../wiki/methods/vla.md)、[manipulation](../../wiki/tasks/manipulation.md)
+
+## 版本化原文复核
+
+- **固定原文：** <https://arxiv.org/pdf/2609.24868v1>
+- **核对范围：** 全局—局部噪声区间分解、部署图、表 2–5 和 §5 局限。
+- **通读：** 已完成
+
+表 4 相同模型与去噪日程下，Galbot 同步／异步的关键路径延迟是 850／63 ms，成功率 39%／45%。表 5 固定同步频率 0.469 Hz，DualWAM 下行每次 0.423 MB，但其上行 2.07 MB 高于所列 AHA-WAM 的 0.737 MB。
+
+**边界：** 反应式任务或单视角已覆盖全局与接触信息时，拆成两系统未必有利。如果高噪状态失准，腕视角 S1 不保证重选目标；论文优化目标包含较少的 S2 刷新成本。

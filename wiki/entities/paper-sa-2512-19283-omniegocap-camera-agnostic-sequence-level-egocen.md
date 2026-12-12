@@ -2,13 +2,13 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-04
+updated: 2026-12-12
 project_id: omniegocap
 project: https://kyungwoncho.github.io/OmniEgoCap/
 code: https://github.com/KyungWonCho/OmniEgoCap
 arxiv: "2512.19283"
 venue: "NeurIPS 2026"
-summary: "Diffusion-based reconstruction generalized across all wearable camera hardware, with geometry-aware visibility augmentation module"
+summary: "基于头部轨迹和间歇腕观测的离线全身动作重建；序列级体型与可见性编码适配论文验证的多种可穿戴相机。"
 related:
   - ../entities/awesome-egocentric-vision.md
   - ../overview/sun-awesome-ego-technology-map.md
@@ -41,6 +41,10 @@ original:
 | SLAM | Simultaneous Localization and Mapping | 同时定位与建图 |
 | MPJPE | Mean Per Joint Position Error | 平均关节位置误差 |
 | MPS | Machine Perception Services | Aria 机器感知服务 |
+
+## 为什么重要
+
+手腕出视野并不等于信息为零：同一序列中左右手在哪些头部方向出现，能帮助判断相机可见边界。论文 §4.5 的冻结编码器线性探测在采样相机与 AMASS 留出动作上取得 0.740 IoU，对照可见性比例等粗统计为 0.662；该数值不是任意新设备上的手姿态准确率。
 
 ## 核心信息
 
@@ -88,7 +92,11 @@ sequenceDiagram
     V-->>U: 三维可视化
 ```
 
-依据官方三个脚本：`sample.py` 默认启用 guidance optimization，可用 `--no_optimization` 关闭；可视化依赖 SMPL-H。
+依据官方 [固定提交 fdcbd4a](https://github.com/KyungWonCho/OmniEgoCap/tree/fdcbd4a4497d8816b1d16ef4e0322f699cbea12b) 的三个入口；本轮逐行复核 `prepare_input.py` 和 `sample.py`：`sample.py` 默认启用 guidance optimization，可用 `--no_optimization` 关闭；可视化依赖 SMPL-H。
+
+## 工程实践
+
+先用设备适配器生成 EgoSequence NPZ，检查米制、重力对齐、相机到头部外参、两个腕是否有效，再用 checkpoint 离线预测。表 1 是 AMASS 模拟可见性：默认无优化 MPJPE 81.35 mm，用可选测试时优化为 80.45 mm；可见手位置误差 56.98→29.34 mm，但整段 2.07→5.97 s（RTX 3090 Ti，含优化设置，不是单帧控制延时）。附录 C 的引导只优化手臂关节，按去噪步调节观测和先验权重。
 
 ## 评测与指标
 
@@ -114,7 +122,11 @@ sequenceDiagram
 1. 头部轨迹质量、相机到头部标定与手部追踪影响实际结果。
 2. 论文提出序列级体型与可见性上下文，以利用长期观测。
 3. 公开代码及权重便于复现；权重非商用，人体模型和数据另有许可。
-4. 此页目前基于部分原文与官方入口；全文、全部附录和模型内部实现仍待核对。
+4. 已核对论文 v3 正文及 A–N 附录，代码核验是固定版本静态阅读，不是运行复现。
+
+## 局限与风险
+
+作者假设平地，未表达手指关节或手物交互。头部轨迹误差或长时间双手不可见时依赖人体运动先验；附录 N 展示上游跟踪失败和图像外动作恢复的失败例。不要把无须为每设备重新训练解读成无标定，或把小规模真人重建视作已验证机器人动作。
 
 ## 关联页面
 

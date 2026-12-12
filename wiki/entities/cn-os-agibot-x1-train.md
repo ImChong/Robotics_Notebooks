@@ -1,8 +1,12 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
+project_id: agibot-x1-train
+code: https://github.com/AgibotTech/agibot_x1_train
+original:
+  - ../../sources/repos/agibot_x1_train.md
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -15,7 +19,7 @@ institutions:
   - agibot
 ---
 
-# agibot_x1_train
+# agibot_x1_train（灵犀 X1 步态训练）
 
 ## 一句话定义
 
@@ -38,22 +42,26 @@ institutions:
 
 ## 核心原理
 
-| 字段 | 内容 |
-|------|------|
-| 机构 | 智元机器人 |
-| 类别 | 运动RL/技能训练 |
-| 官方组织 | https://github.com/AgibotTech、https://github.com/AimRT、https://github.com/OpenDriveLab |
+调用端按任务名创建 X1 并行环境与 PPO 运行器。步进层在若干物理步内计算 PD 力矩，采集奖励、终止信号与后续观测；运行器累积轨迹后更新策略和状态估计器，按间隔保存训练检查点。
+
+```mermaid
+flowchart LR
+    A[任务与配置] --> B[并行 Isaac Gym 环境]
+    B --> C[策略 rollout]
+    C --> D[PPO 与状态估计更新]
+    D --> C
+    D --> E[检查点]
+    E --> F[JIT 或 ONNX 导出]
+```
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `agibot_x1_train` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+- 保留任务名、Isaac Gym 版本、训练和控制配置，区分训练检查点与导出后的推理文件。
+- 导出后先核对输入输出形状、关节映射及观测归一化，再用对应配置做 MuJoCo 回放；对接 [X1 部署运行时](cn-os-agibot-x1-infer.md) 时另查指令与真机接口。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+固定版本核查仅覆盖训练和下游入口，未运行 Isaac Gym GPU 训练、MuJoCo 仿真或硬件。PD 执行节拍、仿真动作以及部署模型的输入面都不能仅凭文件名推定兼容。
 
 ## 源码运行时序图
 

@@ -3,7 +3,7 @@ type: entity
 project_id: 2go-geometry-aware-generative-locomotion-planning
 tags: [paper, quadruped, humanoid, locomotion, diffusion, trajectory-optimization, constrained-planning, unitree-g1, cmu, umich]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.07772"
 code: https://github.com/hhhhzl/genedynamics
 related:
@@ -15,6 +15,8 @@ related:
   - ../methods/mppi.md
   - ../methods/model-predictive-control.md
   - ../entities/unitree-g1.md
+original:
+  - ../../sources/papers/2go_arxiv_2610_07772.md
 sources:
   - ../../sources/papers/2go_arxiv_2610_07772.md
   - ../../sources/repos/genedynamics.md
@@ -155,6 +157,8 @@ sequenceDiagram
 
 ## 工程实践
 
+与 MPPI 或 MDOC 对照时分开比较规划可行性、跟踪完成和耗时。人形 Zone B 的 2GO 规划率与执行率分别 0.48、0.20，不应从其他走廊结果外推。
+
 - **环境：** Python 3.10–3.12，JAX 后端；GPU 路径见仓库 `docs/recipes/gpu-planning.md`；有 CPU 无仿真示例 `examples/plan_to_goal.py`。
 - **命名：** 求解器 key 为 `2go`，配置文件名为 `twogo`，指同一算法。
 - **关键配置：** `twogo.yaml` 中 horizon 16、`twogo_active_topk` 8、`twogo_transport_schedule: adaptive`、CVaR α 0.9。
@@ -183,6 +187,8 @@ sequenceDiagram
 | [BK-MBD](./paper-bkmbd-koopman-diffusion.md) | 同样基于 MBD，用 Koopman 升维加速批量推演以面向实时控制；2GO 则侧重约束几何，二者关注点不同 |
 
 ## 局限与风险
+
+表 I 的 pSSR 评估每种子返回的十条轨迹；eSSR 只对每种子一条选中并适配的参考评估，含规划失败种子，两者分母不同。
 
 - **适用边界：** 局部可行性依赖邻域假设和模型误差界，非全局保证；法向为一步近似。
 - **证据：** 数值表转录自被截断的抓取文本；基线是否按各自最优调参原文可见部分未说明；真机为 AR 定性演示。

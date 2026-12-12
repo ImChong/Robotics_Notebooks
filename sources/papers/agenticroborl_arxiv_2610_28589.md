@@ -51,3 +51,11 @@
 - 统一实体：[wiki/entities/paper-agentic-roborl.md](../../wiki/entities/paper-agentic-roborl.md)
 - 项目页归档：[sources/sites/agenticroborl-project.md](../sites/agenticroborl-project.md)
 - 官方仓库归档：[sources/repos/agenticroborl.md](../repos/agenticroborl.md)
+
+## 官方原文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2610.28589v2>
+- **核对范围：** §2–5 的 Adapter、训练和端点评测、表 1–3、附录。
+- **通读：** 已完成
+
+表 1 在相同 RPent 与固定低层 VLA 条件下替换规划器，800 个仿真回合总体为 18.1%→65.1%→71.0%；LIBERO-Plus 的 72.2% 使用同一检查点，不能混成两个训练成果。

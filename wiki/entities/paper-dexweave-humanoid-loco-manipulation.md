@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, dexterous-manipulation]
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 project_id: dexweave
 project: https://dexweave.github.io/
 code: https://github.com/WU-CVGL/DexWeave
@@ -10,6 +10,7 @@ arxiv: "2609.34724"
 related:
   - ../tasks/loco-manipulation.md
   - ../overview/humanoid-motion-intelligence-day3-motion-tracking-wbc.md
+original: ../../sources/papers/dexweave_arxiv_2609_34724.md
 sources:
   - ../../sources/papers/dexweave_arxiv_2609_34724.md
   - ../../sources/sites/dexweave.md
@@ -31,6 +32,10 @@ DexWeave 将身体、手腕、手指和物体交互共同重定向，再以解�
 | RL | Reinforcement Learning | 强化学习策略训练 |
 | G1 | Unitree G1 Humanoid | 相关论文的真机平台 |
 
+## 为什么重要
+
+分开拟合机器人身体和手指时，即使各自接近对应的人体关节，手腕所在的世界位置仍可能让指尖碰不到物体。论文以交互阶段的上身联合优化来补这个缺口。
+
 ## 流程总览
 
 ```mermaid
@@ -42,7 +47,7 @@ flowchart TB
     E --> G["Unitree G1 + Inspire"]
 ```
 
-## 方法与证据
+## 核心原理：两阶段重定向与解剖感知策略
 
 论文先做两阶段交互一致重定向：身体与手部分别用专用求解器初始化（含接触感知的手腕融合），再沿「手臂—手腕—手指」上身交互链联合细化，同时保持下肢支撑可行。随后以解剖区域 token 和定向遮罩注意力（directed masked attention）表达身体部位依赖，物体信息只注入上身通路；单一策略网络联合输出身体与灵巧手动作，用 PPO 单阶段训练（actor 用含噪声/延迟的物体观测，critic 用特权状态），不依赖预训练跟踪器、teacher–student 蒸馏或后续残差优化。
 
@@ -69,6 +74,27 @@ flowchart TB
 
 ## 源码运行时序图
 
+### 2026-12-03 公开的离线重定向
+
+以 [0ff19e4](https://github.com/WU-CVGL/DexWeave/tree/0ff19e4c89582f9109642631f695c5a7cc58ad6c) 的 HUMOTO/GRAB 默认完整流程为例；不是策略训练时序。LAFAN1 在 run 的早期分支走纯身体与手臂路径、手指保持中性，不能套下图的分阶段 CLI。
+
+```mermaid
+sequenceDiagram
+  participant U as 使用者
+  participant P as main_pipeline main/run
+  participant M as 数据读取和重定向
+  participant R as refine_upper_body_trajectory
+  U->>P: 传入来源数据集、序列与机器人模型
+  P->>M: 载入人体和场景，求身体及手部初始轨迹
+  M-->>P: 返回初始轨迹及诊断
+  P->>P: 保存 decouple NPZ
+  P->>R: 在物体坐标中细化上身交互
+  R-->>P: 返回调整轨迹与逐帧诊断
+  P-->>U: 保存 refine NPZ，默认 50 Hz
+```
+
+### 参考数据的评估／可视化
+
 ```mermaid
 sequenceDiagram
     participant User as 使用者
@@ -83,16 +109,16 @@ sequenceDiagram
     Script-->>User: Rerun 画面或评估指标
 ```
 
-官方 README 的入口为 `scripts/rerun_visualizer.py` 与 `scripts/evaluate.py`；此图仅概括已发布的评估和可视化流程，不代表训练或真机部署实现。
+另外，参考数据工具的入口为 `scripts/rerun_visualizer.py` 与 `scripts/evaluate.py`；此图仅概括已发布的评估和可视化流程，不代表训练或真机部署实现。
 
 ## 工程实践
 
-- **开放范围（2026-10-28）**：官方仓库提供参考动作评估和可视化工具，完整源码列为待发布；[数据集](https://huggingface.co/datasets/naichuan04/DexWeave)包含 2,070 条 50 Hz 重定向参考，不是策略运行轨迹，也没有官方划分。物体网格需另行获取，数据与模型许可独立于代码许可。
+- **开放范围（2026-12-12）**：官方仓库包括已发布的独立重定向、参考动作评估与可视化；完整 PPO 训练与真机部署栈仍未核实公开；[数据集](https://huggingface.co/datasets/naichuan04/DexWeave)包含 2,070 条 50 Hz 重定向参考，不是策略运行轨迹，也没有官方划分。物体网格需另行获取，数据与模型许可独立于代码许可。
 - **真机物体姿态线索**：用户提供的作者评论截图称使用 AprilTag 估计物体姿态；截图未给出相机布局、标定方法或精度，不能据此推断完整感知方案。
 
 ## 局限与风险
 
-结果依赖训练覆盖、机器人配置、传感器和论文中的任务协议。策略按参考动作逐条训练，定量评测只覆盖少量参考且在 MuJoCo 中完成；真机结果为定性展示，项目页本次无法访问，开放范围依据官方仓库与数据卡核查。
+结果依赖训练覆盖、机器人配置、传感器和论文中的任务协议。策略按参考动作逐条训练，定量评测只覆盖少量参考且在 MuJoCo 中完成；真机结果为定性展示，开放范围以官方仓库固定快照为准。附录 Table 12 的细化也不是每项都改善：HUMOTO 的穿透帧比例降到 0.007，但仅在穿透帧计算的最大深度平均值由 2.568 升至 2.854 cm。
 
 ## 结论
 

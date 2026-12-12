@@ -8,6 +8,10 @@ related:
   - ./gauss-newton.md
   - ../comparisons/second-order-optimizers.md
   - ../formalizations/convex-functions.md
+original:
+  - ../../sources/courses/boyd-vandenberghe-descent-and-barrier.md
+  - ../../sources/courses/numerical-optimization-nocedal-wright-2006.md
+  - ../../sources/repos/scipy-117-bfgs-wolfe-line-search.md
 sources:
   - ../../sources/courses/numerical_optimization_foundations_robotics.md
 summary: "线搜索最速下降与阻尼牛顿法：非凸无约束 NLP 的基础迭代，也是 iLQR forward pass 线搜索的同族工具。"
@@ -15,7 +19,7 @@ summary: "线搜索最速下降与阻尼牛顿法：非凸无约束 NLP 的基�
 
 # Line Search & Steepest Descent（线搜索与最速下降）
 
-**线搜索最速下降**：沿负梯度方向 $-\nabla f(x)$ 搜索步长 $\alpha$ 使目标下降；配合 **Armijo / Wolfe** 条件保证收敛。**修正阻尼牛顿法** 用 Hessian 逆（或正则化）替代梯度方向，二次收敛但需正定修正。
+**线搜索最速下降**：沿负梯度方向 $-\nabla f(x)$ 搜索步长 $\alpha$ 使目标下降；Armijo 给充分下降，Wolfe 还要求曲率。修正阻尼牛顿法使用二阶方向，局部二次率需额外条件。
 
 ## 一句话定义
 
@@ -31,7 +35,11 @@ summary: "线搜索最速下降与阻尼牛顿法：非凸无约束 NLP 的基�
 | iLQR | iterative Linear Quadratic Regulator | forward pass 常用线搜索确定步长 |
 | LM | Levenberg-Marquardt | Hessian 加阻尼 $\lambda I$ 保证下降 |
 
-## 核心算法
+## 为什么重要
+
+搜索方向正确并不等于整步可接受；变量缩放、模型误差和定义域都会影响一次前进的距离。
+
+## 核心原理
 
 ```mermaid
 flowchart LR
@@ -50,7 +58,7 @@ flowchart LR
 3. 线搜索求 $\alpha$ 满足 Armijo：$f(x+\alpha p) \le f(x) + c_1 \alpha g^T p$
 4. 更新 $x \leftarrow x + \alpha p$
 
-收敛慢（病态二次上 zig-zag），但实现简单、每步便宜。
+负梯度是欧氏范数下的最速方向；以正定矩阵 $P$ 定义二次范数时，非归一化方向为 $-P^{-1}g$。弱 Wolfe 的曲率条件是 $\phi'(\alpha)\ge c_2\phi'(0)$，强 Wolfe 改为 $|\phi'(\alpha)|\le c_2|\phi'(0)|$，其中 $\phi(t)=f(x+tp)$ 且 $0<c_1<c_2<1$。Armijo 回溯不自动满足曲率；若候选点超出目标定义域，先缩步回到域内。病态二次目标的欧氏负梯度可能反复横摆。
 
 ### 修正阻尼牛顿法（课程 1.5）
 
@@ -60,7 +68,7 @@ flowchart LR
 
 详见 [Newton's Method](./newtons-method.md)。
 
-## 机器人中的用法
+## 工程实践：机器人中的用法
 
 - **iLQR / DDP forward pass**：应用 $k_k, K_k$ 时需线搜索避免 overshoot
 - **小规模 TrajOpt 原型**：Python 手写验证代价 landscape
@@ -70,8 +78,8 @@ flowchart LR
 
 | 优势 | 局限 |
 |------|------|
-| 实现简单、每步 $O(n)$ 梯度 | 最速下降收敛慢 |
-| 线搜索保证单调下降 | 牛顿法需 Hessian，非凸时可能不定 |
+| 给定梯度后生成负梯度方向为 $O(n)$，求梯度的成本由模型决定 | 最速下降收敛慢 |
+| 接受的充分下降步降低目标，搜索仍可能超预算失败 | 牛顿法需 Hessian，非凸时可能不定 |
 | 与拟牛顿易组合 | 高维直接 Hessian 不可行 |
 
 ## 主要分类
@@ -82,7 +90,28 @@ flowchart LR
 | 二阶 | 阻尼牛顿 / Gauss-Newton | 中小规模、良好初值 |
 | 混合 | LM 正则化 Hessian | 非凸最小二乘、IK |
 
-## 与其他页面的关系
+### 源码运行时序（SciPy 1.17.0 强 Wolfe）
+
+```mermaid
+sequenceDiagram
+  participant C as 调用方
+  participant W as line_search_wolfe2
+  participant S as scalar_search_wolfe2
+  participant Z as zoom
+  C->>W: 给 x、下降方向、目标和梯度
+  W->>S: 建立 phi 和方向导数两个包装
+  S->>S: 评估试探点，并按下降与导数符号决定括区
+  opt 需要缩小已括区间
+    S->>Z: 缩区寻找同时满足两条条件的步长
+    Z-->>S: 候选步或失败
+  end
+  S-->>W: 步长和方向导数结果
+  W-->>C: 步长、评估次数与目标等；可返回失败
+```
+
+这是带括区与缩区的强 Wolfe 路径，不是教材的简单回溯，也不验证任意约束或替控制循环认证截止时间。
+
+## 关联页面
 
 - [Newton's Method](./newtons-method.md) · [Levenberg-Marquardt](./levenberg-marquardt.md)
 - [Second-Order Optimizers 对比](../comparisons/second-order-optimizers.md)
@@ -97,5 +126,9 @@ flowchart LR
 - [Numerical Optimization Curriculum](../entities/numerical-optimization-curriculum.md) — 1.6 实践作业
 
 ## 参考来源
+
+- [一手档案：boyd-vandenberghe-descent-and-barrier](../../sources/courses/boyd-vandenberghe-descent-and-barrier.md)
+- [一手档案：numerical-optimization-nocedal-wright-2006](../../sources/courses/numerical-optimization-nocedal-wright-2006.md)
+- [一手档案：scipy-117-bfgs-wolfe-line-search](../../sources/repos/scipy-117-bfgs-wolfe-line-search.md)
 
 - [sources/courses/numerical_optimization_foundations_robotics.md](../../sources/courses/numerical_optimization_foundations_robotics.md) — 第 1 章 1.4–1.6

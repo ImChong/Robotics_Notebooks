@@ -4,15 +4,19 @@ project_id: sam-v
 tags: [paper, sam-v, perception, multi-view-segmentation, instance-segmentation, vggt, sam, 3d-perception, evaluation]
 topic: [perception, evaluation]
 status: complete
-updated: 2026-10-10
+updated: 2026-12-12
 arxiv: "2609.25490"
 code: https://github.com/gong208/SAM-V
 related:
+  - ../methods/robot-visual-perception.md
+  - ../tasks/zero-shot-object-navigation.md
   - ./paper-segment-anything.md
   - ../overview/vggt-geometric-state-survey.md
   - ./paper-sam2.md
   - ../queries/robot-perception-stack-selection-loop.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+original:
+  - ../../sources/papers/sam_v_arxiv_2609_25490.md
 sources:
   - ../../sources/papers/sam_v_arxiv_2609_25490.md
   - ../../sources/repos/sam-v.md
@@ -22,6 +26,10 @@ summary: "SAM-V（arXiv:2609.25490）把 VGGT 的多视角几何特征注入 SAM
 # SAM-V：几何感知的多视角 Segment Anything
 
 **SAM-V 把多视角几何信息放进 SAM 的图像与提示特征，在一次前向推理中让多帧对同一物体保持一致分割。**
+
+## 一句话定义
+
+把 VGGT 多视图几何注入提示和图像特征，以多帧一致的实例掩码替代先逐帧分割再关联。
 
 ## 英文缩写速查
 
@@ -179,6 +187,10 @@ ScanNet++ 上，相比 PanSt3R，论文报告 SAM-V 提高 **5.7 个 T-mIoU 点*
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 读 SAM-V 的 Hypersim / IGGT 指标时，用于区分感知前端评测与下游策略任务成功率
 - [Robot Visual Perception · 机器人视觉感知流程](../methods/robot-visual-perception.md)：SAM-V 将多视角几何先验注入可提示二维分割网络，在单次前向推理中输出跨视角一致的物体实例掩码以服务感知前端。
 - [Visual 3D Reconstruction · 视觉三维重建流程](../methods/visual-3d-reconstruction.md)：该方法利用 VGGT 提取的多视角几何与相机表征为分割特征提供跨视角空间锚点，减少对显式稠密三维重建后处理的依赖。
+
+### 固定原文的工程口径
+
+表 2 每场景 6–9 张图、单张 L40S，含 proposal 开销；ScanNet++ 为 78.4 T-mIoU / 49.4 秒，PanSt3R 为 72.7 / 4.8 秒。质量提升不能理解成实时吞吐提升。
 
 ## 参考来源
 

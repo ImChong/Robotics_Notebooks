@@ -13,8 +13,15 @@
 
 ## 开源状态
 
-- **已开源**：公开仓库（以 README 与 release 为准）。
+- **状态：** 代码/资产可在官方仓库读取。固定提交根 LICENSE 为 MIT；其他组件应按各自许可证核对。
 
 ## 对 wiki 的映射
 
 - [wiki/entities/cn-os-wujihandpy.md](../../wiki/entities/cn-os-wujihandpy.md)
+
+## 固定官方原始资料
+
+- **提交：** [`468e169a82b97800dd3fad3ebbc02162138a4ff7`](https://github.com/wuji-technology/wujihandpy/tree/468e169a82b97800dd3fad3ebbc02162138a4ff7)
+- **通读：** 已完成
+- **核对范围：** 完整 README 和根 LICENSE、关节实时操作示例、Python 绑定关键路径和 C++ 的 LowPass 分支与软件 PDO 循环；未核验 USB transport 或触觉采集链。
+- **执行验证：** 静态核对；未运行代码、仿真或机器人。

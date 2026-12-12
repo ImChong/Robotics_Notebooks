@@ -25,3 +25,11 @@
 
 - [paper-rich-human-feedback](../../wiki/entities/paper-rich-human-feedback.md)
 - [从视觉编程到 4D 重建：CV 三大会 2023–2026 Best Paper 阅读坐标](../../wiki/overview/cv-best-papers-2023-2026-technology-map.md)
+
+## 官方原文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2312.10240v2>
+- **核对范围：** §3–6 的采集、评分、区域热图和局限及 §8 补充。
+- **通读：** 已完成
+
+作者训练区域热图与全局分数预测器；图文错配的区域信号比不合理区域更难，缺失物体本身就未必有可圈区域。用 Muse 演示时从每个 12,564 提示生成的 8 个样本中按评分筛选。

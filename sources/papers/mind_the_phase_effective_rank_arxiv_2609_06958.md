@@ -1,5 +1,8 @@
 # Mind the Phase（arXiv:2609.06958）
 
+- **核对范围：** [arXiv 2609.06958v2 PDF](https://arxiv.org/pdf/2609.06958v2)，共 26 页；核对正文 §1–6、相关图及附录的支持相位定义、样本和谱指标。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** 关注步态相位：腿式运动策略的有效秩与表征健康度
@@ -37,3 +40,9 @@
 
 - [x] 公众号周更 ingest 映射
 - [x] wiki 实体页
+
+## 复核补记 · 2026-12-12
+
+- 特征秩与策略雅可比秩不可混用。按摆腿主导/支撑主导分组后能看见全局秩隐藏的差异；SimBa 早期特征秩平均上升约 25%，图中步态奖励只约升 4%。
+- 定期从 checkpoint 采集观测及足接触再分相位算有效秩。原文用平地盲走设计隔离现象，未对 RNN、Transformer 及特权师生框架做同样覆盖。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-mind-the-phase-effective-rank-legged-locomotion.md)。

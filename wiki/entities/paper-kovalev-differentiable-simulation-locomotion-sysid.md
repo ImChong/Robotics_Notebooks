@@ -6,12 +6,14 @@ tags:
   - differentiable-simulation
   - locomotion
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2508.04696"
 related:
   - ../comparisons/sim2real-four-routes-identifiability.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/papers/freedof_sim2real_07_kovalev-differentiable-simulation-locomotion-sysid.md
 sources:
   - ../../sources/papers/freedof_sim2real_07_kovalev-differentiable-simulation-locomotion-sysid.md
   - ../../sources/papers/freedof_sim2real_44_catalog.md
@@ -95,6 +97,14 @@ flowchart TD
 1. 文内角色：系统辨识 路线上的参考节点，非重复 arXiv 页面。
 2. 机制要点：可微物理引擎 + 梯度优化拟合真机轨迹。…
 3. 部署/复现前请对照原文与项目页，勿直接外推公众号数字。
+
+## 局限与风险
+
+表 I 实机同命令比较，平均位置漂移 1.13→0.16 m、航向偏差 109°→27°，指令方向位移 1.12→1.64 m。三个指标不可换算为成功率。
+
+## 工程实践
+
+需对齐测量状态序列、模型参数和控制频率。状态轨迹上的预测改善与重训策略真机改善是两个验证阶段；其他硬件仍需要独立验证参数能否从同样观测中识别。
 
 ## 关联页面
 

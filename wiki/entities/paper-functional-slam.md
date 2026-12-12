@@ -13,11 +13,12 @@ tags:
   - dut
   - eth-zurich
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2609.07497"
 venue: "CoRL 2026"
 code: https://github.com/Hbelief1998/Functional-SLAM-CoRL_2026
 related:
+  - ../methods/lidar-odometry-fusion.md
   - ../entities/paper-vs-graphs-visual-slam-scene-graph.md
   - ../entities/paper-slamformer-infinity.md
   - ../entities/orb-slam3.md
@@ -26,6 +27,7 @@ related:
   - ../comparisons/lidar-slam-lio-vio-selection.md
   - ../entities/paper-sa-2604-05621-funrec-reconstructing-functional-3d-scenes-from.md
   - ../tasks/manipulation.md
+original: ../../sources/papers/functional_slam_arxiv_2609_07497.md
 sources:
   - ../../sources/papers/functional_slam_arxiv_2609_07497.md
   - ../../sources/repos/functional_slam_corl_2026.md
@@ -77,7 +79,7 @@ summary: "Functional-SLAM（清华/大连理工/ETH，CoRL 2026，arXiv:2609.074
 
 > **项目页说明：** 用户提供的 `cosmoh2g.github.io` 为 **CosmoH2G** 另一项目，**非** Functional-SLAM 落地页。本文公开入口以 **GitHub README + arXiv + HF** 为准。
 
-## 方法与核心结构
+## 核心原理
 
 | 模块 | 作用 |
 |------|------|
@@ -195,6 +197,14 @@ sequenceDiagram
 - **SceneFun3D + Ours pose：** 细粒度元素对位姿误差敏感，节点 recall 不及部分 **GT pose 离线法**。
 - **外部依赖：** SAM3 需 HF 审批；DeepSeek 部署名可配置但 API 成本与延迟需自行评估。
 - **许可：** CC BY-NC-SA 4.0 限制商用集成。
+
+### 复现时区分的接口
+
+将被跟踪的功能节点挂靠关键帧，回环时先更新锚变换，再维护对象与交互部件关系。先测试大位姿漂移、无纹理和跨帧模糊对关联和重复节点的影响。
+
+### 原文证据核对
+
+用相同估计位姿，FunGraph3D 整体节点 R@10 为 67.14，最佳所列对照 42.25；整体三元组 R@10 为 43.84 对 27.74。另列给对照使用真值位姿的行，不作同位姿比较。
 
 ## 关联页面
 

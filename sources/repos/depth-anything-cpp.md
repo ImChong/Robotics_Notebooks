@@ -1,5 +1,10 @@
 # depth-anything.cpp（Depth Anything 3 的 C++/ggml 推理引擎）
 
+- **官方源码：** [LocalAI 固定提交 14f7461](https://github.com/localai-org/depth-anything.cpp/tree/14f7461d1f704761a038ac9f50dbde8fdb7275e2)。
+- **通读：** 已完成
+- **核对范围：** README、MIT LICENSE、CMake、CLI 参数解析、模型加载、引擎深度/位姿入口、C API 密集输出和内存释放。非逐算子审计，未安装、转换、下载权重或运行。
+- **关键边界：** README 的 @504 计时是在指定 Ryzen CPU/16 线程/25 次的单路径对照；其 f16 及以上 parity 声明不能外推量化或不同后端。相关系数 1 不能作为 bit-exact 的证明。C API 密集深度、位姿查询、点云、GLB 和 COLMAP 是不同入口。MIT 只覆盖引擎代码；GGUF 不改变原权重许可证。
+
 > 来源归档（ingest）
 
 - **标题：** depth-anything.cpp — C++/ggml inference engine for Depth Anything 3

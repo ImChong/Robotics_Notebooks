@@ -1,5 +1,10 @@
 # STRIDER（arXiv:2609.23483）
 
+- **通读：** 已完成
+- **核对范围：** [arXiv 2609.23483v1](https://arxiv.org/html/2609.23483v1) §I–V，表 I–III及参考文献；HTML 快照 SHA-256 `c8162a322204a0de439a46aa445a9116c8e74619295946b96aa976715a3d5ca4`。仅静态核对；未运行仿真、训练或真机。
+- **原文口径：** 表 II 是天工 Omni 上针对 LD-PPO 四项训练成分的消融，表 III 另测上层末端跟踪；不要把它们与地形类型的模式选择表 I 合成一个通用成功率。真实说明和发布演示不是可运行训练、部署代码。
+
+
 > 来源归档（paper）
 
 - **标题：** STRIDER: Stepping-Enabled Multi-Gait Hierarchical 3D Loco-Manipulation Framework for Humanoid Robots

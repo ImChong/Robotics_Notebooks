@@ -2,13 +2,14 @@
 type: concept
 tags: [humanoid, pedagogy, analogy, control]
 status: complete
-updated: 2026-07-14
+updated: 2026-12-12
 summary: "「人形机器人和橡皮人」是飞书 Know-How 中的教学类比：外形仿人不等于具备人类式动力学与控制结构，警示把影视/游戏人形直觉直接迁移到工程。"
 related:
   - ./humanoid-vs-other-robots.md
   - ./kinematic-vs-dynamic-feasibility.md
   - ../entities/humanoid-robot.md
   - ../overview/humanoid-motion-control-know-how-technology-map.md
+original: ../../sources/papers/humanoid_motion_control_know_how.md
 sources:
   - ../../sources/raw/feishu_humanoid_motion_control_know_how_full_2026-07-14.md
   - ../../sources/papers/humanoid_motion_control_know_how.md
@@ -76,6 +77,7 @@ flowchart LR
 
 ## 局限与风险
 
+- **仿真真值不是真机真值**：原文的「可知且准确」指仿真器内部可读取的状态。若训练策略只能拿到有噪声、延迟的观测，或仿真器与硬件的摩擦、执行器响应不同，该假设不会随模型迁移。
 - **类比过度**：某些平台（高保真扭矩控制、接近人体比例）可缩小差距；类比用于入门而非绝对否定。
 
 ## 关联页面

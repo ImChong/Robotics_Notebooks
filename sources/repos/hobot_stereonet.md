@@ -1,5 +1,10 @@
 # hobot_stereonet
 
+- **官方源码：** [D-Robotics/hobot_stereonet 固定提交 9490cd7](https://github.com/D-Robotics/hobot_stereonet/tree/9490cd7f38abf4604ffc403bf1799da3a7c2cad2)（Apache-2.0）。
+- **通读：** 已完成
+- **核对范围：** README、LICENSE、CMake、两个通用 launch、组件内订阅/标定/队列/推理/发布入口、处理对象 init/forward_sync/forward_async/postprocess 和视差投影分支；不推断私有训练链或外部相机驱动实现。
+- **关键边界：** 双线程默认分支用同步 BPU 调用，单线程在线分支预处理、推理和后处理分离；发布时丢逆序时间戳。代码将大于 1 s 的延迟样本记为 0，不应直接把日志当独立端到端时延报告。未运行硬件。
+
 > 来源归档（国内具身开源全景）
 
 - **标题：** hobot_stereonet

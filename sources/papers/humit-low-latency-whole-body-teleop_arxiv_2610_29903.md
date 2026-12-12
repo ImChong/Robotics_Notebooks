@@ -12,9 +12,19 @@
 - **入库日期：** 2026-10-26
 - **一句话说明：** HuMiT：基于紧凑参考跟踪的低延迟人形全身遥操作。
 
+- **通读：** 已完成
+- **核对范围：** [arXiv v1 固定全文](https://arxiv.org/pdf/2610.29903v1)；7 页，第 I–VI 节、图 1–3、表 I–IV 与参考文献。
+- **PDF SHA-256：** `6ab2f30aab8f81d4cb55e375d5ce70a42086790e59f959274c0953bee799c23b`
+- **官方训练扩展：** [xiaohu-art/Track 固定提交](https://github.com/xiaohu-art/Track/tree/ec9890bbcef3511229f0c2a0bb9ffc54c4ccc7fd)；README 指向 active-adaptation v0.4.2 的入口，`pyproject.toml` 声明 MIT，固定树未见单独 LICENSE。仅静态核查，不含真实设备运行验证。
+## 原文复核与适用边界
+
+- 第 IV 节：离线完整重定向用于训练，部署 CRT 仅用当前根信息和四个端部位姿，训练所需运动数据并不因此消失。
+- 第 V-A 节：外部 200 fps 视频光流匹配 16 对峰值，中位 65 ms、均值 83 ms；约 20 ms 只是内部通信到推理口径。表 IV 单操作者接球 2/10，对照 SONIC-LL、TWIST2 均 0/10，不代表部署成功率。
+- 固定官方源码的示例 YAML 仍把 `ref_qpos`、`ref_qvel` 放进 policy observations；不能将其图示为论文宣称的紧凑真机配置。
+
 ## 开源状态
 
-- arXiv 摘要页/评论给出项目页或外链（https://xiaohu-art.github.io/Track/）；未发现代码仓库链接（2026-10-26，仅核对 arXiv 摘要页）
+- arXiv 摘要页/评论给出项目页或外链（https://xiaohu-art.github.io/Track/）；入库时未发现代码仓库链接；本轮找到作者官方 Track 训练扩展（2026-10-26，仅核对 arXiv 摘要页）
 
 ## 核心摘录
 

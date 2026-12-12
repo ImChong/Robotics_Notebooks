@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, survey, sim2real, domain-randomization, real2sim, nvidia, sydney, utah, awesome-real2sim2real, sun254667-r2s2r]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
+project_id: robotics-reality-gap-survey
 arxiv: "2510.20808"
 venue: "Annual Review of Control, Robotics, and Autonomous Systems 2026"
 summary: "Annual Review 2026 Sim2Real 综述（arXiv:2510.20808）：四维 gap 来源、Reduce/Overcome 方法 taxonomy、gap vs 迁移双轨指标与工程 recipe；NVIDIA/UZH/悉尼/华大/犹他联合；无官方代码。"
@@ -19,6 +20,7 @@ related:
   - ../concepts/system-identification.md
   - ../entities/paper-pace-sim2real-legged-robots.md
   - ../entities/paper-acosta-validating-simulators-real-world-impacts.md
+original: ../../sources/papers/reality_gap_robotics_arxiv_2510_20808.md
 sources:
   - ../../sources/papers/reality_gap_robotics_arxiv_2510_20808.md
   - ../../sources/papers/sun_awesome_r2s2r_2510_20808_the-reality-gap-in-robotics-challenges-s.md
@@ -148,6 +150,14 @@ flowchart TB
 1. **把综述 Highlights 当实验结论** — 本页与 Awesome 条目均为 **导读坐标**，量化对比见原文与各方法论文。
 2. **只调 DR 不做 gap 归因** — DR 属于 Overcome 族；若主因是 URDF/摩擦/SysID，应优先 Reduce。
 3. **假设「Sim 成功 ≈ 可部署」** — 必须看 **迁移指标** 与真机协议；综述 Section 5 专门区分两类 metric。
+
+## 工程实践
+
+对齐模拟和真实的初态、控制接口及日志时间轴，逐次测量状态/动作差异，再单独记录任务完成和干预。不要以即将上线为理由取消急停、保护边界或人工监督；应该把触发保护本身纳入误差分析。
+
+## 局限与风险
+
+这是分类与复现建议，不是对某个仿真器保真度的统一排名。改变相机、指令频率、控制器或安全包装层会改变迁移结果，不能归因给物理仿真内核一项。
 
 ## 关联页面
 

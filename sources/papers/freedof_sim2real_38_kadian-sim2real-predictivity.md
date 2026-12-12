@@ -21,3 +21,15 @@
 - [paper-kadian-sim2real-predictivity](../../wiki/entities/paper-kadian-sim2real-predictivity.md)
 - [freedof-sim2real-44-papers-technology-map](../../wiki/overview/freedof-sim2real-44-papers-technology-map.md)
 - [sim2real-four-routes-identifiability](../../wiki/comparisons/sim2real-four-routes-identifiability.md)
+
+## 一手全文核对
+
+- **固定原文：** <https://arxiv.org/pdf/1912.06321v2>
+- **核对范围：** §III–V、表 I、图 5–7：真机配对、排序指标和碰撞设置。
+- **通读：** 已完成
+
+配对 PointGoal 导航的 CODA 设置调优后，仿真与真机的成功率 SRCC 从 0.18 到 0.844，SPL 排序相关从 0.603 到 0.875；不是成功率本身上涨，也非全任务校准。
+
+工程边界：对候选策略用相同地图、起终点与成功定义；分开测较强碰撞停止约束及滑墙近似对排序的影响，有条件时用独立场景验证调参效果。
+
+[对应节点](../../wiki/entities/paper-kadian-sim2real-predictivity.md)。

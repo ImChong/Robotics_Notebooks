@@ -1,5 +1,10 @@
 # BRACE（arXiv:2610.07052）
 
+- **通读：** 已完成
+- **核对范围：** [arXiv 2610.07052v1](https://arxiv.org/html/2610.07052v1) §I–V（图 3–5）及参考文献；HTML 快照 SHA-256 `6d68ca1c45bea86565f5323c972a11b6809717a9a324af8f60ed09382e73bc12`。仅静态核对；未运行仿真、训练或真机。
+- **原文口径：** 最高测试负荷或指令下，作者报告相对最佳对照的全局跟踪误差平均降低 40%，成功率平均高 18.25 个百分点；这不是所有载荷的均值，也不是力跟踪误差降幅。六维 wrench 属于参考修正描述，部署不直接测力或地形高度图，不能把仿真教师的观测作为学生接口。
+
+
 > 来源归档（paper；2026-10-08）
 
 - **标题：** BRACE: Adapting Whole-Body References for Force and Terrain Aware Humanoid Motion Tracking

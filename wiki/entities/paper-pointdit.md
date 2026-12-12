@@ -17,10 +17,12 @@ tags:
   - kesai
   - tum
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2607.02515"
 code: https://github.com/google-research/pointdit
 related:
+  - ../methods/robot-visual-perception.md
+  - ../methods/visual-servoing.md
   - ./paper-monocular-depth-estimation-survey.md
   - ../concepts/2d-to-3d-semantic-lifting-gap.md
   - ../queries/robot-perception-stack-selection-loop.md
@@ -29,6 +31,8 @@ related:
   - ./paper-kinebench.md
   - ../concepts/vision-backbones.md
   - ../concepts/embodied-perception-six-spatial-representations.md
+original:
+  - ../../sources/papers/pointdit_arxiv_2607_02515.md
 sources:
   - ../../sources/papers/pointdit_arxiv_2607_02515.md
   - ../../sources/repos/pointdit.md
@@ -228,7 +232,17 @@ sequenceDiagram
 - [Robot Visual Perception · 机器人视觉感知流程](../methods/robot-visual-perception.md)：以纯 ViT 在像素空间做流匹配并支持单步前馈推理，直接从单目 RGB 估计稠密点图以服务机器人视觉几何感知。
 - [Visual 3D Reconstruction · 视觉三维重建流程](../methods/visual-3d-reconstruction.md)：面向单目三维几何重建输出相机系稠密点图，并在细长结构与透明物体边界上保持较高几何锐度。
 
+### 固定原文的工程口径
+
+单步 SceneNet 消融表 3 的 x-pred 相对 v-pred，将 Relp 从 35.44 降到 9.29；该对照只说明此训练配置下预测目标的重要性。
+
+### 评测边界
+
+模型仅估计几何，训练于固定 256²/512² 分辨率，室外数据相对不足；单目点图不是可直接保证尺度和稳健性的 SLAM 全局地图。
+
 ## 参考来源
+
+- [精确论文归档](../../sources/papers/pointdit_arxiv_2607_02515.md)
 
 - [论文归档](../../sources/papers/pointdit_arxiv_2607_02515.md)
 - [仓库归档](../../sources/repos/pointdit.md)

@@ -2,16 +2,19 @@
 type: entity
 tags: [paper, slam, sonar, imaging-sonar, pose-graph, occupancy-grid, ros2, simulation-only]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-12
 topic: [perception]
 project_id: rtisslam
 arxiv: "2610.18479"
 code: https://github.com/Cosys-Lab/RTISSLAM
 related:
+  - ../methods/lidar-odometry-fusion.md
+  - ../methods/robot-visual-perception.md
   - ../entities/slam-toolbox.md
   - ../entities/navigation2.md
   - ../entities/orb-slam3.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
+original: ../../sources/papers/rtisslam_arxiv_2610_18479.md
 sources:
   - ../../sources/papers/rtisslam_arxiv_2610_18479.md
   - ../../sources/repos/rtisslam.md
@@ -19,6 +22,8 @@ summary: "RTISSLAM（arXiv:2610.18479）：仅用嵌入式 3D 成像声呐的 SL
 ---
 
 # RTISSLAM：只靠空气声呐做 SLAM
+
+## 一句话定义
 
 **RTISSLAM 是面向嵌入式 3D 成像声呐（eRTIS）的纯声呐 SLAM：以 BatSLAM 2.0 的鲁棒位姿图为后端，以占据栅格为地图，用声学里程计在线标定轮式里程计，并在每次回环后让地图随位姿图更新。**
 
@@ -153,6 +158,14 @@ sequenceDiagram
 - 作者自述：仅仿真；2D 切片省略地板、天花板与多径；轮式偏差建模为常量；强混叠环境有少量错误回环（被鲁棒后端吸收）。
 - 比较基线 slam_toolbox 是为激光雷达设计的，对声呐数据不公平，不宜解读为"声呐优于激光"。
 - 摘要未含真实世界数字；仓库引用信息"待补"（核查日）。
+
+### 复现时区分的接口
+
+用回环关闭前后的重复墙体检验锚定栅格。轮式里程仍参与估计，术语「纯声呐」指外感知不是激光/相机，不表示仪器不读轮编码器。
+
+### 原文证据核对
+
+表 I 中 RTISSLAM 的三环境 ATE 均值为 0.31、0.57、1.78 m；中庭仅加回访配准的 0.53 m 更低，说明声学轮速标定并非总有益。
 
 ## 关联页面
 

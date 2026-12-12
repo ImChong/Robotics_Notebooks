@@ -6,14 +6,17 @@ tags:
   - tactile
   - dexterous
 status: complete
-updated: 2026-11-04
+updated: 2026-12-12
 arxiv: "2611.03520"
 project: https://panotac.github.io/
 related:
+  - ../methods/robotic-manipulation-systems.md
+  - ../tasks/manipulation.md
   - ../concepts/tactile-sensing.md
   - ../concepts/contact-rich-manipulation.md
   - ../concepts/dexterous-kinematics.md
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
+original: ../../sources/papers/panotac_arxiv_2611_03520.md
 sources:
   - ../../sources/papers/panotac_arxiv_2611_03520.md
   - ../../sources/sites/panotac.md
@@ -48,7 +51,7 @@ summary: "PanoTac（arXiv:2611.03520）：每个触觉单元同时提供法向�
 | **arXiv** | [2611.03520](https://arxiv.org/abs/2611.03520) |
 | **开源** | **项目页未列 GitHub** |
 | **要点** | 每个触觉单元同时提供法向与两轴剪切响应，形成稠密三轴触觉；通过试管准备、舀取和倾倒任务检验接触几何与力线索，区别于只做压力检测。 |
-| **文内指标** | 公众号未给具体数字，本页不引用。 |
+| **文内指标** | 以下判断以固定版本原文为准，协议与数字列于对比小节。 |
 
 ### 方法流程图
 
@@ -65,10 +68,12 @@ flowchart LR
 
 ## 实验与评测
 
-- 公众号未给具体数字，本页不引用。
+- 以下判断以固定版本原文为准，协议与数字列于对比小节。
 - **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
 
 ## 与其他工作对比
+
+表 III 每策略每任务有 20 次测试、各条件 10 次；PanoTac 三项完整任务宏平均 91.7%，纯视觉 45.0%。表内各阶段是用所有试次作分母，非到达该阶段后条件成功率。
 
 - 横向索引见 [VLM 奖励评估、动作动力学与开放权重机器人智能体：具身智能小站 11-04 期 57 篇阅读坐标](../overview/embodied-station-2026-11-04-57-papers-technology-map.md)；同 arXiv 不重复造页。
 
@@ -79,6 +84,14 @@ flowchart LR
 1. 开源边界：**项目页未列 GitHub** — 项目页 HTTP 200，未见明确代码链接。
 2. 核心机制：每个触觉单元同时提供法向与两轴剪切响应，形成稠密三轴触觉；通过试管准备、舀取和倾倒任务检验接触几何与力线索，区别于只做压力检测。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+先做不同压入位置和负载下的重复性标定，再按传感模态分别消融。试管、舀粮和倒盐对应的接触难点不能用一个阶段分数互换。
+
+## 局限与风险
+
+磁力计对铁磁物体和环境磁场敏感；现有外形面向平行夹爪，不等于已在灵巧手内转动物体。
 
 ## 关联页面
 

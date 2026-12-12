@@ -25,6 +25,7 @@ related:
   - ./paper-pi05-open-world-vla.md
   - ./libero-benchmark.md
   - ./robotwin.md
+original: ../../sources/papers/miniwam_arxiv_2610_12194.md
 sources:
   - ../../sources/papers/miniwam_arxiv_2610_12194.md
   - ../../sources/sites/miniwam.md
@@ -99,6 +100,8 @@ flowchart LR
 
 ## 实验与评测
 
+表 1 固定 0.25B 世界动作架构与训练协议，DINOv3 + native co-train 在 LIBERO-Plus-2K 为 60.9%，PRISM 为 74.1%。表 2 RoboTwin 的 Wan2.1 VAE/Horizon 32 Stage 2 提速 10.48×，而包括第一阶段的 8.46× 是按等 per-update 成本估算。
+
 - **主表（成功率）：** MiniWAM(0.25B) LIBERO **97.2**、LIBERO-Plus **73.6**、RoboTwin 2.0 **46.1**。对照 π0.5(3.3B) 96.4 / 85.7 / 58.4；π0(3.3B) 93.5 / 70.5 / 31.4；OpenVLA-OFT(7B) 96.6 / 71.4 / –；Fast-WAM(6B) 95.8 / 71.0 / 39.9；DreamWAM(6B) 96.9 / 75.4 / –；Xiaomi-Robotics-0(4.7B) 98.7 / – / 40.5。结论：LIBERO 持平或略高，LIBERO-Plus 与 RoboTwin 仍落后 π0.5 约 12 与 12 点。
 - **受控对比（LIBERO / LIBERO-Plus-2K）：** VAE：无共训 62.3/25.1 → 原生共训 92.8/50.2 → PRISM 94.8/56.5；DINOv3：89.0/56.5 → 93.2/60.9 → PRISM 97.2/74.1。
 - **训练吞吐（单卡 RTX PRO 6000，batch 256）：** RoboTwin、VAE、horizon 32：原生 7.79 → PRISM 81.66 样本/秒（Stage 2 10.48×；含 Stage 1 总 8.46×）；LIBERO horizon 16 总加速约 3.05–3.55×；含数据管线后 PRISM 仍保留核心吞吐的 96.9–99.2%。
@@ -143,6 +146,14 @@ flowchart LR
 - **论文自述：** PRISM 按下游设置单独学习；PRISM 在 Stage 2 冻结；表示分析为单检查点单种子；RoboTwin 对比赛道与其他方法不尽一致；无真机，作者声明仿真性能不等于真实可靠性。
 - **开源状态：** 截至 2026-10-12 未发布。
 - **数字解释风险：** 「65×」「8×」均有限定条件，见上文。
+
+### 工程复核要点
+
+把 PRISM 的预测未来压紧目标与原始特征族一起记录；采用相同架构比较无共训、原生共训、PRISM，而不是把压紧前后视觉编码器也换掉。部署需另测传感到动作延迟，训练 samples/s 不能直接推导它。
+
+### 结果适用边界
+
+PRISM 分别为下游设定学习，Stage 2 冻结编码器；跨任务、环境、本体共享编码器的泛化和联合适配尚未验证。
 
 ## 关联页面
 

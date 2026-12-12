@@ -22,3 +22,15 @@
 - [paper-eysenbach-off-dynamics-rl](../../wiki/entities/paper-eysenbach-off-dynamics-rl.md)
 - [freedof-sim2real-44-papers-technology-map](../../wiki/overview/freedof-sim2real-44-papers-technology-map.md)
 - [sim2real-four-routes-identifiability](../../wiki/comparisons/sim2real-four-routes-identifiability.md)
+
+## 一手全文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2006.13916v2>
+- **核对范围：** §4–7、算法和附录：条件密度比、源动态支持、模拟控制实验。
+- **通读：** 已完成
+
+DARC 用含下一状态与不含下一状态的域分类器之对数几率差抵消状态–动作边际；这估计条件转移比，不是在真机重新学习整套动力学。
+
+工程边界：应同时跟踪两分类器在小规模目标数据上的校准，特别是源环境从未出现目标转移时；软 Q 奖励修正不等于改变真机物理。
+
+[对应节点](../../wiki/entities/paper-eysenbach-off-dynamics-rl.md)。

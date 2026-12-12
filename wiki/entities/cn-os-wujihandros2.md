@@ -1,25 +1,29 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+project_id: cn-os-wujihandros2
+code: https://github.com/wuji-technology/wujihandros2
+original:
+  - ../../sources/repos/wujihandros2.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/wujihandros2.md
-summary: "舞肌科技 开源项目 wujihandros2（工程与工具）：为Wuji Hand提供ROS2状态发布与实时控制接口，可将灵巧手接入遥操作、规划和机器人学习系统。…"
+summary: "Wuji Hand 的 ROS 2 驱动和启动包，发布 20 关节状态、接收关节位置目标，另有诊断及关节使能服务。"
 institutions:
   - wuji-robotics
 ---
 
-# wujihandros2
+# wujihandros2：舞肌灵巧手 ROS 2 驱动
 
 ## 一句话定义
 
-**wujihandros2** 是 [舞肌科技](https://github.com/wuji-technology) 公开的 **工程与工具** 开源项目：为Wuji Hand提供ROS2状态发布与实时控制接口，可将灵巧手接入遥操作、规划和机器人学习系统。
+**[wujihandros2](https://github.com/wuji-technology/wujihandros2/tree/95000ed979779c5c7edb6b9d5748d5f40b68fb04)**：Wuji Hand 的 ROS 2 驱动和启动包，发布 20 关节状态、接收关节位置目标，另有诊断及关节使能服务。
 
 ## 英文缩写速查
 
@@ -38,22 +42,17 @@ institutions:
 
 ## 核心原理
 
-| 字段 | 内容 |
-|------|------|
-| 机构 | 舞肌科技 |
-| 类别 | 工程与工具 |
-| 官方组织 | https://github.com/wuji-technology |
+ROS 2 启动层选定设备，驱动连到 wujihandcpp 并建实时控制器；控制命令与状态输出都走 JointState，诊断另有消息和较低频率的读取线程。单手模式按命名空间隔离，URDF 来自独立的 wuji-description 子模块。
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `wujihandros2` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+- 先按硬件序列号匹配设备；未传时才按左右手选择，均为空时 SDK 按唯一设备连接。状态名带左右手前缀，命令可按名称匹配或按顺序给位置。
+- 发送前核对全部 20 个目标：位置数组先置零，未匹配或未填写的关节不会自动保持目标。状态定时器从控制器缓存读位置和 effort，不能当成每条消息都有新的硬件采样。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 1000 Hz 是默认 ROS 状态定时器，10 Hz 是默认诊断定时器，不是闭环端到端延迟保证。源码导出的 joint limits 是占位常量，诊断 enabled 字段由错误码是否为零填写，均不宜当成硬件实测。
+- 首次连接会让驱动使能关节；本页只做静态核对，未接真机或执行启动。
 
 ## 源码运行时序图
 
@@ -66,7 +65,8 @@ sequenceDiagram
     participant N as wujihand_driver_node.cpp WujiHandDriverNode
     participant HW as wujihandcpp device/hand.hpp Hand 与 controller
     participant AP as ROS2 上层节点 或 ros2 命令行
-    participant RSP as wujihand_bringup/launch/common.py robot_state_publisher
+    participant H as wujihand_bringup/launch/common.py
+    participant RSP as robot_state_publisher
 
     L->>N: 启动 wujihand_driver_node 传入 serial_number hand_side publish_rate filter_cutoff_freq diagnostics_rate
     N->>N: declare_parameter 并读取参数
@@ -78,13 +78,16 @@ sequenceDiagram
     N->>N: 创建 joint_states 与 hand_diagnostics 发布者
     N->>N: 创建 joint_commands 订阅 以及 set_enabled reset_error 服务
     N->>N: 创建 state 定时器 默认 1000 Hz 与 diagnostics 定时器 默认 10 Hz
-    L->>RSP: TimerAction 2 秒后 spawn_robot_state_publisher
+    L->>H: TimerAction 2 秒后进入 spawn_robot_state_publisher
+    H->>N: 查询 handedness 参数
+    H->>RSP: 成功时读取对应 URDF 并在相同命名空间启动
     loop state 定时器
         N->>HW: 读 controller 的 actual position 与 effort
         N->>AP: 发布 joint_states
+        N->>RSP: 同命名空间 joint_states
     end
     loop diagnostics 定时器
-        N->>HW: 读温度 电压 关节温度 错误码 效力限制
+        N->>HW: 若上次已完成则在线程中读温度 电压 错误码 effort 限值
         N->>AP: 发布 hand_diagnostics
     end
     AP->>N: joint_commands 发送 JointState
@@ -96,7 +99,7 @@ sequenceDiagram
     Note over N,HW: 节点析构时 disconnect_hardware 失能关节
 ```
 
-图依据：wuji-technology/wujihandros2@95000ed，实际读过 `README.md`、`wujihand_bringup/launch/wujihand.launch.py`（前半段）、`wujihand_driver/src/main.cpp`、`wujihand_driver/src/wujihand_driver_node.cpp`（构造、`connect_hardware`、`command_callback`、`publish_state`、`set_enabled_callback` 等关键段）。`common.py`、`publish_diagnostics` 细节与 `wujihandcpp` SDK 内部未读，`robot_state_publisher` 仅据 launch 调用名画图。未运行代码。
+图依据：[wuji-technology/wujihandros2@95000ed9](https://github.com/wuji-technology/wujihandros2/tree/95000ed979779c5c7edb6b9d5748d5f40b68fb04)。完整 README、.gitmodules、三个 package.xml、单手 launch 与 common.py、main.cpp 和驱动连接/状态/诊断/命令入口；不覆盖下游 USB 传输实现或多手测试。 未运行代码。
 
 ## 关联页面
 
@@ -108,10 +111,10 @@ sequenceDiagram
 
 ## 参考来源
 
+- [官方仓库固定提交 `95000ed9`](https://github.com/wuji-technology/wujihandros2/tree/95000ed979779c5c7edb6b9d5748d5f40b68fb04)。README 徽章及 bringup 清单写 MIT，driver 与 msgs 清单写 Apache-2.0；固定树无根 LICENSE，不能以徽章为整仓许可证。
 - [wujihandros2 源码归档](../../sources/repos/wujihandros2.md)（<https://github.com/wuji-technology/wujihandros2>）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-- 源码核对（2026-11-02）：wuji-technology/wujihandros2@95000ed，读过 README.md、wujihand_bringup/launch/wujihand.launch.py、wujihand_driver/src/main.cpp、wujihand_driver/src/wujihand_driver_node.cpp；时序图依据以上文件，未运行代码。
 
 ## 推荐继续阅读
 

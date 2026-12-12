@@ -26,3 +26,13 @@
 **对 wiki 的映射**
 
 - [paper-oswam-one-step-action-generation](../../wiki/entities/paper-oswam-one-step-action-generation.md)
+
+## 版本化原文复核
+
+- **固定原文：** <https://arxiv.org/pdf/2610.35850v1>
+- **核对范围：** SIT 结构、特权教师蒸馏、表 2–7 与原文结论。
+- **通读：** 已完成
+
+表 2 RoboTwin 2.0 50 项模拟任务的 OSWAM clean/random 平均 90.00%（Fast-WAM 91.83%）。表 3 同 RTX 5090、语言缓存的本地基准为 95.35 ms 对 323.67 ms；启用编译后二者分别 40.81 ms 和 73.64 ms，不能跨两列计算加速。
+
+**边界：** 论文的操控成功率来自 RoboTwin 模拟。另行报告的 NAVSIM 是其他任务协议，不能外推到实体相机链和关节环。

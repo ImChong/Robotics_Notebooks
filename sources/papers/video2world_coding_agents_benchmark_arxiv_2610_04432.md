@@ -26,3 +26,12 @@
 
 - [paper-video2world-coding-agents-benchmark](../../wiki/entities/paper-video2world-coding-agents-benchmark.md)
 - [失败导向采集与可组合世界动作模型：具身智能小站 10-13 期 34 篇阅读坐标](../../wiki/overview/embodied-station-2026-10-13-34-papers-technology-map.md)
+
+## 固定原文复核 · 2026-12-12
+
+- **原文：** <https://arxiv.org/html/2610.04432v1>
+- **核对范围：** HTML v1 全文、指标与回复协议、案例和 §13 限制。
+- **通读：** 已完成
+
+- **结果边界：** 代码智能体根据单条演示生成可运行的仿真场景；完成示范交互不必然意味着重建的物体位置、关节与接触响应正确。案例中，碗位置偏移仍可能通过容纳判据。
+- **复核注意：** 比较结果依赖完整的模型、脚手架、工具预算及执行策略；不是纯模型排名。单条视频不能验证未见物体或反事实交互。

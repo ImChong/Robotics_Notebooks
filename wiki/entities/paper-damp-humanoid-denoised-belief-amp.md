@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, humanoid, locomotion, rl, amp, adversarial-motion-prior, sim2real, blind-locomotion, privileged-training, recurrent-policy, sdu]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 project_id: damp-humanoid-denoised-belief-amp
 arxiv: "2610.11505"
 venue: "arXiv 2026"
@@ -19,6 +19,8 @@ related:
   - ./paper-amp-survey-06-natural-humanoid-robot-locomotion-wi.md
   - ./cn-os-noetix-n2-gym.md
   - ../overview/humanoid-amp-motion-prior-survey.md
+original:
+  - ../../sources/papers/damp_arxiv_2610_11505.md
 sources:
   - ../../sources/papers/damp_arxiv_2610_11505.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
@@ -27,6 +29,10 @@ sources:
 # DAMP：去噪信念学习 + 对抗动作先验的人形运动控制
 
 **DAMP**（*Humanoid Locomotion via Denoised Belief Learning and Adversarial Motion Priors*，arXiv:2610.11505，山东大学控制科学与工程学院 / 山东省人形机器人重点实验室）是一个**单阶段端到端 RL 框架**：策略只看本体感知（无相机、无高度图），用 LSTM 编码器把历史压成隐信念 z_t 并要求其能重构特权状态，再用 AMP 判别器约束步态自然度，使松延动力 N2 人形在台阶、斜坡、路沿、鹅卵石等地形上稳定行走。
+
+## 一句话定义
+
+从本体感知历史估计去噪隐信念，并用对抗动作先验约束自然步态的人形强化学习策略。
 
 ## 英文缩写速查
 
@@ -116,11 +122,15 @@ IsaacGym，单阶段 PPO，7000 iteration ≈ 5 h（RTX 4090）。地形课程�
 
 ## 工程实践
 
+去噪重构只在训练中用特权目标。部署检查应验证本体历史中的角速度、重力投影、关节量与既往动作的通道顺序；潜变量不是显式高度图。
+
 - 部署只需 LSTM 编码器 + actor；特权解码器和判别器只在训练使用。
 - 若复刻，先定参考动作来源（原文未说明）并校准 AMP 权重 β；随机化范围可直接采用 Table II。
 - **开源状态（核查日 2026-10-12）**：arXiv 页面只列演示视频（<https://youtu.be/AkI7TZB2DDM>），无项目页/GitHub/HF，**未发布**；因此无 `sources/sites/`、`sources/repos/` 条目。
 
 ## 局限与风险
+
+§IV 真机按每种地形和难度、每个方法做 20 次，指标为通过率；表 III 的仿真课程等级则是训练进度指标。
 
 - 无局限性章节；超参、网络尺寸、参考动作数据、sim-to-real 定量指标均缺。
 - 仅在 N2（1.2 m、18 DoF）验证，迁移到更多自由度的本体需重调。

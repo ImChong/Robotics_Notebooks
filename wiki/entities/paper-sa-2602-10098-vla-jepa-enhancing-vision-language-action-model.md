@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
+project_id: vla-jepa
 arxiv: "2602.10098"
 venue: "arXiv 2026"
 code: https://github.com/ginwind/VLA-JEPA
@@ -14,7 +15,9 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+original: ../../sources/papers/vla_jepa_arxiv_2602_10098.md
 sources:
+  - ../../sources/papers/vla_jepa_arxiv_2602_10098.md
   - ../../sources/papers/sun_awesome_wm_2602_10098_vla-jepa-enhancing-vision-language-actio.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
@@ -178,6 +181,14 @@ sequenceDiagram
 1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
 2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
+## 工程实践
+
+作者原实现 [ginwind/VLA-JEPA](https://github.com/ginwind/VLA-JEPA) 分开配置机器人数据混合及人类视频，并提供 LIBERO、LIBERO-Plus 和 SimplerEnv 入口。下方时序对应 LeRobot 移植，不代表原仓训练的逐行调用。比较两种实现时先固定权重和数据归一化，再检查每基准的试验口径。
+
+## 局限与风险
+
+使用人类视频做潜预测不是直接获取人类动作标签；物体布局和各扰动实验也不证明对任意新平台、跨硬件相机或无限长度任务都有效。
+
 ## 关联页面
 
 - 列表实体：[Awesome World Models](../entities/awesome-world-models.md)
@@ -186,12 +197,14 @@ sequenceDiagram
 
 ## 参考来源
 
+- [固定版本原文复核](../../sources/papers/vla_jepa_arxiv_2602_10098.md)
+
 - [`sources/papers/sun_awesome_wm_2602_10098_vla-jepa-enhancing-vision-language-actio.md`](../../sources/papers/sun_awesome_wm_2602_10098_vla-jepa-enhancing-vision-language-actio.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)
 - [`sources/repos/lerobot.md`](../../sources/repos/lerobot.md) — LeRobot 固定提交上的 `vla_jepa` 移植与文档
 - 论文：<https://arxiv.org/abs/2602.10098>
-- [arXiv PDF](https://arxiv.org/pdf/2602.10098)：已通读方法部分（实验与附录以略读为准）：Abstract、§1–2、§3.1–3.3（模型骨干、人类视频学习、联合优化目标）、§4 实验概述
+- [arXiv PDF](https://arxiv.org/pdf/2602.10098)：已核对 v2 正文与附录；见固定原文归档
 
 ## 推荐继续阅读
 

@@ -3,7 +3,7 @@ type: entity
 project_id: crowdbricks
 tags: [patch-gg, repo, motion-generation, motionbricks, tensorrt, gpu, crowd-simulation]
 status: complete
-updated: 2026-10-30
+updated: 2026-12-12
 code: https://github.com/patch-gg/crowdbricks
 related:
   - ./paper-motionbricks.md
@@ -34,6 +34,10 @@ CrowdBricks 是 Patch 的第三方运行时，将 MotionBricks 的 SOMA 人体�
 | ONNX | Open Neural Network Exchange | 上游模型交换格式 |
 | FP16 | 16-bit floating point | 基准所用半精度 |
 | IK | Inverse Kinematics | 上游用于接触目标的逆运动学 |
+
+## 为什么重要
+
+多角色动画并不会在每一帧、为每个角色都生成新动作。CrowdBricks 把即将到转场点的请求合在一起，其余时刻从已有动作里采样。评估这类运行时时，应分别看单次最长等待、每秒可生成多少段动作和播放帧率；批量吞吐提高不代表单角色响应更快。
 
 ## 流程总览
 

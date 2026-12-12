@@ -1,102 +1,81 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
+  - ../methods/robot-control-architecture.md
+  - ../tasks/humanoid-locomotion.md
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/limxsdk-lowlevel.md
-summary: "逐际动力 开源项目 limxsdk-lowlevel（SDK/驱动）：官方 SDK：真机控制与状态读取的统一接入层…"
+summary: "limxsdk-lowlevel 提供逐际动力多机型的主机接入、状态订阅和低层命令公开接口。"
 institutions:
   - limx
+original:
+  - ../../sources/repos/limxsdk-lowlevel.md
 ---
 
-# limxsdk-lowlevel
+# 逐际动力低层控制接口：limxsdk-lowlevel
 
 ## 一句话定义
 
-**limxsdk-lowlevel** 是 [逐际动力](https://github.com/limxdynamics) 公开的 **SDK/驱动** 开源项目：官方 SDK：真机控制与状态读取的统一接入层
+limxsdk-lowlevel 提供逐际动力多机型的主机接入、状态订阅和低层命令公开接口。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| API | Application Programming Interface | 给外部程序提供的调用接口 |
+| ROS | Robot Operating System | 常见机器人中间件；不假设本项目必然依赖 |
+| DDS | Data Distribution Service | 消息中间件标准 |
 
 ## 为什么重要
 
-- 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第一层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
+同一组接口可供仿真和上板使用，但状态与命令契约仍要按具体机器人型号核对。
 
 ## 核心原理
 
-| 字段 | 内容 |
-|------|------|
-| 机构 | 逐际动力 |
-| 类别 | SDK/驱动 |
-| 官方组织 | https://github.com/limxdynamics、https://github.com/FluxVLA |
-
-## 工程实践
-
-1. 从官方 GitHub/Gitee 组织检索 `limxsdk-lowlevel` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
-
-## 局限与风险
-
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
-
-## 关联页面
-
-- [国内具身开源全景技术地图](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md)
-- [HMI 开源项目主表导读](../queries/hmi-opensource-projects-coverage.md)
-- [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
-
-- [机器人控制系统架构](../methods/robot-control-architecture.md)：了解命令、状态与执行接口。
-- [机器人软件系统集成](../methods/robot-software-integration.md)：对照 SDK、通信与驱动接入。
+公开人形测试通过 `init` 接入后，分别注册机器人状态、IMU、遥控和诊断回调；写入命令是另一调用，不在读取状态时自动发生。
 
 ## 源码运行时序图
 
-入口：`python3 python3/examples/api/example_humanoid.py [robot_ip]`（先按 README 执行 `pip install python3/amd64/limxsdk-*.whl`；不传参数时连接 `127.0.0.1`，即本机仿真器）。开源仓库只含示例与预编译 SDK（`lib/`、`python3/*.whl`），SDK 源码不在仓库内，因此下图只画示例脚本与 SDK 公开接口之间的调用与数据流，SDK 内部的传输实现未画。
+以下为[固定提交](https://github.com/limxdynamics/limxsdk-lowlevel/tree/077022c29ed1f3f861d7df5d95b9ccc9cce5994a)中相关示例或公开接口的静态调用关系。
 
 ```mermaid
 sequenceDiagram
-    participant E as example_humanoid.py (__main__)
-    participant R as limxsdk Robot(RobotType.Humanoid) (闭源 wheel)
-    participant X as 仿真器 / 真机 (init 的 IP)
-    participant CB as RobotReceiver 回调
-
-    E->>R: Robot(RobotType.Humanoid), init(robot_ip)
-    R-->>X: 建立连接 (127.0.0.1 或机器人 IP)
-    E->>R: getMotorNumber(), getMotorNames()
-    E->>R: subscribeImuData / subscribeRobotState / subscribeSensorJoy / subscribeDiagnosticValue
-    loop 1000 Hz (Rate(1000) + rate.sleep)
-        E->>E: 构造 RobotCmd (mode, q, dq, tau, Kp, Kd, motor_names, stamp)
-        E->>R: publishRobotCmd(cmd_msg)
-        R-->>X: RobotCmd (逐关节 q / dq / tau / Kp / Kd)
-    end
-    Note over X,CB: 异步: 机器人或仿真器推送状态, SDK 调用已注册回调
-    X-->>R: RobotState, ImuData, SensorJoy, DiagnosticValue
-    R-->>CB: imuDataCallback / robotStateCallback / sensorJoyCallback / diagnosticValueCallback
+    participant A as 上层程序
+    participant B as 低层 SDK 接口
+    participant C as 机器人状态通道
+    A->>B: 初始化后注册状态回调
+    B->>C: 订阅状态与诊断数据
+    C-->>A: 由回调交给调用方
 ```
 
-图依据：limxdynamics/limxsdk-lowlevel@02ed0e3，`README.md`、`python3/examples/api/example_humanoid.py`（另读 `examples/test_humanoid.cpp` 作为 C++ 接口的对照，它是 gtest 用例而非运行入口）。
+## 工程实践
+
+先核对型号和消息字段，再分开做只读状态确认、仿真闭环和实机单项验收；不要把同系列不同底盘看成可直接替换。
+
+## 局限与风险
+
+- 公开 API、测试和二进制入口不是机器人内部控制器源码；静态排查也不能保证控制延迟或机身稳定性。
+- 根目录 Apache-2.0，固件、SDK 二进制和模型依赖各自核许可范围。
+- 本次只静态核对公开文档、许可和源码，未运行 SDK、连接硬件或验证调用时延。
+
+## 关联页面
+
+- [机器人运控软件架构](../methods/robot-control-architecture.md)
+- [人形运动](../tasks/humanoid-locomotion.md)
+- [国内具身智能开源全景](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md)
 
 ## 参考来源
 
-- [limxsdk-lowlevel 源码归档](../../sources/repos/limxsdk-lowlevel.md)（<https://github.com/limxdynamics/limxsdk-lowlevel>）
-
-- [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
+- [固定源码与一手核对范围](../../sources/repos/limxsdk-lowlevel.md)
+- [官方项目仓库](https://github.com/limxdynamics/limxsdk-lowlevel)
 
 ## 推荐继续阅读
 
-- [逐际动力 官方组织](https://github.com/limxdynamics)
+- [固定版本的主要入口](https://github.com/limxdynamics/limxsdk-lowlevel/blob/077022c29ed1f3f861d7df5d95b9ccc9cce5994a/examples/test_humanoid.cpp)

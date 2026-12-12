@@ -1,11 +1,14 @@
 # PriMoRetarget 论文来源归档
 
+- **核对范围：** [arXiv:2610.12642v1 HTML](https://arxiv.org/html/2610.12642v1) 摘要、§I–VI、图 1–7、表 I–IV、Algorithm 1；核对作者项目页和 v2 版本入口，本页数值按 v1。
+- **通读：** 已完成
+
 ## 元数据
 
 - **题目：** PriMoRetarget: Humanoid Motion Transfer Through Prioritized Motion Retargeting
 - **作者：** Nicholas Ioannidis, Dun Yang, Max Smith, Tue Vu, Ziyu Zhang, Shayegan Omidshafiei, Xue Bin Peng
 - **单位：** Simon Fraser University（Nicholas Ioannidis、Dun Yang〔共同第一作者〕、Ziyu Zhang、Xue Bin Peng）；FieldAI（Max Smith、Tue Vu、Shayegan Omidshafiei）；Xue Bin Peng 另列 NVIDIA 与 Alberta Machine Intelligence Institute（Amii）
-- **预印本：** https://arxiv.org/abs/2610.12642
+- **预印本：** https://arxiv.org/abs/2610.12642v1
 - **HTML：** https://arxiv.org/html/2610.12642v1
 - **版本：** v1，2026-10-08，cs.RO / cs.GR
 - **项目页：** https://nickioan.github.io/primoretarget-page/ （归档见 sites/primoretarget-project.md）
@@ -39,7 +42,7 @@
   - OMOMO：PHC 86.6/7.4/31.1；GMR 79.8/7.9/38.7；OmniRetarget 99.1/3.5/5.8；Ours 100.0/2.8/3.0。
   - Inter-X：PHC 72.8/8.7；GMR 57.2/15.9；OmniRetarget 66.1/12.1；Ours 93.6/4.5。
   - 自有数据：GMR 24.1/30.9/137.1；OmniRetarget 4.3/36.8/166.4；Ours 62.6/12.5/47.4。
-- **消融（成功率%）：** 去预热时自有数据 78.5、Inter-X 70.3；“Free-last”（自由目标放最后一级）自有数据 92.3、Inter-X 80.8。这些数字与主表中完整方法的自有数据 62.6% 不在同一口径（消融数值反而更高），原文设置本次未能厘清，不据此下结论。
+- **消融（接触保持率%）：** 表 IV 去预热时自有数据 78.5、Inter-X 70.3；“Free-last”自有数据 92.3、Inter-X 80.8；完整方法两组分别 92.4、78.8。不能与表 II 的 62.6% 自有数据 PPO 跟踪成功率比较。
 - **真机：** 选定动作部署于 G1，含两台机器人协作搬运（Fig. 6，无定量成功率）。
 
 ## 复现与解释边界
@@ -61,3 +64,7 @@
 - arXiv：<https://arxiv.org/abs/2610.12642>
 - arXiv HTML：<https://arxiv.org/html/2610.12642v1>
 - 项目页：<https://nickioan.github.io/primoretarget-page/>
+
+## 本轮原文复核
+
+v1 §III 的投影是局部一阶近似；自由目标的梯度直接加入，不受同一级投影约束。表 II 对每条动作单独训练 PPO，在仿真中按机器人或物体偏差不超过 0.5 米判成功；表 IV 的百分比末列是接触保持率。项目页仍标 Code coming soon。

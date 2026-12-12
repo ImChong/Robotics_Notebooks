@@ -5,13 +5,15 @@ tags:
   - cross-embodiment
   - manipulation
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.39167"
 project_id: egocontact-egocentric-physical-intelligence
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/egocontact-egocentric-physical-intelligence_arxiv_2610_39167.md
 sources:
   - ../../sources/papers/egocontact-egocentric-physical-intelligence_arxiv_2610_39167.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
@@ -20,7 +22,7 @@ summary: "EgoContact：利用第一视角视频评估物理智能（arXiv:2610.3
 
 # EgoContact：利用第一视角视频评估物理智能
 
-**EgoContact**（*EgoContact: Evaluating Physical Intelligence with Egocentric Video*，[arXiv:2610.39167](https://arxiv.org/abs/2610.39167)）收录于 senlanke「具身运控lab」10-26–10-30 前沿论文动态（Manipulation）。本页依据**周报条目 + arXiv 摘要页**整理，流程图依据论文数据集与评测协议部分（见参考来源），未逐页核对实验数字；指标与结论以论文为准。
+**EgoContact**（*EgoContact: Evaluating Physical Intelligence with Egocentric Video*，[arXiv:2610.39167](https://arxiv.org/abs/2610.39167)）收录于 senlanke「具身运控lab」10-26–10-30 前沿论文动态（Manipulation）。本页对照 arXiv v1 正文核对数据构建、评测和机器人实验；周报仅用于追踪收录来源。
 
 ## 一句话定义
 
@@ -88,6 +90,14 @@ flowchart TD
 |------|------|
 | **同周对照** | 见 [Manipulation周报技术地图](../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md)，按方向浏览同期论文 |
 | **开源状态** | arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布） |
+
+## 工程实践
+
+分开评测接触位置、操作意图与真实机器人执行。真实抓取中的记忆检索改进是特定策略与任务的结果，记录分母和目标类别，不视为接触定位精度。
+
+## 局限与风险
+
+原始第一人称视频未直接提供机器人动作与接触力；从像素投影到机器人动作仍需要下游模块。
 
 ## 结论
 

@@ -13,6 +13,8 @@ related:
   - ./paper-gait-dependent-load-carrying-quadruped.md
   - ./paper-feeling-through-the-load-compliant-quadruped.md
   - ../methods/teacher-student-dagger-training.md
+original:
+  - ../../sources/papers/pamort_arxiv_2610_05819.md
 sources:
   - ../../sources/papers/pamort_arxiv_2610_05819.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
@@ -69,7 +71,7 @@ flowchart LR
   robot -->|"本体感知 o_t"| wa
 ```
 
-## 方法
+## 核心原理
 
 - **偏好向量与奖励：** w = [w_move, w_payload] 在 1-单纯形上，训练时按 Dirichlet(1,1) 采样。move 组含速度跟踪、关节/动作正则、步态与不期望接触共 17 项；payload 组含底/顶箱姿态对齐、平面加速度及掉落惩罚（底箱 −150，顶箱 −100）共 6 项。
 - **基础策略：** 基于 TAR 框架的 Teacher–Student：教师 MLP [256,128,64] 读 195 维特权观测；学生 1 层 LSTM（256）从 45 维本体感知得到 64 维潜变量；另有速度估计 MLP [64,32]。actor MLP [512,256,128] 输入本体感知、潜变量、速度估计与 w，输出 12 个关节位置目标；critic 每个目标一个价值头。
@@ -84,11 +86,20 @@ flowchart LR
 
 ## 实验与评测
 
+### 原文证据边界
+
+§V 的八项 Go2 真机任务中 PAMORT 平均成功率 0.850，对同实验中的 TAR* 为 0.675；是跨任务均值，不能改写成单项坡度的通过率。
+
+
 - **仿真：** 地形等级 0–9（最高为训练最大值的 1.5 倍），每级 100 次试验，指令 1 m/s 走 10 m、限时 15 s，成功指到终点且无摔倒与掉箱。平均成功率 TAR* vs PAMORT：0 载荷 0.782 / 0.801；1 载荷 0.723 / 0.758；2 载荷（训练）0.650 / 0.687；3 载荷（未见）0.530 / 0.550。SlopeDown 与 NarrowStairsDown（两载荷）上 PAMORT 略低。
 - **对 oracle：** 对每个地形与载荷条件选最优固定偏好的 oracle 均值 0.738，PAMORT 0.699（94.7%）；三载荷 0.550 vs 0.570（96.5%）。
 - **真机（每任务 10 次，含上下行）：** 38% 坡两载荷 1.0 vs 0.6、三载荷 0.9 vs 0.7；44% 坡 0.9 vs 0.5、0.9 vs 0.6；16 cm 台阶 1.0 vs 0.9、0.8 vs 0.7；20 cm 台阶 0.6 vs 0.6、0.7 vs 0.8（PAMORT 在最后一格落后）。均值两载荷 0.875 vs 0.650，三载荷 0.825 vs 0.700，总计 0.850 vs 0.675。
 - **推理：** 基线 0.4 ms，PAMORT 含 WA 0.5 ms，控制周期 20 ms。
 - **偏好扫描：** 固定 w_payload < 0.4 时常掉载荷（论文的 MO 分析）。
+
+## 工程实践
+
+固定载荷、地形、偏好向量和推进命令，逐项记录过关、载荷掉落及前进速度；若动态切换偏好，要分别检查切换瞬态和稳定操作点。
 
 ## 结论
 
@@ -111,6 +122,8 @@ flowchart LR
 | [Teacher–Student / DAgger](../methods/teacher-student-dagger-training.md) | PAMORT 沿用 Teacher–Student 地形适应结构，新增偏好条件与调节器 |
 
 ## 局限与风险
+
+新形状、层叠顺序、摩擦及超出试验载荷的工况需另测；离线 Pareto 标签或仿真高分不等同实机安全裕度。
 
 - 仅刚性箱体、仅两个目标组；多目标扩展为开放问题（原文）。
 - 真机每任务 10 次、木质托盘地形，统计力度有限；基线为作者自制的固定权重 TAR*。

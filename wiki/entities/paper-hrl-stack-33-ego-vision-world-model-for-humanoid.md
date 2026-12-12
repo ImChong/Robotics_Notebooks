@@ -21,6 +21,7 @@ arxiv: "2510.11682"
 venue: "ICRA 2026"
 code: https://github.com/HybridRobotics/Ego-VCP
 related:
+  - ../tasks/locomotion.md
   - ../overview/wam-motion-control-five-paths.md
   - ../overview/humanoid-rl-motion-control-body-system-stack.md
   - ../overview/ego-9-papers-technology-map.md
@@ -32,6 +33,8 @@ related:
   - ./lift-humanoid.md
   - ./robotic-world-model-eth-rsl.md
   - ./unitree-g1.md
+original:
+  - ../../sources/papers/ego_vcp_arxiv_2510_11682.md
 sources:
   - ../../sources/papers/ego_vcp_arxiv_2510_11682.md
   - ../../sources/sites/ego-vcp-github-io.md
@@ -139,10 +142,19 @@ sequenceDiagram
 
 ## 实验与评测
 
+### 原文证据边界
+
+表 I 最优时域随任务不同；例如 Bow under Arch 的 N=4 奖励 0.0157 ± 0.0015，N=6 降至 0.0115 ± 0.0099。该量是带权回报，不是穿越成功率。
+
+
 - 任务：扰动后撑墙、拦截来物、穿越限高拱等接触场景。  
 - 相对 on-policy RL：更好的样本效率与多任务能力（单模型联合训可接近单任务）。  
 - 潜空间可视化：任务可分；模型可捕捉球抛物等任务相关动态。  
 - 真机：仅 onboard 噪声相机 + 本体即可稳定接触规划（域随机化见仓库 `g1_wall_env.py`）。
+
+## 复核时的工程检查
+
+弄清 h 的时序动态分量和 z 的压缩观测分量后，再评估滚动规划。复现实验需分别报告离线建模轨迹和在线 PPO 对照的环境交互。
 
 ## 结论
 
@@ -155,6 +167,8 @@ sequenceDiagram
 - 与 [HAIC](./paper-haic.md) 对照：HAIC 估隐藏状态补观测，Ego-VCP 在动作空间搜索。
 
 ## 局限与风险
+
+原文所称固定数据避免在线交互指模型训练；并不意味着把任意摄像头、低层控制器或真机环境替换后能够复现同样收益。
 
 - Horizon 过长会放大模型误差并加重 CEM 优化负担。  
 - 低层控制器质量封顶上层命令的可执行性。  

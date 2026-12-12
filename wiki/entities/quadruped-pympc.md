@@ -10,7 +10,7 @@ tags:
   - jax
   - mujoco
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 code: https://github.com/iit-DLSLab/Quadruped-PyMPC
 related:
   - ../methods/model-predictive-control.md
@@ -19,6 +19,9 @@ related:
   - ../methods/mppi.md
   - ../tasks/locomotion.md
   - ../overview/quadruped-open-source-projects-technology-map.md
+  - ../methods/centroidal-nmpc-wbc-stack.md
+original:
+  - ../../sources/repos/quadruped_pympc.md
 sources:
   - ../../sources/repos/quadruped_pympc.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
@@ -60,6 +63,10 @@ summary: "Quadruped-PyMPC（IIT DLS Lab）是基于单刚体模型、用 Python 
 - **文章：** 文章称它提供基于 Python 的 MPC 与 WBC 实现，用 acados 求解器，适合学习。
 - **README / 核查：** README：梯度式 MPC 在 i7-13700H 上计算不到 5 ms，可选积分器、足端力平滑、落脚点优化、实时迭代等；采样式 MPC 在 NVIDIA 4050 mobile GPU 上 10000 并行 rollout 不到 2 ms。
 - **差异与保留：** 文章说 WBC 实现；README 前段只见 MPC 两种实现，WBC 未在已读段落出现，未核实。
+
+## 核心原理
+
+项目把质心预测和接触力优化落在简化单刚体模型上，梯度式 acados 与采样式 JAX 均可接入；摆腿与步态由上层接口进行阶段化组织。
 
 ## 源码运行时序图
 
@@ -123,9 +130,21 @@ sequenceDiagram
 - [locomotion](../tasks/locomotion.md)
 - [quadruped-open-source-projects-technology-map](../overview/quadruped-open-source-projects-technology-map.md)
 
+## 局限与风险
+
+预测模型不显式复刻所有关节力学和执行器约束；两类求解器对初值、设备和延迟配置的依赖不同。
+
+## 工程实践
+
+**固定版本核对。** [abe5c589](https://github.com/iit-DLSLab/Quadruped-PyMPC/tree/abe5c589b406de01618d0a0f2f3bd422b1e5564d)：ROS 2 节点可按配置选择调度方式，MPC 计算有独立线程或进程路径；发布前还会跳过预热解。MuJoCo 仿真入口与 ROS 2 运行节点不可互换，不把作者真机测试范围推广到所有模型。
+
 ## 参考来源
 
 - [quadruped_pympc.md](../../sources/repos/quadruped_pympc.md)
 - [wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md](../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/pRGoPm41qYCNyHPWR6Dl6A)
 - 源码核对（2026-11-02）：iit-DLSLab/Quadruped-PyMPC@c46cb9a，读过 README.md、README_install.md、simulation/simulation.py、quadruped_pympc/config.py（前段）、quadruped_pympc/quadruped_pympc_wrapper.py、quadruped_pympc/interfaces/srbd_controller_interface.py、quadruped_pympc/interfaces/wb_interface.py；时序图依据以上文件，未运行代码。
+
+## 继续阅读
+
+- [作者安装与运行说明](https://github.com/iit-DLSLab/Quadruped-PyMPC/blob/main/README_install.md)

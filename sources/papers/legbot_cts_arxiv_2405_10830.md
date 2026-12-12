@@ -1,5 +1,8 @@
 # CTS: Concurrent Teacher-Student Reinforcement Learning for Legged Locomotion
 
+- **核对范围：** [arXiv 2405.10830v2 PDF](https://arxiv.org/pdf/2405.10830v2)，共 8 页；核对§I–V、表 I–IV、图 1–8 及参考文献。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** CTS: Concurrent Teacher-Student Reinforcement Learning for Legged Locomotion
@@ -68,3 +71,9 @@
 - 主沉淀：**[`wiki/entities/paper-cts-concurrent-teacher-student-locomotion.md`](../../wiki/entities/paper-cts-concurrent-teacher-student-locomotion.md)**
 - 工程实现：**[`wiki/entities/legbot-lab.md`](../../wiki/entities/legbot-lab.md)**
 - 交叉：**[`wiki/methods/teacher-student-dagger-training.md`](../../wiki/methods/teacher-student-dagger-training.md)**、**[`wiki/methods/ppo.md`](../../wiki/methods/ppo.md)**、**[`wiki/concepts/privileged-training.md`](../../wiki/concepts/privileged-training.md)**
+
+## 复核补记 · 2026-12-12
+
+- §IV 图 5 相对于两阶段对照的线速度误差降幅随地形变动；斜坡、粗糙斜坡、楼梯、离散障碍分别为 17.85%、19.12%、7.9%、21.85%，不是同一项统一成功率。
+- 收集教师和学生轨迹时区分特权观测与可部署观测，同时按地形、指令类型和误差定义记录仿真结果。四足和点足双足真机展示不能替代上述仿真速度误差的对照。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-cts-concurrent-teacher-student-locomotion.md)。

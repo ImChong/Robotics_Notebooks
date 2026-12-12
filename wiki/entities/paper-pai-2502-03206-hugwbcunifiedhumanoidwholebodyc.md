@@ -1,136 +1,123 @@
 ---
 type: entity
-tags: [curated-index, physical-ai, awesome-physical-ai, paper, paper]
+tags: [curated-index, physical-ai, awesome-physical-ai, paper]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2502.03206"
-summary: "Xue et al. General whole-body controller targeting fine-grained humanoid locomotion across gaits and tasks (RSS 2025)."
+summary: "同一全身策略执行站立、行走和跳跃，另训单脚跳策略，同时跟踪速度、步频、落脚和姿态等命令。"
 related:
+  - ../tasks/humanoid-locomotion.md
+  - ../methods/reinforcement-learning.md
   - ../entities/awesome-physical-ai-natnew.md
   - ../overview/awesome-physical-ai-technology-map.md
   - ../methods/vla.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/papers/pai-audit-2502-03206.md
 sources:
+  - ../../sources/papers/pai-audit-2502-03206.md
   - ../../sources/papers/pai_awesome_2502_03206_hugwbc-unified-humanoid-whole-body-c.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
 ---
 
-# HugWBC
-
-**HugWBC: Unified Humanoid Whole-Body Controller** 收录于 awesome-physical-ai（natnew）**第 182/384** 条，分组 **Key Papers**。本页是 **清单索引**：给出它在清单中的位置与官方入口，细节以官方文档 / 原文为准。
+# HugWBC：可精细命令的人形全身控制 | A Unified and General Humanoid Whole-Body Controller for Versatile Locomotion
 
 ## 一句话定义
 
-Xue et al. General whole-body controller targeting fine-grained humanoid locomotion across gaits and tasks (RSS 2025).
+同一全身策略执行站立、行走和跳跃，另训单脚跳策略，同时跟踪速度、步频、落脚和姿态等命令。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| PAI | Physical AI | 具身/物理智能策展主题 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| RFM | Robotics Foundation Model | 机器人基础模型 |
-| Sim2Real | Simulation to Real | 仿真到真机迁移 |
+|---|---|---|
+| WBC | Whole-Body Control | 全身控制 |
+| PPO | Proximal Policy Optimization | 仿真策略优化 |
+| DoF | Degrees of Freedom | 机器人自由度 |
 
 ## 为什么重要
 
-- Xue et al. General whole-body controller targeting fine-grained humanoid locomotion across gaits and tasks (RSS 2025).
-- 想横向对照同一分组的其他工作，可以从 [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md) 逐条展开。
-- 两份清单合并去重：同一条目只有这一页，出处见下方「参考来源」。
+与只输入底座速度的跟踪器相比，HugWBC 暴露更多行为命令；与直接播放上身参考轨迹相比，上身干预训练强调下身对外来命令的平衡适应。
+
+## 核心机制（归纳）
+
+行为与任务命令分别定义，足端轨迹通过相位和多项式描述。非对称演员–评论家用 PPO 与镜像损失训练；敏捷环境组扩速度，干预组用逐步扩大的上身噪声训练鲁棒性。
 
 ## 流程总览
 
 ```mermaid
-flowchart TD
-    CMD["命令空间 C = 任务命令 + 行为命令<br/>任务：目标速度 (v_x, v_y, ω)<br/>行为：步频 f、摆动高度 l、身高 h、俯仰 p、腰 yaw w、相位偏移 ψ、占空比"] --> GAIT["步态相位变量 φ1, φ2<br/>由 ψ 与 f 生成（walk / jump / stand / hop）"]
-    GAIT --> CLK["期望接触概率 C(φ)<br/>+ 时钟函数 sin(2π·φ̄)"]
-    CLK --> ACTOR
-    CMD --> ACTOR
-    subgraph AAC["非对称 Actor-Critic（PPO）"]
-        ACTOR["Actor（MLP）<br/>输入：本体感觉历史 + 命令 + 上身干预指示 I(t)<br/>输出：全身关节目标"]
-        CRITIC["Critic（MLP）<br/>额外输入：特权观测 + 地形高度采样"]
-        ENC["特权信息估计 encoder<br/>(线速度、身高、摆动高度)"]
-        ENC --> ACTOR
-    end
-    RWD["奖励：任务（速度跟踪）+ 行为（身高 / 俯仰 / 腰 / 摆动轨迹 / 接触-摆动）+ 正则"] --> AAC
-    SYM["镜像函数 + 对称性损失 L_sym<br/>L = L_AAC + β·L_sym"] --> AAC
-    INT["上身干预训练<br/>以采样动作替换策略的上身动作（噪声课程）<br/>并屏蔽上身正则奖励"] --> AAC
-    AAC --> DEP["部署：Actor + encoder，50 Hz<br/>上身可由遥操作 / 重定向动作外部控制"]
+flowchart LR
+  A["输入步态与任务命令"]
+  B["构建足端相位参考"]
+  C["仿真非对称 PPO 训练"]
+  D["分开检查单命令与耦合"]
+  A --> B --> C --> D
 ```
-
-图依据：论文 §III Background（命令空间、步态相位、观测）、§IV HugWBC（A 通用命令空间、B Detailed Observation、C 奖励设计、D Mirror Function and Symmetry Loss、E External Upper-Body Intervention Training）。
 
 ## 核心信息
 
 | 字段 | 内容 |
-|------|------|
-| 编号 | 182/384 |
-| 分组 | Key Papers |
-| 来源清单 | natnew |
-| 主链接 | <https://arxiv.org/abs/2502.03206> |
+|---|---|
+| 作者 | Yufei Xue、Wentao Dong、Minghuan Liu 等 |
 | arXiv | 2502.03206 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Xue et al. General whole-body controller targeting fine-grained humanoid locomotion across gaits and tasks (RSS 2025).
-
-本页不复述论文公式与完整实验表；工程落地请回到原文 / 项目页，并对照站内 VLA、Sim2Real 或任务页。
+| 原文 | [核对版本](https://arxiv.org/pdf/2502.03206v3) |
+| 策展入口 | [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md) |
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2502.03206) 为准。
-- 横向对照请回到 [技术地图](../overview/awesome-physical-ai-technology-map.md) 同分组条目。
+Table III 做单命令跟踪：走路时低速纵向误差 0.030 m/s、高速 0.216 m/s，其他命令固定默认值；Table IV 比较训练干预，另有 H1 真机展示。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比，只给出清单坐标。
-- 与站内 **深度论文实体** 的分界：深度页承载机构、实验表与源码运行时序；本页只承载清单导读锚点。同一 arXiv 若已存在深度页，应以深度页为准。
-- 两份同名清单可能对同一工作给出不同链接（项目页 / arXiv / GitHub）；以本页主链接与技术地图为准。
+与只输入底座速度的跟踪器相比，HugWBC 暴露更多行为命令；与直接播放上身参考轨迹相比，上身干预训练强调下身对外来命令的平衡适应。
 
-## 结论
+## 工程实践
 
-**这一页能给你的是「HugWBC」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-1. **策展坐标** — 分组 **Key Papers**，来源 natnew。
-2. **适用边界** — 本页不能替代原文 PDF / 官方文档；开源状态以项目页实际链接为准。
-3. **以深读页为准** — 若站内已有这篇的深读页，以那一页为准；本页只是清单入口。
-4. **怎么深读** — 要深读这篇，建议直接从原文入手。
+为 H1 明确命令单位和参考范围，按附录先做单变量跟踪与失步记录，再用二维热图检查命令耦合。论文的策略运行 50 Hz，不能等同于电机环。
 
 ## 源码运行时序图
 
-**不适用**（本页未逐仓核对 README 里的训练 / 推理入口；清单标注的仓库链接可能滞后，复现前请先打开项目页核对）。
+[固定提交入口](https://github.com/Sage-PhysicalAI/HugWBC/blob/eb831af76ea70ebe5d435786b3bbebee13c75bbd/legged_gym/scripts/play.py)：公开脚本是 Isaac Gym 播放；根目录未见统一许可证，子目录各自带 LICENSE。不等同于 H1 真机部署实现。 本次静态核对，未执行训练、仿真或硬件。
+
+```mermaid
+sequenceDiagram
+  participant E as 评估入口
+  participant S as 仿真环境
+  participant M as 策略
+  E->>S: 读取任务配置并建立单环境
+  E->>M: 恢复 PPO runner 权重
+  loop 闭环评估
+    S-->>M: 新观测
+    M->>E: 用观测及 critic_obs 调用推理
+    E->>S: env.step 推进仿真并更新命令
+  end
+```
+
+## 结论
+
+同一全身策略执行站立、行走和跳跃，另训单脚跳策略，同时跟踪速度、步频、落脚和姿态等命令。
+
+- 复现时落实输入与协议：为 H1 明确命令单位和参考范围，按附录先做单变量跟踪与失步记录，再用二维热图检查命令耦合。论文的策略运行 50 Hz，不能等同于电机环。
+- 对外引用分清证据口径：Table III 做单命令跟踪：走路时低速纵向误差 0.030 m/s、高速 0.216 m/s，其他命令固定默认值；Table IV 比较训练干预，另有 H1 真机展示。
+- 不外推超出原文的结论：高速度和命令边界显著降低正交性；H1 腰部只有一自由度，不能把结果直接外推到不同自由度机型，也不证明任意组合稳定。
 
 ## 局限与风险
 
-- 不要把 Awesome 摘要当成完整方法证明或合规结论。
-- 同名 GitHub 仓（natnew vs aichr）条目链接可能不同；以本页主链接与技术地图为准。
-- 清单中的实验室 / 硬件 / 人物条目偶发链到错误 org，复现或引用前先打开官方页核对。
+高速度和命令边界显著降低正交性；H1 腰部只有一自由度，不能把结果直接外推到不同自由度机型，也不证明任意组合稳定。
 
 ## 关联页面
 
-- [腿足运动控制](../tasks/locomotion.md) — 延伸阅读，对照腿足移动任务。
-- [人形运动控制](../tasks/humanoid-locomotion.md) — 延伸阅读，对照人形行走与全身运动任务。
-- [awesome-physical-ai（natnew）](../entities/awesome-physical-ai-natnew.md)
-- [awesome-physical-ai（aichr）](../entities/awesome-physical-ai-aichr.md)
+- [方法入口](../tasks/humanoid-locomotion.md)
+- [任务或方法入口](../methods/reinforcement-learning.md)
 - [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md)
-- [Physical AI 策展清单对比](../comparisons/awesome-physical-ai-curated-lists.md)
 
 ## 参考来源
 
-- [`sources/papers/pai_awesome_2502_03206_hugwbc-unified-humanoid-whole-body-c.md`](../../sources/papers/pai_awesome_2502_03206_hugwbc-unified-humanoid-whole-body-c.md) — 本条目策展摘录
-- [`sources/repos/awesome-physical-ai-union-catalog.md`](../../sources/repos/awesome-physical-ai-union-catalog.md) — 双清单并集目录
-- [sources/repos/awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
-- [sources/repos/awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
-- 主链接：<https://arxiv.org/abs/2502.03206>
-- [arXiv PDF](https://arxiv.org/pdf/2502.03206)：已通读方法部分（实验与附录以略读为准）：§III Background、§IV HugWBC（A–E）
+- [原文核对归档](../../sources/papers/pai-audit-2502-03206.md)
+- [原策展索引归档](../../sources/papers/pai_awesome_2502_03206_hugwbc-unified-humanoid-whole-body-c.md)，仅保留索引来源。
 
 ## 推荐继续阅读
 
-- [natnew/awesome-physical-ai](https://github.com/natnew/awesome-physical-ai)
-- [aichr/awesome-physical-ai](https://github.com/aichr/awesome-physical-ai)
-- [原文 / 官方入口](https://arxiv.org/abs/2502.03206)
+- [核对版本全文](https://arxiv.org/pdf/2502.03206v3)
+- [官方源码](https://github.com/Sage-PhysicalAI/HugWBC)

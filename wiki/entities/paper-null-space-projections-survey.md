@@ -15,6 +15,8 @@ sources:
   - ../../sources/papers/dietrich_null_space_projections_ijrr_2015.md
   - ../../sources/papers/null_space_control.md
 summary: "Dietrich / Ott / Albu-Schäffer IJRR 2015：力矩控制零空间投影综述；比较 successive vs augmented、static/dynamic/stiffness 一致性，并在 7 轴 LWR-III 上做真机对照。"
+original:
+  - ../../sources/papers/dietrich_null_space_projections_ijrr_2015.md
 ---
 
 # 零空间投影综述（Dietrich et al., IJRR 2015）

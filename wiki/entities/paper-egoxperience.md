@@ -3,7 +3,7 @@ type: entity
 project_id: egoxperience
 tags: [paper, spatial-intelligence, perception]
 status: complete
-updated: 2026-11-14
+updated: 2026-12-12
 arxiv: "2610.26625"
 project: "https://ropedia.github.io/EgoXperience/"
 code: "https://github.com/Ropedia/EgoXperience"
@@ -11,6 +11,10 @@ related:
   - ./paper-ropedia-xperience-2.md
   - ./paper-ropedia-w0.md
   - ./paper-donic.md
+  - ../methods/wilor.md
+  - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/egoxperience.md
 sources:
   - ../../sources/papers/ropedia_xperience_2_arxiv_2611_17060.md
   - ../../sources/papers/egoxperience.md
@@ -62,6 +66,10 @@ flowchart TD
 | SLAM | Simultaneous Localization and Mapping | 同步定位与建图 |
 | 6DoF | Six Degrees of Freedom | 六自由度位姿 |
 | MANO | Model with Articulated and Non-rigid defOrmations | 参数化手模型 |
+
+## 为什么重要
+
+在同一米制世界坐标中重建相机、深度、手和刚体物体位姿，可以比较跨帧几何关系；仅有相机坐标下的单帧预测无法直接提供同样的空间一致性。
 
 ## 核心原理
 

@@ -7,7 +7,7 @@
 - **链接：** https://github.com/zju3dv/EasyMocap
 - **文档站：** https://chingswy.github.io/easymocap-public-doc/
 - **机构：** 浙江大学（ZJU）CAD&CG 三维视觉组（3DV）
-- **许可证：** 自定义 **非商业科研许可**（教育 / 研究 / 非营利；商业使用须邮件 `xwzhou@zju.edu.cn`；衍生修改须开源且禁止商用）
+- **许可证：** 当前固定提交为 Project Registration License（PRL）v1.0；代码与 ZJU-MoCap、人体模型数据许可分别适用。
 - **星标 / 版本（入库日）：** ~4.8k stars；`setup.py` 标注 **v0.2.1**
 - **入库日期：** 2026-09-04
 - **最后更新：** 2026-09-04
@@ -74,3 +74,11 @@
 - 文档站：[easymocap-public-doc.md](../sites/easymocap-public-doc.md)
 - 实体页：[wiki/entities/easymocap.md](../../wiki/entities/easymocap.md)
 - 同组后续单目 HMR：[gvhmr.md](gvhmr.md) / [wiki/entities/gvhmr.md](../../wiki/entities/gvhmr.md)
+
+## 固定版本一手资料复核
+
+- **源码快照：** [e6006fd3](https://github.com/zju3dv/EasyMocap/tree/e6006fd3814d5f8ad45a7ce965beb9bcc90767f2)。
+- **通读：** 已完成
+- **核对范围：** [Readme.md](https://github.com/zju3dv/EasyMocap/blob/e6006fd3814d5f8ad45a7ce965beb9bcc90767f2/Readme.md)、[LICENSE](https://github.com/zju3dv/EasyMocap/blob/e6006fd3814d5f8ad45a7ce965beb9bcc90767f2/LICENSE)、[apps/mocap/run.py](https://github.com/zju3dv/EasyMocap/blob/e6006fd3814d5f8ad45a7ce965beb9bcc90767f2/apps/mocap/run.py)、[apps/demo/mv1p.py](https://github.com/zju3dv/EasyMocap/blob/e6006fd3814d5f8ad45a7ce965beb9bcc90767f2/apps/demo/mv1p.py)，以覆盖本节点描述的功能边界为限；未构建、执行或连接设备。
+- **许可核对：** 固定 LICENSE 为 PRL v1.0：组织项目事前登记；纯学术、教育、评估或个人用途无需登记。人体模型和数据另核。
+- **实现与复现边界：** 通用入口 apps/mocap/run.py 从配置加载数据集和模型，再逐项调用 model.at_step，可有 model.at_final 汇总；多视角单人示例则用相机投影和重投影检查筛 3D 关键点，再拟合 SMPL。输出是人体参数，不是机器人可执行关节命令。

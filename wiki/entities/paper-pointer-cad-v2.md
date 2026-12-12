@@ -27,6 +27,8 @@ related:
 sources:
   - ../../sources/papers/pointer_cad_v2_arxiv_2606_29301.md
   - ../../sources/repos/snitro-pointer-cad-v2.md
+original:
+  - ../../sources/papers/pointer_cad_v2_arxiv_2606_29301.md
 ---
 
 # Pointer-CAD v2（Plan-Then-Construct 参数精度 CAD 生成）

@@ -1,5 +1,8 @@
 # HumoSlope: Physics-Guided Biomechanical Gait Adaptation for Humanoid Locomotion on Extreme Sloped Terrains（arXiv:2607.07830）
 
+- **核对范围：** [arXiv 2607.07830v1 PDF](https://arxiv.org/pdf/2607.07830v1)，共 12 页；核对§1–5、图 1–5、表 1–2 与附录。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** Physics-Guided Biomechanical Gait Adaptation for Humanoid Locomotion on Extreme Sloped Terrains
@@ -59,3 +62,9 @@
 - [x] wiki 实体页与 locomotion / ZMP / terrain 交叉链接规划
 - [x] 项目页/代码核查：截至 2026-07-31 **确认未开源**（无 URL、无将开源声明）
 - [ ] 若作者后续公开代码/权重，补 `sources/repos/` 与源码运行时序图
+
+## 复核补记 · 2026-12-12
+
+- 表 1 的复合坡道 30° 成功率 77.1%，按三 checkpoint、三摩擦档平均；户外草坡 32.1° 是另一个实机演示，不是相同条件下的成功率。
+- 第一阶段学习斜坡坐标下的 ZMP 平衡先验；第二阶段重用 actor、重置 critic，并以训练专用地形描述引导姿态。无外部感知的 actor 只能接触后适应，不能预见急变地形。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-humoslope-physics-guided-slope-locomotion.md)。

@@ -18,3 +18,10 @@
 ## 对 wiki 的映射
 
 - [wiki/entities/cn-os-alicia-d-sdk.md](../../wiki/entities/cn-os-alicia-d-sdk.md)
+
+## 固定官方原始资料
+
+- **提交：** [7c49e07b8fae73fc4ec02d8ba2dd15e27c429a28](https://github.com/Synria-Robotics/Alicia-D-SDK/tree/7c49e07b8fae73fc4ec02d8ba2dd15e27c429a28)
+- **通读：** 已完成
+- **核对范围：** 完整 README、根 LICENSE、pyproject、create_robot、关节示例、联合目标函数与串口收发／状态解析相关代码。
+- **执行验证：** 未运行代码、仿真或真机；覆盖所述代码路径而非全仓。

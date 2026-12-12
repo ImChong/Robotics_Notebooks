@@ -2,13 +2,15 @@
 type: query
 tags: [rl, reward-shaping, locomotion, training, optimization]
 status: complete
-updated: 2026-10-18
+updated: 2026-12-12
 related:
   - ../methods/reinforcement-learning.md
   - ../concepts/reward-design.md
   - ../queries/humanoid-rl-cookbook.md
   - ../queries/locomotion-failure-modes.md
+original: ../../sources/papers/ng-harada-russell-1999-potential-shaping.md
 sources:
+  - ../../sources/papers/ng-harada-russell-1999-potential-shaping.md
   - ../../sources/papers/policy_optimization.md
 summary: "Locomotion RL 奖励函数设计指南：通过将任务目标拆分为正向推进项、平滑惩罚项与安全性约束项，实现鲁棒且自然步态的技巧。"
 ---
@@ -46,7 +48,7 @@ summary: "Locomotion RL 奖励函数设计指南：通过将任务目标拆分�
 ### 3. 安全性项 (The "Boundary") — 引导机器人不坏掉
 - **跌倒惩罚**：检测到躯干高度过低或非足端部位接地时给一个巨大的负值。
 - **关节限位惩罚**：当 $q$ 接近 $q_{min}/q_{max}$ 时施加非线性惩罚。
-- **力矩限位惩罚**：防止电机过载。
+- **力矩限位惩罚**：训练时减少越限倾向；不是实机限流、急停或硬约束的替代品。
 
 ---
 
@@ -71,6 +73,10 @@ summary: "Locomotion RL 奖励函数设计指南：通过将任务目标拆分�
 - 最后再优化“姿态平滑”。
 
 ---
+
+## 什么样的 shaping 不改变最优策略
+
+在固定折扣的 MDP 下，可以把势函数增量 $F(s,a,s')=\gamma\Phi(s')-\Phi(s)$ 加到原奖励。对有界势和无限折扣回报，求和会望远镜式消去，只余初始状态常数；提前结束的回合需正确处理吸收终态或末步势值，否则可能改变不同长度回合的回报排序。速度核、存活奖励、力矩和 Air Time 惩罚通常不是该形式；它们是修改任务目标的工程取舍，而非普遍无偏地加快学习。训练时单列原任务指标和 shaping 各项，评估不要只比较总奖励。
 
 ## 奖励配置起点（示例）
 
@@ -114,6 +120,7 @@ flowchart TD
 - [Locomotion RL 失败模式分析](./locomotion-failure-modes.md)
 
 ## 参考来源
+- [Ng、Harada、Russell，ICML 1999 原文核对](../../sources/papers/ng-harada-russell-1999-potential-shaping.md)
 - Rudin, N., et al. (2022). *Learning to Walk in Minutes*.
 - Margolis, G., et al. (2023). *Walk These Ways*.
 - [sources/papers/policy_optimization.md](../../sources/papers/policy_optimization.md)

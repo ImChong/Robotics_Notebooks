@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid, diffusion-policy, rl-finetuning, hierarchical-control, georgia-tech, booster-t1]
 status: complete
-updated: 2026-11-04
+updated: 2026-12-12
+project_id: refine-dp
 arxiv: "2603.13707"
 venue: "IEEE RA-L 2026"
 summary: "REFINE-DP（arXiv:2603.13707，Georgia Tech IRIM，IEEE RA-L）：分层 DP 笛卡尔规划器 + RL loco-manip 跟踪器，DPPO/PPO 联合微调缩小规划–控制分布错配；Booster T1 开门/搬箱等任务仿真 >90% SR，约 50 条示教≈纯扩数据 1000 条；截至 2026-08-02 训练代码未开源。"
@@ -18,6 +19,7 @@ related:
   - ./paper-doorman-opening-sim2real-door.md
   - ./paper-hrl-stack-08-omnih2o.md
   - ../overview/embodied-algorithm-stack-2026-vla-diffusion-rl-world-model.md
+original: ../../sources/papers/refine_dp_arxiv_2603_13707.md
 sources:
   - ../../sources/papers/refine_dp_arxiv_2603_13707.md
   - ../../sources/sites/refine-dp-github-io.md
@@ -131,11 +133,13 @@ flowchart TB
 
 ## 实验与评测
 
+**v3 §IV-C：** 当只调扩散规划器已把仿真成功率提高到 90% 以上，联合优化没有继续提高最终成功率；主要改善跟踪质量和学习效率。真机三任务分别为 14/20、10/20、15/20。附录还报告给规划器状态直接加 11 cm 或 33 cm 噪声时，真机任务 1 从 70% 降到 25% 或 20%，不是越强随机化越好。
+
 | 任务 | 要点 |
 |------|------|
 | Task 1 走拾箱 | 短程；真机约 **70%**（N=20） |
 | Task 2 长程 pick-place | ~40 s；只调低层即可 **+18%** SR；真机约 **50%** |
-| Task 3 开门穿越 | 作者称「首次把 DP 用于人形开门穿越」；真机约 **75%**；对照 heuristic / DoorMan 类 RL / StageACT |
+| Task 3 开门穿越 | 真机 **15/20（75%）**；对照 heuristic / DoorMan 类 RL / StageACT |
 | Task 4 上台取物 | 非平地 + 操作；足端落点接口的用武之地 |
 
 **基线（同冻低层）：** 预训练 DiT / LSTM / MLP；MLP-FT（OU 探索）；Residual RL。DiT 多模态优于 MLP 平均化；LSTM 短程尚可、长程塌；Pure RL from scratch 在稀疏奖励下几乎抬不动；微调宜从约 **50–70%** 预训练 SR 起步。

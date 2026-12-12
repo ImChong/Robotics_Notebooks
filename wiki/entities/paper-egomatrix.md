@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, egocentric-video, dexterous-hand, bimanual, hand-object-reconstruction, retargeting, data-engine, isaac-lab, sjtu, hku, zju, shanghai-ai-lab]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-12
 project_id: egomatrix
 arxiv: "2610.18822"
 project: https://spikew726.github.io/EgoMatrix/
@@ -12,6 +12,8 @@ related:
   - ../comparisons/humannet-table1-human-video-corpora.md
   - ../methods/toporetarget-interaction-preserving-dexterous-retargeting.md
   - ../methods/ppo.md
+original:
+  - ../../sources/papers/egomatrix_arxiv_2610_18822.md
 sources:
   - ../../sources/papers/egomatrix_arxiv_2610_18822.md
   - ../../sources/sites/egomatrix-project.md
@@ -23,6 +25,10 @@ summary: "EgoMatrix（arXiv:2610.18822）：单目第一视角人类视频经接
 **EgoMatrix 是一个数据引擎：把单目第一视角人类视频重建为手物交互，再用关键点重定向与强化学习在仿真中复现任务，最后渲染机器人手与物体并合成到真实或替换背景，得到成对的双手灵巧轨迹与机器人观测视频。**
 
 论文 *EgoMatrix: Physically Faithful Dexterous Robot Demonstrations from Egocentric Human Videos*（[arXiv:2610.18822](https://arxiv.org/abs/2610.18822)，[项目页](https://spikew726.github.io/EgoMatrix/)）。
+
+## 一句话定义
+
+从单目第一视角人类视频恢复手物互动，再经物理仿真重演生成配对的机器人动作轨迹和图像。
 
 ## 英文缩写速查
 

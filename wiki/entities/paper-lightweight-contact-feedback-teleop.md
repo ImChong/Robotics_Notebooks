@@ -6,7 +6,8 @@ tags:
   - humanoid
   - locomotion
 status: complete
-updated: 2026-11-01
+original: ../../sources/papers/lightweight_contact_feedback_teleop_arxiv_2610_24257.md
+updated: 2026-12-12
 arxiv: "2610.24257"
 project: https://xrt-teleop.github.io
 related:
@@ -22,7 +23,7 @@ sources:
 summary: "Lightweight Contact Feedback Teleop（arXiv:2610.24257）：XRT为双人双人形协作提供指尖振动与声音接触提示；配对实验中振动更受认可，但完成时间和失败率未检出条件差异，练习效应不可忽视。"
 ---
 
-# Lightweight Contact Feedback Teleop（arXiv:2610.24257）
+# XRT：双人双人形遥操作的轻量接触反馈 / Evaluating Lightweight Contact Feedback in Dual-Operator Collaborative Humanoid Teleoperation
 
 **Lightweight Contact Feedback Teleop**（*Evaluating Lightweight Contact Feedback in Dual-Operator Collaborative Humanoid Teleoperation*，[arXiv:2610.24257](https://arxiv.org/abs/2610.24257)，[项目页](https://xrt-teleop.github.io)）来自 [具身智能小站 2026-11-01 盘点](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)，属「人形与腿足控制」组。
 
@@ -75,12 +76,15 @@ flowchart TD
 
 ## 源码运行时序图
 
-**不适用（项目页未列 GitHub）** — 项目页 HTTP 200，未见 GitHub 链接或 coming soon 字样。 不编造运行脚本；代码公开后再补。
+**暂无可核对的 XRT 实现。** 论文末尾给出的站点指向研究录像等材料；原归档未发现代码链接，本次未能直接重开页面。不能把系统描述或实验录像当作源码。
+
+## 工程实践
+
+统一输入是机器人指尖触肤事件；按第 III 节分别用手指局部振动和开放式声音编码显示。回放时还要核对日志是否按试验条件真的发出了反馈；作者核对 256/256 个机器人记录片段条件一致。不要把触肤等级读成精确外力。
 
 ## 实验与评测
 
-- 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+16 组搭档（32 人）以交叉平衡顺序完成四条件的箱体翻转。表 II 中 18 人将振动加视觉列为最有效，声音加视觉为 0 人。混合模型没有检出完成时间条件效应（p=.55），失败次数为 2、3、2、1（每组条件 32 次）；这不是等效结论。同批次重复练习有明显影响。
 
 ## 与其他工作对比
 
@@ -93,6 +97,10 @@ flowchart TD
 1. 开源边界：**项目页未列 GitHub** — 项目页 HTTP 200，未见 GitHub 链接或 coming soon 字样。
 2. 核心机制：XRT为双人双人形协作提供指尖振动与声音接触提示；配对实验中振动更受认可，但完成时间和失败率未检出条件差异，练习效应不可忽视。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 局限与风险
+
+只有一个协同翻箱任务和一种开放式声化设计；每个搭档每条件只有 2 次试验，总计 120/128 次成功，成功率接近上限。口头协作、触肤范围、晕动症及拇指硬件变化限制归因，不能把主观可理解性扩展成安全收益。
 
 ## 关联页面
 

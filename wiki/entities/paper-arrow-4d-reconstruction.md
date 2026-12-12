@@ -2,16 +2,20 @@
 type: entity
 tags: [paper, computer-vision, 4d-reconstruction, point-tracking, multi-view, feedforward, dynamic-scene]
 status: complete
-updated: 2026-10-26
+updated: 2026-12-12
 project_id: arrow-4d-reconstruction
 arxiv: "2610.01314"
 project: "https://ifradlin.github.io/arrow/"
 code: "https://github.com/ifradlin/arrow"
 related:
+  - ../methods/stereo-matching-foundation-models.md
+  - ../tasks/manipulation.md
   - ./paper-d4rt.md
   - ./paper-track4world.md
   - ../concepts/state-estimation.md
   - ../concepts/visual-representation-for-policy.md
+original:
+  - ../../sources/papers/arrow_arxiv_2610_01314.md
 sources:
   - ../../sources/papers/arrow_arxiv_2610_01314.md
   - ../../sources/sites/arrow-project.md
@@ -129,6 +133,10 @@ sequenceDiagram
 
 - **选型提示：** 输入是固定顺序单目视频时，D4RT / Track4World 的问题设定更直接；需要混合多路相机或无序照片时，ARROW 的顺序无关身份编码是主要差异点。
 - **比较边界：** 上表各项的 SOTA 声明来自各自论文的评测设置，不能跨论文直接比数值。
+
+## 工程实践
+
+分别评测无序图像、单目视频和同步多视角流；锁定观测集后改变查询观测与位置，区分点跟踪误差与场景几何误差。跨观测身份使用模型的内容编码，不要把任意输入索引当作真实时间戳。
 
 ## 结论
 

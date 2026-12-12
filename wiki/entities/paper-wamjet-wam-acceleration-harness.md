@@ -17,6 +17,8 @@ related:
   - ./paper-realtimewam-training-free-wam-acceleration.md
   - ../concepts/agentic-coding-software-fundamentals.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
+original:
+  - ../../sources/papers/wamjet_wam_acceleration_harness_arxiv_2610_03797.md
 sources:
   - ../../sources/papers/wamjet_wam_acceleration_harness_arxiv_2610_03797.md
   - ../../sources/repos/wamjet_wam_acceleration_harness.md
@@ -79,6 +81,8 @@ sequenceDiagram
 
 ## 实验与评测
 
+**原文核对：** 表 III B200 上 DreamZero 从 1598.5 ms 到 823.9 ms（无损）和 722.6 ms（近似），而 Cosmos3-Nano-Policy-DROID 仅从 446.3 到 304.7 ms（近似）。
+
 - 以原文为准。
 - **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
 
@@ -93,6 +97,14 @@ sequenceDiagram
 1. 开源边界：**已开源** — 仓库可达。
 2. 核心机制：区分保持输出质量的工程优化与引入近似后的延迟收益。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+每项优化保留基线固定输入和缓存更新协议；测热机推理之外应单列权重加载、编译和图捕获；近似推理额外验证任务成功。
+
+## 局限与风险
+
+不同模型、GPU、编码智能体和可用优化不同；RoboLab 的 20 任务×10 回合不能为所有近似后端或上机控制提供保证。
 
 ## 关联页面
 

@@ -6,12 +6,16 @@ updated: 2026-10-11
 related:
   - ./bitter-lesson.md
   - ../methods/reinforcement-learning.md
+original: ../../sources/talks/tao_math_2_0_caltech_2026.md
 sources:
+  - ../../sources/talks/tao_math_2_0_caltech_2026.md
   - ../../sources/talks/tao_math_2_0_caltech_2026.md
 summary: "Math 2.0 是 Terence Tao 对 AI 时代数学研究的愿景：把 AI 用于增强数学理解、共同体协作与现实应用，而不是把自动解题数量当作唯一目标。"
 ---
 
 # Math 2.0：AI 时代的数学研究范式
+
+## 一句话定义
 
 **Math 2.0** 是 Terence Tao 对 AI 时代数学研究的愿景：从证明稀缺的传统假设转向管理证明丰裕，借 AI 扩展数学共同体的理解、协作与现实影响，而不把自动解题本身当作终点。
 
@@ -22,7 +26,7 @@ summary: "Math 2.0 是 Terence Tao 对 AI 时代数学研究的愿景：把 AI �
 | AI | Artificial Intelligence | 讲稿讨论 AI 对数学研究流程和共同体的影响 |
 | Lean | Lean Theorem Prover | 形式化数学证明与机器检查环境的代表 |
 | LLM | Large Language Model | 可辅助数学检索、解释、构思和证明生成的模型类别 |
-| IEANTN | Interesting and Elegant Answers to Non-Technical Questions | Tao 总结中提出的开放阐释问题方向，重视可理解的解释而非仅有答案 |
+| IEANTN | Integrated Explicit Analytic Number Theory Network | 串联显式解析数论结果的动态研究网络；不是开放阐释题的缩写 |
 
 ## 为什么重要
 
@@ -34,7 +38,7 @@ AI 让更多数学证明、猜想验证和局部推导变得低成本，改变�
 
 证明工作较适合 AI 辅助的原因包括可验证性、数字化文献以及日益成熟的形式化工具。但越容易生成解答，越需要区分“结果产出”与“理解推进”：证明可以确定命题真伪，却未必解释为什么成立、如何推广、与其他结构有何关系。
 
-## 实践方向
+## 工程实践：给评测保留解释与失败信息
 
 | 研究目标 | AI 可辅助的工作 | 应保留的人类/共同体判断 |
 |----------|------------------|-------------------------|
@@ -43,6 +47,10 @@ AI 让更多数学证明、猜想验证和局部推导变得低成本，改变�
 | 形式化基础设施 | 将结果转为可机器检查的形式证明，维护开放库 | 哪些定义与定理值得长期沉淀 |
 | 原理探索 | 比较定理邻域、测试条件消融、归纳潜在机制 | 机制是否有数学意义，是否启发新问题 |
 | 现实应用 | 暴露建模假设、分析模型失效与边界 | 应用是否可靠、风险与价值取舍 |
+
+讲稿第 10–15 页区分了选择性报道、负结果和大规模实验数学：作者举 First Proof 作为提高验证透明度的尝试，同时以 Equational Theories Project 和逆 Galois 挑战说明研究可以从个案拓展到成组问题。第 25–29 页另举开放阐释题、Mathlib 和 IEANTN；后两者是共享基础设施，不是单次解题得分。
+
+在机器人项目中可据此保留模型假设、复现预算和失败轨迹，再分开记录可验证结果与原因解释。此处是工程类比，不是原讲稿推出的机器人结论。
 
 一个实用评估问题是：AI 系统是否只交付一个可核验答案，还是也帮助研究者理解证明中的关键结构、连接已有知识、提出后续问题，并改善现实模型？后者更接近 Math 2.0 的方向。
 

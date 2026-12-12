@@ -117,3 +117,11 @@ embodichain run-env --gym_config embodichain_tasks/configs/tasks/manipulation/re
 - [LeRobot](../../wiki/entities/lerobot.md) — 数据集与训练互操作
 - [Isaac Lab-Arena](../../wiki/entities/isaac-lab-arena.md) — GPU 通才评测对照
 - [RoboCasa](../../wiki/entities/robocasa.md) — 厨房 manipulation benchmark 对照
+
+## 固定版本一手资料复核
+
+- **源码快照：** [c7a128a9](https://github.com/DexForce/EmbodiChain/tree/c7a128a92ae537359501c94ae0d6e873864b0ac0)。
+- **通读：** 已完成
+- **核对范围：** [README.md](https://github.com/DexForce/EmbodiChain/blob/c7a128a92ae537359501c94ae0d6e873864b0ac0/README.md)、[LICENSE](https://github.com/DexForce/EmbodiChain/blob/c7a128a92ae537359501c94ae0d6e873864b0ac0/LICENSE)、[docs/source/quick_start/first_run.md](https://github.com/DexForce/EmbodiChain/blob/c7a128a92ae537359501c94ae0d6e873864b0ac0/docs/source/quick_start/first_run.md)、[embodichain/__main__.py](https://github.com/DexForce/EmbodiChain/blob/c7a128a92ae537359501c94ae0d6e873864b0ac0/embodichain/__main__.py)、[embodichain/cli/main.py](https://github.com/DexForce/EmbodiChain/blob/c7a128a92ae537359501c94ae0d6e873864b0ac0/embodichain/cli/main.py)、[embodichain/lab/scripts/run_task.py](https://github.com/DexForce/EmbodiChain/blob/c7a128a92ae537359501c94ae0d6e873864b0ac0/embodichain/lab/scripts/run_task.py)，以覆盖本节点描述的功能边界为限；未构建、执行或连接设备。
+- **许可核对：** 固定根 LICENSE 为 Apache-2.0；第三方依赖、权重和资产需查各自条款。
+- **实现与复现边界：** 当前 embodichain CLI 调度到 lab.scripts.run_task 等入口；--preview 是已初始化场景预览，不代表完成操作评测。WebRTC 还依赖相应的 DexSim 构建与 NVENC。

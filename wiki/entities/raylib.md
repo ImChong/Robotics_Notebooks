@@ -14,9 +14,13 @@ sources:
   - ../../sources/repos/raylib.md
   - ../../sources/sites/raylib-official-site.md
 summary: "Raylib 是 C99 编写的跨平台 2D/3D 图形库，适合快速制作游戏、可视化工具和嵌入式图形应用；它提供绘图与输入 API，不是物理仿真引擎。"
+original:
+  - ../../sources/repos/raylib.md
 ---
 
 # Raylib：轻量的跨平台图形与游戏编程库
+
+## 一句话定义
 
 **Raylib** 是以 C API 为中心的跨平台图形库，用一组清晰的模块提供窗口、输入、2D/3D 绘制、模型、文字、音频和数学功能；它适合自己写可视化程序，不附带场景编辑器或完整游戏制作工作流。
 
@@ -111,6 +115,9 @@ Raylib 提供的是窗口、输入和绘图 API；Unity、Unreal 等完整引擎
 - zlib/libpng 许可较宽松；分发时仍需保留许可声明，第三方嵌入依赖需分别检查其许可证。
 
 ## 关联页面
+
+- [机器人软件系统集成](../methods/robot-software-integration.md)：调试查看器可独立于高频闭环进程运行。
+- [机器人仿真系统集成](../methods/robot-simulation-integration.md)：绘图帧率不足不能直接推导仿真时间步或控制延迟。
 
 - [GenoView-InverseKinematics](./genoview-inverse-kinematics.md) — C + Raylib 动画查看器与足锁 IK 演示
 - [足锁 IK（Orange Duck 配方）](../methods/foot-locking-ik-orangeduck.md) — 被 GenoView 实现的运动学方法

@@ -6,12 +6,14 @@ tags:
   - compositional-generalization
   - visuomotor
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2609.18358"
 related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../concepts/behavior-tree-vla-orchestration.md
+original:
+  - ../../sources/papers/graphpoint_arxiv_2609_18358.md
 sources:
   - ../../sources/papers/graphpoint_arxiv_2609_18358.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-14_18.md
@@ -97,6 +99,14 @@ flowchart TD
 - [manipulation](../tasks/manipulation.md)
 - [vla](../methods/vla.md)
 - [behavior-tree-vla-orchestration](../concepts/behavior-tree-vla-orchestration.md)
+
+## 工程实践
+
+复现固定初始场景并仅改变语义因素，分别报告 CoMani-Mod 的 SR、CoMani-Act 的动作一致成功率和 CoMani-Seq 的进度及成功；用 oracle 进度的 ES 与自己预测切换的 SS 做成两列。
+
+## 局限与风险
+
+表 II 中 OOD 修饰词 SR 为 80.0%（DP3 57.2%）；表 III 换成动作一致口径，GraphPoint 是 OOD 68.9%、ID 90.5%，同表 π₀.₅ 是 57.8%、97.6%。并非所有拆分都领先。
 
 ## 参考来源
 

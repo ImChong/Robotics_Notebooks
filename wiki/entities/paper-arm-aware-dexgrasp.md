@@ -2,12 +2,14 @@
 type: entity
 tags: [paper, dexterous-grasping, diffusion, inference-time-guidance]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2608.16351"
 related:
   - ../tasks/manipulation.md
   - ./paper-goag.md
   - ../overview/vla-predict-grasp-9-papers-technology-map.md
+original:
+  - ../../sources/papers/arm_aware_dexgrasp_arxiv_2608_16351.md
 sources:
   - ../../sources/papers/arm_aware_dexgrasp_arxiv_2608_16351.md
   - ../../sources/sites/arm-aware-dexgrasp-github-io.md
@@ -49,6 +51,8 @@ summary: "Arm-Aware DexGrasp（arXiv:2608.16351）：推理时将臂运动学与
 
 ## 核心原理
 
+预训练的无机械臂抓取扩散模型保持不变；在去噪时从腕部位姿求一组逆运动学解，按可达、碰撞和参考关节姿态筛选，并通过由臂约束导出的梯度引导下一步。这样相比最后才拒绝不可行候选，搜索能主动进入可行区域。
+
 ```mermaid
 flowchart LR
   pre["预训练手中心扩散模型"]
@@ -70,16 +74,11 @@ flowchart LR
 
 ## 工程实践
 
-| 项 | 建议 |
-|----|------|
-| 何时引用 | 已有手中心 DexGrasp 扩散模型，部署到 **强约束** 场景 |
-| vs 拒绝采样 | 近可行样本可被修正而非丢弃 |
-| vs 按臂重训 | 同一手模型 + 不同臂/环境 SDF 即可切换 |
+以实际臂—手组合、环境几何和初始关节姿态生成候选，区分局部 IK 可行与整条轨迹可行。真机使用 UR5、LEAP Hand、Azure Kinect 与 cuRobo 验证到预抓取的运动；从 40 个样本中挑可行且预测得分最高的 10 个执行。
 
 ## 实验与评测
 
-- **仿真** — 1 万物体、6 场景；可行抓取概率显著高于拒绝采样。
-- **真机** — Azure Kinect 点云；走廊/货架八物体；工作空间边界案例。
+表 VI 以每物体 10 个已筛选候选计：八物体在窄道 66/80、货架 74/80。表 V 的约束满足与仿真抓取指标另计，在 Fig. 3(c) 的比较中其联合可行率 74.76%，低于 PSR 的 79.68%，但降低关节参考距离误差且联合成功率 37.72% 高于 31.07%。
 
 ## 结论
 
@@ -101,9 +100,7 @@ flowchart LR
 
 ## 局限与风险
 
-- **代码待发布** — 引导实现与 SDF 管线未公开。
-- **SDF 建模成本** — 需环境解析/预建模几何。
-- **手模型前提** — 依赖质量足够的预训练手中心扩散模型。
+小范围实验依赖可靠点云与碰撞模型，拿到可行腕点并不保证可以运动到该点或接触稳定；离散 IK 解切换存在不连续性。真机数字是已挑选候选执行率，不是完整流水线每次请求的成功率。
 
 ## 关联页面
 

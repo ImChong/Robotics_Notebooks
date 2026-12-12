@@ -20,6 +20,8 @@ related:
 sources:
   - ../../sources/sites/hdf-group-hdf5-intro.md
 summary: "HDF5：Group/Dataset 层次容器 + chunk/压缩 + compound 类型；h5py 读写；机器人中常见于 Isaac/MimicGen/robomimic episode 与仿真 teleop 中间格式，再转 LeRobot。"
+original:
+  - ../../sources/sites/hdf-group-hdf5-intro.md
 ---
 
 # HDF5 文件格式

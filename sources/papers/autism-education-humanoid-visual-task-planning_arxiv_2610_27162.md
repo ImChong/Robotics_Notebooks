@@ -26,3 +26,11 @@
 **对 wiki 的映射**
 
 - [paper-autism-education-humanoid-visual-task-planning](../../wiki/entities/paper-autism-education-humanoid-visual-task-planning.md)
+
+## 官方原文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2610.27162v1>
+- **核对范围：** §II–V 的视觉状态、PDDL 求解、NAO 演示、表 I–II 和状态更新测试。
+- **通读：** 已完成
+
+六种盒式配对任务各 10 次，4o 的各任务均时 8.5–12.0 s、GPT-5 为 40.7–86.4 s；4o 在形状角数任务十次把六边形写成五边形，名称准确性要另测。

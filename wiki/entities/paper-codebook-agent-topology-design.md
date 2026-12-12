@@ -3,14 +3,17 @@ type: entity
 project_id: codebook-agent
 tags: [paper, llm-agent, multi-agent, topology-design, vq-vae, amortized-inference, arxiv, ucla]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2609.02264"
 code: https://github.com/jinxiy1104/CodebookAgent
 related:
+  - ../methods/agent-tool-use-interface.md
+  - ../methods/embodied-agent-benchmarking.md
   - ../overview/waytoagi-top-ai-papers-2026-09-07-09-13-technology-map.md
   - ../concepts/ai-agent-evaluation.md
   - ../concepts/agentic-coding-software-fundamentals.md
   - ./paper-co-evolving-harness-models.md
+original: ../../sources/papers/codebook_agent_arxiv_2609_02264.md
 sources:
   - ../../sources/papers/codebook_agent_arxiv_2609_02264.md
   - ../../sources/repos/codebook-agent.md
@@ -138,6 +141,10 @@ sequenceDiagram
 
 - 相比 GTD、G-Designer、ARG-Designer 等逐查询图生成，本文把生成替换成查表，延迟从百毫秒级降到 2.4 ms，平均准确率高 1.6 分。
 - 评估多智能体系统本身的方法论见 [AI 智能体评测](../concepts/ai-agent-evaluation.md)；同批论文 [Co-Evolving Harness](./paper-co-evolving-harness-models.md) 则从 harness 演化的角度优化智能体。
+
+### 原文评测口径
+
+表 1 同 gpt-4o-mini 配置下六项平均为 84.62 对 GTD 83.02；代码题为 Pass@1，研究仅每组单次评估，2.4 ms 是拓扑选择而非整队执行。
 
 ## 关联页面
 

@@ -8,7 +8,7 @@ tags:
   - load-carrying
   - contact-estimation
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.14596"
 project: https://qiii04.github.io/LOADNav/
 code: https://github.com/qiii04/LOADNav
@@ -17,6 +17,8 @@ related:
   - ../concepts/contact-estimation.md
   - ../concepts/hierarchical-quadruped-navigation-stack.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
+original:
+  - ../../sources/papers/loadnav_load_aware_quadruped_navigation_arxiv_2610_14596.md
 sources:
   - ../../sources/papers/loadnav_load_aware_quadruped_navigation_arxiv_2610_14596.md
   - ../../sources/repos/loadnav_load_aware_quadruped_navigation.md
@@ -93,6 +95,14 @@ sequenceDiagram
 1. 开源边界：**已开源** — 项目页链接的 GitHub 仓库可达。
 2. 核心机制：几何估计依赖接触信息逐步更新。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 局限与风险
+
+表 2 每场景 20 次；真机平均已知载荷几何 98.33%，未知几何 CoGE 81.67%、优化后 90.00%。初始轻触有时为估计提供信息，不是无接触避障保证。
+
+## 工程实践
+
+真机不平地上的持续摆动来自与平地训练的分布差异。把在线几何估计误差、是否触碰以及终点到达分别记录，不能只看成功率。
 
 ## 关联页面
 

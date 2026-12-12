@@ -11,7 +11,7 @@ tags:
   - reconstruction
   - tracking
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2604.10415"
 venue: "ECCV 2026"
 code: https://github.com/tzuyuan/point-to-pose
@@ -21,6 +21,8 @@ related:
   - ../tasks/manipulation.md
   - ../methods/visual-servoing.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/papers/point2pose_arxiv_2604_10415.md
 sources:
   - ../../sources/papers/point2pose_arxiv_2604_10415.md
   - ../../sources/repos/point-to-pose.md
@@ -161,6 +163,10 @@ sequenceDiagram
 - **跟踪器对比：** BootsTAPIR 为论文默认；TAPNext++ 单物体遮挡重检测更强但多物体较弱；LiteTracker 最快但无远距重检测。
 - **真机：** 手持与机械臂序列；完全遮挡后 **即时** 恢复位姿（项目页视频与 Rerun demo）。
 
+## 与其他工作对比
+
+HO3D 的组件消融先隔离多假设追踪、SDF 微调和图优化，不把它们的联合收益归于单个像素跟踪器。
+
 ## 结论
 
 **Point2Pose 把「长程 2D 点跟踪」当作多物体无 CAD 6D 跟踪的数据关联层，用图优化与在线 TSDF 同时给出轨迹与 mesh，在完全遮挡恢复上比帧间匹配路线更实用。**
@@ -171,13 +177,21 @@ sequenceDiagram
 - **与抓取栈分工：** [Grasp Pose Estimation](../methods/grasp-pose-estimation.md) 输出夹爪 6-DoF 候选；Point2Pose 输出 **物体在世界系的跟踪位姿 + mesh**，更贴近 **场景理解 / 伺服 / 重规划**。
 - **开源：** 主仓与合成数据生成器均已公开；非「将开源」状态。
 
-## 与其他页面的关系
+## 关联页面
 
 - [Grasp Pose Estimation](../methods/grasp-pose-estimation.md) — 同为 6-DoF 感知，任务目标不同（抓取候选 vs 物体跟踪）
 - [Embodied Perception Six Spatial Representations](../concepts/embodied-perception-six-spatial-representations.md) — RGB-D、TSDF、物体坐标系表示选型
 - [Manipulation](../tasks/manipulation.md) — 多物体 clutter 操作的上游感知
 - [Visual Servoing](../methods/visual-servoing.md) — 位姿跟踪在闭环伺服中的角色
 - [Robot Perception Stack Selection Loop](../queries/robot-perception-stack-selection-loop.md) — 感知模块选型总览
+
+### 固定原文的工程口径
+
+对照表 4 保持 HO3D 协议不变：移除多假设以后 ADD 从 82.76% 下降到 65.52%，ADD-S 从 95.07% 降到 89.81%；不能把 AUC 当作跟踪成功率。
+
+### 评测边界
+
+依赖底层二维点跟踪质量、RGB-D 校准与首帧提示；异常中需要以深度/SDF 和初始点群重新检验遮挡恢复，不承诺未知物体任意运动都可跟。
 
 ## 参考来源
 

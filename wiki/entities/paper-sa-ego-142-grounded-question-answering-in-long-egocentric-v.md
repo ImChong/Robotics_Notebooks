@@ -2,9 +2,10 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-12
+arxiv: "2312.06505"
 venue: "CVPR 2024"
-summary: "CVPR 2024（arXiv:2312.06505v4，上海交通大学 & 上海 AI Lab）提出统一长程第一视角视频接地问答模型 GroundVQA，在单一编码–双头解码器中联合求解时序定位（VLG）、开放式问答（OpenQA）与闭集问答（CloseQA）；并利用 Llama2-13B 从 Ego4D 旁白自动合成 303K 接地 QA 数据集 EgoTimeQA 及去偏测试集 QAEgo4D_Close，在 QAEgo4D（CloseQA 50.2% / ROUGE 30.4）与 Ego4D-NLQv2（Mean R@1 22.15）取得 SOTA。"
+summary: "CVPR 2024（arXiv:2312.06505v4，上海交通大学 & 上海 AI Lab）提出统一长程第一视角视频接地问答模型 GroundVQA，在单一编码–双头解码器中联合求解时序定位（VLG）、开放式问答（OpenQA）与闭集问答（CloseQA）；并利用 Llama2-13B 从 Ego4D 旁白自动合成 303K 接地 QA 数据集 EgoTimeQA 及去偏测试集 QAEgo4D_Close，GroundVQA_B 在 QaEgo4D 与其 CloseQA 划分上分别取得 ROUGE 30.4 与准确率 50.2%；在 Ego4D-NLQv2，三任务联合模型的 Mean R@1 为 19.31，专门做 VLG 预训练和微调的变体为 22.15。"
 related:
   - ../entities/awesome-egocentric-vision.md
   - ../overview/sun-awesome-ego-technology-map.md
@@ -26,7 +27,7 @@ sources:
 
 ## 一句话定义
 
-**GroundVQA** 是一个面向长程第一视角情景记忆视频（均长 ~8.2 分钟）的统一多任务模型，将自然语言**时间窗口定位（VLG）**与**自由/多选回答（OpenQA / CloseQA）**联合训练以消除级联误差，并配套提出了 LLM 自动合成的 303K 预训练数据集 **EgoTimeQA** 与闭集评测集 **QAEgo4D_Close**。
+**GroundVQA** 是一个面向长程第一视角情景记忆视频（均长 ~8.2 分钟）的统一多任务模型，将自然语言**时间窗口定位（VLG）**与**自由/多选回答（OpenQA / CloseQA）**联合训练以减轻串联定位与问答产生的误差，并配套提出了 LLM 自动合成的 303K 预训练数据集 **EgoTimeQA** 与闭集评测集 **QAEgo4D_Close**。
 
 ## 英文缩写速查
 
@@ -52,7 +53,7 @@ sources:
 | 分组 | 293 Procedural Question Answering |
 | 出处 | CVPR 2024（arXiv:2312.06505v4，2024-04-01） |
 | 作者与机构 | Shangzhe Di, Weidi Xie（CMIC, Shanghai Jiao Tong University; Shanghai AI Lab） |
-| 模型规格 | 视觉特征：`EgoVLP + InternVideo-text + InternVideo-verb` 拼接（2304 维，采样 1,200 步）；LM 底座：`Flan-T5-Small / Base`（252M 总参数） |
+| 模型规格 | 视觉特征：`EgoVLP + InternVideo-text + InternVideo-verb` 拼接（2304 维，采样 1,200 步）；LM 底座：`Flan-T5-Small / Base`（252M 是 GroundVQA_B 的总参数） |
 | 数据规模 | **EgoTimeQA**：5,389 段视频、**303K** 样本；**QAEgo4D_Close**：148 段视频、**500** 题人工核验闭集测试集 |
 | 论文与源码 | <https://arxiv.org/abs/2312.06505> · <https://github.com/Becomebright/GroundVQA> |
 
@@ -116,22 +117,39 @@ flowchart LR
 ## 与其他工作对比
 
 - **对比隐式交叉注意力定位（SimpleVQA+）**：SimpleVQA+ 试图直接用 VLG 监督约束 LM 解码器的交叉注意力权重，结果反而拖累 QA 指标（Table 2：G→I 与 H→J 均下降），且无法显式输出时间戳；GroundVQA 将融合放在编码器并设置显式卷积定位头，定位与问答互促提升。
-- **对比专有两阶段定位器（GroundNLQ、NaQ++）**：GroundVQA 无需多尺度特征金字塔或复杂双阶段流水线即可在 NLQv2 上取得超越 GroundNLQ 的 Mean R@1（**22.15** vs 20.91），同时原生具备问答能力。
+- **对比专有两阶段定位器（GroundNLQ、NaQ++）**：NLQv2 上，GroundVQA_B 的三任务联合版本 Mean R@1 为 **19.31**；只针对 VLG 预训练和微调的 GroundVQA†_B 为 **22.15**，高于 GroundNLQ 的 20.91，但该结果不等于联合问答版本的表现。GroundNLQ 的两项 Recall@5 仍更高。
 - **对比其后续多跳扩展工作**：GroundVQA 与 QAEgo4D 均假设“每个问题仅对应**单个**连续时间窗口”，其后续工作 [Grounded Multi-Hop VideoQA (GeLM)](paper-sa-ego-141-grounded-multi-hop-videoqa-in-long-form-egocentr.md) 进一步把该范式推广至跨多个离散时间片段的多跳推理。更多对比见 [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)。
 
 ## 工程实践
 
-- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+- **复现边界：** 发布的评测脚本以预提取视频特征、指定的数据划分和权重为输入，不是实时摄像头到回答的流水线。CloseQA 示例用五个随机种子重复测试选项顺序。
 
 ### 源码运行时序图
 
-**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
+对应 [评测脚本](https://github.com/Becomebright/GroundVQA/blob/6b7abd5349bf76b759fb64ae1f818e26d23b0f1e/scripts/evaluate_groundvqa_b-qaego4d_egotimeqa.sh)、[run.py](https://github.com/Becomebright/GroundVQA/blob/6b7abd5349bf76b759fb64ae1f818e26d23b0f1e/run.py)、[LightningModule](https://github.com/Becomebright/GroundVQA/blob/6b7abd5349bf76b759fb64ae1f818e26d23b0f1e/model/ours/lightning_module.py) 和 [GroundVQA.generate](https://github.com/Becomebright/GroundVQA/blob/6b7abd5349bf76b759fb64ae1f818e26d23b0f1e/model/ours/model.py)。未运行。定位头与答案解码器共享编码结果，生成答案不必把定位头预测的时间窗裁成新的输入。
+
+```mermaid
+sequenceDiagram
+    participant S as 评测 Shell
+    participant R as run.py
+    participant D as JointDataModule
+    participant L as LightningModule
+    participant G as GroundVQA
+    S->>R: 指定 benchmark split、seed 与 checkpoint
+    R->>D: setup 并加载视频特征与 QA
+    R->>L: 载入 state_dict 后启动 Trainer.test
+    L->>G: test_step 经 validation_step 调 generate
+    G->>G: forward_encoder 融合问句和视频
+    G->>G: nlq_head 预测区间，LM generate 答案 token
+    G-->>L: 返回区间和答案 token
+    L->>L: batch_decode 再按任务 aggregate_metrics
+```
 
 ## 常见误区或局限
 
 1. **单时间窗假设限制（附录 E）**：QAEgo4D、Ego4D-NLQ 以及 GroundVQA 本身均默认每个问题仅关联**单一**连续时间区间；遇到需要跨多个非连续时刻收集证据的问题（例如多次打开冰箱），单窗口定位会丢失其余相关片段。
 2. **离线全视频抽帧特征，不支持真流式在线推理**：输入依赖对整段 ~8.2 分钟视频预先提取冻结的 EgoVLP/InternVideo 特征并均匀采样 1,200 个时间步，计算开销较大且不具备增量流式记忆更新能力。
-3. **细粒度小物体识别与跨帧计数仍薄弱（附录 C & E）**：案例分析（如 Fig. 8a/10a）表明即使定位完全正确（IoU=47%–57%），模型仍易混淆微小物体（如帐篷杆误判为黑线）并在连续帧物体计数（如从盒中拿了几个保险丝座）上出错；LLM 合成的 EgoTimeQA 亦不可避免带有部分旁白噪声与偏差。
+3. **细粒度小物体识别与跨帧计数仍薄弱（附录 C & E）**：案例分析（如 Fig. 8a/10a）表明即使模型定位到相关片段，模型仍易混淆微小物体（如帐篷杆误判为黑线）并在连续帧物体计数（如从盒中拿了几个保险丝座）上出错；LLM 合成的 EgoTimeQA 亦不可避免带有部分旁白噪声与偏差。
 
 ## 结论
 
@@ -152,10 +170,10 @@ flowchart LR
 - [`sources/papers/sun_awesome_ego_noarxiv_142_grounded-question-answering-in-long-egoc.md`](../../sources/papers/sun_awesome_ego_noarxiv_142_grounded-question-answering-in-long-egoc.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
 - [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)
-- 论文：<https://openaccess.thecvf.com/content_CVPR2024/html/Wang_Grounded_Question-Answering_in_Long_Egocentric_Videos_CVPR_2024_paper.html>
+- 论文：<https://arxiv.org/html/2312.06505v4>
 
 ## 推荐继续阅读
 
 - [Awesome Egocentric Vision 仓库](https://github.com/sun254667/awesome-egocentric-vision)
-- [arXiv:2312.06505 原文 PDF](https://arxiv.org/pdf/2312.06505)
+- [arXiv:2312.06505 原文 PDF](https://arxiv.org/pdf/2312.06505v4)
 - [GroundVQA 官方开源代码与 EgoTimeQA 数据集](https://github.com/Becomebright/GroundVQA)

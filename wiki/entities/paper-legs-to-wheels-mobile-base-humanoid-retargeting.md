@@ -3,7 +3,9 @@
 type: entity
 tags: [paper, humanoid, motion-retargeting, wheeled-humanoid, mobile-manipulation, robotis, gachon]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
+original:
+  - ../../sources/papers/legs_to_wheels_arxiv_2610_08381.md
 arxiv: "2610.08381"
 project_id: legs-to-wheels-mobile-base-humanoid-retargeting
 related:
@@ -50,7 +52,7 @@ summary: "From Legs to Wheels（arXiv:2610.08381）：嘉泉大学为 ROBOTIS AI
 | 机构 | 嘉泉大学（Gachon University）iRASC Lab |
 | 平台 | ROBOTIS AI Worker（FFW-SG2），31 关节参考 |
 | 输入 | 预先计算的 SMPL 风格动作（GVHMR 式） |
-| 开源 | **未发现**项目页/代码（截至 2026-10-12） |
+| 开源 | 截至 2026-12-12，原文及 arXiv 作者链接未见可运行项目实现 |
 
 ## 流程总览
 
@@ -90,7 +92,7 @@ flowchart LR
 
 ## 源码运行时序图
 
-不适用：论文与 arXiv 页面均未提供代码仓库或项目页，截至 2026-10-12 无可运行入口。
+不适用：论文与 arXiv 页面均未提供代码仓库或项目页，截至 2026-12-12 未核实可运行入口。
 
 ## 工程实践
 
@@ -122,9 +124,9 @@ flowchart LR
 
 ## 局限与风险
 
-- **开源状态：** 截至 2026-10-12 未发现项目页、GitHub 或权重。
-- 预计算人体动作；分配器含场景条件，缺少直接 GMR 无分配基线与留出评测。
-- 回放不检验扰动抑制；实机定性；违规率与平滑度无数值。
+- **开源状态：** 截至 2026-12-12 未核实项目页、GitHub 或权重。
+- 输入为预计算人体动作；任务标签调节线索权重，不是自动的语义识别。缺少直接 GMR 无分配基线与留出评测。
+- 表 IV 的 9/9 只表示参考加载并播放到末尾，不检验扰动抑制或学习策略成功率；实机仅场景 06 定性演示。表 II 的归一化代价不是成功率，亦不是对生成轨迹自身做真值比较。
 
 ## 关联页面
 

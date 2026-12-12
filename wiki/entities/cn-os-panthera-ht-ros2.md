@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/panthera-ht_ros2.md
-summary: "高擎机电 开源项目 Panthera-HT_ROS2（SDK/驱动）：官方 SDK：真机控制与状态读取的统一接入层…"
+summary: "用 ROS 2 控制器、硬件插件与 MoveIt 配置集成 Panthera HT 机械臂。"
 institutions:
   - hightorque
+original:
+  - ../../sources/repos/panthera-ht_ros2.md
 ---
 
-# Panthera-HT_ROS2
+# Panthera HT ROS 2｜高擎机械臂 ROS 2 集成
 
 ## 一句话定义
 
-**Panthera-HT_ROS2** 是 [高擎机电](https://github.com/HighTorque-Robotics) 公开的 **SDK/驱动** 开源项目：官方 SDK：真机控制与状态读取的统一接入层
+用 ROS 2 控制器、硬件插件与 MoveIt 配置集成 Panthera HT 机械臂。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| ROS | Robot Operating System | 组织机器人节点与消息 |
+| URDF | Unified Robot Description Format | 机器人描述 |
+| LCM | Lightweight Communications and Marshalling | 依赖库中使用的消息接口 |
 
 ## 为什么重要
 
+硬件启动配置与仿真、可视化配置并非同一个执行入口。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第一层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+示例启动透过机器人描述与控制器配置拉起硬件控制；JointTrajectoryController 的关节指令通过硬件系统插件读写。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `Panthera-HT_ROS2` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+配置需核对名称、关节排列、控制接口和反馈关节，选用与工具和控制模式匹配的 launch。
+
+固定 [源码快照](https://github.com/HighTorque-Robotics/Panthera-HT_ROS2/tree/afcdc2148ca36f44e94e870dc8ad351c5e217360) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+项目根许可不代替内置 LCM 与校准等子项目许可；不以静态调用顺序判断闭环实时性。
+
+许可：根目录 MIT；内置 SDK、LCM、校准组件各按文件核对。 本次仅静态核对。
 
 ## 源码运行时序图
 
@@ -116,7 +120,7 @@ sequenceDiagram
 - [Panthera-HT_ROS2 源码归档](../../sources/repos/panthera-ht_ros2.md)（<https://github.com/HighTorque-Robotics/Panthera-HT_ROS2>）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-- 源码核对（2026-11-02）：HighTorque-Robotics/Panthera-HT_ROS2@afcdc21，读过 README.md、panthera_bringup/launch/hardware_moveit_rviz.launch.py 与 hardware.launch.py、panthera_bringup/config/ros2_controllers.yaml、panthera_moveit_config/config/moveit_controllers_hardware_gripper.yaml、panthera_hardware/src/panthera_hardware_interface.cpp、hightorque_robot/src/panthera/Panthera.cpp；robot.cpp、test_moveit.cpp、arm_control_node.cpp 仅检索关键调用；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 ## 推荐继续阅读
 

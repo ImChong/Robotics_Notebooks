@@ -2,11 +2,15 @@
 type: entity
 tags: [repo, semantic-slam, vio, mit, spark]
 status: complete
-updated: 2026-11-25
+updated: 2026-12-12
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../entities/orb-slam3.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
+  - ../methods/robot-state-estimation-workflow.md
+  - ../methods/robot-sensor-integration.md
+original:
+  - ../../sources/repos/kimera.md
 sources:
   - ../../sources/repos/kimera.md
 summary: "Kimera 是 MIT SPARK 语义 SLAM 套件：Kimera-VIO、Kimera-RPGO、Kimera-Semantics 模块化组合。"
@@ -15,6 +19,10 @@ summary: "Kimera 是 MIT SPARK 语义 SLAM 套件：Kimera-VIO、Kimera-RPGO、K
 # Kimera
 
 **Kimera** 将 **视觉-惯性里程计、鲁棒位姿图与语义网格** 组合为度量-语义地图。
+
+## 一句话定义
+
+Kimera 将视觉惯性里程计、图优化和网格／语义网格映射拆成可组合的模块，输出带度量尺度的三维环境表示。
 
 ## 英文缩写速查
 
@@ -31,7 +39,7 @@ summary: "Kimera 是 MIT SPARK 语义 SLAM 套件：Kimera-VIO、Kimera-RPGO、K
 - **语义 SLAM 代表**：同时输出几何与语义标签。
 - **模块化**：各子仓可独立升级与替换。
 
-## 核心结构/机制
+## 核心机制
 
 | 子项目 | 说明 |
 |--------|------|
@@ -59,6 +67,10 @@ flowchart LR
 ## 源码运行时序图
 
 **不适用**（`MIT-SPARK/Kimera` 为项目索引仓，仓内无可运行源码）：核查 `MIT-SPARK/Kimera`（`master` 分支）完整目录树后，仓库内仅包含 `README.md`、`LICENSE.BSD` 与 `docs/media/` 下的示意图/动图文件，不包含任何 C++、Python 或 ROS 可执行代码与构建入口。各模块的实际可运行源码均托管在独立子仓库（`README.md` 索引的 [MIT-SPARK/Kimera-VIO](https://github.com/MIT-SPARK/Kimera-VIO)、[MIT-SPARK/Kimera-RPGO](https://github.com/MIT-SPARK/Kimera-RPGO)、[MIT-SPARK/Kimera-Semantics](https://github.com/MIT-SPARK/Kimera-Semantics)），不以本索引仓冒充单仓源码时序。
+
+## 工程实践
+
+**固定版本核对。** [fc337606](https://github.com/MIT-SPARK/Kimera/tree/fc33760636068ea0b2dca5e9d7958ee9a03888b1)：索引列出四个模块但实际分布在三个代码仓：VIO 和 Mesher 同在 Kimera-VIO，RPGO 和 Semantics 各自独立。组装环境、对齐相机/IMU 并确认回环后端后才有可复现的 SLAM 栈。该索引没有单仓运行入口。
 
 ## 参考来源
 

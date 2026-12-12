@@ -1,5 +1,8 @@
 # 可训练 CPG（arXiv:2610.36537）
 
+- **核对范围：** [arXiv 2610.36537v1 PDF](https://arxiv.org/pdf/2610.36537v1)，共 8 页；核对§I–V、表 I–IV、图 1–6 和参考文献。
+- **通读：** 已完成
+
 > 来源归档（paper）
 
 - **标题：** A Trainable CPG Framework for Quadruped Locomotion
@@ -26,3 +29,9 @@
 **对 wiki 的映射**
 
 - [paper-trainable-cpg-quadruped-locomotion](../../wiki/entities/paper-trainable-cpg-quadruped-locomotion.md)
+
+## 复核补记 · 2026-12-12
+
+- §IV 表 IV(a) 的转换规则对照即便没做转换训练也达到 98.0–99.5%；继续加入转换样本主要缩短速度进入容差的时间，而不只是提高已接近饱和的成功率。
+- 同步记载转换规则、速度误差积分及进入容差时间，分清相位连续生成和关节动作守卫。20 种有向步态切换的数字对应文内仿真测试标准，不是任意地形或真机通过率。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-trainable-cpg-quadruped-locomotion.md)。

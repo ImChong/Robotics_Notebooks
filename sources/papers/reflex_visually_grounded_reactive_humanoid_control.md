@@ -1,5 +1,8 @@
 # Reflex: Visually Grounded Reactive Humanoid Control
 
+- **核对范围：** [arXiv 2610.12772v1 PDF](https://arxiv.org/pdf/2610.12772v1)，共 12 页；核对§I–VII、表 I–VII、图 1–5 及参考文献。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** Reflex: Visually Grounded Reactive Humanoid Control
@@ -43,3 +46,9 @@
 - 项目页提供论文 PDF、演示与代码仓入口。
 - GitHub README 提供三阶段仿真训练、评测和 checkpoint；真机部署栈不在发布范围内。
 - 论文为 arXiv:2610.12772；项目身份沿用原有稳定 `project_id`。
+
+## 复核补记 · 2026-12-12
+
+- 表 II 真机每格 20 次；标准箱 2.5、5、7 m 抛距分别 13/20、8/20、3/20。侧向偏移投掷不精确，另一组 20 次接到 8 次。
+- 报告把感知测量到控制链的 P95 90.2 ms 与 50 Hz 策略节拍分开，来自两次实机记录。公开仿真训练、评估与检查点不代表真机感知和上线栈已随仓发布。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-reflex-visually-grounded-reactive-humanoid-control.md)。

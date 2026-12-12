@@ -4,10 +4,12 @@ project_id: adaptive-whole-body-mpc-unknown-payloads
 arxiv: "2610.12972"
 tags: [paper, humanoid, mpc, whole-body-control]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 related:
   - ../concepts/mpc-wbc-integration.md
   - ../concepts/centroidal-dynamics.md
+original:
+  - ../../sources/papers/adaptive_whole_body_mpc_2610_12972.md
 sources:
   - ../../sources/papers/adaptive_whole_body_mpc_2610_12972.md
 summary: "质心 MPC、模糊平衡补偿与最优姿态规划结合，面向未知载荷的人形搬运。"
@@ -90,6 +92,8 @@ $$\tau=S\cdot\frac{\sum_{i,j,k} w_{ijk}\,y_{ijk}}{\sum_{i,j,k} w_{ijk}},\qquad |
 
 ## 工程实践
 
+质心 MPC 给出参考，逆动力学 WBC 求关节力矩；模糊补偿在平衡层处理模型未建的载荷扰动。作者在结论中指出其规则仍是启发式、反应式的。
+
 - **控制频率与平台**：centroidal MPC 50 Hz，WBC / 自适应补偿 500 Hz，底层力矩控制 >1 kHz；平台为论文所称 28 DoF 人形，仿真使用 MuJoCo，实机试验载荷为 7 kg 与 10 kg。
 - **姿态可行性搜索**：Algorithm 1 在支撑多边形内沿 $p_x$ 逐步搜索，直到 IK 结果满足关节限位；若搜索不到则返回无可行解，应在上层处理。
 - **补偿器调参**：隶属函数中心 $c_\ell$、宽度 $\sigma_\ell$、输出尺度 $S$、饱和值 $\tau_{max}$ 由专家经验设定，所有实验使用同一组参数；作者称行走实验未重新调参。
@@ -123,6 +127,8 @@ $$\tau=S\cdot\frac{\sum_{i,j,k} w_{ijk}\,y_{ijk}}{\sum_{i,j,k} w_{ijk}},\qquad |
 与一般的 [MPC 与 WBC 集成](../concepts/mpc-wbc-integration.md) 相比，本文的特点是把未知载荷下的模糊补偿与起坐姿态规划放进同一框架；与 [模糊逻辑控制](../methods/fuzzy-logic-control.md) 的一般用法相比，它把模糊项限定为 MPC 的残差补偿。论文也明确拒绝了 DOB、模型参考自适应与鲁棒控制等经典方案，理由是载荷引起的失配是状态相关的耦合非线性，而不是有界加性扰动。
 
 ## 局限与风险
+
+§V 的 7 kg 和 10 kg 原地举升与 7 kg 举升后行走是不同试验；10 kg 举升不能记作 10 kg 行走。
 
 - **证据范围**：本页依据 arXiv PDF 正文（8 页，无附录）的全文文本通读；图中数值与曲线未逐一目视核对，实验结果以定性描述为主。
 - **作者自述的局限**：规则库为手工设计，参数靠专家经验调节；未与 PID 做定量比较；作者计划以学习方法优化补偿策略并引入主动扰动观测器，列为未来工作。

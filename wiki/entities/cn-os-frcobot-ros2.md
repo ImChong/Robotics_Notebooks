@@ -1,8 +1,8 @@
 ---
 type: entity
-tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+tags: [repo, china-embodied-opensource, project]
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/frcobot_ros2.md
-summary: "法奥意威 开源项目 frcobot_ros2（工程与工具）：为法奥意威协作机器人提供ROS2驱动、机器人描述、控制与MoveIt集成入口。…"
+summary: "用 ROS 2 服务暴露厂商指令，并提供不同控制器版本的硬件插件和 MoveIt 配置。"
 institutions:
   - fair-innovation
+original:
+  - ../../sources/repos/frcobot_ros2.md
 ---
 
-# frcobot_ros2
+# FAIRINO frcobot_ros2｜法奥 ROS 2 驱动
 
 ## 一句话定义
 
-**frcobot_ros2** 是 [法奥意威](https://github.com/FAIR-INNOVATION) 公开的 **工程与工具** 开源项目：为法奥意威协作机器人提供ROS2驱动、机器人描述、控制与MoveIt集成入口。
+用 ROS 2 服务暴露厂商指令，并提供不同控制器版本的硬件插件和 MoveIt 配置。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| ROS | Robot Operating System | 节点与服务运行环境 |
+| RPC | Remote Procedure Call | 厂商命令调用 |
+| SDK | Software Development Kit | 机器人底层接口 |
 
 ## 为什么重要
 
+服务返回是指令处理结果；MoveIt 配置若用模拟硬件则没有实机反馈。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第五层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+服务定义把命令串和返回串分开；具体命令由服务节点解析。硬件插件路径由控制器管理器另行调用，会读写机器人接口。 固定的 fairino10_v6 模型文件默认配置 mock_components/GenericSystem；这是模拟硬件接口，接实机需另用对应的硬件插件及其配置。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `frcobot_ros2` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+先锁定设备软件版本，核对选择的包、插件、假硬件与控制器接口，再分别验证命令服务与轨迹链。
+
+固定 [源码快照](https://github.com/FAIR-INNOVATION/frcobot_ros2/tree/eb6d7ce40071aeb1a0c06e40e95f3be46bd7594e) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+多版本目录不能互换；预编译厂商库、正式控制器端实现和实机时延未审核。
+
+许可：固定快照无根许可；所核对硬件包清单还是 TODO，不假定公开源码可以再分发。 本次仅静态核对。
 
 ## 关联页面
 
@@ -111,7 +115,7 @@ sequenceDiagram
 - [frcobot_ros2 源码归档](../../sources/repos/frcobot_ros2.md)（<https://github.com/FAIR-INNOVATION/frcobot_ros2>）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-- 源码核对（2026-11-02）：FAIR-INNOVATION/frcobot_ros2@eb6d7ce，读过 README.md、fairino_msgs/srv/RemoteCmdInterface.srv、fairino_hardware_master 与 fairino_hardware_v4_0_1 的 CMakeLists.txt / command_server.cpp（部分）/ command_server_node.cpp / fairino_hardware_interface.cpp / CNDE_thread.cpp（部分）、fairino10_v6_moveit2_config 的 ros2_control.xacro 与 demo.launch.py；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 ## 推荐继续阅读
 

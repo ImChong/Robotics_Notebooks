@@ -12,6 +12,8 @@ arxiv: "2608.08904"
 related:
   - ../methods/vla.md
   - ../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md
+original:
+  - ../../sources/papers/vla-action-post-training-depth-decodability_arxiv_2608_08904.md
 sources:
   - ../../sources/papers/vla-action-post-training-depth-decodability_arxiv_2608_08904.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
@@ -73,8 +75,10 @@ flowchart TD
 
 ## 实验与评测
 
+**原文核对：** Molmo2-ER 与 MolmoAct2-LIBERO 在相同 LIBERO 帧上用容量配平的探针比较；表 2 的 L35 深度 δ₁ 为 0.752 / 0.506，末段斜率在两者间反向。
+
 - **文内口径：** LIBERO
-- **读法：** 本页为 [公众号策展](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md) 摘要；逐项指标以 **原文 PDF** 为准。
+- **读法：** [公众号策展](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md) 只作发现线索；量化结论以本页所列的原文版本与试验设置为准。
 
 ## 与其他工作对比
 
@@ -94,6 +98,14 @@ flowchart TD
 1. 核心贡献：诊断 VLM→VLA 动作后训练如何削弱深度可解码性：逐层发现全层退化且后层 MLP 写入深度信息受干扰；移除相关写入可恢复大部分末端损失（EMR@ECCV 2026）。
 2. 开源结论：**待核实** — 以项目页/仓库实际链接为准。
 3. 横向对照见 [技术地图](../overview/vla-weekly-trends-2026-08-10-part1-technology-map.md)，避免与同 arXiv 重复造页。
+
+## 工程实践
+
+做复测时固定成对权重、相同视觉输入及探针容量，逐层报告；比较末段 MLP 写入消融、匹配的注意力消融与基础 VLM 对照，不只挑最末层。
+
+## 局限与风险
+
+单一配对、单一数据分布；深度标签来自 Depth Anything 3 并做仿射对齐，δ₁ 不代表米制深度精度。表征消融不证明机器人闭环表现提升。
 
 ## 关联页面
 

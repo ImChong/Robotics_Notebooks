@@ -1,31 +1,8 @@
-# Exo2Ego: Exocentric Knowledge Guided Multimodal LLMs for Egocentric Video Understanding
-- **核对范围：** 该条目无可用开放全文 PDF 或受付费墙/反爬限制，仅保留清单级检索线索与摘要说明。
-- **通读：** 未完成
+# Exo2Ego: Exocentric Knowledge Guided MLLM for Egocentric Video Understanding
 
-> 来源归档（sun254667 Awesome 策展索引级）
-
-- **列表：** [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision)
-- **分组：** Advanced Reasoning & Cutting-edge Advances
-- **编号：** 187/249
-- **入库日期：** 2026-08-10
-- **arXiv：** （无 / 非 arXiv）
-- **出处：** AAAI 2026
-- **论文：** <https://ojs.aaai.org/index.php/AAAI/article/view/38244>
-- **代码：** 未在清单中标注
-
-- **Highlights（清单）：** Constructs the Ego-ExoClip pre-training dataset (1.1 million synchronized egocentric-exocentric clip-text pairs), proposing a three-stage progressive mapping learning pipeline
-- **沉淀到 wiki：** [`wiki/entities/paper-sa-ego-187-exo2ego-exocentric-knowledge-guided-multimodal-l.md`](../../wiki/entities/paper-sa-ego-187-exo2ego-exocentric-knowledge-guided-multimodal-l.md)
-
----
-
-## 开源边界（步骤 2.5）
-
-| 已发布 | 备注 |
-|--------|------|
-| 清单条目元数据 | 本 source 为策展摘录，非全文转存 |
-| 代码/权重 | 以项目页 / GitHub 实际链接为准；清单标注见上 |
-
-## 对 wiki 的映射
-
-- 实体页：[`wiki/entities/paper-sa-ego-187-exo2ego-exocentric-knowledge-guided-multimodal-l.md`](../../wiki/entities/paper-sa-ego-187-exo2ego-exocentric-knowledge-guided-multimodal-l.md)
-- 列表实体：[`wiki/entities/awesome-egocentric-vision.md`](../../wiki/entities/awesome-egocentric-vision.md)
+- **通读：** 已完成
+- **作者：** Haoyu Zhang、Qiaohui Chu、Meng Liu、Haoxiang Shi、Yaowei Wang、Liqiang Nie；AAAI 2026，[DOI](https://doi.org/10.1609/aaai.v40i15.38244)。
+- **原文：** [作者 arXiv:2503.09143v2](https://arxiv.org/pdf/2503.09143v2)，18 页，SHA-256 `dff5bb760405fd31c5afa4bb1e71db93a56a40951fa164bf28d22e41082e4441`；[作者项目页](https://egovisiongroup.github.io/Exo2Ego.github.io/)。
+- **核对范围：** 正文的数据构建、三阶段方法、评测和结论，以及附录数据表、指标协议、阶段/提示消融、定性示例和局限。表 2 的 QAEgo4D 闭式与开放式指标不合并。
+- **源码：** [iLearn-Lab/AAAI26-Exo2Ego 固定提交](https://github.com/iLearn-Lab/AAAI26-Exo2Ego/tree/a3869c81d8a8faea0c897da5b717629df6cedc3e)；根目录 Apache-2.0。静态核对三个阶段的 shell 脚本、`videollama2/train.py` 的阶段数据分支与检查点，不执行，不把 README 的数据目录与示例 JSON 视为完整数据发布。
+- **索引：** [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) 第 187/249 项，仅作导航。

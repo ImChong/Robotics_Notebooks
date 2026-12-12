@@ -16,7 +16,7 @@ tags:
   - ntu
   - astar
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2607.07830"
 related:
   - ../tasks/humanoid-locomotion.md
@@ -30,6 +30,8 @@ related:
   - ./unitree-g1.md
   - ./unitree-rl-lab.md
   - ./isaac-lab.md
+original:
+  - ../../sources/papers/humoslope_arxiv_2607_07830.md
 sources:
   - ../../sources/papers/humoslope_arxiv_2607_07830.md
 summary: "HumoSlope（arXiv:2607.07830，NTU/A*STAR）：两阶段物理引导人形坡面 locomotion——Stage I 局部支撑平面 slope-adaptive ZMP 正则，Stage II PCA 地形描述子门控 BSGA 生物力学软先验；部署纯本体感知，G1 真机户外草地坡至 32.1°。"
@@ -77,7 +79,9 @@ summary: "HumoSlope（arXiv:2607.07830，NTU/A*STAR）：两阶段物理引导�
 - **生物力学先验不靠人体轨迹模仿：** 用上下坡关节做功非对称（髋推 / 膝刹）写成**软奖励门控**，部署仍保持盲策略，契合 [Privileged Training](../concepts/privileged-training.md)。
 - **相对感知路线的对照：** 在 \(30^\circ\) 复合坡道上，纯本体感知的 HumoSlope 仍显著优于带深度的 Gallant 与 Unitree RL Lab 等本体基线——说明坡专用物理+步态先验可以替代部分在线外感知。
 
-## 方法
+## 核心原理
+
+第一阶段采用坡面坐标下的 ZMP 正则学平衡先验；第二阶段保留 actor、重置 critic，从特权几何描述构成的 BSGA 中按坡态调节训练奖励，使策略更直立。部署 actor 不接收坡度。
 
 | 模块 | 机制 |
 |------|------|
@@ -124,6 +128,8 @@ flowchart TB
 
 ## 工程实践
 
+第一阶段学习斜坡坐标下的 ZMP 平衡先验；第二阶段重用 actor、重置 critic，并以训练专用地形描述引导姿态。无外部感知的 actor 只能接触后适应，不能预见急变地形。
+
 | 项 | 读法 |
 |----|------|
 | 平台栈 | Isaac Lab + Unitree G1；基线含 [unitree_rl_lab](./unitree-rl-lab.md)、FastTD3、Gallant（深度） |
@@ -154,6 +160,8 @@ flowchart TB
 6. **开源现实：** 截至入库日无代码——工程落地需自建 Isaac Lab 奖励与两阶段 curriculum，无法直接拉权重复现。
 
 ## 局限与风险
+
+表 1 的复合坡道 30° 成功率 77.1%，按三 checkpoint、三摩擦档平均；户外草坡 32.1° 是另一个实机演示，不是相同条件下的成功率。
 
 - **盲策略时滞：** 坡变只能靠本体反馈事后调整，不适合需要 look-ahead 的突变障碍或高度不规则地形。
 - **ZMP 代理近似：** 用点质量表观力与力加权锚点，避开质心角动量与接触斑边界——陡坡大角动量时偏差可能变大。

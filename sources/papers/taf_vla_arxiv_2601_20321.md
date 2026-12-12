@@ -1,5 +1,10 @@
 # TaF-VLA: Tactile-Force Alignment in Vision-Language-Action Models for Force-aware Manipulation
 
+- **原文固定版本：** [arXiv:2601.20321v2](https://arxiv.org/html/2601.20321v2)；HTML 快照 SHA-256 7721accda214855e9b6359243f208f18254c4a12928a73417416b7b3e6edfdd2。
+- **通读：** 已完成
+- **核对范围：** v2 正文 §I–VI、表格和实验图；另核对作者代码仓 README 与数据入口。
+- **核对发现：** Table I 七项任务均值 64.8% 对所列最强对照 47.6%；Table II 未见 Custom-built B 上为 60.3% 对显式力回归 30.0%，不等于零样本迁移到所有传感器。
+
 > 来源归档（ingest）
 
 - **标题：** TaF-VLA: Tactile-Force Alignment in Vision-Language-Action Models for Force-aware Manipulation

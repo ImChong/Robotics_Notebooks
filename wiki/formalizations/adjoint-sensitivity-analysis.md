@@ -7,14 +7,16 @@ related:
   - ../methods/trajectory-optimization.md
   - ../methods/lqr-ilqr.md
   - ../concepts/optimal-control.md
+original: ../../sources/sites/underactuated-trajopt-adjoint.md
 sources:
+  - ../../sources/sites/underactuated-trajopt-adjoint.md
   - ../../sources/courses/numerical_optimization_foundations_robotics.md
 summary: "伴随灵敏度分析：高效计算 OCP/TrajOpt 对参数或初值的梯度，是 NLP 求解与系统辨识的核心工具。"
 ---
 
 # Adjoint Sensitivity Analysis（伴随灵敏度分析）
 
-**伴随灵敏度分析**：通过反向积分伴随方程（adjoint equation），以 $O(T)$ 代价计算长时域 OCP 目标对参数/初值/控制序列的梯度，避免有限差分的 $O(nT)$ 开销。
+**伴随灵敏度分析**：通过反向积分伴随方程（adjoint equation），对一个标量目标只需一次前向仿真加一次反向递推，不为每个控制变量重跑。固定每步微分成本时，工作量对离散步数近似线性。
 
 ## 一句话定义
 
@@ -34,9 +36,9 @@ summary: "伴随灵敏度分析：高效计算 OCP/TrajOpt 对参数或初值的
 
 - **TrajOpt 收敛**：L-BFGS / SQP 需要准确 $\nabla J$。
 - **参数辨识**：$\partial J / \partial \theta$ 用于系统 ID、代价权重学习。
-- **与 iLQR 同构**：iLQR backward pass 即离散伴随的一种实现。
+- **与 iLQR 的关系**：伴随递推给一阶梯度；iLQR 的反向步还利用局部二次模型得到前馈更新和反馈增益。
 
-## 连续时间形式（简述）
+## 核心原理：连续时间形式
 
 OCP：$\min \int_0^T L(x,u) dt + \Phi(x(T))$ s.t. $\dot{x}=f(x,u)$。
 
@@ -52,9 +54,17 @@ $$\frac{\partial J}{\partial u} = \frac{\partial H}{\partial u}, \quad \frac{\pa
 
 ## 离散打靶 / multiple shooting
 
-分段状态/控制变量时，伴随在 segment 边界传递，与 [Trajectory Optimization](../methods/trajectory-optimization.md) 的 multiple shooting 配套。
+对离散动力学 $x_{k+1}=f_d(x_k,u_k)$，用列梯度记号可写成
 
-## 函数光滑化（课程 5.1 关联）
+$$
+\lambda_N=\nabla\Phi(x_N),\qquad
+\lambda_k=\nabla_x\ell_k+(\partial_xf_d)^\top\lambda_{k+1},\qquad
+\nabla_{u_k}J=\nabla_u\ell_k+(\partial_uf_d)^\top\lambda_{k+1}.
+$$
+
+微分的是 rollout 实际使用的一步映射 $f_d$；不能用连续右端项的 Jacobian 直接代替。多个时间步共用一个参数时，按链式法则累加。多重打靶还将分段初值设为决策变量，用等式约束接续相邻分段。
+
+## 工程实践：函数光滑化
 
 非光滑项（如 $\|x\|_1$、max、碰撞惩罚）常用 Huber、log-barrier、softplus 光滑化后再做伴随，否则次梯度方法或 smoothing 技巧并用。
 
@@ -69,13 +79,13 @@ flowchart LR
     E --> F["NLP 优化 / 参数辨识: L-BFGS / SQP 更新控制或参数"]
 ```
 
-## 常见误区
+## 局限与常见误区
 
-- **伴随 = 反向传播**：结构类似，但伴随针对连续/物理约束 OCP，实现细节不同。
+- **离散与连续的实现不同**：离散伴随是 rollout 的反向自动微分；连续伴随需要选积分和轨迹插值策略。固定积分器与离散网格，用方向有限差分检查实现。
 - **忽略 checkpoint 内存**：长轨迹需存储或重算中间状态。
 - **非光滑处直接 AD**：可能得到错误次梯度，需 smoothing。
 
-## 与其他页面的关系
+## 关联页面
 
 - [Trajectory Optimization](../methods/trajectory-optimization.md)
 - [LQR / iLQR](../methods/lqr-ilqr.md)
@@ -88,5 +98,7 @@ flowchart LR
 - [Crocoddyl](../entities/crocoddyl.md) — 高效 iLQR / FDDP 实现
 
 ## 参考来源
+
+- [MIT Underactuated Robotics：轨迹优化及乘子推导](../../sources/sites/underactuated-trajopt-adjoint.md)
 
 - [sources/courses/numerical_optimization_foundations_robotics.md](../../sources/courses/numerical_optimization_foundations_robotics.md) — 第 5 章 5.1–5.2 光滑化与伴随

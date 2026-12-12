@@ -25,6 +25,8 @@ related:
 sources:
   - ../../sources/papers/online_mbrl_robot_control_arxiv_2510_18518.md
 summary: "Online MBRL via Online Optimization（arXiv:2510.18518，ETH×MPI-IS×EPFL）：真机缓冲学动力学，用模型 Jacobian 在真实轨迹上做预条件策略更新；HEAP 约 2.5h/2.7cm，软臂约 30 episode/2.95cm；确认未开源。"
+original:
+  - ../../sources/papers/online_mbrl_robot_control_arxiv_2510_18518.md
 ---
 
 # Online MBRL via Online Optimization（真机在线模型基强化学习）

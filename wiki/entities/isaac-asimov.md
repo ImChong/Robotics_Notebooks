@@ -2,8 +2,9 @@
 type: entity
 tags: [repo, framework, isaac-lab, humanoid, locomotion, reinforcement-learning, amp, asimov, sim2real, menlo]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 related:
+  - ../methods/reinforcement-learning.md
   - ./asimov-v1.md
   - ./isaac-lab.md
   - ./rsl-rl.md
@@ -11,12 +12,13 @@ related:
   - ./amp-mjlab.md
   - ../concepts/sim2real.md
   - ../tasks/locomotion.md
+original: ../../sources/repos/isaac-asimov.md
 sources:
   - ../../sources/repos/isaac-asimov.md
 summary: "isaac_asimov 是 Menlo Research 在 Isaac Lab 上的 Asimov 1 官方 locomotion 扩展：RSL-RL 训练 PPO 与 AMP 速度策略，quick_install 钉 Isaac Sim 5.1 与 Lab 子模块，面向仿真训练后部署真机。"
 ---
 
-# isaac_asimov（Asimov 1 × Isaac Lab）
+# Cyclotron（原 isaac_asimov）：Asimov 1 × Isaac Lab
 
 **isaac_asimov**（[menloresearch/isaac_asimov](https://github.com/menloresearch/isaac_asimov)）是 [Menlo Research](https://menlo.ai/) 发布的 **Asimov 1** 人形 **行走策略官方训练代码**：以 **Isaac Lab extension** 形式注册 velocity / AMP 任务，用 **RSL-RL** 在 Isaac Sim 里大规模并行训练，并支持 checkpoint 回放与 **ONNX** 导出。
 
@@ -70,11 +72,13 @@ flowchart LR
 
 ## 源码运行时序图
 
+固定核对快照：[8872e0a3](https://github.com/menloresearch/cyclotron/tree/8872e0a3364b26b560c81d2fcf94a748124dcf73)。固定版名称 Cyclotron；`--train`、`--play`、`--export` 是独立入口。浏览器 viewer 的仿真与 Isaac Lab 训练分开，`--share` 才尝试发布远端模型；训练不自动上传，也不自动控制机器人。
+
 ```mermaid
 sequenceDiagram
     autonumber
     participant Dev as 维护者
-    participant Sh as isaac_asimov.sh
+    participant Sh as cyclotron.sh
     participant Tr as scripts/rsl_rl/train.py
     participant Lab as Isaac Lab env<br/>(Asimov1-Velocity-*)
     participant RSL as RSL-RL / amp_ppo
@@ -85,7 +89,9 @@ sequenceDiagram
     Lab->>RSL: transitions + expert motion batch
     RSL->>Disk: periodic checkpoints
     Dev->>Sh: --play --checkpoint …
-    Sh->>Lab: 加载策略可视化（可选 --onnx-output）
+    Sh->>Lab: 调用 play.py 加载策略可视化
+    Dev->>Sh: 另行 --export
+    Sh->>Disk: 调用 export.py 读取 checkpoint 并导出包
 ```
 
 ## 工程实践

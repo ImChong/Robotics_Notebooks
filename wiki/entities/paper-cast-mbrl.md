@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'mbrl', 'reinforcement-learning', 'locomotion']
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.08853"
 venue: "arXiv 2026"
 related:
@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/cast_mbrl_arxiv_2609_08853.md
   - ../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
 summary: "CAST（arXiv:2609.08853）：交替 state-value 目标把规划器行为与策略想象轨迹接起来；DMControl+HumanoidBench 1M 步均值 764±63；Go2 真机倒立迁移。"
+original: ../../sources/papers/cast_mbrl_arxiv_2609_08853.md
 ---
 
 # CAST
@@ -115,6 +116,18 @@ flowchart TD
 - [基于价值的强化学习](../methods/value-based-reinforcement-learning.md) — Q→V critic 的动机
 - [潜在想象](../concepts/latent-imagination.md) — Dreamer 系对照
 - [Sim2Real](../concepts/sim2real.md) — Go2 零样本迁移的读法边界
+
+## 工程实践
+
+对模型误差敏感的目标将真实规划行为一步与想象中的策略一步区分；记录部署是否仍用规划器，不把 actor-only 延迟归给在线搜索。
+
+## 局限与风险
+
+效果依赖规划行为的质量与学习动力学误差；Go2 演示不代表多任务硬件泛化。
+
+### 固定版本证据
+
+表 I 的 14 项平均回报 CAST 在 100 万步为 764±63（种子间 95% 区间），不同任务未全胜；Go2 倒立是真机演示，不是这 14 项的共同硬件基准。
 
 ## 参考来源
 

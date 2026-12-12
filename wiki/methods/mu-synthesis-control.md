@@ -6,12 +6,15 @@ tags:
   - mu-synthesis
   - uncertainty
 status: complete
-updated: 2026-07-18
+updated: 2026-12-12
 summary: "多自由度机器人多参数不确定性的进阶鲁棒设计工具。"
 related:
   - ../overview/robot-control-paradigm-robust-control.md
   - ./h-infinity-control.md
+original:
+  - ../../sources/sites/mathworks-robust-controller-mu-synthesis.md
 sources:
+  - ../../sources/sites/mathworks-robust-controller-mu-synthesis.md
   - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
 ---
 
@@ -38,34 +41,31 @@ sources:
 
 ## 核心原理
 
-将不确定性块 $\Delta$ 嵌入闭环；最小化 $\mu_\Delta(M(j\omega))<1$；D-K 迭代求缩放 $D$ 与控制器 $K$。
+用标准化块对角不确定性描述物理参数。若同一质量在多个方程中出现，应表示为同一个重复实参数，而不是相互独立的误差。分析鲁棒性能还需把加权性能通道纳入建模。
+
+D 步固定控制器，估计结构化鲁棒性能上界并拟合随频率变化的缩放；K 步固定拟合的缩放环节，再解 H∞ 综合问题。混合实/复不确定性可用 G 缩放。可信的 μ 上界在目标频率范围小于 1 是针对该归一化目标的充分条件。
 
 ```mermaid
 flowchart LR
-  D["结构化参数不确定块 Delta"] --> M["广义对象互连结构 M(s)"]
-  M --> DK{"D-K 迭代闭环"}
-  DK -->|"固定尺度矩阵 D"| KS["综合 H_inf 控制器 K"]
-  DK -->|"固定 K"| DS["频率点拟合并更新缩放 D(jw)"]
-  KS & DS -->|"校验 mu_Delta(M) < 1"| RES["多关节鲁棒稳定控制器 K"]
+  A["权重与结构化不确定对象"] --> K["K 步：综合控制器"]
+  K --> D["D 步：上界估计与缩放拟合"]
+  D -->|迭代| K
+  D --> V["终值独立验证与实现检查"]
 ```
 
 ## 工程实践
 
-MATLAB `musyn`；与多体标定数据结合界定 $\Delta$ 范围。
+先用标定范围构建不确定对象，定义扰动、跟踪误差和控制量权重。对综合得到的控制器分别复查名义性能、鲁棒稳定和鲁棒性能，再评估降阶、采样与时延。Peak MU 是上界，DG fit 是拟合缩放后的范数；两者差距大时不能直接从 K 步目标声称达标。
 
 ## 主要技术路线
 
-### 1. 结构化不确定性 D-K 迭代
-
-文内代表实现路径；详见 [关联概念/形式化](../concepts/optimal-control.md)。
-
-### 2. 与相邻体系融合
-
-常与 [八大机器人控制体系分类](../comparisons/robot-control-eight-paradigms-taxonomy.md) 中相邻类别 **级联或并联**（如 CTC+SMC、MPC+ILC、NN 补偿+PID）。
+- **无预设结构**：可综合较自由的控制器，但实现阶数可能升高。
+- **固定结构整定**：明确 PID、定阶或可调块的结构，再在其中优化；便于部署，但仍不保证全局最优。
+- **独立分析**：固定最终实现，再检查不确定区间与性能权重是否同时满足目标。
 
 ## 局限与风险
 
-计算与建模成本高；工程上多用于关键子系统而非全身一次性设计。
+D-K 不保证全局最优；若上界未低于阈值，不自动证明真实闭环失效。结论只覆盖建模的不确定集合和频率范围，未建模饱和、碰撞或接触切换不在保证内。
 
 ## 关联页面
 
@@ -74,6 +74,8 @@ MATLAB `musyn`；与多体标定数据结合界定 $\Delta$ 范围。
 - [Robust Control Paradigm](../overview/robot-control-paradigm-robust-control.md)
 
 ## 参考来源
+
+- [原厂文档与核对记录](../../sources/sites/mathworks-robust-controller-mu-synthesis.md)。
 
 - [wechat_shenlan_robot_control_eight_paradigms.md](../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md) — 深蓝具身智能《机器人控制算法八大体系详解：从 PID 到强化学习》（<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>）
 

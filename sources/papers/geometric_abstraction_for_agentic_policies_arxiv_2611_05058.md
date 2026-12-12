@@ -26,3 +26,11 @@
 
 - [paper-geometric-abstraction-for-agentic-policies](../../wiki/entities/paper-geometric-abstraction-for-agentic-policies.md)
 - [接触丰富的手物重定向、分项泛化评测与手持夹爪示范：具身智能小站 11-05 期 43 篇阅读坐标](../../wiki/overview/embodied-station-2026-11-05-43-papers-technology-map.md)
+
+## 官方原文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2611.05058v1>
+- **核对范围：** §3–6 的几何接口及局限、图 7 与附录 A 的留出评估。
+- **通读：** 已完成
+
+表 2 将策略获取与在线执行分开报告；几何输入在 Bridge-tower 在线结果为 28/50 对 12/50，但记录 token 为 129.5k 对 112.5k，不能说所有任务均节省 token。

@@ -2,8 +2,9 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-26
-venue: "ICCV 2024"
+arxiv: "2410.05343"
+updated: 2026-12-12
+venue: "ICCV 2025 Workshops"
 summary: "arXiv:2410.05343v3 提出面向“按文本步骤执行”的多领域第一视角错误动作检测数据集 EgoOops（50 段视频 / 6.8 小时 / 5 大非烹饪领域 / 95 条 6 类执行错误与 138 条顺序错误），并提出结合 EgoVLPv2 + Drop-DTW 视频文本对齐（StepFormer++）与类平衡错误分类的两阶段基准方法。"
 related:
   - ../entities/awesome-egocentric-vision.md
@@ -120,7 +121,7 @@ flowchart LR
 
 ### 源码运行时序图
 
-**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
+**不适用**：作者公开标注和程序文本，[固定版本 README](https://github.com/Y-Haneji/EgoOops-annotations/blob/ec0746d4dd71efad43437235a6e04ebf6f1ccf8e/README.md) 指向数据而不是 StepFormer++ 的训练与推理入口；未找到该论文独立可运行实现。
 
 ## 常见误区或局限
 
@@ -145,6 +146,8 @@ flowchart LR
 - 方法/任务：[vla.md](../methods/vla.md)、[imitation-learning.md](../methods/imitation-learning.md)、[manipulation.md](../tasks/manipulation.md)、[teleoperation.md](../tasks/teleoperation.md)
 
 ## 参考来源
+
+- [论文正文](https://arxiv.org/html/2410.05343v3) · [正式 PDF 或作者 PDF](https://openaccess.thecvf.com/content/ICCV2025W/SAUAFG/papers/Haneji_EgoOops_A_Dataset_for_Mistake_Action_Detection_from_Egocentric_Videos_ICCVW_2025_paper.pdf)
 
 - [`sources/papers/sun_awesome_ego_noarxiv_118_egooops-a-dataset-for-mistake-action-det.md`](../../sources/papers/sun_awesome_ego_noarxiv_118_egooops-a-dataset-for-mistake-action-det.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表

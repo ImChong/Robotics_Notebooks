@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 arxiv: "2610.24512"
 project: https://jingyi-xiang.github.io/contactbench/
 related:
@@ -15,6 +15,7 @@ related:
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+original: ../../sources/papers/contactbench_1_0_arxiv_2610_24512.md
 sources:
   - ../../sources/papers/contactbench_1_0_arxiv_2610_24512.md
   - ../../sources/sites/contactbench-1-0.md
@@ -39,7 +40,7 @@ summary: "ContactBench 1.0（arXiv:2610.24512）：ContactBench 1.0用可打印�
 ## 为什么重要
 
 - 把日常接触技能做成可复现任务。
-- 开源结论：**待发布**（步骤 2.5，2026-11-01）。项目页 HTTP 200，仿真代码入口标 Simulation code (coming soon)。
+- 公开仿真与资产入口：[contactbench-sim 固定提交](https://github.com/Michaelwyx/contactbench-sim/tree/f51f6aab24ac72c8b4435643efe058c07d73c735)（MIT）。固定 README 报告 22 个有脚本的基础任务、73 条可运行配置，另有仅场景任务；不包含论文真机策略训练与评估流水线。
 - 同期同组工作见 [动态评测、技能编译与环境潜变量适配：具身智能小站 11-01 期 56 篇阅读坐标](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)。
 
 ## 流程总览
@@ -66,20 +67,41 @@ flowchart TD
 | 项 | 内容 |
 |----|------|
 | **arXiv** | [2610.24512](https://arxiv.org/abs/2610.24512) |
-| **开源** | **待发布** |
+| **公开实现** | [contactbench-sim 固定提交](https://github.com/Michaelwyx/contactbench-sim/tree/f51f6aab24ac72c8b4435643efe058c07d73c735)（仿真与资产） |
 | **要点** | ContactBench 1.0用可打印物体与可调阻力仿真覆盖日常接触技能；六项实测任务中，加入触觉未带来明显提升，提示传感器与策略利用能力需分别评估。 |
-| **文内指标** | 公众号未给具体数字，本页不引用。 |
+| **文内指标** | v2 实测协议与数值见下节；指标为任务推进、成功与腕力超阈回合数。 |
 
 ## 源码运行时序图
 
-**不适用（待发布）** — 项目页 HTTP 200，仿真代码入口标 Simulation code (coming soon)。 不编造运行脚本；代码公开后再补。
+固定 [`f51f6aab`](https://github.com/Michaelwyx/contactbench-sim/tree/f51f6aab24ac72c8b4435643efe058c07d73c735)，静态核对 CLI、任务注册表与批量脚本；未运行仿真、模型或真机。
+
+```mermaid
+sequenceDiagram
+participant U as 用户
+  participant C as force-bench CLI
+  participant R as 任务注册表
+  participant M as Newton 场景模块
+  participant O as 结果目录
+  U->>C: 选择仿真任务和可选扰动
+  C->>R: 解析任务名、默认参数与模块
+  C->>C: 计算启动参数并初始化 Warp
+  C->>M: 执行场景模块
+  M->>O: 输出位姿、接触力和任务判定
+  opt 批量运行
+    C->>R: 获取有脚本任务
+    C->>M: 各任务在独立进程运行
+    C->>O: 汇总各任务判定
+  end
+```
 
 ## 实验与评测
 
-- 公众号未给具体数字，本页不引用。
+- v2 实测协议与数值见下节；指标为任务推进、成功与腕力超阈回合数。
 - **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
 
 ## 与其他工作对比
+
+v2 表 III 每方法每任务 30 回合，螺母套入任务 π₀.₅ 与 FTP-1 均 14/30，但腕力超过 40 N 的回合分别 27% 与 83%。部分方法未评估某些任务，空格不是零分。
 
 - 横向索引见 [动态评测、技能编译与环境潜变量适配：具身智能小站 11-01 期 56 篇阅读坐标](../overview/embodied-station-2026-11-01-56-papers-technology-map.md)；同 arXiv 不重复造页。
 
@@ -87,9 +109,17 @@ flowchart TD
 
 **把日常接触技能做成可复现任务：ContactBench 1.0用可打印物体与可调阻力仿真覆盖日常接触技能；六项实测任务中，加入触觉未带来明显提升，提示传感器与策略利用能力需分别评估。**
 
-1. 开源边界：**待发布** — 项目页 HTTP 200，仿真代码入口标 Simulation code (coming soon)。
+1. 公开仿真与资产入口：[contactbench-sim 固定提交](https://github.com/Michaelwyx/contactbench-sim/tree/f51f6aab24ac72c8b4435643efe058c07d73c735)（MIT）。固定 README 报告 22 个有脚本的基础任务、73 条可运行配置，另有仅场景任务；不包含论文真机策略训练与评估流水线。
 2. 核心机制：ContactBench 1.0用可打印物体与可调阻力仿真覆盖日常接触技能；六项实测任务中，加入触觉未带来明显提升，提示传感器与策略利用能力需分别评估。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+同时记录状态检查点、成功次数与峰值腕力，完成时间只对成功回合计算；在不同设备、材料或环境时重做传感与摩擦标定。
+
+## 局限与风险
+
+评测选取六项适用单臂平行夹爪的任务，不能从某触觉策略结果推出所有触觉配置都无用，也不宜把阈值直接沿用为安全标准。
 
 ## 关联页面
 

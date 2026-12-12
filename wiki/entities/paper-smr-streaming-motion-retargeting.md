@@ -4,7 +4,7 @@ tags:
   - paper
   - humanoid
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.29169"
 project_id: smr-streaming-motion-retargeting
 project: https://logosintelligencelab.github.io/SMR/
@@ -13,6 +13,7 @@ related:
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original: ../../sources/papers/smr-streaming-motion-retargeting_arxiv_2610_29169.md
 sources:
   - ../../sources/papers/smr-streaming-motion-retargeting_arxiv_2610_29169.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
@@ -22,7 +23,7 @@ summary: "SMR：从人体动作语义学习流式人形动作重定向（arXiv:2
 
 # SMR：从人体动作语义学习流式人形动作重定向
 
-**SMR**（*SMR: Learning Streaming Motion Retargeting for Humanoids from Human Semantic*，[arXiv:2610.29169](https://arxiv.org/abs/2610.29169)）收录于 senlanke「具身运控lab」10-19–10-23 前沿论文动态（人形/四足）。本页依据**周报条目 + arXiv 摘要页**整理，流程图依据论文方法部分（见参考来源），未逐页核对实验数字；指标与结论以论文为准。
+**SMR**（*SMR: Learning Streaming Motion Retargeting for Humanoids from Human Semantic*，[arXiv:2610.29169](https://arxiv.org/abs/2610.29169)）收录于 senlanke「具身运控lab」10-19–10-23 前沿论文动态（人形/四足）。已按 [arXiv 2610.29169v3 全文](https://arxiv.org/html/2610.29169v3)核对方法、评测与适用边界。
 
 ## 一句话定义
 
@@ -66,7 +67,7 @@ flowchart TD
 | **作者（arXiv）** | Chun Gu, Juntong Zhang, Jingyu Li, Li Zhang |
 | **机构（周报所述，未逐条核实）** | 复旦大学、上海创智学院、Logos Robotics Group |
 | **arXiv 评论栏** | 17 pages, 6 figures. Project page: this https URL |
-| **开源** | arXiv 摘要页/评论给出项目页或外链（https://logosintelligencelab.github.io/SMR/）；未发现代码仓库链接（2026-10-26） |
+| **公开实现** | 作者项目页已链接 [SMR](https://github.com/LogosIntelligenceLab/SMR)，仓库根为 docs、README 和 .gitignore，属展示站点而非可运行训练或控制实现。 |
 | **周报所述创新点** | 先训练物理专家跟踪机器人感知的任务空间语义目标，再将专家实际执行轨迹蒸馏到严格因果 Transformer；部署时只使用当前和历史人体观测生成动作参考。 |
 
 ### arXiv 摘要节选（英文原文）
@@ -75,9 +76,11 @@ flowchart TD
 
 ## 源码运行时序图
 
-**不适用**：arXiv 摘要页/评论给出项目页或外链（https://logosintelligencelab.github.io/SMR/）；未发现代码仓库链接，无可对齐的官方代码流程。
+**不适用。** 作者项目页已链接 [SMR](https://github.com/LogosIntelligenceLab/SMR)，仓库根为 docs、README 和 .gitignore，属展示站点而非可运行训练或控制实现。 无可核对的训练或运行时序。
 
 ## 实验与评测
+
+**原文口径：** 表 3 的 97.0% 来自 400 条动作使用同一冻结全身控制器的仿真闭环，不能归为流式网络单独执行率或真机成功率。50 Hz 输入下的 0.37 ms 是单帧模型步，不含动捕和控制。训练用特权物理专家可接收未来语义，因果约束只适用于部署重定向学生。
 
 - 周报与摘要给出的数字/场景已写入上表「创新点」与摘要节选；其余实验细节、基线与成功率定义请回到论文正文。
 - 读法：先对齐任务设定、传感器与成功定义（仿真/真机），再解读 headline 数字，勿跨论文直接比较。
@@ -87,17 +90,28 @@ flowchart TD
 | 维度 | 读法 |
 |------|------|
 | **同周对照** | 见 [人形/四足周报技术地图](../overview/senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map.md)，按方向浏览同期论文 |
-| **开源状态** | arXiv 摘要页/评论给出项目页或外链（https://logosintelligencelab.github.io/SMR/）；未发现代码仓库链接 |
+| **公开实现** | 作者项目页已链接 [SMR](https://github.com/LogosIntelligenceLab/SMR)，仓库根为 docs、README 和 .gitignore，属展示站点而非可运行训练或控制实现。 |
+
+## 工程实践
+
+作者项目页已链接 [SMR](https://github.com/LogosIntelligenceLab/SMR)，仓库根为 docs、README 和 .gitignore，属展示站点而非可运行训练或控制实现。
 
 ## 结论
 
 **SMR：从人体动作语义学习流式人形动作重定向。**
 
-1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
+1. 本文区分仿真评测、真机展示与可执行发布；未复现作者实验。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 局限与风险
+
+表 3 的 97.0% 来自 400 条动作使用同一冻结全身控制器的仿真闭环，不能归为流式网络单独执行率或真机成功率。50 Hz 输入下的 0.37 ms 是单帧模型步，不含动捕和控制。训练用特权物理专家可接收未来语义，因果约束只适用于部署重定向学生。
+
 ## 关联页面
+
+- [动作重定向流程](../methods/robot-motion-retargeting-workflow.md)
+- [对应任务：移动操作](../tasks/loco-manipulation.md)
 
 - [senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map](../overview/senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map.md)
 - [humanoid-locomotion](../tasks/humanoid-locomotion.md)

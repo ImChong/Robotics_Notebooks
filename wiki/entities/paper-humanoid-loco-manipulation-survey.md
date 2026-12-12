@@ -13,13 +13,16 @@ related:
   - ../../roadmap/motion-control.md
   - ../entities/humanoid-motion-intelligence.md
 sources:
+  - ../../sources/papers/humanoid_loco_manipulation_survey_reading_arxiv_2501_02116.md
   - ../../sources/papers/hmi_p069_humanoid-loco-manipulation-survey.md
   - ../../sources/repos/humanoid-motion-intelligence.md
+original:
+  - ../../sources/papers/humanoid_loco_manipulation_survey_reading_arxiv_2501_02116.md
 ---
 
 # Humanoid Loco-Manipulation Survey（HMI P069）
 
-**Humanoid Loco-Manipulation Survey**（*Humanoid Locomotion and Manipulation: Current Progress and Challenges in Control, Planning, and Learning*，2025，[arXiv:2501.02116](https://arxiv.org/abs/2501.02116)）收录于具身智能研究室 [论文与项目总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md) **P069**，主分类为 **LocoManip**。本页为本库独立详情节点（编译自策展解读与公开元数据，非原文镜像）。
+**Humanoid Loco-Manipulation Survey**（*Humanoid Locomotion and Manipulation: Current Progress and Challenges in Control, Planning, and Learning*，2025，[arXiv:2501.02116](https://arxiv.org/abs/2501.02116)）收录于具身智能研究室 [论文与项目总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md) **P069**，主分类为 **LocoManip**。本页为本库独立详情节点（综合策展解读与论文 v2 正文核对，非原文镜像）。
 
 ## 一句话定义
 
@@ -121,6 +124,8 @@ RL能在仿真里通过大量试错学到扰动恢复和难手工设计的动态
 - [motion-control](../../roadmap/motion-control.md)
 
 ## 参考来源
+
+- [arXiv v2 正文核对记录](../../sources/papers/humanoid_loco_manipulation_survey_reading_arxiv_2501_02116.md)
 
 - [sources/papers/hmi_p069_humanoid-loco-manipulation-survey.md](../../sources/papers/hmi_p069_humanoid-loco-manipulation-survey.md)
 - [sources/repos/humanoid-motion-intelligence.md](../../sources/repos/humanoid-motion-intelligence.md)

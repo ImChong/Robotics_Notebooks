@@ -17,6 +17,8 @@ related:
   - ../queries/vla-deployment-guide.md
   - ./fluxvla-engine.md
   - ../overview/collab-wm-12-papers-technology-map.md
+original:
+  - ../../sources/papers/industrialvla-bench_arxiv_2609_25562.md
 sources:
   - ../../sources/papers/industrialvla-bench_arxiv_2609_25562.md
   - ../../sources/repos/industrialvla_bench.md
@@ -75,6 +77,8 @@ sequenceDiagram
 
 ## 实验与评测
 
+**原文证据核对：** 表 3 Robust Avg. 只汇总六项非语言扰动；语言专测看表 4 LIBERO-Para，表 3 Language 不池化。NR/PV 行是暂定证据。
+
 - 官方仓库含环境、启动脚本、逐种子结果与延迟/显存日志；权重与部分仿真资产需按各项目说明下载。
 - **读法：** 索引级摘要；逐项对照与 baseline 以原文 PDF 为准。
 
@@ -89,6 +93,14 @@ sequenceDiagram
 1. 开源边界：**已开源** — 以项目页实际链接为准（入库日 2026-09-23）。
 2. 核心机制：三套件分轴评测；每任务 3 随机种子；protocol-faithful / near-reproduction / pending-verification …
 3. 部署前核对任务协议与硬件条件，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+复测固定 checkpoint、三个 run 种子和环境预算；将平均墙钟推理耗时、峰显存、模拟成功率分列。
+
+## 局限与风险
+
+只覆盖特选六个 checkpoint 和模拟任务，清洁条件总分差仅 1.58 个百分点，不能直接定义真实产线排序。
 
 ## 关联页面
 

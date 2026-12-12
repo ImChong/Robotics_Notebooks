@@ -2,15 +2,17 @@
 type: entity
 tags: [paper, robotics, robot-learning, nvidia, ucsd]
 status: complete
-updated: 2026-11-08
+updated: 2026-12-12
 project_id: asena-self-evolving-agents
 project: https://research.nvidia.com/labs/gear/asena/
 arxiv: "2609.39207"
 related:
+  - ../tasks/vision-language-navigation.md
   - ../overview/humanoid-motion-intelligence-day5-world-models-decision.md
   - ../methods/generative-world-models.md
   - ./paper-embodied-evo-coding-agent.md
   - ./rax-scaling-online-exploration.md
+original: ../../sources/papers/asena_arxiv_2609_39207.md
 sources:
   - ../../sources/papers/asena_arxiv_2609_39207.md
   - ../../sources/sites/asena-nvidia-gear.md
@@ -21,6 +23,10 @@ summary: "ASENA让 coding agent 通过受监督 robot harness 编程、检查并
 # ASENA：让具身 Agent 编写、验证并复用机器人程序
 
 ASENA 把 coding agent 接入人形机器人的观测、计算、运动执行和任务记录。Agent 可编写并调整程序，把导航、抓取、全身动作和用户交互组合为长程任务；安全校验与操作者批准约束真机执行。ASENA-VLN 是可选的导航策略，工作区可从执行经验中改进，模型权重保持固定。
+
+## 一句话定义
+
+将现有闭环任务组织成可检查、可执行并可复用的工作区，区分工作区更新和模型权重更新。
 
 ## 英文缩写速查
 
@@ -128,6 +134,10 @@ ASENA-VLN 基于 Qwen3-VL-4B-Instruct，读取最多 8 帧前向 RGB 历史与�
 4. R2R / RxR 的 10 轮改进基于重复的 100 项任务和模拟器反馈，不能视作未见任务的真机泛化结论。
 5. G1 展示覆盖搜索、检查、手势与物体交接，但可靠性、任务时长与安全仍是部署瓶颈。
 6. Thor 量化性能数字来自早期 checkpoint 的补充测试；官方项目页目前未提供可复现代码或权重下载入口。
+
+### 原文评测口径
+
+独立 ASENA-VLN-4B 的 R2R SR/SPL 为 68.7/64.2，RxR 为 70.2/59.7；后者低于表内 Qwen-RobotNav-4B 的 71.3/61.5，不能说所有导航指标领先。
 
 ## 关联页面
 

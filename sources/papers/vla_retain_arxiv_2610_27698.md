@@ -1,5 +1,11 @@
 # VLA-Retain（arXiv:2610.27698）
 
+- **原文版本：** [arXiv:2610.27698v1 PDF](https://arxiv.org/pdf/2610.27698v1)
+- **核对范围：** 22 页原文；重点 §3–6、表 2–3、附录 E 的成对聚类自举及附录配置。
+- **通读：** 已完成
+
+**复核要点：** 同测 10,030 个 LIBERO-Plus 回合。表 3 中相机视角调优使 InternVLA-A1.5 目标轴 +2.6 pp、最差非目标轴 −12.4 pp、总体 −4.2 pp。
+
 > 来源归档（paper）
 
 - **标题：** VLA-Retain: Benchmarking Cross-Dimension Effects of Vision Tuning in VLAs

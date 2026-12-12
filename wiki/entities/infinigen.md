@@ -13,11 +13,15 @@ tags:
   - open-source
 status: complete
 topic: [simulation, teleop-data]
-updated: 2026-10-17
+updated: 2026-12-12
 related:
   - ./3dgenstudio.md
   - ./paper-grail.md
   - ./paper-homeworld-whole-home-scene-generation.md
+  - ../methods/robot-simulation-scene-generation.md
+  - ../tasks/manipulation.md
+original:
+  - ../../sources/repos/infinigen.md
 sources:
   - ../../sources/sites/infinigen.md
   - ../../sources/repos/infinigen.md
@@ -26,6 +30,10 @@ summary: "Infinigen V2 是普林斯顿视觉与学习实验室开源的 Blender/
 
 # Infinigen V2
 **程序化 3D 场景生成**：Infinigen V2 是 Princeton Vision & Learning Lab 开源的 Blender/Python 工具，通过可组合的程序化生成器构造多样化场景、物体与材质，并输出可继续编辑、渲染或转换的 3D 场景。
+
+## 一句话定义
+
+Infinigen 是程序化 3D 场景与资产生成器，通过受控随机性组合几何、材质和渲染/导出步骤。
 
 ## 英文缩写速查
 
@@ -36,7 +44,7 @@ summary: "Infinigen V2 是普林斯顿视觉与学习实验室开源的 Blender/
 | GT | Ground Truth | 程序化场景可提供可控的场景信息，适合构造带标注的视觉数据 |
 | USD | Universal Scene Description | 一种可供 3D 与仿真工具交换场景的格式；官方文档列有外部格式导出 |
 
-## 为什么对机器人仿真重要
+## 为什么重要
 
 机器人策略训练和评测经常需要大量不同的房间布局、物体外观与光照条件。Infinigen 把这类场景变化编码为生成器和参数，而不是依赖手工搭建每个场景，因此可以为合成视觉数据、感知训练和仿真场景原型提供可复现的输入。
 
@@ -61,6 +69,8 @@ summary: "Infinigen V2 是普林斯顿视觉与学习实验室开源的 Blender/
 程序化生成带来的变化与生成器、配置和随机种子有关，适合构造可控的场景多样性；它本身不意味着每个生成场景都具有经物理验证的碰撞体、质量参数或机器人可执行任务。截图中的「一分钟生成」属于社媒介绍，本次没有查到对应的官方性能基准，运行时间应以具体配置和硬件实测为准。
 
 ## 工程实践
+
+**固定版本核对。** [3a33ea71](https://github.com/princeton-vl/infinigen/tree/3a33ea7191a9cece395eb572ee6136643b3c2a80)：V2 generate.py 先解析命名生成器，再由 execute_generators 执行管线；渲染/导出是管线步骤，不是物理接触验证。与早期 Infinigen Nature/Indoors 用法不要混用。
 
 | 项目 | 建议 |
 |------|------|

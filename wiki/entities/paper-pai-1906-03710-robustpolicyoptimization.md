@@ -2,43 +2,40 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper, paper]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2212.07536"
-summary: "Robust Policy Optimization (RPO)：对 PPO 的高斯策略均值扰动以维持策略熵、改善探索的策略梯度方法（Rahman & Xue, 2022）。"
+summary: "rollout 与 PPO 相同按策略采样动作；在更新时对均值添加均匀扰动，再给已采样动作计算更新中的概率。它不是每次部署执行动作时加同一个噪声，也不是给采样回报重加权。"
 related:
-  - ../entities/awesome-physical-ai-natnew.md
+  - ../methods/ppo.md
+  - ../methods/policy-optimization.md
   - ../overview/awesome-physical-ai-technology-map.md
   - ../concepts/sim2real.md
-  - ../methods/vla.md
 sources:
+  - ../../sources/papers/primary_pai_2212_07536.md
   - ../../sources/papers/pai_awesome_1906_03710_robust-policy-optimization.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original:
+  - ../../sources/papers/primary_pai_2212_07536.md
 ---
 
-# Robust Policy Optimization
-
-**Robust Policy Optimization** 收录于 awesome-physical-ai（natnew）**第 318/384** 条，分组 **Safety & Robustness**。本页是 **清单索引**：给出它在清单中的位置与官方入口，细节以官方文档 / 原文为准。
+# Robust Policy Optimization · RPO：在 PPO 策略更新中扰动动作分布均值
 
 ## 一句话定义
 
-Robust Policy Optimization (RPO)：对 PPO 的高斯策略均值扰动以维持策略熵、改善探索的策略梯度方法（Rahman & Xue, 2022）。
+rollout 与 PPO 相同按策略采样动作；在更新时对均值添加均匀扰动，再给已采样动作计算更新中的概率。它不是每次部署执行动作时加同一个噪声，也不是给采样回报重加权。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| PAI | Physical AI | 具身/物理智能策展主题 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| RFM | Robotics Foundation Model | 机器人基础模型 |
-| Sim2Real | Simulation to Real | 仿真到真机迁移 |
+| 缩写或术语 | 含义 |
+|---|---|
+| RPO | Robust Policy Optimization，鲁棒策略优化 |
+| PPO | Proximal Policy Optimization，近端策略优化 |
 
 ## 为什么重要
 
-- Robust Policy Optimization (RPO)：对 PPO 的高斯策略均值扰动以维持策略熵、改善探索的策略梯度方法（Rahman & Xue, 2022）。
-- 想横向对照同一分组的其他工作，可以从 [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md) 逐条展开。
-- 两份清单合并去重：同一条目只有这一页，出处见下方「参考来源」。
+对更新的动作分布施加扰动，可以独立于部署采样研究策略是否过早收窄。
 
 ## 流程总览
 
@@ -54,78 +51,46 @@ flowchart TD
   H --> B
 ```
 
-图依据：论文 §3 与 Algorithm 1（采集阶段第 2-10 行用标准高斯采样，更新阶段第 11-18 行用扰动均值计算 logp）。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 318/384 |
-| 分组 | Safety & Robustness |
-| 来源清单 | natnew |
-| 主链接 | <https://arxiv.org/abs/2212.07536> |
-| arXiv | 2212.07536 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Robust Policy Optimization (RPO)：对 PPO 的高斯策略均值扰动以维持策略熵、改善探索的策略梯度方法（Rahman & Xue, 2022）。
-
-本页不复述论文公式与完整实验表；工程落地请回到原文 / 项目页，并对照站内 VLA、Sim2Real 或任务页。
+图依据：Algorithm 1、DMC 与 Gym 连续控制对照、附录的扰动尺度与超参数。这是论文方法图，不是源码运行时序图。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2212.07536) 为准。
-- 横向对照请回到 [技术地图](../overview/awesome-physical-ai-technology-map.md) 同分组条目。
+论文比较多套连续控制基准，DMC、Gym、PyBullet 和 Isaac Gym 的各任务结果必须按环境和协议读取；结果整体不能当作真机鲁棒证据。
+
+## 工程实践
+
+锁定 PPO 其他超参数、动作分布与种子，只消融更新端的均值扰动及尺度，再同时报告最终回报和收敛过程。
+
+## 局限与复现状态
+
+本页归档匹配 2212.07536v1；旧路径数字保留作为稳定 ID。CleanRL 的 RPO 是可参考实现，不当作论文实验固定版本。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比，只给出清单坐标。
-- 与站内 **深度论文实体** 的分界：深度页承载机构、实验表与源码运行时序；本页只承载清单导读锚点。同一 arXiv 若已存在深度页，应以深度页为准。
-- 两份同名清单可能对同一工作给出不同链接（项目页 / arXiv / GitHub）；以本页主链接与技术地图为准。
+普通分布平均回报与强调不利环境的鲁棒目标不同，改善尾部不意味着每个配置平均表现都更好。
 
 ## 结论
 
-**这一页能给你的是「Robust Policy Optimization」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-1. **策展坐标** — 分组 **Safety & Robustness**，来源 natnew。
-2. **适用边界** — 本页不能替代原文 PDF / 官方文档；开源状态以项目页实际链接为准。
-3. **以深读页为准** — 若站内已有这篇的深读页，以那一页为准；本页只是清单入口。
-4. **怎么深读** — 要深读这篇，建议直接从原文入手。
-
-## 源码运行时序图
-
-**不适用**（本页未逐仓核对 README 里的训练 / 推理入口；清单标注的仓库链接可能滞后，复现前请先打开项目页核对）。
-
-## 局限与风险
-
-- 不要把 Awesome 摘要当成完整方法证明或合规结论。
-- 同名 GitHub 仓（natnew vs aichr）条目链接可能不同；以本页主链接与技术地图为准。
-- 清单中的实验室 / 硬件 / 人物条目偶发链到错误 org，复现或引用前先打开官方页核对。
+核对扰动模型、预算和分位数，再做独立部署验证。
 
 ## 关联页面
 
-- [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
-- [PPO](../methods/ppo.md) — 延伸阅读，了解策略更新的目标与约束。
-- [awesome-physical-ai（natnew）](../entities/awesome-physical-ai-natnew.md)
-- [awesome-physical-ai（aichr）](../entities/awesome-physical-ai-aichr.md)
-- [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md)
-- [Physical AI 策展清单对比](../comparisons/awesome-physical-ai-curated-lists.md)
+- [PPO（Proximal Policy Optimization）](../methods/ppo.md)
+- [Policy Optimization](../methods/policy-optimization.md)
+- [Awesome Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md)
+- [Sim2Real](../concepts/sim2real.md)
 
 ## 参考来源
 
-- [`sources/papers/pai_awesome_1906_03710_robust-policy-optimization.md`](../../sources/papers/pai_awesome_1906_03710_robust-policy-optimization.md) — 本条目策展摘录
-- [`sources/repos/awesome-physical-ai-union-catalog.md`](../../sources/repos/awesome-physical-ai-union-catalog.md) — 双清单并集目录
-- [sources/repos/awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
-- [sources/repos/awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
-- 主链接：<https://arxiv.org/abs/2212.07536>
-- 核对（2026-11-02）：原编号 1906.03710 对应《Curiosity-Driven Multi-Criteria Hindsight Experience Replay》，已按 arXiv 官方记录更正为 2212.07536（依据：API 标题《Robust Policy Optimization in Deep Reinforcement Learning》/作者 Md Masudur Rahman, Yexiang Xue/提交日期 2022-12-14；原一句话定义「distributional-robust」与摘要不符，已按摘要改写）
-- [arXiv PDF](https://arxiv.org/pdf/2212.07536)：已通读方法部分（实验与附录以略读为准）：§1 Introduction、§2 Preliminaries and Problem Settings、§3 Robust Policy Optimization（含 Algorithm 1）、§4.1 实验设置；§4.2 结果略读
+- [固定版本原文（PDF）](https://arxiv.org/pdf/2212.07536v1)
+- [原文核对记录](../../sources/papers/primary_pai_2212_07536.md)
+- [pai_awesome_1906_03710_robust-policy-optimization.md](../../sources/papers/pai_awesome_1906_03710_robust-policy-optimization.md)
+- [awesome-physical-ai-union-catalog.md](../../sources/repos/awesome-physical-ai-union-catalog.md)
+- [awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
+- [awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
 
 ## 推荐继续阅读
 
-- [natnew/awesome-physical-ai](https://github.com/natnew/awesome-physical-ai)
-- [aichr/awesome-physical-ai](https://github.com/aichr/awesome-physical-ai)
-- [原文 / 官方入口](https://arxiv.org/abs/2212.07536)
+- [原文摘要及版本记录](https://arxiv.org/abs/2212.07536v1)
+- [PPO（Proximal Policy Optimization）](../methods/ppo.md)
+- [Policy Optimization](../methods/policy-optimization.md)

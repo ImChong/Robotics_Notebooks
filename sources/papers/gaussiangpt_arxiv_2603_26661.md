@@ -1,5 +1,10 @@
 # GaussianGPT: Towards Autoregressive 3D Gaussian Scene Generation
 
+- **原文固定版本：** [arXiv:2603.26661v2](https://arxiv.org/html/2603.26661v2)；HTML 快照 SHA-256 e3adc7e00489fdd58b2e5e9d24a7d16e16ebe8b14635efad7095621c9506c4a9。
+- **通读：** 已完成
+- **核对范围：** v2 正文、度量定义、生成与补全表格、消融与补充材料；核对官方 train_ae.py/tokenize_dataset.py/train_gpt.py README 入口。
+- **核对发现：** Table 2 不支持所有几何指标均最优，L3DG 在部分无条件几何分布/多样性项更好。以部分场景作为已知输入的补全结果不应与无条件生成混读。
+
 > 来源归档（ingest）
 
 - **标题：** GaussianGPT: Towards Autoregressive 3D Gaussian Scene Generation

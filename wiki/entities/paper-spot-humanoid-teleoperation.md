@@ -2,18 +2,22 @@
 type: entity
 tags: [paper, humanoid, teleoperation, vr, mit]
 status: complete
-updated: 2026-09-15
+original: ../../sources/papers/spot_humanoid_teleoperation_arxiv_2609_07933.md
+updated: 2026-12-12
 arxiv: "2609.07933"
+project_id: spot-humanoid-teleoperation
+project: https://owenowl.github.io/spot/
+code: https://github.com/UMass-Embodied-AGI/SPOT-Unity
 related:
   - ../tasks/teleoperation.md
   - ../tasks/loco-manipulation.md
   - ./paper-notebook-child-a-whole-body-humanoid-teleoperation-system.md
 sources:
   - ../../sources/papers/spot_humanoid_teleoperation_arxiv_2609_07933.md
-summary: "SPOT（arXiv:2609.07933）：binocular fisheye + wide FOV stereo display; visual stabilization; viewpoint-action decoupling; operator head turn doesn；截至入库日未见官方代码。"
+summary: "SPOT（arXiv:2609.07933）：binocular fisheye + wide FOV stereo display; visual stabilization; viewpoint-action decoupling; operator head turn doesn；官方公开 Unity VR 前端。"
 ---
 
-# SPOT（arXiv:2609.07933）
+# SPOT：面向空间感知的长时人形遥操作 / SPOT: Spatial Perception-Oriented Long-Horizon Humanoid Teleoperation
 
 **SPOT**（*SPOT: Spatial Perception-Oriented Long-Horizon Humanoid Teleoperation*，[arXiv:2609.07933](https://arxiv.org/abs/2609.07933)）由 **马萨诸塞大学阿默斯特分校（UMass Amherst）；麻省理工（MIT）** 提出（公众号周更 ingest 见 [策展索引](../../sources/blogs/wechat_shenlan_weekly_humanoid_quadruped_2026-09-14.md)）。
 
@@ -38,7 +42,7 @@ SPOT：面向空间感知的长时人形机器人遥操作 — binocular fisheye
 | 项 | 内容 |
 |----|------|
 | **机构** | 马萨诸塞大学阿默斯特分校（UMass Amherst）；麻省理工（MIT） |
-| **开源** | **未见/待发布**（步骤 2.5 核查：截至 2026-09-14 无可运行官方仓库） |
+| **开源** | 作者项目页已链接公开 SPOT-Unity；单独机器人控制依赖 Genesis-Humanoid |
 
 ## 核心原理
 
@@ -57,19 +61,32 @@ flowchart LR
 
 ## 源码运行时序图
 
-**不适用** — 截至 **2026-09-14** arXiv 与常见项目页 **未见** 官方可运行代码仓库。
+[SPOT-Unity 固定提交](https://github.com/UMass-Embodied-AGI/SPOT-Unity/tree/84e743956fdbe1c98abad162565fe6de906d2352)；只绘制此仓的前端和接收器，不表示 Unity 控制器直接发送关节控制指令。未运行。
+
+```mermaid
+sequenceDiagram
+    participant P as VRStartupPanel
+    participant V as OBSReceiver 与 DomeStabilizer
+    participant I as XR 头显与手柄
+    participant U as PoseUdpSender
+    participant R as XRClient
+    P->>V: 启动双目显示与可选相机 IMU 稳定
+    P->>U: 启动姿态发送
+    loop 前端更新
+        V-->>V: 相机画面更新，按姿态稳像模式渲染
+        I-->>U: 提供跟踪姿态及手柄状态
+        U->>R: 序列化 UDP 姿态包
+        R-->>R: 解析，变换坐标并保留最新帧
+    end
+```
 
 ## 工程实践
 
-| 项 | 说明 |
-|----|------|
-| 开源状态 | 未见官方仓库；以 arXiv 为准 |
-| 复现入口 | 论文方法与超参；代码发布后再补 `sources/repos/` |
-| 部署注意 | 鱼眼标定与立体对齐；解耦映射需防止操作员迷失方向。 |
+官方 Unity 前端使用 OpenXR 读取头显与控制器，左右并排鱼眼画面贴到虚拟穹顶；相机 IMU 用于显示稳定。姿态发送目标 120 Hz、相机请求 30 FPS，不是实际端到端频率，也不是机器人控制频率。机器人训练和部署另见 README 链接的 Genesis-Humanoid。
 
 ## 实验与评测
 
-长时遥操作任务完成率、晕动评分、空间感知问卷。
+论文表 1：四项实机遥操作的平均任务时间为 19.69、7.43、9.76、11.54 s，成功率 98%–100%。开关任务的视点重新对齐为 0.39 s（普通第一视角 1.52 s）。附录 A.2 的 10 人问卷中 SPOT 视觉感知 3.4/5、舒适性 4.0/5；外视角舒适性 4.8/5，不能说 SPOT 对所有人最舒适。
 
 ## 结论
 
@@ -77,7 +94,7 @@ SPOT 通过视点-动作解耦与广 FOV 立体显示改善长时人形遥操作
 
 1. 双目鱼眼贴近机器人真实感知。
 2. 视觉稳定减轻画面抖动。
-3. 头动不驱动机器人头降低晕动。
+3. 头动不直接驱动机器人头；不将有限主观舒适性评分视为晕动风险验证。
 4. 适合长时 loco-manipulation。
 5. 硬件管线是系统核心贡献。
 
@@ -90,7 +107,7 @@ SPOT 通过视点-动作解耦与广 FOV 立体显示改善长时人形遥操作
 
 ## 局限与风险
 
-依赖定制显示与相机；网络延迟未作为主线讨论。
+论文第 6 节明确把视频端到端时延视为瓶颈，未量化对大规模下游策略学习的影响；力、触觉和声音不在本视觉方案覆盖内。主观样本和任务配置有限。
 
 ## 关联页面
 

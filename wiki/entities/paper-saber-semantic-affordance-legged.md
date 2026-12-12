@@ -6,12 +6,14 @@ tags:
   - semantics
   - rl
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 arxiv: "2609.21572"
 related:
   - ../tasks/locomotion.md
   - ../methods/reinforcement-learning.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/papers/saber-semantic-affordance-legged_arxiv_2609_21572.md
 sources:
   - ../../sources/papers/saber-semantic-affordance-legged_arxiv_2609_21572.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
@@ -62,11 +64,7 @@ flowchart TD
 
 ## 核心机制
 
-| 项 | 内容 |
-|----|------|
-| **arXiv** | [2609.21572](https://arxiv.org/abs/2609.21572) |
-| **开源** | **待发布**（步骤 2.5，2026-09-28） |
-| **方法摘要** | Semantic affordance map + signed bias in foot placement attention. |
+把几何高度及二值接触许可编码为地形 token；本体/运动指令形成查询，接触代价与相对最近足的距离共同调制注意力 logits。软偏置不是屏蔽，也没有独立足步规划器：标记单元仍可获得注意力。
 
 ## 源码运行时序图
 
@@ -74,8 +72,7 @@ flowchart TD
 
 ## 实验与评测
 
-- Unitree B2 室内外语义避踩（A*STAR/NTU，以 PDF 为准）。
-- 读法：先对齐任务设定、传感器与成功定义，再解读 headline 数字。
+表 III 为五种仿真地形等权平均（每种十次重采样，关观测噪声）。SABER 标记接触 1.04 次/回合，去注意力偏置 1.61 次，同时去接触语义、偏置和距离项则 13.51 次；成功值约 0.908、0.905、0.905，说明通常任务成功不能代替触禁率。B2 室内外使用相同检查点及融合参数，由操纵杆给定速度；有/无分割在同一砖草环境出现不同足端接触，没有统一真机成功率。
 
 ## 与其他工作对比
 
@@ -86,11 +83,19 @@ flowchart TD
 
 ## 结论
 
-**SABER 把语义接触代价注入落脚注意力。**
+在等高表面之间选择可踩区域时，单看速度或到达率会漏掉关键错误。
 
-1. 开源：**待发布**；勿凭公众号摘要臆断可复现性。
-2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
-3. 关注 arXiv 版本更新与代码发布。
+- 同时报告标记接触数、速度误差、成功和距离。
+- 比较固定的语义通道、学习偏置和相同场景的语义开关。
+- 真机按输入融合条件解读，不把演示外推到未标注危险。
+
+## 工程实践
+
+B2 使用 LiDAR 里程计与高程图、前置 RGB 分割；逐帧置信度融合并以 0.5 阈值二值化，送入对齐机身偏航的地形裁块。相机与足底不共视时先检查投影标定、时间对齐和多帧融合，不能把图上接触标签当成硬安全约束。
+
+## 局限与风险
+
+二维分割投影到 2.5D 地图依赖标定、遮挡和时延；训练给予软接触代价，在步态稳定与避踩冲突时并不保证零接触。本文不是全自主导航，也不等同工业安全认证。
 
 ## 关联页面
 

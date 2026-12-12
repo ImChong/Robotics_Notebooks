@@ -1,5 +1,10 @@
 # Humanoid Horizon 论文来源归档
 
+- **通读：** 已完成
+- **核对范围：** [arXiv 2610.08320v1](https://arxiv.org/html/2610.08320v1) §1–6、附录 A–D 及评审清单，表 1–10及参考文献；HTML 快照 SHA-256 `5902c601e0665ac7081e51394fb11a8e750cfef9a4c4b99d0548f03b6ec8eccb`。仅静态核对；未运行仿真、训练或真机。
+- **原文口径：** 表 2 的 66 个未见场景和表 1 的 350 个训练配置不能混算。SuccAll 要求两个周期连续完成且物体末态在各自目标 0.2 m 内。表 3 让各方法共用 DAgger 蒸馏协议，是可蒸馏性比较；全篇结果为仿真，论文将真机列为未来工作。
+
+
 ## 元数据
 
 - **题目：** Humanoid Horizon: Extending Task Horizon in Whole-Body Loco-Manipulation via Parallel Training, Dynamic Starting, and Reward Gating

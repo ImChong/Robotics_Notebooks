@@ -2,7 +2,7 @@
 type: method
 tags: [deep-learning, optimization, rmsprop, adaptive, training]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 summary: "RMSProp 用梯度平方的指数滑动平均归一化步长，缓解 Adagrad 学习率持续衰减问题，是 Adam 二阶矩估计的直接前驱。"
 related:
   - ./adagrad.md
@@ -13,6 +13,9 @@ related:
 sources:
   - ../../sources/papers/deep_learning_optimizers.md
   - ../../sources/books/udl_book.md
+  - ../../sources/courses/toronto-nnml-lecture-6-optimization.md
+original:
+  - ../../sources/courses/toronto-nnml-lecture-6-optimization.md
 ---
 
 # RMSProp（Root Mean Square Propagation）
@@ -21,7 +24,7 @@ sources:
 
 ## 一句话定义
 
-> 只记住「最近梯度有多大」——用滑动窗口替代 Adagrad 的永久累积，让步长不会越训越小。
+> 只记住「最近梯度有多大」——用滑动窗口替代 Adagrad 的永久累积，避免分母仅因训练步数持续累增。
 
 ## 英文缩写速查
 
@@ -33,7 +36,11 @@ sources:
 | Adam | Adaptive Moment Estimation | 在 RMSProp 基础上加一阶动量 |
 | LR | Learning Rate | 全局步长 $\eta$ |
 
-## 主要技术路线
+## 为什么重要
+
+只靠全局步长难以兼顾各坐标的梯度尺度；不同小批量的梯度绝对值也会波动。RMSProp 用近期的平方梯度标定缩放，不会像全历史累加那样只增不减。
+
+## 核心原理
 
 ### 1. 更新规则
 
@@ -64,15 +71,24 @@ $\beta$ 控制历史窗口长度；$\beta$ 接近 1 时更平滑。
 
 [Adam](./adam.md) 可视为 **RMSProp + 一阶动量 + 偏差校正** 的组合；现代实践几乎总是直接用 Adam/AdamW，但理解 RMSProp 有助于读懂 Adam 的二阶矩分支。
 
+## 主要技术路线
+
+- 基本 RMSProp 缩放各维的当前梯度；中心化变体额外估计梯度均值，不能把两者当作同一分母。
+- 动量是独立选项。先比较无动量版本再决定是否启用，避免把动量收益归于平方梯度归一化。
+
 ## 优势与局限
 
 | 优势 | 局限 |
 |------|------|
-| 解决 Adagrad 学习率消失 | 无官方唯一论文，各实现细节略有差异 |
+| 避免全历史平方和持续增长 | 无官方唯一论文，各实现细节略有差异 |
 | RNN 等非平稳目标上历史表现良好 | 已被 Adam 在多数任务取代 |
-| 实现简单、内存为一阶 | 仍依赖全局 $\eta$ 与 $\beta$ 调参 |
+| 实现简单、每个参数保存一个平方梯度统计量 | 仍依赖全局 $\eta$ 与 $\beta$ 调参 |
 
-## 在机器人中的典型应用
+## 工程实践
+
+比较不同框架的同名优化器时，先对齐 `eps` 的位置、衰减系数、中心化和动量开关，再用相同的梯度序列比较更新。固定策略训练数据与评估协议后，才把差异归因到优化器；讲义没有机器人实验。
+
+### 在机器人中的典型应用
 
 - **RNN / 时序策略**：早期 recurrent policy 训练常用 RMSProp。
 - **教学与消融**：作为 Adam 二阶矩分支的「去动量版」对照。
@@ -88,10 +104,12 @@ $\beta$ 控制历史窗口长度；$\beta$ 接近 1 时更平滑。
 
 ## 参考来源
 
+- [多伦多大学课程第 6 讲：方法与公式核对](../../sources/courses/toronto-nnml-lecture-6-optimization.md)
+
 - [Deep Learning Optimizers 论文摘录](../../sources/papers/deep_learning_optimizers.md) — Tieleman & Hinton (2012)
 - [Understanding Deep Learning (Prince, 2023)](../../sources/books/udl_book.md)
 
 ## 推荐继续阅读
 
-- [Tieleman & Hinton, RMSProp lecture slides (CSC321)](http://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf)
+- [Tieleman & Hinton, RMSProp lecture slides (CSC321)](https://www.cs.toronto.edu/~tijmen/csc321/slides/lecture_slides_lec6.pdf)
 - [PyTorch torch.optim.RMSprop](https://pytorch.org/docs/stable/generated/torch.optim.RMSprop.html)

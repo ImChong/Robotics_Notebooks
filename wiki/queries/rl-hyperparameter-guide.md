@@ -9,12 +9,14 @@ related:
   - ../tasks/locomotion.md
   - ../methods/ppo.md
   - ../methods/gae.md
+original: ../../sources/papers/ppo-sac-rl-hyperparameters-originals.md
 sources:
+  - ../../sources/papers/ppo-sac-rl-hyperparameters-originals.md
   - ../../sources/papers/policy_optimization.md
   - ../../sources/papers/reward_design.md
   - ../../sources/blogs/wechat_robotshub_ppo_locomotion_fundamentals.md
 summary: "RL 超参数调节指南（locomotion 专用）"
-updated: 2026-08-17
+updated: 2026-12-12
 ---
 
 # RL 超参数调节指南（locomotion 专用）
@@ -48,10 +50,12 @@ locomotion RL 的超参数调节与标准游戏 RL 有显著差异：仿真并�
 
 ### 核心超参数
 
+下表是工程试跑范围，不是 PPO 论文的人形默认值。先固定环境、控制周期、训练步数与并行采样数；比较效果时对齐环境步和试验预算，不能只看迭代数。
+
 | 参数 | locomotion 推荐范围 | 说明 |
 |------|------------------|------|
-| `num_envs` | 2048–8192 | 并行仿真数量，越多越稳定；受显存限制 |
-| `num_steps` | 24–64 | 每次 rollout 的步数（太短 → 高方差，太长 → 过时数据） |
+| `num_envs` | 2048–8192 | 并行仿真数量；受资源和样本相关性影响，增大不保证更稳 |
+| `num_steps` | 24–64 | 每次 rollout 的步数（影响采样跨度、bootstrap 和策略更新频率，不能仅按长短推断训练质量） |
 | `batch_size` | `num_envs × num_steps / num_minibatches` | 典型 4096–16384 |
 | `num_minibatches` | 4–8 | 每批 rollout 的 minibatch 数量 |
 | `update_epochs` | 4–10 | 每批数据的训练轮次 |
@@ -79,14 +83,18 @@ locomotion RL 的超参数调节与标准游戏 RL 有显著差异：仿真并�
 | 参数 | locomotion 推荐范围 | 说明 |
 |------|------------------|------|
 | `replay_buffer_size` | 1e6–5e6 | 样本重用率高，需要大 buffer |
-| `batch_size` | 256–4096 | SAC 对 batch_size 不敏感，可大 |
+| `batch_size` | 256–4096 | 依赖任务、更新数据比和采样预算；先用同一实验配置比较 |
 | `lr_actor/critic` | 3e-4–1e-3 | 独立学习率；critic 可稍大 |
 | `tau` (软更新) | 0.005–0.01 | target network 更新速率 |
 | `alpha` (温度) | 自动调节 | 使用自动 entropy tuning（SAC paper 推荐） |
-| `target_entropy` | `-dim(action)` | 通常取 `-action_dim`，即每维约 -1 nats |
+| `target_entropy` | `-dim(action)` | 通常取 `-action_dim`，是连续动作任务常见启发，不保证适合有不同动作归一化或控制约束的机器人 |
 | `update_frequency` | 1–4 | 每步环境交互后的梯度更新次数 |
 
 ---
+
+### 两篇原文的可比较口径
+
+PPO 的 clip 作用在新旧策略似然比的代理目标，不是 KL 硬约束或真实动作限幅；SAC 的自动温度更新是目标熵约束的对偶优化。跨控制频率比较时，若希望保持同一指数时间尺度，从旧步长换到新步长可用旧折扣的步长比次幂作起点；优势估计、截断和奖励积分还要独立核对。
 
 ## Reward 函数调参 Checklist
 
@@ -153,6 +161,7 @@ flowchart TD
 - [MDP（马尔可夫决策过程）](../formalizations/mdp.md) — RL 超参数的数学基础框架
 
 ## 参考来源
+- [PPO 与 SAC 原文及参数作用范围](../../sources/papers/ppo-sac-rl-hyperparameters-originals.md)
 - [policy_optimization.md](../../sources/papers/policy_optimization.md)
 - [reward_design.md](../../sources/papers/reward_design.md)
 - [RobotsHub：万字解析运控 PPO](../../sources/blogs/wechat_robotshub_ppo_locomotion_fundamentals.md) — $\gamma$ 与控制频率、clip fraction、value loss 陷阱

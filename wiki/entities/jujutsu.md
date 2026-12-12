@@ -4,13 +4,17 @@ project_id: jujutsu-version-control
 project: https://github.com/jj-vcs/jj
 code: https://github.com/jj-vcs/jj
 tags: [version-control, developer-tools, rust, git, open-source]
+repository_owner: jj-vcs
 status: complete
-updated: 2026-10-21
+updated: 2026-12-12
 summary: "Jujutsu（jj）是兼容 Git 存储的 Rust 版本控制工具：以可撤销操作、自动追踪工作区改动和无暂存区工作流简化版本管理，同时保留与 Git 仓库的互通能力。"
 related:
+  - ../methods/robot-software-integration.md
+  - ../methods/coding-agent-verification-loops.md
   - ../concepts/agentic-coding-software-fundamentals.md
   - ../concepts/specification-driven-development.md
   - ./gitingest.md
+original: ../../sources/repos/jj-vcs-jujutsu.md
 sources:
   - ../../sources/repos/jj-vcs-jujutsu.md
 ---
@@ -64,6 +68,8 @@ Jujutsu 源码以 Rust 实现，仓库采用 Apache-2.0 许可。GitHub stars �
 
 ## 源码运行时序图
 
+固定核对快照：[dc992fb4](https://github.com/jj-vcs/jj/tree/dc992fb4f1724141325fafdad3450d5d88c28183)。工作区快照产生一个新的提交版本；操作日志记录仓库视图，可在本地重新选择该视图。给 CLI 指定历史操作读取时不会触发默认的 working-copy 快照；恢复本地视图不会撤回已经发给 Git 远端的变更。
+
 入口：`jj commit -m "<描述>"`（`cli/src/commands/commit.rs` 的 `cmd_commit`；命令由 `cli/src/main.rs` 的 `CliRunner::init().run()` 启动，README 中的安装与用法见官方仓库）
 
 ```mermaid
@@ -83,7 +89,7 @@ sequenceDiagram
     Run->>Cmd: run_command() 分发到 Command::Commit
     Cmd->>WS: command.workspace_helper(ui)
     WS->>WS: load_workspace()，load_from_workspace() 加载 ReadonlyRepo
-    WS->>WS: snapshot_working_copy()，把工作副本文件变化记入 working-copy commit
+    WS->>WS: snapshot_working_copy()，把按配置追踪的变化记入 working-copy commit
     WS-->>Cmd: WorkspaceCommandHelper
 
     Cmd->>Tx: start_transaction()

@@ -52,3 +52,11 @@
 - [x] 论文摘要与规模表填写
 - [x] 项目页开源核查
 - [x] wiki 页面映射确认
+
+## 版本化原文复核
+
+- **原文：** <https://openaccess.thecvf.com/content/CVPR2026/papers/Dabrowski_HUMAPS-4D_A_Multimodal_Dataset_for_HUman_Motion_Analysis_with_Physiological_CVPR_2026_paper.pdf>
+- **核对范围：** CVF 正式论文全文，§3 数据、§4 的两项基准与表 1–3。
+- **通读：** 已完成
+
+区分留一被试动作分类与足底压力推断姿态的协议；后者表 3 明确表明全身预测仍离真值较远，不能当成不依赖动捕的等价重定向来源。

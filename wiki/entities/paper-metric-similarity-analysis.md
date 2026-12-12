@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [paper, interpretability, representation-learning, riemannian-geometry, neurips]
-status: draft
-updated: 2026-12-09
+status: complete
+updated: 2026-12-12
 project_id: metric-similarity-analysis-2603-28764
 arxiv: "2603.28764"
 venue: NeurIPS 2026
@@ -66,11 +66,13 @@ flowchart LR
 
 ## 源码运行时序图
 
-**暂缺。** 附录 A2.1 给出求积、蒙特卡洛伪代码和作者拟发布的 PyTorch/JAX 包；未核实作者可公开下载的可运行源码，因此上图只画数学算法，不把第三方复现当作论文实验源码。
+**不适用（未核实官方可运行实现）。** [附录 A2.1](https://arxiv.org/html/2603.28764v2#A2.SS1) 给出求积和蒙特卡洛伪代码，并说明拟发布 PyTorch/JAX 包；[作者项目介绍](https://sites.google.com/view/arthur-pellegrino/home)链接论文，未提供程序入口。本页完成的是论文阅读与推导核对，上图不是源码时序；不把第三方实现等同于论文实验代码。
 
 ## 工程实践
 
 把扰动设计成有物理意义的低维切片，例如同一批场景绕两个已标定轴变化。报告切片参数、采样权重、秩与条件数，并同时画局部距离分布；对秩亏点单独报告处理方式，不能将正则化过的数字等同于原理论保证。把任务误差和激活相似度保留为对照；若迁移到[扩散策略](../methods/diffusion-policy.md)，先说明比较的是生成分布或隐藏层，而不是闭环机器人表现。
+
+可先以两个二维线性映射验算实现。若对照度量为单位阵，比较度量为对角矩阵 $\operatorname{diag}(4,1)$，谱比距离应为 $1-\sqrt{1/4}=0.5$；改成 $4I$ 时应为零，即使长度尺度已经改变。这两个例子分别检查方向性伸缩和等比例缩放，并非论文实验的复现。
 
 ## 实验与评测
 

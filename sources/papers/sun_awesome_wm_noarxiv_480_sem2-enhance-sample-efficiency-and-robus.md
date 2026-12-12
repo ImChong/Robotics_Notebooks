@@ -1,6 +1,4 @@
 # SEM2: Enhance Sample Efficiency and Robustness of End-to-End Urban Autonomous Driving via Semantic Masked World Model
-- **核对范围：** 该条目无可用开放全文 PDF 或受付费墙/反爬限制，仅保留清单级检索线索与摘要说明。
-- **通读：** 未完成
 
 > 来源归档（sun254667 Awesome 策展索引级）
 
@@ -29,3 +27,12 @@
 
 - 实体页：[`wiki/entities/paper-sa-wm-480-sem2-enhance-sample-efficiency-and-robustness-of.md`](../../wiki/entities/paper-sa-wm-480-sem2-enhance-sample-efficiency-and-robustness-of.md)
 - 列表实体：[`wiki/entities/awesome-world-models.md`](../../wiki/entities/awesome-world-models.md)
+
+## 固定原文复核 · 2026-12-12
+
+- **原文：** <https://arxiv.org/pdf/2210.04017v4>
+- **核对范围：** 语义滤波与多源采样、CARLA Town 3 协议、表 I–II 与噪声实验。
+- **通读：** 已完成
+
+- **结果边界：** Town 3 随机路段成功率为 SEM2 79.7±2.6%、去多源 64.7±2.9%、DreamerV2 51.0±2.9%；选定路口是另一场评测，不能合并分母。
+- **复核注意：** 结果来自仿真；未验证公共道路驾驶。训练引入额外语义监督，不能简单归因于扩大采样量。

@@ -14,6 +14,8 @@ related:
   - ../methods/generative-world-models.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original:
+  - ../../sources/papers/worldbridge_arxiv_2610_40748.md
 sources:
   - ../../sources/papers/worldbridge_arxiv_2610_40748.md
   - ../../sources/sites/worldbridge.md
@@ -66,6 +68,8 @@ flowchart LR
 
 ## 实验与评测
 
+**原文核对：** 表 2 固定域内数据，增加 550 个域外视频而不增加域外动作标签使 OOD 成功率 25.07%→55.90%；再加每任务 1 条动作示范达到 70.70%。
+
 - 公众号转述：其迁移实验区分仅增加任务视频与再增加少量动作标签，避免混淆监督条件。
 - **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
 
@@ -80,6 +84,14 @@ flowchart LR
 1. 开源边界：**项目页未列 GitHub** — 项目页 HTTP 200，未见 GitHub 链接或 coming soon 字样。
 2. 核心机制：WorldBridge 分开建模视频和动作专家，用结构化注意力连接二者。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+复测先冻结域内数据与分割，再单独增加域外视频或域外动作标签；测部署时应把表 8 热机模型调用耗时和实际处理通信频率分开报告。
+
+## 局限与风险
+
+同任务的域外视频不等于策略完全没接触该任务；数据构成、平台和执行路径都影响结果，仿真消融不等于真机同幅增益。
 
 ## 关联页面
 

@@ -26,3 +26,12 @@
 **对 wiki 的映射**
 
 - [paper-task-progress-tracking-errors-recovery-benchmark](../../wiki/entities/paper-task-progress-tracking-errors-recovery-benchmark.md)
+
+## 固定原文复核 · 2026-12-12
+
+- **原文：** <https://arxiv.org/html/2610.39125v1>
+- **核对范围：** HTML v1 全文，ReSTEP 分层轨迹标注、REMORA 方法、表 1–2 及对照。
+- **通读：** 已完成
+
+- **结果边界：** 表 1 的 mistake 表示轨迹含错误标注，ReSTEP 所有收录轨迹最终完成任务，不是成功/失败均衡分类集。REMORA 在 D1 表 2 的 S 为 4.181；A5 为 3.915，不能说所有指标最优。
+- **复核注意：** 不覆盖永久失败的分布；高时间相关只表明排序拟合，不能推出能监督任意长任务。

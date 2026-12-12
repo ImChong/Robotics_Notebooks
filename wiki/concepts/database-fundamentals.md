@@ -8,7 +8,9 @@ related:
   - ./message-queue-reliability.md
   - ./distributed-systems-basics.md
   - ../overview/hub-systems-engineering.md
+original: ../../sources/sites/postgresql-18-transaction-isolation.md
 sources:
+  - ../../sources/sites/postgresql-18-transaction-isolation.md
   - ../../sources/sites/systems_engineering_data_distributed_primary_refs.md
 summary: "数据库基础（索引、事务、锁、隔离级别、复制、分片）：服务机器人实验元数据、遥测与队级数据面，而非 1 kHz 运控环。"
 ---
@@ -43,6 +45,8 @@ summary: "数据库基础（索引、事务、锁、隔离级别、复制、分�
 5. **分片**：按 `robot_id` / 时间范围切分；跨分片事务尽量避免。
 
 ## 工程实践
+
+**隔离应按业务不变量验收。** 在 [PostgreSQL 18 官方隔离级别](../../sources/sites/postgresql-18-transaction-isolation.md) 中，Read Committed 下两个普通 SELECT 可能看到不同快照，Repeatable Read 下仍可出现跨行的序列化异常。比如两个训练 Job 都在检查「仅允许一个 active 版本」后更新不同版本行；用单独的唯一约束表达这一不变量，或在可串行化事务中处理 SQLSTATE 40001 并重跑完整事务。不要把一次 SQL 重试或未经确认的外部事件发布视为等价。
 
 - **元数据**（实验、模型版本）：强一致 OLTP（如 PostgreSQL）。
 - **高频遥测**：写入消息队列或时序库，DB 只存降采样与标注。

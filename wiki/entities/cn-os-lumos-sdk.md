@@ -1,8 +1,8 @@
 ---
 type: entity
-tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+tags: [repo, china-embodied-opensource, project]
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/lumos_sdk.md
-summary: "鹿明机器人 开源项目 lumos_sdk（SDK/驱动）：提供鹿明机器人C++集成接口，使状态、设备与控制功能接入上层系统。…"
+summary: "提供基于 LCM 的状态读写和示例。Python Nix 状态工具接收异步状态并有独立的等候逻辑。"
 institutions:
   - lumos
+original:
+  - ../../sources/repos/lumos_sdk.md
 ---
 
-# lumos_sdk
+# Lumos SDK｜鹿明机器人设备接口
 
 ## 一句话定义
 
-**lumos_sdk** 是 [鹿明机器人](https://github.com/LumosRobot) 公开的 **SDK/驱动** 开源项目：提供鹿明机器人C++集成接口，使状态、设备与控制功能接入上层系统。
+提供基于 LCM 的状态读写和示例。Python Nix 状态工具接收异步状态并有独立的等候逻辑。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| SDK | Software Development Kit | 软件接口和开发示例 |
+| API | Application Programming Interface | 主机程序调用接口 |
+| LCM | Lightweight Communications and Marshalling | 状态和控制消息总线 |
 
 ## 为什么重要
 
+发布期望状态和收到同一状态反馈并不同时发生。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第一层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+开发端构建 LCM 客户端并订阅状态，状态消息经解码供命令行观察；等待过程独立判断目标状态及超时。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `lumos_sdk` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+区分设备状态、关节命令和诊断工具，先核对工具采用的消息定义、适配平台和接口版本。
+
+固定 [源码快照](https://github.com/LumosRobot/lumos_sdk/tree/43c2a801876ef40548689abc14d980d081cbde9a) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+未验证状态切换抖动、模型表现或实时保证；公开仓库内容不可自动视为允许复制分发。
+
+许可：固定快照根目录未找到许可，不以公开可见推断再分发许可。 本次仅静态核对。
 
 ## 源码运行时序图
 
@@ -104,7 +108,7 @@ sequenceDiagram
 - [lumos_sdk 源码归档](../../sources/repos/lumos_sdk.md)（<https://github.com/LumosRobot/lumos_sdk>）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-- 源码核对（2026-11-02）：LumosRobot/lumos_sdk@43c2a80，读过 README.md、CMakeLists.txt、src/sdk_robot_manager.cpp、example/nix_joint_cmd.cpp、python/nix_debug_state.py、python/nix_robot_state.py、python/nix_joint_cmd.py；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 ## 推荐继续阅读
 

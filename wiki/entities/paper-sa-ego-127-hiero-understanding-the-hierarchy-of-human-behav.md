@@ -3,8 +3,9 @@ type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
 updated: 2026-10-06
+arxiv: "2505.12911"
 venue: "ICCV 2025"
-summary: "提出基于 Graph U-Net 思想的弱监督层次化视频图编码–解码框架 HiERO，通过时序编码器与谱聚类功能线程解码器（Cut & Match）从无剧本旁白视频中涌现长程步骤结构，在 EgoProceL 零样本超越全监督/OPEL +12.5% F1（ICCV 2025）。"
+summary: "提出基于 Graph U-Net 思想的弱监督层次化视频图编码–解码框架 HiERO，通过时序编码器与谱聚类功能线程解码器（Cut & Match）从无剧本旁白视频中涌现长程步骤结构，在 EgoProceL 零样本超过论文表 2 列出的 OPEL +12.5 个百分点 F1（ICCV 2025）。"
 related:
   - ../entities/awesome-egocentric-vision.md
   - ../overview/sun-awesome-ego-technology-map.md
@@ -20,7 +21,7 @@ sources:
   - ../../sources/repos/awesome-egocentric-vision.md
 ---
 
-# HiERO
+# HiERO：通过人类活动的层级结构理解第一人称视频
 
 **HiERO: Understanding the Hierarchy of Human Behavior Enhances Reasoning on Egocentric Videos** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 127/249** 篇，分组 **292 Procedural Learning**。本页基于 ICCV 2025 原文全文（`arXiv:2505.12911v1`）完成结构化精读升级。
 
@@ -52,7 +53,7 @@ sources:
 | 分组 | 292 Procedural Learning |
 | 作者与机构 | Simone Alberto Peirone, Francesca Pistilli, Giuseppe Averta（Politecnico di Torino） |
 | 出处 | ICCV 2025 · `arXiv:2505.12911v1` |
-| 论文 / 代码 | <https://github.com/facebookresearch/hiero> · 原文项目页 <https://github.com/sapeirone/HiERO> |
+| 论文 / 代码 | [作者论文](https://arxiv.org/abs/2505.12911) · [官方实现](https://github.com/sapeirone/HiERO/tree/1b56b0d31f7e2176ff3286d11868380ee6a09186) |
 
 ## 核心机制（归纳）
 
@@ -94,7 +95,7 @@ flowchart LR
 - **零样本过程学习（EgoProceL 16 项任务 / 62 小时，固定 $k=7$，Table 2）**：
   - 既有方法均值（F1 / IoU）：`CnC` **22.0 / 10.7**、`GPL` **25.6 / 13.9**、前 SOTA `OPEL (NeurIPS'24)` **32.0 / 16.3**。
   - 直接谱聚类基线：`Omnivore` **39.1 / 22.0**、`EgoVLP` **40.0 / 21.9**。
-  - **HiERO（零样本）**：`HiERO (Omnivore)` **44.0 F1 / 24.5 IoU**；`HiERO (EgoVLP)` **44.5 F1 / 25.3 IoU**，超越 OPEL 达 **+12.5% F1**（超越 EgoVLP 基线 +4.5% F1）。
+  - **HiERO（零样本）**：`HiERO (Omnivore)` **44.0 F1 / 24.5 IoU**；`HiERO (EgoVLP)` **44.5 F1 / 25.3 IoU**，超越 OPEL 达 **+12.5 个百分点 F1**（超越 EgoVLP 基线 +4.5 个百分点 F1）。
 - **Ego4D Goal-Step 步骤定位与检索（Tables 3 & 4）**：
   - **Step Grounding（Table 3）**：零样本 `HiERO (EgoVLP)` 达 **11.57 R@1 / 27.41 R@5**（@0.3）与 **7.87 / 18.70**（@0.5），超越零样本 EgoVLP（10.73 / 24.70）且 Top-5 Recall 反超全监督 EgoVLP（25.91）与全监督 Omnivore（19.99）；有监督 VSLNet + `HiERO (EgoVLP)` 达 **15.64 R@1 / 26.01 R@5**（@0.3）。
   - **Step Localization（Table 4，mAP@0.1–0.5 均值）**：零样本 `HiERO (EgoVLP)` **8.7 Avg mAP**（vs 零样本 EgoVLP 8.3）；有监督 ActionFormer + `HiERO (EgoVLP)` **12.0 Avg mAP**（vs EgoVLP 11.1、Omnivore 10.3；EgoOnly 13.6）。
@@ -110,20 +111,33 @@ flowchart LR
 
 ## 结论
 
-**HiERO 证明了利用「局部时序图卷积 + 谱聚类功能线程重组」的层次化编码–解码结构，仅靠无剧本旁白的弱监督对齐即可学到超越单片段视觉–语言骨干的长程过程表征，在 EgoProceL 零样本过程学习中取得 +12.5% F1 的显著跃升，并全面增强 EgoMCQ、EgoNLQ 与 Goal-Step 任务。**
+**HiERO 证明了利用「局部时序图卷积 + 谱聚类功能线程重组」的层次化编码–解码结构，仅靠无剧本旁白的弱监督对齐即可学到超越单片段视觉–语言骨干的长程过程表征，在 EgoProceL 零样本过程学习中取得 +12.5 个百分点 F1 的显著跃升，并全面增强 EgoMCQ、EgoNLQ 与 Goal-Step 任务。**
 
 - **窗口级多旁白对齐优于单片段一对一对齐**：相比 EgoVLP 仅将片段与单条旁白绑定，$L_{\text{vna}}$ 在时间窗口内聚合共现动作语义，直接提升短时动作区分与长时程因果定位能力。
 - **谱聚类连接非连续功能线程优于普通 K-Means**：Cut & Match 基于归一化图拉普拉斯的谱分区能把时间间隔远但功能同源的操作（如间歇翻炒/备菜）聚入同一线程子图推理，且无重叠聚类天然省去 Soft-NMS。
 - **轻量插拔、算力友好**：基于预提取冻结特征训练仅需 **<20 GPU 小时**，可直接增强 Omnivore、EgoVLP 或 LaViLa 等既有视觉–语言主干；若原骨干无文本编码器（如 Omnivore），全微调 DistilBERT 文本塔（90.3/53.3）显著优于冻结（84.2/46.0）或 LoRA（88.2/49.7）。
-- **开源与适用边界**：官方实现发布于 <https://github.com/sapeirone/HiERO>（及清单入口 <https://github.com/facebookresearch/hiero>）；但在步骤粒度歧义较强或超短视频片段（需关闭线程聚类并扩充上下文窗）场景下仍存局限。
+- **开源与适用边界**：官方实现发布于 <https://github.com/sapeirone/HiERO>；但在步骤粒度歧义较强或超短视频片段（需关闭线程聚类并扩充上下文窗）场景下仍存局限。
 
 ## 工程实践
 
-- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+- [官方仓库固定快照](https://github.com/sapeirone/HiERO/tree/1b56b0d31f7e2176ff3286d11868380ee6a09186) 为 MIT，包含 EgoClip/EgoMCQ 训练和验证代码以及 EgoProceL、Goal-Step 分支脚本。训练入口 `train.py` 和验证入口 `validate.py` 均依赖 Hydra 配置与准备好的数据/视觉特征；EgoVLP 配置还需另下载冻结文本编码器。下图只描述 EgoMCQ，不代指论文其余评测，也未实际运行模型。
 
-### 源码运行时序图
+### 源码运行时序图（EgoMCQ）
 
-**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
+```mermaid
+sequenceDiagram
+    participant U as validate.py
+    participant D as EgoMCQ 数据与特征
+    participant H as HiERO 与任务头
+    participant M as intra/inter 准确率
+    U->>U: Hydra 配置与 resume_from 加载权重
+    U->>D: 构造数据集与 batch size=1 的 DataLoader
+    loop 每条题目
+        D->>H: 批处理候选片段图并计算图嵌入
+        H->>H: 选 depth=0 中心节点，与文本编码求余弦相似度
+        H->>M: argmax 与答案比对，按类型分组累计
+    end
+```
 
 ## 常见误区或局限
 
@@ -139,12 +153,12 @@ flowchart LR
 
 ## 参考来源
 
-- [`sources/papers/sun_awesome_ego_noarxiv_127_hiero-understanding-the-hierarchy-of-hum.md`](../../sources/papers/sun_awesome_ego_noarxiv_127_hiero-understanding-the-hierarchy-of-hum.md) — 本条目策展摘录
+- [`sources/papers/sun_awesome_ego_noarxiv_127_hiero-understanding-the-hierarchy-of-hum.md`](../../sources/papers/sun_awesome_ego_noarxiv_127_hiero-understanding-the-hierarchy-of-hum.md) — 策展定位与已核对全文
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
 - [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)
-- 论文：<https://github.com/facebookresearch/hiero>
+- 论文：<https://arxiv.org/abs/2505.12911>
 
 ## 推荐继续阅读
 
 - [Awesome Egocentric Vision 仓库](https://github.com/sun254667/awesome-egocentric-vision)
-- [原文](https://github.com/facebookresearch/hiero)
+- [原文](https://arxiv.org/abs/2505.12911)

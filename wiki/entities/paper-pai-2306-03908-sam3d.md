@@ -2,44 +2,40 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper, paper]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2306.03908"
-summary: "Segment Anything in 3D scenes."
+summary: "逐帧用 SAM 生成二维掩码，结合深度和相机位姿反投影，再按共有点的分组重叠自底向上合并临近帧；可与依据几何法向的过分割组合。输出是三维组 ID，不是预设语义类别。"
 related:
-  - ../entities/awesome-physical-ai-aichr.md
+  - ../methods/fcn-semantic-segmentation.md
+  - ../methods/robot-simulation-scene-generation.md
   - ../overview/awesome-physical-ai-technology-map.md
-  - ../methods/vla.md
   - ../concepts/sim2real.md
-  - ./paper-genia-arxiv-2610-12388.md
 sources:
+  - ../../sources/papers/primary_pai_2306_03908.md
   - ../../sources/papers/pai_awesome_2306_03908_sam-3d.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original:
+  - ../../sources/papers/primary_pai_2306_03908.md
 ---
 
-# SAM 3D
-
-**SAM 3D** 收录于 awesome-physical-ai（aichr）**第 008/384** 条，分组 **3D Computer Vision**。本页是 **清单索引**：给出它在清单中的位置与官方入口，细节以官方文档 / 原文为准。
+# SAM 3D · SAM3D：将多视角二维掩码融为三维实例分组
 
 ## 一句话定义
 
-Segment Anything in 3D scenes.
+逐帧用 SAM 生成二维掩码，结合深度和相机位姿反投影，再按共有点的分组重叠自底向上合并临近帧；可与依据几何法向的过分割组合。输出是三维组 ID，不是预设语义类别。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| PAI | Physical AI | 具身/物理智能策展主题 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| RFM | Robotics Foundation Model | 机器人基础模型 |
-| Sim2Real | Simulation to Real | 仿真到真机迁移 |
+| 缩写或术语 | 含义 |
+|---|---|
+| SAM | Segment Anything Model，通用图像分割模型 |
+| RGB-D | RGB and Depth，彩色与深度图 |
 
 ## 为什么重要
 
-- Segment Anything in 3D scenes.
-- 想横向对照同一分组的其他工作，可以从 [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md) 逐条展开。
-- 两份清单合并去重：同一条目只有这一页，出处见下方「参考来源」。
+来自预训练二维模型的边界知识可以迁移到几何点云，而无需从头训练三维语义分割器。
 
 ## 流程总览
 
@@ -59,81 +55,67 @@ flowchart TD
     ENS --> OUT["SAM3D (ensembled) 最终 3D 实例分割"]
 ```
 
-图依据：论文 §2 / Fig.2–Fig.4
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 008/384 |
-| 分组 | 3D Computer Vision |
-| 来源清单 | aichr |
-| 主链接 | <https://arxiv.org/abs/2306.03908> |
-| arXiv | 2306.03908 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Segment Anything in 3D scenes.
-
-本页不复述论文公式与完整实验表；工程落地请回到原文 / 项目页，并对照站内 VLA、Sim2Real 或任务页。
+图依据：§2.1–2.4、图 1–5 与 §3–4。这是论文方法图，不是源码运行时序图。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2306.03908) 为准。
-- 横向对照请回到 [技术地图](../overview/awesome-physical-ai-technology-map.md) 同分组条目。
+论文在 ScanNet 场景给出定性结果，图 5 展示不同尺度的实例掩码；颜色只是组 ID。没有按该图推算语义 mIoU，不能把更细掩码等同于更高任务成功率。
 
-## 与其他工作对比
+## 工程实践
 
-- 本页 **不做** 与具体基线的逐项数值对比，只给出清单坐标。
-- 与站内 **深度论文实体** 的分界：深度页承载机构、实验表与源码运行时序；本页只承载清单导读锚点。同一 arXiv 若已存在深度页，应以深度页为准。
-- 两份同名清单可能对同一工作给出不同链接（项目页 / arXiv / GitHub）；以本页主链接与技术地图为准。
-
-## 后续生成式重建
-
-- [GenIA](./paper-genia-arxiv-2610-12388.md) 以冻结的 SAM 3D 先验为基础，在测试时加入几何、可见性和渲染约束，将单图生成式重建扩展到多视图与动态输入；它是 SAM 3D 先验的输入对齐扩展，不是本策展条目的同名论文。
-
-## 结论
-
-**这一页能给你的是「SAM 3D」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-1. **策展坐标** — 分组 **3D Computer Vision**，来源 aichr。
-2. **适用边界** — 本页不能替代原文 PDF / 官方文档；开源状态以项目页实际链接为准。
-3. **以深读页为准** — 若站内已有这篇的深读页，以那一页为准；本页只是清单入口。
-4. **怎么深读** — 要深读这篇，建议直接从原文入手。
+检查 RGB、深度、内参、外参与点云在同一坐标约定；对照射线投影落点和帧间重叠图，从几帧可人工检查的点云开始。
 
 ## 源码运行时序图
 
-**不适用**（本页未逐仓核对 README 里的训练 / 推理入口；清单标注的仓库链接可能滞后，复现前请先打开项目页核对）。
+[作者仓 sam3d.py](https://github.com/Pointcept/SegmentAnything3D/blob/main/sam3d.py) 的 `get_args` 定位预处理点云和 RGB-D 数据；入口在 CUDA 上初始化 `SamAutomaticMaskGenerator`，`get_pcd` 生成并反投影掩码，`seg_pcd` 合并邻近帧并把分组映回整场景点云，最后保存组 ID。下图仅为当前公开入口的静态映射，未安装或运行 CUDA 扩展。
 
-## 局限与风险
+```mermaid
+sequenceDiagram
+    participant Main as sam3d.py
+    participant Scene as seg_pcd
+    participant Frame as get_pcd
+    participant Mask as SAM
+    participant Merge as cal_2_scenes
+    Main->>Mask: 载入 CUDA 检查点
+    Main->>Scene: 传入场景路径与掩码生成器
+    Scene->>Frame: 读取场景的 RGB-D 帧
+    Frame->>Mask: 请求二维掩码
+    Frame-->>Scene: 返回世界坐标、颜色和组 ID
+    Scene->>Merge: 逐层合并邻近帧
+    Merge-->>Scene: 返回合并分组
+    Scene->>Scene: 映回完整点云并保存 .pth
+```
 
-- 不要把 Awesome 摘要当成完整方法证明或合规结论。
-- 同名 GitHub 仓（natnew vs aichr）条目链接可能不同；以本页主链接与技术地图为准。
-- 清单中的实验室 / 硬件 / 人物条目偶发链到错误 org，复现或引用前先打开官方页核对。
+## 局限与复现状态
+
+本文是 Pointcept 的 2023 年 SAM3D，不是其他同名的单图三维重建工作。作者实现使用 SAM 检查点、ScanNet 输入、CUDA 及 pointops；这里只做静态核对。
+
+## 与其他工作对比
+
+与仅在单图运行 SAM 不同，SAM3D 以多视角 2D 分割加点云几何融合得到 3D 结果。
+
+## 结论
+
+评测应固定视图覆盖、投影和提示方案，不能把跨视图融合作为真值。
 
 ## 关联页面
 
-- [awesome-physical-ai（natnew）](../entities/awesome-physical-ai-natnew.md)
-- [awesome-physical-ai（aichr）](../entities/awesome-physical-ai-aichr.md)
-- [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md)
-- [Physical AI 策展清单对比](../comparisons/awesome-physical-ai-curated-lists.md)
-- [Robot Visual Perception · 机器人视觉感知流程](../methods/robot-visual-perception.md)：将二维基础分割模型的逐帧掩码经深度反投影与多帧合并转化为三维实例感知结果，支撑机器人三维场景理解。
-- [Visual 3D Reconstruction · 视觉三维重建流程](../methods/visual-3d-reconstruction.md)：依托带位姿 RGB-D 序列构建局部三维点云并完成跨帧掩码融合，与视觉三维场景重建及语义建图流程紧密衔接。
+- [FCN 全卷积网络](../methods/fcn-semantic-segmentation.md)
+- [Robot Simulation Scene Generation · 机器人仿真场景生成](../methods/robot-simulation-scene-generation.md)
+- [Awesome Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md)
+- [Sim2Real](../concepts/sim2real.md)
 
 ## 参考来源
 
-- [`sources/papers/pai_awesome_2306_03908_sam-3d.md`](../../sources/papers/pai_awesome_2306_03908_sam-3d.md) — 本条目策展摘录
-- [`sources/repos/awesome-physical-ai-union-catalog.md`](../../sources/repos/awesome-physical-ai-union-catalog.md) — 双清单并集目录
-- [sources/repos/awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
-- [sources/repos/awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
-- 主链接：<https://arxiv.org/abs/2306.03908>
-- [arXiv PDF](https://arxiv.org/pdf/2306.03908)：已通读方法部分（实验与附录以略读为准）：摘要、§1、§2 方法（单帧 3D mask、双向合并、自底向上合并、与 over-segmentation 集成）、§3 开头
+- [固定版本原文（PDF）](https://arxiv.org/pdf/2306.03908v1)
+- [原文核对记录](../../sources/papers/primary_pai_2306_03908.md)
+- [pai_awesome_2306_03908_sam-3d.md](../../sources/papers/pai_awesome_2306_03908_sam-3d.md)
+- [awesome-physical-ai-union-catalog.md](../../sources/repos/awesome-physical-ai-union-catalog.md)
+- [awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
+- [awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
 
 ## 推荐继续阅读
 
-- [natnew/awesome-physical-ai](https://github.com/natnew/awesome-physical-ai)
-- [aichr/awesome-physical-ai](https://github.com/aichr/awesome-physical-ai)
-- [原文 / 官方入口](https://arxiv.org/abs/2306.03908)
+- [原文摘要及版本记录](https://arxiv.org/abs/2306.03908v1)
+- [FCN 全卷积网络](../methods/fcn-semantic-segmentation.md)
+- [Robot Simulation Scene Generation · 机器人仿真场景生成](../methods/robot-simulation-scene-generation.md)

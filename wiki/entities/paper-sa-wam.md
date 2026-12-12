@@ -11,6 +11,8 @@ related:
   - ../overview/open-source-system-reliability-8-papers-technology-map.md
   - ../overview/embodied-resources-reliability-9-papers-technology-map.md
   - ./paper-gift-intermediate-feature-training.md
+original:
+  - ../../sources/papers/sa_wam_arxiv_2609_02531.md
 sources:
   - ../../sources/papers/sa_wam_arxiv_2609_02531.md
   - ../../sources/sites/sa-wam.md
@@ -63,6 +65,8 @@ flowchart LR
 
 ## 评测
 
+**原文证据核对：** 随机化 UR5 评测以聚合完成度计分：SA-WAM 77.5%、Cosmos-Policy 48.8%、π₀ 11.3%；对照固定布局分别为 90.0%、75.0%、21.3%。不能把分数读成每种任务独立成功率。
+
 | 基准 | SA-WAM | 强基线（文内） |
 |------|--------|----------------|
 | RoboCasa Avg.（50 demo/task） | **76.6%** | Cosmos-Policy 67.1%；GR00T-N1.5 64.1% |
@@ -87,6 +91,8 @@ Depth 归一化消融：对数尺度比线性高 **5.2** 点策略成功率。
 
 ## 局限与风险
 
+加入显式深度后，预测未来与动作仍可能不一致；论文把几何一致性验证和加速列为未完成工作。
+
 - **仓库未公开** — 训练与推理栈不可复现。
 - **深度质量依赖** — 真机 RGB-D 噪声与标定误差会传导到 latent。
 - **与通用 VLA 关系** — 本文聚焦 WAM 范式，不等同于端到端 VLA 替代。
@@ -99,12 +105,20 @@ Depth 归一化消融：对数尺度比线性高 **5.2** 点策略成功率。
 | 纯深度策略微调 | SA-WAM 复用冻结 VAE，保留互联网视频先验 |
 | [World Action Models](../concepts/world-action-models.md) | 本文是 WAM 家族中 **几何感知** 代表 |
 
+## 工程实践
+
+对齐末端绝对位姿和夹爪的 8 维契约，区分真实/估计深度、动作适配和场景随机化；预测视频及动作都应核对，不能只比较 RGB。
+
 ## 关联页面
 
 - [World Action Models](../concepts/world-action-models.md)
 - [生成式世界模型](../methods/generative-world-models.md)
 - [Manipulation](../tasks/manipulation.md)
 - [GIFT](./paper-gift-intermediate-feature-training.md) — 中间特征结构监督，可接 WAM-Fast/IDM
+
+## 核心原理
+
+深度作对数归一化后进入冻结的视频 VAE，以潜帧形式和 RGB、动作联合建模；不是单独训练新 3D 编码器。
 
 ## 参考来源
 

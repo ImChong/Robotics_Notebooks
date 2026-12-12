@@ -1,5 +1,8 @@
 # BRIDGE（arXiv:2609.03497）
 
+- **核对范围：** [arXiv 2609.03497v1 PDF](https://arxiv.org/pdf/2609.03497v1)，共 17 页；核对正文设计优化、运动跟踪评测、结论，及相关附录。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** BRIDGE: An Open-Source Humanoid Platform via Morphology-Control Co-Design for Physical AI
@@ -50,3 +53,9 @@
 - [x] 项目页核查（2026-09-04）
 - [x] 2026-09-05 再核：CAD 已放、规格 80 cm、Table 4/5 写回 wiki
 - [x] wiki 映射：`wiki/entities/paper-bridge-humanoid.md`
+
+## 复核补记 · 2026-12-12
+
+- 表 5 的平均跟踪成功率 94.83% 是仿真横跨三个动作组的结果；各组 95.00%、94.50%、94.99%，不是 88 cm 实机成功率。
+- 第一阶段以动作重定向中的误差和设计可行性筛形态，第二阶段在选出的形态上训练跟踪策略。设计空间仅旋转电机，小尺寸降低成本但限制作业空间和负载。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-bridge-humanoid.md)。

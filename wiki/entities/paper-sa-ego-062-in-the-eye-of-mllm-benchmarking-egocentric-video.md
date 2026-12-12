@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-12
+arxiv: "2509.07447"
 venue: "NeurIPS 2025 Datasets and Benchmarks Track"
 summary: "arXiv:2509.07447v2 提出首个融合眼动注视信号的第一视角视频意图问答基准 EgoGazeVQA（913 段视频、1,757 条五选一问答），并系统评测三类注视引导提示策略（GazeT/GazeV/GazeS）与跨数据集 LoRA 微调。"
 related:
@@ -56,8 +57,8 @@ sources:
 | 出处 | NeurIPS 2025 Datasets and Benchmarks Track（arXiv:2509.07447v2） |
 | 作者与机构 | Taiying Peng¹, Jiacheng Hua², Miao Liu²†, Feng Lu¹†（¹北京航空航天大学，²清华大学） |
 | 数据规模 | **913** 段视频、**1,757** 道五选一试题（随机基线 20%）；覆盖 5 类场景（厨房 1,024 / 客厅 371 / 车库 108 / 医疗区 72 / 其他 182）与 6 类活动（烹饪 1,019 / 桌游 314 / 机械维修 108 / 创意 69 / 医疗健康 59 / 其他 188） |
-| 开源状态 | 已开源：代码仓库 <https://github.com/taiyi98/EgoGazeVQA>（Apache-2.0）、数据集 <https://huggingface.co/datasets/taiyi09/EgoGazeVQA>（CC BY 4.0） |
-| 论文与项目页 | <https://proceedings.neurips.cc/paper_files/paper/2025/hash/9df42a5f6d1397e46e2cdca80a1a7903-Abstract-Datasets_and_Benchmarks.html> · <https://taiyi98.github.io/projects/EgoGazeVQA> |
+| 开源状态 | [代码](https://github.com/taiyi98/EgoGazeVQA-Plus/blob/c288b5e444dc056cb0e5ffaf96396e47f34e5f9e/LICENSE) 为 MIT；[数据集卡](https://huggingface.co/datasets/taiyi09/EgoGazeVQA) 标注 Apache-2.0，实际文件需同意访问条件 |
+| 论文与项目页 | <https://arxiv.org/html/2509.07447v2> · <https://taiyi98.github.io/projects/EgoGazeVQA> |
 
 ## 核心机制
 
@@ -110,7 +111,7 @@ flowchart LR
 
 - **对比弱推理视觉编码器（Table 4）**：`CLIP ViT-H-14`（21.63% / GazeMap 21.79%）、`EgoVLP`（22.95% / GazeMap 22.65%）与 `BLIP-2`（27.60% / GazeMap 27.21%）仅略高于随机猜测（20%），且直接按注视裁剪 20% 区域（GazeMap）无法带来有效提升。
 - **跨数据集 LoRA 微调（Table 8，`Qwen2.5-VL-7B`，评测时不提供注视提示）**：在 EGTEA（500 条）上微调后测试 Ego4D+EgoExo（1,200 条），平均准确率由 Zero-shot **54.0% → 69.5%**（其中 Spatial 从 40.4% 跃升至 67.7%）；反向在 Ego4D+EgoExo 微调后测试 EGTEA，平均准确率由 **52.0% → 65.4%**。
-- **提示式自估计注视的影响（Table 9，`Qwen2.5-VL-72B` + GazeS）**：使用真值眼动（GT）平均提升 **+5.8%**（60.5% → 66.3%），而使用模型自估计注视（GE）平均仅提升 **+1.0%**（61.5%，平均 MSE = 0.099）。在估计较准的 EgoExo（MSE = 0.038）上可提升 +2.8%，而在误差较大的 EGTEA（MSE = 0.119）上反而掉点 **-0.6%**。
+- **提示式自估计注视的影响（Table 9，`Qwen2.5-VL-72B` + GazeS）**：使用真值眼动（GT）平均提升 **5.8 个百分点**（60.5% → 66.3%），而使用模型自估计注视（GE）平均仅提升 **1.0 个百分点**（61.5%，平均 MSE = 0.099）。在估计较准的 EgoExo（MSE = 0.038）上可提升 +2.8%，而在误差较大的 EGTEA（MSE = 0.119）上反而掉点 **-0.6%**。
 - **采样帧数消融（Table 10，`Qwen2.5-VL-72B`）**：4 / 6 / 9 / 14 / 18 帧对应的无注视平均准确率分别为 57.0% / 57.1% / **57.2%** / 57.1% / 56.3%，**9 帧**在精度与算力开销间达到最佳平衡。
 
 ## 与其他工作对比
@@ -120,27 +121,47 @@ flowchart LR
 
 ## 工程实践
 
-- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+- **复现边界：** 发布仓包含 QA 生成和多种提示评测示例。GazeT 示例依赖本地预处理帧、注视 JSON 和权重路径，不能仅凭克隆重现实验；当前 README 将 LoRA 微调脚本列为待补。数据文件需要接受托管方的访问条件。
 
 ### 源码运行时序图
 
-**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
+以下是 [test_gaze.py](https://github.com/taiyi98/EgoGazeVQA-Plus/blob/c288b5e444dc056cb0e5ffaf96396e47f34e5f9e/test_tool/qwenvl_test/test_gaze.py) 的 **GazeT** 评测路径，不代表热图策略或训练路径。该静态核对未运行 GPU 推理。
+
+```mermaid
+sequenceDiagram
+    participant T as test_gaze.py
+    participant D as 本地 QA CSV 与注视 JSON
+    participant P as AutoProcessor
+    participant M as Qwen2.5-VL
+    T->>M: load_model 载入本地模型
+    T->>D: 读题目与帧列表并按帧号找注视
+    D-->>T: 帧及匹配坐标
+    alt 没有匹配的注视序列
+        T->>T: 跳过当前样本
+    else 有坐标
+        T->>P: 将帧和坐标文字组装并张量化
+        T->>M: generate
+        M-->>T: 生成 token
+        T->>P: 裁掉输入 token 后 batch_decode
+        T->>T: 写模型答案及参考答案 CSV
+    end
+```
 
 ## 常见误区或局限
 
 1. **厨房等室内场景占比偏高（Appendix D）**：受限于现有带眼动追踪的第一视角数据集分布，Kitchen 场景占 1,024 / 1,757 题，对室外开放场景与复杂户外任务的代表性有限。
 2. **未包含音频模态且片段偏中短时长（Appendix D）**：因 EGTEA Gaze+ 等源数据缺少音频，基准未利用声音线索（在多人社交 Gaming 场景中表现尤为受限）；同时片段集中在 30s–1min、采样 9 帧，未覆盖超长视频的时序连贯性挑战。
 3. **剧烈头部运动与快速扫视会误导注视引导（§4.7 & Table 5/7）**：在剧烈相机抖动或医疗/创意等快速眼跳（saccades）频繁的场景中，注视点可能落于无关背景物，甚至在个别模型上引发轻微掉点（如 GPT-4o mini 在 Garage -1.8%、InternVL2.5-8B 在 Medical Area -1.5%）。
-4. **“无真值眼动时靠 MLLM 零样本自估计代替”存在精度门槛**：Table 9 证明仅当注视估计 MSE 足够低（如 EgoExo 的 0.038）时才能带来正向增益，否则错误注视坐标会直接干扰推理。
+4. **“无真值眼动时靠 MLLM 零样本自估计代替”存在精度门槛**：Table 9 显示三组数据上的收益随误差而不同；不能据此给出普适 MSE 阈值。
 
 ## 结论
 
 **EgoGazeVQA 证明了“第一视角全局视频帧”不足以支撑细粒度空间与时序意图理解，而显式引入眼动注视信号（尤其是显著性热图 GazeS 与文本坐标 GazeT）能够低成本激活大参数 MLLM 的意图推理能力。**
 
 1. **空间定位优先用 GazeS，时序推理优先试 GazeT** — 在缺乏微调条件时，单张倒序加权显著性热图（`GazeS`）最利于空间相对关系判断，而归一化坐标文本（`GazeT`）更利于跨帧注视转移追踪。
-2. **模型容量显著影响注视提示利用率** — 72B 级模型从 GazeS 获得 +5.8% 平均增益，显著高于多数 7B–8B 开源模型，小模型需配合少量领域微调才能读懂注视约束。
-3. **500 条级别 LoRA 微调即可实现强跨数据集迁移** — 仅在 EGTEA 的 500 条问答上做 rank-16 LoRA 微调，就能让 7B 模型在未见过的 Ego4D+EgoExo 无注视测试集上提升 +15.5%（54.0% → 69.5%）。
-4. **若部署在无眼动仪硬件上，先校准注视估计精度** — 自估计注视仅在低误差（如 MSE ≤ 0.04）下有效，高噪声场景应结合头部运动滤波或改用更保守的注意力先验。
+2. **提示收益因模型和任务而异** — 表 3 中 Qwen2.5-VL-72B 的 GazeS 平均增益为 5.8 个百分点，不能用它预测其他模型或提示策略的收益。
+3. **500 条级别 LoRA 微调即可实现强跨数据集迁移** — 仅在 EGTEA 的 500 条问答上做 rank-16 LoRA 微调，就能让 7B 模型在未见过的 Ego4D+EgoExo 无注视测试集上提升 15.5 个百分点（54.0% → 69.5%）。
+4. **若部署在无眼动仪硬件上，先校准注视估计精度** — 应在目标场景同时测注视误差与问答准确率，保留无注视对照。论文中的 MSE 是对应数据集的实验值，不是部署阈值。
 
 ## 关联页面
 
@@ -153,10 +174,10 @@ flowchart LR
 - [`sources/papers/sun_awesome_ego_noarxiv_062_in-the-eye-of-mllm-benchmarking-egocentr.md`](../../sources/papers/sun_awesome_ego_noarxiv_062_in-the-eye-of-mllm-benchmarking-egocentr.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
 - [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)
-- 论文：<https://proceedings.neurips.cc/paper_files/paper/2025/hash/9df42a5f6d1397e46e2cdca80a1a7903-Abstract-Datasets_and_Benchmarks.html>
+- 论文：<https://arxiv.org/html/2509.07447v2>
 
 ## 推荐继续阅读
 
 - [Awesome Egocentric Vision 仓库](https://github.com/sun254667/awesome-egocentric-vision)
-- [EgoGazeVQA 项目主页](https://taiyi98.github.io/projects/EgoGazeVQA) · [官方代码仓库](https://github.com/taiyi98/EgoGazeVQA) · [HuggingFace 数据集](https://huggingface.co/datasets/taiyi09/EgoGazeVQA)
-- [arXiv:2509.07447 原文 PDF](https://arxiv.org/pdf/2509.07447)
+- [EgoGazeVQA 项目主页](https://taiyi98.github.io/projects/EgoGazeVQA) · [官方代码仓库](https://github.com/taiyi98/EgoGazeVQA-Plus) · [HuggingFace 数据集](https://huggingface.co/datasets/taiyi09/EgoGazeVQA)
+- [arXiv:2509.07447 原文 PDF](https://arxiv.org/pdf/2509.07447v2)

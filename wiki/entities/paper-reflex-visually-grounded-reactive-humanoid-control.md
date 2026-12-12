@@ -3,7 +3,7 @@ type: entity
 project_id: reflex-visually-grounded-reactive-humanoid-control
 tags: [paper, humanoid, catching, dynamic-object-interaction, whole-body-control, reinforcement-learning, sim2real, visual-control, unitree-g1, uw, stanford, ai2]
 status: complete
-updated: 2026-10-30
+updated: 2026-12-12
 arxiv: "2610.12772"
 project: https://toberj.github.io/reflex/
 code: https://github.com/ToberJ/reflex
@@ -12,6 +12,8 @@ related:
   - ../entities/paper-amp-survey-13-humanoid-goalkeeper.md
   - ../entities/unitree-g1.md
   - ../methods/amp-reward.md
+original:
+  - ../../sources/papers/reflex_visually_grounded_reactive_humanoid_control.md
 sources:
   - ../../sources/papers/reflex_visually_grounded_reactive_humanoid_control.md
   - ../../sources/sites/reflex.md
@@ -22,6 +24,10 @@ summary: "Reflex 以三阶段训练把仿真特权状态接球策略迁移为 RG
 # Reflex：视觉驱动的人形机器人反应式接球
 
 **Reflex**（*Visually Grounded Reactive Humanoid Control*，[项目页](https://toberj.github.io/reflex/)）研究 Unitree G1 如何从躯干 RGB-D 视觉历史中估计飞行箱体的运动状态，并以全身动作实时接住人抛来的箱体。
+
+## 一句话定义
+
+先训练跟踪和捕捉目标的状态策略，再用视觉和时序信息预测其所需的箱体状态潜变量，在 G1 上完成反应式全身接箱。
 
 ## 英文缩写速查
 
@@ -72,6 +78,8 @@ flowchart TB
 视觉 encoder 读取 RGB-D 帧历史以及相机自运动，使用 CNN/GRU 输出策略所需的 dynamics latent。此阶段冻结前阶段的控制器，只训练视觉表征。因此，“视觉接球”依赖 temporal context 与机身运动信息，而不是单帧检测框直接映射关节命令。
 
 ## 工程实践
+
+报告把感知测量到控制链的 P95 90.2 ms 与 50 Hz 策略节拍分开，来自两次实机记录。公开仿真训练、评估与检查点不代表真机感知和上线栈已随仓发布。
 
 | 项目 | 论文 / 项目页报告 |
 |------|------------------|
@@ -132,6 +140,8 @@ sequenceDiagram
 - 仿真复现可使用公开代码和权重；真机部署仍需自行实现，参考动作数据需单独申请。
 
 ## 局限与风险
+
+表 II 真机每格 20 次；标准箱 2.5、5、7 m 抛距分别 13/20、8/20、3/20。侧向偏移投掷不精确，另一组 20 次接到 8 次。
 
 - **真机部署未公开：** 官方仓包含仿真训练、评测及 checkpoint，不包含真机部署栈。视觉评测约需 14 GB 显存（320 环境），参考动作需申请数据。
 - **真机距离敏感：** G1 成功率从 2.5 m 的 65% 降至 5 m 的 40%；高速远距离抛掷仍是主要差距。

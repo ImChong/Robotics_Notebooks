@@ -3,6 +3,8 @@
 - **类型：** 作者原文 / 方法说明
 - **链接：** https://newsletter.kentbeck.com/p/canon-tdd
 - **作者：** Kent Beck
+- **通读：** 已完成
+- **核对范围：** 通读 2023-12-11 作者文章的导言、Overview、Interface/Implementation Split、步骤 1–5 和 History；不将文章等同于作者专著全文。
 - **核查日期：** 2026-10-13
 - **一句话说明：** TDD 提出者对其“canonical TDD”编程工作流做出的直接说明，澄清先写完整测试套件再一次性实现并非其所指的 TDD。
 

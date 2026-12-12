@@ -1,5 +1,8 @@
 # Toward Reliable Sim-to-Real Predictability for MoE-based Robust Quadrupedal Locomotion
 
+- **核对范围：** [arXiv 2602.00678v4 PDF](https://arxiv.org/pdf/2602.00678v4)，共 17 页；核对正文 I–VI、表 I–VI、图 1–8，以及后续附录与参考文献。
+- **通读：** 已完成
+
 > 来源归档（ingest · Robot Learning Paper Notebooks 深读笔记）
 
 - **标题：** Toward Reliable Sim-to-Real Predictability for MoE-based Robust Quadrupedal Locomotion
@@ -24,3 +27,9 @@
 
 - 深读笔记：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/05_Locomotion/Toward_Reliable_Sim-to-Real_Predictability_for_MoE-based_Robust_Quadrupedal_Locomotion/Toward_Reliable_Sim-to-Real_Predictability_for_MoE-based_Robust_Quadrupedal_Locomotion.html>
 - 论文：<https://arxiv.org/abs/2602.00678>
+
+## 复核补记 · 2026-12-12
+
+- 表 III 针对一个训练时表现高、落地退化的模型，RoboGauge/MuJoCo 到真机的平均 tracking/safety/quality 分数差为 0.0558/0.0117/0.0120，训练 Isaac Gym 为 0.0883/0.0333/0.0380。
+- 作者用跨引擎评分筛查 checkpoint 不是给硬件安全做证明。v4 附录表 XII 的更多配置应与正文单模型对比分开读；命令类型、地形难度及归一化改变时不移用绝对分数。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-robogauge-moe-quadruped-locomotion.md)。

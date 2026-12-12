@@ -6,7 +6,7 @@ tags:
   - world-model
   - control
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 arxiv: "2611.05058"
 project: https://geometric-abstraction.github.io/
 code: https://github.com/Spectraorder/geometric-abstraction
@@ -15,6 +15,7 @@ related:
   - ../methods/generative-world-models.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
+original: ../../sources/papers/geometric_abstraction_for_agentic_policies_arxiv_2611_05058.md
 sources:
   - ../../sources/papers/geometric_abstraction_for_agentic_policies_arxiv_2611_05058.md
   - ../../sources/repos/geometric_abstraction_for_agentic_policies.md
@@ -89,6 +90,18 @@ sequenceDiagram
 1. 开源边界：**已开源** — 仓库可达（git ls-remote）。项目页 HTTP 200。
 2. 核心机制：机械臂套环时，每一步都能把环孔与杆的偏差写成文字。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+调试时保留关系量的度量单位、对象 ID 和坐标系；当局部几何估计出错时用图片回看和误差标记，而非把低维状态当成真值。
+
+## 局限与风险
+
+只验证模拟桌面规则物体，对真实标定漂移、严重遮挡及非刚体未验证。
+
+### 原文评测口径
+
+表 2 将策略获取与在线执行分开报告；几何输入在 Bridge-tower 在线结果为 28/50 对 12/50，但记录 token 为 129.5k 对 112.5k，不能说所有任务均节省 token。
 
 ## 关联页面
 

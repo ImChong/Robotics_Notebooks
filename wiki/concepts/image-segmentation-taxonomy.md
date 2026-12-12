@@ -7,7 +7,7 @@ tags:
   - panoptic-segmentation
   - computer-vision
 status: complete
-updated: 2026-10-28
+updated: 2026-12-12
 summary: "图像分割三类任务：语义（像素类别）、实例（区分同类别个体）、全景（stuff+things 统一）；决定标注协议、指标与模型头设计。"
 related:
   - ../methods/fcn-semantic-segmentation.md
@@ -17,9 +17,10 @@ related:
   - ../entities/transformer-cv-curriculum.md
   - ../queries/robot-perception-stack-selection-loop.md
 sources:
+  - ../../sources/papers/kirillov-panoptic-segmentation-cvpr-2019.md
   - ../../sources/datasets/human-body-and-accessories.md
   - ../../sources/courses/transformer_cv_applications_syllabus.md
-original: ../../sources/datasets/human-body-and-accessories.md
+original: ../../sources/papers/kirillov-panoptic-segmentation-cvpr-2019.md
 ---
 
 # 图像分割任务分类（语义 / 实例 / 全景）
@@ -58,6 +59,10 @@ flowchart TB
   IMG --> P["全景：stuff+things"]
 ```
 
+全景结果不是独立语义图和实例列表的简单并列。原文 §3 要求每个非 void 像素只属于一个段；同类 things 用实例 ID 区分，stuff 的实例 ID 无关。普通图像实例分割可以保留互相重叠的候选掩码，也不要求覆盖整图。
+
+原文 §4 的 PQ 按类别计算，再跨类别平均；只匹配同类、IoU **严格大于** 0.5 的预测与真值段。归一项计入未匹配的预测与真值段，因此同样高的已匹配段 IoU，并不抵消漏掉的小物体。逐类有 PQ = SQ × RQ：SQ 是已匹配段的平均 IoU，RQ 为段识别的 F1 形式；不要直接拿全局平均 SQ 和平均 RQ 相乘。
+
 ## 工程实践
 
 | 项 | 建议 |
@@ -69,7 +74,7 @@ flowchart TB
 
 ## 局限与风险
 
-开放词汇与视频分割正在改写边界（SAM2/SEEM）；指标高不等于闭环可用，需与标定和时序融合一起验收。
+2019 年原文定义的是可见区域、预设类别的单图输出；逐帧实例 ID 不自动成为时序跟踪 ID。抓取前仍需深度、标定和闭环验证，PQ 不证明抓取成功。
 
 ## 关联页面
 
@@ -82,6 +87,8 @@ flowchart TB
 - [机器人视觉感知栈选型闭环知识链](../queries/robot-perception-stack-selection-loop.md) — 语义/实例/全景之分决定②层选什么头、③层能提升到什么粒度
 
 ## 参考来源
+
+- [CVPR 全文与核对记录](../../sources/papers/kirillov-panoptic-segmentation-cvpr-2019.md)
 
 - [Transformer 视觉应用课程大纲](../../sources/courses/transformer_cv_applications_syllabus.md)
 - [Human Body And Accessories 数据集归档](../../sources/datasets/human-body-and-accessories.md)

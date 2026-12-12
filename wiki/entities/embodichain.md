@@ -13,7 +13,7 @@ tags:
   - dexforce
   - open-source
 status: complete
-updated: 2026-09-18
+updated: 2026-12-12
 related:
   - ./lerobot.md
   - ./isaac-lab-arena.md
@@ -27,6 +27,9 @@ related:
   - ../tasks/manipulation.md
   - ../concepts/sim2real.md
   - ../queries/simulator-selection-guide.md
+  - ../methods/robot-simulation-scene-generation.md
+original:
+  - ../../sources/repos/embodichain.md
 sources:
   - ../../sources/repos/embodichain.md
   - ../../sources/sites/embodichain.md
@@ -66,14 +69,14 @@ summary: "EmbodiChain 是 DexForce 的 Alpha 开源端到端 GPU 具身智能平
 - **生态锚点：** [RoboSynChallenge](./paper-robosynchallenge.md) 的安装、21 套 HF 数据集与 PI0/Motus/ACT/DP 基线均建立在 EmbodiChain 之上。
 - **可扩展任务：** `embodichain_tasks` 随主包安装；第三方可通过 `embodichain.tasks` entry point 或 [task template 仓](https://github.com/DexForce/embodichain_task_template) 扩展。
 
-## 核心架构
+## 核心原理
 
 ### 分层模块
 
 | 层 | 组件 | 职责 |
 |----|------|------|
 | 引擎 | **DexSim**（`dexsim_engine`） | GPU 物理、渲染、传感器；可选 Newton 后端（部分任务 YAML） |
-| 实验室 | `embodichain.lab` | `run-env`、资产/场景预览、Viser 浏览器远程可视化 |
+| 实验室 | `embodichain.lab` | `run-task`、资产/场景预览、Viser 浏览器远程可视化 |
 | 数据 | `data_pipeline` + `data` CLI | 资产下载、LeRobot  episode 校验 |
 | 生成式仿真 | `gen_sim`（可选 `[gensim]`） | SimReady 管线、Scene Engine（图像→场景） |
 | 学习 | `embodichain.learning` | `train-rl`、`eval-policy`；依赖 `lerobot>=0.4.4,<0.5` |
@@ -88,7 +91,7 @@ flowchart TB
     DA[data CLI 下载]
   end
   subgraph sim["DexSim 仿真"]
-    RE[run-env Gym 任务]
+    RE[run-task Gym 任务]
     VIS[Viser / Viewer 预览]
   end
   subgraph data["数据"]
@@ -112,38 +115,32 @@ flowchart TB
 
 ### 源码运行时序图
 
+对应固定 c7a128a9 的 CLI 和任务预览路径；此图不串接训练、评测与真机执行。
+
 ```mermaid
 sequenceDiagram
-    autonumber
-    participant U as 用户 / 脚本
-    participant CLI as embodichain CLI
-    participant Lab as lab.run_env
-    participant Dex as DexSim 引擎
-    participant Gym as Gymnasium 任务
-    participant LR as LeRobot 数据集
-    participant RL as learning.train_rl
-
-    U->>CLI: run-env --gym_config task.yaml
-    CLI->>Lab: 发现 embodichain.tasks entry points
-    Lab->>Gym: 构建 @register_env 环境
-    Gym->>Dex: 批量物理步进 / 传感器
-    U->>CLI: 录制或 data 下载
-    CLI->>LR: preview_lerobot_data 校验
-    U->>CLI: train-rl --config rl.yaml
-    CLI->>RL: 并行 rollout + 优化
-    U->>CLI: eval-policy
-    RL->>Gym: headless 或 viewer 评测
+    participant U as 使用者
+    participant C as embodichain.cli.main
+    participant R as lab.scripts.run_task
+    participant E as Gymnasium 仿真环境
+    U->>C: run-task 配置 + preview
+    C->>R: 解析子命令并延迟加载 cli
+    R->>E: 创建任务环境
+    R->>E: 预览传感器输出
+    E-->>U: 已初始化的场景与传感器图像
 ```
 
-最短复现路径：`pip install -e .`（含 DexForce index）→ `embodichain run-env --gym_config embodichain_tasks/configs/tasks/manipulation/repeated_pick_place/task.franka.yaml` → 按需 `train-rl` / `eval-policy`。
+最短核对路径是从固定 First Run 文档选择场景示例，或用 run-task 加载官方任务进行预览；采集、训练和评估是后续独立步骤。
 
 ## 工程实践
+
+**固定版本核对。** [c7a128a9](https://github.com/DexForce/EmbodiChain/tree/c7a128a92ae537359501c94ae0d6e873864b0ac0)：当前 embodichain CLI 调度到 lab.scripts.run_task 等入口；--preview 是已初始化场景预览，不代表完成操作评测。WebRTC 还依赖相应的 DexSim 构建与 NVENC。
 
 | 项 | 说明 |
 |----|------|
 | **安装** | Linux + NVIDIA GPU + CUDA 12.x；DexForce index + 可选 Docker |
 | **Python** | 3.10–3.12；`gensim` 需独立 3.11 环境（Blender `bpy`） |
-| **CLI** | `run-env`、`list-task`、`train-rl`、`eval-policy`、`data`、`simready` 等 |
+| **CLI** | `run-task`、`list-task`、`train-rl`、`eval-policy`、`data`、`simready` 等 |
 | **LeRobot** | 核心依赖；与 [LeRobot](./lerobot.md) 数据集/训练栈互操作 |
 | **可选组件** | `[policy-deploy]` ONNX GPU；cuRobo V2 运动规划单独安装 |
 | **源码运行时序图** | 见上节；适用于官方仓库可运行 CLI 入口 |
@@ -161,7 +158,7 @@ sequenceDiagram
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [强化学习](../methods/reinforcement-learning.md) — 延伸阅读，了解基于奖励的策略训练。
 
-## 与其他页面的关系
+## 关联页面
 
 - **[RoboSynChallenge](./paper-robosynchallenge.md)：** 下游挑战赛；合成 state-action 训练 + 真机评测，依赖本栈安装与 HF 数据。
 - **[LeRobot](./lerobot.md)：** 数据格式与训练互操作；EmbodiChain 不是 EnvHub 替代品，而是 DexSim 侧完整栈。

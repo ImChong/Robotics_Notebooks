@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/orbbecsdk_ros2.md
-summary: "奥比中光 开源项目 OrbbecSDK_ROS2（SDK/驱动）：把奥比中光相机接入ROS2，发布图像、深度和相机参数供感知与机器人应用使用。…"
+summary: "将奥比中光 SDK 的 RGB、深度等相机流接到 ROS 2；Gemini 2 启动文件是具体参数示例。"
 institutions:
   - orbbec
+original:
+  - ../../sources/repos/orbbecsdk_ros2.md
 ---
 
-# OrbbecSDK_ROS2
+# OrbbecSDK ROS 2 Wrapper｜奥比中光相机 ROS 2 封装
 
 ## 一句话定义
 
-**OrbbecSDK_ROS2** 是 [奥比中光](https://github.com/orbbec) 公开的 **SDK/驱动** 开源项目：把奥比中光相机接入ROS2，发布图像、深度和相机参数供感知与机器人应用使用。
+将奥比中光 SDK 的 RGB、深度等相机流接到 ROS 2；Gemini 2 启动文件是具体参数示例。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| SDK | Software Development Kit | 底层相机接口 |
+| RGB | Red Green Blue | 颜色流 |
+| TF | Transform Framework | 坐标变换关系 |
 
 ## 为什么重要
 
+相机 USB 枚举成功和 ROS 图像在目标分辨率稳定发布不是同一个验证。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第五层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+设备驱动根据选择条件打开相机；相机节点配置流并把 SDK 帧转为 ROS 图像与相机参数。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `OrbbecSDK_ROS2` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+区分设备序列号、流配置、图像对齐、坐标帧与时间同步，对照指定型号和固件。
+
+固定 [源码快照](https://github.com/orbbec/OrbbecSDK_ROS2/tree/c153462518ad674650bafa4464fda72c27ab797a) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+不能由启动配置推出硬件同步精度或设备在满带宽下可持续运行。
+
+许可：根目录 Apache-2.0，相机固件和 SDK 依赖的条款另查。 本次仅静态核对。
 
 ## 关联页面
 
@@ -107,7 +111,7 @@ sequenceDiagram
 - [OrbbecSDK_ROS2 源码归档](../../sources/repos/orbbecsdk_ros2.md)（<https://github.com/orbbec/OrbbecSDK_ROS2>）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-- 源码核对（2026-11-02）：orbbec/OrbbecSDK_ROS2@c153462，读过 `README.MD`、`orbbec_camera/launch/gemini2.launch.py`、`orbbec_camera/src/ob_camera_node_driver.cpp`、`orbbec_camera/src/ob_camera_node.cpp`；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 ## 推荐继续阅读
 

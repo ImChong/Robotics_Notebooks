@@ -1,5 +1,9 @@
 # robosuite
 
+- **通读：** 已完成
+- **核对范围：** [官方仓库固定快照](https://github.com/ARISE-Initiative/robosuite/tree/fbee5844ff5632f5b5698e204ec5357ca50be0df)；与 LIBERO 依赖对照的 v1.4.0 完整根 README 和 LICENSE；静态复核随机动作示例及 MujocoEnv 环境入口。通读范围不包括全仓或第三方依赖，不宣称复现。
+- **本次原文复核：** README 将 robot、controller 和 environment 作为可配置的组件；v1.4.0 示例通过 suite.make、reset 和 step 运行，实体页既有部件控制器时序另属较新提交。
+
 > 来源归档（Humanoid Motion Intelligence 开源项目主表 + robosuite 官方资料）
 
 - **标题：** robosuite

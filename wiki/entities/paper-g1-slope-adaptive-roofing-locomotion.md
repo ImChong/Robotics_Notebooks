@@ -20,6 +20,8 @@ related:
   - ./isaac-lab.md
   - ./paper-humoslope-physics-guided-slope-locomotion.md
   - ../methods/ppo.md
+original:
+  - ../../sources/papers/g1_slope_adaptive_roofing_arxiv_2609_20558.md
 sources:
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
   - ../../sources/papers/g1_slope_adaptive_roofing_arxiv_2609_20558.md
@@ -63,7 +65,7 @@ summary: "G1 屋顶斜坡全身作业（arXiv:2609.20558，UF）：PICO 演示�
 - **Retarget 不够：** 人体与 G1 拓扑/比例不同；即使动作「像」，脚/手相对坡面仍可能错——需要 **metric roof mesh** 做轨迹级优化。
 - **参考可行 ≠ 闭环可行：** 轨迹优化后仍用 **相位门控 clearance + mesh 非穿透奖励** 在 RL 里 enforcement，对应真机跟踪误差。
 
-## 方法
+## 核心原理
 
 | 阶段 | 机制 |
 |------|------|
@@ -101,12 +103,21 @@ flowchart TB
 
 ## 实验与评测
 
+### 原文证据边界
+
+表 2 中 9°/17°/25°混合训练策略各在这三个已覆盖坡度上完成 10/10；只用 17° 训练则在 9° 与 25° 均为 0/10。MPJPE 只按成功轨迹统计。
+
+
 | 轴 | 报告口径 |
 |----|----------|
 | 多动作库 | 完整 roofer motion library tracking + 训练坡角覆盖矩阵 |
 | 任务成功 | support / work-clearance / nonpenetration 全 seed 满足 |
 | Baseline | 纯 reward RL、零样本 SONIC 遥操作 |
 | 真机 | 基座系 14 link MPJPE；无 sim-to-real policy 微调 |
+
+## 复核时的工程检查
+
+记录坡面角度、参考坐标系和根位置漂移；将身体坐标误差和世界坐标误差分开，不要让只看成功轨迹的均值掩盖失败。
 
 ## 结论
 
@@ -120,6 +131,8 @@ flowchart TB
 6. **安全：** 真机有 hoist/急停——工程部署勿去掉人机安全层。
 
 ## 局限与风险
+
+仅支持对这几个离散坡度及测试配置的判断，不证明连续盲测坡度、屋顶边缘或无人值守施工安全。
 
 - **场景专用：** roofing mesh 与任务语义强绑定；换行业需重新定义 work phase 与 clearance。
 - **稀疏 PICO：** 跟踪噪声会进 retarget；优化可部分吸收但非万能。

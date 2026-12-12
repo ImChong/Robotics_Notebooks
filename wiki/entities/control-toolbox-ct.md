@@ -8,7 +8,7 @@ tags:
   - eth
   - auto-diff
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 code: https://github.com/ethz-adrl/control-toolbox
 related:
   - ../methods/model-predictive-control.md
@@ -16,6 +16,9 @@ related:
   - ../entities/pinocchio.md
   - ../entities/towr-trajectory-optimization.md
   - ../overview/cpp-motion-control-open-source-libraries-map.md
+  - ../methods/trajectory-optimization.md
+original:
+  - ../../sources/repos/control_toolbox_ct.md
 sources:
   - ../../sources/repos/control_toolbox_ct.md
   - ../../sources/blogs/wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md
@@ -68,6 +71,10 @@ flowchart LR
   Solvers --> App["应用场景：大规模最优控制与 MPC 求解（非线性系统、机器人、飞行器）"]
 ```
 
+## 核心原理
+
+ct_core 提供连续系统和积分器等构件，ct_optcon 封装代价、约束和最优控制求解；ct_rbd 与 ct_models 将刚体与示例模型接入。最优控制和滤波各有独立示例，不把刚体模型等同于实机的执行器模型。
+
 ## 源码运行时序图
 
 以下时序图基于仓库 `README.md`、`ct_core/examples/include/ct/core/examples/CustomController.h`、`ct_optcon/examples/DMS.cpp` 与 `ct_optcon/examples/KalmanFiltering.cpp` 梳理，展示 Direct Multiple Shooting（IPOPT）轨迹优化与基于 `CustomController` + `ExtendedKalmanFilter` 的闭环仿真估计两条核心运行路径。
@@ -104,8 +111,20 @@ sequenceDiagram
 - [cpp-motion-control-open-source-libraries-map](../overview/cpp-motion-control-open-source-libraries-map.md)
 - [Trajectory Optimization（轨迹优化）](../methods/trajectory-optimization.md) — 建模与最优控制求解器可服务离线轨迹优化，与在线 MPC 的滚动执行区分。
 
+## 局限与风险
+
+固定源码只证明算法和示例存在；构建需选择可用的依赖版本和求解后端，示例上的实时性不能直接转用到目标机器人。
+
+## 工程实践
+
+**固定版本核对。** [7d36e42f](https://github.com/ethz-adrl/control-toolbox/tree/7d36e42ff665c9f4b6c5f3e4ddce04a0ab41628a)：DMS.cpp 组装优化问题并选择 IPOPT，KalmanFiltering.cpp 则走控制器、积分器与 EKF 闭环。可选后端及绘图依赖不是每个 CT 模块的通用前置条件。
+
 ## 参考来源
 
 - [control_toolbox_ct.md](../../sources/repos/control_toolbox_ct.md)
 - [wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md](../../sources/blogs/wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/RIXXIltQ0ABoBO_OVLZTZw)
+
+## 继续阅读
+
+- [Control Toolbox 作者仓](https://github.com/ethz-adrl/control-toolbox)（按模块核对依赖与示例）

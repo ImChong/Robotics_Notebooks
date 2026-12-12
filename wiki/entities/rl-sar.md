@@ -11,7 +11,7 @@ tags:
   - mujoco
   - isaac
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 code: https://github.com/fan-ziqi/rl_sar
 related:
   - ../concepts/sim2real.md
@@ -19,6 +19,8 @@ related:
   - ../tasks/locomotion.md
   - ../entities/robot-lab.md
   - ../overview/quadruped-open-source-projects-technology-map.md
+original:
+  - ../../sources/repos/rl_sar.md
 sources:
   - ../../sources/repos/rl_sar.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
@@ -59,6 +61,10 @@ summary: "rl_sar（sar = simulation and real）是机器人强化学习算法的
 - **文章：** 文章把它作为「国产轮足机器人强化学习实践」，称支持宇树 Go2、B2、Aliengo 等轮足平台，高层 MLP + 低层 PD，轮腿协同奖励，零样本迁移。
 - **README / 核查：** README 称框架面向四足、轮式、人形机器人，覆盖 locomotion 与 dance，并列出支持机器人、预训练策略与 Gazebo / MuJoCo / 实机状态表（Apache-2.0 徽章）。
 - **差异与保留：** README 把它定位为通用 RL 仿真到实机部署框架；文章把它归入「轮足」并称支持 Go2/B2/Aliengo 轮足平台，该归类与具体机型列表未逐项核对（以 README 支持列表为准）。库内 `robot-lab` 是另一个项目。
+
+## 核心原理
+
+部署代码读取策略、处理观测与动作，再通过对应的仿真器或物理通讯接口闭环；它的关键是同一策略契约在各后端保持一致。
 
 ## 源码运行时序图
 
@@ -113,9 +119,21 @@ sequenceDiagram
 - [robot-lab](../entities/robot-lab.md)
 - [quadruped-open-source-projects-technology-map](../overview/quadruped-open-source-projects-technology-map.md)
 
+## 局限与风险
+
+名称在列表里不等于所有后端和控制模式均已验证；SDK、权重、关节序和采样周期与实际平台都要逐项对应。
+
+## 工程实践
+
+**固定版本核对。** [376d42c9](https://github.com/fan-ziqi/rl_sar/tree/376d42c9b128f963ab08579762d5a216a976ce39)：固定 README 的支持表按机器人分别列出预训练策略、Gazebo、MuJoCo 和真机。CMake 普通构建与显式 MuJoCo 构建走不同分支；Gazebo 需要另启动 rl_sim。Isaac Lab 训练由旁支 robot_lab 提供，不把部署仓视作训练器。
+
 ## 参考来源
 
 - [rl_sar.md](../../sources/repos/rl_sar.md)
 - [wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md](../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md)
 - [原文（微信公众号）](https://mp.weixin.qq.com/s/pRGoPm41qYCNyHPWR6Dl6A)
 - 源码核对（2026-11-02）：fan-ziqi/rl_sar@376d42c，读过 README.md、src/rl_sar/src/rl_sim_mujoco.cpp、src/rl_sar/library/core/rl_sdk/rl_sdk.cpp（局部）、src/rl_sar/library/core/fsm/fsm.hpp、src/rl_sar/library/core/inference_runtime/inference_runtime.hpp、src/rl_sar/library/thirdparty/mujoco_simulate/simulate.cc（局部）；时序图依据以上文件，未运行代码。
+
+## 继续阅读
+
+- [官方平台支持矩阵](https://github.com/fan-ziqi/rl_sar)（依机器人与后端查阅）

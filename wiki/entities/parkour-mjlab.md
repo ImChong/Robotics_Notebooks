@@ -2,7 +2,7 @@
 type: entity
 tags: [mjlab, reinforcement-learning, parkour, humanoid, quadruped, unitree-g1, unitree-go2, simulation]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 project_id: yhx1203-parkour-mjlab
 code: https://github.com/yhx1203/parkour_mjlab
 summary: "Parkour MJLab 是基于 MJLab 的 G1 / Go2 强化学习代码库，包含 PHP teacher/student 训练、策略回放与 MuJoCo Sim2Sim。"
@@ -11,13 +11,18 @@ related:
   - ./unitree-g1.md
   - ../concepts/sim2real.md
   - ../tasks/locomotion.md
+  - ../methods/reinforcement-learning.md
+original:
+  - ../../sources/repos/parkour_mjlab.md
 sources:
   - ../../sources/repos/parkour_mjlab.md
 ---
 
 # Parkour MJLab：G1 / Go2 跑酷强化学习代码库
 
-**一句话定义：** [Parkour MJLab](https://github.com/yhx1203/parkour_mjlab) 是基于 MJLab 的公开强化学习代码库，提供 Unitree G1 的 PHP teacher/student 训练与 MuJoCo Sim2Sim，同时包含 Go2 PIE、AMP + Parkour 和 G1 Stair 等任务；其中 PHP 部分是社区实现，不是原论文作者发布的官方代码。
+## 一句话定义
+
+Parkour MJLab 是社区 MJLab 强化学习仓，覆盖 G1 PHP 教师和学生训练，以及 Go2 PIE、G1 障碍等独立任务。
 
 ## 英文缩写速查
 
@@ -27,6 +32,10 @@ sources:
 | RL | Reinforcement Learning | 通过环境交互优化策略的训练范式 |
 | ONNX | Open Neural Network Exchange | README 中用于导出 student policy 的模型格式 |
 | SDK2 | Unitree SDK 2 | G1 Stair Sim2Sim 示例使用的宇树接口 |
+
+## 为什么重要
+
+它把同一项目中的多个任务入口放在一起，不必把 PHP 的官方结果与社区代码的复现结果混为一谈。
 
 ## 代码库包含什么
 
@@ -45,17 +54,21 @@ README 中的迭代次数和 `model_23000.pt` 文件名来自示例命令，不�
 
 ## 开源状态与复现边界
 
-- 仓库代码可在 GitHub 查看，但未声明许可证；在许可条款明确前，不应假定代码可自由再分发或用于商业用途。
-- 用户提供的截图中，作者评论说训练模型已上传；截图没有给出下载链接。核查时仓库 Releases 为空，因此权重的下载方式与具体版本尚未确认。
+- 当前固定提交的项目原始代码和文档采用 Apache-2.0；模型权重授权仅及 logs/LICENSE 明列的文件，外部动作数据另看原许可证。
+- 当前固定提交树含五份 PHP 教师权重与 G1 CREF 权重；学生 checkpoint 虽在 logs/LICENSE 的授权清单内，但此固定树未列出对应 .pt 或 .onnx。
 - README 描述的是训练、回放和 Sim2Sim 的命令入口。本次只核对了仓库页面与 README，未安装环境、运行训练或验证真机部署。
 - 五类 teacher 和 student 所需的模型、配置、动作数据需按 README 分别准备；不能把“有训练入口”理解为完整预训练资产已随代码发布。
 
-## 与 PHP 官方项目的关系
+## 关联页面
 
 - [Reinforcement Learning (RL, 强化学习)](../methods/reinforcement-learning.md) — 区分 teacher/student 训练、策略回放与导出的职责，不把 Sim2Sim 回放当作重新训练。
 - [楼梯与障碍 Locomotion（感知 / 盲走中心节点）](../tasks/stair-obstacle-perceptive-locomotion.md) — G1/Go2 跑酷需在障碍几何与感知条件变化下验证通过率和恢复能力。
 
 此仓库致谢并引用 [Amazon FAR 的 PHP 官方实现](https://github.com/amazon-far/php_parkour)，并复用官方发布的训练动作数据，但其训练和 MuJoCo Sim2Sim 入口由此仓库独立提供。因此本节点描述的是一个覆盖多个任务的 MJLab 代码库；论文方法和官方实现仍以 [PHP 主实体](./paper-hrl-stack-22-perceptive-humanoid-parkour.md) 为准。
+
+## 核心原理
+
+训练器从任务 ID 解析环境、RL 配置和 runner，再创建仿真环境；PHP 学生路径在训练时依赖多个教师权重，环境和任务专属蒸馏配置共同决定运行契约。
 
 ## 源码运行时序图
 
@@ -97,6 +110,14 @@ sequenceDiagram
 ```
 
 图依据：yhx1203/parkour_mjlab@0e2cb60，读过 README.md、scripts/train.py、scripts/play.py、src/tasks/php/config/g1/__init__.py、src/tasks/php/rl/runner.py（部分）、src/tasks/php/rl/dagger_ppo.py（部分）、deploy/php/sim2sim/run_mujoco.py（部分）、deploy/php/sim2sim/policy_runtime.py（函数清单）、deploy/php/sim2sim/export_student_onnx.py（函数清单）、scripts/play_php.py（函数清单）。mjlab 基类 learn、env.step 与 update 的内部调用链未在本仓库读取，图中仅画到本仓库覆盖的调用。
+
+## 局限与风险
+
+将教师发布权重、外部动作数据及学生回放示例文件分别管理；代码可构建与原论文指标的复现是两个验收项。
+
+## 工程实践
+
+**固定版本核对。** [4d10c8ec](https://github.com/yhx1203/parkour_mjlab/tree/4d10c8ec70be2825a12a97155cf6670262172fc5)：训练入口先按任务加载环境、RL 配置及 runner，再装配 MJLab 环境。固定提交树含五个 PHP 教师 checkpoint 和 G1 CREF 权重；不由此推断学生回放示例 checkpoint 已随仓发布。
 
 ## 参考来源
 

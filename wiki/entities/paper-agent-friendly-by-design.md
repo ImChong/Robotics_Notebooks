@@ -3,14 +3,17 @@ type: entity
 project_id: agent-friendly-by-design-minisql-moonbit-rust
 tags: [paper, coding-agents, software-engineering, agent-evaluation, programming-languages, moonbit, rust]
 status: complete
-updated: 2026-10-16
+updated: 2026-12-12
 project: https://github.com/bobzhang/minisql-moonbit-vs-rust
 code: https://github.com/bobzhang/minisql-moonbit-vs-rust
 related:
+  - ../methods/coding-agent-verification-loops.md
+  - ../methods/embodied-agent-benchmarking.md
   - ../concepts/agentic-coding-software-fundamentals.md
   - ../concepts/ai-agent-evaluation.md
   - ./paper-frognano-4b-coding-agent.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+original: ../../sources/papers/agent_friendly_by_design_moonbit_rust_2026.md
 sources:
   - ../../sources/papers/agent_friendly_by_design_moonbit_rust_2026.md
   - ../../sources/repos/minisql-moonbit-vs-rust.md
@@ -138,6 +141,10 @@ sequenceDiagram
 3. 每组重复运行多次，报告原始数据、均值和离散度。
 4. 分开记录首次通过与持续加固成本，避免“通过以后继续改”的 token 掩盖首轮效果。
 5. 同时报告编译失败率、隐藏测试、代码规模和真实部署约束；实验只在仿真/规格测试内完成时，不推断真机可靠性。
+
+### 原文核对
+
+预印稿以 489 个一致性测试为总口径，隐藏测试通过率是 Rust 96.3%、MoonBit 95.6%。估算成本的均值比为 0.94×、配对中位比为 1.12×；两种方向不一致且每语种仅三次。不得解释为 MoonBit 费用必然更低。
 
 ## 关联页面
 

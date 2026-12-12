@@ -51,3 +51,11 @@
 - arXiv 摘要：<https://arxiv.org/abs/2609.02264>
 - arXiv HTML：<https://arxiv.org/html/2609.02264v1>
 - 代码：<https://github.com/jinxiy1104/CodebookAgent>
+
+## 官方原文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2609.02264v1>
+- **核对范围：** §4–6 拓扑码本、排序代理、表 1–2 与设计轴消融。
+- **通读：** 已完成
+
+表 1 同 gpt-4o-mini 配置下六项平均为 84.62 对 GTD 83.02；代码题为 Pass@1，研究仅每组单次评估，2.4 ms 是拓扑选择而非整队执行。

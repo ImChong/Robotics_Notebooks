@@ -6,7 +6,7 @@ tags:
   - manipulation
   - imitation-learning
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 arxiv: "2611.06905"
 project: https://lasgroup.github.io/generalist-improvement/
 code: https://github.com/lasgroup/generalist-improvement
@@ -21,6 +21,7 @@ sources:
   - ../../sources/sites/rl-generalist-policy-improvement.md
   - ../../sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md
 summary: "RL Generalist Policy Improvement（arXiv:2611.06905）：作者在仿真中把训练范围从一项扩大到 144 项，分别测试新场景与新物体。"
+original: ../../sources/papers/rl_generalist_policy_improvement_arxiv_2611_06905.md
 ---
 
 # RL Generalist Policy Improvement（arXiv:2611.06905）
@@ -96,6 +97,18 @@ sequenceDiagram
 - [manipulation](../tasks/manipulation.md)
 - [vla](../methods/vla.md)
 - [embodied-station-2026-11-06-20-papers-technology-map](../overview/embodied-station-2026-11-06-20-papers-technology-map.md)
+
+## 工程实践
+
+分别记录参数更新、推理时采样预算和任务分割。先确认基策略能有非平凡进展，此前提用于构建实验任务；评估新场景、物体和技能不要复用同一划分。
+
+## 局限与风险
+
+全部大规模对照在操作仿真，不等于全身、移动操作或真实机器人；基策略和任务分布也是实验限定。
+
+### 固定版本证据
+
+OGPO 将价值引导的筛选内化到策略提取；BO-N 改进是推理时用 critic 排序候选，而非更改参数。图 10 的 OGPO/AWR 优于简单 FSFT+BoN；这不是所有 critic 或机器人都满足的理论结论。
 
 ## 参考来源
 

@@ -40,3 +40,11 @@ Git 后端降低了与 Git 生态互通的门槛，但 jj 是另一套命令与�
 
 - [Jujutsu 官方 GitHub 仓库](https://github.com/jj-vcs/jj)
 - [Jujutsu 官方文档](https://docs.jj-vcs.dev/latest/)
+
+## 固定源码复核
+
+- **固定提交：** <https://github.com/jj-vcs/jj/tree/dc992fb4f1724141325fafdad3450d5d88c28183>
+- **核对范围：** 工作副本与操作日志的两篇官方文档、CLI 的 commit 实现。 本轮只做静态核对。
+- **通读：** 已完成
+
+工作区快照产生一个新的提交版本；操作日志记录仓库视图，可在本地重新选择该视图。给 CLI 指定历史操作读取时不会触发默认的 working-copy 快照；恢复本地视图不会撤回已经发给 Git 远端的变更。

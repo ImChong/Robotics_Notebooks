@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, quadruped, curriculum-rl, automatic-curriculum, learning-progress, anymal, ethz, isaac-lab, teacher-student, rough-terrain]
 status: complete
-updated: 2026-10-01
+updated: 2026-12-12
 arxiv: "2601.17428"
 venue: "IEEE RA-L 2026 (DOI 10.1109/LRA.2026.3703486)"
 related:
@@ -13,6 +13,8 @@ related:
   - ./rsl-rl.md
   - ../tasks/locomotion.md
   - ../methods/reinforcement-learning.md
+original:
+  - ../../sources/papers/lp_acrl_arxiv_2601_17428.md
 sources:
   - ../../sources/papers/lp_acrl_arxiv_2601_17428.md
   - ../../sources/sites/lp-acrl.md
@@ -103,6 +105,8 @@ flowchart TB
 
 ## 工程实践
 
+实机由蒸馏后的 LSTM/MLP 学生读取重建高度图，ANYmal D 平地至 3.0 m/s、复杂地形至 2.5 m/s。实机前端和课程采样贡献应分别比较。
+
 | 检查项 | 建议 |
 |--------|------|
 | 任务离散化 | 先定义 **可解释实例 ID**（速度箱 × 地形 × 难度参数），再挂 LP 统计 |
@@ -128,6 +132,8 @@ flowchart TB
 - **后续 ingest 跟进点：** 若项目页发布 GitHub，应补 `sources/repos/` 与运行时序图。
 
 ## 局限与风险
+
+图 9 的 600 个任务用回合存活超过 900 步，且前进与偏航跟踪误差均低于 30% 定义成功；附带奖励比较限定在该法 3,000 迭代时判定成功的集合。
 
 - **离散化敏感：** 速度/难度分箱过粗会 **合并异质任务**；过细则 LP 估计方差大。
 - **仅 episodic reward LP：** 未利用 per-step TD「surprise」；与 PLR 系方法 **inductive bias 不同**。

@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, framework, embodied-ai, vla, manipulation, perception, horizon-robotics, huggingface, distributed-training]
 status: complete
-updated: 2026-08-20
+updated: 2026-12-12
 related:
   - ../methods/vla.md
   - ../methods/imitation-learning.md
@@ -12,6 +12,8 @@ related:
   - ./isaac-gym-isaac-lab.md
   - ../queries/hmi-opensource-projects-coverage.md
   - ../queries/robot-perception-stack-selection-loop.md
+original:
+  - ../../sources/repos/horizon_robotics_robo_orchard_lab.md
 sources:
   - ../../sources/repos/horizon_robotics_robo_orchard_lab.md
   - ../../sources/sites/robo-orchard-lab-docs.md
@@ -21,6 +23,10 @@ summary: "RoboOrchardLab 是地平线 RoboOrchard 生态下的模块化具身 AI
 # RoboOrchardLab
 
 **RoboOrchardLab** 是 **Horizon Robotics（地平线）** 在 **RoboOrchard** 大项目下发布的 **Python 具身 AI 训练与评测框架**：核心包 `robo_orchard_lab` 提供 **模块化训练管线**（数据、模型、Hook、Trainer、指标），与 **Hugging Face Accelerate / Datasets** 对齐以支持多 GPU / 多节点扩展；`projects/` 目录收纳 **感知、抓取、VLA、导航** 等 SOTA 算法实现与评测脚本。官方文档见 [horizonrobotics.github.io/robot_lab/robo_orchard/lab](https://horizonrobotics.github.io/robot_lab/robo_orchard/lab/index.html)，PyPI 包名 **`robo_orchard_lab`**（当前版本线 **0.5.x**）。
+
+## 一句话定义
+
+RoboOrchardLab 把模型训练、批处理与分布式训练的可扩展钩子放到同一套具身 AI 研究框架中。
 
 ## 英文缩写速查
 
@@ -118,6 +124,8 @@ sequenceDiagram
 ```
 
 ## 工程实践
+
+**固定版本核对。** [c2e558a2](https://github.com/HorizonRobotics/RoboOrchardLab/tree/c2e558a297b611c2fe43e12ccbe034416e25e599)：现版 SimpleTrainer 是兼容入口且被标为 deprecated，新实现应对照 pipeline/training 下的 HookBasedTrainer。Accelerate、批处理和 hook 属训练执行层，论文策略的在线控制或真机部署须在对应项目中核对。
 
 | 检查项 | 建议 |
 |--------|------|

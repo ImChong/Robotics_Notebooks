@@ -1,121 +1,84 @@
 ---
 type: entity
-tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
+project_id: paper-sa-ego-005-ego4d-privacy-ethics-framework
+tags: [egocentric-vision, data-governance, privacy, awesome-egocentric-vision]
 status: complete
-updated: 2026-10-06
-venue: "Ego4D Dataset Documentation"
-summary: "The Ego4D dataset (3,670 hours, 931 participants, 9 countries) adopts **strict privacy and ethical standards** during collection. Participants can opt for blurring, and **612 hours** remain unblurred with explicit consen"
+updated: 2026-12-12
+venue: "Ego4D Consortium Documentation"
+summary: "Ego4D 联盟公开的隐私与伦理框架，将机构审批、知情同意、人工和自动去标识、复核与授权访问串成可追踪流程。"
 related:
-  - ../entities/awesome-egocentric-vision.md
+  - ./awesome-egocentric-vision.md
   - ../overview/sun-awesome-ego-technology-map.md
-  - ../methods/vla.md
-  - ../methods/imitation-learning.md
-  - ../tasks/manipulation.md
-  - ../tasks/teleoperation.md
+  - ../methods/robot-visual-perception.md
+  - ../methods/visual-representation-learning.md
 original:
-  - ../../sources/papers/sun_awesome_ego_noarxiv_005_ego4d-privacy-ethics-framework.md
+  - ../../sources/sites/ego4d-consortium-privacy-ethics-audit.md
 sources:
+  - ../../sources/sites/ego4d-consortium-privacy-ethics-audit.md
   - ../../sources/papers/sun_awesome_ego_noarxiv_005_ego4d-privacy-ethics-framework.md
-  - ../../sources/papers/sun_awesome_ego_catalog.md
-  - ../../sources/repos/awesome-egocentric-vision.md
 ---
 
-# Ego4D Privacy & Ethics Framework
-
-**Ego4D Privacy & Ethics Framework** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 005/249** 篇，分组 **2102 Anonymization & Data Deidentification**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+# Ego4D 隐私与伦理框架 | Ego4D Privacy & Ethics Framework
 
 ## 一句话定义
 
-The Ego4D dataset (3,670 hours, 931 participants, 9 countries) adopts **strict privacy and ethical standards** during collection. Participants can opt for blurring, and **612 hours** remain unblurred with explicit consent. The dataset uses a comprehensive **de‑identification pipeline** and publishes detailed privacy...
+Ego4D 联盟数据采集和发布的治理方案，规定在每段第一视角数据进入发布集之前如何审批、同意、去标识、复核并控制访问。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| Ego | Egocentric Vision | 第一人称可穿戴视角感知 |
-| HOI | Hand–Object Interaction | 手–物交互理解 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| VLM | Vision-Language Model | 视觉–语言模型 |
+| 缩写 | 英文全称 | 作用 |
+| --- | --- | --- |
+| IRB | Institutional Review Board | 参与机构的研究伦理审查 |
+| PII | Personally Identifiable Information | 可能识别个人的信息 |
+| IMU | Inertial Measurement Unit | 数据集中部分录制附带的惯性测量 |
 
 ## 为什么重要
 
-- The Ego4D dataset (3,670 hours, 931 participants, 9 countries) adopts **strict privacy and ethical standards** during collection. Participants can opt for blurring, and **612 hours** remain unblurred with explicit consent. The dataset uses a comprehensive **de‑identification pipeline** and publishes detailed privacy...
-- 想横向对照同一分组的其他工作，可以从 [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md) 逐条展开。
-- 顺着列表实体 [Awesome Egocentric Vision](../entities/awesome-egocentric-vision.md) 与下方关联的方法 / 任务页，可以接回对应的学习主线。
+穿戴相机除了交互对象还会拍到旁观者、车牌和室内信息；相同片段可能有音频、眼动或三维扫描。对 [机器人视觉感知](../methods/robot-visual-perception.md) 和 [视觉表征学习](../methods/visual-representation-learning.md) 来说，数据可读不等于可以自由使用或再分发。
 
-## 核心信息
+## 核心机制
 
-| 字段 | 内容 |
-|------|------|
-| 编号 | 005/249 |
-| 分组 | 2102 Anonymization & Data Deidentification |
-| 出处 | Ego4D Dataset Documentation |
-| 论文 | <https://ego4d-data.org/pages/privacy-and-ethics> |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-The Ego4D dataset (3,670 hours, 931 participants, 9 countries) adopts **strict privacy and ethical standards** during collection. Participants can opt for blurring, and **612 hours** remain unblurred with explicit consent. The dataset uses a comprehensive **de‑identification pipeline** and publishes detailed privacy...
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
-
-### 清单定位与阅读导航
+1. **采集前：** 联盟各机构登记研究协议、获得独立伦理批准，向佩戴者说明用途。佩戴者能选择活动、审阅和删除已录内容，且各站设定的审阅方式并不完全相同。
+2. **采集后：** 人工先界定去标识范围，再对标记视频自动遮挡，最后由授权人员检查漏遮和误遮、必要时手工纠正。部分音频另行去除；弱化身份线索的责任仍在研究团队，不因佩戴者审阅而转移。
+3. **发布时：** 允许保留可识别形象的例外须有适当同意或经批准的采集条件。官方 FAQ/数据页用许可与有时限的授权凭据控制使用，并保留报告去标识遗漏的渠道。
 
 ```mermaid
 flowchart LR
-  LIST["Awesome Egocentric Vision (005/249)<br/>分组: 2102 Anonymization & Data Deidentification"] --> NODE["Ego4D Privacy & Ethics Framework<br/>(Ego4D Dataset Documentation)<br/>要点: The Ego4D dataset (3,670 hours, 931 participants, 9 cou…"]
-  NODE --> MAP["Egocentric Vision 技术地图"]
-  NODE --> REL["VLA / 模仿学习 / 操作与遥操作"]
-  NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
+  Review["机构审批和佩戴者知情同意"] --> Capture["参与者选择场景、可审阅或删除"]
+  Capture --> Scope["人工检查并确定去标识范围"]
+  Scope --> Auto["对标记视频做自动处理"]
+  Auto --> QA["人工复核漏遮、误遮与必要修正"]
+  QA --> Access["数据许可和限时授权"]
 ```
-
-## 评测与指标
-
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://ego4d-data.org/pages/privacy-and-ethics) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-ego-technology-map.md) 同分组条目。
-
-## 与其他工作对比
-
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-ego-technology-map.md) 的 **2102 Anonymization & Data Deidentification** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
-
-## 结论
-
-**这一页能给你的是「Ego4D Privacy & Ethics Framework」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-- 可确证的只有清单坐标：分组 **2102 Anonymization & Data Deidentification**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
 ## 工程实践
 
-- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+- 把采集同意、参与者未遮挡许可、偶然出现在公共场景的非参与者及下游使用授权分开留档，不能相互替代。
+- [Ego4D 官方说明](https://ego4d-data.org/docs/privacy/) 的 **612 小时**指含同意未遮挡参与者的视频，不代表画面所有第三方都同意，更不代表全库无遮挡。不能把遮挡当作完全匿名的证明。
+- 联盟声明列举合作的遮挡软件以及 CVAT 等人工辅助工具，但没有提供一套可运行的官方端到端隐私管线源代码；不把通用工具当作该流程的实现，未读取任何受限数据。
 
-### 源码运行时序图
+## 评测证据与边界
 
-**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
+正式声明报告人工复核每条送入自动遮挡处理的输出，用以纠正误遮与漏遮；未公布整个数据集的再识别风险估计或逐模态漏检指标。
+
+## 与其他工作对比
+
+主体 Ego4D 论文负责介绍采集规模与任务；这份独立的联盟声明用于查阅伦理审批、数据治理与访问流程，不能当作视觉模型论文。
 
 ## 常见误区与局限
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
 
-## 关联页面
+去标识并不只指脸部遮挡，声音、地理背景等仍可能提供识别线索；数据授权不等于任何下游任务都获准。
 
-- 列表实体：[Awesome Egocentric Vision](../entities/awesome-egocentric-vision.md)
-- 技术地图：[Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)
-- 方法/任务：[vla.md](../methods/vla.md)、[manipulation.md](../tasks/manipulation.md)
+## 结论
 
-## 参考来源
-
-- [`sources/papers/sun_awesome_ego_noarxiv_005_ego4d-privacy-ethics-framework.md`](../../sources/papers/sun_awesome_ego_noarxiv_005_ego4d-privacy-ethics-framework.md) — 本条目策展摘录
-- [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
-- [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)
-- 论文：<https://ego4d-data.org/pages/privacy-and-ethics>
+用研究审批、参与者控制、三阶段去标识和受控分发各自承担不同责任，不能只靠末端的自动遮挡工具。
 
 ## 推荐继续阅读
 
-- [Awesome Egocentric Vision 仓库](https://github.com/sun254667/awesome-egocentric-vision)
-- [原文](https://ego4d-data.org/pages/privacy-and-ethics)
+- [联盟声明](https://ego4d-data.org/pdfs/Ego4D-Privacy-and-ethics-consortium-statement.pdf) · [现行项目文档](https://ego4d-data.org/docs/privacy/)
+
+## 关联页面与参考来源
+
+- [Ego4D 联盟正式声明与文档核对](../../sources/sites/ego4d-consortium-privacy-ethics-audit.md)
+- [Awesome Egocentric Vision](./awesome-egocentric-vision.md) 第 005 项
+- [机器人视觉感知](../methods/robot-visual-perception.md) · [视觉表征学习](../methods/visual-representation-learning.md)

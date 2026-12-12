@@ -13,6 +13,8 @@ related:
   - ../tasks/locomotion.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original:
+  - ../../sources/papers/llm-guided-planar-loco-manipulation-quadruped_arxiv_2610_40248.md
 sources:
   - ../../sources/papers/llm-guided-planar-loco-manipulation-quadruped_arxiv_2610_40248.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
@@ -80,6 +82,11 @@ flowchart TD
 
 ## 实验与评测
 
+### 原文证据边界
+
+表 III 的 93.30% 是仿真低层对照，整体端到端同类对照为 84.50%；硬件表 IV 则比较低层推移三种不同几何和质量对象，二者不能合用。
+
+
 - 周报与摘要给出的数字/场景已写入上表「创新点」与摘要节选；其余实验细节、基线与成功率定义请回到论文正文。
 - 读法：先对齐任务设定、传感器与成功定义（仿真/真机），再解读 headline 数字，勿跨论文直接比较。
 
@@ -90,6 +97,10 @@ flowchart TD
 | **同周对照** | 见 [人形/四足周报技术地图](../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md)，按方向浏览同期论文 |
 | **开源状态** | arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布） |
 
+## 工程实践
+
+把 LLM 规划器决定的技能序列与低层推移的执行质量分开。用同一起始相对位置与相同观测饱和规则评价物体位姿误差和失稳。
+
 ## 结论
 
 **LLM 引导平面移动操作：大语言模型引导的四足平面移动操作。**
@@ -97,6 +108,10 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限与风险
+
+固定测试对象与低层感知配置，实物长程统计不等于任意对象的端到端泛化；不要将下层实物推移误作对整套规划器的安全认证。
 
 ## 关联页面
 

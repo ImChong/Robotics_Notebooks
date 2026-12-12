@@ -25,3 +25,11 @@
 
 - [paper-ebench-frontier-agent-profiling](../../wiki/entities/paper-ebench-frontier-agent-profiling.md)
 - [潜在动作、免渲染事件仿真与机器人评测：具身智能小站 10-28 期 59 篇阅读坐标](../../wiki/overview/embodied-station-2026-10-28-59-papers-technology-map.md)
+
+## 官方原文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2610.35832v1>
+- **核对范围：** §3–6 的直接控制、工具策略对照和局限，以及评测附录。
+- **通读：** 已完成
+
+表 2 在 510 个回合上由直接控制 SR 46.7% 提升到 InternW0-Δ harness 的 56.0%，但四个高精度任务的组均值 12.5% 低于单用该策略的 16.3%。

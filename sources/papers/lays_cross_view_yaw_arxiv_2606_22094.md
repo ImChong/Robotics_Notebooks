@@ -33,3 +33,9 @@
 
 - 实体页：[`wiki/entities/paper-sa-2606-22094-lays.md`](../../wiki/entities/paper-sa-2606-22094-lays.md)
 - 项目页：[`sources/sites/lays-project.md`](../sites/lays-project.md)
+
+## 本轮一手核对
+
+- **通读：** 已完成
+- [arXiv 2606.22094v2](https://arxiv.org/html/2606.22094v2)：§1–5、正文表格与附录 A–K，区分候选位置/航向的证据聚合和作者另做的下游 FG2 定位。核对官方项目页见论文、演讲/海报和 MGL Dataset，未见模型实现入口。
+- 表 1 的 MGL ±20 m 位置扰动条件下，分别有 ±45°、±180° 两个航向范围；34.81% 是后者的“小于 1°”阈值比例，不是整体平均误差。附录 H 的 VIGOR 计算时间测于 RTX A6000，不等于传感器到输出时延。

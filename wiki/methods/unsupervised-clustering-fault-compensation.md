@@ -11,6 +11,7 @@ summary: "无标签工况聚类 + 补偿表切换，应对摩擦漂移与磨损�
 related:
   - ../overview/robot-control-paradigm-ml-driven-control.md
   - ./neural-network-compensation-control.md
+original: ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
 sources:
   - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
 ---
@@ -38,7 +39,7 @@ sources:
 
 ## 核心原理
 
-特征 $(\tau,\dot{q},e)$ 聚类 → 簇 $c$ 选补偿 $\Delta\tau_c$ 或增益表；在线最近簇分类。
+原文第七类控制范式的代表算法四给出「运行数据聚类 → 识别工况变化 → 切换对应补偿参数」这一方法，没有规定聚类器、特征或补偿表的求解方式。下面是一种工程化实现，不是作者发布的算法或实验。
 
 ```mermaid
 flowchart LR
@@ -50,7 +51,7 @@ flowchart LR
 
 ## 工程实践
 
-离线建簇与补偿表；在线监测簇迁移触发维护；与 ILC 批次数据结合。
+先按速度、载荷和运动方向核对训练与运行条件，再检查聚类能否区分工况与传感器异常。簇标签不是故障真值：对补偿表要另行辨识，并对在线切换设置滞回、最小驻留时间和限幅。未知工况退回已验证的基线控制器，不自动选最接近的簇。
 
 ## 主要技术路线
 
@@ -64,7 +65,7 @@ flowchart LR
 
 ## 局限与风险
 
-簇边界模糊时误切换；需足够运行数据覆盖工况。
+簇边界模糊时容易误切换。补偿前后应在匹配工况下分别检查跟踪误差、切换瞬态和控制输出；原文没有给真机结果、算法仓库或稳定性证明。
 
 ## 关联页面
 

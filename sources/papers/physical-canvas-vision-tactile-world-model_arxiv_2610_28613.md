@@ -26,3 +26,13 @@
 **对 wiki 的映射**
 
 - [paper-physical-canvas-vision-tactile-world-model](../../wiki/entities/paper-physical-canvas-vision-tactile-world-model.md)
+
+## 作者全文核对
+
+- **固定全文：** <https://arxiv.org/pdf/2610.28613v1>
+- **核对范围：** 34 页作者全文；方法、实验协议、结果与适用边界，表格或补充细节见下。
+- **通读：** 已完成
+
+表 4 是三次运行的真机策略成功率，π₀.₅ 四项任务均值由 SFT 59.1% 到 M1 67.5% 与 M4 70.8%，但 Bottle 由 M1 的 90.0% 降为 M4 的 86.6%；两种后训练都用冻结状态奖励。
+
+该 GRPO 比较只含适用流匹配或扩散形式的策略，ACT 未列入后训练。FM 的试管和魔方任务仍为零，不能用均值掩盖。

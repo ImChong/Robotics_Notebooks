@@ -2,15 +2,17 @@
 type: entity
 tags: [paper, odometry, sensor-fusion, imu, lidar, slam, cmu, buffalo]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 arxiv: "2608.25427"
 code: https://github.com/superxslam/SuperOdom
 related:
+  - ../methods/robot-visual-perception.md
   - ../methods/lidar-odometry-fusion.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
   - ../overview/navigation-slam-autonomy-stack.md
   - ../overview/wam-vla-cross-embodiment-9-papers-technology-map.md
   - ./paper-x-ionet-cross-platform-inertial-odometry.md
+original: ../../sources/papers/super_odometry_2_arxiv_2608_25427.md
 sources:
   - ../../sources/papers/super_odometry_2_arxiv_2608_25427.md
   - ../../sources/sites/superodometry.md
@@ -121,6 +123,18 @@ sequenceDiagram
 - 相对传统相机/LiDAR 中心融合：IMU 提到对等地位。
 - 相对 [跨平台惯性里程计 X-IONet](./paper-x-ionet-cross-platform-inertial-odometry.md)：Super Odometry 是层级融合系统，X-IONet 聚焦学习式惯性本身。
 - 相对 FAST-LIO / LIO-SAM：见 [LIO/VIO 选型](../comparisons/lidar-slam-lio-vio-selection.md)；本页强调退化可切换，而不是单一滤波器精度。
+
+## 核心原理
+
+以约束方向的退化分析调节各模态因子，而不只是传感器异常后全开全关；视觉与激光在仍有可观信息时互补，严重退化时仅靠学习式惯性估计维持短期里程计。
+
+### 复现时区分的接口
+
+层级依次处理测量健康、可观方向、跨模态质量和 IMU 后备。测试时分别检查足够约束的段与完全退化的段，并报告覆盖率；slim ROS 发布和论文全模型不是同一复现入口。
+
+### 原文证据核对
+
+SubT-MRS 表 2 平均 ATE 为 0.271 m；可含离线或回环的对照及未完成试次要单列。表 3 对照排除其他方法全部失败的完全退化和烟雾实验，不宜外推。
 
 ## 关联页面
 

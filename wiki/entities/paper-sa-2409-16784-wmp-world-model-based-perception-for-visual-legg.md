@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm, sjtu]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
+project_id: wmp-locomotion
 arxiv: "2409.16784"
 venue: "ICRA 2025"
 summary: "WMP 使用世界模型的循环状态增强视觉足式运动策略，在仿真中联合训练并迁移至 A1。"
@@ -12,7 +13,9 @@ related:
   - ../methods/generative-world-models.md
   - ../methods/model-based-rl.md
   - ../tasks/locomotion.md
+original: ../../sources/papers/wmp_arxiv_2409_16784.md
 sources:
+  - ../../sources/papers/wmp_arxiv_2409_16784.md
   - ../../sources/papers/sun_awesome_wm_2409_16784_wmp-world-model-based-perception-for-vis.md
   - ../../sources/repos/wmp.md
   - ../../sources/sites/wmp-loco.md
@@ -32,6 +35,10 @@ WMP 用预测感知的循环世界模型压缩历史信息，并以其隐藏状�
 | RSSM | Recurrent State-Space Model | 循环状态空间模型 |
 | PPO | Proximal Policy Optimization | 近端策略优化 |
 | AMP | Adversarial Motion Priors | 对抗运动先验 |
+
+## 为什么重要
+
+地形视线短暂受遮挡时，仅靠当前深度帧容易丢失台阶位置。用动作和观测历史维护潜状态，可以使策略保留之前见过的地形线索。
 
 ## 核心信息
 
@@ -124,6 +131,14 @@ sequenceDiagram
 - 消融显示去掉视觉在困难地形上明显退化；去掉世界模型的本体输入也会降低表现。
 - 官方复现仓库 README 报告训练约需 23 GB GPU 显存、建议至少 10k 次迭代；不能直接推断 8 GB 显存足以运行。
 
+## 工程实践
+
+先按论文对齐传感器、历史更新频率和关节目标定义，再对照同一地形的深度遮挡和无感知设置。世界模型的一次更新不能当作一次马达控制指令。
+
+## 局限与风险
+
+环境训练、机载潜状态估计、真机部署是不同阶段。论文展示的是特定四足硬件和地形；没有覆盖全部光照、深度失效或接触扰动。
+
 ## 关联页面
 
 - [基于模型的强化学习](../methods/model-based-rl.md)
@@ -133,6 +148,8 @@ sequenceDiagram
 - [Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md)
 
 ## 参考来源
+
+- [固定版本原文复核](../../sources/papers/wmp_arxiv_2409_16784.md)
 
 - [论文全文 arXiv v1](https://arxiv.org/html/2409.16784v1)
 - [项目页归档](../../sources/sites/wmp-loco.md)

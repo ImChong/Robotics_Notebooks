@@ -1,15 +1,20 @@
 ---
 type: entity
+code: https://github.com/mizorewww/laya-mlx
 tags: [framework, system-one, decision-engine, mlx, apple-silicon, open-source, convai, llm-agents]
+repository_owner: mizorewww
 status: complete
-updated: 2026-09-21
+updated: 2026-12-12
 related:
+  - ../methods/ai-model-serving-inference.md
+  - ../methods/agent-tool-use-interface.md
   - ./laya.md
   - ./laya-coreml.md
   - ./fluiduse.md
   - ./typesafe-jev.md
   - ../concepts/llm-robotics-control-interfaces.md
   - ../concepts/behavior-tree-vla-orchestration.md
+original: ../../sources/repos/laya-mlx.md
 sources:
   - ../../sources/repos/laya-mlx.md
 summary: "Laya-MLX（Apache 2.0）是 Laya typed decision 的 Apple Silicon MLX 独立端口：无 PyTorch、0 output tokens，M3 Max 上单问 ~7–14 ms；HF 预转换三 checkpoint + pip 包，非 Convai 官方发布。"
@@ -101,6 +106,8 @@ flowchart LR
 - **训练不在本仓：** 微调与 RLCD 仍在上游；本仓只做推理与 FP16 导出。
 
 ## 源码运行时序图
+
+固定核对快照：[aa87a835](https://github.com/mizorewww/laya-mlx/tree/aa87a835206373f311bccd94f983ddf956881b6a)。CLI 的 predict 分支把文本或 JSON 状态与问题送入 Agent.predict 并输出 JSON，convert 则另走本地权重转换。编译、预热、初次模型下载与稳态单问延迟分开，脚本未在此运行。
 
 ```mermaid
 sequenceDiagram

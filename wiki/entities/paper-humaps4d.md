@@ -2,15 +2,18 @@
 type: entity
 tags: [paper, dataset, human-motion, mocap, semg, plantar-pressure, multimodal, cvpr, imt-nord-europe, imt, universite-de-lille]
 status: complete
-updated: 2026-09-25
+updated: 2026-12-12
 venue: "CVPR 2026"
 related:
+  - ../methods/robot-motion-retargeting-workflow.md
   - ../concepts/motion-retargeting.md
   - ../concepts/motion-data-quality.md
   - ../comparisons/humanoid-reference-motion-datasets.md
   - ./paper-notebook-humoto-a-4d-dataset-of-mocap-human-object-intera.md
   - ./lafan1-dataset.md
   - ../methods/imitation-learning.md
+original:
+  - ../../sources/papers/humaps4d_cvpr_2026.md
 sources:
   - ../../sources/papers/humaps4d_cvpr_2026.md
   - ../../sources/sites/humaps4d.md
@@ -53,7 +56,7 @@ summary: "HUMAPS-4D（CVPR 2026，IMT Nord Europe）：14h/32 被试/30 动作�
 | **规模** | 32 被试 × 10 session × 30 动作/段；14 h；>5.76M 同步帧 |
 | **开源** | **数据部分开放**（签署 DUA 后邮件申请）；**官方代码截至 2026-09-06 未发布** |
 
-## 核心结构
+## 核心原理
 
 ### 模态与采样
 
@@ -164,6 +167,10 @@ flowchart LR
 - [模仿学习](../methods/imitation-learning.md)
 
 - [AI 模型与智能体基准评测](../methods/ai-benchmark-evaluation.md)：对照相关方法与适用场景。
+
+### 固定原文的工程口径
+
+区分留一被试动作分类与足底压力推断姿态的协议；后者表 3 明确表明全身预测仍离真值较远，不能当成不依赖动捕的等价重定向来源。
 
 ## 参考来源
 

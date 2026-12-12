@@ -18,3 +18,12 @@
 
 - 实体页：[`wiki/entities/paper-triworldbench.md`](../../wiki/entities/paper-triworldbench.md)
 - 技术地图：[`wiki/overview/collab-wm-12-papers-technology-map.md`](../../wiki/overview/collab-wm-12-papers-technology-map.md)
+
+## 固定原文复核 · 2026-12-12
+
+- **原文：** <https://arxiv.org/html/2609.26314v1>
+- **核对范围：** HTML v1 全文、表 1 的 19 指标、图 1–2 与基准应用。
+- **通读：** 已完成
+
+- **结果边界：** 头相机、左右腕相机组成同步三视图；单视角合理性、跨视角一致性与任务一致性不是同一量。参考动作阶段用于挑选同步关键帧。
+- **复核注意：** 基准不要求三机位的像素外观相同；遮挡、视差和腕部运动应由符合几何和事件状态的证据判分。

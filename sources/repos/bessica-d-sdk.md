@@ -18,3 +18,10 @@
 ## 对 wiki 的映射
 
 - [wiki/entities/cn-os-bessica-d-sdk.md](../../wiki/entities/cn-os-bessica-d-sdk.md)
+
+## 固定官方原始资料
+
+- **提交：** [bc908e1a3368a3c414152621875b0322f80dde4b](https://github.com/Synria-Robotics/Bessica-D-SDK/tree/bc908e1a3368a3c414152621875b0322f80dde4b)
+- **通读：** 已完成
+- **核对范围：** 完整 README、pyproject、关节例程、工厂／API、ServoDriver 的单／双臂目标函数、串口和状态解析路径。
+- **执行验证：** 未运行代码、仿真或真机；覆盖所述代码路径而非全仓。

@@ -2,53 +2,89 @@
 type: method
 tags: [rl, multi-task, manipulation, google-robotics, off-policy]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-12
 related:
   - ./qt-opt.md
   - ./reinforcement-learning.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/papers/mt-opt-arxiv-2104-08212v2.md
   - ../../sources/blogs/ted_xiao_embodied_three_eras_primary_refs.md
-summary: "MT-Opt 在 QT-Opt 基础上把连续动作机器人强化学习扩展到多任务：7 台真机共享采集 12 项操控任务数据，用视觉成功检测器给奖励并通过跨任务经验共享提升样本效率。"
+summary: "MT-Opt 用图像成功检测器按相关技能重标整回合，并平衡各任务及成功失败样本，再学习任务条件连续动作 Q；真机评估 12 项基本任务。"
+original:
+  - ../../sources/papers/mt-opt-arxiv-2104-08212v2.md
 ---
 
-# MT-Opt
+# MT-Opt（规模化多任务机器人强化学习）
 
 ## 一句话定义
 
-**MT-Opt**：在多机器人并行采集框架下，同时学习多项操控技能的连续动作多任务深度强化学习系统；强调任务规范、成功检测器与跨任务表示共享。算法上扩展自单任务的 [QT-Opt](./qt-opt.md)；新任务可通过用户提供的期望结果示例来定义。
+**MT-Opt** 把 [QT-Opt](./qt-opt.md) 改成按任务选动作的多任务 Q 学习系统，在多台真机之间共享经验，并按技能关系与终局视觉成功检测重标回合。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略的范式 |
-| Sim2Real | Simulation to Real | 把仿真中学到的策略迁移落地真机的工程主线 |
-| AI | Artificial Intelligence | 人工智能 |
+|---|---|---|
+| RL | Reinforcement Learning | 强化学习 |
+| SD | Success Detector | 依据终局图像检测指定任务成功与否 |
+| RLDS | Reinforcement Learning Datasets | 开放回合及步骤数据格式 |
+| TFDS | TensorFlow Datasets | TensorFlow 数据集目录和加载系统 |
 
-## 主要技术路线
+## 为什么重要
+
+容易的宽泛任务可以为更难的细分任务提供正负样例；难任务不再完全依赖自身成功采集，但任意任务互相共享会扰乱学习。
+
+## 主要技术路线与核心机制
+
 
 ```mermaid
 flowchart LR
-  F["7 台真机农场并行采集<br/>(12 项操控任务连续动作)"] --> SD["多任务视觉成功检测器 (SD)<br/>生成稀疏成功奖励"]
-  SD -->|"Task Impersonation 重标跨任务回合"| BUF["成功/失败比例平衡 Replay Buffer"]
-  BUF --> Q["共享表示连续离线/在线多任务 Q 学习 (QT-Opt 扩展)"]
-  Q --> F
+  R["真机按任务采集并保存回合"] --> E["依技能分组路由到相关任务"]
+  E --> S["成功检测器读取终局图像并给各任务重标"]
+  S --> B["分任务、分成功失败采样"]
+  B --> Q["共享且由任务条件化的连续动作 Q"]
+  Q --> R
 ```
 
-- **多任务并行 RL**：在共享机器人农场与任务判定器上同时优化多项操控技能，共享表示与跨任务经验。论文在 7 台真机上学习 12 项任务（语义抓取、放入固定位、覆盖、对齐、重排等），由多任务视觉成功检测器（SD）判定稀疏奖励。
-- **任务冒充（task impersonation）与数据再平衡**：把为某任务采集的回合按成功检测器重新标注给其他相关任务使用，并控制各任务的成功 / 失败样本比例；论文报告可泛化到结构相似的新任务，并借助既有经验更快学会新任务。
-- **与 QT-Opt 对照**：[QT-Opt](./qt-opt.md) 侧重单技能规模化抓取；MT-Opt 强调任务并行与迁移；二者同属连续视觉 RL，可与 [Sim2Real](../concepts/sim2real.md) 中的真实数据闭环对照阅读。
+- 算法 1 重标整个回合而非单个转移，保留跨任务正负例；本文的技能组由人工定义。再对任务比例和单任务内正负比例重平衡。
+- 七台真机数据训练和评估 12 项语义抓取、放置等任务，主比较使用离线训练。表 II 中按技能重标加平衡，12 项平均 0.58、六项数据最少的任务平均 0.50；原任务采样且不平衡为 0.32/0.18；全共享加平衡为 0.35/0.21。
+- §VII-F 向 14 项扩展时新增 11K 次拾布、3K 次覆盖尝试，成功率 70%/44%，只用新数据的基线 33%/5%。这是新增数据微调，不是零样本完成新技能。
+
+## 工程实践
+
+先用成对的正负终局样例检查成功检测器能否区分任务而不是工作台背景。把同组重标、全重标、不共享三套采样和训练分支做对照，分别报任务宏平均与稀缺任务成绩。
+
+### 源码运行时序（公开数据加载器，静态核对）
+
+```mermaid
+sequenceDiagram
+  participant B as MtOpt
+  participant G as _split_generators
+  participant W as Beam worker
+  participant T as TFRecordDataset
+  B->>G: 按 rlds 或 sd 选择分片和 split
+  G->>W: _generate_examples 枚举文件
+  W->>T: _generate_examples_one_file 读取并解码记录
+  T-->>W: 回合步骤或带 success 标记的图像
+  W-->>B: 用 episode_id 或 task_code 生成样本键
+```
+
+[加载器](https://github.com/tensorflow/datasets/blob/v4.9.9/tensorflow_datasets/robotics/mt_opt/mt_opt.py) 的 `rlds` schema 有动作、图像、状态与 episode flags，但未声明每步 reward；`sd` 是单独图像标注。此源码时序不意味着论文训练集的重标、平衡、控制和机器人采集流程都已发布。未运行。
+
+## 局限
+
+视觉终局可判定是任务前提；遮挡、终局外的过程要求或组内语义差异会迫使改奖励与采样。跨任务共享依赖数据分布，公开加载器不等同论文全栈。
+
+## 推荐继续阅读
+
+先看 IV-B 和表 II 对比过度共享，再读 VII-E/F 对比离线重标与新增数据微调。
 
 ## 关联页面
 
-- [QT-Opt](./qt-opt.md)
-- [Reinforcement Learning](./reinforcement-learning.md)
-- [SayCan](../entities/paper-saycan.md)
-- [具身三个时代叙事](../queries/robot-learning-three-eras-narrative.md)
+- [MDP](../formalizations/mdp.md) · [QT-Opt](./qt-opt.md)
+- [强化学习](./reinforcement-learning.md) · [操作任务](../tasks/manipulation.md)
+- [具身三个时代](../queries/robot-learning-three-eras-narrative.md)
 
 ## 参考来源
 
-- Kalashnikov et al., *MT-Opt: Continuous Multi-Task Robotic Reinforcement Learning at Scale*, https://arxiv.org/abs/2104.08212
-- Google AI Blog: https://ai.googleblog.com/2021/04/multi-task-robotic-reinforcement.html
-- [ted_xiao_embodied_three_eras_primary_refs.md](../../sources/blogs/ted_xiao_embodied_three_eras_primary_refs.md)
+- [论文及公开数据源码核对](../../sources/papers/mt-opt-arxiv-2104-08212v2.md)

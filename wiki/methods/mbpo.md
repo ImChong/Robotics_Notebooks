@@ -2,8 +2,8 @@
 type: method
 tags: [rl, model-based, mbpo, sample-efficiency, sac, world-model]
 status: complete
-updated: 2026-11-06
-summary: "MBPO 用真实数据训练集成动力学模型，只从真实状态出发展开短期虚拟轨迹，混入 Replay Buffer 并用 SAC 更新策略，以短 rollout 限制模型误差累积。"
+updated: 2026-12-12
+summary: "MBPO 让模型从真实回放状态起步生成短分支，再混合真实与合成转移训练 SAC，不对动力学做策略梯度反传。"
 related:
   - ./model-based-rl.md
   - ../formalizations/mdp.md
@@ -17,76 +17,89 @@ related:
   - ../entities/paper-pets-probabilistic-dynamics-mpc.md
   - ../entities/paper-supermimic.md
 sources:
+  - ../../sources/papers/mbpo_reading_arxiv_1906_08253_reading_mbrl.md
   - ../../sources/blogs/wechat_senlanke_supermimic_model_based_bptt_review_2026-10-29.md
   - ../../sources/papers/model_based_rl.md
+original:
+  - ../../sources/papers/mbpo_reading_arxiv_1906_08253_reading_mbrl.md
 ---
 
-# MBPO（Model-Based Policy Optimization）
+# MBPO（模型式策略优化）
 
-**MBPO**（Janner et al., 2019）是「学习型动力学模型 + 无模型策略优化」的典型组合：模型只负责生成**短期**虚拟数据，策略仍由 [SAC](./sac.md) 更新。
+## 一句话定义
+
+**MBPO** 把集成动力学作为短分支数据生成器，将合成与真实转移一起供 [SAC](./sac.md) 更新；不在模型里规划部署动作，也不穿模型反传策略梯度。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| MBPO | Model-Based Policy Optimization | 短期模型 rollout + SAC 的 Model-Based RL |
-| SAC | Soft Actor-Critic | MBPO 使用的 off-policy 策略更新器 |
-| MBRL | Model-Based Reinforcement Learning | 显式学习/使用环境模型的 RL |
+|---|---|---|
+| MBPO | Model-Based Policy Optimization | 真实状态分支的模型式策略优化 |
+| SAC | Soft Actor-Critic | 用于更新 actor 与 critic 的异策 RL |
 
 ## 为什么重要
 
-- 用学习型模型换更高样本效率，同时靠短 rollout 控制模型误差，是 Model-Based RL 里「价值函数路线」的代表（对照 Dreamer 的「梯度穿模型」路线）。
+模型不必精确预测整回合才能改善真实环境样本效率。论文的保守误差界不能证明任何模型都有用；是否值得用取决于模型对新策略访问分布的泛化误差。
 
-## 主要技术路线
+## 主要技术路线与核心机制
 
-### 流程
 
 ```mermaid
 flowchart LR
-  ENV["真实环境交互"] -->|"真实转移"| RB["Replay Buffer"]
-  RB -->|"训练动力学集成模型"| MOD["学习动力学模型 f_hat(s,a)"]
-  RB -->|"采样真实起点状态 s_t"| RO["生成短期虚拟轨迹<br/>(限制 rollout 步数防累积误差)"]
-  MOD --> RO
-  RO -->|"混入虚拟转移"| SAC["SAC 更新 Actor & Critic<br/>(不穿模反传梯度)"]
-  SAC --> ENV
+  E["环境交互"] --> D["环境回放"]
+  D --> M["拟合概率动力学集成"]
+  D --> S["取环境状态作为分支起点"]
+  M --> R["执行当前策略并做短模型 rollout"]
+  S --> R
+  R --> V["合成回放"]
+  D --> U["混合批次更新 SAC"]
+  V --> U
+  U --> E
 ```
 
-按 [senlanke 复习文章](../../sources/blogs/wechat_senlanke_supermimic_model_based_bptt_review_2026-10-29.md) §3.3：
+- §4.2 保守界倾向不用模型；§4.3 用经验估计策略偏移下的模型泛化误差，解释何时存在非零 rollout 长度。
+- 算法 2 在环境回放上拟合集成模型，用当前策略从真实状态分支。模型合成的转移并非真机或仿真器真实交互。论文 Hopper 消融中，固定单步保留很多收益，长预测轨迹可让策略优化变差。
+- Ant 的约 30 万交互步接近 SAC 300 万交互步回报是特定 MuJoCo 曲线比较，不是所有任务都有十倍，也不是墙钟加速。
 
-1. 收集真实轨迹，存入 Replay Buffer；
-2. 用真实轨迹训练 Dynamics Model；
-3. 从 Replay Buffer 采样初始状态；
-4. 用当前 Policy + Dynamics Model 生成短期虚拟轨迹；
-5. 用虚拟轨迹通过 SAC 更新 Actor 和 Critic；
-6. 再收集真实轨迹、更新模型，循环。
+## 工程实践
 
-模型无需收敛后才训策略，二者交替更新，新数据持续修正模型误差。
+报告环境步和优化步两种预算；把 rollout 长度、真实采样比例、模型 holdout 与真实环境回报独立记录。对照保持相同梯度预算的 model-free SAC。官方 README 依赖旧 MuJoCo 1.50 与对应依赖，不承诺在现代环境不改即可运行。
 
-### 为什么用短 rollout
+### 源码运行时序（作者实现，静态核对）
 
-模型误差会在多步预测中累积；MBPO 用较短预测轨迹并持续用真实交互修正模型来限制它（同文 §3.4、§7.2）。
+```mermaid
+sequenceDiagram
+  participant A as MBPO._train
+  participant D as Env pool
+  participant F as FakeEnv
+  participant R as Model pool
+  participant S as SAC updates
+  A->>D: _train_model 取真实转移拟合集成
+  A->>A: _set_rollout_length 与 _reallocate_model_pool
+  A->>D: sampler.random_batch 抽分支起点
+  A->>F: _rollout_model 用当前策略动作预测下一状态与奖励
+  F-->>A: 随机集成成员输出及任务终止判断
+  A->>R: 写入预测转移，仅未终止样本继续
+  A->>D: _do_sampling 写新环境数据
+  A->>S: _training_batch 按 real_ratio 混合两种来源
+```
 
-### 与相邻方法的区别
+作者 Hopper 配置每 250 步更新模型，模型 rollout 长度日程从 1 到 15，`real_ratio=0.05`；这些是该配置的参数，不是 MBPO 的定义。未跑训练。
 
-| 方法 | 策略如何利用模型 |
-|------|------------------|
-| MBPO | 虚拟轨迹喂给 SAC，**不**让梯度穿过模型（价值函数路线） |
-| [Dreamer](../entities/paper-dreamer-latent-imagination.md) | 梯度可经 World Model 反传回 Actor（见 [BPTT](../concepts/bptt.md)） |
-| [PETS](../entities/paper-pets-probabilistic-dynamics-mpc.md) | 用模型规划（MPC），不训练 Actor |
-| [SuperMimic](../entities/paper-supermimic.md) | 联合训练策略与可微世界模型，短时想象 rollout + 解析梯度 |
+## 局限
 
-更完整的算法对比见 [Model-Based RL](./model-based-rl.md#mbpo-model-based-policy-optimization-janner-et-al-2019)。
+短分支只能限制而不能消除模型偏差。模型误差随策略访问分布变化；论文实验是 MuJoCo 状态输入，不能直接外推视觉或真机部署，样本效率也不等于计算或墙钟效率。
+
+## 推荐继续阅读
+
+§4 三个边界与 §6.2 实验消融应一起看；再用 [PETS](../entities/paper-pets-probabilistic-dynamics-mpc.md) 和 [Dreamer](../entities/paper-dreamer-latent-imagination.md) 对照模型用于规划或梯度传播的不同方式。
 
 ## 关联页面
 
-- [MDP（形式化）](../formalizations/mdp.md)
-- [Model-Free vs Model-Based（对比）](../comparisons/model-based-vs-model-free.md)
-- [TD3](./td3.md) — Model-Free off-policy 对照
-- [Latent Imagination](../concepts/latent-imagination.md)
+- [MDP](../formalizations/mdp.md)
+- [Model-Based RL](./model-based-rl.md) · [SAC](./sac.md)
+- [Latent Imagination](../concepts/latent-imagination.md) · [Model-Free vs Model-Based](../comparisons/model-based-vs-model-free.md)
 
 ## 参考来源
 
-- [Model-Based RL 来源归档（Dreamer / MBPO / PETS / TD-MPC）](../../sources/papers/model_based_rl.md)
-- [senlanke 公众号复习文章归档](../../sources/blogs/wechat_senlanke_supermimic_model_based_bptt_review_2026-10-29.md)
-
-- Janner et al. (2019). *When to Trust Your Model: Model-Based Policy Optimization*. <https://arxiv.org/abs/1906.08253>
+- [MBPO 原文及源码核对](../../sources/papers/mbpo_reading_arxiv_1906_08253_reading_mbrl.md)

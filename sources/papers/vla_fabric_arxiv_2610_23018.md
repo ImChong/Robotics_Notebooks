@@ -1,5 +1,11 @@
 # VLA-Fabric（arXiv:2610.23018）
 
+- **原文版本：** [arXiv:2610.23018v1 PDF](https://arxiv.org/pdf/2610.23018v1)
+- **核对范围：** 17 页原文；重点 §3–6、表 1–3、附录的固定权重干预及多臂设置。
+- **通读：** 已完成
+
+**复核要点：** 表 3 真机三臂传递 16%→56%，四臂共同操作框架 36%→60%；每个硬件任务收集 50 条示范，每策略配置 25 次实机试验。
+
 > 来源归档（paper）
 
 - **标题：** VLA-Fabric: Learning Interaction for Composable Multi-Arm VLA Agents

@@ -4,7 +4,7 @@ project_id: global-style-transfer-van-gogh
 arxiv: "2608.11546"
 tags: [paper, diffusion, computer-vision, style-transfer]
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 related:
   - ../concepts/diffusion-model.md
   - ../concepts/autoencoder.md
@@ -33,6 +33,10 @@ summary: "GST 从艺术家多幅作品学习扩散模型 h-space 风格残差，
 | CLIP | Contrastive Language–Image Pre-training | 提供感知特征 |
 | CFSD | Content Feature Structural Distance | 内容结构保留指标，越低越好 |
 | LoRA | Low-Rank Adaptation | 低秩适配微调 |
+
+## 为什么重要
+
+一本画册的共同风格不等于其中任一张画的色盘或构图。GST 用多幅作品学习共享风格，再用单独的内容对齐约束避免把目标照片改成训练画作的题材。两种约束需要分开评估；更像目标风格不必然意味着内容保留更好。
 
 ## 核心信息
 
@@ -83,10 +87,12 @@ flowchart TB
 
 GST 给出了从作品集合学习艺术家级风格的路径，但不同指标之间存在权衡。
 
-1. 目标是艺术家整体风格时，应考虑作品集合的覆盖范围，而非只选一张参考画。
-2. 对齐内容时同时检查语义结构和可接受的风格形变。
-3. 同时报告风格多样性、内容保留和生成质量，避免只凭单一指标判断。
-4. 公开实现和权重尚不可得，复现需等待发布或自行实现。
+## 工程实践
+
+1. 选参考集合时记录题材覆盖，并保留未见题材的内容图，避免把重复出现的物体误当成风格。
+2. 固定同一内容图、基础扩散模型和采样设置，分别观察加风格引导与加内容引导的变化。
+3. 同时报告风格多样性、内容保留和生成质量；尤其检查提高某项分数时，是否牺牲了可辨识的内容结构。
+4. 原文核对时未见公开实现和权重；按论文自行实现的结果应与作者报告分开标注。
 
 ## 局限与适用范围
 

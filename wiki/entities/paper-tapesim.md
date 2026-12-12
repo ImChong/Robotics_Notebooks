@@ -8,7 +8,10 @@ arxiv: "2609.28766"
 related:
   - ../overview/humanoid-motion-intelligence-day6-engineering-deployment.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/papers/tapesim_arxiv_2609_28766.md
 sources:
+  - ../../sources/papers/tapesim_arxiv_2609_28766.md
   - ../../sources/blogs/humanoid_motion_intelligence_day6_engineering_deployment_2026_10_07.md
 summary: "TAPESIM为机器人胶带分配任务提供高效的混合刚柔仿真。"
 ---
@@ -16,6 +19,10 @@ summary: "TAPESIM为机器人胶带分配任务提供高效的混合刚柔仿真
 # TAPESIM: Efficient Simulation of Adhesive Tape Dispensing for Robotic Manipulation
 
 TAPESIM为机器人胶带分配任务提供高效的混合刚柔仿真。
+
+## 一句话定义
+
+用可释放的刚性/团簇卷带与显式柔性条带、粘合约束混合建模，验证机器人取、贴、绕胶带任务。
 
 ## 英文缩写速查
 
@@ -53,6 +60,8 @@ flowchart TD
 
 ## 实验与评测
 
+**原文证据核对：** 五条实机 Stick 轨迹回放中，Coh-F 的带芯误差 22.96 px，Coh-R 17.57 px，Bond-R 16.28 px。闭环图 6 的 Peel/Stick/Wrap 分母分别为 100/71/55，任务间稳定性排序不同。
+
 评测聚焦胶带分配仿真；复现需分别检查释放、粘附、拉伸和剥离行为。
 
 ## 与其他工作对比
@@ -60,6 +69,8 @@ flowchart TD
 较全柔性体仿真更省计算，但材料和剥离条件迁移仍需验证。
 
 ## 工程实践
+
+先做相同起始贴带状态的成对仿真/实机比较，区分视觉轨迹误差、总体成功率和逐实例预测一致性。
 
 当前归档仅核实到arXiv入口，未核实可运行官方代码。
 
@@ -77,6 +88,8 @@ flowchart TD
 
 ## 局限与风险
 
+真机和仿真使用相同的胶带产品和相近放置区域，不能外推任意胶材、张力与剥离工艺。
+
 较全柔性体仿真更省计算，但材料和剥离条件迁移仍需验证。 当前导读以用户提供的文章和预印本题录为索引；详细配置与结果应核对论文全文。
 
 ## 关联页面
@@ -87,6 +100,8 @@ flowchart TD
 - [Manipulation](../tasks/manipulation.md)：该工作针对机器人胶带分配与贴合这一高难度柔顺物体操作任务提供高效物理仿真验证平台。
 
 ## 参考来源
+
+- [论文原文归档](../../sources/papers/tapesim_arxiv_2609_28766.md)
 
 - [Day 6 原文归档](../../sources/blogs/humanoid_motion_intelligence_day6_engineering_deployment_2026_10_07.md)
 - [arXiv:2609.28766](https://arxiv.org/abs/2609.28766)

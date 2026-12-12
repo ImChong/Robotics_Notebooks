@@ -11,6 +11,7 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../concepts/world-action-models.md
+original: ../../sources/papers/core-wam-tracedelta_arxiv_2609_27314.md
 sources:
   - ../../sources/papers/core-wam-tracedelta_arxiv_2609_27314.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-21_25.md
@@ -73,6 +74,8 @@ flowchart TD
 
 ## 实验与评测
 
+表 I 的 RoboTwin 2.0 50 任务中，CoRe-WAM clean/randomized 为 92.22%／89.60%，是相对 Motus 的 +3.56／+2.58 pp，而随机化绝对分数仍低于同表的 Fast-WAM 91.78%。StarVLA 迁移的 clean 改善 9.52 pp，但 randomized 仅 +0.21 pp。
+
 - RoboTwin 2.0 50 任务 92.22% clean；可接 StarVLA（HKUST，以 PDF 为准）。
 - 读法：先对齐任务设定、传感器与成功定义，再解读 headline 数字。
 
@@ -90,6 +93,14 @@ flowchart TD
 1. 开源：**待发布**；勿凭公众号摘要臆断可复现性。
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 工程实践
+
+使用同预算比较 Raw Delta 与 TraceDelta，保留当前帧通路并将历史特征经对应关系传输后再差分；记录遮挡处的有效对应范围。1.59M 是包括现有动作解码部分在内的优化参数量，不是整个模型大小。
+
+## 局限与风险
+
+RoboTwin 适配仅用 clean 数据，主比较的两个分割为两种子聚合；架构迁移仍做了适配，不能把 StarVLA 结果当作直接迁移 Motus 检查点。
 
 ## 关联页面
 

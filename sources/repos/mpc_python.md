@@ -19,7 +19,7 @@
 |------|------|
 | MPC 实现 + demo | **已开源** MIT |
 | MuJoCo 仿真 demo | **已开源**（`mpc_demo_mujoco.py`） |
-| 无物理 headless demo | **已开源**（`mpc_demo_nosim.py`） |
+| 无物理引擎的演示（仍有显示） | **已开源**（`mpc_demo_nosim.py`） |
 | Jupyter 笔记 | **已开源**（模型推导 / iMPC / 障碍 halfplane 约束，3.x 仍 WIP） |
 | Nix flake | **已开源**（`nix run .#mujoco-demo` / `#nosim-demo`） |
 
@@ -58,3 +58,11 @@ GUI MuJoCo 需 `nixGL`（flake 文档）；headless 可直接跑。
 - [Model Predictive Control](../../wiki/methods/model-predictive-control.md)
 - [MuSHR](../../wiki/entities/mushr.md)
 - [PythonRobotics](../../wiki/entities/python-robotics.md)
+
+## 固定源码复核
+
+- **固定提交：** <https://github.com/mcarfagno/mpc_python/tree/540012dfb715142caf992abaae5271dd89d22378>
+- **核对范围：** README、cvxpy_mpc 求解器和 nosim 控制周期、源码目录。 本轮只做静态核对。
+- **通读：** 已完成
+
+无物理小车 demo 把障碍和车辆状态变换到自车坐标，再求解控制序列，只执行首步；随后用自身运动学积分更新状态。轨迹预览在步进前转回世界坐标，脚本仍调用 Matplotlib 显示。不能把这一路线的收敛时间当作 MuJoCo 或真实车辆的闭环延迟。

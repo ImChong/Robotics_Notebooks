@@ -5,13 +5,14 @@ tags:
   - dexterous-manipulation
   - manipulation
 status: complete
-updated: 2026-10-26
+updated: 2026-12-12
 arxiv: "2610.27995"
 project_id: tactile-aware-hand-representations-human-hoi
 related:
   - ../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original: ../../sources/papers/tactile-aware-hand-representations-human-hoi_arxiv_2610_27995.md
 sources:
   - ../../sources/papers/tactile-aware-hand-representations-human-hoi_arxiv_2610_27995.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
@@ -93,6 +94,8 @@ flowchart TD
 
 ## 与其他工作对比
 
+表 I 为 9 次运行的 Macro-F1 均值；Revo2 域内抓取预测最终轮从 Scratch 的 88.23 增至 HOI 加机器人中期训练的 93.29，OOD 标准差约 9.52；最后轮与按每 10 轮平均两列不可混用。
+
 | 维度 | 读法 |
 |------|------|
 | **同周对照** | 见 [Manipulation周报技术地图](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)，按方向浏览同期论文 |
@@ -105,6 +108,14 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 工程实践
+
+将人体几何接触标记和传感器物理力读数分开，保持真实机器人的传感数据适配及任务标签；按手指位置和时间序列分别消融。
+
+## 局限与风险
+
+拟接触不包含完整物理接触量，且输入要求手和物体网格。论文限制在 Revo2 双臂平台，下游感知 F1 不能当作闭环操作成功率。
 
 ## 关联页面
 

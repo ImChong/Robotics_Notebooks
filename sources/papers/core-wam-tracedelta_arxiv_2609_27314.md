@@ -21,3 +21,13 @@
 **对 wiki 的映射**
 
 - [paper-core-wam-tracedelta](../../wiki/entities/paper-core-wam-tracedelta.md)
+
+## 版本化原文复核
+
+- **固定原文：** <https://arxiv.org/pdf/2609.27314v2>
+- **核对范围：** 时序传输与残差公式、表 I–III、适配协议和物理部署。
+- **通读：** 已完成
+
+表 I 的 RoboTwin 2.0 50 任务中，CoRe-WAM clean/randomized 为 92.22%／89.60%，是相对 Motus 的 +3.56／+2.58 pp，而随机化绝对分数仍低于同表的 Fast-WAM 91.78%。StarVLA 迁移的 clean 改善 9.52 pp，但 randomized 仅 +0.21 pp。
+
+**边界：** RoboTwin 适配仅用 clean 数据，主比较的两个分割为两种子聚合；架构迁移仍做了适配，不能把 StarVLA 结果当作直接迁移 Motus 检查点。

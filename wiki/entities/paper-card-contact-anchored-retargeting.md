@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, robotics, motion-retargeting, dexterous-manipulation, contact-rich-manipulation, tactile, imitation-learning]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 project_id: card-contact-anchored-retargeting
 arxiv: "2610.36539"
 project: https://card-retargeting.github.io/
@@ -12,6 +12,7 @@ related:
   - ../concepts/motion-retargeting.md
   - ../methods/spider-physics-informed-dexterous-retargeting.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+original: ../../sources/papers/card_arxiv_2610_36539.md
 sources:
   - ../../sources/papers/card_arxiv_2610_36539.md
   - ../../sources/sites/card-retargeting.md
@@ -21,6 +22,10 @@ sources:
 # CARD（接触锚定的灵巧操作重定向）
 
 **CARD**（Contact-Anchored Retargeting for Dexterous Manipulation，[arXiv:2610.36539](https://arxiv.org/abs/2610.36539)）通过保留接触力目标，将人类示范映射为机器人动作；作者将重定向框架描述为无需仿真器和物体模型。
+
+## 一句话定义
+
+CARD 以人手与目标的接触锚点约束机器人手轨迹，重点保留接触发生的位置和方向，而非令两只手的关节角一一对应。
 
 ## 英文缩写速查
 
@@ -89,6 +94,9 @@ flowchart TB
 
 ## 实验与评测
 
+**版本核对与口径：** 表 3 的 48 条动捕示范、50 条 GRAB 片段是不同测试床；一条示范至少一个随机种子成功即记解决，不能当成逐次重复成功率。真机的三组 10 次采用同一组轨迹比较是否启用触觉跟踪：举锤 1/10→8/10、举杯 3/10→10/10、挤瓶 0/10→7/10。接触代理几何不等于原物体网格或真值模型。
+
+
 论文表 1 对 SHARPA Wave（22 自由度）测试：视频 20 段、手套与动捕 66 段、GRAB 100 段，接触率分别为 **61.4%、77.7%、43.1%**；同一 GRAB 设置下依赖物体网格的 ReGrind 为 **22.5%**，运动学基线 DexPilot 与 AnyTeleop 为 3%–10%。接触率按接触锚点帧统计：锚点位于指定连杆内，或距离表面不超过 2 mm 且满足掌面条件，不等于任务成功率。
 
 Vid-HACO 的视频接触估计（表 2）在 12 数据集验证集上 vertex F1 为 **84.3**（原版 HACO 为 57.1），在未参与训练的 HRDexDB 上为 **67.2**（HACO 为 63.3）。
@@ -120,6 +128,10 @@ CARD 的主要价值在于把接触力目标作为跨人手与机器人手迁移
 - 本体迁移：Dex3-1 等无触觉手依赖指令放大（1.2 倍）等经验修正，迁移到新本体需逐一标定与实测。
 
 ## 关联页面
+
+- [相关方法](../methods/robot-motion-retargeting-workflow.md)
+- [对应任务](../tasks/manipulation.md)
+
 
 - [FLoRe](./paper-flore.md) — 面向人形移动操作的力反应策略与全身控制。
 

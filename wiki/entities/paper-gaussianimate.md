@@ -3,7 +3,7 @@ type: entity
 project_id: gaussianimate
 tags: [paper, 4dgs, gaussian-splatting, character-animation, auto-rigging, motion-matching, westlake, nju, hku]
 status: complete
-updated: 2026-10-15
+updated: 2026-12-12
 venue: SIGGRAPH Asia 2026 Conference Track
 arxiv: "2604.08547"
 project: https://cookmaker.cn/gaussianimate/
@@ -12,6 +12,9 @@ related:
   - ../concepts/character-animation-vs-robotics.md
   - ./rigmo.md
   - ../methods/motion-retargeting-gmr.md
+  - ../methods/robot-motion-retargeting-workflow.md
+original:
+  - ../../sources/papers/gaussianimate_arxiv_2604_08547.md
 sources:
   - ../../sources/papers/gaussianimate_arxiv_2604_08547.md
   - ../../sources/sites/gaussianimate.md
@@ -21,6 +24,10 @@ summary: "GaussiAnimate 提出 Skelebones，从动态 4DGS 或网格角色序列
 # GaussiAnimate：从 4D 角色序列自动构建可驱动绑定
 
 **GaussiAnimate**（*Reconstruct and Rig Animatable Categories with Level of Dynamics*，arXiv:2604.08547，SIGGRAPH Asia 2026）提出 **Skelebones**：将 4D Gaussian Splatting（4DGS）或网格动画序列压缩为一层可控运动学骨架和一层表达柔性形变的自由形态 bones，再通过 Partwise Motion Matching（PartMM）合成新动作。
+
+## 一句话定义
+
+用 Skelebones 将刚性关节运动与局部非刚性形变共同绑定到动态角色，并用分部件的运动匹配驱动新姿态。
 
 ## 英文缩写速查
 
@@ -80,6 +87,10 @@ PartMM 将骨架和外层 bones 联系起来。面对新动作时，系统按部
 
 论文在合成和真实世界数据上验证再动画效果，覆盖未见姿态，并测试 Gaussian 与 mesh 两类表示。作者报告其在复杂非刚性动态角色上改善再动画表现，同时维持较高重建保真度；低数据量设置约 1,000 帧时，PartMM 相对 LBS 的 RMSE 改善明显。具体数据集、基线定义和数值应以论文表格为准，不能直接当作机器人策略或控制器性能指标。
 
+## 工程实践
+
+固定同一角色捕捉序列，对比全局匹配与部件匹配的网格误差；增加层级会增加耗时，论文未把结果当作实时控制。
+
 ## 结论
 
 GaussiAnimate 的主要价值是从时序重建资产中自动得到兼顾运动学控制与柔性表面形变的角色绑定。
@@ -118,6 +129,10 @@ GaussiAnimate 与 RigMo 都从时序资产中发现可驱动结构，差别在�
 - [Character Animation vs Robotics](../concepts/character-animation-vs-robotics.md) — 角色动画表示与机器人控制的边界
 - [RigMo](./rigmo.md) — 从变形 mesh 序列联合发现 Gaussian bones / skinning 与运动的相邻方向
 - [GMR（General Motion Retargeting）](../methods/motion-retargeting-gmr.md) — 把人体参考运动映射为机器人关节轨迹的实现
+
+## 关联页面
+
+- [动作重定向工程流程](../methods/robot-motion-retargeting-workflow.md)：角色形变与机器人可执行关节约束不同。
 
 ## 参考来源
 

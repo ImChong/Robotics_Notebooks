@@ -22,6 +22,8 @@ related:
   - ./paper-dwm-separating-world-effects.md
   - ../methods/generative-world-models.md
   - ../concepts/video-as-simulation.md
+original:
+  - ../../sources/papers/worldweaver_arxiv_2607_21594.md
 sources:
   - ../../sources/papers/worldweaver_arxiv_2607_21594.md
   - ../../sources/repos/worldweaver.md
@@ -132,6 +134,8 @@ MoT 让寄存器与帧走不同权重分支，减轻「画清楚 vs 记清楚」
 
 ## 工程实践
 
+组织评测时固定同一场景内各智能体可见性与动作，同步比对共享状态估计和各视角的渲染一致性。
+
 | 项 | 实践要点 |
 |----|----------|
 | **开源状态** | **宣称将开源**（截至 **2026-07-27**）：[VAIL-UCLA/WorldWeaver](https://github.com/VAIL-UCLA/WorldWeaver) README 写 **Code and checkpoints are coming soon**；项目页有方法与表，**无可运行入口** |
@@ -144,6 +148,8 @@ MoT 让寄存器与帧走不同权重分支，减轻「画清楚 vs 记清楚」
 **不适用**（截至 **2026-07-27**）：官方仓为占位 README，**无可辨识的训练 / 推理脚本或发布权重**；待代码与 checkpoints 实际发布后再补 sequenceDiagram，并同步 [`sources/repos/worldweaver.md`](../../sources/repos/worldweaver.md)。
 
 ## 实验与评测
+
+**原文核对：** 表 2 比较有无显式状态监督的寄存器；监督来自模拟环境维护的状态，不是从不带状态标注的真实画面自然获得。
 
 项目页 / 论文以双智能体 Minecraft 视频为主；**world score** 综合视觉与逻辑（越高越好）：
 
@@ -170,6 +176,8 @@ MoT 让寄存器与帧走不同权重分支，减轻「画清楚 vs 记清楚」
 6. **物理保真读法** — 属持续状态族：逻辑一致↑仍须问动作/动力学敏感性是否进入寄存器。
 
 ## 局限与风险
+
+显式世界状态监督依赖模拟环境；真实世界状态不直接可得，不能把多视角一致视频当成真实环境的精确状态估计。
 
 - **未开源可运行实现：** 无法验证训练稳定性与超参。
 - **域偏 Minecraft 交互：** 迁移到真实机器人多机位仍待证。

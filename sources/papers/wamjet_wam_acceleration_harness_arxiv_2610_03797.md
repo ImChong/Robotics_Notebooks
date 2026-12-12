@@ -1,5 +1,11 @@
 # WAMJET（arXiv:2610.03797）
 
+- **原文版本：** [arXiv:2610.03797v3 PDF](https://arxiv.org/pdf/2610.03797v3)
+- **核对范围：** 8 页原文；重点 方法、表 II–III、近似推理评测和限制。
+- **通读：** 已完成
+
+**复核要点：** 表 III B200 上 DreamZero 从 1598.5 ms 到 823.9 ms（无损）和 722.6 ms（近似），而 Cosmos3-Nano-Policy-DROID 仅从 446.3 到 304.7 ms（近似）。
+
 > 来源归档（paper）
 
 - **标题：** WAMJET: A Harness for World Action Model Acceleration

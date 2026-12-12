@@ -2,7 +2,7 @@
 type: entity
 tags: [simulation, physics-engine, benchmarking, manipulation, reproducibility]
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 summary: "Manda Robotics（2026-10-05）在匹配场景与共同 Panda 控制器下比较 PhysX、Newton/MuJoCo-Warp、MuJoCo CPU 与 Genesis：粗任务结局可一致，接触力、轨迹、软体与批量吞吐差异明显；无真机 ground truth，不是物理精度排行榜。"
 related:
   - ../queries/simulator-selection-guide.md
@@ -21,6 +21,8 @@ original:
 
 # Manda Robotics：机器人仿真物理引擎比较（2026-10-05）
 
+## 一句话定义
+
 这篇 Manda Robotics 文章通过逐步增加场景复杂度，比较**同一 Franka Panda、匹配资产与共同控制器**在四种物理实现中的行为。重点不是给引擎排一个“谁最准”的名次，而是说明同一成功/失败标签、相近的视觉轨迹可能掩盖不同接触力、运动路径、重复性和软体求解行为。
 
 ## 英文缩写速查
@@ -31,6 +33,10 @@ original:
 | GPU | Graphics Processing Unit | 图形处理器 |
 | Sim2Real | Simulation to Real | 仿真到真实机器人迁移 |
 | Panda | Franka Emika Panda | 文中用于跨引擎测试的机械臂 |
+
+## 为什么重要
+
+两个仿真器都判成功时，机械臂仍可能经历不同的峰值接触力。对齐同一套资产和控制器后，同时检查接触和轨迹，才有机会判断某个策略换后端是否仍满足插入载荷等实际任务约束。
 
 ## 研究问题与范围
 
@@ -47,7 +53,7 @@ original:
 
 所有实验运行于文章所述 RTX PRO 5000 实例；runtime 测试另注明 Ryzen 9 9900X 主机。CPU/GPU、float32/float64、接触族以及软体耦合差异都属于比较条件，结论应限定在这些版本和设置内。
 
-## 方法：由简单控制到多接触操作
+## 核心机制：由简单控制到多接触操作
 
 作者递增场景难度：单物体滑动/落下/铰链 → 多物体碰撞链 → Panda 无接触运动与关节跟踪 → 抓取、堆叠和多块推挤 → 拥挤场景与 peg insertion → 软体球抓取 → 控制器网格选择 → 批量吞吐量。多次 repeat、初始布局微扰和减半时间步用于部分场景的敏感性检查。
 
@@ -101,9 +107,13 @@ flowchart TD
 
 在文中无渲染、1 ms 步长的 Franka 测试里，单环境 MuJoCo CPU 约 0.17M steps/s；单环境 MuJoCo-Warp / Genesis GPU 路径约 0.006M / 0.002M steps/s。8,192 个并行 world 时，MuJoCo-Warp 与 Genesis 分别约 21.6M / 11.8M steps/s；131,072 world 时约 35.2M / 26.4M。文章没有批量测试 PhysX；MuJoCo CPU 也只测单 world。因此这些数字只适合说明**本文具体路径下单环境与大批量 GPU 的交叉点**，不是通用硬件排行榜。
 
-## 结论与边界
+## 工程实践
 
 文章最有用的实践结论是：**跨仿真比较应从导入审计开始，先做单物体 sanity check，再逐步进入机器人接触；评价时联合看成功/失败、接触力、轨迹、重复性和性能。** 仅凭同一 task success 率或视频外观，不足以判断策略鲁棒性或物理结果一致。
+
+例如切换插入任务后端时，先比对关节和碰撞几何，再报告达到目标深度的比例以及过载停止次数。将步长和求解器作为单独的受控变量；如果初始道具在两个后端静置后的位置已不同，先记录这项变化，再解释后续抓取差距。
+
+## 局限与结论边界
 
 重要边界：本文比较的是特定引擎版本、特定 CPU/GPU 路径和有限场景；多数结果为单次运行，repeat 只覆盖部分场景；没有任何真机测量作为物理 ground truth。文章明确指出 MuJoCo CPU 只是方便的基线，不是现实真值。故它不能单独证明哪款引擎整体“物理最准”，也不能替代真实机器人上的 sim-to-real 验证。
 
@@ -127,3 +137,8 @@ flowchart TD
 - [Manda Robotics 原文](https://mandarobotics.com/blog/comparing-physics-engines/index.html)
 - [配套背景文章：Comparing physics engines primer](https://mandarobotics.com/blog/comparing-physics-engines/primer.html)
 - [论文来源归档与实验数据链接](../../sources/blogs/mandarobotics_comparing_physics_engines_2026-10-05.md)
+
+## 推荐继续阅读
+
+- [物理引擎原理导读](https://mandarobotics.com/blog/comparing-physics-engines/primer.html)：补充接触、求解器和步长的基础概念。
+- [跨引擎策略迁移实验归档](../../sources/blogs/mandarobotics_policy_transfer_2026-10-28.md)：核对种子、过载阈值和初始场景差异。

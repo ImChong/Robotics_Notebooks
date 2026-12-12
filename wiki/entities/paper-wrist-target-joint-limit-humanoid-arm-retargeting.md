@@ -4,13 +4,14 @@ tags:
   - paper
   - humanoid
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.37801"
 project_id: wrist-target-joint-limit-humanoid-arm-retargeting
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
+original: ../../sources/papers/wrist-target-joint-limit-humanoid-arm-retargeting_arxiv_2610_37801.md
 sources:
   - ../../sources/papers/wrist-target-joint-limit-humanoid-arm-retargeting_arxiv_2610_37801.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
@@ -84,6 +85,10 @@ flowchart TD
 | **同周对照** | 见 [人形/四足周报技术地图](../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md)，按方向浏览同期论文 |
 | **开源状态** | arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布） |
 
+## 工程实践
+
+固定关节求解方法时，归一化使 25 条记录中触限的抓取臂 8→6、支撑臂 14→5；实机 12/16 对 0/16 同时改变了目标和求解方法，不能隔离单一因素。较少触限也未保证无碰撞或精确抓放；论文中带 0.2 m 附件的 10 条归一化参考均未满足 8 cm 双臂间距。
+
 ## 结论
 
 **腕目标与关节限位实证：人形手臂重定向中腕部目标构造与关节限位的实证研究。**
@@ -92,7 +97,15 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 局限与风险
+
+限位统计不替代碰撞和接触目标检查。用同一关节求解器与同一坐标约定比较才能解释目标策略的差异。
+
 ## 关联页面
+
+- [相关方法](../methods/robot-motion-retargeting-workflow.md)
+- [对应任务](../tasks/loco-manipulation.md)
+
 
 - [senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map](../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md)
 - [humanoid-locomotion](../tasks/humanoid-locomotion.md)

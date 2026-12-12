@@ -9,6 +9,8 @@
 - **入库日期：** 2026-09-20
 - **抓取方式：** WebFetch（`mp.weixin.qq.com`；本环境未预装 `wechat-article-for-ai`）
 - **原始抓取落盘：** [`sources/raw/wechat_huang_coin_humanoid_seven_year_gap_2026-09-20.md`](../raw/wechat_huang_coin_humanoid_seven_year_gap_2026-09-20.md)
+- **通读：** 已完成
+- **核对范围：** 已读同一作者文章保存的正文，从开头类比到末节与参考资料，覆盖八种能力、五层缺口、串行任务示例与三项建议。此项只核对原文观点，不将其转引的产品演示视为经独立验证的研究结果。
 - **一句话说明：** 用「一岁会抓杯、七岁才过马路」比喻 VLA 已会抓与仍缺认知可靠性之间的鸿沟；归纳达到「七岁状态」的八种能力、五层缺口、compound reliability 数学与长时记忆+世界模型+可验证安全三支柱。
 - **步骤 2.5（开源核查）：** 科普文引用 Gemini Robotics 2、Figure Helix、Isaac GR00T N1.7、π0.7、PI 长短时记忆等公开产品/论文叙事；无单一待核查项目页，以官方仓库与博客为准。
 - **沉淀到 wiki：** [`wiki/concepts/humanoid-cognitive-reliability-gap.md`](../../wiki/concepts/humanoid-cognitive-reliability-gap.md)

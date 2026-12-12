@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, world-action-model, manipulation, diffusion, flow-matching, forward-dynamics, inverse-dynamics, limx, sustech]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-12
 project_id: hwam-humanoid-world-action-model
 arxiv: "2610.12026"
 project: https://hwam.vercel.app/
@@ -26,6 +26,8 @@ sources:
 ---
 
 # HWAM：联合状态–动作生成的人形世界动作模型
+
+## 一句话定义
 
 **HWAM**（*Humanoid World Action Model With Joint State–Action Generation*，arXiv:2610.12026，逐际动力 LimX Dynamics / 南方科技大学）是面向层级人形系统的[世界动作模型](../concepts/world-action-models.md)：模型不仅生成高层参考动作，还把**低层全身控制器执行后的本体状态**作为显式预测目标联合生成，用来弥合“参考动作 ≠ 实际执行”的差距。
 

@@ -4,8 +4,6 @@
 - **URL（HTML / abs）**: https://arxiv.org/abs/2512.23464
 - **Authors**: Tencent Hunyuan 3D Digital Human Team
 - **Date**: 2025-12（arXiv 预印本）
-- **通读：** 已完成
-- **核对范围：** 2026-11-20 通读 `arXiv:2512.23464` 全文（`1–1576` 行），核对 12M HunyuanVideo 片段 GVHMR 筛选至 >3,000h/400h SFT、SMPL-H 22 关节 `201D` 表示（无速度/接触标签）、Qwen3-8B + Bidirectional Token Refiner + CLIP-L 双流→单流 DiT（121 帧窄带注意 + 非对称文本 mask）、9,228 对 DPO + Flow-GRPO（TMR + 物理惩罚）、Qwen3-30B-A3B SFT+GRPO 提示改写与 SSAE `78.6%` / 指令遵循 `3.24` / 质量 `3.43` 评测数据。
 - **Tags**: #text-to-motion #flow-matching #diffusion-transformer #smpl-h #digital-human #preference-optimization
 
 ## 核心摘要
@@ -30,3 +28,13 @@ HY-Motion 1.0 将 **DiT（Diffusion Transformer）+ 流匹配（Flow Matching）
 
 - 沉淀方法页：[hy-motion-1](../../wiki/methods/hy-motion-1.md) — 十亿级 DiT+FM 的 T2M 全链路（数据→监督→偏好/Flow-GRPO）与机器人知识库中「人体先验 → 重定向/控制」的接口说明
 - 交叉：[diffusion-motion-generation](../../wiki/methods/diffusion-motion-generation.md)、[awesome-text-to-motion-zilize](../../wiki/entities/awesome-text-to-motion-zilize.md)、[genmo](../../wiki/methods/genmo.md)、[probability-flow](../../wiki/formalizations/probability-flow.md)
+
+## 版本化原文复核
+
+- **原文：** <https://arxiv.org/pdf/2512.23464v1>
+- **核对范围：** §2–5、表 1–4、数据后训练及局限。
+- **通读：** 已完成
+
+原始输出是人体运动。部署中分别检查文本语义、骨架尺度、脚接触和重定向后的关节/动态限幅，不用人体质量排名替代机器人执行可行性。
+
+训练数据主体为人体运动学，没有显式物体几何；细粒度提示及外部物体接触没有物理精确保证。仅凭 3,000 小时预训练规模不能判断上述能力。

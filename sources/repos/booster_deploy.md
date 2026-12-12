@@ -18,3 +18,10 @@
 ## 对 wiki 的映射
 
 - [wiki/entities/cn-os-booster-deploy.md](../../wiki/entities/cn-os-booster-deploy.md)
+
+## 固定官方原始资料
+
+- **提交：** [`7bb1462e2ac742eba5c01659b815e2e99fbe617f`](https://github.com/BoosterRobotics/booster_deploy/tree/7bb1462e2ac742eba5c01659b815e2e99fbe617f)
+- **通读：** 已完成
+- **核对范围：** 完整 README、LICENSE，核对部署入口和推理后端；控制器与任务注册承接同一提交已记录的静态阅读范围。未验证固件或机器人端接口，也未运行仿真。
+- **许可：** Apache-2.0（附第三方许可说明）

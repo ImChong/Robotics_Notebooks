@@ -1,5 +1,8 @@
 # AURORA: Active Uncertainty-Driven Re-Orientation for In-Hand Reconstruction（arXiv:2609.08493）
 
+- **核对范围：** arXiv [2609.08493v1](https://arxiv.org/pdf/2609.08493v1) 固定 PDF，共 23 页；核对方法、实验表、讨论和随文附录（如有）。未运行源码或复现实验。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** AURORA: Active Uncertainty-Driven Re-Orientation for In-Hand Reconstruction

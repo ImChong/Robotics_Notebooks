@@ -18,6 +18,9 @@ sources:
   - ../../sources/repos/ros2.md
   - ../../sources/sites/ros2-official-documentation.md
 summary: "RMW（ROS Middleware Interface）：ROS 客户端库与具体 DDS/RTPS（或其它）实现之间的 C 抽象层；经 rmw_* 适配包与 RMW_IMPLEMENTATION 切换 vendor。"
+original:
+  - ../../sources/sites/ros2-design-rmw-interface.md
+  - ../../sources/sites/ros2-rmw-middleware-vendors.md
 ---
 
 # RMW（ROS Middleware Interface）

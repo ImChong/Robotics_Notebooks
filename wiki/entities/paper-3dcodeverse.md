@@ -6,11 +6,15 @@ project: https://3dcodeverse.com/
 code: https://github.com/gaoypeng/3dcodeverse
 tags: [3d-generation, simulation, agent, usc, yale, google-deepmind]
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 summary: "3DCodeVerse 将可执行三维代码数据集与多智能体生成和几何验证闭环结合，用于生成可编辑场景和资产。"
 related:
+  - ../methods/robot-simulation-scene-generation.md
+  - ../methods/coding-agent-verification-loops.md
   - ./3d-model-anything.md
   - ./gitingest.md
+original:
+  - ../../sources/papers/3dcodeverse.md
 sources:
   - ../../sources/papers/3dcodeverse.md
   - ../../sources/sites/3dcodeverse.md
@@ -31,6 +35,10 @@ sources:
 | VLM | Vision-Language Model | 检查多视角渲染 |
 | DAG | Directed Acyclic Graph | 编排生成与组装任务 |
 | URDF | Unified Robot Description Format | 描述机器人或关节结构 |
+
+## 为什么重要
+
+几何代码的实际执行结果可用网格和渲染复核，不必只依赖语言模型评价程序文本。
 
 ## 核心机制
 
@@ -85,6 +93,14 @@ sequenceDiagram
 - [Gitingest](./gitingest.md) — 代码上下文准备工具，可作为代码阅读的辅助。
 - [Robot Simulation Scene Generation · 机器人仿真场景生成](../methods/robot-simulation-scene-generation.md)：3DCodeVerse 通过多智能体生成并迭代修复可执行三维场景与 URDF 资产代码，可直接服务于可编辑仿真场景构建。
 - [Agent Planning and Feedback Loops · 智能体规划与反馈执行](../methods/agent-planning-feedback.md)：3DCodeVerse 采用 DAG 规划拆解需求，并以代码执行日志、空间几何测量与多视角视觉评估组成闭环修复反馈循环。
+
+## 工程实践
+
+固定方言的运行版本、测试集及随机种子。表 2 的 212 题综合测试中，9B 从 0 到 84.9%，27B 从 51.9 到 92.9%；前者只 SFT，后者 SFT+DPO，不能直接把两者增幅解释成规模消融。
+
+## 局限与风险
+
+运行通过只表示产生结果（GLSL 为成功编译），对目标的 mesh F@0.05 与渲染相似度另外计分；失败项在两项保真度上记零。
 
 ## 参考来源
 

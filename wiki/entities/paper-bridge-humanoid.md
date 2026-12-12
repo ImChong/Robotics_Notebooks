@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, open-hardware, morphology-control, cmu, hust]
 status: complete
-updated: 2026-09-27
+updated: 2026-12-12
 arxiv: "2609.03497"
 related:
   - ../tasks/humanoid-locomotion.md
@@ -11,6 +11,8 @@ related:
   - ./paper-umr-unified-motion-retargeting.md
   - ./paper-fwbc-vla.md
   - ../overview/open-source-reproducibility-9-papers-technology-map.md
+original:
+  - ../../sources/papers/bridge_humanoid_arxiv_2609_03497.md
 sources:
   - ../../sources/papers/bridge_humanoid_arxiv_2609_03497.md
   - ../../sources/sites/bridgerobot.md
@@ -68,7 +70,7 @@ flowchart TB
   metric --> eval
 ```
 
-### 核心原理
+## 核心原理
 
 四段共设计，而不是「先定骨架再训 SONIC」：
 
@@ -118,6 +120,8 @@ Table 5：各形态上训 [SONIC](./nvidia-sonic.md)，LaFAN1 + `bones_seed` 统
 
 ## 工程实践
 
+第一阶段以动作重定向中的误差和设计可行性筛形态，第二阶段在选出的形态上训练跟踪策略。设计空间仅旋转电机，小尺寸降低成本但限制作业空间和负载。
+
 | 项 | 建议 |
 |----|------|
 | 跟踪入口 | 项目页 CAD + arXiv；录用后复核是否出现真实 GitHub（不要再点通用 `github.com/bridge`） |
@@ -126,6 +130,8 @@ Table 5：各形态上训 [SONIC](./nvidia-sonic.md)，LaFAN1 + `bones_seed` 统
 | 控制对照 | 论文用 SONIC / BeyondMimic 评形态，不等于 Bridge 仓已发布这两套配方 |
 
 ## 局限与风险
+
+表 5 的平均跟踪成功率 94.83% 是仿真横跨三个动作组的结果；各组 95.00%、94.50%、94.99%，不是 88 cm 实机成功率。
 
 - **控制仓未落地** — 不能按论文「open code」去复现跟踪。
 - **小尺寸人形** — 80 cm 动力学与全尺寸工业人形不可直接外推。

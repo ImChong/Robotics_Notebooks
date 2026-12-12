@@ -3,13 +3,16 @@ type: entity
 project_id: procedural-graphs-self-evolving-llm-agents
 tags: [paper, llm-agents, agent-memory, self-improvement, long-horizon, tool-use, google]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2609.09153"
 related:
+  - ../methods/agent-tool-use-interface.md
+  - ../methods/agent-planning-feedback.md
   - ../overview/waytoagi-top-ai-papers-2026-09-07-09-13-technology-map.md
   - ../concepts/ai-agent-evaluation.md
   - ../concepts/recursive-self-improvement.md
   - ../concepts/agentic-coding-software-fundamentals.md
+original: ../../sources/papers/procedural_graphs_arxiv_2609_09153.md
 sources:
   - ../../sources/papers/procedural_graphs_arxiv_2609_09153.md
   - ../../sources/blogs/waytoagi_feishu_top_ai_papers_2026-09-07-09-13.md
@@ -141,6 +144,10 @@ sequenceDiagram
 | [递归自我改进](../concepts/recursive-self-improvement.md) | PG 的自演化只改外部图结构，不改模型权重 |
 | [AI 智能体评测](../concepts/ai-agent-evaluation.md) | 本文基准覆盖问答、工具调用、长时程模拟，可对照评测方法论 |
 | [FrogNano](paper-frognano-4b-coding-agent.md) | 同期周报论文；一个改权重（RL），一个改外部结构 |
+
+### 原文评测口径
+
+相对全图生成式引导，局部引导在 ALFWorld 节省 token 70.9%；但相对无图基线反而增加 55.4%，尽管平均 solver 步数 21.84→18.80。
 
 ## 关联页面
 

@@ -74,3 +74,11 @@
 ## 对 wiki 的映射
 
 - 主实体页：[wiki/entities/paper-agenticstar.md](../../wiki/entities/paper-agenticstar.md)
+
+## 官方原文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2609.24487v1>
+- **核对范围：** §2–5、表 1–4 与附录 A.5 的尺度对齐。
+- **通读：** 已完成
+
+ARCTIC 评测取 s1 第一视角的 24 条序列，去前 100 帧后按 300 帧分块并隔 10 帧抽取关键帧，深度对齐未知全局尺度；三维端点误差 5.59 cm 对 V-DPM 7.65 cm。

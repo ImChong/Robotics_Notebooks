@@ -17,6 +17,8 @@ related:
   - ../concepts/simulation-evaluation-infrastructure.md
   - ./paper-physimcode-physics-video-to-code.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
+original:
+  - ../../sources/papers/video2world_coding_agents_benchmark_arxiv_2610_04432.md
 sources:
   - ../../sources/papers/video2world_coding_agents_benchmark_arxiv_2610_04432.md
   - ../../sources/repos/video2world_coding_agents_benchmark.md
@@ -79,8 +81,10 @@ sequenceDiagram
 
 ## 实验与评测
 
+**原文证据核对：** 代码智能体根据单条演示生成可运行的仿真场景；完成示范交互不必然意味着重建的物体位置、关节与接触响应正确。案例中，碗位置偏移仍可能通过容纳判据。
+
 - 以原文为准。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 历史索引用于导航；这里的评测口径与原文证据核对段以固定版本为准。
 
 ## 与其他工作对比
 
@@ -93,6 +97,14 @@ sequenceDiagram
 1. 开源边界：**已开源** — 仓库可达。
 2. 核心机制：基准 + 执行检查。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+将重建几何、演示回放和交互条件分别验证，校正相机坐标、机器人手眼及物体参考；检查替代动作再谈外推。
+
+## 局限与风险
+
+比较结果依赖完整的模型、脚手架、工具预算及执行策略；不是纯模型排名。单条视频不能验证未见物体或反事实交互。
 
 ## 关联页面
 

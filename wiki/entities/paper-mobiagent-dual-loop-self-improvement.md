@@ -9,14 +9,16 @@ tags:
   - skill-library
   - long-horizon
 status: complete
-updated: 2026-10-22
+updated: 2026-12-12
 arxiv: "2610.03476"
 project: https://kaiknower.github.io/mobiagent
 code: https://github.com/kaiknower/MobiAgent
 related:
+  - ../methods/imitation-learning.md
   - ../tasks/loco-manipulation.md
   - ../concepts/data-flywheel.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
+original: ../../sources/papers/mobiagent_dual_loop_self_improvement_arxiv_2610_03476.md
 sources:
   - ../../sources/papers/mobiagent_dual_loop_self_improvement_arxiv_2610_03476.md
   - ../../sources/repos/mobiagent_dual_loop_self_improvement.md
@@ -93,6 +95,18 @@ sequenceDiagram
 1. 开源边界：**部分开源** — 仓库可达；公众号称模型下载有访问条件。
 2. 核心机制：仿真与实体平台。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+记录每轮轨迹筛选、技能归类与发布版本，按测试集/机体隔离，才能识别更新是否破坏旧技能。
+
+## 局限与风险
+
+作者报告遮挡下 critic 漂移、调整抖动和放置恢复错误；单套 S1 结果不能推断跨具身可靠性。
+
+### 原文评测口径
+
+表 1 RoboCasa 从 7.50% 到峰值 27.50%，末轮 26.25% 并非单调；四个 BEHAVIOR-1K 任务平均 65.0% 对 42.5%，另在 Astribot S1 报告两轮更新 32.5%→57.5%。
 
 ## 关联页面
 

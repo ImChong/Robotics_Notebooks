@@ -54,3 +54,11 @@
 | [robo-orchard-lab-docs.md](../sites/robo-orchard-lab-docs.md) | 文档站与开源状态核查 |
 | [horizon_robotics_holomotion.md](horizon_robotics_holomotion.md) | 同组织人形运动跟踪栈（HoloMotion，不同子项目） |
 | [holoagent.md](holoagent.md) | 同组织 Agent / 导航栈（HoloAgent） |
+
+## 固定版本一手资料复核
+
+- **源码快照：** [c2e558a2](https://github.com/HorizonRobotics/RoboOrchardLab/tree/c2e558a297b611c2fe43e12ccbe034416e25e599)。
+- **通读：** 已完成
+- **核对范围：** [README.md](https://github.com/HorizonRobotics/RoboOrchardLab/blob/c2e558a297b611c2fe43e12ccbe034416e25e599/README.md)、[LICENSE](https://github.com/HorizonRobotics/RoboOrchardLab/blob/c2e558a297b611c2fe43e12ccbe034416e25e599/LICENSE)、[pyproject.toml](https://github.com/HorizonRobotics/RoboOrchardLab/blob/c2e558a297b611c2fe43e12ccbe034416e25e599/pyproject.toml)、[robo_orchard_lab/pipeline/trainer.py](https://github.com/HorizonRobotics/RoboOrchardLab/blob/c2e558a297b611c2fe43e12ccbe034416e25e599/robo_orchard_lab/pipeline/trainer.py)、[robo_orchard_lab/pipeline/training/trainer.py](https://github.com/HorizonRobotics/RoboOrchardLab/blob/c2e558a297b611c2fe43e12ccbe034416e25e599/robo_orchard_lab/pipeline/training/trainer.py)、[robo_orchard_lab/pipeline/training/hook_based_trainer.py](https://github.com/HorizonRobotics/RoboOrchardLab/blob/c2e558a297b611c2fe43e12ccbe034416e25e599/robo_orchard_lab/pipeline/training/hook_based_trainer.py)，以覆盖本节点描述的功能边界为限；未构建、执行或连接设备。
+- **许可核对：** 根 LICENSE 与 pyproject.toml 均标 Apache-2.0；独立项目数据、依赖和模型权重未因此统一授权。
+- **实现与复现边界：** 现版 SimpleTrainer 是兼容入口且被标为 deprecated，新实现应对照 pipeline/training 下的 HookBasedTrainer。Accelerate、批处理和 hook 属训练执行层，论文策略的在线控制或真机部署须在对应项目中核对。

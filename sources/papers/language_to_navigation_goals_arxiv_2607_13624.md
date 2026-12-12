@@ -13,7 +13,7 @@
 - **入库日期：** 2026-08-23
 - **一句话说明：** ROS 2 模块化框架：远程 VLM 做语义 grounding + RGB-D 投影生成 Nav2 目标，TurtleBot3/Go2 仿真与真机验证。
 
-## 开源状态（步骤 2.5，2026-08-23）
+## 历史开源状态（v1，2026-08-23）
 
 - **宣称将开源 / 待发布**：论文摘要与正文写明 *Code will be released open source upon acceptance*；arXiv v1 无项目页、GitHub 或 Hugging Face 链接。截至入库日 **尚无可运行官方仓库**。
 
@@ -47,3 +47,17 @@
 
 - [x] 方法要点与开源核查
 - [x] wiki 实体回链
+
+论文 v2 的导论脚注提供了[作者仓库](https://github.com/jmarfaj10/Vision-Language-Approach-for-Semantic-Navigation)，首页另有占位地址，不能把占位地址当成复现入口。本轮未运行源码。
+
+## 官方全文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2607.13624v2>
+- **核对范围：** §I–V、图 1–6、表 I–IV 及真实 Go2 的感知验证范围。
+- **通读：** 已完成
+
+表 III 的六次端到端结果来自模拟 TurtleBot3（平均误差 0.704 m、26.0 s）；表 IV 是 Go2 真机上四次感知目标投影（平均误差 0.51 m），不是 Go2 到达目标。
+
+工程读法：在相机坐标投影后校对深度有效区、外参和目标偏移；将 VLM 未定位、坐标变换失败、Nav2 路径失败分别统计。
+
+源码复核：[`cc27b1b8`](https://github.com/jmarfaj10/Vision-Language-Approach-for-Semantic-Navigation/tree/cc27b1b83fd88bb451021d59b07ab95605c84a10) 根许可为 Apache-2.0。核对 `robotWebSocket.py`、`robotCommunication.py`、`VLMProcessing.py` 和 `robotMovement.py` 的发布/订阅、目标转换和两层 action；未运行仓库、调用 VLM 或连接设备。

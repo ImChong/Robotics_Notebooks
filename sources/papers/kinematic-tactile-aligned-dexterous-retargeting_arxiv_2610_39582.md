@@ -1,5 +1,10 @@
 # 运动学-触觉对齐灵巧重定向（arXiv:2610.39582）
 
+- **通读：** 已完成
+- **核对范围：** [arXiv 2610.39582v1](https://arxiv.org/html/2610.39582v1) §I–V，表 I–II，图 3及参考文献；HTML 快照 SHA-256 `cbaf31883866e3cbdb340e205b03081d846bb7b1195ea1f5cb376dc2cd8b31d5`。仅静态核对；未运行仿真、训练或真机。
+- **原文口径：** 三种纸杯有效载荷各 20 次，96.7% 对应 58/60；硬件回放为示范速度的 0.2 倍。120 Hz 是新目标的更新速率，UR7e 与 Sharpa Wave 执行控制为 100 Hz，手指触觉采样为 30 Hz；三者不同，亦非闭环周期。
+
+
 > 来源归档（paper）
 
 - **标题：** Kinematic-Tactile Aligned Dexterous Retargeting with Contact Wrench Space Alignment

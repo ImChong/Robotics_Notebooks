@@ -8,7 +8,10 @@ arxiv: "2609.30868"
 related:
   - ../overview/humanoid-motion-intelligence-day5-world-models-decision.md
   - ../methods/generative-world-models.md
+original:
+  - ../../sources/papers/vlarl-arxiv-2609-30868.md
 sources:
+  - ../../sources/papers/vlarl-arxiv-2609-30868.md
   - ../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md
 summary: "VLaRL冻结基础VLA，在其动作上叠加由仿真训练的潜变量条件残差策略。"
 ---
@@ -16,6 +19,10 @@ summary: "VLaRL冻结基础VLA，在其动作上叠加由仿真训练的潜变�
 # VLaRL: Augmenting Vision-Language-Action Models with Simulation-Trained Latent-Conditioned Residual RL
 
 VLaRL冻结基础VLA，在其动作上叠加由仿真训练的潜变量条件残差策略。
+
+## 一句话定义
+
+冻结视觉语言动作策略，从其潜变量获取任务上下文，在模拟中训练有界残差策略，再用特征映射接入实机。
 
 ## 英文缩写速查
 
@@ -67,6 +74,8 @@ flowchart TD
 
 ## 实验与评测
 
+**原文核对：** 见外物体真机试验中，相比冻结基线，推块从 16/40 到 23/40、叠杯从 22/40 到 25/40；保留文本决定任务目标的底层职责。
+
 文章报告八种真机任务组合改善；如按钮任务67.5%升至100%，叠杯17.5%升至45%。
 
 ## 与其他工作对比
@@ -74,6 +83,8 @@ flowchart TD
 相较端到端重训，模块化复用基础策略；迁移效果依赖仿真接触与本体覆盖。
 
 ## 工程实践
+
+分别核验名义 VLA、脱离潜变量的残差、无映射的残差与完整系统；复测记录对应 sim/real 观察对和机器人控制频率。
 
 当前归档仅核实到arXiv入口，未核实可运行官方代码。
 
@@ -91,6 +102,8 @@ flowchart TD
 
 ## 局限与风险
 
+特征映射需要近似对应的模拟和实机观测，并因骨干而异；摩擦/顺应性误差没有被潜变量映射显式建模，见外物体不等于见外任务。
+
 相较端到端重训，模块化复用基础策略；迁移效果依赖仿真接触与本体覆盖。 当前导读以用户提供的文章和预印本题录为索引；详细配置与结果应核对论文全文。
 
 ## 关联页面
@@ -101,9 +114,11 @@ flowchart TD
 
 ## 参考来源
 
+- [论文 v1 核对归档](../../sources/papers/vlarl-arxiv-2609-30868.md)
+
 - [Day 5 原文归档](../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md)
 - [arXiv:2609.30868](https://arxiv.org/abs/2609.30868)
-- [arXiv PDF](https://arxiv.org/pdf/2609.30868)：已通读方法部分（实验与附录以略读为准）：§I 引言、§III 方法（A–E）、§IV 实验设定、§V 结果开头
+- [arXiv PDF](https://arxiv.org/pdf/2609.30868)：已补核方法、对照、真机试验和局限
 
 ## 推荐继续阅读
 

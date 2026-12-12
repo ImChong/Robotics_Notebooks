@@ -7,7 +7,8 @@
 - **机构：** 卡内基梅隆大学（CMU）LECAR Lab
 - **收录日期：** 2026-09-22
 - **通读：** 已完成
-- **核对范围：** 通读 `LeCAR-Lab/HumanoidVerse` 官方 `README.md`（14,189 字节）。
+- **核对范围：** 通读 [LeCAR-Lab/HumanoidVerse 的 master 分支 README](https://github.com/LeCAR-Lab/HumanoidVerse/blob/master/README.md)（14,189 字节），含安装、训练与评测示例。未运行任何仿真或硬件。
+- **本次原文复核：** README 对比表中的覆盖声明与 TODO 状态不是同一口径；本仓公开的 release 是 locomotion 训练链，通用 Sim-to-Sim / Sim-to-Real 与 motion tracking 在 TODO 仍未勾选。
 
 ## 一句话摘要
 

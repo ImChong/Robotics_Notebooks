@@ -1,5 +1,9 @@
 # refine_dp_arxiv_2603_13707
 
+- **原文版本：** [arXiv:2603.13707v3](https://arxiv.org/html/2603.13707v3)
+- **通读：** 已完成
+- **核对范围：** §I–V、附录 VI 和参考文献；对照 Fig. 4–6、8–10，区分仅训练规划器和联合优化，以及仿真比例和每任务 20 次真机比例。核对作者项目页，未见公开训练或部署实现。
+
 > 来源归档（ingest）
 
 - **标题：** REFINE-DP: Diffusion Policy Fine-tuning for Humanoid Loco-manipulation via Reinforcement Learning

@@ -23,3 +23,13 @@
 
 - [paper-hm3d-ovon](../../wiki/entities/paper-hm3d-ovon.md)
 - [3 篇技术地图](../../wiki/overview/lightorigins-3blogs-technology-map.md)
+
+## 版本化原文复核
+
+- **原文：** <https://arxiv.org/pdf/2409.14296v1>
+- **核对范围：** §III–VI、表 I–VI 的三种划分、噪声试验与定性例子。
+- **通读：** 已完成
+
+拆分 VAL SEEN、VAL SEEN SYNONYMS、VAL UNSEEN 且保持房间划分和停止规则；在同一划分内同时记录 SR 与 SPL，不把类别、语言和环境换成同一项变量。
+
+表 III 的 DAgRL+OD 在全新类别集为 37.1% SR / 19.9% SPL，已见类别 SR 最高反而是 DAgRL 的 41.3%。这些是 Habitat 上的模拟导航结果，不是多机器人或真机数据。

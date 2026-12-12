@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, world-models, diffusion, manipulation, vla, nudt, pku, szu, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
+project_id: ladiwm
 arxiv: "2505.11528"
 venue: "CoRL 2025"
 code: https://github.com/GuHuangAI/LaDiWM
@@ -14,7 +15,9 @@ related:
   - ./paper-dinov2.md
   - ../methods/generative-world-models.md
   - ../tasks/manipulation.md
+original: ../../sources/papers/ladiwm_arxiv_2505_11528.md
 sources:
+  - ../../sources/papers/ladiwm_arxiv_2505_11528.md
   - ../../sources/papers/sun_awesome_wm_2505_11528_ladi-wm-a-latent-diffusion-based-world-m.md
   - ../../sources/blogs/wechat_embodied_ai_lab_vla_wm_reading_roadmap_2026-09-02.md
   - ../../sources/repos/guhuangai-ladiwm.md
@@ -56,7 +59,7 @@ summary: "LaDi-WM（arXiv:2505.11528，NUDT/PKU/SZU，CoRL 2025）：DINOv2+SigL
 | **策略** | WM 预测引导，迭代降动作熵 |
 | **开源** | **已开源** [GuHuangAI/LaDiWM](https://github.com/GuHuangAI/LaDiWM) |
 
-### 流程总览
+## 流程总览
 
 ```mermaid
 flowchart LR
@@ -118,6 +121,10 @@ sequenceDiagram
 | [DreamDojo](./paper-hrl-stack-35-dreamdojo.md) | 人类视频规模预训练 |
 | [RISE](./paper-sa-2602-11075-rise-self-improving-robot-policy-with-compositio.md) | 想象 RL 闭环 |
 
+## 工程实践
+
+官方 LIBERO 示例把世界模型与策略拆为两个训练入口，后者显式接入已训练的世界模型。先固定两阶段数据清单、预测步数和动作细化轮数，再独立对照实际 rollout 与想象观测，不能用重建误差代替任务完成率。
+
 ## 关联页面
 
 - [VLA/WM 14 篇路线](../overview/vla-wm-reading-roadmap-14-papers-technology-map.md)
@@ -132,6 +139,8 @@ sequenceDiagram
 - [arXiv:2505.11528](https://arxiv.org/abs/2505.11528)
 
 ## 参考来源
+
+- [固定版本原文复核](../../sources/papers/ladiwm_arxiv_2505_11528.md)
 
 - [sun_awesome_wm_2505_11528](../../sources/papers/sun_awesome_wm_2505_11528_ladi-wm-a-latent-diffusion-based-world-m.md)
 - [具身智能研究室 VLA/WM 阅读路线](../../sources/blogs/wechat_embodied_ai_lab_vla_wm_reading_roadmap_2026-09-02.md)

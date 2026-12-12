@@ -6,12 +6,14 @@ tags:
   - loco-manipulation
   - vlm
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
+project_id: frames-failure-recovery-loco-manip
 arxiv: "2609.22538"
 related:
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
+original: ../../sources/papers/frames-failure-recovery-loco-manip_arxiv_2609_22538.md
 sources:
   - ../../sources/papers/frames-failure-recovery-loco-manip_arxiv_2609_22538.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
@@ -87,6 +89,10 @@ flowchart TD
 | **同周对照** | 见对应 [周更盘点](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md) 映射表，勿跨任务直接比 SR |
 | **开源状态** | **待发布** — 部署前以项目页/arXiv 为准 |
 
+## 工程实践
+
+表 II 的五组各由 10 个成功和 10 个失败样本组成。48/50 个失败检出、46/50 个成功正确接受，共 94/100；技能结束后仍判进行中计为错误。这是预先构造的检测评测，不是实际部署的阳性预测值；规划与恢复模块没有端到端成功率。
+
 ## 结论
 
 **FRAMES 把失败监测与恢复从规划层下沉到技能执行层。**
@@ -95,7 +101,15 @@ flowchart TD
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 局限与风险
+
+作者只量化监控，未在同一协议中检验恢复动作的及时性或成功率；单独验证系统接管与执行后反馈。
+
 ## 关联页面
+
+- [相关方法](../methods/agent-planning-feedback.md)
+- [对应任务](../tasks/loco-manipulation.md)
+
 
 - [humanoid-locomotion](../tasks/humanoid-locomotion.md)
 - [reinforcement-learning](../methods/reinforcement-learning.md)

@@ -1,5 +1,10 @@
 # 腕目标与关节限位实证（arXiv:2610.37801）
 
+- **通读：** 已完成
+- **核对范围：** [arXiv 2610.37801v1](https://arxiv.org/html/2610.37801v1) §I–VIII，表 I–V 及图 4及参考文献；HTML 快照 SHA-256 `2de4ca525eebd640505ae88f5fe7f0417fe6b5dd9c94117d7d0402b42fc73c76`。仅静态核对；未运行仿真、训练或真机。
+- **原文口径：** 固定关节求解方法时，归一化使 25 条记录中触限的抓取臂 8→6、支撑臂 14→5；实机 12/16 对 0/16 同时改变了目标和求解方法，不能隔离单一因素。较少触限也未保证无碰撞或精确抓放；论文中带 0.2 m 附件的 10 条归一化参考均未满足 8 cm 双臂间距。
+
+
 > 来源归档（paper）
 
 - **标题：** An Empirical Study of Wrist-Target Construction and Joint-Angle Limits in Humanoid Arm Retargeting

@@ -1,115 +1,93 @@
 ---
 type: entity
-tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
+tags: [paper, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 project_id: aff-vispla-visual-iterative-self-prompting-for-language-guid
 url: "https://neurips.cc/virtual/2025/poster/119081"
 venue: "NeurIPS 2025"
-summary: "NeurIPS 2025 的 affordance 论文，清单分组：Reasoning（Reasoning Subcategory: Language-Centric Affordance Reasoning）。"
+summary: "把本轮三维可供性掩膜的几何反馈变成下一轮视觉提示，逐步修正语言指定的区域。"
 related:
   - ../entities/paper-affordance-learning-embodied-ai-survey.md
   - ../overview/affordance-awesome-technology-map.md
   - ../methods/vla.md
   - ../tasks/manipulation.md
 sources:
+  - ../../sources/papers/aff_source_vispla_full.md
   - ../../sources/papers/affordance_awesome_vispla-visual-iterative-self-prompting-for-language-guid.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
-original: ../../sources/papers/affordance_awesome_vispla-visual-iterative-self-prompting-for-language-guid.md
+original: ../../sources/papers/aff_source_vispla_full.md
 ---
 
-# ViSPLA
-
-**ViSPLA: Visual Iterative Self-Prompting for Language-Guided 3D Affordance Learning**（NeurIPS 2025）收录于 [Awesome-Affordance-Learning](https://github.com/hq-King/Awesome-Affordance-Learning)，属于具身 AI affordance 学习综述的配套论文清单。本页是 **清单索引**：给出它在综述分类里的位置与原文入口，方法细节和量化结果请看原文。
+# ViSPLA: Visual Iterative Self-Prompting for Language-Guided 3D Affordance Learning / 视觉迭代自提示的语言引导三维可供性学习
 
 ## 一句话定义
 
-ViSPLA: Visual Iterative Self-Prompting for Language-Guided 3D Affordance Learning——在清单中归入 **Reasoning（Reasoning Subcategory: Language-Centric Affordance Reasoning）**（清单未附方法摘要，此处不替原文概括贡献）。
+把本轮三维可供性掩膜的几何反馈变成下一轮视觉提示，逐步修正语言指定的区域。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| Affordance | Action possibility (Gibson) | 环境/物体对 agent 提供的可交互机会 |
-| HOI | Human-Object Interaction | 人–物交互，常作 affordance 监督来源 |
-| VLM | Vision-Language Model | 视觉–语言模型，用于 affordance 推理与接地 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
+| --- | --- | --- |
+| Affordance | Action possibility | 对象或环境在给定条件下可支持的交互 |
+| RGB-D | Red–Green–Blue and Depth | 同时包含彩色和深度的观测 |
+| IoU | Intersection over Union | 预测区域和标注区域交并比 |
 
 ## 为什么重要
 
-- 综述把 affordance 学习拆成感知、推理、引导动作三段（见 [综述实体页](../entities/paper-affordance-learning-embodied-ai-survey.md)），本条目是其中一段的代表文献之一。
-- 可顺着 [技术地图](../overview/affordance-awesome-technology-map.md) 的同分组条目横向阅读同方向工作。
+粗分割给出的遮挡边界与多部位歧义可通过反馈再处理，避免把第一轮掩膜当作最终候选。
 
-## 核心信息
+## 核心机制（方法）
 
-| 字段 | 内容 |
-|------|------|
-| 出处 | NeurIPS 2025 |
-| 方法名（清单标注） | ViSPLA |
-| 分组 1 | Reasoning · Reasoning Subcategory: Language-Centric Affordance Reasoning |
-| 论文 | <https://neurips.cc/virtual/2025/poster/119081> |
-
-## 核心机制（归纳）
-
-清单只给出标题、出处与分类标签，**没有**方法摘要。本页不凭标题推测网络结构或训练细节；需要机制与实验请读 [原文](https://neurips.cc/virtual/2025/poster/119081)。
-
-### 清单定位与阅读导航
+先用语言条件和点云得到初始掩膜；IDGSP 从当前掩膜提取几何线索并生成新的视觉提示，多阶段解码器据此融合点特征更新掩膜。INAFS 使用隐式三维场监督，SCSP 约束不同阶段的多尺度频域一致性并限制不必要的空间抖动。
 
 ```mermaid
 flowchart LR
-  LIST["Awesome-Affordance-Learning 清单<br/>分组: Reasoning · Reasoning Subcategory: Language-Centric…"] --> NODE["ViSPLA<br/>(NeurIPS 2025)<br/>(清单索引 · 细节以原文为准)"]
-  NODE --> MAP["Affordance 技术地图 · 综述页"]
-  NODE --> REL["manipulation / vla 延伸阅读"]
-  NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
+  N0["点云与语言"] --> N1
+  N1["初始掩膜"] --> N2
+  N2["几何自提示"] --> N3
+  N3["多阶段解码"] --> N4
+  N4["精化掩膜"]
 ```
 
-## 评测与指标
+## 实验与评测
 
-- 本页没有搬运原文的 benchmark 与实机指标；评测口径以 [原文](https://neurips.cc/virtual/2025/poster/119081) 为准。
-- 综述本身不提供跨论文性能排名（见 [综述实体页](../entities/paper-affordance-learning-embodied-ai-survey.md)），不同设置下的数字不可直接比较。
+表 1 的 LASO Unseen 平均 IoU 为 17.1、AUC 81.5，GEAL 对应 16.7、80.9。PIAD 和 LASO 是独立分割基准；另将 LASO 到 PIAD 跨数据集迁移与域内评估分列。
 
 ## 与其他工作对比
 
-- 本页不做与具体基线的数值对比；同分组横向对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
-- 若站内另有这篇的深读页，以那一页为准。
-
-## 结论
-
-**本页只提供「ViSPLA」在 affordance 综述清单中的坐标与原文入口，不能替代原文。**
-
-- 可确证的只有标题、出处与分类标签；方法与结果未经本页核实。
-- 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
-- 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
-
-## 源码运行时序图
-
-**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+与一次输出的掩膜相比，作者测试多阶段迭代；表 3 消融不能推论任意迭代次数都带来更高分。
 
 ## 工程实践
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+在线预算应分别评估各轮耗时和掩膜在目标点处的稳定性，而不是只对最后的均值做选择。
 
-## 常见误区与局限
+### 源码运行时序图
 
-1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
-2. 不要把本页当作方法证明；它只是清单入口。
+论文开源清单未提供可复现代码入口，展示页不是源码发布。
+
+## 局限与适用边界
+
+不是抓取姿态或控制器；论文开源清单未提供可复现代码入口，未运行模型。
+
+## 结论
+
+把本轮三维可供性掩膜的几何反馈变成下一轮视觉提示，逐步修正语言指定的区域。实际应用要独立检查论文的中间预测和最终动作，不能将二者当作同一验收指标。
 
 ## 关联页面
 
-- [Affordance 学习综述](../entities/paper-affordance-learning-embodied-ai-survey.md)
-- [Awesome-Affordance-Learning 技术地图](../overview/affordance-awesome-technology-map.md)
-- [vla.md](../methods/vla.md)、[manipulation.md](../tasks/manipulation.md)
+- [机器人操作任务](../tasks/manipulation.md)：补上区域感知到接触、规划和执行之间的环节。
+- [视觉语言动作模型](../methods/vla.md)：区分语义或部件预测，与能在时序闭环中执行的策略。
+- [可供性学习综述](paper-affordance-learning-embodied-ai-survey.md)。
+- [可供性技术地图](../overview/affordance-awesome-technology-map.md)。
 
 ## 参考来源
 
-- [`sources/papers/affordance_awesome_vispla-visual-iterative-self-prompting-for-language-guid.md`](../../sources/papers/affordance_awesome_vispla-visual-iterative-self-prompting-for-language-guid.md) — 本条目策展摘录
-- [`sources/papers/affordance_awesome_catalog.md`](../../sources/papers/affordance_awesome_catalog.md) — 列表总表
-- [`sources/repos/awesome-affordance-learning.md`](../../sources/repos/awesome-affordance-learning.md)
-- 论文：<https://neurips.cc/virtual/2025/poster/119081>
+- [论文全文](https://papers.nips.cc/paper_files/paper/2025/file/5eee634cb9729b8bcc2ec9f2a46a74ae-Paper-Conference.pdf)；[原文与核对记录](../../sources/papers/aff_source_vispla_full.md)。
+- [作者仓库或项目页](https://hritam-98.github.io/VisPLA/)。
+- [原有策展索引](../../sources/papers/affordance_awesome_vispla-visual-iterative-self-prompting-for-language-guid.md)（只用来保留分类和历史来源）。
 
 ## 推荐继续阅读
 
-- [Awesome-Affordance-Learning 仓库](https://github.com/hq-King/Awesome-Affordance-Learning)
-- [原文](https://neurips.cc/virtual/2025/poster/119081)
+先从原文的实验协议复核上文对照，再用[可供性技术地图](../overview/affordance-awesome-technology-map.md)对照不同监督与输出模态。

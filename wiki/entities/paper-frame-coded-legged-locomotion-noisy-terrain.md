@@ -2,12 +2,14 @@
 type: entity
 tags: [paper, theory, locomotion, contact, uiuc]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.10273"
 related:
   - ../tasks/locomotion.md
   - ../formalizations/contact-complementarity.md
   - ./paper-ebert-nonlinear-normal-modes.md
+original:
+  - ../../sources/papers/frame_coded_legged_locomotion_arxiv_2609_10273.md
 sources:
   - ../../sources/papers/frame_coded_legged_locomotion_arxiv_2609_10273.md
 summary: "Frame-Coded Legged Locomotion（arXiv:2609.10273）：multi-foot contact as finite frame code with erasures; recoverability/noise amplification/stiffness limits; theory only ；截至入库日未见官方代码。"
@@ -60,6 +62,8 @@ flowchart LR
 
 ## 工程实践
 
+写明体级指令维数、剩余接触、误差模型及非零刚度假设；非独立滑移、地面非线性和驱动饱和不能直接套用推导。
+
 | 项 | 说明 |
 |----|------|
 | 开源状态 | 未见官方仓库；以 arXiv 为准 |
@@ -88,6 +92,8 @@ flowchart LR
 | 纯 ZMP 分析 | 未建模编码噪声 |
 
 ## 局限与风险
+
+阈值 R<q 建立在独立存活接触概率 q 及随机高斯帧的模型上，原文给出的是渐近无噪声恢复与剩余噪声下放大关系，不是机器人越障通过率。
 
 理论假设与真实摩擦/弹性偏差；无开源代码与真机验证。
 

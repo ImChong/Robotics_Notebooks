@@ -11,6 +11,9 @@
 - **作者：** Anirudh Rangarajan、Bibit Bianchini
 - **入库日期：** 2026-08-24
 - **索引来源：** [具身智能小站 9 篇盘点](../blogs/wechat_embodied_station_9_papers_vla_predict_grasp_2026-08-24.md)
+- **出版全文：** [AJOSR PDF](https://ajosr.org/wp-content/uploads/journal/published_paper/volume-4/issue-6/ajsr2026_79gxSktt.pdf)
+- **核对范围：** AJOSR 4(6):74–88 最终版（arXiv:2608.15968 的后续版本） 一手全文，核对摄像机标定、执行、实验、讨论与表 1。最终版使用色箱成功作为主指标。
+- **通读：** 已完成
 
 ## 开源状态（步骤 2.5，2026-08-24）
 

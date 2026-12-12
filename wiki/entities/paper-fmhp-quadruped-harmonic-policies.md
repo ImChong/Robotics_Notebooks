@@ -6,16 +6,18 @@ tags:
   - locomotion
   - control
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2609.17946"
 related:
   - ../tasks/locomotion.md
   - ../entities/go2-motion-imitation.md
   - ../methods/reinforcement-learning.md
+original:
+  - ../../sources/papers/fmhp-quadruped-harmonic-policies_arxiv_2609_17946.md
 sources:
   - ../../sources/papers/fmhp-quadruped-harmonic-policies_arxiv_2609_17946.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
-summary: "FMHP（arXiv:2609.17946）：指令条件傅里叶级数生成关节基准轨迹；状态反馈在线调节偏置、谐波增益、频率与相位；Go2 暂定 3.67 m/s。"
+summary: "FMHP（arXiv:2609.17946）：指令条件傅里叶级数生成关节基准轨迹；状态反馈在线调节偏置、谐波增益、频率与相位；Go2 机载估计峰值 3.67 m/s。"
 ---
 
 # FMHP（arXiv:2609.17946）
@@ -24,7 +26,7 @@ summary: "FMHP（arXiv:2609.17946）：指令条件傅里叶级数生成关节�
 
 ## 一句话定义
 
-**指令条件傅里叶级数生成关节基准轨迹；状态反馈在线调节偏置、谐波增益、频率与相位；Go2 暂定 3.67 m/s。**
+**指令条件傅里叶级数生成关节基准轨迹；状态反馈在线调节偏置、谐波增益、频率与相位；Go2 机载估计峰值 3.67 m/s。**
 
 ## 英文缩写速查
 
@@ -90,6 +92,14 @@ flowchart TD
 1. 开源：**待发布**；勿凭公众号摘要臆断可复现性。
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限与风险
+
+§V 的 3.67 m/s 是机载估计峰值；负载试验最高增加 5.883 kg，不能把两者写成同一回合。表 IV 记录超出守卫阈值的动作，不是跌倒计数。
+
+## 工程实践
+
+比较谐波策略和直接输出时固定指令阶梯与截取区间。Full 与 Rate + Slip 同时改了多项训练代价，实机电池功率差不能归于单独的滑移项；训练代理不等于真实电池瓦数。
 
 ## 关联页面
 

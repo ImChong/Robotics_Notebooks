@@ -13,7 +13,7 @@ tags:
   - amazon-far
   - berkeley
 status: complete
-updated: 2026-09-28
+updated: 2026-12-12
 arxiv: "2609.24487"
 related:
   - ../concepts/sim2real.md
@@ -23,6 +23,7 @@ related:
   - ./paper-mint-ego-world-space-camera-hand-motion.md
   - ../methods/macrodata-egocentric-hand-action.md
   - ../tasks/manipulation.md
+original: ../../sources/papers/agenticstar_arxiv_2609_24487.md
 sources:
   - ../../sources/papers/agenticstar_arxiv_2609_24487.md
   - ../../sources/sites/agenticstar-github-io.md
@@ -218,6 +219,10 @@ sequenceDiagram
 5. **已开源** — [makezur/agenticSTAR](https://github.com/makezur/agenticSTAR) 可跑示例；论文设置需额外 flags。
 6. **与 Articraft 分工** — 同用代码化关节几何；AgentSTAR 强调 **视频跟踪**，Articraft 强调 **静态资产生成**。
 7. **勿与手部轨迹混淆** — HOT3D 上对比的是 **物体 6-DoF**，不是 [Macrodata](../methods/macrodata-egocentric-hand-action.md) 的 Action MPJPE。
+
+### 原文评测口径
+
+ARCTIC 评测取 s1 第一视角的 24 条序列，去前 100 帧后按 300 帧分块并隔 10 帧抽取关键帧，深度对齐未知全局尺度；三维端点误差 5.59 cm 对 V-DPM 7.65 cm。
 
 ## 关联页面
 

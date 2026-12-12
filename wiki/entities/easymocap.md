@@ -11,9 +11,9 @@ tags:
   - human-motion
   - zju
 status: complete
-updated: 2026-09-05
+updated: 2026-12-12
 code: https://github.com/zju3dv/EasyMocap
-summary: "EasyMocap：浙大 3DV 无标记动捕工具箱，把标定多视角 / 互联网视频 / 镜面人拟合成 SMPL 系参数，并可选接到 Neural Body 新视角合成；许可为非商业科研，ZJU-MoCap 需协议申请。"
+summary: "EasyMocap：浙大 3DV 无标记动捕工具箱，把标定多视角 / 互联网视频 / 镜面人拟合成 SMPL 系参数，并可选接到 Neural Body 新视角合成；固定版本适用 PRL v1.0，组织项目须先登记，ZJU-MoCap 需协议申请。"
 related:
   - ./gvhmr.md
   - ./freemocap.md
@@ -22,6 +22,9 @@ related:
   - ../concepts/motion-retargeting-pipeline.md
   - ../concepts/smpl-x.md
   - ../methods/motion-retargeting-gmr.md
+  - ../methods/robot-visual-perception.md
+original:
+  - ../../sources/repos/easymocap.md
 sources:
   - ../../sources/repos/easymocap.md
   - ../../sources/sites/easymocap-public-doc.md
@@ -30,6 +33,10 @@ sources:
 # EasyMocap（无标记人体动捕工具箱）
 
 **EasyMocap**（仓库自称 *Easy Human Motion Capture Toolbox*，[zju3dv/EasyMocap](https://github.com/zju3dv/EasyMocap)，[文档站](https://chingswy.github.io/easymocap-public-doc/)）是 **浙江大学（ZJU）** CAD&CG 三维视觉组维护的 **无标记人体动捕** 工具箱：从 **RGB 视频**（标定多相机、互联网单目、镜面视频）恢复 **SMPL / SMPL+H / SMPL-X / MANO**，并可选接到 **Neural Body** 做稀疏视角新视角合成。它输出的是 **人体运动学参数**，不是机器人关节指令。
+
+## 一句话定义
+
+EasyMocap 将经过标定和同步的多目视频等输入拟合成人体关键点和人体模型参数，为后续机器人重定向提供观测。
 
 ## 英文缩写速查
 
@@ -94,6 +101,8 @@ flowchart TD
 
 ## 工程实践
 
+**固定版本核对。** [e6006fd3](https://github.com/zju3dv/EasyMocap/tree/e6006fd3814d5f8ad45a7ce965beb9bcc90767f2)：通用入口 apps/mocap/run.py 从配置加载数据集和模型，再逐项调用 model.at_step，可有 model.at_final 汇总；多视角单人示例则用相机投影和重投影检查筛 3D 关键点，再拟合 SMPL。输出是人体参数，不是机器人可执行关节命令。
+
 | 项 | 做法 |
 |----|------|
 | 安装 | 文档站钉 **Python 3.9 + 指定 CUDA/PyTorch wheel**，再 `pip install -r requirements.txt` 与 `python setup.py develop`；入口命令 `emc` |
@@ -101,7 +110,7 @@ flowchart TD
 | 多视角单人 demo | 下载官方 23 相机示例后：`extract_video.py` → `apps/demo/mv1p.py --vis_smpl`（`--model smplx` / `manol` 切换身体模型） |
 | 多视角多人 | `apps/demo/mvmp.py` → `auto_track.py --track3d` → 再拟合 SMPL |
 | 自有数据 | `<seq>/videos/*.mp4` + 标定 YAML；标定与标注见 `apps/calibration/`、`apps/annotation/` |
-| 开源状态 | **已开源（科研许可）**。代码与文档站公开；ZJU-MoCap 全量数据 **协议申请**；iMocap 多视频特定动作 README 仍标 Coming soon |
+| 开源状态 | **公开代码（PRL v1.0）**。组织项目须登记；代码与文档站公开；ZJU-MoCap 全量数据 **协议申请**；iMocap 多视频特定动作 README 仍标 Coming soon |
 | 调试信号 | `--vis_det` / `--vis_repro` 看 2D 与重投影；`Rh` 跳变常见于轴角 ±π 绕回（2026-03 提交用旋转矩阵空间平滑修复） |
 
 ## 源码运行时序图
@@ -137,7 +146,7 @@ sequenceDiagram
 
 ## 局限与风险
 
-- **许可不是 MIT/Apache：** LICENSE 仅允许教育 / 研究 / 非营利；衍生修改须开源且禁止商用。产品或闭源管线接入前必须先走 `xwzhou@zju.edu.cn` 商业授权，不要和 [FreeMoCap](./freemocap.md) 的 AGPL 或后续 GVHMR 仓混为一谈。
+- **许可不能按旧版或 MIT / Apache 推断：** 此次固定提交用 PRL v1.0。纯学术、教育、评估或个人用途无需登记；组织在内部或外部项目中使用前须登记，无论商业与否。分发须保留许可证，收件方也须独立遵守登记要求。数据、人体模型的相应条款另查。
 - **依赖标定质量：** 多视角路径假设相机同步且外参可靠。户外手机阵列能跑，但外参误差会直接变成骨骼尺度与脚滑，而不是「网络再训一下就好」。
 - **单目路径不是 world-grounded HMR：** 互联网视频分支用 2D + SPIN 初始化，输出相机系局部姿态。要重力对齐世界轨迹应改 [GVHMR](./gvhmr.md)，而不是把 EasyMocap 单目结果直接当 GMR 输入。
 - **依赖栈偏旧：** 官方快捷安装仍写 CUDA 11.x 与 PyTorch 1.9 / 1.12、`setuptools==59.5.0`。2026 年新环境需要对齐文档钉死的组合，而不是默认最新 wheel。

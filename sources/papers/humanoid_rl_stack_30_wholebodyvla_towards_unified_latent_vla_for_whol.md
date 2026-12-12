@@ -35,3 +35,13 @@
 - **GitHub：** <https://github.com/OpenDriveLab/WholebodyVLA>，MIT；README 明确当前无 open-source codebase 时间表，仓库主要是资源/参考集合。
 - **关键数字：** latent action 约 10 Hz 解码；LMO policy 50 Hz 执行；Agibot X2 cart pushing 负载超过 50 kg。
 - **wiki 深化：** [paper-hrl-stack-30-wholebodyvla](../../wiki/entities/paper-hrl-stack-30-wholebodyvla.md)。
+
+## 固定原文核对
+
+- **原文版本：** <https://arxiv.org/pdf/2512.11047v2>（23 页）
+- **核对范围：** §1–5、表 1–2、末段结论及附录中的运动原语、训练和评测设定。
+- **通读：** 已完成
+
+表 2 中 78.0% 是六个子目标的 150 个计次的平均评分，模块化对照为 64.0%；Bag Packing 的 Move & Squat 是 13/25。不能把 78.0% 当作三个任务的整流程完成率。
+
+边界：表 2 的不同下游控制设定及两阶段配方不能映射到任意机器人；已见实机任务不是未见对象或全部接触工况的泛化保证。

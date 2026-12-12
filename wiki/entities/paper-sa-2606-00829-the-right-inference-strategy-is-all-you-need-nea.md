@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, egocentric-vision, vlm, benchmark, hkust-gz, curated-index, awesome-egocentric-vision]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
+project_id: egocross-domain-inference
 arxiv: "2606.00829"
 venue: "arXiv 2026"
 code: https://github.com/YUEVII/Egocross-Challenge
@@ -14,7 +15,9 @@ related:
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
   - ../concepts/3d-spatial-vqa.md
+original: ../../sources/papers/egocross_domain_inference_arxiv_2606_00829.md
 sources:
+  - ../../sources/papers/egocross_domain_inference_arxiv_2606_00829.md
   - ../../sources/papers/sun_awesome_ego_2606_00829_the-right-inference-strategy-is-all-you.md
   - ../../sources/repos/egocross-challenge.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
@@ -108,6 +111,8 @@ sequenceDiagram
 
 ## 工程实践
 
+作者入口按手术、工业、极限运动和动物分别配置；审计每个评测分支的检查点和输入限制，不把可选专家参数当作默认值。每域准确率应与受限组 overall 同时保留。
+
 | 项 | 建议 |
 |----|------|
 | 帧率 | Animal 1.0 FPS 保时序；Industry 0.5 FPS + **时间前缀** 助定位 |
@@ -167,6 +172,8 @@ sequenceDiagram
 - [AI Model and Agent Benchmark Evaluation · AI 模型与智能体基准评测](../methods/ai-benchmark-evaluation.md)：对照在受限数据与固定模型规模条件下评估分域推理接口有效性的基准评测方法。
 
 ## 参考来源
+
+- [固定版本原文复核](../../sources/papers/egocross_domain_inference_arxiv_2606_00829.md)
 
 - [sun_awesome_ego_2606_00829_the-right-inference-strategy-is-all-you.md](../../sources/papers/sun_awesome_ego_2606_00829_the-right-inference-strategy-is-all-you.md)
 - [egocross-challenge.md](../../sources/repos/egocross-challenge.md)

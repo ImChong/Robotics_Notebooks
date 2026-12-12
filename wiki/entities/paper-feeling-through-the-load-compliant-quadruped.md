@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, quadruped, compliant-locomotion, force-estimation, payload-interaction, impedance-control, reinforcement-learning, dagger, unitree-go2, fujitsu-research-america, cmu]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-12
 arxiv: "2610.08637"
 project_id: feeling-through-the-load-compliant-quadruped
 project: https://feelthroughload.github.io/
@@ -14,6 +14,8 @@ related:
   - ../concepts/impedance-control.md
   - ./paper-proprioceptive-force-estimation-for-quadruped.md
   - ../methods/teacher-student-dagger-training.md
+original:
+  - ../../sources/papers/feeling_through_the_load_arxiv_2610_08637.md
 sources:
   - ../../sources/papers/feeling_through_the_load_arxiv_2610_08637.md
   - ../../sources/sites/feelthroughload.md
@@ -112,9 +114,15 @@ flowchart TB
 
 ## 局限与风险
 
+§V 的 77.1% clearance、76.9% compliance 是 Oracle 可解条件集的仿真结果；真实扰动和人引导由 §VI 另行用载荷、机身位移记录。
+
 - 仅平面交互，假设载荷始终接触支撑；大力仍会使载荷脱落。
 - 方法细节与超参缺失，真机载荷质量存在疑似印刷错误。
 - 开源状态：项目页 “coming soon”，截至 2026-10-12 无代码。
+
+## 工程实践
+
+先以特权载荷交互力训练顺应策略，再从机器人状态估计交互力并带该估计器微调。上机时不能把仿真 Oracle 当作可测传感器；面内摩擦耦合不刻画离台后的载荷损失。
 
 ## 关联页面
 

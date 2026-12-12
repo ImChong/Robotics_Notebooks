@@ -1,5 +1,10 @@
 # Poppy: Poppy: Polarization-based Plug-and-Play Guidance for Enhancing Monocular Normal Estimation
 
+- **原文固定版本：** [arXiv:2603.27891v1](https://arxiv.org/html/2603.27891v1)；HTML 快照 SHA-256 4ed7fbcc066365df3f76e4078fb752e82f740f54d5c210ecc45fd00f8188f471。
+- **通读：** 已完成
+- **核对范围：** v1 正文、Figs. 1–9、Tables 1–5、透视和折射率补充实验；核对官方两个 CLI 入口。
+- **核对发现：** Table 1 比较多个 RGB 基座上加偏振引导的法线误差；Table 2 单独讨论 PISR 上的透视投影，不与不同仿真场景的误差平均混读。
+
 > 来源归档（ingest）
 
 - **标题：** Poppy: Polarization-based Plug-and-Play Guidance for Enhancing Monocular Normal Estimation

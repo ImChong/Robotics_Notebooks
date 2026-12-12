@@ -6,14 +6,15 @@ tags:
   - planning
   - optimization
 status: complete
-updated: 2026-11-03
+updated: 2026-12-12
 arxiv: "2610.41768"
 code: https://github.com/leavesnight/ORB_SLAM2
 related:
-  - ../tasks/manipulation.md
+  - ../methods/lidar-odometry-fusion.md
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
+original: ../../sources/papers/vi_rgb_d_slam_with_encoders_arxiv_2610_41768.md
 sources:
   - ../../sources/papers/vi_rgb_d_slam_with_encoders_arxiv_2610_41768.md
   - ../../sources/repos/vi_rgb_d_slam_with_encoders.md
@@ -38,7 +39,7 @@ summary: "VI RGB-D SLAM with Encoders（arXiv:2610.41768）：紧耦合视觉、
 ## 为什么重要
 
 - 用编码器补足视觉短时失效。正文注明其已发表于 2022 年，本期作为新增索引中的历史工作补充阅读。
-- 开源结论：**部分开源**（步骤 2.5，2026-11-03）。公众号代码入口为 leavesnight/ORB_SLAM2（git ls-remote 可达），是否为论文官方实现未核对。
+- 开源结论：**部分开源**（步骤 2.5，2026-11-03）。论文明确链接 leavesnight/ORB_SLAM2；链接能确认作者参考入口，未据此声称复现全部数据或和新版本完全一致。
 - 同期同组工作见 [动作感知量化、失败定位与可验证自主：具身智能小站 11-03 期 49 篇阅读坐标](../overview/embodied-station-2026-11-03-49-papers-technology-map.md)。
 
 ## 核心机制
@@ -84,13 +85,25 @@ sequenceDiagram
 
 **用编码器补足视觉短时失效：正文注明其已发表于 2022 年，本期作为新增索引中的历史工作补充阅读。**
 
-1. 开源边界：**部分开源** — 公众号代码入口为 leavesnight/ORB_SLAM2（git ls-remote 可达），是否为论文官方实现未核对。
+1. 开源边界：**部分开源** — 论文明确链接 leavesnight/ORB_SLAM2；链接能确认作者参考入口，未据此声称复现全部数据或和新版本完全一致。
 2. 核心机制：紧耦合视觉、惯性、编码器与深度观测，改善差速轮式机器人的定位鲁棒性。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
+## 工程实践
+
+把编码器预积分约束连到低纹理缺帧前后的状态；真机比较先校验时间戳缓存、时间偏移和编码器量程，优先对比估计覆盖率及同步协议。
+
+## 局限与风险
+
+实验集中在自采差速平台；EuRoC 不含轮编码器，不能用其对比来验证补轮编码器的收益。出现打滑时轮运动观测可能偏离真实底盘位移。
+
+### 原文证据核对
+
+表 III 高速编码器缓存的室内实验，VIEOS2 位置 RMSE 0.024 m、估计比例 100%；视觉 ORB-SLAM2 是 0.024 m、71%，因此改进主要是轨迹覆盖，不能把同 RMSE 宣传成更高精度。
+
 ## 关联页面
 
-- [manipulation](../tasks/manipulation.md)
+- [manipulation](../methods/lidar-odometry-fusion.md)
 - [locomotion](../tasks/locomotion.md)
 - [sim2real](../concepts/sim2real.md)
 - [embodied-station-2026-11-03-49-papers-technology-map](../overview/embodied-station-2026-11-03-49-papers-technology-map.md)

@@ -1,5 +1,8 @@
 # 占空比预测鲁棒性（arXiv:2609.22073）
 
+- **核对范围：** [arXiv 2609.22073v1 PDF](https://arxiv.org/pdf/2609.22073v1)，共 8 页；核对§I–VIII、表 I–IV、图 1–4 和参考文献。
+- **通读：** 已完成
+
 > 来源归档（paper）
 
 - **标题：** Duty Factor Predicts Robust Constrained Quadrupedal Locomotion Across Gait Types
@@ -21,3 +24,9 @@
 **对 wiki 的映射**
 
 - [paper-duty-factor-quadruped-robustness](../../wiki/entities/paper-duty-factor-quadruped-robustness.md)
+
+## 复核补记 · 2026-12-12
+
+- §V-C 表 IV 的 Go2 实机 0.15 m 窄梁共 45 次，0.75 占空比 walk 和 trot 各 15/15，0.5 trot 为 12/15；速度横跨 0.3、0.4 和 0.5 m/s。
+- 在相同梁宽及速度条件下才比较占空比。试验只覆盖 walk 和 trot，周期、摆腿轨迹和机身高度也可能交互，不宜把占空比当成唯一决定量。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-duty-factor-quadruped-robustness.md)。

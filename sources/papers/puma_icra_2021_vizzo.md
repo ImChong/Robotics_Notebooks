@@ -1,5 +1,10 @@
 # puma_icra_2021_vizzo
 
+- **原文：** [波恩大学作者 PDF（ICRA 2021，7 页）](https://www.ipb.uni-bonn.de/pdfs/vizzo2021icra.pdf)。
+- **通读：** 已完成
+- **核对范围：** 正文 §I–V、图 1–4、表 I–III 和参考文献；并比对 [PRBonn/puma 固定提交 62a1837](https://github.com/PRBonn/puma/tree/62a1837c0f1fed37e0706304c8b25cfdf4d7277d) 的 README、MIT LICENSE.txt、apps/config/puma.yml、完整 SLAM 管线和独立 odometry ICP 入口。未复跑。
+- **关键边界：** Mai City 几何对照为合成数据且各法共用真值位姿，不是端到端定位精度；KITTI 定位为真实车载数据。论文 CPU 剖析中法线预处理约 45 ms、匹配约 500 ms、网格重建约 5 s，作者明确未达到在线车载。
+
 > 来源归档（ingest）
 
 - **标题：** Poisson Surface Reconstruction for LiDAR Odometry and Mapping

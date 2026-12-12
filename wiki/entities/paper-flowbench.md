@@ -16,6 +16,8 @@ related:
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
   - ../overview/hub-embodied-eval-benchmark.md
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
+original:
+  - ../../sources/papers/flowbench_arxiv_2611_03937.md
 sources:
   - ../../sources/papers/flowbench_arxiv_2611_03937.md
   - ../../sources/repos/flowbench.md
@@ -76,8 +78,10 @@ sequenceDiagram
 
 ## 实验与评测
 
+**原文证据核对：** 合成训练可提高文生流任务的预测精度（表 3 最高 +25.2 点），但利用模型想象中间结果没有稳定提高答案表现。
+
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 历史索引用于导航；这里的评测口径与原文证据核对段以固定版本为准。
 
 ## 与其他工作对比
 
@@ -90,6 +94,14 @@ sequenceDiagram
 1. 开源边界：**已开源** — 仓库可达（git ls-remote）。
 2. 核心机制：围绕假设动作后的场景变化构建反事实空间推理评测，连接室内场景与桌面操作；同时训练视觉语言模型和光流预测模型，考察仿真到真实迁移。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+先用输入变化验证看见后帧的 2A 和仅见前帧的 1A，再对比 flow 生成，不把两者当同一能力。
+
+## 局限与风险
+
+真实视频问答用估计深度/遮罩/轨迹，距离近似；闭源模型答题样本不同。任务只覆盖单物体刚体平移，不能证明一般旋转和形变推理。
 
 ## 关联页面
 

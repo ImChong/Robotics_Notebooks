@@ -2,15 +2,17 @@
 type: entity
 tags: [paper, voice-agent, full-duplex, llm-agent, tool-use, alibaba, open-source, orchestration, hri]
 status: complete
-updated: 2026-10-01
+updated: 2026-12-12
 arxiv: "2609.25195"
 code: https://github.com/QwenAudio/qwen-audio-agent
 related:
+  - ../methods/agent-tool-use-interface.md
   - ../methods/humanoid-voice-interaction.md
   - ../queries/humanoid-voice-interaction-pipeline.md
   - ./voicestudio.md
   - ./paper-xiaomi-cocktailasr-1.md
   - ../overview/large-model-empowered-humanoids.md
+original: ../../sources/papers/qwen_audio_agent_arxiv_2609_25195.md
 sources:
   - ../../sources/papers/qwen_audio_agent_arxiv_2609_25195.md
   - ../../sources/repos/qwen-audio-agent.md
@@ -181,6 +183,10 @@ sequenceDiagram
 - **安全：** 工具白名单、授权与 preview-and-commit 需按业务域配置；开源 runtime **不**自动保证机器人物理安全。
 - **依赖云：** 默认 Quickstart 走 DashScope 等 API；离线需自行接 HF speech-to-speech 等本地栈。
 - **与机器人论文关系：** 报告主场景是 **语音 Agent 编排**，非 loco-manipulation 策略；接入人形时仍是 **SDK / ROS 工具层** 问题。
+
+### 原文评测口径
+
+表 2 在 134 个内部案例上的 mixed 成功率是 91.04%；执行延时另用四个配置都成功的共同 80 回合，不能作全样本失败或尾延迟结论。
 
 ## 关联页面
 

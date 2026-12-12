@@ -1,5 +1,8 @@
 # 相机到四足位姿估计（arXiv:2610.36599）
 
+- **核对范围：** [arXiv 2610.36599v1 PDF](https://arxiv.org/pdf/2610.36599v1)，共 17 页；核对正文 §1–6、相关表图及参考文献。
+- **通读：** 已完成
+
 > 来源归档（paper）
 
 - **标题：** Camera-to-Quadruped Robot Pose Estimation from Sequential Images
@@ -26,3 +29,9 @@
 **对 wiki 的映射**
 
 - [paper-camera-to-quadruped-pose-estimation](../../wiki/entities/paper-camera-to-quadruped-pose-estimation.md)
+
+## 复核补记 · 2026-12-12
+
+- QuadSyn 仿真以有标注关节作定量比较，QuadPose 的 PCK@2.5 px 为 92.18%，ADD@20 cm 为 85.94%；真实 Harper 只做定性展示，没有相同 3D 真值。
+- 应用时先核对已知运动学、外部相机、腿编号和标定，再分开度量像素点误差与关节状态误差。采用连续 RGB 不是本体估计或行走控制。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-camera-to-quadruped-pose-estimation.md)。

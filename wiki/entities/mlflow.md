@@ -1,8 +1,13 @@
 ---
 type: entity
 tags: [sim2real, tooling, deployment, hmi-opensource-table, repo, linux-foundation]
-status: draft
-updated: 2026-07-30
+status: complete
+updated: 2026-12-12
+project_id: mlflow
+code: https://github.com/mlflow/mlflow
+repository_owner: mlflow
+original:
+  - ../../sources/repos/mlflow.md
 summary: "MLflow：提供可自托管的实验记录、参数与工件追踪、模型注册和部署生命周期管理，当前生态也扩展到LLM与Agent；机器人团队可用其统一保存训练运行与候选模型，而不绑定单一云平台。"
 related:
   - ../concepts/sim2real.md
@@ -39,33 +44,20 @@ sources:
 
 ## 核心原理
 
-### 在技术路线中的位置
-
-| 字段 | 内容 |
-|------|------|
-| 主表分组 | 工程与实机部署 |
-| 官方入口 | https://github.com/mlflow/mlflow |
-| 开源状态（据主表） | 已开源（以官方仓库 README 为准） |
-
-主表给出的技术定位可压缩为：
-
-> 提供可自托管的实验记录、参数与工件追踪、模型注册和部署生命周期管理，当前生态也扩展到LLM与Agent；机器人团队可用其统一保存训练运行与候选模型，而不绑定单一云平台。
-
-阅读时建议抓住三点：**(1) 输入是什么数据或观测；(2) 输出是参考轨迹、策略、数据还是中间件能力；(3) 公开材料能否支撑训练/部署复现。**
-
-### 流程直觉（对照主表叙事）
+客户端先创建 experiment/run，随后记录标量数据或上传文件；后者由 run 的 artifact URI 决定仓库，和指标元数据可以走不同存储。
 
 ```mermaid
 flowchart LR
-  A["上游数据 / 观测 / 配置"] --> B["MLflow"]
-  B --> C["下游策略 / 部署 / 评测"]
+    A[训练与评测进程] --> B[建 experiment 和 run]
+    B --> C[参数和指标到 Tracking Store]
+    B --> D[日志与检查点到 Artifact Repository]
+    C --> E[对照实验与候选模型]
+    D --> E
 ```
-
-具体模块边界以官方文档为准；本页不替代 README。
 
 ## 源码运行时序图
 
-以下时序图依据 `mlflow/mlflow` 仓库 `master` 分支源码核对绘制（已检查 `mlflow/cli/__init__.py`、`mlflow/server/__init__.py`、`mlflow/tracking/fluent.py`、`mlflow/tracking/_tracking_service/client.py`）。
+以下时序图依据 `mlflow/mlflow` 仓库 固定提交 `c2836223`源码核对绘制（已检查 `mlflow/cli/__init__.py`、`mlflow/server/__init__.py`、`mlflow/tracking/fluent.py`、`mlflow/tracking/_tracking_service/client.py`）。
 
 ```mermaid
 sequenceDiagram
@@ -81,7 +73,7 @@ sequenceDiagram
   Note over CLI,Srv: 服务端启动（mlflow server / mlflow ui，AliasedGroup 映射 ui -> server）
   CLI->>CLI: server() 解析 --backend-store-uri / --default-artifact-root
   CLI->>Srv: initialize_backend_stores(...) 初始化元数据与工件根路径
-  CLI->>Srv: 启动 Flask app（UI 与 REST API）
+  CLI->>Srv: _run_server 启动服务；默认 Uvicorn + FastAPI
 
   Note over User,Art: 训练进程实验记录（Fluent API -> TrackingServiceClient）
   User->>Fluent: set_experiment(...) & start_run(run_name=...)
@@ -95,8 +87,8 @@ sequenceDiagram
     Client->>Store: 写入参数与时序指标（本地 Store 或 RestStore -> Server）
   end
   User->>Fluent: log_artifact(local_path, artifact_path)
-  Fluent->>Client: _get_artifact_repo(run_id)
-  Client->>Art: artifact_repo.log_artifact(local_path, artifact_path)
+  Fluent->>Client: fluent.log_artifact 经 MlflowClient 委托 TrackingServiceClient
+  Client->>Art: 通过 run 的 artifact_uri 选仓库，再上传文件
   User->>Fluent: end_run(status="FINISHED")
   Fluent->>Client: set_terminated(run_id, status)
   Client->>Store: 更新 Run 状态与结束时间
@@ -104,24 +96,16 @@ sequenceDiagram
 
 ## 工程实践
 
-1. **先核入口类型**：若是 GitHub/Gitee 仓库，从 README 的安装、训练与部署章节入手；若是项目页/论文，先确认是否已挂代码或权重。
-2. **对齐本体与接口**：人形项目需核对关节顺序、控制频率、观测契约与仿真后端（Isaac / MuJoCo 等）是否与本机栈一致。
-3. **按主表定位做消融**：主表强调的可分拆实验切口（例如只换重定向约束、只换部署层）应优先验证，避免一上来全链路重训。
-4. **记录开源边界**：若仅有权重、Sim2Sim 或说明文档，不要假设训练管线可复现。
-
-| 检查项 | 建议 |
-|--------|------|
-| 许可与星标时效 | 以官方仓库页面为准 |
-| 支持机器人 / 仿真 | 读 assets 与 task 配置 |
-| 真机入口 | 查找 SDK、ROS、ONNX/JIT 导出说明 |
+给同一组种子创建独立 run，存训练配置、环境与代码版本、评测协议、模型校验值和回放工件。指标写入 tracking store，检查点等大文件经 artifact repository；先验证部署路径与存储保留规则，不默认服务器和客户端看到同一目录。
 
 ## 局限与风险
 
-- **主表是策展摘要**：细节、指标与许可以一手来源为准；本页只做知识库节点与导航。
-- **开源状态可能变化**：标为待发布的项目后续可能放码；已开源仓库也可能拆分或迁移路径。
-- **不要与同名论文页混淆**：若本库另有 `paper-*` 深读页，以论文页承载方法细节，本实体页侧重工程入口与选型。
+Tracking 不是训练调度器或实时日志总线；每控制周期同步记录会影响执行时序。模型注册不证明可部署或真机安全；发布前仍验收观测、动作契约与工作负载。远端服务的权限、工件去向及隐私独立检查。
 
 ## 关联页面
+
+- [PPO](../methods/ppo.md)：以 run 记录种子、采样预算和具体评测结果。
+- [Sim2Real 迁移流程](../methods/sim2real-transfer-workflow.md)：分别登记仿真和真机证据，保留模型和观测契约。
 
 - [sim2real](../concepts/sim2real.md)
 - [isaac-lab](../entities/isaac-lab.md)
@@ -131,6 +115,8 @@ sequenceDiagram
 - [AI Model Inference and Serving · AI 模型推理与服务部署](../methods/ai-model-serving-inference.md)：对照模型注册后接入标准推理服务并跟踪部署版本与性能的生命周期管理流程。
 
 ## 参考来源
+
+- [官方 README 与源码固定版本](https://github.com/mlflow/mlflow/tree/c283622363470a75847a81fc336a054b6a540f5f)。
 
 - [MLflow 来源归档](../../sources/repos/mlflow.md)
 - [Humanoid Motion Intelligence 仓库归档](../../sources/repos/humanoid-motion-intelligence.md)

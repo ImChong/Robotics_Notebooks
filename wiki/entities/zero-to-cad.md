@@ -15,11 +15,17 @@ sources:
   - ../../sources/models/zero-to-cad-qwen3-vl-2b.md
   - ../../sources/datasets/zero-to-cad-100k.md
 summary: "Zero-to-CAD 用带执行反馈的 agentic 流程合成约 1M 条可解释 CAD 构造程序，并发布 Apache-2.0 的 Qwen3-VL-2B 多视角图像到 CadQuery 模型与 100K 精选数据子集。"
+original:
+  - ../../sources/papers/zero_to_cad_arxiv_2604_24479.md
 ---
 
 # Zero-to-CAD：从多视角图像到可编辑 CAD 程序
 
 **Zero-to-CAD** 是 Autodesk Research 提出的 CAD 程序合成与重建项目：以带执行反馈的代理流程扩展合成构造序列，并用发布的视觉语言模型将多视角形状图像映射为 CadQuery 程序。
+
+## 一句话定义
+
+先用执行反馈筛出可构造的 CAD 程序，再用程序与其多视角渲染训练图像到代码的模型；百万级合成规模与可公开下载的精选子集是两个口径。
 
 ## 英文缩写速查
 
@@ -35,7 +41,9 @@ summary: "Zero-to-CAD 用带执行反馈的 agentic 流程合成约 1M 条可解
 
 常见 3D 数据只保留最终网格或边界表示，难以恢复设计意图和可编辑建模步骤。Zero-to-CAD 将合成重点放在可执行、可读的 CAD 构造程序上，同时提供从图像重建程序的配套模型，为 CAD 生成研究提供数据与一个可下载的基线。
 
-## 方法与资源栈
+## 核心机制：方法与资源栈
+
+需要分别检查程序能否成功执行、几何能否对齐、构造历史是否可编辑；三者不能由同一个 IoU 或执行成功率说明。
 
 论文把合成描述为代理搜索：语言模型在 CAD 环境里生成代码，执行后检查几何，再结合工具调用和文档查询继续修正，以获得有效性和操作多样性。发布的模型是基于 Qwen3-VL-2B-Instruct 全量微调版本，接收 8 张 256×256 渲染视图并输出 CadQuery Python。
 

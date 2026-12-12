@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, 3d-vision, surface-reconstruction]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
+project_id: poppy-polarization
 arxiv: "2603.27891"
 venue: "ECCV 2026 Oral"
 code: https://github.com/irnkim/poppy
@@ -11,6 +12,7 @@ related:
   - ../methods/stereo-matching-foundation-models.md
   - ../methods/grasp-pose-estimation.md
   - ../comparisons/cnn-vs-vit-backbones.md
+original: ../../sources/papers/poppy_polarization_normal_estimation_arxiv_2603_27891.md
 sources:
   - ../../sources/papers/poppy_polarization_normal_estimation_arxiv_2603_27891.md
   - ../../sources/sites/poppy-project.md
@@ -99,6 +101,8 @@ flowchart LR
 - 无偏振硬件时仅能使用 RGB 骨干基线；Poppy 价值在**已有偏振模态**的增量，而非替代 RGB 训练。
 
 ## 工程实践
+
+MoGe-2/Marigold 走 run.py，Lotus-2 单独走 run_lotus2.py。保留相机投影假设与 Stokes 输入标定并报告逐图优化时间；缺少真值法线时不得补写误差值。
 
 | 项 | 建议 |
 |----|------|

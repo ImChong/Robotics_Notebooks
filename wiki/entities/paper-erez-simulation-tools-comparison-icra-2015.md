@@ -12,6 +12,8 @@ related:
   - ../comparisons/sim2real-four-routes-identifiability.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/papers/freedof_sim2real_20_erez-simulation-tools-comparison-icra-2015.md
 sources:
   - ../../sources/papers/freedof_sim2real_20_erez-simulation-tools-comparison-icra-2015.md
   - ../../sources/papers/freedof_sim2real_44_catalog.md
@@ -66,9 +68,17 @@ flowchart LR
 
 ## 实验与评测
 
-- **本页为索引级节点**（FreeDof 44 篇梳理 [20/44]）：正文固化文内角色与机制要点，**未转存原文实验表**。
-- **回原文须核对的证据**：本页要点是「统一任务下 benchmark 多引擎接触与积分行为差异」，对应证据是同一算例下各引擎的速度–精度曲线与接触 / 积分行为差异表。
-- **读法：** 先对齐平台、任务、指标定义与成功阈值，再读任何数字；勿从公众号摘录外推。
+- 四个基准分别是平面多关节链、人形机器人、抓持和胶囊堆；统一模型接口后各自扫描不同步长。图 3 的一致性误差比较不同步长回放，不是相对真机的误差。
+- ODE 在胶囊堆的裸 CPU 更新速度占优；平面链的精度–速度权衡中，作者的 MuJoCo RK 更有优势。带接触场景不一定受益于高阶积分。
+- 抓持稳定性衡量物体全程不掉落的最大允许步长，而非单步速度；抓持无法维持时一致性曲线本身会中断。
+
+## 工程实践
+
+固定关节约束和接触几何，沿步长扫描，分别比较实时倍数和轨迹差异。再用具体部署任务的接触、约束密度和周期重测，不能照搬历史引擎排序。
+
+## 局限与风险
+
+没有跨全部算例的实机真值。步长收敛表示仿真器自洽，不等于准确反映真实物理。作者参与 MuJoCo 开发，当年的引擎关节坐标实现及 CPU 流水线也不等于今天的配置。
 
 ## 与其他工作对比
 

@@ -12,6 +12,8 @@ related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/vla-hwbench-edge-hardware-latency_arxiv_2610_34717.md
 sources:
   - ../../sources/papers/vla-hwbench-edge-hardware-latency_arxiv_2610_34717.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
@@ -75,6 +77,8 @@ flowchart LR
 
 ## 实验与评测
 
+**原文核对：** 图 5 同设备优化后 π0.5 从 318 到 44 ms，GR00T N1.7 从 119 到 46 ms；GR00T 的未优化 CPU 预处理占比由 12% 升至 39%。
+
 - 周报与摘要给出的数字/场景已写入上表「创新点」与摘要节选；其余实验细节、基线与成功率定义请回到论文正文。
 - 读法：先对齐任务设定、传感器与成功定义（仿真/真机），再解读 headline 数字，勿跨论文直接比较。
 
@@ -92,6 +96,14 @@ flowchart LR
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 工程实践
+
+记录端侧平台、模型、输入相机数、执行时域、后端与精度；把采集到动作发布和论文测得的模型调用耗时分开。低比特优化需另核对动作一致性及夹爪离散跳变，再做闭环。
+
+## 局限与风险
+
+论文覆盖 18 个模型但最快的融合 4 位路径只在 Jetson 对两种模型可用。附录动作一致性检查不是实机闭环任务成功率，也不能外推到其他设备。
 
 ## 关联页面
 

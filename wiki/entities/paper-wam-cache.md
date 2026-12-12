@@ -18,6 +18,8 @@ related:
   - ./paper-cf-wam-dynamic-next-state-prediction.md
   - ./libero-benchmark.md
   - ./robotwin.md
+original:
+  - ../../sources/papers/wam_cache_arxiv_2610_11401.md
 sources:
   - ../../sources/papers/wam_cache_arxiv_2610_11401.md
   - ../../sources/sites/wam-cache-project.md
@@ -27,6 +29,10 @@ sources:
 # WAM-Cache
 
 **WAM-Cache**（*Staleness-Bounded KV Reuse for Efficient World Action Models*，arXiv:2610.11401，2026-10-08）是一个 **免训练** 的世界–动作模型推理加速方法：在闭环控制中，跨动作块复用视频 DiT 的逐层 KV，只对一个稀疏的“刷新集”重算 token，并用严格的年龄上界限制陈旧误差累积。
+
+## 一句话定义
+
+在世界动作模型相邻动作块之间复用部分视频注意力缓存，通过令牌年龄和内容变化控制刷新，而不是重复执行旧动作。
 
 ## 英文缩写速查
 
@@ -73,6 +79,8 @@ flowchart TB
 
 ## 实验与评测
 
+**原文核对：** RoboTwin 2.0 干净观测中，视频 DiT prefill FLOPs 减少 41.6% 的配置使成功率从 90.16% 到 88.36%；增加更新预算则 90.08%，代价是 FLOPs 仅减 28.2%。
+
 设置：bfloat16、单张 RTX PRO 6000 Blackwell；基线 FastV、ToMe、Eventful Transformer、VLA-Cache 均校准到同量级 FLOPs。
 
 | 基准 | 稠密 | WAM-Cache（默认） | 同 FLOPs 基线 |
@@ -93,6 +101,8 @@ flowchart TB
 不适用：仓库 [DingKai0302/wam-cache](https://github.com/DingKai0302/wam-cache) 截至 2026-10-12 只含 `docs/`（项目页）与 `README.md`，README 写 “Code coming soon”，没有可对齐的脚本或目录。
 
 ## 工程实践
+
+评测同时记新鲜令牌比例、缓存年龄、刷新成本、实际延迟和任务成功率，在相同 FLOPs 预算比较刷新规则。
 
 - 实现要点（从论文推断，非官方代码）：在 Fast-WAM 视频 DiT 每层维护 K/V 缓冲与每 token 年龄；动作专家第一去噪步的交叉注意力需导出给下一块使用；刷新 token 数需固定以便 CUDA graph 回放（论文用 CUDA graph 测延迟，推测其刷新数为定长）。
 - 调参顺序：先固定 G=2，再扫 b_a（0.4 前陡升、之后饱和），惊异预算作小幅补充。
@@ -118,6 +128,8 @@ flowchart TB
 | [CF-WAM](./paper-cf-wam-dynamic-next-state-prediction.md) | 关注未来表示的选择而非推理成本，二者正交 |
 
 ## 局限与风险
+
+局部 prefill FLOPs 不等于端到端控制加速；更激烈的动作、相机变化或未见部署条件不在已证速度-成功率曲线上。
 
 - **开源状态：** 代码未发布（仓库占位，见 [wam-cache-project.md](../../sources/sites/wam-cache-project.md)）。
 - **适用范围：** 只在 Fast-WAM 一个基座上验证；陈旧误差的大小不受年龄界约束；真机仅 AIRBOT Play 两任务。

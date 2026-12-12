@@ -6,7 +6,7 @@ tags:
   - manipulation
   - dexterous
 status: complete
-updated: 2026-10-30
+updated: 2026-12-12
 arxiv: "2610.38443"
 code: https://github.com/Farbod82/SkelGGCNN
 related:
@@ -14,6 +14,8 @@ related:
   - ../concepts/dexterous-kinematics.md
   - ../concepts/contact-rich-manipulation.md
   - ../overview/embodied-station-2026-10-30-28-papers-technology-map.md
+original:
+  - ../../sources/papers/skeleton_guided_grasp_auto_labeling_arxiv_2610_38443.md
 sources:
   - ../../sources/papers/skeleton_guided_grasp_auto_labeling_arxiv_2610_38443.md
   - ../../sources/repos/skeleton_guided_grasp_auto_labeling.md
@@ -43,38 +45,30 @@ summary: "Skeleton-Guided Grasp Auto-Labeling（arXiv:2610.38443）：通过直�
 
 ## 核心机制
 
-| 项 | 内容 |
-|----|------|
-| **arXiv** | [2610.38443](https://arxiv.org/abs/2610.38443) |
-| **开源** | **已开源** |
-| **要点** | 通过直骨架产生两指抓取标签，训练轻量抓取网络，并扩展到点云上的六自由度标注。 |
-| **文内指标** | 公众号转述：数据集准确率、抓取精度与真机成功率衡量不同能力，阅读时需分别比较。 |
+利用物体轮廓直骨架构造几何抓取关键点，通过对向边界及骨架热图提供中心修正，再训练轻量平面抓取估计器。准三维路径按高度切片产生候选，和可从三维体积直接估计任意接触的模型不是同一设定。
 
 ## 源码运行时序图
 
-以下为按仓库入口（`Farbod82/SkelGGCNN`）推断的通用运行链路；入库日仅核实仓库可达，未逐文件阅读，具体脚本名以 README 为准。
+固定提交 [dd40f00e](https://github.com/Farbod82/SkelGGCNN/tree/dd40f00e814a2d81888b24c64d068eb6f34be67c) 的 `labeler.py`（二维数据制备），不是实机运行。
 
 ```mermaid
 sequenceDiagram
-  participant U as 用户
-  participant R as Farbod82/SkelGGCNN
-  participant E as 环境 / 数据
-  participant M as 模型 / 策略
-  U->>R: clone + 安装依赖（README）
-  U->>E: 准备基准 / 数据集或真机接口
-  U->>R: 训练或加载预训练权重
-  R->>M: 构建 Skeleton-Guided Grasp Auto-Labeling 模型
-  U->>R: 运行评测脚本
-  R->>E: 重置环境、取观测
-  E-->>M: 观测
-  M-->>E: 动作 / 预测
-  R-->>U: 指标与日志
+  participant L as labeler.py
+  participant D as DatasetBuilder2D
+  participant K as KeypointGeneration
+  L->>D: 用输入目录与参数初始化
+  D->>D: 发现 RGB 深度与 mask，选择样本并校验形状
+  loop 每个合格样本
+    D->>K: 传入 mask 与可选梯度参数
+    K-->>D: 返回直骨架候选
+    D->>D: 保存对应图像与抓取标注
+  end
+  D-->>L: 汇出训练 CSV
 ```
 
 ## 实验与评测
 
-- 公众号转述：数据集准确率、抓取精度与真机成功率衡量不同能力，阅读时需分别比较。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+表 7 的 Kinect GraspNet 比较中，准三维自动标注 Seen/Unseen/Novel 的 AP 是 38.22/33.76/18.33，EconomicGrasp 为 68.21/61.19/25.48；不应把平面推理速度或 Cornell 指标说成六自由度全面领先。
 
 ## 与其他工作对比
 
@@ -87,6 +81,14 @@ sequenceDiagram
 1. 开源边界：**已开源** — 仓库可达（git ls-remote）。
 2. 核心机制：通过直骨架产生两指抓取标签，训练轻量抓取网络，并扩展到点云上的六自由度标注。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+部署要分别检查分割、深度噪声、抓取中心是否落在实体、颚宽和碰撞，再验证腕部在当前机械臂可达。建议把几何自动标签的覆盖率和执行成功分开记账。
+
+## 局限与风险
+
+堆叠、深度空洞、复杂外廓会让切片轮廓不准；准三维候选范围与被抽取的轮廓相关，不覆盖任意三维几何与夹持姿态。
 
 ## 关联页面
 

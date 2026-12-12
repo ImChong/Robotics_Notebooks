@@ -1,12 +1,15 @@
 # moreflow_arxiv_2509_25600
 
+- **核对范围：** [arXiv:2509.25600v1 HTML](https://arxiv.org/html/2509.25600v1) 摘要、§1–6、附录 A、图表及作者项目展示；指标固定到 v1 的表 1，发布页另有 v2。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** MoReFlow: Motion Retargeting Learning through Unsupervised Flow Matching
 - **类型：** paper
 - **来源：** arXiv / 项目页
 - **原始链接：**
-  - <https://arxiv.org/abs/2509.25600>
+  - <https://arxiv.org/abs/2509.25600v1>
   - <https://dnjsxor999.github.io/projects/MoReFlow/MoReFlow.html>
 - **作者：** Wontaek Kim, Tianyu Li*, Sehoon Ha*（Georgia Institute of Technology；* co-advised）
 - **入库日期：** 2026-09-07
@@ -34,3 +37,7 @@
 
 - [x] arXiv + 项目页核查
 - [x] 开源状态写入 wiki
+
+## 本轮原文复核
+
+§4.4 表 1 给出 WtD / ACE / MoReFlow 两类动作的 FID、DIV、ALI、NAT 定量对比；旧摘录「无量化表」不成立。§5 明确 flow 按源–目标角色对训练，跨未建模角色要另训配对或依赖已有路径；附录 A.4 的局部条件以肢长归一化，而世界坐标条件保留物理量纲。作者项目页仅链接 arXiv 与演示，未发现可运行入口。

@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-11-26
+arxiv: "2403.18118"
+updated: 2026-12-12
 venue: "ECCV 2024"
 summary: "Qiao Gu 等（ECCV 2024 / arXiv:2403.18118，University of Toronto & Meta Reality Labs）：面向自然动态第一视角视频的开放世界 3D 分割与重建系统 EgoLifter，在 3D Gaussian Splatting 上扩展 16 维实例特征并借助 SAM 掩码对比提升（Contrastive Lifting）实现无需 3D 标注与跨帧追踪的实例关联，同时引入无监督瞬态预测网络过滤动态人体与交互物体，在 ADT 新视角上取得 58.15 静态 mIoU 与 23.11 3D 检测 mIoU。"
 related:
@@ -123,7 +124,21 @@ flowchart LR
 
 ### 源码运行时序图
 
-**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
+根据 [固定提交中的入口](https://github.com/facebookresearch/egolifter/blob/d177089a153831e4cd592fb09c8f86f8a63d398c/train_lightning.py) 静态核对，仅展示已核实的公开代码路径，未执行。
+
+```mermaid
+sequenceDiagram
+    participant T as train_lightning.py
+    participant S as Scene
+    participant M as Gaussian 模型
+    participant L as Lightning Trainer
+    T->>S: Scene cfg 并构建 train 与 valid 加载器
+    T->>M: get_model 后 init_or_load_gaussians
+    T->>L: fit 模型和加载器
+    L->>M: 优化训练参数并验证
+    L-->>T: checkpoint 及训练状态
+    T->>T: 可选运行 test 和 eval_query_2dseg
+```
 
 ## 常见误区或局限
 
@@ -148,6 +163,8 @@ flowchart LR
 - 方法/任务：[vla.md](../methods/vla.md)、[imitation-learning.md](../methods/imitation-learning.md)、[manipulation.md](../tasks/manipulation.md)、[teleoperation.md](../tasks/teleoperation.md)
 
 ## 参考来源
+
+- [论文正文](https://arxiv.org/html/2403.18118v2) · [正式 PDF 或作者 PDF](https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/06006.pdf)
 
 - [`sources/papers/sun_awesome_ego_noarxiv_238_egolifter-open-world-3d-segmentation-for.md`](../../sources/papers/sun_awesome_ego_noarxiv_238_egolifter-open-world-3d-segmentation-for.md) — 本条目策展摘录
 - [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表

@@ -2,9 +2,12 @@
 type: entity
 tags: ["paper", "wbc", "inverse-kinematics", "stack-of-tasks", "hmi-papers"]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 code: https://github.com/stack-of-tasks/sot-core
-venue: "HMI curated · 2009"
+venue: "IEEE ICAR 2009"
+project_id: paper-hmi-stack-of-tasks
+original:
+  - ../../sources/papers/mansard-stack-of-tasks-icar-2009.md
 summary: "Stack of Tasks（HMI P003）：把任务、约束、雅可比与求解器组织成可动态插拔的软件任务栈，用零空间递归完成人形广义逆运动学。"
 related:
   - ../concepts/hqp.md
@@ -13,13 +16,14 @@ related:
   - ./paper-operational-space-formulation.md
   - ./crocoddyl.md
 sources:
+  - ../../sources/papers/mansard-stack-of-tasks-icar-2009.md
   - ../../sources/papers/hmi_p003_hmi-stack-of-tasks.md
   - ../../sources/repos/humanoid-motion-intelligence.md
 ---
 
-# Stack of Tasks（HMI P003）
+# Stack of Tasks（协作人形机器人的广义逆运动学任务栈，HMI P003）
 
-**Stack of Tasks**（*A Versatile Generalized Inverted Kinematics Implementation for Collaborative Working Humanoid Robots: The Stack of Tasks*，2009）收录于具身智能研究室 [论文与项目总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md) **P003**，主分类为 **工程与实机部署**。本页为本库独立详情节点（编译自策展解读与公开元数据，非原文镜像）。
+**Stack of Tasks**（*A Versatile Generalized Inverted Kinematics Implementation for Collaborative Working Humanoid Robots: The Stack of Tasks*，2009）收录于具身智能研究室 [论文与项目总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md) **P003**，主分类为 **工程与实机部署**。本页为独立论文详情，以作者的 HAL v1 稿件为原始证据；HMI 保留为策展入口。
 
 ## 一句话定义
 
@@ -36,70 +40,62 @@ sources:
 
 ## 为什么重要
 
-- 每个任务提供当前误差、期望变化和对应雅可比。最高优先级任务先求一个关节速度解；下一任务只在前一任务雅可比的零空间里修正，依次向下堆叠。若低优先级目标与高优先级目标冲突，它只能完成可兼容的部分。关节限位、可视性、避碰等约束可以通过任务激活和不等式处理加入栈中，任务也能随行为阶段插入、删除或改变优先级。
-- 在 HMI 六条技术路线中属于 **工程与实机部署**，补齐「总索引有条目、本库无下钻页」的缺口。
-- 与相邻方法对照时，优先看问题设定与接口，而不是只记算法名。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| HMI ID | P003 |
-| 年份 | 2009 |
-| 分组 | 工程与实机部署 |
-| 开源状态 | 社区实现长期存在（stack-of-tasks 生态）；以官方/社区仓为准 |
-| 原文 | 见参考来源 |
+机器人从走路切到在原地与操作者交互时，除了控制目标，还要改变数据的来源和任务优先级。SoT 区分数值求解与图编排：可以在运行中改接信号、切换任务，而不用把所有行为写成一条固定控制器。
 
 ## 核心原理
 
-很多人第一次接触Stack of Tasks，会把它理解成“按顺序解几个逆运动学”。这篇论文更重要的地方，是把任务、约束、雅可比、数值求解和机器人状态组织成可动态组合的软件实体，让复杂人形行为不必写成一个不可维护的大控制器。
-
-### 流程直觉
+- 特征给出当前与参考值，任务把二者之差和雅可比转成希望达到的速度。§II 式 (8)–(9) 从高到低递归：先消除当前解在该任务产生的速度，再在已解任务的零空间里修正。
+- §III 中，实体通过有类型、依赖控制时刻的信号相连，脚本配置参考和任务栈。OpenHRP 插件向图拉取当前时刻控制量；同一时刻无需重复计算相同的共享信号。
+- §IV-C 还给出了测力输入：将接触处的实测力／力矩送入虚拟质量与阻尼模型，再通过加权伪逆写出柔顺任务。不要把这个扩展误读成全身接触力和力矩约束 QP。
 
 ```mermaid
 flowchart LR
-  A["问题 / 数据 / 观测"] --> B["Stack of Tasks"]
-  B --> C["控制 / 策略 / 数据产物"]
-  C --> D["评测或真机闭环"]
+  Q["机器人状态与参考"] --> F["特征信号：值和雅可比"]
+  F --> T["任务：误差与期望速度"]
+  S["脚本切换与重接信号"] --> T
+  W["腕部测力"] --> C["柔顺扩展中的虚拟质量与阻尼"]
+  C --> T
+  T --> N["按优先级递归求零空间速度修正"]
+  N --> O["OpenHRP 获取控制输出"]
 ```
-
-模块边界与符号定义以原文为准；上图只固定阅读骨架。
 
 ## 工程实践
 
-求解器输入是当前广义位置、任务参考和各feature计算出的几何量，输出是广义速度或其积分后的姿态命令。任务对象将误差、雅可比、增益和激活条件封装在一起，solver只处理层级组合；这一软件边界使“看目标”“双手抓取”“保持质心”可以独立测试。它没有读取物体力或执行器状态，因此若接触任务需要力控，还要接操作空间/逆动力学层。
-
-| 检查项 | 建议 |
-|--------|------|
-| 一手来源 | 回 arXiv / DOI / 项目页核对数值与声明 |
-| 开源边界 | 社区实现长期存在（stack-of-tasks 生态）；以官方/社区仓为准 |
-| 本库定位 | 详情编译页；深入公式与实验表读原文 |
+区分脚本决定何时插拔任务、任务给出哪种误差、求解器计算何种控制量。评估应用时分别测信号图调度、SVD、上下游通信和执行周期，并在改变任务优先级或奇异值阈值时回归验证输出连续性。
 
 ## 源码运行时序图
 
-**不适用**（社区实现长期存在（stack-of-tasks 生态）；以官方/社区仓为准）。若后续官方发布可运行训练/推理入口，应补 `sources/repos/` 并更新本图。
+下图核对的是现行官方 [sot-core 的固定提交](https://github.com/stack-of-tasks/sot-core/blob/1c36e63ba258b948761cac6564b995bbfbe2f3c6/src/sot/sot.cpp)，不是 2009 年 HRP-2 的 OpenHRP/CORBA 工程。未构建或运行。
 
-## 实验与评测读法
+```mermaid
+sequenceDiagram
+    participant C as 控制信号使用方
+    participant S as Sot::computeControlLaw
+    participant T as TaskAbstract 的信号
+    participant U as SVD 和 updateControl
+    C->>S: 读取 controlSOUT 的 iterTime
+    S->>S: 读取可选 q0SIN 与 proj0SIN
+    loop 每个优先级任务且仍有零空间
+        S->>T: 重算 taskSOUT 和通常路径的 jacobianSOUT
+        T-->>S: 目标向量与雅可比
+        S->>U: 对投影雅可比求秩并计算速度增量
+        U-->>S: 接受增量后更新剩余零空间
+    end
+    S-->>C: 返回控制速度
+```
 
-- 把「仿真指标 / 真机证据 / 仅项目演示」分开记账。
-- 对照同组相邻工作（见关联页面）时，对齐任务定义与观测接口，再比成功率。
-- 综述类条目关注分类框架与缺口，不把引用列表当作选型排名。
+## 实验与评测
+
+§IV 真机 HRP-2 展示 BSCW 协作流程、从走路切到与操作者柔顺交互，以及边走边接收遥操作力信号。§IV-D 报告约 **300 ns** 的本地信号图额外开销，以及约 **3 ms** 的遥操作实验控制律计算时间；二者不是同一个计时口径。§III-A 的 **5 ms** 为 OpenHRP 插件示例周期，不是远程通信或端到端响应测量。
 
 ## 结论
 
-**Stack of Tasks 应作为 HMI「工程与实机部署」线上的独立知识节点阅读：先抓住其真正改变的问题接口，再决定是否进入复现或对比实验。**
-
-- 核心贡献是问题表达或管线接口，而不只是单一网络结构名。
-- 开源状态：社区实现长期存在（stack-of-tasks 生态）；以官方/社区仓为准。
-- 与本库已有相邻页交叉阅读，避免重复造页。
-- 数值、消融与许可以一手来源为准；本页是编译索引。
-- 若官方后续补齐代码/数据，应回写 `sources/` 与本节开源字段。
+SoT 说明速度层的严格任务优先级如何与可动态重接的信号图结合。HRP-2 实验支持组件编排和柔顺交互的可行性，不表示通用力矩约束和部署安全已经验证。
 
 ## 局限与风险
 
-- 它解决的是广义逆运动学，不是完整逆动力学。输出首先是满足几何和速度任务的广义速度/轨迹，接触力、力矩饱和、浮基动力学和执行器带宽仍需要下游控制器处理。把SoT生成的可行姿态目标直接等同于真实机器人可执行动作，是常见误用。
-- 勿把 HMI 解读中的工程判断直接写成论文作者承诺。
-- 经典控制论文与现代 RL/VLA 论文的「可复现」标准不同，选型时分开评估。
+- 速度层零空间递归本身不等同于不等式 HQP 或浮基逆动力学。论文中另有基于实测力的柔顺任务；该设计不能替代摩擦锥、驱动饱和或接触稳定性的检查。
+- 论文的实验是具体 HRP-2 和中间件设定，不可直接移植历史计时；现行仓库的普通 SVD 分支以外另有可选的末级姿势加速。
 
 ## 与其他工作对比
 
@@ -110,8 +106,8 @@ Stack of Tasks 的定位是「速度层广义逆运动学的软件化框架」�
 | 方法族 | 可动态插拔的层级广义逆运动学任务栈 | 操作空间运动/力动力学 | 层级二次规划（原生含不等式） | 任务空间逆动力学 |
 | 求解输出 | 广义速度/积分后的姿态命令 | 关节力矩 | 各层最优解（速度或力矩，视表述） | 加速度/接触力/关节力矩 |
 | 约束处理 | 零空间递归（以等式为主，任务激活/不等式为扩展） | 动态一致映射 | 原生支持限位、避碰等不等式约束 | 动力学 + 接触约束 |
-| 是否含接触力 | 否，需下游力控层 | 是，含力方向 | 视问题设定 | 是 |
-| 关系/取舍 | 把任务/约束/求解器做成可独立测试的软件实体；不读物体力，接触力控需接 OSF/逆动力学层 | 提供其继承的任务空间动力学前驱 | 用不等式扩展 SoT 的硬约束表达 | 在 SoT 之上补齐动力学与力 |
+| 是否含接触力 | 普通 GIK 不求接触力；§IV-C 柔顺扩展读取测力 | 是，含力方向 | 视问题设定 | 是 |
+| 关系/取舍 | 把任务/约束/求解器做成可独立测试的软件实体；柔顺任务可利用测力；不等同于接触力约束的逆动力学 | 提供其继承的任务空间动力学前驱 | 用不等式扩展 SoT 的硬约束表达 | 在 SoT 之上补齐动力学与力 |
 
 ## 关联页面
 
@@ -126,6 +122,7 @@ Stack of Tasks 的定位是「速度层广义逆运动学的软件化框架」�
 
 ## 参考来源
 
+- [Mansard 等作者原文归档（HAL v1）](../../sources/papers/mansard-stack-of-tasks-icar-2009.md)
 - [sources/papers/hmi_p003_hmi-stack-of-tasks.md](../../sources/papers/hmi_p003_hmi-stack-of-tasks.md)
 - [sources/repos/humanoid-motion-intelligence.md](../../sources/repos/humanoid-motion-intelligence.md)
 - [HMI 论文总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md)

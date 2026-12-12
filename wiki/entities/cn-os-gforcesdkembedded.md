@@ -1,116 +1,81 @@
 ---
 type: entity
-tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+tags: [repo, china-embodied-opensource, project]
+status: complete
+updated: 2026-12-12
 related:
+  - ../methods/robot-sensor-integration.md
+  - ../tasks/teleoperation.md
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/gforcesdkembedded.md
-summary: "傲意科技 开源项目 gForceSDKEmbedded（SDK/驱动）：gForce 肌电臂环 C/C++ 嵌入式 SDK…"
+summary: "gForceSDKEmbedded 以 C API 将 gForceJoint 的串口桥接流解析成手势、四元数与原始肌电等数据。"
 institutions:
   - ohand
+original:
+  - ../../sources/repos/gforcesdkembedded.md
 ---
 
-# gForceSDKEmbedded
+# 嵌入式肌电腕带 SDK：gForceSDKEmbedded
 
 ## 一句话定义
 
-**gForceSDKEmbedded** 是 [傲意科技](https://github.com/oymotion) 公开的 **SDK/驱动** 开源项目：gForce 肌电臂环 C/C++ 嵌入式 SDK
+gForceSDKEmbedded 以 C API 将 gForceJoint 的串口桥接流解析成手势、四元数与原始肌电等数据。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| API | Application Programming Interface | 给外部程序提供的调用接口 |
+| ROS | Robot Operating System | 常见机器人中间件；不假设本项目必然依赖 |
+| EMG | Electromyography | 肌电信号 |
 
 ## 为什么重要
 
-- 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第三层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
+单片机不必直接处理腕带蓝牙协议，但需要自己实现平台串口输入和计时边界。
 
 ## 核心原理
 
-| 字段 | 内容 |
-|------|------|
-| 机构 | 傲意科技 |
-| 类别 | SDK/驱动 |
-| 官方组织 | https://github.com/oymotion |
-
-## 工程实践
-
-1. 从官方 GitHub/Gitee 组织检索 `gForceSDKEmbedded` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
-
-## 局限与风险
-
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+`gForceJoint` 将腕带 BLE 数据转发给 AVR 或 ARM UART；`GF_Init` 注册读字节与毫秒计时回调，`GF_GetGForceData` 从回调取数并解析为 `GF_Data`，另有四元数转换 API。
 
 ## 源码运行时序图
 
-入口：仓库不含可执行 `main()`。应用程序（嵌入式 MCU 的 `main()`）按 README 示例调用 `GF_Init(SYS_GetChar, SYS_GetTick)` 后循环调用 `GF_GetGForceData()`；`SYS_GetChar` / `SYS_GetTick` 由用户按平台自行实现。`gForceAdapterC.c` 为可直接编入工程的 C 适配层。
+以下为[固定提交](https://github.com/oymotion/gForceSDKEmbedded/tree/74aeeda48039a029e0002ecf855f3a25198b359b)中相关示例或公开接口的静态调用关系。
 
 ```mermaid
 sequenceDiagram
-    participant APP as 应用 main()（README 示例，用户编写）
-    participant AD as gForceAdapterC.c（GF_* 解析层）
-    participant SYS as SYS_GetChar / SYS_GetTick（用户平台实现）
-    participant UART as UART 串口（gForceJoint 输出）
-    APP->>AD: GF_Init(SYS_GetChar, SYS_GetTick)（保存两个回调指针）
-    loop while(true)，每次 timeout = 100ms
-        APP->>AD: GF_GetGForceData(&gForceData, 100)
-        loop 逐字节读取，直到帧头与帧完整
-            AD->>SYS: m_getCharFunc(&byte)
-            SYS->>UART: 读取 RX 数据（0 表示无数据）
-            UART-->>SYS: 1 字节
-            SYS-->>AD: 返回 1（有数据）或 0
-            AD->>SYS: m_getTimerFunc() 判断是否超时
-        end
-        alt 类型或长度非法
-            AD-->>APP: GF_RET_ERR_DATA
-        else 超时，或同一手势重复（静默丢弃帧头不匹配的字节）
-            AD-->>APP: GF_RET_TIME_OUT
-        else 解析完成
-            AD-->>APP: GF_RET_OK，type = GF_QUATERNION / GF_GESTURE
-            alt type == GF_QUATERNION（16 字节）
-                APP->>AD: GF_QuaternionToEuler(&quat, &euler)
-                AD-->>APP: euler（欧拉角）
-            else type == GF_GESTURE
-                APP->>APP: switch(gesture) 处理手势
-            end
-        end
-    end
+    participant A as 主程序
+    participant B as gForceAdapterC
+    participant C as 平台串口与计时回调
+    A->>B: GF_Init 注册回调后请求数据
+    B->>C: 读取字节并检查超时
+    C-->>A: 适配器据此解析 GF_Data
 ```
 
-注：`GF_GotGesture(gesture, timeout)` 是对 `GF_GetGForceData` 的手势判定封装（README 所述 C++ 等价用法见 `gForceAdaptor`，本仓库未包含）；`GF_EMGRAW` 类型在头文件中定义，但 README 示例循环未处理。
+## 工程实践
 
-图依据：gForceSDKEmbedded@74aeeda，读过 README.md、gForceAdapterC.c（GF_Init、GF_GotGesture、GF_GetGForceData 的解析与超时逻辑）、gForceDataTypes.h（事件类型常量，grep 读取）；未运行代码。
+接入时先对照 UART 接口与板上毫秒时间来源；离线对比手势类别和原始载荷，不把二者当作同一通道。
+
+## 局限与风险
+
+- 源码只覆盖主机上的适配器，不证明腕带固件公开或不同传感器版本的包格式兼容。
+- 未见固定快照根目录独立许可证；头文件有 OYMotion 版权声明，不能据此推断再分发权利。
+- 本次只静态核对公开文档、许可和源码，未运行 SDK、连接硬件或验证调用时延。
 
 ## 关联页面
 
-- [国内具身开源全景技术地图](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md)
-- [HMI 开源项目主表导读](../queries/hmi-opensource-projects-coverage.md)
-- [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
-- [Robot Sensor Interface and Integration · 机器人传感器接口与集成](../methods/robot-sensor-integration.md)：对照嵌入式串口解析四元数与手势帧在机器人传感器硬件接入中的接口实现。
-- [Teleoperation（遥操作）](../tasks/teleoperation.md)：了解肌电臂环嵌入式手势与姿态输出在轻量穿戴式遥操作控制端的应用。
+- [机器人传感器接入](../methods/robot-sensor-integration.md)
+- [遥操作](../tasks/teleoperation.md)
+- [国内具身智能开源全景](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md)
 
 ## 参考来源
 
-- [gForceSDKEmbedded 源码归档](../../sources/repos/gforcesdkembedded.md)（<https://github.com/oymotion/gForceSDKEmbedded>）
-
-- [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-
-- 源码核对（2026-11-02）：oymotion/gForceSDKEmbedded@74aeeda，读过 README.md、gForceAdapterC.c、gForceDataTypes.h（grep）；时序图依据以上文件，未运行代码。
+- [固定源码与一手核对范围](../../sources/repos/gforcesdkembedded.md)
+- [官方项目仓库](https://github.com/oymotion/gForceSDKEmbedded)
 
 ## 推荐继续阅读
 
-- [傲意科技 官方组织](https://github.com/oymotion)
+- [固定版本的主要入口](https://github.com/oymotion/gForceSDKEmbedded/blob/74aeeda48039a029e0002ecf855f3a25198b359b/gForceAdapterC.c)

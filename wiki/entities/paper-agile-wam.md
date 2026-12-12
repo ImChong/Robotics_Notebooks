@@ -16,6 +16,7 @@ related:
   - ./paper-lawam.md
   - ../tasks/manipulation.md
   - ../overview/contact-wm-10-papers-technology-map.md
+original: ../../sources/papers/agile_wam_arxiv_2609_20761.md
 sources:
   - ../../sources/papers/agile_wam_arxiv_2609_20761.md
   - ../../sources/sites/agile-wam-taro.md
@@ -82,6 +83,8 @@ flowchart TD
 
 ## 实验与评测
 
+原文表 III 的 10.35±0.14 ms 来自 RTX 4090、FP32、batch 1 的 50 次推理；动作预测块长 16，但闭环执行其中 8 步后才重新推理。96.62 Hz 是按单次推理时间倒数给出的上界，不是机器人控制环实测频率。
+
 - 定量指标与 baseline 协议以 arXiv PDF 与项目页为准；本页为清单级摘要。
 - 读法：先确认任务设定（仿真/真机、传感器、成功定义）再对比 SR/延迟/路径长度等 headline 数字。
 
@@ -105,6 +108,14 @@ flowchart TD
 2. 与同专辑 [Agile-WAM](./paper-agile-wam.md) / [INSPECT](./paper-inspect-view-selection.md) 等形成「触觉 WAM → 主动视角 → 系统平台」阅读链。
 3. 若做工程选型，先对齐传感器栈与任务是否匹配文内设定。
 4. 关注项目页/arXiv 版本更新与代码发布。
+
+## 工程实践
+
+输入视觉、触觉和状态，各模态预测目标选不同前瞻跨度；核对笔记时将动作 ODE 6 步与 DP 基线 100 个去噪步的设置写清，勿把加速全归因于感知或未来头。
+
+## 局限与风险
+
+三随机种子按训练过程中最高仿真成功率取平均；真机每任务 20 轮，不能将定性恢复示例当作单独的恢复成功率。
 
 ## 关联页面
 

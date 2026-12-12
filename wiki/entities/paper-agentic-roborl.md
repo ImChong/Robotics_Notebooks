@@ -4,7 +4,7 @@ project_id: agentic-roborl
 project: https://xinxinliu-ai.github.io/AgenticRoboRL/
 tags: [paper, agentic-robotics, manipulation, reinforcement-learning, sft, post-training, libero, open-source, usc, michigan-state]
 status: complete
-updated: 2026-10-29
+updated: 2026-12-12
 arxiv: "2610.28589"
 code: https://github.com/xinxinliu-ai/AgenticRoboRL
 venue: "arXiv cs.RO, 2026"
@@ -14,6 +14,7 @@ related:
   - ./agent-lightning.md
   - ./paper-harnesseval-w.md
   - ../overview/embodied-station-2026-10-29-58-papers-technology-map.md
+original: ../../sources/papers/agenticroborl_arxiv_2610_28589.md
 sources:
   - ../../sources/papers/agenticroborl_arxiv_2610_28589.md
   - ../../sources/sites/agenticroborl-project.md
@@ -25,6 +26,10 @@ summary: "AgenticRoboRL（arXiv:2610.28589，UCF/USC/MSU）：先用教师轨迹
 # AgenticRoboRL：把 Coding-Agent 后训练用于机器人 Planner
 
 **AgenticRoboRL**（[arXiv:2610.28589](https://arxiv.org/abs/2610.28589)，[项目页](https://xinxinliu-ai.github.io/AgenticRoboRL/)，[官方代码](https://github.com/xinxinliu-ai/AgenticRoboRL)，[模型](https://huggingface.co/ciciciciliu/AgenticRoboRL-Qwen3.5-9B)）由美国中佛罗里达大学（University of Central Florida）、南加州大学（USC）和密歇根州立大学（Michigan State University）团队提出。它在机器人 harness 中后训练语言模型 planner：先用 teacher 成功轨迹做 SFT，再用多轮交互 RL 更新 planner；VLA skill、感知/控制 API 和 harness 执行循环保持固定。
+
+## 一句话定义
+
+将现有闭环任务组织成可检查、可执行并可复用的工作区，区分工作区更新和模型权重更新。
 
 ## 英文缩写速查
 
@@ -152,6 +157,10 @@ sequenceDiagram
 | [HarnessEval-W](./paper-harnesseval-w.md) | 机器人 harness 的评测与能力归因；AgenticRoboRL 关注 planner 后训练 |
 | [强化学习](../methods/reinforcement-learning.md) | 终局回报、组内 advantage 与 PPO 更新的通用算法背景 |
 | [模仿学习](../methods/imitation-learning.md) | SFT 通过 teacher 轨迹为 RL 提供 planner 初始化 |
+
+### 原文评测口径
+
+表 1 在相同 RPent 与固定低层 VLA 条件下替换规划器，800 个仿真回合总体为 18.1%→65.1%→71.0%；LIBERO-Plus 的 72.2% 使用同一检查点，不能混成两个训练成果。
 
 ## 关联页面
 

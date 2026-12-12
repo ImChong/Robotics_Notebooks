@@ -1,5 +1,11 @@
 # VLA Task Progress（arXiv:2608.13474）
 
+- **原文版本：** [arXiv:2608.13474v1 PDF](https://arxiv.org/pdf/2608.13474v1)
+- **核对范围：** 19 页原文；重点 §3–5、表 1–2 及附录的训练划分和扰动设置。
+- **通读：** 已完成
+
+**复核要点：** 表 1 的按回合 OOD AUROC 在未见任务上为 0.851，监督 SAFE-MLP 为 0.917；而表 2 的未见扰动类别实验得到 0.960，两个划分分开读。
+
 > 来源归档（paper）
 
 - **标题：** Decoding Task Progress from VLA Representations

@@ -2,7 +2,7 @@
 type: formalization
 tags: [kinematics, math, rotation, so3, deep-learning, motion-imitation, mimickit, protomotions]
 status: complete
-updated: 2026-11-07
+updated: 2026-12-12
 related:
   - ./se3-representation.md
   - ./lie-group-rigid-body-motions.md
@@ -11,6 +11,7 @@ related:
   - ../entities/protomotions.md
   - ../methods/deepmimic.md
   - ../methods/smp.md
+original: ../../sources/repos/mimickit_tan_norm.md
 sources:
   - ../../sources/repos/mimickit_tan_norm.md
   - ../../sources/papers/zhou_2019_cvpr_continuity_rotation_representations.md
@@ -19,7 +20,9 @@ summary: "tan_norm 将 SO(3) 四元数编码为 6 维「旋转后的参考切向
 
 # tan_norm 旋转观测表示
 
-**一句话：** **tan_norm** 把单位四元数 $q$ 编成 6 维向量 $[\,R(q)\mathbf{t}_0 \;\|\; R(q)\mathbf{n}_0\,]$，其中参考切向 $\mathbf{t}_0=[1,0,0]^\top$、法向 $\mathbf{n}_0=[0,0,1]^\top$；解码时用 x/z 轴重建 y 轴得到旋转矩阵。它是 [MimicKit](../entities/mimickit.md) / [ProtoMotions](../entities/protomotions.md) 里 **DeepMimic 类策略观测** 的默认旋转块，而不是论文 PDF 里的术语。
+## 一句话定义
+
+**tan_norm** 把单位四元数 $q$ 编成 6 维向量 $[\,R(q)\mathbf{t}_0 \;\|\; R(q)\mathbf{n}_0\,]$，其中参考切向 $\mathbf{t}_0=[1,0,0]^\top$、法向 $\mathbf{n}_0=[0,0,1]^\top$；解码时用 x/z 轴重建 y 轴得到旋转矩阵。它是 [MimicKit](../entities/mimickit.md) / [ProtoMotions](../entities/protomotions.md) 里 **DeepMimic 类策略观测** 的默认旋转块，而不是论文 PDF 里的术语。
 
 ## 英文缩写速查
 
@@ -31,13 +34,13 @@ summary: "tan_norm 将 SO(3) 四元数编码为 6 维「旋转后的参考切向
 | MoCap | Motion Capture | 动作捕捉与参考动作数据来源 |
 | SMP | Score-Matching Motion Prior | MimicKit 中可复用的 score-matching 运动先验 |
 
-## 为什么运动模仿栈要用 tan_norm
+## 为什么重要：运动模仿栈中的 tan_norm
 
 [DeepMimic](../methods/deepmimic.md) 原版 SIGGRAPH 2018 实现里，策略观测与奖励多在 **四元数** 上计算。MimicKit 统一栈把 **根节点与关节旋转观测** 改为 tan_norm，主要动机是：
 
-1. **消除四元数双覆盖**：$q$ 与 $-q$ 表示同一旋转，直接拼进 MLP 观测会引入符号歧义；tan_norm 由 $R(q)$ 唯一确定（在常规姿态范围内）。
+1. **消除四元数双覆盖**：$q$ 与 $-q$ 表示同一旋转，直接拼进 MLP 观测会引入符号歧义；tan_norm 由 $R(q)$ 唯一确定（对所有单位四元数）。
 2. **连续 6 维欧氏块**：与 [Zhou et al. CVPR 2019](https://arxiv.org/abs/1812.07035) 的 6D 连续表示同族，适合神经网络回归（详见 [SE(3) 表示](./se3-representation.md)）。
-3. **维度习惯**：每个 3-DoF 球形关节占 **6 维** 观测块，与 char_obs / tar_obs 拼接规则简单（G1 上 28 关节 → 168 维 joint_rot_obs）。
+3. **维度习惯**：每个参与编码的关节旋转占 **6 维**，但不等于关节具有 6 个自由度。以 `joint_rot` 的实际轴长推得总维数，不按硬件商品规格猜。
 
 动作数据本身仍常用 **3D 指数映射** 存 `.pkl`；tan_norm 是 **观测编码层**，不是 motion clip 磁盘格式。
 
@@ -55,14 +58,7 @@ $$
 
 ### 解码
 
-从 6 维恢复 $R=[\mathbf{x}\ \mathbf{y}\ \mathbf{z}]$：
-
-$$
-\mathbf{y} = \frac{\mathbf{z} \times \mathbf{x}}{\|\mathbf{z} \times \mathbf{x}\|}, \quad
-\mathbf{x},\mathbf{z}\ \text{先 normalize}
-$$
-
-再 $q = \mathrm{matrix\_to\_quat}(R)$。ProtoMotions 在 `tan_norm_to_quat` 中显式 normalize + 重正交；MimicKit `tan_norm_to_matrix` 假设输入已接近合法。
+若 $(\mathbf{x},\mathbf{z})$ 已是合法单位正交轴，则复原矩阵 (R=[mathbf{x} mathbf{z}	imesmathbf{x} mathbf{z}])。MimicKit 固定快照直接叉积和堆叠，不做归一化或重正交。ProtoMotions 官方实现则先归一化输入两轴，再归一化叉积，并用 (mathbf{x}	imesmathbf{y}) 重建 z 轴。两者对合法输入都表示同一旋转；对于近共线或零轴的网络输出，应用方仍需检测退化。
 
 ### 与 Zhou 6D 的区别
 
@@ -94,17 +90,23 @@ flowchart LR
 | `mimickit/envs/deepmimic_env.py` | `compute_tar_obs`：未来参考帧同样用 tan_norm |
 | `tools/diffusion_model/motion_prior_dataset.py` | SMP 采样窗口 `tan_norm_to_quat` 还原 motion |
 
-**global_obs 开关**：`True` 时在世界系编码根/关节四元数；`False` 时根旋转先去掉 heading 再编码，速度与关键点位置也转到 heading 局部系。
+**global_obs 开关**：关闭时根四元数先左乘航向逆旋转，根线速度、角速度和关键点相对位置也按航向变换。局部关节四元数始终走同一编码路径，不受这个开关改成世界系。
 
-### 维度速查（Unitree G1 DeepMimic 示例）
+### 源码时序（固定 MimicKit 版本）
 
-| 块 | 内容 | 维度 |
-|----|------|------|
-| `root_rot_obs` | 根 tan_norm | 6 |
-| `joint_rot_obs` | 28 关节 × tan_norm | 168 |
-| `tar_obs`（×3 步） | 每步含 root_rot + joint_rot tan_norm | 3×(6+168+…) |
+对照 [a2c41528 的源码](https://github.com/xbpeng/MimicKit/tree/a2c41528c2a34b638611f6c618e4a59f0e151179)。若状态张量含 (J) 个关节旋转，则关节旋转块为 (6J) 维；根另占 6 维。目标帧数和其他观测项从实际环境配置读取。
 
-组内配置估算总观测约 780 维（以官方 `char_env.py` 与具体环境配置为准）。
+```mermaid
+sequenceDiagram
+  participant Env as 环境观测
+  participant Obs as compute_char_obs / compute_tar_obs
+  participant Rot as torch_util
+  Env->>Obs: 根状态、关节旋转与配置
+  Obs->>Obs: 按配置转换根航向，展平批次与关节轴
+  Obs->>Rot: quat_to_tan_norm
+  Rot-->>Obs: 依次返回旋转后的 x、z 两轴
+  Obs-->>Env: 还原关节批维并拼接观测
+```
 
 ### 调试要点
 
@@ -116,7 +118,7 @@ flowchart LR
 
 - **非标准术语**：文献与 Pose 估计社区常说「6D rotation」指 Zhou 前两列；读 MimicKit 代码时必须认 **tan_norm** 这一命名。
 - **无单位长度约束**：6 维输出不在 $S^5$ 上；极端错误预测 decode 时可能数值不稳定。
-- **参考轴固定**：$\mathbf{t}_0,\mathbf{n}_0$ 取世界 x/z；与角色 URDF 关节轴约定不一致时，不要手工改参考轴而不改全栈。
+- **参考轴固定**：$\mathbf{t}_0,\mathbf{n}_0$ 取编码的标准基向量 x/z；与角色 URDF 关节轴约定不一致时，不要手工改参考轴而不改全栈。
 - **原版 DeepMimic 论文不复现观测格式**：复现 2018 论文需对照旧栈；现代 MimicKit 路径默认 tan_norm。
 
 ## 关联页面

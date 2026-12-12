@@ -1,7 +1,7 @@
 ---
 type: entity
 tags: [paper, manipulation, vla, benchmark]
-status: draft
+status: complete
 updated: 2026-11-04
 project_id: vlalagbench
 arxiv: "2611.03103"
@@ -9,14 +9,14 @@ related:
   - ./paper-vla-hwbench-edge-hardware-latency.md
   - ../methods/vla.md
   - ../overview/hub-embodied-eval-benchmark.md
+original:
+  - ../../sources/papers/vlalagbench_arxiv_2611_03103.md
 sources:
   - ../../sources/papers/vlalagbench_arxiv_2611_03103.md
 summary: "VLALagBench：评估推理延迟、动作执行模式与动态操作成功率的关系。"
 ---
 
 # VLALagBench：VLA 推理延迟何时及为何重要
-
-> 草稿：核心评测方法已核对；全文及附录尚未通读完成，数值结论和适用边界待复核。
 
 ## 一句话定义
 
@@ -30,6 +30,10 @@ VLALagBench 通过控制动态目标速度、推理延迟和动作执行方式�
 | LIBERO | Lifelong Benchmark for Robot Learning | 主要仿真任务基础 |
 | RMS | Root Mean Square | 均方根，用于评估预测误差 |
 
+## 为什么重要
+
+同一 VLA 在不同动态任务有不同的观测时效和停顿代价；固定推理延迟阈值不能直接替代任务级闭环验收。
+
 ## 流程总览
 
 ```mermaid
@@ -41,7 +45,9 @@ flowchart TB
   result --> model["校准经验模型，预测配置成功率"]
 ```
 
-## 执行模式与评测
+## 实验与评测：执行模式
+
+**原文核对：** 表 3 的 π0.5 set-down 示例校准后，预测的最优配置与四套测量配对一致；B–D 真值为 95.0%、82.0%、41.5%，误差约 2.5–4.6 个百分点。
 
 同步模式等待推理时保持当前位置；lazy 异步在旧动作执行期间请求下一块并跳过推理期间过时的动作；continuous 异步在推理完成后尽快发起下一次请求。异步可减少停顿，但更频繁推理与动作块切换也有成本。主实验使用 20 Hz 控制、0–250 ms 注入延迟，每个成功率点 200 次 rollout；覆盖释放、放置、抓取和关节物体操作。
 
@@ -65,6 +71,14 @@ flowchart TB
 
 不适用：论文给出的代码链接截至 2026-11-04 返回 404，作者声明代码将发布。
 
+## 工程实践
+
+复现时记录传感时间戳、推理返回时间和块内索引；固定任务目标速度，再分别扫描观测年龄、机器人停顿、动作执行时域及请求频率上限。
+
+## 局限与风险
+
+以受控注入延迟、指定仿真任务和检查点为主；硬件与网络配置例验证选型模型，不是全场景真机闭环成功率，且经验参数依任务和策略改变。
+
 ## 关联页面
 
 - [VLA-HWBench](./paper-vla-hwbench-edge-hardware-latency.md)
@@ -73,6 +87,10 @@ flowchart TB
 
 - [具身智能体评测方法](../methods/embodied-agent-benchmarking.md)：对照相关方法与适用场景。
 
+## 推荐继续阅读
+
+- [arXiv v2 原文与附录](https://arxiv.org/pdf/2611.03103v2)
+
 ## 参考来源
 
-- [论文归档及 v1 原文](../../sources/papers/vlalagbench_arxiv_2611_03103.md)
+- [论文原文归档](../../sources/papers/vlalagbench_arxiv_2611_03103.md)

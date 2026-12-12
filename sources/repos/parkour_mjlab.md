@@ -8,8 +8,8 @@
 - **代码：** <https://github.com/yhx1203/parkour_mjlab>
 - **项目页：** 仓库未列独立项目页
 - **主要平台：** Unitree G1、Unitree Go2
-- **许可证：** GitHub 仓库元数据未声明许可证；根目录未发现 LICENSE 文件（核查日期：2026-10-13）
-- **发布：** 当前 GitHub Releases 页面为空
+- **许可证：** GitHub 仓库元数据未声明许可证；根目录未发现 LICENSE 文件（核查日期：2026-10-13）（历史核查，已被文末固定提交结果更新。）
+- **发布：** 2026-10-13 核查时 GitHub Releases 页面为空；不用于判断随后 Git 树权重状态
 - **核查日期：** 2026-10-13
 - **一句话说明：** 基于 MJLab 的强化学习代码库，包含 G1 感知跑酷 PHP teacher/student 训练与 MuJoCo Sim2Sim，以及 Go2 PIE、AMP + Parkour、G1 Stair 等任务。
 
@@ -24,8 +24,8 @@
 
 ## 开放边界与待核实项
 
-- **代码：** GitHub 上公开可读；但仓库没有声明许可证，不能据此假设可按开源许可修改、再分发或商用。
-- **权重：** 用户提供的截图中，仓库作者评论称训练模型已上传；截图未包含权重地址。README 有本地 checkpoint 路径示例，当前 GitHub Releases 页面为空。本次无法确认权重的实际下载位置及对应版本。
+- **代码：** 此句为历史核查的仓库可读记录；许可证现已修订，见文末的固定提交记录。
+- **权重：** 用户提供的截图中，仓库作者评论称训练模型已上传；截图未包含权重地址。README 有本地 checkpoint 路径示例，2026-10-13 核查时 GitHub Releases 页面为空；不用于判断随后 Git 树权重状态。本次无法确认权重的实际下载位置及对应版本。
 - **复现范围：** README 展示的是示例命令与任务入口，不代表这些命令已在此处运行，也不构成论文报告指标的复现验证。
 
 ## 对 wiki 的映射
@@ -39,3 +39,11 @@
 - [Parkour MJLab README](https://github.com/yhx1203/parkour_mjlab/blob/main/README.md)
 - [PHP 官方仓库](https://github.com/amazon-far/php_parkour)
 - [MJLab](https://github.com/mujocolab/mjlab)
+
+## 固定版本一手资料复核
+
+- **源码快照：** [4d10c8ec](https://github.com/yhx1203/parkour_mjlab/tree/4d10c8ec70be2825a12a97155cf6670262172fc5)。
+- **通读：** 已完成
+- **核对范围：** [README.md](https://github.com/yhx1203/parkour_mjlab/blob/4d10c8ec70be2825a12a97155cf6670262172fc5/README.md)、[LICENSE](https://github.com/yhx1203/parkour_mjlab/blob/4d10c8ec70be2825a12a97155cf6670262172fc5/LICENSE)、[logs/LICENSE](https://github.com/yhx1203/parkour_mjlab/blob/4d10c8ec70be2825a12a97155cf6670262172fc5/logs/LICENSE)、[scripts/train.py](https://github.com/yhx1203/parkour_mjlab/blob/4d10c8ec70be2825a12a97155cf6670262172fc5/scripts/train.py)，以覆盖本节点描述的功能边界为限；未构建、执行或连接设备。
+- **许可核对：** 当前根 LICENSE 为 Apache-2.0；logs/LICENSE 只覆盖逐项列出的 checkpoint，外部 PHP 动作包保持原授权。
+- **实现与复现边界：** 训练入口先按任务加载环境、RL 配置及 runner，再装配 MJLab 环境。固定提交树含五个 PHP 教师 checkpoint 和 G1 CREF 权重；学生 checkpoint 虽在 logs/LICENSE 的授权清单中，但该固定提交树未列出对应 .pt 或 .onnx，不能据此确认文件已随仓发布。

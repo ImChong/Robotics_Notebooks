@@ -1,5 +1,11 @@
 # WorldBridge（arXiv:2610.40748）
 
+- **原文版本：** [arXiv:2610.40748v2 PDF](https://arxiv.org/pdf/2610.40748v2)
+- **核对范围：** 26 页原文；重点 数据与模型、RoboTwin 消融表 2、真机任务配置及表 8 延迟分解。
+- **通读：** 已完成
+
+**复核要点：** 表 2 固定域内数据，增加 550 个域外视频而不增加域外动作标签使 OOD 成功率 25.07%→55.90%；再加每任务 1 条动作示范达到 70.70%。
+
 > 来源归档（paper）
 
 - **标题：** WorldBridge: Bridging Video and Action for Task Generalization in World Action Models

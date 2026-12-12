@@ -6,13 +6,15 @@ tags:
   - locomotion
   - zmp
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 arxiv: "2609.20570"
 related:
   - ../formalizations/zmp-lip.md
   - ../tasks/humanoid-locomotion.md
   - ../tasks/locomotion.md
   - ../methods/genetic-algorithm.md
+original:
+  - ../../sources/papers/ga-biped-slope-gait_arxiv_2609_20570.md
 sources:
   - ../../sources/papers/ga-biped-slope-gait_arxiv_2609_20570.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
@@ -90,6 +92,14 @@ flowchart TD
 1. 开源：**待发布**；勿凭公众号摘要臆断可复现性。
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限与风险
+
+§VII–VIII 的 22.5° 是重优化后名义脚尺寸的仿真结果；30° 要增大脚长才使 ZMP 轨迹重新落入多边形，且依然有打滑限制。
+
+## 工程实践
+
+把 ZMP 多边形余量和坡面摩擦可行性分别验收；平地 0.5 秒是该模型的临界附近，不是实机节拍。短节拍下 LIPM 与八自由度完整模型的预测会分歧。
 
 ## 关联页面
 

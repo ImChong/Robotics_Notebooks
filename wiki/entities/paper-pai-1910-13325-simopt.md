@@ -2,46 +2,44 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper, paper]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "1810.05687"
-summary: "Simulation parameter optimization framework for reducing real-world mismatch."
+summary: "用相同策略在真实和模拟系统上运行，以可比较的轨迹统计量计算模拟偏差，再用带 KL 约束的分布优化更新仿真参数，交替重训策略。得到的是对任务有用的参数分布，不是唯一的物理辨识解。"
 related:
-  - ../entities/awesome-physical-ai-natnew.md
+  - ../methods/sim2real-transfer-workflow.md
+  - ../methods/sim2real-joint-sysid-experiment-design.md
   - ../overview/awesome-physical-ai-technology-map.md
   - ../concepts/sim2real.md
   - ../tasks/locomotion.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
 sources:
+  - ../../sources/papers/primary_pai_1810_05687.md
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/papers/pai_awesome_1910_13325_simopt.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
+original:
+  - ../../sources/papers/primary_pai_1810_05687.md
 ---
 
-# SimOpt
-
-**SimOpt** 收录于 awesome-physical-ai（natnew）**第 340/384** 条，分组 **Sim-to-Real**。本页是 **清单索引**：给出它在清单中的位置与官方入口，细节以官方文档 / 原文为准。
+# SimOpt · SimOpt：用真实轨迹更新仿真参数分布
 
 ## 一句话定义
 
-Simulation parameter optimization framework for reducing real-world mismatch.
+用相同策略在真实和模拟系统上运行，以可比较的轨迹统计量计算模拟偏差，再用带 KL 约束的分布优化更新仿真参数，交替重训策略。得到的是对任务有用的参数分布，不是唯一的物理辨识解。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| PAI | Physical AI | 具身/物理智能策展主题 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| RFM | Robotics Foundation Model | 机器人基础模型 |
-| Sim2Real | Simulation to Real | 仿真到真机迁移 |
+| 缩写或术语 | 含义 |
+|---|---|
+| REPS | Relative Entropy Policy Search，相对熵策略搜索 |
+| Sim2Real | Simulation to Reality，仿真到真实迁移 |
 
 ## 为什么重要
 
-- Simulation parameter optimization framework for reducing real-world mismatch.
-- 想横向对照同一分组的其他工作，可以从 [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md) 逐条展开。
-- 两份清单合并去重：同一条目只有这一页，出处见下方「参考来源」。
+把域随机化从一次性手调变为随数据迭代的过程，重点是策略在真机上的表现。
 
 ## 流程总览
 
@@ -58,79 +56,50 @@ flowchart TD
     H --> B
 ```
 
-图依据：论文 §III-B/C、Algorithm 1 与 Fig. 3。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 340/384 |
-| 分组 | Sim-to-Real |
-| 来源清单 | natnew |
-| 主链接 | <https://arxiv.org/abs/1810.05687> |
-| arXiv | 1810.05687 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Simulation parameter optimization framework for reducing real-world mismatch.
-
-本页不复述论文公式与完整实验表；工程落地请回到原文 / 项目页，并对照站内 VLA、Sim2Real 或任务页。
+图依据：§III–V、Algorithm 1、开抽屉与摆动插柱实验。这是论文方法图，不是源码运行时序图。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/1810.05687) 为准。
-- 横向对照请回到 [技术地图](../overview/awesome-physical-ai-technology-map.md) 同分组条目。
+真机验证包括开抽屉和摆动插柱。轨迹距离的下降是拟合观测的证据，并不单独证明策略成功，仍需对真实回合评分。
+
+## 工程实践
+
+选择真实和仿真都能观测的任务信号，记录每轮使用的真实轨迹和分布变化。加一个不做在线校准的域随机化对照并使用相同评测预算。
+
+## 局限与复现状态
+
+不保证匹配未观察到的动力学；官方项目页不是完整可运行的训练仓。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比，只给出清单坐标。
-- 与站内 **深度论文实体** 的分界：深度页承载机构、实验表与源码运行时序；本页只承载清单导读锚点。同一 arXiv 若已存在深度页，应以深度页为准。
-- 两份同名清单可能对同一工作给出不同链接（项目页 / arXiv / GitHub）；以本页主链接与技术地图为准。
+不同于发布前用轨迹一次性辨识点估计，SimOpt 按策略实际执行的轨迹重复更新仿真分布。
 
 ## 结论
 
-**这一页能给你的是「SimOpt」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-1. **策展坐标** — 分组 **Sim-to-Real**，来源 natnew。
-2. **适用边界** — 本页不能替代原文 PDF / 官方文档；开源状态以项目页实际链接为准。
-3. **以深读页为准** — 若站内已有这篇的深读页，以那一页为准；本页只是清单入口。
-4. **怎么深读** — 要深读这篇，建议直接从原文入手。
-
-## 源码运行时序图
-
-**不适用**（本页未逐仓核对 README 里的训练 / 推理入口；清单标注的仓库链接可能滞后，复现前请先打开项目页核对）。
-
-## 局限与风险
-
-- 不要把 Awesome 摘要当成完整方法证明或合规结论。
-- 同名 GitHub 仓（natnew vs aichr）条目链接可能不同；以本页主链接与技术地图为准。
-- 清单中的实验室 / 硬件 / 人物条目偶发链到错误 org，复现或引用前先打开官方页核对。
+采用这条路线前要有少量可比较的实机轨迹，并记录复位与交互预算。
 
 ## 关联页面
 
-- [awesome-physical-ai（natnew）](../entities/awesome-physical-ai-natnew.md)
-- [awesome-physical-ai（aichr）](../entities/awesome-physical-ai-aichr.md)
-- [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md)
-- [Physical AI 策展清单对比](../comparisons/awesome-physical-ai-curated-lists.md)
-
-- [策略优化](../methods/policy-optimization.md)：了解策略训练目标。
-- [PPO](../methods/ppo.md)：用于理解策略更新的背景。
+- [Sim-to-Real Transfer Workflow · Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)
+- [Sim2Real Joint SysID Experiment Design（关节动力学辨识实验设计）](../methods/sim2real-joint-sysid-experiment-design.md)
+- [Awesome Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md)
+- [Sim2Real](../concepts/sim2real.md)
+- [Locomotion](../tasks/locomotion.md)
+- [Sim2Real 四条路线：44 篇参考文献阅读坐标](../overview/freedof-sim2real-44-papers-technology-map.md)
 
 ## 参考来源
 
-- [`sources/papers/pai_awesome_1910_13325_simopt.md`](../../sources/papers/pai_awesome_1910_13325_simopt.md) — 本条目策展摘录
-- [`sources/repos/awesome-physical-ai-union-catalog.md`](../../sources/repos/awesome-physical-ai-union-catalog.md) — 双清单并集目录
-- [sources/repos/awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
-- [sources/repos/awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
-- 主链接：<https://arxiv.org/abs/1810.05687>
-- [arXiv PDF](https://arxiv.org/pdf/1810.05687)：已通读方法部分（实验与附录以略读为准）：§III-A 仿真随机化、§III-B 学习仿真随机化、§III-C 实现与 Algorithm 1、§IV 实验设定开头
-- 编号核对（2026-11-02）：上游清单登记的 1910.13325 经 arXiv 官方记录核对为《Fragment Graphical Variational AutoEncoding for Screening Molecules with Small Data》，与本页论文不符；已更正为 1810.05687《Closing the Sim-to-Real Loop: Adapting Simulation Randomization with Real World Experience》。
+- [固定版本原文（PDF）](https://arxiv.org/pdf/1810.05687v4)
+- [原文核对记录](../../sources/papers/primary_pai_1810_05687.md)
+- [freedof_sim2real_44_catalog.md](../../sources/papers/freedof_sim2real_44_catalog.md)
+- [pai_awesome_1910_13325_simopt.md](../../sources/papers/pai_awesome_1910_13325_simopt.md)
+- [awesome-physical-ai-union-catalog.md](../../sources/repos/awesome-physical-ai-union-catalog.md)
+- [awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
+- [awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
+- [wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md)
 
 ## 推荐继续阅读
 
-- [natnew/awesome-physical-ai](https://github.com/natnew/awesome-physical-ai)
-- [aichr/awesome-physical-ai](https://github.com/aichr/awesome-physical-ai)
-- [原文 / 官方入口](https://arxiv.org/abs/1810.05687)
+- [原文摘要及版本记录](https://arxiv.org/abs/1810.05687v4)
+- [Sim-to-Real Transfer Workflow · Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)
+- [Sim2Real Joint SysID Experiment Design（关节动力学辨识实验设计）](../methods/sim2real-joint-sysid-experiment-design.md)

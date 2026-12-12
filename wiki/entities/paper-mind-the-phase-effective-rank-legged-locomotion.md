@@ -2,12 +2,14 @@
 type: entity
 tags: [paper, quadruped, spot, representation]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.06958"
 related:
   - ../tasks/locomotion.md
   - ../methods/ppo.md
   - ./paper-ebert-nonlinear-normal-modes.md
+original:
+  - ../../sources/papers/mind_the_phase_effective_rank_arxiv_2609_06958.md
 sources:
   - ../../sources/papers/mind_the_phase_effective_rank_arxiv_2609_06958.md
 summary: "Mind the Phase（arXiv:2609.06958）：per-phase Jacobian effective rank; global average hides phase differences; network change reduces Spot joint jitter ~3x；截至入库日未见官方代码。"
@@ -61,6 +63,8 @@ flowchart LR
 
 ## 工程实践
 
+定期从 checkpoint 采集观测及足接触再分相位算有效秩。原文用平地盲走设计隔离现象，未对 RNN、Transformer 及特权师生框架做同样覆盖。
+
 | 项 | 说明 |
 |----|------|
 | 开源状态 | 未见官方仓库；以 arXiv 为准 |
@@ -89,6 +93,8 @@ Spot 关节抖动、跟踪误差；分相位 ER 曲线。
 | 均匀网络宽度 | 未按相位分配容量 |
 
 ## 局限与风险
+
+特征秩与策略雅可比秩不可混用。按摆腿主导/支撑主导分组后能看见全局秩隐藏的差异；SimBa 早期特征秩平均上升约 25%，图中步态奖励只约升 4%。
 
 仅 Spot 与特定步态；因果链需更多任务验证。
 

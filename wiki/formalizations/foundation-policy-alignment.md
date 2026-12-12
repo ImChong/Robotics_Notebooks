@@ -2,75 +2,90 @@
 type: formalization
 tags: [foundation-policy, machine-learning, math, alignment, multi-task]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-12
 related:
   - ../methods/vla.md
   - ../concepts/embodied-scaling-laws.md
   - ./vla-tokenization.md
+original: ../../sources/papers/rt2-rtx-cpc-policy-alignment-primary.md
 sources:
+  - ../../sources/papers/rt2-rtx-cpc-policy-alignment-primary.md
   - ../../sources/papers/rl_foundation_models.md
-summary: "基础策略对齐（Foundation Policy Alignment）形式化描述了如何通过对比学习或交叉熵优化，将多源、异构的机器人演示数据映射到统一的语义-动作隐空间，实现跨形态的知识共享。"
+summary: "在多来源机器人数据上分别对齐观测、任务和动作接口，使用带本体契约的动作预测；对比学习与动作模仿是不同目标，共享表示不等于跨本体可执行。"
 ---
 
-# Foundation Policy Alignment (基础策略对齐)
+# Foundation Policy Alignment（基础策略的观测、任务与动作对齐）
 
-在具身基础模型（Foundation Policy）中，**对齐 (Alignment)** 是指将来自不同机器人形态（如四足、双足、机械臂）、不同传感器配置和不同任务目标的异构数据，映射到一个统一的、可迁移的数学表示空间的过程。
+## 一句话定义
+
+多来源机器人数据可以共用表示和训练目标，但同一动作在不同本体上的坐标、单位、控制周期与幅值边界仍需显式定义。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| VLA | Vision-Language-Action | 视觉-语言-动作多模态基础策略方向 |
+| 缩写 | 英文全称 | 含义 |
+| --- | --- | --- |
+| VLA | Vision-Language-Action | 从视觉、语言观测到动作的模型 |
+| CPC | Contrastive Predictive Coding | 从上下文辨别正样本，学习可预测表示 |
+| RLDS | Reinforcement Learning Datasets | 记录嵌套回合与步级数据的格式 |
+| DoF | Degrees of Freedom | 独立运动自由度 |
 
-## 形式化目标
+## 为什么重要
 
-假设我们有 $N$ 种不同的机器人形态 $\{M_1, M_2, \dots, M_N\}$。每种形态都有其特有的观测空间 $\mathcal{O}_i$ 和动作空间 $\mathcal{A}_i$。
+记录结构一致、语义相近、动作能执行是三种不同程度的对齐。共享嵌入或固定维度允许共训，但并不能把某机器人的命令原样传给另一机器人。
 
-对齐的目标是学习一组映射函数 $E_{obs}, E_{lang}, P_{act}$，使得：
+## 核心原理
 
-1. **共享表示空间**：观测 $o \in \mathcal{O}_i$ 和指令 $l$ 被映射到同一个隐向量 $z \in \mathcal{Z}$。
-   $$ z = \text{Attention}(E_{obs}(o), E_{lang}(l)) $$
-2. **跨形态迁移**：隐向量 $z$ 包含了任务的“物理真理”，可以被解码为任何形态的动作。
-   $$ a_i = P_{act}(z, \text{ID}_i) $$
+### 动作似然与数据契约
 
-## 核心损失函数
+设 $o$ 为观测，$l$ 为指令，$i$ 为本体或数据配置索引，$\mathbf a$ 为对应本体内采集的动作。一个用于说明接口的交叉熵是
 
-### 1. 跨模态对比学习 (Contrastive Alignment)
-通过 InfoNCE 损失，拉近“当前观测 + 指令”与“专家采取的动作”在隐空间中的距离：
-$$ \mathcal{L}_{align} = -\log \frac{\exp(\text{sim}(z, a^+))}{\sum \exp(\text{sim}(z, a^-))} $$
+$$
+\ell_{\mathrm{act}}=-\sum_{t=1}^{h}\log p_\theta(a_t\mid o,l,i,a_{<t}).
+$$
 
-### 2. 统一交叉熵 (Unified Cross-Entropy)
-如果采用了 [Action Tokenization](./vla-tokenization.md)，对齐问题转为对目标动作 Token 的极大似然估计：
-$$ \mathcal{L}_{MLE} = -\sum_{(o,l,a) \in \mathcal{D}} \log P(a | o, l) $$
+这里的 $i$ 不要求每个论文都显式输入机型 token；它也可以只出现在数据适配与部署配置中。$h$ 是此处自回归动作 token 数，不是物理控制步数。
 
-## 为什么这一形式化很重要
+- **RT-2 §3：** 将末端相对位置、转动和夹爪的连续量编码为离散量，加入终止位形成八个整数；共同微调机器人和网页任务数据。机器人动作提示下限制可采样 token，而网页视觉问答仍允许语言输出。这证明特定接口上可利用网页语义，不表示模型能为任意机器人生成可执行动作。
+- **Open X-Embodiment §II–III：** RT-X 选固定相机视角与统一七维末端动作结构，但论文明确不统一所有数据集的末端参考系，并允许绝对或相对位置和速度。因此，七维结构是共训约定，不是世界坐标下同一个动作。其五种小数据域中 RT-1-X 比各自原有法高的域有四种，结果不是所有任务都提升。
 
-- **知识涌现**：通过对齐，模型在形态 A 上学到的“识别红色物体”的语义知识，可以自动迁移到形态 B 的操作中。
-- **解决异构性**：它允许我们同时使用真实数据（感知真实，但数量少）和仿真数据（感知有偏，但动作精准）进行互补训练。
+### 对比学习是可选的表示目标
 
-## 关键挑战
+CPC 中的 InfoNCE 用上下文预测哪个候选是正样本。作为一般形式，令 $z$ 为上下文表示，正样本为 $a_+$，集合 $\mathcal{C}$ **包括正样本及负样本**，评分为 $s(z,a)$，温度为 $\tau>0$：
 
-- **动作幅值对齐**：不同机器人电机的扭矩范围完全不同，通常需要归一化到 $[-1, 1]$。
-- **参考系对齐**：必须统一坐标系（如以机器人本体为中心的相对坐标），否则空间语义会发生混乱。
+$$
+\ell_{\mathrm{NCE}}=-\log\frac{\exp(s(z,a_+)/\tau)}{\sum_{a\in\mathcal{C}}\exp(s(z,a)/\tau)}.
+$$
 
-## 机制/计算流程图
+把候选设成动作只是可用的建模选择，不是 CPC 论文的机器人实验，也不是 RT-2 或 RT-X 的训练损失。对比优化改善表示一致性，仍需独立检查动作预测与控制。
 
 ```mermaid
 flowchart LR
-    A["异构形态 M_i 观测 o in O_i"] --> B["E_obs(o) 编码"]
-    C["语言指令 l"] --> D["E_lang(l) 编码"]
-    B --> E["Attention 融合至共享隐空间 z in Z"]
-    D --> E
-    E --> F1["InfoNCE 跨模态对比损失 L_align"]
-    E --> F2["动作 Token 统一交叉熵损失 L_MLE"]
-    E --> G["条件解码 a_i = P_act(z, ID_i) (需本体参考系对齐与 [-1, 1] 归一化)"]
+  A["异构观测、指令和示范"] --> B["记录机型、时间、坐标系与动作单位"]
+  B --> D["按选定接口编码动作"]
+  D --> E["共享模型与动作预测目标"]
+  E --> F["按目标本体解码、限幅和验证"]
+  B -.可选表示学习.-> C["正负候选的对比监督"]
 ```
 
+## 工程实践
+
+给每个数据源记下坐标系、相对还是绝对、单位、夹爪与终止码、控制周期和量程。用数值回环检查编码／解码，再做同机体与跨机体的留出实验；相同动作长度不是接口兼容的证据。
+
+## 局限
+
+统一词表不自动修复时钟、视觉位置或接触能力差异。原文所用数据和评测不覆盖各种形态，不把语言或视觉转移等同于真机任务成功。公式与图为形式化对照，不是独立软件运行时序，未执行训练或机器人测试。
+
 ## 关联页面
-- [VLA (Vision-Language-Action Models)](../methods/vla.md)
-- [具身规模法则 (Scaling Laws)](../concepts/embodied-scaling-laws.md)
-- [动作分词 (Tokenization)](./vla-tokenization.md)
+
+- [视觉—语言—动作模型](../methods/vla.md)
+- [动作分词](./vla-tokenization.md)
+- [具身规模法则](../concepts/embodied-scaling-laws.md)
 
 ## 参考来源
-- Reed, S., et al. (2022). *A Generalist Agent (Gato)*.
-- [Google DeepMind Blog on Foundation Policies](https://deepmind.google/research/publications/rt-2/).
+
+- [RT-2、RT-X 与 CPC 一手资料核对](../../sources/papers/rt2-rtx-cpc-policy-alignment-primary.md)
+
+## 推荐继续阅读
+
+- [RT-2](https://arxiv.org/abs/2307.15818)
+- [Open X-Embodiment](https://arxiv.org/abs/2310.08864)

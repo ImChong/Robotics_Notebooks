@@ -3,7 +3,7 @@ type: entity
 project_id: acp-humanoid-mobility-attention-based-contacts
 tags: [paper, humanoid, locomotion, contact, reinforcement-learning]
 status: complete
-updated: 2026-10-23
+updated: 2026-12-12
 arxiv: "2610.31608"
 project: https://leggedrobotics.github.io/ACP/
 related:
@@ -11,6 +11,8 @@ related:
   - ../tasks/stair-obstacle-perceptive-locomotion.md
   - ../concepts/contact-dynamics.md
   - ../concepts/terrain-adaptation.md
+original:
+  - ../../sources/papers/acp_arxiv_2610_31608.md
 sources:
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
   - ../../sources/papers/acp_arxiv_2610_31608.md
@@ -23,6 +25,10 @@ summary: "ACP 用 13.2 分钟人体动作热启动接触规划与全身跟踪：
 # ACP：注意力式接触规划人形移动（arXiv:2610.31608）
 
 **ACP**（项目页名称；论文题名为 *Humanoid Mobility via Attention-based Contacts*）通过预测机器人身体与环境的接触，将动作先验、环境观察和全身控制连接起来。
+
+## 一句话定义
+
+将未来接触的部位、空间位置和时序作为感知规划与全身跟踪的共同接口，使同一策略在变化的地形上生成协调的全身移动。
 
 ## 英文缩写速查
 
@@ -65,6 +71,8 @@ ACP 项目页说明其复用了 AME-2 的神经地图，配合头载 Livox MID-3
 
 ## 工程实践
 
+接触目标与人体参考轨迹不同；传感噪声、物理随机化和动作延迟在该仿真类别评估被关闭。水平距离 0.5 m 达标条件也不适用于所有姿态转换，后者用垂向误差。
+
 项目页展示爬梯、攀台、翻越、跳下、起身、楼梯、踩石和窄梁平衡，并包含组合地形与失败恢复片段。项目页本身没有 ACP 接触规划器或跟踪器的源码/数据下载入口；其引用的 AME-2 官方代码仓库仅是前作的最小实现，README 明确神经地图模型尚未包含。因此不能把该仓库当作 ACP 完整实现或可复现的神经地图代码。详见[开放状态核查](../../sources/repos/acp-code-availability.md)及[AME-2 官方仓库归档](../../sources/repos/ame2-minimal-leggedrobotics.md)。
 
 ### 源码运行时序图
@@ -93,6 +101,8 @@ ACP 项目页说明其复用了 AME-2 的神经地图，配合头载 Livox MID-3
 4. 项目页与代码开放状态待复核；在确认作者发布入口前，不应假定实现可直接运行。
 
 ## 局限与风险
+
+图 7 的地形类别评估每方法每类汇总 3,000 个仿真回合、三评估种子；单项雷达轴 1,000 个回合。手选组合路线另外评估，真实复合地形中部分用了人工中间航点。
 
 - **能力证据范围：** 项目页展示人形移动、攀爬、翻越、起身、组合地形与恢复；当前来源未展示目标物操作任务，因此不能据此认定 whole-body manipulation 已验证。
 - **接触计划质量是关键依赖：** 规划器预测偏差会传给条件跟踪器；可读取摘要未展示其误差边界或失效案例。

@@ -2,12 +2,14 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, whole-body, sjtu, unitree-g1]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
+project_id: glori-humanoid-loco-manipulation
 arxiv: "2609.05994"
 related:
   - ../tasks/loco-manipulation.md
   - ./unitree-g1.md
   - ./paper-halomi-humanoid-loco-manipulation.md
+original: ../../sources/papers/glori_humanoid_loco_manip_arxiv_2609_05994.md
 sources:
   - ../../sources/papers/glori_humanoid_loco_manip_arxiv_2609_05994.md
 summary: "GLoRI（arXiv:2609.05994）：local action structure + global goal + pose error; global-local cross attention; VIVE root localization; G1 box carry/ba；截至入库日未见官方代码。"
@@ -69,6 +71,9 @@ flowchart LR
 
 ## 实验与评测
 
+**版本核对与口径：** 测试于留出的 HuMoTo 参考时，整段完成率为 100%，全局 g-MPJPE 6.44 cm，对照 CLOT 11.84 cm。真机表 VII 各任务只有三次，VIVE 提供闭环全局根位姿；这不能作为无定位设备的部署证据。
+
+
 G1 搬箱与捡包；闭环 vs 开环跟踪误差。
 
 ## 结论
@@ -93,6 +98,10 @@ GLoRI 用全局-局部参考交互闭环提升人形 loco-manipulation 跟踪精
 依赖外定位 VIVE；复杂双手协作未覆盖。
 
 ## 关联页面
+
+- [相关方法](../methods/whole-body-motion-tracking.md)
+- [对应任务](../tasks/loco-manipulation.md)
+
 
 - [loco-manipulation](../tasks/loco-manipulation.md)
 - [./unitree-g1.md](././unitree-g1.md)

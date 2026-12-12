@@ -12,6 +12,8 @@ related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/vla-stem-lightweight-safety-rl_arxiv_2610_37378.md
 sources:
   - ../../sources/papers/vla-stem-lightweight-safety-rl_arxiv_2610_37378.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
@@ -82,6 +84,8 @@ flowchart TD
 
 ## 实验与评测
 
+**原文核对：** PickCube 仿真中静态障碍时，VLSA-ARM 的碰撞率 22.53%，略低于 VLA-Stem 的 23.16%，但无碰撞任务成功率是 15.16% 对 52.19%。
+
 - 周报与摘要给出的数字/场景已写入上表「创新点」与摘要节选；其余实验细节、基线与成功率定义请回到论文正文。
 - 读法：先对齐任务设定、传感器与成功定义（仿真/真机），再解读 headline 数字，勿跨论文直接比较。
 
@@ -99,6 +103,14 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 工程实践
+
+对受限环境同时报告无碰撞完成率、碰撞率、提前结束率，并在相同任务下把静态、动态和无障碍组分开；拆除参考轨迹只能回答依赖性问题。
+
+## 局限与风险
+
+提前失败也会让碰撞率下降；实验口径不是对人机共域、未知物体或所有输入的安全保证，也不等同于形式化安全约束。
 
 ## 关联页面
 

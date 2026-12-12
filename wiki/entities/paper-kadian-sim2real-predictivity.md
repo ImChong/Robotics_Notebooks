@@ -6,9 +6,11 @@ tags:
   - evaluation
   - benchmark
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 venue: "RA-L 2020"
 related:
+  - ../tasks/vision-language-navigation.md
+  - ../methods/reinforcement-learning.md
   - ../comparisons/sim2real-four-routes-identifiability.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
   - ../concepts/sim2real.md
@@ -18,6 +20,8 @@ sources:
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 summary: "系统研究仿真评测指标能否预测真机表现，为 benchmark 设计提供依据。"
+original: ../../sources/papers/freedof_sim2real_38_kadian-sim2real-predictivity.md
+arxiv: "1912.06321"
 ---
 
 # Sim2Real predictivity: does evaluation in simulation predict real-world performance?
@@ -99,6 +103,18 @@ flowchart LR
 
 - [具身智能体评测方法](../methods/embodied-agent-benchmarking.md)：对照任务设置、接口与评估指标。
 - [Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)：对照仿真与真实环境的迁移验证。
+
+## 工程实践
+
+对候选策略用相同地图、起终点与成功定义；分开测较强碰撞停止约束及滑墙近似对排序的影响，有条件时用独立场景验证调参效果。
+
+## 局限与风险
+
+结论限于该导航平台、候选策略和测试设置；即使排名稳定也不能拿仿真得分做真机绝对性能估计。
+
+### 固定版本证据
+
+配对 PointGoal 导航的 CODA 设置调优后，仿真与真机的成功率 SRCC 从 0.18 到 0.844，SPL 排序相关从 0.603 到 0.875；不是成功率本身上涨，也非全任务校准。
 
 ## 参考来源
 

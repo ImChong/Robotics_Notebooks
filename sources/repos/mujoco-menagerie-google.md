@@ -1,5 +1,9 @@
 # MuJoCo Menagerie（google-deepmind）
 
+- **通读：** 已完成
+- **核对范围：** [官方仓库固定快照](https://github.com/google-deepmind/mujoco_menagerie/tree/526cc497b73413ecd990200b926be9357c6e6b26)；完整根 README（模型表、安装、贡献规则与许可例外）和 ALOHA 子目录 README及场景/模型 XML。通读范围不包括全仓或第三方依赖，不宣称复现。
+- **本次原文复核：** 仓库把模型质量按资产成熟度区分；ALOHA 子目录的场景与机器人 XML 分开，公开 SysID 留档不能外推到其他资产。
+
 > 来源归档
 
 - **标题：** mujoco_menagerie

@@ -20,6 +20,8 @@ related:
   - ./paper-stellavla-structured-icl-vla.md
   - ./robotwin.md
   - ./qwen-vla.md
+original:
+  - ../../sources/papers/vlact_arxiv_2608_27550.md
 sources:
   - ../../sources/papers/vlact_arxiv_2608_27550.md
   - ../../sources/sites/vlact.md
@@ -130,6 +132,8 @@ sequenceDiagram
 
 ## 工程实践
 
+复测固定 Qwen3-VL-4B 与动作头，拆分构建表征的持续预训练和下游机器人示范；把同域、异域、单臂、双臂与记忆任务指标分列。
+
 | 项 | 建议 |
 |----|------|
 | 起点 | 新本体 / 新数据集优先用 **VLAct_Qwen3_Pretrain** 而非 benchmark 特化 checkpoint |
@@ -140,6 +144,8 @@ sequenceDiagram
 
 ## 实验与评测
 
+**原文核对：** 附录表 11 给相同训练混合增加 2 万条筛选后的 RealOmin UMI 轨迹，LIBERO-Plus 从 82.6 到 83.7；不是所有异构轨迹都已验证。
+
 | 基准 | VLAct | 对照 / 备注 |
 |------|------|-------------|
 | **LIBERO-Plus** | **82.6%** Total | Qwen3VL-OFT 75.0%（+7.6）；超 ABot-M0 |
@@ -149,17 +155,25 @@ sequenceDiagram
 | **RoboDojo** | score **10.66** / success **7.60%** | 35 策略中第 6；优于标注 WAM 条目 |
 | **真机 Franka** | 单臂短程 **92.5%**；双臂 **72.0%** | 对 Qwen3VL-OFT 77.5% / 44.0% |
 
+## 与其他工作对比
+
+LIBERO-Plus 的 82.6% 对 75.0% 对应同下游 OFT 动作头的对照；RoboCasa-GR1 的 49.5% 对 GR00T-N1.6 的 47.6% 则是不同预训练体系、不同下游数据份额的系统比较。后者可看作数据效率证据，不能拿来单独估计骨干的贡献。
+
 ## 结论
 
 **VLAct 把「VLA 持续预训练」从动作拟合升级为表征学习：在开源数据与 16 GPU 预算下，backbone 质量可以成为与数据规模并列的独立进度轴。**
 
-- **真影响指标的是 backbone 配方：** 固定下游一切，仅换 VLAct 骨干即获双位数 pp 增益——读论文应盯 **冻结策略 / 多头共监督 / 部分统一动作维**，而非某个发布 checkpoint 的瞬时 SR。
+- **真影响指标的是 backbone 配方：** 固定下游一切，仅换 VLAct 骨干在所列两个基准提高 7.6 和 21.4 个百分点——读论文应盯 **冻结策略 / 多头共监督 / 部分统一动作维**，而非某个发布 checkpoint 的瞬时 SR。
 - **跨本体迁移是杀手锏：** GR-1 未见于 CPT、仅 20% 下游轨迹即超全数据工业基线——适合作为「新 embodiment 数据稀缺」时的预训练起点。
 - **多头共监督解决 lock-in：** 单 OFT 预训练损害 PI 微调；三头共训同时改善 **换头迁移** 与 **同头性能**。
 - **发布物与 headline 表要对齐读：** checkpoint 动作头类型（OFT/PI/GR00T）与论文 Table 不一定一致，复现与对比时以 **config + 论文表注** 为准。
 - **工程入口：** [starVLA/VLAct](https://github.com/starVLA/VLAct) + HF 集合；与 StarVLA 生态互链，但 CPT 脚本与 `QwenHybrid_xrobot_padding.py` 为 VLAct 特有。
 
-## 与其他页面的关系
+## 局限与风险
+
+验证围绕 4B VLM；更大骨干的最佳混合未测。作者指出记忆类任务仍弱，不能由单臂短程结果推断所有长程技能。
+
+## 关联页面
 
 - [StarVLA](../methods/star-vla.md) — 代码基座与动作头模块化设计
 - [VLA](../methods/vla.md) — 通才 VLA 预训练谱系

@@ -64,3 +64,13 @@ PointDiT-H 1 步已超先前方法的 BF1；2–4 步 Rel/\(\delta_1\) 几乎不
 
 - 实体页：[wiki/entities/paper-pointdit.md](../../wiki/entities/paper-pointdit.md)
 - 交叉：[单目深度综述](../../wiki/entities/paper-monocular-depth-estimation-survey.md)、[2D→3D 语义提升 Gap](../../wiki/concepts/2d-to-3d-semantic-lifting-gap.md)、[感知栈选型闭环](../../wiki/queries/robot-perception-stack-selection-loop.md)、[Flex-π](../../wiki/entities/paper-flex-pi.md)、[ADM-BA](../../wiki/entities/paper-adm-ba.md)
+
+## 版本化原文复核
+
+- **原文：** <https://arxiv.org/pdf/2607.02515v1>
+- **核对范围：** §2–5、表 1–3 及附录训练数据和室外拆分。
+- **通读：** 已完成
+
+单步 SceneNet 消融表 3 的 x-pred 相对 v-pred，将 Relp 从 35.44 降到 9.29；该对照只说明此训练配置下预测目标的重要性。
+
+模型仅估计几何，训练于固定 256²/512² 分辨率，室外数据相对不足；单目点图不是可直接保证尺度和稳健性的 SLAM 全局地图。

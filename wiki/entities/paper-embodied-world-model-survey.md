@@ -2,9 +2,10 @@
 type: entity
 tags: ["paper", "survey", "world-model", "embodied-ai", "hmi-papers"]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2510.16732"
-venue: "HMI curated · 2025"
+venue: "arXiv · 2026 v3"
+original: ../../sources/papers/li-embodied-world-model-survey-arxiv-2510-16732v3.md
 summary: "Embodied World Model Survey（HMI P072）：综合整理具身世界模型的表示、训练目标、规划/策略用法与评测，帮助区分「会预测画面」与「能支撑决策」。"
 related:
   - ../concepts/world-action-models.md
@@ -13,13 +14,14 @@ related:
   - ./worldarena.md
   - ../entities/humanoid-motion-intelligence.md
 sources:
+  - ../../sources/papers/li-embodied-world-model-survey-arxiv-2510-16732v3.md
   - ../../sources/papers/hmi_p072_embodied-world-model-survey.md
   - ../../sources/repos/humanoid-motion-intelligence.md
 ---
 
 # Embodied World Model Survey（HMI P072）
 
-**Embodied World Model Survey**（*A Comprehensive Survey on World Models for Embodied AI*，2025，[arXiv:2510.16732](https://arxiv.org/abs/2510.16732)）收录于具身智能研究室 [论文与项目总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md) **P072**，主分类为 **世界模型、VLA与Agent**。本页为本库独立详情节点（编译自策展解读与公开元数据，非原文镜像）。
+**Embodied World Model Survey**（*A Comprehensive Survey on World Models for Embodied AI*，2025，[arXiv:2510.16732](https://arxiv.org/abs/2510.16732)）收录于具身智能研究室 [论文与项目总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md) **P072**，主分类为 **世界模型、VLA与Agent**。本页按作者 v3 归纳；HMI 仅作查找入口。
 
 ## 一句话定义
 
@@ -54,16 +56,19 @@ sources:
 
 “世界模型”已同时指向Dreamer式任务潜动力学、自动驾驶占据预测、视频生成模型和通用互动模拟器。这篇综述用三条互相独立的轴重新组织它们：是否与具体决策任务耦合，未来是逐步递推还是全局差分预测，世界状态又用什么空间表示。这比按“扩散/Transformer”列模型更能反映它们能否接入机器人闭环。
 
-### 流程直觉
+### 分类与验证顺序
 
 ```mermaid
-flowchart LR
-  A["问题 / 数据 / 观测"] --> B["Embodied World Model Survey"]
-  B --> C["控制 / 策略 / 数据产物"]
-  C --> D["评测或真机闭环"]
+flowchart TD
+    S["定义输入、预测目标与使用者"] --> A["功能：决策耦合或通用"]
+    S --> B["时序：顺序滚动或全局差分"]
+    S --> C["空间：向量、序列、网格或分解渲染"]
+    A --> E["对照各自预测指标、物理一致性与任务表现"]
+    B --> E
+    C --> E
 ```
 
-模块边界与符号定义以原文为准；上图只固定阅读骨架。
+三个分支是互补的描述维度，不是运行步骤；同一模型可按三个维度分别定位。
 
 ## 工程实践
 
@@ -77,23 +82,17 @@ Sequential simulation/inference从当前状态生成下一状态，再将预测�
 
 ## 源码运行时序图
 
-**不适用**（综述）。若后续官方发布可运行训练/推理入口，应补 `sources/repos/` 并更新本图。
+**不适用。** [作者书目](https://github.com/Li-Zn-H/AwesomeWorldModels) 用于追踪后续工作，不是本文统一训练或评测的代码库。
 
 ## 实验与评测读法
 
-- 把「仿真指标 / 真机证据 / 仅项目演示」分开记账。
-- 对照同组相邻工作（见关联页面）时，对齐任务定义与观测接口，再比成功率。
-- 综述类条目关注分类框架与缺口，不把引用列表当作选型排名。
+- 表 VI 的 DMC 回报受训练步数、任务子集与奖励影响，且部分值自曲线近似读取；不同列的平均值只能粗对照。
+- 表 VII 的 RLBench 为模拟 Franka 操作，按回合是否在步数限制内完成计成功；不同方法的模拟设定、分辨率、模态与任务覆盖不尽相同，不构成真机能力排名。
+- 表 VIII 中 nuScenes 是**开环** 2 秒历史预测 3 秒路点。UniAD+DriveWorld 用多项辅助监督取得 0.69 m 平均 L2；SSR 无辅助监督，平均 L2 为 0.75 m，列出的平均碰撞率 0.15% 低于前者 0.19%。不可用该表替代实车闭环安全验证。
 
 ## 结论
 
-**Embodied World Model Survey 应作为 HMI「世界模型、VLA与Agent」线上的独立知识节点阅读：先抓住其真正改变的问题接口，再决定是否进入复现或对比实验。**
-
-- 核心贡献是问题表达或管线接口，而不只是单一网络结构名。
-- 开源状态：综述。
-- 与本库已有相邻页交叉阅读，避免重复造页。
-- 数值、消融与许可以一手来源为准；本页是编译索引。
-- 若官方后续补齐代码/数据，应回写 `sources/` 与本节开源字段。
+用三轴定位模型，再按用途选指标：像素保真度、状态理解和任务结果是三类证据。作者表格整理的是既有研究，并未在统一设备或预算下重跑全部模型。
 
 ## 局限与风险
 
@@ -117,10 +116,13 @@ Sequential simulation/inference从当前状态生成下一状态，再将预测�
 - [Humanoid Motion Intelligence](./humanoid-motion-intelligence.md)
 - [world-action-models](../concepts/world-action-models.md)
 - [generative-world-models](../methods/generative-world-models.md)
+- [基于模型的强化学习](../methods/model-based-rl.md)：潜动力学怎样用于闭环控制。
 - [paper-dreamer-latent-imagination](./paper-dreamer-latent-imagination.md)
 - [worldarena](./worldarena.md)
 
 ## 参考来源
+
+- [v3 原文核对](../../sources/papers/li-embodied-world-model-survey-arxiv-2510-16732v3.md)
 
 - [sources/papers/hmi_p072_embodied-world-model-survey.md](../../sources/papers/hmi_p072_embodied-world-model-survey.md)
 - [sources/repos/humanoid-motion-intelligence.md](../../sources/repos/humanoid-motion-intelligence.md)

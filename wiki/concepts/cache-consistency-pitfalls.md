@@ -8,7 +8,9 @@ related:
   - ./distributed-systems-basics.md
   - ./model-versioning-ota.md
   - ../overview/hub-systems-engineering.md
+original: ../../sources/sites/redis-client-side-caching-tracking.md
 sources:
+  - ../../sources/sites/redis-client-side-caching-tracking.md
   - ../../sources/sites/systems_engineering_data_distributed_primary_refs.md
 summary: "缓存穿透、雪崩、击穿与一致性：机器人服务/模型元数据加速层的经典失效模式与工程对策。"
 ---
@@ -43,6 +45,8 @@ summary: "缓存穿透、雪崩、击穿与一致性：机器人服务/模型元
 | **一致性** | 缓存与源不一致 | cache-aside、以版本仓库为单一真相源 |
 
 ## 工程实践
+
+**实测应覆盖故意乱序。** 在 Redis 服务端辅助的本地缓存中，用双连接时让失效通知先到、旧 GET 回复后到，确认旧值不会回填；断开通知通道时确认清空本地缓存。两项通过不代表外部数据库与缓存原子更新。机制和验证条件见 [Redis 官方 Tracking 参考](../../sources/sites/redis-client-side-caching-tracking.md)。
 
 1. **模型元数据**：以 registry 版本号为源；缓存 key 含 digest，禁止「最新」无版本指针长期缓存。
 2. **地图/标定**：大对象走对象存储 + CDN；网关只缓存清单。

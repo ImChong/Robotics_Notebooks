@@ -39,3 +39,11 @@
 
 - 代码：<https://github.com/liangfok/controlit>
 - 论文：<https://arxiv.org/abs/1506.01075>
+
+## 固定版本一手资料复核
+
+- **源码快照：** [c9c7e8f6](https://github.com/liangfok/controlit/tree/c9c7e8f6fc1fc176348a0bda64468e28d0a8cec2)。
+- **通读：** 已完成
+- **核对范围：** [README.md](https://github.com/liangfok/controlit/blob/c9c7e8f6fc1fc176348a0bda64468e28d0a8cec2/README.md)、[LICENSE](https://github.com/liangfok/controlit/blob/c9c7e8f6fc1fc176348a0bda64468e28d0a8cec2/LICENSE)、[controlit_core/src/Controller.cpp](https://github.com/liangfok/controlit/blob/c9c7e8f6fc1fc176348a0bda64468e28d0a8cec2/controlit_core/src/Controller.cpp)，以覆盖本节点描述的功能边界为限；未构建、执行或连接设备。
+- **许可核对：** 固定根 LICENSE 为 LGPL v2.1，控制器基础接口文件亦明确标注 LGPL v2.1。
+- **实现与复现边界：** 旧版 README 的演示是 ROS Catkin 和 Gazebo 组合，需要旧版 RBDL、YAML 依赖和相应模型/插件；Controller.cpp 本身仅是基础接口构造实现，不包含所列平台的部署栈。论文运行周期不等于这份仓库的软件调度保证。

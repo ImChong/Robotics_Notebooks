@@ -2,25 +2,26 @@
 type: formalization
 tags: [optimization, constrained-optimization, kkt, numerical-methods]
 status: complete
-updated: 2026-06-23
+updated: 2026-12-12
 related:
   - ./convex-functions.md
   - ./quadratic-programming.md
   - ../concepts/constrained-optimization.md
   - ../methods/penalty-barrier-augmented-lagrangian.md
 sources:
+  - ../../sources/courses/boyd-vandenberghe-convex-optimization-kkt.md
   - ../../sources/courses/numerical_optimization_foundations_robotics.md
 summary: "KKT 条件：约束优化问题的一阶最优性条件，是理解 QP 对偶、NMPC 拉格朗日乘子与 WBC 约束活跃集的基础。"
-original: ../../sources/courses/numerical_optimization_foundations_robotics.md
+original: ../../sources/courses/boyd-vandenberghe-convex-optimization-kkt.md
 ---
 
 # KKT Conditions（KKT 条件）
 
-**KKT（Karush–Kuhn–Tucker）条件**：带不等式与等式约束的优化问题在最优点的必要条件（凸问题且 Slater 成立时为充分条件），将「找最优解」转化为「解代数方程组 + 互补松弛」。
+**KKT（Karush–Kuhn–Tucker）条件**：带不等式与等式约束的优化问题的一阶条件（一般问题的必要性需要约束正则性等保证；可微凸问题中 KKT 成立即证最优），将「找最优解」转化为「解代数方程组 + 互补松弛」。
 
 ## 一句话定义
 
-> 在约束优化最优点，梯度可被约束梯度的线性组合「平衡」，且不等式约束要么不紧、要么对应乘子为正——这就是 KKT。
+> 在约束优化最优点，梯度可被约束梯度的线性组合「平衡」，且每个不等式约束的乘子和剩余裕量不能同时非零——这就是 KKT。
 
 ## 英文缩写速查
 
@@ -28,7 +29,7 @@ original: ../../sources/courses/numerical_optimization_foundations_robotics.md
 |------|----------|----------|
 | KKT | Karush–Kuhn–Tucker | 约束优化一阶最优性条件 |
 | QP | Quadratic Programming | KKT 退化为线性方程组 + 互补条件 |
-| ALM | Augmented Lagrangian Method | 用 KKT 结构构造可微罚项 |
+| ALM | Augmented Lagrangian Method | 以乘子和惩罚项共同推进约束收敛 |
 | NMPC | Nonlinear Model Predictive Control | 每步 NLP 的 KKT 点即候选最优 |
 | LICQ | Linear Independence Constraint Qualification | 约束梯度线性无关的正则性条件 |
 
@@ -46,12 +47,14 @@ $$\min_x f(x) \quad \text{s.t.} \quad g_i(x) \le 0,\ h_j(x) = 0$$
 
 $$\mathcal{L}(x,\lambda,\nu) = f(x) + \sum_i \lambda_i g_i(x) + \sum_j \nu_j h_j(x)$$
 
-**KKT 条件**（必要，凸+Slater 下充分）：
+其中 $x$ 是决策量，$f$ 是目标，$g_i$、$h_j$ 分别是不等式与等式残差，$\lambda_i$、$\nu_j$ 是对应乘子。**KKT 条件**包含四组：
 
 1. **平稳性**：$\nabla_x \mathcal{L} = 0$
 2. **原始可行**：$g_i(x)\le 0,\ h_j(x)=0$
 3. **对偶可行**：$\lambda_i \ge 0$
 4. **互补松弛**：$\lambda_i g_i(x) = 0$
+
+若两个点同时满足以上条件，且目标与不等式约束凸、等式约束仿射，则原始点与对偶点都是最优解。Slater 条件保证可微凸问题在最优处有这样的乘子；它不是已找到 KKT 点后再额外检查的充分性前提。
 
 ## QP 特例
 
@@ -61,7 +64,7 @@ $$\min_x \frac12 x^T P x + q^T x \quad \text{s.t.} \ Ax \le b,\ Cx = d$$
 
 其中 $P$ 为 Hessian（半正定时问题凸），$q$ 为线性项系数，$x$ 为决策变量。
 
-KKT 为线性系统 + 互补条件；active-set 方法通过猜测活跃约束集 $A$ 解 KKT 线性方程。
+KKT 为线性系统 + 互补条件；active-set 方法对候选活跃约束索引集 解 KKT 线性方程。
 
 ## 机器人实例
 
@@ -84,14 +87,14 @@ flowchart TD
 
 ## 工程实践
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+- 看求解状态之外，分别量原始残差、平稳性残差、负乘子违约与互补积。力矩、轨迹和动力学残差有不同单位，应当先归一化再比较阈值。
+- 用一维例子验口径：最小化 `x²` 且 `x≤0`，解是 `x=0` 且乘子为零。这说明一个碰到界的约束不必有正乘子。检查活跃集时同时查看裕量与乘子，不要只用乘子阈值当真值。
 
 ## 常见误区与局限
 
 - **KKT 点不一定是全局最优**（非凸 NLP）。
 - **互补松弛不等于约束 inactive**：等式约束无互补项。
-- **忽略 LICQ / Slater**：病态约束下 KKT 可能不适用。
+- 一般非凸问题即便在局部极小点，也要检查 LICQ 等条件才能用一阶必要性；满足 KKT 也可能是鞍点。
 
 ## 核心机制
 
@@ -110,5 +113,7 @@ KKT 条件：约束优化问题的一阶最优性条件，是理解 QP 对偶、
 - [WBC Implementation Guide](../queries/wbc-implementation-guide.md) — QP 无解时的工程处理
 
 ## 参考来源
+
+- [Boyd 与 Vandenberghe 教材 §§5.5.2–5.5.3](../../sources/courses/boyd-vandenberghe-convex-optimization-kkt.md)
 
 - [sources/courses/numerical_optimization_foundations_robotics.md](../../sources/courses/numerical_optimization_foundations_robotics.md) — 第 3 章 3.5 KKT 与 PHR 增广拉格朗日

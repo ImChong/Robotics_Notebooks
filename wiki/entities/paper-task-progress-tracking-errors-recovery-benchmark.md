@@ -12,6 +12,8 @@ related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/task-progress-tracking-errors-recovery-benchmark_arxiv_2610_39125.md
 sources:
   - ../../sources/papers/task-progress-tracking-errors-recovery-benchmark_arxiv_2610_39125.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
@@ -79,6 +81,8 @@ flowchart TD
 
 ## 实验与评测
 
+**原文证据核对：** 表 1 的 mistake 表示轨迹含错误标注，ReSTEP 所有收录轨迹最终完成任务，不是成功/失败均衡分类集。REMORA 在 D1 表 2 的 S 为 4.181；A5 为 3.915，不能说所有指标最优。
+
 - 周报与摘要给出的数字/场景已写入上表「创新点」与摘要节选；其余实验细节、基线与成功率定义请回到论文正文。
 - 读法：先对齐任务设定、传感器与成功定义（仿真/真机），再解读 headline 数字，勿跨论文直接比较。
 
@@ -96,6 +100,14 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 工程实践
+
+用等阶段标签比较先出错后恢复片段；连续回退、恢复和抖动分开记录，不用终点成功替代进度质量。
+
+## 局限与风险
+
+不覆盖永久失败的分布；高时间相关只表明排序拟合，不能推出能监督任意长任务。
 
 ## 关联页面
 

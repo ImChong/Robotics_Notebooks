@@ -2,7 +2,7 @@
 type: entity
 tags: [blog, multimodal, diffusion, audio, video, architecture]
 status: complete
-updated: 2026-11-01
+updated: 2026-12-12
 project_id: visual-guide-multimodal-generation
 project: https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-multimodal-generation
 related:
@@ -30,6 +30,10 @@ summary: "图解综述图像、音频、视频生成及多模态语言模型的�
 | DiT | Diffusion Transformer | 使用 Transformer 骨干的扩散模型 |
 | VQ | Vector Quantization | 将向量映射到离散码本 |
 | RVQ | Residual Vector Quantization | 逐级量化残差 |
+
+## 为什么重要
+
+同是「根据文本生成内容」，图像、音频和视频需要保留的信息不同。图像重视空间结构，音频还要兼顾语义和声音细节，视频则要维持跨帧一致。先确定模型在哪一种潜空间或 token 上生成，才能定位压缩损失、条件控制与解码质量分别来自哪里。
 
 ## 流程总览
 
@@ -65,6 +69,10 @@ flowchart TB
 - **后期融合**：模型输出文本提示或经投影的表示，交给独立的模态生成器。文中以 NExT-GPT 说明模态专用输入、输出投影器和预训练生成器的连接。
 - **统一生成**：共享自回归主干生成文本或图像 token，再由相应解码器还原。Janus 对图像理解和图像生成使用不同视觉编码路径；文章将其作为统一生成的例子。
 - 这是文章的分类方式，不意味着统一模型一定比模块化系统更准确；成本和效果依赖具体模型、训练数据与评测。
+
+## 工程实践
+
+拿到陌生的多模态项目时，先从原论文或实现里找出三处边界：输入怎样编码、生成主干预测什么、输出由谁解码。比较视频方案时分别看单帧质量和跨帧一致性；比较音频方案时分别听语义内容是否正确和音质是否失真。文章里的后期融合与统一生成可以帮助定位模块，但这两类架构不能直接推出质量或延迟孰优。
 
 ## 局限与阅读提示
 

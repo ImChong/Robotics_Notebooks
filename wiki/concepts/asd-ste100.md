@@ -2,11 +2,12 @@
 type: concept
 tags: [technical-writing, controlled-language, llm-agents, documentation]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
 related:
   - ../overview/karpathy-asd-ste100-llm-outputs.md
   - ../entities/asd-ste100-skill.md
   - ../concepts/llm-wiki-karpathy.md
+original: ../../sources/sites/asd-ste100.md
 sources:
   - ../../sources/sites/asd-ste100.md
   - ../../sources/blogs/karpathy-asd-ste100-clear-llm-outputs-2026-10-03.md
@@ -62,15 +63,15 @@ flowchart TD
 - **选择简单且具体的表达**：在不丢失必要技术含义时，优先选择直接动词和常见词。
 - **保持限定条件**：短句不能删掉量值、条件、例外或安全约束。
 
-文章引用的 Issue 9 有 53 条规则以及约 900 个批准基础词和约 1,200 个建议避免词。官方资料标注 Issue 9 于 2025 年 1 月发布，并在 2025 年成为国际标准。完整标准和词表应以[官方发布内容](https://www.asd-ste100.org/)为准；本页不复刻受版权保护的词表。
+Issue 9（2025-01-15）正文规定 9 节、53 条规则。字典导言列出 875 个批准词及 1,274 个选录的不批准词；后者不是所有禁用词的穷举，行业技术名词与动词另按 §1 的规则处理。依 [官方 Issue 9](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf)，程序段的 20 词上限与描述段的 25 词上限不同；同步发生的操作满足规则例外时，可以在同句表达。
 
-## 用于 LLM 的实际做法
+## 工程实践：用于 LLM 的实际做法
 
 1. 先判断内容是否需要严格无歧义，例如程序步骤、工具描述或错误处理。
 2. 对高风险指令要求短句、单动作、明确主语和一致术语。
 3. 对普通解释采用轻量版本，避免语言僵化或删掉关键限定。
 4. 对改写结果检查事实、条件和安全要求是否完整。
-5. 复杂主题再选择图示、交互页面或动画，帮助读者建立结构或动态直觉；参见[文章导读](../overview/karpathy-asd-ste100-llm-outputs.md)。
+5. 校对不只查句长：先分程序与描述，再按 §8 检查计数规则。警告和注意按 §7 先表明风险层级，保留明确动作或条件及其后果；不能让语言检查器代替工程安全审阅。
 
 ## 局限与风险
 

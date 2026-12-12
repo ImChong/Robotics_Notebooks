@@ -5,13 +5,15 @@ tags:
   - quadruped
   - locomotion
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.36599"
 project_id: camera-to-quadruped-pose-estimation
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md
   - ../tasks/locomotion.md
   - ../methods/reinforcement-learning.md
+original:
+  - ../../sources/papers/camera-to-quadruped-pose-estimation_arxiv_2610_36599.md
 sources:
   - ../../sources/papers/camera-to-quadruped-pose-estimation_arxiv_2610_36599.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
@@ -20,7 +22,7 @@ summary: "相机到四足位姿估计：基于序列图像的外部相机—四�
 
 # 相机到四足位姿估计：基于序列图像的外部相机—四足机器人姿态估计
 
-**相机到四足位姿估计**（*Camera-to-Quadruped Robot Pose Estimation from Sequential Images*，[arXiv:2610.36599](https://arxiv.org/abs/2610.36599)）收录于 senlanke「具身运控lab」10-26–10-30 前沿论文动态（人形/四足）。本页依据**周报条目 + arXiv 摘要页**整理，流程图依据论文方法部分（见参考来源），未逐页核对实验数字；指标与结论以论文为准。
+**相机到四足位姿估计**（*Camera-to-Quadruped Robot Pose Estimation from Sequential Images*，[arXiv:2610.36599](https://arxiv.org/abs/2610.36599)）收录于 senlanke「具身运控lab」10-26–10-30 前沿论文动态（人形/四足）。本页已对照论文全文复核，周报作为发现入口。
 
 ## 一句话定义
 
@@ -98,6 +100,14 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限与风险
+
+QuadSyn 仿真以有标注关节作定量比较，QuadPose 的 PCK@2.5 px 为 92.18%，ADD@20 cm 为 85.94%；真实 Harper 只做定性展示，没有相同 3D 真值。
+
+## 工程实践
+
+应用时先核对已知运动学、外部相机、腿编号和标定，再分开度量像素点误差与关节状态误差。采用连续 RGB 不是本体估计或行走控制。
 
 ## 关联页面
 

@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/pika_ros.md
-summary: "松灵机器人 开源项目 pika_ros（遥操作与数据采集）：遥操作与数据采集：人体/设备输入映射为机器人动作并记录示范数据…"
+summary: "将 Pika 采集器的串口状态和鱼眼 USB 成像接入 ROS 1 话题。"
 institutions:
   - agilex
+original:
+  - ../../sources/repos/pika_ros.md
 ---
 
-# pika_ros
+# Pika ROS 1 integration｜松灵采集设备 ROS 接入
 
 ## 一句话定义
 
-**pika_ros** 是 [松灵机器人](https://github.com/agilexrobotics) 公开的 **遥操作与数据采集** 开源项目：遥操作与数据采集：人体/设备输入映射为机器人动作并记录示范数据
+将 Pika 采集器的串口状态和鱼眼 USB 成像接入 ROS 1 话题。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| ROS | Robot Operating System | 组织机器人节点与消息 |
+| IMU | Inertial Measurement Unit | 串口采集的惯性数据 |
+| USB | Universal Serial Bus | 鱼眼画面输入接口 |
 
 ## 为什么重要
 
+设备节点分别采样和发布，帧出现不等于传感器已用同一时钟对齐。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第五层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+单设备 launch 启动串口处理和 USB 相机节点；相机从 ROS 参数取得设备及尺寸，向图像话题发布，串口帧由 C++ 节点处理。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `pika_ros` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+先核对 Noetic 环境、设备映射、话题及时间戳，再校验多模态数据对齐；不要沿用示例中的宽松脚本权限。
+
+固定 [源码快照](https://github.com/agilexrobotics/pika_ros/tree/1ec77880011af608f7f6af8d3c0e7c163b300984) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+不代表 ROS 2 支持、同步精度或可直接训练的示范质量；子模块和设备固件另查。
+
+许可：根目录 BSD 3-Clause，归属文本包含 Tixiao Shan；两个子模块另查。 本次仅静态核对。
 
 ## 关联页面
 
@@ -99,7 +103,7 @@ sequenceDiagram
 - [pika_ros 源码归档](../../sources/repos/pika_ros.md)（<https://github.com/agilexrobotics/pika_ros>）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
-- 源码核对（2026-11-02）：agilexrobotics/pika_ros@1ec7788，读过 `README.md`、`scripts/start_single_sensor.bash`、`src/sensor_tools/launch/open_single_sensor.launch`、`src/sensor_tools/src/serial_gripper_imu.cpp`（部分）、`src/sensor_tools/scripts/usb_camera.py`（部分）、`.gitmodules`；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 ## 推荐继续阅读
 

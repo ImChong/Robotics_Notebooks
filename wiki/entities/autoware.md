@@ -3,12 +3,16 @@
 type: entity
 tags: [repo, autonomous-driving, ros2, perception, planning, open-source, linux-foundation]
 status: complete
-updated: 2026-11-25
+updated: 2026-12-12
 related:
   - ../queries/robot-perception-stack-selection-loop.md
   - ../overview/navigation-slam-autonomy-stack.md
   - ../entities/navigation2.md
   - ../concepts/ros2-basics.md
+  - ../methods/robot-state-estimation-workflow.md
+  - ../methods/model-predictive-control.md
+original:
+  - ../../sources/repos/autoware.md
 sources:
   - ../../sources/repos/autoware.md
 summary: "Autoware 是领先的开源自动驾驶软件栈（ROS 2），覆盖感知、定位、预测、规划与控制，面向道路车辆与园区低速场景。"
@@ -17,6 +21,10 @@ summary: "Autoware 是领先的开源自动驾驶软件栈（ROS 2），覆盖�
 # Autoware
 
 **Autoware**（[autowarefoundation/autoware](https://github.com/autowarefoundation/autoware)）由 Autoware Foundation 维护，是 **开源 L4 级自动驾驶** 的代表性全栈项目，基于 ROS 2 模块化组件（Autoware Core / Universe）。
+
+## 一句话定义
+
+Autoware 是基于 ROS 2 的自动驾驶软件套件，主仓组织多仓构建与示例验证，感知、定位、规划和控制实际由导入的各层组件提供。
 
 ## 英文缩写速查
 
@@ -31,7 +39,7 @@ summary: "Autoware 是领先的开源自动驾驶软件栈（ROS 2），覆盖�
 - **产业与学术交界**：大量试点车、仿真与工具链（AWSIM、工具文档）围绕 Autoware 展开。
 - 与 [Nav2](../entities/navigation2.md) 对比：Nav2 偏 **通用移动机器人 2D 导航**；Autoware 偏 **结构化道路与多传感器融合驾驶**。
 
-## 核心结构/机制
+## 核心机制
 
 典型分层（Universe 组件举例，版本演进以官方为准）：
 
@@ -96,6 +104,10 @@ sequenceDiagram
 - **误区：Autoware = Nav2 升级版** — 架构目标、地图表示、法规流程不同，不可简单替换。
 - **误区：克隆即可上路** — 需车队级标定、仿真验证与 ODD 定义。
 - **局限**：对 **腿式/非道路机器人** 通常过重；室内 AMR 优先 Nav2 + 2D SLAM。
+
+## 工程实践
+
+**固定版本核对。** [796bc49b](https://github.com/autowarefoundation/autoware/tree/796bc49b886c792d133983d3f75baa8beae86721)：固定主仓是多仓工作区的版本清单而非所有节点实现。repositories/autoware.repos 将 core、universe、launcher 分别钉到指定版本，其中 autoware_launch 是 0.53.1，旧文的 0.53.0 属原图快照，不是当前锁定版本。
 
 ## 参考来源
 

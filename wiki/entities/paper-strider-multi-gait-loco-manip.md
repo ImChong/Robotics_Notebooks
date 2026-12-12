@@ -9,7 +9,7 @@ tags:
 - x-humanoid
 - demo-only
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: '2609.23483'
 related:
 - ../tasks/humanoid-locomotion.md
@@ -18,6 +18,7 @@ related:
 - ../tasks/loco-manipulation.md
 - ../concepts/whole-body-control.md
 - ./paper-omnicontact-humanoid-loco-manipulation.md
+original: ../../sources/papers/strider-multi-gait-loco-manip_arxiv_2609_23483.md
 sources:
 - ../../sources/papers/strider-multi-gait-loco-manip_arxiv_2609_23483.md
 - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
@@ -87,6 +88,9 @@ flowchart TD
 
 ## 实验与评测
 
+**版本核对与口径：** 表 II 是天工 Omni 上针对 LD-PPO 四项训练成分的消融，表 III 另测上层末端跟踪；不要把它们与地形类型的模式选择表 I 合成一个通用成功率。真实说明和发布演示不是可运行训练、部署代码。
+
+
 - X-Humanoid 平台分层 loco-manip（以 PDF 为准）。
 - 读法：先对齐任务设定、传感器与成功定义，再解读 headline 数字。
 
@@ -105,7 +109,7 @@ flowchart TD
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
 
-## 项目资源与工程补充
+## 工程实践：项目资源与复现
 
 ### 核心信息
 
@@ -161,7 +165,15 @@ flowchart TB
 - **证据不足：** 任何关于算法族（RL / MPC / VLA）的猜测均待论文核实。
 - **Unlisted 视频：** 链接可能变更；入库日以 [`sources/sites/strider-demo-youtube.md`](../../sources/sites/strider-demo-youtube.md) 为准。
 
+## 局限与风险
+
+本工作没有给出覆盖多任务与多地形的统一真机成功率或可独立验证的部署栈。
+
 ## 关联页面
+
+- [相关方法](../methods/whole-body-motion-tracking.md)
+- [对应任务](../tasks/loco-manipulation.md)
+
 
 - [humanoid-locomotion](../tasks/humanoid-locomotion.md)
 - [reinforcement-learning](../methods/reinforcement-learning.md)

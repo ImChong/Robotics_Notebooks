@@ -7,12 +7,14 @@ tags:
   - rl
   - diffusion-policy
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
+project_id: holistic-biped-loco-manip
 arxiv: "2609.18930"
 related:
   - ../tasks/loco-manipulation.md
   - ../methods/reinforcement-learning.md
   - ../methods/diffusion-policy.md
+original: ../../sources/papers/holistic-biped-loco-manip_arxiv_2609_18930.md
 sources:
   - ../../sources/papers/holistic-biped-loco-manip_arxiv_2609_18930.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-14_18.md
@@ -89,6 +91,10 @@ flowchart TD
 | **同周对照** | 见对应 [周更盘点](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-14_18.md) 映射表，勿跨任务直接比 SR |
 | **开源状态** | **待发布** — 部署前以项目页/arXiv 为准 |
 
+## 工程实践
+
+对象是 TRON 1 双足底座加 ARX L5 手臂的单臂移动操作平台，而非双足双臂人形。Jetson 上的 FAST-LIO2 是定位输入；VR、扩散策略与脚本是同一接口的不同高层命令源，不是三种独立全身控制器或三组真机成功率。
+
 ## 结论
 
 **本文展示双足移动操作可由单一低层 WBC 消化多样上层末端指令。**
@@ -97,7 +103,15 @@ flowchart TD
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 局限与风险
+
+实机以展示为主，部署依赖外部环境定位与高度估计，不能从匹配的仿真消融推断真机成功率。
+
 ## 关联页面
+
+- [相关方法](../methods/whole-body-motion-tracking.md)
+- [对应任务](../tasks/loco-manipulation.md)
+
 
 - [loco-manipulation](../tasks/loco-manipulation.md)
 - [reinforcement-learning](../methods/reinforcement-learning.md)

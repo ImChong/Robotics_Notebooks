@@ -56,3 +56,11 @@ Unitree G1 上展示四个无预建地图任务：搜索卫生间位置并返回
 
 - [arXiv v2 HTML](https://arxiv.org/html/2609.39207v2)
 - [NVIDIA GEAR ASENA 项目页](https://research.nvidia.com/labs/gear/asena/)
+
+## 官方原文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2609.39207v2>
+- **核对范围：** §3–6 的工作区与独立导航、表 1–2、附录真机配置和限制。
+- **通读：** 已完成
+
+独立 ASENA-VLN-4B 的 R2R SR/SPL 为 68.7/64.2，RxR 为 70.2/59.7；后者低于表内 Qwen-RobotNav-4B 的 71.3/61.5，不能说所有导航指标领先。

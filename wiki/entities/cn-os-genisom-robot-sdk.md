@@ -1,8 +1,8 @@
 ---
 type: entity
-tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+tags: [repo, china-embodied-opensource, project]
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/genisom_robot_sdk.md
-summary: "智身科技 开源项目 genisom_robot_sdk（SDK/驱动）：官方 SDK：真机控制与状态读取的统一接入层…"
+summary: "以 SDKClient 提供机器人接入和异步状态回调；quick_start.cpp 是只读连接检查。"
 institutions:
   - zsibot
+original:
+  - ../../sources/repos/genisom_robot_sdk.md
 ---
 
-# genisom_robot_sdk
+# Genisom Robot SDK｜灵足通用机器人接口
 
 ## 一句话定义
 
-**genisom_robot_sdk** 是 [智身科技](https://github.com/zsibot) 公开的 **SDK/驱动** 开源项目：官方 SDK：真机控制与状态读取的统一接入层
+以 SDKClient 提供机器人接入和异步状态回调；quick_start.cpp 是只读连接检查。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| SDK | Software Development Kit | 软件接口和开发示例 |
+| API | Application Programming Interface | 主机程序调用接口 |
+| IP | Internet Protocol | 连接目标网络地址 |
 
 ## 为什么重要
 
+Connect 成功与真正收到状态是不同事件，启动文档单列网络设置。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第一层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+示例先注册 IDataCallback，再 Connect；连接成功后读取设备信息并在窗口内等待状态，未收到时报告警告。 示例通过 OnRobotStateData 回调检查首帧；代码设定最长 5 秒观察窗口，它不是网络实时性指标。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `genisom_robot_sdk` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+先验证正确网络及回调触发，再判断是否要接入控制；示例没有发送控制命令。
+
+固定 [源码快照](https://github.com/zsibot/genisom_robot_sdk/tree/e8f959a22a6e5714bc299a551b45e1c182ac05c7) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+本页核对客户端公开接口，未验证实机网络、后续型号覆盖或底层协议的闭环时延。
+
+许可：固定快照根目录未找到许可，不由公开可见推断再分发授权。 本次仅静态核对。
 
 ## 源码运行时序图
 
@@ -101,7 +105,7 @@ sequenceDiagram
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
 
-- 源码核对（2026-11-02）：zsibot/genisom_robot_sdk@e8f959a，读过 README.md、example/quick_start.cpp、include/robot_sdk/sdk_client.hpp、docs/en/sdk_network_en.md、docs/en/sdk_callback_en.md；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 ## 推荐继续阅读
 

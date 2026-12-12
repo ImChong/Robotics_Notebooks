@@ -1,5 +1,10 @@
 # Graph-MambaNav: Spatial-Temporal Graph Mamba Leveraging Object-Relation Knowledge for Object-Goal Navigation
 
+- **原文固定版本：** [arXiv:2608.13723v1](https://arxiv.org/html/2608.13723v1)；HTML 快照 SHA-256 a047451d42bb3b29d2abfea367cdc02fbdcef1cf9e2cb7d81c1e8169597dae96。
+- **通读：** 已完成
+- **核对范围：** v1 正文 §I–VI、Tables I–V、Figs. 1–6；未执行仿真或真机。
+- **核对发现：** Fig. 6 中展示的点云/里程计不送入导航策略；论文所报模型 FPS 不等于分体真机链路控制频率。RoboTHOR 的正文划分只列出 75 套，显示与总数 89 不闭合。
+
 > 来源归档（paper / arXiv v1）
 
 - **标题：** Graph-MambaNav: Spatial-Temporal Graph Mamba Leveraging Object-Relation Knowledge for Object-Goal Navigation

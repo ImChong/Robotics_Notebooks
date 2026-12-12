@@ -34,3 +34,11 @@
 - 官方代码：<https://github.com/princeton-vl/infinigen>
 - V2 文档：<https://infinigen.cs.princeton.edu/docs/latest/Infinigen2.html>
 - [Infinigen Indoors 论文](https://arxiv.org/abs/2406.11824)
+
+## 固定版本一手资料复核
+
+- **源码快照：** [3a33ea71](https://github.com/princeton-vl/infinigen/tree/3a33ea7191a9cece395eb572ee6136643b3c2a80)。
+- **通读：** 已完成
+- **核对范围：** [README.md](https://github.com/princeton-vl/infinigen/blob/3a33ea7191a9cece395eb572ee6136643b3c2a80/README.md)、[LICENSE](https://github.com/princeton-vl/infinigen/blob/3a33ea7191a9cece395eb572ee6136643b3c2a80/LICENSE)、[src/infinigen2/generate.py](https://github.com/princeton-vl/infinigen/blob/3a33ea7191a9cece395eb572ee6136643b3c2a80/src/infinigen2/generate.py)，以覆盖本节点描述的功能边界为限；未构建、执行或连接设备。
+- **许可核对：** 固定根 LICENSE 为 BSD-3-Clause；README 另说明部分代码按 CC0 标注，第三方素材仍需单独核对。
+- **实现与复现边界：** V2 generate.py 先解析命名生成器，再由 execute_generators 执行管线；渲染/导出是管线步骤，不是物理接触验证。与早期 Infinigen Nature/Indoors 用法不要混用。

@@ -9,7 +9,7 @@ tags:
   - gaussian-splatting
   - 3d-reconstruction
 status: complete
-updated: 2026-11-05
+updated: 2026-12-12
 related:
   - ./paper-splatsim-gaussian-splatting-sim2real.md
   - ../concepts/embodied-perception-six-spatial-representations.md
@@ -36,6 +36,10 @@ GradSplat 从多视图预测 3D 高斯，并在同一前向过程中根据输入
 | PSNR | Peak Signal-to-Noise Ratio | 图像重建质量指标，越高越好 |
 | SSIM | Structural Similarity Index Measure | 结构相似度指标，越高越好 |
 | LPIPS | Learned Perceptual Image Patch Similarity | 感知距离指标，越低越好 |
+
+## 为什么重要
+
+多视图前馈模型给出高斯后，可以用已知输入视角检查它是否把颜色或形状重建错了。GradSplat 把这一步纳入固定次数的前向细化，而不是重新针对每个场景做任意长的优化。比较这类方法时，应在相同输入视角数与相机信息下同时衡量新视角质量和推理成本。
 
 ## 核心信息
 

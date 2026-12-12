@@ -31,6 +31,8 @@ sources:
   - ../../sources/repos/coowai-rise.md
   - ../../sources/datasets/counterdrive.md
 summary: "RISE（arXiv:2608.20430，酷哇/上交/河海）：驾驶 WAM 的可插拔自适应想象调度——Latent Evaluator + Rollout Gate 逐步 Roll/Stop；CounterDrive 反事实数据已上 HF；COOWAI/RISE 代码 MIT 开源，权重未发。勿与 OpenDriveLab RISE（2602.11075）混淆。"
+original:
+  - ../../sources/papers/rise_adaptive_imagination_arxiv_2608_20430.md
 ---
 
 # RISE：驾驶 WAM 的自适应想象调度

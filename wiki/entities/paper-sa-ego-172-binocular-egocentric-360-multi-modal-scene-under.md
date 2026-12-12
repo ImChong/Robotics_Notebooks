@@ -1,121 +1,108 @@
 ---
 type: entity
-tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
+project_id: paper-sa-ego-172-binocular-egocentric-360-multi-modal-scene-under
+tags: [benchmark, workshop, egocentric-vision, multimodal, awesome-egocentric-vision]
 status: complete
-updated: 2026-10-06
-venue: "ICCV 2025 Workshop"
-summary: "Focuses on binocular/stereo egocentric and 360° panoramic perspectives for multi-modal scene understanding and perception, measuring both first-person views and third-person panoptic views"
+updated: 2026-12-12
+venue: "ICCV 2025 Workshop & Challenge"
+code: https://github.com/x360dataset/x360dataset-kit
+summary: "BinEgo-360 是 ICCV 2025 工作坊暨竞赛，基于 360+x 多模态视频数据，分别评测整段场景分类与时序动作定位。"
 related:
-  - ../entities/awesome-egocentric-vision.md
+  - ./awesome-egocentric-vision.md
   - ../overview/sun-awesome-ego-technology-map.md
-  - ../methods/vla.md
-  - ../methods/imitation-learning.md
-  - ../tasks/manipulation.md
-  - ../tasks/teleoperation.md
+  - ../methods/robot-visual-perception.md
+  - ../methods/visual-representation-learning.md
 original:
-  - ../../sources/papers/sun_awesome_ego_noarxiv_172_binocular-egocentric-360-multi-modal-sce.md
+  - ../../sources/sites/binego-360-challenge-official-audit.md
 sources:
+  - ../../sources/sites/binego-360-challenge-official-audit.md
   - ../../sources/papers/sun_awesome_ego_noarxiv_172_binocular-egocentric-360-multi-modal-sce.md
-  - ../../sources/papers/sun_awesome_ego_catalog.md
-  - ../../sources/repos/awesome-egocentric-vision.md
 ---
 
-# Binocular Egocentric-360 Multi-modal Scene Understanding in the Wild
-
-**Binocular Egocentric-360 Multi-modal Scene Understanding in the Wild** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 172/249** 篇，分组 **Advanced Reasoning & Cutting-edge Advances**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+# BinEgo-360：双目第一视角与全景多模态场景理解 | Binocular Egocentric-360 Multi-modal Scene Understanding in the Wild
 
 ## 一句话定义
 
-Focuses on binocular/stereo egocentric and 360° panoramic perspectives for multi-modal scene understanding and perception, measuring both first-person views and third-person panoptic views
+ICCV 2025 工作坊暨竞赛利用 360+x 的多视角图像和空间音频，在隐藏测试集上分别检查整段场景分类和片段内动作起止定位。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| Ego | Egocentric Vision | 第一人称可穿戴视角感知 |
-| HOI | Hand–Object Interaction | 手–物交互理解 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| VLM | Vision-Language Model | 视觉–语言模型 |
+| 缩写 | 英文全称 | 含义 |
+| --- | --- | --- |
+| CLS | Classification | 每段视频预测一个场景类别 |
+| TAL | Temporal Action Localization | 预测动作类别及起止时间 |
+| tIoU | Temporal Intersection over Union | 预测与真实动作区间的时间交并比 |
+| mAP | Mean Average Precision | 在给定阈值下汇总动作检测精度 |
 
 ## 为什么重要
 
-- Focuses on binocular/stereo egocentric and 360° panoramic perspectives for multi-modal scene understanding and perception, measuring both first-person views and third-person panoptic views
-- 想横向对照同一分组的其他工作，可以从 [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md) 逐条展开。
-- 顺着列表实体 [Awesome Egocentric Vision](../entities/awesome-egocentric-vision.md) 与下方关联的方法 / 任务页，可以接回对应的学习主线。
+一段视频的环境类别和做过的动作不是同一个目标。全景提供外围线索，第一视角保留操作者看到的内容，声音或双耳时差可在画面不完整时补充证据。本挑战是 [机器人视觉感知](../methods/robot-visual-perception.md) 和 [视觉表征学习](../methods/visual-representation-learning.md) 的离线测试，不评估闭环控制。
 
-## 核心信息
+## 核心机制
 
-| 字段 | 内容 |
-|------|------|
-| 编号 | 172/249 |
-| 分组 | Advanced Reasoning & Cutting-edge Advances |
-| 出处 | ICCV 2025 Workshop |
-| 论文 | <https://x360dataset.github.io/BinEgo-360/> |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Focuses on binocular/stereo egocentric and 360° panoramic perspectives for multi-modal scene understanding and perception, measuring both first-person views and third-person panoptic views
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
-
-### 清单定位与阅读导航
+- 组织方使用 360+x 公开数据训练和验证，竞赛评测保留隐藏集。公开数据来源不是 2025 工作坊单独发表的一篇同名论文；底座论文为 *360+x*（CVPR 2024）。
+- 数据卡报告 2,152 段、约 857.9 万帧、67.78 小时；视角包括 360°、正向第三视角和双目/单目第一视角。音频、地理天气、文本均在数据说明中，不等于每条赛道使用全部字段。
+- TAL 输出视频 ID、类别与起止时间；CLS 只输出整段场景类别。两者的分数不能直接比较。
 
 ```mermaid
 flowchart LR
-  LIST["Awesome Egocentric Vision (172/249)<br/>分组: Advanced Reasoning & Cutting-edge Advances"] --> NODE["Binocular Egocentric-360 Multi-modal Scene Unde…<br/>(ICCV 2025 Workshop)<br/>要点: Focuses on binocular/stereo egocentric and 360° panoram…"]
-  NODE --> MAP["Egocentric Vision 技术地图"]
-  NODE --> REL["VLA / 模仿学习 / 操作与遥操作"]
-  NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
+  Data["360+x 训练与验证数据"] --> Encode["按视角和模态选择表征"]
+  Hidden["隐藏测试视频"] --> Encode
+  Encode --> C["整段场景分类：Top-1"]
+  Encode --> T["动作时间区间定位：mAP"]
 ```
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://x360dataset.github.io/BinEgo-360/) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-ego-technology-map.md) 同分组条目。
+| 官方基线 | 指标与结果 |
+| --- | --- |
+| CLS，全视角与模态 | Top-1 80.62% |
+| TAL，TriDet + VAD | tIoU 0.50/0.75/0.95 的 mAP 分别为 27.1、18.7、7.0，三点均值 17.6 |
+
+官方页分别列出赛道获奖者。上述数字是组织者基线，不是获奖方案成绩，也不是底座 360+x 开发集 README 的同口径复测。
+
+## 工程实践与源码运行时序图
+
+核对 [官方入口固定源码](https://github.com/x360dataset/x360dataset-kit/blob/7c40ba7acd8db66d57f293458421c01fd12a3efa/run/TemporalAction/eval.py)。工具包以指定特征和参数加载 TAL 检查点；这是公共开发工具包执行路径，不是 Kaggle 隐藏集服务。未下载数据、未运行 GPU 或上传预测。官方数据注明 CC BY-NC-SA 4.0 及禁止再识别、监控和商业使用。
+
+```mermaid
+sequenceDiagram
+  actor U as 评测者
+  participant E as eval.py
+  participant D as 验证数据加载
+  participant M as 时序动作模型
+  participant A as ANETdetection
+  U->>E: YAML、检查点、模态和模型配置
+  E->>D: make_dataset(test) 与不打乱的批大小 1
+  E->>M: make_meta_arch 加载 state_dict_ema
+  E->>M: valid_one_epoch 预测动作区间
+  alt 本地评测
+    E->>A: 依据标注和 tIoU 阈值汇总
+    A-->>U: mAP
+  else saveonly
+    E-->>U: eval_results.pkl
+  end
+```
+
+## 常见误区与局限
+
+比赛复用 360+x，并不重新定义数据底座；隐藏测试集使公开开发工具不能直接重算比赛基线。两个赛道均为离线感知，不衡量机器人操作。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-ego-technology-map.md) 的 **Advanced Reasoning & Cutting-edge Advances** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+360+x 论文介绍数据建设与多项预训练/评测；BinEgo-360 在其公开数据上组织固定赛道和独立隐藏测试，不用相同名字混淆两者。
 
 ## 结论
 
-**这一页能给你的是「Binocular Egocentric-360 Multi-modal Scene Understanding in the Wild」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-- 可确证的只有清单坐标：分组 **Advanced Reasoning & Cutting-edge Advances**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
-
-## 工程实践
-
-- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
-
-### 源码运行时序图
-
-**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
-
-## 常见误区与局限
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
-
-## 关联页面
-
-- 列表实体：[Awesome Egocentric Vision](../entities/awesome-egocentric-vision.md)
-- 技术地图：[Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md)
-- 方法/任务：[vla.md](../methods/vla.md)、[manipulation.md](../tasks/manipulation.md)
-
-## 参考来源
-
-- [`sources/papers/sun_awesome_ego_noarxiv_172_binocular-egocentric-360-multi-modal-sce.md`](../../sources/papers/sun_awesome_ego_noarxiv_172_binocular-egocentric-360-multi-modal-sce.md) — 本条目策展摘录
-- [`sources/papers/sun_awesome_ego_catalog.md`](../../sources/papers/sun_awesome_ego_catalog.md) — 列表总表
-- [`sources/repos/awesome-egocentric-vision.md`](../../sources/repos/awesome-egocentric-vision.md)
-- 论文：<https://x360dataset.github.io/BinEgo-360/>
+结合全景、第一视角和空间声音的表现应按赛道分别报告，不能用场景分类准确率替代时序区间定位精度。
 
 ## 推荐继续阅读
 
-- [Awesome Egocentric Vision 仓库](https://github.com/sun254667/awesome-egocentric-vision)
-- [原文](https://x360dataset.github.io/BinEgo-360/)
+- [组织方竞赛主页](https://x360dataset.github.io/BinEgo-360/)
+- [CVPR 2024 数据底座论文](https://openaccess.thecvf.com/content/CVPR2024/html/Chen_360x_A_Panoptic_Multi-modal_Scene_Understanding_Dataset_CVPR_2024_paper.html)
+
+## 关联页面与参考来源
+
+- [官方挑战赛规则、结果及技术核对](../../sources/sites/binego-360-challenge-official-audit.md)
+- [Awesome Egocentric Vision](./awesome-egocentric-vision.md) 清单第 172 项
+- [机器人视觉感知](../methods/robot-visual-perception.md) · [视觉表征学习](../methods/visual-representation-learning.md)

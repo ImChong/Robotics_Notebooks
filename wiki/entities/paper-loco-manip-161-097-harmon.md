@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, humanoid, text-to-motion, vlm, loco-manipulation, ut-austin, nvidia, language-conditioning]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
+project_id: harmon
 arxiv: "2410.12773"
 venue: "arXiv 2024"
 related:
@@ -13,6 +14,7 @@ related:
   - ./protomotions.md
   - ./paper-bfm-17-maskedmimic.md
   - ./paper-simplerenv-real2sim-eval.md
+original: ../../sources/papers/harmon_arxiv_2410_12773.md
 sources:
   - ../../sources/papers/harmon_arxiv_2410_12773.md
   - ../../sources/sites/harmon-ut-austin-rpl.md
@@ -99,7 +101,9 @@ flowchart LR
 
 ## 评测与指标
 
-- 论文与项目页以 **定性视频**（仿真 before/after VLM、真机跟做、手语）为主；本库未搬运 Table 级 sim 数字。
+- **Fig. 4 人评：** 约 50 条来自 HumanML3D 和模型补充的文本，评价的是仿真渲染视频中的头/手指、手臂、全身协调与文字是否匹配。正文引言的 86.7% 指评审偏好，不是任务成功率、真机通过率或安全验证。
+- **附录 B 的 Table 1** 是同一评测集子集上的可多选偏好调查，Harmon 得 53.3%，更灵活的编辑原语得 55.6%；与前述主评测分母不同。
+- **真机**：Fourier GR1 展示舞蹈、手势等动作；不是同一视频人评协议，也不代表手语识别准确率。
 - 161 篇清单 **#097/161** 归类：**04 生成式运动、语言控制与轨迹规划**。
 
 ## 与其他工作对比

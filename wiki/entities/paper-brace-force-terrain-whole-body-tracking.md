@@ -3,7 +3,7 @@ type: entity
 project_id: brace-force-terrain-whole-body-tracking
 tags: [paper, humanoid, whole-body-control, motion-tracking, force-control, terrain-adaptation, unitree]
 status: complete
-updated: 2026-10-09
+updated: 2026-12-12
 arxiv: "2610.07052"
 project: https://multiplylabs.github.io/brace/
 related:
@@ -12,6 +12,7 @@ related:
   - ../concepts/terrain-adaptation.md
   - ../methods/imitation-learning.md
   - ../overview/frontier-humanoid-quadruped-2026-10-05-10-09.md
+original: ../../sources/papers/brace_arxiv_2610_07052.md
 sources:
   - ../../sources/papers/brace_arxiv_2610_07052.md
   - ../../sources/sites/brace-project.md
@@ -39,6 +40,10 @@ summary: "BRACE 将平地人体参考先按地形与命令手部 wrench 做解�
 | CoM | Center of Mass | 为反作用力配置躯干支撑的质心参考 |
 | G1 | Unitree G1 Humanoid | 论文验证的人形平台 |
 
+## 为什么重要
+
+只跟踪平地上的运动参考时，地形高度变化和末端发力会改变可达姿态；BRACE 把任务约束写入参考，再蒸馏为仅依据本体信号执行的学生策略。
+
 ## 核心信息
 
 | 项目 | 内容 |
@@ -49,7 +54,7 @@ summary: "BRACE 将平地人体参考先按地形与命令手部 wrench 做解�
 | 项目页 | [BRACE](https://multiplylabs.github.io/brace/) |
 | 代码状态 | 项目页 README 说明代码仓库链接待就绪；发现的 [multiplylabs/brace](https://github.com/multiplylabs/brace) 是网页源码项目，不是算法训练/部署实现 |
 
-## 方法流程
+## 核心原理与流程
 
 1. **地形适配。** 根据局部高度调整足端落点和根部高度、足部朝向，再通过 IK 得到地形适配参考。
 2. **力参考适配。** 对 force-exertion 模式，先检查手臂 effort limits，再为产生目标 wrench 引入手部 lead，并修正 CoM/CoP 支撑变化。
@@ -73,6 +78,9 @@ flowchart TB
 ```
 
 ## 实验与评测
+
+**版本核对与口径：** 最高测试负荷或指令下，作者报告相对最佳对照的全局跟踪误差平均降低 40%，成功率平均高 18.25 个百分点；这不是所有载荷的均值，也不是力跟踪误差降幅。六维 wrench 属于参考修正描述，部署不直接测力或地形高度图，不能把仿真教师的观测作为学生接口。
+
 
 - **机器人：** Unitree G1；论文同时报告仿真和真实机器人实验。
 - **任务类型：** 力施加（如推车、插入注射器、转动绞盘）与力补偿（如承载/抵抗外力），并在坡面或不平地形上继续跟踪。
@@ -111,6 +119,10 @@ flowchart TB
 5. 项目页源码仓并非 BRACE 算法实现，不要据此宣称控制代码已开源。
 
 ## 关联页面
+
+- [相关方法](../methods/whole-body-motion-tracking.md)
+- [对应任务](../tasks/loco-manipulation.md)
+
 
 - [Whole-Body Control](../concepts/whole-body-control.md) — 全身控制任务组合与下游执行器
 - [Humanoid Locomotion](../tasks/humanoid-locomotion.md) — 地形与全身移动基准

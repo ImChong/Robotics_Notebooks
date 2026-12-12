@@ -2,12 +2,14 @@
 type: entity
 tags: [paper, humanoid, wheeled, retargeting, hit]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
+project_id: morphology-aware-retargeting-wheeled-humanoid
 arxiv: "2609.11357"
 related:
   - ../tasks/loco-manipulation.md
   - ./paper-umr-unified-motion-retargeting.md
   - ../tasks/hybrid-locomotion.md
+original: ../../sources/papers/morphology_aware_retargeting_wheeled_humanoid_arxiv_2609_11357.md
 sources:
   - ../../sources/papers/morphology_aware_retargeting_wheeled_humanoid_arxiv_2609_11357.md
 summary: "Morphology-Aware Retargeting（arXiv:2609.11357）：lower body to 3-wheel base + planar torso; morphology-aware differential IK; 21-dim BaseDecode policy；截至入库日未见官方代码。"
@@ -69,6 +71,9 @@ flowchart LR
 
 ## 实验与评测
 
+**版本核对与口径：** 表 V 的 GMR 使用 G1，其他方法使用 R1 Pro，因此作者只把它当参考而不排名。转向治理的表 VI 协议使用平均约 8 m 路径、0.02 s 控制周期；R1 Pro 的封闭级联控制接口使本文策略未实际迁移到该硬件。
+
+
 重定向误差、任务成功率；轮式人形 loco-manipulation 演示。
 
 ## 结论
@@ -93,6 +98,10 @@ flowchart LR
 三轮模型与特定硬件绑定；动态跳跃类动作不适用。
 
 ## 关联页面
+
+- [相关方法](../methods/robot-motion-retargeting-workflow.md)
+- [对应任务](../tasks/loco-manipulation.md)
+
 
 - [loco-manipulation](../tasks/loco-manipulation.md)
 - [./paper-umr-unified-motion-retargeting.md](./paper-umr-unified-motion-retargeting.md)

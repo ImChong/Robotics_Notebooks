@@ -1,5 +1,11 @@
 # VLAct（表征中心 VLA 持续预训练）
 
+- **原文版本：** [arXiv:2608.27550v2 PDF](https://arxiv.org/pdf/2608.27550v2)
+- **核对范围：** 37 页原文；重点 §2–5、真机附件 J、表 11 数据混合消融及局限 K。
+- **通读：** 已完成
+
+**复核要点：** 附录表 11 给相同训练混合增加 2 万条筛选后的 RealOmin UMI 轨迹，LIBERO-Plus 从 82.6 到 83.7；不是所有异构轨迹都已验证。
+
 > 来源归档（ingest）
 
 - **标题：** Beyond Data Scaling: Representation-Centric Continued Pre-training for Vision-Language-Action Models

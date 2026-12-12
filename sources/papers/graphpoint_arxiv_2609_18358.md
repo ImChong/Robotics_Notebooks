@@ -21,3 +21,13 @@
 **对 wiki 的映射**
 
 - [paper-graphpoint](../../wiki/entities/paper-graphpoint.md)
+
+## 版本化原文复核
+
+- **原文：** <https://arxiv.org/pdf/2609.18358v2>
+- **核对范围：** §III–V、表 I–V 的受控任务与停止信号消融。
+- **通读：** 已完成
+
+复现固定初始场景并仅改变语义因素，分别报告 CoMani-Mod 的 SR、CoMani-Act 的动作一致成功率和 CoMani-Seq 的进度及成功；用 oracle 进度的 ES 与自己预测切换的 SS 做成两列。
+
+表 II 中 OOD 修饰词 SR 为 80.0%（DP3 57.2%）；表 III 换成动作一致口径，GraphPoint 是 OOD 68.9%、ID 90.5%，同表 π₀.₅ 是 57.8%、97.6%。并非所有拆分都领先。

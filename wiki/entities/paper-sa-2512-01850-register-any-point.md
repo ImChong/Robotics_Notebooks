@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, slam, 3d-reconstruction, stanford]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2512.01850"
 venue: "ECCV 2026"
 code: https://github.com/PRBonn/RAP
@@ -11,6 +11,7 @@ related:
   - ../methods/lidar-odometry-fusion.md
   - ../methods/lingbot-map.md
   - ../entities/paper-lingbot-map.md
+original: ../../sources/papers/register_any_point_rap_arxiv_2512_01850.md
 sources:
   - ../../sources/papers/register_any_point_rap_arxiv_2512_01850.md
   - ../../sources/sites/register-any-point.md
@@ -69,6 +70,8 @@ flowchart LR
     F --> G[各视角变换矩阵]
 ```
 
+§3.3 的 rigidity forcing 是在积分步内将每个视角的点位移投影至刚体对齐；恢复相对变换时用原始点的对应关系，和传统先找跨视角对应、再跑位姿图不是同一阶段。规范化包括以给定参考视角和共同尺度处理不同输入，模型不是测绝对世界坐标。
+
 ## 评测与指标
 
 - **RegX benchmark：** 作者在 RegX 上系统评测 indoor/outdoor、LiDAR/RGB-D 等跨模态配准，RAP 在多项指标上优于传统与 learning-based 基线。
@@ -124,12 +127,12 @@ sequenceDiagram
     SVD-->>Dev: 各视角变换矩阵
 ```
 
-运行时节点对齐 `PRBonn/RAP` README 中的安装与评测脚本。
+运行时按 [876d48d 固定快照](https://github.com/PRBonn/RAP/tree/876d48dda5ea6003911ce4b3ac43b4ac085e9502) 的 README 和 demo.py 静态核对；入口读取点云、按尺度设置体素采样，Hydra 传入刚性投影（默认开）和采样步数等选项，再调用配置模型写出对齐点云或姿态。未运行权重。
 
 ## 局限与风险
 
 - 论文设定与真实机器人传感器噪声、标定误差、算力预算可能存在差距。
-- 权重与训练数据规模较大，边缘设备需评估推理延迟。
+- 表 2 A5000 多视角基准约 8.9 秒/样本，图 5 不含 I/O、两视角时也未快于若干传统方案。附录 D.4 对长序列按 2 秒或 10 秒间隔下采样，再批量配准，不是将数千帧一次送入注意力；已对齐同一环境而非验证随时间变形。
 
 ## 关联页面
 

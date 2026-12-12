@@ -1,5 +1,8 @@
 # Scaling Rough Terrain Locomotion with Automatic Curriculum Reinforcement Learning（arXiv:2601.17428）
 
+- **核对范围：** [arXiv 2601.17428v1 PDF](https://arxiv.org/pdf/2601.17428v1)，共 8 页；核对§I–V、图 1–10、表 I–III、附录及参考文献。
+- **通读：** 已完成
+
 > 来源归档（ingest · 一手论文）
 
 - **标题：** Scaling Rough Terrain Locomotion with Automatic Curriculum Reinforcement Learning
@@ -80,3 +83,9 @@
   year={2026}
 }
 ```
+
+## 复核补记 · 2026-12-12
+
+- 图 9 的 600 个任务用回合存活超过 900 步，且前进与偏航跟踪误差均低于 30% 定义成功；附带奖励比较限定在该法 3,000 迭代时判定成功的集合。
+- 实机由蒸馏后的 LSTM/MLP 学生读取重建高度图，ANYmal D 平地至 3.0 m/s、复杂地形至 2.5 m/s。实机前端和课程采样贡献应分别比较。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-lp-acrl-scaling-rough-terrain-locomotion.md)。

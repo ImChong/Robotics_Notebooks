@@ -13,6 +13,8 @@ related:
   - ../overview/hub-embodied-eval-benchmark.md
   - ./paper-irwoz-2.md
   - ../overview/open-source-reproducibility-9-papers-technology-map.md
+original:
+  - ../../sources/papers/failbench_arxiv_2609_03611.md
 sources:
   - ../../sources/papers/failbench_arxiv_2609_03611.md
   - ../../sources/sites/failbench.md
@@ -67,6 +69,8 @@ flowchart TB
 
 ## 评测
 
+**原文证据核对：** Gemini 3 Flash 在 13 个双类别子集的宏平均平衡准确率 0.773，裁剪后 0.797（223 修复、160 反转）；微平均另含只有失败样本的 reflect，不可互换。
+
 | 发现 | 数字 / 读法 |
 |------|-------------|
 | 最好模型 | mean balanced accuracy **0.77** |
@@ -92,6 +96,8 @@ flowchart TB
 
 ## 工程实践
 
+监控器应同时报告各子集的误报和漏报；用裁剪前后配对错误集合而非只看平均。
+
 | 项 | 建议 |
 |----|------|
 | 何时引用 | 计划用 VLM 做成功判定、过滤或重试 |
@@ -99,6 +105,8 @@ flowchart TB
 | 选型 | 对照 [评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) |
 
 ## 局限与风险
+
+标注是每次执行的成功/失败二值，不评价预判失败、归因或中途进度；未使用力矩和音频。
 
 - **复现材料未齐** — 项目页按钮占位。
 - **标签异构** — 保留原始 outcome 带来可比性，也带来定义漂移。
@@ -120,6 +128,10 @@ flowchart TB
 - [具身评测基准选型闭环（枢纽）](../overview/hub-embodied-eval-benchmark.md)
 - [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 本页「证据类型决定上限」即感知栈①层模态选型的下游后果：物体运动视觉可见故判定接近饱和，接触装配纯视觉不可观测故接近随机
 - [开源可复现性 9 篇地图](../overview/open-source-reproducibility-9-papers-technology-map.md)
+
+## 核心原理
+
+模型以任务指令和录制视频判二值结果；局部化模块提供裁剪关注区域，检测器据此复判，不能把它视为实时救错策略。
 
 ## 参考来源
 

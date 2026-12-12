@@ -2,7 +2,9 @@
 type: entity
 tags: [paper, motion-retargeting, deep-learning, flow-matching, vq-vae, humanoid, gatech]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
+original:
+  - ../../sources/papers/moreflow_arxiv_2509_25600.md
 arxiv: "2509.25600"
 venue: "arXiv 2025 · ICLR 2026 submitted"
 summary: "MoReFlow 用各角色 VQ-VAE motion tokenizer + conditional flow matching 无配对对齐潜空间，实现可逆、可条件的跨形态运动重定向；相对 GAN 式无监督更稳，覆盖人形与四足。"
@@ -21,7 +23,7 @@ sources:
 
 # MoReFlow
 
-**MoReFlow**（*MoReFlow: Motion Retargeting Learning through Unsupervised Flow Matching*，arXiv:[2509.25600](https://arxiv.org/abs/2509.25600)，[项目页](https://dnjsxor999.github.io/projects/MoReFlow/MoReFlow.html)）是 Georgia Tech 提出的 **无配对跨角色运动重定向** 框架：先把各 embodiment 的运动序列 token 化到独立 VQ-VAE codebook，再用 **flow matching** 学习 codebook 之间的对应，推理时 ODE 积分 + 目标 decoder 重建。
+**MoReFlow**（*MoReFlow: Motion Retargeting Learning through Unsupervised Flow Matching*，arXiv:[2509.25600v1](https://arxiv.org/abs/2509.25600v1)，[项目页](https://dnjsxor999.github.io/projects/MoReFlow/MoReFlow.html)）是 Georgia Tech 提出的 **无配对跨角色运动重定向** 框架：先把各 embodiment 的运动序列 token 化到独立 VQ-VAE codebook，再用 **flow matching** 学习 codebook 之间的对应，推理时 ODE 积分 + 目标 decoder 重建。
 
 ## 一句话定义
 
@@ -86,10 +88,10 @@ flowchart LR
 |------|------------------------|----------|
 | 形态覆盖 | SMPL 人形、**Booster T1**（512×512 codebook）、**Spot 四足**（256×256）——含异构形态，不只人形间 | 覆盖广度 |
 | 动作类型 | locomotion、arm motion、可控条件生成、**chain-reversal**（反向重定向） | 能力清单 |
-| 相对 GAN 式无监督 | flow matching 的分布对齐 **更稳定** | 定性对照 |
-| 相对手写 IK 约束 | 任务条件更灵活（local style / world-frame alignment 可注入） | 定性对照 |
+| 定量对照 | §4.4 表 1：MoReFlow 对 locomotion / upper-body 的 FID 为 33.1 / 38.9；比 WtD 的 42.4 / 75.0 和 ACE 的 51.7 / 60.8 更低 | 原论文评测，非真机 |
+| 自然度 NAT | MoReFlow locomotion / upper-body 为 89.6% / 92.9%；WtD 87.2% / 82.2%，ACE 80.8% / 84.1% | 论文运动自然度指标，不是任务成功率 |
 
-> **读法警告：** 截至 **2026-09-07**，公开材料是 **arXiv + 项目页 demo 视频**，**没有与 IK / GAN / 其他神经重定向方法的统一量化对照表**。「比 GAN 更稳」「比 IK 更灵活」都是 **定性主张**，不是基准分数。可逆性与条件耦合是框架 **能力**，其真机可用性（足滑、穿模、限位）尚未见评测。
+> **读法警告：** 表 1 比较的是 WtD 和 ACE，并未比较通用 IK 或实机任务成功率。§5 指明每对源/目标角色需训练对应 flow；反向积分或串联已有映射不等于一个模型可直接覆盖任意机体。
 
 ## 与其他工作对比
 
@@ -101,15 +103,15 @@ flowchart LR
 | [AdaMorph](./paper-adamorph-unified-motion-retargeting.md) | 2 · DL | 是（12 机种联合训练） | 加一组 robot prompt + output adapter，共享 decoder | 同路线主要对照：**一个模型服务多拓扑** vs **每角色一套 tokenizer** |
 | [Human2Humanoid](./human2humanoid.md) | 2 · DL | 是 | 重训 | 更早的一支，已用于真机遥操作；MoReFlow 尚无真机结果 |
 | GAN 式无监督对齐 | 2 · DL | 否 | 重训 | 本文的直接前身，论文主张 flow matching **训练更稳** |
-| [GMR](../methods/motion-retargeting-gmr.md) / [NMR](../methods/neural-motion-retargeting-nmr.md) | 1 · IK | 否 | 写约束 / 配置 | 实时可解释；见 [GMR vs NMR vs ReActor 对比](../comparisons/gmr-vs-nmr-vs-reactor.md)。MoReFlow 推理走 ODE 积分，**难满足高频遥操作** |
+| [GMR](../methods/motion-retargeting-gmr.md) / [NMR](../methods/neural-motion-retargeting-nmr.md) | 1 · IK | 否 | 写约束 / 配置 | 实时可解释；见 [GMR vs NMR vs ReActor 对比](../comparisons/gmr-vs-nmr-vs-reactor.md)。MoReFlow 推理走 ODE 积分，需测量端到端延迟后才可判断能否满足高频遥操作 |
 | [OmniRetarget](./paper-hrl-stack-03-omniretarget.md) / [DynaRetarget](../methods/dynaretarget-sbto-motion-retargeting.md) / [ReActor](../methods/reactor-physics-aware-motion-retargeting.md) | 3 · 物理 | — | — | **下游而非竞争**：MoReFlow 原生不建模 foot contact 与物体交互，接触密集任务须接这些后端 |
 
-**选型读法：** MoReFlow 的独特位置是「**多机种覆盖成本**」——不需要为每对角色准备配对动作。代价是 **离线取向**（ODE 积分延迟）与 **物理无保证**。适合 **离线构建跨形态数据集**，不适合实时遥操；后者仍看 [GMR](../methods/motion-retargeting-gmr.md)。**代码待发布**，当前不构成可落地选项。
+**选型读法：** MoReFlow 的独特位置是「**多机种覆盖成本**」——不需要为每对角色准备配对动作。代价是 **离线取向**（ODE 积分延迟）与 **物理无保证**。适合 **离线构建跨形态数据集**，不能据此认定达到实时遥操控制预算；后者可对照 [GMR](../methods/motion-retargeting-gmr.md)。**代码待发布**，当前不构成可落地选项。
 
 ## 局限与风险
 
-- **开源状态：** 截至 2026-09-07 项目页 **无 GitHub** → 复现需等官方发布或自实现。
-- **推理延迟：** 深度学习路线普遍难满足高频遥操作；更适合离线数据集构建。
+- **开源状态：** 截至 2026-12-12 项目页 **无 GitHub** → 复现需等官方发布或自实现。
+- **推理延迟：** v1 未给真机遥操控制循环的端到端延迟。应实测窗口缓冲、积分及解码总延迟。
 - **物理接触：** 原生不建模 foot contact / 物体交互；复杂 loco-manipulation 需接 [OmniRetarget](./paper-hrl-stack-03-omniretarget.md) 或 [ReActor](../methods/reactor-physics-aware-motion-retargeting.md) 类后端。
 
 ## 源码运行时序图

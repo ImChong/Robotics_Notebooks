@@ -16,6 +16,8 @@ related:
 sources:
   - ../../sources/sites/mcap-spec.md
   - ../../sources/repos/mcap-log-format.md
+original:
+  - ../../sources/sites/mcap-spec.md
 ---
 
 # MCAP

@@ -2,7 +2,7 @@
 type: entity
 tags: ["paper", "survey", "perception", "sensor-fusion", "embodied-ai", "tsinghua", "ustc"]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 arxiv: "2506.19769"
 venue: "arXiv 2025"
 summary: "MSFP Survey：任务无关梳理具身 AI 多传感器融合感知的四条技术轴（多模态/多智能体/时间序列/MM-LLM），便于按融合粒度与实时性选型。"
@@ -13,6 +13,9 @@ related:
   - ./paper-ultra-fusion-multi-sensor-slam.md
   - ../methods/object-detection.md
   - ../overview/navigation-slam-autonomy-stack.md
+project_id: msfp-embodied-ai-survey
+original:
+  - ../../sources/papers/msfp_survey_arxiv_2506_19769.md
 sources:
   - ../../sources/papers/msfp_survey_arxiv_2506_19769.md
   - ../../sources/blogs/wechat_embodied_heart_msfp_survey_tsinghua_2026-09-22.md
@@ -20,7 +23,7 @@ sources:
 
 # MSFP Survey（具身 AI 多传感器融合感知）
 
-**MSFP Survey**（*A Survey of Multi-sensor Fusion Perception for Embodied AI: Background, Methods, Challenges and Prospects*，Ruan et al.，[arXiv:2506.19769](https://arxiv.org/abs/2506.19769)，清华 / USTC / 合工大）从 **任务无关** 视角系统梳理具身 AI 中的 **多传感器融合感知（MSFP）**。本页为知识库独立详情节点（编译自 arXiv 摘要、公众号导读与公开元数据，非原文镜像）。
+**MSFP Survey**（*A Survey of Multi-sensor Fusion Perception for Embodied AI: Background, Methods, Challenges and Prospects*，Ruan et al.，[arXiv:2506.19769](https://arxiv.org/abs/2506.19769)，清华 / USTC / 合工大）从 **任务无关** 视角系统梳理具身 AI 中的 **多传感器融合感知（MSFP）**。本页为知识库独立详情节点（核对 arXiv v1 论文，附公众号导读作补充）。
 
 ## 一句话定义
 
@@ -62,57 +65,22 @@ sources:
 | **多模态融合** | 相机 + LiDAR + 雷达如何对齐特征 | 点 / 体素 / 区域 / 多级 | PointPainting、TransFusion、EPNet++ |
 | **多智能体融合** | 遮挡/远距时如何借邻居传感补盲 | 中间特征交换、通信调度 | CoBEVT、V2VNet、HM-ViT、How2Com |
 | **时间序列融合** | 单帧不足时如何利用历史 | 密集 / 稀疏 / 混合 BEV query | BEVFormer、StreamPETR、UniAD |
-| **MM-LLM 融合** | 语言推理如何接入 3D 感知 | 视觉-语言 / 视觉-LiDAR-语言 | DriveVLM、OmniDrive、LiDAR-LLM |
+| **MM-LLM 融合** | 语言推理如何接入 3D 感知 | 视觉-语言 / 视觉-LiDAR-语言 | X-Driver、MAPLM、LiDAR-LLM |
 
 ### 流程总览
 
 ```mermaid
-flowchart TB
-  subgraph sensors [多模态传感]
-    CAM[Camera]
-    LID[LiDAR]
-    RAD[Radar]
-    IMU[IMU]
-  end
-
-  subgraph axis1 [轴1: 多模态融合]
-    P[点级]
-    V[体素级]
-    R[区域级]
-    M[多级]
-  end
-
-  subgraph axis2 [轴2: 多智能体]
-    V2X[V2X / 协作 BEV]
-  end
-
-  subgraph axis3 [轴3: 时间序列]
-    DQ[密集 query]
-    SQ[稀疏 query]
-    HQ[混合 query]
-  end
-
-  subgraph axis4 [轴4: MM-LLM]
-    VL[视觉-语言]
-    VLL[视觉-LiDAR-语言]
-  end
-
-  subgraph tasks [下游感知任务]
-    DET[2D/3D 检测]
-    SEG[语义分割]
-    DEP[深度估计]
-    OCC[占用预测]
-  end
-
-  sensors --> axis1
-  axis1 --> axis3
-  axis2 --> axis3
-  axis3 --> tasks
-  axis1 --> axis4
-  axis4 --> tasks
+flowchart LR
+    A[具身智能体] --> S[传感器与数据]
+    S --> F[感知建模]
+    F --> T[检测、分割等下游任务]
+    M[多模态：点、体素、区域、多级] -.分类维度.-> F
+    C[多智能体：交换、压缩及融合] -.分类维度.-> F
+    H[时序：稠密、稀疏、混合查询] -.分类维度.-> F
+    L[多模态语言模型：视觉语言、视觉点云语言] -.分类维度.-> F
 ```
 
-模块边界以原文 taxonomy 为准；上图固定 **四条轴 → 感知任务** 的阅读骨架。
+实线概括原文图 1；虚线是 §§III–VI 的四个分类维度，不表示每个系统必须依次经过四种融合。
 
 ### 背景层（文内覆盖）
 
@@ -125,7 +93,7 @@ flowchart TB
 | 选型维度 | 建议读法 |
 |----------|----------|
 | **融合粒度** | 点级对齐成本高、细节好；体素/区域级更适合实时 BEV；多级融合鲁棒但算力大 |
-| **时序范式** | 闭环低延迟优先 **稀疏 query**（StreamPETR/Sparse4D）；离线/多任务可用 **混合 query**（UniAD） |
+| **时序范式** | 表 IV 的 **稀疏 query** 将算力集中到关注区域；**混合 query** 兼顾稠密表征与稀疏目标。部署前仍要在同一硬件和帧率预算下实测 |
 | **协作感知** | 带宽受限时学 **何时/与谁通信**（When2Com/How2Com），而非全量特征广播 |
 | **MM-LLM** | 可解释规划有价值，但 **点云-文本对齐** 与延迟是部署主瓶颈；常借 BEV 投影或 Q-Former 桥接 |
 | **与状态估计分工** | MSFP 产出 **语义/几何感知**；[Sensor Fusion](../concepts/sensor-fusion.md) 产出 **位姿/速度/接触** — 栈内勿混为一谈 |

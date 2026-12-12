@@ -13,6 +13,8 @@ sources:
   - ../../sources/repos/rerun-io.md
   - ../../sources/sites/rerun-io.md
 summary: "Rerun 是面向机器人与 Physical AI 的多模态数据层，提供 SDK、Viewer、MCAP/URDF 导入、时间轴回放、查询和训练数据整理能力。"
+original:
+  - ../../sources/repos/rerun-io.md
 ---
 
 # Rerun
@@ -130,6 +132,9 @@ sequenceDiagram
 - Rerun Hub 是商业化服务；开源 SDK 与 Viewer 可单独使用，但团队级目录、存储和访问能力需区分产品边界。
 
 ## 关联页面
+
+- [机器人学习数据管道](../methods/robot-learning-data-pipelines.md)：按相机、状态、指令多条序列保存时间与采样语义。
+- [机器人软件系统集成](../methods/robot-software-integration.md)：先在回环中比较事件与记录时间，再用查看器诊断。
 
 - [ROS 2 基础](../concepts/ros2-basics.md) — topic、时间戳与 bag 的中间件语义。
 - [MCAP 日志格式](./mcap-log-format.md) — 离线多通道日志入口与格式边界。

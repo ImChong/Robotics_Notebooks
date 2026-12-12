@@ -4,13 +4,15 @@ tags:
   - paper
   - humanoid
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.36546"
 project_id: reach-humanoid-crawling-confined-space
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
+original:
+  - ../../sources/papers/reach-humanoid-crawling-confined-space_arxiv_2610_36546.md
 sources:
   - ../../sources/papers/reach-humanoid-crawling-confined-space_arxiv_2610_36546.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
@@ -19,7 +21,7 @@ summary: "REACH：面向可适应狭窄空间穿越的分层强化学习人形�
 
 # REACH：面向可适应狭窄空间穿越的分层强化学习人形爬行框架
 
-**REACH**（*REACH: An RL-based Hierarchical Humanoid Crawling Framework for Adaptable Confined Space Traversal*，[arXiv:2610.36546](https://arxiv.org/abs/2610.36546)）收录于 senlanke「具身运控lab」10-26–10-30 前沿论文动态（人形/四足）。本页依据**周报条目 + arXiv 摘要页**整理，流程图依据论文方法部分（见参考来源），未逐页核对实验数字；指标与结论以论文为准。
+**REACH**（*REACH: An RL-based Hierarchical Humanoid Crawling Framework for Adaptable Confined Space Traversal*，[arXiv:2610.36546](https://arxiv.org/abs/2610.36546)）收录于 senlanke「具身运控lab」10-26–10-30 前沿论文动态（人形/四足）。本页已对照论文全文复核，周报作为发现入口。
 
 ## 一句话定义
 
@@ -103,6 +105,14 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限与风险
+
+图 5 的每个起/落转换方向为 25 次，虚线柱对应定型策略不改动上 G1，其余消融在 MuJoCo；图 4 的误差四分位是描述统计。
+
+## 工程实践
+
+规划接口决策地形相对高度与速度，低层的爬行、行走及转换策略是分开的。低跟踪误差不一定表示有前进：作者指出某些爬行消融没有课程进展。低净空演示不是通用未知狭窄空间保证。
 
 ## 关联页面
 

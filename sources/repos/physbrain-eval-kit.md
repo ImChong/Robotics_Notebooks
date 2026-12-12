@@ -56,3 +56,7 @@ bash scripts/eval_qwen3vl.sh \
 
 - 实体页：[PhysBrain](../../wiki/entities/paper-sa-2512-16793-physbrain-human-egocentric-data-as-a-bridge-from.md)
 - 方法交叉：[VLA](../../wiki/methods/vla.md)
+
+## 2026-12-12 固定快照复核
+
+- [cf9bf309c790ad0502708b25b2a8892b85da96a2](https://github.com/DeepCybo-PhysAI/PhysBrainEvalKit/tree/cf9bf309c790ad0502708b25b2a8892b85da96a2) 静态核对 `scripts/eval_qwen3vl.sh` 和 `scripts/benchmark_registry.py`：dry-run 直接调用单 worker 打印计划；通常运行先持有输出目录启动锁，分槽按 GPU 加载，全部 ready 后才进入评测。注册表为 28 项默认非裁判评测，不含 Ego3D。未运行模型，未检查服务器端计费或训练系统。

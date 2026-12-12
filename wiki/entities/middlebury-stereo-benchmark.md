@@ -2,7 +2,7 @@
 type: entity
 tags: [benchmark, stereo-matching, middlebury, computer-vision]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 related:
   - ../methods/stereo-matching-foundation-models.md
   - ./eth3d-stereo-benchmark.md
@@ -10,66 +10,76 @@ related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
 sources:
   - ../../sources/sites/middlebury_stereo_benchmark.md
-summary: "Middlebury Stereo V3：经典立体匹配评测；S²M²、FoundationStereo、Selective-Stereo 等常在此对比。"
+summary: "Middlebury Stereo V3：30 对双目图像；训练集公开真值；可提交不同分辨率但官方统一全分辨率评分。"
 original: ../../sources/sites/middlebury_stereo_benchmark.md
 ---
 
 # Middlebury Stereo Evaluation
 
-**Middlebury Stereo** [V3 评测](https://vision.middlebury.edu/stereo/eval3/) 是立体匹配领域 **历史最久** 的公开基准之一，实验场景受控、GT 精细，广泛用于比较 **亚像素视差** 算法。[S²M²](https://github.com/junhong-3dv/s2m2)、**FoundationStereo**、**Selective-Stereo** 等论文常报 Middlebury 成绩。
+**Middlebury Stereo V3** [官方评测](https://vision.middlebury.edu/stereo/eval3/) 比较高分辨率两视图左目视差。15 对训练和 15 对测试图像；不是 Middlebury 多视图重建评测。
 
 ## 一句话定义
 
-**立体匹配领域的「经典考场」——场景多样但规模小于现代驾驶/合成大数据基准。**
+**以高分辨率校准立体对和左目视差真值为基础，在不同掩码及稀疏/稠密口径下测像素误差。**
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
-| MVS | Multi-View Stereo | Middlebury 亦含 MVS 评测（与 two-view stereo 不同轨） |
-| RMSE | Root Mean Square Error | 部分 Middlebury 指标 |
+| PFM | Portable Float Map | 左目浮点视差存储格式 |
+| RMS | Root Mean Square | 像素视差误差的均方根 |
 | bad | Bad Pixel Percentage | 误差超阈值像素占比 |
 
 ## 为什么重要
 
-- 为Middlebury Stereo Evaluation研究与工程实践提供明确的方法基线、系统边界与可复现参考。
-- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+真实双目标定并不完美。部分样例有残余垂直视差，另有曝光、光照变化；在高度理想化的极线对齐数据上表现好，不代表这些场景上同样稳健。
 
 ## 核心信息
 
 | 字段 | 内容 |
-|------|------|
-| **官网** | <https://vision.middlebury.edu/stereo/> |
-| **V3 评测** | <https://vision.middlebury.edu/stereo/eval3/> |
+| --- | --- |
+| [协议](https://vision.middlebury.edu/stereo/eval3/MiddEval3-newFeatures.html) | 左目浮点 PFM；F/H/Q 均可提交，官方总按全分辨率计算 |
+| [数据与 SDK](https://vision.middlebury.edu/stereo/submit3/) | 15+15 对；只公开训练真值；本地 SDK 可评训练集 |
+| 排名口径 | 默认 bad2.0、nonocc；可切换 dense/sparse 以及 all；总结果为按权重合成的指标值，而非平均名次 |
+
+## 核心机制
+
+半分辨率、四分之一分辨率的预测需适配全分辨率坐标和视差尺度；稀疏输出与稠密输出分别解释。官方协议对三个旧场景做整数视差舍入，并按各自已知视差上限裁剪。
 
 ## 机制与架构图
 
 ```mermaid
 flowchart LR
-    Scene["受控实验场景与精细真值 (GT)"] --> Eval["Middlebury Stereo V3 评测"]
-    Eval --> Track1["Two-View Stereo 评测轨"]
-    Eval --> Track2["Multi-View Stereo (MVS) 评测轨"]
-    Track1 & Track2 --> Metrics["定量指标 (bad 误匹配像素占比 / RMSE)"]
-    Metrics --> Algos["亚像素视差算法对照 (S2M2 / FoundationStereo / Selective-Stereo)"]
+    A["校准图像、F/H/Q"] --> B["生成左目视差 PFM"]
+    B --> C["按全分辨率坐标及尺度比较真值"]
+    D["选择非遮挡或全部真值像素"] --> C
+    C --> E["Bad@X、绝对误差、RMS 与分位数"]
 ```
-
-## 核心机制
-
-Middlebury Stereo V3：经典立体匹配评测；S²M²、FoundationStereo、Selective-Stereo 等常在此对比。
 
 ## 源码运行时序图
 
-**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+这是公开 [MiddEval3 SDK 1.6](https://vision.middlebury.edu/stereo/submit3/zip/MiddEval3/README.txt) 的本地训练集路径，不是现行在线提交服务的内部时序。[镜像脚本](https://github.com/pengxutao/Middlebury/blob/9882560a2674d8264e7880002dc7c86ac56c095e/runevalF) 与 [evaldisp.cpp](https://github.com/pengxutao/Middlebury/blob/9882560a2674d8264e7880002dc7c86ac56c095e/code/evaldisp.cpp) 用于静态对照；未验证官方 ZIP 与镜像的二进制一致性。
+
+```mermaid
+sequenceDiagram
+    participant U as runevalF
+    participant E as evaldisp
+    participant I as PFM 与掩码文件
+    U->>E: 传入预测、全分辨率真值、阈值与掩码
+    E->>I: ReadImageVerb 读取输入
+    I-->>E: 预测与对应的 F 真值
+    E->>E: 按分辨率索引和视差倍率比较
+    E-->>U: 返回阈值错误比例、无效比例与平均误差
+```
 
 ## 工程实践
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+- 若要对照官方尺度，使用训练集的全分辨率真值路径 `runevalF`；同分辨率的 `runeval` 用于调参，结果不保证与官方榜单完全一致。
+- 对每条报告保留测试划分、原始推理分辨率、掩码、dense/sparse 及阈值，不与相同阈值但不同图像尺度的指标直接相减。
 
 ## 局限与风险
 
-- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
-- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+测试真值不公开，线上上传需经批准的账号；本次只做公开协议和 SDK 静态核查，不尝试登录或上传。亚像素视差误差不等于机器人任务成功率。
 
 ## 关联页面
 

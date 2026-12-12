@@ -12,6 +12,8 @@ related:
   - ../overview/senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map.md
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
+original:
+  - ../../sources/papers/adaptive-traversal-tubes-bipedal-navigation_arxiv_2610_27688.md
 sources:
   - ../../sources/papers/adaptive-traversal-tubes-bipedal-navigation_arxiv_2610_27688.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
@@ -77,6 +79,11 @@ flowchart TD
 
 ## 实验与评测
 
+### 原文证据边界
+
+§IV 明说 v1 未报告定量成功率或时延；两阶段 G1 实验计划与 Fig.3 必须分开。示范视频仅说明作者展示了系统，不提供样本规模和统计显著性。
+
+
 - 周报与摘要给出的数字/场景已写入上表「创新点」与摘要节选；其余实验细节、基线与成功率定义请回到论文正文。
 - 读法：先对齐任务设定、传感器与成功定义（仿真/真机），再解读 headline 数字，勿跨论文直接比较。
 
@@ -87,6 +94,10 @@ flowchart TD
 | **同周对照** | 见 [人形/四足周报技术地图](../overview/senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map.md)，按方向浏览同期论文 |
 | **开源状态** | arXiv 摘要页/评论给出 GitHub 链接（http://github.com/lborogzj997/Humanoid-Navigation-in-Crowds-and-Narrow-Spaces；仅核对到链接存在，未核验仓库内容） |
 
+## 工程实践
+
+在换掉增强 AMP 后端前，保持 IVH 输出正向、侧向和偏航速度的单位及限幅一致，并记录姿态切换时低层跟踪误差。
+
 ## 结论
 
 **Traversal Tubes：面向双足人形姿态感知导航的自适应通行管道。**
@@ -94,6 +105,10 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限与风险
+
+前提是规划走廊和姿态代理能描述可通行宽度；有动态交会时还要独立验证控制响应。当前结果不足以断言成功率提高或人体安全。
 
 ## 关联页面
 

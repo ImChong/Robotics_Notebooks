@@ -33,3 +33,9 @@
 
 - 实体页：[`wiki/entities/paper-sa-2607-01987-geosubprobe.md`](../../wiki/entities/paper-sa-2607-01987-geosubprobe.md)
 - 项目页：[`sources/sites/geosubprobe-project.md`](../sites/geosubprobe-project.md)
+
+## 本轮一手核对
+
+- **通读：** 已完成
+- [arXiv 2607.01987v1 全文](https://arxiv.org/html/2607.01987v1)：§1–6、表 1/2、图 1–8、局限。原文链接的作者 [项目页](https://zhou-weichen.github.io/Geosubprobe-project/) 和 [b2425a7](https://github.com/Zhou-Weichen/Geosubprobe/tree/b2425a724050f5fb7d809f9e2d416e1715072dbe) README & eval_subspace.py 用于核对现有工程；未复现实验。
+- 三层读出衡量可读性差距；线性权重右奇异基给干预方向，对残差、随机、对齐子空间使用同一冻结骨干与固定头。论文 Fig. 6 的任务层峰值限 DINOv2/NYUv2。项目后来加入 DINOv3 分析，不混入 v1 原文报告。

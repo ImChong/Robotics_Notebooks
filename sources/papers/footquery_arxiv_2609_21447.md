@@ -1,5 +1,8 @@
 # FootQuery: Future-Touchdown-Guided Retrieval from Depth History for Perceptive Humanoid Locomotion
 
+- **核对范围：** [arXiv 2609.21447v2 PDF](https://arxiv.org/pdf/2609.21447v2)，共 9 页；核对§I–V、表 I–II、图 1–7 和参考文献。
+- **通读：** 已完成
+
 > 来源归档（ingest）
 
 - **标题：** FootQuery: Future-Touchdown-Guided Retrieval from Depth History for Perceptive Humanoid Locomotion
@@ -70,3 +73,9 @@
 - 主沉淀：**[`wiki/entities/paper-footquery-perceptive-humanoid-locomotion.md`](../../wiki/entities/paper-footquery-perceptive-humanoid-locomotion.md)**
 - 任务交叉：**[`wiki/tasks/stair-obstacle-perceptive-locomotion.md`](../../wiki/tasks/stair-obstacle-perceptive-locomotion.md)**、**[`wiki/tasks/humanoid-locomotion.md`](../../wiki/tasks/humanoid-locomotion.md)**
 - 方法对照：**[`wiki/entities/paper-ssr-humanoid-open-world-traversal.md`](../../wiki/entities/paper-ssr-humanoid-open-world-traversal.md)**、**[`wiki/entities/paper-cref.md`](../../wiki/entities/paper-cref.md)**、**[`wiki/entities/paper-solo.md`](../../wiki/entities/paper-solo.md)**
+
+## 复核补记 · 2026-12-12
+
+- 表 II 的 7.82% 是当前帧可见率、67.89% 是保留历史任一帧可见率；评估的是未来落点邻域，不是通过率。表 I 另报告同物理参数下的 MuJoCo 迁移。
+- 训练用实际触地点监督历史检索，部署只能用预测落点。需分开测历史帧有效深度覆盖和真正的越障成功，不能把 GT-best-head 命中率作为部署检索精度。
+- 对 wiki 的映射：[正文](../../wiki/entities/paper-footquery-perceptive-humanoid-locomotion.md)。

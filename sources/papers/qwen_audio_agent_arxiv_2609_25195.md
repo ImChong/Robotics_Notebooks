@@ -39,3 +39,11 @@
 - **协议：** Backend 侧 Agent Client Protocol (ACP)、Agent2Agent (A2A) 或自定义接口。
 - **对比表（Table 1）：** Qwen-Audio-Agent 唯一勾选 **开源编排运行时** 与 **跨 provider 前台** 等组合能力（相对闭源 Realtime API 产品）。
 - **开源结论（论文脚注 + GitHub）：** 实现 **已开源**；npm 包 `qwen-audio-agent`，Gateway CLI `qwenaudio`。
+
+## 官方原文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2609.25195v1>
+- **核对范围：** §2–5 的双层运行约定、座舱路由评测、表 1–2。
+- **通读：** 已完成
+
+表 2 在 134 个内部案例上的 mixed 成功率是 91.04%；执行延时另用四个配置都成功的共同 80 回合，不能作全样本失败或尾延迟结论。

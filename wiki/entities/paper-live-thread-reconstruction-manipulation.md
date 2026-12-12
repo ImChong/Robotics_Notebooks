@@ -5,13 +5,15 @@ tags:
   - deformable-manipulation
   - manipulation
 status: complete
-updated: 2026-10-26
+updated: 2026-12-12
 arxiv: "2610.30694"
 project_id: live-thread-reconstruction-manipulation
 related:
   - ../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original:
+  - ../../sources/papers/live-thread-reconstruction-manipulation_arxiv_2610_30694.md
 sources:
   - ../../sources/papers/live-thread-reconstruction-manipulation_arxiv_2610_30694.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-19_23.md
@@ -89,6 +91,14 @@ flowchart TD
 |------|------|
 | **同周对照** | 见 [Manipulation周报技术地图](../overview/senlanke-weekly-2026-10-19-23-manipulation-technology-map.md)，按方向浏览同期论文 |
 | **开源状态** | arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布） |
+
+## 工程实践
+
+静态方案只保留初始化重建，在线方案继续利用新观测更新线几何；比较应保持同类任务难度，且分别给出几何稳定性和任务成功的证据。表 I 的抓取困难条件是 14/15 对 7/10。
+
+## 局限与风险
+
+近似平行于极线的线段难以准确重建；遮挡后重定位证据以定性为主，小样本不构成临床有效性。
 
 ## 结论
 

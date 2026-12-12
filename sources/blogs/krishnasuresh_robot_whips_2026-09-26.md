@@ -8,6 +8,8 @@
 - **原始链接：** <https://krishnasuresh.org/blog/2026/robot-whips/>
 - **发表日期：** 2026-09-26
 - **入库日期：** 2026-09-27
+- **通读：** 已完成
+- **核对范围：** 作者原站文章正文、图视频说明与脚注；未将外链作品算成本项目的源码，也未对视频做定量复测。文章未公布统一执行仓库或任务成功率。
 - **资助：** Robotics and AI Institute（RAI Institute）
 - **一句话说明：** **无需学习**：Vicon 动捕人类手部轨迹 → 带速度/动力学约束的 retarget → 机器人 **开环跟踪** 即可实现 **甩鞭（cattleman's crack）** 与 **套索系泊桩**；作者称整条管线可由 **GPT-6 Astra** 代理式编程自动拼装（Drake / CasADi / Pinocchio / Pink / mjlab 等）。
 

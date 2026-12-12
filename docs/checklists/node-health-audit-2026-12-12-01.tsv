@@ -1,0 +1,401 @@
+节点路径	基线健康度	复核后健康度	处理状态	缺项掩码	可核验原因	归档证据或待核对入口
+wiki/comparisons/acp-supermimic-php.md	1/3	1/3	待核对	14	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、关联；未声明 original；status=draft 限分	—
+wiki/comparisons/anygrasp-vs-graspnet.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/anygrasp-sdk.md、sources/papers/perception.md
+wiki/comparisons/fb-bfm-zero-intact-mimic-vla-task-space.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/bfm_awesome_bfm_zero_arxiv_2511_04131.md、sources/repos/mimiclite.md、sources/repos/roboparty_ufo.md、sources/repos/awesome_bfm_papers.md
+wiki/comparisons/hil-vs-mtrg-vs-zest-parkour-imitation.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/hil_hybrid_imitation_learning_arxiv_2505_12619.md、sources/papers/mtrg_reference_goal_driven_rl_arxiv_2602_20375.md、sources/sites/gfr-project.md、sources/papers/zest.md
+wiki/comparisons/kalman-filter-vs-optimization-based-estimation.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/perception.md
+wiki/comparisons/locomotion-rl-vs-manipulation-learning-stack.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/comparisons/mujoco-vs-isaac-sim.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	—
+wiki/comparisons/rl-inverse-kinematics-five-approaches.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/comparisons/robot-learning-five-paradigms-taxonomy.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	—
+wiki/comparisons/rrt-family-variants.md	1/3	3/3	已补至满分	0	—	—
+wiki/comparisons/second-order-optimizers.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/second_order_optimizers.md
+wiki/comparisons/self-improving-agents-embodied-lifelong-learning.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/arcadia_arxiv_2512_00076.md
+wiki/comparisons/sonic-vs-beyondmimic-vs-sdamp-vs-heracles.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/bfm_awesome_sonic_arxiv_2511_07820.md、sources/papers/unified_walk_run_recovery_sdamp_arxiv_2605_18611.md、sources/papers/heracles_humanoid_diffusion_arxiv_2603_27756.md、sources/sites/heracles-humanoid-control.md
+wiki/comparisons/zest-vs-sonic-vs-vision-soccer.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_ai_lab_scirobotics_three_humanoid_papers_2026.md、sources/papers/zest.md、sources/papers/humanoid_rl_stack_26_learning_vision_driven_reactive_soccer_skills_fo.md、sources/sites/humanoid-kick-vision-driven-soccer.md
+wiki/concepts/asd-ste100.md	1/3	3/3	已补至满分	0	—	—
+wiki/concepts/bptt.md	2/3	3/3	已补至满分	0	—	—
+wiki/concepts/cache-consistency-pitfalls.md	2/3	3/3	已补至满分	0	—	—
+wiki/concepts/camera-calibration-zhang-nine-point-hand-eye.md	1/3	3/3	已补至满分	0	—	—
+wiki/concepts/collision-distance-optimization.md	2/3	3/3	已补至满分	0	—	—
+wiki/concepts/constrained-optimization.md	2/3	3/3	已补至满分	0	—	—
+wiki/concepts/control-allocation.md	1/3	3/3	已补至满分	0	—	—
+wiki/concepts/database-fundamentals.md	2/3	3/3	已补至满分	0	—	—
+wiki/concepts/dexterous-hand-payload-core-metrics.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/blogs/wechat_zane_hub_dexterous_hand_payload_core_metrics_2026-10-15.md#L3（归档记录：受付费墙、登录限制、404 失效或缺乏本地可读原文限制，暂未获取可核验的一手全文；仅保留既有摘要与线索。）：归档明确标记未通读
+wiki/concepts/electric-motor-fundamentals.md	1/3	1/3	本轮核对仍有证据缺口	6	缺阅读骨架：工程实践、局限、关联；未声明 original；原作者入口本轮未能读取；仓内 raw 仅说明有 Q1–Q32，没有问答或方程正文。结构摘录不能替代该作者的全文。	https://mp.weixin.qq.com/s/wHQkEv6UdfJd2gE2dTJuLw
+wiki/concepts/feature-space-gradient-descent.md	2/3	3/3	已补至满分	0	—	—
+wiki/concepts/hdf5-file-format.md	2/3	3/3	已补至满分	0	—	—
+wiki/concepts/humanoid-cognitive-reliability-gap.md	2/3	3/3	已补至满分	0	—	—
+wiki/concepts/humanoid-joint-drive-control-framework.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/humanoid_pnb_proprioceptive-actuator-design-in-the-mit-cheeta.md
+wiki/concepts/humanoid-rubber-man-analogy.md	2/3	3/3	已补至满分	0	—	—
+wiki/concepts/humanoid-vs-other-robots.md	1/3	3/3	已补至满分	0	—	—
+wiki/concepts/image-segmentation-taxonomy.md	2/3	3/3	已补至满分	0	—	—
+wiki/concepts/ipc-inter-process-communication.md	2/3	3/3	已补至满分	0	—	—
+wiki/concepts/joint-torque-sensor-selection.md	1/3	1/3	本轮核对仍有证据缺口	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original；原作者入口本轮未能读取；raw 只保留题名、署名和引言，未保留四类传感路线及指标全文。厂商手册不能代替作者对比。	https://mp.weixin.qq.com/s/_Rs6EmAOlqxzP_rLTppWqQ
+wiki/concepts/math-2-0.md	1/3	3/3	已补至满分	0	—	—
+wiki/concepts/model-hardware-standard.md	2/3	2/3	本轮核对仍有证据缺口	4	未声明 original；发布公告及官方项目页仍标为申请制研究预览，未公开规范正文、schema 或官方参考实现。第三方 Open-MHS 不是该规范。	已有带完成标记的附件，仅供确认是否为该节点原文：sources/sites/anthropic-model-context-protocol.md、sources/repos/agnes-harness.md；https://modelhardwarestandard.com/
+wiki/concepts/open-source-humanoid-reproduction-gate.md	1/3	1/3	本轮核对仍有证据缺口	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original；仓库只保存原作者对照框架的章节摘要，缺工时口径和门禁全文；本轮官方入口未取得正文，也未找到可核实的同作者重刊。	https://mp.weixin.qq.com/s/94TLMeN9fgAIt68jQ6dgMA
+wiki/concepts/operating-system-basics.md	2/3	3/3	已补至满分	0	—	—
+wiki/concepts/quarter-car-active-suspension-lqr-optimization.md	1/3	1/3	本轮核对仍有证据缺口	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original；作者工程模型原文的历史抓取丢失方程，现有 md 为提炼内容；本轮未取得原方程、约束与 fmincon 输入。通用 LQR 或悬架教程不能替代该算例。	https://mp.weixin.qq.com/s/QXGYYRNvsxs7hfG2zwCK3A
+wiki/concepts/rmw-interface.md	2/3	3/3	已补至满分	0	—	—
+wiki/concepts/swinging-door-trending-compression.md	2/3	3/3	已补至满分	0	—	—
+wiki/concepts/test-driven-development.md	1/3	3/3	已补至满分	0	—	—
+wiki/concepts/torque-source-abstraction-gap.md	1/3	3/3	已补至满分	0	—	—
+wiki/concepts/zeromq-messaging.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/1348109517-abaqus-agent-skills.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/2836048681-cad-operations-skill.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/3d-model-anything.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/777gegewu-comsol-mcp.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/abhinavbwj-claude-skills-for-computational-designers.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/agentplay.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/agibot-aimdk-x2.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/aimrt.md
+wiki/entities/agibot-skillhand.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md
+wiki/entities/alti3-stk-mcp.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/anatomy-skill.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/apexdrive-ai.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/armpro24-blip-cad-cae-copilot.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/arnis.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/article-videodb-robot-memory.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/article-visual-multimodal-generation.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/article-where-physical-ai-is-heading.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/artisan.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/ascend-quadruped.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/repos/ascend_quadruped.md#L4（归档记录：受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。）：归档明确标记未通读
+wiki/entities/asd-ste100-skill.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/sites/asd-ste100.md
+wiki/entities/asimov-v1.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/isaac-asimov.md、sources/blogs/menlo_noise_is_all_you_need.md
+wiki/entities/astra-games.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/atlas-os.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要；未声明 original	—
+wiki/entities/audio8-tts.md	1/3	1/3	待核对	14	缺阅读骨架：为什么重要、工程实践；未声明 original；status=draft 限分	—
+wiki/entities/autoware.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/aws-ec2-gpu.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/sites/aws-ec2-gpu.md#L4（归档记录：受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。）：归档明确标记未通读
+wiki/entities/aws-physical-ai-toolchain.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	—
+wiki/entities/axis-composable-capability-library.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/axis-robotics.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/bambot.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
+wiki/entities/beckhoff-ssc.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md
+wiki/entities/behavior-robot-suite.md	1/3	1/3	待核对	14	缺阅读骨架：工程实践；未声明 original；status=draft 限分	—
+wiki/entities/birdview.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/bones-seed.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/book-to-skill.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	—
+wiki/entities/booster-mjlab.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/bootloops.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/entities/cad-1000-hours-dataset.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/cadcraft.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	—
+wiki/entities/cai-aa-cae-agent-hub.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/cai-aa-freecad-automation-skill.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/cangjie-skill.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	—
+wiki/entities/carm-lerobot.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/cartwheel-comic.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/cartwheel-mcp.md
+wiki/entities/cherryecat.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md
+wiki/entities/claude-code-game-studios.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/claude-for-legal.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/cloudflare-security-audit-skill.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/cn-os-abot-3dworld.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-abot-claw.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-abot-explorer.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-agibot-d1-edu-ultra.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-agibot-d1-max.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-agibot-x1-infer.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-agibot-x1-train.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-agillink-omnihand-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-aimrt.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-airbot-play-hardware.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-alicia-d-leader-ros.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-alicia-d-ros2.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-alicia-d-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-alicia-d-vlm-grasp.md	2/3	2/3	本轮核对仍有证据缺口	12	未声明 original；status=draft 限分；固定快照的抓取脚本还依赖使用者工作区内未随仓分发的 MoveIt 控制接口，根目录无许可证；仅能确认公开演示，不能核对完整可运行链和许可边界。	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md；https://github.com/Synria-Robotics/Alicia-D-VLM-Grasp/tree/5350d37268bd43b5800fab29fbfd9b5c93da249d
+wiki/entities/cn-os-alicia-m-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-aloha-agilex.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-astranav-memory.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-astranav-world.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-astribot-descriptions.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-astribot-simulation.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-atom-locomotion-deploy.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-atom-locomotion-training.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-aubo-robot.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-being-m0.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-bessica-d-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-bip3d.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-bipedal-robot.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-booster-assets.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-booster-deploy.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-booster-robotics-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-booster-train.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-bumblebee.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-ce-nav.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-chain-of-action.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-chengling-pwm.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-daimon-infinity.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-data-tools.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-deep-robotics-sdk2.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-deep-robotics-simulation.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-deep-robotics-teleoperate.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-deepthinkvla.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-dexrobot-ecosystem.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-dobot-atom-ros2.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-electronic-skin-ml.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-elite-robots-cs-ros2-driver.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-elite-robots-cs-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-embodied-ai-daily.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/cn-os-embodied-skill-kit.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-embodylink.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-emgfilters.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-engineai-gmr.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-engineai-ros2-workspace.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-fairino-python-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-fast-livo2-deep-robotics.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-fastumi-camera.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-fastumi-data-conversion.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-fastumi-data-platform-web.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-fastumi-ego.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-flexiv-rdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-flexiv-ros2.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-flexiv-tdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-flexiv-trainer.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-fourier-dexhand-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-fourier-grx-client.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-fourier-lab.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-frcobot-ros2.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-genisom-l1-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-genisom-robot-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-genisom-vln.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-geoflowslam.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-gforcesdkembedded.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-gforcesdkpython.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-ghrc-evaluation-2026.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-gloria-m-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-gr-mg.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-gr00t-agilex.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-hesailidar-ros-2-0.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-hesailidar-sdk-2-0.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-hi-dynamic-control.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-hobot-stereonet.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-hy-embodied.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-jaka-lumi.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-jaka-ros2.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-kinect-teleoperate.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-kuavo-data-challenge.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-kuavo-ros-opensource.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-leftarmmotionsolver.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-leisaac.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-leju-gmr.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-lejulab-deploy.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-lejulab-train.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-limxsdk-lowlevel.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-linkerhand-sim.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-lite3-navigation.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-lite3-rl-deploy.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-livelybot-pi-rl-baseline.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-loongmarathonnav.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-lumos-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-magicbot-gen1-pi0-demo.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-magicbot-mimic.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-magiclab-deploy.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-magiclab-gmr.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-magiclab-rl-lab.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-mechanical-arm-5-0-python.md	2/3	2/3	本轮核对仍有证据缺口	12	未声明 original；status=draft 限分；固定公开树仅有标题性 README，未见当前节点所称的 Python 入口或接口定义；同厂 C++ SDK 是别的仓库，不能代替。	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md；https://github.com/ti5robot/mechanical_arm_5_0_python/tree/43992b827f85dd59566e192ddfa80af5e94a9d8c
+wiki/entities/cn-os-mechanical-arm-5-0-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-mecheye-python-samples.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-mecheye-ros2-interface.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-mini-pi-plus-amp.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-mini-pi-plus-beyondmimic.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-mini-pi-plus-pbhc.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-minicpm-robot.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-mobile-aloha-sim.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-motor-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-multimotortcpapi.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-mycobot-ros.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-mycobot-ros2.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-noetix-sdk-e1.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-noetix-sdk-n2.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-oglove-ros2-pkg.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-omninav.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-open-aoe.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-open-dog.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-open-robot-descriptions.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-openpi-agilex.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-orbbecsdk-ros2.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-orbbecsdk-v2.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-panthera-ht-ros2.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-panthera-ht-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-pelican-vl.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-pelican-vla-0-5.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-pika-ros.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-pika-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-pikaanyarm.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-px-omnisharing-dataprocess-kit.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-pymycobot.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-pyorbbecsdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-rdk-model-zoo.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-rlpf.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-rm-api2.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-roban-model-and-sim.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-robo-valuerl.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-robocore.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-robocup-demo.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-robomind-dataset-utils.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-robomind-sim.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-roboorchardcore.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-roboorchardsim.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-robosplatter.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-robot-dev-config.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-robot-training-cases.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-robot-urdf.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-roh-demos.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-roh-gen2-firmware.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-rohand-ros-pkg.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-ros-gforce.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-ros2-rm-robot.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-ros2-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-ros2ti5dualarmmanipulation.md	2/3	2/3	本轮核对仍有证据缺口	12	未声明 original；status=draft 限分；固定公开树的顶层 README 仅两行，实查到 arm1 的描述与 MoveIt 启动/控制器配置但未取到整套双臂集成、通信与验证入口。	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md；https://github.com/ti5robot/ROS2Ti5DualArmManipulation/tree/76a5c0dedb71d3f15fa4cd07ac1ba41e19cf4591
+wiki/entities/cn-os-rs-driver.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-rslidar-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-rtr.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-rxbrain-1-0.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-rynnec.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-rynnvalue.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-rynnvla-001.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-sdk-deploy.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-seersdk4j.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-seertcptest.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-sim2real.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-simart.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-spatiallm.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-taccap-gripper.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-teleoperation.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-ti5handros1sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-tron1-agent.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-tron1-ss.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-tron2-env.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-tron2-openpi.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-tron2-rl-lab.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-troncamp-mani.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-uf-gym.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-umi-dex.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-uniarml1.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-walker-tienkung-dex-urdf.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-walker-tienkung-urdf.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-walkers2-model.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-wheel-legged.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-wheeldog-rl.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-wiki-grx-deploy.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-wiki-grx-gazebo.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-wiki-grx-gym.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-wiki-grx-models.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-wiki-grx-pipeline.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-wuji-description.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-wuji-hand-teleop.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-wuji-mjlab.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-wuji-openpi.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-wuji-retargeting.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-wuji-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-wujihandpy.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-wujihandros2.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-x-trainer.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-xarm-python-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-xarm-ros2.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-xense-mcap-viewer.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-xense-openpi.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-xense-ros.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-xensesdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/cn-os-xgmr.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-xgripper.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-xmimic.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/cn-os-xr-1.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
+wiki/entities/co01.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/sites/coco-matrix-co01.md#L4（归档记录：受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。）：归档明确标记未通读
+wiki/entities/codersag-mechanical-mcp.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/control-toolbox-ct.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/controlit.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/copilotkit-openmuse.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、局限；未声明 original	—
+wiki/entities/coppeliasim.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/craftnet.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/sites/sharpa-craftnet-ces-2026.md#L4（归档记录：受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。）：归档明确标记未通读
+wiki/entities/crowdbricks.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/csml-rpi-foam-agent.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/cyclo-control.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/cycloidal-quasi-direct-drive-actuator.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/cyclone-dds.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/dbhl-whole-body-loco.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/humanoid-motion-intelligence.md
+wiki/entities/ddt-lab.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/tita_rl.md
+wiki/entities/deeprobotics-rl-training.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/depth-anything-cpp.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/desigma.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/dial-mpc.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
+wiki/entities/dsh-superagent.md	1/3	1/3	待核对	14	缺阅读骨架：一句话定义、为什么重要；未声明 original；status=draft 限分	—
+wiki/entities/duckietown-duckiebot.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
+wiki/entities/dyna-2-1.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/dynamixel-sdk.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/dynibo.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/easymocap.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/ecat-servo.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md
+wiki/entities/eflesh.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	—
+wiki/entities/elephant-goldfish-model.md	1/3	1/3	待核对	14	缺阅读骨架：为什么重要；未声明 original；status=draft 限分	—
+wiki/entities/embodichain.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/embspatial.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/lightorigins_lightnav_0_2026-09-01.md
+wiki/entities/encos-hunter130.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/endeavor-ii-humanoid.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
+wiki/entities/engineai-native-sdk.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/humanoid-motion-intelligence.md
+wiki/entities/engineai-rl-lab.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/humanoid-motion-intelligence.md
+wiki/entities/eth3d-stereo-benchmark.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/ethercat-virtual-slave-sim.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md
+wiki/entities/ethercrab.md	2/3	2/3	待核对	12	未声明 original；status=draft 限分	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md
+wiki/entities/ezrajay2333-openfoam-simulation.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/fast-dds.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/fastaccelstepper.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_qt_adventure_cpp_motion_control_libs_2026-11-02.md
+wiki/entities/flobaroid.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/flores-wheel-legged-robot.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
+wiki/entities/fluiduse.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/flux-3-action.md	1/3	1/3	待核对	6	缺阅读骨架：局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/lerobot.md
+wiki/entities/foc-wheel-legged-robot.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
+wiki/entities/gchen19-ankusdrive.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/geo-sleuth.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、局限；未声明 original	—
+wiki/entities/gfgf2023-hfss-mcp-server.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/google-colab.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/sites/google-colab.md#L4（归档记录：受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。）：归档明确标记未通读
+wiki/entities/grit-deploy-onboard-g1.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/grit-v0-0-1.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	—
+wiki/entities/grove-g1.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/halley-ambassador-robot.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
+wiki/entities/hanwei-flexible-sensing.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md
+wiki/entities/hnuvv-openfoam-cfd-codexskill.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/holoboxing.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/entities/hongwenwang36-eng-ansys-workbench-mcp.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/hooyao-vortex-funnel-gen.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/huashu-art-motion.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/human-body-and-accessories-dataset.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/datasets/human-body-and-accessories.md#L4（归档记录：受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。）：归档明确标记未通读
+wiki/entities/humanoidverse.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/hwm-0.md	2/3	2/3	已有缺口记录	12	归档明确标记未通读；status=draft 限分	sources/sites/hwm-0-horizon-robotics.md#L7（归档记录：2026-12-09 读取项目页正文、三阶段架构与图表数据（页面的 `assets/js/content.js?v=6c8660e970`）、示例说明和公开资源入口。Technical Report 标为 Coming soon，图表数据的 `reportUrl` 为空；未获取技术报告全文或独立复现实验。）：归档明确标记未通读
+wiki/entities/hydra-config.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/immersive-web-emulation-runtime.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/infinigen.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/inspire-robots-rh56-dexterous-hand.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md
+wiki/entities/isaac-asimov.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/isaac-rl-two-wheel-legged-bot.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/isaac-ros-deploy.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/jackhan-feap-mujoco-deployment.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践；未声明 original	—
+wiki/entities/jackhan-feapvision-mujoco-deployment.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践；未声明 original	—
+wiki/entities/jackhan-walke3-controller.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践；未声明 original	—
+wiki/entities/jackhan-yobotics-e3-algorithm-template.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践；未声明 original	—
+wiki/entities/jenkins.md	1/3	1/3	待核对	14	缺阅读骨架：为什么重要、工程实践、继续阅读；未声明 original；status=draft 限分	—
+wiki/entities/jujutsu.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/jumper-crab-robot.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/kayra.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
+wiki/entities/kickcat.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_ethercat_opensource_libs_qt_adventure.md
+wiki/entities/kimera.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/kimimgo-viznoir.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/kimodo-cpp.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/kimodo_arxiv_2603_15546.md
+wiki/entities/knewnothing-git-ansys-mcp-server.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/laplaceyoung-ansys-aedt-mcp.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/laya-coreml.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/laya-mlx.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/legbot-lab.md	1/3	1/3	待核对	6	缺阅读骨架：关联；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/legbot_cts_arxiv_2405_10830.md
+wiki/entities/legbot-mpc-wbc.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/legged-control-ocs2.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/legiiiit-converge-studio-mcp.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/leisymqaz-lumerical-fdtd-mcp.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/lekiwi-mobile-manipulator.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
+wiki/entities/lenet5.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/papers/lecun_gradient_based_learning_1998.md#L4（归档记录：受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。）：归档明确标记未通读
+wiki/entities/lerobot-humanoid.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/lerobot.md
+wiki/entities/liber-0.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、局限、继续阅读；未声明 original	—
+wiki/entities/life-native-interaction.md	2/3	2/3	本轮核对仍有证据缺口	8	status=draft 限分；公开项目页与仓库仅有展示和站点资产，未见论文、实现、策略或权重；保留 draft。	https://github.com/QihanZhao/LIFe/blob/main/README.md
+wiki/entities/linkerbot-linker-hand.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_zane_hub_dexterous_hand_core_players_2026-11-03.md
+wiki/entities/livetalking.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、关联；未声明 original	—
+wiki/entities/llnl-paraview-mcp.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/locoleggedwheel.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md

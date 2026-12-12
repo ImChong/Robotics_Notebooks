@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,83 +10,53 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/fourier_dexhand_sdk.md
+original:
+  - ../../sources/repos/fourier_dexhand_sdk.md
 summary: "傅利叶智能 开源项目 fourier_dexhand_sdk（SDK/驱动）：官方 SDK：真机控制与状态读取的统一接入层…"
 institutions:
   - fourier
 ---
 
-# fourier_dexhand_sdk
+# Fourier DexHand SDK｜傅利叶灵巧手开发接口
 
 ## 一句话定义
 
-**fourier_dexhand_sdk** 是 [傅利叶智能](https://github.com/FFTAI) 公开的 **SDK/驱动** 开源项目：官方 SDK：真机控制与状态读取的统一接入层
+公开 C++/Python 示例通过厂商客户端接口向灵巧手发送动作；C++ 头文件提供可调用方法，未公开的内部传输与时序不能从声明反推。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+SDK（Software Development Kit）：软件开发工具包。
 
 ## 为什么重要
 
-- 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第一层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
+在把硬件引入系统之前，先用厂商示例区分设备端、接口端和应用端的问题。
 
 ## 核心原理
 
-| 字段 | 内容 |
-|------|------|
-| 机构 | 傅利叶智能 |
-| 类别 | SDK/驱动 |
-| 官方组织 | https://github.com/FFTAI |
+固定版本下的接口行为应与输入、输出及实际验证范围一起阅读。
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `fourier_dexhand_sdk` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+先核对设备和网络配置，区分设置控制目标、读取状态以及测得真实位置。使用低速、有限幅度和可监控的试验，记录实际关节顺序及量纲。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+仅核对公开示例和头文件，未验证私有通信格式或硬件执行精度。 本次为源码静态核对，未运行仿真或连接实机。
 
 ## 源码运行时序图
 
-入口：C++ 示例 `example/cpp/build` 后运行 `../bin/fourier_dexhand_sdk_demo`；Python 示例 `python3 example/python/fourier_dexhand_sdk_demo.py`（依赖 pip 包 `dexhandpy`）。本仓库只含头文件、预编译 `libFourierDexHand.so` 和示例，`DexHand`/`Fhand` 的实现体不在仓库内，下图只画头文件声明与示例 `main()` 能确认的调用。
+入口：公开 C++ 和 Python 示例（源码快照 `e8e831c`）。只画调用边界，不推断通信内部。
 
 ```mermaid
 sequenceDiagram
-    participant M as fourier_dexhand_sdk_demo.cpp main()
-    participant D as FdHand::DexHand (dexhand.h)
-    participant F as hand_ws::Fhand (hand/fhand.h)
-    participant B as BaseHand 子类 fdhv1/fdhv2/inspire (fourierdexhand/)
-    participant H as 灵巧手设备（UDP，默认 192.168.137.19/39）
-    M->>D: 构造 DexHand 后 init()
-    D->>F: Fhand::init() 搜索设备（broadcast/find_hand 为私有声明）
-    F-->>D: ip_unique/name/type/driver_ver/hardware_ver
-    D-->>M: Ret::SUCCESS
-    M->>D: get_ip_list()
-    D-->>M: 设备 IP 列表
-    loop 每个 IP 一个 std::thread
-        M->>D: get_name/get_type/get_driver_ver/get_hardware_ver(ip)
-        M->>D: get_pos(ip)
-        D->>F: get_position(ip, position)
-        F->>B: get_pos(fdb)
-        B->>H: UDP 请求，端口 2333 控制/2334 通信/2335 fast（basehand.h 常量）
-        H-->>B: 响应，由 BaseHandProtocol::HandProtocol 解析并校验 CRC
-        M->>D: get_pvc(ip) / get_hand_config(ip)
-        M->>D: reboot(ip)
-        D->>F: reboot(ip)
-    end
-    Note over D,B: 具体 UDP 收发与 BaseHand 子类选择逻辑在 libFourierDexHand.so 内，源码未开放，不画
+    participant U as 用户
+    participant D as Demo
+    participant H as DexHand SDK 接口
+    U->>D: 运行对应语言的 Demo
+    D->>H: 初始化设备客户端
+    D->>H: 发送示例动作目标
+    H-->>D: 返回接口结果
 ```
-
-图依据：FFTAI/fourier_dexhand_sdk@e8e831c，读过 README.md、example/cpp/fourier_dexhand_sdk_demo.cpp、example/cpp/CMakeLists.txt、example/cpp/include/dexhand.h、hand/fhand.h、hand/fourierdexhand/basehand.h、handprotocol.h、example/python/fourier_dexhand_sdk_demo.py。
 
 ## 关联页面
 

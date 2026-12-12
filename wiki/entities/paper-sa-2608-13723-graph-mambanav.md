@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, objectnav, navigation, graph-mamba, mamba, ssm, llm, wuxi-university, njupt]
 status: complete
-updated: 2026-10-09
+updated: 2026-12-12
 topic: [navigation]
 project_id: graph-mambanav
 arxiv: "2608.13723"
@@ -12,6 +12,7 @@ related:
   - ../concepts/state-space-model-ssm.md
   - ../concepts/mamba.md
   - ./ai2-thor.md
+original: ../../sources/papers/graph_mambanav_arxiv_2608_13723.md
 sources:
   - ../../sources/papers/graph_mambanav_arxiv_2608_13723.md
 summary: "面向 ObjectNav 的目标条件时空图策略：用 LLM 物体关系先验同时确定局部边权与 Graph-Mamba 节点顺序，再用逐物体时间 Mamba 建模历史。"
@@ -20,6 +21,10 @@ summary: "面向 ObjectNav 的目标条件时空图策略：用 LLM 物体关系
 # Graph-MambaNav: Spatial-Temporal Graph Mamba Leveraging Object-Relation Knowledge for Object-Goal Navigation
 
 **Graph-MambaNav** 是一个面向物体目标导航（ObjectNav）的时空图策略：它让目标相关性控制图信息传播的节点顺序，并用 Mamba 汇聚物体关系与逐物体历史。
+
+## 一句话定义
+
+目标类别和第一视角 RGB 构成输入。方法先利用目标关系为对象节点排序，再融合逐对象历史，用时空信息决定离散导航动作。
 
 ## 英文缩写速查
 
@@ -40,7 +45,7 @@ summary: "面向 ObjectNav 的目标条件时空图策略：用 LLM 物体关系
 
 ObjectNav 的目标物体在单帧里可能看不到。仅识别“现在看见了什么”还不够，智能体还要根据目标判断先去哪一类对象附近探索，并记住此前观察过什么。Graph-MambaNav 把关系先验从普通特征权重提升到**计算顺序**：目标相关的节点在因果扫描中靠后处理，能读取此前对象累积的上下文。
 
-## 核心方法
+## 核心原理
 
 每一步输入为目标类别和 egocentric RGB。论文用 COCO 预训练 DETR 得到对象级特征，同时用 ResNet-18 编码全局画面。ChatGPT-5 生成的目标条件对象关系亲和矩阵作为**离线先验**，不等于策略每一步都在线调用 LLM。
 

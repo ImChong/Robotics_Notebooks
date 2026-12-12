@@ -65,3 +65,13 @@
 - arXiv HTML：<https://arxiv.org/html/2610.11531v1>
 - 代码仓库：<https://github.com/hanjun815/RAGNAROK>
 - 项目页：<https://ragnarok-rvki-slam.github.io/RAGNAROK/>
+
+## 官方全文核对
+
+- **固定原文：** <https://arxiv.org/pdf/2610.11531v1>
+- **核对范围：** §II–IV、训练/自采和公开数据条件、表 III–VII、图 11 运行分析。
+- **通读：** 已完成
+
+Terrace 并行前后端 49.5 ms/帧、端到端输出延迟 105.5 ms，15 Hz 相机输入丢一帧；FloorGyre 64.8 ms/帧、回环平均 589.3 ms。吞吐和尾时延不能互换。
+
+工程读法：公开 Co-RaL/GaRLILEO 无相机，这些结果只评 RKI；与自采 Spot 的全模态 SLAM 口径分开。

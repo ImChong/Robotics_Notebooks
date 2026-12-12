@@ -15,11 +15,15 @@ sources:
   - ../../sources/datasets/bones-seed.md
   - ../../sources/sites/bones-studio-seed.md
 summary: "BONES-SEED 是 Bones Studio 的人形研究动作捕捉数据集：约 142,220 条片段、288 小时，带语言与时序标注，提供 SOMA 与 G1 兼容表示；Hugging Face 访问需接受许可并申请。"
+original:
+  - ../../sources/datasets/bones-seed.md
 ---
 
 # BONES-SEED：日常具身动作数据集
 
-**一句话定义：** BONES-SEED 是面向人形机器人研究的动作捕捉库，提供日常行为、全身动作、语言描述与 SOMA / Unitree G1 兼容轨迹。
+## 一句话定义
+
+BONES-SEED 是面向人形机器人研究的动作捕捉库，提供日常行为、全身动作、语言描述与 SOMA / Unitree G1 兼容轨迹。
 
 ## 英文缩写速查
 
@@ -53,7 +57,7 @@ BONES-SEED 组合了动作捕捉、自然语言描述、时间分段和机器人
 - Hugging Face 要求申请者提交姓名、机构和用途等信息并确认许可资格。使用前阅读[许可全文](https://bones.studio/info/seed-license)并核对当前数据卡。
 - 数据许可不自动决定模型、衍生动作及商业使用的许可边界。
 
-## 机制与架构图
+## 核心原理与架构图
 
 ```mermaid
 flowchart LR
@@ -98,7 +102,7 @@ sequenceDiagram
 
 - 高质量动捕不自动等于物理可执行的机器人轨迹，仍需验证重定向、接触、平衡和执行器能力。
 - 数据含表演者动作及元数据，使用需遵循许可和隐私约束。
-- HF 页面可见不代表无条件下载或再分发。
+- HF 数据卡可见不代表无条件下载或再分发；本页通读核查仅覆盖发布方的公开说明，不代表已检查门控动作文件。
 
 ## 关联页面
 

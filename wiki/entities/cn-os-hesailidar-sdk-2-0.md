@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,50 +10,38 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/hesailidar_sdk_2_0.md
+original:
+  - ../../sources/repos/hesailidar_sdk_2_0.md
 summary: "禾赛科技 开源项目 HesaiLidar_SDK_2.0（SDK/驱动）：提供禾赛激光雷达数据接收、解析和点云输出SDK，为机器人定位、感知和避障提供传感器输入。…"
 institutions:
   - hesai
 ---
 
-# HesaiLidar_SDK_2.0
+# Hesai LiDAR SDK 2.0｜禾赛雷达解包与点云 SDK
 
 ## 一句话定义
 
-**HesaiLidar_SDK_2.0** 是 [禾赛科技](https://github.com/HesaiTechnology) 公开的 **SDK/驱动** 开源项目：提供禾赛激光雷达数据接收、解析和点云输出SDK，为机器人定位、感知和避障提供传感器输入。
+SDK 可接收在线 UDP 或回放 PCAP。示例在初始化后、启动前注册点云等回调；回调面向解码完成的帧，不是原始 UDP 包。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+SDK（Software Development Kit）：软件开发工具包。
 
 ## 为什么重要
 
-- 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第五层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
+在把硬件引入系统之前，先用厂商示例区分设备端、接口端和应用端的问题。
 
 ## 核心原理
 
-| 字段 | 内容 |
-|------|------|
-| 机构 | 禾赛科技 |
-| 类别 | SDK/驱动 |
-| 官方组织 | https://github.com/HesaiTechnology |
+固定版本下的接口行为应与输入、输出及实际验证范围一起阅读。
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `HesaiLidar_SDK_2.0` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+从 `test/test.cc` 的输入和型号参数开始，分别确认数据源、回调是否触发以及时间戳定义。用同一 PCAP 和配置检查帧数及点数，再连真机。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+回放成功不验证网卡丢包、真机时间同步或整机外参。 本次为源码静态核对，未运行仿真或连接实机。
 
 ## 源码运行时序图
 
@@ -68,8 +56,8 @@ sequenceDiagram
     participant PTC as libhesai/PtcClient PtcClient
     participant UP as libhesai/UdpParser（udpX_Y_parser）
     T->>T: LoadIniMap、ApplyToDriverParam 填 DriverParam
-    T->>SDK: RegRecvCallback(lidarCallback、faultMessageCallback)
     T->>SDK: Init(param)
+    T->>SDK: RegRecvCallback(lidarCallback、faultMessageCallback)
     SDK->>LD: 起 InitThread：lidar_ptr_->Init(param)
     LD->>SRC: new SocketSource(udp_port, host_ip, multicast) 并 Open
     LD->>LD: SetThreadNum 起 ReceiveUdpThread 与 ParserThread

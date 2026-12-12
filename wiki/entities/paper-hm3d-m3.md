@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, benchmark, multi-agent, multi-object-navigation, objectnav, vln, habitat, multi-robot, vlm, nju, ucas]
 status: complete
-updated: 2026-10-15
+updated: 2026-12-12
 project_id: hm3d-m3
 arxiv: "2610.20121"
 code: https://github.com/NJU-R-L-Group-Embodied-Lab/hm3d-m3-code
@@ -15,6 +15,8 @@ related:
   - ./habitat-sim.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../concepts/humanoid-multi-robot-coordination.md
+original:
+  - ../../sources/papers/hm3d_m3_arxiv_2610_20121.md
 sources:
   - ../../sources/papers/hm3d_m3_arxiv_2610_20121.md
 summary: "HM3D-M3（arXiv:2610.20121）：多智能体、多模态（ON/TN/IIN）、多目标无序搜索基准，1,000 个验证回合、3,926 个目标；基线 LaViRA-M3 SR 41.0%、HiGA 37.9%，适配方法 16–27%；代码与数据公开（代码 CC BY-NC-SA 4.0），HM3D 场景需自行获取授权。"
@@ -23,6 +25,10 @@ summary: "HM3D-M3（arXiv:2610.20121）：多智能体、多模态（ON/TN/IIN�
 # HM3D-M3：多智能体、多模态、多目标目标导航基准
 
 **HM3D-M3**（论文 *HM3D-M3: A Benchmark for Multi-Agent, Multi-Modal, Multi-Object Goal Navigation*，[arXiv:2610.20121](https://arxiv.org/abs/2610.20121)，[项目页](https://robo-lavira.github.io/hm3d-m3/)）在同一个回合中同时考察多机器人协作、目标的多种描述形式（类别、实例文本、实例图像）与多目标搜索，填补了三者分别研究的基准空白。
+
+## 一句话定义
+
+多个智能体协作完成无序目标集；目标可以是类别词、实例图像或实例文本，回合内同时考查协作与搜索。
 
 ## 英文缩写速查
 
@@ -156,6 +162,10 @@ sequenceDiagram
 - [Habitat 仿真](./habitat-sim.md) — 论文所用的仿真平台
 - [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 本页归入其 ③ 策略任务成功率评测层：多智能体、多目标导航任务的成功率与效率评测
 - [多机器人协作（人形）](../concepts/humanoid-multi-robot-coordination.md) — 多机器人协作的通用问题背景
+
+### 评测边界
+
+主表 LaViRA-M³ 的 41.0% SR 与 20.3% SPL 来自宽视角配置；与 HiGA 同 42° 视角时分别为 29.6% 和 23.0%。这不能作为宽视角之外独立提高 SR 的证据，基准也假设共享坐标与同步步进。
 
 ## 参考来源
 

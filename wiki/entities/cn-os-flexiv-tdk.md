@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,33 +10,36 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/flexiv_tdk.md
-summary: "非夕科技 开源项目 flexiv_tdk（数据集/Benchmark）：提供非夕机器人遥操作开发接口，用于构建主从控制、示范采集和机器人学习数据链路。…"
+summary: "TDK 提供主从机械臂的透明遥操作接口；本页仅覆盖厂商的局域网笛卡尔示例。"
 institutions:
   - flexiv
+original:
+  - ../../sources/repos/flexiv_tdk.md
 ---
 
-# flexiv_tdk
+# Flexiv Teleoperation Development Kit｜非夕遥操作开发包
 
 ## 一句话定义
 
-**flexiv_tdk** 是 [非夕科技](https://github.com/flexivrobotics) 公开的 **数据集/Benchmark** 开源项目：提供非夕机器人遥操作开发接口，用于构建主从控制、示范采集和机器人学习数据链路。
+TDK 提供主从机械臂的透明遥操作接口；本页仅覆盖厂商的局域网笛卡尔示例。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+|---|---|---|
+| TDK | Teleoperation Development Kit | 遥操作开发包 |
+| LAN | Local Area Network | 局域网 |
+| TCP | Tool Center Point | 末端工具中心点 |
 
 ## 为什么重要
 
+这是实时遥操作软件入口，不是采集完成的示范数据集。
+
 - 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第五层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
 
 ## 核心原理
+
+示例区分主端与从端并处理笛卡尔运动/力反馈，具体设备控制通过厂商库完成。 入口根据序列号配对机器人，创建 TransparentCartesianTeleopLAN 并开始遥操作；控制台线程与可选脚踏数字输入线程控制 Engage，退出时停止会话。
 
 | 字段 | 内容 |
 |------|------|
@@ -46,14 +49,15 @@ institutions:
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `flexiv_tdk` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+先核对设备、网络、末端坐标与角色配置；示例参数不自动适配另一种臂长或工具。
+
+固定 [源码快照](https://github.com/flexivrobotics/flexiv_tdk/tree/772543f7678f55e8005f0559ac0d559e04d98de9) 核对配置和公开接口，再进入仿真或实机验证。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+示例不证明公网延迟下的稳定性，也不包含可直接用于策略训练的示范数据。
+
+许可：根目录 Apache-2.0，不推定厂商预编译库的内部实现已公开。 本次仅静态核对。
 
 ## 源码运行时序图
 
@@ -113,7 +117,7 @@ sequenceDiagram
 
 - [flexiv_tdk 源码归档](../../sources/repos/flexiv_tdk.md)（<https://github.com/flexivrobotics/flexiv_tdk>）
 
-- 源码核对（2026-11-02）：flexivrobotics/flexiv_tdk@772543f，读过 README.md、example_py/transparent_cartesian_teleop_lan.py；时序图依据以上文件，未运行代码。
+- 本轮固定源码、核对范围与边界见上方原始归档。
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
 

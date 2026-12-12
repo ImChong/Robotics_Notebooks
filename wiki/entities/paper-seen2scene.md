@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, scene-generation, scene-completion, tsdf, flow-matching, 3d-reconstruction, tum]
 status: complete
-updated: 2026-09-19
+updated: 2026-12-12
 arxiv: "2603.28548"
 venue: "ECCV 2026"
 code: https://github.com/quan-meng/seen2scene
@@ -14,6 +14,8 @@ related:
   - ../entities/paper-point2pose.md
   - ../methods/crisp-real2sim.md
   - ../overview/navigation-slam-autonomy-stack.md
+original:
+  - ../../sources/papers/seen2scene_arxiv_2603_28548.md
 sources:
   - ../../sources/papers/seen2scene_arxiv_2603_28548.md
   - ../../sources/sites/seen2scene-project.md
@@ -177,6 +179,10 @@ sequenceDiagram
 - [CRISP Real2Sim](../methods/crisp-real2sim.md) — 真实扫描→仿真资产（NKSR 等对照）
 - [Navigation / SLAM 栈](../overview/navigation-slam-autonomy-stack.md) — 扫描融合上游
 - [HomeWorld](../entities/paper-homeworld-whole-home-scene-generation.md) — text→全屋 sim-ready 3D 对照
+
+### 固定原文的工程口径
+
+表 1 的 CD 只算有完整网格真值的 3D-FRONT：带框配置 2.05、无框 1.92（同为 ×10⁻²）；不同指标上的优劣不是同一方向。部分扫描只对可见区域核对，未知位置的合理补全不是真实未观测结构。
 
 ## 参考来源
 

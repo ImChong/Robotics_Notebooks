@@ -1,5 +1,10 @@
 # StereoPatch（arXiv:2609.15509）
 
+- **原文：** [arXiv:2609.15509v1 HTML](https://arxiv.org/html/2609.15509v1)。
+- **通读：** 已完成
+- **核对范围：** 正文 §I–V、逐项核对图 1–13 和表 I–VI；公开项目 README 与论文训练实现是不同证据。作者 Yanan Zhou、Zhaoyan Qian、James Zhao、Weiming Zhi（悉尼大学/ACFR）。
+- **关键边界：** [固定快照 38e5f6b README](https://github.com/YananZHOU5555/stereopatch/blob/38e5f6b50283c77648ba6992acdc34aae3c64220/README.md) 明示为静态 Astro 项目页，仅能确认论文、网页与视频发布，不能视为策略训练源码或权重。未运行代码。
+
 > 来源归档（paper）
 
 - **标题：** StereoPatch: Patch-Aligned RGB-Depth Fusion for Spatial Perception in Robot Manipulation

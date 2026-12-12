@@ -1,16 +1,20 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
   - ../queries/china-domestic-opensource-424-coverage.md
+project_id: booster-assets
+code: https://github.com/BoosterRobotics/booster_assets
+original:
+  - ../../sources/repos/booster_assets.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/booster_assets.md
-summary: "加速进化 开源项目 booster_assets（本体模型资产）：官方本体模型资产（URDF/MJCF/USD），供仿真、训练与部署引用…"
+summary: "加速进化 开源项目 booster_assets（本体模型资产）：官方本体模型资产（URDF/MuJoCo XML），供仿真、训练与部署引用…"
 institutions:
   - booster
 ---
@@ -19,7 +23,7 @@ institutions:
 
 ## 一句话定义
 
-**booster_assets** 是 [加速进化](https://github.com/BoosterRobotics) 公开的 **本体模型资产** 开源项目：官方本体模型资产（URDF/MJCF/USD），供仿真、训练与部署引用
+**booster_assets** 是 [加速进化](https://github.com/BoosterRobotics) 公开的 **本体模型资产** 开源项目：官方本体模型资产（URDF/MuJoCo XML），供仿真、训练与部署引用
 
 ## 英文缩写速查
 
@@ -50,7 +54,7 @@ institutions:
 
 ```mermaid
 flowchart LR
-  PKG["pip install -e . (pyproject.toml / setup.cfg)"] --> PY["src/booster_assets/motions.py (K1/T1/T2_JOINT_NAMES)"]
+  PKG["pip install -e . (pyproject.toml)"] --> PY["src/booster_assets/motions.py (K1/T1/T2_JOINT_NAMES)"]
   REPO["Booster Assets 仓库资产"] --> ROB["robots/ 本体模型"]
   REPO --> MOT["motions/ 50 Hz 重定向 CSV (7 维根位姿 + 关节弧度)"]
   ROB --> K1["K1/: 22 DoF (URDF/XML) 与 Locomotion (URDF)"]
@@ -65,9 +69,8 @@ flowchart LR
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `booster_assets` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+- 加载同一机型的模型文件与关节顺序表，先比对自由度、关节名称、零位方向和单位。不要把 T1 的 23 轴顺序用于 T1 29 轴变体。
+- 轨迹一行前七列是根位置与 xyzw 四元数，余下为关节弧度；仓库当前示例为 50 Hz。MuJoCo 自由关节通常使用 wxyz，因此送入仿真前显式核对重排与坐标约定。
 
 ## 源码运行时序图
 
@@ -84,14 +87,14 @@ sequenceDiagram
   Pip-->>Caller: 按 pyproject.toml 构建元数据安装 booster_assets 可编辑包
   Caller->>Mod: 导入 K1_JOINT_NAMES, T1_JOINT_NAMES, T2_JOINT_NAMES
   Mod-->>Caller: 返回 22 / 23 / 31 个关节名称列表 (无运行时函数调用)
-  Caller->>Assets: 按路径读取 robots/K1|T1|T2/*.urdf|.xml 与 motions/K1|T1|T2/*.csv
+  Caller->>Assets: 读取所选模型与对应动作 CSV
   Assets-->>Caller: 返回本体描述文件与 50 Hz 重定向轨迹帧 (前 7 列根位姿 + 关节弧度)
 ```
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+- 这是一套资产与常量，不是运动控制器或动作质量基准。不要把 README 里的 URDF 和 MuJoCo XML 支持扩展成 USD 已提供。
+- 关节表数量与标准本体配置对应，不能替代每个变体的自由度检查；本次未运行或验收硬件。
 
 ## 关联页面
 
@@ -111,3 +114,7 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [加速进化 官方组织](https://github.com/BoosterRobotics)
+
+## 一手源码核对（2026-12-12）
+
+本页使用 [固定提交 `12a97516`](https://github.com/BoosterRobotics/booster_assets/tree/12a97516f57469078707afb587a5f84c1cb110d1)；许可证为 BSD-3-Clause。代码与依赖范围详见归档，未运行。

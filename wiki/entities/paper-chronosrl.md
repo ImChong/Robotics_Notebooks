@@ -2,15 +2,17 @@
 type: entity
 tags: [paper, humanoid, locomotion]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2609.36238"
 related:
   - ../tasks/locomotion.md
   - ../tasks/loco-manipulation.md
   - ../overview/frontier-humanoid-quadruped-2026-09-28-10-02.md
 sources:
+  - ../../sources/papers/chronosrl-original.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "让状态—动作与目标的latent距离直接表示预计到达时间，并同时建模到达概率和停留时间"
+original: ../../sources/papers/chronosrl-original.md
 ---
 
 # ChronoSRL：自监督强化学习的时间几何表征
@@ -98,7 +100,17 @@ flowchart LR
 - [Locomotion](../tasks/locomotion.md)
 - [Loco-manipulation](../tasks/loco-manipulation.md)
 
+### 工程复核
+
+如目标物长期静止，应先核对可观测的阶段推进，再比较首达与到达后停留；不要给删失样本指定一个虚构的真实到达时间。
+
+### 固定版本证据
+
+论文 §5 说明表征中的时间距离取决于当前策略，非全局最短路径；窗口内未到达意味着删失观测。JaxGCRL 几类手臂任务中生存 critic 也会失败；静态物体目标不足以显示末端移近的进度。
+
 ## 参考来源
+
+- [已核对的一手论文归档](../../sources/papers/chronosrl-original.md)
 
 - [【9.28–10.2 前沿论文动态】人形/四足49篇 综述条目](../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md)
 - [arXiv:2609.36238](https://arxiv.org/abs/2609.36238)

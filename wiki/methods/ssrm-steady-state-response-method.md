@@ -2,7 +2,7 @@
 type: method
 tags: [system-identification, actuator, friction, armature, identification, steady-state]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 related:
   - ./joint-actuator-parameter-identification.md
   - ./sim2real-joint-sysid-experiment-design.md
@@ -18,11 +18,13 @@ sources:
   - ../../sources/papers/ssrm_steady_state_response_method.md
   - ../../sources/blogs/wechat_freedof_sim2real_dynamics_identification.md
 summary: "SSRM（稳态响应法）：规定输入、等暂态过去、读稳态量，用退化的动力学方程反推 J、粘性 B、库仑 T_c 与恒定偏置；惯量通常需配合 TRM 或动态段。"
+original:
+  - ../../sources/blogs/wechat_freedof_sim2real_dynamics_identification.md
 ---
 
 # SSRM — Steady-State Response Method（稳态响应法）
 
-**SSRM（稳态响应法）**：给电机/关节施加 **可重复的规定输入**，等响应 **进入稳态**（$\dot\omega$、$\ddot\omega$ 近似常数或为零），测量稳态下的力矩与速度，再用 **退化的标量方程** 反推机械参数。它回答「不用黑盒优化，能不能用几组简单工况把摩擦和偏置先拆出来」，算法选型与写回仿真见 [关节执行器参数辨识](./joint-actuator-parameter-identification.md)。
+**SSRM（稳态响应法）**：给电机/关节施加 **可重复的规定输入**，等响应 **进入稳态**（本页恒速段要求 $\dot\omega\approx0$，恒加速另归 TRM），测量稳态下的力矩与速度，再用 **退化的标量方程** 反推机械参数。它回答「不用黑盒优化，能不能用几组简单工况把摩擦和偏置先拆出来」，算法选型与写回仿真见 [关节执行器参数辨识](./joint-actuator-parameter-identification.md)。
 
 ## 一句话定义
 
@@ -141,6 +143,8 @@ Armstrong–Dupont–Canudas 1994 综述与 Elhami & Brookfield 1997 的 **顺�
 - [执行器驱动链选型闭环](../queries/actuator-drive-chain-selection-loop.md)
 
 ## 参考来源
+
+本页通读依据为自由度原文归档：§4 梳理辨识排序，§7 动态段估惯量，§8 分别核对多档恒速和正负起动的判据。经典论文簇是历史与方法对照，不计为已全部通读。
 
 - [SSRM 稳态响应法论文簇](../../sources/papers/ssrm_steady_state_response_method.md)
 - [自由度 FreeDof：Sim2Real 动力学辨识实验设计](../../sources/blogs/wechat_freedof_sim2real_dynamics_identification.md)

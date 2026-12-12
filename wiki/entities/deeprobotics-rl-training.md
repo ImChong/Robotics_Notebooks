@@ -2,8 +2,9 @@
 type: entity
 tags: [repo, deeprobotics, reinforcement-learning, isaac-lab, locomotion, wheel-legged, amp, sim2real]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 related:
+  - ../methods/reinforcement-learning.md
   - ./robot-lab.md
   - ./unitree-rl-lab.md
   - ./ddt-lab.md
@@ -13,6 +14,7 @@ related:
   - ./paper-aware-wheeled-legged-reflexive-evasion.md
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
+original: ../../sources/repos/rl_training.md
 sources:
   - ../../sources/repos/rl_training.md
   - ../../sources/repos/lite3_rl_training.md
@@ -65,7 +67,9 @@ flowchart LR
 
 ## 源码运行时序图
 
-官方训练仓 [`DeepRoboticsLab/rl_training`](https://github.com/DeepRoboticsLab/rl_training)（`main` 分支）将 Isaac Lab 环境构建、RSL-RL（含 DR02 AMP 分支）训练与 ONNX 导出拆分为清晰脚本入口：
+固定核对快照：[704ebfaa](https://github.com/DeepRoboticsLab/rl_training/tree/704ebfaa9312873f726906ec8b1cd960879a5a6d)。训练入口用 Hydra 解析 task，先 gym.make，再根据是否 AmpLocomotionEnv 选择 AMP 包装；runner 类另由 agent 配置解析。部署仓及设备接口不在这个训练入口的实际调用链内，导出不等于真机已经验证。
+
+官方训练仓 [`DeepRoboticsLab/rl_training`](https://github.com/DeepRoboticsLab/rl_training)（上述固定提交）将 Isaac Lab 环境构建、RSL-RL（含 DR02 AMP 分支）训练与 ONNX 导出拆分为清晰脚本入口：
 
 ```mermaid
 sequenceDiagram
@@ -83,7 +87,8 @@ sequenceDiagram
     Train->>Env: gym.make(task, cfg=env_cfg) 构建并行仿真环境
     Train->>Wrap: 按是否 AmpLocomotionEnv 选择 VecEnvWrapper
     Train->>Run: 解析 runner_class_name 并写入 params/env.yaml、agent.yaml
-    Run-->>Train: runner.learn() 输出 model_*.pt 检查点
+    Train->>Run: runner.learn()
+    Run-->>Train: 写 model_*.pt 检查点
     Dev->>Play: 加载 checkpoint（可选 --keyboard / --video）
     Play->>Play: export_policy_to_jit / export_policy_to_onnx（或 export_onnx_fast.py）
     Play->>Env: policy(obs) -> env.step(actions) 推理与足端轨迹可视化
@@ -91,7 +96,7 @@ sequenceDiagram
 ```
 
 - **最短复现路径：** 按 `README.md` 配置 Isaac Sim 5.1.0 + Isaac Lab 2.3.2、`pip install -e source/rl_training` 并运行 `scripts/tools/setup_conda_runtime.py`；随后用 `train.py` 训练 Rough/AMP 任务，再通过 `play.py`（或无需 Isaac Sim 的 `scripts/tools/export_onnx_fast.py`）导出 `policy.onnx` 交由同组织 `sdk_deploy` 部署。
-- **本次核查源码文件（`DeepRoboticsLab/rl_training` `main`）：** `README.md`、`scripts/reinforcement_learning/rsl_rl/train.py`、`scripts/reinforcement_learning/rsl_rl/play.py`、`scripts/tools/export_onnx_fast.py`、`source/rl_training/rl_training/envs/amp_locomotion_env.py`、`source/rl_training/rl_training/rsl_rl/runners/amp_on_policy_runner.py`。
+- **本次核查源码文件（`DeepRoboticsLab/rl_training` `main`）：** `README.md`、`scripts/reinforcement_learning/rsl_rl/train.py`、`scripts/reinforcement_learning/rsl_rl/play.py`、`scripts/tools/export_onnx_fast.py`、`source/rl_training/rl_training/tasks/manager_based/locomotion/amp/envs/amp_locomotion_env.py`、`source/rl_training/rl_training/rsl_rl/runners/amp_on_policy_runner.py`。
 
 ## 工程实践
 

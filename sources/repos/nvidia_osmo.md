@@ -1,5 +1,9 @@
 # NVIDIA/OSMO
 
+- **通读：** 已完成
+- **核对范围：** [官方仓库固定快照](https://github.com/NVIDIA/OSMO/tree/c2809ce5212f3fc86a8c7a56ce5e433b40817398)；完整仓库 README（含示例 YAML、文档目录及路线图）和 Apache-2.0 许可证。通读范围不包括全仓或第三方依赖，不宣称复现。
+- **本次原文复核：** README 示例区分任务输入/输出依赖、容器镜像、资源 profile、Jetson 目标平台和池；示例参数不是平台自动提供，相同 YAML 不意味着运行环境已准备。
+
 > 来源归档
 
 - **标题：** OSMO — Workflow Orchestration for Physical AI

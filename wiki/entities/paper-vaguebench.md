@@ -16,6 +16,8 @@ related:
   - ../overview/embodied-station-2026-11-04-57-papers-technology-map.md
   - ../overview/hub-embodied-eval-benchmark.md
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
+original:
+  - ../../sources/papers/vaguebench_arxiv_2611_03765.md
 sources:
   - ../../sources/papers/vaguebench_arxiv_2611_03765.md
   - ../../sources/repos/vaguebench.md
@@ -76,8 +78,10 @@ sequenceDiagram
 
 ## 实验与评测
 
+**原文证据核对：** 表 2 在改写指令后 Qwen2.5-VL-72B 的 TSR 为 43.51%（下降 15.11 个百分点）；真机扩展子集 77.78%→45.93% 不是同一任务分布。
+
 - 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- **读法：** 历史索引用于导航；这里的评测口径与原文证据核对段以固定版本为准。
 
 ## 与其他工作对比
 
@@ -90,6 +94,14 @@ sequenceDiagram
 1. 开源边界：**已开源** — 仓库可达（git ls-remote）。
 2. 核心机制：删除指令中非必要的背景提示，同时保持任务语义不变，测试上下文依赖；以成对指令检查规划与执行退化，提醒评测不要只覆盖冗长明确的表达。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+
+## 工程实践
+
+构造对照时删的是辅助表述，不是关键目标；环境、控制和评估固定后对照原始与改写指令。
+
+## 局限与风险
+
+真机任务较模拟简单、约束不同，不能直接把二者掉点差视为单独由传感器噪声造成。
 
 ## 关联页面
 

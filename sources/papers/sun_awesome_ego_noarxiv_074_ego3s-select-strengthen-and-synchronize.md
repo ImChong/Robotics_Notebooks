@@ -1,6 +1,8 @@
 # Ego3S: Select, Strengthen, and Synchronize for Efficient Egocentric Reasoning
-- **核对范围：** 仅抓取到 ICML 2026 海报摘要页（3.7 KB），未开放完整论文 PDF 下载。
-- **通读：** 未完成
+- **核对范围：** PMLR 306 正式版 PDF 21 页（论文页码 66583–66603）；核对正文 §§1–5、影响声明、附录 A–D（反事实筛选、效率、奖励和课程超参数及示例）。期刊 PDF 列出的代码地址未验证可访问，不宣称可复现。
+- **通读：** 已完成
+- **原文：** <https://proceedings.mlr.press/v306/li26ad.html> · [全文 PDF](https://raw.githubusercontent.com/mlresearch/v306/main/assets/li26ad/li26ad.pdf)
+- **PDF SHA-256：** `8d40997fa600268c0d472ab7f4c975d36fb7d62ec9625486064a80da7f0e39e9`
 
 > 来源归档（sun254667 Awesome 策展索引级）
 
@@ -22,7 +24,7 @@
 
 | 已发布 | 备注 |
 |--------|------|
-| 清单条目元数据 | 本 source 为策展摘录，非全文转存 |
+| 清单条目元数据 | 保留策展定位与已复核原文入口，未复制全文 |
 | 代码/权重 | 以项目页 / GitHub 实际链接为准；清单标注见上 |
 
 ## 对 wiki 的映射

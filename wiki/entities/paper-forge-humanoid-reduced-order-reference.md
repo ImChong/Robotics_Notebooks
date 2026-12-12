@@ -4,13 +4,15 @@ tags:
   - paper
   - humanoid
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.37974"
 project_id: forge-humanoid-reduced-order-reference
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
+original:
+  - ../../sources/papers/forge-humanoid-reduced-order-reference_arxiv_2610_37974.md
 sources:
   - ../../sources/papers/forge-humanoid-reduced-order-reference_arxiv_2610_37974.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-26_30.md
@@ -19,7 +21,7 @@ summary: "FORGE：面向敏捷人形运动的在线可行降阶参考生成与�
 
 # FORGE：面向敏捷人形运动的在线可行降阶参考生成与全身执行
 
-**FORGE**（*FORGE: Feasible Online Reduced-Order Reference Generation and Whole-Body Execution for Agile Humanoid Locomotion*，[arXiv:2610.37974](https://arxiv.org/abs/2610.37974)）收录于 senlanke「具身运控lab」10-26–10-30 前沿论文动态（人形/四足）。本页依据**周报条目 + arXiv 摘要页**整理，流程图依据论文方法部分（见参考来源），未逐页核对实验数字；指标与结论以论文为准。
+**FORGE**（*FORGE: Feasible Online Reduced-Order Reference Generation and Whole-Body Execution for Agile Humanoid Locomotion*，[arXiv:2610.37974](https://arxiv.org/abs/2610.37974)）收录于 senlanke「具身运控lab」10-26–10-30 前沿论文动态（人形/四足）。本页已对照论文全文复核，周报作为发现入口。
 
 ## 一句话定义
 
@@ -96,6 +98,14 @@ flowchart TD
 1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
+
+## 局限与风险
+
+§VI-B 在 G1 上发 3.0 m/s 前进指令，用 15 英尺路段计时测得约 2.8 m/s；4.0 m/s 与持续跳跃只在仿真展示。
+
+## 工程实践
+
+参考生成器使用单刚体动力学及完整运动学，跟踪器在全阶模型训练；对比时报告两层执行接口以及实际测量速度，不拿命令值代替结果。
 
 ## 关联页面
 

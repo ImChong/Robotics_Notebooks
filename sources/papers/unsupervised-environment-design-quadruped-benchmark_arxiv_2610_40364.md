@@ -26,3 +26,13 @@
 **对 wiki 的映射**
 
 - [paper-unsupervised-environment-design-quadruped-benchmark](../../wiki/entities/paper-unsupervised-environment-design-quadruped-benchmark.md)
+
+## 固定原文核对
+
+- **原文版本：** <https://arxiv.org/pdf/2610.40364v1>（22 页）
+- **核对范围：** §1–7、训练预算、5 台形态条件、主表 1–3 与附录的分机器人与留出评估。
+- **通读：** 已完成
+
+训练预算对每个机器人内部固定；作者发现三种机器人的分布内随机地形领先课程不是留出地形领先课程。表 3 以 5 个种子的最终确定性策略评测，不能只用训练时回报选课程。
+
+边界：对比不是各算法不限训练时间后的上限，也不代表实机迁移；挑战中遭遇未见地形时不能从平均成绩推定某个控制器安全。

@@ -1,5 +1,11 @@
 # VLA 后训练数据增强（arXiv:2610.05994）
 
+- **原文版本：** [arXiv:2610.05994v1 PDF](https://arxiv.org/pdf/2610.05994v1)
+- **核对范围：** 16 页原文；重点 §2–6、表 1–3 及附录 A 的 RLinf 超参与评测。
+- **通读：** 已完成
+
+**复核要点：** 仅训练时增强 critic 输入、让 actor 在采样和更新保留干净图像，相对无增强的 LIBERO-Plus 增益分别为 π0.5 +7.8、GR00T N1.5 +10.0 个百分点。
+
 > 来源归档（paper）
 
 - **标题：** How (and How Not) to Use Data Augmentation in VLA Post-Training

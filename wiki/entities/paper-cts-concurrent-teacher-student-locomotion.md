@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, legged-locomotion, teacher-student, ppo, privileged-training, quadruped, biped, reinforcement-learning, sim2real, ieee-ral, sustech, zju-uiuc, limx]
 status: complete
-updated: 2026-09-22
+updated: 2026-12-12
 arxiv: "2405.10830"
 doi: "10.1109/LRA.2024.3457379"
 venue: "IEEE RA-L 2024"
@@ -13,6 +13,8 @@ related:
   - ../concepts/privileged-training.md
   - ../methods/ppo.md
   - ./legbot-mpc-wbc.md
+original:
+  - ../../sources/papers/legbot_cts_arxiv_2405_10830.md
 sources:
   - ../../sources/papers/legbot_cts_arxiv_2405_10830.md
   - ../../sources/sites/clearlab-concurrent-ts.md
@@ -122,6 +124,8 @@ sequenceDiagram
 
 ## 工程实践
 
+收集教师和学生轨迹时区分特权观测与可部署观测，同时按地形、指令类型和误差定义记录仿真结果。四足和点足双足真机展示不能替代上述仿真速度误差的对照。
+
 | 项 | 内容 |
 |----|------|
 | 基线分支 | `PPO`：纯 PPO + 非对称 AC + 历史（无 CTS） |
@@ -131,6 +135,8 @@ sequenceDiagram
 | 对照阅读 | [Privileged Training](../concepts/privileged-training.md) — 非对称 critic vs 两阶段 TS |
 
 ## 局限与风险
+
+§IV 图 5 相对于两阶段对照的线速度误差降幅随地形变动；斜坡、粗糙斜坡、楼梯、离散障碍分别为 17.85%、19.12%、7.9%、21.85%，不是同一项统一成功率。
 
 - **官方代码：** [项目页](https://clearlab-sustech.github.io/concurrentTS) 截至 2026-09-22 **无 GitHub**；复现依赖 [Legbot Lab](./legbot-lab.md) 等第三方实现。
 - **原文 vs Legbot 扩展：** MoE、env 比例、电机模型为 **工程仓库扩展**；引用 CTS 原文时应以 RA-L / arXiv:2405.10830 为准。
@@ -153,7 +159,11 @@ sequenceDiagram
 5. **sim2real 读 Legbot 部署节** — DDS + 网关 + FSM 是工程主风险面。
 6. **交叉 [privileged-training](../concepts/privileged-training.md)** — 理解 critic 特权与 actor 可部署观测分工。
 
-## 与其他页面的关系
+## 与其他工作对比
+
+与先固定教师再做蒸馏的两阶段路线相比，CTS 允许学生策略在训练中影响自己遇到的状态分布；与单支非对称 actor–critic 相比，另有教师/学生并发分支和隐空间对齐。基线共享相同机器人任务配置，差异不能简化成学生网络容量。
+
+## 关联页面
 
 - [legbot-lab.md](./legbot-lab.md) — Isaac Lab 实现与部署
 - [teacher-student-dagger-training.md](../methods/teacher-student-dagger-training.md) — 两阶段 TS / DAgger

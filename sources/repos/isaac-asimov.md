@@ -20,7 +20,7 @@
 - **项目页：** [menlo.ai](https://menlo.ai/) / [订购 Asimov 1](https://menlo.ai/order) — 商业硬件入口；**代码以本 GitHub 仓为准**（非仅 PDF 宣称）。
 - **硬件同源：** 机器人资产子模块 `third_party/asimov-1`；全栈 CAD/MuJoCo/板载见 [`asimov-v1.md`](./asimov-v1.md)（`asimovinc/asimov-v1`）。
 
-## 入口速查（README · 2026-09-30）
+## 历史入口（README · 2026-09-30，不是当前固定版命令）
 
 | 命令 / 任务 id | 作用 |
 |----------------|------|
@@ -74,3 +74,11 @@
 - [README（main）](https://github.com/menloresearch/isaac_asimov/blob/main/README.md)
 - [INSTALL.md（main）](https://github.com/menloresearch/isaac_asimov/blob/main/INSTALL.md)
 - Menlo Discord（社区试策略上真机）：README 链接 `discord.gg/3wTVbHabtn`
+
+## 固定源码复核
+
+- **固定提交：** <https://github.com/menloresearch/cyclotron/tree/8872e0a3364b26b560c81d2fcf94a748124dcf73>
+- **核对范围：** 旧地址重定向后的 README、许可、gitmodules、CLI 及训练入口。 本轮只做静态核对。
+- **通读：** 已完成
+
+固定版名称 Cyclotron；`--train`、`--play`、`--export` 是独立入口。浏览器 viewer 的仿真与 Isaac Lab 训练分开，`--share` 才尝试发布远端模型；训练不自动上传，也不自动控制机器人。

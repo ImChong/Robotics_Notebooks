@@ -2,14 +2,17 @@
 type: entity
 tags: [paper, text-to-motion, flow-matching, tencent, digital-human, diffusion-transformer]
 status: complete
-updated: 2026-09-23
+updated: 2026-12-12
 arxiv: "2512.23464"
 code: https://github.com/Tencent-Hunyuan/HY-Motion-1.0
 related:
+  - ../methods/robot-motion-retargeting-workflow.md
   - ../methods/hy-motion-1.md
   - ./kimodo.md
   - ../comparisons/hy-motion-vs-genmo-vs-kimodo.md
   - ./light-o1.md
+original:
+  - ../../sources/papers/hy_motion_arxiv_2512_23464.md
 sources:
   - ../../sources/papers/hy_motion_arxiv_2512_23464.md
   - ../../sources/repos/tencent_hunyuan_hy_motion_1_0.md
@@ -47,6 +50,10 @@ summary: "HY-Motion 1.0（arXiv:2512.23464）：十亿级 DiT+流匹配文本→
 | **表示** | **201 维/帧** SMPL-H 系（根平移+朝向+关节旋转+局部位置） |
 | **数据** | **>3000 h** 预训练 · **~400 h** HQ 微调 |
 | **开源** | **已开源** [HY-Motion-1.0](https://github.com/Tencent-Hunyuan/HY-Motion-1.0) + HF 权重 |
+
+## 核心机制
+
+Transformer 以文本条件和噪声混合的人体运动作为输入，由流匹配学习去噪；预训练、精修数据微调与偏好后训练是不同阶段。
 
 ## 实验与评测（相对 Light-O1）
 
@@ -103,6 +110,14 @@ sequenceDiagram
 - [hy-motion-1 方法页](../methods/hy-motion-1.md)
 - [Kimodo](./kimodo.md) — Motion Arena 锚点 1000 Elo
 - [Light-O1](./light-o1.md) — 对照评测引用方
+
+## 工程实践
+
+原始输出是人体运动。部署中分别检查文本语义、骨架尺度、脚接触和重定向后的关节/动态限幅，不用人体质量排名替代机器人执行可行性。
+
+## 局限与风险
+
+训练数据主体为人体运动学，没有显式物体几何；细粒度提示及外部物体接触没有物理精确保证。仅凭 3,000 小时预训练规模不能判断上述能力。
 
 ## 参考来源
 

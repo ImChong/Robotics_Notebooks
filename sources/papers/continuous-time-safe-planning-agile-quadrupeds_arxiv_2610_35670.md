@@ -26,3 +26,13 @@
 **对 wiki 的映射**
 
 - [paper-continuous-time-safe-planning-agile-quadrupeds](../../wiki/entities/paper-continuous-time-safe-planning-agile-quadrupeds.md)
+
+## 固定原文核对
+
+- **原文版本：** <https://arxiv.org/pdf/2610.35670v1>（9 页）
+- **核对范围：** 全文 §II–VII，尤其连续碰撞证书、动态障碍定义、表 I 和 Spot 验证。
+- **通读：** 已完成
+
+表 I 用相同 50 个种子，完整模型静态 50/50、动态 41/50；动态有 9 次碰撞。5.2/8.8 ms 是静态场景求解时间中位数/P95，不是硬件闭环端到端延迟。
+
+边界：证书是对障碍快照及给定运动模型的条件结论。原文无未知障碍速度下的无碰撞保证；Spot 段落与 50 种子对照不是同一分母。

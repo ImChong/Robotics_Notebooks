@@ -20,6 +20,8 @@ sources:
   - ../../sources/courses/mit_2161_first_second_order_transfer_functions.md
   - ../../sources/courses/openstax_physics_damped_oscillations.md
 summary: "一阶时间常数 τ 与二阶阻尼比 ζ、自然频率 ωₙ 是读阶跃响应、闭环极点与关节 PD/阻抗调参的共同语言。"
+original:
+  - ../../sources/courses/mit_2161_first_second_order_transfer_functions.md
 ---
 
 # 阻尼系统（Damped Systems）

@@ -1,143 +1,103 @@
 ---
 type: entity
-tags: [curated-index, physical-ai, awesome-physical-ai, paper, paper]
+tags: [curated-index, physical-ai, awesome-physical-ai, paper]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2312.07843"
-summary: "Survey on how foundation models are transforming robotics."
+summary: "把基础模型用于机器人策略、空间感知和高层决策的不同连接方式整理成可比较的技术版图。"
 related:
+  - ../methods/robot-policy-learning.md
   - ../entities/awesome-physical-ai-natnew.md
   - ../overview/awesome-physical-ai-technology-map.md
   - ../methods/vla.md
   - ../concepts/sim2real.md
+original:
+  - ../../sources/papers/pai-audit-2312-07843.md
 sources:
+  - ../../sources/papers/pai-audit-2312-07843.md
   - ../../sources/papers/pai_awesome_2312_07843_foundation-models-in-robotics.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
 ---
 
-# Foundation Models in Robotics
-
-**Foundation Models in Robotics** 收录于 awesome-physical-ai（natnew）**第 361/384** 条，分组 **Survey Papers**。本页是 **清单索引**：给出它在清单中的位置与官方入口，细节以官方文档 / 原文为准。
+# 机器人基础模型：应用、挑战与未来 | Foundation Models in Robotics: Applications, Challenges, and the Future
 
 ## 一句话定义
 
-Survey on how foundation models are transforming robotics.
+把基础模型用于机器人策略、空间感知和高层决策的不同连接方式整理成可比较的技术版图。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| PAI | Physical AI | 具身/物理智能策展主题 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| RFM | Robotics Foundation Model | 机器人基础模型 |
-| Sim2Real | Simulation to Real | 仿真到真机迁移 |
+|---|---|---|
+| FM | Foundation Model | 可适配多任务的预训练模型 |
+| VLM | Vision-Language Model | 图文模型 |
+| LLM | Large Language Model | 语言模型 |
 
 ## 为什么重要
 
-- Survey on how foundation models are transforming robotics.
-- 想横向对照同一分组的其他工作，可以从 [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md) 逐条展开。
-- 两份清单合并去重：同一条目只有这一页，出处见下方「参考来源」。
+开放词表识别、文本规划和语言条件低层模仿分别解决不同问题；一项感知结果不是机器人端到端完成任务的证据。
+
+## 核心机制（归纳）
+
+§II 区分预训练/下游适配与不同模态模型；§III 梳理语言条件模仿、规划与控制；§IV 展开开放词表检测、分割、三维语义、可供性及预测，§V 讨论通才和模拟器。
 
 ## 流程总览
 
 ```mermaid
-flowchart TD
-  ROOT["Foundation Models in Robotics（Fig. 1 与目录）"] --> II["II Preliminaries：术语与数学基础、LLM、Vision Transformers、VLMs、Embodied Multimodal Language Models、Visual Generative Models"]
-  ROOT --> III["III Robotics（决策与规划）"]
-  ROOT --> IV["IV Perception"]
-  ROOT --> V["V Embodied AI"]
-  ROOT --> VI["VI Challenges and Future Directions"]
-  III --> IIIA["A Robot Policy Learning for Decision Making and Control：Language-conditioned Imitation Learning / Language-Assisted Reinforcement Learning"]
-  III --> IIIB["B Language-Image Goal-Conditioned Value Learning"]
-  III --> IIIC["C Robot Task Planning using LLMs：Language Instructions for Task Specification / Code Generation"]
-  III --> IIID["D In-context Learning (ICL) for Decision-Making"]
-  III --> IIIE["E Robot Transformers"]
-  III --> IIIF["F Open-Vocabulary Robot Navigation and Manipulation"]
-  IV --> IVA["A Open-Vocabulary Object Detection and 3D Classification"]
-  IV --> IVB["B Open-Vocabulary Semantic Segmentation"]
-  IV --> IVC["C Open-Vocabulary 3D Scene Representations"]
-  IV --> IVD["D Learned Affordances"]
-  IV --> IVE["E Predictive Models"]
-  V --> VA["A Generalist AI"]
-  V --> VB["B Simulators"]
-  VI --> VIA["A 数据稀缺 / B 实时性能 / C 多模态表示局限 / D 不确定性量化"]
-  VI --> VIE["E 安全评估 / F 即插即用 vs 新建基础模型 / G 机器人场景高变异性 / H 基准与可复现性"]
+flowchart LR
+  A["识别预训练模态"]
+  B["选择感知规划或控制接口"]
+  C["核对各自原始测评"]
+  D["检查数据和安全边界"]
+  A --> B --> C --> D
 ```
-
-图依据：综述分类体系图，依据论文 Fig. 1（Overview of Robotics Tasks Leveraging Foundation Models）、§I 末尾的「This survey is organized as follows」段落与目录；节点名取自目录，VI 节小节名为概括性缩写。
 
 ## 核心信息
 
 | 字段 | 内容 |
-|------|------|
-| 编号 | 361/384 |
-| 分组 | Survey Papers |
-| 来源清单 | natnew |
-| 主链接 | <https://arxiv.org/abs/2312.07843> |
+|---|---|
+| 作者 | Roya Firoozi、Johnathan Tucker、Stephen Tian 等 |
 | arXiv | 2312.07843 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Survey on how foundation models are transforming robotics.
-
-本页不复述论文公式与完整实验表；工程落地请回到原文 / 项目页，并对照站内 VLA、Sim2Real 或任务页。
+| 原文 | [核对版本](https://arxiv.org/pdf/2312.07843v1) |
+| 策展入口 | [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md) |
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2312.07843) 为准。
-- 横向对照请回到 [技术地图](../overview/awesome-physical-ai-technology-map.md) 同分组条目。
+原文是综述，按应用列代表工作和公开证据，没有同一数据预算下重跑所有方法。适合查论点与代表论文，不宜复用二手转引给模型排名。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比，只给出清单坐标。
-- 与站内 **深度论文实体** 的分界：深度页承载机构、实验表与源码运行时序；本页只承载清单导读锚点。同一 arXiv 若已存在深度页，应以深度页为准。
-- 两份同名清单可能对同一工作给出不同链接（项目页 / arXiv / GitHub）；以本页主链接与技术地图为准。
+开放词表识别、文本规划和语言条件低层模仿分别解决不同问题；一项感知结果不是机器人端到端完成任务的证据。
+
+## 工程实践
+
+选型时先记录基础模型接感知、规划还是动作输出；将数据许可、动作接口、闭环动作节拍及错误恢复作为独立列，再回到每项原始实验核对。
 
 ## 结论
 
-**这一页能给你的是「Foundation Models in Robotics」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+把基础模型用于机器人策略、空间感知和高层决策的不同连接方式整理成可比较的技术版图。
 
-1. **策展坐标** — 分组 **Survey Papers**，来源 natnew。
-2. **适用边界** — 本页不能替代原文 PDF / 官方文档；开源状态以项目页实际链接为准。
-3. **以深读页为准** — 若站内已有这篇的深读页，以那一页为准；本页只是清单入口。
-4. **怎么深读** — 要深读这篇，建议直接从原文入手。
-
-## 源码运行时序图
-
-**不适用**（本页未逐仓核对 README 里的训练 / 推理入口；清单标注的仓库链接可能滞后，复现前请先打开项目页核对）。
+- 复现时落实输入与协议：选型时先记录基础模型接感知、规划还是动作输出；将数据许可、动作接口、闭环动作节拍及错误恢复作为独立列，再回到每项原始实验核对。
+- 对外引用分清证据口径：原文是综述，按应用列代表工作和公开证据，没有同一数据预算下重跑所有方法。适合查论点与代表论文，不宜复用二手转引给模型排名。
+- 不外推超出原文的结论：数据稀缺、物理落地、语义幻觉、不确定性和安全没有被同一技术消除；该版为 2023 年快照，不能代表后续全部模型。
 
 ## 局限与风险
 
-- 不要把 Awesome 摘要当成完整方法证明或合规结论。
-- 同名 GitHub 仓（natnew vs aichr）条目链接可能不同；以本页主链接与技术地图为准。
-- 清单中的实验室 / 硬件 / 人物条目偶发链到错误 org，复现或引用前先打开官方页核对。
+数据稀缺、物理落地、语义幻觉、不确定性和安全没有被同一技术消除；该版为 2023 年快照，不能代表后续全部模型。
 
 ## 关联页面
 
-- [awesome-physical-ai（natnew）](../entities/awesome-physical-ai-natnew.md)
-- [awesome-physical-ai（aichr）](../entities/awesome-physical-ai-aichr.md)
+- [方法入口](../methods/vla.md)
+- [任务或方法入口](../methods/robot-policy-learning.md)
 - [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md)
-- [Physical AI 策展清单对比](../comparisons/awesome-physical-ai-curated-lists.md)
-
-- [机器人操作](../tasks/manipulation.md)：对照物体操作任务。
-- [模仿学习](../methods/imitation-learning.md)：对照示范数据与策略训练。
 
 ## 参考来源
 
-- [`sources/papers/pai_awesome_2312_07843_foundation-models-in-robotics.md`](../../sources/papers/pai_awesome_2312_07843_foundation-models-in-robotics.md) — 本条目策展摘录
-- [`sources/repos/awesome-physical-ai-union-catalog.md`](../../sources/repos/awesome-physical-ai-union-catalog.md) — 双清单并集目录
-- [sources/repos/awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
-- [sources/repos/awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
-- 主链接：<https://arxiv.org/abs/2312.07843>
-- [arXiv PDF](https://arxiv.org/pdf/2312.07843)：已通读 §I 引言（范围与组织说明）、目录、Fig. 1 分类图；§II-§VI 各节正文以略读为准（仅依据小节标题）
+- [原文核对归档](../../sources/papers/pai-audit-2312-07843.md)
+- [原策展索引归档](../../sources/papers/pai_awesome_2312_07843_foundation-models-in-robotics.md)，仅保留索引来源。
 
 ## 推荐继续阅读
 
-- [natnew/awesome-physical-ai](https://github.com/natnew/awesome-physical-ai)
-- [aichr/awesome-physical-ai](https://github.com/aichr/awesome-physical-ai)
-- [原文 / 官方入口](https://arxiv.org/abs/2312.07843)
+- [核对版本全文](https://arxiv.org/pdf/2312.07843v1)

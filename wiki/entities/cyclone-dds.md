@@ -20,6 +20,8 @@ sources:
   - ../../sources/repos/rmw.md
   - ../../sources/sites/ros2-rmw-middleware-vendors.md
 summary: "Eclipse Cyclone DDS：高性能开源 OMG DDS 实现；ROS 2 tier-1 RMW；Unitree SDK2/ros2 真机栈默认底层。"
+original:
+  - ../../sources/repos/cyclonedds.md
 ---
 
 # Cyclone DDS（Eclipse）

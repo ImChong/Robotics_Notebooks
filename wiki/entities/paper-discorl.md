@@ -4,13 +4,19 @@ type: entity
 tags: [rl, meta-learning, algorithm-discovery, google-deepmind]
 status: complete
 created: 2026-10-12
-updated: 2026-10-12
+updated: 2026-12-12
 project_id: discorl
 doi: "10.1038/s41586-025-09761-x"
 venue: "Nature 2025"
 project: "https://google-deepmind.github.io/disco_rl/"
 code: "https://github.com/google-deepmind/disco_rl"
 summary: "DiscoRL 用元网络学习策略和预测的更新目标；区分算法发现、新智能体训练与机器人迁移的证据边界。"
+original: ../../sources/papers/discorl-original.md
+sources:
+  - ../../sources/papers/discorl-original.md
+related:
+  - ../methods/reinforcement-learning.md
+  - ../methods/model-based-rl.md
 ---
 
 # Discovering state-of-the-art reinforcement learning algorithms / 发现最先进的强化学习算法
@@ -153,7 +159,17 @@ sequenceDiagram
 - [PPO](../methods/ppo.md)：理解内层任务训练的对照算法。
 - [Model-Based RL](../methods/model-based-rl.md)：区分预测学习、世界模型与规划。
 
+### 工程复核
+
+先固定可见的轨迹输出、Q 辅助头与采样机制，再分开元发现与持出任务的学习预算；补充 §1.1 明确元网络不直接接收原始观测，不能误画成世界模型。
+
+### 固定版本证据
+
+补充 Fig.1 以合成数据检验元网络能近似 C51 目标与 PPO-Clip 比例，不是这些手写算法实际被搜索重新发现。Extended Data Fig.4 报告 Atari 57 项、固定训练环境步数下达到 MuZero 最终分数约少用 40% 评估算力，不包括发现一个新更新规则的全部成本。
+
 ## 参考来源
+
+- [已核对的一手论文归档](../../sources/papers/discorl-original.md)
 
 - [Nature 论文归档](../../sources/papers/discorl_nature_2025.md)
 - [官方项目页核查](../../sources/sites/discorl.md)

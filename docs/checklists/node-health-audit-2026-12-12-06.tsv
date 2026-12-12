@@ -1,0 +1,180 @@
+节点路径	基线健康度	复核后健康度	处理状态	缺项掩码	可核验原因	归档证据或待核对入口
+wiki/entities/vlnverse.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/lightorigins_lightnav_0_2026-09-01.md
+wiki/entities/vlx-seek.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/voicestudio.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/vorobjewsen30-max-ansys-mcp-server.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/voxgraph.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	—
+wiki/entities/webworn-openfoam-mcp-server.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/wheel-legged-robot-simulation.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
+wiki/entities/wheeled-bipedal-robot.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
+wiki/entities/where2place.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/lightorigins_lightnav_0_2026-09-01.md
+wiki/entities/wise-motion.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、局限；未声明 original	—
+wiki/entities/wjc9011-comsol-multiphysics-mcp.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/wzyn20051216-solidworks-automation-skill.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/xlerobot.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
+wiki/entities/z1-sdk.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/zero-to-cad.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/zhaima-common-know-how.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/zowi.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_githubstore_19_buildable_open_source_humanoids_2026-11-02.md
+wiki/entities/zyzhan417-openfoam-expert-skill.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/formalizations/3d-coordinate-transforms-vision-robotics.md	1/3	3/3	已补至满分	0	—	—
+wiki/formalizations/adjoint-sensitivity-analysis.md	1/3	3/3	已补至满分	0	—	—
+wiki/formalizations/behavior-cloning-loss.md	1/3	3/3	已补至满分	0	—	—
+wiki/formalizations/contact-complementarity.md	1/3	3/3	已补至满分	0	—	—
+wiki/formalizations/damped-systems.md	2/3	3/3	已补至满分	0	—	—
+wiki/formalizations/foundation-policy-alignment.md	1/3	3/3	已补至满分	0	—	—
+wiki/formalizations/generative-foundations.md	1/3	3/3	已补至满分	0	—	—
+wiki/formalizations/homogeneous-coordinates-transform.md	1/3	3/3	已补至满分	0	—	—
+wiki/formalizations/kkt-conditions.md	2/3	3/3	已补至满分	0	—	—
+wiki/formalizations/ode-solving-methods.md	2/3	2/3	本轮核对仍有证据缺口	4	未声明 original；仓内作者文抓取保留了解析与数值小节，但公式在抽取时脱落（例如 §1.1 的阶数示例无方程）；本轮未取得可核对公式的原始页面。官方数值接口文档不能替代这篇综合原文。	https://mp.weixin.qq.com/s/lwU-BERDRRKifsF7nr8wkg
+wiki/formalizations/symmetric-cone-programming.md	1/3	3/3	已补至满分	0	—	—
+wiki/formalizations/tan-norm-rotation.md	1/3	3/3	已补至满分	0	—	—
+wiki/formalizations/variational-objective.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/adadelta.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/adagrad.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/adaptive-computed-torque-control.md	2/3	3/3	已补至满分	0	—	—
+wiki/methods/ams.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/bc-z.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/bfgs.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/conjugate-gradient-method.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/contact-net.md	1/3	1/3	本轮核对仍有证据缺口	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original；旧页归给 Qin 等（2020）的同名题名未能匹配出版商、DOI 或 arXiv；已核实的 Contact-GraspNet 是另一个已有独立节点的工作，不能借它给旧引用补分。	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/perception.md；https://arxiv.org/abs/2103.14127
+wiki/methods/dynamic-manipulation-mocap-hand-open-loop.md	2/3	3/3	已补至满分	0	—	—
+wiki/methods/efgcl.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/feedback-linearization-control.md	2/3	3/3	已补至满分	0	—	—
+wiki/methods/fuzzy-logic-control.md	2/3	3/3	已补至满分	0	—	—
+wiki/methods/gaussian-process-control.md	2/3	3/3	已补至满分	0	—	—
+wiki/methods/genetic-algorithm.md	2/3	3/3	已补至满分	0	—	—
+wiki/methods/informed-rrt-star.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/iterative-learning-control.md	2/3	3/3	已补至满分	0	—	—
+wiki/methods/line-search-steepest-descent.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/mbpo.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/mit-joint-impedance-mode-tuning.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/mrac.md	2/3	3/3	已补至满分	0	—	—
+wiki/methods/mt-opt.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/mu-synthesis-control.md	2/3	3/3	已补至满分	0	—	—
+wiki/methods/nesterov-momentum.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/particle-swarm-optimization.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/penalty-barrier-augmented-lagrangian.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/pole-placement-control.md	2/3	3/3	已补至满分	0	—	—
+wiki/methods/qt-opt.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/quasi-newton-bfgs.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/recursive-least-squares-control.md	2/3	3/3	已补至满分	0	—	—
+wiki/methods/rmsprop.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/sgd-momentum.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/sgd.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/skeleton-action-recognition.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/sliding-mode-control.md	2/3	3/3	已补至满分	0	—	—
+wiki/methods/ssrm-steady-state-response-method.md	2/3	3/3	已补至满分	0	—	—
+wiki/methods/switch-framework.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/truncated-newton.md	1/3	3/3	已补至满分	0	—	—
+wiki/methods/two-phase-cfd-volume-of-fluid.md	2/3	2/3	本轮核对仍有证据缺口	12	归档明确标记未通读；status=draft 限分；作者刊文的可用缓存缺公式且只截到 §6.1；本轮按题名和署名复查未取得同一全文。Hirt–Nichols、Hysing 与 Basilisk 是独立原文，不能作为这篇教程通读凭证。	sources/blogs/wechat_freedof_two_phase_cfd_2026-12-05.md#L8（归档记录：用户提供的 ReadGZH 缓存可读至 §6.1；第 1–5 部分的文字可用，但部分公式缺失，后续正文和参考文献未获得。微信直链未能打开，不将缓存标为全文。）：归档明确标记未通读；https://mp.weixin.qq.com/s/6R_vskBh9G6JL4VUk4LO4A
+wiki/methods/unsupervised-clustering-fault-compensation.md	2/3	3/3	已补至满分	0	—	—
+wiki/overview/agibot-release-category-01-data-entry.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md
+wiki/overview/agibot-release-category-03-world-model.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md
+wiki/overview/agibot-release-category-04-execution-vla.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md
+wiki/overview/agibot-release-category-05-body-foundations.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md、sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+wiki/overview/agibot-release-category-06-application-delivery.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_ai_lab_agibot_june_2026_release.md
+wiki/overview/ame-1-to-ame-2-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、局限；未声明 original	—
+wiki/overview/clap-cross-embodiment-vla-wm-9-papers-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、局限；未声明 original	—
+wiki/overview/collab-wm-12-papers-technology-map.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/overview/contact-predict-adapt-10-papers-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践；未声明 original	—
+wiki/overview/contact-rich-manipulation-7-papers-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、局限；未声明 original	—
+wiki/overview/contact-rich-sim-10-papers-technology-map.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/overview/contact-wm-10-papers-technology-map.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/overview/deep-rl-off-on-policy-evolution.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、局限、关联；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/policy_optimization.md
+wiki/overview/dexterous-wm-humanoid-14-papers-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	—
+wiki/overview/ego-category-03-world-models.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_ai_lab_ego_9_papers_survey.md
+wiki/overview/embodied-13-papers-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	—
+wiki/overview/embodied-ai-guide-wechat-album-curator.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_lumina_embodied_practice_part1_llm_planner_2026-09-20.md、sources/blogs/wechat_lumina_vla_survey_part1_2026-09-20.md
+wiki/overview/embodied-frontier-algorithms-technology-map.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/overview/embodied-infra-2026-panorama.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/overview/embodied-papers-2026-10-15-31-digest-map.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	—
+wiki/overview/embodied-papers-2026-10-17-36-digest-map.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	—
+wiki/overview/embodied-research-12-papers-recover-wam-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	—
+wiki/overview/embodied-research-12-papers-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	—
+wiki/overview/embodied-resources-reliability-9-papers-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、局限；未声明 original	—
+wiki/overview/embodied-simulators-series-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、局限；未声明 original	—
+wiki/overview/embodied-station-2026-10-18-26-papers-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、局限；未声明 original	—
+wiki/overview/embodied-station-34-papers-spatial-grounding-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	—
+wiki/overview/embodied-wm-route-learning.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
+wiki/overview/embodied-wm-route-model-building.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_ai_lab_wm_six_routes_survey_2026-08-25.md
+wiki/overview/g1-foothold-safe-stop-focus-technology-map.md	1/3	3/3	已补至满分	0	—	—
+wiki/overview/gwm-closed-loop-5-papers-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、局限；未声明 original	—
+wiki/overview/hub-contact-force-control.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	—
+wiki/overview/hub-learning.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	—
+wiki/overview/hub-locomotion.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	—
+wiki/overview/hub-physics-fidelity.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	—
+wiki/overview/hub-wbc.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	—
+wiki/overview/humanoid-actuator-102-future-artificial-muscle.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/raw/wechat_humanoid_actuator_102_2026-06-02.md
+wiki/overview/humanoid-eight-capabilities-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要；未声明 original	—
+wiki/overview/humanoid-hardware-101-actuation-sensing-chain.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/raw/wechat_humanoid_hardware_101_2026-06-01.md、sources/blogs/wechat_zanehub_humanoid_leg_knee_why_not_harmonic.md、sources/blogs/wechat_zanehub_humanoid_mass_production_experience.md
+wiki/overview/humanoid-model-based-control-stack.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/humanoid_motion_control_know_how.md
+wiki/overview/humanoid-motion-control-framework-outlook.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/raw/feishu_humanoid_motion_control_know_how_full_2026-07-14.md、sources/papers/humanoid_motion_control_know_how.md
+wiki/overview/humanoid-motion-control-know-how-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/raw/feishu_humanoid_motion_control_know_how_full_2026-07-14.md、sources/papers/humanoid_motion_control_know_how.md、sources/notes/know-how.md
+wiki/overview/humanoid-motion-control-trends.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/humanoid_motion_control_know_how.md
+wiki/overview/humanoid-motion-intelligence-day1-data-retargeting.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/humanoid_motion_intelligence_day1_data_retargeting_2026_10_02.md
+wiki/overview/humanoid-motion-intelligence-day2-locomotion-motion-priors.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/humanoid_motion_intelligence_day2_locomotion_motion_priors_2026_10_03.md
+wiki/overview/humanoid-motion-intelligence-day5-world-models-decision.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	—
+wiki/overview/humanoid-motion-intelligence-day6-engineering-deployment.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	—
+wiki/overview/humanoid-rl-motion-control-methods.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/humanoid_motion_control_know_how.md、sources/papers/p3_arxiv_2607_25541.md
+wiki/overview/humanoid-rl-policy-training-five-modules.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/personal/rl_runner_types.md
+wiki/overview/iros-2026-six-trends-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践；未声明 original	—
+wiki/overview/karpathy-asd-ste100-llm-outputs.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	—
+wiki/overview/li-auto-machembodied-4-papers-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、局限；未声明 original	—
+wiki/overview/mimic-control-evolution-lineage.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、关联；未声明 original	—
+wiki/overview/modern-robotics-wechat-principles-series.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/overview/open-source-7-papers-system-structure-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、局限；未声明 original	—
+wiki/overview/open-source-reproducibility-9-papers-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、局限；未声明 original	—
+wiki/overview/open-source-system-loop-7-papers-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、局限；未声明 original	—
+wiki/overview/open-source-system-reliability-8-papers-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、局限；未声明 original	—
+wiki/overview/paper-notebook-category-02-motion-retargeting.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、关联；未声明 original	—
+wiki/overview/quadruped-vln-embodied-workshop.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/courses/quadruped_vln_embodied_workshop_2day.md#L4（归档记录：受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。）：归档明确标记未通读
+wiki/overview/retargeting-vs-general-tracking-speedup-2026-11.md	1/3	1/3	已有缺口记录	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；归档明确标记未通读	sources/blogs/wechat_yuanxq_retargeting_general_tracking_2026-11-05.md#L13（归档记录：16 个方法的 arXiv 摘要页（标题 / 作者 / 日期）与官方仓库（git ls-remote、README、入口源码）；论文全文未逐篇通读。）：归档明确标记未通读
+wiki/overview/robot-control-paradigm-adaptive-control.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+wiki/overview/robot-control-paradigm-classical-linear-feedback.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+wiki/overview/robot-control-paradigm-hybrid-position-force.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+wiki/overview/robot-control-paradigm-ml-driven-control.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+wiki/overview/robot-control-paradigm-model-based-nonlinear-dynamics.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+wiki/overview/robot-control-paradigm-receding-horizon-ilc.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+wiki/overview/robot-control-paradigm-rl-intelligent-control.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+wiki/overview/robot-open-source-wechat-issue01-curator.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/overview/robot-opensource-algorithms-compendium-wechat.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	—
+wiki/overview/robot-rl-motion-control-pipeline.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/personal/rl_runner_types.md
+wiki/overview/senlanke-manipulation-10-12-16-33-papers-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、关联、继续阅读；未声明 original	—
+wiki/overview/senlanke-weekly-2026-09-14-18-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	—
+wiki/overview/senlanke-weekly-2026-09-21-25-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	—
+wiki/overview/senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	—
+wiki/overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	—
+wiki/overview/sergey-levine-diffusion-expressive-policies.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、工程实践；未声明 original	—
+wiki/overview/vggt-geometric-state-survey.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践；未声明 original	—
+wiki/overview/vision-3d-perception-reconstruction.md	1/3	1/3	待核对	14	缺阅读骨架：一句话定义；未声明 original；status=draft 限分	—
+wiki/overview/vla-evolution-lineage.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、关联；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/figure_ai_helix_25_zero_shot_30_home_generalization.md
+wiki/overview/vla-robustness-9-papers-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、局限；未声明 original	—
+wiki/overview/vla-tamp-planning-11-papers-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	—
+wiki/overview/vla-weekly-trends-2026-08-10-part1-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	—
+wiki/overview/vla-weekly-trends-2026-08-10-part2-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、关联、继续阅读；未声明 original	—
+wiki/overview/vla-weekly-trends-2026-08-10-part3-technology-map.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、关联、继续阅读；未声明 original	—
+wiki/overview/vla-weekly-trends-2026-08-10-part4-technology-map.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/overview/vlm-manipulation-11-papers-technology-map.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/overview/zhixing-microduck-primer-part1-zero-hardware-start.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/overview/zhixing-microduck-primer-part2-play-without-code.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/overview/zhixing-microduck-primer-part3a-cloud-gpu-ppo-training.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/overview/zhixing-microduck-primer-part3b-ppo-logs-onnx-export.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/overview/zhixing-microduck-primer-part4-rust-runtime-onnx.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_zhixing_microduck_primer_part4_rust_runtime_onnx_2026-10-02.md
+wiki/queries/control-architecture-comparison.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/whole_body_control.md
+wiki/queries/embodied-six-routes-survey-lineage.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/queries/foundation-policy-for-humanoids.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/queries/g1-video-dance-gvhmr-gmr-beyondmimic-multi-motion.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/queries/humanoid-contact-character-control-guide.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/queries/humanoid-joint-motor-topology-selection.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_zanehub_joint_motor_topology_selection_2026-09-20.md
+wiki/queries/humanoid-voice-interaction-pipeline.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/courses/shenlan_humanoid_system_theory_practice.md
+wiki/queries/lightnav-0-blog-references-deep-read.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/lightorigins_lightnav_0_2026-09-01.md
+wiki/queries/motion-retargeting-three-routes-landscape.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/queries/multimodal-fusion-tricks.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/perception.md
+wiki/queries/numerical-optimization-method-selection.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/genetic_algorithms_foundations.md、sources/papers/genetic_programming_foundations.md
+wiki/queries/optimization-software-selection.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/queries/reward-shaping-guide.md	2/3	3/3	已补至满分	0	—	—
+wiki/queries/rl-algorithm-selection.md	2/3	3/3	已补至满分	0	—	—
+wiki/queries/rl-hyperparameter-guide.md	2/3	3/3	已补至满分	0	—	—
+wiki/queries/slam-second-spring-embodied.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/queries/vla-with-low-level-controller.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/symbiosis_dpc_direct_perception_control.md、sources/sites/anthropic-claude-plays-robotics.md

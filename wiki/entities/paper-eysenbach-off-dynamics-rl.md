@@ -6,9 +6,11 @@ tags:
   - off-dynamics
   - reinforcement-learning
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2006.13916"
 related:
+  - ../methods/reinforcement-learning.md
+  - ../methods/model-based-rl.md
   - ../comparisons/sim2real-four-routes-identifiability.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
   - ../concepts/sim2real.md
@@ -17,6 +19,7 @@ sources:
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 summary: "训练分类器判断仿真轨迹在真机上的可信度，无需显式目标动力学模型即可面向迁移训练。"
+original: ../../sources/papers/freedof_sim2real_35_eysenbach-off-dynamics-rl.md
 ---
 
 # Off-dynamics reinforcement learning: training for transfer with domain classifiers
@@ -102,6 +105,18 @@ flowchart TD
 - [Sim2Real 四条路线（可辨识性）](../comparisons/sim2real-four-routes-identifiability.md)
 - [44 篇技术地图](../overview/freedof-sim2real-44-papers-technology-map.md)
 - [Sim2Real](../concepts/sim2real.md)
+
+## 工程实践
+
+应同时跟踪两分类器在小规模目标数据上的校准，特别是源环境从未出现目标转移时；软 Q 奖励修正不等于改变真机物理。
+
+## 局限与风险
+
+理论要求适当的源转移动力学支持及假设；源过于确定时作者引入扰动，不能以密度修正生成源完全不支持的行为。
+
+### 固定版本证据
+
+DARC 用含下一状态与不含下一状态的域分类器之对数几率差抵消状态–动作边际；这估计条件转移比，不是在真机重新学习整套动力学。
 
 ## 参考来源
 

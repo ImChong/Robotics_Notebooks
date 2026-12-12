@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, reinforcement-learning, diffusion-policy, manipulation]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 arxiv: "2609.11270"
 code: https://github.com/xianchaoxiu/DLSRL
 related:
@@ -14,6 +14,7 @@ sources:
   - ../../sources/papers/dlsrl_arxiv_2609_11270.md
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
 summary: "冻结生成器下同时学习噪声与动作表示双 latent；RoboMimic 与 LIBERO 在线适配。"
+original: ../../sources/papers/dlsrl_arxiv_2609_11270.md
 ---
 
 # DLSRL（arXiv:2609.11270）
@@ -100,6 +101,18 @@ sequenceDiagram
 - [VLA（Vision-Language-Action）](../methods/vla.md)
 - [Generative World Models](../methods/generative-world-models.md)
 - [Manipulation](../tasks/manipulation.md)
+
+## 工程实践
+
+固定上游策略、分开记录初始噪声与特征注入幅度；表 I 的试次内收敛速度不能直接换算为现场部署延迟。
+
+## 局限与风险
+
+中间 feature 接口依赖生成器架构；无硬件闭环比较，换模型时需重新选择注入层并做幅度消融。
+
+### 固定版本证据
+
+冻结生成器；在线 actor 同时给出初始噪声和用于改动中间动作表征的 latent，适配器特征在生成过程中注入。RoboMimic 与 LIBERO 是仿真端任务，结论不表示真机器人或任意生成器同样获益。
 
 ## 参考来源
 
