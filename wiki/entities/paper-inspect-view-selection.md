@@ -65,13 +65,13 @@ sequenceDiagram
   autonumber
   participant CLI as cli.py replay
   participant A as RecordingRobotAdapter
-  participant Loop as RobotProceduralDecisionLoop
+  participant Decision as RobotProceduralDecisionLoop
   participant P as 视角策略
   CLI->>A: 加载录制观测
-  CLI->>Loop: 提供证据图和候选视角，再调用 step
-  Loop->>A: 读取观测
-  Loop->>P: 按证据与成本选择视角
-  Loop-->>CLI: 判定与推荐动作
+  CLI->>Decision: 提供证据图和候选视角，再调用 step
+  Decision->>A: 读取观测
+  Decision->>P: 按证据与成本选择视角
+  Decision-->>CLI: 判定与推荐动作
   CLI->>CLI: 写 JSON 与动作日志
 ```
 
