@@ -15,3 +15,8 @@
 ## 对 wiki 的映射
 
 - [../../wiki/entities/paper-depth-wise-probing-driving-vla.md](../../wiki/entities/paper-depth-wise-probing-driving-vla.md)
+
+## 2026-12-12 原文核对
+
+- **通读：** 已完成
+- 核对 arXiv:2608.07361 全文 17 页：§§3–6 说明探针、层深和各能力组；§7 与 §9 分别区分裁剪结果及信息可读和规划器可用，§11 限定外推。

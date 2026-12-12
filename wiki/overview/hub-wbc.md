@@ -2,7 +2,9 @@
 type: overview
 tags: [hub, hub-wbc, whole-body-control, humanoid, balance, tsid]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
+original:
+  - ../../sources/notes/node-health-inbound-2026-12-12-r26.md
 summary: "全身控制（WBC）知识链汇总：质心/接触约束下的层级 QP、TSID/HQP 与 CBF 安全过滤，衔接 MPC 与 RL 策略的执行层。"
 ---
 
@@ -73,7 +75,25 @@ flowchart LR
 - [Floating-Base Dynamics](../concepts/floating-base-dynamics.md)
 - [Centroidal Dynamics](../concepts/centroidal-dynamics.md)
 
+## 核心原理：先区分接触约束和任务优先级
+
+在浮基动力学下先满足力平衡和接触可行条件，再分配运动任务；硬层级保护高优先级任务的最优解，单层加权只是在给定权重间折中。TSID 是求解接口，不等同于任意优化器或安全认证。
+
+## 工程实践
+
+记录每个周期的接触集合、参考量单位、约束可行性与残差。出现不可行时，区分接触估计错误、参考冲突和求解超时；不得将一次成功跟踪当作整个可行域的保证。
+
+## 局限
+
+模型与摩擦估计失配、状态延迟和接触切换会破坏推断的裕量；CBF 只能在明确模型、状态估计和可行条件下提供相应保证。
+
+## 推荐继续阅读
+
+先读 [浮基动力学](../concepts/floating-base-dynamics.md)，再对照 [MPC 与 WBC 接口](../concepts/mpc-wbc-integration.md) 的目标和时域。
+
 ## 参考来源
+
+- [本轮原文核对](../../sources/notes/node-health-inbound-2026-12-12-r26.md)
 
 - 本库归纳自 [Whole-Body Control](../concepts/whole-body-control.md)、[TSID](../concepts/tsid.md)、[HQP](../concepts/hqp.md)
 - 经典线 ingest：[khatib_sentis_ijhr_2004](../../sources/papers/khatib_sentis_ijhr_2004_whole_body_dynamic_behavior.md)、[sentis_khatib_icra_2006](../../sources/papers/sentis_khatib_icra_2006_whole_body_control_framework.md)、[controlit_arxiv_1506_01075](../../sources/papers/controlit_arxiv_1506_01075.md)、[legbot_mpc_wbc](../../sources/repos/legbot_mpc_wbc.md)

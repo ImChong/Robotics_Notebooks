@@ -15,6 +15,8 @@ sources:
   - ../../sources/papers/anycam-vla_arxiv_2603_05868.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
 summary: "零样本相机适配 VLA：测试时用前馈新视角合成将画面转为接近训练相机配置，无需增数据或改结构（IROS 2026）。"
+original:
+  - ../../sources/papers/anycam-vla_arxiv_2603_05868.md
 ---
 
 # AnyCamVLA（arXiv:2603.05868）
@@ -109,3 +111,12 @@ flowchart LR
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2603.05868)
+
+## 工程实践
+先读出训练相机基准并核对目标画面有足够重叠视野，再分别测试固定相机和腕部相机位姿扰动，不要只比较合成帧观感；同一 VLA 和动作坐标下记录任务结果。
+
+## 局限
+这是对可重建视角的输入适配，不能恢复源视野完全缺失的接触证据；视图合成出错也会直接传给冻结的策略。
+
+## 推荐继续阅读
+[视觉语言动作模型](../methods/vla.md) · [基于视觉的三维重建](../methods/visual-3d-reconstruction.md)。

@@ -11,7 +11,7 @@ tags:
   - openvla
   - iscas
 status: complete
-updated: 2026-11-14
+updated: 2026-12-12
 arxiv: "2608.13026"
 related:
   - ../methods/vla.md
@@ -29,6 +29,8 @@ related:
 sources:
   - ../../sources/papers/temporal_grpo_arxiv_2608_13026.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part3.md
+original:
+  - ../../sources/notes/node-health-inbound-2026-12-12-r03.md
 summary: "Temporal GRPO（中科院软件所，arXiv:2608.13026）：修结果驱动 VLA-RL 的轨迹级信用混叠——只在进入同一阶段的 rollout 之间比相对优势，并写回对应动作区间。RoboTwin 宏平均 75.8%（+7.0 vs SimpleVLA-RL）。确认未开源；勿与 TGRPO 混名。"
 ---
 
@@ -71,7 +73,7 @@ summary: "Temporal GRPO（中科院软件所，arXiv:2608.13026）：修结果�
 | 检测 | 训练期用仿真特权状态；评测不用检测器 |
 | 开源（截至 2026-08-15） | **确认未开源**：无项目页、无仓库、论文未承诺 |
 
-## 方法与核心结构
+## 核心机制：阶段信用怎么写回
 
 结果驱动 GRPO 把轨迹优势写成 \(\widehat{A}_{i,t}=\widehat{A}_i\)。两条阶段向量不同、最终奖励相同的 rollout 会拿到同一个优势——文中称为 **trajectory-level credit aliasing**。
 
@@ -189,6 +191,8 @@ flowchart TB
 - [Online vs Offline RL](../comparisons/online-vs-offline-rl.md) — 后训练数据范式
 
 ## 参考来源
+
+- [本轮原文核对](../../sources/notes/node-health-inbound-2026-12-12-r03.md)
 
 - [temporal_grpo_arxiv_2608_13026.md](../../sources/papers/temporal_grpo_arxiv_2608_13026.md)
 - Zhou et al. — <https://arxiv.org/abs/2608.13026>

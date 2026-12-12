@@ -33,6 +33,7 @@ related:
 sources:
   - ../../sources/papers/crosstracer_arxiv_2608_06688.md
   - ../../sources/sites/crosstracer-nav-github-io.md
+original: ../../sources/papers/crosstracer_arxiv_2608_06688.md
 ---
 
 # CrossTracer：像素轨迹残差做跨本体导航
@@ -214,6 +215,10 @@ CE-Adapter 损失 \(\mathcal{L}_{trace}+\mathcal{L}_{trav}+\mathcal{L}_{cost}+0.
 - **2D 接口：** 悬空障碍与高度断裂不在像素 trace 里；作者自己点了要扩 3D。
 - **无动态重规划叙事：** 真机是闭环执行轨迹，但方法节没有专门的动态障碍重规划模块。
 - **误区：** 把 NaviTrace 45.68 读成 VLN-CE SR；把表上 Open-Source ✓ 读成 GitHub 已上线；把 goal-pose 63.91 和语言-only 45.68 当同输入对比。
+
+## 原文核对：结果的适用边界
+
+测试要区分语义航点、CE-Adapter 修正后的像素航点和实际运动执行；CE-RRT* 的路径用于训练监督，不是把采样规划器搬到推理路径里。NaviTrace 的综合得分与实体部署的成功率不是同一个量，不能混在一个横向排名里。
 
 ## 关联页面
 

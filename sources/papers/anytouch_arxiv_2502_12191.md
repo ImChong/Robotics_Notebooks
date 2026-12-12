@@ -28,3 +28,8 @@ TacQuad 的两种配对粒度不可混为一个完全时空对齐集合；倒珠
 - 论文详情：[paper-anytouch](../../wiki/entities/paper-anytouch.md)
 - 项目详情：[project-anytouch](../../wiki/entities/paper-anytouch.md)
 - 主题：[触觉感知](../../wiki/concepts/tactile-sensing.md)、[视触觉融合](../../wiki/concepts/visuo-tactile-fusion.md)
+
+## 2026-12-12 原文核对
+
+- **通读：** 已完成
+- 核对 ICLR 2025 作者版全文 21 页及附录 A.1–A.13。正文表 2 区分已见 GelSight，表 3 的 TACTO 与 Taxim 则是未见模拟传感器；附录 A.8 实体倒水是另一实验。

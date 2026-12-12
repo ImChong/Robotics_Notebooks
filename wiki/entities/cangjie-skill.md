@@ -20,6 +20,8 @@ related:
 sources:
   - ../../sources/repos/cangjie-skill.md
 summary: "Cangjie Skill（kangarooking/cangjie-skill）用 RIA-TV++ 流水线把书、长视频、播客等高价值文本蒸馏成可触发、可组合、可压力测试的 Agent Skills 工具包，强调结构化复用而非摘要压缩，与女娲（蒸馏人）、达尔文（进化 skill）构成内容侧姊妹生态。"
+original:
+  - ../../sources/repos/cangjie-skill.md
 ---
 
 # Cangjie Skill
@@ -62,7 +64,7 @@ summary: "Cangjie Skill（kangarooking/cangjie-skill）用 RIA-TV++ 流水线把
 flowchart TD
   A[原始文本\n书/转写/播客稿] --> B[Adler 四步分析\nBOOK_OVERVIEW.md]
   B --> C[五路并行提取\n框架/原则/案例/反例/术语]
-  C --> D{三重验证\n跨域+预测力+独特性}
+  C --> D{三重验证\n来源充分性+可执行性+任务增益}
   D -->|未通过| X[淘汰]
   D -->|通过| E[RIA++ 构造\nR/I/A1/A2/E/B]
   E --> F[Zettelkasten\nINDEX.md 互链]
@@ -154,3 +156,9 @@ sequenceDiagram
 - [nuwa-skill](https://github.com/alchaincyf/nuwa-skill) — 人物蒸馏姊妹仓
 - [darwin-skill](https://github.com/alchaincyf/darwin-skill) — skill 进化姊妹仓
 - [buffett-letters-skill](https://github.com/kangarooking/buffett-letters-skill) — Cangjie 产出示例（20 skills）
+
+## 核心原理
+v2.5 的三重验证以来源充分性、可执行性、任务增益为判据，之后另设独立 Skill 晋级门。由智能体提取和核验，由编译器确定性生成交付，不混作一键原文蒸馏。
+
+## 工程实践
+审查先从一份获授权文本开始，挑一条候选追到出处及测试，再比较 single 或 pack 是否仅改变打包形式。保留失败门禁与候选去向；未执行上游脚本。

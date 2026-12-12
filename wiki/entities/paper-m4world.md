@@ -13,7 +13,7 @@ tags:
   - casia
   - bit
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
 arxiv: "2607.14005"
 related:
   - ../methods/generative-world-models.md
@@ -26,6 +26,8 @@ related:
   - ./cosmos-3.md
 sources:
   - ../../sources/papers/m4world_arxiv_2607_14005.md
+original:
+  - ../../sources/notes/node-health-inbound-2026-12-12-r07.md
 summary: "M⁴World（arXiv:2607.14005，美团×CASIA×BIT）：多视角多模态驾驶世界模型，联合生成环视视频与同步 LiDAR range map；物体级几何+外观控制 + 分钟级 4-step 因果流式；未开源。"
 ---
 
@@ -196,7 +198,13 @@ VLM judge 覆盖：场景天气/时段、视角内物体存在与清晰度、视
 
 - [视频生成与编辑](../methods/video-generation-workflow.md)：对照生成条件与时间一致性。
 
+## 复现口径
+
+区分三种验证：连续合成质量、条件可控性、用于检测训练的数据效用。用表 4 的树木运输卡车个例讨论合成增强时，固定目标类别与真实测试样本，避免把检出率外推为驾驶可靠性。
+
 ## 参考来源
+
+- [本轮原文核对](../../sources/notes/node-health-inbound-2026-12-12-r07.md)
 
 - [M⁴World 论文摘录（arXiv:2607.14005）](../../sources/papers/m4world_arxiv_2607_14005.md)
 

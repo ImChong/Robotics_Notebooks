@@ -3,7 +3,7 @@ type: entity
 tags: [paper, humanoid, skill-composition, motion-tracking, reinforcement-learning, unitree-g1, ucas, cas-ia, ouc, gmt, locomotion]
 status: complete
 topic: [locomotion]
-updated: 2026-09-27
+updated: 2026-12-12
 arxiv: "2609.22274"
 doi: "10.48550/arXiv.2609.22274"
 related:
@@ -15,14 +15,17 @@ related:
   - ./paper-humanoidarena.md
   - ./paper-twist2.md
   - ./unitree-g1.md
+original:
+  - ../../sources/papers/ranked-health-20261212-123-choreo-v1.md
 sources:
+  - ../../sources/papers/ranked-health-20261212-123-choreo-v1.md
   - ../../sources/papers/choreo_arxiv_2609_22274.md
 summary: "CHOREO（arXiv:2609.22274）：免训练把运动库/RL/扩散异源技能统一为 SkillMotion 轨迹资产，LLM 规划序列 + 边界感知 seam/bridge，MuJoCo G1+冻结 GMT 上 130 长程任务 95.4% 序列成功；截至入库日无官方代码。"
 ---
 
 # CHOREO（Every Humanoid Skill as a Trajectory）
 
-**CHOREO**（*CHOREO: Every Humanoid Skill as a Trajectory*，中国海洋大学 × 中国科学院大学 × 中国科学院自动化研究所，[arXiv:2609.22274](https://arxiv.org/abs/2609.22274)，[DOI:10.48550/arXiv.2609.22274](https://doi.org/10.48550/arXiv.2609.22274)）提出 **免训练（training-free）** 的人形 **异源技能组合** 框架：不把 RL 策略、MoCap 库与生成模型并入单一再训练控制器，而是把各来源的 **行为输出** 规范为可注册的 **SkillMotion** 轨迹资产，由运行时按边界相容性 **拼接、局部 quintic 过渡或插入预验证站立 bridge**，再经 **Tracker 感知适配器** 交给冻结低层跟踪器（实验主配置 **GMT @ Unitree G1 · MuJoCo**）。
+**CHOREO**（*CHOREO: Every Humanoid Skill as a Trajectory*，中国海洋大学 × 中国科学院大学 × 中国科学院自动化研究所，[arXiv:2609.22274](https://arxiv.org/abs/2609.22274v1)，[DOI:10.48550/arXiv.2609.22274](https://doi.org/10.48550/arXiv.2609.22274)）提出 **免训练（training-free）** 的人形 **异源技能组合** 框架：不把 RL 策略、MoCap 库与生成模型并入单一再训练控制器，而是把各来源的 **行为输出** 规范为可注册的 **SkillMotion** 轨迹资产，由运行时按边界相容性 **拼接、局部 quintic 过渡或插入预验证站立 bridge**，再经 **Tracker 感知适配器** 交给冻结低层跟踪器（实验主配置 **GMT @ Unitree G1 · MuJoCo**）。
 
 ## 一句话定义
 
@@ -139,11 +142,17 @@ Import 验证 **表示转换**；rollout 验证 **同一 GMT 下可执行性**�
 **Executable trajectory + 边界元数据** 可作为人形能力库的 **可扩展互操作层**，在 **不重训源模型** 的前提下把长程成功率推到 **>90%**（仿真、固定基准）。
 
 1. **统一行为输出，不统一策略内部** — RL / 库 / 扩散均经 Adapter 进 SkillMotion；扩展行为 = **增库**，不是每次扩大联合训练集。
-2. **过渡是主战场** — 96.7% switch vs 31.2% baseline 8-action 说明 **边界可行性** 与 **state–entry 对齐** 决定长程，单段 GMT 跟踪不是瓶颈。
+2. **过渡是主战场** — 同口径的八动作序列成功率为 93.8% 对 41.7%（最佳对照 Fixed Stand Bridge）；96.7% 是边界切换指标，不能与整序列成功率直接比较。
 3. **bridge + seam 组合** — 大 mismatch 用站立 bridge 改参考中间态；小 mismatch 用 quintic；勿以为单一 Hermite 或 motion matching 即可。
 4. **Tracker 仍是变量** — 同一 SkillMotion 在 OpenTrack 仅 46.7% 小样本成功率；库设计不能假设「任意 GMT 等价」。
 5. **仿真与单次试验边界** — 130 任务各 1 次、最长 8 动作；356/3069 rollout — 外推真机或更长 horizon 前需重复试验与 OOD 任务。
 6. **开源缺口** — 截至入库日 **无** 官方代码；工程复现需自建注册管线并对齐 GMT 50 Hz 接口（可参考 [GMT 实体页](./paper-gmt.md) 已开源 sim2sim 栈作低层起点）。
+
+## 工程实践
+
+- 复测先固定 G1、GMT 版本和 130 条序列；分别记录整序列、切换及持续跌倒，不能混用分母。
+- 按图 2 和局部过渡小节使用五次拼接测试；v1 摘要及引言写 cubic Hermite，未见可用于核对实现的官方代码，不把两种写法视为等价。
+- 只比较同版实验；此处真实部署状况不随新版摘要自动更新。
 
 ## 局限与风险
 
@@ -174,12 +183,14 @@ Import 验证 **表示转换**；rollout 验证 **同一 GMT 下可执行性**�
 
 ## 参考来源
 
+- [固定版本一手资料核对](../../sources/papers/ranked-health-20261212-123-choreo-v1.md)
+
 - [CHOREO 论文摘录（arXiv:2609.22274）](../../sources/papers/choreo_arxiv_2609_22274.md)
-- 论文 PDF：<https://arxiv.org/pdf/2609.22274>
+- 论文 PDF：<https://arxiv.org/pdf/2609.22274v1>
 
 ## 推荐继续阅读
 
-- [arXiv:2609.22274](https://arxiv.org/abs/2609.22274) — 原文与 HTML 版
+- [arXiv:2609.22274](https://arxiv.org/abs/2609.22274v1) — 原文与 HTML 版
 - [GMT 项目页](https://gmt-humanoid.github.io/) — 低层跟踪复现入口
 - [HumanoidArena](https://humanoidarena.github.io/) — 分层 policy–GMT 基准对照
 - [Perceptive Humanoid Parkour（PHP）](https://arxiv.org/abs/2602.15827) — motion matching 长程人形技能链参考

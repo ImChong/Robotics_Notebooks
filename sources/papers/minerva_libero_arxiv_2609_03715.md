@@ -47,3 +47,12 @@
 - [x] 仓库与 README 核查（2026-09-04）
 - [x] 2026-09-05 再核：CPU 时延、蒸馏 teacher、架构细节写回 wiki
 - [x] wiki 映射：`wiki/entities/paper-minerva-libero.md`
+
+本轮原文链接：[arXiv 2609.03715v1 PDF](https://arxiv.org/pdf/2609.03715v1)。
+
+0.54M 的扩散头配置是 95.05%，发布的一次回归头是 95.75%；与 π₀.₅ 的 10 回合/任务对照并非评测协议完全一致。表 III 回归头的 2.2 ms（RTX 5080 Laptop）、5.1 ms（8 线程 CPU）是 batch=1 单动作块推理，不含采集、预处理与执行。
+
+## 本轮核对记录
+
+- **通读：** 已完成
+- **核对范围：** 通读 [arXiv 2609.03715v1 PDF](https://arxiv.org/pdf/2609.03715v1)（7 页）；核对 §§III–VI、表 I–III 以及 LIBERO-Plus 的扰动评测。未运行训练、仿真或真机。

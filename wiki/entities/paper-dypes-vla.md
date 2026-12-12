@@ -25,7 +25,10 @@ related:
   - ./paper-motionwam-humanoid-loco-manipulation-wam.md
   - ../tasks/manipulation.md
   - ./unitree-g1.md
+original:
+  - ../../sources/papers/health_20261212_rank_126_2608_06374.md
 sources:
+  - ../../sources/papers/health_20261212_rank_126_2608_06374.md
   - ../../sources/papers/dypes_vla_arxiv_2608_06374.md
   - ../../sources/sites/dypes-vla-github-io.md
 summary: "DyPES-VLA（arXiv:2608.06374，HKUST-GZ / COCO Matrix）：未来预测学共享动力学先验 + 本体特化 MoE 原生动作头；LIBERO 98.0% / RoboCasa-GR1 59.25% / RoboTwin 89.02%；真机三本体均值 75.6%；代码 coming soon。"
@@ -156,7 +159,10 @@ flowchart TB
 - [Manipulation](../tasks/manipulation.md) — 操作任务背景
 - [Unitree G1](./unitree-g1.md) — 真机人形平台之一
 
+
 ## 参考来源
+
+- [版本固定的原文核对](../../sources/papers/health_20261212_rank_126_2608_06374.md)：Table 3 的 LIBERO 仿真不能与 Table 4 的真机三任务/三本体测试混算；Table 5 是单配置消融。补充材料的真机定性结果可核对物体变化，但无需动作格式统一并不等于完全陌生的硬件不用适配。
 
 - [dypes_vla_arxiv_2608_06374.md](../../sources/papers/dypes_vla_arxiv_2608_06374.md) — 论文摘录与开源核查
 - [dypes-vla-github-io.md](../../sources/sites/dypes-vla-github-io.md) — 项目页核查

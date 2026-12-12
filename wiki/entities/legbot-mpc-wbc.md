@@ -14,6 +14,7 @@ related:
   - ./legbot-lab.md
 sources:
   - ../../sources/repos/legbot_mpc_wbc.md
+original: ../../sources/repos/legbot_mpc_wbc.md
 ---
 
 # legbot-MPC-WBC（四足 Convex MPC + WBC 参考实现）
@@ -66,6 +67,8 @@ flowchart LR
 
 ## 源码运行时序图
 
+默认分支固定到 [f3bd478](https://github.com/Robot-Nav/legbot-MPC-WBC/tree/f3bd478c80313580d8f265b6158347e18f088a05)。下图的 WBC 分支是架构对照，不是默认分支例程所调用的模块；默认分支的 [前行仿真例程](https://github.com/Robot-Nav/legbot-MPC-WBC/blob/f3bd478c80313580d8f265b6158347e18f088a05/examples/vbot_simulation_mpc/ex23_vbot_ex35_forward_walk_sim.py) 使用 `CentroidalMPC` 与 `LegController`。
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -108,6 +111,10 @@ sequenceDiagram
 3. **实时性读 README 工程笔记** — MPC 2.7 ms 与整机 60 ms 环路的差距要单独预算。
 4. **与人形经典线交叉而非合并** — IJHR 2004/ICRA 2006 讲任务优先级；本仓讲凸 MPC 接触力。
 5. **迁移到人形看** [mpc-wbc-integration](../concepts/mpc-wbc-integration.md) **与** [srbd-convex-mpc-wbc](../concepts/srbd-convex-mpc-wbc.md)。
+
+## 源码固定版本复核
+
+默认分支的可执行例程把接触规划、质心 MPC 和摆动腿控制分别放在 convex_mpc/gait.py、centroidal_mpc.py 与 leg_controller.py 等模块。仿真例程与 DDS 真机例程分目录；原有 WBC 分支定位仍是分支说明，不能把默认分支的验证覆盖声称为 WBC 真机测试。
 
 ## 关联页面
 

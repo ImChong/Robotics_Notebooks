@@ -18,6 +18,7 @@ sources:
   - ../../sources/repos/ddt_lab.md
   - ../../sources/repos/tita_rl.md
 summary: "DDTRobot/DDT_Lab：直驱科技基于 Isaac Lab 的 NP3O 轮足 locomotion 训练仓，覆盖 D1（四轮足）与 Tita（轮腿双足），支持 JIT/ONNX 导出。"
+original: ../../sources/repos/ddt_lab.md
 ---
 
 # DDT_Lab
@@ -65,6 +66,8 @@ flowchart LR
 
 ## 源码运行时序图
 
+对照固定提交中的 [train.py](https://github.com/DDTRobot/DDT_Lab/blob/701a49c6e78dfb93a8b30145f0e7723b22921c0b/scripts/np3o/train.py) 与 [play.py](https://github.com/DDTRobot/DDT_Lab/blob/701a49c6e78dfb93a8b30145f0e7723b22921c0b/scripts/np3o/play.py)。训练与播放是两个入口：后者默认导出后再播放；显式 `--export_policy` 只导出不 rollout。
+
 以下时序图依据 `DDTRobot/DDT_Lab` 仓库 `main` 分支源码核对绘制（`scripts/np3o/train.py`、`scripts/np3o/play.py`、`source/ddt_lab/ddt_lab/algorithms/np3o/{wrapper.py,runner.py,np3o.py,actor_critic.py}`）。
 
 ```mermaid
@@ -110,6 +113,10 @@ sequenceDiagram
 - **资产分仓**：缺 `ddt_ros2_control` 会在启动时报 URDF `FileNotFoundError`。
 - **星标与社区体量较小**（入库时约 10★），文档/issue 活跃度可能不及 Unitree / robot_lab；升级 Isaac Lab 时需自行回归。
 - 与 [unitree_rl_lab](./unitree-rl-lab.md)、[deeprobotics-rl-training](./deeprobotics-rl-training.md) 的观测/动作约定不互通；ONNX 输入布局以本仓导出说明为准。
+
+## 源码固定版本复核
+
+训练入口通过任务 ID 建环境再进 runner.learn；播放入口载入检查点后导出模型，显式 export-only 路径在 rollout 之前返回。保存成 ONNX 不等于真机调用成功：线下验收应单独校对输入历史窗口、观测归一化和平台命令。
 
 ## 关联页面
 

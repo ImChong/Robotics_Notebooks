@@ -2,7 +2,7 @@
 type: comparison
 tags: [robot-learning, imitation-learning, reinforcement-learning, vla, continual-learning, sim2real, taxonomy, shenlan]
 status: complete
-updated: 2026-09-12
+updated: 2026-12-12
 related:
   - ./rl-vs-il.md
   - ./vlm-vln-vla-vlx-world-model-taxonomy.md
@@ -22,6 +22,8 @@ related:
   - ../entities/paper-extreme-rgmt.md
 sources:
   - ../../sources/blogs/wechat_shenlan_robot_learning_five_paradigms.md
+original:
+  - ../../sources/notes/node-health-inbound-2026-12-12-r21.md
 summary: "机器人学习五大范式按学习信号划分：模仿（示范）、强化（奖励）、视频先验（LfV）、多模态 VLA（视觉-语言-动作）、持续学习（抗遗忘）；工程上应组合选型，而非寻找万能算法。"
 ---
 
@@ -47,7 +49,7 @@ summary: "机器人学习五大范式按学习信号划分：模仿（示范）�
 - **选型入口**：相对 [RL vs IL](./rl-vs-il.md) 的双主干对照，本页补齐 **视频数据、多模态语义、时间维遗忘** 三条当代主线。
 - **与模型族正交**：姊妹页 [五大具身模型分类](./vlm-vln-vla-vlx-world-model-taxonomy.md) 按 **感知→导航→执行→融合→推演** 分模型族；本页按 **如何获得改进信号** 分学习范式——系统拆分时常两套同时用。
 
-## 五类范式与学习信号
+## 方法栈：五类范式与学习信号
 
 ```mermaid
 flowchart LR
@@ -159,6 +161,12 @@ flowchart LR
 - McCarthy et al., *Towards Generalist Robot Learning from Internet Video: A Survey*, JAIR, 2025
 - [VLA 开源复现景观 2025](../overview/vla-open-source-repro-landscape-2025.md)
 
+## 工程实践
+
+先记录数据有没有动作标签、是否能追加交互、是否存在旧任务回归集。给同一策略冻结初始检查点，分别比较新任务用量和旧任务退化，避免用单一平均值掩盖遗忘。
+
 ## 参考来源
+
+- [本轮原文核对](../../sources/notes/node-health-inbound-2026-12-12-r21.md)
 
 - [wechat_shenlan_robot_learning_five_paradigms.md](../../sources/blogs/wechat_shenlan_robot_learning_five_paradigms.md) — 深蓝具身智能《机器人学习算法五大体系详解》（<https://mp.weixin.qq.com/s/r2zUtQfwH_r0WHrnY4CHuA>）

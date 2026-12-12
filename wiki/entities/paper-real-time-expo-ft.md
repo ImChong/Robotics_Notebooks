@@ -11,7 +11,7 @@ tags:
   - manipulation
   - stanford
 status: complete
-updated: 2026-10-26
+updated: 2026-12-12
 arxiv: "2609.18207"
 code: "https://github.com/pd-perry/expo-ft"
 related:
@@ -25,6 +25,7 @@ related:
   - ../tasks/manipulation.md
   - ../overview/perception-action-transfer-9-papers-technology-map.md
 sources:
+  - ../../sources/papers/real_time_expo_ft_arxiv_2609_18207_fulltext_audit_20261212.md
   - ../../sources/blogs/pd_perry_universal_post_training_robotics_2026-09.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-14_18.md
   - ../../sources/papers/real_time_expo_ft_arxiv_2609_18207.md
@@ -34,6 +35,8 @@ sources:
   - ./paper-expo-ft.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md
 summary: "Real-Time EXPO-FT（arXiv:2609.18207，Stanford）：慢 VLA 提案 chunk + 快 edit policy 按最新观测修正 + Q 选候选；Kinetix 10/10 环境 delayed 设定最优；真机 10 min 在线数据 42%→97%；代码见 pd-perry/expo-ft 同仓 real-time 分支。"
+original:
+  - ../../sources/papers/real_time_expo_ft_arxiv_2609_18207_fulltext_audit_20261212.md
 ---
 
 # Real-Time EXPO-FT：实时残差 RL 修正 VLA
@@ -174,8 +177,11 @@ sequenceDiagram
 - **样本效率高：** 10 分钟级在线数据 — 工程友好。
 - **复现：** 见 [expo-ft.md](../../sources/repos/expo-ft.md) README **Real-Time EXPO-FT** 分支说明。
 
-## 参考来源
+### 更新并发与真实部署边界
 
+[异步训练入口](https://github.com/pd-perry/expo-ft/blob/88e9219cb307eef56fd9f36bf66a2d1f20a9570a/train_pi_robo_async.py) 的主线程做采样，学习线程读共享回放更新参数，用原子引用交换发布推理参数。动作块编辑是在慢生成后用更新观测挑选残差候选，不等于重新跑一次完整 VLA。论文真机训练上限是 10 分钟的**已收集在线数据**（或某策略到 30/30 停止），没有给跨系统固定的末端到端时限保证。
+
+## 参考来源
 - [Real-Time EXPO-FT 论文归档](../../sources/papers/real_time_expo_ft_arxiv_2609_18207.md)
 - [Real-Time EXPO-FT 项目页](../../sources/sites/real-time-expo-ft.md)
 - [具身小站 9 篇盘点](../../sources/blogs/wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md)

@@ -2,7 +2,9 @@
 type: overview
 tags: [humanoid, hardware, motor, gearbox, encoder, qdd, harmonic, category-hub]
 status: complete
-updated: 2026-08-19
+updated: 2026-12-12
+original:
+  - ../../sources/notes/node-health-inbound-2026-12-12-r27.md
 summary: "Humanoid Hardware 101 · 02 传动与感知链 — 外转子伺服+有传感器换相、谐波/RV/行星减速器路线之争、双编码器与磁编绝对式；QDD 利 RL 扭矩透明。"
 related:
   - ./humanoid-hardware-101-technology-map.md
@@ -24,6 +26,10 @@ sources:
 # Humanoid Hardware 101 · 02：传动与感知链
 
 > **分类页**：**电机、减速器、编码器** 三章合并；关节「转什么、减多少、知在哪」的部件层，集成见 [04 集成执行器](./humanoid-hardware-101-integrated-actuators.md)。
+
+## 一句话定义
+
+从电机、减速器、编码器到输出侧扭矩测量，按机械传递和状态回读顺序理解人形机器人关节。
 
 ## 英文缩写速查
 
@@ -72,7 +78,7 @@ sources:
 - **分层：** 关节单轴力矩传感参与实时控制环；**末端六维 F/T** 测交互力螺旋 — 协作臂常两者兼有，人形以关节级为主。
 - **深度选型：** [关节力矩传感器选型](../concepts/joint-torque-sensor-selection.md)（Zane Hub，2026-09-24）；双编细节见 [关节编码器选型](../concepts/joint-encoder-selection.md)。
 
-## 架构与路线图
+## 流程总览：架构与路线图
 
 ```mermaid
 flowchart TD
@@ -98,7 +104,25 @@ flowchart TD
 - [膝/腿主承力链为何通常避开谐波](../concepts/humanoid-knee-harmonic-drive-limits.md)
 - [人形量产工程能力](../concepts/humanoid-mass-production-engineering.md) — 谐波/丝杠/无框电机量产工艺与良率
 
+## 为什么重要
+
+执行器最容易被额定扭矩和减速比两个数字概括，但传动顺从、回差、测量位置和温升决定到达关节的量与控制器看到的量是否一致。
+
+## 工程实践
+
+记录编码器安装侧及零位基准，先比较静态加载和正反向回程，再用同一参考校验电流估计与输出侧测量；不要把空载测试外推到峰值负载。
+
+## 局限
+
+目录参数与样机经验不能外推到所有关节。比选需要同时约束峰值与持续扭矩、散热、负载谱和回驱性。
+
+## 推荐继续阅读
+
+[04 集成执行器](./humanoid-hardware-101-integrated-actuators.md) 将本页部件放回驱动与通信链。
+
 ## 参考来源
+
+- [本轮原文核对](../../sources/notes/node-health-inbound-2026-12-12-r27.md)
 
 - [wechat_human_five_humanoid_hardware_101.md](../../sources/blogs/wechat_human_five_humanoid_hardware_101.md)
 - [wechat_humanoid_hardware_101_2026-06-01.md](../../sources/raw/wechat_humanoid_hardware_101_2026-06-01.md)

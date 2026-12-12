@@ -34,6 +34,7 @@ sources:
   - ../../sources/repos/awesome-real2sim2real.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 summary: "Longchao Da 等 2025 综述：按 MDP 四要素（State/Action/Transition/Reward）taxonomy Sim2Real RL，覆盖机器人/交通/推荐等多域，并讨论基础模型增强迁移、形式化评测与 AwesomeSim2Real 资源库。"
+original: ../../sources/papers/lc_awesome_sim2real_survey_2502_13187.md
 ---
 
 # Sim2Real RL 综述（2502.13187）
@@ -151,6 +152,10 @@ flowchart TB
 - 部署读法：先 taxonomy 定位 gap → [AwesomeSim2Real 技术地图](../overview/lc-awesome-sim2real-technology-map.md) 找 2–3 篇代表 → 对照站内方法页落地。
 - FM 章节宜与 sim 侧数据管线一并评估，避免只换 VLM backbone 却忽略 Transition gap。
 - 维护者可通过 issue 向 upstream 列表贡献新论文，并重跑 `generate_longchao_awesome_sim2real_entities.py` 同步节点。
+
+## 原文核对：结果的适用边界
+
+综述按训练环境、模拟到真实差异和迁移手段组织材料；表 3 不是在统一任务、算力与安全约束下的仿真器对比。工程上应明确差异来自观测或执行延迟、动力学、任务目标还是训练分布，再选择随机化、辨识或在线适应。
 
 ## 关联页面
 

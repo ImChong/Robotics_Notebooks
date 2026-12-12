@@ -74,3 +74,8 @@ site/             # Next.js 项目页、博客与 live demo
 - 推理仓：[`sources/repos/reactor-team-open-dreamer.md`](reactor-team-open-dreamer.md)
 - 沙盒路线对照：[`wiki/overview/world-models-route-03-virtual-sandbox.md`](../../wiki/overview/world-models-route-03-virtual-sandbox.md)
 - DreamerV3 前代：[`wiki/entities/paper-shenlan-wm-13-dreamerv3.md`](../../wiki/entities/paper-shenlan-wm-13-dreamerv3.md)
+
+## 2026-12-12 原文核对
+
+- **通读：** 已完成
+- 通读训练仓 README、核心训练入口与推理仓 README/入口；训练固定 [797e41f](https://github.com/next-state/open-dreamer/tree/797e41f052b5996740938fd2fe8161f1866de3a2)，推理固定 [829263d](https://github.com/reactor-team/open-dreamer/tree/829263d2089744afb311677eb4d7900dd14ebfbc)。推理入口先做动作时间对齐再切上下文与未来；轨迹解码与供动作策略闭环是两件事。

@@ -34,6 +34,7 @@ sources:
   - ../../sources/sites/video2door-traversal.md
   - ../../sources/blogs/wechat_embodied_station_video_contact_control_10_papers_2026-08-22.md
 summary: "Video2DoorTraversal（arXiv:2608.20251，SJTU×SDU×NeoWa）：单 RGB 视频经 DoorTwin 建成实例对齐可仿真门孪生，仿真闭环 agent 生成穿门演示，ArticuACT 以双深度 + 机器人系 Plücker 学底盘–臂协同；A2-W 五扇真门 96.57%、相近未见门 80.95%；代码待发布。"
+original: ../../sources/papers/video2door_traversal_arxiv_2608_20251.md
 ---
 
 # Video2DoorTraversal
@@ -192,6 +193,10 @@ PhysX-Omni 会把门认成别的关节物；Articulate-Anything 门型对、比�
 - **管线依赖闭源/第三方服务。** Articraft 生成、GPT 去光、Tripo 贴图、VLM critic 都不是可离线复现的单一开源仓。
 - **开源待发布。** 截至 2026-08-28 项目页无代码；指标不可独立复核。
 - **本体特化。** 9 维动作绑 A2-W + Z1；换人形或纯轮式需重做专家程序与命令空间。
+
+## 原文核对：结果的适用边界
+
+DoorTwin 的几何外观评价与闭环动作成功是不同指标；数据生成阶段的参数化技能程序是在仿真中执行和修订，真机运行的是双深度 ArticuACT，不是让生成技能程序现场重试。复现实验至少应分开记录抓柄、解锁、推开和底盘通过。
 
 ## 关联页面
 

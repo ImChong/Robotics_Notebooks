@@ -26,7 +26,10 @@ related:
   - ./paper-why-action-chunking-improves-bc.md
   - ./libero-benchmark.md
   - ../queries/vla-deployment-guide.md
+original:
+  - ../../sources/papers/health_20261212_rank_122_2602_21445.md
 sources:
+  - ../../sources/papers/health_20261212_rank_122_2602_21445.md
   - ../../sources/papers/autohorizon_arxiv_2602_21445.md
   - ../../sources/sites/autohorizon-project.md
   - ../../sources/repos/autohorizon.md
@@ -179,7 +182,14 @@ sequenceDiagram
 - [LIBERO](./libero-benchmark.md)
 - [VLA 部署指南](../queries/vla-deployment-guide.md)
 
+
+## 工程实践
+
+先固定策略权重与相机输入，对比固定和弹性执行窗口；同时记录每段实际执行步数、调用次数与推理耗时，避免只以成功率掩盖控制周期变化。
+
 ## 参考来源
+
+- [版本固定的原文核对](../../sources/papers/health_20261212_rank_122_2602_21445.md)：主文实验和附录 Table 5 的比较应固定同一策略权重；逐任务最优固定 horizon 需要先看评测，仅用于参照。附录证明依赖其成功率模型，不能当真实环境稳定性证明；弹性调度还必须计入一次模型推理的实际时间。
 
 - [autohorizon_arxiv_2602_21445.md](../../sources/papers/autohorizon_arxiv_2602_21445.md)
 - [autohorizon-project.md](../../sources/sites/autohorizon-project.md)

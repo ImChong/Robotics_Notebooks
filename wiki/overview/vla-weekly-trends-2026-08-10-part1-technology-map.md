@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, vla, vln, world-model, technology-map, duomo-space]
 status: complete
-updated: 2026-09-19
+updated: 2026-12-12
 related:
   - ../entities/paper-mamba-smolvla-expert.md
   - ../entities/paper-vane.md
@@ -30,6 +30,8 @@ related:
   - ../concepts/world-action-models.md
 sources:
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
+original:
+  - ../../sources/notes/node-health-inbound-2026-12-12-r06.md
 summary: "多模空间 2026-09-17 策展：2026.08.10–08.16 一周 21 篇 VLA/VLN/WAM 论文按架构、记忆、训练、空间感知、世界模型与评测六轴索引。"
 ---
 
@@ -37,7 +39,7 @@ summary: "多模空间 2026-09-17 策展：2026.08.10–08.16 一周 21 篇 VLA/
 
 > **本页定位**：为 [多模空间公众号盘点](https://mp.weixin.qq.com/s/uKFzE3jyplG7EwbsFG52kw) 提供横切面索引；**21/21 各有独立 `paper-*` 详情节点**，本页不替代单篇深读。
 
-## 一句话观点
+## 一句话定义
 
 **本周 VLA 主线：在不大改 VLM 骨干的前提下，用更轻的 action 结构、更可靠的部署适配、更明确的未来信号接口，以及可闭环的评测基准，把「能跑」推进到「能长期跑、能换相机跑、能协作跑」。**
 
@@ -92,7 +94,7 @@ summary: "多模空间 2026-09-17 策展：2026.08.10–08.16 一周 21 篇 VLA/
 - [ActiveFly-Bench](../entities/paper-activefly-bench.md) — arXiv:2607.10180
 - [CMU-Drive / V2V-VLA](../entities/paper-cmu-drive-v2v-vla.md) — arXiv:2608.07621
 
-## 架构与路线图
+## 流程总览：架构与路线图
 
 ```mermaid
 flowchart LR
@@ -112,7 +114,21 @@ flowchart LR
 - [World Action Models](../concepts/world-action-models.md)
 - [VLA 部署 12 篇地图](./vla-deploy-12-papers-technology-map.md)
 
+## 为什么重要
+
+同一周的工作在改不同层：动作头、历史记忆、相机几何、世界状态或评测。先分层，才知道该用什么对照。
+
+## 工程实践
+
+从一条待解决的故障反查一类方法：记忆失配看观测和状态回写；空间失配看坐标系；推理过慢同时记录模型推理和实际执行步长。
+
+## 局限
+
+21 是本辑条目数量，不是当周发表数；起始日期、推送日期与文中作品首发分别记录。不同基准的成功率不能跨表直接排序。
+
 ## 参考来源
+
+- [本轮原文核对](../../sources/notes/node-health-inbound-2026-12-12-r06.md)
 
 - [wechat_duomo_vla_weekly_trends_2026-08-10_part1.md](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md)
 

@@ -49,3 +49,8 @@
 - 对照多机型扩展：[`wiki/entities/robot-lab.md`](../../wiki/entities/robot-lab.md)（robot_lab 机型表亦含 DDTRobot Tita）
 - 对照厂商 Lab：[`wiki/entities/unitree-rl-lab.md`](../../wiki/entities/unitree-rl-lab.md)、[`wiki/entities/deeprobotics-rl-training.md`](../../wiki/entities/deeprobotics-rl-training.md)
 - Isaac Gym 前代 TITA 仓：[`wiki/entities/tita-rl.md`](../../wiki/entities/tita-rl.md)
+
+## 本轮核对记录
+
+- **通读：** 已完成
+- **核对范围：** 通读 [DDT_Lab README](https://github.com/DDTRobot/DDT_Lab/blob/701a49c6e78dfb93a8b30145f0e7723b22921c0b/README.md)，静态核对同一提交的 scripts/np3o/train.py 与 play.py；无 Isaac Lab、策略导出或硬件执行。

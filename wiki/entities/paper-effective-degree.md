@@ -13,7 +13,10 @@ related:
   - ../methods/adamw.md
   - ../comparisons/deep-learning-optimizers.md
   - ../concepts/transformer.md
+original:
+  - ../../sources/papers/health_20261212_rank_127_2605_29823.md
 sources:
+  - ../../sources/papers/health_20261212_rank_127_2605_29823.md
   - ../../sources/papers/effective_degree_arxiv_2605_29823.md
   - ../../sources/repos/effective-degree.md
 summary: "Effective Degree（arXiv:2605.29823，ICML 2026，清华）：沿数据插值路径拟合正交多项式，用有效度数 ED 量化网络函数简洁性并作可微正则；相关强于 sharpness，CIFAR/ImageNet/CLIP/GLUE/Procgen 均有增益；代码已开源。"
@@ -184,7 +187,10 @@ sequenceDiagram
 - [Deep Learning Optimizers 对比](../comparisons/deep-learning-optimizers.md) — 优化器与正则并存选型
 - [Transformer](../concepts/transformer.md) — ViT / BERT 实验架构
 
+
 ## 参考来源
+
+- [版本固定的原文核对](../../sources/papers/health_20261212_rank_127_2605_29823.md)：把相关性评测与加正则重新训练后的任务结果分开；学习算法对 ED 的优化不是对任意数据的泛化保证。§7 与补充失败例说明简洁性不保证在所有问题上更优；对照应保持插值路径与代理阶数设置一致。
 
 - [sources/papers/effective_degree_arxiv_2605_29823.md](../../sources/papers/effective_degree_arxiv_2605_29823.md) — 原文归档
 - [sources/repos/effective-degree.md](../../sources/repos/effective-degree.md) — 官方代码与入口

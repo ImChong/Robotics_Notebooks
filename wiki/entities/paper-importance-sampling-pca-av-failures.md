@@ -28,6 +28,8 @@ related:
 sources:
   - ../../sources/papers/importance_sampling_pca_av_failures_arxiv_2607_18106.md
 summary: "Importance Sampling + PCA for commercial AV failures（arXiv:2607.18106，Stanford×Torc，ICVES 2026 submitted）：AST（SAC）与 DiFS 在商业卡车规划栈上挖出 MC 找不到的 cut-in 碰撞；PCA 聚类反变换得到可复现 eigenfailures；确认未开源。"
+original:
+  - ../../sources/papers/importance_sampling_pca_av_failures_arxiv_2607_18106.md
 ---
 
 # Importance Sampling + PCA：商业自动驾驶失败挖掘与 eigenfailure 诊断

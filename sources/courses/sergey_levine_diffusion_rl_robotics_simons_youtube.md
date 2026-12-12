@@ -72,3 +72,8 @@
 - [工作坊日程（含本场 Video 链）](https://simons.berkeley.edu/workshops/diffusion-generative-modeling-progress-next-steps/schedule)
 - [Sergey Levine 主页 / RAIL](https://people.eecs.berkeley.edu/~svlevine/)
 - [YouTube 录像](https://www.youtube.com/watch?v=agi3xLTGyaU)
+
+## 本轮核对记录
+
+- **通读：** 已完成
+- **核对范围：** 通读 [Simons 录像字幕](https://www.youtube.com/watch?v=agi3xLTGyaU) 00:00–48:08，包括讲解、案例和现场问答；对照 [主办方报告页](https://simons.berkeley.edu/talks/sergey-levine-uc-berkeley-2026-08-07) 标题/摘要。字幕不替代对幻灯片图表或复现实验的核对。

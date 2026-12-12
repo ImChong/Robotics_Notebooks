@@ -96,3 +96,8 @@
 - [DemoMimic 项目页](https://demomimic.github.io/) — 真机多物体视频、sim-to-real 柱状图、方法总览图
 - [DexMachina（arXiv:2505.24853）](../../wiki/entities/paper-dexmachina.md) — 项目页列作 * 号基线
 - [CHORD](../../wiki/entities/paper-chord-contact-wrench-dexterous-manipulation.md) — 另一路「接触空间」奖励设计（wrench vs 局部几何+法向）
+
+## 2026-12-12 原文核对
+
+- **通读：** 已完成
+- 通读 arXiv:2609.01938 作者全文 21 页及附录。局部几何与接触奖励用于仿真教师；真机学生依腕部深度和本体运行，单次人类示范不等于整个学习过程没有仿真轨迹。

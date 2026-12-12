@@ -15,6 +15,7 @@ related:
   - ../tasks/locomotion.md
   - ./zest-vs-sonic-vs-vision-soccer.md
 sources:
+  - ../../sources/papers/hil-mtrg-zest-comparison-primary.md
   - ../../sources/papers/hil_hybrid_imitation_learning_arxiv_2505_12619.md
   - ../../sources/sites/hil-project.md
   - ../../sources/repos/hybrid-motion-imitation.md
@@ -22,6 +23,7 @@ sources:
   - ../../sources/sites/gfr-project.md
   - ../../sources/papers/zest.md
 summary: "跑酷/障碍穿越场景下 HIL（TOG 2026 仿真角色 tracking+AMP）、GfR/MTRG（G1 参考塑形+goal 部署）与 ZEST（跨形态 tracking 真机）三条路线的对比与选型。"
+original: ../../sources/papers/hil-mtrg-zest-comparison-primary.md
 ---
 
 # HIL vs MTRG vs ZEST：跑酷模仿学习路线对比
@@ -29,6 +31,10 @@ summary: "跑酷/障碍穿越场景下 HIL（TOG 2026 仿真角色 tracking+AMP�
 同一作者群从 **物理角色动画跑酷**（[HIL](../methods/hil-hybrid-imitation-learning.md)，[TOG 2026 实体](../entities/paper-hil-hybrid-imitation-learning.md)）演进到 **人形 G1 箱式跑酷**（[GfR / MTRG](../methods/mtrg-reference-goal-driven-rl.md)，**RSS 2026**），并与工业侧极简 tracking 真机路线 [ZEST](../methods/zest.md)（[*Science Robotics* 2026](../entities/paper-zest.md)）形成对照。HIL 定稿还多了 **heading / facing** 任务；一作另有非官方 G1 仓 Hybrid-Motion-Imitation（无 AMP 判别器），不要当成 TOG 官方代码。
 
 三者都处理「像参考」与「能改目标/障碍」的张力，但 **参考是否进策略、是否用对抗、是否上硬件** 的分工截然不同。
+
+## 一句话定义
+
+对比由动作先验、参考塑形或运动跟踪支撑的三类跑酷/障碍穿越路线。
 
 ## 英文缩写速查
 
@@ -90,6 +96,30 @@ flowchart LR
 - **工程脉络**：ZEST 提供 **tracking + 辅助扳手课程** 基线；MTRG 在其 λ 课程上扩展 **模仿/泛化任务采样**。
 - **与 AMP 家族**：HIL 是 [AMP](../methods/amp-reward.md) 在人–场景跑酷的代表扩展；MTRG 刻意 **放弃对抗**，用多任务奖励分解。
 
+## 三篇原文核对：训练与部署条件
+
+HIL 的依据是物理角色的指令跟踪与判别器先验；MTRG 把示范用于参考引导而把任务目标作为部署输入；ZEST 使用分布广泛的参考运动训练模仿能力。比较时单列运行时目标/参考信号、测量到的场景条件和实验硬件，不能把仿真角色 x% 直接与实机 G1 x% 放进同一排名。
+
+## 为什么重要
+
+同叫模仿学习并不意味着部署需要相同输入；参考获取和实机观测前提决定可迁移性。
+
+## 核心原理
+
+保留训练时动作约束、测试时外部指令以及接触环境三列，先看接口是否相容，再看结果。
+
+## 工程实践
+
+在自己的平台先对齐地形、动作来源、控制频率及失败定义，再做小规模配对试验。
+
+## 局限
+
+三篇论文并无共享本体、地形、动作集与判定条件；不按成功率做横排。
+
+## 推荐继续阅读
+
+沿 [HIL](../methods/hil-hybrid-imitation-learning.md)、[MTRG](../methods/mtrg-reference-goal-driven-rl.md) 与 [ZEST](../methods/zest.md) 看独立实体和相应源码证据。
+
 ## 关联页面
 
 - [HIL 论文实体](../entities/paper-hil-hybrid-imitation-learning.md) — TOG 评测与开源边界
@@ -103,6 +133,7 @@ flowchart LR
 - [ZEST vs SONIC vs 视觉足球](./zest-vs-sonic-vs-vision-soccer.md) — SciRob 同期三层；本页只比跑酷模仿里参考是否进部署
 
 ## 参考来源
+- [本轮一手资料核对](../../sources/papers/hil-mtrg-zest-comparison-primary.md)
 
 - [HIL: Hybrid Imitation Learning（TOG 2026）](../../sources/papers/hil_hybrid_imitation_learning_arxiv_2505_12619.md)
 - [HIL 项目页](../../sources/sites/hil-project.md)

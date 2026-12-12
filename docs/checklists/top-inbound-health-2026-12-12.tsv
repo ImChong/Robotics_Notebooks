@@ -1,0 +1,132 @@
+非满分节点排名	入链	出链	节点	实际健康度变化	处理	一手证据／具体缺口
+1	34	38	wiki/overview/embodied-station-34-papers-spatial-grounding-technology-map.md	1/3 → 3/3	已补至满分	sources/notes/node-health-inbound-2026-12-12-r01.md
+2	27	28	wiki/overview/embodied-station-2026-10-18-26-papers-technology-map.md	1/3 → 3/3	已补至满分	sources/notes/node-health-inbound-2026-12-12-r02.md
+3	26	12	wiki/entities/paper-temporal-grpo.md	1/3 → 3/3	已补至满分	sources/notes/node-health-inbound-2026-12-12-r03.md
+4	24	36	wiki/overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md	1/3 → 1/3	暂未补满	访问原刊返回 Site Unavailable；站内只有 33 项索引，未获完整原刊。 一手入口：https://mp.weixin.qq.com/s/eNLudfSs4fI_9YEiBojtJQ
+5	23	43	wiki/overview/senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map.md	1/3 → 1/3	暂未补满	访问原刊返回 Site Unavailable；站内只有 39 项索引，未获完整原刊。 一手入口：https://mp.weixin.qq.com/s/DBARqsgZl-RdP1LYvAS2rA
+6	23	26	wiki/overview/vla-weekly-trends-2026-08-10-part1-technology-map.md	1/3 → 3/3	已补至满分	sources/notes/node-health-inbound-2026-12-12-r06.md
+7	21	10	wiki/entities/paper-m4world.md	2/3 → 3/3	已补至满分	sources/notes/node-health-inbound-2026-12-12-r07.md
+8	18	12	wiki/entities/paper-da-nav.md	2/3 → 3/3	已补至满分	sources/notes/node-health-inbound-2026-12-12-r08.md
+9	16	32	wiki/overview/humanoid-motion-intelligence-day5-world-models-decision.md	1/3 → 1/3	暂未补满	仓库的 Day 5 来源归档称依据用户提供的 27 页 PDF，但当前只有 30 项索引，未发现 PDF 正文；作者项目 README 不能替代本篇全文。 一手入口：https://mp.weixin.qq.com/s/_a3NsB4PTQW1gYVdyg857A
+10	16	16	wiki/overview/open-source-reproducibility-9-papers-technology-map.md	1/3 → 1/3	暂未补满	虽有 2.2 KB 原始档案，内容只有开头、速览和 9 条链接，末尾指向提炼摘要，不能确认覆盖原文逐条正文。 一手入口：https://mp.weixin.qq.com/s/IDeWoG3ykIlyPJJcYpPLhg
+11	16	16	wiki/overview/robot-open-source-wechat-issue01-curator.md	2/3 → 2/3	暂未补满	原刊返回 Site Unavailable，仓库现有策展摘要与机器人项目的一手链接不能替代第 01 期全文。 一手入口：https://mp.weixin.qq.com/s/3mF9a5Iuk7-WMg4-jCfBtA
+12	15	21	wiki/overview/dexterous-wm-humanoid-14-papers-technology-map.md	1/3 → 3/3	已补至满分	sources/notes/node-health-inbound-2026-12-12-r12.md
+13	15	33	wiki/overview/embodied-ai-guide-wechat-album-curator.md	1/3 → 1/3	暂未补满	专辑原始档案是五篇的链接与归纳摘要，部分旧标记有通读，但目前无法证明五篇原稿全链覆盖；项目仓库是同行资源，并非五篇发布原文。 一手入口：https://github.com/TianxingChen/Embodied-AI-Guide
+14	15	42	wiki/overview/humanoid-motion-control-know-how-technology-map.md	1/3 → 3/3	已补至满分	sources/notes/node-health-inbound-2026-12-12-r14.md
+15	15	17	wiki/overview/vggt-geometric-state-survey.md	1/3 → 3/3	已补至满分	sources/notes/node-health-inbound-2026-12-12-r15.md
+16	14	10	wiki/entities/paper-uni-lavira.md	2/3 → 3/3	已补至满分	sources/notes/node-health-inbound-2026-12-12-r16.md
+17	14	9	wiki/entities/paper-wem-world-ego-modeling.md	1/3 → 3/3	已补至满分	sources/notes/node-health-inbound-2026-12-12-r17.md
+18	14	16	wiki/overview/collab-wm-12-papers-technology-map.md	2/3 → 2/3	暂未补满	原刊返回 Site Unavailable；本地 raw 仅有 13 行占位且正文带省略号。 一手入口：https://mp.weixin.qq.com/s/ZYnIkrJ-9H5KQw2z-AT0qQ
+19	14	16	wiki/overview/vla-robustness-9-papers-technology-map.md	1/3 → 3/3	已补至满分	sources/notes/node-health-inbound-2026-12-12-r19.md
+20	14	14	wiki/overview/vla-weekly-trends-2026-08-10-part3-technology-map.md	1/3 → 1/3	暂未补满	第三篇原刊返回 Site Unavailable；本地 raw 仅 10 行并指向整理后索引。第一篇的完整原文不能替代第三篇。 一手入口：https://mp.weixin.qq.com/s/YangjxIBI8830OtlBBn61g
+21	13	25	wiki/comparisons/robot-learning-five-paradigms-taxonomy.md	1/3 → 3/3	已补至满分	sources/notes/node-health-inbound-2026-12-12-r21.md
+22	13	11	wiki/entities/paper-chronos.md	2/3 → 3/3	已补至满分	sources/notes/node-health-inbound-2026-12-12-r22.md
+23	13	9	wiki/entities/paper-hand-visibility-detector.md	1/3 → 3/3	已补至满分	sources/notes/node-health-inbound-2026-12-12-r23.md
+24	13	17	wiki/overview/embodied-13-papers-technology-map.md	1/3 → 1/3	暂未补满	原刊返回 Site Unavailable；本地 raw 只有标题并指向结构化摘要。ForgetMimic 或 DAVIS 的论文不等于完整 13 篇策展原稿。 一手入口：https://mp.weixin.qq.com/s/4QpQgKEw7BnLFzhG-05uzg
+25	13	18	wiki/overview/embodied-research-12-papers-technology-map.md	1/3 → 1/3	暂未补满	原刊返回 Site Unavailable；本地 raw 只有 6 行占位与摘要指针。 一手入口：https://mp.weixin.qq.com/s/QltZwX6nm9x6rMc5zspjFQ
+26	13	19	wiki/overview/hub-wbc.md	1/3 → 3/3	已补至满分	sources/notes/node-health-inbound-2026-12-12-r26.md
+27	13	11	wiki/overview/humanoid-hardware-101-actuation-sensing-chain.md	1/3 → 3/3	已补至满分	sources/notes/node-health-inbound-2026-12-12-r27.md
+28	13	15	wiki/overview/vlm-manipulation-11-papers-technology-map.md	2/3 → 2/3	暂未补满	原刊返回 Site Unavailable；仓库只有 11 项结构化摘录，未找到该篇原始正文。 一手入口：https://mp.weixin.qq.com/s/nVdJLZxEXzWSfkKohM7mxg
+29	13	12	wiki/queries/vla-with-low-level-controller.md	2/3 → 3/3	已补至满分	sources/notes/node-health-inbound-2026-12-12-r29.md
+30	12	10	wiki/entities/paper-uniad.md	2/3 → 3/3	已补至满分	sources/papers/e2e_ad_uniad_fulltext_audit_20261212.md
+31	12	15	wiki/overview/clap-cross-embodiment-vla-wm-9-papers-technology-map.md	1/3 → 3/3	已补至满分	sources/blogs/wechat_embodied_station_clap_9_papers_open_source_2026-08-31_fulltext_audit_20261212.md
+32	12	16	wiki/overview/embodied-research-12-papers-recover-wam-technology-map.md	1/3 → 1/3	暂未补满	仅作者文章目录与归纳：没有保存原发 12 篇盘点正文，不能当作已通读。
+33	12	14	wiki/overview/humanoid-rl-policy-training-five-modules.md	2/3 → 3/3	已补至满分	sources/blogs/wechat_shenlan_humanoid_rl_policy_training_system_fulltext_audit_20261212.md；sources/papers/ppo_reading_arxiv_1707_06347.md；sources/papers/rma_arxiv_2107_04034.md
+34	12	26	wiki/overview/quadruped-vln-embodied-workshop.md	2/3 → 2/3	暂未补满	原始课程仅有截图整理和课表；没有完整教学讲义/演示，原档标未完成。
+35	12	20	wiki/overview/vla-weekly-trends-2026-08-10-part2-technology-map.md	1/3 → 1/3	暂未补满	第二篇原始抓取文件只有 5 行标题、链接及抓取备注；不能以二级摘要代替原文。
+36	11	11	wiki/comparisons/anygrasp-vs-graspnet.md	1/3 → 3/3	已补至满分	sources/papers/anygrasp_graspnet_originals_fulltext_audit_20261212.md；sources/repos/anygrasp-sdk.md
+37	11	22	wiki/comparisons/zest-vs-sonic-vs-vision-soccer.md	2/3 → 3/3	已补至满分	sources/papers/zest.md；sources/papers/bfm_awesome_sonic_arxiv_2511_07820.md；sources/papers/humanoid_rl_stack_26_learning_vision_driven_reactive_soccer_skills_fo.md
+38	11	14	wiki/entities/asimov-v1.md	1/3 → 3/3	已补至满分	sources/repos/asimov-v1_fulltext_audit_20261212.md
+39	11	9	wiki/entities/flobaroid.md	2/3 → 3/3	已补至满分	sources/repos/flobaroid_fulltext_audit_20261212.md
+40	11	6	wiki/entities/paper-rapid-vlm-rl.md	1/3 → 3/3	已补至满分	sources/papers/rapid_vlm_rl_arxiv_2609_21767_fulltext_audit_20261212.md
+41	11	9	wiki/entities/paper-ros2smolvla.md	2/3 → 3/3	已补至满分	sources/papers/ros2smolvla_arxiv_2608_23320_fulltext_audit_20261212.md
+42	11	9	wiki/entities/paper-x-world.md	2/3 → 3/3	已补至满分	sources/papers/x_world_arxiv_2603_19979_fulltext_audit_20261212.md
+43	11	16	wiki/overview/open-source-system-reliability-8-papers-technology-map.md	1/3 → 3/3	已补至满分	sources/blogs/wechat_embodied_station_8_papers_open_source_2026-09-03_fulltext_audit_20261212.md
+44	11	17	wiki/overview/vla-tamp-planning-11-papers-technology-map.md	1/3 → 1/3	暂未补满	原始抓取文件只有页眉/链接/备注，归档仅 11 项摘要；未得作者原发正文。
+45	11	17	wiki/overview/vla-weekly-trends-2026-08-10-part4-technology-map.md	2/3 → 2/3	暂未补满	第四篇原始抓取只有 5 行元信息，不能挪用同系列第一篇/第二篇全文。
+46	10	14	wiki/comparisons/fb-bfm-zero-intact-mimic-vla-task-space.md	1/3 → 3/3	已补至满分	sources/papers/intact_arxiv_2607_26056_fulltext_audit_20261212.md；sources/papers/bfm_awesome_bfm_zero_arxiv_2511_04131.md；sources/repos/mimiclite.md；sources/repos/roboparty_ufo.md
+47	10	12	wiki/comparisons/second-order-optimizers.md	1/3 → 1/3	暂未补满	数值优化归档为 MVP 摘要；关联课程原档是未完成的大纲，未获得相关作者原文的完整组合。
+48	10	20	wiki/comparisons/sonic-vs-beyondmimic-vs-sdamp-vs-heracles.md	1/3 → 3/3	已补至满分	sources/papers/humanoid_rl_stack_15_beyondmimic_from_motion_tracking_to_versatile_hu_fulltext_audit_20261212.md；sources/papers/bfm_awesome_sonic_arxiv_2511_07820.md；sources/papers/unified_walk_run_recovery_sdamp_arxiv_2605_18611.md；sources/papers/heracles_humanoid_diffusion_arxiv_2603_27756.md
+49	10	9	wiki/entities/open-duck-mini-runtime.md	1/3 → 3/3	已补至满分	sources/repos/open_duck_mini_runtime_fulltext_audit_20261212.md
+50	10	6	wiki/entities/paper-gala.md	1/3 → 3/3	已补至满分	sources/papers/gala_arxiv_2609_21948_fulltext_audit_20261212.md
+51	10	7	wiki/entities/paper-inspect-view-selection.md	1/3 → 3/3	已补至满分	sources/papers/inspect_arxiv_2609_20615_fulltext_audit_20261212.md
+52	10	9	wiki/entities/paper-lucida-r2s.md	2/3 → 3/3	已补至满分	sources/papers/lucida_r2s_arxiv_2608_30821_fulltext_audit_20261212.md
+53	10	9	wiki/entities/paper-real-time-expo-ft.md	2/3 → 3/3	已补至满分	sources/papers/real_time_expo_ft_arxiv_2609_18207_fulltext_audit_20261212.md
+54	10	13	wiki/entities/paper-travexplorer.md	2/3 → 3/3	已补至满分	sources/papers/travexplorer_arxiv_2605_19958_fulltext_audit_20261212.md
+55	10	13	wiki/overview/contact-rich-manipulation-7-papers-technology-map.md	1/3 → 3/3	已补至满分	sources/blogs/wechat_embodied_station_7_papers_contact_manipulation_2026-09-02_fulltext_audit_20261212.md
+56	10	13	wiki/overview/contact-rich-sim-10-papers-technology-map.md	2/3 → 2/3	暂未补满	原始抓取文件只有 5 行元信息；无法将策展摘录及单篇论文当作该盘点全文。
+57	10	13	wiki/overview/contact-wm-10-papers-technology-map.md	2/3 → 2/3	暂未补满	原始抓取文件只有 5 行元信息，没有作者原发正文；无法核对原发文章交叉分类。
+58	10	19	wiki/overview/hub-physics-fidelity.md	1/3 → 3/3	已补至满分	sources/sites/hub-physics-fidelity-primary.md
+59	10	13	wiki/overview/open-source-system-loop-7-papers-technology-map.md	1/3 → 3/3	已补至满分	sources/raw/wechat_embodied_station_7_papers_open_source_system_loop_2026-09-01.md
+60	9	13	wiki/comparisons/hil-vs-mtrg-vs-zest-parkour-imitation.md	1/3 → 3/3	已补至满分	sources/papers/hil-mtrg-zest-comparison-primary.md
+61	9	8	wiki/comparisons/mujoco-vs-isaac-sim.md	1/3 → 3/3	已补至满分	sources/sites/mujoco-isaac-sim-comparison-primary.md
+62	9	8	wiki/concepts/joint-torque-sensor-selection.md	1/3 → 1/3	暂未补满	作者原文返回 HTTP 403，本地 raw 只有导语和摘录指针，无法证明通读：https://mp.weixin.qq.com/s/_Rs6EmAOlqxzP_rLTppWqQ
+63	9	10	wiki/entities/ddt-lab.md	2/3 → 3/3	已补至满分	sources/repos/ddt_lab.md
+64	9	10	wiki/entities/legbot-mpc-wbc.md	2/3 → 3/3	已补至满分	sources/repos/legbot_mpc_wbc.md
+65	9	9	wiki/entities/paper-clift-closed-loop-iterative-finetuning.md	2/3 → 3/3	已补至满分	sources/papers/clift_arxiv_2607_29172.md
+66	9	9	wiki/entities/paper-crosstracer.md	2/3 → 3/3	已补至满分	sources/papers/crosstracer_arxiv_2608_06688.md
+67	9	7	wiki/entities/paper-gift-intermediate-feature-training.md	1/3 → 3/3	已补至满分	sources/papers/gift_arxiv_2609_04193.md
+68	9	8	wiki/entities/paper-hint-robot-manipulation.md	1/3 → 3/3	已补至满分	sources/papers/hint_robot_manipulation_arxiv_2609_02653.md
+69	9	6	wiki/entities/paper-minerva-libero.md	1/3 → 3/3	已补至满分	sources/papers/minerva_libero_arxiv_2609_03715.md
+70	9	12	wiki/entities/paper-unified-robot-learning-survey.md	2/3 → 3/3	已补至满分	sources/papers/unified_robot_learning_survey_arxiv_2609_03927.md
+71	9	11	wiki/entities/paper-video2door-traversal.md	2/3 → 3/3	已补至满分	sources/papers/video2door_traversal_arxiv_2608_20251.md
+72	9	14	wiki/overview/embodied-resources-reliability-9-papers-technology-map.md	1/3 → 1/3	暂未补满	作者原文返回 HTTP 403，本地 raw 明标「正文（归纳保留）」而非原文全文：https://mp.weixin.qq.com/s/LOvIa6vyWVntc8_UPzHAkg
+73	9	11	wiki/overview/sergey-levine-diffusion-expressive-policies.md	1/3 → 3/3	已补至满分	sources/courses/sergey_levine_diffusion_rl_robotics_simons_youtube.md
+74	9	10	wiki/queries/humanoid-voice-interaction-pipeline.md	2/3 → 2/3	暂未补满	第 8.2 节官方课页正文返回「请先登录」，未获得完整课程视频、讲义及实践材料：https://www.shenlanxueyuan.com/course/802/task/33927/show
+75	8	8	wiki/concepts/dexterous-hand-payload-core-metrics.md	2/3 → 2/3	暂未补满	作者原文返回 HTTP 403，现有归档明确未获可核验全文；保留来源且不标通读：https://mp.weixin.qq.com/s/NpZV3edmsoHA65-PjTdLYA
+76	8	8	wiki/entities/embspatial.md	1/3 → 3/3	已补至满分	sources/papers/embspatial_bench_arxiv_2406_05756.md
+77	8	6	wiki/entities/paper-hil-harc.md	2/3 → 3/3	已补至满分	sources/papers/hil_harc_arxiv_2608_09762.md
+78	8	11	wiki/entities/paper-irasim.md	2/3 → 3/3	已补至满分	sources/papers/irasim_arxiv_2406_14540.md
+79	8	11	wiki/entities/paper-locowm.md	2/3 → 3/3	已补至满分	sources/papers/locowm_arxiv_2609_39179.md
+80	8	8	wiki/entities/paper-microsaccade-inspired-event-camera.md	2/3 → 3/3	已补至满分	sources/papers/microsaccade_inspired_event_camera_scirobotics_2024.md
+81	8	9	wiki/entities/paper-r3-relative-regression.md	2/3 → 3/3	已补至满分	sources/papers/r3_arxiv_2605_26519.md
+82	8	17	wiki/entities/paper-survey-sim2real-rl-foundation-models.md	2/3 → 3/3	已补至满分	sources/papers/lc_awesome_sim2real_survey_2502_13187.md
+83	8	7	wiki/entities/paper-wnm-3d-vln.md	1/3 → 3/3	已补至满分	sources/papers/wnm-3d-vln_arxiv_2608_07267.md
+84	8	11	wiki/entities/paper-zonda.md	2/3 → 3/3	已补至满分	sources/papers/zonda_arxiv_2607_21025.md
+85	8	8	wiki/overview/ego-category-03-world-models.md	1/3 → 3/3	已补至满分	sources/papers/ego-world-models-primary-pair.md
+86	8	40	wiki/overview/embodied-frontier-algorithms-technology-map.md	2/3 → 2/3	暂未补满	原始落盘是 5 行占位，博客归档只有 36 项节点映射，不能证明文章通读。
+87	8	18	wiki/overview/hub-learning.md	1/3 → 3/3	已补至满分	sources/papers/intentional_streaming_rl.md
+88	8	12	wiki/overview/open-source-7-papers-system-structure-technology-map.md	1/3 → 3/3	已补至满分	sources/blogs/wechat_embodied_station_7_papers_vla_intent_space_2026-08-26.md
+89	8	10	wiki/overview/robot-control-paradigm-rl-intelligent-control.md	2/3 → 3/3	已补至满分	sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+90	8	13	wiki/overview/robot-rl-motion-control-pipeline.md	1/3 → 3/3	已补至满分	sources/blogs/wechat_shenlan_rl_motion_control_pipeline.md
+91	7	8	wiki/entities/cangjie-skill.md	1/3 → 3/3	已补至满分	sources/repos/cangjie-skill.md
+92	7	6	wiki/entities/motioncode.md	2/3 → 2/3	暂未补满	官网业务页可阅，未获运动数据字段、导出格式或可复核交付材料；延续明确缺口。
+93	7	10	wiki/entities/open-dreamer.md	2/3 → 3/3	已补至满分	sources/repos/open-dreamer.md
+94	7	9	wiki/entities/open-duck-mini-viewer.md	1/3 → 3/3	已补至满分	sources/repos/open_duck_mini_viewer.md
+95	7	7	wiki/entities/paper-3d-ic-joint-navigation-manipulation-planning.md	2/3 → 3/3	已补至满分	sources/papers/3d_ic_icml_2026.md
+96	7	7	wiki/entities/paper-anycam-vla.md	1/3 → 3/3	已补至满分	sources/papers/anycam-vla_arxiv_2603_05868.md
+97	7	6	wiki/entities/paper-anytouch.md	1/3 → 3/3	已补至满分	sources/papers/anytouch_arxiv_2502_12191.md
+98	7	12	wiki/entities/paper-demomimic.md	2/3 → 3/3	已补至满分	sources/papers/demomimic_stanford_2026.md
+99	7	8	wiki/entities/paper-depth-wise-probing-driving-vla.md	1/3 → 3/3	已补至满分	sources/papers/depth-wise-probing-driving-vla_arxiv_2608_07361.md
+100	7	10	wiki/entities/paper-echo-in-the-steps.md	2/3 → 3/3	已补至满分	sources/papers/echo-in-the-steps_arxiv_2609_28960.md
+101	7	10	wiki/entities/paper-embodiedskills.md	2/3 → 3/3	已补至满分	sources/papers/embodiedskills_arxiv_2609_01281.md
+102	7	7	wiki/entities/paper-foretime-vla.md	1/3 → 3/3	已补至满分	sources/papers/foretime_vla_arxiv_2608_20735.md
+103	7	12	wiki/entities/paper-gwm-first-principles.md	1/3 → 1/3	暂未补满	官网战略页重定向，搜到原厂候选 PDF 路径但未获正文；Motus2 原文并非该报告，不替代。
+104	7	7	wiki/entities/paper-importance-sampling-pca-av-failures.md	2/3 → 3/3	已补至满分	sources/papers/importance_sampling_pca_av_failures_arxiv_2607_18106.md
+105	7	7	wiki/entities/paper-jepa-policy.md	1/3 → 3/3	已补至满分	sources/papers/jepa-policy_arxiv_2609_09630.md
+106	7	10	wiki/entities/paper-khatib-sentis-ijhr-2004-whole-body-dynamic-behavior.md	1/3 → 3/3	已补至满分	sources/papers/khatib_sentis_ijhr_2004_whole_body_dynamic_behavior.md
+107	7	10	wiki/entities/paper-kinebench.md	2/3 → 3/3	已补至满分	sources/papers/kinebench_arxiv_2607_19876.md
+108	7	13	wiki/entities/paper-legged-robots-advances-challenges.md	2/3 → 3/3	已补至满分	sources/papers/legged_robots_advances_challenges_scirobotics_2026.md
+109	7	6	wiki/entities/paper-offroad-global-nav.md	2/3 → 3/3	已补至满分	sources/papers/offroad_global_nav_arxiv_2607_23743.md
+110	7	7	wiki/entities/paper-parcelstow.md	2/3 → 3/3	已补至满分	sources/papers/parcelstow_arxiv_2609_01453.md
+111	7	10	wiki/entities/paper-physcore.md	2/3 → 3/3	已补至满分	sources/papers/physcore_arxiv_2607_20653.md
+112	7	10	wiki/entities/paper-skillcorpus.md	2/3 → 3/3	已补至满分	sources/papers/skillcorpus_arxiv_2607_15557.md
+113	7	8	wiki/entities/paper-uni-vlat.md	2/3 → 3/3	已补至满分	sources/papers/uni_vlat_arxiv_2609_35450.md
+114	7	8	wiki/entities/unitree-dexterous-hand-services.md	2/3 → 2/3	暂未补满	现有完整时序仅核对 dex1_1_service@ced3216；尚未完整核对本页覆盖的 Inspire、BrainCo、Linker 另三套官方运行入口。
+115	7	8	wiki/overview/gwm-closed-loop-5-papers-technology-map.md	1/3 → 1/3	暂未补满	仓内公众号原始快照正文明确为节选（18 行）；不能以五篇链接或各自摘要替代策展原文。
+116	7	18	wiki/overview/humanoid-rl-motion-control-methods.md	1/3 → 3/3	已补至满分	sources/blogs/health_20261212_rank_116_map_primary.md
+117	7	10	wiki/overview/modern-robotics-wechat-principles-series.md	2/3 → 2/3	暂未补满	现有专辑原始快照是十篇索引，尚未逐篇取得并核对同一版全文；不能用 Modern Robotics 教材替代公众号专辑。
+118	6	5	wiki/comparisons/kalman-filter-vs-optimization-based-estimation.md	1/3 → 1/3	暂未补满	现有绑定的 perception.md 仅标题和读毕标记，无原文；待补滤波与因子图两个分支的一手原文并纠正硬件/频率泛化。
+119	6	6	wiki/comparisons/self-improving-agents-embodied-lifelong-learning.md	1/3 → 1/3	暂未补满	现有比较档只记录摘要和项目页，不涵盖各项代码、策略、记忆等更新机制的一手全文。
+120	6	11	wiki/entities/kimodo-cpp.md	2/3 → 3/3	已补至满分	sources/repos/ranked-health-20261212-120-kimodo-cpp.md
+121	6	9	wiki/entities/paper-atomicvla.md	1/3 → 3/3	已补至满分	sources/papers/health_20261212_rank_121_2603_07648.md
+122	6	10	wiki/entities/paper-autohorizon.md	1/3 → 3/3	已补至满分	sources/papers/health_20261212_rank_122_2602_21445.md
+123	6	8	wiki/entities/paper-choreo.md	1/3 → 3/3	已补至满分	sources/papers/ranked-health-20261212-123-choreo-v1.md
+124	6	8	wiki/entities/paper-datafarm.md	1/3 → 3/3	已补至满分	sources/papers/health_20261212_rank_124_2609_12316.md
+125	6	7	wiki/entities/paper-dream-rsi.md	2/3 → 3/3	已补至满分	sources/papers/health_20261212_rank_125_2609_14858.md
+126	6	8	wiki/entities/paper-dypes-vla.md	2/3 → 3/3	已补至满分	sources/papers/health_20261212_rank_126_2608_06374.md
+127	6	6	wiki/entities/paper-effective-degree.md	2/3 → 3/3	已补至满分	sources/papers/health_20261212_rank_127_2605_29823.md
+128	6	13	wiki/entities/paper-generate-track-improve.md	1/3 → 3/3	已补至满分	sources/papers/health_20261212_rank_128_2609_31577.md
+129	6	13	wiki/entities/paper-motion-cerebellum-t-gmp.md	1/3 → 3/3	已补至满分	sources/papers/health_20261212_rank_129_2606_06944.md
+130	6	7	wiki/entities/paper-qwen-drive-1-0.md	2/3 → 3/3	已补至满分	sources/papers/health_20261212_rank_130_2609_00111.md
+131	6	9	wiki/entities/paper-robointer-1-5.md	2/3 → 3/3	已补至满分	sources/papers/health_20261212_rank_131_2607_18709.md

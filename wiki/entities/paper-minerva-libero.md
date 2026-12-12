@@ -17,6 +17,7 @@ sources:
   - ../../sources/repos/k1000dai-minerva.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-09-04.md
 summary: "MINERVA（arXiv:2609.03715，东大松尾–岩泽实验室）：0.54M task-ID 策略在标准 LIBERO 2000 rollouts 上 95.75%；CPU 5.1 ms/chunk、0.03 GB VRAM；~1M 饱和、<0.25M 崩塌；k1000dai/MINERVA + HF 已开源。"
+original: ../../sources/papers/minerva_libero_arxiv_2609_03715.md
 ---
 
 # MINERVA：LIBERO 需要多小的操作策略
@@ -106,6 +107,8 @@ README 同协议（每任务 50 episode、seed 1000、`mujoco==3.3.2`）给出�
 
 ## 源码运行时序图
 
+复核 [公开 README、锁文件与评测脚本](https://github.com/k1000dai/MINERVA/tree/64c3cc8be364eb62df4f9fdc4bdccb1be9d1118e/exp_small_libero)：`eval_checkpoint.sh` 对指定检查点调用评测，`summarize_eval.py` 单独读评测产物汇总；冒烟与论文全量回合不能互换。
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -152,6 +155,14 @@ sequenceDiagram
 | [Evo-1](./paper-evo1-lightweight-vla.md) | 0.77B 仍是 VLM+DiT；MINERVA 再小两个数量级且无语言 |
 | [GIFT](./paper-gift-intermediate-feature-training.md) | GIFT 攻分布转移表征；MINERVA 攻容量下限 |
 | [FWBC-VLA](./paper-fwbc-vla.md) | 真机接触 loco-manip；不是 LIBERO 容量尺子 |
+
+## 原文核对：结果的适用边界
+
+0.54M 的扩散头配置是 95.05%，发布的一次回归头是 95.75%；与 π₀.₅ 的 10 回合/任务对照并非评测协议完全一致。表 III 回归头的 2.2 ms（RTX 5080 Laptop）、5.1 ms（8 线程 CPU）是 batch=1 单动作块推理，不含采集、预处理与执行。
+
+## 核心机制
+
+对给定任务集联合压缩视觉和动作容量，并通过训练种子与任务分组区分快速筛选和稳定差异。
 
 ## 关联页面
 

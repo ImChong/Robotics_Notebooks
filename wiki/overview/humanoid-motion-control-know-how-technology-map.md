@@ -2,7 +2,7 @@
 type: overview
 tags: [humanoid, motion-control, know-how, roboparty, roadmap, model-based, reinforcement-learning, bfm]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 related:
   - ./humanoid-motion-control-trends.md
   - ./humanoid-model-based-control-stack.md
@@ -18,6 +18,8 @@ sources:
   - ../../sources/papers/humanoid_motion_control_know_how.md
   - ../../sources/raw/feishu_humanoid_motion_control_know_how_2026-07-14.md
   - ../../sources/notes/know-how.md
+original:
+  - ../../sources/notes/node-health-inbound-2026-12-12-r14.md
 summary: "RoboParty 飞书《人形机器人运动控制 Know-How》的图谱父节点：为文档中每个主题提供独立 wiki 节点与 Model-based / Learning-based 双路线索引。"
 ---
 
@@ -143,7 +145,13 @@ flowchart TB
 - [八层身体系统栈](./humanoid-rl-motion-control-body-system-stack.md) — 42 篇 RL 论文的系统视角（与本文互补）
 - [Roboto Origin](../entities/roboto-origin.md)、[RoboParty](../entities/roboparty.md) — 文档与开源栈出处
 
+## 工程实践
+
+任选一个足端支撑任务分别核对质心模型、接触约束、姿态/力矩输出与仿真配置。先确认参考动作在几何上可达，再在模型或日志中检查接触力与扭矩边界；最后比较仿真与实机的状态估计、控制延迟和执行器约束。
+
 ## 参考来源
+
+- [本轮原文核对](../../sources/notes/node-health-inbound-2026-12-12-r14.md)
 
 - [humanoid_motion_control_know_how.md](../../sources/papers/humanoid_motion_control_know_how.md) — 飞书文档结构归档
 - [feishu 抓取摘录](../../sources/raw/feishu_humanoid_motion_control_know_how_2026-07-14.md) — Agent Reach + Jina Reader（2026-07-14）

@@ -23,6 +23,7 @@ sources:
   - ../../sources/courses/sergey_levine_diffusion_rl_robotics_simons_youtube.md
   - ../../sources/sites/simons_sergey_levine_diffusion_rl_robotics_2026.md
 summary: "Sergey Levine（UC Berkeley）在 Simons Institute 2026 扩散生成建模工作坊的报告坐标：扩散与 flow 作为连续动作分布后，使大块 action chunk 可行，从而抬升 IL，并延伸到 offline RL / offline-to-online RL 与大规模控制模型。"
+original: ../../sources/courses/sergey_levine_diffusion_rl_robotics_simons_youtube.md
 ---
 
 # Sergey Levine：表达力更强的连续动作策略
@@ -97,9 +98,21 @@ flowchart TB
 
 ## 局限与风险（阅读时注意）
 
-- **本页编译自官方 abstract，非字幕逐字稿**：入库日 YouTube 对 yt-dlp 触发 bot 校验，章节时间戳与 Q&A 待字幕回填（见 [课程归档](../../sources/courses/sergey_levine_diffusion_rl_robotics_simons_youtube.md)）。
+- **本页是官方摘要和录像字幕的阅读索引，不是逐字稿。** 以下时间戳定位讲者说明和问答，涉及论文成绩时仍应查对应原文。
 - **不要把「表达力红利」读成算法无关**：abstract 强调的是 **动作分布表示** 的实践影响；优化目标、数据覆盖与部署协议仍各自决定成败。
 - **无独立项目代码仓**：步骤 2.5 判定为学术报告页；复现请跟各方法官方仓，而非本 talk 页。
+
+## 官方录像核对：讲者示例与问答
+
+录像约 48 分钟。1:40–2:26 用三路相机、本体观测与 50 步动作块解释策略接口；29:09 起讨论 Q 估计与分布外动作；46:33–47:13 的问答把 best-of-N 与推理时计算联系起来，并未声称它等于显式推理；47:38–47:59 中讲者也明确没有消除误差积累。
+
+## 一句话定义
+
+连续动作扩散策略的报告阅读坐标：从动作块表达，走向值函数引导的采样与后训练。
+
+## 工程实践
+
+分别记录生成块中的总步数、实际执行步数、末次观测至动作发布的时延；若加 best-of-N，另记录候选数和评分时延。
 
 ## 关联页面
 

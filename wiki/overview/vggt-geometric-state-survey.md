@@ -2,7 +2,7 @@
 type: overview
 tags: [survey, vggt, 3d-reconstruction, state-estimation, slam, world-model, bupt, pku, foundation-model, pointmap]
 status: complete
-updated: 2026-10-30
+updated: 2026-12-12
 related:
   - ./hub-state-estimation.md
   - ../concepts/state-estimation.md
@@ -22,6 +22,8 @@ sources:
   - ../../sources/papers/vggt_survey_researchgate_2026.md
   - ../../sources/sites/richardchen-vggt-survey.md
   - ../../sources/repos/awesome-vggt.md
+original:
+  - ../../sources/notes/node-health-inbound-2026-12-12-r15.md
 summary: "BUPT/PKU 等 2026 VGGT 综述：用几何状态 Z_geo（多视图 latent）与 R_geo（相机/点图/深度/track）统一 142 篇后续工作——五向 strengthening 与五向 reuse，并整理 71 数据集评测矩阵与三类开放挑战； companion 已开源。"
 ---
 
@@ -29,7 +31,7 @@ summary: "BUPT/PKU 等 2026 VGGT 综述：用几何状态 Z_geo（多视图 late
 
 > **本页定位**：为 [Chen et al. 2026 VGGT Survey](https://richardchen225.github.io/vggt_survey/) 提供 **按几何状态组织的阅读坐标**；不复述 142 篇细节，只保留 **Z/R 双组分框架、十类 taxonomy、数据集评测逻辑、开放挑战** 与和本库已有 VGGT 系实体的挂接。状态估计知识链总入口见 [状态估计（知识链汇总）](./hub-state-estimation.md)。
 
-## 一句话观点
+## 一句话定义
 
 **VGGT 的价值不在「又出一个 depth 网络」，而在一次前馈同时给出可复用的几何状态：** 多视图 latent **Z<sub>geo</sub>** 与结构化输出 **R<sub>geo</sub>**（相机、点图、深度、track）。2026 年的后续文献几乎都在回答两件事——**怎么把 Z/R 建得更准、更快、更久、更动态**，以及 **怎么把 Z/R 接到 NVS、SLAM、语义 3D、几何世界模型与具身下游**。
 
@@ -45,7 +47,7 @@ summary: "BUPT/PKU 等 2026 VGGT 综述：用几何状态 Z_geo（多视图 late
 | SfM | Structure-from-Motion | 多视图相机与结构恢复；VGGT 可替代 COLMAP 环节 |
 | 4D | 4D Reconstruction | 含时序/动态场景的几何重建 |
 
-## 为什么需要单独读这条线
+## 为什么重要：为什么需要单独读这条线
 
 - **[State Estimation](../concepts/state-estimation.md)** 传统上按 **EKF / 因子图 / SLAM 栈** 组织；VGGT 系把 **「多视图几何」** 收成 **可前馈、可冻结、可微调** 的基础状态，与 [Glob3R](../entities/paper-glob3r.md)、[Wid3R](../entities/paper-wid3r.md) 等 **3D foundation model** 同一设计空间。
 - 机器人侧已出现 **窗口化 VGGT-Omega 拼接**（见 [Macrodata 手重建](../methods/macrodata-egocentric-hand-action.md)）、**流式 LingBot-Map**、**SLAMFormer-∞ 长程 dense mono SLAM** 等——缺一张 **「几何状态如何加强 / 复用」** 的地图时，容易把 **加速论文** 与 **下游 SLAM** 混在同一选型桶里。
@@ -160,7 +162,13 @@ flowchart TB
 - [Macrodata Egocentric Hand-Action](../methods/macrodata-egocentric-hand-action.md) — VGGT-Omega 工程复用例
 - [SAM-V](../entities/paper-sam-v.md) — VGGT 几何特征与 SAM 提示融合，实现跨视角实例分割
 
+## 工程实践
+
+评估几何状态时，先选定是读潜特征还是结构化相机/深度/点图/轨迹；记录是否做尺度对齐，以及引用的是几何误差、渲染质量还是闭环任务成功率。若改善的是下游导航，不能单凭任务成功率反推相机位姿更准。
+
 ## 参考来源
+
+- [本轮原文核对](../../sources/notes/node-health-inbound-2026-12-12-r15.md)
 
 - [VGGT Survey 论文归档（ResearchGate 2026）](../../sources/papers/vggt_survey_researchgate_2026.md)
 - [VGGT Survey 项目页归档](../../sources/sites/richardchen-vggt-survey.md)

@@ -15,6 +15,8 @@ sources:
   - ../../sources/papers/depth-wise-probing-driving-vla_arxiv_2608_07361.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part1.md
 summary: "智驾 VLA 规划 token 逐层探针：导航意图与规划信息在浅层已出现，深层层主要负责对齐规划器表示；学习式早读与剪层可提速且未见明确任务退化（DriveX@ECCV 2026）。"
+original:
+  - ../../sources/papers/depth-wise-probing-driving-vla_arxiv_2608_07361.md
 ---
 
 # Depth-Wise Probing Driving VLA（arXiv:2608.07361）
@@ -116,3 +118,12 @@ flowchart LR
 
 - [VLA 方法页](../methods/vla.md)
 - [arXiv PDF](https://arxiv.org/pdf/2608.07361)
+
+## 工程实践
+模型诊断按导航意图可解码性、冻结规划头兼容性、闭环场景表现分列；固定上下游和评测集，先将延迟拆为推理和其他系统环节。
+
+## 局限
+浅层能被训练探针读出意图，不代表能直接替换深层或满足部署安全要求；结果限定所测模型与仿真场景。
+
+## 推荐继续阅读
+[视觉表征学习](../methods/visual-representation-learning.md) · [VLA](../methods/vla.md)。

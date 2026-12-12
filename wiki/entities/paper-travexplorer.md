@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, objectnav, zero-shot, multi-floor, quadruped, traversability, vln, sjtu, embodied-ai]
 status: complete
-updated: 2026-09-21
+updated: 2026-12-12
 arxiv: "2605.19958"
 related:
   - ../tasks/zero-shot-object-navigation.md
@@ -16,11 +16,14 @@ related:
   - ../overview/quadruped-vln-embodied-workshop.md
   - ./paper-offroad-global-nav.md
 sources:
+  - ../../sources/papers/travexplorer_arxiv_2605_19958_fulltext_audit_20261212.md
   - ../../sources/papers/travexplorer_arxiv_2605_19958.md
   - ../../sources/sites/wuyi2121-travexplorer.md
   - ../../sources/repos/travexplorer.md
   - ../../sources/courses/quadruped_vln_embodied_workshop_2day.md
 summary: "TravExplorer（SJTU，arXiv:2605.19958）：四足跨楼层零样本 ObjectNav——可通行感知 3D 体积图 + 开放词汇语义引导 + 分层跨楼层规划；HM3D/MP3D 4195 episodes，Unitree Go2 真机 50 次；截至入库日代码占位待发布。"
+original:
+  - ../../sources/papers/travexplorer_arxiv_2605_19958_fulltext_audit_20261212.md
 ---
 
 # TravExplorer（可通行感知跨楼层具身探索）
@@ -144,8 +147,11 @@ TravExplorer 把 **可通行几何** 提升为一等公民，使四足零样本 
 - [具身语义认知地图](../concepts/embodied-semantic-cognitive-map.md)
 - [四足×VLN 实战营总览](../overview/quadruped-vln-embodied-workshop.md)
 
-## 参考来源
+### 复核：硬件失败也在分母
 
+原文 Table II 的 Go2 真机为 32/50（64%）：别墅 4/7、公寓 3/5、阁楼 12/18、办公室 13/20；表中另列人工介入、急停和超时。复核跨楼层能力时要分开目标是否到达、爬楼阶段是否自主、是否经人工接管；不能把能走上楼的一段视频当成完整任务成功。
+
+## 参考来源
 - [TravExplorer 论文摘录（arXiv:2605.19958）](../../sources/papers/travexplorer_arxiv_2605_19958.md)
 - [TravExplorer 项目页](../../sources/sites/wuyi2121-travexplorer.md)
 - [TravExplorer 代码仓](../../sources/repos/travexplorer.md)

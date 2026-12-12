@@ -83,3 +83,12 @@
 - 主沉淀：**[`wiki/entities/paper-microsaccade-inspired-event-camera.md`](../../wiki/entities/paper-microsaccade-inspired-event-camera.md)**
 - 交叉：**[`wiki/entities/paper-kemo-event-driven-keyframe-memory-vla.md`](../../wiki/entities/paper-kemo-event-driven-keyframe-memory-vla.md)**（事件相机在高层决策中的应用）
 - 基础概念：**[`wiki/concepts/sim2real.md`](../../wiki/concepts/sim2real.md)**（仿真到真实的数据迁移，与 Translator 工具相关）
+
+本轮原文链接：[arXiv 2405.17769v1 PDF](https://arxiv.org/pdf/2405.17769v1)。
+
+微扫视用受控的光路位移在原本静止的边缘处产生亮度变化；事件流仍依赖场景纹理与相对运动。比较应固定运动、照度和评价对象，并区分原始事件和算法重建的视频。
+
+## 本轮核对记录
+
+- **通读：** 已完成
+- **核对范围：** 通读 [arXiv 2405.17769v1 PDF](https://arxiv.org/pdf/2405.17769v1)（46 页）；核对 AMI-EV 光路、事件重建、感知实验与补充材料。未运行训练、仿真或真机。

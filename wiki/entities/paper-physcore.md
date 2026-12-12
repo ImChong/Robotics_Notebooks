@@ -25,6 +25,8 @@ sources:
   - ../../sources/papers/physcore_arxiv_2607_20653.md
   - ../../sources/blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md
 summary: "PhysCoRe（arXiv:2607.20653，Georgia Tech）：可微 MLS-MPM + Material from Motion（MfM）推断粒子材料与置信度 + Residual from Dynamics（RfD）修正接触/摩擦/模型误差；真机可变形序列相对 PhysTwin 显著降 CD；截至 2026-07-27 未开源。"
+original:
+  - ../../sources/papers/physcore_arxiv_2607_20653.md
 ---
 
 # PhysCoRe（物理修正残差世界模型 · 材料感知可变形动力学）

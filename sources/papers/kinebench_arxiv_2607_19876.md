@@ -71,3 +71,8 @@
 - 代码归档：[`sources/repos/kinebench.md`](../repos/kinebench.md)
 - 互链：[EWMBench](../../wiki/entities/ewmbench.md)、[物理保真度输出轴](../../wiki/overview/world-model-physics-fidelity-outputs.md)、[Imagined Rollouts…](../../wiki/entities/paper-imagined-rollouts-kinematic-not-dynamic.md)、[Generative World Models](../../wiki/methods/generative-world-models.md)
 - 策展入口：[微信 · 世界模型物理保真度](../blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md)
+
+## 2026-12-12 原文核对
+
+- **通读：** 已完成
+- 核对 arXiv:2607.19876 作者全文 18 页，§4 表 1 按套件报告闭环成功；§5 说明位姿抽取等误差仍影响动作落地，未把消除 IDM 等同于消除评测器误差。

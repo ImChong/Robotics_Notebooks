@@ -60,3 +60,12 @@
 官方 README 的 `succ_eval` 会重试初始加速阶段掉载荷，并将其排除出成功/失败计数；复现时应报告重试/排除数量。Stage 1 policy 与 world model 需来自同一 run、同一迭代。公开任务入口主要为 Go2-W，不能视为现成 G1 真机包。
 
 **对 wiki 的映射：** [LocoWM](../../wiki/entities/paper-locowm.md)、[残差策略学习](../../wiki/methods/residual-policy-learning.md)。
+
+本轮原文链接：[arXiv 2609.39179v1 PDF](https://arxiv.org/pdf/2609.39179v1)。
+
+表 1 的地形调平与附录 D 的人形托盘运输不是同一项验证；表 2 明确区分 policy、critic 和 world-model target 的观测组。复现时应按组冻结观测来源，避免把训练时可见的监督变量接入部署策略。
+
+## 本轮核对记录
+
+- **通读：** 已完成
+- **核对范围：** 通读 [arXiv 2609.39179v1 PDF](https://arxiv.org/pdf/2609.39179v1)（24 页）；核对 正文 §§2–5、表 1、附录 A–D（观测/奖励/随机化及托盘搬运）。未运行训练、仿真或真机。

@@ -4,6 +4,8 @@ tags: [hub, hub-learning, rl, il, imitation, reinforcement]
 status: complete
 updated: 2026-09-21
 summary: "IL/RL 学习范式知识链汇总：强化学习、模仿学习、行为克隆与 model-based 路线的选型、数据需求与机器人落地注意点。"
+original:
+  - ../../sources/papers/intentional_streaming_rl.md
 ---
 
 # IL/RL 学习范式（知识链汇总）
@@ -84,3 +86,15 @@ flowchart TD
 - [RL Runner 类型谱系](../../sources/personal/rl_runner_types.md) — 训练循环编排层
 - 知识链定义：[docs/depth-filters.js](../../docs/depth-filters.js)（`learning` 命中规则）
 - 上游原始资料（本链概念页共同的 ingest 来源）：[Policy Optimization：PPO / SAC / TD3 及机器人应用](../../sources/papers/policy_optimization.md)、[特权信息训练（Teacher-Student / RMA）核心论文](../../sources/papers/privileged_training.md)、[Intentional Updates for Streaming RL](../../sources/papers/intentional_streaming_rl.md)
+
+## 核心原理
+示范监督解决给定观测应做什么，交互强化学习解决要依据何种反馈改进策略；离线强化学习使用静态经验和奖励，不需要在学习阶段在线采样。模型式方法则额外利用状态转移模型，可与这些数据口径组合。
+
+## 工程实践
+先固定观测、动作、训练数据与评测任务，再比较行为克隆和强化学习。日志分列初始策略、示范数、在线环境步数与测试时的重置条件。
+
+## 局限
+已通读的流式 RL 论文是优化分支的原文锚点，不能替代整条学习链上的其他原论文；流式更新性质也不是跨环境的成功率保证。
+
+## 推荐继续阅读
+[模仿学习](../methods/imitation-learning.md) · [强化学习](../methods/reinforcement-learning.md)。

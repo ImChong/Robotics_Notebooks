@@ -9,7 +9,10 @@ related:
   - ../methods/reinforcement-learning.md
   - ../concepts/behavior-foundation-model.md
   - ../entities/paper-p3.md
+original:
+  - ../../sources/blogs/health_20261212_rank_116_map_primary.md
 sources:
+  - ../../sources/blogs/health_20261212_rank_116_map_primary.md
   - ../../sources/papers/humanoid_motion_control_know_how.md
   - ../../sources/papers/p3_arxiv_2607_25541.md
 summary: "飞书「深度强化学习运动控制方法（Learning Base）」父节点：RL 理论、TS+DAgger、感知盲走/单阶段、重定向、DeepMimic/AMP 与 BFM 三线的方法族索引。"
@@ -34,7 +37,7 @@ summary: "飞书「深度强化学习运动控制方法（Learning Base）」父
 | TS | Teacher-Student | 特权蒸馏 |
 | Sim2Real | Simulation to Real | 训练主场景 |
 
-## 方法族索引
+## 核心原理：方法族索引
 
 | 飞书主题 | Wiki |
 |----------|------|
@@ -52,10 +55,18 @@ summary: "飞书「深度强化学习运动控制方法（Learning Base）」父
 | SONIC | [SONIC](../entities/nvidia-sonic.md) |
 | TS 多动作 BFM | [TS 多技能 BFM](../methods/teacher-student-multi-skill-bfm.md) |
 
+## 为什么重要
+
+原文学习路线先区分强化学习和传统控制；Learning Base 从 MDP 与回报展开，再比较教师–学生、运动参考和部署。示例用于解释结构，不是完成整机验收的训练脚本。
+
 ## 学习路线
 
 - [depth-rl-locomotion](../../roadmap/depth-rl-locomotion.md)
 - 四足入门视频（飞书外链）：B 站「四足运控从入门到精通」
+
+## 工程实践
+
+固定观测、动作与地形条件，再做是否使用参考动作、是否使用特权观测的对照。部署记录推理和电机控制周期，两者不是同一频率。
 
 ## 局限与风险
 
@@ -83,6 +94,8 @@ flowchart TD
 - [depth-bfm](../../roadmap/depth-bfm.md)
 
 ## 参考来源
+
+- [原文快照与核对记录](../../sources/blogs/health_20261212_rank_116_map_primary.md)：原文学习路线先区分强化学习和传统控制；Learning Base 从 MDP 与回报展开，再比较教师–学生、运动参考和部署。示例用于解释结构，不是完成整机验收的训练脚本。
 
 - [humanoid_motion_control_know_how.md](../../sources/papers/humanoid_motion_control_know_how.md)
 - [P³ 论文摘录（arXiv:2607.25541）](../../sources/papers/p3_arxiv_2607_25541.md)

@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, embodied-ai, world-models, vla, cross-embodiment, technology-map]
 status: complete
-updated: 2026-09-05
+updated: 2026-12-12
 related:
   - ../entities/paper-milo.md
   - ../entities/paper-clap-cross-embodiment.md
@@ -18,16 +18,19 @@ related:
   - ../concepts/world-action-models.md
   - ./wam-vla-cross-embodiment-9-papers-technology-map.md
 sources:
+  - ../../sources/blogs/wechat_embodied_station_clap_9_papers_open_source_2026-08-31_fulltext_audit_20261212.md
   - ../../sources/blogs/wechat_embodied_station_clap_9_papers_open_source_2026-08-31.md
   - ../../sources/raw/wechat_embodied_station_clap_9_papers_open_source_2026-08-31.md
 summary: "依据具身智能小站 2026-08-31 九篇盘点，把近期工作读成跨本体世界模型、流式 VLA、长时程规划与安全、感知—执行接口四组。"
+original:
+  - ../../sources/blogs/wechat_embodied_station_clap_9_papers_open_source_2026-08-31_fulltext_audit_20261212.md
 ---
 
 # CLAP / 跨本体 WM / VLA：9 篇论文的阅读坐标
 
 > **本页定位**：为 [具身智能小站 · 9 篇开源盘点](https://mp.weixin.qq.com/s/J62q2IVvvBDyT_8OTR9KZQ)（2026-08-31）提供 **按四类问题组织的阅读坐标**；不复述每篇方法细节。姊妹盘点见 [WAM/VLA/跨本体 9 篇](./wam-vla-cross-embodiment-9-papers-technology-map.md)、[VLA 可执行性 9 篇](./vla-robustness-9-papers-technology-map.md)。
 
-## 一句话观点
+## 一句话定义
 
 **具身系统正从单一动作预测走向可模拟、可流式执行、可诊断并可跨本体迁移的闭环——世界模型扩边界，VLA 修解码与安全，感知层补三维交互与参照系。**
 
@@ -40,7 +43,7 @@ summary: "依据具身智能小站 2026-08-31 九篇盘点，把近期工作读�
 | VLA | Vision-Language-Action | 视觉-语言-动作策略 |
 | ESRP | Embodied Scene Rearrangement Planning | 本文家具重排任务 |
 
-## 为什么单独做这张地图
+## 为什么重要
 
 - 公众号把 9 篇串在「CLAP 开源 + 跨本体世界模型 + VLA」叙事里。
 - **9 篇各有一页**，可逐篇点开核对方法与开源状态。
@@ -111,8 +114,15 @@ flowchart TB
 - [World Action Models](../concepts/world-action-models.md)
 - [Manipulation](../tasks/manipulation.md)
 
-## 参考来源
+## 工程实践
 
+先按接口确定需要复现的是跨本体预测、动作执行，还是规划与安全；以 CLAP 为入口时记录代码和权重各自的版本，然后用 FlashVLA 对照执行频率，最后按 ESRP、TrapVLA 的任务分别记录长程失误和安全失效。MILO 等感知接口不与 VLA 的任务成功率混排。
+
+## 局限与风险
+
+原发盘点的「开源」口径可包含部分资产。不要用 README 可访问代替权重可下载，也不要把 Riemann-1.0 的项目演示并入已开源模型数量。表中日期与资源状态是不同时间的快照，不构成同协议榜单。
+
+## 参考来源
 - [wechat_embodied_station_clap_9_papers_open_source_2026-08-31](../../sources/blogs/wechat_embodied_station_clap_9_papers_open_source_2026-08-31.md)
 
 ## 推荐继续阅读

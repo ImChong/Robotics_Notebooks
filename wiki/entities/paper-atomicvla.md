@@ -22,7 +22,10 @@ related:
   - ./libero-benchmark.md
   - ./calvin-benchmark.md
   - ./paper-compression-is-routing.md
+original:
+  - ../../sources/papers/health_20261212_rank_121_2603_07648.md
 sources:
+  - ../../sources/papers/health_20261212_rank_121_2603_07648.md
   - ../../sources/papers/atomicvla_arxiv_2603_07648.md
   - ../../sources/sites/atomicvla-zhanglk9-github-io.md
   - ../../sources/repos/atomicvla.md
@@ -150,6 +153,10 @@ sequenceDiagram
 | **真机长程** | **+18.3%** vs baselines | 论文/项目页 |
 | **真机持续学习** | **+21%** vs baselines | routing + 新 expert |
 
+## 对比
+
+π₀ / π₀.₅ 是同类视觉语言动作基线。AtomicVLA 在同一策略中额外显式预测计划与原子技能，使用技能引导的专家路由。应在同一个基准内比较；LIBERO 任务成功与 CALVIN 平均连续完成项数不是同一指标。
+
 ## 局限与风险
 
 - **标注成本：** 原子技能 **reasoning JSON** 需额外管线（InternVideo 等）；复现训练门槛高于纯 BC VLA。
@@ -166,7 +173,7 @@ sequenceDiagram
 - **复现先 HF 后自训：** [likui/AtomicVLA-libero](https://huggingface.co/likui/AtomicVLA-libero) + `serve_policy.py` 验证协议；完整训练需自备 reasoning JSON。
 - **生态位：** openpi 用户的长程/技能库增强选项，而非替代 π₀ 预训练权重本身。
 
-## 与其他页面的关系
+## 关联页面
 
 - [VLA](../methods/vla.md) — 通才 VLA 与 plan-then-execute / 技能 MoE 谱系
 - [π₀](./paper-pi0.md) — 基座与主要对照
@@ -175,7 +182,10 @@ sequenceDiagram
 - [LIBERO](./libero-benchmark.md) / [CALVIN](./calvin-benchmark.md) — 主评测基准
 - [Hierarchical Reinforcement Learning（分层强化学习，HRL）](../methods/hierarchical-reinforcement-learning.md) — 借分层控制视角区分任务计划、原子技能和细粒度动作；不把其监督式技能路由误写成 HRL 训练。
 
+
 ## 参考来源
+
+- [版本固定的原文核对](../../sources/papers/health_20261212_rank_121_2603_07648.md)：§4 与 Tables 2、3、5 分开报告 CALVIN 长序列、真实场景多步骤和 LIBERO 四套仿真；LIBERO 平均 96.6% 并非长程真机成功率。附录 A.2 和技能样例一起读；训练依赖结构化技能标注，不能从平均成功率推出任意未标注技能可扩。
 
 - [atomicvla_arxiv_2603_07648.md](../../sources/papers/atomicvla_arxiv_2603_07648.md)
 - [atomicvla 项目页](../../sources/sites/atomicvla-zhanglk9-github-io.md)

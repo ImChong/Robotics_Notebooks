@@ -20,6 +20,7 @@ sources:
   - ../../sources/papers/embspatial_lightnav_2026.md
   - ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
 summary: "EmbSpatial-Bench（arXiv:2406.05756）：egocentric 六类空间关系 benchmark；LightNav-ER 套件成员；数据公开，仓库未见可运行实现。"
+original: ../../sources/papers/embspatial_bench_arxiv_2406_05756.md
 ---
 
 # EmbSpatial-Bench
@@ -79,6 +80,22 @@ flowchart TD
 - 自动派生保证与场景库同步扩展
 - 与 RoboSpatial-Home（scan QA）、RefSpatial（指代）互补
 - 评测要区分生成式与 likelihood 两种答案选择方式；单张图片问答不能替代真机任务成功率
+
+## 原文核对：结果的适用边界
+
+表 2 是图像问答正确率，不是机器人导航成功率；表 4 按空间关系拆分。近名的 LightNav 导航数据集应单列而不能与该图像 VQA 基准共享样本、指标或排行榜。
+
+## 核心机制
+
+以第一人称画面中对象间的空间关系构造问题，分关系类别评估模型的图像空间判断。
+
+## 工程实践
+
+接入模型时固定题目、答案映射、视觉输入和关系分组，再报告整体与分类准确率。
+
+## 局限
+
+空间问答得分不包含动作闭环、定位误差积累或路径规划失败。
 
 ## 关联页面
 

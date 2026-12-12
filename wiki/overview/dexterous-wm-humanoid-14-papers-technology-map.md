@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, embodied-ai, dexterous-manipulation, world-model, humanoid, technology-map]
 status: complete
-updated: 2026-09-17
+updated: 2026-12-12
 related:
   - ../entities/paper-show-harness.md
   - ../entities/paper-imle-vla.md
@@ -16,6 +16,8 @@ related:
   - ../tasks/locomotion.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
+original:
+  - ../../sources/notes/node-health-inbound-2026-12-12-r12.md
 summary: "具身智能小站 2026-09-11 十四篇盘点：VLM 语义动作接口、单步 VLA、失败 readout、空地感知、记忆-预测-动作、灵巧示范与人形评测。"
 ---
 
@@ -23,7 +25,7 @@ summary: "具身智能小站 2026-09-11 十四篇盘点：VLM 语义动作接口
 
 > **本页定位**：为 [公众号 14 篇盘点](https://mp.weixin.qq.com/s/yfJRh-sUy5PgqHWFExqECw) 提供横切面索引；**14 篇各有一页可点开**，本页不替代单篇深读。
 
-## 一句话观点
+## 一句话定义
 
 **本期主线横跨「接口层 VLM/VLA 加速」「世界模型与记忆规划」「灵巧手数据与操作」「人形感知退化与物理接地评测」。**
 
@@ -53,7 +55,7 @@ summary: "具身智能小站 2026-09-11 十四篇盘点：VLM 语义动作接口
 - [Expressive Robotic Pianist](../entities/paper-expressive-robotic-pianist.md) — arXiv:2609.10844（**已开源**）
 - [HuRo](../entities/paper-huro.md) — arXiv:2609.10706（**已开源**）
 
-## 架构与路线图
+## 流程总览：架构与路线图
 
 ```mermaid
 flowchart LR
@@ -71,7 +73,21 @@ flowchart LR
 - [Locomotion](../tasks/locomotion.md)
 - [VLM 与操作 11 篇地图](./vlm-manipulation-11-papers-technology-map.md)
 
+## 为什么重要
+
+策略输出格式、推理耗时和能否恢复失败是三个常被混为一谈的指标。先定位出错的是接口、动作生成还是状态观测。
+
+## 工程实践
+
+复看一段长程操作时，保留 VLM 命令、解释器产生的局部目标和机器人状态，才能区分解释错误与动作跟踪错误；对比动作头时单独记推理延迟，不当作端到端响应。
+
+## 局限
+
+原文推荐顺序不是可复现实验目录。项目页演示、评测资源、公开训练代码和同版本权重需要到独立节点逐项查证。
+
 ## 参考来源
+
+- [本轮原文核对](../../sources/notes/node-health-inbound-2026-12-12-r12.md)
 
 - [wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md](../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md)
 

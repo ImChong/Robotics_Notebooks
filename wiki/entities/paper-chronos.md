@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, imitation-learning, manipulation, long-horizon, memory, dual-arm, ssm, mamba, imle, physics-informed, hust]
 status: complete
-updated: 2026-11-14
+updated: 2026-12-12
 arxiv: "2606.30318"
 venue: "arXiv 2026 / submitted T-RO"
 code: https://github.com/yulinzhouZYL/Chronos
@@ -22,6 +22,8 @@ sources:
   - ../../sources/papers/chronos_arxiv_2606_30318.md
   - ../../sources/sites/chronos-manipulation-github-io.md
   - ../../sources/repos/chronos.md
+original:
+  - ../../sources/notes/node-health-inbound-2026-12-12-r22.md
 summary: "Chronos（arXiv:2606.30318，HUST）：物理启发的全历史非马尔可夫长程操作框架——每控制步一状态 token、选择性 SSM 因果传播、IMLE 多模态粗先验 + 二阶 Schrödinger 加速度桥；RMBench 73.6%（相对 π₀.₅ +62.4 pt、Mem-0 +22.8 pt，0.3B），真机双臂四任务平均 78%；RMBench+UR3 代码与 HF ckpt 已开源。"
 ---
 
@@ -233,7 +235,13 @@ sequenceDiagram
 - 平台 / 基准：[RoboTwin](./robotwin.md) — RoboTwin 2.0 与 RMBench 语境
 - 相邻记忆路线：[EventVLA](./paper-eventvla-visual-evidence-memory.md)、[KEMO](./paper-kemo-event-driven-keyframe-memory-vla.md)、[FM-VLA](./paper-fm-vla.md)、[BridgeVLA++](./paper-bridgevla-plusplus.md)
 
+## 复现口径
+
+对照同一观测帧但历史不同的回合，记录决策是否随早期关键事件改变。再单独替换动作解码器，避免把记忆带来的收益和解码步数的收益混在一起。
+
 ## 参考来源
+
+- [本轮原文核对](../../sources/notes/node-health-inbound-2026-12-12-r22.md)
 
 - [chronos_arxiv_2606_30318.md](../../sources/papers/chronos_arxiv_2606_30318.md)
 - [chronos-manipulation-github-io.md](../../sources/sites/chronos-manipulation-github-io.md)

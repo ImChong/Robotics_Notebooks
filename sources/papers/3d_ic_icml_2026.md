@@ -13,9 +13,8 @@
 - **作者：** Keming Zhang, Sixian Zhang†, Xinhang Song, Hongyu Wang, Yiyao Wang, Yingjie Wang, Shuqiang Jiang
 - **机构：** 中国科学院计算技术研究所 人工智能安全全国重点实验室；中国科学院大学；中国科学院计算技术研究所
 - **入库日期：** 2026-07-10
-- **原文核对日：** 2026-11-25
-- **通读：** 未完成
-- **阻塞说明：** 论文全文 PDF（OpenReview `oVB2xYWvpv`）于 2026-11-21 返回 HTTP 403，于 2026-11-25 用无绕过浏览器重新核查确认 `forum` 与 `pdf` 链接均受 OpenReview Cloudflare Turnstile 人机验证与登录门禁拦截，未能获取全文阅读；当前已核对 ICML 2026 Poster `#809` 完整图表数据（`61610.png`）与官方代码仓 `kekeZ66/3D-IC` 源码（`ovmm_3dic_agent.py`、`mapping/clip3d/`、`eval_baselines_agent.py`），故按实保留 `通读：未完成` 直到获取全文 PDF。
+- **原文核对日：** 2026-12-12
+- **历史阻塞：** OpenReview 入口曾要求人机验证；2026-12-12 已通过 [PMLR 正式版](https://proceedings.mlr.press/v306/zhang26ip.html) 取得相同题名与作者的正式全文，不需访问受门禁的入口。
 - **一句话说明：** **3D Interaction Chains（3D-IC）** 面向 **开放词汇移动操作（OVMM）**，用 **共享 3D 特征图** 统一导航与操作规划，生成 **阶段对齐的交互路点** 并串联为 **多阶段交互链**；**分层策略** 联合 **VLM 可行性推理** 与 **转移代价** 选链，闭环执行并在仿真（Avg SR **52.7%**, Step **844.1**）与 Stretch 3 真机验证任务成功率与轨迹效率双提升。
 
 ## Poster #809 核心实验数值（2026-11-21 核对 `61610.png`）
@@ -82,3 +81,8 @@
   year={2026}
 }
 ```
+
+## 2026-12-12 原文核对
+
+- **通读：** 已完成
+- 通过 [ICML 正式论文集](https://proceedings.mlr.press/v306/zhang26ip.html) 获取作者正式 [PDF](https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhang26ip/zhang26ip.pdf)，全文及补充材料共 16 页；表 1–3 是表示、链式规划、微调消融，表 4 是真机，表 5 是仿真与既有方法对比。正式刊载文本取代此前仅通过海报核查的状态。

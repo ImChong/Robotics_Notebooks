@@ -67,3 +67,12 @@
 - 项目页：[`sources/sites/gen-irasim-github-io.md`](../sites/gen-irasim-github-io.md)
 - 代码：[`sources/repos/irasim.md`](../repos/irasim.md)
 - 策展语境：[`sources/blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md`](../blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md)
+
+本轮原文链接：[arXiv 2406.14540v2 PDF](https://arxiv.org/pdf/2406.14540v2)。
+
+表 1/2 的视频预测、表 4 的策略排序相关性和表 5 的规划成功率不能互换。真实规划复核见附录 G；只报告已测试场景，不将模型评价当作证明所有失败物理都预测正确。
+
+## 本轮核对记录
+
+- **通读：** 已完成
+- **核对范围：** 通读 [arXiv 2406.14540v2 PDF](https://arxiv.org/pdf/2406.14540v2)（28 页）；核对 §§2–5、表 1/2/4/5 与附录 A–G。未运行训练、仿真或真机。

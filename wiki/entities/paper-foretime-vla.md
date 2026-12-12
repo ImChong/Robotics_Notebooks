@@ -26,6 +26,8 @@ related:
 sources:
   - ../../sources/papers/foretime_vla_arxiv_2608_20735.md
 summary: "ForeTime-VLA（arXiv:2608.20735，清华/上海 AI Lab/哈工大/云深处）：从冻结 Fast-WAM 教师蒸馏 64-D 未来感知码到因果 π₀.₅；4 future token + phase token 条件 VLM；传送带真机 44/90 vs π₀.₅ 23/90；截至入库日未列官方代码。"
+original:
+  - ../../sources/papers/foretime_vla_arxiv_2608_20735.md
 ---
 
 # ForeTime-VLA：世界模型未来 Token 蒸馏
@@ -175,3 +177,12 @@ flowchart TB
 - [arXiv:2608.20735](https://arxiv.org/abs/2608.20735) — 完整损失权重与真机协议
 - [Fast-WAM](https://arxiv.org/abs/2508.04416) — 教师 WAM 脉络（若站内已收录请从 WAM 概念页跳转）
 - [π₀.₅ 实体页](./paper-pi05-open-world-vla.md) — 基座策略与 flow 接口
+
+## 核心原理
+冻结教师给训练时的未来特征目标；部署学生只用当前及可用历史观测预测未来 token。未来监督、学生预测与动作执行覆盖的时间段应分开标注。
+
+## 工程实践
+记录传送带速度区间、失败重置、成功判据和基线是否共享输入与动作节拍，并将离线 token 消融与真机结果分别报告。
+
+## 推荐继续阅读
+[VLA](../methods/vla.md) · [机器人策略学习](../methods/robot-policy-learning.md)。

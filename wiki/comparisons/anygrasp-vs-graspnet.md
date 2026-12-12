@@ -2,8 +2,9 @@
 type: comparison
 tags: [grasping, perception, manipulation, point-cloud, rgbd, 6dof, anygrasp, graspnet, comparison, engineering-selection]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
 sources:
+  - ../../sources/papers/anygrasp_graspnet_originals_fulltext_audit_20261212.md
   - ../../sources/repos/anygrasp-sdk.md
   - ../../sources/papers/perception.md
 related:
@@ -14,6 +15,9 @@ related:
   - ../queries/grasp-policy-selection.md
   - ../tasks/manipulation.md
 summary: "AnyGrasp 与 GraspNet 家族（GraspNet-1Billion / Contact-GraspNet / GSNet）的方法谱系对比：输入模态、训练数据、部署延迟、跨帧时序、开放词汇/动态场景能力以及 License/可复现性差异，给出真机抓取系统的选型坐标。"
+original:
+  - ../../sources/papers/anygrasp_graspnet_originals_fulltext_audit_20261212.md
+  - ../../sources/repos/anygrasp-sdk.md
 ---
 
 # AnyGrasp vs GraspNet：抓取检测家族选型对比
@@ -133,7 +137,7 @@ flowchart LR
 1. **「AnyGrasp 一定比 GraspNet 强」**：维度不对。AnyGrasp 在**动态 / 时序 / SDK 工程化**上更强；GraspNet baseline / Contact-GraspNet 在**可复现性 / 白盒改造 / 开源生态**上更优。**「更新 ≠ 更适合你」**。
 2. **「Contact-GraspNet 已经过时」**：错。Contact-GraspNet 的**接触点锚定**思路至今仍是稠密预测里训练最稳的路线之一，在 NVIDIA Isaac ROS 等工业落地里大量复用；GSNet / AnyGrasp 是另一条「graspness 热图」演化分支。
 3. **「AnyGrasp 障碍感知就够了」**：错。网络内的障碍感知是**软打分**，不等价于完整的几何碰撞证明——保险/工业场景必须保留显式碰撞检查与机械臂可达性验证。
-4. **「GraspNet-1Billion 训练数据已够大」**：相对学术够，相对真机不一定够。**100 物体、9 万 RGBD** 在**透明 / 反光 / 软体 / 薄片**这些长尾类上几乎不覆盖；这些类目无论用哪条路线都要**自采数据 + 数据增强**。
+4. **「GraspNet-1Billion 训练数据已够大」**：相对学术够，相对真机不一定够。**88 个物体、97,280 张 RGB-D 图像** 在**透明 / 反光 / 软体 / 薄片**这些长尾类上几乎不覆盖；这些类目无论用哪条路线都要**自采数据 + 数据增强**。
 5. **「都是平行夹爪方法，灵巧手不可用」**：方向正确但表述不全。两者**默认**平行夹爪，但 GraspNet 数据 + Contact-GraspNet 思路常被改造去支持多指接触面分配（虽然产物已与原方法显著不同），见 [In-hand Reorientation](../methods/in-hand-reorientation.md)、[Contact-Rich Manipulation](../concepts/contact-rich-manipulation.md)。
 6. **「SDK 黑盒，无法调」**：AnyGrasp SDK 暴露 `dense_grasp`、`apply_object_mask`、`collision_detection` 等关键开关；可通过分割掩码注入语义先验、通过工作区裁剪控制候选位置。**「黑盒」是相对模型权重而言的，不是端到端不可配置**。
 
@@ -190,8 +194,19 @@ flowchart LR
 | Manipulation | Robot Manipulation | 抓取、移动、操作物体的任务总称 |
 | API | Application Programming Interface | 应用程序编程接口 |
 
-## 参考来源
+## 为什么重要
 
+GraspNet-1Billion 是数据和评测协议，GraspNet baseline 是其方法实现；AnyGrasp 是带检测和关联接口的方法与 SDK。把三个对象的证据层次分开，才不会把「更容易集成」说成「同场景更准确」。
+
+## 核心原理与工程实践
+
+两者都从深度点云产生 6D 平行夹爪候选；动态部署还要跨帧关联和检查可达性。用同一相机标定、同一机械臂/夹爪、同一抓取验证协议做对比。分别记录候选 AP、动态关联稳定性和真实抓取成功率。CVPR 2020 原文统计为 97,280 张 RGB-D、88 个物体，十亿量级是标注候选而非真机实验。
+
+## 局限与风险
+
+AnyGrasp 的快速障碍筛选不是机器人全路径碰撞证明；也不能直接把平行夹爪的成功率套给灵巧手。机器授权、SDK 和权重许可证要在目标环境分别核对。
+
+## 参考来源
 - [sources/repos/anygrasp-sdk.md](../../sources/repos/anygrasp-sdk.md) — AnyGrasp / GraspNet 生态资料索引（SDK / 数据集 / API / 基线代码）。
 - Fang H., Wang C., Gou M., Lu C. (2020). *GraspNet-1Billion: A Large-Scale Benchmark for General Object Grasping*. CVPR.
 - Sundermeyer M., Mousavian A., Triebel R., Fox D. (2021). *Contact-GraspNet: Efficient 6-DoF Grasp Generation in Cluttered Scenes*. ICRA. — <https://arxiv.org/abs/2103.14127>

@@ -3,7 +3,7 @@
 type: entity
 tags: [humanoid, hardware, open-source, mujoco, cad, can-bus, sim2real, unitree]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-12
 related:
   - ../concepts/humanoid-parallel-joint-kinematics.md
   - ./open-source-humanoid-hardware.md
@@ -17,11 +17,14 @@ related:
   - ../concepts/sim2real.md
   - ../concepts/processor-in-the-loop-sim2real.md
 sources:
+  - ../../sources/repos/asimov-v1_fulltext_audit_20261212.md
   - ../../sources/repos/asimov-v1.md
   - ../../sources/repos/asimov-mjlab.md
   - ../../sources/repos/isaac-asimov.md
   - ../../sources/blogs/menlo_noise_is_all_you_need.md
 summary: "Asimov v1 是 asimovinc 在单仓内开放的人形机器人全栈资料：机械与电气 CAD、MuJoCo 仿真、板载软件与官方手册/BOM；行走 RL 公开在 asimov-mjlab（mjlab）与 Menlo 的 isaac_asimov（Isaac Lab + AMP）两条官方训练线。"
+original:
+  - ../../sources/repos/asimov-v1_fulltext_audit_20261212.md
 ---
 
 # Asimov v1（开源人形机器人仓库）
@@ -62,7 +65,7 @@ Asimov v1 由 asimovinc 在单仓内开放机械与电气 CAD、MuJoCo 模型及
 - **规格与接口公开透明**：README 给出身高约 **1.2 m**、质量约 **35 kg**、**25 个主动自由度 + 2 个被动自由度**、多路 **CAN** 与 **双板计算**（媒体/网络 vs 运动控制）等边界条件，便于与控制、估计、通信纵深页交叉引用。
 - **许可拆分清晰**：**硬件**采用 **CERN-OHL-S-2.0**，**软件**采用 **GPL-2.0**，便于研究机构评估二次分发与衍生固件/驱动的合规路径。
 
-## 核心结构 / 机制
+## 核心机制与结构
 
 ### 1. 机械与材料
 
@@ -205,7 +208,7 @@ Menlo 在 [《How we built humanoid legs from the ground up in 100 days》](http
 
 **不适用**：经核查 `asimovinc/asimov-v1`（`main` 分支），主仓当前仅包含机械制造资产（`mechanical/ASV1/`、`mechanical/FABRICATION_MANIFEST.*`）、电气 KiCad/线束/设备树（`electrical/`，含 `electrical/rpu/motion_control/mcb-io.dts` 与串口调试命令 `electrical/rpu/motion_control/scripts/serial.sh`）、URDF/MJCF 仿真模型（`sim-model/asimov_1_25dof/` 与 `sim-model/asimov_1_27dof/`，文档仅提供 `python3 -m mujoco.viewer --mjcf=...` 预览命令）以及制造清单生成脚本 `scripts/generate_fabrication_manifest.py`；`.gitmodules` 为空，`README.md` Roadmap 中的 `Asimov Edge` 与 `Locomotion policy` 仍标为 `🔜`（待发布），主仓内尚无板载控制或策略训练/推理的可运行代码。可运行的 RL 训练入口分别位于独立仓库 [asimov-mjlab](https://github.com/asimovinc/asimov-mjlab) 与 [isaac_asimov](./isaac-asimov.md)。
 
-## 常见误区或局限
+## 局限与常见误区
 
 - **误区：把主仓当成「已内嵌唯一官方训练脚本」**。主仓强调 **制造 + MuJoCo 资产 + 板载软件**；**可复现的并行训练** 当前公开在 **asimov-mjlab** 与 **isaac_asimov** 两仓，与主仓路线图并行存在。
 - **误区：默认主仓 MJCF 与 `asimov-mjlab` MJCF 在趾部完全等价**。主仓含 **被动趾铰链 + 弹簧参数**；行走 fork 多为 **固连趾刚体** 的 12-DOF 降阶——写 Sim2Real 或对比实验时应 **分别标注所用 XML 路径与版本**。
@@ -268,8 +271,33 @@ flowchart TD
 - [Assembly Manual（官方）](https://manual.asimov.inc)
 - [BOM（官方）](https://manual.asimov.inc/v1/bom)
 
-## 参考来源
+## 工程实践
 
+自采时先核对 STEP/STL 路径和本地加工类别与发布的 CSV/JSON 是否一致，再用选定型号的 URDF/MJCF 比对关节索引；训练资产另按训练仓的提交和机器人版本固定，不能用制造资产的分支名代替训练配置。官方文档与 README 是许可/资产清单来源，不代表本轮做了制造、仿真或硬件调试。
+
+对照源码：[制造清单脚本（固定提交）](https://github.com/asimovinc/asimov-v1/blob/ed233c1296268ceb38ffc59c6cc4eee3b6002f05/scripts/generate_fabrication_manifest.py)。原样读取脚本，没有执行。
+
+```mermaid
+sequenceDiagram
+  participant C as CLI main
+  participant B as build_entries
+  participant D as mechanical/ASV1
+  participant M as check_manifest 或 write_manifest
+  participant F as CSV / JSON
+  C->>B: 扫描制造资产
+  B->>D: 枚举 STEP / STL
+  D-->>B: 文件与类别
+  B-->>C: 排序后的条目
+  alt 检查模式
+    C->>M: 比对已提交清单
+    M->>F: 读取并比较，差异返回非零
+  else 重建模式
+    C->>M: 序列化条目
+    M->>F: 写入 CSV 与 JSON
+  end
+```
+
+## 参考来源
 - [asimov-v1.md](../../sources/repos/asimov-v1.md)
 - [asimov-mjlab.md](../../sources/repos/asimov-mjlab.md)
 - [isaac-asimov.md](../../sources/repos/isaac-asimov.md)

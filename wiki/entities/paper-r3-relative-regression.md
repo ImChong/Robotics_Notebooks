@@ -19,6 +19,7 @@ sources:
   - ../../sources/sites/r3-site.md
   - ../../sources/repos/kevinxu02_r3.md
 summary: "R³（UMich×西湖×NVIDIA，arXiv:2605.26519）：DA3 骨干上置信加权成对相对位姿回归，替代全局坐标系；372M 参数、20+ FPS 流式、有界内存长视频重建；Apache-2.0 代码 + CC BY-NC 权重已开源，评测代码待发布。"
+original: ../../sources/papers/r3_arxiv_2605_26519.md
 ---
 
 # R³：相对回归的 3D 重建
@@ -107,6 +108,8 @@ flowchart LR
 
 ## 源码运行时序图
 
+复核 [e345f11 的 demo.py](https://github.com/KevinXu02/R3/blob/e345f1112fbc9c451d44c9c5aa22d9bfec2a954d/demo.py)：先应用模式预设并解析输出目录、检查点，再启动 `infer.py` 子进程；`--no_viewer` 不起可视化进程。架构是否启用 pose-graph 不能仅按 UI 启动状态推断。
+
 ```mermaid
 sequenceDiagram
   autonumber
@@ -187,6 +190,10 @@ sequenceDiagram
 - **评测代码未发布：** 论文数字暂不可完全复现。
 - **依赖 DA3：** 上游骨干更新或许可变化会传导到 R³。
 - **流式 ≠ 实时控制：** 20+ FPS 适合建图/定位前端；硬实时控制环仍需更低延迟估计器。
+
+## 原文核对：结果的适用边界
+
+表 3 的点图精度、表 5 的长序列相机误差和表 7 的相对位姿监督消融对应不同目标。附录 C 的可选位姿图优化不是每一项结果的共同前提；报告长序列结果要同时记录窗口、重定位/对齐方式和是否开优化。
 
 ## 关联页面
 

@@ -38,3 +38,8 @@
 
 - 代码：<https://github.com/Robot-Nav/legbot-MPC-WBC>
 - 算法参考：MIT Cheetah 3 Convex MPC（Kim et al.）
+
+## 本轮核对记录
+
+- **通读：** 已完成
+- **核对范围：** 通读 [默认分支 README](https://github.com/Robot-Nav/legbot-MPC-WBC/blob/f3bd478c80313580d8f265b6158347e18f088a05/README.md)，对照同一提交 src/convex_mpc 与 examples/{vbot_simulation_mpc,real_mpc_experiments}；未运行例程。

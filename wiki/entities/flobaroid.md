@@ -2,7 +2,7 @@
 type: entity
 tags: [software, system-identification, dynamics, friction, urdf, open-source, iit]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-12
 code: https://github.com/kjyv/FloBaRoID
 related:
   - ../methods/joint-actuator-parameter-identification.md
@@ -15,9 +15,12 @@ related:
   - ./pinocchio.md
   - ../queries/urdf-link-inertia-real-robot-check.md
 sources:
+  - ../../sources/repos/flobaroid_fulltext_audit_20261212.md
   - ../../sources/repos/flobaroid.md
   - ../../sources/papers/joint_actuator_parameter_identification.md
 summary: "FloBaRoID：IIT 起源的开源浮动基动力学辨识箱；Fourier 激励、OLS/SDP 惯性参数、两步关节摩擦，示例 KUKA LWR 4+。"
+original:
+  - ../../sources/repos/flobaroid_fulltext_audit_20261212.md
 ---
 
 # FloBaRoID（浮动基动力学辨识工具箱）
@@ -80,8 +83,10 @@ sequenceDiagram
     end
     Meas-->>GUI: measurements.npz
     GUI->>ID: identifier.py
-    ID->>ID: 基座方程估惯性（无摩擦）
-    ID->>ID: 关节残差拟合摩擦
+    ID->>ID: 按配置拟合惯性基参数
+    opt 浮动基或已联合拟合摩擦且启用后辨识
+        ID->>ID: 关节力矩残差二次拟合摩擦
+    end
     ID-->>URDF: 写回 inertial 等参数
 ```
 
@@ -126,8 +131,11 @@ sequenceDiagram
 - [Pinocchio](./pinocchio.md)
 - [URDF 连杆惯量对照真机检查](../queries/urdf-link-inertia-real-robot-check.md) — 辨识写回 URDF 之前的书桌 / 称重 / $g(q)$ 抽检
 
-## 参考来源
+### 代码复核：固定基座与浮动基座分开
 
+[固定版本 identifier.py](https://github.com/kjyv/FloBaRoID/blob/268749d46e24d29247371df797e305ebae4db2b1/identifier.py) 在满足浮动基座条件时可用无关节摩擦的基座扳手方程；配置为固定基座时，若未在回归器中联合辨识摩擦，源码会拒绝后置摩擦重估。既有时序图中的「基座方程估惯性」是一个配置分支，不应套到 KUKA 固定基座样例。拟合后报告单独留出的轨迹力矩误差，不能以训练残差代替。
+
+## 参考来源
 - [FloBaRoID 仓库归档](../../sources/repos/flobaroid.md)
 - [关节执行器参数辨识论文簇](../../sources/papers/joint_actuator_parameter_identification.md)
 

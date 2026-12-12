@@ -4,6 +4,9 @@ tags: [hub, hub-physics-fidelity, simulation, physics, dynamics, contact, fricti
 status: complete
 updated: 2026-10-08
 summary: "仿真物理保真度知识链汇总：从几何/URDF 精度 → 刚体动力学算法（ABA/RNEA）→ 接触/摩擦模型 → 执行器模型四层物理保真度的统一入口，串起各层对 sim2real gap 的贡献、建模成本与取舍，收纳分散的动力学/接触/摩擦/可微仿真概念页。"
+sources:
+  - ../../sources/sites/hub-physics-fidelity-primary.md
+original: ../../sources/sites/hub-physics-fidelity-primary.md
 ---
 
 # 仿真物理保真度（知识链汇总）
@@ -69,6 +72,26 @@ flowchart LR
 - **[全身控制 (WBC)](./hub-wbc.md)**：浮动基/质心动力学是 WBC 的模型底座，保真度直接影响力分配精度。
 - **[步态与移动 (Locomotion)](./hub-locomotion.md)**：接触/摩擦保真度决定腿式步态在真机上是否打滑、抖动。
 
+## 一手资料核对：模型误差分层
+
+BAM 对舵机摩擦的辨识不等于验证整个模拟器；MuJoCo 的 computation 文档说明广义动力学、约束与软接触的建模。做诊断时，先用离地轨迹隔离惯量和执行器，再用静态支撑/单次接触隔离碰撞几何和接触参数，最后在同一闭环策略下比较迁移误差。
+
+## 核心原理
+
+姿态和关节轨迹误差往往同时包含模型参数、接触条件和离散更新误差，应独立隔离各层而非只调一个摩擦系数。
+
+## 工程实践
+
+冻结同一机器人描述、参考信号与步长，分别保存无接触、低速接触和快切换的对照日志。
+
+## 局限
+
+单个部件或数据集的识别结果不能直接证明整机接触和 sim2real 可用性。
+
+## 推荐继续阅读
+
+从 [Sim2Real](../concepts/sim2real.md) 的参数与误差讨论切入。
+
 ## 关联页面
 
 - [Physics Fidelity ↔ Sim2Real Gap](../concepts/physics-fidelity-sim2real-gap.md)
@@ -84,6 +107,7 @@ flowchart LR
 - [Procedural Terrain Generation](../concepts/procedural-terrain-generation.md)
 
 ## 参考来源
+- [本轮一手资料核对](../../sources/sites/hub-physics-fidelity-primary.md)
 
 - 本库归纳自 [仿真物理保真度链路选型指南](../queries/simulation-physics-fidelity.md)、[Physics Fidelity ↔ Sim2Real Gap](../concepts/physics-fidelity-sim2real-gap.md)
 - 知识链定义：[docs/depth-filters.js](../../docs/depth-filters.js)（`physics-fidelity` 命中规则）

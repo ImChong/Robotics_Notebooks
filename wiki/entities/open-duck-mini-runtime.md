@@ -3,7 +3,7 @@
 type: entity
 tags: [deployment, sim2real, embedded, raspberry-pi, open-source, biped, disney, open-duck]
 status: complete
-updated: 2026-09-07
+updated: 2026-12-12
 related:
   - ./open-duck-mini.md
   - ./open-duck-playground.md
@@ -13,14 +13,21 @@ related:
   - ../concepts/processor-in-the-loop-sim2real.md
   - ./open-duck-mini-viewer.md
 sources:
+  - ../../sources/repos/open_duck_mini_runtime_fulltext_audit_20261212.md
   - ../../sources/repos/open_duck_mini_runtime.md
   - ../../sources/sites/tnkr-open-duck-mini-v2.md
 summary: "Open Duck Mini Runtime 在 Raspberry Pi Zero 2W 上运行 ONNX 行走策略，负责 Feetech 舵机 I2C、IMU、Xbox 手柄与关节偏置标定，是 Open Duck sim2real 的机载最后一环。"
+original:
+  - ../../sources/repos/open_duck_mini_runtime_fulltext_audit_20261212.md
 ---
 
 # Open Duck Mini Runtime
 
 **Open Duck Mini Runtime** 负责在 **Raspberry Pi Zero 2W** 上将 [Open Duck Playground](./open-duck-playground.md) 导出的策略部署到真机：舵机总线、IMU 融合、手柄遥操作与上机前 checklist。
+
+## 一句话定义
+
+Open Duck Mini Runtime 是面向小型双足真机的板载运动策略运行时，负责组织传感器、ONNX 行走策略与电机指令；训练与仿真资产由配套仓库提供。
 
 ## 英文缩写速查
 
@@ -38,7 +45,7 @@ summary: "Open Duck Mini Runtime 在 Raspberry Pi Zero 2W 上运行 ONNX 行走�
 - **硬件—软件对齐：** 关节软偏置标定（`find_soft_offsets.py`）直接写入驱动层，弥补廉价舵机零位不一致。
 - **与 Hub 仓预训练策略衔接：** 可直接使用 `BEST_WALK_ONNX*.onnx` 或自训 ONNX，经 MuJoCo 脚本预演后再上机。
 
-## 核心结构/机制
+## 核心机制与结构
 
 | 环节 | 说明 |
 |------|------|
@@ -67,7 +74,7 @@ summary: "Open Duck Mini Runtime 在 Raspberry Pi Zero 2W 上运行 ONNX 行走�
 
 对零时电机会转到零位再装 horn；残余误差由 Runtime 软偏置吸收（未来计划写入 EEPROM）。
 
-## 常见误区或局限
+## 局限与常见误区
 
 - **checklist 不可跳过：** 电源、偏置、IMU 与通信未通过时不应直接加载行走策略。
 - **README 仍标注 TODO：** 电机板 udev、Rust 绑定等条目在演进中；以 `v2` 分支 checklist 为准。
@@ -114,8 +121,11 @@ sequenceDiagram
 
 图依据：apirrone/Open_Duck_Mini_Runtime@376de65，`scripts/v2_rl_walk_mujoco.py`（RLWalk 构造、start、run、get_obs 与 __main__）、`mini_bdx_runtime/mini_bdx_runtime/onnx_infer.py`、`mini_bdx_runtime/mini_bdx_runtime/rustypot_position_hwi.py`（类与 set_position_all）、`README.md`（运行步骤）；`raw_imu.py`、`rl_utils.py` 仅据调用点推断，未读源码；未运行代码。
 
-## 参考来源
+## 工程实践
 
+先离线核对关节名称、零位、方向与策略输入顺序，再检查控制日志中观测缺失和超时。文件名含 `mujoco` 不表示默认在仿真中运行；`--replay_obs` 的观测回放与真机总线输出属于不同接口，未验证前不能按纯仿真脚本处理。固定版本 [控制入口](https://github.com/apirrone/Open_Duck_Mini_Runtime/blob/1d6ccf61859c3ff3f06a2d26e1456ad1404cdbce/scripts/v2_rl_walk_mujoco.py) 中的 50 Hz 是默认设定而非测量值。
+
+## 参考来源
 - [sources/repos/open_duck_mini_runtime.md](../../sources/repos/open_duck_mini_runtime.md)
 - [Tnkr Open Duck Mini V2 项目文档](../../sources/sites/tnkr-open-duck-mini-v2.md)（线束、Pi 配置、部署分节）
 - [apirrone/Open_Duck_Mini_Runtime](https://github.com/apirrone/Open_Duck_Mini_Runtime)（v2 分支）
