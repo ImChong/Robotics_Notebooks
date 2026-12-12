@@ -2,43 +2,41 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper, paper]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2103.14295"
-summary: "Li et al. RL controller spanning a parameterised family of velocities and stances on Cassie (ICRA 2021)."
+summary: "从以速度和高度等条件查询的参考步态构造训练目标；随机化动力学后学习输出完整关节位置目标，交由底层 PD 执行，不是只输出参考上叠加的残差。"
 related:
-  - ../entities/awesome-physical-ai-natnew.md
+  - ../methods/policy-optimization.md
+  - ../methods/sim2real-transfer-workflow.md
   - ../overview/awesome-physical-ai-technology-map.md
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/papers/primary_pai_2103_14295.md
   - ../../sources/papers/pai_awesome_2103_14295_robust-parameterized-bipedal-locomot.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original:
+  - ../../sources/papers/primary_pai_2103_14295.md
 ---
 
-# Robust Parameterized Bipedal Locomotion (Cassie)
-
-**Robust Parameterized Bipedal Locomotion (Cassie)** 收录于 awesome-physical-ai（natnew）**第 205/384** 条，分组 **Locomotion / Key Papers**。本页是 **清单索引**：给出它在清单中的位置与官方入口，细节以官方文档 / 原文为准。
+# Robust Parameterized Bipedal Locomotion (Cassie) · 鲁棒参数化双足步行：速度与高度命令到 Cassie 关节目标
 
 ## 一句话定义
 
-Li et al. RL controller spanning a parameterised family of velocities and stances on Cassie (ICRA 2021).
+从以速度和高度等条件查询的参考步态构造训练目标；随机化动力学后学习输出完整关节位置目标，交由底层 PD 执行，不是只输出参考上叠加的残差。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| PAI | Physical AI | 具身/物理智能策展主题 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| RFM | Robotics Foundation Model | 机器人基础模型 |
-| Sim2Real | Simulation to Real | 仿真到真机迁移 |
+| 缩写或术语 | 含义 |
+|---|---|
+| RL | Reinforcement Learning，强化学习 |
+| PD | Proportional-Derivative control，比例微分控制 |
 
 ## 为什么重要
 
-- Li et al. RL controller spanning a parameterised family of velocities and stances on Cassie (ICRA 2021).
-- 想横向对照同一分组的其他工作，可以从 [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md) 逐条展开。
-- 两份清单合并去重：同一条目只有这一页，出处见下方「参考来源」。
+参考步态给出可用的训练目标，但不限制部署动作只能在参考附近做残差修正。
 
 ## 流程总览
 
@@ -59,77 +57,47 @@ flowchart LR
     RW -.-> PI
 ```
 
-图依据：论文 §II-B（步态库与参数化控制）、§III-A 至 §III-E 与 Fig.2。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 205/384 |
-| 分组 | Locomotion / Key Papers |
-| 来源清单 | natnew |
-| 主链接 | <https://arxiv.org/abs/2103.14295> |
-| arXiv | 2103.14295 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Li et al. RL controller spanning a parameterised family of velocities and stances on Cassie (ICRA 2021).
-
-本页不复述论文公式与完整实验表；工程落地请回到原文 / 项目页，并对照站内 VLA、Sim2Real 或任务页。
+图依据：运动训练框架、机器人控制与真机实验各节及可视材料。这是论文方法图，不是源码运行时序图。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2103.14295) 为准。
-- 横向对照请回到 [技术地图](../overview/awesome-physical-ai-technology-map.md) 同分组条目。
+论文在真实 Cassie 演示变速、变高度及干扰下恢复；这些是论文规定配置的验证，不是任意范围速度和高度同时可达的保证。
+
+## 工程实践
+
+复现时单独记录参考生成、RL 策略与 PD 的更新频率、限位和观测坐标。对命令区间边缘分桶测失败和跌倒，而不是只汇总平均。
+
+## 局限与复现状态
+
+论文列出的 cassie-mujoco-sim 是基础模拟环境；没有把它冒作论文的训练栈或真实控制发布包。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比，只给出清单坐标。
-- 与站内 **深度论文实体** 的分界：深度页承载机构、实验表与源码运行时序；本页只承载清单导读锚点。同一 arXiv 若已存在深度页，应以深度页为准。
-- 两份同名清单可能对同一工作给出不同链接（项目页 / arXiv / GitHub）；以本页主链接与技术地图为准。
+不同于为一个速度指令分别训练控制器，条件策略把步态参数纳入训练与评测。
 
 ## 结论
 
-**这一页能给你的是「Robust Parameterized Bipedal Locomotion (Cassie)」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-1. **策展坐标** — 分组 **Locomotion / Key Papers**，来源 natnew。
-2. **适用边界** — 本页不能替代原文 PDF / 官方文档；开源状态以项目页实际链接为准。
-3. **以深读页为准** — 若站内已有这篇的深读页，以那一页为准；本页只是清单入口。
-4. **怎么深读** — 要深读这篇，建议直接从原文入手。
-
-## 源码运行时序图
-
-**不适用**（本页未逐仓核对 README 里的训练 / 推理入口；清单标注的仓库链接可能滞后，复现前请先打开项目页核对）。
-
-## 局限与风险
-
-- 不要把 Awesome 摘要当成完整方法证明或合规结论。
-- 同名 GitHub 仓（natnew vs aichr）条目链接可能不同；以本页主链接与技术地图为准。
-- 清单中的实验室 / 硬件 / 人物条目偶发链到错误 org，复现或引用前先打开官方页核对。
+实际速度、地形和姿态范围仍由论文的硬件与评测覆盖决定。
 
 ## 关联页面
 
-- [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
-- [腿足运动控制](../tasks/locomotion.md) — 延伸阅读，对照腿足移动任务。
-- [awesome-physical-ai（natnew）](../entities/awesome-physical-ai-natnew.md)
-- [awesome-physical-ai（aichr）](../entities/awesome-physical-ai-aichr.md)
-- [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md)
-- [Physical AI 策展清单对比](../comparisons/awesome-physical-ai-curated-lists.md)
+- [Policy Optimization](../methods/policy-optimization.md)
+- [Sim-to-Real Transfer Workflow · Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)
+- [Awesome Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md)
+- [Locomotion](../tasks/locomotion.md)
+- [Sim2Real](../concepts/sim2real.md)
 
 ## 参考来源
 
-- [`sources/papers/pai_awesome_2103_14295_robust-parameterized-bipedal-locomot.md`](../../sources/papers/pai_awesome_2103_14295_robust-parameterized-bipedal-locomot.md) — 本条目策展摘录
-- [`sources/repos/awesome-physical-ai-union-catalog.md`](../../sources/repos/awesome-physical-ai-union-catalog.md) — 双清单并集目录
-- [sources/repos/awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
-- [sources/repos/awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
-- 主链接：<https://arxiv.org/abs/2103.14295>
-- [arXiv PDF](https://arxiv.org/pdf/2103.14295)：已通读方法部分（实验与附录以略读为准）：§I 引言、§II 参数化控制与步态库、§III 学习与 sim-to-real（环境、奖励、域随机化、学习模型、训练设置）；§IV 实验略读
+- [固定版本原文（PDF）](https://arxiv.org/pdf/2103.14295v1)
+- [原文核对记录](../../sources/papers/primary_pai_2103_14295.md)
+- [pai_awesome_2103_14295_robust-parameterized-bipedal-locomot.md](../../sources/papers/pai_awesome_2103_14295_robust-parameterized-bipedal-locomot.md)
+- [awesome-physical-ai-union-catalog.md](../../sources/repos/awesome-physical-ai-union-catalog.md)
+- [awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
+- [awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
 
 ## 推荐继续阅读
 
-- [natnew/awesome-physical-ai](https://github.com/natnew/awesome-physical-ai)
-- [aichr/awesome-physical-ai](https://github.com/aichr/awesome-physical-ai)
-- [原文 / 官方入口](https://arxiv.org/abs/2103.14295)
+- [原文摘要及版本记录](https://arxiv.org/abs/2103.14295v1)
+- [Policy Optimization](../methods/policy-optimization.md)
+- [Sim-to-Real Transfer Workflow · Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)

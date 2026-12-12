@@ -2,43 +2,41 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper, paper]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2105.08328"
-summary: "Sim-to-real RL controllers for blind bipedal locomotion on Cassie."
+summary: "用包含楼梯的随机地形训练，比较记忆型与无记忆策略。LSTM 从时序本体信息推断接触后状态，不等于重建显式地形图。"
 related:
-  - ../entities/awesome-physical-ai-natnew.md
+  - ../methods/policy-optimization.md
+  - ../methods/sim2real-transfer-workflow.md
   - ../overview/awesome-physical-ai-technology-map.md
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/papers/primary_pai_2105_08328.md
   - ../../sources/papers/pai_awesome_2105_08328_cassie-bipedal-locomotion.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original:
+  - ../../sources/papers/primary_pai_2105_08328.md
 ---
 
-# Cassie Bipedal Locomotion
-
-**Cassie Bipedal Locomotion** 收录于 awesome-physical-ai（natnew）**第 189/384** 条，分组 **Locomotion**。本页是 **清单索引**：给出它在清单中的位置与官方入口，细节以官方文档 / 原文为准。
+# Cassie Bipedal Locomotion · 本体感知 Cassie：无需外部地形传感器的双足登阶
 
 ## 一句话定义
 
-Sim-to-real RL controllers for blind bipedal locomotion on Cassie.
+用包含楼梯的随机地形训练，比较记忆型与无记忆策略。LSTM 从时序本体信息推断接触后状态，不等于重建显式地形图。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| PAI | Physical AI | 具身/物理智能策展主题 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| RFM | Robotics Foundation Model | 机器人基础模型 |
-| Sim2Real | Simulation to Real | 仿真到真机迁移 |
+| 缩写或术语 | 含义 |
+|---|---|
+| LSTM | Long Short-Term Memory，长短期记忆网络 |
+| MLP | Multilayer Perceptron，多层感知机 |
 
 ## 为什么重要
 
-- Sim-to-real RL controllers for blind bipedal locomotion on Cassie.
-- 想横向对照同一分组的其他工作，可以从 [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md) 逐条展开。
-- 两份清单合并去重：同一条目只有这一页，出处见下方「参考来源」。
+它把记忆用在外部传感器缺失时的状态估计上，与用深度图提前识别台阶是两条路线。
 
 ## 流程总览
 
@@ -57,77 +55,47 @@ flowchart LR
     SIM -. "sim-to-real 部署" .-> HW
 ```
 
-图依据：论文 §II（状态/动作/奖励/动力学随机化/策略与学习）、§III（地形随机化）与 Fig.1。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 189/384 |
-| 分组 | Locomotion |
-| 来源清单 | natnew |
-| 主链接 | <https://arxiv.org/abs/2105.08328> |
-| arXiv | 2105.08328 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Sim-to-real RL controllers for blind bipedal locomotion on Cassie.
-
-本页不复述论文公式与完整实验表；工程落地请回到原文 / 项目页，并对照站内 VLA、Sim2Real 或任务页。
+图依据：§3–5、楼梯配置图、仿真及真机结果和讨论。这是论文方法图，不是源码运行时序图。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2105.08328) 为准。
-- 横向对照请回到 [技术地图](../overview/awesome-physical-ai-technology-map.md) 同分组条目。
+在选择的 Stair LSTM 真机评测中，论文报告上楼成功率 80%、下楼 100%；这是指定楼梯与测试口径下的结果，不等于对任意楼梯泛化。
+
+## 工程实践
+
+对上、下楼梯单独报告试验，并与平地训练策略比较；区分初次接触、绊脚后恢复和完整通过。
+
+## 局限与复现状态
+
+无外部观测并不等于能预知看不见的悬空或移动障碍；未核实匹配该文的完整公开训练代码。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比，只给出清单坐标。
-- 与站内 **深度论文实体** 的分界：深度页承载机构、实验表与源码运行时序；本页只承载清单导读锚点。同一 arXiv 若已存在深度页，应以深度页为准。
-- 两份同名清单可能对同一工作给出不同链接（项目页 / arXiv / GitHub）；以本页主链接与技术地图为准。
+不同于固定状态机或单条参考，任务条件策略能用实测状态调整对命令的响应。
 
 ## 结论
 
-**这一页能给你的是「Cassie Bipedal Locomotion」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-1. **策展坐标** — 分组 **Locomotion**，来源 natnew。
-2. **适用边界** — 本页不能替代原文 PDF / 官方文档；开源状态以项目页实际链接为准。
-3. **以深读页为准** — 若站内已有这篇的深读页，以那一页为准；本页只是清单入口。
-4. **怎么深读** — 要深读这篇，建议直接从原文入手。
-
-## 源码运行时序图
-
-**不适用**（本页未逐仓核对 README 里的训练 / 推理入口；清单标注的仓库链接可能滞后，复现前请先打开项目页核对）。
-
-## 局限与风险
-
-- 不要把 Awesome 摘要当成完整方法证明或合规结论。
-- 同名 GitHub 仓（natnew vs aichr）条目链接可能不同；以本页主链接与技术地图为准。
-- 清单中的实验室 / 硬件 / 人物条目偶发链到错误 org，复现或引用前先打开官方页核对。
+Cassie 的实机结果依赖这一平台、观测和执行接口，不能直接当作新本体配方。
 
 ## 关联页面
 
-- [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
-- [腿足运动控制](../tasks/locomotion.md) — 延伸阅读，对照腿足移动任务。
-- [awesome-physical-ai（natnew）](../entities/awesome-physical-ai-natnew.md)
-- [awesome-physical-ai（aichr）](../entities/awesome-physical-ai-aichr.md)
-- [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md)
-- [Physical AI 策展清单对比](../comparisons/awesome-physical-ai-curated-lists.md)
+- [Policy Optimization](../methods/policy-optimization.md)
+- [Sim-to-Real Transfer Workflow · Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)
+- [Awesome Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md)
+- [Locomotion](../tasks/locomotion.md)
+- [Sim2Real](../concepts/sim2real.md)
 
 ## 参考来源
 
-- [`sources/papers/pai_awesome_2105_08328_cassie-bipedal-locomotion.md`](../../sources/papers/pai_awesome_2105_08328_cassie-bipedal-locomotion.md) — 本条目策展摘录
-- [`sources/repos/awesome-physical-ai-union-catalog.md`](../../sources/repos/awesome-physical-ai-union-catalog.md) — 双清单并集目录
-- [sources/repos/awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
-- [sources/repos/awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
-- 主链接：<https://arxiv.org/abs/2105.08328>
-- [arXiv PDF](https://arxiv.org/pdf/2105.08328)：已通读方法部分（实验与附录以略读为准）：§I 引言、§II 强化学习建模、§III 地形随机化、§IV 实验设定
+- [固定版本原文（PDF）](https://arxiv.org/pdf/2105.08328v1)
+- [原文核对记录](../../sources/papers/primary_pai_2105_08328.md)
+- [pai_awesome_2105_08328_cassie-bipedal-locomotion.md](../../sources/papers/pai_awesome_2105_08328_cassie-bipedal-locomotion.md)
+- [awesome-physical-ai-union-catalog.md](../../sources/repos/awesome-physical-ai-union-catalog.md)
+- [awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
+- [awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
 
 ## 推荐继续阅读
 
-- [natnew/awesome-physical-ai](https://github.com/natnew/awesome-physical-ai)
-- [aichr/awesome-physical-ai](https://github.com/aichr/awesome-physical-ai)
-- [原文 / 官方入口](https://arxiv.org/abs/2105.08328)
+- [原文摘要及版本记录](https://arxiv.org/abs/2105.08328v1)
+- [Policy Optimization](../methods/policy-optimization.md)
+- [Sim-to-Real Transfer Workflow · Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)

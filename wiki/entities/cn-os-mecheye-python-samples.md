@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,50 +10,38 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/mecheye_python_samples.md
+original:
+  - ../../sources/repos/mecheye_python_samples.md
 summary: "梅卡曼德 开源项目 mecheye_python_samples（数据采集/工具）：提供Mech-Eye API的Python示例，覆盖相机连接、图像和点云采集以及常见参数设置。…"
 institutions:
   - mech-mind
 ---
 
-# mecheye_python_samples
+# Mech-Eye Python Samples｜梅卡曼德 Python 相机示例
 
 ## 一句话定义
 
-**mecheye_python_samples** 是 [梅卡曼德](https://github.com/MechMindRobotics) 公开的 **数据采集/工具** 开源项目：提供Mech-Eye API的Python示例，覆盖相机连接、图像和点云采集以及常见参数设置。
+这是相机 SDK 的 Python 示例，不是传感器 SDK 实现。面阵相机文档将连接与 2D/3D 采集、点云保存拆为不同入口。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+SDK（Software Development Kit）：软件开发工具包。
 
 ## 为什么重要
 
-- 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第五层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
+在把硬件引入系统之前，先用厂商示例区分设备端、接口端和应用端的问题。
 
 ## 核心原理
 
-| 字段 | 内容 |
-|------|------|
-| 机构 | 梅卡曼德 |
-| 类别 | 数据采集/工具 |
-| 官方组织 | https://github.com/MechMindRobotics |
+固定版本下的接口行为应与输入、输出及实际验证范围一起阅读。
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `mecheye_python_samples` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+先运行 `area_scan_3d_camera/basic/connect_and_capture_images.py` 核对 2D/3D 采集结果，再用 `capture_point_cloud.py` 核对点云与是否附带颜色。按示例明确检查采集和保存的返回状态。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+公开的是示例代码；相机 SDK 二进制、兼容机型及运行时条件分别确认。 本次为源码静态核对，未运行仿真或连接实机。
 
 ## 源码运行时序图
 

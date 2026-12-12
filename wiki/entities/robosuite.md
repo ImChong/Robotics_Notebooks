@@ -29,6 +29,8 @@ sources:
 - ../../sources/papers/lc_awesome_sim2real_catalog.md
 project_id: robosuite
 arxiv: '2009.12293'
+original:
+  - ../../sources/repos/robosuite.md
 ---
 
 # robosuite
@@ -46,7 +48,11 @@ arxiv: '2009.12293'
 | MuJoCo | Multi-Joint dynamics with Contact | robosuite 使用的物理仿真引擎 |
 | RL | Reinforcement Learning | 可使用仿真环境开展策略训练 |
 
-## 核心定位
+## 为什么重要
+
+在同一物理引擎中切换策略时，机器人、控制器、观测和成功判定都可能改变对照结果。把这些组件显式配置，才能避免把环境配置变化误认为学习方法的收益。
+
+## 核心原理：环境、控制器与任务组件
 
 robosuite 是仿真与任务环境层，不是一个单独的学习算法或真机驱动程序。研究者可以选择机器人和控制器，构造场景与任务，再通过环境 API 执行动作并取得观测、奖励和任务完成信息。具体接口与可用组件以所选版本的官方文档为准。
 
@@ -77,7 +83,7 @@ robosuite 是仿真与任务环境层，不是一个单独的学习算法或真�
 - 为下游基准（如 LIBERO）提供物理仿真环境。
 - 对比不同策略时，固定任务定义、环境版本和评估配置。
 
-## 使用时核对
+## 工程实践：使用时核对
 
 | 检查项 | 建议 |
 |---|---|
@@ -114,7 +120,7 @@ robosuite 是仿真与任务环境层，不是一个单独的学习算法或真�
 | [LIBERO 安装文档](https://lifelong-robot-learning.github.io/LIBERO/html/getting_started/installation.html) | 基准安装方式 |
 | [LIBERO requirements](https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/requirements.txt) | LIBERO 声明的精确依赖版本 |
 
-### 适用边界
+## 局限与风险
 
 - robosuite 是仿真框架，使用它不代表已有真机驱动或已验证仿真到现实迁移。
 - 框架提供环境与接口，不规定唯一策略学习算法。
@@ -122,7 +128,7 @@ robosuite 是仿真与任务环境层，不是一个单独的学习算法或真�
 
 ## 源码运行时序图
 
-入口：`python robosuite/demos/demo_random_action.py`（交互选择环境与机器人后调用 `suite.make(...)`，随机动作循环 `env.step` + `env.render`）；库内通用入口为 `robosuite.make(env_name, robots=..., ...)`。下图以单臂 `Lift` 环境为例，`Lift`/`ManipulationEnv`/`RobotEnv`/`MujocoEnv` 的继承与 `FixedBaseRobot.control` 均读自源码。
+入口：`python robosuite/demos/demo_random_action.py`（交互选择环境与机器人后调用 `suite.make(...)`，随机动作循环 `env.step` + `env.render`）；库内通用入口为 `robosuite.make(env_name, robots=..., ...)`。下图为较新的 5ce6643 提交，以单臂 `Lift` 环境为例（不要当作 LIBERO 所固定 v1.4.0 的控制器实现），`Lift`/`ManipulationEnv`/`RobotEnv`/`MujocoEnv` 的继承与 `FixedBaseRobot.control` 均读自源码。
 
 ```mermaid
 sequenceDiagram
@@ -178,6 +184,11 @@ sequenceDiagram
 - [isaac-lab](../entities/isaac-lab.md)
 - [humanoid-motion-intelligence](../entities/humanoid-motion-intelligence.md)
 - [awesome-sim2real](../entities/awesome-sim2real.md)
+
+## 推荐继续阅读
+
+- [v1.4.0 官方源码](https://github.com/ARISE-Initiative/robosuite/tree/v1.4.0) — 先对照运行目标的固定依赖。
+- [LIBERO 基准](./libero-benchmark.md) — 区分环境的训练 API 与基准的知识迁移协议。
 
 ## 参考来源
 

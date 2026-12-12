@@ -19,6 +19,8 @@ sources:
   - ../../sources/sites/osmo-user-guide.md
 summary: "NVIDIA OSMO 是 Physical AI 专用开源 YAML 工作流编排器：在 K8s 上统一调度训练 GPU、Isaac Sim 仿真与 Jetson Thor HIL；CLI + Agent context 支持 prompt 驱动管线，非 MLOps 平台。"
 code: https://github.com/NVIDIA/OSMO
+original:
+  - ../../sources/repos/nvidia_osmo.md
 ---
 
 # NVIDIA OSMO（Physical AI 工作流编排）
@@ -27,7 +29,7 @@ code: https://github.com/NVIDIA/OSMO
 
 ## 一句话定义
 
-**Physical AI 的「Makefile + 集群调度器」——一条 YAML 串起 Isaac Sim SDG、GB200 训练与 Thor 评测，笔记本写好、云上跑通。**
+**Physical AI 的「Makefile + 集群调度器」——用工作流 YAML 定义阶段依赖和资源需求，在已配置的集群与边缘资源池上运行合成数据、训练与硬件评测任务。**
 
 ## 英文缩写速查
 
@@ -143,6 +145,9 @@ sequenceDiagram
 - **版本线：** 文档分支含 release/6.0–6.4；升级 OSMO 时核对 [Isaac Lab](./isaac-lab.md) / Sim 镜像 tag 兼容性。
 
 ## 关联页面
+
+- [工程仿真工作流](../methods/engineering-simulation-workflow.md)：把资产、镜像、参数和产物一起固化。
+- [机器人仿真系统集成](../methods/robot-simulation-integration.md)：按工作流阶段分开验证仿真器、训练执行器与硬件适配。
 
 - [NVIDIA Physical AI 工具链技术地图](../overview/nvidia-physical-ai-toolchain-technology-map.md)
 - [Isaac Lab](./isaac-lab.md) — OSMO 编排的常见训练/RL 任务镜像

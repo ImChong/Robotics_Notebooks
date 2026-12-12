@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, spatial-reasoning, vla, nus]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-12
+project_id: geosr
 arxiv: "2603.26639"
 venue: "ECCV 2026 Oral"
 code: https://github.com/SuhZhang/GeoSR
@@ -11,6 +12,7 @@ related:
   - ../methods/vla.md
   - ../entities/paper-sa-2509-06266-spatial-reasoning-with-vision-language-models-in.md
   - ../methods/generative-world-models.md
+original: ../../sources/papers/geosr_spatial_reasoning_arxiv_2603_26639.md
 sources:
   - ../../sources/papers/geosr_spatial_reasoning_arxiv_2603_26639.md
   - ../../sources/sites/geosr-project.md
@@ -100,6 +102,8 @@ flowchart LR
 - 算力：Qwen2.5-VL + 几何双流，边缘部署需量化或 distillation，论文数字为 full-precision 设定。
 
 ## 工程实践
+
+静态与动态使用不同训练/评测脚本和检查点。复现时固定基座及原始帧采样，分别比较无几何、朴素融合、有掩码、几何注意监督；空间问答得分不是度量重建精度或机器人成功率。
 
 | 项 | 建议 |
 |----|------|

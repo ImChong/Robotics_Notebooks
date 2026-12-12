@@ -2,7 +2,7 @@
 type: concept
 tags: [calibration, perception, computer-vision, manipulation, machine-vision]
 status: complete
-updated: 2026-11-06
+updated: 2026-12-12
 related:
   - ./hand-eye-calibration.md
   - ./perception-coordinate-postprocessing.md
@@ -11,7 +11,9 @@ related:
   - ../methods/levenberg-marquardt.md
   - ../queries/robot-perception-stack-selection-loop.md
   - ../queries/contact-wrench-closed-loop.md
+original: ../../sources/papers/zhang-tsai-and-opencv-calibration-comparison.md
 sources:
+  - ../../sources/papers/zhang-tsai-and-opencv-calibration-comparison.md
   - ../../sources/blogs/wechat_dafan_optics_three_calibrations_2026-11-04.md
   - ../../sources/blogs/wechat_xinjiqishijue_three_calibrations_repost_2026-11-06.md
   - ../../sources/papers/zhang_flexible_camera_calibration_2000.md
@@ -24,7 +26,7 @@ summary: "张正友（相机内参+畸变）→ 九点（2D 平面像素↔机�
 
 ## 一句话定义
 
-视觉引导机器人时常说的三种「标定」其实解决三个不同问题：**张正友标定**求相机内参与畸变（相机自己准不准），**九点标定**求 2D 平面上像素到机器人坐标的映射，**手眼标定**求相机与机器人之间的 3D 刚体位姿；它们是递进而非并列关系（文章观点，与库内手眼页的分层一致）。
+视觉引导机器人时常说的三种「标定」其实解决三个不同问题：**张正友标定**求相机内参与畸变（相机自己准不准），**九点标定**求 2D 平面上像素到机器人坐标的映射，**手眼标定**求相机与机器人之间的 3D 刚体位姿；内参常是共同上游，平面与三维映射是按任务选择的两条分支，九点不是三维手眼的前置条件。
 
 ## 英文缩写速查
 
@@ -46,33 +48,32 @@ summary: "张正友（相机内参+畸变）→ 九点（2D 平面像素↔机�
 
 | | 张正友标定 | 九点标定 | 手眼标定 |
 |---|---|---|---|
-| 求什么 | 内参 + 径向 / 切向畸变 | 2D 平面变换矩阵（仿射 / 透视） | 相机↔机器人 6 自由度位姿 |
+| 求什么 | 内参 + 原文的径向畸变 | 2D 平面变换矩阵（仿射 / 透视） | 相机↔机器人 6 自由度位姿 |
 | 维度 | 相机自身（与机器人无关） | 平面（2D） | 3D |
 | 数据 | 平面板多姿态图像 | 9 个机器人坐标已知的点 + 对应像素 | 多组（机器人位姿，板相对相机位姿） |
 | 典型场景 | 尺寸检测、所有视觉应用前置 | 2D 分拣、上下料、贴装 | 3D 抓取、精密装配、多传感器融合 |
 
 ### 张正友标定
 
-- 一手来源：Zhang 2000 TPAMI，平面图案**至少两个**朝向，运动无需已知，闭式解 + 最大似然非线性精修，建模径向畸变（[归档](../../sources/papers/zhang_flexible_camera_calibration_2000.md)）。
+- 一手来源：Zhang 2000 TPAMI，平面图案至少两个朝向是论文摘要的概述；完整模型含 skew 时还需足够独立的约束。不同位置的平行平面不增加独立内参约束，运动无需已知，闭式解 + 最大似然非线性精修，建模径向畸变（[归档](../../sources/papers/zhang_flexible_camera_calibration_2000.md)）。
 - 文章写 15~25 组图像：这是工程经验，不是论文下限（口径不同）。
-- OpenCV 的 `calibrateCamera` 是常见实现（库内手眼归档提到「先内参再手眼」；此处未逐项核对其内部算法）。
+- [OpenCV 4.12 对照](../../sources/repos/opencv-412-pinhole-hand-eye.md)中，OpenCV 的 `calibrateCamera` 是常见实现（库内手眼归档提到「先内参再手眼」；此处未逐项核对其内部算法）。
 
 ### 九点标定
 
 - 做法（文章）：在机器人工作平面取 9 个点，机器人坐标已知，拍得对应像素，解出平面变换矩阵（常称「手眼矩阵」）。
 - 部署：眼在手（相机随臂）/ 眼在外（相机固定）两种，二者采集过程不同（见文章归档）。
-- **推测（我的，未查一手来源）：** 平面仿射变换仅 6 个参数，3 个不共线点即可确定，9 点是冗余观测以最小二乘平均噪声；九点法无统一论文出处，属工程惯例。
+- **几何条件：** 在选定仿射模型时，至少三组非共线对应点；若采用一般平面单应，至少四组非退化点，估计 8 个独立自由度。九点是稀疏采样的一种工程取法，不是这两个模型的数学下限。点要覆盖工作区域，另留点验证；工件离开标定平面后不能直接套这张映射。
 
 ### 手眼标定
 
 - 模型：AX=XB，A 为机械臂末端运动，B 为相机观测的板运动，X 为待求手眼变换；解析解（Tsai–Lenz、Park–Martin）给初值，重投影误差优化精调（文章表述；Tsai–Lenz 见 [摘录](../../sources/papers/tsai_lenz_hand_eye_calibration_1989.md)，OpenCV 枚举见 [API 归档](../../sources/sites/opencv-calib3d-hand-eye.md)）。
-- 须采集有足够旋转的多组位姿，避免共面 / 共轴退化。数量上文章写 15~25 组，库内手眼页写 ≥10–15 组，**均为经验值，彼此不一致**。
+- 须采集有足够旋转的多组位姿，避免相对转动轴全平行；不要把数目足够当成可观测。数量上文章写 15~25 组，库内手眼页写 ≥10–15 组，**均为经验值，彼此不一致**。
 
 ```mermaid
 flowchart LR
   Z[张正友：内参 + 畸变] --> N[九点：2D 像素↔机器人平面]
   Z --> H[手眼：3D 相机↔机器人 AX=XB]
-  N -.平面场景轻量化.-> H
 ```
 
 ## 选型（文章建议，作者表述）
@@ -82,7 +83,7 @@ flowchart LR
 - 3D 抓取、精密装配：完整手眼标定。
 - 文末的标定板产品推荐为厂商商业内容，本页不收。
 
-## 工程要点（转载版补充，作者表述）
+## 工程实践：转载建议与复核边界
 
 2026-11-06 新机器视觉转载了一篇与大凡光学原文基本相同的浓缩版（见 [转载归档](../../sources/blogs/wechat_xinjiqishijue_three_calibrations_repost_2026-11-06.md)），新增了下面几点：
 
@@ -108,8 +109,15 @@ flowchart LR
 
 ## 参考来源
 
+- [张正友、Tsai–Lenz 与 OpenCV 对照原文](../../sources/papers/zhang-tsai-and-opencv-calibration-comparison.md)
+
 - [大凡光学：三种标定原理（微信归档）](../../sources/blogs/wechat_dafan_optics_three_calibrations_2026-11-04.md)
 - [新机器视觉转载版归档](../../sources/blogs/wechat_xinjiqishijue_three_calibrations_repost_2026-11-06.md)
 - [Zhang 2000 摘录](../../sources/papers/zhang_flexible_camera_calibration_2000.md)
 - [Tsai & Lenz 1989 摘录](../../sources/papers/tsai_lenz_hand_eye_calibration_1989.md)
 - [OpenCV calib3d 手眼 API 归档](../../sources/sites/opencv-calib3d-hand-eye.md)
+
+## 推荐继续阅读
+
+- [三维坐标变换](../formalizations/3d-coordinate-transforms-vision-robotics.md)：检查投影中的外参方向和光心坐标。
+- [手眼标定](./hand-eye-calibration.md)：比较 Eye-in-Hand 和 Eye-to-Hand 在运行中的复合顺序。

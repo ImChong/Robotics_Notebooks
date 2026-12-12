@@ -1,115 +1,92 @@
 ---
 type: entity
-tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
+tags: [paper, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 project_id: aff-affordance-research-in-developmental-robotics-a-survey
 doi: "10.1109/TCDS.2016.2614992"
 venue: "IEEE TCDS 2016"
-summary: "IEEE TCDS 2016 的 affordance 论文，清单分组：Related Surveys（Focus: Developmental robotics and robot acquisition of affordance knowledge）。"
+summary: "从发展机器人学整理机器人、环境与动作后果之间的可供性关系，并讨论由交互经验逐步获得这些知识。"
 related:
   - ../entities/paper-affordance-learning-embodied-ai-survey.md
   - ../overview/affordance-awesome-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
 sources:
+  - ../../sources/papers/aff_source_devsurvey_full.md
   - ../../sources/papers/affordance_awesome_affordance-research-in-developmental-robotics-a-survey.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
-original: ../../sources/papers/affordance_awesome_affordance-research-in-developmental-robotics-a-survey.md
+original: ../../sources/papers/aff_source_devsurvey_full.md
 ---
 
-# Affordance Research in Developmental Robotics
-
-**Affordance Research in Developmental Robotics: A Survey**（IEEE TCDS 2016）收录于 [Awesome-Affordance-Learning](https://github.com/hq-King/Awesome-Affordance-Learning)，属于具身 AI affordance 学习综述的配套论文清单。本页是 **清单索引**：给出它在综述分类里的位置与原文入口，方法细节和量化结果请看原文。
+# Affordance Research in Developmental Robotics: A Survey / 发展机器人学中的可供性研究综述
 
 ## 一句话定义
 
-Affordance Research in Developmental Robotics: A Survey——在清单中归入 **Related Surveys（Focus: Developmental robotics and robot acquisition of affordance knowledge）**（清单未附方法摘要，此处不替原文概括贡献）。
+从发展机器人学整理机器人、环境与动作后果之间的可供性关系，并讨论由交互经验逐步获得这些知识。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| Affordance | Action possibility (Gibson) | 环境/物体对 agent 提供的可交互机会 |
-| HOI | Human-Object Interaction | 人–物交互，常作 affordance 监督来源 |
-| VLM | Vision-Language Model | 视觉–语言模型，用于 affordance 推理与接地 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
+| --- | --- | --- |
+| Affordance | Action possibility | 对象或环境在给定条件下可支持的交互 |
+| RGB-D | Red–Green–Blue and Depth | 同时包含彩色和深度的观测 |
+| IoU | Intersection over Union | 预测区域和标注区域交并比 |
 
 ## 为什么重要
 
-- 综述把 affordance 学习拆成感知、推理、引导动作三段（见 [综述实体页](../entities/paper-affordance-learning-embodied-ai-survey.md)），本条目是其中一段的代表文献之一。
-- 可顺着 [技术地图](../overview/affordance-awesome-technology-map.md) 的同分组条目横向阅读同方向工作。
+同一物体随所在位置、机器人身体和目标改变，能支持的动作也会变；仅预测类别无法支持持续探索或规划。
 
-## 核心信息
+## 核心机制（方法）
 
-| 字段 | 内容 |
-|------|------|
-| 出处 | IEEE TCDS 2016 |
-| 方法名（清单标注） | - |
-| 分组 1 | Related Surveys · Focus: Developmental robotics and robot acquisition of affordance knowledge |
-| 论文 | <https://doi.org/10.1109/TCDS.2016.2614992> |
-
-## 核心机制（归纳）
-
-清单只给出标题、出处与分类标签，**没有**方法摘要。本页不凭标题推测网络结构或训练细节；需要机制与实验请读 [原文](https://doi.org/10.1109/TCDS.2016.2614992)。
-
-### 清单定位与阅读导航
+论文先说明可执行动作及其效果是核心，再从表示、感知与互动方式分类。第四节对照概率和确定性实现，概率例子以贝叶斯网络表示对象、动作和观察到的效果；还讨论由已有简单可供性组成更复杂动作、以及内在动机和在线学习。
 
 ```mermaid
 flowchart LR
-  LIST["Awesome-Affordance-Learning 清单<br/>分组: Related Surveys · Focus: Developmental robotics and…"] --> NODE["Affordance Research in Developmental Robotics<br/>(IEEE TCDS 2016)<br/>(清单索引 · 细节以原文为准)"]
-  NODE --> MAP["Affordance 技术地图 · 综述页"]
-  NODE --> REL["manipulation / vla 延伸阅读"]
-  NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
+  N0["感知与机体条件"] --> N1
+  N1["动作及其后果"] --> N2
+  N2["可供性关系建模"] --> N3
+  N3["探索和计划"] --> N4
+  N4["新交互修正"]
 ```
 
-## 评测与指标
+## 实验与评测
 
-- 本页没有搬运原文的 benchmark 与实机指标；评测口径以 [原文](https://doi.org/10.1109/TCDS.2016.2614992) 为准。
-- 综述本身不提供跨论文性能排名（见 [综述实体页](../entities/paper-affordance-learning-embodied-ai-survey.md)），不同设置下的数字不可直接比较。
+文章是综述，不提供同设定下的新跑分。表 II 汇总既有实现，表 III 以已有工作说明从行为推断效果、从目标效果反查对象或动作的用途，两者是回溯案例而非本文新试验。
 
 ## 与其他工作对比
 
-- 本页不做与具体基线的数值对比；同分组横向对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
-- 若站内另有这篇的深读页，以那一页为准。
-
-## 结论
-
-**本页只提供「Affordance Research in Developmental Robotics」在 affordance 综述清单中的坐标与原文入口，不能替代原文。**
-
-- 可确证的只有标题、出处与分类标签；方法与结果未经本页核实。
-- 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
-- 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
-
-## 源码运行时序图
-
-**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+相较只输出物体标签的方法，三元关系明确了动作和作用结果；与只列任务成功率的基准不同，综述第 VIII 节将统一基准列为待解决的问题。
 
 ## 工程实践
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+为实际机器人把可供性描述成有前提的动作-后果关系，并记录执行器、环境条件和实际观察到的效果，便于检验能否转移到另一机体或任务。
 
-## 常见误区与局限
+### 源码运行时序图
 
-1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
-2. 不要把本页当作方法证明；它只是清单入口。
+本次未核实该论文有可审计的官方训练或部署源码。
+
+## 局限与适用边界
+
+属于 2016 年的方法整理，例子来自不同平台与协议；原文提及神经科学与婴儿发展，但不能把生物观察当作机器人硬件的性能证据。
+
+## 结论
+
+从发展机器人学整理机器人、环境与动作后果之间的可供性关系，并讨论由交互经验逐步获得这些知识。实际应用要独立检查论文的中间预测和最终动作，不能将二者当作同一验收指标。
 
 ## 关联页面
 
-- [Affordance 学习综述](../entities/paper-affordance-learning-embodied-ai-survey.md)
-- [Awesome-Affordance-Learning 技术地图](../overview/affordance-awesome-technology-map.md)
-- [manipulation.md](../tasks/manipulation.md)、[vla.md](../methods/vla.md)
+- [机器人操作任务](../tasks/manipulation.md)：补上区域感知到接触、规划和执行之间的环节。
+- [视觉语言动作模型](../methods/vla.md)：区分语义或部件预测，与能在时序闭环中执行的策略。
+- [可供性学习综述](paper-affordance-learning-embodied-ai-survey.md)。
+- [可供性技术地图](../overview/affordance-awesome-technology-map.md)。
 
 ## 参考来源
 
-- [`sources/papers/affordance_awesome_affordance-research-in-developmental-robotics-a-survey.md`](../../sources/papers/affordance_awesome_affordance-research-in-developmental-robotics-a-survey.md) — 本条目策展摘录
-- [`sources/papers/affordance_awesome_catalog.md`](../../sources/papers/affordance_awesome_catalog.md) — 列表总表
-- [`sources/repos/awesome-affordance-learning.md`](../../sources/repos/awesome-affordance-learning.md)
-- 论文：<https://doi.org/10.1109/TCDS.2016.2614992>
+- [论文全文](https://www.cs.tufts.edu/comp/150DR/readings/week4/07582380.pdf)；[原文与核对记录](../../sources/papers/aff_source_devsurvey_full.md)。
+- [原有策展索引](../../sources/papers/affordance_awesome_affordance-research-in-developmental-robotics-a-survey.md)（只用来保留分类和历史来源）。
 
 ## 推荐继续阅读
 
-- [Awesome-Affordance-Learning 仓库](https://github.com/hq-King/Awesome-Affordance-Learning)
-- [原文](https://doi.org/10.1109/TCDS.2016.2614992)
+先从原文的实验协议复核上文对照，再用[可供性技术地图](../overview/affordance-awesome-technology-map.md)对照不同监督与输出模态。

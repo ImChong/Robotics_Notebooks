@@ -5,13 +5,14 @@ tags:
   - dexterous-manipulation
   - manipulation
 status: complete
-updated: 2026-11-02
+updated: 2026-12-12
 arxiv: "2610.39582"
 project_id: kinematic-tactile-aligned-dexterous-retargeting
 related:
   - ../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original: ../../sources/papers/kinematic-tactile-aligned-dexterous-retargeting_arxiv_2610_39582.md
 sources:
   - ../../sources/papers/kinematic-tactile-aligned-dexterous-retargeting_arxiv_2610_39582.md
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
@@ -87,6 +88,10 @@ flowchart TD
 | **同周对照** | 见 [Manipulation周报技术地图](../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md)，按方向浏览同期论文 |
 | **开源状态** | arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布） |
 
+## 工程实践
+
+三种纸杯有效载荷各 20 次，96.7% 对应 58/60；硬件回放为示范速度的 0.2 倍。120 Hz 是新目标的更新速率，UR7e 与 Sharpa Wave 执行控制为 100 Hz，手指触觉采样为 30 Hz；三者不同，亦非闭环周期。
+
 ## 结论
 
 **运动学-触觉对齐灵巧重定向：通过接触力旋量空间对齐实现运动学与触觉联合灵巧重定向。**
@@ -95,7 +100,15 @@ flowchart TD
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 局限与风险
+
+只覆盖纸杯倾倒和选定载荷，未证明可直接迁移到任意物体、手型或更快的动作。
+
 ## 关联页面
+
+- [相关方法](../methods/robot-motion-retargeting-workflow.md)
+- [对应任务](../tasks/manipulation.md)
+
 
 - [senlanke-weekly-2026-10-26-30-manipulation-technology-map](../overview/senlanke-weekly-2026-10-26-30-manipulation-technology-map.md)
 - [manipulation](../tasks/manipulation.md)

@@ -16,6 +16,8 @@ sources:
   - ../../sources/repos/mujoco-menagerie-aloha.md
   - ../../sources/blogs/wechat_robot_yanfa_opensource_algorithms_compendium.md
 summary: "google-deepmind/mujoco_menagerie：DeepMind 官方 MJCF 模型库，机械臂/四足/人形可直接仿真。"
+original:
+  - ../../sources/repos/mujoco-menagerie-google.md
 ---
 
 # MuJoCo Menagerie
@@ -40,6 +42,19 @@ summary: "google-deepmind/mujoco_menagerie：DeepMind 官方 MJCF 模型库，�
 - **算法对照：** 同一 MJCF 上比较 RL / MPC / 感知策略，减少模型差异干扰结论。
 - **与 URDF 生态互补：** [Awesome Robot Descriptions](./awesome-robot-descriptions.md) 偏发现层；Menagerie 偏 **已调参可跑** 的 MJCF。
 - **宇树等厂商模型：** 常与 [unitree_mujoco](./unitree-mujoco.md) 并行使用（后者强调 SDK2 DDS 同构）。
+
+## 核心原理
+
+典型资产把场景入口 XML、机器人本体 MJCF 和网格分开：场景可引用本体并加地面、光源或相机，本体描述关节、执行器和物理参数。加载同一个机器人名不保证不同场景的传感器、接触和动作接口相同；实验需固定具体 XML 和引擎版本。
+
+```mermaid
+flowchart LR
+    Scene[场景入口 MJCF] --> Model[机器人本体 MJCF]
+    Model --> Assets[网格与材质]
+    Scene --> Engine[MuJoCo 编译与仿真]
+    Model --> Engine
+    Assets --> Engine
+```
 
 ## 工程实践
 

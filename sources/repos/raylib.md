@@ -1,5 +1,9 @@
 # raysan5/raylib
 
+- **通读：** 已完成
+- **核对范围：** [官方仓库固定快照](https://github.com/raysan5/raylib/tree/dbc56a87da87d973a9c5baa4e7438a9d20121d28)；6.0 tag 的完整根 README、许可证和 basic-window 官方示例。通读范围不包括全仓或第三方依赖，不宣称复现。
+- **本次原文复核：** 示例刻意不含仿真和控制：每帧先检查关闭请求，再 BeginDrawing、清屏、绘制文字、EndDrawing，最后 CloseWindow。
+
 - **类型：** C / C++ 图形与游戏编程库
 - **官方仓库：** <https://github.com/raysan5/raylib>
 - **官方主页：** <https://www.raylib.com/>

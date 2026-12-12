@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, rl, long-horizon, dagger, vla, amp, university-of-manchester, ustc, x-humanoid, warwick, newcastle]
 status: complete
-updated: 2026-10-14
+updated: 2026-12-12
 arxiv: "2610.08320"
 project_id: humanoid-horizon-long-horizon-loco-manipulation
 project: https://haozhuo-zhang.github.io/Humanoid-Horizon-project-page/
@@ -16,6 +16,7 @@ related:
   - ../methods/teacher-student-dagger-training.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-10-13-34-papers-technology-map.md
+original: ../../sources/papers/humanoid_horizon_arxiv_2610_08320.md
 sources:
   - ../../sources/papers/humanoid_horizon_arxiv_2610_08320.md
   - ../../sources/sites/humanoid_horizon_project.md
@@ -84,6 +85,9 @@ flowchart LR
 
 ## 实验与评测
 
+**版本核对与口径：** 表 2 的 66 个未见场景和表 1 的 350 个训练配置不能混算。SuccAll 要求两个周期连续完成且物体末态在各自目标 0.2 m 内。表 3 让各方法共用 DAgger 蒸馏协议，是可蒸馏性比较；全篇结果为仿真，论文将真机列为未来工作。
+
+
 | 设置 | HH | 对比 |
 |------|----|------|
 | 350 训练场景 SuccAll | 80.4% | LHM-Humanoid 71.1；Curriculum RL 47.2；HumanVLA 29.9；TokenHSI 27.6；InterMimic 7.5 |
@@ -137,6 +141,10 @@ flowchart LR
 - 本页未读到附录 C/D。
 
 ## 关联页面
+
+- [相关方法](../methods/teacher-student-dagger-training.md)
+- [对应任务](../tasks/loco-manipulation.md)
+
 
 - [人形/四足前沿周报 2026-10-05~10-09](../overview/frontier-humanoid-quadruped-2026-10-05-10-09.md)
 - [Loco-manipulation 任务页](../tasks/loco-manipulation.md)

@@ -1,5 +1,10 @@
 # FRAMES（arXiv:2609.22538）
 
+- **通读：** 已完成
+- **核对范围：** [arXiv 2609.22538v1](https://arxiv.org/html/2609.22538v1) §I–IV，表 I–II及参考文献；HTML 快照 SHA-256 `3d722fbef07332bcc2740edabf5702ec3e4886ce6e5fbdc274654ec61d53689d`。仅静态核对；未运行仿真、训练或真机。
+- **原文口径：** 表 II 的五组各由 10 个成功和 10 个失败样本组成。48/50 个失败检出、46/50 个成功正确接受，共 94/100；技能结束后仍判进行中计为错误。这是预先构造的检测评测，不是实际部署的阳性预测值；规划与恢复模块没有端到端成功率。
+
+
 > 来源归档（paper）
 
 - **标题：** FRAMES: Failure Recovery And Monitoring of Embodied Skills for Humanoid Loco-Manipulation

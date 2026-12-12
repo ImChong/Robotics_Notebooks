@@ -6,12 +6,14 @@ tags:
   - loco-manipulation
   - imitation-learning
 status: complete
-updated: 2026-10-03
+updated: 2026-12-12
+project_id: whole-body-umi-realtime-motion
 arxiv: "2609.22829"
 related:
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
   - ../concepts/sim2real.md
+original: ../../sources/papers/whole-body-umi-realtime-motion_arxiv_2609_22829.md
 sources:
   - ../../sources/papers/whole-body-umi-realtime-motion_arxiv_2609_22829.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
@@ -74,8 +76,9 @@ flowchart TD
 
 ## 实验与评测
 
-- G1 全身 UMI 迁移（浙大/港中文等，以 PDF 为准）。
-- 读法：先对齐任务设定、传感器与成功定义，再解读 headline 数字。
+**原文口径：** 仿真表 VI 按方法对同一条搁板抓放轨迹重复 100 次，不是 100 条独立示范。真机仅测试所提层级，每项用 200 条 UMI 任务示范训练末端策略；关抽屉 9/10、分层搁板抓放 8/10、投球 3/10、走动抓放 4/10。4090 上 64/104 ms 是两级平均推理时延，不能合成机械臂端到端闭环时延。
+
+
 
 ## 与其他工作对比
 
@@ -83,6 +86,10 @@ flowchart TD
 |------|------|
 | **同周对照** | 见对应 [周更盘点](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md) 映射表，勿跨任务直接比 SR |
 | **开源状态** | **待发布** — 部署前以项目页/arXiv 为准 |
+
+## 工程实践
+
+原文列出的独立组件不等于发布完整方法；未确认可运行的官方 WB-UMI 实现。
 
 ## 结论
 
@@ -92,7 +99,14 @@ flowchart TD
 2. 指标须连同实验条件解读（仿真/真机、平台、成功阈值）。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 局限与风险
+
+仿真表 VI 按方法对同一条搁板抓放轨迹重复 100 次，不是 100 条独立示范。真机仅测试所提层级，每项用 200 条 UMI 任务示范训练末端策略；关抽屉 9/10、分层搁板抓放 8/10、投球 3/10、走动抓放 4/10。4090 上 64/104 ms 是两级平均推理时延，不能合成机械臂端到端闭环时延。
+
 ## 关联页面
+
+- [动作重定向流程](../methods/robot-motion-retargeting-workflow.md)
+- [对应任务：移动操作](../tasks/loco-manipulation.md)
 
 - [humanoid-locomotion](../tasks/humanoid-locomotion.md)
 - [reinforcement-learning](../methods/reinforcement-learning.md)

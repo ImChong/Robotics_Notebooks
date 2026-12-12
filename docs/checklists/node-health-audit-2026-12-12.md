@@ -2,11 +2,11 @@
 
 基线固定为 [`afe7b414`](https://github.com/ImChong/Robotics_Notebooks/commit/afe7b414de38ea96b1e531c2eb733fd4037101ff)。使用站点的 `collect_paths` 和各目录的 `generate_link_graph` 健康度规则；目录 README 非详情节点。计分规则未调整。
 
-基线共 **9,215** 个详情节点：**7,036** 个 3/3、915 个 2/3、1,264 个 1/3。本次补齐 **184** 个，复算后仍有 **1,995** 个未满分。
+基线共 **9,215** 个详情节点：**7,036** 个 3/3、915 个 2/3、1,264 个 1/3。本次补齐 **258** 个，复算后仍有 **1,921** 个未满分。
 
 | 目录 | 0/3 | 1/3 | 2/3 | 3/3 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| wiki | 0 | 1213 | 782 | 7150 | 9145 |
+| wiki | 0 | 1173 | 748 | 7224 | 9145 |
 | roadmap | 0 | 0 | 0 | 36 | 36 |
 | references | 0 | 0 | 0 | 17 | 17 |
 | tech-map | 0 | 0 | 0 | 17 | 17 |
@@ -22,10 +22,10 @@
 
 | 剩余原文缺项（可重叠） | 节点数 |
 | --- | ---: |
-| 未声明 original | 1,897 |
-| 归档明确标记未通读 | 96 |
+| 未声明 original | 1,833 |
+| 归档明确标记未通读 | 86 |
 
-未声明 original 的节点中，753 个已有至少一份带完成标记的附件；需逐项核对作品身份，不能批量认定为原文。
+未声明 original 的节点中，719 个已有至少一份带完成标记的附件；需逐项核对作品身份，不能批量认定为原文。
 
 ## 本轮确认仍有证据缺口的例子
 
@@ -34,6 +34,7 @@
 - [life-native-interaction](../../wiki/entities/life-native-interaction.md)：公开项目页与仓库仅有展示和站点资产，未见论文、实现、策略或权重；保留 draft。 [核对入口](https://github.com/QihanZhao/LIFe/blob/main/README.md)。
 - [motioncode](../../wiki/entities/motioncode.md)：产品资料覆盖 Move、Mind、Media 与仿真兼容性；既存一手核对未确认运动数据规格、导出契约、数据许可或可运行实现。 [核对入口](https://motioncode.ai/)。
 - [ouscar-ou-autostar](../../wiki/entities/ouscar-ou-autostar.md)：固定的官方预览只公开 Python CLI 包装和 Windows 二进制，核心工作流引擎未公开；预览许可不是源码许可。 [核对入口](https://github.com/Ouscar-ou/AutoStar/tree/3744aca876a9cc7127d259ee2237b4bb0c24d9e7)。
+- [paper-aff-roboafford-a-dataset-and-benchmark-for-enhancing-object](../../wiki/entities/paper-aff-roboafford-a-dataset-and-benchmark-for-enhancing-object.md)：旧归档的 10.1145/3746027.3755653 指另一篇论文；作者列出的原版是 .3758209。本轮取得正式书目，未取得该版全文；RoboAfford++ 是后续独立报告，不能替代。 [核对入口](https://doi.org/10.1145/3746027.3758209)。
 - [paper-sparsetobody](../../wiki/entities/paper-sparsetobody.md)：Live Studio 与回放不是论文的完整 harness、编译和验证链；控制器及机器人资产未覆盖，保留 draft。 [核对入口](https://chongyang-99.github.io/SparseToBody/)。
 - [scenario-labs-skills](../../wiki/entities/scenario-labs-skills.md)：固定目录枚举 192 个 SKILL.md，但仅重点正文有核对记录；关联脚本、参考文件和实际 MCP 行为没有全量验证。 [核对入口](https://github.com/scenario-labs/skills/tree/65cdc363ac004173c644c0758265946c1fcdef22)。
 - [ode-solving-methods](../../wiki/formalizations/ode-solving-methods.md)：仓内作者文抓取保留了解析与数值小节，但公式在抽取时脱落（例如 §1.1 的阶数示例无方程）；本轮未取得可核对公式的原始页面。官方数值接口文档不能替代这篇综合原文。 [核对入口](https://mp.weixin.qq.com/s/lwU-BERDRRKifsF7nr8wkg)。

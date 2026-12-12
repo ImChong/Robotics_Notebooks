@@ -2,43 +2,40 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper, paper]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "1709.06560"
-summary: "Foundational paper on statistical pitfalls and reproducibility in RL evaluation."
+summary: "作者逐项控制奖励缩放、网络、随机种子和实现，而不是把算法报告的峰值分数视作可直接比较的结果。图 3 的奖励尺度效果与归一化设置相关，须做成对消融。"
 related:
-  - ../entities/awesome-physical-ai-natnew.md
+  - ../methods/policy-optimization.md
+  - ../methods/ai-benchmark-evaluation.md
   - ../overview/awesome-physical-ai-technology-map.md
-  - ../methods/vla.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/papers/primary_pai_1709_06560.md
   - ../../sources/papers/pai_awesome_1709_06560_deep-rl-that-matters.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original:
+  - ../../sources/papers/primary_pai_1709_06560.md
 ---
 
-# Deep RL That Matters
-
-**Deep RL That Matters** 收录于 awesome-physical-ai（natnew）**第 107/384** 条，分组 **Evaluation Methodology**。本页是 **清单索引**：给出它在清单中的位置与官方入口，细节以官方文档 / 原文为准。
+# Deep RL That Matters · Deep Reinforcement Learning That Matters：深度强化学习的复现与评估
 
 ## 一句话定义
 
-Foundational paper on statistical pitfalls and reproducibility in RL evaluation.
+作者逐项控制奖励缩放、网络、随机种子和实现，而不是把算法报告的峰值分数视作可直接比较的结果。图 3 的奖励尺度效果与归一化设置相关，须做成对消融。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| PAI | Physical AI | 具身/物理智能策展主题 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| RFM | Robotics Foundation Model | 机器人基础模型 |
-| Sim2Real | Simulation to Real | 仿真到真机迁移 |
+| 缩写或术语 | 含义 |
+|---|---|
+| TRPO | Trust Region Policy Optimization，信赖域策略优化 |
+| PPO | Proximal Policy Optimization，近端策略优化 |
 
 ## 为什么重要
 
-- Foundational paper on statistical pitfalls and reproducibility in RL evaluation.
-- 想横向对照同一分组的其他工作，可以从 [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md) 逐条展开。
-- 两份清单合并去重：同一条目只有这一页，出处见下方「参考来源」。
+相同算法在不同种子和评测口径下可能给出不一致排名，基线实现亦是实验变量。
 
 ## 流程总览
 
@@ -52,77 +49,46 @@ flowchart TD
   E --> F["Discussion and Conclusion<br/>可复现性建议：超参数、多种子、显著性检验"]
 ```
 
-图依据：分析 / 实证研究的研究设计图，论文 Experimental Analysis（超参数、随机种子、环境、代码库）、Reporting Evaluation Metrics（含 Significance）、Discussion and Conclusion；不含具体结果数字。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 107/384 |
-| 分组 | Evaluation Methodology |
-| 来源清单 | natnew |
-| 主链接 | <https://arxiv.org/abs/1709.06560> |
-| arXiv | 1709.06560 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Foundational paper on statistical pitfalls and reproducibility in RL evaluation.
-
-本页不复述论文公式与完整实验表；工程落地请回到原文 / 项目页，并对照站内 VLA、Sim2Real 或任务页。
+图依据：Experimental Analysis、图 3 和图 5、表 3 与附录。这是论文方法图，不是源码运行时序图。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/1709.06560) 为准。
-- 横向对照请回到 [技术地图](../overview/awesome-physical-ai-technology-map.md) 同分组条目。
+图 5 用同一套 TRPO 比较不同种子组，结果仍可明显不同；表 3 中的 10,000 次 bootstrap 是对已有数据的重采样，不是额外训练了 10,000 个智能体。
+
+## 工程实践
+
+固定环境和终止约定，公开每个种子的训练曲线，报告置信区间；不要从一次幸运种子或最佳时间截面得出算法排名。
+
+## 局限与复现状态
+
+论文使用当时的软件与 MuJoCo 基准，不能把旧结果与不同版本直接合并。论文列出作者短链 git.io/vFHnf；未将其当作已核对的固定源码。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比，只给出清单坐标。
-- 与站内 **深度论文实体** 的分界：深度页承载机构、实验表与源码运行时序；本页只承载清单导读锚点。同一 arXiv 若已存在深度页，应以深度页为准。
-- 两份同名清单可能对同一工作给出不同链接（项目页 / arXiv / GitHub）；以本页主链接与技术地图为准。
+这项实证研究比较实现、种子和评估差异，不是提出新的 RL 更新规则。
 
 ## 结论
 
-**这一页能给你的是「Deep RL That Matters」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-1. **策展坐标** — 分组 **Evaluation Methodology**，来源 natnew。
-2. **适用边界** — 本页不能替代原文 PDF / 官方文档；开源状态以项目页实际链接为准。
-3. **以深读页为准** — 若站内已有这篇的深读页，以那一页为准；本页只是清单入口。
-4. **怎么深读** — 要深读这篇，建议直接从原文入手。
-
-## 源码运行时序图
-
-**不适用**（本页未逐仓核对 README 里的训练 / 推理入口；清单标注的仓库链接可能滞后，复现前请先打开项目页核对）。
-
-## 局限与风险
-
-- 不要把 Awesome 摘要当成完整方法证明或合规结论。
-- 同名 GitHub 仓（natnew vs aichr）条目链接可能不同；以本页主链接与技术地图为准。
-- 清单中的实验室 / 硬件 / 人物条目偶发链到错误 org，复现或引用前先打开官方页核对。
+报告配置、环境版本、种子和不确定度，不能只给最高回报曲线。
 
 ## 关联页面
 
-- [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
-- [强化学习](../methods/reinforcement-learning.md) — 延伸阅读，了解基于奖励的策略训练。
-- [awesome-physical-ai（natnew）](../entities/awesome-physical-ai-natnew.md)
-- [awesome-physical-ai（aichr）](../entities/awesome-physical-ai-aichr.md)
-- [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md)
-- [Physical AI 策展清单对比](../comparisons/awesome-physical-ai-curated-lists.md)
+- [Policy Optimization](../methods/policy-optimization.md)
+- [AI Model and Agent Benchmark Evaluation · AI 模型与智能体基准评测](../methods/ai-benchmark-evaluation.md)
+- [Awesome Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md)
+- [Sim2Real](../concepts/sim2real.md)
 
 ## 参考来源
 
-- [`sources/papers/pai_awesome_1709_06560_deep-rl-that-matters.md`](../../sources/papers/pai_awesome_1709_06560_deep-rl-that-matters.md) — 本条目策展摘录
-- [`sources/repos/awesome-physical-ai-union-catalog.md`](../../sources/repos/awesome-physical-ai-union-catalog.md) — 双清单并集目录
-- [sources/repos/awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
-- [sources/repos/awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
-- 主链接：<https://arxiv.org/abs/1709.06560>
-- [arXiv PDF](https://arxiv.org/pdf/1709.06560)：已通读正文 Introduction、Experimental Analysis、Reporting Evaluation Metrics、Discussion and Conclusion；补充材料（附录）仅读标题
+- [固定版本原文（PDF）](https://arxiv.org/pdf/1709.06560v3)
+- [原文核对记录](../../sources/papers/primary_pai_1709_06560.md)
+- [pai_awesome_1709_06560_deep-rl-that-matters.md](../../sources/papers/pai_awesome_1709_06560_deep-rl-that-matters.md)
+- [awesome-physical-ai-union-catalog.md](../../sources/repos/awesome-physical-ai-union-catalog.md)
+- [awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
+- [awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
 
 ## 推荐继续阅读
 
-- [natnew/awesome-physical-ai](https://github.com/natnew/awesome-physical-ai)
-- [aichr/awesome-physical-ai](https://github.com/aichr/awesome-physical-ai)
-- [原文 / 官方入口](https://arxiv.org/abs/1709.06560)
+- [原文摘要及版本记录](https://arxiv.org/abs/1709.06560v3)
+- [Policy Optimization](../methods/policy-optimization.md)
+- [AI Model and Agent Benchmark Evaluation · AI 模型与智能体基准评测](../methods/ai-benchmark-evaluation.md)

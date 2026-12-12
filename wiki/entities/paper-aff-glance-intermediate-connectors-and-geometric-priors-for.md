@@ -1,115 +1,105 @@
 ---
 type: entity
-tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
+tags: [paper, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-12
 project_id: aff-glance-intermediate-connectors-and-geometric-priors-for
 url: "https://ieeexplore.ieee.org/abstract/document/11445074"
 venue: "ICCV 2025"
-summary: "ICCV 2025 的 affordance 论文，清单分组：Perception（Scope: Object；Perception Subcategory: Spatial · Generalizable）。"
+summary: "冻结的语言与三维特征通过中间层相互校准，用多视角分割信息提出几何约束的三维查询。"
 related:
   - ../entities/paper-affordance-learning-embodied-ai-survey.md
   - ../overview/affordance-awesome-technology-map.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
 sources:
+  - ../../sources/papers/aff_source_glance_full.md
   - ../../sources/papers/affordance_awesome_glance-intermediate-connectors-and-geometric-priors-for.md
   - ../../sources/papers/affordance_awesome_catalog.md
   - ../../sources/repos/awesome-affordance-learning.md
-original: ../../sources/papers/affordance_awesome_glance-intermediate-connectors-and-geometric-priors-for.md
+original: ../../sources/papers/aff_source_glance_full.md
 ---
 
-# GLANCE
-
-**GLANCE: Intermediate Connectors and Geometric Priors for Language-Guided Affordance Segmentation on Unseen Object Categories**（ICCV 2025）收录于 [Awesome-Affordance-Learning](https://github.com/hq-King/Awesome-Affordance-Learning)，属于具身 AI affordance 学习综述的配套论文清单。本页是 **清单索引**：给出它在综述分类里的位置与原文入口，方法细节和量化结果请看原文。
+# GLANCE: Intermediate Connectors and Geometric Priors for Language-Guided Affordance Segmentation on Unseen Object Categories / 用中间连接器与几何先验做语言引导的未见类别可供性分割
 
 ## 一句话定义
 
-GLANCE: Intermediate Connectors and Geometric Priors for Language-Guided Affordance Segmentation on Unseen Object Categories——在清单中归入 **Perception（Scope: Object；Perception Subcategory: Spatial · Generalizable）**（清单未附方法摘要，此处不替原文概括贡献）。
+冻结的语言与三维特征通过中间层相互校准，用多视角分割信息提出几何约束的三维查询。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| Affordance | Action possibility (Gibson) | 环境/物体对 agent 提供的可交互机会 |
-| HOI | Human-Object Interaction | 人–物交互，常作 affordance 监督来源 |
-| VLM | Vision-Language Model | 视觉–语言模型，用于 affordance 推理与接地 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
+| --- | --- | --- |
+| Affordance | Action possibility | 对象或环境在给定条件下可支持的交互 |
+| RGB-D | Red–Green–Blue and Depth | 同时包含彩色和深度的观测 |
+| IoU | Intersection over Union | 预测区域和标注区域交并比 |
 
 ## 为什么重要
 
-- 综述把 affordance 学习拆成感知、推理、引导动作三段（见 [综述实体页](../entities/paper-affordance-learning-embodied-ai-survey.md)），本条目是其中一段的代表文献之一。
-- 可顺着 [技术地图](../overview/affordance-awesome-technology-map.md) 的同分组条目横向阅读同方向工作。
+在对象类别未见时，语言模型辨认“能做什么”和定位到具体三维区域是两类不同的错误。
 
-## 核心信息
+## 核心机制（方法）
 
-| 字段 | 内容 |
-|------|------|
-| 出处 | ICCV 2025 |
-| 方法名（清单标注） | GLANCE |
-| 分组 1 | Perception · Scope: Object；Perception Subcategory: Spatial · Generalizable |
-| 论文 | <https://ieeexplore.ieee.org/abstract/document/11445074> |
-
-## 核心机制（归纳）
-
-清单只给出标题、出处与分类标签，**没有**方法摘要。本页不凭标题推测网络结构或训练细节；需要机制与实验请读 [原文](https://ieeexplore.ieee.org/abstract/document/11445074)。
-
-### 清单定位与阅读导航
+CMC 让冻结的点云分支和语言分支之间交换特征。GAQG 从渲染的多视角区域取得几何候选，通过视图内与跨视图一致性筛选，并把候选映射至三维；掩膜解码结合查询与输入问题给出逐点定位。
 
 ```mermaid
 flowchart LR
-  LIST["Awesome-Affordance-Learning 清单<br/>分组: Perception · Scope: Object；Perception Subcategory:…"] --> NODE["GLANCE<br/>(ICCV 2025)<br/>(清单索引 · 细节以原文为准)"]
-  NODE --> MAP["Affordance 技术地图 · 综述页"]
-  NODE --> REL["manipulation / vla 延伸阅读"]
-  NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
+  N0["点云与语言"] --> N1
+  N1["跨模态中间层对齐"] --> N2
+  N2["多视图几何查询"] --> N3
+  N3["掩膜解码"]
 ```
 
-## 评测与指标
+## 实验与评测
 
-- 本页没有搬运原文的 benchmark 与实机指标；评测口径以 [原文](https://ieeexplore.ieee.org/abstract/document/11445074) 为准。
-- 综述本身不提供跨论文性能排名（见 [综述实体页](../entities/paper-affordance-learning-embodied-ai-survey.md)），不同设置下的数字不可直接比较。
+LASO 表 1：Seen mIoU 23.3，GEAL 为 22.0；Unseen mIoU 18.7，GEAL 为 16.7。在 Unseen 的 SIM 上为 0.532 对 0.567，并非所有指标均领先。
 
 ## 与其他工作对比
 
-- 本页不做与具体基线的数值对比；同分组横向对照见 [技术地图](../overview/affordance-awesome-technology-map.md)。
-- 若站内另有这篇的深读页，以那一页为准。
-
-## 结论
-
-**本页只提供「GLANCE」在 affordance 综述清单中的坐标与原文入口，不能替代原文。**
-
-- 可确证的只有标题、出处与分类标签；方法与结果未经本页核实。
-- 开源状态清单未标注，入库时未打开项目页核查，复现前请自行确认。
-- 要深读：从原文入手，再回综述实体页对照 perception → reasoning → action 的位置。
-
-## 源码运行时序图
-
-**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+表 3 中移除跨视图检查后 mIoU 从 23.3 降为 21.9；补充材料按问题类型展示结果，但不能据此推断任何新的动作词都可泛化。
 
 ## 工程实践
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+落地应固定多视图渲染协议、点云坐标和文本格式；先看几何候选找不找得到，再核对语言解码是否选对部位。
 
-## 常见误区与局限
+### 源码运行时序图
 
-1. 不要把分类标签当作论文结论；标签来自清单维护者的归类。
-2. 不要把本页当作方法证明；它只是清单入口。
+作者公开快照 README 未给完整复现说明；当前训练入口实际实例化 get_PointRefer，get_PointSAM 被注释，不把这些文件等同于论文完整组件或已跑通代码。
+
+```mermaid
+sequenceDiagram
+  participant P0 as 训练 CLI
+  participant P1 as 数据加载器
+  participant P2 as PointRefer 入口
+  participant P3 as 损失与评估
+  P0->>P1: 读取 YAML 与参数
+  P1->>P2: LangSHAPE 或 AffordQ 数据
+  P2->>P3: get_PointRefer 构建模型
+  P3->>P0: HM_Loss 与测试 evaluate
+```
+
+## 局限与适用边界
+
+未见类别设置并非无条件开放世界；三维掩膜也不是自动通过碰撞检查的机器人动作。
+
+## 结论
+
+冻结的语言与三维特征通过中间层相互校准，用多视角分割信息提出几何约束的三维查询。实际应用要独立检查论文的中间预测和最终动作，不能将二者当作同一验收指标。
 
 ## 关联页面
 
-- [Affordance 学习综述](../entities/paper-affordance-learning-embodied-ai-survey.md)
-- [Awesome-Affordance-Learning 技术地图](../overview/affordance-awesome-technology-map.md)
-- [manipulation.md](../tasks/manipulation.md)、[vla.md](../methods/vla.md)
+- [机器人操作任务](../tasks/manipulation.md)：补上区域感知到接触、规划和执行之间的环节。
+- [视觉语言动作模型](../methods/vla.md)：区分语义或部件预测，与能在时序闭环中执行的策略。
+- [可供性学习综述](paper-affordance-learning-embodied-ai-survey.md)。
+- [可供性技术地图](../overview/affordance-awesome-technology-map.md)。
 
 ## 参考来源
 
-- [`sources/papers/affordance_awesome_glance-intermediate-connectors-and-geometric-priors-for.md`](../../sources/papers/affordance_awesome_glance-intermediate-connectors-and-geometric-priors-for.md) — 本条目策展摘录
-- [`sources/papers/affordance_awesome_catalog.md`](../../sources/papers/affordance_awesome_catalog.md) — 列表总表
-- [`sources/repos/awesome-affordance-learning.md`](../../sources/repos/awesome-affordance-learning.md)
-- 论文：<https://ieeexplore.ieee.org/abstract/document/11445074>
+- [论文全文](https://openaccess.thecvf.com/content/ICCV2025/papers/Li_Intermediate_Connectors_and_Geometric_Priors_for_Language-Guided_Affordance_Segmentation_on_ICCV_2025_paper.pdf)；[原文与核对记录](../../sources/papers/aff_source_glance_full.md)。
+- [会议补充材料](https://openaccess.thecvf.com/content/ICCV2025/supplemental/Li_Intermediate_Connectors_and_ICCV_2025_supplemental.pdf)。
+- [作者仓库或项目页](https://github.com/Monoxide-Chen/GLANCE/tree/687285898c73b71cbe09f32c62ecf7206d161e0a)。
+- [原有策展索引](../../sources/papers/affordance_awesome_glance-intermediate-connectors-and-geometric-priors-for.md)（只用来保留分类和历史来源）。
 
 ## 推荐继续阅读
 
-- [Awesome-Affordance-Learning 仓库](https://github.com/hq-King/Awesome-Affordance-Learning)
-- [原文](https://ieeexplore.ieee.org/abstract/document/11445074)
+先从原文的实验协议复核上文对照，再用[可供性技术地图](../overview/affordance-awesome-technology-map.md)对照不同监督与输出模态。

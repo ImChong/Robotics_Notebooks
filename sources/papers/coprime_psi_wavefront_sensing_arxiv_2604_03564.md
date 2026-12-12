@@ -1,5 +1,10 @@
 # Coprime-PSI: Provable and Robust Wavefront Sensing via Self-Reference Interferometry
 
+- **原文固定版本：** [arXiv:2604.03564v1](https://arxiv.org/html/2604.03564v1)；HTML 快照 SHA-256 6c1bcfb2cab9e96b10c70d54c587637c37a60a4ca5f24d84221caeb03be1823b。
+- **通读：** 已完成
+- **核对范围：** v1 正文及补充，包含相位连通推导、模拟 Table 1、透镜/重对焦/散射样品原型 Figs. 6–9；核对官方模拟与恢复入口。
+- **核对发现：** 互质位移在文中测量图与边界设定下改善连通、缩短相位传播路径；有噪声时平滑/随机相位表现不同，实物图像不替代受控模拟 SNR 对照。
+
 > 来源归档（ingest）
 
 - **标题：** Provable and Robust Wavefront Sensing via Self-Reference Interferometry

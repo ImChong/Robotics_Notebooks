@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, whole-body-manipulation, contact, loco-manipulation, wearable, umi, diffusion-policy, unitree-g1, stanford, amazon, cmu]
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.12558"
 project_id: pantact
 project: https://pantact.github.io/
@@ -16,6 +16,7 @@ related:
   - ../methods/diffusion-policy.md
   - ./paper-humanoidumi.md
   - ./paper-loco-manip-07-wt-umi.md
+original: ../../sources/papers/pantact_arxiv_2610_12558.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
   - ../../sources/papers/pantact_arxiv_2610_12558.md
@@ -77,6 +78,8 @@ flowchart LR
 
 ## 实验与评测
 
+**原文口径：** 抓取并抱持在各 20 次真机运行中，Upper-Body IK 与 Sparse Contact Tracker 分别为 85% 和 80%。扫入并关柜不是简单的二元成功率：扫入按入箱物体计分、关柜按关闭比例给部分分，两阶段相乘。控制器接触距离是指令点到最近机器人表面的几何距离，不是力误差。
+
 | 任务 | 对应能力 | 方法 | 结果 |
 |------|----------|------|------|
 | Grasp-and-Embrace（20 次） | 臂支撑（非抓握） | Upper-Body IK | 85% |
@@ -131,6 +134,9 @@ Sweep-and-Stow 评分为扫入物体数量得分与柜门闭合得分之积；�
 训练数据先对齐至 60 Hz，再以 20 Hz 采样；策略以 10 Hz 预测动作块，调度器丢弃过期步骤并重采样至跟踪器 50 Hz。接触跟踪器训练时用 SONIC 仿真轨迹事后采样可达接触目标，不能将其视为直接从人体接触数据训练的底层控制器。
 
 ## 关联页面
+
+- [动作重定向流程](../methods/robot-motion-retargeting-workflow.md)
+- [对应任务：移动操作](../tasks/loco-manipulation.md)
 
 - [扩散策略](../methods/diffusion-policy.md) — 从接触条件生成和执行角度理解扩散策略分支。
 - [34 篇空间落地论文技术地图](../overview/embodied-station-34-papers-spatial-grounding-technology-map.md) — 本文所在盘点

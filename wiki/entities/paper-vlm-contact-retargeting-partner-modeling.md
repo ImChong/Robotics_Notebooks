@@ -4,7 +4,7 @@ tags:
   - paper
   - humanoid
 status: complete
-updated: 2026-10-31
+updated: 2026-12-12
 arxiv: "2610.28523"
 project_id: vlm-contact-retargeting-partner-modeling
 project: https://yutoshibata07.github.io/REACT/
@@ -13,6 +13,7 @@ related:
   - ../tasks/humanoid-locomotion.md
   - ../methods/reinforcement-learning.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
+original: ../../sources/papers/vlm-contact-retargeting-partner-modeling_arxiv_2610_28523.md
 sources:
   - ../../sources/papers/vlm-contact-retargeting-partner-modeling_arxiv_2610_28523.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
@@ -22,7 +23,7 @@ summary: "面向人形—人交互的 VLM 引导接触重定向与生成式伙�
 
 # 面向人形—人交互的 VLM 引导接触重定向与生成式伙伴建模
 
-**VLM 接触重定向**（*VLM-Guided Contact Retargeting and Generative Partner Modeling for Humanoid-Human Interaction*，[arXiv:2610.28523](https://arxiv.org/abs/2610.28523)）收录于 senlanke「具身运控lab」10-19–10-23 前沿论文动态（人形/四足）。本页依据**周报条目 + arXiv 摘要页**整理，流程图依据论文方法部分（见参考来源），未逐页核对实验数字；指标与结论以论文为准。
+**VLM 接触重定向**（*VLM-Guided Contact Retargeting and Generative Partner Modeling for Humanoid-Human Interaction*，[arXiv:2610.28523](https://arxiv.org/abs/2610.28523)）收录于 senlanke「具身运控lab」10-19–10-23 前沿论文动态（人形/四足）。已按 [arXiv 2610.28523v1 全文](https://arxiv.org/html/2610.28523v1)核对方法、评测与适用边界。
 
 ## 一句话定义
 
@@ -68,7 +69,7 @@ flowchart TD
 | **作者（arXiv）** | Yuto Shibata, Kotaro Amaya, Kashu Yamazaki, Lalit Jayanti, Yoshimitsu Aoki, Mariko Isogawa, Katerina Fragkiadaki |
 | **机构（周报所述，未逐条核实）** | 卡内基梅隆大学、庆应义塾大学、Keio AI Research Center |
 | **arXiv 评论栏** | CoRL2026, project page: this https URL |
-| **开源** | arXiv 摘要页/评论给出项目页或外链（https://yutoshibata07.github.io/REACT/）；未发现代码仓库链接（2026-10-26） |
+| **公开实现** | 作者项目页已链接 [REACT-HHI](https://github.com/YutoShibata07/REACT-HHI)，但仓库根仅 assets 与 README，未见可运行训练、推理或部署源码。 |
 | **周报所述创新点** | 先由 VLM 识别语义接触并进行接触保持重定向，再将可访问伙伴真值的特权教师蒸馏为仅使用机载深度的学生；通过生成式伙伴状态预测处理视野外和遮挡人体。 |
 
 ### arXiv 摘要节选（英文原文）
@@ -77,9 +78,11 @@ flowchart TD
 
 ## 源码运行时序图
 
-**不适用**：arXiv 摘要页/评论给出项目页或外链（https://yutoshibata07.github.io/REACT/）；未发现代码仓库链接，无可对齐的官方代码流程。
+**不适用。** 作者项目页已链接 [REACT-HHI](https://github.com/YutoShibata07/REACT-HHI)，但仓库根仅 assets 与 README，未见可运行训练、推理或部署源码。 无可核对的训练或运行时序。
 
 ## 实验与评测
+
+**原文口径：** 表 4 以每类各 10 次、每类独立学生合计 31/50。握手和击掌按手靠近至约 15 cm 判定，其他动作要求靠近并完成指定接触，不能视为同一种接触精度。附录 A 的连续三次拥抱仅是一次展示；附录 B 的技能选择不能替代表 4 的逐项评测。
 
 - 周报与摘要给出的数字/场景已写入上表「创新点」与摘要节选；其余实验细节、基线与成功率定义请回到论文正文。
 - 读法：先对齐任务设定、传感器与成功定义（仿真/真机），再解读 headline 数字，勿跨论文直接比较。
@@ -89,17 +92,28 @@ flowchart TD
 | 维度 | 读法 |
 |------|------|
 | **同周对照** | 见 [人形/四足周报技术地图](../overview/senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map.md)，按方向浏览同期论文 |
-| **开源状态** | arXiv 摘要页/评论给出项目页或外链（https://yutoshibata07.github.io/REACT/）；未发现代码仓库链接 |
+| **公开实现** | 作者项目页已链接 [REACT-HHI](https://github.com/YutoShibata07/REACT-HHI)，但仓库根仅 assets 与 README，未见可运行训练、推理或部署源码。 |
+
+## 工程实践
+
+作者项目页已链接 [REACT-HHI](https://github.com/YutoShibata07/REACT-HHI)，但仓库根仅 assets 与 README，未见可运行训练、推理或部署源码。
 
 ## 结论
 
 **面向人形—人交互的 VLM 引导接触重定向与生成式伙伴建模。**
 
-1. 本页是入库级摘要，复现前请核对论文正文、附录与代码仓库。
+1. 本文区分仿真评测、真机展示与可执行发布；未复现作者实验。
 2. 指标须连同实验条件解读。
 3. 关注 arXiv 版本更新与代码发布。
 
+## 局限与风险
+
+表 4 以每类各 10 次、每类独立学生合计 31/50。握手和击掌按手靠近至约 15 cm 判定，其他动作要求靠近并完成指定接触，不能视为同一种接触精度。附录 A 的连续三次拥抱仅是一次展示；附录 B 的技能选择不能替代表 4 的逐项评测。
+
 ## 关联页面
+
+- [动作重定向流程](../methods/robot-motion-retargeting-workflow.md)
+- [对应任务：移动操作](../tasks/loco-manipulation.md)
 
 - [senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map](../overview/senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map.md)
 - [humanoid-locomotion](../tasks/humanoid-locomotion.md)

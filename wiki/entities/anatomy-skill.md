@@ -21,6 +21,8 @@ sources:
   - ../../sources/repos/anatomy.md
   - ../../sources/sites/anatomy.md
 summary: "Anatomy（wheresryan22）：Claude Code 技能，把技术原理编成可交互的等轴测机械插图，输出 SVG/HTML/React，可选 WebGL，3D 动作模式为 beta；它是解释图工具，不是制造级 CAD。"
+original:
+  - ../../sources/repos/anatomy.md
 ---
 
 # Anatomy
@@ -39,7 +41,7 @@ summary: "Anatomy（wheresryan22）：Claude Code 技能，把技术原理编成
 | CAD | Computer-Aided Design | 制造与几何设计工具；Anatomy 不生成可制造 CAD 真值 |
 | CLI | Command-Line Interface | 通过 `npx skills add` 安装 Skill 的命令行入口 |
 
-## 它解决什么问题
+## 为什么重要
 
 技术说明经常只能用方框和箭头描述结构，读者仍要自行想象部件怎样运动。Anatomy 让 Claude 为一项原理构造一个“会工作的机器”作为解释载体：例如用锁芯说明条件匹配、用带滑台和测头的量具表现测量过程，再把运动、数值与部件关系画在同一幅插图里。
 
@@ -57,7 +59,7 @@ summary: "Anatomy（wheresryan22）：Claude Code 技能，把技术原理编成
 | **安装** | `npx skills add wheresryan22/anatomy -g -a claude-code` |
 | **构建环境** | Node.js 20.10+；核心 Kit 使用内置模块，无需安装额外 npm 依赖 |
 
-## 工作流程
+## 流程总览
 
 ```mermaid
 flowchart LR
@@ -140,6 +142,9 @@ sequenceDiagram
 图依据：anatomy@1482e84，读过 `README.md`、`SKILL.md`（工作流与 Setup 表）、`examples/push-button/build.mjs`（前 60 行）；`scripts/capture.mjs` 仅检索了入口与 Chrome 查找段；`kit/audit.mjs`、`scripts/lines.mjs` 的调用关系依据 `SKILL.md` 与 `README.md` 的描述，未读其源码。未运行代码。注意：图中「Claude」步骤由模型执行，构建与检查脚本本身不调用模型。
 
 ## 关联页面
+
+- [参数化 CAD 工作流](../methods/parametric-cad-workflow.md)：需要制造公差或装配验证时应回到尺寸约束与工程模型。
+- [Agent Skill 打包](../methods/agent-skill-packaging.md)：将来源、绘图工具与交付检查作为可复核技能封装。
 
 - [文字生成 CAD（Text-to-CAD）](../concepts/text-to-cad.md) — 区分说明插图与制造级几何。
 - [3D Gen Studio](./3dgenstudio.md) — 生成/编辑网格资产；Anatomy 的目标是解释图。

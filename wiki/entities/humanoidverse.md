@@ -30,6 +30,8 @@ summary: LeCAR-Lab HumanoidVerse 是人形多仿真器 RL 框架：simulator / t
 project_id: humanoidverse
 arxiv: '2508.16943'
 venue: '2025.08'
+original:
+  - ../../sources/repos/humanoidverse.md
 ---
 
 # HumanoidVerse（LeCAR-Lab）
@@ -132,6 +134,10 @@ sequenceDiagram
 | Python 环境 | IsaacGym 建议 3.8；IsaacSim/Genesis 建议 3.10（**分 conda 环境**，避免依赖冲突） |
 | Motion tracking / delta / 真机 | 在 [LeCAR-Lab/ASAP](https://github.com/LeCAR-Lab/ASAP) 扩展（本框架 README TODO 中 sim2sim 与 motion tracking 由 ASAP 落地） |
 
+## 局限与风险
+
+官方 README 列出各套独立依赖：IsaacGym Preview 4、Isaac Sim 4.2.0、Genesis 0.2.1。切换 Hydra 配置并不验证物理后端的接触、求解器、步长或性能等价。README 的 TODO 将通用 Sim-to-Sim / Sim-to-Real 以及 motion tracking 列为未完成；完整部署请按对应工作（例如 ASAP）的独立源码核查，而非把对比表的能力标签当作本仓实机验证。
+
 ## 结论
 
 **HumanoidVerse 的价值在「把 sim 后端从任务逻辑里拔出来」：同一 Hydra 训练入口跨 IsaacGym / IsaacSim / Genesis 切换，让 sim2sim 与后续 sim2real 实验共享配置与模块边界。**
@@ -179,6 +185,9 @@ sequenceDiagram
 - [Paper Notebooks 阅读进度（PROGRESS.md）](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)
 
 ## 关联页面
+
+- [腿足运动控制](../tasks/locomotion.md)：分别报告各后端的动作接口与步态评测条件。
+- [强化学习](../methods/reinforcement-learning.md)：先固定观测、奖励和算法设置，再比较后端差异。
 
 - [强化学习](../methods/reinforcement-learning.md) — 按环境、训练任务与优化器三部分阅读多仿真器架构。
 - [人形运动控制](../tasks/humanoid-locomotion.md) — 从下游行走和动作跟踪任务理解仿真器切换的用途。

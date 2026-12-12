@@ -2,7 +2,8 @@
 type: entity
 tags: [paper, 3d-generation, gaussian-splatting, tum]
 status: complete
-updated: 2026-09-19
+updated: 2026-12-12
+project_id: gaussiangpt
 arxiv: "2603.26661"
 venue: "ECCV 2026 Oral"
 code: https://github.com/nicolasvonluetzow/GaussianGPT
@@ -12,6 +13,7 @@ related:
   - ../entities/paper-sa-2605-20752-gaussiandream-a-feed-forward-3d-gaussian-world-m.md
   - ../entities/paper-sa-2603-12655-vggt-world-transforming-vggt-into-an-autoregress.md
   - ../entities/paper-sa-2412-04380-gaussianworld-gaussian-world-model-for-streaming.md
+original: ../../sources/papers/gaussiangpt_arxiv_2603_26661.md
 sources:
   - ../../sources/papers/gaussiangpt_arxiv_2603_26661.md
   - ../../sources/sites/gaussiangpt-project.md
@@ -106,6 +108,8 @@ flowchart LR
 
 ## 工程实践
 
+做对照时记下从真实或预处理高斯体裁切的区域、已知区域比例及补全目标。分别报告外观指标、几何分布和多样性，避免将一个综合排名解释为所有指标占优。
+
 | 项 | 建议 |
 |----|------|
 | 复现入口 | <https://github.com/nicolasvonluetzow/GaussianGPT> |
@@ -150,6 +154,8 @@ sequenceDiagram
 - AR 长序列采样成本随场景 token 数增长；大场景依赖 **分块 outpainting + tile 拼接**。
 
 ## 关联页面
+
+- [GenIA](./paper-genia-arxiv-2610-12388.md)：同属观测约束下的三维生成；它在推理时调整生成先验，与本页生成过程的训练设定分开比较。
 
 - [Generative World Models](../methods/generative-world-models.md)
 - [GaussianDream](../entities/paper-sa-2605-20752-gaussiandream-a-feed-forward-3d-gaussian-world-m.md)

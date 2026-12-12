@@ -1,5 +1,10 @@
 # OmniVTLA: Vision-Tactile-Language-Action Model with Semantic-Aligned Tactile Sensing
 
+- **原文固定版本：** [arXiv:2508.08706v3](https://arxiv.org/html/2508.08706v3)；HTML 快照 SHA-256 b317c2d562fb4b26bb69ad635fe47cb83b352403efe9b51c9820d9ac4b618035。
+- **通读：** 已完成
+- **核对范围：** v3 正文 §1–5、§6 附录、Tables 1–10 和引用，交叉核对作者项目页。
+- **核对发现：** Table 3 的夹爪 96.9%、Table 4 灵巧手 100%、Table 6 插入 83.3% 对应不同对象和测试。Table 8 的软体物品并非所有条件均最优，应结合夹爪宽度读变形代价；未运行真机。
+
 > 来源归档（ingest）
 
 - **标题：** OmniVTLA: Vision-Tactile-Language-Action Model with Semantic-Aligned Tactile Sensing

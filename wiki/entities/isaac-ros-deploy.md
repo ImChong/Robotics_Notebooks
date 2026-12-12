@@ -16,9 +16,13 @@ related:
 sources:
   - ../../sources/repos/isaac_ros_deploy.md
 summary: "Isaac ROS Deploy 用 ROS 2 包加载 LEAPP 策略 bundle，经 Triton 执行 ONNX 推理，将 policy 观测/动作项映射到 topic 或 ros2_control，并可选 SafetyController 门控后下发真机或仿真机器人。"
+original:
+  - ../../sources/repos/isaac_ros_deploy.md
 ---
 
 # Isaac ROS Deploy
+
+## 一句话定义
 
 **isaac_ros_deploy**（[NVIDIA-ISAAC-ROS/isaac_ros_deploy](https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_deploy)）是 NVIDIA **Isaac ROS** 家族中的 **神经网络策略部署** 组件：凡能导出为 **[LEAPP](https://nvidia-isaac.github.io/leapp/) bundle** 的控制策略（含 [Isaac Lab](https://isaac-sim.github.io/IsaacLab/) 强化学习策略、经 [gr00t-leapp-export](https://github.com/nvidia-isaac/gr00t-leapp-export) 的 VLA 等），都可在 **ROS 2 节点图** 或 **`ros2_control` 控制环** 内闭环运行。
 
@@ -121,6 +125,9 @@ sequenceDiagram
 - [NVIDIA-ISAAC-ROS/isaac_ros_deploy](https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_deploy)
 
 ## 关联页面
+
+- [机器人软件系统集成](../methods/robot-software-integration.md)：从控制接口约定到回退路径分开验收。
+- [机器人仿真系统集成](../methods/robot-simulation-integration.md)：仿真验证与实际执行时序分别记录。
 
 - [Isaac GR00T](./isaac-gr00t.md) — LEAPP 导出与 G1 真机参考流上游
 - [Isaac Lab](./isaac-lab.md) — RL 训练与 `leapp` 导出脚本目录

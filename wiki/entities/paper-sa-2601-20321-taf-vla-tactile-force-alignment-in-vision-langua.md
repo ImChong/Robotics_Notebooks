@@ -10,7 +10,8 @@ tags:
   - beihang
   - shanghaitech
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
+project_id: taf-vla
 arxiv: "2601.20321"
 venue: "arXiv 2026"
 summary: "TaF-VLA（arXiv:2601.20321，北航/上科大/BIGAI/HKU）：触觉–力对齐（非触觉–视觉）；TaF-Device 10M+ 帧 TaF-Dataset + TaF-Adapter VQ 对比学习；7 力敏感任务平均 +22%；mrHuangyz/TaF-VLA 部分开源。"
@@ -24,6 +25,7 @@ related:
   - ./paper-sparsh.md
   - ../overview/tactile-intelligence-nine-papers-map.md
   - ../overview/sun-awesome-touch-technology-map.md
+original: ../../sources/papers/taf_vla_arxiv_2601_20321.md
 sources:
   - ../../sources/papers/taf_vla_arxiv_2601_20321.md
   - ../../sources/sites/taf-vla-peilin.md
@@ -134,23 +136,7 @@ flowchart TB
 
 ## 源码运行时序图
 
-[`mrHuangyz/TaF-VLA`](https://github.com/mrHuangyz/TaF-VLA) 存在但 **训练/推理入口与权重发布不完整**（项目页 Code Coming soon）。预期三阶段管线：
-
-```mermaid
-sequenceDiagram
-  participant Dev as TaF-Device
-  participant DS as TaF-Dataset (HF)
-  participant Adp as TaF-Adapter 训练
-  participant Pol as TaF-VLA / DP / ACT
-  participant Robot as 真机
-
-  Dev->>DS: 同步 VBTS + F/T + 压力矩阵
-  DS->>Adp: 对比学习 + VQ 码本更新
-  Adp->>Pol: 力对齐 token 权重（checkpoint 待官方）
-  Pol->>Robot: interleave 进 language-action 流
-  Robot-->>Pol: 果冻/镊子/插入任务反馈
-  Note over Adp,Pol: 截至 2026-09-23：完整 train/eval 脚本与权重以官方更新为准
-```
+下文是根据原文的概念流程在「流程总览」的解释，不是经验证的可执行调用链。官方 [TaF-VLA 仓库](https://github.com/mrHuangyz/TaF-VLA) README 确认数据集发布入口；本次未复核核心训练及真机控制入口，不把通用 VLA 基座作为本论文源码。
 
 ## 局限与风险
 
@@ -158,6 +144,10 @@ sequenceDiagram
 - HF 数据集 **文件区可能未完全上传**；复现前核对实际上传状态。
 - TaF-Adapter 权重未官方 checkpoint；GitHub 与项目页开源状态不一致。
 - 7 任务仍属 representative set；跨 embodiment 需小量适应。
+
+## 工程实践
+
+把触觉图像、六轴力/力矩信号、机器人观测和动作对齐到一致时间轴后再判断失败类型。力/触觉双 VQ-VAE 的离散监督用于训练；策略不是把力回归值直接作为控制指令。作者仓库公开数据入口，数据发布与完整训练/真机控制源码发布分开判断。
 
 ## 关联页面
 

@@ -1,401 +1,401 @@
 节点路径	基线健康度	复核后健康度	处理状态	缺项掩码	可核验原因	归档证据或待核对入口
-wiki/entities/paper-egomatrix.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
-wiki/entities/paper-egophi.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-egomatrix.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/entities/paper-egophi.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-egothumb.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 wiki/entities/paper-egoxperience.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/ropedia_xperience_2_arxiv_2611_17060.md
-wiki/entities/paper-egr.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	
+wiki/entities/paper-egr.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	—
 wiki/entities/paper-elevate.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md、sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md
 wiki/entities/paper-embodied-at-sea.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
-wiki/entities/paper-embodied-manipulation-foundation-models-survey.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-embodied-multimodal-grounding-3dgs-mobile-manipulation.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-embodied-world-model-survey.md	2/3	3/3	已补至满分	0		
+wiki/entities/paper-embodied-manipulation-foundation-models-survey.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-embodied-multimodal-grounding-3dgs-mobile-manipulation.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-embodied-world-model-survey.md	2/3	3/3	已补至满分	0	—	—
 wiki/entities/paper-embodiedgpt.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_lumina_embodied_practice_part1_llm_planner_2026-09-20.md
 wiki/entities/paper-embodiedlab.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
-wiki/entities/paper-embodiedskills.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-embodiment-aware-heterogeneous-bimanual.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-embodiment-aware-reaction-selection.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-emerge-policy.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	
-wiki/entities/paper-eneas.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-energy-based-policy-orchestration.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-environment-edits-corrective-reward-learning.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-embodiedskills.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-embodiment-aware-heterogeneous-bimanual.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-embodiment-aware-reaction-selection.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-emerge-policy.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	—
+wiki/entities/paper-eneas.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-energy-based-policy-orchestration.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-environment-edits-corrective-reward-learning.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-eo1.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/lerobot.md
 wiki/entities/paper-epopt-robust-policies-model-ensembles.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/freedof_sim2real_44_catalog.md、sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
-wiki/entities/paper-epuck-value-of-information-communication.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-epuck-value-of-information-communication.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-equivdp3.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 wiki/entities/paper-erez-simulation-tools-comparison-icra-2015.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/freedof_sim2real_44_catalog.md、sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
-wiki/entities/paper-escape.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-esp-energy-score-policy.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
-wiki/entities/paper-esrp.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	
-wiki/entities/paper-event-action-recognition-multi-frame-mae.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-escape.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-esp-energy-score-policy.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/entities/paper-esrp.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	—
+wiki/entities/paper-event-action-recognition-multi-frame-mae.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-event2reward.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 wiki/entities/paper-eventsync.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
-wiki/entities/paper-evo-dexbench.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	
-wiki/entities/paper-evo-rl.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-evo-world-optical-flow-vla.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-evolution-humanoid-locomotion-control.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-evoscene-vla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-evperiscope.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-execution-horizon-vs-sampling-depth.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-evo-dexbench.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	—
+wiki/entities/paper-evo-rl.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-evo-world-optical-flow-vla.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-evolution-humanoid-locomotion-control.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-evoscene-vla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-evperiscope.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-execution-horizon-vs-sampling-depth.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-execution-logs-sway-vlm-judges.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 wiki/entities/paper-experience-based-feasibility-aware-generative.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
-wiki/entities/paper-explicit-friction.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践；未声明 original	
+wiki/entities/paper-explicit-friction.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践；未声明 original	—
 wiki/entities/paper-expressive-motion-behavior.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
-wiki/entities/paper-expressive-robotic-pianist.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-expressive-robotic-pianist.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-expressive-swarm-perceptual-gaps.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
-wiki/entities/paper-extracting-legged-locomotion-heuristics-rpc.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-extracting-legged-locomotion-heuristics-rpc.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-eysenbach-off-dynamics-rl.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/freedof_sim2real_44_catalog.md、sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
-wiki/entities/paper-facet-0.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-failbench.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	
-wiki/entities/paper-fast-ecot.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-fast-feature-field-f3.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-fast-plans-faithful-actions.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
-wiki/entities/paper-fast-vla-once-per-episode.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-fastharness-experience-driven-review-scheduling.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-fcts-failure-guided-curriculum.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
-wiki/entities/paper-fdm-forward-dynamics-models.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-facet-0.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-failbench.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/paper-fast-ecot.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-fast-feature-field-f3.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-fast-plans-faithful-actions.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/entities/paper-fast-vla-once-per-episode.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-fastharness-experience-driven-review-scheduling.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-fcts-failure-guided-curriculum.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/entities/paper-fdm-forward-dynamics-models.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-feature-level-lfd-prompt-detection-nao.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 wiki/entities/paper-feeling-through-the-load-compliant-quadruped.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 wiki/entities/paper-feijoa.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 wiki/entities/paper-fer-ros2-panda-stack.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、关联；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_video_contact_control_10_papers_2026-08-22.md
-wiki/entities/paper-fiatlux.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-fiber-action-aligned-latent-planning.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、局限；未声明 original	
+wiki/entities/paper-fiatlux.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-fiber-action-aligned-latent-planning.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、局限；未声明 original	—
 wiki/entities/paper-filter-aware-fine-tuning-for.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 wiki/entities/paper-fineart-vla.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、局限、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/lerobot.md
-wiki/entities/paper-fire-vla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-fire-vla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-fisrf.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 wiki/entities/paper-fit-mac.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
-wiki/entities/paper-fixanything.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、关联；未声明 original	
+wiki/entities/paper-fixanything.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、关联；未声明 original	—
 wiki/entities/paper-flapsim.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
-wiki/entities/paper-flashdrive-vla-autonomous-driving.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-flashdrive-vla-autonomous-driving.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-flatlab.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_9_papers_vla_predict_grasp_2026-08-24.md
 wiki/entities/paper-flexglue.md	2/3	2/3	已有缺口记录	12	归档明确标记未通读；status=draft 限分	sources/papers/flexglue.md#L15（归档记录：已查阅 arXiv v1 正文第 1–6 节、方法图 1/2、表 1–8、附录 B–G 的主要实验、训练设置与局限，并对 PDF 的模型架构、困难负例、匹配模式及训练损失图表做了视觉核验；尚未逐段完整审阅所有附录图像/表格及参考文献。）：归档明确标记未通读
-wiki/entities/paper-flexor-dynamic-spine-leg-synergy.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-flexor-dynamic-spine-leg-synergy.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-flore.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 wiki/entities/paper-flow-policies-skill-level-world-models.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
-wiki/entities/paper-flow-reversed-action-anchors.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-flow-reversed-action-anchors.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-flowbench.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
-wiki/entities/paper-flowhmr.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览；未声明 original	
+wiki/entities/paper-flowhmr.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览；未声明 original	—
 wiki/entities/paper-fluidic-body.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md
-wiki/entities/paper-fly-by-code-aerial-manipulation.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-flycns-connectome-communication.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-fmhp-quadruped-harmonic-policies.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-fmp-motion-priors.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践；未声明 original	
+wiki/entities/paper-fly-by-code-aerial-manipulation.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-flycns-connectome-communication.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-fmhp-quadruped-harmonic-policies.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-fmp-motion-priors.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践；未声明 original	—
 wiki/entities/paper-foci-policy.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
 wiki/entities/paper-focuspool.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
-wiki/entities/paper-focusvla-future-intent-view-routing.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-foldex-deformable-clothes-benchmark.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-foldnet-plus-plus.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-footquery-perceptive-humanoid-locomotion.md	1/3	1/3	待核对	6	缺阅读骨架：关联；未声明 original	
+wiki/entities/paper-focusvla-future-intent-view-routing.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-foldex-deformable-clothes-benchmark.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-foldnet-plus-plus.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-footquery-perceptive-humanoid-locomotion.md	1/3	1/3	待核对	6	缺阅读骨架：关联；未声明 original	—
 wiki/entities/paper-for-you-not-for-everyone.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 wiki/entities/paper-foragersim.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
-wiki/entities/paper-forca.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	
-wiki/entities/paper-force-aware-wheeled-leg-manip.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-forceldm.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-forcetwin.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-forceu-vla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-forcewam.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
-wiki/entities/paper-foretac.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
-wiki/entities/paper-foretime-vla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践；未声明 original	
-wiki/entities/paper-forge-humanoid-reduced-order-reference.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-forgetmimic.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-foundation-models-full-stack-transfer.md	1/3	3/3	已补至满分	0		
+wiki/entities/paper-forca.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限、继续阅读；未声明 original	—
+wiki/entities/paper-force-aware-wheeled-leg-manip.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-forceldm.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-forcetwin.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-forceu-vla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-forcewam.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/entities/paper-foretac.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/entities/paper-foretime-vla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践；未声明 original	—
+wiki/entities/paper-forge-humanoid-reduced-order-reference.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-forgetmimic.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-foundation-models-full-stack-transfer.md	1/3	3/3	已补至满分	0	—	—
 wiki/entities/paper-foundation4d.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/papers/foundation4d_arxiv_2610_30340.md#L10（归档记录：已核对摘要、方法与实验部分片段及项目页；全文尚未通读，需继续完成方法、实验、局限与附录的逐节核查。）：归档明确标记未通读
-wiki/entities/paper-fourier-transmission-error-compensation.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-fpsa-r2s2r.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-fourier-transmission-error-compensation.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-fpsa-r2s2r.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-fr-vla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
-wiki/entities/paper-frame-coded-legged-locomotion-noisy-terrain.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-frames-failure-recovery-loco-manip.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-frechet-forcing.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-frame-coded-legged-locomotion-noisy-terrain.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-frames-failure-recovery-loco-manip.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-frechet-forcing.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-freespeed.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
-wiki/entities/paper-freqfm-vla-flow-matching.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-freqfm-vla-flow-matching.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-frognano-4b-coding-agent.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/waytoagi_feishu_top_ai_papers_2026-09-07-09-13.md
 wiki/entities/paper-from-language-to-drives.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
-wiki/entities/paper-from-reasoning-to-action.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-from-reasoning-to-action.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-from-where-to-how.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
 wiki/entities/paper-frontier-llms-robocoliseum.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
-wiki/entities/paper-functional-slam.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	
+wiki/entities/paper-functional-slam.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
 wiki/entities/paper-functional-specialisation-bimanual.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 wiki/entities/paper-future-representation-distillation.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
-wiki/entities/paper-g1-compliant-surface-standup.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-g1-slope-adaptive-roofing-locomotion.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	
+wiki/entities/paper-g1-compliant-surface-standup.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-g1-slope-adaptive-roofing-locomotion.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
 wiki/entities/paper-ga-biped-slope-gait.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/genetic_algorithms_foundations.md
-wiki/entities/paper-gae-geometry-native-autoencoder.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-gains.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、关联；未声明 original	
-wiki/entities/paper-gait-dependent-load-carrying-quadruped.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-gala.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-gamehorizon-suite.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-gamescaling.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-gaussian-distillation-flow-policies.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-gaussian-is-enough-flow-matching-priors.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-gae-geometry-native-autoencoder.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-gains.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、关联；未声明 original	—
+wiki/entities/paper-gait-dependent-load-carrying-quadruped.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-gala.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-gamehorizon-suite.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-gamescaling.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-gaussian-distillation-flow-policies.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-gaussian-is-enough-flow-matching-priors.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-gaussiandream-plusplus.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md
-wiki/entities/paper-gaussianimate.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、工程实践；未声明 original	
+wiki/entities/paper-gaussianimate.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、工程实践；未声明 original	—
 wiki/entities/paper-gautier-khalil-inertial-parameter-identification-1988.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/freedof_sim2real_44_catalog.md、sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 wiki/entities/paper-gems.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
-wiki/entities/paper-generate-track-improve.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	
+wiki/entities/paper-generate-track-improve.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
 wiki/entities/paper-generative-image-dynamics.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_shenlan_cv_best_papers_2023_2026_labs.md
-wiki/entities/paper-genia-arxiv-2610-12388.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、核心原理／核心机制／方法栈／流程总览；未声明 original	
+wiki/entities/paper-genia-arxiv-2610-12388.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、核心原理／核心机制／方法栈／流程总览；未声明 original	—
 wiki/entities/paper-gensight.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
-wiki/entities/paper-geomem-vla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-geomem-vla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-geometric-abstraction-for-agentic-policies.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
-wiki/entities/paper-geovla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-geovla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-gestadapt.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/humanoid_motion_intelligence_day1_data_retargeting_2026_10_02.md
 wiki/entities/paper-gevers-identification-information-matrix-2009.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/freedof_sim2real_44_catalog.md、sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
-wiki/entities/paper-gg-nav-goal-grounding-cot.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-ghosttac.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	
-wiki/entities/paper-gift-intermediate-feature-training.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	
-wiki/entities/paper-gigabrain-0-7.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、关联；未声明 original	
-wiki/entities/paper-glamdring.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-global-style-transfer.md	2/3	3/3	已补至满分	0		
-wiki/entities/paper-globmp.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-glori-humanoid-loco-manipulation.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-glotouch-haptic-grasping.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-glst.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
-wiki/entities/paper-gm-loco.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-gg-nav-goal-grounding-cot.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-ghosttac.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/paper-gift-intermediate-feature-training.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/paper-gigabrain-0-7.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限、关联；未声明 original	—
+wiki/entities/paper-glamdring.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-global-style-transfer.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-globmp.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-glori-humanoid-loco-manipulation.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-glotouch-haptic-grasping.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-glst.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/entities/paper-gm-loco.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-gnn-transformer-escalator-anomaly.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/papers/gnn-transformer-escalator-anomaly.md#L5（归档记录：已核对会议目录、文章标题、作者及 DOI；未获得 ACM 全文或作者公开稿。）：归档明确标记未通读
-wiki/entities/paper-gnomon4d.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-go-with-the-track.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限、关联；未声明 original	
+wiki/entities/paper-gnomon4d.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-go-with-the-track.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限、关联；未声明 original	—
 wiki/entities/paper-goag.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_video_contact_control_10_papers_2026-08-22.md
-wiki/entities/paper-goal-images-are-control-targets.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-goaldex.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、继续阅读；未声明 original	
+wiki/entities/paper-goal-images-are-control-targets.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-goaldex.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、继续阅读；未声明 original	—
 wiki/entities/paper-golemo-neural-augmented-robot-simulation.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/freedof_sim2real_44_catalog.md、sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 wiki/entities/paper-gott-cross-embodiment-contact-primitive.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
-wiki/entities/paper-gpt-6-astra-embodied-intelligence.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-gpt-6-astra-embodied-intelligence.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-gpt-6-astra-tactile-correction.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 wiki/entities/paper-gpu-incremental-edt.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
-wiki/entities/paper-gradsplat.md	2/3	3/3	已补至满分	0		
-wiki/entities/paper-graft.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
-wiki/entities/paper-graphpoint.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-grid-general-robot-intelligence-development.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-grip.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-gripper-magbot.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-groot-drifting-action-head.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-groundanything.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-grounded-action-model-3d-grounding.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-grounded-dreamer.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-gradsplat.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-graft.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/entities/paper-graphpoint.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-grid-general-robot-intelligence-development.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-grip.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-gripper-magbot.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-groot-drifting-action-head.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-groundanything.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-grounded-action-model-3d-grounding.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-grounded-dreamer.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-gsbr.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
-wiki/entities/paper-gta-2.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-gta-2.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-guild.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
-wiki/entities/paper-gvla-gripper-aware-vla.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	
-wiki/entities/paper-gwm-first-principles.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践；未声明 original	
+wiki/entities/paper-gvla-gripper-aware-vla.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/paper-gwm-first-principles.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践；未声明 original	—
 wiki/entities/paper-gym-anything-for-robotics.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
-wiki/entities/paper-h2rbench.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
+wiki/entities/paper-h2rbench.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
 wiki/entities/paper-ha-dipo.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
-wiki/entities/paper-ha-liu-multiple-contact-fall-planning.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
+wiki/entities/paper-ha-liu-multiple-contact-fall-planning.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
 wiki/entities/paper-hand-visibility-detector.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_world_model_exec_10_papers_2026-08-19.md
-wiki/entities/paper-handedit.md	1/3	1/3	待核对	6	缺阅读骨架：局限；未声明 original	
+wiki/entities/paper-handedit.md	1/3	1/3	待核对	6	缺阅读骨架：局限；未声明 original	—
 wiki/entities/paper-handmimicx.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
-wiki/entities/paper-handprior-score-humanoid-dual-arm.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-harness-robotic-os-quadruped-inspection.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-handprior-score-humanoid-dual-arm.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-harness-robotic-os-quadruped-inspection.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-hatch.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
-wiki/entities/paper-havana.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-hc2robot-humanoid-parkour.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-havana.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-hc2robot-humanoid-parkour.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-head-cam-umi-glove.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
-wiki/entities/paper-hermite-curves-vla-trajectory-priors.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-hermite-curves-vla-trajectory-priors.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-heron-obstacle-aware-reachability-maps.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
-wiki/entities/paper-higennto-noise-space-optimization.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-hil-harc.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-higennto-noise-space-optimization.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-hil-harc.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-hilo-wam.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
-wiki/entities/paper-hint-robot-manipulation.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	
+wiki/entities/paper-hint-robot-manipulation.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
 wiki/entities/paper-hint2.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_9_papers_vla_predict_grasp_2026-08-24.md
-wiki/entities/paper-hktex-heat-kernel-textures.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	
+wiki/entities/paper-hktex-heat-kernel-textures.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
 wiki/entities/paper-hlo-amp.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/papers/hlo_amp_arxiv_2611_05113.md#L10（归档记录：论文引言、方法、实验与部分附录；其余附录尚待逐项核对。）：归档明确标记未通读
-wiki/entities/paper-hm3d-m3.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
+wiki/entities/paper-hm3d-m3.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
 wiki/entities/paper-hm3d-ovon.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/lightorigins_lightnav_0_2026-09-01.md
-wiki/entities/paper-hmi-stack-of-tasks.md	2/3	3/3	已补至满分	0		
-wiki/entities/paper-holi-world.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要；未声明 original	
-wiki/entities/paper-holistic-biped-loco-manip.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-holo-m.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-hop-horizon-optimal-trajectory-planning.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、局限；未声明 original	
-wiki/entities/paper-hotice.md	1/3	1/3	待核对	6	缺阅读骨架：局限；未声明 original	
+wiki/entities/paper-hmi-stack-of-tasks.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-holi-world.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要；未声明 original	—
+wiki/entities/paper-holistic-biped-loco-manip.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-holo-m.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-hop-horizon-optimal-trajectory-planning.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、局限；未声明 original	—
+wiki/entities/paper-hotice.md	1/3	1/3	待核对	6	缺阅读骨架：局限；未声明 original	—
 wiki/entities/paper-hrl-energy-efficient-gait-adaptation-quadruped.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 wiki/entities/paper-hrl-stack-30-wholebodyvla.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/humanoid_rl_stack_42_catalog.md、sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md、sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 wiki/entities/paper-hrl-stack-33-ego-vision-world-model-for-humanoid.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_ai_lab_wam_motion_control_five_paths.md、sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md、sources/blogs/wechat_embodied_ai_lab_ego_9_papers_survey.md
 wiki/entities/paper-hrl-underactuated-biped-collision-free.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
-wiki/entities/paper-hs-ddp-legged.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-hsimul3r.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-hs-ddp-legged.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-hsimul3r.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-huge-humanoid-vla.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
-wiki/entities/paper-hui360.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-human-like-redundancy-resolution.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、局限；未声明 original	
-wiki/entities/paper-human-superior-colliculus-predictive-7t.md	1/3	1/3	待核对	14	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original；status=draft 限分	
+wiki/entities/paper-hui360.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-human-like-redundancy-resolution.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、局限；未声明 original	—
+wiki/entities/paper-human-superior-colliculus-predictive-7t.md	1/3	1/3	待核对	14	缺阅读骨架：为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original；status=draft 限分	—
 wiki/entities/paper-human-to-robot-transfer-via-vla-bridging.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
-wiki/entities/paper-humanclaw.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-humanoid-dodgeball-dynamic-obstacle-avoidance.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-humanoid-fly-inspired-rnn.md	1/3	1/3	待核对	6	缺阅读骨架：局限；未声明 original	
+wiki/entities/paper-humanclaw.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-humanoid-dodgeball-dynamic-obstacle-avoidance.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-humanoid-fly-inspired-rnn.md	1/3	1/3	待核对	6	缺阅读骨架：局限；未声明 original	—
 wiki/entities/paper-humanoid-footstep-planning-gcs.md	2/3	2/3	已有缺口记录	12	归档明确标记未通读；status=draft 限分	sources/papers/humanoid-footstep-planning-gcs-ral-2026.md#L16（归档记录：论文标题、作者、期刊、DOI 及第三方索引转载的摘要；KAIST 实验室官网与成员页（列明 Hyunseok Kim 博士候选人、Hae-Won Park 教授）。IEEE 全文未获取，方法正文、公式、实验表、补充材料及源码均未通读。）：归档明确标记未通读
-wiki/entities/paper-humanoid-horizon-long-horizon-loco-manipulation.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md、sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
-wiki/entities/paper-humanoid-loco-manipulation-survey.md	2/3	3/3	已补至满分	0		
+wiki/entities/paper-humanoid-horizon-long-horizon-loco-manipulation.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-humanoid-loco-manipulation-survey.md	2/3	3/3	已补至满分	0	—	—
 wiki/entities/paper-humanoidndm.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/papers/humanoidndm_arxiv_2610_34126.md#L9（归档记录：已核对摘要、方法、主要实验、结论和部分附录；全文及其余附录尚待完整复核。）：归档明确标记未通读
 wiki/entities/paper-humanoidtoolbench.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
-wiki/entities/paper-humanoidttt.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、工程实践；未声明 original	
+wiki/entities/paper-humanoidttt.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、工程实践；未声明 original	—
 wiki/entities/paper-humanoidumi.md	2/3	2/3	已有缺口记录	4	归档明确标记未通读	sources/papers/humanoidumi_arxiv_2606_27239.md#L3（归档记录：arXiv:2606.27239 官方页面已撤稿（withdrawn），无公开 PDF 或 HTML 正文可核对；仅保留既有摘要记录。）：归档明确标记未通读
-wiki/entities/paper-humaps4d.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	
-wiki/entities/paper-humimic-human-humanoid-interaction-video.md	2/3	3/3	已补至满分	0		
-wiki/entities/paper-humit-low-latency-whole-body-teleop.md	1/3	3/3	已补至满分	0		
-wiki/entities/paper-humoslope-physics-guided-slope-locomotion.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	
-wiki/entities/paper-hwam-humanoid-world-action-model.md	2/3	3/3	已补至满分	0		
+wiki/entities/paper-humaps4d.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/paper-humimic-human-humanoid-interaction-video.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-humit-low-latency-whole-body-teleop.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-humoslope-physics-guided-slope-locomotion.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/paper-hwam-humanoid-world-action-model.md	2/3	3/3	已补至满分	0	—	—
 wiki/entities/paper-hy-motion-1-0.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/hy_motion_arxiv_2512_23464.md、sources/repos/tencent_hunyuan_hy_motion_1_0.md
-wiki/entities/paper-i2o2i-nav.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
-wiki/entities/paper-i3l.md	1/3	1/3	待核对	6	缺阅读骨架：局限；未声明 original	
-wiki/entities/paper-ici-vla-spatiotemporal-icl.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-i2o2i-nav.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/entities/paper-i3l.md	1/3	1/3	待核对	6	缺阅读骨架：局限；未声明 original	—
+wiki/entities/paper-ici-vla-spatiotemporal-icl.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-iflax.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_iros_2026_awards_9_papers_2026-10-02.md
 wiki/entities/paper-igpc-object-aware-humanoid-interaction.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
-wiki/entities/paper-ihmc-fast-resilient-loco-manipulation.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-ihmc-fast-resilient-loco-manipulation.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-imagined-rollouts-kinematic-not-dynamic.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md
 wiki/entities/paper-imed-multi-endoscope-dataset.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
-wiki/entities/paper-imle-vla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-immiscible-diffusion-policy.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
-wiki/entities/paper-imp-act.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
-wiki/entities/paper-importance-sampling-pca-av-failures.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-in-context-world-model-dual-arm-garment.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-industrialvla-bench.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-inertia-mismatch.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-imle-vla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-immiscible-diffusion-policy.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/entities/paper-imp-act.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/entities/paper-importance-sampling-pca-av-failures.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-in-context-world-model-dual-arm-garment.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-industrialvla-bench.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-inertia-mismatch.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-inferring-soil-friction-angle-from-robot-foot-ground-force-histories.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
-wiki/entities/paper-infinova.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-infonce-geometry.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	
-wiki/entities/paper-inspect-view-selection.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-instant-episode-repetition.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-instantmimic.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-instruction2act.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、工程实践、局限；未声明 original	
-wiki/entities/paper-interaction-centric-gripper.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
+wiki/entities/paper-infinova.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-infonce-geometry.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/paper-inspect-view-selection.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-instant-episode-repetition.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-instantmimic.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-instruction2act.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、工程实践、局限；未声明 original	—
+wiki/entities/paper-interaction-centric-gripper.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
 wiki/entities/paper-interevolve.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
-wiki/entities/paper-intermash.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-internw0-physical-world-model.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-interventional-memory-evaluation-vla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-intermash.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-internw0-physical-world-model.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-interventional-memory-evaluation-vla.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-irasim.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md
-wiki/entities/paper-irwoz-2.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	
-wiki/entities/paper-isomorphic-teleop-skill-routing-humanoid.md	1/3	3/3	已补至满分	0		
-wiki/entities/paper-iterative-gumbel-planning.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-jamb-bimanual-diffusion.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-jepa-policy.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-irwoz-2.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/paper-isomorphic-teleop-skill-routing-humanoid.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-iterative-gumbel-planning.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-jamb-bimanual-diffusion.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-jepa-policy.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-jeplo.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md
-wiki/entities/paper-jittervla-replay-benchmark.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-jittervla-replay-benchmark.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-just-between-us.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 wiki/entities/paper-k-aoi.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 wiki/entities/paper-kadian-sim2real-predictivity.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/freedof_sim2real_44_catalog.md、sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 wiki/entities/paper-kairos-pddl-planning-engine-orchestration.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
-wiki/entities/paper-kamino.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-kandinsky-6-video.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
+wiki/entities/paper-kamino.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-kandinsky-6-video.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
 wiki/entities/paper-keeping-contact.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
-wiki/entities/paper-keygen.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-khatib-sentis-ijhr-2004-whole-body-dynamic-behavior.md	1/3	1/3	待核对	6	缺阅读骨架：关联；未声明 original	
+wiki/entities/paper-keygen.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-khatib-sentis-ijhr-2004-whole-body-dynamic-behavior.md	1/3	1/3	待核对	6	缺阅读骨架：关联；未声明 original	—
 wiki/entities/paper-khosla-robot-dynamics-parameter-identification-1985.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/freedof_sim2real_44_catalog.md、sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
-wiki/entities/paper-kine2go.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	
+wiki/entities/paper-kine2go.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、核心原理／核心机制／方法栈／流程总览、工程实践、局限；未声明 original	—
 wiki/entities/paper-kinebench.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md
-wiki/entities/paper-kinematic-tactile-aligned-dexterous-retargeting.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-kinematic-tactile-aligned-dexterous-retargeting.md	1/3	3/3	已补至满分	0	—	—
 wiki/entities/paper-kineworld-action-induced-transport-fields.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
-wiki/entities/paper-kino.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	
-wiki/entities/paper-kintsugi-vla.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
-wiki/entities/paper-kirose.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-kiwi-kinematic-interface-wild.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-klasktron-il-adversarial-benchmark.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-klasktron.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-knowbody.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-kino.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/paper-kintsugi-vla.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/entities/paper-kirose.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-kiwi-kinematic-interface-wild.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-klasktron-il-adversarial-benchmark.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-klasktron.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-knowbody.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-knowing-where-to-look.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 wiki/entities/paper-kovalev-differentiable-simulation-locomotion-sysid.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/freedof_sim2real_44_catalog.md、sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 wiki/entities/paper-kpi.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 wiki/entities/paper-lala-world.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
-wiki/entities/paper-lamda-tsr.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-language-driven-robotic-qd.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	
-wiki/entities/paper-language-guided-representation-editing.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-language-of-deformation-semantic-failure-analysis.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-language-to-navigation-goals-rgbd.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-laparoscopic-state-to-vision-policy-distillation.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-lamda-tsr.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-language-driven-robotic-qd.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	—
+wiki/entities/paper-language-guided-representation-editing.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-language-of-deformation-semantic-failure-analysis.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-language-to-navigation-goals-rgbd.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-laparoscopic-state-to-vision-policy-distillation.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-latent-noise-representation-bridging.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md
-wiki/entities/paper-law.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-lcms2yield.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-leap-quadruped-active-perception.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-learned-speed-prior.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-learning-gravity-compensation.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-law.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-lcms2yield.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-leap-quadruped-active-perception.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-learned-speed-prior.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-learning-gravity-compensation.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-learning-to-be-different.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
-wiki/entities/paper-learning-to-compose.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-learning-to-jump-from-pixels.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-legged-robots-advances-challenges.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-legnav-calf.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-legs-to-wheels-mobile-base-humanoid-retargeting.md	2/3	3/3	已补至满分	0		
-wiki/entities/paper-lerr-nav-exploration-recovery-reminiscing.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-lewam.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-libero-perm-personalized-manipulation.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	
-wiki/entities/paper-lightsplat.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	
-wiki/entities/paper-lightweight-contact-feedback-teleop.md	1/3	3/3	已补至满分	0		
-wiki/entities/paper-lima-async-dual-system-wam.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-limbo-barrier-objectives-wbc.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-linear-representation-vla.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
-wiki/entities/paper-linkage-driven-humanoid-dexterous-hand.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-lit-latent-interface-training.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-live-thread-reconstruction-manipulation.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-livecook.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	
+wiki/entities/paper-learning-to-compose.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-learning-to-jump-from-pixels.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-legged-robots-advances-challenges.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-legnav-calf.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-legs-to-wheels-mobile-base-humanoid-retargeting.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-lerr-nav-exploration-recovery-reminiscing.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-lewam.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-libero-perm-personalized-manipulation.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	—
+wiki/entities/paper-lightsplat.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/paper-lightweight-contact-feedback-teleop.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-lima-async-dual-system-wam.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-limbo-barrier-objectives-wbc.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-linear-representation-vla.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/entities/paper-linkage-driven-humanoid-dexterous-hand.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-lit-latent-interface-training.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-live-thread-reconstruction-manipulation.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-livecook.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
 wiki/entities/paper-lla-mppi-legged-adaptive-wbc.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 wiki/entities/paper-llm-guided-planar-loco-manipulation-quadruped.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 wiki/entities/paper-llm-p.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_lumina_embodied_practice_part1_llm_planner_2026-09-20.md
-wiki/entities/paper-llm-stl-quadruped-locomotion.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-llm-stl-quadruped-locomotion.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-lmm-direct-robot-control.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
-wiki/entities/paper-loadnav-load-aware-quadruped-navigation.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-local-solution-repair-mapd.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-locateanything.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-loco-manip-161-024-unitracker.md	1/3	3/3	已补至满分	0		
-wiki/entities/paper-loco-manip-161-039-hmc.md	2/3	3/3	已补至满分	0		
-wiki/entities/paper-loco-manip-161-097-harmon.md	2/3	3/3	已补至满分	0		
+wiki/entities/paper-loadnav-load-aware-quadruped-navigation.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-local-solution-repair-mapd.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-locateanything.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-loco-manip-161-024-unitracker.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-loco-manip-161-039-hmc.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-loco-manip-161-097-harmon.md	2/3	3/3	已补至满分	0	—	—
 wiki/entities/paper-loco-manip-161-104-safeflow.md	1/3	1/3	待核对	6	缺阅读骨架：关联；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/papers/humanoid_loco_manip_161_catalog.md
 wiki/entities/paper-loco-manip-161-126-n126.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md、sources/papers/humanoid_loco_manip_161_catalog.md
-wiki/entities/paper-loco-manip-161-157-refine-dp.md	2/3	3/3	已补至满分	0		
-wiki/entities/paper-locopilot-bilateral-teleop-loco-manipulation.md	1/3	3/3	已补至满分	0		
-wiki/entities/paper-locowm.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-loco-manip-161-157-refine-dp.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-locopilot-bilateral-teleop-loco-manipulation.md	1/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-locowm.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-logiv.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 wiki/entities/paper-long-wam-scaling-context.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践、继续阅读；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/lerobot.md
 wiki/entities/paper-look-before-you-leap.md	1/3	1/3	待核对	6	缺阅读骨架：为什么重要、工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_lumina_embodied_practice_part1_llm_planner_2026-09-20.md
-wiki/entities/paper-loopermuscle.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-loopwam.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
-wiki/entities/paper-lp-acrl-scaling-rough-terrain-locomotion.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-lucida-r2s.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-lunadrive.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-ly-gwm-robocasa-human300.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-m4world.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-loopermuscle.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-loopwam.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/entities/paper-lp-acrl-scaling-rough-terrain-locomotion.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-lucida-r2s.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-lunadrive.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-ly-gwm-robocasa-human300.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-m4world.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-mabel.md	1/3	1/3	已有缺口记录	14	缺阅读骨架：工程实践、局限；归档明确标记未通读；status=draft 限分	sources/papers/mabel_arxiv_2611_04083.md#L21（归档记录：已查阅论文摘要及部分正文，方法、实验和局限尚待通读。）：归档明确标记未通读
 wiki/entities/paper-machine-zygote.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md
-wiki/entities/paper-mallinson-one-sided-fluxes.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	
-wiki/entities/paper-mamba-smolvla-expert.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-mambaact.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-maniskillformer.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-maniunit.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
-wiki/entities/paper-map-wam.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-mapo-motion-tracking.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-mallinson-one-sided-fluxes.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
+wiki/entities/paper-mamba-smolvla-expert.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-mambaact.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-maniskillformer.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-maniunit.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/entities/paper-map-wam.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-mapo-motion-tracking.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-maskillblender.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
-wiki/entities/paper-mate-virtual-teleop.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-mavp.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-mechanical-intelligence-info-theory.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-megovista.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践；未声明 original	
+wiki/entities/paper-mate-virtual-teleop.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-mavp.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-mechanical-intelligence-info-theory.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-megovista.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践；未声明 original	—
 wiki/entities/paper-memforest.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
-wiki/entities/paper-memoreval-embodied-memory-modality.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-mend.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
+wiki/entities/paper-memoreval-embodied-memory-modality.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-mend.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
 wiki/entities/paper-mesa.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
-wiki/entities/paper-metric-similarity-analysis.md	2/3	3/3	已补至满分	0		
-wiki/entities/paper-mevion.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要；未声明 original	
-wiki/entities/paper-mhpc.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-metric-similarity-analysis.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-mevion.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要；未声明 original	—
+wiki/entities/paper-mhpc.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-microsaccade-inspired-event-camera.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_shenlan_scirobotics_china_top3_2026-07-02.md
-wiki/entities/paper-microsplat.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-midas-minimal-data-vla-adaptation.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
-wiki/entities/paper-mimicagent.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-mimicall.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践；未声明 original	
+wiki/entities/paper-microsplat.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-midas-minimal-data-vla-adaptation.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
+wiki/entities/paper-mimicagent.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-mimicall.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义、为什么重要、工程实践；未声明 original	—
 wiki/entities/paper-mimicx.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
-wiki/entities/paper-mind-incremental-grounding.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
-wiki/entities/paper-mind-the-context.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-mind-the-phase-effective-rank-legged-locomotion.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-minerva-libero.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	
+wiki/entities/paper-mind-incremental-grounding.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
+wiki/entities/paper-mind-the-context.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-mind-the-phase-effective-rank-legged-locomotion.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-minerva-libero.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览；未声明 original	—
 wiki/entities/paper-mini-cheetah-platform.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/repos/cheetah-software.md
 wiki/entities/paper-minimalist-compliance-control.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_shenlan_realab_14_papers_2026.md
 wiki/entities/paper-minimalist-vision-freeform-pixels.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_shenlan_cv_best_papers_2023_2026_labs.md
-wiki/entities/paper-miniwam-compact-future-targets.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-mirage-davinci-surgical-navigation.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-mistypilot.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	
-wiki/entities/paper-mmau.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	
+wiki/entities/paper-miniwam-compact-future-targets.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-mirage-davinci-surgical-navigation.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-mistypilot.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	—
+wiki/entities/paper-mmau.md	1/3	1/3	待核对	6	缺阅读骨架：一句话定义；未声明 original	—
 wiki/entities/paper-mobiagent-dual-loop-self-improvement.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
 wiki/entities/paper-model-informed-safe-reinforcement-learning.md	2/3	2/3	待核对	4	未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
-wiki/entities/paper-modex.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	
+wiki/entities/paper-modex.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	—
 wiki/entities/paper-modpack.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_shenlan_realab_14_papers_2026.md
-wiki/entities/paper-moeco.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-moeco.md	2/3	2/3	待核对	4	未声明 original	—
 wiki/entities/paper-molmospaces-commonsense.md	1/3	1/3	待核对	6	缺阅读骨架：工程实践、局限；未声明 original	已有带完成标记的附件，仅供确认是否为该节点原文：sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
-wiki/entities/paper-momad.md	2/3	2/3	待核对	4	未声明 original	
-wiki/entities/paper-momentum-control-hierarchical-id.md	2/3	3/3	已补至满分	0		
-wiki/entities/paper-monocular-depth-estimation-survey.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	
-wiki/entities/paper-moreflow-motion-retargeting-flow.md	2/3	3/3	已补至满分	0		
-wiki/entities/paper-morphology-aware-retargeting-wheeled-humanoid.md	2/3	2/3	待核对	4	未声明 original	
+wiki/entities/paper-momad.md	2/3	2/3	待核对	4	未声明 original	—
+wiki/entities/paper-momentum-control-hierarchical-id.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-monocular-depth-estimation-survey.md	1/3	1/3	待核对	6	缺阅读骨架：核心原理／核心机制／方法栈／流程总览、工程实践；未声明 original	—
+wiki/entities/paper-moreflow-motion-retargeting-flow.md	2/3	3/3	已补至满分	0	—	—
+wiki/entities/paper-morphology-aware-retargeting-wheeled-humanoid.md	2/3	3/3	已补至满分	0	—	—

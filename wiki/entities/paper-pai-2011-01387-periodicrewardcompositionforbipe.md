@@ -2,43 +2,41 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper, paper]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-12
 arxiv: "2011.01387"
-summary: "Siekmann et al. Periodic reward composition: gaits (standing/walking/running/hopping/galloping/skipping) are each learned by separate single-gait policies and transferred sim-to-real on Cassie; one multi-gait policy covers only the two-beat gaits plus standing (ICRA 2021; per arXiv:2011.01387v2 §V)."
+summary: "用概率相位掩码调节足部接触力与摆动足速度的惩罚。为左右腿发送相位偏移和时间参数，同一个条件策略能描述不同步态，不用跟踪固定关节示范。"
 related:
-  - ../entities/awesome-physical-ai-natnew.md
+  - ../methods/reinforcement-learning.md
+  - ../methods/sim2real-transfer-workflow.md
   - ../overview/awesome-physical-ai-technology-map.md
   - ../tasks/locomotion.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/papers/primary_pai_2011_01387.md
   - ../../sources/papers/pai_awesome_2011_01387_periodic-reward-composition-for-bipe.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original:
+  - ../../sources/papers/primary_pai_2011_01387.md
 ---
 
-# Periodic Reward Composition for Bipedal Gaits
-
-**Periodic Reward Composition for Bipedal Gaits** 收录于 awesome-physical-ai（natnew）**第 201/384** 条，分组 **Locomotion / Key Papers**。本页是 **清单索引**：给出它在清单中的位置与官方入口，细节以官方文档 / 原文为准。
+# Periodic Reward Composition for Bipedal Gaits · 周期奖励组合：同一个策略生成多种 Cassie 步态
 
 ## 一句话定义
 
-Siekmann et al. Periodic reward composition: gaits (standing/walking/running/hopping/galloping/skipping) are each learned by separate single-gait policies and transferred sim-to-real on Cassie; one multi-gait policy covers only the two-beat gaits plus standing (ICRA 2021; per arXiv:2011.01387v2 §V).
+用概率相位掩码调节足部接触力与摆动足速度的惩罚。为左右腿发送相位偏移和时间参数，同一个条件策略能描述不同步态，不用跟踪固定关节示范。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| PAI | Physical AI | 具身/物理智能策展主题 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| RFM | Robotics Foundation Model | 机器人基础模型 |
-| Sim2Real | Simulation to Real | 仿真到真机迁移 |
+| 缩写或术语 | 含义 |
+|---|---|
+| PPO | Proximal Policy Optimization，近端策略优化 |
+| GRF | Ground Reaction Force，地面反作用力 |
 
 ## 为什么重要
 
-- Siekmann et al. Periodic reward composition: gaits (standing/walking/running/hopping/galloping/skipping) are each learned by separate single-gait policies and transferred sim-to-real on Cassie; one multi-gait policy covers only the two-beat gaits plus standing (ICRA 2021; per arXiv:2011.01387v2 §V).
-- 想横向对照同一分组的其他工作，可以从 [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md) 逐条展开。
-- 两份清单合并去重：同一条目只有这一页，出处见下方「参考来源」。
+把步态定义放在足间相位和物理接触上，不必为每个目标速度重新采集参考关节轨迹。
 
 ## 流程总览
 
@@ -58,79 +56,47 @@ flowchart TD
     EXP -.-> TP["多步态训练：变化相位占比，另加 transition penalties"]
 ```
 
-图依据：论文 §III（RL 框架、周期奖励组合、步态描述）与 §IV Method（网络与动作空间、状态空间、奖励、动力学随机化、PPO 训练）及 Fig.1 / Fig.3 / Fig.4。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 201/384 |
-| 分组 | Locomotion / Key Papers |
-| 来源清单 | natnew |
-| 主链接 | <https://arxiv.org/abs/2011.01387> |
-| arXiv | 2011.01387 |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Siekmann et al. Periodic reward composition: gaits (standing/walking/running/hopping/galloping/skipping) are each learned by separate single-gait policies and transferred sim-to-real on Cassie; one multi-gait policy covers only the two-beat gaits plus standing (ICRA 2021; per arXiv:2011.01387v2 §V).
-
-本页不复述论文公式与完整实验表；工程落地请回到原文 / 项目页，并对照站内 VLA、Sim2Real 或任务页。
+图依据：周期奖励定义、Cassie 实验、步态相位表与讨论。这是论文方法图，不是源码运行时序图。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2011.01387) 为准。
-- 横向对照请回到 [技术地图](../overview/awesome-physical-ai-technology-map.md) 同分组条目。
+仿真展示多步态及相位条件切换，真实 Cassie 演示了若干所学动作；不要把所有模拟评测结论外推到不同地形或机型。
+
+## 工程实践
+
+先核对接触定义、足速度单位和左右相位方向；画出实测足力与步相叠图，比较同速度下的迈步周期和滑足，而不只看姿态视频。
+
+## 局限与复现状态
+
+论文引用的 cassie-mujoco-sim 是基础机器人模拟器，不等于论文完整训练入口；未声称已复跑。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比，只给出清单坐标。
-- 与站内 **深度论文实体** 的分界：深度页承载机构、实验表与源码运行时序；本页只承载清单导读锚点。同一 arXiv 若已存在深度页，应以深度页为准。
-- 两份同名清单可能对同一工作给出不同链接（项目页 / arXiv / GitHub）；以本页主链接与技术地图为准。
+不同于逐帧模仿跟踪，周期奖励按相位塑造接触和速度，不要求复制完整参考动作。
 
 ## 结论
 
-**这一页能给你的是「Periodic Reward Composition for Bipedal Gaits」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-1. **策展坐标** — 分组 **Locomotion / Key Papers**，来源 natnew。
-2. **适用边界** — 本页不能替代原文 PDF / 官方文档；开源状态以项目页实际链接为准。
-3. **以深读页为准** — 若站内已有这篇的深读页，以那一页为准；本页只是清单入口。
-4. **怎么深读** — 要深读这篇，建议直接从原文入手。
-
-## 源码运行时序图
-
-**不适用**（本页未逐仓核对 README 里的训练 / 推理入口；清单标注的仓库链接可能滞后，复现前请先打开项目页核对）。
-
-## 局限与风险
-
-- 不要把 Awesome 摘要当成完整方法证明或合规结论。
-- 同名 GitHub 仓（natnew vs aichr）条目链接可能不同；以本页主链接与技术地图为准。
-- 清单中的实验室 / 硬件 / 人物条目偶发链到错误 org，复现或引用前先打开官方页核对。
+相位提供可解释的步态先验，但不能推出不同地形或步态的泛化。
 
 ## 关联页面
 
-- [awesome-physical-ai（natnew）](../entities/awesome-physical-ai-natnew.md)
-- [awesome-physical-ai（aichr）](../entities/awesome-physical-ai-aichr.md)
-- [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md)
-- [Physical AI 策展清单对比](../comparisons/awesome-physical-ai-curated-lists.md)
-
-- [策略优化](../methods/policy-optimization.md)：了解策略训练目标。
-- [PPO](../methods/ppo.md)：用于理解策略更新的背景。
+- [Reinforcement Learning (RL, 强化学习)](../methods/reinforcement-learning.md)
+- [Sim-to-Real Transfer Workflow · Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)
+- [Awesome Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md)
+- [Locomotion](../tasks/locomotion.md)
+- [Sim2Real](../concepts/sim2real.md)
 
 ## 参考来源
 
-- [`sources/papers/pai_awesome_2011_01387_periodic-reward-composition-for-bipe.md`](../../sources/papers/pai_awesome_2011_01387_periodic-reward-composition-for-bipe.md) — 本条目策展摘录
-- [`sources/repos/awesome-physical-ai-union-catalog.md`](../../sources/repos/awesome-physical-ai-union-catalog.md) — 双清单并集目录
-- [sources/repos/awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
-- [sources/repos/awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
-- 主链接：<https://arxiv.org/abs/2011.01387>
-- 核对（2026-11-02）：对照 arXiv:2011.01387v2（正式题名 Sim-to-Real Learning of All Common Bipedal Gaits via Periodic Reward Composition，ICRA 2021）摘要、§V Single-Gait / Multi-Gait Policy Results 与结论：walking/running/hopping/galloping/skipping 各为单步态策略分别训练；单一多步态策略仅覆盖 two-beat 步态（及站立），skipping 不在其内，且同时变化 cycle offset 与 phase ratio 需加 transition penalties 才可训。已据此改写原「单一策略迁移 walking/hopping/skipping」。流程图无矛盾，未改。
-- [arXiv PDF](https://arxiv.org/pdf/2011.01387)：已通读方法部分（实验与附录以略读为准）：§III 周期奖励组合与步态描述、§IV 方法（网络/状态/奖励/随机化/PPO）、§V 实验结果开头（单步态与多步态）
+- [固定版本原文（PDF）](https://arxiv.org/pdf/2011.01387v2)
+- [原文核对记录](../../sources/papers/primary_pai_2011_01387.md)
+- [pai_awesome_2011_01387_periodic-reward-composition-for-bipe.md](../../sources/papers/pai_awesome_2011_01387_periodic-reward-composition-for-bipe.md)
+- [awesome-physical-ai-union-catalog.md](../../sources/repos/awesome-physical-ai-union-catalog.md)
+- [awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
+- [awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
 
 ## 推荐继续阅读
 
-- [natnew/awesome-physical-ai](https://github.com/natnew/awesome-physical-ai)
-- [aichr/awesome-physical-ai](https://github.com/aichr/awesome-physical-ai)
-- [原文 / 官方入口](https://arxiv.org/abs/2011.01387)
+- [原文摘要及版本记录](https://arxiv.org/abs/2011.01387v2)
+- [Reinforcement Learning (RL, 强化学习)](../methods/reinforcement-learning.md)
+- [Sim-to-Real Transfer Workflow · Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)

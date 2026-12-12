@@ -10,7 +10,8 @@ tags:
   - sjtu
   - paxini
 status: complete
-updated: 2026-10-06
+updated: 2026-12-12
+project_id: omnivtla
 arxiv: "2508.08706"
 venue: "arXiv 2025"
 summary: "OmniVTLA（arXiv:2508.08706，SJTU/Paxini）：ObjTac 135K 三模态 + SA-ViT 语义对齐 + dual-path encoder；夹爪 pick-place 96.9%、灵巧手 100%、peg 83.3%；ObjTac 已开源，代码 coming soon。"
@@ -25,6 +26,7 @@ related:
   - ./paper-forcevla.md
   - ../overview/tactile-intelligence-nine-papers-map.md
   - ../overview/sun-awesome-touch-technology-map.md
+original: ../../sources/papers/omnivtla_arxiv_2508_08706.md
 sources:
   - ../../sources/papers/omnivtla_arxiv_2508_08706.md
   - ../../sources/sites/objtac-omnivtla.md
@@ -160,6 +162,10 @@ sequenceDiagram
 - SA-ViT 权重未独立发布；复现 VTLA 需等官方代码。
 - ObjTac 文本描述质量与 VLA 指令分布耦合；下游任务迁移需验证。
 - **部分开源** — 勿误写为全栈已开源。
+
+## 工程实践
+
+部署或复现时应保留按对象和末端划分的试验记录。夹爪常规抓放、四指抓放、形状插入的成功率是不同试验；插入每种形状 10 次且允许重试，未见圆形不代表所有新任务。对于海绵、毛巾，把任务成功与最大夹爪宽度（间接反映挤压程度）一起报告。
 
 ## 关联页面
 

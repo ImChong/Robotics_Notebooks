@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,50 +10,38 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/pyorbbecsdk.md
+original:
+  - ../../sources/repos/pyorbbecsdk.md
 summary: "奥比中光 开源项目 pyorbbecsdk（SDK/驱动）：提供OrbbecSDK的Python绑定，便于快速构建深度感知、采集和标定工具。…"
 institutions:
   - orbbec
 ---
 
-# pyorbbecsdk
+# pyorbbecsdk｜奥比中光相机 Python 绑定
 
 ## 一句话定义
 
-**pyorbbecsdk** 是 [奥比中光](https://github.com/orbbec) 公开的 **SDK/驱动** 开源项目：提供OrbbecSDK的Python绑定，便于快速构建深度感知、采集和标定工具。
+Python 绑定接收 C++ SDK 的帧和采集配置。示例从深度帧取 `get_depth_scale()`，再处理和渲染；显示伪彩不是可直接用于计算的米制深度。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+SDK（Software Development Kit）：软件开发工具包。
 
 ## 为什么重要
 
-- 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第五层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
+在把硬件引入系统之前，先用厂商示例区分设备端、接口端和应用端的问题。
 
 ## 核心原理
 
-| 字段 | 内容 |
-|------|------|
-| 机构 | 奥比中光 |
-| 类别 | SDK/驱动 |
-| 官方组织 | https://github.com/orbbec |
+固定版本下的接口行为应与输入、输出及实际验证范围一起阅读。
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `pyorbbecsdk` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+保留原始深度与比例，单独检查尺寸与缺失像素，再用派生伪彩做可视化。记录 Python wheel、SDK 与设备固件版本。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+本次只核对 Python 示例及绑定入口；不将其推断为 C++ SDK 的同步实现或端到端性能。 本次为源码静态核对，未运行仿真或连接实机。
 
 ## 关联页面
 

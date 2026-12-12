@@ -1,5 +1,9 @@
 # Isaac ROS Deploy
 
+- **通读：** 已完成
+- **核对范围：** [官方仓库固定快照](https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_deploy/tree/7633a0449e61ba1e334b296fa564105476f8d6fa)；完整根 README、Apache-2.0 许可证、官方包总览正文。通读范围不包括全仓或第三方依赖，不宣称复现。
+- **本次原文复核：** 仓库列出 ROS topic 和 ros2_control 两条路径；支持 LEAPP 的部署并不表示任意 ONNX 可直接接入，观测和动作的命名、形状及映射须匹配。
+
 > 来源归档
 
 - **标题：** Isaac ROS Deploy

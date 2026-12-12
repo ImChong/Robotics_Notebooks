@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-12
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,50 +10,38 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/mecheye_ros2_interface.md
+original:
+  - ../../sources/repos/mecheye_ros2_interface.md
 summary: "梅卡曼德 开源项目 mecheye_ros2_interface（工程与工具）：为Mech-Eye工业3D相机提供ROS2接口，使机器人系统能够获取图像、深度和点云并接入感知与操作流程。…"
 institutions:
   - mech-mind
 ---
 
-# mecheye_ros2_interface
+# Mech-Eye ROS 2 Interface｜梅卡曼德相机服务接口
 
 ## 一句话定义
 
-**mecheye_ros2_interface** 是 [梅卡曼德](https://github.com/MechMindRobotics) 公开的 **工程与工具** 开源项目：为Mech-Eye工业3D相机提供ROS2接口，使机器人系统能够获取图像、深度和点云并接入感知与操作流程。
+ROS 2 封装从启动参数取得相机信息，经厂商 API 采集后对外提供服务及 ROS 图像/点云。扫描采集不是持续高频的视频流。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| SDK | Software Development Kit | 真机控制与状态读取接口 |
-| RL | Reinforcement Learning | 强化学习训练与策略优化 |
-| VLA | Vision-Language-Action | 视觉–语言–动作统一策略 |
-| Sim2Real | Simulation to Real | 仿真策略迁移真机 |
-| URDF | Unified Robot Description Format | 机器人描述与仿真资产 |
+SDK（Software Development Kit）：软件开发工具包。
 
 ## 为什么重要
 
-- 收录于 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 的 **第五层** 分组。
-- 与 [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md) 同源策展；本页为 **独立详情节点**，便于从公司清单跳到机制与入口说明。
+在把硬件引入系统之前，先用厂商示例区分设备端、接口端和应用端的问题。
 
 ## 核心原理
 
-| 字段 | 内容 |
-|------|------|
-| 机构 | 梅卡曼德 |
-| 类别 | 工程与工具 |
-| 官方组织 | https://github.com/MechMindRobotics |
+固定版本下的接口行为应与输入、输出及实际验证范围一起阅读。
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `mecheye_ros2_interface` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+按 `launch/start_camera.py` 的命名空间连接，先核对连接状态和响应里的 `error_code`，再查话题消息及其坐标系。源码里某些回调记录失败码后仍进入发布分支，不能以看到消息为成功。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+未启用实机验证；ROS 话题与回调本身不能证明深度、外参或同步精度。 本次为源码静态核对，未运行仿真或连接实机。
 
 ## 源码运行时序图
 

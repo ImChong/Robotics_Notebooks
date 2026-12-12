@@ -1,5 +1,10 @@
 # PanTact 论文来源归档
 
+- **通读：** 已完成
+- **核对范围：** [arXiv 2610.12558v1 正文](https://arxiv.org/html/2610.12558v1)：§1–7、附录 A–C 和图 4–7；HTML 快照 SHA-256 `bb4c0a98326d257090cc9ac75229cee26e4b5c5bfff820f2a8f35b100baf699a`。未运行仿真、训练或硬件。
+- **原文口径：** 抓取并抱持在各 20 次真机运行中，Upper-Body IK 与 Sparse Contact Tracker 分别为 85% 和 80%。扫入并关柜不是简单的二元成功率：扫入按入箱物体计分、关柜按关闭比例给部分分，两阶段相乘。控制器接触距离是指令点到最近机器人表面的几何距离，不是力误差。
+- **公开实现边界：** 论文结果不等同官方实现；项目页 Code 尚无实际入口。
+
 ## 元数据
 
 - **题目：** PanTact: Teaching Whole-Body Dexterity with a Wearable Contact Interface

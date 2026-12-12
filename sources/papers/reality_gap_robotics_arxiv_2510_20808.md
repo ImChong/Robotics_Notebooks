@@ -1,5 +1,10 @@
 # The Reality Gap in Robotics: Challenges, Solutions, and Best Practices
 
+- **原文固定版本：** [arXiv:2510.20808v1](https://arxiv.org/html/2510.20808v1)；HTML 快照 SHA-256 178bce210fe31a98181fdb14bf68a82c9d468c4371caf442707d7dfdf2f35544。
+- **通读：** 已完成
+- **核对范围：** v1 正文 §1–7、披露和参考文献；原站为综述索引，不作实现入口。
+- **核对发现：** §5 的差异指标与迁移性能指标不是同一观测，且策略在真实设备上可能触发未被仿真的安全机制。该文不提供自有训练/评估协议下的排行榜。
+
 > 来源归档（ingest 深读摘录）
 
 - **标题：** The Reality Gap in Robotics: Challenges, Solutions, and Best Practices

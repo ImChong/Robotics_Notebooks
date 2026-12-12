@@ -1,5 +1,10 @@
 # 双足整体 loco-manip（arXiv:2609.18930）
 
+- **通读：** 已完成
+- **核对范围：** [arXiv 2609.18930v1](https://arxiv.org/html/2609.18930v1) §I–V，表 I–III 和图 2–5及参考文献；HTML 快照 SHA-256 `81762a42ef29358024b024f735e662c682ed2a045420d3d23da4019e3ddaaa2b`。仅静态核对；未运行仿真、训练或真机。
+- **原文口径：** 对象是 TRON 1 双足底座加 ARX L5 手臂的单臂移动操作平台，而非双足双臂人形。Jetson 上的 FAST-LIO2 是定位输入；VR、扩散策略与脚本是同一接口的不同高层命令源，不是三种独立全身控制器或三组真机成功率。
+
+
 > 来源归档（paper）
 
 - **标题：** Learning Holistic Whole-Body Loco-Manipulation with a Bipedal Mobile Manipulator

@@ -1,5 +1,9 @@
 # Rerun
 
+- **通读：** 已完成
+- **核对范围：** [官方仓库固定快照](https://github.com/rerun-io/rerun/tree/e1c90c94c488e13793c256b416214cd03bb67f89)；完整根 README、ARCHITECTURE.md 和仓库双许可证文件。通读范围不包括全仓或第三方依赖，不宣称复现。
+- **本次原文复核：** SDK 的实体路径与时间线是不同维度；示例先为后续日志设置 frame timeline，再记录点数据。RRD、远程查看器和管理服务不要当作同一存储或授权边界。
+
 > 官方仓库归档
 
 - **标题：** Rerun

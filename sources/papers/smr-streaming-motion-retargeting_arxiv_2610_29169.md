@@ -1,5 +1,10 @@
 # SMR（arXiv:2610.29169）
 
+- **通读：** 已完成
+- **核对范围：** [arXiv 2610.29169v3 正文](https://arxiv.org/html/2610.29169v3)：§1–5、附录 A–C、表 1–5；HTML 快照 SHA-256 `1efb511cb3ab2ff7be45667cd47b0ec4fbc5f15ae4e65f2263d66eca5f594322`。未运行仿真、训练或硬件。
+- **原文口径：** 表 3 的 97.0% 来自 400 条动作使用同一冻结全身控制器的仿真闭环，不能归为流式网络单独执行率或真机成功率。50 Hz 输入下的 0.37 ms 是单帧模型步，不含动捕和控制。训练用特权物理专家可接收未来语义，因果约束只适用于部署重定向学生。
+- **公开实现边界：** 作者项目页已链接 [SMR](https://github.com/LogosIntelligenceLab/SMR)，仓库根为 docs、README 和 .gitignore，属展示站点而非可运行训练或控制实现。
+
 > 来源归档（paper）
 
 - **标题：** SMR: Learning Streaming Motion Retargeting for Humanoids from Human Semantic
