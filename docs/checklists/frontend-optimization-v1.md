@@ -442,3 +442,16 @@
 
 - [x] 修复 `docs/style.css` 中横向滚动并悬停/聚焦触发血缘追踪（`.co-subway-wrap.is-tracing .co-subway-node.is-path` 原 `z-index: 4` 与左侧固定标签列 `.co-subway-lane-head` 同级且文档序靠后）导致高亮节点压住标签列的问题：将 `.co-subway-node.is-path` 调整为 `z-index: 3`，严格保持 `edges (1) < node (2) < is-path (3) < lane-head (4) < corner (5)`；为 `.co-subway-wrap` 补充 `isolation: isolate`，`.co-subway-corner` / `.co-subway-lane-head` 改用逻辑属性 `inset-inline-start: 0`，`.co-subway-scroll` 补充 `scroll-padding-inline-start: var(--co-lane-w, 154px)` 避让键盘焦点滚入。
 - [x] 在 `tests/company-subway-roadmap.test.cjs` 增加 CSS 层叠顺序与粘性布局回归测试。
+
+## 2026-12-13 移动端纵深路线图节点点击浮窗修复
+
+- [x] **根因定位（`docs/main.js`）**：
+  - `renderRoadmapLearningTree` 对 Stage 1..N（及主路线后续阶段）与全局总览 `<dialog id="roadmap-ltree-map">` 节点采用按需懒挂载，节点未带 `.detail-inline-link` / `data-wiki-id`，而 `bindKnowledgeMapTapPreview` 仅绑定了首屏 `a.detail-inline-link`；
+  - `embedDepthRoadmapStageNodes` 与 `embedRoadmapStagesIntoMarkdownBody` 在 `#roadmapContent` 中生成的 `.roadmap-stage-kmap` 阶段小树未纳入 `bindKnowledgeMapTapPreview` 监听；
+  - `openMap()` 将 `#detail-inline-link-tooltip` 迁入 `#roadmap-ltree-map` 后，`mapEl` 点击监听未排除浮窗内部点击导致误关；
+  - `setupGraphHoverTooltip` 仅在初始化时静态读取 `(hover: none) and (pointer: coarse)`，缺少对 `(hover: none)` / `(pointer: coarse)` 单条件设备与 `touchstart` 的兜底，也未支持 `Escape` 关闭与切阶段关闭旧浮窗。
+- [x] **修复与回归测试**：
+  - `docs/main.js`：`roadmapLtreeNodeHtml` 直接输出 `data-wiki-id`；`bindKnowledgeMapTapPreview` 覆盖 `#roadmapKnowledgeMapTree`、`#roadmap-ltree-map` 与 `#roadmapContent` 内的 `a.roadmap-ltree-node`（正文普通链接保持直接跳转），支持 `resolveInlineLinkPage` 解析与 `ensureLinkGraphData` 异步补全徽标；`renderRoadmapLearningTree` 与 `renderRoadmapStageTrees` 在触屏点按时点亮树链并在浮窗收起（`rn-inline-tooltip-dismissed`）/ 切换阶段时同步清除高亮，`mapEl` 忽略浮窗内部点击；`setupGraphHoverTooltip` 动态判断触屏/粗指针、支持 `Escape` 关闭并补充底部安全区适配；
+  - `docs/style.css`：将全局总览触屏提示媒体查询放宽至 `@media (hover: none), (pointer: coarse)`，并将 `.graph-hover-tooltip` 最大宽度设为 `min(280px, calc(100vw - 32px))`；
+  - 新增 `tests/roadmap-mobile-node-tooltip.test.cjs` 覆盖 `coarse+no-hover`、`coarse-only`、混合触屏与桌面端鼠标/键盘交互。
+- [x] **验证**：`npx eslint docs/main.js tests/roadmap-mobile-node-tooltip.test.cjs`（0 error / 0 warning）、`npm run test:frontend`（328/328 通过）、`python3 -m unittest tests/test_roadmap_page.py`（11/11 通过），并通过 headless Chrome（`390×844` 触屏模拟）实测 `roadmap.html?id=roadmap-depth-vla`（Stage 0、懒挂载 Stage 1、全局总览弹窗、正文内嵌 Stage 1 小树、`.tt-link` 二次点击跳转）与 `roadmap-motion-control` 末尾懒挂载阶段均稳定弹出浮窗、不直接跳转。

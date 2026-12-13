@@ -4122,17 +4122,56 @@
     return found;
   }
 
+  function isMobilePointerDevice() {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+    return window.matchMedia('(hover: none) and (pointer: coarse)').matches ||
+      window.matchMedia('(hover: none)').matches ||
+      window.matchMedia('(pointer: coarse)').matches;
+  }
+
+  function isKnowledgeMapTouchTap(ev, hoverTip, getLastPointerType) {
+    if (ev && ev.pointerType === 'touch') return true;
+    if (hoverTip && hoverTip.isMobile) return true;
+    if (isMobilePointerDevice()) return true;
+    return typeof getLastPointerType === 'function' &&
+      getLastPointerType() === 'touch' &&
+      Boolean(ev && ev.detail !== 0);
+  }
+
+  function getPreviewHoverTip() {
+    return typeof globalNodeLinkPreviewState !== 'undefined' && globalNodeLinkPreviewState
+      ? globalNodeLinkPreviewState.hoverTip
+      : null;
+  }
+
+  function getPreviewLastPointerType() {
+    return typeof globalNodeLinkPreviewState !== 'undefined' && globalNodeLinkPreviewState
+      ? globalNodeLinkPreviewState.lastPointerType
+      : '';
+  }
+
   /**
    * 路线正文各阶段小树（主路线 L 层 / 纵深 Stage）：摆位、树边、悬停点亮与顶部知识地图单阶段视图同一套
    * （layoutRoadmapLearningStage / drawRoadmapLtreeEdges / traceRoadmapLtree），树边取站内互链。
    * 章节默认折叠，树宽为 0 时不画边，展开后由 ResizeObserver 补画。
    */
   function renderRoadmapStageTrees(trees) {
+    if (typeof renderRoadmapStageTrees._cleanup === 'function') {
+      renderRoadmapStageTrees._cleanup();
+      renderRoadmapStageTrees._cleanup = null;
+    }
     var wanted = {};
+    function clearAllStageTrees() {
+      trees.forEach(function (st) {
+        st.tree.classList.remove('is-tracing');
+        st.tree.querySelectorAll('.is-path').forEach(function (el) { el.classList.remove('is-path'); });
+      });
+    }
     trees.forEach(function (st) {
       placeRoadmapLtreeNodes(st.tree, st.nodes, layoutRoadmapLearningStage(st.items, {}));
       st.items.forEach(function (rid) { wanted[rid] = true; });
       function onHover(ev) {
+        if (isMobilePointerDevice() || getPreviewLastPointerType() === 'touch') return;
         var node = ev.target.closest ? ev.target.closest('.roadmap-ltree-node') : null;
         if (node) traceRoadmapLtree(st, roadmapLtreeChain(st.parent, Number(node.getAttribute('data-node'))));
       }
@@ -4140,10 +4179,18 @@
         st.tree.classList.remove('is-tracing');
         st.tree.querySelectorAll('.is-path').forEach(function (el) { el.classList.remove('is-path'); });
       }
+      function onTap(ev) {
+        if (!isKnowledgeMapTouchTap(ev, getPreviewHoverTip(), getPreviewLastPointerType)) return;
+        var node = ev.target.closest ? ev.target.closest('.roadmap-ltree-node') : null;
+        if (!node) return;
+        clearAllStageTrees();
+        traceRoadmapLtree(st, roadmapLtreeChain(st.parent, Number(node.getAttribute('data-node'))));
+      }
       st.tree.addEventListener('mouseover', onHover);
       st.tree.addEventListener('focusin', onHover);
       st.tree.addEventListener('mouseleave', clear);
       st.tree.addEventListener('focusout', clear);
+      st.tree.addEventListener('click', onTap);
     });
     function draw(st) {
       drawRoadmapLtreeEdges(st);
@@ -4158,6 +4205,13 @@
       resize.observe(st.tree);
       bindRoadmapLtreeMousePan(st.tree.parentNode);
     });
+    document.addEventListener('rn-inline-tooltip-dismissed', clearAllStageTrees);
+    document.addEventListener('rn-hide-inline-tooltip', clearAllStageTrees);
+    renderRoadmapStageTrees._cleanup = function () {
+      document.removeEventListener('rn-inline-tooltip-dismissed', clearAllStageTrees);
+      document.removeEventListener('rn-hide-inline-tooltip', clearAllStageTrees);
+      if (resize && typeof resize.disconnect === 'function') resize.disconnect();
+    };
     ensureLinkGraphData().then(function (gd) {
       var linked = roadmapLtreeLinkedPairs(gd, wanted);
       trees.forEach(function (st) {
@@ -4379,8 +4433,9 @@
     var nodeType = roadmapKmapNodeType(page, rid);
     var color = typeColors[nodeType] || typeColors[''] || '#64748b';
     var typeLabel = typeLabels ? typeLabels.formatChinese(nodeType || page.type || '') : '';
-    return '<a class="roadmap-ltree-node"' + (attrs || '') + ' href="' + escapeHtml(href) +
-      '" aria-label="' + escapeHtml(page.title || rid) + '" style="--tt-c:' + color + ';">' +
+    return '<a class="roadmap-ltree-node"' + (attrs || '') + ' data-wiki-id="' + escapeHtml(rid) +
+      '" href="' + escapeHtml(href) + '" aria-label="' + escapeHtml(page.title || rid) +
+      '" style="--tt-c:' + color + ';">' +
       '<span class="roadmap-ltree-node-name">' + escapeHtml(roadmapLtreeShortLabel(page, rid)) + '</span>' +
       '<span class="roadmap-ltree-node-type"><span class="roadmap-kmap-dot" aria-hidden="true"></span>' +
       escapeHtml(typeLabel) + renderHealthBar(page) + '</span></a>';
@@ -5110,6 +5165,8 @@
     }
 
     function select(stage) {
+      hideMapTooltip();
+      clearAllTraces();
       for (var t = 0; t < tabs.length; t++) {
         tabs[t].setAttribute('aria-pressed', String(t === stage));
       }
@@ -5161,7 +5218,7 @@
     }
 
     function onHover(ev) {
-      if (lastPointer === 'touch') return;
+      if (lastPointer === 'touch' || isMobilePointerDevice()) return;
       var node = ev.target.closest ? ev.target.closest('.roadmap-ltree-node') : null;
       var panel = ev.target.closest ? ev.target.closest('.roadmap-ltree-panel') : null;
       var gate = panel ? ev.target.closest('.roadmap-ltree-gate') : null;
@@ -5186,7 +5243,22 @@
       var btn = ev.target.closest
         ? ev.target.closest('.roadmap-ltree-tab, .roadmap-ltree-gate')
         : null;
-      if (!btn) return;
+      if (!btn) {
+        var nodeEl = ev.target.closest ? ev.target.closest('.roadmap-ltree-node') : null;
+        if (nodeEl && isKnowledgeMapTouchTap(ev, getPreviewHoverTip(), function () {
+          return getPreviewLastPointerType() || lastPointer;
+        })) {
+          var nodeStage = stages[Number(nodeEl.getAttribute('data-stage'))];
+          var nodeIdx = Number(nodeEl.getAttribute('data-node'));
+          if (nodeStage) {
+            clearAllTraces();
+            trace(nodeStage, roadmapLtreeChain(nodeStage.parent, nodeIdx), function (g) {
+              return (' ' + g.getAttribute('data-links') + ' ').indexOf(' ' + nodeIdx + ' ') !== -1;
+            });
+          }
+        }
+        return;
+      }
       var stage = Number(btn.getAttribute('data-stage'));
       select(stage);
       if (!btn.classList.contains('roadmap-ltree-gate')) return;
@@ -5209,6 +5281,8 @@
       ev.stopPropagation();
     }, true);
     mapEl.addEventListener('click', function (ev) {
+      var tooltipNode = document.getElementById('detail-inline-link-tooltip');
+      if (tooltipNode && tooltipNode.contains(ev.target)) return;
       if (ev.target.closest && ev.target.closest('[data-map-close]')) {
         closeMap();
         return;
@@ -5227,7 +5301,10 @@
       }
       var ovNode = ev.target.closest ? ev.target.closest('.roadmap-ltree-node') : null;
       if (ovNode) {
-        if (lastPointer === 'touch') {
+        if (isKnowledgeMapTouchTap(ev, getPreviewHoverTip(), function () {
+          return getPreviewLastPointerType() || lastPointer;
+        })) {
+          clearAllTraces();
           traceOverview(Number(ovNode.getAttribute('data-stage')), Number(ovNode.getAttribute('data-node')));
         }
         return;
@@ -5244,8 +5321,14 @@
       if ((tooltipNode && tooltipNode.contains(ev.target)) || (ev.target.closest && ev.target.closest('.roadmap-ltree-node'))) return;
       clearAllTraces();
     }
+    function onDocTouchStart() {
+      lastPointer = 'touch';
+    }
     function onDocPointerMove(ev) {
       if (ev.pointerType && ev.pointerType !== 'touch') lastPointer = ev.pointerType;
+    }
+    function onTooltipDismissed() {
+      clearAllTraces();
     }
     var refitQueued = false;
     function onWinResize() {
@@ -5259,7 +5342,9 @@
       });
     }
     document.addEventListener('pointerdown', onDocPointerDown, true);
+    document.addEventListener('touchstart', onDocTouchStart, { capture: true, passive: true });
     document.addEventListener('pointermove', onDocPointerMove, true);
+    document.addEventListener('rn-inline-tooltip-dismissed', onTooltipDismissed);
     window.addEventListener('resize', onWinResize);
     mapEl._destroy = function () {
       disconnectMapCloseObserver();
@@ -5267,7 +5352,9 @@
       mapOpenActive = false;
       if (mapEl.open && typeof mapEl.close === 'function') mapEl.close();
       document.removeEventListener('pointerdown', onDocPointerDown, true);
+      document.removeEventListener('touchstart', onDocTouchStart, true);
       document.removeEventListener('pointermove', onDocPointerMove, true);
+      document.removeEventListener('rn-inline-tooltip-dismissed', onTooltipDismissed);
       window.removeEventListener('resize', onWinResize);
       if (resize && typeof resize.disconnect === 'function') resize.disconnect();
     };
@@ -6848,7 +6935,13 @@
     var pinnedNode = null;
     var activeNode = null;
     var activeHtml = '';
-    var isMobile = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+    function detectMobilePointer() {
+      if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+      return window.matchMedia('(hover: none) and (pointer: coarse)').matches ||
+        window.matchMedia('(hover: none)').matches ||
+        window.matchMedia('(pointer: coarse)').matches;
+    }
 
     function applyPosition(ev) {
       if (!tooltipEl || !ev || !Number.isFinite(ev.clientX) || !Number.isFinite(ev.clientY)) return false;
@@ -6868,6 +6961,7 @@
     }
 
     function hideTooltip() {
+      var wasVisible = Boolean(pinnedNode || (tooltipEl && !tooltipEl.classList.contains('hidden')));
       pinnedNode = null;
       activeNode = null;
       activeHtml = '';
@@ -6877,12 +6971,21 @@
       tooltipEl.style.right = '';
       tooltipEl.style.bottom = '';
       tooltipEl.setAttribute('aria-hidden', 'true');
+      if (wasVisible && typeof document !== 'undefined' && typeof document.dispatchEvent === 'function' &&
+          typeof window !== 'undefined' && typeof window.CustomEvent === 'function') {
+        document.dispatchEvent(new window.CustomEvent('rn-inline-tooltip-dismissed'));
+      }
     }
 
     function showTooltip(ev, d, html, forcePin) {
       if (!tooltipEl) return;
-      var shouldPin = Boolean(isMobile || forcePin);
-      if (!shouldPin) {
+      var shouldPin = Boolean(detectMobilePointer() || forcePin);
+      if (shouldPin) {
+        if (d != null && activeNode === d && activeHtml === html &&
+            !tooltipEl.classList.contains('hidden') && tooltipEl.classList.contains('tt-pinned')) {
+          return;
+        }
+      } else {
         if (!ev || !Number.isFinite(ev.clientX) || !Number.isFinite(ev.clientY)) return;
         // 3D 地形鼠标在同节点内微移时复用已渲染内容，只更新位置
         if (d != null && activeNode === d && activeHtml === html &&
@@ -6904,6 +7007,7 @@
         tooltipEl.style.top = '';
         tooltipEl.style.right = '20px';
         tooltipEl.style.bottom = '20px';
+        tooltipEl.style.bottom = 'calc(20px + env(safe-area-inset-bottom, 0px))';
         pinnedNode = d;
         tooltipEl.classList.remove('hidden');
       } else {
@@ -6931,10 +7035,19 @@
       });
     }
 
+    if (tooltipEl && !tooltipEl.dataset.escBound && typeof document !== 'undefined') {
+      tooltipEl.dataset.escBound = '1';
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && pinnedNode) {
+          hideTooltip();
+        }
+      });
+    }
+
     function bindBlankDismiss(containerEl, nodeSelector) {
       if (window.RNGraphTooltip && window.RNGraphTooltip.bindBlankDismiss) {
         window.RNGraphTooltip.bindBlankDismiss(containerEl, {
-          get isMobile() { return isMobile || !!pinnedNode; },
+          get isMobile() { return detectMobilePointer() || !!pinnedNode; },
           getPinned: function () { return pinnedNode; },
           clearPin: function () { pinnedNode = null; },
           hide: hideTooltip
@@ -6945,7 +7058,7 @@
     function bindOutsideDismiss(containerEl, dismissRootEl) {
       if (window.RNGraphTooltip && window.RNGraphTooltip.bindOutsideDismiss) {
         window.RNGraphTooltip.bindOutsideDismiss(containerEl, {
-          get isMobile() { return isMobile || !!pinnedNode; },
+          get isMobile() { return detectMobilePointer() || !!pinnedNode; },
           getPinned: function () { return pinnedNode; },
           clearPin: function () { pinnedNode = null; },
           hide: hideTooltip
@@ -6954,7 +7067,7 @@
     }
 
     return {
-      isMobile: isMobile,
+      get isMobile() { return detectMobilePointer(); },
       show: showTooltip,
       move: moveTooltip,
       hide: hideTooltip,
@@ -7328,9 +7441,9 @@
     }
   }
 
-  // 触屏：路线页知识地图（含全局总览浮窗）节点点按弹出固定浮窗（再点同一节点收起），跳转交给浮窗里的 .tt-link
+  // 触屏 / 移动端：路线页知识地图（顶部单阶段、全局总览浮窗及正文阶段小树）节点点按弹出固定浮窗（再点同一节点收起），跳转交给浮窗里的 .tt-link
   function bindKnowledgeMapTapPreview(hoverTip, detailPages, getLastPointerType) {
-    var mapIds = ['roadmapKnowledgeMapTree', 'roadmap-ltree-map'];
+    var mapIds = ['roadmapKnowledgeMapTree', 'roadmap-ltree-map', 'roadmapContent'];
     var tapRoots = [];
     for (var i = 0; i < mapIds.length; i++) {
       var el = document.getElementById(mapIds[i]);
@@ -7339,34 +7452,52 @@
     if (!tapRoots.length) return;
 
     function bindTapRoot(mapEl) {
+      if (mapEl.dataset.kmapTapPreviewBound === '1') return;
+      mapEl.dataset.kmapTapPreviewBound = '1';
       mapEl.addEventListener('click', function (ev) {
         if (ev.defaultPrevented) return;
-        var link = ev.target.closest ? ev.target.closest('a.detail-inline-link') : null;
+        var link = ev.target.closest ? ev.target.closest('a.roadmap-ltree-node') : null;
         if (!link) return;
-        var isTouchTap = hoverTip.isMobile || (typeof getLastPointerType === 'function' && getLastPointerType() === 'touch' && ev.detail !== 0);
-        if (!isTouchTap) return;
+        if (!isKnowledgeMapTouchTap(ev, hoverTip, getLastPointerType)) return;
+        var pid = link.dataset.wikiId || extractNodeLinkId(link);
+        if (!pid) return;
+        var pagesPool = (typeof globalNodeLinkPreviewState !== 'undefined' && globalNodeLinkPreviewState.detailPages) || detailPages;
+        var resolved = resolveInlineLinkPage(pid, pagesPool, loadedPageCatalog);
+        var pageId = (resolved && resolved.id) || pid;
+        var page = (resolved && resolved.page) || (pagesPool && pagesPool[pid]) || {};
         ev.preventDefault();
         if (hoverTip.getPinned() === link) {
           hoverTip.clearPin();
           hoverTip.hide();
           return;
         }
-        hoverTip.show(ev, link, buildDetailInlineLinkTooltipHtml(link.dataset.wikiId, detailPages[link.dataset.wikiId] || {}), true);
+        link.classList.add('detail-inline-link');
+        link.dataset.wikiId = pageId;
+        if (page.path) link.dataset.wikiPath = page.path;
+        hoverTip.show(ev, link, buildDetailInlineLinkTooltipHtml(pageId, page), true);
+        ensureLinkGraphData().then(function () {
+          if (hoverTip.getPinned() !== link) return;
+          hoverTip.show(ev, link, buildDetailInlineLinkTooltipHtml(pageId, page), true);
+        }).catch(function () {});
       });
-      hoverTip.bindBlankDismiss(mapEl, 'a.detail-inline-link');
+      hoverTip.bindBlankDismiss(mapEl, 'a.roadmap-ltree-node');
     }
 
     for (var k = 0; k < tapRoots.length; k++) {
       bindTapRoot(tapRoots[k]);
     }
-    hoverTip.bindOutsideDismiss({
-      contains: function (target) {
-        for (var j = 0; j < tapRoots.length; j++) {
-          if (tapRoots[j].contains(target)) return true;
+    if (!hoverTip._kmapOutsideDismissBound) {
+      hoverTip._kmapOutsideDismissBound = true;
+      hoverTip.bindOutsideDismiss({
+        contains: function (target) {
+          for (var j = 0; j < mapIds.length; j++) {
+            var rootEl = document.getElementById(mapIds[j]);
+            if (rootEl && rootEl.contains(target)) return true;
+          }
+          return false;
         }
-        return false;
-      }
-    }, document.body);
+      }, document.body);
+    }
   }
 
   function ensureInlineLinkTooltipEl() {
@@ -7462,6 +7593,9 @@
     document.addEventListener('pointerdown', function (ev) {
       state.lastPointerType = ev.pointerType || '';
     }, true);
+    document.addEventListener('touchstart', function () {
+      state.lastPointerType = 'touch';
+    }, { capture: true, passive: true });
     document.addEventListener('pointermove', function (ev) {
       if (ev.pointerType && ev.pointerType !== 'touch') state.lastPointerType = ev.pointerType;
     }, true);
@@ -7471,10 +7605,8 @@
       state.hoverTip.hide();
     });
 
-    if (state.hoverTip.isMobile) return state;
-
     document.addEventListener('mouseover', function (ev) {
-      if (state.lastPointerType === 'touch') return;
+      if (state.hoverTip.isMobile || state.lastPointerType === 'touch') return;
       var link = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
       var pid = extractNodeLinkId(link);
       if (!pid) return;
@@ -7500,7 +7632,7 @@
     });
 
     document.addEventListener('mousemove', function (ev) {
-      if (state.lastPointerType === 'touch' || !state.activeLink) return;
+      if (state.hoverTip.isMobile || state.lastPointerType === 'touch' || !state.activeLink) return;
       var link = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
       if (link === state.activeLink) {
         state.lastMouseEvent = { clientX: ev.clientX, clientY: ev.clientY };
@@ -7544,6 +7676,10 @@
         marked.push(anchor);
       }
     }
+    if (state.hoverTip) {
+      // 触屏 / 混合屏触摸：正文内链点击直接跳转；路线页知识地图（含正文各阶段小树与全局总览）节点第一次点按只弹出浮窗，点浮窗里的链接再跳转
+      bindKnowledgeMapTapPreview(state.hoverTip, detailPages, function () { return state.lastPointerType; });
+    }
     if (!marked.length) return;
 
     detailLinkBridge.highlightBodyLink = function (path) {
@@ -7551,11 +7687,6 @@
         marked[k].classList.toggle('detail-inline-link-linked', !!path && marked[k].dataset.wikiPath === path);
       }
     };
-
-    if (state.hoverTip) {
-      // 触屏 / 混合屏触摸：正文内链点击直接跳转；路线页知识地图节点第一次点按只弹出浮窗，点浮窗里的链接再跳转
-      bindKnowledgeMapTapPreview(state.hoverTip, detailPages, function () { return state.lastPointerType; });
-    }
   }
 
   if (document.readyState === 'loading') {
