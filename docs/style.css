@@ -4258,7 +4258,7 @@ button.home-wiki-heatmap-cell.is-active {
 .roadmap-ltree-map-hint--touch {
   display: none;
 }
-@media (hover: none) and (pointer: coarse) {
+@media (hover: none), (pointer: coarse) {
   .roadmap-ltree-map-hint--mouse {
     display: none;
   }
@@ -5178,7 +5178,7 @@ button.home-wiki-heatmap-cell.is-active {
   background: rgba(22, 27, 34, 0.97);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
-  max-width: 280px;
+  max-width: min(280px, calc(100vw - 32px));
   max-height: 70vh;
   overflow-y: auto;
   pointer-events: none;
