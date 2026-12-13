@@ -5,9 +5,10 @@
 - **文章：** <https://mp.weixin.qq.com/s/9Gh-3hxglD2Zw30DCva1pQ>
 - **原项目：** <https://github.com/RealXiaoze/humanoid-motion-intelligence>
 - **归档依据：** 用户提供的 30 页 PDF；以下是跨主题索引和逐篇独立详情入口，不转录原文。
-- **独立文章节点：** [具身智能从入门到精通 Day 1：数据与重定向](../../wiki/overview/humanoid-motion-intelligence-day1-data-retargeting.md)
-- **核对范围：** 已核查并读取官方/仓库文档全文（https://github.com/RealXiaoze/humanoid-motion-intelligence，18942 字符）。
+- **核对范围：** 对照 30 页原刊打印版的标题、作者、日期、页序及首末正文。核对的是这篇公众号原文，不是系列 GitHub 首页或文中所引论文的全文。
 - **通读：** 已完成
+- **正文定位：** 第 1 页用 DexMV 引出视频到示范；第 2–5 页的 WHAM、TRAM 和 GVHMR 属于人体运动恢复；第 6–9 页区分关节映射、保持接触与动力学可行性；第 29–30 页的 EgoHTR 又把落脚参照接回实测地形。
+- **独立文章节点：** [具身智能从入门到精通 Day 1：数据与重定向](../../wiki/overview/humanoid-motion-intelligence-day1-data-retargeting.md)
 
 
 ## 主线

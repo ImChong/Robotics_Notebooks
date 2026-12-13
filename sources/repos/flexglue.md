@@ -25,3 +25,7 @@ README 提供 PyTorch 推理入口 `FlexGlue().match` 和 `match_pair`，支持 
 - https://colmap.github.io/features.html#flexglue
 
 官方仓库 README 的 Checklist 当前仍列训练和评测代码将后续发布；不能把可推理/可集成误写成完整训练复现已开源。
+
+## 2026-12-13 源码复核
+
+[固定提交 99920296](https://github.com/cvg/FlexGlue/tree/99920296d082c9405ebfd612d674efe288e74881) 的 `flexglue/flexglue.py` 保留 `match_pair`、`describe_inputs`、`decode_pair` 和关键点对应入口；`onnx/match_pair.py` 是独立示例。README 仍把 Glue Factory 训练/评测列为待发布。静态核对，不代表执行了模型或重建。

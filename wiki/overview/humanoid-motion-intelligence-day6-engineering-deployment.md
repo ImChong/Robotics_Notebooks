@@ -2,10 +2,11 @@
 type: overview
 tags: [overview, humanoid, sim2real, deployment]
 status: complete
-updated: 2026-10-07
+updated: 2026-12-13
 related:
   - ./humanoid-motion-intelligence-day5-world-models-decision.md
   - ../concepts/sim2real.md
+original: ../../sources/blogs/humanoid_motion_intelligence_day6_engineering_deployment_2026_10_07.md
 sources:
   - ../../sources/blogs/humanoid_motion_intelligence_day6_engineering_deployment_2026_10_07.md
 summary: "Day 6 导读：整理原文 29 项工作，逐项链接其独立详情节点。"
@@ -15,7 +16,7 @@ summary: "Day 6 导读：整理原文 29 项工作，逐项链接其独立详情
 
 > **文章节点**：Yuanxq（具身智能研究室）原文的站内导读。论文和项目各自链接到独立详情。
 
-## 一句话观点
+## 一句话定义
 
 工程部署把状态估计、仿真覆盖、推理时序、硬件差异和安全约束连成一个闭环；单项算法的提升必须在真机接口中验证。
 
@@ -28,7 +29,11 @@ summary: "Day 6 导读：整理原文 29 项工作，逐项链接其独立详情
 | Sim2Real | Simulation-to-Real | 从仿真训练或验证迁移至实体机器人。 |
 | RL | Reinforcement Learning | 使用奖励和交互数据优化策略行为。 |
 
-## 方法关系
+## 为什么重要
+
+部署失败往往跨越状态估计、控制接口和仿真模型。原文末尾强调保留接触、控制器版本和时间信息，便于复盘时辨别是哪一层出了问题。
+
+## 核心机制：方法关系
 
 ```mermaid
 flowchart LR
@@ -84,12 +89,22 @@ flowchart LR
 
 把方法的输入输出和时间接口写清，再验证感知、估计、规划、控制和安全约束能否共同闭环。
 
+## 工程实践：按正文复核
+
+同一轮部署保留状态时间戳、关节命令与反馈、接触判定和控制器版本；先做受控场景复核，再扩大验证范围。
+
+## 局限
+
+平台演示不等于长时间稳定性；不同平台的延迟、控制接口和硬件约束不能互相代替。
+
 ## 关联页面
 
 - [Day 5：世界模型与决策](./humanoid-motion-intelligence-day5-world-models-decision.md)
 - [Sim2Real](../concepts/sim2real.md)
 
 ## 参考来源
+
+- 原刊正文核对：第 1–3 页从传感时效和接触估计进入，列出接触辅助 InEKF 与操作空间控制；第 6–10 页串联控制、仿真差异和机器人平台；第 23–27 页收束到物理一致状态估计、迁移与工程记录。
 
 - [Day 6 原文与索引归档](../../sources/blogs/humanoid_motion_intelligence_day6_engineering_deployment_2026_10_07.md)
 - [humanoid-motion-intelligence 项目](https://github.com/RealXiaoze/humanoid-motion-intelligence)

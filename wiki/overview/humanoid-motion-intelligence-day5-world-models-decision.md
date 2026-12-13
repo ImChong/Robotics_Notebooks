@@ -2,10 +2,11 @@
 type: overview
 tags: [overview, humanoid, world-model, world-action-model]
 status: complete
-updated: 2026-10-07
+updated: 2026-12-13
 related:
   - ./humanoid-motion-intelligence-day4-loco-manipulation.md
   - ../concepts/whole-body-control.md
+original: ../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md
 sources:
   - ../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md
 summary: "Day 5 导读：整理原文 30 项工作，逐项链接其独立详情节点。"
@@ -15,7 +16,7 @@ summary: "Day 5 导读：整理原文 30 项工作，逐项链接其独立详情
 
 > **文章节点**：Yuanxq（具身智能研究室）原文的站内导读。论文和项目各自链接到独立详情。
 
-## 一句话观点
+## 一句话定义
 
 世界模型的控制价值取决于预测是否保留任务变化、能否约束可执行动作，以及新观测到来后能否及时修正。
 
@@ -28,7 +29,11 @@ summary: "Day 5 导读：整理原文 30 项工作，逐项链接其独立详情
 | VLA | Vision-Language-Action | 将视觉和指令映射到机器人动作。 |
 | MPC | Model Predictive Control | 滚动预测、执行短动作并依据新观测重规划。 |
 
-## 方法关系
+## 为什么重要
+
+原文区分「能预测」和「能利用预测做决策」。潜空间最重要的是保留对动作选择有用的信息，而不是只提高未来画面的观感。
+
+## 核心机制：方法关系
 
 ```mermaid
 flowchart LR
@@ -84,12 +89,22 @@ flowchart LR
 
 阅读世界模型工作时，检查预测中的状态变化如何约束动作，以及动作执行后如何用新观测修正计划。
 
+## 工程实践：按正文复核
+
+在同一组任务上分别测开环预测、闭环任务成功和超时；加入失败恢复案例，检查世界模型是否确实改变了动作选择。
+
+## 局限
+
+文章汇总的未来画面、离线评测和实体机器人结果不在同一协议内；单条演示不能验证长期闭环。
+
 ## 关联页面
 
 - [Day 4：移动操作](./humanoid-motion-intelligence-day4-loco-manipulation.md)
 - [全身控制](../concepts/whole-body-control.md)
 
 ## 参考来源
+
+- 原刊正文核对：第 1–3 页从预测误差与规划成本切入，并以 PlaNet、Dreamer 区分用潜状态搜索和用潜想象学习策略；第 18–20 页讨论失败恢复与执行修正；第 25–26 页收束到运行时决策，第 27 页为打印尾页。
 
 - [Day 5 原文与索引归档](../../sources/blogs/humanoid_motion_intelligence_day5_world_models_decision_2026_10_06.md)
 - [humanoid-motion-intelligence 项目](https://github.com/RealXiaoze/humanoid-motion-intelligence)
