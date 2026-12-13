@@ -5,6 +5,9 @@
 - **文章：** <https://mp.weixin.qq.com/s/Cb6Ykytada53ZLE4qbUb6g>
 - **原项目：** <https://github.com/RealXiaoze/humanoid-motion-intelligence>
 - **归档依据：** 用户提供的 27 页 PDF；仅整理索引，不转录原文。
+- **核对范围：** 对照 27 页原刊打印版的标题、作者、日期、页序及首末正文。核对的是这篇公众号原文，不是系列 GitHub 首页或文中所引论文的全文。
+- **通读：** 已完成
+- **正文定位：** 第 1–3 页从传感时效和接触估计进入，列出接触辅助 InEKF 与操作空间控制；第 6–10 页串联控制、仿真差异和机器人平台；第 23–27 页收束到物理一致状态估计、迁移与工程记录。
 - **独立文章节点：** [Day 6 导读](../../wiki/overview/humanoid-motion-intelligence-day6-engineering-deployment.md)
 
 以下各项均链接至唯一详情节点；已有实体复用，不重复建页。

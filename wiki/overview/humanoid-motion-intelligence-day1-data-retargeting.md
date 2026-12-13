@@ -2,11 +2,12 @@
 type: overview
 tags: [overview, humanoid, motion-retargeting, motion-capture, data-pipeline]
 status: complete
-updated: 2026-10-02
+updated: 2026-12-13
 related:
   - ./hub-motion-retargeting.md
   - ./hub-data-pipeline.md
   - ../concepts/motion-retargeting-pipeline.md
+original: ../../sources/blogs/humanoid_motion_intelligence_day1_data_retargeting_2026_10_02.md
 sources:
   - ../../sources/blogs/humanoid_motion_intelligence_day1_data_retargeting_2026_10_02.md
 summary: "《具身智能从入门到精通 Day 1：数据与重定向》的独立导读：按数据获取、动作重定向、交互修正与数据扩增组织原文 30 篇论文，并指向各自详情节点。"
@@ -16,7 +17,7 @@ summary: "《具身智能从入门到精通 Day 1：数据与重定向》的独�
 
 > **文章节点**：这是 [Yuanxq（具身智能研究室）的原文](https://mp.weixin.qq.com/s/9Gh-3hxglD2Zw30DCva1pQ)的站内导读。原文涉及的 **30 篇论文各有自己的详情页**；本页负责解释它们在数据链中的位置，不把文章当成其中任何一篇论文。
 
-## 一句话观点
+## 一句话定义
 
 从人类视频、动捕或遥操作得到的动作，必须经过时空恢复、跨本体重定向与接触/物理可行性检查，才能成为可靠的机器人训练数据；不同论文解决的是链上不同的误差来源。
 
@@ -29,7 +30,11 @@ summary: "《具身智能从入门到精通 Day 1：数据与重定向》的独�
 | HOI | Human-Object Interaction | 人与物体的接触及协同运动 |
 | WBT | Whole-Body Tracking | 用参考动作训练全身跟踪控制器 |
 
-## 数据链怎样读
+## 为什么重要
+
+原文把人体运动恢复、目标机重定向、物理修正和数据扩增拆成四步。定位误差时，先确定问题出在哪一步，不用下游跟踪成功率掩盖上游坐标或尺度错误。
+
+## 核心机制：数据链怎样读
 
 ```mermaid
 flowchart TB
@@ -105,6 +110,14 @@ flowchart TB
 
 这些是阅读与选型顺序，并非原文逐项实验对比；具体指标、机器人型号与代码可用性应以各论文详情页及其官方来源为准。
 
+## 工程实践：按正文复核
+
+同一段参考先检查坐标、单位和接触标记，再对目标机检查关节限位、足底滑移和穿透。
+
+## 局限
+
+人体姿态恢复精度不等于目标机能跟踪；EgoHTR 中仿真与真机展示是不同证据。
+
 ## 关联页面
 
 - [动作重定向知识链](./hub-motion-retargeting.md)
@@ -112,6 +125,8 @@ flowchart TB
 - [Motion Retargeting Pipeline](../concepts/motion-retargeting-pipeline.md)
 
 ## 参考来源
+
+- 原刊正文核对：第 1 页用 DexMV 引出视频到示范；第 2–5 页的 WHAM、TRAM 和 GVHMR 属于人体运动恢复；第 6–9 页区分关节映射、保持接触与动力学可行性；第 29–30 页的 EgoHTR 又把落脚参照接回实测地形。
 
 - [文章来源与 30 篇逐篇索引](../../sources/blogs/humanoid_motion_intelligence_day1_data_retargeting_2026_10_02.md)
 

@@ -5,6 +5,9 @@
 - **文章：** <https://mp.weixin.qq.com/s/_a3NsB4PTQW1gYVdyg857A>
 - **原项目：** <https://github.com/RealXiaoze/humanoid-motion-intelligence>
 - **归档依据：** 用户提供的 27 页 PDF；仅整理索引，不转录原文。
+- **核对范围：** 对照 27 页原刊打印版的标题、作者、日期、页序及首末正文。核对的是这篇公众号原文，不是系列 GitHub 首页或文中所引论文的全文。
+- **通读：** 已完成
+- **正文定位：** 第 1–3 页从预测误差与规划成本切入，并以 PlaNet、Dreamer 区分用潜状态搜索和用潜想象学习策略；第 18–20 页讨论失败恢复与执行修正；第 25–26 页收束到运行时决策，第 27 页为打印尾页。
 - **独立文章节点：** [Day 5 导读](../../wiki/overview/humanoid-motion-intelligence-day5-world-models-decision.md)
 
 以下各项均链接至唯一详情节点；已有实体复用，不重复建页。

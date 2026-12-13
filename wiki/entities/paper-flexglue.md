@@ -2,8 +2,8 @@
 type: entity
 project_id: flexglue
 tags: [paper, perception, computer-vision, feature-matching, eth, google, microsoft]
-status: draft
-updated: 2026-11-08
+status: complete
+updated: 2026-12-13
 original:
   - ../../sources/papers/flexglue.md
 arxiv: "2610.32976"
@@ -45,7 +45,7 @@ FlexGlue 用稠密图像上下文为稀疏查询点预测对应位置，同时�
 | 作者 | Philipp Lindenberger、Paul-Edouard Sarlin、Ondrej Miksik、Marc Pollefeys |
 | 机构 | 苏黎世联邦理工、谷歌、微软 Spatial AI Lab |
 | 代码 | [cvg/FlexGlue](https://github.com/cvg/FlexGlue)（推理代码与权重，MIT 许可） |
-| 核对范围 | 本次复查 arXiv v1 正文第 1–6 节、附录 B–G 的主要机制/实验/局限和代表性 PDF 图表，尚未逐段核读全部附录图像；源码对 PyTorch 与 COLMAP ONNX/C++ 入口做静态阅读，未运行 |
+| 核对范围 | 复核 arXiv v1 正文、附录 A–G 和图 8–14；静态复核 PyTorch 与 ONNX 入口，COLMAP 时序沿用归档的固定核对记录，未构建或运行 |
 
 ## 为什么重要
 
@@ -179,6 +179,11 @@ COLMAP 自己不使用原始关键点描述子匹配：`matches0` 的非负项�
 - **稀疏匹配器（LightGlue、LoMa）**：它们只在关键点位置聚合上下文，且受关键点重复性约束；FlexGlue 在稠密网格上聚合上下文，只在查询点读出，因此保留了离散轨迹，同时在室内场景和 HardMatch 上表现更好（论文 1、2、4.2 节）。附录 B.1 指出，稀疏匹配器的耗时随关键点数量呈二次增长，FlexGlue 只有读出部分随查询数线性增长。
 - **稠密与半稠密匹配器（RoMav2、EDM、MASt3R）**：稠密方法鲁棒且精确，但每个像素都要估计，耗时高；RoMav2 的耗时不随关键点数量变化，但固定开销大（图 5）。论文承认，在简单图像对上 RoMav2 的稠密精修更精确（局限一节）。
 - **消歧模型（DG、DG++）**：它们是匹配之后的独立步骤，DG++ 基于冻结的 MASt3R 增加轻量解码器。FlexGlue 在表 3 上的 AUROC 与之相当或更高，且吞吐约为 4 倍（论文贡献 (ii)）。DG++ 在 ViSym 上训练后，在 LaMAR-DG 上的 AUROC 从 78.6 降至 73.3（附录 C.2）。
+
+### 附录的失效证据
+
+- 附录 F 与图 11–12：粗网格对应误差并不独立；深度边界的匹配可能跨到另一表面。后段网络层和局部精修改善示例中的边缘，但没有消除这种误差。
+- 图 10、13、14：共视判断可减少不同场景间的伪连边，仍会在上下文不足或重复立面上连错。最后一页同时展示各方法都失败的样例、FlexGlue 改善的样例，以及 RoMa v2 成功而 FlexGlue 选错重复元素的样例；不能用挑选图估算失败率。
 
 ## 结论
 

@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, humanoid, locomotion, motion-prior, reinforcement-learning, perceptive-locomotion]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-13
 related:
   - ./hub-locomotion.md
   - ./hub-wbt.md
@@ -10,6 +10,7 @@ related:
   - ../concepts/terrain-adaptation.md
   - ../concepts/privileged-training.md
   - ./humanoid-motion-intelligence-day3-motion-tracking-wbc.md
+original: ../../sources/blogs/humanoid_motion_intelligence_day2_locomotion_motion_priors_2026_10_03.md
 sources:
   - ../../sources/blogs/humanoid_motion_intelligence_day2_locomotion_motion_priors_2026_10_03.md
 summary: "《具身智能从入门到精通 Day 2：运动控制与运动先验》的独立导读：按本体状态估计、感知行走、动作先验和技能调用组织原文 34 篇论文，每篇指向独立详情节点。"
@@ -19,7 +20,7 @@ summary: "《具身智能从入门到精通 Day 2：运动控制与运动先验�
 
 > **文章节点**：这是 [Yuanxq（具身智能研究室）的原文](https://mp.weixin.qq.com/s?__biz=Mzg5Mjc3MjA5Nw==&mid=2247502913&idx=1&sn=403b2a802ea3ced9af760794d3e2c8df)的站内导读。原文的 **34 篇论文各有自己的详情入口**；本页说明这些工作的关系，不把公众号文章当成其中任何一篇论文。
 
-## 一句话观点
+## 一句话定义
 
 腿式机器人先要从身体反馈中判断状态，再利用视觉为落脚做准备；运动先验与潜在技能则让自然动作成为可调用、可组合的能力。
 
@@ -34,7 +35,11 @@ summary: "《具身智能从入门到精通 Day 2：运动控制与运动先验�
 | ASE | Adversarial Skill Embeddings | 预训练可复用潜在技能空间，供高层任务调用 |
 | BFM | Behavior Foundation Model | 可经提示调用多种行为的人形行为基础模型 |
 
-## 阅读路线
+## 为什么重要
+
+原文把走稳和复用技能分开。RMA 的本体历史与感知行走的外部地形输入解决不同的信息缺口，动作先验则约束动作形态。
+
+## 核心机制：阅读路线
 
 ```mermaid
 flowchart TB
@@ -103,6 +108,14 @@ flowchart TB
 | World-Model-Augmented Visual Locomotion for Humanoids on Foothold-Constrained Terrain | [World-Model-Augmented Visual Locomotion for Humanoids on Foothold-Constrained Terrain](../entities/paper-wm-loco.md) | 用预测性记忆辅助踏石、楼梯和沟隙行走。 |
 | SOLO: Stable Omni-terrain Long-Horizon Perceptive Humanoid Locomotion | [SOLO: Stable Omni-terrain Long-Horizon Perceptive Humanoid Locomotion](../entities/paper-solo.md) | 把关键地形查询与长程误差归因用于感知行走。 |
 
+## 工程实践：按正文复核
+
+把同一地形分别放进仅本体和带地形观测的评测，区分落脚误差、姿态稳定和动作自然度。
+
+## 局限
+
+感知、跟踪和行为完成并非同一指标；论文各有机器人、地形和试验条件，不能把系列综述当作同协议排行榜。
+
 ## 关联页面
 
 - [Day 1：数据与重定向](./humanoid-motion-intelligence-day1-data-retargeting.md)
@@ -114,10 +127,12 @@ flowchart TB
 
 ## 参考来源
 
+- 原刊正文核对：第 1–5 页先讲状态不可直接观测及本体历史；第 10–13 页区分动作先验与可调用的行为表示；第 30–31 页用 SOLO 讨论长程感知行走，第 32 页为篇末导航。
+
 - [Day 2 文章来源索引](../../sources/blogs/humanoid_motion_intelligence_day2_locomotion_motion_priors_2026_10_03.md)
 
 
-## 系列后续
+## 推荐继续阅读：系列后续
 
 - [Day 3：动作跟踪与全身控制](./humanoid-motion-intelligence-day3-motion-tracking-wbc.md)
 - [Day 4：移动操作](./humanoid-motion-intelligence-day4-loco-manipulation.md)

@@ -5,10 +5,11 @@
 - **文章：** <https://mp.weixin.qq.com/s?__biz=Mzg5Mjc3MjA5Nw==&mid=2247502913&idx=1&sn=403b2a802ea3ced9af760794d3e2c8df>
 - **原项目：** <https://github.com/RealXiaoze/humanoid-motion-intelligence>
 - **归档依据：** 用户提供的 32 页 PDF；此处保留阅读脉络与逐篇独立详情入口，不转录原文。
+- **核对范围：** 对照 32 页原刊打印版的标题、作者、日期、页序及首末正文。核对的是这篇公众号原文，不是系列 GitHub 首页或文中所引论文的全文。
+- **通读：** 已完成
+- **正文定位：** 第 1–5 页先讲状态不可直接观测及本体历史；第 10–13 页区分动作先验与可调用的行为表示；第 30–31 页用 SOLO 讨论长程感知行走，第 32 页为篇末导航。
 - **独立文章节点：** [具身智能从入门到精通 Day 2：运动控制与运动先验](../../wiki/overview/humanoid-motion-intelligence-day2-locomotion-motion-priors.md)
 
-- **核对范围：** 已核查并读取官方/一手页面全文（https://github.com/RealXiaoze/humanoid-motion-intelligence，HTTP 200 可读文本 11991 字符）。
-- **通读：** 已完成
 
 文章提出的阅读主线是：先用本体历史判断身体和环境状态，再将视觉提前量接入落脚控制，随后通过动作先验和行为表示组织技能，最后研究跨本体复用与任务调用。以下 **34 篇论文各自链接到唯一的规范详情节点**；相同缩写不代表同一论文，已经存在的详情页直接复用，不另建重复页。
 
