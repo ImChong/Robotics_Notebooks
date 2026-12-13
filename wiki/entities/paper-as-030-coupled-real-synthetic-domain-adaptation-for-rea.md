@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-13
 venue: "IEEE Transactions on Image Processing"
 summary: "Xiao Gu 等（IEEE TIP 2020）：耦合真实-合成域适应的端到端真实世界深度增强框架，先通过 RGB CycleGAN 域迁移、UNet 深度空洞预测与 LSGAN+像素保结构损失将合成深度退化为真实噪声分布，再以彩色引导残差编解码器执行联合去噪与补洞，无需微调即可泛化至 ScanNet（RMSE 0.1511）与未见 RealSense D435 / NYU-V2 数据。"
 related:
@@ -19,7 +19,7 @@ sources:
 original: ../../sources/papers/lc_awesome_sim2real_noarxiv_030_coupled-real-synthetic-domain-adaptation.md
 ---
 
-# Coupled real-synthetic domain adaptation for real-world deep depth enhancement
+# 耦合真实与合成域适应的深度增强 | Coupled Real-Synthetic Domain Adaptation for Real-World Deep Depth Enhancement
 
 **Coupled Real-Synthetic Domain Adaptation for Real-World Deep Depth Enhancement**（Xiao Gu, Yao Guo, Fani Deligianni, Guang-Zhong Yang，Imperial College London / University of Glasgow / SJTU，*IEEE Transactions on Image Processing* 2020，DOI: `10.1109/TIP.2020.2988574`）收录于 [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real) **第 030/139** 篇，分组 **Observation / Domain Adaptation**。本页基于论文全文完成精读与数据核实。
 
@@ -120,7 +120,7 @@ flowchart LR
 
 1. **逐帧静态处理，未利用时序一致性**：作者在 §VI 指出，模型独立增强单帧 RGB-D，未引入视频帧间时序信息来消除连续帧的深度闪烁。
 2. **仅面向室内近距 RGB-D，不适用于室外稀疏 LiDAR**：论文在 §II-C 明确区分了 RGB-D 稠密噪声与 KITTI/Cityscapes 等室外 LiDAR 稀疏点云重建任务。
-3. **跨数据集泛化仅做了定性验证**：RealSense D435 与 NYU-V2 上因无真值，仅提供了深度图与法向图定性对比（Fig. 9），未报告量化误差表。
+3. **跨数据集泛化仅做了定性验证**：RealSense D435 与 NYU-V2 上因无真值，仅提供了深度图与法向图定性对比（§V-D 与 Fig. 9），未报告量化误差表。
 4. **合成数据集表现含同域先验红利**：作者在 §V-B 坦承，UnrealCV 测试集与训练噪声分布同源（表 III），跨到真实 ScanNet/RealSense 的表现才是检验退化泛化力的核心依据。
 
 ## 结论
@@ -139,6 +139,8 @@ flowchart LR
 - 方法/任务：[sim2real.md](../concepts/sim2real.md)、[locomotion.md](../tasks/locomotion.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [格拉斯哥大学公开接受稿（PDF，15 页）](https://eprints.gla.ac.uk/214086/1/214086.pdf)：表 IV 的 RMSE 优势只对所选 ScanNet 测试集成立；MRF 的 SSIM 与空洞区 RMSE 更好，不是所有指标最佳。
 
 - [`sources/papers/lc_awesome_sim2real_noarxiv_030_coupled-real-synthetic-domain-adaptation.md`](../../sources/papers/lc_awesome_sim2real_noarxiv_030_coupled-real-synthetic-domain-adaptation.md) — 本条目策展摘录
 - [`sources/papers/lc_awesome_sim2real_catalog.md`](../../sources/papers/lc_awesome_sim2real_catalog.md) — 列表总表

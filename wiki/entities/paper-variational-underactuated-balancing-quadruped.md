@@ -2,7 +2,9 @@
 type: entity
 tags: [paper, balance, optimal-control, quadruped, qp, notre-dame, mit]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-13
+doi: "10.1109/ACCESS.2020.2980446"
+original: ../../sources/papers/variational_underactuated_balancing_quadruped_ieee_access_2020.md
 venue: "IEEE Access 2020"
 related:
   - ./mit-mini-cheetah.md
@@ -16,7 +18,7 @@ sources:
 summary: "Chignoli & Wensing IEEE Access 2020：变分线性化 + 约束最优控制的欠驱动（两点足）四足平衡，凸 QP 近似；Mini Cheetah 扰动恢复。"
 ---
 
-# Variational-Based Optimal Control of Underactuated Balancing
+# 变分最优控制用于四足欠驱动平衡 | Variational-Based Optimal Control of Underactuated Balancing for Dynamic Quadrupeds
 
 ## 一句话定义
 
@@ -50,13 +52,13 @@ summary: "Chignoli & Wensing IEEE Access 2020：变分线性化 + 约束最优�
 ## 核心原理
 
 - 挑战：摩擦锥 + 构型流形使 cart-pendulum/acrobot 教科书解不能直接搬。
-- 方法：变分线性化简化动力学 → 无约束最优控制提供方向 → QP 投影到摩擦可行集。
+- 方法：变分线性化简化动力学 → 无约束 LQR 提供二次代价到达函数 → 逐步约束 QP 近似最小化当前代价与未来代价之和（不是直接投影 LQR 动作）。
 - 能力：两点支撑扰动恢复；CoM 离开支撑多边形后的恢复。
 
 ```mermaid
 flowchart LR
   x["状态"] --> vbl["变分线性化模型"]
-  vbl --> uuc["无约束最优控制"]
+  vbl --> uuc["LQR 提供未来代价"]
   uuc --> qp["摩擦约束凸 QP"]
   qp --> tau["接触力 / 姿态命令"]
 ```
@@ -79,7 +81,9 @@ flowchart LR
 |------|------|
 | 仿真 + 真机 | Mini Cheetah |
 | 能力 | 两点支撑角动量恢复；CoM 出支撑域恢复 |
-| 计算 | 相对 MPC 更紧凑 |
+| 计算 | 论文 §V 的比较针对所用模型与求解设置，不代表相对所有 MPC 基线的统一加速 |
+
+§V-E/Fig. 12 给出实体 Mini Cheetah 两点支撑时受推的响应；§V-F/Fig. 14 的低摩擦扫描与表 3 的有效吸引域来自仿真，不是实机通过条件。作者把向双足/人形迁移列为后续方向。
 
 ## 结论
 
@@ -111,6 +115,8 @@ flowchart LR
 - [Optimal Control](../concepts/optimal-control.md)
 
 ## 参考来源
+
+- [公开的 IEEE Access 发表全文（CC BY 4.0）](https://www.researchgate.net/publication/339895488_Variational-Based_Optimal_Control_of_Underactuated_Balancing_for_Dynamic_Quadrupeds)（页 49785–49797；在线全文核对，未复制原文）。
 
 - [论文归档](../../sources/papers/variational_underactuated_balancing_quadruped_ieee_access_2020.md)
 - [博文清单](../../sources/blogs/robot_daycare_mini_cheetah_2019.md)

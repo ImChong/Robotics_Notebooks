@@ -1,7 +1,6 @@
 # Bridging the Reality Gap Between Virtual and Physical Environments Through Reinforcement Learning
 
-- **核对范围：** 受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。
-- **通读：** 未完成
+- **通读：** 已完成
 
 > 来源归档（LongchaoDa AwesomeSim2Real 策展索引级）
 
@@ -29,3 +28,9 @@
 
 - 实体页：[`wiki/entities/paper-as-045-bridging-the-reality-gap-between-virtual-and-phy.md`](../../wiki/entities/paper-as-045-bridging-the-reality-gap-between-virtual-and-phy.md)
 - 列表实体：[`wiki/entities/awesome-sim2real.md`](../../wiki/entities/awesome-sim2real.md)
+
+## 2026-12-13 一手全文核对
+
+- [公开的期刊发表全文](https://www.researchgate.net/publication/368969934_Bridging_the_Reality_Gap_Between_Virtual_and_Physical_Environments_Through_Reinforcement_Learning)：IEEE Access 11，19914–19927，DOI 10.1109/ACCESS.2023.3249572。公开稿许可为 CC BY-NC-ND 4.0；此处仅保存链接和独立核对笔记。
+- §III 对照 Godot 虚拟台架、实体三自由度 Stewart 台架与两种观察方式；§IV 表 2–3 与正文区分仿真和实体报告值。
+- §V–VI 讨论未建模摩擦、舵机与视觉等差距，没有给出逐因素因果归因，也不应把不同任务上的 IMPALA 数字混成同一实验。
