@@ -3,9 +3,10 @@ title: 跨具身策略迁移选型指南
 type: query
 status: complete
 created: 2026-05-31
-updated: 2026-11-22
+updated: 2026-12-13
 summary: 在人形 WBT 栈中，把一份运动控制策略搬到新机体的三条主流路径——单具身重训 + 重定向迁移 vs Any2Any 高效后训练 vs 多具身联合训练——的成本/数据/泛化三维选型决策树与典型故障模式；近亲骨架上 Any2Any 的更严冻结变体对照 SONIC-Transfer；灵巧手层可对照 UHAS（RL 球面）与 AdvDex（VLA 关节槽）；末端/工具接口轴对照 GEN-1 千手；同形态跨配置遗留示教对照 Emergent Transfer；设计侧生成机体可对照 Transformer Transformer。
 sources:
+  - ../../sources/papers/agentmimic_arxiv_2612_12289.md
   - ../../sources/papers/any2any_arxiv_2605_23733.md
   - ../../sources/papers/bfm_awesome_sonic_arxiv_2511_07820.md
   - ../../sources/papers/humanoid_rl_stack_17_sonic_supersizing_motion_tracking_for_natural_hu.md
@@ -18,6 +19,7 @@ sources:
   - ../../sources/papers/trace_humanoid_transfer_arxiv_2610_17999.md
   - ../../sources/papers/eagle_wbc_arxiv_2602_02960.md
 related:
+  - ../entities/paper-agentmimic.md
   - ../concepts/whole-body-tracking-pipeline.md
   - ../concepts/motion-retargeting-pipeline.md
   - ../concepts/motion-retargeting.md
@@ -56,6 +58,8 @@ original: ../../sources/papers/bfm_awesome_sonic_arxiv_2511_07820.md
 | **单具身重训 + 重定向迁移** | 目标机重新跑一遍参考池 → 重定向 → 训练全链路；只复用**数据与配方**，不复用策略权重。 | [Motion Retargeting Pipeline](../concepts/motion-retargeting-pipeline.md) + [BeyondMimic](../methods/beyondmimic.md) |
 | **Any2Any 高效后训练** | 冻结源机 WBT 专家，差距拆成**无梯度运动学对齐** + **动力学敏感层 LoRA**，约 1% 全量算力迁到新机。 | [Any2Any](../entities/paper-any2any-cross-embodiment-wbt.md) |
 | **多具身联合训练** | 从一开始就把多台机器人塞进同一训练，用统一观测/动作编码吸收差异，训出一个 generalist 骨干。 | [SONIC](../entities/nvidia-sonic.md) 多具身路线 / [BFM](../concepts/behavior-foundation-model.md) / [EAGLE-WBC](../entities/paper-notebook-embodiment-aware-generalist-specialist-distillat.md)（generalist→specialist→DAgger 迭代） |
+
+**已有源权重且不想跑梯度训练？** [AgentMimic](../entities/paper-agentmimic.md) 是另一条迁移路径：读权重、对失效做配对仿真试验，再改层和增益。它没有消除目标机仿真、运动样本或开发计算。需要成熟的训练路径时，可对照 [Any2Any](../entities/paper-any2any-cross-embodiment-wbt.md) 的 Oli 训练入口和 [TRACE](../entities/paper-trace-humanoid-transfer.md) 的 H2 部署入口；两仓开放范围不同。不要把 AgentMimic 的归一化回报、Any2Any 的 LAFAN 完成率和 TRACE 的 PHUMA 完成率直接排行。
 
 **灵巧手子栈（与上表正交）：** 若迁移对象是 **多指灵巧手** 而非整身人形，[UHAS](../methods/uhas-unified-hand-action-space.md) 用 **规范球面形变 + 级联 IK** 定义共享动作空间，在 [手内重定向](../methods/in-hand-reorientation.md) 上实证 **四手单策略、零样本与 500 iter 微调**（Allegro / LEAP / Shadow / MANO）。若问题是 **人手演示 → VLA 可执行关节**，对照 [AdvDex](../entities/paper-advdex.md) 的 **JAAS（腕 SE(3) + 15 指关节槽）+ 域对抗视觉**——那是监督空间对齐，不是 RL 球面控制器；确认未开源。选型时勿把人形 WBT 的 token/LoRA 经验直接套到手指关节层。
 

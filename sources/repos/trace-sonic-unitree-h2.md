@@ -25,3 +25,8 @@ README 描述为 "Official Unitree H2 deployment of TRACE: SONIC whole-body cont
 ## 访问与复现边界
 
 install.sh 内容、构建命令、依赖清单、其它脚本入口页面未显示，需读 `docs/DEPLOYMENT.md`；论文中的 LoRA-PPO 适配训练代码是否包含未核实。
+
+## 2026-12-13 固定快照复核
+
+- [Git 快照](https://github.com/QinnyuLan/SONIC_unitree_h2/tree/dc7656cd4d454ad878e23ff55f7335e3600dc213) · [部署说明](https://github.com/QinnyuLan/SONIC_unitree_h2/blob/dc7656cd4d454ad878e23ff55f7335e3600dc213/docs/DEPLOYMENT.md)：仿真端和控制端分别使用 `scripts/run_h2_paper_sim.sh`、`scripts/run_sonic_h2_runtime.sh sim`。
+- Git 树中可定位 `models/sonic_h2_released/model_encoder.onnx` 和 `model_decoder.onnx`，未下载或验证权重载荷。部署发布不等于公开论文的适配训练代码。
