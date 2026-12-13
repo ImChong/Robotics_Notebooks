@@ -5,6 +5,7 @@ status: complete
 updated: 2026-12-11
 summary: "AI Auto-Research 指 LLM/agent 贯穿学术研究全生命周期（创意→文献→实验→写作→审稿→传播）的辅助与自动化；可靠部署依赖人机共治、分层验证与跨阶段溯源，而非端到端完全自主。"
 related:
+  - ../entities/paper-evotrias.md
   - ../entities/human-frontier-mission.md
   - ../entities/paper-society-of-ai-scientists.md
   - ../entities/openai-research-acceleration-jagged-frontier.md
@@ -225,6 +226,8 @@ flowchart LR
 - [openJiuwen 官网归档](../../sources/sites/openjiuwen-com.md)
 
 ## 关联页面
+
+- [EvoTrias](../entities/paper-evotrias.md)：把跨轮调度、程序构造和评测拆开，以固定验收口径比较候选。
 
 - [Human Frontier Mission（人类拓界计划）](../entities/human-frontier-mission.md) — 专家定义挑战、Agent 自主实验、具名审阅者复核与公开证据记录的组织模式；活动规模不能替代独立复现。
 
