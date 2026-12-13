@@ -5,7 +5,7 @@ project: https://huggingface.co/spaces/nvidia/simready-central
 code: https://github.com/NVIDIA-Omniverse/simready-central
 original: ../../sources/sites/nvidia-simready-central.md
 status: complete
-updated: 2026-11-24
+updated: 2026-12-14
 tags:
   - entity
   - nvidia
@@ -30,14 +30,15 @@ sources:
   - ../../sources/sites/nvidia-simready-central.md
   - ../../sources/repos/nvidia-simready-central.md
   - ../../sources/datasets/nvidia-simready-assets.md
+  - ../../sources/blogs/nvidia-simready-pick-and-place.md
 summary: "NVIDIA SimReady Central：Hugging Face 上免费、无需门控的 2,000+ SimReady OpenUSD 仿真资产入口；聚合 OEM/供应商数据集，支持 USD Search 与 Agent 发现、组装场景，资产许可证按包核对。"
 institutions:
   - nvidia
 ---
 
-# NVIDIA SimReady Central
+# NVIDIA SimReady Central · 仿真就绪资产库
 
-**NVIDIA SimReady Central** 是 NVIDIA 面向机器人仿真与 AI 工厂数字孪生的 **SimReady OpenUSD 资产发现与提交体系**：Hugging Face 上的公开入口汇集多个 OEM 和资产供应商的数据集；配套 GitHub 仓库负责资产包提交、审核与本地索引流程。它不是一套统一制作、统一许可的游戏素材包，也不是 NVIDIA 自己拥有全部模型的单一资产仓库。
+**NVIDIA SimReady Central** 是 NVIDIA 面向机器人仿真与 AI 工厂数字孪生的 **SimReady OpenUSD 资产发现与提交体系**：Hugging Face 上的公开入口汇集多个 OEM 和资产供应商的数据集；GitHub 提供审核清单的只读镜像及本地索引示例，提交在 Hugging Face 的贡献者仓库办理。它不是一套统一制作、统一许可的游戏素材包，也不是 NVIDIA 自己拥有全部模型的单一资产仓库。
 
 ## 一句话定义
 
@@ -98,7 +99,7 @@ Hugging Face 上的 [NVIDIA SimReady Assets 数据集](https://huggingface.co/da
 
 ## 源码运行时序图
 
-下面是官方 GitHub 仓库明确提供的**本地资产目录构建流程**，不是 SimReady Central 服务端检索实现，更不是机器人训练代码。它依次使用仓库的 `docs/index-to-library-guide.md`、`docs/examples/index_to_library.py` 与 `docs/examples/library_page.py`。
+下面是官方 GitHub 仓库明确提供的**本地资产目录构建流程**，不是 SimReady Central 服务端检索实现，更不是机器人训练代码。按 [c6ed8dd 固定源码](https://github.com/NVIDIA-Omniverse/simready-central/tree/c6ed8dddf0fad6490f60eb690e2f5fa6830cee96) 静态核对，它依次使用仓库的 `docs/index-to-library-guide.md`、`docs/examples/index_to_library.py` 与 `docs/examples/library_page.py`。
 
 ```mermaid
 sequenceDiagram
@@ -130,12 +131,16 @@ sequenceDiagram
 | 搜索资产 | 使用 [SimReady Central Hugging Face Space](https://huggingface.co/spaces/nvidia/simready-central) 搜索词或描述所需资产 |
 | 搭建场景 | 按目标任务选 profile 匹配的资产，组合到 OpenUSD 场景，再在 Isaac Sim 或兼容运行时验证 |
 | Agent 辅助 | 给出资产类别、空间约束和任务要求，让 Agent 搜索、编写组装脚本并输出预览；检查脚本、版本和场景结果 |
-| 提交 OEM 资产 | 通过 [NVIDIA-Omniverse/simready-central](https://github.com/NVIDIA-Omniverse/simready-central) 文档先完成 onboarding，再按包清单和验证流程提交审核 |
+| 提交 OEM 资产 | 通过 [Hugging Face 贡献者仓库](https://huggingface.co/datasets/nvidia/simready-central-library) 办理 onboarding 并提交审核；GitHub 镜像不收 PR |
 | 复现和引用 | 记录数据集、资产包版本、profile 与运行时版本；保留固定来源以便重建场景 |
+
+### Isaac Sim 抓放示例
+
+[NVIDIA 官方教程](../../sources/blogs/nvidia-simready-pick-and-place.md)使用 UR17G、Robotiq 2F-140 和饮料罐：先下载完整的版本化资产包，再组装机械臂与夹爪，检查关节限位和驱动，最后配置控制并试跑。教程里的机械臂和夹爪分别附 Robot-Body 4.0.0 与 Robot-Gripper 3.0.0 验证报告。单件资产通过 PhysX 驱动检查，不代表装配后能稳定抓取，更不代表已生成可用于训练的数据。
 
 ## 资产验收与真实性检查
 
-根据 [NVIDIA 官方 Acceptance criteria](https://github.com/NVIDIA-Omniverse/simready-central/blob/main/docs/acceptance-criteria.md)，资产提交需提供包定义、license、固定 Hugging Face 提交 SHA、校验文件清单、profile 验证报告和 benchmark 证据。其人工审查阶段还会检查资产能否在 Isaac Sim 中打开，以及物理资产在 PhysX 简单落体测试中是否异常穿透或解体。
+根据既有归档记录与 [NVIDIA 当前提交说明](https://huggingface.co/datasets/nvidia/simready-central-library#submit-assets)，资产提交需提供包定义、license、固定 Hugging Face 提交 SHA、校验文件清单、profile 验证报告和 benchmark 证据。其人工审查阶段还会检查资产能否在 Isaac Sim 中打开，以及物理资产在 PhysX 简单落体测试中是否异常穿透或解体。
 
 用于机器人操作前，建议执行：核对质量/惯量/摩擦数量级 → 检查关节轴、限位与驱动参数 → 检查 collision shape → 查看 profile 必选项和 `validation.passed` → 在实际 Isaac Sim/PhysX 或目标引擎做 drop、开合与抓取测试。对于关节 drive 为零或质量量级异常的传闻，应先锁定**具体资产名、版本、USD 字段和 issue**，避免未经核实地记为官方承认的缺陷。
 
@@ -143,7 +148,7 @@ sequenceDiagram
 
 - **资产发现入口：** 官方称 Hugging Face 库免费且无需门控，公告发布时列出 2,000 多个资产。
 - **来源：** 资产由多个 OEM 和资产供应商通过各自 Hugging Face 数据集提供；不要把集合入口误写成单一 NVIDIA 自制资产集。
-- **代码：** [SimReady Central GitHub 仓库](https://github.com/NVIDIA-Omniverse/simready-central)公开，仓库中 NVIDIA 编写的代码采用 Apache-2.0；它提供 OEM 提交/审核工作流与本地资产目录工具。
+- **代码：** [SimReady Central GitHub 仓库](https://github.com/NVIDIA-Omniverse/simready-central)公开，仓库中 NVIDIA 编写的代码采用 Apache-2.0；当前是审核清单的只读镜像，附本地资产目录工具；OEM 提交、更新和删除都走 Hugging Face 上的贡献者仓库。
 - **许可：** Apache-2.0 只覆盖 GitHub 仓库的代码，不自动覆盖资产。NVIDIA `nvidia/simready-assets` 数据集页面标注 CC BY 4.0，但其他提供方需逐包核对来源、元数据和商业使用条款。
 - **地区及浏览器范围：** [NVIDIA 文档（2026-11-19 更新）](https://docs.omniverse.nvidia.com/simready/latest/simready-central.html)指出：所有通过审核的许可类型可进入 Hugging Face 搜索/SimReady Central 浏览入口，但面向中国分发及 Isaac Sim 内置资产浏览器仅支持符合要求的 CC BY 4.0 资产。
 - **提交权限：** OEM 提交需 onboarding 和协作者权限；公开浏览与搜索不等于开放提交。
@@ -180,6 +185,7 @@ sequenceDiagram
 
 ## 参考来源
 
+- [NVIDIA Isaac Sim 抓放教程归档](../../sources/blogs/nvidia-simready-pick-and-place.md)
 - [NVIDIA SimReady Central 官方公告归档](../../sources/sites/nvidia-simready-central.md)
 - [NVIDIA SimReady Assets 数据集归档](../../sources/datasets/nvidia-simready-assets.md)
 - [NVIDIA-Omniverse/simready-central 仓库归档](../../sources/repos/nvidia-simready-central.md)
@@ -189,7 +195,7 @@ sequenceDiagram
 - [NVIDIA/Hugging Face：SimReady Central 公告](https://huggingface.co/blog/nvidia/simready-central-assets-robotics-ai-factories)
 - [SimReady Central 资产搜索](https://huggingface.co/spaces/nvidia/simready-central)
 - [NVIDIA SimReady Assets 数据集](https://huggingface.co/datasets/nvidia/simready-assets)
-- [SimReady Foundation](https://github.com/NVIDIA/simready-foundation) — 规范、profile 与校验工具
+- [SimReady Foundation v2026.04.0](https://nvidia.github.io/simready-foundation/2026.04.0/guides/getting_started.html) — 规范、profile 与校验工具
 - [USD Search](https://github.com/NVIDIA-Omniverse/usd-search) — OpenUSD 资产检索组件
-- [SimReady Central Acceptance criteria](https://github.com/NVIDIA-Omniverse/simready-central/blob/main/docs/acceptance-criteria.md) — 包、验证与 benchmark 审核规则
+- [SimReady Central 贡献者提交说明](https://huggingface.co/datasets/nvidia/simready-central-library#submit-assets) — 包、验证与 benchmark 审核规则
 - [ABB Robotics × NVIDIA 官方新闻稿](https://www.abb.com/global/en/news/134030/prsrl-abb-robotics-partners-with-nvidia-to-deliver-industrial-grade-physical-ai-at-scale) — 99% 指标的真正来源
