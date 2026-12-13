@@ -133,6 +133,7 @@ flowchart LR
   - [RoboTalk](../wiki/entities/paper-agentic-2609-23997.md) 与 [分层闭环多臂框架（RSS 2026）](../wiki/entities/paper-agentic-2607-06990.md) — 多模态对话协议 Wait-Release 与局部自愈/全局重分配双层恢复
 - **空中协同搬运**：
   - [CALM（去中心化多机空中操作）](../wiki/entities/paper-calm-decentralized-aerial-manipulation.md) — 3 架带 7-DoF 机械臂无人机抗风共载篮筐 + 偏航前馈对比缆绳与 RotorTM
+  - [RoboTeam：4–16 条机械臂实时视觉多智能体控制基准](../wiki/entities/paper-roboteam.md) — 在固定相机与工具设定下跨搬运/拼图/接力/旋钮 36 项任务横向比较单体、层级、去中心化与自适应分工
 
 ### 推荐做什么
 - 从上述系统里按自己的硬件（双人形 / 移动双臂 / 空地协同）挑出 1 个零通信方案和 1 个轻量广播方案，画一张它们的“输入观测表＋失效恢复分支表”对照卡片

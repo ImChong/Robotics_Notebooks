@@ -104,6 +104,11 @@ flowchart LR
 - [U-Net](../wiki/methods/unet.md) — 编码器–解码器 + 跳跃连接，后来成为扩散策略的常用去噪骨干
 - [深度学习优化器对比](../wiki/comparisons/deep-learning-optimizers.md) — 换骨干往往要连带换优化器与学习率策略
 - [MemT-1.0](../wiki/entities/paper-memt-1-0-memory-native-evolution.md) — 对照骨干旁的原生记忆支路；读 v5 表 5 区分逐 token 写入和逐轮提交，并分开衡量召回、查询延迟与持久状态。属于语言模型架构案例，非机器人控制验证。
+- [Gated DeltaNet-2：解耦线性注意力的擦除与写入](../wiki/entities/paper-gated-deltanet-2.md) — NVIDIA 等以独立 key 轴擦除门与 value 轴写入门改进固定状态线性注意力（`NVlabs/GatedDeltaNet-2`）
+- [Attention Residuals：沿网络深度选择信息](../wiki/entities/paper-attention-residuals.md) — 以深度维注意力替代静态残差相加，对照深层骨干的信息汇聚方式
+- [MiniMax 稀疏注意力 2](../wiki/entities/paper-minimax-sparse-attention-2.md) — 与 GPU 协同设计的前沿长上下文硬件高效稀疏注意力
+- [Engram：条件查表扩展记忆](../wiki/entities/paper-engram-conditional-memory.md) — 以可扩展条件查表提供独立于 MoE 的稀疏记忆轴
+- [Fixed-Point Reasoners：稳定自适应深度循环 Transformer](../wiki/entities/paper-fixed-point-reasoners.md) — 迭代至收敛再停止的循环深度架构，对接上文通用循环模型概念
 
 ### 学完输出什么
 - 一张"归纳偏置 × 长程 × 并行度 × 推理复杂度"四维选型表，能对新骨干直接填格
@@ -134,7 +139,7 @@ flowchart LR
 - [视觉骨干](../wiki/concepts/vision-backbones.md) · [Vision Transformer](../wiki/concepts/vision-transformer.md) · [CNN vs ViT 骨干选型](../wiki/comparisons/cnn-vs-vit-backbones.md)
 - [策略的视觉表征](../wiki/concepts/visual-representation-for-policy.md) — 端到端 / 冻结骨干 / 机器人专用表征三条路径的取舍
 - [RAEv2：改进表征自编码器基线](../wiki/entities/paper-raev2-improved-representation-autoencoders.md) — Stage2 的冻结视觉 backbone → 生成 latent：末 K 层聚合 + REPA 与低开销 guidance；RECON 仅验证导航未来帧，不是闭环策略。
-- [Volt](../wiki/entities/paper-volt.md) → [VINO](../wiki/entities/paper-vino.md) — 从 3D 体积 Transformer 骨干到冻结点云自监督表征；VINO 提供分割和跨域配准特征评测，不等同于可直接上机的 SLAM / 控制策略（VINO 官方训练代码仍待发布）
+- [Volt](../wiki/entities/paper-volt.md) → [VINO](../wiki/entities/paper-vino.md) — 从 3D 体积 Transformer 骨干到冻结点云自监督表征；VINO 提供分割和跨域配准特征评测，不等同于可直接上机的 SLAM / 控制策略（`AdrianKruse/VINO` 已开源特征提取/评测代码与 HF 预训练权重，预训练代码待发布）
 - [DINOv3](../wiki/entities/paper-rcl-2508-10104-dinov3.md) — 比较冻结视觉骨干的 CLS 与 patch 接口，学习用 Gram anchoring 维持局部相似性，并分别验证视觉质量和机器人闭环收益。
 - [Segment Anything](../wiki/entities/paper-segment-anything.md) — 用可提示掩码理解视觉基础模型的输出接口，区分缓存图像编码后的提示延迟与整条感知链。
 - [OV-SAM3D](../wiki/entities/ov-sam3d.md) · [OVO](../wiki/entities/ovo-semantic-mapping.md) · [2D→3D 语义提升 Gap](../wiki/concepts/2d-to-3d-semantic-lifting-gap.md) — 对照离线多视角提升与在线语义地图，检查位姿、身份关联和异步更新如何改变策略输入。
@@ -144,6 +149,7 @@ flowchart LR
 - [具身感知六种空间表征](../wiki/concepts/embodied-perception-six-spatial-representations.md) — 2D / 深度 / 点云 / 占据 / 语义 / 隐式各自回答什么问题
 - [视觉骨干知识链枢纽](../wiki/overview/hub-vision-backbone.md) — 骨干 → 检测分割头 → 策略输入的完整链路
 - [VisionHOPE](../wiki/entities/paper-visionhope.md) — VisionHOPE 将视觉骨干构造成自修改学习系统，使记忆与更新规则共同演化，并在二维特征图上使用稳定性控制和四向扫描。
+- [StereoViT：面向鲁棒机器人操作的双目视觉 Transformer](../wiki/entities/paper-stereovit.md) — 共享 ViT + 跨视角立体注意力联合回归视差与冻结中间层操作特征
 
 ### 学完输出什么
 - 一份感知侧选型记录：骨干、是否冻结、特征维度、token 预算与实测吞吐
@@ -179,6 +185,7 @@ flowchart LR
 - [特权训练](../wiki/concepts/privileged-training.md) · [Teacher–Student 与 DAgger 训练](../wiki/methods/teacher-student-dagger-training.md) — 双网结构与蒸馏
 - [AMP 奖励](../wiki/methods/amp-reward.md) — 判别器也是一个要设计的网络：输入取状态转移，宽深与稳定性强相关
 - [人形与腿式策略的网络架构](../wiki/concepts/humanoid-policy-network-architecture.md) 的 multi-expert / MoE 小节
+- [DiffusionPOND：少步扩散模型的可扩展在线 RL](../wiki/entities/paper-diffusionpond.md) — 直接在少步生成器上按黑盒奖励排位做在线 RL，对照“先训慢扩散再蒸馏”两段路径
 
 ### 学完输出什么
 - 一份动作头决策记录：动作表示、chunk 长度、执行前缀、推理步数与实测控制带宽
@@ -270,6 +277,8 @@ flowchart LR
 - [Inkling 2 Mini：循环式多模态 Transformer](../wiki/entities/inkling-2-mini.md) — 开放权重的 26.4B MoE 以共享中间 12 层三次循环 + NVFP4/MXFP8 取舍模型体积、内部计算与本地 Agent 延迟；不属于已验证的机器人动作策略。
 - [QDA：编码智能体闭环设计量化配方](../wiki/entities/paper-qda-closed-loop-llm-quantization.md) — 固定目标精度和服务核，分开量化搜索预算、长答质量与部署性能；将语言结果外推到机器人任务前要复测。
 - [MACaQ：模型无关的 MXFP4 W4A4 校准量化](../wiki/entities/paper-macaq.md) — 逐线性层缩放、旋转、指数筛选与 Flip-Refinement；用于研究低比特模型部署，但需另测机器人闭环质量与实际时延。
+- [FP8（8 位浮点格式）](../wiki/concepts/fp8.md) — E4M3 / E5M2 精度分工与训练/推理低比特量化底座
+- [Query：机器人低延迟推理与 GPU 排障速查](../wiki/queries/robot-inference-deployment-profiling.md) — 区分部署格式、运行时、主机派发与 CUDA kernel 瓶颈的实测排障框架
 
 ### 学完输出什么
 - 一份时延归因报告与压缩前后的三项对比（成功率 / 平滑度 / 最坏时延）

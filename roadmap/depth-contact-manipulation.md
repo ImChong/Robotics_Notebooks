@@ -49,7 +49,6 @@ flowchart LR
 - [Manipulation](../wiki/tasks/manipulation.md)
 - [Contact-Rich Manipulation](../wiki/concepts/contact-rich-manipulation.md)
 - [Affordance（功能可供性 / 可交互性）](../wiki/concepts/affordance.md) — 把场景里的物体与部位映射为可施动的交互机会与约束
-- [TIPO / VISTA](../wiki/entities/paper-tipo-physical-transformation-tracking.md) — 从装拆视频提取部件状态图，可为装配步骤提供候选视觉证据，不替代力觉与到位确认。
 - Mason, *Mechanics of Robotic Manipulation* — Chapter 1-2
 
 ### 推荐做什么
@@ -75,6 +74,7 @@ flowchart LR
 - [Whole-Body Control](../wiki/concepts/whole-body-control.md)
 - Hogan, *Impedance Control* (1985)
 - [视觉世界模型看得出力吗](../wiki/entities/paper-visual-world-models-see-force.md)：用冻结视觉表征与轻量探针，分开测试有没有接触、力随时间怎么变以及力到底多大。
+- [基于 Newton 的水弹性触觉仿真（TactileSim）](../wiki/entities/tactilesim-newton.md) — NVIDIA × Sharpa 在 Newton 中用同一水弹性压力平衡面联合推导接触力与指尖法向变形，经实物压入标定后支撑触觉策略迁移
 
 ### 推荐做什么
 - 在 MuJoCo 或 Isaac Sim 中实现一个 impedance controller，完成推箱子任务
@@ -93,22 +93,22 @@ flowchart LR
 - ACT 和 Diffusion Policy 各适合什么场景
 
 ### 推荐读什么
-
-- [FreeTacMan：无机器人视觉触觉示范采集](../wiki/entities/paper-sa-2506-01941-freetacman-robot-free-visuo-tactile-data-collect.md) — 把可穿戴示范转换为带动作标签的机器人训练集。
-- [FINEST](../wiki/entities/paper-finest.md) — 用等量示范验证插入纠偏的覆盖，用独立的力观测对照验证接触执行。
-
-- [SeeingTouch](../wiki/entities/paper-seeingtouch.md) — 触觉映射到相机可观测的接触表示；区分任务内评测和跨传感器迁移。
 - [Imitation Learning](../wiki/methods/imitation-learning.md)
 - [Behavior Cloning](../wiki/methods/behavior-cloning.md)
 - [Diffusion Policy](../wiki/methods/diffusion-policy.md) 与 [Action Chunking](../wiki/methods/action-chunking.md)
 - [Bimanual Manipulation](../wiki/tasks/bimanual-manipulation.md)
 - [Query：操作任务里的模仿学习](../wiki/queries/il-for-manipulation.md)
+- [模仿学习接触丰富任务综述](../wiki/entities/paper-imitation-learning-contact-rich-tasks-survey.md) — 按接触感知、力/触觉表征与策略结构梳理 IL 在接触丰富操作上的方法谱系
+- Zhao et al., *Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware* (ACT, 2023)
 - [数据手套 vs 视觉遥操作](../wiki/comparisons/data-gloves-vs-vision-teleop.md) — 采集方案选型
-- [Nimo Robotics：N1 Glove × D1 Hand 接触感知灵巧操作](../wiki/entities/nimo-robotics-contact-intelligence.md) — 匹配示教端与执行端，以视觉/触觉/声音学习工业接触技能；目前仅厂商首发资料，参数与一天部署目标待验证。
+- [FreeTacMan：无机器人视觉触觉示范采集](../wiki/entities/paper-sa-2506-01941-freetacman-robot-free-visuo-tactile-data-collect.md) — 把可穿戴示范转换为带动作标签的机器人训练集
+- [FINEST](../wiki/entities/paper-finest.md) — 用等量示范验证插入纠偏的覆盖，用独立的力观测对照验证接触执行
+- [SeeingTouch](../wiki/entities/paper-seeingtouch.md) — 触觉映射到相机可观测的接触表示；区分任务内评测和跨传感器迁移
+- [SHEAR：单自由度力反馈接触插装示范](../wiki/entities/paper-shear-haptic-demonstration.md) — 在采集期向操作者提供 1-DOF 压缩力反馈以塑形高接触质量插装示范
+- [Dex-DAgger：主动柔顺手套纠正灵巧手策略](../wiki/entities/paper-dex-dagger.md) — 在策略运行时用主动手套单指修正并借助接触反馈平滑交还控制权
+- [Nimo Robotics：N1 Glove × D1 Hand 接触感知灵巧操作](../wiki/entities/nimo-robotics-contact-intelligence.md) — 匹配示教端与执行端，以视觉/触觉/声音学习工业接触技能；目前仅厂商首发资料，参数与一天部署目标待验证
 - [DexVerse](../wiki/entities/paper-dexverse.md) — 100 任务 × 3 臂 × 6 手灵巧操作 benchmark；π₀.₅ / DP3 均值成功率仅 34%，暴露跨技能泛化与亚厘米接触对齐瓶颈
 - [DexBench](../wiki/entities/dexbench.md) — RLWRLD × NVIDIA 工业灵巧操作开放规格：OSC 六轴诊断难度、五种 Dexterity Regime 规定能力包络，18 任务 / 55 用例 + 可采购实物；官方评测仓与 Isaac Lab-Arena 集成待发布
-- Zhao et al., *Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware* (ACT, 2023)
-- [模仿学习接触丰富任务综述](../wiki/entities/paper-imitation-learning-contact-rich-tasks-survey.md) — 按接触感知、力/触觉表征与策略结构梳理 IL 在接触丰富操作上的方法谱系
 - [HandsOn](../wiki/entities/paper-handson.md) — 跨具身灵巧操作仿真平台与 benchmark（66 任务 / 18,000 条示范，Core-50 + Transfer-16）
 
 ### 推荐做什么
@@ -179,6 +179,14 @@ flowchart LR
 - [Tacinf](../wiki/entities/paper-tacinf.md) — 统一触觉、动作与力接口，连接 Tabero 仿真、VTLA 后训练、Tacumi 手持示教与 Taco 配对 Sim2Real 评测（`xiangixn/Taco` 已开源）
 - [BAVO-Bench](../wiki/entities/paper-bavo-bench.md) — 操作中插入外部遮挡的主动视觉基准与 A-FAR 双臂观察/操作联合策略（`HCPLab-SYSU/BAVO-Bench` 已开源）
 - [RoboPSer](../wiki/entities/paper-robopser.md) — 真机失败诊断 + 学习式接触补偿仿真 + 真机残差 RL 迭代校正高动态指间换位
+- [TIPO / VISTA](../wiki/entities/paper-tipo-physical-transformation-tracking.md) — 从装拆视频提取部件状态图，为多步装配提供候选视觉证据，不替代力觉与到位确认
+- [TouchHub：人类手套到灵巧手的触觉重定向](../wiki/entities/paper-touchhub.md) — 将手套接触位置与响应映射到机器人触觉阵列，免重训转换训练期触觉信号
+- [ContactForge：共享接触世界模型摊薄灵巧技能成本](../wiki/entities/paper-contactforge.md) — 让独立技能策略共享显式预测手物接触的可微世界模型
+- [DexReach：任务驱动全身抓取与在线接触安全过滤](../wiki/entities/paper-dexreach.md) — 在实际臂姿下重求手指接触与可承受力，并联动转运规划与在线约束过滤
+- [Touch in the Loop：分层视触觉世界动作模型](../wiki/entities/paper-touch-in-the-loop.md) — 结合 TouchAtlas（32,081 条轨迹 / 26 种接触行为）的分层视触觉 WAM 富接触操作
+- [REVEAL：灵巧手在手操作中的主动视觉探索](../wiki/entities/paper-reveal-inhand.md) — 面向遮挡物体状态辨识的智能体式在手翻动探索（arXiv:2612.16866）
+- [MorphMPC：可微接触 MPC 跨本体灵巧操作迁移](../wiki/entities/paper-morphmpc.md) — 从人类示范复用物体运动与接触意图，按实测状态闭环求解目标手控制
+- [LiteVA：实时工业操作的紧凑任务条件策略](../wiki/entities/paper-liteva.md) — 面向节拍敏感工业接触场景的轻量化视觉动作块策略
 - Luo et al., *DEFT: Dexterous Fine-Grained Manipulation Transformer* (2024)
 
 ### 推荐做什么

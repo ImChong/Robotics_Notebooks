@@ -60,6 +60,8 @@ flowchart LR
 - [Foundation Policy](../wiki/concepts/foundation-policy.md) — VLA 的母概念页
 - [具身基础模型纵深](../wiki/overview/hub-embodied-foundation-model.md)
 - [Query：具身大模型家族分类学闭环](../wiki/queries/embodied-fm-taxonomy-loop.md)
+- [ICLR 2027 机器人 VLA/WAM 研究现状](../wiki/overview/iclr-2027-robot-vla-wam-state.md) — 基于 1,162 篇投稿与公开技术报告梳理 VLA/WAM 研究脉络与实测榜单走势
+- [从 VLM 到 VLA：机器人控制的动作表征（教程）](../wiki/entities/blog-srinivasan-from-vlms-to-vlas.md) — 用 CPU 小实验直观拆解连续动作表征、动作分块、推理等待与评测样本量
 - [LLMs-from-scratch（Raschka）](../wiki/entities/llms-from-scratch-raschka.md) — **可选前置**：Transformer/GPT 从零实现；配套 [YouTube 播放列表](https://www.youtube.com/playlist?list=PLTKMiZHVd_2IIEsoJrWACkIxLRdfMlw11)
 - [Karpathy Zero to Hero（YouTube）](../wiki/entities/andrej-karpathy.md) — **可选技术轨前置**：[10 集播放列表](https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ)（micrograd → GPT → GPT-2）；配套 [`nn-zero-to-hero`](https://github.com/karpathy/nn-zero-to-hero)
 - [Andrej Karpathy LLM 科普（YouTube）](../wiki/entities/andrej-karpathy.md) — **可选前置（偏直觉）**：[Intro to LLMs（~1 h）](https://www.youtube.com/watch?v=zjkBMFhNj_g) → [Deep Dive into LLMs（~3.5 h）](https://www.youtube.com/watch?v=7xTGNNLPyMI)；建立 pretrain/SFT/RLHF、工具调用与上下文窗口心智模型，再读 VLA 论文更省力
@@ -150,6 +152,9 @@ flowchart LR
 - [VLA-Δ：物理状态转移监督](../wiki/entities/paper-vla-delta.md) — Stage 2：用未来差异文本、结构化转移槽和光流在预训练期监督 Query，再由 flow matching 直接预测动作；LIBERO 98.4%、RoboTwin 90.06%/89.74%；已公开训练/评测代码与权重。
 - [AutoVLA-D](../wiki/entities/paper-autovla-d.md) — NeurIPS 2026 驾驶 VLA：用 1D-Brohan 离散差分动作作 TrajCond 中间条件，再回归连续航点；区分离散最终输出与条件输入（官方数据引擎、SFT 配置已发布，GRPO 外置）。
 - [TEMPO](../wiki/entities/paper-tempo-dynamic-manipulation.md) — CoRL 2026 Oral；为单帧 VLA 补充视觉运动摘要与动作历史，缓解双臂动态操作歧义；`tempo-robot/TEMPO` 模型代码与 `TempoBench` 257 回合数据已开源，权重与真机部署待补
+- [潜在动作模型（Latent Action Model）](../wiki/concepts/latent-action.md) — 用低维潜动作表示驱动观测变化，连接无动作视频预训练与 VLA 动作解码
+- [What Transfers to Action：哪些 VLM 能力能迁移到 VLA](../wiki/entities/paper-what-transfers-to-action.md) — 结合操作相关 VQA 筛查、仿真闭环回合与反事实激活替换，实证检验 VLM 表征到动作执行的真实迁移边界
+- [JAM：联合嵌入预测动作模型](../wiki/entities/paper-jam.md) — 将多相机同步画面压成场景 token，用同一因果预测器联合学习动作引起的环境变化与下一动作块
 - [RynnVLA-002](../wiki/entities/paper-rcl-2511-17502-rynnvla-002-a-unified-vision-language-action-and.md) — 达摩院在同一 Chameleon 自回归骨干（65,536 词表）中统一动作预测与未来帧生成，结合离散动作块注意力掩码与并行连续 Action Transformer 头（无机器人预训练 LIBERO 97.4%，SO100 真机联合世界模型提升 50%），对照纯扩散与纯自回归 VLA 动作头设计
 
 ### 学完输出什么
@@ -202,6 +207,8 @@ flowchart LR
 - [Amazon FAR-1](../wiki/entities/paper-amazon-far-1.md) — 62B 原生机器人多模态底座：快速视觉解码与 60B 离散 MoE 推理路径分工，注意本发布主要验证感知与具身理解，未公开权重/源码
 - [Physical Words (PhysWord)](../wiki/entities/paper-physical-words-latent-reasoning-manipulation.md) — NVIDIA：以原子物理动作词汇作为潜在推理语义锚点，将隐藏状态与未来观测潜在表示对齐
 - [Less Fusion, Same Action](../wiki/entities/paper-less-fusion-same-action.md) — 下游适配时仅保留浅层跨专家注意力，检验 MoT 机器人策略冗余融合裁剪后的动作保持边界
+- [Spirit v1.8（千寻智能）](../wiki/entities/spirit-v1-8.md) — 先以数据覆盖缺口、跨本体配比和训练采样优化缩放曲线，再扩大数据规模；公开 Moz1/Franka 权重及推训代码（`Spirit-AI-Tech/spirit-v1.8` MIT 已开源）
+- [GEN-1.6（Generalist AI）](../wiki/entities/generalist-gen16.md) — 聚焦提升具身基础模型预训练算力效率、动作预测精度与长上下文记忆（厂商技术报告，早期伙伴访问）
 
 ### 学完输出什么
 - 能说清 VLA 数据金字塔（真机演示 / 仿真 / 人类视频 / 互联网视频）各层的作用与代价
@@ -299,6 +306,9 @@ flowchart LR
 - [VLA 加速 25 法：模型内部、异步执行、动作头与云边协同](../wiki/comparisons/vla-acceleration-25-methods-2026.md) — 按耗时位置选择优化层，保留硬件、动作可用延迟、任务完成时间与成功率的可比口径（Turing Post 2026-11-22 原文策展）。
 - [Real-Time Execution of Action Chunking Flow Policies（RTC）](../wiki/entities/paper-agentic-2510-26742.md) — 在推理延迟下用伪修补引导（pseudoinverse guidance）平滑拼接流匹配动作块，与 `Dexmal/realtime-vla` 的异步推理实现对照。
 - [VLA-Rolling](../wiki/entities/paper-vla-rolling.md) — 滚动复用动作块去噪状态、降低流式策略闭环延迟；`ZJU-OmniAI/VLA-Rolling` 已开源推理入口。
+- [RoboLive：从 VLM 潜特征定位的实时操作](../wiki/entities/paper-robolive-latent2target.md) — 解耦低频 VLM 推理、连续潜目标定位与高频机器人控制
+- [WM4VLA：用世界模型前视补偿执行时延](../wiki/entities/paper-wm4vla.md) — 借助待执行旧动作前瞻预测新动作块起始画面，缓解 VLA 异步推理延迟
+- [VLA-HIL：嵌入式 VLA 硬件感知闭环评测](../wiki/entities/paper-vla-hil.md) — 在真实 Jetson Orin NX 上运行 VLA 与 Isaac Sim 仿真机器人闭环配对记录延迟、能耗、jerk 与成功率
 
 ### 学完输出什么
 - 一份目标平台上的 VLA 部署延迟分解与优化清单
@@ -323,6 +333,10 @@ flowchart LR
 - [PAFF](../wiki/entities/paper-paff-2212-07398.md) — 用基础模型反馈重标注目标域交互，再监督微调策略；对照 RL 与重标注驱动的适应。
 - 用 RL / 真机数据闭环继续改进预训练策略
 - [PEAR / Robot-Use RL](../wiki/entities/paper-pear-robot-use-rl.md) — 无机器人示范、在仿真中强化学习多轮视觉推理及末端位姿操作；对照传统动作块 VLA 的训练信号与执行延迟。
+- [ReViSE：从专家干预转向纠错视觉监督的迭代改进](../wiki/entities/paper-revise.md) — 利用失败关键帧构造定位与动作纠错问答并重标误完成轨迹，替代高成本持续专家接管（`ursulalujun/ReViSE` MIT 已开源）
+- [Sight-RLT：从冻结 VLA 提取面向控制的 RL 表征](../wiki/entities/paper-sight-rlt.md) — 从冻结 π₀.₅ 抽取全局特征与示范监督局部线索，通过上下文后融合训练 RL 控制器
+- [Instruction Write-Back：冻结 VLA 的免训练指令回写](../wiki/entities/paper-instruction-write-back.md) — 在图像注意力键值中增强指令信号，缓解闭环任务先验压过语言指令的问题
+- [Bind-and-Reconstruct：VLA 上下文后训练](../wiki/entities/paper-bridge-vla-icl.md) — 让 VLA 推理期直接吸收示范上下文而无需每遇新任务微调权重
 - 关键词：[ENPIRE](../wiki/methods/enpire.md)、[安全真机 RL 微调](../wiki/concepts/safe-real-world-rl-fine-tuning.md)、[verl-vla](../wiki/entities/verl-vla.md)（基于 verl 的分布式 VLA 后训练平台，解耦 workflow/trainer/TrainCluster，串联遥操作、SFT 与 SAC/RL rollout，`verl-project/verl-vla` 已开源）、[RTN（Reward-Tilted Noise）](../wiki/entities/paper-reward-tilted-noise.md)（冻结生成式策略，只在输入噪声空间按动作价值学习条件采样分布）、[STEAM](../wiki/entities/paper-steam-advantage-modeling.md)（自监督时序 advantage 离线提纯 π₀，已集成于官方 `RLinf`）、[WCM](../wiki/entities/paper-wcm-world-critic-model.md)（世界模型 critic 修正 VLA RL 单帧价值估计错配，4 基准 149 任务提升显著；`sylvestf/WCM` 已 MIT 开源 critic，RL 策略代码待发）、[TEMPO](../wiki/entities/paper-tempo.md)（语义 projection 低频 / action expert 高频双 TD3；CALVIN SR5 81.7%，匿名页 404 且未开源）、[AutoIntervene](../wiki/entities/paper-autointervene.md)（chunk 策略视觉–动作支持校准接管，选择性 DAgger；算法未开源，同名仓为静态页镜像）、[Prism-GRPO](../wiki/entities/paper-prism-grpo.md)（success+quality 打破 Binary GRPO 同结果组退化，RoboTwin rollout 最多 −56%；独立补丁未开源）
 
 **方向 B：世界模型融合**
@@ -339,7 +353,7 @@ flowchart LR
 
 **方向 C：全身与移动操作扩展**
 - 把 VLA 从桌面机械臂扩展到全身移动操作
-- 关键词：[VLA 与世界模型（loco-manip 161 分类）](../wiki/overview/loco-manip-161-category-09-vla-world-models.md)、[Loco-Manipulation 纵深路线](depth-loco-manipulation.md)、[BFM 纵深路线](depth-bfm.md)
+- 关键词：[VLA 与世界模型（loco-manip 161 分类）](../wiki/overview/loco-manip-161-category-09-vla-world-models.md)、[Ψ0.1（可引导长程人形 VLA）](../wiki/entities/paper-psi-01.md)、[Loco-Manipulation 纵深路线](depth-loco-manipulation.md)、[BFM 纵深路线](depth-bfm.md)
 
 **方向 D：导航 VLA**
 - 把语言接地从"怎么动手"扩展到"往哪里走"

@@ -219,6 +219,7 @@ flowchart LR
 - [Touch2Robot](../wiki/entities/paper-touch2robot.md) — 把手套触觉、人体动作和物体跟踪用于实时重定向，让示范者在采集时看到目标机器人的接触反馈。
 - 灵巧手硬件谱系：[Shadow Hand](../wiki/entities/shadow-hand.md)、[Allegro Hand](../wiki/entities/allegro-hand.md)、[RUKA v2](../wiki/entities/ruka-v2-hand.md)、[ORCA Hand](../wiki/entities/orca-hand.md)、[mimic hand M1](../wiki/entities/mimic-hand-m1.md)、[MIDAS Hand](../wiki/entities/midas-hand.md)、[Handroid](../wiki/entities/handroid.md)
 - [CoordEx 灵巧人形 loco-manipulation](../wiki/entities/paper-coordex-dexterous-humanoid-loco-manipulation.md) — 全身 + 灵巧手协同遥操作
+- [Dex-DAgger：主动柔顺手套纠正灵巧手策略](../wiki/entities/paper-dex-dagger.md) — 通过主动手套在策略运行时局部修正单指并借助接触反馈平滑交还控制权
 
 ### 学完输出什么
 - 一条从人手姿态（手套或视觉）到灵巧手可执行指令的实时手部重定向回路
@@ -262,6 +263,7 @@ flowchart LR
 - **无遥操作合成 vs 遥操作采集成本**——参考 [动作生成纵深](depth-motion-generation.md) 与 [Real2Sim/合成演示](depth-real2sim.md) 一侧的对照
 - **极端与商用场景**：[HEFT](../wiki/entities/paper-heft.md) 重载、[REK](../wiki/entities/rek.md) / [URKL](../wiki/entities/urkl.md) 竞技格斗、[Humanoid Surgeon](../wiki/entities/paper-humanoid-surgeon-in-vivo-laparoscopy.md) 手术 in vivo
 - **跨具身遥操作**：一套人体参考驱动异构人形/机械手，参考 [动作重定向纵深](depth-motion-retargeting.md) Stage 6
+- **实时接管在线学习**：[Live Imitation](../wiki/entities/paper-live-imitation.md) — 将人工遥操接管、扩散策略训练与真机推理并行，在任务未结束时即可热发布新权重
 
 ### 学完输出什么
 - 一条从遥操作采集走到可部署策略的端到端管线

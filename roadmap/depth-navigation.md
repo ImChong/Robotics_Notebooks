@@ -103,6 +103,7 @@ flowchart LR
 - [SE(3)-LIVOM](../wiki/entities/paper-se3-livom.md) — 双 LiDAR / IMU / 相机，内点反馈降采样与异步子图 BA；GrandTour 测试平均 ATE 1.40 cm，GPL-2.0 源码已开放。
 - [KILVO](../wiki/entities/paper-kilvo.md) — 人形运动学–惯性–激光–视觉里程计，异步–顺序混合 ESIKF + 无额外传感器接触估计 + 模态失效自适应；真机端到端均值 0.0145 m、输出 1 kHz；已开源（ROS Noetic C++ GPL-2.0 + 15 段 rosbag）
 - [ABot-Recon](../wiki/entities/paper-abot-recon.md) — 阿里 AMap CV Lab，固定 12 帧局部上下文的单目 RGB 长视频流式 3D 重建，状态不随序列长度增长；Oxford Spires ATE 4.35 m（约 −40%），与 SLAMFormer-∞ 同属单目稠密流式 SLAM 前沿；已开源（GitHub + HF 权重）
+- [CIO-LIO：协方差感知激光惯性里程计](../wiki/entities/cio-lio.md) — IMU 去畸变扫描匹配局部平面/高斯体素地图，并随每帧里程计输出位姿协方差
 
 ### 学完输出什么
 - 能为给定平台（室内 AMR / 野外四足 / 手持建图）选出合理的 SLAM 配置
@@ -134,6 +135,7 @@ flowchart LR
 - [平滑导航路径生成](../wiki/methods/smooth-navigation-path-generation.md)
 - [RoamerX（智身四足导航栈）](../wiki/entities/roamerx-navigation.md) — Nav2 在四足上的增强实践
 - [Isaac ROS Visual SLAM](../wiki/entities/isaac-ros-visual-slam.md) — GPU 加速感知建图选项
+- [EchoNav：证据式鸟瞰占用补全视觉导航](../wiki/entities/paper-echonav.md) — 将短时 RGB 历史解码为带预测可靠性的局部 BEV 占用图，接入经典路径规划器
 
 ### 学完输出什么
 - 一个调通的 Nav2 仿真系统，能在含障碍环境里可靠点到点
@@ -180,6 +182,8 @@ flowchart LR
 - [HUMEMBR](../wiki/entities/paper-humembr.md) — **身份感知多日记忆** + LLM 工具检索的 PersonEQA / Spot 例行找人（代码已开源；COBD 数据暂私有）
 - [接近–安全跟随](../wiki/entities/paper-nav-ps-balance.md)（IROS 2026）— 把人群跟随拆成稀疏奖励 + 独立 cost 阈值（PPO-Lagrangian + DtACI），不再把跟紧和防撞塞进同一个 reward；ID 成功率 78.08%，代码已开源
 - [Paper Notebooks · Navigation 分类](../wiki/overview/paper-notebook-category-08-navigation.md) — 深读论文全景入口
+- [DejaVenu：变化环境中的无度量空间记忆](../wiki/entities/paper-dejavenu.md) — 将多次巡访 RGB 积累成语义地点图并按地点/时间查询物体状态，为局部导航挑选视觉子目标
+- [InJePA：耦合 JEPA 世界模型的意图优先视觉导航规划](../wiki/entities/paper-injepa.md) — 每步先预测目标局部视觉状态再选动作与推演结果，在潜空间展开多步意图规划
 
 ### 学完输出什么
 - 一个"经典全局 + 学习局部"的混合导航 demo
@@ -237,6 +241,8 @@ flowchart LR
 - [NavGPT-3](../wiki/entities/paper-navgpt-3.md) — 分层线程运行时连接 LLM 规划与导航 VLA，含 VLN-CE 仿真与 Go2 真机运行时评测（`metacognitionai/NavGPT-3` 仿真与权重公开）
 - [NavBrain-VLN](../wiki/entities/paper-navbrain-vln.md) — 执行反馈重标难例并按需请求冻结 VLM 纠错的自演化导航，真机跑无外援独立策略
 - [ABot-AgentOS](../wiki/entities/paper-pai-2607-10350-abotagentos.md) — 高德 AMAP CV Lab 提出的物理机器人通用智能体操作系统：以 Agent Harness 解耦规划/执行/多阶段核验，配类型化可溯源多模态图记忆、跨分割门控自进化资产（evo-assets）与 EmbodiedWorldBench 长程基准（见[阿里巴巴总览](../wiki/entities/alibaba.md)；官方仓库尚未开源）
+- [NavRelay：组合式导航中的技能切换执行框架](../wiki/entities/paper-navrelay.md) — 仅当规划器判定语言阶段完成且 Harness 核验证据与执行日志一致时，才切换导航技能或结束任务
+- [Fully On-Board：嵌入式全板载实时多模态 VLA 导航](../wiki/entities/paper-fully-on-board.md) — 将多模态路点与停止决策改为单次前向读出，经分组件强类型 TensorRT 部署到 Jetson 并闭环验证
 
 ### 学完输出什么
 - 一次标准 VLN 基准上的复现与评测记录

@@ -59,6 +59,7 @@ flowchart LR
 - [BFM 41 篇技术地图](../wiki/overview/bfm-41-papers-technology-map.md)
 - [VLM / VLN / VLA / VLX / 世界模型分类学](../wiki/comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md)
 - [Foundation Policy](../wiki/concepts/foundation-policy.md) — 与 BFM 的母子概念关系
+- [人形运控基模：训练、调用与纠偏](../wiki/overview/humanoid-control-foundation-model-training-invocation.md) — 系统梳理本体反馈闭环全身基模的训练范式、上层调用接口与在线纠偏边界
 
 ### 学完输出什么
 - 能一句话说清 BFM 是什么、不是什么
@@ -140,6 +141,8 @@ flowchart LR
 - [MorphMimic](../wiki/entities/paper-morphmimic.md) — 在 SuperMimic 路线上加规范化人形接口与形态条件化，G1 / X2 Ultra / T2 共用一个世界模型与一套跟踪策略
 - [ScaleBFM](../wiki/entities/paper-scaling-bfm-humanoid.md) — 人形 BFM 规模化配方：全局坐标系整体跟踪 + on-policy rollout 与参考运动多样性协同 + 3M 参数 Humanoid Transformer
 - [QTOP：分位数 Critic 改善多动作 PPO 跟踪](../wiki/entities/paper-qtop.md) — Qualcomm AI Research；在 Stage 2 跟踪主线中对比 SONIC/ScaleBFM：用条件回报分布的 CDF 生成分位数优势，减少多动作学习干扰；4–24h 参考数据与约 1300 GPUh 内计算通常是主要瓶颈（G1 真机验证）。
+- [InstantTrack 真机篇：物理感知重定向与分钟级跟踪](../wiki/entities/paper-instanttrack-real-robot.md) — 训练前先让参考动作满足摩擦与自碰撞约束，再在同物理约束随机化仿真中训练跟踪器，把「训练快」与「真机可执行」分开验证（`Huy-Quang-Dao/instantTrack` MIT 已开源）
+- [CanonMimic：统一跨人形机体的零样本动作跟踪接口](../wiki/entities/paper-canonmimic.md) — 宾大：通过规范化跨形态接口支持未见人形机体的零样本全身动作跟踪（arXiv:2612.17317）
 
 ### 学完输出什么
 - 一个跑通的人形动作跟踪 demo
@@ -212,6 +215,10 @@ flowchart LR
 - [Thor2：对齐运动—力先验的人形全身控制](../wiki/entities/paper-thor2.md) — BAAI：同步人体姿态与双手三维力先验 + 动力学可行缩放 + 有界特征残差训练 G1 带载跟踪；真机从观测历史估计潜变量，不读手部力传感器。
 - [Safety-Conditioned Motion Tracking](../wiki/entities/paper-safety-conditioned-motion-tracking.md) — Amazon FAR/Stanford/UCB/NVIDIA：先学无障碍跟踪专家，再零初始化引入 10 球近接观测与概率终止训练 G1 避障（`amazon-far/safe_motion_tracking` 已开源）。
 - [FAST](../wiki/entities/cn-os-fast.md)（BeingBeyond，CoRL 2026 / arXiv:2602.11929）— Stage 4 OOD 快速适配案例：12 专家 CoM-Aware MoE 预训练基座 + Parseval 正交与 KL 双约束 3 层残差支路快速适配未见动作并保持原能力。
+- [ExtendBFM：面向交互感知的人形全身控制](../wiki/entities/extendbfm.md) — 用附着于身体与物体的点集统一训练目标，以参考位姿与接触标签指挥同一冻结人形全身控制器
+- [Motion2Force：运动条件交互力增强](../wiki/entities/paper-motion2force.md) — 为重定向动作匹配与姿态、足底支撑和关节力矩相容的双手力轨迹，增强全身模仿控制器的抗外载荷能力（arXiv:2612.12764）
+- [UpMimic：异构人—物交互的统一物理落地](../wiki/entities/paper-upmimic.md) — 面向异构动作与多样物体形状的统一物理落地全身控制
+- [BodyHarness：通用人形机器人自主系统编排](../wiki/entities/paper-bodyharness.md) — 上层 VLM 拆任务选技能 + 下层共享骨干专用全身策略，精细抓取时以动力学模型预演修正运动 token（arXiv:2612.16041）
 
 ### 学完输出什么
 - 能为"人形 + 语言任务"设计一套分层方案，并说清接口选型的取舍

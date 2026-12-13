@@ -99,6 +99,7 @@ flowchart LR
 - [闭环协变量偏移](../wiki/concepts/closed-loop-covariate-shift.md) — 同环境下对照专家轨迹离线误差与策略闭环失败，判断要补哪类恢复数据。
 - [Inverse Reinforcement Learning](../wiki/methods/inverse-reinforcement-learning.md) — 演示 → 奖励 → 策略；GAIL 只匹配占用
 - [RL vs IL 对比](../wiki/comparisons/rl-vs-il.md)
+- [成功的错觉：为什么有效示范会破坏视觉运动策略](../wiki/entities/paper-illusion-of-success.md) — 拆解终局成功示范中的连续停顿与大幅视角切换如何破坏闭环视觉运动策略
 
 ### 学完输出什么
 - 能解释 compounding error 是什么、为什么出现
@@ -163,6 +164,7 @@ flowchart LR
 - [Why Action Chunking Improves BC](../wiki/entities/paper-why-action-chunking-improves-bc.md)（CoRL 2026）— 消融拆穿"时序一致性/更短 horizon"两个常见假说，chunk 收益主因是延迟观测条件化 + 隐式集成；同一策略用 Randomized Delay Ensemble 部署即可匹配标准 chunk 执行，真机三任务验证
 - [Seeker](../wiki/entities/paper-seeker.md) — 冻结 DINOv3 + 动作监督 ROI，不靠 gaze/affordance/阶段提示逼近特权 Oracle（62.6 vs 64.2），同一 ROI 可跨 RGB/点云模态复用；MimicGen 62.6%，xArm 真机域内 76.7%/OOD 60.0%；MIT 已开源
 - [Revisiting Open-Loop Execution](../wiki/entities/paper-revisiting-open-loop-action-chunking.md)（MIT/Berkeley）— 与上一条对照：长 open-loop execution horizon 的主因是短上下文模仿非马尔可夫专家，足够上下文后闭环 reactive 反而最优；提出 double encoder 稳定长上下文 Diffusion Policy
+- [Live Imitation：在人工接管中实时学习双臂操作](../wiki/entities/paper-live-imitation.md) — 将人工接管、扩散策略训练与真机推理并行运行，任务尚未结束即热更新策略权重
 
 ### 学完输出什么
 - 一个用 Diffusion Policy 训练的动作策略
@@ -196,6 +198,7 @@ flowchart LR
 - [按状态变化划分离线强化学习技能](../wiki/entities/paper-effect-driven-skill-abstractions.md)：动作片段按可区分的状态效果量化为离散技能，再由底层控制器执行。
 - [CMP](../wiki/entities/paper-cmp.md) — 用高优势 rollout + demo 锚定的相关度，把 AMP/SMP 的任务无关先验软重权成上下文条件适配器；五任务回报与样本效率双升，参考失衡场景下 AMP 掉点 11.5% 而 CMP 仅 2.8%；截至 2026-08-18 无官方代码
 - "Learning Latent Plans from Play" (Lynch et al., 2020)
+- [GAS：从运动学演示合成机器人关节命令](../wiki/entities/paper-gas-generative-action-synthesis.md) — 从遥操作学习关节命令与实测位置之差，离线补标手套运动学示范以训练灵巧策略
 
 ### 学完输出什么
 - 能解释 skill embedding 的意义
@@ -227,6 +230,8 @@ flowchart LR
 - [Sim2Real](../wiki/concepts/sim2real.md)
 - [Domain Randomization](../wiki/concepts/domain-randomization.md)
 - [SPD](../wiki/entities/paper-spd.md)（CoRL 2026，斯坦福/MIT/Scale AI）— 仿真 VR 遥操作采 75 h on-embodiment 演示预训练扩散 Transformer，56-DoF 双臂灵巧手每任务仅 1–2 h 真机微调，五项任务均胜过从零 BC
+- [Dex-DAgger：主动柔顺手套纠正灵巧手策略](../wiki/entities/paper-dex-dagger.md) — 在策略运行时经主动手套修正个别手指并借接触反馈贴回原策略
+- [CoEvoDAgger：自改进智能体 DAgger 框架](../wiki/entities/paper-coevodagger.md) — 用可还原探索树试验多组局部修复，将失败回合闭环转化为迭代纠错示范
 
 ### 学完输出什么
 - 一份注明数据域的部署记录：仿真训练分支记录迁移差距，真机示范分支记录接口对齐与留出场景泛化

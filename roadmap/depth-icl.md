@@ -120,6 +120,7 @@ flowchart LR
 - [Qwen-RobotManip](../wiki/entities/qwen-robot-manip.md) — in-context 适配 + stochastic context sampling；>38,100 h 开源预训练
 - [Foundation Policy](../wiki/concepts/foundation-policy.md) — ICL 是部署期适应手段，不改变"大规模预训练通用策略"母类定义
 - [RealAB 14 篇技术地图](../wiki/overview/realab-14-papers-technology-map-2026.md) — BPP 等 in-context 操作索引
+- [Bind-and-Reconstruct：VLA 上下文后训练](../wiki/entities/paper-bridge-vla-icl.md) — 让 VLA 推理期直接吸收示教上下文而无需每遇新任务更新权重
 
 ### 学完输出什么
 - 一条可复现的 in-context 训练配方（配对构造 + 上下文采样策略 + 未见集划分）
@@ -152,6 +153,7 @@ flowchart LR
 - [Zero-WAM](../wiki/entities/paper-zero-wam.md) — 人视频作 in-context 任务规格；HumanGen 74.2K 配对 / 8.6K 任务；RoboTwin 2.0 未见 46.95%
 - [The Imitator Game](../wiki/entities/paper-imitator-game.md) — L0–L3 意图级模仿基准；L3 功能替代崩溃，给这条线画能力上界
 - [跨具身知识链](../wiki/overview/hub-cross-embodiment.md) — 人视频 / 仿真 prompt→真机与重定向、域随机的机制差异
+- [玉衡（Yuheng）：基于 ICL 与语义对齐的通用进度建模](../wiki/entities/paper-yuheng.md) — 将单条成功示范关键帧标成可调进度量尺，仅凭查询画面上下文估计执行进度
 
 ### 学完输出什么
 - 一条能跑通的"人视频 → 机器人执行"最短链路，并说得清哪一环最脆
@@ -219,6 +221,7 @@ flowchart LR
 - [ICL Emergence: Context and Diversity Matter](../wiki/entities/paper-sa-2509-22353-icl-emergence-context-and-diversity-matter-the-e.md) — 世界模型侧的涌现条件研究
 - [ICLWorld](../wiki/entities/paper-iclworld.md) — 跨数字与物理世界（仿真统计）的情境学习基准：从文本或演示视频学习现场规则并结合屏幕状态与动作完成任务
 - [具身缩放律](../wiki/concepts/embodied-scaling-laws.md) · [数据飞轮](../wiki/concepts/data-flywheel.md) — 规模与数据循环侧的背景
+- [DemoShift-Bench：非精选示范下的机器人 ICL 评测](../wiki/entities/paper-demoshift-bench.md) — 以真实手部示范叠加视角与执行要求变化，检验 ICL 策略在非精选条件下的鲁棒性
 - [具身模型测评纵深](depth-embodied-eval.md) — 未见集划分与成功率之外的过程指标
 
 ### 学完输出什么
