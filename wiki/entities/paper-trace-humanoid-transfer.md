@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, whole-body-control, transfer-learning, behavior-foundation-model, sonic, lora, ppo, unitree, hkust-gz, hkust]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-13
 original:
   - ../../sources/papers/trace_humanoid_transfer_arxiv_2610_17999.md
 project_id: trace-humanoid-transfer
@@ -10,6 +10,7 @@ arxiv: "2610.17999"
 code: https://github.com/QinnyuLan/SONIC_unitree_h2
 project: https://bfm-trace.github.io/
 related:
+  - ./paper-agentmimic.md
   - ../entities/nvidia-sonic.md
   - ../concepts/whole-body-control.md
   - ../concepts/lora.md
@@ -25,13 +26,13 @@ sources:
 summary: "TRACE（arXiv:2610.17999）：把预训练 SONIC 全身控制器从 Unitree G1 迁移到 H2——输入/输出投影注入运动学先验、对齐名义关节动力学、编码器蒸馏 + 低秩 RL 两阶段课程；约 8 GPU 小时，67,953 条 PHUMA 运动成功率 96.08%（源 G1 为 97.59%）；官方 H2 部署仓库已公开。"
 ---
 
-# TRACE：把现成的全身控制器搬到另一台人形上
+# TRACE：高效跨具身迁移人形全身控制器 | TRACE: Efficient Transfer Learning for Neural Whole-Body Control Across Humanoid Embodiments
 
 ## 一句话定义
 
 **TRACE 保留预训练全身控制器（SONIC）的运动表征，只对目标人形重调反馈控制：先用运动学先验与动力学对齐把新本体"接"进旧网络，再用编码器蒸馏加低秩 RL 的两阶段课程，在小规模筛选运动集上完成适配。**
 
-论文 *TRACE*（[arXiv:2610.17999](https://arxiv.org/abs/2610.17999)，[项目页](https://bfm-trace.github.io/)，[代码](https://github.com/QinnyuLan/SONIC_unitree_h2)）。注意：与 [TRACE 因果记忆](paper-trace-causal-memory.md) 同缩写，是不同论文。
+论文 *TRACE*（[arXiv:2610.17999](https://arxiv.org/abs/2610.17999v1)，[项目页](https://bfm-trace.github.io/)，[代码](https://github.com/QinnyuLan/SONIC_unitree_h2)）。注意：与 [TRACE 因果记忆](paper-trace-causal-memory.md) 同缩写，是不同论文。
 
 ## 英文缩写速查
 
@@ -83,7 +84,7 @@ flowchart TB
 
 ## 源码运行时序图
 
-仓库可运行入口为 Sim2Sim 部署栈；时序对齐 README 的 `src/sim`（MuJoCo）、`src/runtime`（C++ 策略，TensorRT）、`src/interface`（Python 命令生产者）。训练管线入口未核实，故图只描绘部署。
+复核 [固定版本源码](https://github.com/QinnyuLan/SONIC_unitree_h2/tree/dc7656cd4d454ad878e23ff55f7335e3600dc213)：Sim2Sim 由 `scripts/run_h2_paper_sim.sh` 与 `scripts/run_sonic_h2_runtime.sh sim` 分别启动；时序对齐 README 的 `src/sim`（MuJoCo）、`src/runtime`（C++ 策略，TensorRT）、`src/interface`（Python 命令生产者）。训练管线入口未核实，故图只描绘部署。
 
 ```mermaid
 sequenceDiagram
@@ -107,7 +108,7 @@ sequenceDiagram
 ```
 
 - **复现路径（README）：** 克隆含子模块 → `python3 tools/validation/verify_release.py` → 按 `docs/DEPLOYMENT.md` 安装并构建控制器 → 跑 Sim2Sim；真机用 Sim2Real，遥操作用 PICO + XRoboToolkit。
-- 本次仅读取仓库页面，未克隆或运行。
+- 本次静态核对了固定 Git 树与部署说明，未执行检查点加载、仿真或真机。
 
 ## 与其他工作对比
 
@@ -179,3 +180,5 @@ sequenceDiagram
 
 - [TRACE 项目页](https://bfm-trace.github.io/)
 - [官方仓库 SONIC_unitree_h2](https://github.com/QinnyuLan/SONIC_unitree_h2)
+
+**同协议旁证：** [AgentMimic](./paper-agentmimic.md) Table 2 报告本方法在其 H2 仿真上的归一化回报为 **0.758**；不能与 TRACE 原表 I 的 **96.08%** 完成率相比。原表 G1/H2 的高度误差阈值分别为 0.250 m / 0.3447 m，误差统计仅含各策略成功片段。

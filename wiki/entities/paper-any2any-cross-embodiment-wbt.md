@@ -2,9 +2,13 @@
 type: entity
 tags: [paper, humanoid, whole-body-tracking, cross-embodiment, lora, peft, sonic, limx, unitree-g1, isaac-lab]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-13
+project: https://any2any.top/
+code: https://github.com/Ming827/any2any_sonic2Oli
 arxiv: "2605.23733"
 related:
+  - ./paper-agentmimic.md
+  - ./paper-trace-humanoid-transfer.md
   - ../overview/humanoid-motion-cerebellum-technology-map.md
   - ../overview/motion-cerebellum-category-06-cross-embodiment-teleop.md
   - ./nvidia-sonic.md
@@ -16,19 +20,20 @@ related:
   - ../methods/motion-retargeting-gmr.md
   - ./paper-sonic-transfer.md
 sources:
+  - ../../sources/repos/any2any-sonic2oli.md
   - ../../sources/papers/any2any_arxiv_2605_23733.md
   - ../../sources/papers/motion_cerebellum_64_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
   - ../../sources/papers/sonic_transfer_frozen_wbc_codec_lora.md
 original: ../../sources/papers/any2any_arxiv_2605_23733.md
-summary: "Any2Any（arXiv:2605.23733）把单源人形 WBT 专家经运动学对齐与动力学敏感模块上的 LoRA 后训练迁到新机体，约 1% 全量训练成本将 Gear-SONIC 等骨干迁到 LimX Oli/Luna 等平台并真机验证。"
+summary: "Any2Any（arXiv:2605.23733）把单源人形 WBT 专家经运动学对齐与动力学敏感模块上的 LoRA 后训练迁到新机体，约 1% 全量训练成本将 Gear-SONIC 等骨干迁到 LimX Oli/Luna 等平台，另在 Oli 真机演示。"
 ---
 
-# Any2Any：跨具身高效全身跟踪迁移
+# Any2Any：跨具身高效全身跟踪迁移 | Any2Any: Efficient Cross-Embodiment Transfer for Humanoid Whole-Body Tracking
 
 ## 一句话定义
 
-**Any2Any**（arXiv:2605.23733，LimX Dynamics）研究 **已有 whole-body tracking（WBT）专家如何迁到新的人形**：不从头重训亿级 MoCap 策略，而是把差距拆成 **运动学接口对齐** 与 **动力学残差适配**。在 **Gear-SONIC / Oli-WBT** 等源骨干上，用约 **1%** 全量预训练的算力与数据，将跟踪能力迁到 **LimX Oli、LimX Luna、Unitree G1/H1** 等目标机，并报告多组真机下游表现。
+**Any2Any**（arXiv:2605.23733，LimX Dynamics）研究 **已有 whole-body tracking（WBT）专家如何迁到新的人形**：不从头重训亿级 MoCap 策略，而是把差距拆成 **运动学接口对齐** 与 **动力学残差适配**。在 **Gear-SONIC / Oli-WBT** 等源骨干上，用约 **1%** 全量预训练的算力与数据，将跟踪能力迁到 **LimX Oli、LimX Luna、Unitree G1/H1** 等目标机，并在真机 Oli 上展示动作跟踪。
 
 ## 英文缩写速查
 
@@ -94,7 +99,7 @@ flowchart LR
 
 ### 3）实验与骨干
 
-- **平台：** Oli（31-DoF）、Luna（27-DoF）、G1、H1；**5 组** source→target 迁移对。
+- **平台：** Oli（31-DoF）、Luna（27-DoF）、G1、H1；**6 组** source→target 迁移对。
 - **源骨干：** 自研 **Oli-WBT**（Transformer / MLP，500+ h 运动数据）与 **Gear-SONIC**（G1 预训练大模型）；展示 **Sonic → Oli/Luna** 等跨厂商迁移。
 - **骨干结构：** 统一 proprio + reference 观测；含 MLP、因果 Transformer Decoder、Sonic 的 Robot Motion Encoder + FSQ + dynamics decoder 等实例。
 
@@ -120,7 +125,7 @@ flowchart LR
 
 ## 实验与评测
 
-- 量化指标、消融与 sim2real / 实机结果见 **原文 PDF** 与 [参考来源](#参考来源)；本页正文侧重方法结构与知识库交叉引用。
+- [v3 §4.1–4.2](https://arxiv.org/html/2605.23733v3) 在相同训练预算下比较六组迁移。SONIC → Oli 的留出 LAFAN **MuJoCo** 跟踪，完成率从 scratch 的 **83.1%** 到 **90.6%**，MPJPE 从 **69.7 mm** 到 **47.2 mm**。§4.2/Fig. 8 的实体 Oli 动作演示是独立证据，不是上述仿真完成率。约 1% 是作者相对大规模全量训练的数据与算力口径，不含取得源策略的成本，也不是与 TRACE 的同预算实测。
 
 ## 结论
 
@@ -128,7 +133,7 @@ flowchart LR
 
 1. **先对齐、再微调** — Level-1 观测语义重排 + Level-2 \(\Phi_r\)（散射/髋解耦/闭链 Jacobian）让冻结骨干始终在同一「语义关节」坐标读写，结构性 gap 不消耗行为先验容量。
 2. **LoRA 学 \(\Delta\eta\) 残差，勿默认全参更好** — 全参易覆盖源机平衡与协调先验；实验偏 Action Decoder 等动力学敏感模块插 \(W'=W+BA\)。
-3. **迁移设定** — 5 组 source→target（Oli/Luna/G1/H1 等）；可从 Oli-WBT 或 Gear-SONIC 骨干迁到 LimX / Unitree，含跨厂商 Sonic→Oli/Luna。
+3. **迁移设定** — 6 组 source→target（Oli/Luna/G1/H1 等）；可从 Oli-WBT 或 Gear-SONIC 骨干迁到 LimX / Unitree，含跨厂商 Sonic→Oli/Luna。
 4. **对齐 ≠ 轨迹 retarget** — \(\Phi_r\) 解决控制接口，MoCap 几何仍走既有 [GMR](../methods/motion-retargeting-gmr.md) 等管线；闭链与髋轴必须进 \(J_r,D_r\)。
 5. **不是零样本任意机** — 仍需目标机少量跟踪数据与正确关节映射；定量消融与真机表见原文 PDF。
 
@@ -152,6 +157,27 @@ flowchart LR
 
 ## 推荐继续阅读
 
-- [arXiv:2605.23733](https://arxiv.org/abs/2605.23733) — 五组迁移对与模块消融
+- [arXiv:2605.23733](https://arxiv.org/abs/2605.23733v3) — 六组迁移对与模块消融
 - [SONIC 论文 / 官网](https://nvlabs.github.io/GEAR-SONIC/) — 源 WBT scaling 背景
 - [LimX Dynamics](https://www.limxdynamics.com/) — Oli / Luna 平台语境
+
+## 源码运行时序图
+
+[作者项目页](https://any2any.top/) 链到 [Oli 训练代码固定快照](https://github.com/Ming827/any2any_sonic2Oli/tree/fd8624fe07e4cd85bb82f0a2186d81c230b3963c)。以下只跟踪其 G1 → Oli 路径；未执行仿真或训练，不把 Luna、H1 等组合视为随仓发布。
+
+```mermaid
+sequenceDiagram
+    participant H as Hydra train_agent_trl.py
+    participant I as Isaac Lab Oli 配置
+    participant W as SONIC checkpoint 与适配器
+    participant P as PPO trainer
+    H->>I: 解析 sonic_oli_lora 并创建目标机环境
+    H->>W: 映射预训练张量并包装 actor 和 critic
+    W-->>H: 交付装配后的策略和值网络
+    H->>P: 运行 trainer.train
+    P->>I: 采样目标机 rollout
+    I-->>P: 返回观测、奖励和终止状态
+    P->>W: 更新配置允许训练的参数
+```
+
+复现需外置 SONIC 训练 checkpoint 和已重定向的动作数据，详见[官方源码归档](../../sources/repos/any2any-sonic2oli.md)。与 [AgentMimic](./paper-agentmimic.md) 的固定权重构建不同，这里需要目标机 PPO 后训练。
