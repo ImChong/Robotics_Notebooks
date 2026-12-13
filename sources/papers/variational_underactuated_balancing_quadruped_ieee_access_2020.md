@@ -28,3 +28,10 @@
 - [paper-variational-underactuated-balancing-quadruped](../../wiki/entities/paper-variational-underactuated-balancing-quadruped.md)
 - [whole-body-control](../../wiki/concepts/whole-body-control.md)
 - [mit-mini-cheetah](../../wiki/entities/mit-mini-cheetah.md)
+
+## 2026-12-13 发表全文核对
+
+- **通读：** 已完成
+- **同版公开全文：** [IEEE Access 8, 49785–49797（公开全文展示，CC BY 4.0）](https://www.researchgate.net/publication/339895488_Variational-Based_Optimal_Control_of_Underactuated_Balancing_for_Dynamic_Quadrupeds)；封面 DOI 与 IEEE 条目一致。
+- §II–IV：参考附近变分线性化，LQR 的值函数作为预测代价，约束 QP 在每一步考虑接触力可行性；不是在线重做完整的有限时域 MPC。
+- §V–VI：真机证据是 Mini Cheetah 两点支撑扰动恢复；摩擦扫描与有效吸引域为仿真，不推出人形或所有工况的保证。未核实独立可运行源码。
