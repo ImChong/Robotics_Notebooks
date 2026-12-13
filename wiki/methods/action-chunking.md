@@ -285,6 +285,9 @@ ACT 评测中开启 temporal_agg 时每步查询策略并重叠融合。同时�
 
 ## 关联页面
 
+- [Diagnose Before You Distill](../entities/paper-diagnose-before-you-distill.md)：在改模型权重前先排查减去噪步导致的条件错配、引导强度和噪声端点问题。
+
+
 - [用于实时工业操作的紧凑任务条件视觉动作策略](../entities/paper-liteva.md)
 - [异步世界动作模型的云边接口学习](../entities/paper-leapbot-ce.md)
 

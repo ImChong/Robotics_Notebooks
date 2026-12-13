@@ -61,6 +61,9 @@ flowchart LR
 
 ## 关联页面
 
+- [ASRC](../entities/paper-asrc-sim-real-cotraining.md)：将真机和仿真的数据采集与策略训练错开，用更多的新鲜轨迹推进在线更新。
+
+
 - [ReEmbody](../entities/paper-reembody.md)：借源示范生成目标本体的数据并微调，区分零目标真机示范与免训练。
 - [RoboSimReady](../entities/paper-robosimready.md)：在几何相似之外分别评估资产可加载、物理稳定和实际交互。
 
