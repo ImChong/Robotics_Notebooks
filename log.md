@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-13] ingest | 按公众号原刊正文与 FlexGlue 附录完成五页健康度复核
+
 ## [2026-12-13] ingest | 收录 AgentMimic 并补齐 Any2Any 与 TRACE 的跨具身控制原文及实现证据
 
 ## [2026-12-12] ingest | 12 月 13 日机器人热榜 — 九篇论文与 Microduck Playground 分别收录，核对三项源码入口
