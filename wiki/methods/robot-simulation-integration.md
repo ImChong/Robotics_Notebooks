@@ -58,6 +58,9 @@ flowchart LR
 
 ## 关联页面
 
+- [Microduck Playground](../entities/microduck-playground.md)：面向 Pollen Microduck 的社区实验仓，整理 MuJoCo/mjlab 的双足强化学习实验、策略、评测和 3D 打印配件。
+
+
 - [实时多机械臂视觉多智能体控制基准](../entities/paper-roboteam.md)
 
 - [机器人仿真三层](../concepts/robot-simulation-three-layers.md)

@@ -61,6 +61,10 @@ flowchart LR
 
 ## 关联页面
 
+- [CanonMimic](../entities/paper-canonmimic.md)：把不同人形机器人的观测、动作和机体描述映射到一致的物理约定，再训练形态条件跟踪器。
+- [BriLL](../entities/paper-brill-lidar-locomotion.md)：把不可靠的地形绝对高度和局部可走几何分开建模，用机载 LiDAR 支撑感知行走。
+
+
 - [Zero-Tracker](../entities/paper-zero-tracker.md)：用雅可比双空间接口把同一策略用于不同本体；区分 27 种未见仿真机型和 v2 单台 G1 实机。
 
 - [UpMimic](../entities/paper-upmimic.md)：让同一策略跟踪来自捕捉、文本生成和视频重建的人体交互参考；G1 使用另训策略，仅在仿真中评估。

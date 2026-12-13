@@ -84,6 +84,10 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 
 ## 关联页面
 
+- [PhAIL](../entities/paper-phail.md)：用共享真机工位、任务及参考策略，对不同轮次的试验进行难度和场次校准。
+- [MIRACLE](../entities/paper-miracle-imitation-benchmark.md)：将不含专家动作的同一组示范提供给不同机器人，检查从观察学到的技能是否能跨机体和初始状态工作。
+
+
 - [Embodied Olympics](../entities/paper-embodied-olympics.md)：正式赛果与固定对手复赛分开，防止把对手退步算成自己的更新收益。
 
 - [具身 AI 高效可信执行综述](../entities/paper-efficient-trustworthy-embodied-execution.md)：比较相同保障约束下的时延、资源和完整任务结果，不把单算子加速当作吞吐提升。

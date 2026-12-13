@@ -125,6 +125,9 @@ Apple 的 RoboLab-120 实验同时变更了模型与 harness，报告 AMP1 + Gem
 
 ## 关联页面
 
+- [REVEAL](../entities/paper-reveal-inhand.md)：灵巧手边稳定持物，边主动翻转物体，露出被遮挡的目标标记。
+
+
 - [GigaEvo-Robotics](../entities/paper-gigaevo-robotics.md)：比较同配置下的父代与子代执行，再把验证后的技能写回库。
 
 - [基础模型的物理对齐](../entities/article-yytime-physical-alignment.md)：通过改变物理条件，比较直接动作和生成程序能否满足同一任务约束；这是研究提议。
