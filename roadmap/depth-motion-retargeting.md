@@ -142,6 +142,7 @@ flowchart LR
 - [Motion Data Quality](../wiki/concepts/motion-data-quality.md) 与 [LiMMT / GQS 动作数据整编](../wiki/methods/limmt-gqs-motion-curation.md) — 质量量化
 - [motion_imitation（四足）](../wiki/entities/motion-imitation-quadruped.md) — `data/motions/` 里的动物片段是四足重定向最容易拿到的起步数据
 - [LaFAN1](../wiki/entities/lafan1-dataset.md) 与 [PAN Motion Retargeting](../wiki/entities/pan-motion-retargeting.md) — 动画侧四足骨架数据（dog set）与人↔狗互映射演示
+- [VAIC：单段视频标定身体佩戴 IMU](../wiki/entities/paper-vaic.md)（SIGGRAPH Asia 2026，ETH SIPLAB）— 从单段视频完成穿戴式惯性动捕标定，降低外设动捕准备门槛
 
 ### 学完输出什么
 - 一份自己方向的数据源选型表（成本 / 质量 / 覆盖度三列）
@@ -189,6 +190,8 @@ flowchart LR
 - [DTMR｜面向腿式机器人的稠密时间动作重定向](../wiki/entities/paper-dense-temporal-motion-retargeting.md) — SoMa-RT 动作参考后接 GPU 并行 MPPI，在每个控制步联合优化关节控制与参考相位；对照 STMR 的分段时序优化，适合高动态跳跃和时间局部伸缩。
 - [STR](../wiki/entities/paper-str-spatiotemporal-retargeting.md) — 时空重定向：把重定向精度集中分配给任务关键帧、关键身体部位与物体接触，再训练接触感知人形控制
 - [EMR](../wiki/entities/paper-emr-motion-retargeting.md) — 预计算几何代理 + 固定预算约束筛选，在 CPU 上统一处理人形行走、灵巧手与全身人–物重定向（`Beat-in-our-hearts/EMR` 已开源）
+- [MimicPhys：执行感知的视频动捕与可微世界模型](../wiki/entities/paper-mimicphys.md) — 通过可微世界模型将固定跟踪器的闭环执行误差回传至参考姿态，拉齐视频动捕与物理可执行性
+- [InstantTrack 真机篇：物理感知重定向与分钟级跟踪](../wiki/entities/paper-instanttrack-real-robot.md) — 训练前先使参考满足摩擦与自碰撞约束，再于同约束随机化仿真中训练跟踪器（`Huy-Quang-Dao/instantTrack` MIT 已开源）
 
 ### 四足支线：动物 / 视频关键点 → 四足参考
 
@@ -307,6 +310,8 @@ flowchart LR
 - [HoloRetarget（HoloMotion-1.5 的重定向模块）](../wiki/entities/paper-holomotion-1-5.md) — 对照 HoloSMPL、G1 参考轨迹和在线重定向接口；逆解耗时与传感器到电机的闭环延迟分开记录。
 - [blinkReactor](../wiki/entities/blinkreactor.md) — ReActor 的社区复现：双层参考修正、跟踪和 MuJoCo Warp 回放；筛查回放对残余辅助力的依赖，不把带辅助力的结果当实机证据。
 - [legged_gym](../wiki/entities/legged-gym.md)、[AMP 奖励设计](../wiki/methods/amp-reward.md) 与 [Locomotion](../wiki/tasks/locomotion.md) — 四足支线的跟踪训练侧与任务层落点
+- [DexRetargetBench：灵巧手物交互闭环重定向评测](../wiki/entities/dexretargetbench.md) — 固定人手示范、目标手与仿真条件，闭环检验物体运动复现而非仅比手部姿态（`DexRetargetBench/h2r-bench` Apache-2.0 已开源）
+- [TouchHub：人类手套到灵巧手的触觉重定向](../wiki/entities/paper-touchhub.md) — 将手套接触位置与响应映射到机器人手触觉阵列，补齐灵巧操作重定向的触觉信号通道
 
 ### 学完输出什么
 - 一条从参考动作走到可跟踪策略的端到端管线

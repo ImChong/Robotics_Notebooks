@@ -59,16 +59,16 @@ flowchart LR
 - 对自己的场景写一句话：我想自动化的是 **执行** 还是 **判断**？——想自动化判断的，先回到 Stage 0 重读四道门
 
 ### 推荐读什么
-- [具身智能分级 LoEI](../wiki/entities/paper-levels-of-embodied-intelligence.md) — 用冻结更新的匹配对照和跨班次未见任务，区分固定能力、可留存自练与学习程序改进。
-- [十篇 RSI 论文阅读索引](../wiki/overview/rsi-ten-papers-2026.md) — 对照每项的改进对象、验证信号和可留存产物；每篇保留唯一详情节点。
-- [Vision in the Era of Agents](../wiki/entities/paper-vision-era-agents-rsi.md) — 按经验改变当前工作流、持久资源还是更新器，核对视觉智能体进化的不同证据。
 - [RSI 四层标准与五次边界推进](../wiki/queries/rsi-four-tier-five-pushes.md) — 本路线的判别底座：四层表、五次推进与 2026 信号读法
-- [Envisioning Agentic Robotics（`6.2.4）](../wiki/entities/paper-envisioning-agentic-robotics.md) — 从机器人真实物理经验区分即时适配、跨任务保留增益和改进程序本身的 RSI；强调 held-out 无回归验证
-- [Limit of RLVR：模型到底学会了新推理吗？](../wiki/entities/paper-limit-of-rlvr.md) — 用 pass@1 与大 k 可解题覆盖拆解“权重后训练变强”的证据；**仅有 LLM 二元 RLVR 研究证据**，是评估 RSI 能力边界的反例读物。
-- [RSI 全谱系 survey（arXiv:2607.07663）](../wiki/entities/paper-rsi-survey-2607-07663.md) — 1,250 篇文献的 **改进对象 × 闭环程度** 两轴 taxonomy，把有界 self-refinement 与开放式 RSI 切开；语料与脚本已开源
 - [递归自改进（宏观）](../wiki/concepts/recursive-self-improvement.md) — Anthropic 的完整 RSI 定义、内部生产率数字与三情景；含"具身跟随"假设
+- [RSI 全谱系 survey（arXiv:2607.07663）](../wiki/entities/paper-rsi-survey-2607-07663.md) — 1,250 篇文献的 **改进对象 × 闭环程度** 两轴 taxonomy，把有界 self-refinement 与开放式 RSI 切开；语料与脚本已开源
 - [Awesome RSI](../wiki/entities/awesome-rsi.md) — 50+ 方法 / 29 基准按 **artifact × mode** 策展，是查证归类的索引入口
 - [AI Auto-Research](../wiki/concepts/ai-auto-research.md) — 研究全生命周期自动化：与 RSI 相邻但不同的问题设定
+- [十篇 RSI 论文阅读索引](../wiki/overview/rsi-ten-papers-2026.md) — 对照每项的改进对象、验证信号和可留存产物；每篇保留唯一详情节点
+- [具身智能分级 LoEI](../wiki/entities/paper-levels-of-embodied-intelligence.md) — 用冻结更新的匹配对照和跨班次未见任务，区分固定能力、可留存自练与学习程序改进
+- [Vision in the Era of Agents](../wiki/entities/paper-vision-era-agents-rsi.md) — 按经验改变当前工作流、持久资源还是更新器，核对视觉智能体进化的不同证据
+- [Envisioning Agentic Robotics（§6.2.4）](../wiki/entities/paper-envisioning-agentic-robotics.md) — 从机器人真实物理经验区分即时适配、跨任务保留增益和改进程序本身的 RSI；强调 held-out 无回归验证
+- [Limit of RLVR：模型到底学会了新推理吗？](../wiki/entities/paper-limit-of-rlvr.md) — 用 pass@1 与大 k 可解题覆盖拆解“权重后训练变强”的证据；**仅有 LLM 二元 RLVR 研究证据**，是评估 RSI 能力边界的反例读物
 - [The Last AI Built by Humans（五级改进自治 + HCI）](../wiki/entities/paper-last-ai-built-by-humans-rsi.md) — arXiv:2609.11873，用 Headroom-Closed Index 判定系统是否从执行改进走向递归元改进（概念框架）
 
 ### 学完输出什么
@@ -142,6 +142,7 @@ flowchart LR
 - [Motus2](../wiki/entities/paper-motus2.md) — 真机权重级有界闭环的代表；五任务宏平均 84%，MBRL+Planning 75%；官方 GitHub 仓与 HF 主页已公开，截至核查仓内仅占位 README、可运行代码与权重尚未发布
 - [WeightCode：可执行权重程序与留出验证](../wiki/entities/paper-weightcode.md) — 冻结 LLM 生成可迁移参数编辑并进行受限候选筛选；作为**权重改造与验证方法的对照**，论文并未证明递归自我改进或机器人真机能力。
 - [Cortex：把上下文巩固进参数](../wiki/entities/paper-cortex-parametric-memory.md) — FFN 参数记忆、前瞻查询与 CR/RR 测评的对照材料；论文主要研究文本 LLM，**不是**机器人真机自改进或完整 RSI 闭环
+- [AOPSI：仿真辅助滚动采集改进世界动作模型](../wiki/entities/paper-aopsi.md) — 在策略执行失败的仿真场景中用可访问场景状态诊断并辅助重试，再用成功轨迹更新 WAM 权重；注意区分仿真特权辅助与开放真机自改进边界
 
 ### 学完输出什么
 - 一份有界闭环实验记录：边界定义（谁冻结了什么）+ 每轮增益 + 坍缩检查结论
@@ -181,6 +182,7 @@ flowchart LR
 - [RSI 四层标准与五次边界推进](../wiki/queries/rsi-four-tier-five-pushes.md)「四道门」小节— 验证器锚、分布外、递归增益、能力–控制同步
 - [RSI 全谱系 survey](../wiki/entities/paper-rsi-survey-2607-07663.md) — 把 self-evaluation 单列为第四技术类：evaluator 设计空间是全场共同天花板
 - [具身模型测评纵深](depth-embodied-eval.md) — 未见集划分与过程指标的展开版
+- [Robot Daily Exam：机器人连续工作与自我改进评测](../wiki/entities/paper-robot-daily-exam.md) — 在持续变化的仿真工作场所连续运行十天，分项检验记忆保留、反馈学习与技能复用
 
 ### 学完输出什么
 - 一份 accept 协议文档（集合 / seed / 阈值 / 否决权），可直接贴进项目 README
@@ -232,6 +234,9 @@ flowchart LR
 - [RRSI](../wiki/entities/paper-rrsi-2609-24972.md) — 通过 proposal 与 selection 正则化，降低 harness 搜索对演化基准的过拟合
 - [Awesome RSI Methods 页](https://prism-shadow.github.io/awesome-rsi/#methods)（外链）— 按 artifact 筛选同类工作
 - [COAP（Embodied Turing Machines）](../wiki/entities/paper-coap-embodied-turing-machines.md) — 机器人策略写成显式维护环境状态的可读程序，coding agent 仅离线迭代代码、运行时不调用 VLM/VLA
+- [CoEvoDAgger：自改进智能体 DAgger 框架](../wiki/entities/paper-coevodagger.md) — 以可还原探索树试验多个局部修复，将失败轨迹转化为迭代策略与流程改进
+- [GigaEvo-Robotics：从失败回合到可复用长程技能](../wiki/entities/paper-gigaevo-robotics.md) — 编码智能体修改可执行闭环控制器，并按成对回合比较、行为多样性与可复用证据筛选保留版本
+- [RALLY：用对抗与协作改进机器人执行框架](../wiki/entities/paper-rally.md) — 第二个智能体读控制程序与轨迹并生成易失败场景，由原执行框架迭代修订代码
 
 ### 学完输出什么
 - 一条带门控与成本栏的 harness 进化流水线

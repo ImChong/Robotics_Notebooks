@@ -59,8 +59,6 @@ flowchart LR
 - [Whole-Body Control](../wiki/concepts/whole-body-control.md) 与 [Whole-Body Coordination](../wiki/concepts/whole-body-coordination.md)
 - [Manipulation 任务地图](../wiki/tasks/manipulation.md) 与 [Humanoid Locomotion](../wiki/tasks/humanoid-locomotion.md)
 - [ULTRA 统一移动操作综述](../wiki/tasks/ultra-survey.md)
-- [ACAP｜单机异步控制组调度](../wiki/entities/paper-acap.md) — 区分同一机器人内的多组并行与多机器人协作；用真机耗时对照，并核对任务失败口径。
-- [Heave-Ho｜去中心化长程多人形协作](../wiki/entities/paper-heave-ho-2611-22275.md) — Heave-Ho 把多智能体后训练的身体耦合控制与基于语音的领队—跟随者视觉语言技能规划结合，实现不依赖机器人间网络消息的长时程协作。（原文 arXiv:2611.22275；详见开放和实测边界）。
 
 ### 学完输出什么
 - 能解释移动操作为什么比"行走 + 操作"难，难在哪一层
@@ -99,6 +97,7 @@ flowchart LR
 - [FORGE：力感知多粒度移动操作](../wiki/entities/paper-forge-force-aware-loco-manipulation.md) — 速度/足端/双腕/载荷命令与冻结 locomotion 先验的残差协调。
 - [PolyMorphWBC：跨臂形态四足移动操作](../wiki/entities/paper-polymorphwbc-quadruped.md) — 用末端轨迹预览自动协调底座与机械臂 IK。
 - [Humanoid Hanoi：共享 WBC 的长程技能组合](../wiki/entities/paper-notebook-humanoid-hanoi-investigating-shared-whole-body-c.md) — Stage 1 的统一低层控制接口与技能交接故障诊断；七次搬箱 DR 仿真 Extended 47%、Digit V3 真机 6/15，官方只开源基准环境。
+- [ACAP｜单机异步控制组调度](../wiki/entities/paper-acap.md) — 区分同一机器人内的多控制组异步并行调度与多机器人协作；用真机耗时对照并核对任务失败口径。
 
 ### 学完输出什么
 - 一个"下身行走 + 上身跟踪"的分层全身控制 demo
@@ -164,16 +163,14 @@ flowchart LR
 - 逐项消融：去掉预训练先验、去掉残差、去掉物体观测，记录哪个环节掉点最狠
 
 ### 推荐读什么
-
+- [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md)
+- [ResMimic](../wiki/entities/paper-resmimic.md) 与 [VisualMimic](../wiki/entities/paper-notebook-visualmimic.md)
 - [FACET](../wiki/entities/facet-impedance.md) — 用虚拟阻抗目标训练柔顺移动，区分四足实机和移动操作仿真设置。
 - [MotionRelay](../wiki/entities/paper-motionrelay.md) — 生成式参考与全身跟踪并行，评估动作续接、命令切换和执行缓冲。
-
 - [Beyond Hitting：多技能羽毛球与定向回球](../wiki/entities/paper-beyond-hitting-2612-03794.md) — 对照多 AMP 先验和任务条件化选招；实机命中不等于落入目标区。
 - [RoboMo](../wiki/entities/paper-robomo.md) — 用运动跟踪器引导可微世界模型，连接动作生成与全身控制。
 - [ADLIB](../wiki/entities/paper-adlib.md)：以运动库、快速感知适配和按需重规划为三层，对照持续调用上层与局部纠偏的代价。
-- [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md)
 - [Holosoma-Tracker：G1 局部与世界系全身跟踪](../wiki/entities/paper-holosoma-tracker.md) — 用同一评测协议对照局部参考与根位姿反馈；先做仿真，再分别验收真机漂移、腕姿和完成率。
-- [ResMimic](../wiki/entities/paper-resmimic.md) 与 [VisualMimic](../wiki/entities/paper-notebook-visualmimic.md)
 - [SUGARv2：合成参考 → 特权教师 → 视觉学生](../wiki/entities/paper-sugarv2-humanoid-interaction-reference.md) — 以共同的 reference-based mimic 奖励连接教师训练、蒸馏和 PPO；注意五任务策略分别训练（论文 §3.3、§4.1）
 - [BSP：身体图式连接视觉与高效移动操作](../wiki/entities/paper-body-schema-policy.md) — 关节与连杆 token 分部位查询图像并条件化动作去噪，再交给独立低层；用 SIMPLE 三难度、G1 真机对照及单种子消融理解关节空间接口的取舍。
 - [CWI](../wiki/entities/paper-cwi-composite-humanoid-whole-body-imitation.md) 与 [CoorDex](../wiki/entities/paper-coordex-dexterous-humanoid-loco-manipulation.md)
@@ -189,6 +186,9 @@ flowchart LR
 - [WholeBodyMem](../wiki/entities/paper-wholebodymem.md) — 给人形 VLA 加对象引导的关键帧记忆，保留目标达成前事件，服务动态 loco-manipulation
 - [PoolBot](../wiki/entities/paper-poolbot.md) — 站位与击球联合规划 + 行走策略到位复检 + 残差击球，仿真 G1 连续清台（`Alice-in-oven/PoolBot` 已开源）
 - [RAPID](../wiki/entities/paper-rapid-humanoid-post-training.md) — 与教师架构无关的后训练：黑箱教师 BC → 学生访问状态蒸馏 → 人工纠正引导的块级 IQL 精炼全身操作策略
+- [CURRY：敏捷全身移动操作的视觉条件残差学习](../wiki/entities/paper-curry.md) — 在本体感知基础策略的关节位置动作上叠加视觉残差，避免从深度图从零重学 29-DoF 全身控制
+- [Motion2Force：运动条件交互力增强](../wiki/entities/paper-motion2force.md) — 为同一重定向动作配上与姿态、足底支撑和关节力矩预算相容的双手力轨迹，以物理一致外载荷增强全身动作模仿训练
+- [UpMimic：异构人—物交互的统一物理落地](../wiki/entities/paper-upmimic.md) — 面向异构人体运动与多样物体形状的统一物理落地全身控制框架
 
 ### 学完输出什么
 - 一个能在仿真里完成"走近 + 全身接触搬运"的技能策略
@@ -247,6 +247,10 @@ flowchart LR
 - [RoboHome](../wiki/entities/paper-robohome.md) — RoboParty 真实户型约束全屋仿真与回滚验证多本体移动操作数据（`Roboparty/RoboHome` 已开源场景管线）
 - [Query：人形 Loco-Manip Benchmark 选型指南](../wiki/queries/humanoid-loco-manipulation-benchmark-selection.md) — 从全身控制、分层接口、视觉移动操作、综合泛化与长程接触五视角对比十个基准，给出 G1 Sim2Sim 复现门槛与统一评测协议
 - [EgoAlign](../wiki/entities/paper-egoalign.md) — 北航/上海创智学院/川大/阿里巴巴 ATH 提出的 PICO 4 Ultra + 双 GoPro 第一视角人类示范对齐框架，经人体→G1 上半身尺度对齐、两轮控制器在环正割增益细化（滞后补偿右手掌误差 14.27→1.65 cm）与 50 Hz SONIC–MuJoCo 因果重建，零样本真机部署 G1 10 m 搬运（Direct 65%；`LambdaHumanoid/EgoAlign` Apache-2.0 已开源）
+- [BodyHarness：通用人形机器人自主系统编排](../wiki/entities/paper-bodyharness.md) — 上层 VLM 场景拆分与技能选择、下层共享骨干专用全身策略，精细抓取时以学习动力学模型预演修正运动 token（arXiv:2612.16041）
+- [Ψ0.1：面向长程移动操作的可引导人形 VLA](../wiki/entities/paper-psi-01.md) — 用短期未来图像引导下一步移动与抓取方向，再由 VLA 与 SONIC 落实为全身动作（`physical-superintelligence-lab/Psi01-ImgWM`）
+- [SParseToBody：智能体与稀疏全身控制自动生成移动操作](../wiki/entities/paper-sparsetobody.md) — 智能体编写稀疏身体姿势与抓握计划，由冻结平衡控制器执行并依据仿真日志迭代修复接触与完成状态
+- [AgentHOI：为冻结全身控制器扩展交互技能](../wiki/entities/paper-agenthoi.md) — 在冻结 BFM 上借助仿真验证并保存新的接触交互程序，无需为新技能重训控制器
 
 ### 学完输出什么
 - 能画出"分层 / 生成式 / VLA / WAM"四条路线的架构对比图
@@ -265,15 +269,15 @@ flowchart LR
 
 **方向 B：导航–操作联合**
 - 开放词汇移动操作（OVMM）：导航到哪、以什么姿态到，直接决定操作成败
-- 关键词：[3D-IC](../wiki/entities/paper-3d-ic-joint-navigation-manipulation-planning.md)、[导航纵深路线](depth-navigation.md)
+- 关键词：[3D-IC](../wiki/entities/paper-3d-ic-joint-navigation-manipulation-planning.md)、[LoNG（统一行走、导航与视线）](../wiki/entities/paper-long-humanoid-locomotion-navigation-gaze.md)、[导航纵深路线](depth-navigation.md)
 
 **方向 C：触觉与力觉增强**
 - 把接触信号纳入全身策略，而不是只靠视觉与本体感受
 - 关键词：[Humanoid Transformer with Touch Dreaming](../wiki/methods/humanoid-transformer-touch-dreaming.md)、[视触融合](../wiki/concepts/visuo-tactile-fusion.md)
 
-**方向 D：产业级长程自主栈**
-- 跟踪工业界把移动操作串成长时程任务的整机方案
-- 关键词：[阿里巴巴（Alibaba）](../wiki/entities/alibaba.md)、[Flexion Reflect v1.0](../wiki/entities/flexion-reflect-v1.md)、[Curr-0](../wiki/entities/current-robotics-curr0.md)、[周日机器人（Sunday Robotics）](../wiki/entities/sunday-robotics.md)、[ACT-1](../wiki/entities/sunday-robotics-act1.md)、[ACT-2（Sunday Robotics）](../wiki/entities/sunday-robotics-act2.md)、[Sunday Memo 家庭 Beta](../wiki/entities/sunday-memo-home-beta.md)（20 户真实家庭叠衣试点与自主占比/接管口径）
+**方向 D：产业级长程自主栈与多机协作延伸**
+- 跟踪工业界把移动操作串成长时程任务的整机方案，以及去中心化多人形协同搬运前沿
+- 关键词：[阿里巴巴（Alibaba）](../wiki/entities/alibaba.md)、[Flexion Reflect v1.0](../wiki/entities/flexion-reflect-v1.md)、[Curr-0](../wiki/entities/current-robotics-curr0.md)、[周日机器人（Sunday Robotics）](../wiki/entities/sunday-robotics.md)、[ACT-1](../wiki/entities/sunday-robotics-act1.md)、[ACT-2（Sunday Robotics）](../wiki/entities/sunday-robotics-act2.md)、[Sunday Memo 家庭 Beta](../wiki/entities/sunday-memo-home-beta.md)（20 户真实家庭叠衣试点与自主占比/接管口径）、[Heave-Ho（去中心化长程多人形协作）](../wiki/entities/paper-heave-ho-2611-22275.md)（arXiv:2611.22275，多智能体身体耦合控制 + 语音领队—跟随者长程协作）
 
 ---
 

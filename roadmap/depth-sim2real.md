@@ -202,6 +202,8 @@ flowchart LR
 - [Open Duck Mini](../wiki/entities/open-duck-mini.md) — 低成本平台全链路 sim2real 公开参考
 - [NVIDIA Isaac Lab · Spot Locomotion Sim2Real](../wiki/entities/nvidia-isaac-lab-spot-locomotion-sim2real.md) — 官方教程：Isaac-Velocity-Flat-Spot-v0 训平地速度跟踪，Jetson Orin 上 ONNX 推理 + Spot SDK 零样本部署
 - [NVIDIA Isaac Lab · UR10e Industrial Assembly Sim2Real](../wiki/entities/nvidia-isaac-lab-ur10e-industrial-assembly-sim2real.md) — 官方案例：RL 出 motion/insertion、Isaac ROS 做 6D 感知、UR Direct Torque 阻抗环 500 Hz 真机执行的零样本装配
+- [Query：机器人低延迟推理与 GPU 排障速查](../wiki/queries/robot-inference-deployment-profiling.md) — 在目标机载板上拆解主机派发、推理后端与 CUDA kernel 延迟瓶颈的排障指南
+- [VLA-HIL：嵌入式 VLA 硬件感知闭环评测](../wiki/entities/paper-vla-hil.md) — 真实 Jetson Orin NX 跑策略并与 Isaac Sim 仿真机器人闭环配对记录延迟、能耗、jerk 与成功率
 
 ### 学完输出什么
 - 一份本平台的部署 SOP 文档与 sim2sim 回归报告
@@ -216,7 +218,7 @@ flowchart LR
 
 **方向 A：真机安全微调与少样本适应**
 - 冻结仿真策略 + 低秩残差（LoRA）+ 安全壳的收尾范式；只改执行映射不改任务意图的少样本动力学对齐
-- 关键词：[真机安全 RL 微调](../wiki/concepts/safe-real-world-rl-fine-tuning.md)、[SLowRL](../wiki/entities/paper-slowrl-safe-lora-locomotion-sim2real.md)、[FADA](../wiki/entities/paper-fada-humanoid.md)、[LIFT](../wiki/entities/lift-humanoid.md)、[SplitAdapter](../wiki/entities/paper-splitadapter-load-aware-loco-manipulation.md)
+- 关键词：[真机安全 RL 微调](../wiki/concepts/safe-real-world-rl-fine-tuning.md)、[ASRC（有限真机异步仿真—实机同策略训练）](../wiki/entities/paper-asrc-sim-real-cotraining.md)（清华/华为，arXiv:2612.16584）、[SLowRL](../wiki/entities/paper-slowrl-safe-lora-locomotion-sim2real.md)、[FADA](../wiki/entities/paper-fada-humanoid.md)、[LIFT](../wiki/entities/lift-humanoid.md)、[SplitAdapter](../wiki/entities/paper-splitadapter-load-aware-loco-manipulation.md)
 
 **方向 B：Real2Sim 与数字孪生**
 - 从单目/真机视频构造接触动力学可信的仿真资产与 digital cousins，反向补齐仿真侧；本方向的完整展开见 [Real2Sim 纵深](depth-real2sim.md)（本路线的反向补集）

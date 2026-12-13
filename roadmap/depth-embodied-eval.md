@@ -146,6 +146,8 @@ flowchart LR
 - [WorldScore](../wiki/entities/paper-worldscore.md) — 开放域 3D/4D/视频多场景世界生成的 Ctrl/Quality/Dynamics 统一榜（相邻轴，**不要**用来代替操纵保真）
 - [机器人世界模型的细粒度物理合理性评测](../wiki/entities/paper-worldphy.md)：对首帧与指令生成的机器人视频，分项预测物理和指令遵从分数及理由。
 - [WorldTrace / LoopBench](../wiki/entities/paper-worldtrace-addressable-memory-video-world-models.md) — Stage 2 的**长程场景回访一致性**分支：返回旧位置时测 DINOv2/LPIPS 并单列缓存额外显存与延迟；不把视觉记忆改善视为动作忠实或物理仿真成功。
+- [WorldTruth：评测机器人世界模型能否保留操作失败](../wiki/entities/paper-worldtruth.md) — 检验世界模型是否在失败场景中伪造“看似成功”的视频，把画面质量、动作一致性与失败事件保真分开打分。
+- [Modo 混合仿真与策略排序保真度评测](../wiki/entities/modo-sim.md) — 在同一 Push-T 任务上对比 MuJoCo 与学习式世界模型对 12 个策略的排名保真度，区分闭环排名、真值动作回放误差与成功覆盖率。
 - [HarnessEval-W](../wiki/entities/paper-harnesseval-w.md) — 交互式世界模型 agentic 评测：干预/持久证据树，Intentional 排序与人类 ρ=0.93
 - [Uranus](../wiki/entities/paper-uranus.md) — 动作条件多视角视频模拟器：外部策略给 qpos、模型自回归预测视觉后果，用于具身策略闭环评估
 - [SC3-Eval](../wiki/entities/paper-sc3-eval.md) — 反向用法：把自一致视频生成本身当真机 VLA 策略评估器，闭环 Pearson 0.929
@@ -226,6 +228,11 @@ flowchart LR
 - [ManiSkill-HAB](../wiki/entities/paper-notebook-maniskill-hab-a-benchmark-for-low-level-manipula.md) · [Mimicking-Bench](../wiki/entities/paper-notebook-mimicking-bench-a-benchmark-for-generalizable-hu.md) — 低层操作 / 人形模仿套件
 - [VLA SOTA Leaderboard](../wiki/entities/vla-sota-leaderboard.md) — 桌面 VLA 相对位次的外部索引（分数摘自论文，注意协议差异）
 - [Robotics Solve 标准](../wiki/concepts/robotics-solve-standard.md) · [Sunday Memo 家庭 Beta](../wiki/entities/sunday-memo-home-beta.md) — Performance × Scope × Adaptation cost 三元组声明审计框架，以及真实家庭试点的任务时长非遥操作占比（99.8%）与规则叠衣成功率（99.1%）口径区分
+- [玉衡（Yuheng）：通用进度建模](../wiki/entities/paper-yuheng.md) — 以单条成功示范关键帧为可调进度量尺，仅凭查询画面做上下文学习式进度估计
+- [TouchMeter：物理交互事件监督的机器人奖励模型](../wiki/entities/paper-touchmeter.md) — 用触觉变化与夹爪事件补齐中间进度监督，减少将机械臂空移动误判为任务进展（arXiv:2612.17163）
+- [MIRACLE：跨机体无动作示范模仿评测](../wiki/entities/paper-miracle-imitation-benchmark.md) — 评测本体形态变化下从无动作示范学习模仿策略的跨本体泛化能力
+- [DemoShift-Bench：非精选示范下的机器人 ICL 评测](../wiki/entities/paper-demoshift-bench.md) — 在真实手部示范后改变视角或执行要求，检验上下文策略是否既选对任务又满足新约束
+- [Robot Daily Exam：机器人连续工作与自我改进评测](../wiki/entities/paper-robot-daily-exam.md) — 在持续变化的仿真工作场所连续运行十天，分项测记忆、反馈学习与技能复用
 
 ### 学完输出什么
 - 一份带**失败模式分解**的评测报告，而不是单一成功率
@@ -303,6 +310,9 @@ flowchart LR
 - [Humanoid World：按任务难度验证实机迁移](../wiki/entities/paper-humanoid-world.md) — G1 的基础交互有零样本真机验证；论文中的长程任务需少量真机示范微调，不能作为长程零样本成功或仿真／真机排名校准证据。
 - [World Models as Unit Tests：代码世界模型做控制程序回归测试](../wiki/entities/world-models-as-unit-tests.md) — 34 个程序的模型内成功率与原模拟器相关 r=0.974，但绝对成功率偏乐观，**尚无物理真机 sim↔real 校准**；作为 Stage 5 的反例边界读。
 - [Sim-to-Real 迁移下的策略评测](../wiki/entities/paper-sa-2508-11117-robot-policy-evaluation-for-sim-to-real-transfer.md) · [高斯重建做 real-to-sim 策略评测](../wiki/entities/paper-sa-2511-04665-real-to-sim-robot-policy-evaluation-with-gaussia.md)
+- [PhAIL：第一性原理连续真机策略评测](../wiki/entities/paper-phail.md) — 面向真机策略的连续评测协议与统计可靠性设计
+- [PrototypeBench：可复现场景、自动换景与过程理解真机评测](../wiki/entities/paper-prototypebench.md) — 区分 PBench-VLA 策略执行与 PBench-VLM 过程理解，以自动换景降低真机复测方差
+- [VLA-HIL：嵌入式 VLA 硬件感知闭环评测](../wiki/entities/paper-vla-hil.md) — 在真实 Jetson Orin NX 与 Isaac Sim 闭环配对记录延迟、成功率、能耗、完成时间与 jerk
 - [Sim2Real 纵深](depth-sim2real.md) · [Real2Sim 纵深](depth-real2sim.md) — 迁移侧与资产侧的展开版
 
 ### 学完输出什么
@@ -335,7 +345,7 @@ flowchart LR
 - 关键词：[动作后果分类 04 · 评估与后训练](../wiki/overview/wm-action-consequence-category-04-eval-posttrain.md)、[具身世界模型六路线 · 评估路线](../wiki/overview/embodied-wm-route-evaluation.md)、[WAM 纵深](depth-wam.md) Stage 5 方向 C
 
 **方向 D：专用域评测**
-- 跨本体开放评测（[EmbodiVerse](../wiki/entities/paper-embodiverse.md) — 143 种机器人形态、1,000 项实景来源仿真任务及部署扰动，`MirroS-Lab/EmbodiVerse` 已开源）、跨本体生成评测（[H2R-Bench](../wiki/entities/paper-h2r-bench.md)）、人机协作物理一致性（[Physics-Consistent HRC Benchmark](../wiki/entities/paper-physics-consistent-hrc-benchmark.md)）、双臂遥操作（[TeleopBench](../wiki/entities/paper-notebook-teleopbench-a-simulator-centric-benchmark-for-du.md)）
+- 跨本体开放评测（[EmbodiVerse](../wiki/entities/paper-embodiverse.md) — 143 种机器人形态、1,000 项实景来源仿真任务及部署扰动，`MirroS-Lab/EmbodiVerse` 已开源）、开放世界实景仿真与确定性物理状态评分（[RobotArena∞ 360](../wiki/entities/paper-robotarena-infinity-360.md)）、编码智能体 Real2Sim 资产评测（[RoboSimReady](../wiki/entities/paper-robosimready.md)）、灵巧手物交互闭环重定向评测（[DexRetargetBench](../wiki/entities/dexretargetbench.md) — `DexRetargetBench/h2r-bench` Apache-2.0 已开源）、跨本体生成评测（[H2R-Bench](../wiki/entities/paper-h2r-bench.md)）、人机协作物理一致性（[Physics-Consistent HRC Benchmark](../wiki/entities/paper-physics-consistent-hrc-benchmark.md)）、双臂遥操作（[TeleopBench](../wiki/entities/paper-notebook-teleopbench-a-simulator-centric-benchmark-for-du.md)）
 - 仿真与基准的整体谱系见 [论文笔记分类 11 · 仿真与基准](../wiki/overview/paper-notebook-category-11-simulation-benchmark.md)
 
 ---

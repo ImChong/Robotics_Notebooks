@@ -119,6 +119,8 @@ flowchart LR
 - [i3dGS](../wiki/entities/paper-i3dgs-immediate-3dgs-unordered.md) — 乱序 RGB 照片流 **即时** 3DGS 重建 + 全局回环（SIGGRAPH 2026；GraphDeco 官方代码已开源）；漫游捕获 / 补拍混采的上游，不含碰撞 mesh
 - [Skyfall-GS](../wiki/entities/paper-skyfall-gs.md) — **卫星影像** → city-block 可漫游 3DGS（ECCV 2026；Stage 1 伪深度 + Stage 2 IDU/FlowEdit；Apache 2.0 已开源）；远程城市几何锚定，非街景 COLMAP
 - [Spark vs Aholo：Web 大场景 3DGS 渲染选型](../wiki/comparisons/spark-vs-aholo-web-3dgs-renderers.md) — 重建资产的浏览器可视化栈
+- [4K4World：4K 前馈三维高斯泼溅重建](../wiki/entities/paper-4k4world.md) — 高分辨率前馈 3DGS 场景重建路线
+- [LoopMap：循环前馈 Transformer 的运动恢复结构](../wiki/entities/paper-loopmap.md) — 保留原始图像证据并以共享权重多轮修正隐状态的前馈 SfM 重建器
 
 ### 学完输出什么
 - 一份本场景的"接触维度 / 外观维度"瓶颈判定与表示法选型记录
@@ -207,6 +209,8 @@ flowchart LR
 - [RoboUniverse-10K](../wiki/entities/paper-robouniverse-10k.md) — 将真实视频扩展成可复位、独立 QA 验证的 10,807 个物理任务，支持留出评测和后训练。
 - [COINS](../wiki/entities/paper-coins-compositional-human-scene-interaction.md) · [DIMOS](../wiki/entities/paper-dimos-human-scene-motion-synthesis.md) — 人–场景交互的正向合成对照
 - [动作生成纵深](depth-motion-generation.md) · [动作重定向纵深](depth-motion-retargeting.md) — "人体运动进场景"的表征邻接路线
+- [RoboSimReady：编码智能体从实景观测构建仿真资产评测](../wiki/entities/paper-robosimready.md) — 横跨 MuJoCo 与 Isaac Sim 检验编码智能体根据房间/物体观测提交原生仿真资产的可交互性
+- [JoyAI-Sim：具身数据金字塔的仿真双向转换工具链](../wiki/entities/paper-joyai-sim.md) — 经校准仿真双向打通真机任务数字孪生、第一人称演示约束转换与策略评测
 
 ### 学完输出什么
 - 一个从真机录像复现的可回放 episode，或一套带数字表亲的场景
@@ -246,6 +250,8 @@ flowchart LR
 - [E2S2H：第一视角到物理验证的人形 VLA 示范](../wiki/entities/paper-ego2sim2humanoid.md) — 逐 episode 真实场景重建 + 戴帽接触带抓取/全身重定向 + 物理 rollout 筛选，沿接受轨迹渲染机器人视图与 78-D 动作；G1 举瓶 9/20、戴帽 5/20（作者报告）。
 - [Flexion RGB Sim2Real 管线](../wiki/entities/flexion-niantic-nvidia-rgb-sim2real-pipeline.md) · [VIRAL](../wiki/entities/paper-viral-humanoid-visual-sim2real.md) — 重建/渲染场景训练的视觉策略零样本落地
 - [具身大模型评测基准选型闭环](../wiki/queries/embodied-eval-benchmark-selection-loop.md) — real-to-sim 评测在整套基准栈中的位置
+- [SpatialRT：解耦物理与相机渲染的具身仿真](../wiki/entities/paper-spatialrt.md) — 跨环境共享静态场景缓存以显著加速写实具身仿真闭环吞吐
+- [RobotArena∞ 360：开放世界机器人仿真与智能体评分](../wiki/entities/paper-robotarena-infinity-360.md) — 将实景照片转为可交互仿真任务并以确定性物理状态评分刻画中间进展
 
 ### 学完输出什么
 - 一份"重建资产 → 训练 / 评测 / 回放"三用途的选型记录
@@ -262,6 +268,7 @@ flowchart LR
 - [仿真为何重新成为机器人训练场](../wiki/overview/embodied-epoch-simulation-comeback.md) — 从自动建场、物理建模、交互评测和训练系统四层拆解仿真回潮的可信度边界
 - [视频即仿真（Video-as-Simulation）](../wiki/concepts/video-as-simulation.md) 用交互式视频预测器代替刚体引擎做像素级反事实演练，与本路线的**物理引擎孪生**是两条不同范式；[Agentic Real2Sim](../wiki/entities/paper-agentic-real2sim.md) 的产物是**物理引擎 episode**，不是像素 rollout——勿混谈（范式边界对照：[视频生成工作流 vs 交互式世界模型](../wiki/comparisons/video-generation-workflow-vs-interactive-world-models.md)）
 - [Vedder：机器人学习的最后一项研究议程](../wiki/entities/article-vedder-end-of-robot-learning.md) 用同初态复位、接触可信度与迁移验收对照真机、学习型模拟器和传统物理引擎。它是研究观点，不是统一评测排名。
+- [WorldScape 3.0：实景约束智能体世界模型](../wiki/entities/paper-worldscape-3.md) — 清华/Manifold AI 等探索实景约束下的开放式交互智能体世界模型（arXiv:2612.15307）
 
 **方向 B：三组核心选型**
 - 接触动力学 vs 光真实感：[CRISP vs GS-Playground](../wiki/comparisons/crisp-vs-gs-playground-real2sim.md)（可串联）

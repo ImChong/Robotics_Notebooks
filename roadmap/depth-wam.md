@@ -59,14 +59,15 @@ flowchart LR
 - 从 [Awesome-WAM](../wiki/concepts/world-action-models.md) / OpenMOSS 列表挑 3 篇，各用一句话归入 Cascaded 或 Joint
 
 ### 推荐读什么
-- [Seoul World Model 2](../wiki/entities/paper-seoul-world-model-2.md) 与 [ABot-World-0.5](../wiki/entities/paper-abot-world-05.md)：前者用地理资料编排观察路径，后者评视频交互的一致性，均可用于区分视频世界模型与可执行机器人 WAM。
 - [World Action Models（WAM）](../wiki/concepts/world-action-models.md) — 概念枢纽
-- [TOVS：仅训练时使用未来视频监督](../wiki/entities/paper-training-only-video-supervision.md) — 训练学习未来、部署只生成动作的对照案例。
 - [VLM / VLN / VLA / VLX / 世界模型分类学](../wiki/comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md)
 - [视频生成工作流 vs 交互式世界模型（技术边界）](../wiki/comparisons/video-generation-workflow-vs-interactive-world-models.md) — 区分训练期视频增扩工具链与推理/联合建模的交互式世界–动作模型
 - [Query：具身大模型家族分类学闭环](../wiki/queries/embodied-fm-taxonomy-loop.md) — WAM 对应五层闭环的 **⑤ 推演层 · 联合建模**
 - Wang et al., *World Action Models* — [arXiv:2605.12090](https://arxiv.org/abs/2605.12090)
 - Lu et al., *World-Action Models for Robot Learning and Control: A Survey* — [arXiv:2609.16074](https://arxiv.org/abs/2609.16074) · 站内 [RCL 综述实体](../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md) + [Awesome 564 条技术地图](../wiki/overview/rcl-awesome-wam-technology-map.md)
+- [ICLR 2027 机器人 VLA/WAM 研究现状](../wiki/overview/iclr-2027-robot-vla-wam-state.md) — 基于 1,162 篇投稿与公开技术报告梳理 VLA/WAM 范式走势与评测口径
+- [TOVS：仅训练时使用未来视频监督](../wiki/entities/paper-training-only-video-supervision.md) — 边界对照：训练学习未来、部署只生成动作
+- [Seoul World Model 2](../wiki/entities/paper-seoul-world-model-2.md) 与 [ABot-World-0.5](../wiki/entities/paper-abot-world-05.md) — 边界对照：前者用地理资料编排观察路径，后者评视频交互一致性，均用于区分视频世界模型与可执行机器人 WAM
 
 ### 学完输出什么
 - 能一句话说清 WAM 是什么、不是什么（相对 VLA 与外挂仿真）
@@ -132,6 +133,9 @@ flowchart LR
 - [Code World Model 2.0 / Invoker-Render](../wiki/entities/code-world-model-2-invoker-render.md) — 结构化 Proxy 定相机/物体运动，首帧与文本管外观，因果四步流式 DiT 渲染；与 EdenLive 并读，**非机器人动作策略**。
 - [ABot-PhysWorld](../wiki/entities/paper-sa-2603-23376-abot-physworld-interactive-world-foundation-mode.md) — 高德 AMAP CV Lab 基于 14B Wan2.1-I2V 的交互物理世界模型（约 300 万条均衡视频 SFT + 物理清单 Diffusion-DPO + VACE 并行上下文块 A2V 注入与零样本基准 EZSbench；部分 A2V 推理脚本尚标占位权重且仓缺 LICENSE）。
 - [DreamX-World 1.0](../wiki/entities/paper-sa-2606-16993-dreamx-world-1-0-a-general-purpose-interactive-w.md) — 高德基于 Wan2.2-TI2V 5B 的通用交互世界模型，以 E-PRoPE 相机编码、几何检索重访记忆、组合事件微调与 Causal Forcing + DiffusionNFT 实现最高 16 FPS 长程交互（`AMAP-ML/DreamX-World` Apache-2.0 推理代码与 MIT 权重已公开）。
+- [潜在动作模型（Latent Action Model）](../wiki/concepts/latent-action.md) — 将驱动观测变化的过程表示为低维向量或离散 token，理解无动作标注视频预训练的核心抽象
+- [VR4WAM：世界动作模型的视觉表征受控研究](../wiki/entities/paper-vr4wam.md) — 蚂蚁灵波固定 WAM 架构逐项更换状态空间，分离视觉表征与网络规模的真实贡献（`robbyant-research/VR4WAM` MIT 已开源）
+- [VLD-WAM：用视觉潜动态学习机器人动作](../wiki/entities/paper-vld-wam.md) — 蚂蚁灵波以视觉特征时间差分替代像素未来视频生成来训练操作策略（`robbyant-research/VLD-WAM` 已开源）
 
 ### 学完输出什么
 - 能解释"视频保真度高"为何不等于"动作可推断 / 可闭环"
@@ -240,6 +244,10 @@ flowchart LR
 - [Light-WAM](../wiki/entities/paper-rcl-2606-08242-light-wam-efficient-world-action-models-with-sta.md) — 状态感知高效世界–动作模型，以轻量条件化与动态压缩缓解视频 WAM 推理开销；`L1ziang/Light-WAM` 已开源训练与评测脚本
 - [RynnWorld-Latent](../wiki/entities/paper-rynnworld-latent.md) — 达摩院以冻结 RynnLAM 提取 608D 3D 连续潜动作经双塔分离与逐潜帧 FiLM/Gate 注入 Cosmos3-Edge（3.37B），在 23 个数据源（6,190 h）无文本预训练后驱动数字遥操作与 RynnWorld-Latent-80M 数据引擎（Apache-2.0 已公开）
 - [RynnVLA-002](../wiki/entities/paper-rcl-2511-17502-rynnvla-002-a-unified-vision-language-action-and.md) · [RynnUnify](../wiki/entities/paper-rynnunify.md) — 达摩院两条统一架构：`RynnVLA-002` 以 Chameleon 统一未来图像生成与并行连续动作（LIBERO 97.4%），`RynnUnify` 以 Cosmos3 16B MoT + BCPO 选择性路由 + 三阶段 WAM 后训练接通真机执行
+- [A Simple World Action Model（FAR）](../wiki/entities/paper-a-simple-world-action-model.md) — Adobe Research 对照基线：冻结预训练视觉编码器并一次前向直接回归动作块，检验已知任务下生成未来视频的真实净增益（`adobe-research/ASimpleWAM` 已开源）
+- [DexWAM：第一视角人类数据驱动的灵巧世界动作模型](../wiki/entities/paper-dexwam.md) — 分离手腕相对运动与手指动作并以相机外参条件化，目标机器人后训练配 RTC 平滑换块（`zhaorw02/DexWAM` MIT 已开源）
+- [WE-Dream：潜动作预训练与路由注意力的人形 WAM](../wiki/entities/paper-we-dream.md) — 从第一视角人视频提取局部变化作潜动作监督并适配 Unitree G1，默认部署只生成下一动作块（`YueWangWE/WE-Dream` MIT 已开源）
+- [Kairos 3.2：以指令可转向性扩展世界–动作预训练](../wiki/entities/paper-kairos-32.md) — 让同一执行模型支持整任务、子任务与原子动作指令并在运行中转向切换（`kairos-agi/kairos32` Apache-2.0 已开源）
 
 ### 学完输出什么
 - 能比较至少两种 Joint 实现（扩散双塔 vs 潜自回归闭环）的延迟与闭环形态
@@ -290,6 +298,10 @@ flowchart LR
 - [SANA-Robot：混合记忆与异步执行](../wiki/entities/paper-sana-robot-2611-28943.md) — 对照有状态策略如何按相位缓冲历史；区分 115 ms/块、30 Hz 真机执行和低位量化折中。
 - [WASD（Writing Agents Steer Dreams）](../wiki/entities/paper-wasd-writing-agents-steer-dreams.md) — 推理智能体查看 WAM 预测的未来视频并改写潜变量帧，冻结模型据此生成纠偏动作而不逐帧遥控；项目页仓库当前仅静态站
 - [VLA-MBPO](../wiki/entities/paper-rcl-2603-20607-towards-practical-world-model-based-reinforcemen.md) — 将世界模型动力学预测接入 VLA 的实际 MBPO 策略优化闭环；`LAMDA-RL/VLA-MBPO` 已开源模型训练与策略微调流程
+- [Touch in the Loop：分层视触觉世界动作模型](../wiki/entities/paper-touch-in-the-loop.md) — 面向富接触操作的分层视触觉 WAM 与 TouchAtlas（32,081 条轨迹 / 26 种接触行为）
+- [LeapBot-CE：异步世界动作模型的云边接口学习](../wiki/entities/paper-leapbot-ce.md) — 压缩 K/V 上下文为规划 token，边缘 1.02B 动作专家以当前观测与缓存年龄接地，缓解云边异步延迟（`LeapWM/leapbot-ce` 已开源）
+- [Diagnose Before You Distill：免训练诊断 WAM 少步推理](../wiki/entities/paper-diagnose-before-you-distill.md) — 哈佛：在蒸馏之前先诊断扩散/流匹配 WAM 的少步推理瓶颈（arXiv:2612.17052）
+- [WM4VLA：用世界模型前视补偿执行时延](../wiki/entities/paper-wm4vla.md) — 用待执行的旧动作块预测新块起始时刻画面，再让 VLA 基于前视画面生成下一动作块
 - [接触操作纵深](depth-contact-manipulation.md) — 力 / 触觉工程侧展开
 
 ### 学完输出什么
@@ -309,7 +321,7 @@ flowchart LR
 - [RynnWorld-Teleop](../wiki/entities/paper-sa-2607-06558-rynnworld-teleop-an-action-conditioned-world-mod.md) — 达摩院基于 Wan2.2-TI2V-5B 以深度调制 21 关键点手部骨架与因果 4 步 DMD 蒸馏实现单卡 H100 40.0 FPS 实时数字遥操作数据合成（300 Real + 600 Teleop 驱动 π0.5 均值 92.86%，Apache-2.0 已开源）。
 
 - 野外 egocentric 人数据如何与机器人遥操作共训；世界预测目标（Pixel / DINO / 3D flow）如何改变具身差距下的增益；纯人预训练是否足以建立跨具身缩放律
-- 关键词：[阿里巴巴（Alibaba）](../wiki/entities/alibaba.md)、[EgoWAM](../wiki/entities/paper-egowam-egocentric-human-wam-co-training.md)、[WAM-TTT（人视频测试时训练 steering）](../wiki/entities/paper-wam-ttt-human-video-test-time-steering.md)、[Dyna-2（1M h 人→机跨具身缩放 · 闭源）](../wiki/entities/dyna-2.md)、[EgoScale](../wiki/methods/egoscale.md)、[模仿学习纵深](depth-imitation-learning.md)
+- 关键词：[阿里巴巴（Alibaba）](../wiki/entities/alibaba.md)、[EgoWAM](../wiki/entities/paper-egowam-egocentric-human-wam-co-training.md)、[Lend Me Your Hands（纯第一视角人数据预训练受控对照）](../wiki/entities/paper-lend-me-your-hands.md)（`kevin2000A/LendMeYourHands` 已开源）、[WAM-TTT（人视频测试时训练 steering）](../wiki/entities/paper-wam-ttt-human-video-test-time-steering.md)、[Dyna-2（1M h 人→机跨具身缩放 · 闭源）](../wiki/entities/dyna-2.md)、[EgoScale](../wiki/methods/egoscale.md)、[模仿学习纵深](depth-imitation-learning.md)
 
 **方向 B：导航与空间决策中的 WAM**
 - image-goal / 空中 VLN 上的 Joint 或自回归 WAM；与经典 VLN / 导航 VLA 的接口
@@ -321,6 +333,8 @@ flowchart LR
 - [HINT-WAM：未来视频自蒸馏后训练](../wiki/entities/paper-hint-wam.md) — 无 reward 的学生自采样分布监督，比较新任务收益与原任务遗忘。
 - 同时看世界侧（保真、物理常识、动作可推断性）与策略侧（成功率、长程、sim2real）；避免单侧代理
 - [VLAW：真实失败校准与想象策略改进](../wiki/entities/paper-rcl-2602-12063-vlaw-iterative-co-improvement-of-vision-language.md) — 对照接触物理误判、Qwen3-VL 奖励 FP/FN 和真机策略成功率，强调视觉逼真与物理可信不同；为 WM 辅助策略后训练的边界案例。
+- [WorldTruth：评测机器人世界模型能否保留操作失败](../wiki/entities/paper-worldtruth.md) — 检验世界模型是否在失败场景中伪造“看似成功”的视频，将画面质量、动作一致性与失败保真度分项评分
+- [AOPSI：用仿真辅助滚动采集改进 WAM](../wiki/entities/paper-aopsi.md) — 在策略失败的仿真场景中借助可访问状态诊断并辅助重试，再用成功轨迹做同策略更新
 - 关键词：综述评测节、[GigaWorld-1](../wiki/entities/paper-gigaworld-1-policy-evaluation.md)、[SC3-Eval](../wiki/entities/paper-sc3-eval.md)（自一致视频生成作真机 VLA 策略评估器，闭环 Pearson 0.929）、[HarnessEval-W](../wiki/entities/paper-harnesseval-w.md)（LLM harness 接交互式世界模型评测，Intentional 排序与人类 ρ=0.93）、开放挑战（想象未来与真实执行的因果一致）
 
 **方向 D：与 VLA / BFM / 移动操作整机栈汇合**

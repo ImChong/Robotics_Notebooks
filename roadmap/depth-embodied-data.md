@@ -106,6 +106,8 @@ flowchart LR
 - [HumanCOIN：注视/肌电/脑电分层采集](../wiki/entities/paper-humancoin-human-intent-egocentric-manipulation.md) — L1 10,000 h 估计注视、L2 2,000 h 实测肌电、L3 500 h 实测脑电；按真实模态覆盖选择采集与建模方案。
 - [VBot Exo2Ego Policy](../wiki/entities/paper-vbot-exo2ego-policy.md) — 双 iPhone EGO/EXO 配对 RGB-D + 单视角众包采集，区分真实视角与生成视角；尚非带机器人动作真值的示教数据
 - [ACT-1（Sunday Robotics）](../wiki/entities/sunday-robotics-act1.md) · [周日机器人（Sunday Robotics）](../wiki/entities/sunday-robotics.md) — 与 Memo 三指手 1:1 共设计的 Skill Capture Glove + Skill Transform（自报 90% 转化率）及 US Memory Developers 48h 居家采数闭环，全栈闭源对照样本
+- [HubEgo-100K：真实作业第一视角视频与惯性数据](../wiki/entities/hubego-100k.md) — 真实作业场所与家庭中的人类第一视角视频 + 同步 IMU，带语言与步骤标注及 LeRobot/MCAP 载体（不含机器人关节动作真值）
+- [BAAI VTLA Dataset（北邮–智源视触语言动作数据）](../wiki/entities/baai-vtla-dataset.md) — 配视觉触觉相机的天机 Syndexy 板卡装配与插销入孔抽样示范数据
 
 ### 学完输出什么
 - 一张"范式 × 单位可用轨迹成本 × 对齐度"的选型表
@@ -148,6 +150,9 @@ flowchart LR
 - [Data Pyramid：DataPyramid LeRobot v3 质量清洗](../wiki/entities/paper-data-pyramid-embodied-manipulation.md) — 六类数据转为统一格式并按帧标注 `quality.valid` 的官方开源案例；区分处理清单、可下载范围与质量版本
 - [HumanNet](../wiki/entities/humannet.md) — 采集 → 处理 → 标注三阶段大规模管线，含 robot-ready 子集的量化判据
 - [TacClaw-Infinity（视触觉语言动作数据集）](../wiki/entities/paper-tacclaw-infinity.md) — Stage 2 案例：以触觉接触事件支撑分段与空间标注，结合可达性/可操纵度做跨本体筛选；采集规模与公开子集须分开核验
+- [FACET：机器人数据筛选与多模态标注工具包](../wiki/entities/facet.md) — 将数据筛选（DFP）与多模态标注（DAP）解耦为共享原索引的独立管线
+- [VAGA：机器人视频动作边界与子任务自动标注](../wiki/entities/paper-vaga.md) — 先检测夹爪等运动变化边界，再由 VLM 基于关键帧聚合动作事件与子任务指令
+- [成功的错觉：为什么有效示范会破坏视觉运动策略](../wiki/entities/paper-illusion-of-success.md) — 揭示终局成功不等于闭环观测可靠：连续停顿与大幅换视角会直接污染策略训练数据
 
 ### 学完输出什么
 - 一条可复跑的清洗脚本 + 每步淘汰率报表
@@ -186,6 +191,8 @@ flowchart LR
 - [OpenLET LET-HumanMotion-Roban2](../wiki/entities/openlet-humanmotion-roban2.md) — 乐聚 Roban 2.2 小脑全身动作集：五类动作重定向到鲁班、120 fps 重采样，申请制；用于运控模仿训练
 - [AgiBot World 2026](../wiki/entities/agibot-world-2026.md) · [NVIDIA Physical AI 数据集](../wiki/entities/nvidia-physical-ai-datasets.md) — 真机操作与官方合集两类公开数据源，注意门控与许可
 - [das-datakit](../wiki/entities/cn-os-das-datakit.md) · [DataEval](../wiki/entities/cn-os-dataeval.md) — MCAP 解析/转换与数据集评测的开源工具侧
+- [HABIT：双臂操作人机交互示范数据集](../wiki/entities/paper-habit-human-aware-manipulation.md) — 同场合作、并行作业与手势指引的双臂人机协调示范数据集
+- [WebDataset](../wiki/entities/webdataset.md) · [NVIDIA DALI](../wiki/entities/nvidia-dali.md) — 大规模具身多模态训练数据的 TAR 分片流式读取与 CPU/GPU 异步解码预处理底座
 
 ### 学完输出什么
 - 一份自己数据的格式说明（schema + 元数据字段 + 许可）
@@ -234,6 +241,9 @@ flowchart LR
 - [Agentic Data Curation](../wiki/entities/paper-agentic-data-curation.md) — 编码智能体追踪学生 rollout 失败并反查特权 GaP 教师节点，迭代修订演示生成程序与配比（`XinyueZhuXY/agentic-data-curation` 已开源）
 - [SimScale](../wiki/entities/paper-simscale-agentic.md) — 类别级资产生成器 + 单条仿真示范扩展多几何、多姿态双臂训练数据并迁真机（`ARISE-Initiative/simscale` 已开源）
 - [RoboHome](../wiki/entities/paper-robohome.md) — 真实户型约束全屋生成 + 回滚重放验证移动操作轨迹（`Roboparty/RoboHome` 公开场景流水线，轨迹生成与评测脚本分开）
+- [JoyAI-Sim：具身数据金字塔的仿真双向转换工具链](../wiki/entities/paper-joyai-sim.md) — 经校准仿真双向打通真机数字孪生、第一人称人类演示约束转换与策略评测（初稿旧名 DataLadder）
+- [Casual Exo2Ego：从移动第三人称相机生成第一视角](../wiki/entities/paper-casual-exo2ego.md) — 从单目第三人称视频恢复场景、人体与头部相机轨迹并条件渲染第一视角视频
+- [ReEmbody：零样本数据迁移实现跨本体学习](../wiki/entities/paper-reembody.md) — 保留源示范任务关系并重解目标机器人动作，经物理验收后同步渲染目标观测用于策略微调
 
 ### 学完输出什么
 - 一张自己场景的"便宜数据 → 有效真机样本"折算率表

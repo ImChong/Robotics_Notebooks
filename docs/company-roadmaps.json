@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-13",
   "comparison_id": "wiki-comparisons-robot-foundation-model-company-paths-2026",
   "lenses": {
     "wam": "世界 / 动作模型",
@@ -976,6 +976,21 @@
           "route": "groot",
           "parents": [
             "groot-2"
+          ]
+        },
+        {
+          "date": "2026-12",
+          "title": "TactileSim（Newton 水弹性触觉仿真）",
+          "track": "触觉仿真 / Newton",
+          "desc": "NVIDIA × Sharpa 在 Newton 中用同一水弹性压力平衡面联合推导接触力与指尖法向变形并结合实物压入标定；SensorTactile 实现与示例已并入 Newton v1.9.0（Apache-2.0）。",
+          "id": "entity-tactilesim-newton",
+          "url": "https://tactilesim.github.io/",
+          "date_note": "锚定 Newton v1.9.0 提交 56dd2bfd（2026-12-10 UTC，含 SensorTactile）；项目页标注 Paper (soon)。",
+          "date_source": "https://github.com/newton-physics/newton/commit/56dd2bfd51de05685693de631222687bfb5676ea",
+          "node_key": "tactilesim-newton",
+          "route": "sim",
+          "parents": [
+            "newton"
           ]
         }
       ]
@@ -2081,6 +2096,21 @@
           "parents": [
             "unifolm-vla-0"
           ]
+        },
+        {
+          "date": "2026-12",
+          "title": "Unitree RobotSkills",
+          "track": "机器人技能库 / Harness",
+          "desc": "以 SKILL.md、任务脚本与观测核验将高层智能体接入既有底层控制器（固定版本含 10 个技能、8 类任务；Apache-2.0 开源）。",
+          "id": "entity-unitree-robotskills",
+          "url": "https://github.com/unitreerobotics/unitree_robotskills",
+          "date_note": "锚定核对提交 ee11abbb（2026-12-11 UTC，仓库创建于 2026-10-28；提交日不推定首次公开日）。",
+          "date_source": "https://github.com/unitreerobotics/unitree_robotskills/commit/ee11abbb6970f969efb1207e960459f137c91d41",
+          "node_key": "unitree-robotskills",
+          "route": "unifolm",
+          "parents": [
+            "unifolm-wla-1-0"
+          ]
         }
       ]
     },
@@ -2379,6 +2409,21 @@
           "node_key": "lynxscenes",
           "route": "data",
           "parents": []
+        },
+        {
+          "date": "2026-12",
+          "title": "BriLL",
+          "track": "LiDAR 感知行走",
+          "desc": "浙大 × 云深处等：将不可靠地形绝对高度与局部可走几何分开建模，缩小人形 LiDAR 高度图 Sim2Real 感知差距；暂未见公开代码。",
+          "id": "entity-paper-brill-lidar-locomotion",
+          "url": "https://arxiv.org/abs/2612.16671",
+          "date_note": "arXiv:2612.16671 v1 提交于 2026-12-10。",
+          "date_source": "https://arxiv.org/abs/2612.16671",
+          "node_key": "brill",
+          "route": "nav-wm",
+          "parents": [
+            "dr-wm"
+          ]
         }
       ]
     },
@@ -3635,6 +3680,21 @@
           "parents": [
             "vpp"
           ]
+        },
+        {
+          "date": "2026-12",
+          "title": "Fast-RUA",
+          "track": "机器人使用智能体",
+          "desc": "星动纪元 RUA 团队：将 3D 目标定位与几何测量委托给 Python 工具，经短推理 SFT 与 LIBERO 在线 GRPO 后训练本地实时机器人智能体。",
+          "id": "entity-paper-fast-rua",
+          "url": "https://roboterax.github.io/Fast-RUA/",
+          "date_note": "arXiv:2612.06021 v1 提交于 2026-12-03 UTC（北京时间 12-04）。",
+          "date_source": "https://arxiv.org/abs/2612.06021",
+          "node_key": "fast-rua",
+          "route": "vpp-era",
+          "parents": [
+            "vpp2"
+          ]
         }
       ]
     },
@@ -4693,6 +4753,51 @@
           ]
         },
         {
+          "date": "2026-12",
+          "title": "SnowBall（Agentic-SnowBall）",
+          "track": "智能体记忆",
+          "desc": "冻结执行 VLM，由独立记忆智能体将真实操作历史提炼为带适用条件、反例与出处的经验库；官方代码仓已公开。",
+          "id": "entity-paper-snowball-robots-should-not-start-over",
+          "url": "https://robbyant-research.github.io/Agentic-SnowBall/",
+          "date_note": "arXiv:2612.05284 v1 提交于 2026-12-03。",
+          "date_source": "https://arxiv.org/abs/2612.05284",
+          "node_key": "snowball",
+          "route": "vla",
+          "parents": [
+            "lingbot-vla-2"
+          ]
+        },
+        {
+          "date": "2026-12",
+          "title": "VLD-WAM",
+          "track": "WAM / 视觉潜动态",
+          "desc": "用冻结视觉特征的时间差分监督动作学习，推理期不生成像素未来视频而直接经流匹配输出动作；官方代码仓已公开。",
+          "id": "entity-paper-vld-wam",
+          "url": "https://robbyant-research.github.io/VLD-WAM/",
+          "date_note": "arXiv:2612.07087 v1 提交于 2026-12-04。",
+          "date_source": "https://arxiv.org/abs/2612.07087",
+          "node_key": "vld-wam",
+          "route": "wam",
+          "parents": [
+            "lingbot-va-2"
+          ]
+        },
+        {
+          "date": "2026-12",
+          "title": "VR4WAM",
+          "track": "WAM / 视觉表征",
+          "desc": "固定 WAM 架构逐项对照重建隐空间与预训练编码器表征并提出 Feature Forcing；代码（MIT）与权重已公开。",
+          "id": "entity-paper-vr4wam",
+          "url": "https://robbyant-research.github.io/VR4WAM/",
+          "date_note": "arXiv:2612.12528 v1/v2 提交于 2026-12。",
+          "date_source": "https://arxiv.org/abs/2612.12528",
+          "node_key": "vr4wam",
+          "route": "wam",
+          "parents": [
+            "lingbot-va-2"
+          ]
+        },
+        {
           "date": "",
           "title": "LingBot 全栈",
           "track": "公司",
@@ -4854,6 +4959,21 @@
           "route": "gen-model",
           "parents": [
             "gen-1"
+          ]
+        },
+        {
+          "date": "2026-12",
+          "title": "GEN-1.6",
+          "track": "基础模型 / 预训练加速",
+          "desc": "以更高预训练算力效率降低动作预测误差并增强长上下文多模态记忆（官方称早期伙伴可访问，未公开代码与权重）。",
+          "id": "entity-generalist-gen16",
+          "url": "https://generalistai.com/blog/gen-1.6",
+          "date_note": "官网博文 2026-12-08 发布。",
+          "date_source": "https://generalistai.com/blog/gen-1.6",
+          "node_key": "gen-1-6",
+          "route": "gen-model",
+          "parents": [
+            "gen-1-5"
           ]
         }
       ]
@@ -5333,6 +5453,21 @@
           "parents": [
             "t-rex"
           ]
+        },
+        {
+          "date": "2026-12",
+          "title": "TactileSim（Newton 水弹性触觉仿真）",
+          "track": "触觉仿真 / Sim2Real",
+          "desc": "NVIDIA × Sharpa 在 Newton 中用同一水弹性压力平衡面联合推导接触力与指尖法向变形，经压入标定迁移至 Sharpa 灵巧手；SensorTactile 已并入 Newton v1.9.0（Apache-2.0）。",
+          "id": "entity-tactilesim-newton",
+          "url": "https://tactilesim.github.io/",
+          "date_note": "锚定 Newton v1.9.0 提交 56dd2bfd（2026-12-10 UTC，含 SensorTactile 与 Sharpa 示例）；论文页仍标 Paper (soon)。",
+          "date_source": "https://github.com/newton-physics/newton/commit/56dd2bfd51de05685693de631222687bfb5676ea",
+          "node_key": "tactilesim-newton",
+          "route": "tactile-sim",
+          "parents": [
+            "uvta"
+          ]
         }
       ]
     },
@@ -5532,6 +5667,21 @@
           "date_note": "arXiv:2612.03426 v1 提交于 2026-12-02。",
           "date_source": "https://arxiv.org/abs/2612.03426",
           "node_key": "meme-wam",
+          "route": "vla-wam",
+          "parents": [
+            "spirit-v1-6"
+          ]
+        },
+        {
+          "date": "2026-12",
+          "title": "Spirit v1.8",
+          "track": "VLA / 缩放曲线优化",
+          "desc": "先以数据覆盖缺口、跨本体配比与训练采样改善缩放曲线再扩大数据量；已开源推理/微调代码（MIT）及 Moz1/Franka 检查点（Apache-2.0）。",
+          "id": "entity-spirit-v1-8",
+          "url": "https://www.spirit-ai.com/en/research/spirit-v1-8",
+          "date_note": "官网文章署名 2026-12-02，公司发布稿 2026-12-07 EST（北京时间 12-08）。",
+          "date_source": "https://www.spirit-ai.com/en/research/spirit-v1-8",
+          "node_key": "spirit-v1-8",
           "route": "vla-wam",
           "parents": [
             "spirit-v1-6"
@@ -6593,6 +6743,21 @@
           "node_key": "autoresearch",
           "route": "policy",
           "parents": []
+        },
+        {
+          "date": "2026-12",
+          "title": "TouchMeter",
+          "track": "触觉奖励建模",
+          "desc": "南大 × SIMATE 等：用触觉变化与夹爪交互事件联合监督任务进度与事件奖励模型；代码与数据尚待核实公开版本。",
+          "id": "entity-paper-touchmeter",
+          "url": "https://zijian-wu.github.io/TouchMeter/",
+          "date_note": "arXiv:2612.17163 v1 提交于 2026-12-10。",
+          "date_source": "https://arxiv.org/abs/2612.17163",
+          "node_key": "touchmeter",
+          "route": "policy",
+          "parents": [
+            "simate-beta"
+          ]
         },
         {
           "date": "",

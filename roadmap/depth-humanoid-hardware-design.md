@@ -94,6 +94,7 @@ flowchart LR
 - [谐波减速器效率计算：轻载、温度与热预算](../wiki/concepts/harmonic-reducer-efficiency.md) — 传动方案定型前，按关节负载谱核算实际效率和持续散热而非套额定值
 - [LIP/ZMP](../wiki/concepts/lip-zmp.md) 与 [Capture Point / DCM](../wiki/concepts/capture-point-dcm.md) — 布局参数在控制里以什么形式出现
 - [连杆与转子惯量](../wiki/concepts/robot-link-and-rotor-inertia.md) 与 [URDF 机器人描述](../wiki/concepts/urdf-robot-description.md)
+- [RoboBuilder：真机视频反馈在环的智能体软硬件协同设计](../wiki/entities/paper-robobuilder-agentic-co-design.md) — MIT：给定零件库存、障碍与真机视频反馈迭代优化机械结构与控制策略
 
 ### 推荐做什么
 - 用任意 CAD（含 [文本生成 CAD](../wiki/concepts/text-to-cad.md) 类工具做草案）画一版单腿布局的两个方案：全旋转关节 vs 近端集中，算出各自摆动腿惯量与腿部质量占比
@@ -124,6 +125,7 @@ flowchart LR
 - [机器人关节轴承选型](../wiki/concepts/robot-joint-bearing-selection.md) 与 [机器人关节模组轻量化设计](../wiki/concepts/robot-joint-module-lightweight-design.md) — 关节交变冲击下的交叉滚子/角接触轴承选型与模组结构–热减重权衡
 - [Actuator 102 · 06：工业执行器陷阱](../wiki/overview/humanoid-actuator-102-industrial-actuator-trap.md) — 货架件按平方律失效的机械原因
 - ISO 1101 / ASME Y14.5（几何公差）、ISO 286 / ISO 2768（配合与未注公差）— [ISO 检索入口](https://www.iso.org/search.html?q=1101)
+- [机器人关节模组尺寸链设计与校核](../wiki/concepts/joint-module-tolerance-stack.md) — 以装配后间隙、跳动与角度误差为封闭环，沿功能基准校核加工、装配与冷热态公差累积
 
 ### 推荐做什么
 - 对一个承力件（大腿骨架或踝部支架）做完整三件套：静强度 FEA、疲劳评估、约束态模态分析，把最低阶频率写在图纸上

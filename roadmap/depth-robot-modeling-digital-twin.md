@@ -98,6 +98,7 @@ flowchart LR
 - [文字生成 CAD（Text-to-CAD）](../wiki/concepts/text-to-cad.md) · [CAD Skills](../wiki/entities/cad-skills.md) — 参数化脚本生成与自然语言建草稿的适用范围
 - [3D-as-Code、网格与机器人仿真描述](../wiki/comparisons/3d-as-code-to-robot-simulation.md) — 程序化建模、网格与物理资产三层边界
 - [前沿模型 × 3D / CAD / 机器人（MIT CDFG Survey）](../wiki/overview/frontier-models-3d-cad-robotics-survey.md) — AI 辅助建 CAD 草稿与仿真资产的现实成熟度证据边界
+- [Sculta：面向智能体的无界面程序化三维建模](../wiki/entities/sculta.md) — 通过声明式脚本与命令行/MCP 校验零件网格尺寸、间隙并导出模型
 
 ### 推荐做什么
 - 选一台开源机械臂或单腿 CAD 装配体，完成一次面向仿真的清洗：隐藏紧固件、按运动连杆合并子装配、按 REP-103 对齐 `base_link` 与各关节轴向，写出「CAD–算法–编码器零位对照表」
@@ -163,6 +164,9 @@ flowchart LR
 - [人形机器人并联关节解算](../wiki/concepts/humanoid-parallel-joint-kinematics.md) 与 [Closing the Loop：G1 推杆踝闭链 MuJoCo 建模](../wiki/entities/g1-pushrod-ankle-closed-loop-modeling.md) — 真机联合限位、空间腱/实体杆闭链与非恒定传动比的实战样本
 - [Implicit / Explicit 执行器建模](../wiki/concepts/implicit-explicit-actuator-modeling.md) 与 [关节摩擦模型](../wiki/concepts/joint-friction-models.md) — 执行器延迟、力矩饱和与摩擦谱系
 - [Contact Dynamics](../wiki/concepts/contact-dynamics.md) · [solref（MuJoCo 软约束参数）](../wiki/concepts/solref.md) 与 [Differentiable Simulation](../wiki/concepts/differentiable-simulation.md) — 接触求解机制、MuJoCo 软接触参数化与可微物理路线
+- [无旋接触场（Irrotational Contact Fields）](../wiki/entities/paper-irrotational-contact-fields.md) 与 [DrakeWarp（Newton 的 Warp 刚体接触求解器）](../wiki/entities/drake-warp.md) — 以严格凸的速度空间接触近似在 Newton + Warp 中实现 GPU 并行刚体接触求解（`ToyotaResearchInstitute/drake-warp` Apache-2.0 已开源）
+- [基于 Newton 的水弹性触觉仿真（TactileSim）](../wiki/entities/tactilesim-newton.md) — NVIDIA × Sharpa 在 Newton 中用同一水弹性压力面联合推导接触力与指尖变形图
+- [NeDO：神经可变形体优化器](../wiki/entities/paper-nedo.md) — NVIDIA/大工：以网络提出顶点位移并结合数值接触截断迭代降低变形体能量（`zhojyu/nedo` Apache-2.0 已开源）
 
 ### 推荐做什么
 - 在 MuJoCo 中开启等效惯量盒（equivalent inertia box）与接触点可视化，检查自己机器人的每个 link 惯量盒是否包裹在真实几何内部，移除所有占位单位阵
@@ -197,6 +201,7 @@ flowchart LR
 - [Pinocchio](../wiki/entities/pinocchio.md) · [robot-viewer](../wiki/entities/robot-viewer.md) · [mjswan](../wiki/entities/mjswan.md) — 运动学动力学解算对比及浏览器轻量化模型预览/互动栈
 - [OneOcean](../wiki/entities/paper-oneocean-marine-robotics-benchmark.md) — 用同一时空海洋数据产品给多个任务和执行后端提供环境（特种场景实例）。
 - [Ryan Sael 三维周期表](../wiki/entities/ryan-sael-periodic-table-3d.md) — Stage 4 网页观察层案例：总览、参数切换、三维点选，不用教学可视化代替物理模型。
+- [SpatialRT：解耦物理与相机渲染的具身仿真](../wiki/entities/paper-spatialrt.md) — 跨并行环境共享静态场景缓存，解耦物理步进与写实渲染以显著提升吞吐
 
 ### 推荐做什么
 - 用同一个机器人模型搭建“机器 + 操作台/楼梯场景 + RGB-D + IMU + 接触传感器”，对比其在 MuJoCo 与 Isaac Sim（或 Gazebo）下的传感器坐标系、步长与实时因子（RTF）

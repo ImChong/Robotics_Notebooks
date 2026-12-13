@@ -125,6 +125,7 @@ flowchart LR
 - [UniT：统一物理语言](../wiki/entities/paper-unit-unified-physical-language.md) — Stage 1 视觉锚定的三分支交叉重构学习共享潜动作；VLA 用离散监督、WM 用量化前连续特征，适合对照纯动作 tokenizer 与手工 retargeting 的边界
 - [URDD](../wiki/entities/paper-urdd-universal-robot-description-directory.md) — 把 URDF 派生的 DoF 映射、链结构等整理成带版本的模块目录
 - 一手原文：[Polybot（arXiv:2307.03719）](https://arxiv.org/abs/2307.03719) · [CrossFormer（arXiv:2408.11812）](https://arxiv.org/abs/2408.11812) · [LAPA（arXiv:2410.11758）](https://arxiv.org/abs/2410.11758) · [Mirage（arXiv:2402.19249）](https://arxiv.org/abs/2402.19249) · [RoVi-Aug（arXiv:2409.03403）](https://arxiv.org/abs/2409.03403)
+- [CanonMimic：统一跨人形机体的零样本动作跟踪接口](../wiki/entities/paper-canonmimic.md) — 以规范化人形接口支撑未见人形机体的零样本全身动作跟踪（arXiv:2612.17317）
 
 ### 学完输出什么
 - 一份接口选型便签：接口类型 × 能覆盖的本体范围 × 丢失的信息 × 需要的外参/标定
@@ -161,6 +162,7 @@ flowchart LR
 - [Shape Your Body](../wiki/entities/paper-shape-your-body-value-gradient-design.md) · [Transformer Transformer](../wiki/entities/paper-transformer-transformer.md) — 多具身策略反哺机体设计
 - 一手原文（形态感知谱系）：[NerveNet](https://www.cs.toronto.edu/~tingwuwang/nervenet.html) · [Shared Modular Policies（arXiv:2007.04976）](https://arxiv.org/abs/2007.04976) · [MetaMorph（arXiv:2203.11931）](https://arxiv.org/abs/2203.11931) · [URMA（arXiv:2409.06366）](https://arxiv.org/abs/2409.06366) · [GET-Zero（arXiv:2407.15002）](https://arxiv.org/abs/2407.15002)
 - 一手原文（共享骨干）：[HPT（arXiv:2409.20537）](https://arxiv.org/abs/2409.20537) — 52 个数据集上的 trunk 缩放研究
+- [MorphMPC：可微接触 MPC 跨本体灵巧操作迁移](../wiki/entities/paper-morphmpc.md) — 从人类示范复用物体运动与接触意图，在线按目标手形态选择接触对应并闭环求控
 
 ### 学完输出什么
 - 一张架构选型表：共享层 / 本体层各放什么，新增本体的代码改动量与训练成本
@@ -198,6 +200,7 @@ flowchart LR
 - [具身缩放律](../wiki/concepts/embodied-scaling-laws.md) — 数据规模、参数量与跨本体泛化的幂律讨论
 - [具身数据纵深](depth-embodied-data.md) — 跨本体数据怎么聚合、清洗、配比
 - 一手原文：[RoboNet（arXiv:1910.11215）](https://arxiv.org/abs/1910.11215) · [Open X-Embodiment（arXiv:2310.08864）](https://arxiv.org/abs/2310.08864) · [Towards Embodiment Scaling Laws in Robot Locomotion（arXiv:2505.05753）](https://arxiv.org/abs/2505.05753) · [Pushing the Limits of Cross-Embodiment Learning（arXiv:2402.19432）](https://arxiv.org/abs/2402.19432)（臂、四旋翼、四足、移动底座共训一个目标条件策略）
+- [ReEmbody：零样本数据迁移实现跨本体学习](../wiki/entities/paper-reembody.md) — 保留源示范任务关系并重解目标机器人动作，经物理验收后同步渲染目标观测用于策略微调
 
 ### 学完输出什么
 - 一张分本体的混训消融表（单训 / 混训 / 重加权），能直接回答"混进来的数据到底帮没帮忙"
@@ -279,6 +282,7 @@ flowchart LR
 - [Flexion FUSE](../wiki/entities/flexion-fuse.md) — 跨本体复用训练环境、任务目标与评估资产，替换新本体后在仿真并行 RL 重训（商业闭源管线参考）
 - [Gemini Robotics](../wiki/entities/gemini-robotics.md) — On-Device 快速跨本体适配（闭源自报）
 - [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md) — 跨具身迁移在 WBT 全流水线中的位置
+- [MIRACLE：跨机体无动作示范模仿评测](../wiki/entities/paper-miracle-imitation-benchmark.md) — 面向本体形态偏移与无动作示范的跨本体模仿评测基准
 - [具身模型测评纵深](depth-embodied-eval.md) — 留出集划分与 sim↔real 校准
 
 ### 学完输出什么

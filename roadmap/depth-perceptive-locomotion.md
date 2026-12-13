@@ -81,6 +81,8 @@ flowchart LR
 - [LiDAR 与深度相机选型及融合](../wiki/comparisons/lidar-depth-camera-selection.md) — 脚前地形的近距覆盖、细障碍与传感器同步。
 - [LiDAR SLAM / LIO / VIO 选型](../wiki/comparisons/lidar-slam-lio-vio-selection.md)
 - [Query：感知 backbone 选型](../wiki/queries/perception-backbone-selection.md)
+- [Query：Attention 落足点优化与稀疏地形感知行走选型](../wiki/queries/attention-foot-placement-selection.md) — 对比 2.5D 高程建图与可解释 foothold 注意力编码的跨地形零样本泛化边界
+- [BriLL：缩小人形运动中 LiDAR 高度图的仿真与实机差异](../wiki/entities/paper-brill-lidar-locomotion.md) — 将不可靠的地形绝对高度与局部可走几何分开建模，以机载 LiDAR 支撑感知行走（arXiv:2612.16671）
 
 ### 推荐做什么
 - 在仿真里给机器人挂一个深度相机，把深度图投成机器人系高程图
@@ -159,6 +161,7 @@ flowchart LR
 - [Watch Your Step](../wiki/entities/paper-watch-your-step.md)（ETH LEG，arXiv:2610.29612）— 步进前通过 `FootPredictionSupervisor` 在线重训落脚点预测模型并查询高程片区给 PPO 行走策略；G1 `leggedrobotics/foothold-prediction-model` 已开源（含演示权重）
 
 - **动态障碍旁支：** [人形机器人视觉闪避与姿态恢复](../wiki/entities/paper-humanoid-boxing-defense.md) — 比较视觉触发的全身姿态恢复与静态地形选落脚点；不是同一个越障任务。
+- [AFP：面向可泛化人形跑酷的对抗力先验](../wiki/entities/paper-afp-humanoid-parkour.md) — 将手辅助翻箱中的接触合力与刚体加速度作为训练期先验补足 AMP，部署时仅凭深度视觉自主切入越障而无需参考轨迹或力传感器
 
 ### 推荐做什么
 - 复现一个开源 parkour 工作（Extreme Parkour / humanoid parkour）在仿真里的训练
@@ -187,6 +190,7 @@ flowchart LR
 - [Query：locomotion 失效模式](../wiki/queries/locomotion-failure-modes.md)
 - [PROOF：OOD 视觉失效时的本体回退](../wiki/entities/paper-proof-loco.md)（CoRL 2026）— 高程图教师随机 mask 学回退、深度 CNN-GRU 学不确定性，以滞回 gate 切断不可靠视觉特征；Go2 + D435 验证。
 - [VB-Com](../wiki/entities/paper-notebook-vb-com-learning-vision-blind-composite-humanoid.md)（ICRA 2026）— 把"感知失效"写成可切换的控制问题而不是再加训练噪声：只吃历史本体的回报估计器判断高程图还靠不靠谱，不靠谱就把控制权交给已学会接触恢复的盲策略；G1/H1 双机验证高速迎面行人与零高程输入下的降级恢复；项目页 Code coming soon
+- [LoNG：统一学习人形机器人行走、导航与视线](../wiki/entities/paper-long-humanoid-locomotion-navigation-gaze.md) — 在单一策略与单一训练阶段内联合学习人形身体移动与主动视线看路
 
 ### 推荐做什么
 - 把 Stage 3 策略接入一个"目标点 → 路径 → 局部越障"的分层栈，在仿真里跑长距离任务

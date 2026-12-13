@@ -157,6 +157,7 @@ flowchart LR
 - [SLowRL](../wiki/entities/paper-slowrl-safe-lora-locomotion-sim2real.md) — 真机微调期用 Recovery 安全滤波限制探索（衔接 Stage 3）
 - [模型版本管理与 OTA](../wiki/concepts/model-versioning-ota.md) — 仅 Passive / Safe 态允许换权重
 - [RL 策略真机调试 Playbook](../wiki/queries/robot-policy-debug-playbook.md)
+- [NVIDIA Halos：物理 AI 全栈安全平台](../wiki/entities/nvidia-halos.md) — 贯通计算平台、安全基础软件、仿真验证与系统检查的工业/人形安全体系，公开 Outside-In 原型蓝图（`NVIDIA/halos-outside-in-safety` Apache-2.0，不等同于整机功能安全认证）
 
 ### 推荐做什么
 - 在仿真里给自己的控制栈加一个 `Init → Passive → Active → Fault → Safe` 状态机，注入总线超时、deadline miss、IMU 失效，检查每种故障在一个控制周期内进入安全态、且不会自动弹回 Active
