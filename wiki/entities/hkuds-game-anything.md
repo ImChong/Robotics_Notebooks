@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, hku, coding-agents, game-based-learning, agent-environment, reinforcement-learning]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-13
 project_id: hkuds-game-anything
 project: https://agx.cool/
 code: https://github.com/HKUDS/Game-Anything
@@ -13,6 +13,7 @@ original:
 sources:
   - ../../sources/repos/hkuds-game-anything.md
 related:
+  - ./whitetowerai-ohmygame.md
   - ../methods/coding-agent-verification-loops.md
   - ../methods/reinforcement-learning.md
   - ./cli-anything.md
@@ -94,6 +95,8 @@ sequenceDiagram
 - 与 AetherLabsAI 的同名 **GameAnything** 不同。本页只记录 HKUDS 仓库与其官方链接的 AGX，不把另一项目的论文或实验归给本站。
 
 ## 关联页面
+
+- [OhMyGame](./whitetowerai-ohmygame.md)：面向游戏制作、素材和试玩迭代的桌面工作台，不是同一个游戏化学习框架。
 
 - [Coding Agent 验证闭环](../methods/coding-agent-verification-loops.md)：对照真人反馈、自动检查与可追溯的运行证据。
 - [强化学习](../methods/reinforcement-learning.md)：对照观察、动作、奖励及独立评测。
