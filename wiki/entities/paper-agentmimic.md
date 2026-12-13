@@ -12,6 +12,8 @@ original:
 sources:
   - ../../sources/papers/agentmimic_arxiv_2612_12289.md
 related:
+  - ../methods/whole-body-motion-tracking.md
+  - ../tasks/humanoid-locomotion.md
   - ./paper-any2any-cross-embodiment-wbt.md
   - ./paper-trace-humanoid-transfer.md
   - ../queries/cross-embodiment-transfer-strategy.md
@@ -57,6 +59,10 @@ flowchart LR
 - 主试验以 190 条 LaFAN1 / AMASS 动作为编辑集，在 67,953 条留出动作上做 MuJoCo 测试（名义与随机物理）。Table 2 的 H2 归一化跟踪回报为 **0.795**，同一论文协议下 TRACE 为 **0.758**、Any2Any 为 **0.503**、直接迁移 SONIC 为 **0.162**。这是归一化回报，不是成功率；跌倒后的剩余时步记零。
 - §V-C/Fig. 3 仅在真机 H2 部署作者的编辑版 SONIC，基线只跑仿真。R1 和 Booster T1 展示是仿真；不能把 H2 仿真对照的优势当成真机胜率。
 
+## 与对照方法对比
+
+同一 H2 仿真计分下，单智能体基线回报为 0.687，四角色版本为 0.795。与前述低秩训练基线不同，四角色版本的目标机仿真用于验证编辑，不用于梯度更新；不据此推断新机体上的普遍排序。
+
 ## 源码运行时序图
 
 静态阅读 [官方 MIT 仓库固定版本](https://github.com/jasoon-chen/AgentMimic/tree/b2baf96a0524dbcc39cce464fffa33aabe3d5c28) 的 [脚本](https://github.com/jasoon-chen/AgentMimic/blob/b2baf96a0524dbcc39cce464fffa33aabe3d5c28/scripts/build_h2_policy.py) 和 [发布配方](https://github.com/jasoon-chen/AgentMimic/blob/b2baf96a0524dbcc39cce464fffa33aabe3d5c28/agentmimic/edits/h2_release.py)。这是权重构建时序，不是机载控制循环。
@@ -83,6 +89,9 @@ sequenceDiagram
 这条路径适用于可读取源权重、可在仿真中逐项复验的迁移任务；与低秩后训练的差异不在是否要做目标机验证，而在是否用目标机梯度更新。
 
 ## 关联页面
+
+- [全身动作跟踪](../methods/whole-body-motion-tracking.md)：参考轨迹与底层跟踪控制的接口。
+- [人形机器人移动](../tasks/humanoid-locomotion.md)：区分稳定跟踪与导航、任务成功。
 
 - [Any2Any](./paper-any2any-cross-embodiment-wbt.md)：对齐后用 LoRA 适配目标动力学。
 - [TRACE](./paper-trace-humanoid-transfer.md)：用编码器蒸馏和两阶段低秩 RL 适配 H2。
