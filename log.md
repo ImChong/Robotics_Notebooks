@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-13] ingest | 收录 4DAnything（arXiv:2612.02443v2），核对官方推理入口、权重与评测口径
+
 ## [2026-12-13] ingest | 收录 EvoTrias（arXiv:2611.15309v2）与 FAST-Evolve 官方实现，区分论文指标与源码行为
 
 ## [2026-12-13] ingest | 收录 OhMyGame 开源游戏创作与试玩工作台
