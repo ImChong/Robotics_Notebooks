@@ -3,7 +3,8 @@ type: entity
 project_id: thesys-openui
 project: https://www.openui.com/
 code: https://github.com/thesysdev/openui
-tags: [project, tool, agent, interface]
+repository_owner: thesysdev
+tags: [project, repo, tool, agent, interface]
 status: complete
 updated: 2026-12-14
 summary: "用组件白名单和流式描述语言，把模型输出逐步渲染成可交互界面。"
