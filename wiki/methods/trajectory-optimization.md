@@ -2,8 +2,9 @@
 type: method
 tags: [control, optimization, motion-planning, trajectory-optimization, mpc, humanoid]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-14
 related:
+  - ../entities/paper-kinodynamic-planning-viewpoint.md
   - ./model-predictive-control.md
   - ../concepts/optimal-control.md
   - ../concepts/whole-body-control.md
@@ -129,6 +130,8 @@ $$ x(0) = x_0, \quad x(T) \in \mathcal{X}_f $$
 - **接触发现 + 切空间配点**：不手写步态时，[AHMP](../entities/paper-ahmp.md) 用 CEM-MD 外层采样末端组合与相位时长，内层用 [SE(3) 切空间 TO](../entities/paper-se3-tangent-to.md) 在欧式 Ipopt 上评全身可行性（Talos 扶手走廊分钟级、20/20 可行）。同一内层在接触日程给定时，切空间是 G1 后空翻 / Go2 侧空翻相对欧拉与四元数的关键表示。
 
 ## 关联页面
+
+- [采样式运动动力学规划观点](../entities/paper-kinodynamic-planning-viewpoint.md)：区分动态可行的局部连接、约束验证与上层采样搜索。
 - [cuRobo（NVIDIA GPU 运动生成）](../entities/curobo.md) — 多 seed 并行 TO + GPU 碰撞/IK 的工业级开源栈，与经典 CPU NLP 路线互补对照
 - [ScheduleStream（多臂 TAMP 与调度）](../entities/schedulestream.md) — stream 中的 **motion** 段常对接轨迹/几何规划；上层负责 **时间表** 而非单次 TO
 - [FARO（可行性感知运动优化）](../entities/paper-faro-feasibility-aware-robot-motion-optimization.md) — 接触模式序列上的嵌套可行性剪枝 + 全动力学 TO
