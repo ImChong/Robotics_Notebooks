@@ -4,10 +4,10 @@
 
 | 本轮结果 | 页数 |
 |---|---:|
-| 升至 3/3 | 18 |
+| 升至 3/3 | 20 |
 | 提升但未满分 | 1 |
-| 分数持平 | 151 |
-| 仍为 2/3 | 92 |
+| 分数持平 | 149 |
+| 仍为 2/3 | 90 |
 | 仍为 1/3 | 60 |
 
 [170 页逐项记录](node-health-followup-2026-12-15.tsv) 标明实测结果、待补项与证据。引用 12 月 12 日的条目时保留原记录出处。交接中的 115–119 页是可达性预估，尚有可访问论文与源码待通读，最终可达到的数量仍待逐页核定。
@@ -20,10 +20,12 @@
 - [cn-os-mobile-aloha-sim](../../wiki/entities/cn-os-mobile-aloha-sim.md)
 - [cn-os-open-dog](../../wiki/entities/cn-os-open-dog.md)
 - [cn-os-roban-model-and-sim](../../wiki/entities/cn-os-roban-model-and-sim.md)
+- [paper-context-language-models](../../wiki/entities/paper-context-language-models.md)
 - [paper-ha-liu-multiple-contact-fall-planning](../../wiki/entities/paper-ha-liu-multiple-contact-fall-planning.md)
 - [paper-klasktron-il-adversarial-benchmark](../../wiki/entities/paper-klasktron-il-adversarial-benchmark.md)
 - [paper-klasktron](../../wiki/entities/paper-klasktron.md)
 - [paper-mend](../../wiki/entities/paper-mend.md)
+- [paper-multilinguality-hybrid-attention](../../wiki/entities/paper-multilinguality-hybrid-attention.md)
 - [paper-multimodal-legged-aerial-robot-sccm](../../wiki/entities/paper-multimodal-legged-aerial-robot-sccm.md)
 - [paper-np-throw](../../wiki/entities/paper-np-throw.md)
 - [paper-pai-2003-01197-realisticadversarialdrivingwange](../../wiki/entities/paper-pai-2003-01197-realisticadversarialdrivingwange.md)

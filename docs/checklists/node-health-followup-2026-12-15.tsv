@@ -97,7 +97,7 @@ wiki/entities/paper-bledt-rpc-thesis.md	2/3	2/3	原文未通读	MIT DSpace 已�
 wiki/entities/paper-cadet-capability-diagnosis.md	2/3	2/3	原文未通读	已获取 arXiv:2609.38851 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
 wiki/entities/paper-cl1-biological-neural-platform-kagan-2025.md	2/3	2/3	原文未通读、status 未 complete	节点所指为 Kagan 2025 CL1 平台文章，现有 arXiv 链接实际为另一项 CL API 论文；未将它当原文。	remaining-331-health-2026-12-12.tsv
 wiki/entities/paper-clotho-loose-inertial-garments.md	1/3	1/3	阅读骨架、原文未通读	Cardiff ORCA 确认有 12 MB CC BY 的发表版，但原 PDF 端点本轮未能读取，项目页和 PDF 封面预览不能代替全文。	remaining-331-health-2026-12-12.tsv
-wiki/entities/paper-context-language-models.md	2/3	2/3	原文未通读	已获取 arXiv:2609.37725 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-context-language-models.md	2/3	3/3	—	实测满分；正文已接入一手归档。	—
 wiki/entities/paper-convergent-binocular-stereo.md	2/3	2/3	原文未通读	已下载的 arXiv:2512.07998 是相关 DIJIT 机器人头论文；需核对 DOI 10.1126/scirobotics.aec7205 对应正式全文。	—
 wiki/entities/paper-cortical-knowledge-word-learning.md	1/3	1/3	阅读骨架、原文未通读	Nature 官网正文端点未取得完整页面；PMC 的 PMC13376883 触发访问检查，补充 PDF 不视为正文。	remaining-331-health-2026-12-12.tsv
 wiki/entities/paper-data-augmented-adaptive-oscillators.md	2/3	2/3	原文未通读、status 未 complete	Portsmouth Research Portal 和 IEEE DOI 10.1109/TRO.2026.3742234 核实同篇题名、作者及摘要，但目录未提供可访问作者稿，未取得正文验证。	remaining-331-health-2026-12-12.tsv
@@ -116,7 +116,7 @@ wiki/entities/paper-klasktron.md	1/3	3/3	—	实测满分；正文已接入一�
 wiki/entities/paper-lcms2yield.md	2/3	2/3	原文未通读	出版物主要是自动化湿实验反应产率及化学优化；保留高层索引，不补具体反应、配方或闭环操作，不将未覆盖范围记为满分。	remaining-331-health-2026-12-12.tsv
 wiki/entities/paper-loco-manip-161-126-n126.md	1/3	1/3	阅读骨架、原文未通读	Stanford 项目页上的 arXiv:2508.03068 与已有 Paper Notebooks 实体对应。旧清单页需要迁移入链和详情别名，避免重复计为两篇。	—
 wiki/entities/paper-mend.md	1/3	3/3	—	实测满分；正文已接入一手归档。	—
-wiki/entities/paper-multilinguality-hybrid-attention.md	2/3	2/3	原文未通读	已获取 arXiv:2609.35378 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-multilinguality-hybrid-attention.md	2/3	3/3	—	实测满分；正文已接入一手归档。	—
 wiki/entities/paper-multimodal-legged-aerial-robot-sccm.md	1/3	3/3	—	实测满分；正文已接入一手归档。	—
 wiki/entities/paper-nakamura-hanafusa-singularity-robust-ik.md	2/3	2/3	原文未通读、status 未 complete	本次仅复验健康度，尚未完成一手资料核查。	sources/papers/nakamura-hanafusa-singularity-robust-ik.md
 wiki/entities/paper-notebook-unitree-h1-whitepaper.md	2/3	2/3	原文未通读	Paper Notebooks 深读笔记链接返回 404；宇树硬件规格页可访问，未取得条目标题所指的白皮书全文。	—
