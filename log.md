@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-14] ingest | 收录 Residual MPC 正式 DOI、预印本与作者视频
+
 ## [2026-12-14] ingest | 收录 The Robotics Data Market，区分英文原文入口、中文译介与市场判断
 
 ## [2026-12-14] ingest | 收录人形机器人自平衡轮骑行论文
