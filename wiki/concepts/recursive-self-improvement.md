@@ -2,8 +2,9 @@
 type: concept
 tags: [recursive-self-improvement, ai-auto-research, llm-agents, governance, anthropic, scaling]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-14
 related:
+  - ../entities/paper-rsi-compass.md
   - ../entities/paper-terminal-rsi.md
   - ../entities/openai-research-acceleration-jagged-frontier.md
   - ../../roadmap/depth-rsi.md
@@ -34,6 +35,7 @@ related:
   - ../entities/paper-aide2-recursive-self-improvement-ai-research-agents.md
   - ../entities/paper-self-improvement-memory-crsi.md
 sources:
+  - ../../sources/sites/hypervolve-m-rsi.md
   - ../../sources/sites/openai-research-acceleration-jagged-frontier-2026.md
   - ../../sources/blogs/wechat_datawhale_rsi_survey_2026-09-19.md
   - ../../sources/sites/anthropic-recursive-self-improvement.md
@@ -188,6 +190,10 @@ flowchart LR
 - **RSI 不是时间表。** 文内 20XX 带问号；情景 1 仍可能。
 - **具身跟随是预期不是定律。** 递归智能不自动给接触力、延迟与安全认证；见 [LLM 控制接口](./llm-robotics-control-interfaces.md) 的物理瓶颈。
 - **加速未覆盖部分更危险。** 代码变多而理解变少（文内员工引言）；真机上这会变成不可复现的危险策略。
+
+## Hypervolve M-RSI：方法与评测分开看
+
+[官方技术博客](../../sources/sites/hypervolve-m-rsi.md)描述两条循环：固定研究者做下游任务，外循环再依据实验记录改进研究流程。博文冻结研究者自身模型权重；训练下游模型与更新研究者自身不是一回事。另见 [RSI-Compass](../entities/paper-rsi-compass.md)：它区分固定研究者的表现、一次改进后的重新评估，以及在留出任务上对照下一轮改进幅度。前两项有 v0.1 结果，第三项不能用公司案例代替。
 
 ## 关联页面
 
