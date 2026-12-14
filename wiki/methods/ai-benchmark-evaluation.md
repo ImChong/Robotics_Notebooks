@@ -2,9 +2,10 @@
 type: method
 tags: [evaluation, benchmark, ai]
 status: complete
-updated: 2026-11-27
+updated: 2026-12-14
 summary: "使用明确的数据、任务协议和指标比较模型或智能体的行为。"
 sources:
+  - ../../sources/blogs/wechat-deepblue-ai-iclr-2027-review-2026-12-13.md
   - ../../sources/sites/method-ai-benchmark-evaluation-primary-20261126.md
   - ../../sources/blogs/anthropic_demystifying_evals_ai_agents_2026-01-09.md
 original:
@@ -68,6 +69,20 @@ flowchart LR
 训练集污染、任务覆盖偏窄和评分规则错位都可抬高分数。榜单值不是机器人部署验收；具身任务还需要控制相机、本体、动作接口和场景。
 
 ## 关联页面
+
+- [可编辑上下文的语言模型](../entities/paper-context-language-models.md)
+- [混合注意力层序与多语言](../entities/paper-multilinguality-hybrid-attention.md)
+- [分块 KV 压缩的周期盲区](../entities/paper-periodic-weak-spots.md)
+- [算力匹配的 MoE 循环层](../entities/paper-smelt.md)
+- [可变宽度 Transformer](../entities/paper-variable-width-transformers.md)
+- [兼顾分类与检索的编码器](../entities/paper-ultrabert.md)
+- [多模态能力失败的因果诊断](../entities/paper-cadet-capability-diagnosis.md)
+- [预训练中的潜在分类与归纳](../entities/paper-latent-taxonomies.md)
+- [严格等变注意力的表达取舍](../entities/paper-equivariant-attention-trade-offs.md)
+- [用参考轨迹反馈修正智能体编排](../entities/paper-evosteer.md)
+- [跨平台电脑操作裁判评测](../entities/paper-osreward.md)
+- [电脑操作智能体的防御性安全评测](../entities/paper-dtap-agent-safety-evaluation.md)
+
 
 - [可复现场景、自动换景与过程理解的真机机器人评测](../entities/paper-prototypebench.md)
 
