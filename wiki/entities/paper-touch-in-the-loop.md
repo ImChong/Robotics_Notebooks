@@ -3,7 +3,7 @@ type: entity
 project_id: touch-in-the-loop
 tags: [paper, robot-learning, buaa, nus, fudan]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-14
 arxiv: "2612.13532"
 project: https://bl9cksheep.github.io/touch-in-the-loop/
 code: https://github.com/bl9cksheep/touch-in-the-loop-code
@@ -14,9 +14,10 @@ sources:
   - ../../sources/repos/touch-in-the-loop.md
   - ../../sources/sites/touch-in-the-loop.md
 related:
+  - ../methods/generative-world-models.md
   - ../methods/tactile-impedance-control.md
   - ../methods/robot-sensor-integration.md
-summary: "§3–4 与附录 A–B：TouchAtlas 有 32,081 条轨迹、105 项任务、26 种接触行为。"
+summary: "TouchCompass 用实时触觉分别修正正在执行的动作和下一动作块的去噪；TouchAtlas 提供含恢复与失败的视触觉示范。"
 ---
 
 # 面向富接触操作的分层视触觉世界动作模型 / Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation
@@ -42,7 +43,11 @@ summary: "§3–4 与附录 A–B：TouchAtlas 有 32,081 条轨迹、105 项任
 
 ## 核心原理
 
-§3–4 与附录 A–B：TouchAtlas 有 32,081 条轨迹、105 项任务、26 种接触行为。TouchCompass 区分活触觉对当前动作的修正、交互状态对下一块预测的修正。验证时应同步记录触觉采样、动作下发与更新预测的时间戳。
+§3–4 与附录 A–B：TouchAtlas 有 32,081 条轨迹、105 项任务、26 种接触行为。TouchCompass 区分活触觉对当前动作的修正、交互状态对下一块预测的修正。验证时同步记录触觉采样、下发动作和下块预测的更新时刻。三条路径不是同一个控制频率：
+
+- 慢通路联合预测未来视觉、触觉和动作。每块 18 条指令，机器人按 15 Hz 执行约 1.2 秒；论文用 A100 做五步去噪，生成下一块约需 1.0 秒，与当前块部分重叠。
+- 快通路 CRAC 每 33 ms 更新一次动作残差；机械臂在自己的 15 Hz 控制步应用最新残差，并非以 30 Hz 下发动作。
+- 中频通路 SIM 每四张触觉帧（约 133 ms）聚合触觉及修正，形成交互状态，影响正在去噪的下一块。
 
 ```mermaid
 flowchart LR
@@ -67,11 +72,11 @@ flowchart LR
 
 ## 对比与消融
 
-固定慢模型、动作与触觉输入，分别关掉当前动作修正与下一块调制，才有助于拆出两个环节的贡献。
+表 4 在齿轮装配与擦拭花瓶两项真机任务保持 CRAC 开启，比对 SIM 开关：下发的末端目标在相邻动作块的跳变量由 5.391 mm 降至 1.079 mm。这不是实测末端轨迹误差；结论限于两个任务。
 
 ## 局限与风险
 
-结果只覆盖原文的机器、任务与评测条件；本次收录不构成独立复验。
+结果来自 xArm7、Robotiq 2F-85 与双指 Xense G1-WS 配置。表 2 是八项真机任务的归一化分数，不是每回合成功比例；预训练均分提升不意味着八项都提升。未进行独立复验。
 
 ## 结论
 
@@ -82,6 +87,8 @@ flowchart LR
 - 公开内容以本页所列版本为准，不用演示或发布承诺替代实现。
 
 ## 关联页面
+
+- [生成式世界模型](../methods/generative-world-models.md)：将实时触觉反馈用于修正下一块预测。
 
 - [Tactile Impedance Control（基于触觉反馈的阻抗控制）](../methods/tactile-impedance-control.md)
 - [Robot Sensor Interface and Integration · 机器人传感器接口与集成](../methods/robot-sensor-integration.md)
