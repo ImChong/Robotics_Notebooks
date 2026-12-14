@@ -277,3 +277,5 @@ flowchart LR
 
 - [ReACT：单手负载速度跟踪](../entities/paper-react-asymmetric-load-tracking.md)（arXiv:2611.13929）以反射一致的外载调制、跨负载轨迹一致性训练提高 G1 单手持物时的移动稳定性；真机侧向误差并非所有项目领先。
 - [RedirectMimic：局部动作内容抑制](../entities/paper-redirectmimic.md)（arXiv:2611.14049）对 G1 模仿策略训练期的上肢局部奖励参考做编辑，在不编辑其他身体段和未编辑时间窗的情况下抑制指定动作。它解决动作内容约束，不等同于 ReACT 的负载速度跟踪。
+
+- [自平衡轮骑行的技能保持强化学习](../entities/paper-humanoid-ride-skill-retaining-rl.md)：区分分级认证的理论保证与单种子仿真结果。
