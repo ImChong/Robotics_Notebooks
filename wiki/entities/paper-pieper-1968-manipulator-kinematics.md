@@ -2,6 +2,7 @@
 type: entity
 project_id: pieper-1968-manipulator-kinematics
 venue: "Stanford PhD thesis (1968)"
+url: https://ftpmirror.your.org/pub/misc/bitsavers/pdf/stanford/Stanford_CS_TR_Collection_2025-12-12/PDF/1968/CS-TR-68-116.pdf
 tags: [paper, robotics, kinematics, manipulation]
 status: draft
 updated: 2026-12-14
