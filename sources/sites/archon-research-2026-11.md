@@ -29,7 +29,7 @@
 - 官网 Research 列有 **四篇内容**，与“公司至 2026-10 仅 1 篇博客”这一历史快照不同。
 - RoboNaldo（2026-06，<https://arxiv.org/abs/2606.11092>）和 EgoHumanoid-V2（2026-09，<https://arxiv.org/abs/2609.37181>）虽不在 Research 列表，但已有 Archon 联合署名的独立论文节点；公司路线仍保留，不能把官网栏目数量误写为全部公司署名论文数量。
 - Compass 1 项目页 GitHub 链接为 <https://github.com/OpenDriveLab/Compass>；旧路径 `OpenDriveLab/Compass1` 已重定向。2026-11-16 读取 README：论文和项目展示已发布；数据、真机部署与 checkpoint 勾选仍未完成，标明 2026-12 *Expected*。
-- Anchor 1 官网显示 GitHub / Hugging Face “Available soon”，预计 2026 年末；PingpongDuo 页面提供论文、视频与交互回放，未发现官方实现仓。
+- Anchor 1 官网显示 GitHub / Hugging Face “Available soon”，预计 2026 年末；PingpongDuo 页面提供论文、视频与交互回放，未发现官方实现仓。 此为当时快照；[2026-12-14 已发布部署源码与权重](../repos/archon-anchor.md)。
 - 公司 / OpenDriveLab 合作研究不自动意味着公司拥有全部源码或已发布基础模型；这里以官网、论文及仓库显式状态为准。
 
 ## 主流程与关系（整理视角）

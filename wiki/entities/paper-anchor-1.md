@@ -8,9 +8,10 @@ tags:
   - dexterous
   - archon-robotics
 status: complete
-updated: 2026-11-21
+updated: 2026-12-14
 arxiv: "2611.00193"
 project: https://archon.tech/research/anchor1
+code: https://github.com/ArchonRobotics/anchor
 original:
   - ../../sources/papers/anchor_1_arxiv_2611_00193.md
   - ../../sources/sites/anchor-1.md
@@ -24,6 +25,7 @@ related:
   - ../methods/imitation-learning.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
 sources:
+  - ../../sources/repos/archon-anchor.md
   - ../../sources/papers/anchor_1_arxiv_2611_00193.md
   - ../../sources/sites/anchor-1.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
@@ -83,7 +85,24 @@ flowchart TD
 
 ## 源码运行时序图
 
-**不适用**：截至 2026-11-21 复核，官方项目页的 GitHub 与 Hugging Face 按钮均标注 `Available soon`（模型权重、部署代码、PICO 遥操作与采集工具预计于 2026 年底发布），`ArchonRobotics` 组织尚无公开代码仓；页面列出的 [MimicLite](https://github.com/EGalahad/mimic-lite) 为对比基线而非本文实现。
+2026-12-14 起，[部署代码与权重已发布](../../sources/repos/archon-anchor.md)。下图按固定提交的 C++ 参考部署入口静态核对，描述稀疏参考分支；策略更新率 50 Hz，不是 DDS 命令线程的频率。
+
+```mermaid
+sequenceDiagram
+    participant M as 参考动作与本体状态
+    participant C as G1Deploy Control
+    participant P as 编码器与解码器
+    participant D as DDS 命令线程
+    M->>C: 读取参考窗口与状态历史
+    C->>C: UpdateHeadingState 与 GatherObservations
+    C->>P: 整理目标输入并编码为 64 维 token
+    C->>P: CreatePolicyCommand，输入 token、状态历史与反馈模式
+    P-->>C: 29 维动作
+    C->>C: 映射为关节目标并写入命令缓冲
+    D->>D: 读取缓冲，封装并发布 LowCmd
+```
+
+[模型接口文档](https://archonrobotics.github.io/anchor/deploy_models.html)列出编码器输入 327 维、解码器输入 1319 维。发布版支持参考与重建两种反馈源；图不是本次实测时序。
 
 ## 实验与评测
 
@@ -102,7 +121,7 @@ flowchart TD
 
 - **推理模式与坐标口径分离：** `global` 与 `re-locate` 是两种部署推理模式（前者需外部根定位以对齐初始全局轨迹，后者按上一帧参考根位置平移窗口以消除累积漂移依赖）；评测时的 `global` / `local` 则是两种评分坐标口径，复现与对比时需分别注明。
 - **双接口选型建议：** 若上游是遥操作（MoCap/VR 实时五点）或输出 57 维稀疏轨迹的 VLA，可直接走稀疏参考模式获取最高参考精度；若上游 VLA 直接预测紧凑 motion token，必须启用带重建反馈（`Recon. feedback`）的解码器，否则会导致闭环失控（Table 4 SR=0.00）。
-- **开源进展跟踪：** 截至 2026-11-21，权重、部署代码及 PICO 遥操作工具预计 2026 年底发布，现阶段无法直接拉仓复现。
+- **开源进展跟踪：** 部署代码与权重已发布，配套 MuJoCo 离线回放、PN-Link/PICO 遥操作及数据采集文档；未核实完整训练复现。
 
 ## 局限与风险
 
@@ -117,7 +136,7 @@ flowchart TD
 
 ## 结论
 
-**一句话总判：** Anchor 1 通过“T-pose 标定稀疏五点参考 + 离线分布策展 + 与编码器解耦的误差反馈”解决了全身操作中参考突变与 token 耦合两大痛点，但目前代码与权重尚待发布且未验证跨本体与显式力接触。
+**一句话总判：** Anchor 1 通过“T-pose 标定稀疏五点参考 + 离线分布策展 + 与编码器解耦的误差反馈”解决了全身操作中参考突变与 token 耦合两大痛点，部署代码和权重已公开，但未验证跨本体与显式力接触。
 
 1. **精度评测必须看全局与持续窗口：** 局部腕部误差小不代表全局不漂移；In-house 真机全局误差 75.69 mm 明显优于基线，而局部误差（29.43 mm）与 MimicLite（25.63 mm）互有胜负。
 2. **高层 VLA 若走 motion token 接口，必须配合重建目标反馈：** 实测显示直接用编码器误差的变体在 token 模式下 SR 为 0.00，启用 `Recon. feedback` 后可达踢箱 0.90 SR。

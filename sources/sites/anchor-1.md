@@ -15,4 +15,4 @@
 
 ## 开源状态
 
-- **待发布**（2026-11-21 复核）：项目页 HTTP 200，GitHub 与 Hugging Face 按钮均标注 "Available soon. Model release is expected in late 2026"；页面列出的 `EGalahad/mimic-lite` 为对比基线，`bones-studio/seed` 为 Public track 公开运动数据源之一。模型权重、部署代码、PICO 遥操作及示范采集工具预计 2026 年底发布。
+- **待发布**（2026-11-21 复核）：项目页 HTTP 200，GitHub 与 Hugging Face 按钮均标注 "Available soon. Model release is expected in late 2026"；页面列出的 `EGalahad/mimic-lite` 为对比基线，`bones-studio/seed` 为 Public track 公开运动数据源之一。模型权重、部署代码、PICO 遥操作及示范采集工具预计 2026 年底发布。 此为当时快照；[2026-12-14 已发布部署源码与权重](../repos/archon-anchor.md)。
