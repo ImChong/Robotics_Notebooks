@@ -218,7 +218,7 @@ flowchart LR
 - [MAWAM：多智能体联合世界–动作模型](../wiki/entities/paper-mawam-coordinated-manipulation.md) — **Stage 3 多机器人扩展**：共享跨智能体注意力联合生成各机器人私有未来视图与动作；分开核对角色归属、团队未来监督、四臂交接消融和推理时延。
 - [星海图 G0.7](../wiki/entities/paper-galaxea-g07.md) — **Stage 3 长上下文 Joint WAM**：联合训练、真实观测滑窗 KV、同检查点 Fast/IDM；用 BF16 同配置拆开推理路径和 FP8 优化收益。
 - [InternW0-Δ（Causal Imprint / 20K+ h 异构数据）](../wiki/entities/paper-internw0-delta.md) — Joint MoT（视频专家 + 动作专家），训练期 future-feature + Track4World 监督、部署期 action-only 去噪；代码与四类权重已公开，跨本体仍需 adapter 和 post-training。
-- [WE-Dream：潜动作预训练与路由注意力](../wiki/entities/paper-we-dream.md) — **Stage 3 人形 Joint WAM**：对比同检查点的联合和动作推理路径，以及动作流频率和服务端时延。
+- [WE-Dream：潜动作预训练与路由注意力的人形 WAM](../wiki/entities/paper-we-dream.md) — **Stage 3 人形 Joint WAM**：从第一视角人视频提取局部变化作潜动作监督并适配 Unitree G1，默认部署只去噪下一动作块；对比同检查点的联合/动作推理路径及服务端时延（`YueWangWE/WE-Dream` MIT 已开源）。
 - [Phoenix：学习场景结构表征的 Joint WAM](../wiki/entities/paper-phoenix-mwa.md) — **Stage 3 场景／外观分工**：双教师蒸馏、CS-VAE 因果压缩与 96 通道联合预测；对照固定 WAM 预训练状态的消融以及目标基准后训练。
 - [LDS：增强世界动作模型的指令跟随](../wiki/entities/paper-lds-wam-instruction-following.md) — **Stage 3 表征监督对照**：首帧反事实定位塑形中间 token，保留原生 FM 和部署接口；对照选对目标、物理完成与原任务保留。
 - [Dexmal DW05（OpenDW）](../wiki/entities/dexmal-dw05.md) — Wan 骨干 + MoT 三专家头联合视频/动作/价值的开源 Joint WAM，含训练/推理全栈与 RoboTwin 2.0 微调评测包
@@ -246,7 +246,6 @@ flowchart LR
 - [RynnVLA-002](../wiki/entities/paper-rcl-2511-17502-rynnvla-002-a-unified-vision-language-action-and.md) · [RynnUnify](../wiki/entities/paper-rynnunify.md) — 达摩院两条统一架构：`RynnVLA-002` 以 Chameleon 统一未来图像生成与并行连续动作（LIBERO 97.4%），`RynnUnify` 以 Cosmos3 16B MoT + BCPO 选择性路由 + 三阶段 WAM 后训练接通真机执行
 - [A Simple World Action Model（FAR）](../wiki/entities/paper-a-simple-world-action-model.md) — Adobe Research 对照基线：冻结预训练视觉编码器并一次前向直接回归动作块，检验已知任务下生成未来视频的真实净增益（`adobe-research/ASimpleWAM` 已开源）
 - [DexWAM：第一视角人类数据驱动的灵巧世界动作模型](../wiki/entities/paper-dexwam.md) — 分离手腕相对运动与手指动作并以相机外参条件化，目标机器人后训练配 RTC 平滑换块（`zhaorw02/DexWAM` MIT 已开源）
-- [WE-Dream：潜动作预训练与路由注意力的人形 WAM](../wiki/entities/paper-we-dream.md) — 从第一视角人视频提取局部变化作潜动作监督并适配 Unitree G1，默认部署只生成下一动作块（`YueWangWE/WE-Dream` MIT 已开源）
 - [Kairos 3.2：以指令可转向性扩展世界–动作预训练](../wiki/entities/paper-kairos-32.md) — 让同一执行模型支持整任务、子任务与原子动作指令并在运行中转向切换（`kairos-agi/kairos32` Apache-2.0 已开源）
 
 ### 学完输出什么

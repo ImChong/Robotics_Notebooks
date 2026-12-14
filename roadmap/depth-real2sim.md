@@ -102,6 +102,7 @@ flowchart LR
 - [无需全局初值的三维重建](../wiki/entities/paper-initfree-sfm.md)：联合求相机位姿和三维结构不必先得到一套全局位姿初值；前提是学习深度和跨图对应提供足够的度量几何约束。
 - [π⁴（Pi4）：4D 场景几何与运动基础模型](../wiki/entities/paper-pi4-4d-scene-geometry-motion.md) — 未标定单图/图集/视频的场景点图、相机尺度、轨迹与动态掩码；作为 Stage 1 感知上游，**不包含**可直接物理仿真的碰撞/物性资产。
 - [Jojo4D](../wiki/entities/paper-jojo4d.md) — 同步多机视频 → 鲁棒束调整 → 逐帧点云，用于对照前馈重建和多视角几何校正；不是物理资产导出。
+- [4DAnything](../wiki/entities/paper-4danything.md) — 单目视频前馈恢复统一规范高斯、逐帧非刚性形变与相机空间位姿，把慢优化移到离线伪标注生成；输出动态物体表示而非整场景物理/碰撞资产（推理代码 `nathalie000/4DAnything` 与权重入口已公开）。
 - [MoGe-4D：双坐标点图的稠密四维重建](../wiki/entities/paper-moge-4d.md) — 从 RGB 恢复相机和物体运动，补充动态感知选型；米制尺度须另验，输出不等于碰撞、惯量和关节资产。
 - [FoundationGeo](../wiki/entities/paper-foundationgeo.md) — 单目米制点图先验；按目标镜头验证尺度和边缘，不能把点图当碰撞资产。
 - [World Tracing：单视图多层点图](../wiki/entities/paper-world-tracing.md) — Stage 1 的像素对齐几何先验；遮挡生成不等于实测表面，尺度、碰撞与物性另验。
