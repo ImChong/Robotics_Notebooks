@@ -12,6 +12,7 @@ sources:
 original:
   - ../../sources/blogs/sam-padilla-state-of-robotics-data-2027.md
 related:
+  - ../entities/thedataasset-robotics-data-market.md
   - ../entities/robotics-map.md
   - ../queries/humanoid-robot-data-collection-landscape.md
   - ../concepts/robot-data-supervision-signal-types.md
@@ -110,3 +111,7 @@ flowchart LR
 
 - [操作任务演示数据收集指南](../queries/demo-data-collection-guide.md)：列第一轮试采的记录项
 - [数据手套与视觉遥操作对比](data-gloves-vs-vision-teleop.md)：按精度、成本和遮挡拆解选型
+
+## 延伸阅读
+
+- [The Robotics Data Market](../entities/thedataasset-robotics-data-market.md)：另一位独立经纪人的采集信号与买家分类，英文正文待核，不作为市场报价依据。
