@@ -8,7 +8,7 @@ tags:
   - sim2real
   - aist
 status: complete
-updated: 2026-09-15
+updated: 2026-12-15
 arxiv: "2609.00771"
 code: https://github.com/Abdullah-AIST/NP-Throw
 related:
@@ -21,6 +21,9 @@ sources:
   - ../../sources/sites/np-throw.md
   - ../../sources/repos/abdullah-aist-np-throw.md
 summary: "NP-Throw（arXiv:2609.00771，AIST / Waseda）：RL 优化关节轨迹的非抓取投掷，利用滑动/滚动接触；仿真 99%、UR5e 零样本真机 97%；Abdullah-AIST/NP-Throw 已开源。"
+original:
+  - ../../sources/papers/np_throw_arxiv_2609_00771.md
+  - ../../sources/repos/abdullah-aist-np-throw.md
 ---
 
 # NP-Throw：强化学习视角的非抓取投掷
@@ -45,10 +48,10 @@ summary: "NP-Throw（arXiv:2609.00771，AIST / Waseda）：RL 优化关节轨迹
 - 纳入 [2026-09-02 七篇盘点](../../sources/blogs/wechat_embodied_station_7_papers_contact_manipulation_2026-09-02.md) 的「非抓取操作」支线。
 - 大、重、可变形物体难以抓取投掷，**非抓取（托盘）** 模式更自然。
 - 传统模型法依赖简化接触与 SQP，易陷局部极小且表达受限。
-- 仿真 **99%** 成功率，UR5e **零样本** 真机 **97%**（五物体九目标位）。
+- 仿真 **99%** 成功率，UR5e **零样本** 真机可执行条件下平均 **97%**。
 - **已开源** 训练与部署代码。
 
-## 核心信息
+## 核心原理与项目信息
 
 | 项 | 内容 |
 |----|------|
@@ -74,7 +77,7 @@ flowchart LR
 |------|------|
 | 仿真 in-distribution | ~99% 成功率 |
 | 仿真未见 YCB 物体 | 有效泛化 |
-| 真机零样本（5 物体×9 目标） | 平均 97% |
+| 真机（先在仿真筛选可行轨迹） | 平均 97% |
 | 摩擦敏感性 | 对动态摩擦高度敏感（滑动释放机制） |
 
 ## 结论
@@ -85,26 +88,32 @@ flowchart LR
 - 滑动/滚动模式由策略自行发现
 - minimum-jerk 系统辨识缩小动力学差距
 - 不确定性感知训练缓解物体模型误差
-- 真机近物理极限速度仍保持高成功率
+- 真机数字按可执行配置汇报，表 III 用 F 标注因速度约束或碰撞而排除的条件
 - 开源代码覆盖仿真训练与 UR5e 部署
 
 ## 源码运行时序图
 
+固定仓库 35ed349 的仿真训练和评测路径。
+
 ```mermaid
 sequenceDiagram
-    autonumber
-    actor Dev as 开发者
-    participant Repo as Abdullah-AIST/NP-Throw
-    participant Sim as 物理仿真 RL
-    participant Plan as 离线 joint-jerk 规划
-    participant UR5 as UR5e 真机
-    Dev->>Repo: clone + 环境配置
-    Dev->>Sim: 4096 并行环境训练
-    Sim-->>Plan: 策略 checkpoint
-    Dev->>Plan: 生成投掷轨迹
-    Plan->>UR5: 上采样速度指令部署
-    UR5-->>Dev: 落点成功率
+    participant T as scripts/train.py
+    participant G as NPThrow 环境
+    participant R as RL Games Runner
+    participant E as scripts/Eval.py
+    T->>G: gym.make 初始化任务
+    T->>R: 注册环境并加载 PPO 配置
+    R->>G: 训练采样
+    R-->>E: 提供训练 checkpoint
+    E->>R: create_player 并恢复 checkpoint
+    E->>G: 运行仿真回合
+    G-->>E: 回合成功标记
+    E->>E: 写出 summary.txt
 ```
+
+## 工程实践
+
+采用公开的仿真评测入口检查任务版本和物体参数。统计时分别记录无法生成可行轨迹的组合、成功候选和真机完成结果。论文的 97% 来自可执行轨迹，未纳入表 III 中标 F 的组合。
 
 ## 局限与风险
 

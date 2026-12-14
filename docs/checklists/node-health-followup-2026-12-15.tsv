@@ -120,7 +120,7 @@ wiki/entities/paper-multilinguality-hybrid-attention.md	2/3	2/3	原文未通读	
 wiki/entities/paper-multimodal-legged-aerial-robot-sccm.md	1/3	3/3	—	实测满分；正文已接入一手归档。	—
 wiki/entities/paper-nakamura-hanafusa-singularity-robust-ik.md	2/3	2/3	原文未通读、status 未 complete	本次仅复验健康度，尚未完成一手资料核查。	sources/papers/nakamura-hanafusa-singularity-robust-ik.md
 wiki/entities/paper-notebook-unitree-h1-whitepaper.md	2/3	2/3	原文未通读	Paper Notebooks 深读笔记链接返回 404；宇树硬件规格页可访问，未取得条目标题所指的白皮书全文。	—
-wiki/entities/paper-np-throw.md	1/3	1/3	阅读骨架、原文未通读	已获取 arXiv:2609.00771 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-np-throw.md	1/3	3/3	—	实测满分；正文已接入一手归档。	—
 wiki/entities/paper-openflyv2.md	1/3	2/3	原文未通读、status 未 complete	已读 arXiv:2610.39287v3 正文及新仓评测入口；待核对正文引用的 S1–S7 和逐试验数据。	—
 wiki/entities/paper-osreward.md	2/3	2/3	原文未通读	已获取 arXiv:2607.28609 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
 wiki/entities/paper-padp-projection-legged-loco-manipulation.md	2/3	2/3	原文未通读	IEEE Xplore 11692614 与 DOI 10.1109/LRA.2026.3734869 可核实 PADP 正确论文及摘要，未取到同篇公开正文；不替换为此前错配的 arXiv。	remaining-331-health-2026-12-12.tsv
@@ -168,4 +168,4 @@ wiki/entities/stringman.md	1/3	1/3	阅读骨架、原文未通读、status 未 c
 wiki/entities/tencent-hy4.md	1/3	1/3	阅读骨架、原文未通读、status 未 complete	公开预览 README 已核；正式版官网当前没有可读正文，不能将预览权重和微调文档替代正式版一手资料。	remaining-331-health-2026-12-12.tsv
 wiki/entities/unitree-dexterous-hand-services.md	2/3	2/3	原文未通读	已取三套服务仓说明及部分入口。第四套 linker_hand_service 本次 clone 失败，尚未完整核对。	—
 wiki/entities/wheeled-bipedal-robot.md	2/3	2/3	原文未通读	本轮官方仓 clone 返回 Repository not found，需确认是否迁移或取得已有源码所指版本。	—
-wiki/entities/zhaima-common-know-how.md	2/3	2/3	原文未通读	飞书浏览器读取分别卡在加载和文档块提取，已有摘录归档明确未逐段通读。	—
+wiki/entities/zhaima-common-know-how.md	2/3	2/3	原文未通读	浏览器重试后提取到 872 个文本块。该文档是转载汇编，原发出处与关键技术结论仍需回到一手材料核对。	—

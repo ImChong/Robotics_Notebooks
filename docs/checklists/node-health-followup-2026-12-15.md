@@ -4,11 +4,11 @@
 
 | 本轮结果 | 页数 |
 |---|---:|
-| 升至 3/3 | 17 |
+| 升至 3/3 | 18 |
 | 提升但未满分 | 1 |
-| 分数持平 | 152 |
+| 分数持平 | 151 |
 | 仍为 2/3 | 92 |
-| 仍为 1/3 | 61 |
+| 仍为 1/3 | 60 |
 
 [170 页逐项记录](node-health-followup-2026-12-15.tsv) 标明实测结果、待补项与证据。引用 12 月 12 日的条目时保留原记录出处。交接中的 115–119 页是可达性预估，尚有可访问论文与源码待通读，最终可达到的数量仍待逐页核定。
 
@@ -25,6 +25,7 @@
 - [paper-klasktron](../../wiki/entities/paper-klasktron.md)
 - [paper-mend](../../wiki/entities/paper-mend.md)
 - [paper-multimodal-legged-aerial-robot-sccm](../../wiki/entities/paper-multimodal-legged-aerial-robot-sccm.md)
+- [paper-np-throw](../../wiki/entities/paper-np-throw.md)
 - [paper-pai-2003-01197-realisticadversarialdrivingwange](../../wiki/entities/paper-pai-2003-01197-realisticadversarialdrivingwange.md)
 - [paper-perchrl-2606-03441](../../wiki/entities/paper-perchrl-2606-03441.md)
 - [paper-point-it-strike-it](../../wiki/entities/paper-point-it-strike-it.md)

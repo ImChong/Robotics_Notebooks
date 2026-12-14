@@ -2,6 +2,8 @@
 
 > 来源归档（ingest）
 
+- **核对范围：** 核对 [arXiv:2609.00771](https://arxiv.org/pdf/2609.00771) 正文 §I–VI、表 I–III 和摩擦消融，区分仿真评测、轨迹筛选和真机可执行样本。
+- **通读：** 已完成
 - **标题：** Non-Prehensile Throwing: A Reinforcement Learning Perspective
 - **短名：** NP-Throw
 - **类型：** paper
