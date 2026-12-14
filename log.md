@@ -569,6 +569,12 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-14] ingest | 收录 12 月 14 日机器人热榜：Plumb、OpenSauce、L2M-RC
+
+## [2026-12-14] ingest | 收录 Hypervolve M-RSI 与 RSI-Compass，区分双循环、一次改进及留出递归协议
+
+## [2026-12-14] ingest | 收录 Grog3D（arXiv:2612.16782v1）：稀疏无位姿照片的场景补全，核对源码与非商业许可
+
 ## [2026-12-14] ingest | 通读具身智能仿真分层原文，更新仿真三层概念、源码调用与 Sim2Sim 对照口径
 
 ## [2026-12-14] ingest | 更新 SimReady Central 官方抓放教程、资产验收与当前提交入口，复用原节点
