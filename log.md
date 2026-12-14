@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-14] ingest | 收录 WholeDex 全身灵巧交互生成
+
 ## [2026-12-14] ingest | 收录 Toru Lin 固定式机械臂工位搭建指南
 
 ## [2026-12-14] ingest | 复核 WM4VLA、CanonMimic、MIRACLE 和 Plumb，新增 RoboRookie 独立节点
