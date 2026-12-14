@@ -4,6 +4,7 @@ tags: [system-identification, sim2real, actuator, friction, armature, identifica
 status: complete
 updated: 2026-12-10
 related:
+  - ../entities/paper-mini-cheetah-impedance-matching.md
   - ./ssrm-steady-state-response-method.md
   - ./joint-actuator-parameter-identification.md
   - ../concepts/system-identification.md
@@ -196,6 +197,8 @@ flowchart TB
 | 第二时间尺度振荡 | 传动弹性 | 单刚体 PD |
 | 低速有限时间停住 | 库仑/静摩擦 | 纯黏性 |
 | 一轴输入激发另一轴 | 并联雅可比 / 惯量耦合 | 两个独立标量关节 |
+
+**已发表实例：** [Mini Cheetah Vision 阻抗匹配](../entities/paper-mini-cheetah-impedance-matching.md) 用位置扫频的幅值曲线为仿真挑选 PD 增益。论文图 3 的膝关节对照显示，忽略转子折算惯量时，只搜增益仍无法拟合实测曲线。这个方法不拟合相位，因此不提供时延辨识结果；它和本页的多特征诊断可互补。
 
 ## 局限与风险
 
