@@ -173,3 +173,5 @@ $$a_t = a_t^{\text{base}} + \Delta a_t,\qquad \Delta a_t \sim \pi_\theta(\cdot \
 - RPL 项目页与视频：<https://k-r-allen.github.io/residual-policy-learning/>
 - Residual RL 项目页（真机装配视频）：<https://residualrl.github.io/>
 - RFC 项目页（芭蕾/空翻演示）：<https://www.ye-yuan.com/rfc>
+
+- [Residual MPC](../entities/paper-residual-mpc.md)：在强化学习采样中在线求解 MPC，区分位置与力矩残差。
