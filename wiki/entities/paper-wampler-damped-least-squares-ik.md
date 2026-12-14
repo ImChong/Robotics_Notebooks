@@ -2,6 +2,7 @@
 type: entity
 project_id: wampler-damped-least-squares-ik
 doi: "10.1109/TSMC.1986.289285"
+venue: "IEEE Transactions on Systems, Man, and Cybernetics (1986)"
 tags: [paper, robotics, kinematics, manipulation]
 status: draft
 updated: 2026-12-14

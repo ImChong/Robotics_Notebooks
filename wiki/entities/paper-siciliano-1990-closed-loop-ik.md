@@ -2,6 +2,7 @@
 type: entity
 project_id: siciliano-1990-closed-loop-ik
 doi: "10.1017/S0263574700000096"
+venue: "Robotica (1990)"
 tags: [paper, robotics, kinematics, manipulation]
 status: draft
 updated: 2026-12-14

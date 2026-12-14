@@ -2,6 +2,7 @@
 type: entity
 project_id: nakamura-hanafusa-singularity-robust-ik
 doi: "10.1115/1.3143764"
+venue: "Journal of Dynamic Systems, Measurement, and Control (1986)"
 tags: [paper, robotics, kinematics, manipulation]
 status: draft
 updated: 2026-12-14

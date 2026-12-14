@@ -2,6 +2,7 @@
 type: entity
 project_id: pinocchio-sii-2019
 doi: "10.1109/SII.2019.8700380"
+venue: "IEEE/SICE SII 2019"
 tags: [paper, robotics, kinematics, manipulation]
 status: complete
 updated: 2026-12-14
