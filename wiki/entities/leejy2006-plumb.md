@@ -3,7 +3,7 @@ type: entity
 project_id: leejy2006-plumb
 project: https://github.com/leejy2006/plumb
 code: https://github.com/leejy2006/plumb
-tags: [robot-learning, dataset, data-quality, teleoperation]
+tags: [robot-learning, data-tooling, data-quality, teleoperation]
 status: complete
 updated: 2026-12-14
 related:
