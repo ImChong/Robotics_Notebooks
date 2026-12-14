@@ -2,9 +2,10 @@
 type: entity
 tags: [open-source, kubernetes, cloud, edge, orchestration, rlinf, infrastructure]
 status: complete
-updated: 2026-09-29
+updated: 2026-12-14
 code: https://github.com/RLinf/RLark
 related:
+  - ./paper-lento-1.md
   - ../methods/reinforcement-learning.md
   - ../overview/vla-open-source-repro-landscape-2025.md
   - ../overview/robot-training-stack-layers-technology-map.md
@@ -118,6 +119,8 @@ sequenceDiagram
 - **不自带策略权重：** 与 [VLA 开源复现景观](../overview/vla-open-source-repro-landscape-2025.md) 中「RLinf ≠ checkpoint 仓」同理，RLark **不发布** π₀.₅ 等权重。
 
 ## 关联页面
+
+- [Lento 1.0](./paper-lento-1.md)：报告中用于云边通信与重叠传输的配套基础设施。
 
 - [RLinf 训练系统归档](../../sources/repos/rlinf.md) — 算法与 STEAM/RECAP 管线
 - [APXInf](./apxinf.md) — 同生态端侧 VLA 推理
