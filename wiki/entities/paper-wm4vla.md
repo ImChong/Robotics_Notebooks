@@ -3,7 +3,7 @@ type: entity
 project_id: wm4vla
 tags: [paper, vla, world-model, real-time, metaworld, kinetix]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-14
 arxiv: "2612.17132"
 project: https://wm4vla.github.io/
 code: https://github.com/ky-ji/WM4VLA
@@ -56,7 +56,9 @@ flowchart LR
 ## 实验与评测
 
 - §5.4 Table 4：单张 RTX 4090 的预测链路从 4178.7 ms 降至 31.3 ms；不是机器人一轮推理的总时间。Kinetix 预测符号状态，Meta-World 预测视觉观测。
-- §5.2 Table 3：Franka FR3 传送带取网球、放进碗，单方法 50 次；WM4VLA 31/50，RTC 26/50，同步 23/50，朴素异步 20/50。附录 D.3 的完整部署平均 144.71 ms、P95 157.74 ms；RTC 平均 341.18 ms。WM4VLA 相对于普通异步增加总延迟，而不是所有设置都更快。
+- §5.2 Figure 4：Kinetix 在策略延迟 8 步、预测延迟 1 步的单个设置中，WM4VLA 解题率 68.3%，朴素异步约 36%；这里预测符号状态，不是 RGB 图像。
+- §5.2 Table 2：Meta-World MT50 跨所测延迟与难度组的宏平均，适配版 WM4VLA+ 为 63.17%，REMAC 为约 55.74%（据表 2 四档延迟列等权计算）；冻结版 WM4VLA 为 55.91%，不能将适配后的增益全部归于预测。
+- §5.2 Table 3：Franka FR3 传送带取网球、放进碗，单方法 50 次；WM4VLA 31/50（平均完成时间 18.04 秒），RTC 26/50，同步 23/50，朴素异步 20/50。附录 D.3 的完整部署平均 144.71 ms、P95 157.74 ms；RTC 平均 341.18 ms。WM4VLA 相对于普通异步增加总延迟，而不是所有设置都更快。
 - §C.2：Meta-World 50 项按任务等权的配对分析，WM4VLA+ 相对未适配版平均 61.97%→67.52%；并非主表按难度分组的宏平均。
 
 ## 与其他工作对比

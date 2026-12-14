@@ -82,6 +82,7 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [官方仓库](https://github.com/leejy2006/plumb)
+- [作者验证报告](https://github.com/leejy2006/plumb/blob/719d5f80a3de2ae044c68043a093c3787723660e/docs/validation.md)：区分外部对账与 CLI 自身的规则检查。
 
 ## 参考来源
 
