@@ -2,7 +2,7 @@
 type: concept
 tags: [agentic, robotics, planning, vla]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-14
 summary: "RUA（Robot-Use Agent）用任务和机器人反馈决定下一步，再经执行接口发出动作或调用技能。RUA 是系统里的决策角色，Harness 是执行框架，VLA 是可调用的策略类型。"
 original:
   - ../../sources/papers/justrua-arxiv-2611-16009.md
@@ -15,6 +15,7 @@ sources:
   - ../../sources/papers/pear_robot_use_rl_mit_2026.md
   - ../../sources/papers/fast-rua.md
 related:
+  - ../entities/paper-lento-1.md
   - ../methods/robot-agent-harness.md
   - ../methods/vla.md
   - ./llm-robotics-control-interfaces.md
@@ -83,6 +84,8 @@ flowchart LR
 是否调用工具、使用多模态模型或采用两层控制，并不能自动证明任务级自主性、安全性或真机迁移。一套系统可能高效发指令却不能识别失败；可执行性、防碰撞与急停应在模型之外另行约束。RUA 不是统一训练算法，也不是标准认证等级。
 
 ## 关联页面
+
+- [Lento 1.0](../entities/paper-lento-1.md)：最小接口和纯仿真闭环后训练。
 
 - [PyRUA-Coder 1.0](../entities/paper-pyrua-coder.md)：用带行间语义注释的 Python 闭环执行；区分模型轮次与真机整任务耗时。
 

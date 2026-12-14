@@ -43,3 +43,8 @@ RoboCasa：`bash scripts/setup_robocasa.sh` → `bash scripts/run_robocasa.sh <t
 ## 2026-11-15 发布与入口复核
 
 已读取当日README全文与 `rpent/cli/main.py` 的初始化及 `planner.solve` 路径（仓树f2e6b1dc）。推荐按环境选extra并显式传 `--robot`，不再沿用上文2026-08的默认 `.[full]` 示例。RoboCasa/RoboTwin及Franka/DualFranka已在矩阵列支持；HF记忆、模型与底层运行环境各自版本要固定。论文v3成绩与当前Leaderboard的新模型/记忆配置分别保留；本次未运行这些后端。
+
+## 2026-12-14：Lento 兼容分支复核
+
+- [Lento 开发分支 76c81bb](https://github.com/RLinf/RPent/tree/76c81bbe18d6888b4a9801312a05cf4f0fc3e415)包含 `components/tools/lento`，以及 [Franka 云边启动和日志路径](https://github.com/RLinf/RPent/blob/76c81bbe18d6888b4a9801312a05cf4f0fc3e415/docs/source-en/rst_source/real_world_robots/franka_lento.rst)。这不是主分支所有旧复现实验的默认后端。
+- 静态核查角色客户端配置、边缘机器人端和 GPU worker 的职责；未运行硬件或云服务。Lento 是另一份[技术报告](../papers/lento_1_technical_report_2026_12_14.md)。
