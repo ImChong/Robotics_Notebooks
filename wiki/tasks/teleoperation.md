@@ -3,7 +3,7 @@ type: task
 tags: [teleoperation, manipulation, loco-manipulation, data-collection, humanoid]
 status: complete
 summary: "Teleoperation 让人类通过远程接口直接操作机器人，是数据采集和复杂任务执行的重要桥梁。"
-updated: 2026-12-12
+updated: 2026-12-14
 original:
   - ../../sources/papers/aloha_act_reading_arxiv_2304_13705_reading_teleop.md
 sources:
@@ -334,6 +334,8 @@ NVIDIA **SONIC** 项目页（[GEAR-SONIC](https://nvlabs.github.io/GEAR-SONIC/)�
 - [机器人论文阅读笔记：OmniH2O](https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/03_High_Impact_Selection/OmniH2O_Universal_Whole-Body_Teleoperation/OmniH2O_Universal_Whole-Body_Teleoperation.html)
 
 ## 关联页面
+
+- [PATH-Net](../entities/paper-path-net.md)：按操作者风险偏好给越野路径与速度建议。
 
 - [Unified Teleop XR](../entities/unified-teleop-xr.md)：将 OpenXR 追踪直接送至 ROS 2，作为重定向与安全门控之前的输入。
 
