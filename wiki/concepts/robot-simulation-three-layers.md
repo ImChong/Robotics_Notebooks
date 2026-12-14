@@ -2,8 +2,9 @@
 type: concept
 tags: [simulation, mujoco, isaac-lab, genesis, mjlab, soft-body, sim2real, physics-engine, reinforcement-learning]
 status: complete
-updated: 2026-11-28
+updated: 2026-12-14
 original:
+  - ../../sources/blogs/wechat-embodied-simulation-runtime-layers-2026-12-13.md
   - ../../sources/blogs/mandarobotics_comparing_physics_engines_reading.md
   - ../../sources/papers/mujoco_reading_official_docs_computation_overview.md
   - ../../sources/repos/isaac_sim_reading_docs_readme_is01.md
@@ -26,6 +27,7 @@ related:
   - ../entities/humanoid-motion-intelligence.md
   - ../formalizations/ode-solving-methods.md
 sources:
+  - ../../sources/blogs/wechat-embodied-simulation-runtime-layers-2026-12-13.md
   - ../../sources/blogs/mandarobotics_comparing_physics_engines_reading.md
   - ../../sources/papers/mujoco_reading_official_docs_computation_overview.md
   - ../../sources/repos/isaac_sim_reading_docs_readme_is01.md
@@ -116,6 +118,40 @@ flowchart TB
   L1 -->|"接触·执行器·形变"| DBG["失败定位 / sim2sim"]
 ```
 
+## 从源码判定：仿真每一步到底谁在算
+
+[具身智能研究室的仿真分层文章](../../sources/blogs/wechat-embodied-simulation-runtime-layers-2026-12-13.md)给出了一个实用判断：**源码里出现同一个项目名，并不能证明两套仿真用了同一套求解器。** 沿着前向物理步追踪实际调用，再区分以下三种关系。
+
+| 关系 | 代表路径 | 不应推断 |
+| --- | --- | --- |
+| 运行时调用 | Isaac Lab 选 Newton 的 MuJoCo Warp 路径；mjlab 直接接入 MuJoCo Warp。ManiSkill 的任务经 SAPIEN 使用 PhysX | 换框架就一定换了接触后端 |
+| 模型导入 | 文章以 Genesis 通过 MuJoCo 解析 MJCF 为例；进入运行循环后由 Genesis 求解刚体，布料示例另可走 Libuipc 耦合 | 能读取 MJCF 就沿用 MuJoCo 动力学 |
+| 源码或算法复用 | Alloy 组合 Newton 的 VBD/MPM、MuJoCo Warp／CPU MuJoCo 与自己的 DFSPH；NablaEngine 在自有 CUDA 内核中计算动力学与反向梯度 | 复用代码就必然在每步调用上游库 |
+
+[SuperDex 官方仓库](https://github.com/facebookresearch/project_superdex)也是分层的，但下层接触由其自研 Physics 模块计算。把任务、场景和求解分开，是职责划分，不要求每种产品只属于其中一层。
+
+### 源码运行时序图：Newton G1 示例
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant L as 示例 step
+    participant B as 已选中的求解器
+    participant S as 状态缓冲区
+    alt 已捕获 GPU Graph
+        L->>L: 调用 capture_launch 重放模拟操作
+    else 普通执行
+        L->>L: 调用 simulate
+    end
+    loop 每个物理子步
+        L->>B: solver.step 输入状态、控制、接触和步长
+        B->>S: 写入下一状态
+        L->>S: 交换当前与下一状态
+    end
+```
+
+按 [Newton 固定源码](https://github.com/newton-physics/newton/blob/94cec307f6b4cd62a1dc563bdb2e22cc6a559ccb/newton/examples/robot/example_robot_g1.py)静态核对：示例按 60 帧／仿真秒配置，MuJoCo Warp 默认 6 子步（约 2.78 ms），Kamino 4 子步（约 4.17 ms）；这是该示例的设置，不是求解器默认性能。在比较接触模型前，应先统一物理步长、脚底碰撞几何、摩擦和控制频率。若只在两套框架之间切换且后端都用 MuJoCo Warp，优先检查观测、动作缩放、控制和重置差异，不要声称已完成独立后端验证。固定控制序列的开环回放也不能替代闭环测试。
+
 ## 工程实践
 
 ### Sim2Real 验收三问
@@ -188,6 +224,8 @@ flowchart TB
 - [机器人数字孪生](./digital-twin.md) · [机器人建模与数字孪生纵深路线](../../roadmap/depth-robot-modeling-digital-twin.md) — 三层仿真如何承接 CAD/描述格式并迈向 SIL/HIL 双向孪生闭环
 
 ## 参考来源
+
+- [公众号原文核对：MuJoCo、Newton、Genesis、Isaac Lab，具身智能仿真到底分几层？](../../sources/blogs/wechat-embodied-simulation-runtime-layers-2026-12-13.md)
 
 - [Manda Robotics 四引擎基准与伴随原理通读](../../sources/blogs/mandarobotics_comparing_physics_engines_reading.md) — 核实三层解耦、软/硬接触源码差异、刚柔耦合参数与单机/GPU 并行性能反转
 - [MuJoCo 官方计算概览文档通读](../../sources/papers/mujoco_reading_official_docs_computation_overview.md)
