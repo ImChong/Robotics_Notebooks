@@ -120,5 +120,5 @@ Yuheng 最实用的点是让进度的含义可由一条已标注的示范指定�
 
 ## 推荐继续阅读
 
-- [项目主页及互动演示](https://primotion-ai.github.io/yuheng.github.io/)
+- [项目主页](https://primotion-ai.github.io/yuheng.github.io/) · [官方 Playground](https://primotion-ai.github.io/yuheng.github.io/playground.html)：可加载内置示例，也可选择同一任务的参考视频和待评估视频（界面标注各最长 3 分钟）。给参考视频的 2–11 个关键帧指定进度值；页面说明每 0.5 秒评估一帧。试用输出是进度曲线，不会执行机器人动作。
 - [论文 v1](https://arxiv.org/abs/2611.38542v1) · [官方权重](https://huggingface.co/primotion-ai/Yuheng)
