@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-14] ingest | 收录采样式运动动力学规划 Science Robotics 观点
+
 ## [2026-12-14] ingest | 复核 Touch in the Loop 三频触觉闭环与真机消融
 
 ## [2026-12-14] ingest | 收录 PATH-Net 越野遥操作偏好
