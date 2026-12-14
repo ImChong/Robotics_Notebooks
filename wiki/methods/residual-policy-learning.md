@@ -2,8 +2,9 @@
 type: method
 tags: [residual-learning, reinforcement-learning, control, locomotion, manipulation, motion-tracking, sim2real, shared-autonomy]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-14
 related:
+  - ../entities/paper-l2m-rc.md
   - ./reinforcement-learning.md
   - ./imitation-learning.md
   - ./deepmimic.md
@@ -139,6 +140,8 @@ $$a_t = a_t^{\text{base}} + \Delta a_t,\qquad \Delta a_t \sim \pi_\theta(\cdot \
 | [REFINE-DP](../entities/paper-loco-manip-161-157-refine-dp.md) 式联合 RLFT | 直接更新 DP 参数 + 同步低层跟踪器 | DP 可微（DPPO） | 规划命令空间 + 关节跟踪 | 规划–控制分布需一起拉齐；非加性残差 |
 
 ## 关联页面
+
+- [L2M-RC](../entities/paper-l2m-rc.md)：用差速运动学生成基础轮速，在仿真中用残差补偿留出轮几何设置。
 
 - [智元 BEE](../entities/paper-agibot-bee.md)：冻结 VLA 提议，用人工纠正分布按维度约束残差后训练。
 
