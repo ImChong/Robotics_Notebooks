@@ -9,6 +9,7 @@ sources:
 original:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 related:
+  - ../entities/paper-omnifabric.md
   - ../entities/paper-grog3d.md
   - ../entities/paper-4danything.md
   - ../entities/paper-4k4world.md
@@ -67,6 +68,8 @@ flowchart LR
 镜面、透明、弱纹理和运动物体挑战同视角一致性；可注册相机、低重投影误差和视觉清晰不是几何完整性保证。仿真还需要材质、质量和接触属性。
 
 ## 关联页面
+
+- [OmniFabric](../entities/paper-omnifabric.md)：分开评估服装裁片几何、纹理和下游布料仿真。
 
 - [Grog3D](../entities/paper-grog3d.md)：用稀疏视图估计点云后补全场景网格，需区分可见几何与生成区域。
 
