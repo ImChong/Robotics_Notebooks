@@ -4,7 +4,7 @@ project_id: miracle-imitation-benchmark
 arxiv: "2612.16936"
 code: https://github.com/Alonso94/MIRACLE
 status: complete
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [paper, imitation-learning, benchmark]
 original:
   - ../../sources/papers/miracle_imitation_benchmark_arxiv_2612_16936.md
@@ -13,6 +13,7 @@ sources:
 related:
   - ../methods/embodied-agent-benchmarking.md
   - ../methods/imitation-learning.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 summary: "将不含专家动作的同一组示范提供给不同机器人，检查从观察学到的技能是否能跨机体和初始状态工作。"
 ---
 
@@ -84,6 +85,7 @@ sequenceDiagram
 
 - [Embodied Agent Benchmarking · 具身智能体评测方法](../methods/embodied-agent-benchmarking.md)
 - [Imitation Learning (IL, 模仿学习)](../methods/imitation-learning.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 对照策略任务成功率评测与 sim↔real 校准口径
 
 ## 参考来源
 

@@ -4,7 +4,7 @@ project_id: phail
 arxiv: "2612.16633"
 project: https://phail.ai/
 status: complete
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [paper, robotics, benchmark]
 original:
   - ../../sources/papers/phail_arxiv_2612_16633.md
@@ -13,6 +13,7 @@ sources:
 related:
   - ../methods/embodied-agent-benchmarking.md
   - ../tasks/manipulation.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 summary: "用共享真机工位、任务及参考策略，对不同轮次的试验进行难度和场次校准。"
 ---
 
@@ -66,6 +67,7 @@ PhAIL 适合在逐步增加任务与参评策略时持续比较真机表现。�
 
 - [Embodied Agent Benchmarking · 具身智能体评测方法](../methods/embodied-agent-benchmarking.md)
 - [Manipulation](../tasks/manipulation.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 对应真机策略任务成功率校准与仿真榜相关性对照
 
 ## 参考来源
 
