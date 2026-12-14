@@ -8,6 +8,7 @@ status: complete
 updated: 2026-12-14
 related:
   - ../methods/embodied-agent-benchmarking.md
+  - ../tasks/manipulation.md
   - ../overview/hub-embodied-eval-benchmark.md
 sources:
   - ../../sources/repos/roborookie.md
@@ -99,6 +100,7 @@ sequenceDiagram
 ## 关联页面
 
 - [具身智能体评测方法](../methods/embodied-agent-benchmarking.md)
+- [机器人操作任务](../tasks/manipulation.md)：把收集、终态验证和主动停止分开评测。
 - [具身评测与基准纵深](../overview/hub-embodied-eval-benchmark.md)
 
 ## 参考来源

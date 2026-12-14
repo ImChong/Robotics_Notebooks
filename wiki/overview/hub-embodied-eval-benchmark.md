@@ -2,7 +2,7 @@
 type: overview
 tags: [hub, embodied-eval-benchmark, benchmark, evaluation, mllm, world-model, sim2real]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-14
 related:
   - ../entities/roborookie.md
   - ../entities/inspect-robots.md
