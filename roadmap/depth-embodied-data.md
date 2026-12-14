@@ -94,6 +94,7 @@ flowchart LR
 - [Xbotics 第9讲：操作数据闭环](../wiki/entities/xbotics-handbook-lecture-09.md) — 从 SO-101 遥操作到 LeRobot episode 及回放质检。
 - [EgoScale](../wiki/methods/egoscale.md) · [EgoMimic](../wiki/entities/paper-ego-03-egomimic.md) — 第一视角人视频作为可缩放监督源
 - [机器人训练数据市场：2027 展望](../wiki/comparisons/robotics-training-data-market-2027.md) — 从访谈价格、设备证据到试采验收，明确有效小时和闭环收益。
+- [机器人数据市场：独立经纪人的观察](../wiki/entities/thedataasset-robotics-data-market.md) — 六类采集信号阶梯、地区供给饱和度、五层供给网络与六步履约验收对照。
 - [Panthera-HT 六轴主从遥操平台](../wiki/entities/cn-os-panthera-ht-main.md) — Stage 1 的硬件与 LeRobot 数据采集实例，可观察关节/相机时间对齐与有效样本率
 - [HALO：人机对齐的全身移动操作示教](../wiki/entities/paper-halo-2611-16439.md) — Stage 1 直接牵引与自然步行的机器人在环采集：2.3 N 低阻力平台 + 后处理部署对齐；与 UMI 等无机器人示教的动作映射成本对照
 - [YMate RoboGene：FZMotion 多模态数据采集系统](../wiki/entities/ymate-robogene-data-collection.md) — 商用多工位同步采集与清洗验收入库；动作重定向及仿真策略训练属于配套 RoboMaster，公开网页未给可运行源码
