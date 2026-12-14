@@ -51,6 +51,23 @@ flowchart LR
 
 作者在 12 个数据集上比较问答、数学、代码生成和交互决策；结果适用于所测试的执行器与预算。
 
+## 源码运行时序图
+
+静态核对 [EvoSteer 固定提交 00bdf2e](https://github.com/beita6969/evosteer/tree/00bdf2ecb533041b1f1090f2a9edba3aeb863f0c) 的 CLI 与批训练入口。README 按研究用途说明，未运行。
+
+```mermaid
+sequenceDiagram
+  participant C as evosteer_cli
+  participant B as 训练构造器
+  participant A as EvoSteer 应用
+  C->>B: 读取配置并绑定任务和模型
+  B-->>C: 返回训练应用
+  loop 配置的训练批次
+    C->>A: train_batch
+    A-->>C: 返回批次结果
+  end
+```
+
 ## 工程实践与局限
 
 不同基座和测试分布需要重验；不能把离线题库上的提升当成生产系统的可靠性保证。 核对原文摘要与直接支撑条目的方法、评测或理论证据；附录及其余实验尚未逐项核对。
