@@ -58,7 +58,7 @@ original:
 - **自动驾驶团队整体转向人形的样本：** 三位创始人都来自端到端自动驾驶（UniAD 负责人、UniAD 第一作者、华为 ADS 4.0 核心开发者）。投资方评论直接把 UniAD「planning-oriented」类比为公司的「Human Body Learning」，可以观察智驾方法论能否迁移到人形。
 - **全身运动路线逐步具象化：** WBI 提出 S2/S1/S0.5/S0 分层与人类全身数据预训练；[Anchor 1](./paper-anchor-1.md) 给出 S0 稀疏指令与反馈控制的实测案例，[PingpongDuo](./paper-pingpongduo.md) 则展示双机协同和分层技能。核心是人形，但 [Compass 1](./paper-compass-1-navigation.md) 另有跨轮式、四足、人形与无人机的导航验证。
 - **学术与公司边界仍需区分：** RoboNaldo、EgoHumanoid-V2 及 2026 年 10–11 月官网 Research 公开的 PingpongDuo、Anchor 1、Compass 1 含合作机构成果；不能把所有 OpenDriveLab 论文都自动计为公司独立研发或可直接复现的产品。
-- **开源边界可追踪：** RoboNaldo 训练/部署已在 OpenDriveLab 下开放；Anchor 1 的权重和部署计划 2026 年末发布，Compass 1 的数据、权重与部署预计 2026 年 12 月发布；截至 2026-11-16 仍应将这些计划与实际发布区分。
+- **开源边界可追踪：** RoboNaldo 训练/部署已在 OpenDriveLab 下开放；Anchor 1 的权重和部署已于 2026-12-14 发布，Compass 1 的数据、权重与部署预计 2026 年 12 月发布；截至 2026-11-16 仍应将这些计划与实际发布区分。
 
 ## 公司概况
 
@@ -171,7 +171,7 @@ flowchart LR
 | [RoboNaldo](./paper-robonaldo-humanoid-soccer-shooting.md) | **已开放**训练和 G1 部署实现；代码位于 OpenDriveLab 组织 | [RoboNaldo 仓库](https://github.com/OpenDriveLab/RoboNaldo) |
 | [EgoHumanoid-V2](./paper-egohumanoid-v2.md) | 既有核查显示项目页代码待发布；本次未复查其最新代码状态 | [论文](https://arxiv.org/abs/2609.37181) |
 | [PingpongDuo](./paper-pingpongduo.md) | 官网提供论文、视频、3D 回放；**未发现运行代码入口** | [项目页](https://www.archon.tech/research/pingpongduo) |
-| [Anchor 1](./paper-anchor-1.md) | 权重、部署、PICO 遥操作与示范采集工具均标记 **预计 2026 年末**，目前 GitHub/HF 按钮显示 Available soon | [项目页](https://www.archon.tech/research/anchor1) |
+| [Anchor 1](./paper-anchor-1.md) | 部署与权重已于 2026-12-14 发布，含 PICO/PN-Link 与采集入口；完整训练栈未核实 | [项目页](https://www.archon.tech/research/anchor1) |
 | [Compass 1](./paper-compass-1-navigation.md) | [OpenDriveLab/Compass](https://github.com/OpenDriveLab/Compass) 已公开 README/研究展示；数据、部署代码与真机权重仍为 **2026 年 12 月预计** | [项目页](https://www.archon.tech/research/compass1) / [README](https://github.com/OpenDriveLab/Compass) |
 | 公司自身 GitHub / Hugging Face 组织 | 2026-10-10 历史核查为 0 公开仓库/模型；**本次未重新完成组织级核查**，不作为今日实时结论 | [旧核查](../../sources/sites/archon-tech.md) |
 
@@ -186,7 +186,7 @@ flowchart LR
 
 ## 源码运行时序图
 
-源策未来（Archon Robotics）目前开放且含完整可运行训练/部署入口的代表性成果为署名论文 [RoboNaldo](./paper-robonaldo-humanoid-soccer-shooting.md)（训练仓 [`OpenDriveLab/RoboNaldo`](https://github.com/OpenDriveLab/RoboNaldo) `main` 分支，README 配套指向 [`OpenDriveLab/RoboNaldo_Deploy`](https://github.com/OpenDriveLab/RoboNaldo_Deploy)）；WBI 通用人形全栈、PingpongDuo、Anchor 1、Compass 1 与 EgoHumanoid-V2 尚无可运行官方源码（见上节「开源与开放状态」）。
+源策未来（Archon Robotics）目前开放且含完整可运行训练/部署入口的代表性成果为署名论文 [RoboNaldo](./paper-robonaldo-humanoid-soccer-shooting.md)（训练仓 [`OpenDriveLab/RoboNaldo`](https://github.com/OpenDriveLab/RoboNaldo) `main` 分支，README 配套指向 [`OpenDriveLab/RoboNaldo_Deploy`](https://github.com/OpenDriveLab/RoboNaldo_Deploy)）；Anchor 1 另已发布 [官方部署源码](https://github.com/ArchonRobotics/anchor)；其余项目以各自开源状态为准。
 
 ```mermaid
 sequenceDiagram
