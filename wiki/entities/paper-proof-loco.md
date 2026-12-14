@@ -8,7 +8,7 @@ tags:
   - reinforcement-learning
   - sim2real
 status: complete
-updated: 2026-11-21
+updated: 2026-12-14
 arxiv: "2611.18305"
 project: https://syw-robotics.github.io/proof-loco/
 code: https://github.com/syw-robotics/proof-loco
@@ -27,7 +27,7 @@ related:
 summary: "PROOF（CoRL 2026，arXiv:2611.18305）在高程图 PPO 教师中训练本体回退行为，再蒸馏到深度 CNN-GRU 学生，通过 latent 不确定性与滞回门控抑制 OOD 视觉输入；Go2 + D435 真机验证。"
 ---
 
-# PROOF：分布外视觉失效时的四足感知运动回退
+# PROOF：分布外视觉失效时的四足感知运动回退 | Perceptive Robustness via Out-of-Distribution Fallback for Legged Locomotion
 
 **英文：** PROOF: Perceptive Robustness via Out-of-Distribution Fallback for Legged Locomotion。Siyuan Wang、Dongjie Zhu、Jinxuan Lu、Wenjun Xu、Jiankun Wang；南方科技大学、鹏城实验室、清华大学、香港科技大学（广州）；CoRL 2026；[arXiv:2611.18305v1](https://arxiv.org/abs/2611.18305)。
 
@@ -86,31 +86,32 @@ flowchart TD
 
 ## 源码运行时序图
 
-以下只依据官方 README 确认入口和任务顺序，**尚未完成逐文件源码调用链审计**，不能视为已验证的实际内部函数时序。
+按[固定训练源码](../../sources/repos/proof-loco.md)静态核对。公开版本是 Isaac Lab 3.0 上的后续重实现，以下是 Go2 深度学生路径，不是实机部署时序。
 
 ```mermaid
 sequenceDiagram
-  autonumber
-  participant User as 训练者
-  participant Train as scripts/z_rl/train.py
-  participant Teacher as Proof-Heightmap-Parkour-PPO-Go2
-  participant Student as Proof-Vision-Parkour-Distill-Go2
-  participant Play as scripts/z_rl/play.py
-  User->>Train: --task Proof-Heightmap-Parkour-PPO-Go2 --pretrain_terrain
-  Train->>Teacher: 教师预热任务
-  User->>Train: --task Proof-Heightmap-Parkour-PPO-Go2 --resume
-  Train->>Teacher: 教师续训
-  User->>Train: --task Proof-Vision-Parkour-Distill-Go2 --teacher_checkpoint
-  Train->>Student: 学生蒸馏任务
-  User->>Play: --task Proof-Vision-Parkour-Distill-Go2
-  Play->>Student: 加载学生策略进行仿真播放
+    autonumber
+    participant T as train.py
+    participant L as LocoLab Z-RL 训练入口
+    participant M as ProofGateGruStudentVisionModel
+    participant G as 滞回门控
+    participant A as 动作头
+    T->>L: 注入项目参数与任务配置
+    L->>M: 训练回合提供本体历史和深度图
+    M->>M: 编码深度与本体，计算 GRU 均值和方差特征
+    M->>G: 传入 gate 分数与之前的开闭状态
+    G-->>M: 返回二值掩码
+    M->>A: 拼接本体特征与门控后的外感知
+    A-->>L: 返回动作以继续训练
 ```
+
+在正式比较前记录是否强制打开 gate（源码有该分支），以及重置时的门控状态；不能把训练预热或只跑导出模块的结果当成真机回退证据。
 
 ## 评测与证据
 
 官方项目页在强视觉损坏的非跑酷地形上报告：PROOF 在 rough flat、上坡、下坡、上楼、下楼的穿越成功率为 **100%、99%、100%、95%、100%**；无教师 mask 基线对应全部 0%。该测试是非跑酷地形，并不意味着失去视觉后仍可安全跨越不可见大沟。
 
-真机展示 70 cm 沟、50 cm 高台、遮挡与弱光等案例。论文及项目页也承认稀疏草地 gate 可能误判，长时间高强度跑酷时电机过热扩大 sim-to-real 差距。
+真机 Go2 配 D435。论文图 7 的跑酷定量实验在干净视觉下，每个策略与地形设置做 10 次，以无跌倒、急停、人为干预为成功；遮挡和强光等回退另外展示，不能把正常视觉下的 70 cm 沟与 50 cm 高台能力归于盲走。附录表 12 的门控评估在未见非跑酷扰动下 AUROC 为 0.995，但采用 0.5 阈值的召回率仅为 0.760；它也不是双阈值滞回部署的失败率。论文及项目页也承认稀疏草地 gate 可能误判，长时间高强度跑酷时电机过热扩大 sim-to-real 差距。
 
 ## 结论
 
@@ -131,7 +132,7 @@ PROOF 将感知失效处理从被动噪声增强推进到显式不确定性驱�
 
 - 视觉严重失效后不能凭本体感知提前获知未知沟壑或窄梁；论文 OOD 强扰动鲁棒性实验主要在非跑酷地形进行。
 - gate 对稀疏草地存在错误切换案例，极限运动下电机发热影响动力学。
-- 训练仓 README 自述为后续重实现，尚未发布部署代码；未在本次入库执行训练/真机复现，源码内部时序尚待审计。
+- 训练仓 README 自述为后续重实现，尚未发布部署代码；未在本次入库执行训练/真机复现，已静态核对训练与门控分支，未核查真机驱动。
 
 ## 关联页面
 

@@ -4,10 +4,11 @@
 - **仓库：** https://github.com/syw-robotics/proof-loco
 - **论文：** https://arxiv.org/abs/2611.18305
 - **项目：** https://syw-robotics.github.io/proof-loco/
-- **核对日期：** 2026-11-17
+- **核对日期：** 2026-12-14
 - **开源状态：** 训练代码已发布；部署代码 TODO 未完成。
-- **核对范围：** README 安装、注册任务、训练与播放命令；未执行代码，也未逐行审计实现。
-- **通读：** 未完成
+- **固定版本：** [2cc6875](https://github.com/syw-robotics/proof-loco/tree/2cc68754d5cd96dbd1dc6fa95f869e957b9bc982)，BSD-3-Clause。
+- **核对范围：** README、`scripts/z_rl/train.py`、Go2 深度蒸馏配置、`proof_gate_student_gru_model.py` 与 `student_export.py`。静态核查训练入口委派、门控状态与二值掩码；训练时可按配置强制开门，导出代码带门控状态不等于公开真机部署。未运行训练、导出或真机。
+- **通读：** 已完成
 
 ## 运行入口（README 已核对）
 
