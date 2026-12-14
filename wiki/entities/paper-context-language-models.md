@@ -5,15 +5,17 @@ arxiv: "2609.37725"
 code: https://github.com/facebookresearch/context-language-models
 tags: [paper, language-model, evaluation]
 status: complete
-updated: 2026-12-14
+updated: 2026-12-15
 summary: "将运行历史表示为可编辑上下文，模型按需合并、删减和重新组织，而不是仅让外部调度器在窗口溢出时截断。"
 related:
   - ../methods/agent-tool-use-interface.md
   - ../methods/ai-model-serving-inference.md
 sources:
   - ../../sources/papers/context-language-models-arxiv.md
+
 original:
   - ../../sources/papers/context-language-models-arxiv.md
+  - ../../sources/repos/context-language-models.md
 ---
 
 # 可编辑上下文的语言模型 | Context Language Models
@@ -73,7 +75,7 @@ sequenceDiagram
 
 ## 工程实践与局限
 
-工作历史反复增长时，区分被保护的指令和可编辑后缀；评估是否误删仍需用到的证据。 已补正文及相关附录的证据、比较协议和局限，全文与全部补充材料未逐项验收。
+工作历史反复增长时，区分被保护的指令和可编辑后缀；评估是否误删仍需用到的证据。附录 D 将上下文压力定义为累计输入与窗口大小的比，答卷仍须进入评分使用的上下文。附录 F–G 显示较小模型编辑次数较少，长窗口下的词元数自估计也容易偏离实际计数。
 
 ## 结论
 
@@ -85,6 +87,8 @@ BrowseComp-Plus 在 32K 上为 59.4%；对最强对照改善 11.4%（相对值�
 - [AI 模型推理与服务部署](../methods/ai-model-serving-inference.md)
 
 ## 参考来源
+
+- [Context Language Models 官方实现](../../sources/repos/context-language-models.md)
 
 - [论文与核对记录](../../sources/papers/context-language-models-arxiv.md)
 

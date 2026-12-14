@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper, paper]
 status: complete
-updated: 2026-09-20
+updated: 2026-12-15
 arxiv: "2003.01197"
 summary: "Methodology for stress-testing autonomous driving policies under adversarial conditions."
 related:
@@ -15,6 +15,8 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
+original:
+  - ../../sources/papers/pai_awesome_2003_01197_realistic-adversarial-driving-wang-e.md
 ---
 
 # Realistic Adversarial Driving (Wang et al.)
@@ -93,6 +95,10 @@ flowchart LR
   - 在收敛迭代次数上显著少于独立策略与极其耗时的网格搜索（且网格搜索换路线/速度即需重算，方差为 0 是因为缺乏自适应能力）。
 - **NHTSA 典型事故前兆扩展（Sec IV-D）**：在 3 维动作空间 $(X, Y, \text{Speed } V)$ 下测试「对向车闯红灯」、「无保护左转」与「信号灯路口右转」三类场景，均成功学出致险参数分布。
 - **解空间多模态分析（Sec IV-E, Fig. 9）**：同一场景存在连续且非凸的多解区域（如主车两侧均可致险），6 组不同初始化会收敛到 6 种不同稳定策略，单峰高斯分布仅覆盖其中一个局部模态。
+
+## 工程实践
+
+把生成器输出当作仿真评测用例。比较网格搜索、生成模型与闭环方法时，固定场景约束和被测控制器，分别记录样本预算、参评用例覆盖与规划失败率。论文的闭环证据来自 CARLA 中的轨迹跟踪器，实车迁移需要独立验证。
 
 ## 与其他工作对比
 

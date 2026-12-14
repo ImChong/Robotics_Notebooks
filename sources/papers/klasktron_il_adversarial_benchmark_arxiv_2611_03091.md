@@ -2,6 +2,8 @@
 
 > 来源归档（paper）
 
+- **核对范围：** 通读 [arXiv:2611.03091v1](https://arxiv.org/pdf/2611.03091v1) §1–7、表 1–3、图 1–5 与超参附录。核对各数据档、BC 数据平台期、自博弈和冻结对手评测、动作限幅与真机证据。
+- **通读：** 已完成
 - **标题：** KlaskTron-IL: A Contact-Rich Adversarial Imitation Learning Benchmark with a Validated Sim-to-Real Bridge
 - **类型：** paper
 - **arXiv：** <https://arxiv.org/abs/2611.03091>

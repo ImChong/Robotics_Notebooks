@@ -2,6 +2,8 @@
 
 > 来源归档（paper）
 
+- **核对范围：** 通读 [arXiv:2610.27315v1](https://arxiv.org/pdf/2610.27315v1) 的 §I–VII、式 (1)–(19)、表 I 与图 1–9。核对两套离线度量、带松弛变量的在线 CLF-QP、MATLAB 仿真与启发式实机对照。
+- **通读：** 已完成
 - **标题：** Design and Control of a Multimodal Legged-Aerial Robot Through Separate Control Contraction Metrics
 - **类型：** paper
 - **arXiv：** <https://arxiv.org/abs/2610.27315>

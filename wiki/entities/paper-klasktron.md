@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-04
+updated: 2026-12-15
 arxiv: "2611.03138"
 project: https://idscethzurich.github.io/klask_hardware/
 code: https://github.com/IDSCETHZurich/klask_hardware
@@ -22,6 +22,9 @@ sources:
   - ../../sources/sites/klasktron.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "KlaskTron（arXiv:2611.03138）：用双CoreXY驱动的桌面对抗平台连接硬件、数字孪生与强化学习；通过学习执行器模型支持仿真策略转移，适合研究高速接触和多智能体竞争。"
+original:
+  - ../../sources/papers/klasktron_arxiv_2611_03138.md
+  - ../../sources/repos/klasktron.md
 ---
 
 # KlaskTron（arXiv:2611.03138）
@@ -41,7 +44,7 @@ summary: "KlaskTron（arXiv:2611.03138）：用双CoreXY驱动的桌面对抗平
 ## 为什么重要
 
 - 在桌面对抗中研究真机多智能体学习。
-- 开源结论：**项目页未列 GitHub**（步骤 2.5，2026-11-04）。项目页（硬件站点）HTTP 200，未见 GitHub 链接或 coming soon 字样。
+- 公开机械图档、ROS 2 硬件接口与策略部署栈。
 - 同期同组工作见 [VLM 奖励评估、动作动力学与开放权重机器人智能体：具身智能小站 11-04 期 57 篇阅读坐标](../overview/embodied-station-2026-11-04-57-papers-technology-map.md)。
 
 ## 核心机制
@@ -49,9 +52,9 @@ summary: "KlaskTron（arXiv:2611.03138）：用双CoreXY驱动的桌面对抗平
 | 项 | 内容 |
 |----|------|
 | **arXiv** | [2611.03138](https://arxiv.org/abs/2611.03138) |
-| **开源** | **项目页未列 GitHub** |
+| **开源** | 公开硬件与 ROS 2 仓库 |
 | **要点** | 用双CoreXY驱动的桌面对抗平台连接硬件、数字孪生与强化学习；通过学习执行器模型支持仿真策略转移，适合研究高速接触和多智能体竞争。 |
-| **文内指标** | 公众号未给具体数字，本页不引用。 |
+| **文内指标** | 见下文的原文评测。 |
 
 ### 方法流程图
 
@@ -65,12 +68,36 @@ flowchart TD
 
 ## 源码运行时序图
 
-**不适用（项目页未列 GitHub）** — 项目页（硬件站点）HTTP 200，未见 GitHub 链接或 coming soon 字样。 不编造运行脚本；代码公开后再补。
+定位依据为硬件仓的 ROS 2 启动文件与 klask_software 的部署说明。
+
+```mermaid
+sequenceDiagram
+    participant I as klask_imaging_pkg
+    participant S as state_estimator_node
+    participant P as klask_player_pkg
+    participant D as klask_motor_commander / Player
+    I->>S: 校正后的台面图像
+    S->>S: 估计球与击杆的位置和速度
+    S-->>P: State 消息
+    P->>D: 速度参考
+    D->>D: CoreXY 换算及边界检查
+    D-->>I: 台面运动进入后续相机观测
+```
+
+策略节点在 [klask_software](https://github.com/IDSCETHZurich/klask_software)。感知、低层控制与机械资料在 [klask_hardware](https://github.com/IDSCETHZurich/klask_hardware)。
 
 ## 实验与评测
 
-- 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- 上机超过 30 局未观察到论文所定义的硬件故障。与休闲玩家的 10 局对照中，策略胜率为 10%。
+- 理想 PD 加域随机化的方案迁移失败。采用辨识执行器模型后，作者在关闭域随机化的设置中观察到零样本迁移。
+
+## 工程实践
+
+分开检查相机图像率、估计器发布率与电机速度跟踪。台架报告速度跟踪 RMSE 0.013 m/s；评测还需记录击球接触频率、回合长度和得分。附录 C 的辨识数据口径与 [模仿学习基准](./paper-klasktron-il-adversarial-benchmark.md) 所用部署版本的 ±0.2 m/s 限幅不同。
+
+## 局限与风险
+
+仿真基线省去原版磁性障碍物。真机人机胜率取自一组对局；磁耦合滑移、制动距离和状态估计误差继续影响进攻表现。
 
 ## 与其他工作对比
 
@@ -80,7 +107,7 @@ flowchart TD
 
 **在桌面对抗中研究真机多智能体学习：用双CoreXY驱动的桌面对抗平台连接硬件、数字孪生与强化学习；通过学习执行器模型支持仿真策略转移，适合研究高速接触和多智能体竞争。**
 
-1. 开源边界：**项目页未列 GitHub** — 项目页（硬件站点）HTTP 200，未见 GitHub 链接或 coming soon 字样。
+1. 公开机械图档、ROS 2 硬件接口与策略部署栈。
 2. 核心机制：用双CoreXY驱动的桌面对抗平台连接硬件、数字孪生与强化学习；通过学习执行器模型支持仿真策略转移，适合研究高速接触和多智能体竞争。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
@@ -93,6 +120,8 @@ flowchart TD
 - [具身评测基准选型闭环（知识链）](../overview/hub-embodied-eval-benchmark.md)
 
 ## 参考来源
+
+- [KlaskTron 官方仓库](../../sources/repos/klasktron.md)
 
 - [klasktron_arxiv_2611_03138.md](../../sources/papers/klasktron_arxiv_2611_03138.md)
 - [wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)

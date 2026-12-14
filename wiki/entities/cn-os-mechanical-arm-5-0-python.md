@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-15
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,8 @@ sources:
 summary: "钛虎机器人 开源项目 mechanical_arm_5_0_python（SDK/驱动）：钛虎机械臂 5.0 Python 控制接口…"
 institutions:
   - ti5robot
+original:
+  - ../../sources/repos/mechanical_arm_5_0_python.md
 ---
 
 # mechanical_arm_5_0_python
@@ -44,16 +46,22 @@ institutions:
 | 类别 | SDK/驱动 |
 | 官方组织 | https://github.com/ti5robot |
 
+## 流程总览
+
+```mermaid
+flowchart LR
+    N0["终端交互与信号处理"] --> N1["main.cpp 菜单分发"]
+    N1["main.cpp 菜单分发"] --> N2["Ti5MOVE 和通信层"]
+    N2["Ti5MOVE 和通信层"] --> N3["CAN 或串口设备"]
+```
+
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `mechanical_arm_5_0_python` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+先按 src/gcc.sh 核对 Python 3.10、CAN 库和 USB 串口依赖。在隔离环境核对菜单行为、设备映射与制动接口后，再评估机械臂通信接入。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+顶层 README 只有项目名。构建脚本依赖若干预编译库及本地设备，跨发行版和跨硬件兼容性需自行验证。
 
 ## 关联页面
 

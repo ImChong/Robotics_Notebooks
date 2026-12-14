@@ -4,13 +4,14 @@ project_id: multilinguality-hybrid-attention
 arxiv: "2609.35378"
 tags: [paper, language-model, evaluation]
 status: complete
-updated: 2026-12-14
+updated: 2026-12-15
 summary: "比较全注意力层和循环层的排列，用表征分析刻画跨语言对齐，并在多语言数据上评估不同顺序的蒸馏学习曲线。"
 related:
   - ../methods/ai-model-serving-inference.md
   - ../methods/ai-benchmark-evaluation.md
 sources:
   - ../../sources/papers/multilinguality-hybrid-attention-arxiv.md
+
 original:
   - ../../sources/papers/multilinguality-hybrid-attention-arxiv.md
 ---
@@ -26,6 +27,9 @@ original:
 | 缩写 | 英文全称 | 说明 |
 | --- | --- | --- |
 | LLM | Large Language Model | 此处指混合注意力语言模型 |
+| SWA | Sliding-Window Attention | 用于比较的滑窗注意力 |
+| CKA | Centered Kernel Alignment | SoftCKA 延伸的表征相似度思路 |
+| MoE | Mixture of Experts | 路由行为的跨语言分析对象 |
 
 ## 为什么重要
 
@@ -54,9 +58,13 @@ flowchart LR
 
 首个全注意力层附近出现对齐峰值。
 
+## 源码运行时序图
+
+**不适用**。论文给出蒸馏算法与超参数，公开论文入口未列可运行的作者实现。
+
 ## 工程实践与局限
 
-跨语言对齐不等于每种语言同等受益；需单列低资源语言并固定教师、语料和预算。 已补正文及相关附录的证据、比较协议和局限，全文与全部补充材料未逐项验收。
+跨语言对齐不等于每种语言同等受益；需单列低资源语言并固定教师、语料和预算。附录 C 在训练混合中保留 Mon，因其语料紧张、重复采样与切分的风险，从 26 种语言的测试汇总中排除。附录 D 的 SoftCKA 比较归一化核相似度，单个词的语义对齐需用其他证据。
 
 ## 结论
 

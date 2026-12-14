@@ -11,6 +11,7 @@
 - [读者视角内容审计 v1](reader-facing-content-audit-v1.md) — 全量扫描站点节点，定位仍带维护者口径的页面与段落，给出推进顺序。
 - [公司路线资料补齐 v1](company-roadmaps-completeness-v1.md) — 16 家公司代表作品、版本身份、公开资产与日期边界的核查和验收。
 - [Cursor Cloud Agent：PR 与验证截图流程](cloud-agent-pr-workflow.md) — Cloud Agent 推送分支、开 PR、附验证截图的路径约定。
+- [知识节点健康度复核（2026-12-15）](node-health-followup-2026-12-15.md) — 170 页的复测、来源核查和未决项。
 - [GitHub Actions CI 门禁](github-actions-ci-gate.md) — 合并 `main` 前必须等全量 Actions 全绿；branch protection 建议。
 
 - [Entities 关联出边 100 节点试点](lint-outgoing-pilot-100.md) — 10 个主题的样本、修复前后数量、目标与复验方法。

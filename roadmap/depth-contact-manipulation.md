@@ -187,6 +187,7 @@ flowchart LR
 - [REVEAL：灵巧手在手操作中的主动视觉探索](../wiki/entities/paper-reveal-inhand.md) — 面向遮挡物体状态辨识的智能体式在手翻动探索（arXiv:2612.16866）
 - [MorphMPC：可微接触 MPC 跨本体灵巧操作迁移](../wiki/entities/paper-morphmpc.md) — 从人类示范复用物体运动与接触意图，按实测状态闭环求解目标手控制
 - [LiteVA：实时工业操作的紧凑任务条件策略](../wiki/entities/paper-liteva.md) — 面向节拍敏感工业接触场景的轻量化视觉动作块策略
+- [KlaskTron-IL](../wiki/entities/paper-klasktron-il-adversarial-benchmark.md) — 用接触丰富的双人对局对照 BC 离线拟合与闭环表现，再核查策略的执行器限幅和真机迁移。
 - Luo et al., *DEFT: Dexterous Fine-Grained Manipulation Transformer* (2024)
 
 ### 推荐做什么

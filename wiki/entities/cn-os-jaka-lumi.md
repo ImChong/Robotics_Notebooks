@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-15
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,8 @@ sources:
 summary: "节卡机器人 开源项目 JAKA_Lumi（具身Agent/规划）：公开JAKA Lumi机器人平台相关开发内容，用于机械臂、移动平台与感知任务的系统集成。…"
 institutions:
   - jaka
+original:
+  - ../../sources/repos/jaka_lumi.md
 ---
 
 # JAKA_Lumi
@@ -44,18 +46,46 @@ institutions:
 | 类别 | 具身Agent/规划 |
 | 官方组织 | https://github.com/JAKARobotics |
 
+## 流程总览
+
+```mermaid
+flowchart LR
+    RViz["MoveIt 2 与 RViz"] --> Body["躯体 FollowJointTrajectory"]
+    RViz --> Arm["minicobo FollowJointTrajectory"]
+    Body --> Robot["Lumi 躯体与机械臂"]
+    Arm --> Robot
+    Robot --> State["关节状态反馈"]
+    State --> RViz
+```
+
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `JAKA_Lumi` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+当前 [ROS 2 工作区](https://github.com/JAKARobotics/JAKA_Lumi/blob/5fc4037c37c42bea99d7b84a082a562b3e5cd0fe/jaka_lumi_ros2/README.md) 使用 Humble 与 MoveIt 2。按实际目录 jaka_lumi_ros2 构建。真机全身控制先启 body server，再启 minicobo arm server 和 MoveIt demo，机械臂 TF 根接在躯体 link-2。也可先使用 README 的 RViz 仿真分支核对关节组。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+公开仓库提供 ROS 2 驱动、模型和仿真入口。5fc4037 中的 body server 只执行收到的轨迹末点。对时序或中间路点有要求的任务，需要分别核对两个 action server。下文的视觉抓取示例属于旧提交。
 
 ## 源码运行时序图
+
+### 当前 ROS 2 工作区
+
+```mermaid
+sequenceDiagram
+    participant M as jaka_lumi_moveit_config/demo.launch.py
+    participant B as lumi_body_server
+    participant A as lumi_minicobo_arm_server
+    participant R as RViz 与状态订阅器
+    M->>B: 向躯体 action server 提交 FollowJointTrajectory
+    B->>B: 取躯体目标轨迹的最后一个点
+    M->>A: 向机械臂 action server 提交 FollowJointTrajectory
+    B-->>R: 发布躯体关节状态
+    A-->>R: 发布机械臂关节状态
+```
+
+图依据为 5fc4037 的两个 action server，按上游 README 的真机配置。Isaac Sim 分支使用单独的状态和命令话题。
+
+### 旧提交的视觉抓取示例
 
 本仓库是 Demo 与资料合集，可运行代码集中在 `JAKA_Lumi_Demo_Case/compose/`（视觉抓取）、`LUMI_DEMO_BMW/`（智能体售货）和 `JAKA_Lumi_Demo_Case/{agv,body_head}/` 的小脚本。下图只画读过的视觉检测与抓取放置主流程；`LUMI_DEMO_BMW` 的 `LumiAgent/api.py`、`executer.py` 与 `video_analyser` 未读，`multi_station_demo.py`（仅 AGV 移动与站点初始位，未调用检测）也不在图中。
 

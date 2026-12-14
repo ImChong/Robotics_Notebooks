@@ -5,7 +5,7 @@ tags:
   - quadruped
   - locomotion
 status: complete
-updated: 2026-10-26
+updated: 2026-12-15
 arxiv: "2610.27315"
 project_id: multimodal-legged-aerial-robot-sccm
 related:
@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/multimodal-legged-aerial-robot-sccm_arxiv_2610_27315.md
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-10-19_23.md
 summary: "Legged-Aerial SCCM：基于分离控制收缩度量的多模态四足空地机器人设计与控制（arXiv:2610.27315）：分别离线求解步行与飞行的控制收缩度量，再通过在线能量型 CLF-QP 统一分配控制；同时研制带四个推进器的四足空地平台并验证推力辅助小跑。"
+original:
+  - ../../sources/papers/multimodal-legged-aerial-robot-sccm_arxiv_2610_27315.md
 ---
 
 # Legged-Aerial SCCM：基于分离控制收缩度量的多模态四足空地机器人设计与控制
@@ -72,7 +74,7 @@ flowchart TD
 | **作者（arXiv）** | Kaushik Venkatesh Krishnamurthy, Eric Sihite, Alireza Ramezani, Morteza Gharib |
 | **机构（周报所述，未逐条核实）** | 东北大学 Silicon Synapse Lab、加州理工学院 |
 | **arXiv 评论栏** | Presented at 2026 IEEE International Conference on Intelligent Robots and Systems, Pittsburgh PA |
-| **开源** | arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布）（2026-10-26） |
+| **开源** | arXiv 摘要页与评论未见代码或项目页链接，PDF 正文也未给出可运行入口（2026-10-26） |
 | **周报所述创新点** | 分别离线求解步行与飞行的控制收缩度量，再通过在线能量型 CLF-QP 统一分配控制；同时研制带四个推进器的四足空地平台并验证推力辅助小跑。 |
 
 ### arXiv 摘要节选（英文原文）
@@ -81,19 +83,29 @@ flowchart TD
 
 ## 源码运行时序图
 
-**不适用**：arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布），无可对齐的官方代码流程。
+**不适用**：arXiv 摘要页与评论未见代码或项目页链接，PDF 正文也未给出可运行入口，无可对齐的官方代码流程。
 
 ## 实验与评测
 
 - 周报与摘要给出的数字/场景已写入上表「创新点」与摘要节选；其余实验细节、基线与成功率定义请回到论文正文。
 - 读法：先对齐任务设定、传感器与成功定义（仿真/真机），再解读 headline 数字，勿跨论文直接比较。
 
+## 工程实践
+
+- 仿真以 1 kHz 更新物理、250 Hz 调用控制器，前向参考速度为 0.3 m/s。复现时分别记录腿部接触力、推进器推力和摩擦锥裕度，检查控制分配如何过渡。
+- 在线 QP 用摩擦锥、执行器上下限和上一个控制量约束控制分配。步行与飞行共享参考误差，各自的收缩度量产生能量下降条件；纯飞行阶段只使用飞行度量。
+
+## 局限与风险
+
+- Fig. 6–9 的实机小跑与飞行由操作员经 CubeOrange 提供推力，足端追踪预设步态。统一 CCM-QP 的证据来自降阶平面仿真，作者把上机和机载状态估计列为后续工作。
+- 表 I 与硬件小节对机身尺度和桨叶规格的口径存在差异。机械复现需要回查实际构型，避免混用参数。
+
 ## 与其他工作对比
 
 | 维度 | 读法 |
 |------|------|
 | **同周对照** | 见 [人形/四足周报技术地图](../overview/senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map.md)，按方向浏览同期论文 |
-| **开源状态** | arXiv 摘要页与评论未见代码或项目页链接（仅核对 arXiv 摘要页，不代表未发布） |
+| **开源状态** | arXiv 摘要页与评论未见代码或项目页链接，PDF 正文也未给出可运行入口 |
 
 ## 结论
 

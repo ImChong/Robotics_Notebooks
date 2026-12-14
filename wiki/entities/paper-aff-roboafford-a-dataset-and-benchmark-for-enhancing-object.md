@@ -2,9 +2,9 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-15
 project_id: aff-roboafford-a-dataset-and-benchmark-for-enhancing-object
-doi: "10.1145/3746027.3755653"
+doi: "10.1145/3746027.3758209"
 venue: "ACM MM 2025"
 summary: "ACM MM 2025 的 affordance 论文，清单分组：Perception（Scope: Object/Scene；Perception Subcategory: Visual · Spatial） ｜ Datasets / Benchmarks（Data Modality: image/language）。"
 related:
@@ -49,11 +49,11 @@ RoboAfford: A Dataset and Benchmark for Enhancing Object and Spatial Affordance 
 | 方法名（清单标注） | RoboAfford |
 | 分组 1 | Perception · Scope: Object/Scene；Perception Subcategory: Visual · Spatial |
 | 分组 2 | Datasets / Benchmarks · Data Modality: image/language |
-| 论文 | <https://doi.org/10.1145/3746027.3755653> |
+| 论文 | <https://doi.org/10.1145/3746027.3758209> |
 
 ## 核心机制（归纳）
 
-清单只给出标题、出处与分类标签，**没有**方法摘要。本页不凭标题推测网络结构或训练细节；需要机制与实验请读 [原文](https://doi.org/10.1145/3746027.3755653)。
+清单只给出标题、出处与分类标签，**没有**方法摘要。本页不凭标题推测网络结构或训练细节；需要机制与实验请读 [原文](https://doi.org/10.1145/3746027.3758209)。
 
 ### 清单定位与阅读导航
 
@@ -67,7 +67,7 @@ flowchart LR
 
 ## 评测与指标
 
-- 本页没有搬运原文的 benchmark 与实机指标；评测口径以 [原文](https://doi.org/10.1145/3746027.3755653) 为准。
+- 本页没有搬运原文的 benchmark 与实机指标；评测口径以 [原文](https://doi.org/10.1145/3746027.3758209) 为准。
 - 综述本身不提供跨论文性能排名（见 [综述实体页](../entities/paper-affordance-learning-embodied-ai-survey.md)），不同设置下的数字不可直接比较。
 
 ## 与其他工作对比
@@ -105,12 +105,14 @@ flowchart LR
 
 ## 参考来源
 
+- [作者项目页](https://roboafford-dataset.github.io/) — 原版位于 RoboAfford 节，和同页的 RoboAfford++ 有独立论文入口。
+
 - [`sources/papers/affordance_awesome_roboafford-a-dataset-and-benchmark-for-enhancing-object.md`](../../sources/papers/affordance_awesome_roboafford-a-dataset-and-benchmark-for-enhancing-object.md) — 本条目策展摘录
 - [`sources/papers/affordance_awesome_catalog.md`](../../sources/papers/affordance_awesome_catalog.md) — 列表总表
 - [`sources/repos/awesome-affordance-learning.md`](../../sources/repos/awesome-affordance-learning.md)
-- 论文：<https://doi.org/10.1145/3746027.3755653>
+- 论文：<https://doi.org/10.1145/3746027.3758209>
 
 ## 推荐继续阅读
 
 - [Awesome-Affordance-Learning 仓库](https://github.com/hq-King/Awesome-Affordance-Learning)
-- [原文](https://doi.org/10.1145/3746027.3755653)
+- [原文](https://doi.org/10.1145/3746027.3758209)

@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-15
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,8 @@ sources:
 summary: "达妙科技 开源项目 bipedal-robot（工程与工具）：公开双足机器人本体与控制相关资料，为执行器、结构和运动控制实验提供基础。…"
 institutions:
   - dmbots
+original:
+  - ../../sources/repos/bipedal-robot.md
 ---
 
 # bipedal-robot
@@ -44,16 +46,22 @@ institutions:
 | 类别 | 工程与工具 |
 | 官方组织 | https://github.com/dmBots |
 
+## 流程总览
+
+```mermaid
+flowchart LR
+    N0["速度参考与状态估计"] --> N1["OCS2 质心 NMPC"]
+    N1["OCS2 质心 NMPC"] --> N2["全身控制与关节命令"]
+    N2["全身控制与关节命令"] --> N3["Gazebo 或实机硬件接口"]
+```
+
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `bipedal-robot` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+按 MPC README 先在 x86 Ubuntu 20.04、ROS Noetic 和 OCS2 环境启动 Gazebo，确认关节状态、速度指令和估计器重置后再核对实机端口。顶层推荐的 RL 方案是独立路径，切换时分别检查训练配置和策略部署依赖。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+MPC 例程针对无臂模型。整机包含 10 个腿部自由度、1 个腰部自由度与 8 个臂部自由度，上半身配置和负载需要另做验证。仓库已公开，本文未做板卡或真机测试。
 
 ## 关联页面
 

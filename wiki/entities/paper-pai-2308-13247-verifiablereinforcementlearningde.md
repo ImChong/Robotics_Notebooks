@@ -1,9 +1,8 @@
 ---
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper, paper]
-status: complete
-updated: 2026-09-20
-arxiv: "2308.13247"
+status: draft
+updated: 2026-12-15
 summary: "Survey-style work on formal verification approaches for RL controllers."
 related:
   - ../entities/awesome-physical-ai-natnew.md
@@ -47,8 +46,7 @@ Survey-style work on formal verification approaches for RL controllers.
 | 编号 | 326/384 |
 | 分组 | Safety & Robustness |
 | 来源清单 | natnew |
-| 主链接 | <https://arxiv.org/abs/2308.13247> |
-| arXiv | 2308.13247 |
+| 一手原文 | 待确认 |
 
 ## 核心机制（归纳）
 
@@ -71,7 +69,7 @@ flowchart LR
 ## 评测与指标
 
 - 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2308.13247) 为准。
+- 策展标题未匹配一手原文，评测口径暂无法核对。
 - 横向对照请回到 [技术地图](../overview/awesome-physical-ai-technology-map.md) 同分组条目。
 
 ## 与其他工作对比
@@ -114,11 +112,9 @@ flowchart LR
 - [`sources/repos/awesome-physical-ai-union-catalog.md`](../../sources/repos/awesome-physical-ai-union-catalog.md) — 双清单并集目录
 - [sources/repos/awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
 - [sources/repos/awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
-- 主链接：<https://arxiv.org/abs/2308.13247>
 - 核对（2026-11-02）：arXiv:2308.13247 实为《Oligomorphic groups, categories of partial bijections, and ultrahomogeneous cubic spaces over finite fields》(Neretin, 2023-08-25)，与本页不符，待查（arXiv 检索 ti:"Verifiable Reinforcement Learning" 无 DeepMind 综述式论文，仅有 2309.06420、1805.08328、1907.07273 等题名相近但机构/类型与清单描述不符的论文）
 
 ## 推荐继续阅读
 
 - [natnew/awesome-physical-ai](https://github.com/natnew/awesome-physical-ai)
 - [aichr/awesome-physical-ai](https://github.com/aichr/awesome-physical-ai)
-- [原文 / 官方入口](https://arxiv.org/abs/2308.13247)

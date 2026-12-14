@@ -6,8 +6,7 @@
 - **分组：** Survey Papers
 - **编号：** 363/384
 - **入库日期：** 2026-09-20
-- **arXiv：** 2312.08591
-- **主链接：** <https://arxiv.org/abs/2312.08591>
+- **原文：** 待确认。策展清单所列 [arXiv:2312.08591](https://arxiv.org/abs/2312.08591) 实为 *Joint2Human: High-quality 3D Human Generation via Compact Spherical Embedding of 3D Joints*。
 - **代码：** 未在清单中标注
 - **清单摘要：** Overview of robot learning from demonstration.
 - **沉淀到 wiki：** [`wiki/entities/paper-pai-2312-08591-robotlearningsurvey.md`](../../wiki/entities/paper-pai-2312-08591-robotlearningsurvey.md)

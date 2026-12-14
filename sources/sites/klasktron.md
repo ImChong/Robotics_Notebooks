@@ -13,4 +13,4 @@
 
 ## 开源状态
 
-- **项目页未列 GitHub**（步骤 2.5 核查，2026-11-04）：项目页（硬件站点）HTTP 200，未见 GitHub 链接或 coming soon 字样。
+- 公开硬件文档和 ROS 2 代码。仓库 README 给出独立的 [klask_software](https://github.com/IDSCETHZurich/klask_software) 策略运行入口。
