@@ -232,6 +232,7 @@ flowchart LR
 - [Motubrain 2.0 技术报告](../wiki/entities/paper-motubrain-2.md) — 冻结 WAM 与规划 VLM，按真机日志修改工具、技能和指令；受控十任务 31/71→45/71，同表核对耗时与 token 代价。
 - [HandRSI：具身感知的 Harness + 权重联合 RSI](../wiki/entities/paper-handrsi-recursive-self-improvement-hand-pose.md) — 从 ACE-Ego-Hand 到十指标门控、选择性蒸馏、重验证及 20.7–41.1 FPS 分层；注意初轮人工干预和 HOI4D 退化
 - [RRSI](../wiki/entities/paper-rrsi-2609-24972.md) — 通过 proposal 与 selection 正则化，降低 harness 搜索对演化基准的过拟合
+- [EvoTrias / FAST-Evolve](../wiki/entities/paper-evotrias.md) — 将跨轮搜索调度（治理）、编码智能体候选构造（提案）与受保护独立评测（判定）分离，避免提案者操控适应度评分；主实验在指定数学任务预算下较 CORAL-4 平均 token 成本约降 64%，未测机器人策略或真机（`openJiuwen-ai/FAST-Evolve` Apache-2.0 已开源）。
 - [Awesome RSI Methods 页](https://prism-shadow.github.io/awesome-rsi/#methods)（外链）— 按 artifact 筛选同类工作
 - [COAP（Embodied Turing Machines）](../wiki/entities/paper-coap-embodied-turing-machines.md) — 机器人策略写成显式维护环境状态的可读程序，coding agent 仅离线迭代代码、运行时不调用 VLM/VLA
 - [CoEvoDAgger：自改进智能体 DAgger 框架](../wiki/entities/paper-coevodagger.md) — 以可还原探索树试验多个局部修复，将失败轨迹转化为迭代策略与流程改进
