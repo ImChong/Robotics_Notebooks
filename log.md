@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-14] ingest | 收录 PATH-Net 越野遥操作偏好
+
 ## [2026-12-14] ingest | 复核 PROOF 足式感知回退原文与固定源码
 
 ## [2026-12-14] ingest | 收录 Lento 1.0 技术报告与 RUAInfer
