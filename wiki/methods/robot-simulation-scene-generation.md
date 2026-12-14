@@ -2,13 +2,14 @@
 type: method
 tags: [robotics, simulation, data]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-14
 summary: "将布局、资产、语义和任务约束编译为可重置、可执行、可复核的仿真场景。"
 sources:
   - ../../sources/papers/robocasa_scene_generation_reading_arxiv_2406_02523.md
 original:
   - ../../sources/papers/robocasa_scene_generation_reading_arxiv_2406_02523.md
 related:
+  - ../entities/paper-3d-coding-survey.md
   - ../concepts/robot-simulation-three-layers.md
   - generative-data-augmentation.md
   - ../entities/paper-notebook-robocasa-large-scale-simulation-of-everyday-task.md
@@ -55,6 +56,10 @@ flowchart LR
 ## 局限与风险
 
 碰撞与接触检查不能证明真机动力学一致；基于语言描述生成任务也不能代替明确定义成功条件。保真与生成速度需按目标任务选型。
+
+### 可编辑资产的留出干预
+
+静态场景通过导入和复位测试后，可按 [3D Coding 综述](../entities/paper-3d-coding-survey.md) 的反事实思路再验一次。例如搬动柜体后，通过已声明的关节接口开关柜门，检查转轴、限位与碰撞体是否仍正确跟随。原状态的画面相似不代表编辑后的交互正确。这是可选验收步骤，不是该综述已经发布的仿真基准。
 
 ## 关联页面
 
