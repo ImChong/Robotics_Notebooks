@@ -2,16 +2,19 @@
 type: method
 tags: [manipulation, robotics, hardware]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-14
 summary: "将机械臂、末端执行器、感知和控制接口组合为可执行的物体操作系统。"
 sources:
+  - ../../sources/blogs/toru-lin-setting-up-a-robot-manipulator-2026-10-17.md
   - ../../sources/sites/methods-primary-robotic-manipulation-systems-2026-11-26.md
   - ../../sources/sites/industrial-manipulator-commissioning-primary-2026-12-10.md
   - ../../sources/blogs/wechat_zanehub_industrial_manipulator_workflow_2026-12-10.md
 original:
+  - ../../sources/blogs/toru-lin-setting-up-a-robot-manipulator-2026-10-17.md
   - ../../sources/sites/methods-primary-robotic-manipulation-systems-2026-11-26.md
   - ../../sources/sites/industrial-manipulator-commissioning-primary-2026-12-10.md
 related:
+  - ../entities/lerobot.md
   - ../concepts/whole-body-control.md
   - ../tasks/manipulation.md
   - robot-visual-perception.md
@@ -84,6 +87,29 @@ flowchart LR
 
 这是一条工程验收链，不是厂商软件的源码时序。视觉与规划的先后依实际系统而定：静态目标可以先离线规划，识别到工件偏移后再更新目标并复核；在线跟踪则必须考虑观测和控制时序。可用学习模型补强识别或目标选择，但输出仍需明确坐标、时间戳、失效行为和可接受偏差。
 
+### 第一个固定式学习工位 · First Fixed-Base Robot Learning Workcell
+
+[Toru Lin 的搭建指南](../../sources/blogs/toru-lin-setting-up-a-robot-manipulator-2026-10-17.md)讲的是如何完成第一次可重复的采集、训练和评测，而不是交付工业产线。选型从一个可复位的任务开始：低成本桌面可以用同构主从臂与 [LeRobot](../entities/lerobot.md) 先跑通抓放；需要复用已有研究资产时，可以参考 [DROID 工位](https://droid-dataset.github.io/droid/docs/hardware-setup)，但数据和模型的兼容性仍由相机、标定、末端和动作接口决定，型号相同不保证零样本迁移。
+
+```mermaid
+flowchart LR
+  goal["挑一个易复位、可判成功的任务"] --> fit["对齐机械、电气、观测与动作接口"]
+  fit --> check["按厂商要求验收设备、急停和限位"]
+  check --> cal["核查工具坐标、相机和遥操作映射"]
+  cal --> replay["录制并回放一条示范"]
+  replay --> train["采集、训练并记录版本"]
+  train --> eval["固定起点、超时和成功判据后评测"]
+  eval -->|按失败类型复核| cal
+```
+
+| 阶段 | 最小验收证据 |
+|---|---|
+| 装配与接入 | 核对实际作业姿态下的负载余量（含夹具和传感器），核对电源、通信和相机接口。记录驱动及固件版本。急停、限位与工作空间按具体设备手册和现场风险评估验证。 |
+| 标定与回放 | 明确关节顺序、正负号、四元数顺序、长度单位和夹爪开闭编码；记录相机序列号及安装位置。先录一条、回放一条，确认图像与动作能对齐。 |
+| 训练与验收 | 先用容易复位的抓放任务闭环。在运行前固定回合数、起始分布、超时和成功判据；逐回合记录，并把新位置、物体或光照条件单列。用实际回合选择检查点，而非只看验证损失。 |
+
+作者的预算和工期是经验估计，不是报价或交付承诺。此图描述工位验收流程，不是单一软件的源码时序。
+
 ## 工程实践
 
 - 固定末端、负载、TCP、夹具和场景物体的尺寸，用空载加低速试运行核对关节顺序、轨迹起点与场景同步。
@@ -95,12 +121,16 @@ flowchart LR
 
 ## 关联页面
 
+- [LeRobot](../entities/lerobot.md)：桌面工位遥操、数据录制与策略验证。
+
 - [全身控制](../concepts/whole-body-control.md)
 - [机器人操作](../tasks/manipulation.md)
 - [机器人视觉感知](robot-visual-perception.md)
 - [手眼标定](../concepts/hand-eye-calibration.md)
 
 ## 参考来源
+
+- [Toru Lin 固定式机械臂搭建指南与核对记录](../../sources/blogs/toru-lin-setting-up-a-robot-manipulator-2026-10-17.md)
 
 - [方法一手资料与核对范围](../../sources/sites/methods-primary-robotic-manipulation-systems-2026-11-26.md)
 
