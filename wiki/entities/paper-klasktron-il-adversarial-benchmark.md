@@ -54,6 +54,20 @@ original:
 | **要点** | 以真人、增强与合成数据分层研究对抗模仿学习，分析行为克隆和判别奖励的局限；复现论文和部署真机采用不同动作限幅，结果不能直接混合。 |
 | **文内指标** | 见下文的原文评测。 |
 
+## 流程总览
+
+```mermaid
+flowchart LR
+    Board["真机人类示范"] --> Human["示范与对称增强"]
+    Twin["数字孪生与 PPO 专家"] --> Synthetic["合成轨迹"]
+    Human --> Dataset["统一观测与联合速度记录"]
+    Synthetic --> Dataset
+    Dataset --> Training["BC、GAIL 与 BC 初始化的 RL"]
+    Twin --> Training
+    Training --> Evaluation["仿真闭环对局"]
+    Training --> Hardware["限幅后的 BC-5M 真机验证"]
+```
+
 ## 源码运行时序图
 
 以下对齐仓库 README 的 BC 入口与对应源码。
