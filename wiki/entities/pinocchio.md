@@ -3,8 +3,9 @@
 type: entity
 tags: [software, dynamics, c++, whole-body-control, algorithms, inria]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-14
 related:
+  - ./paper-pinocchio-sii-2019.md
   - ../concepts/whole-body-control.md
   - ../concepts/centroidal-dynamics.md
   - ../concepts/floating-base-dynamics.md
@@ -21,6 +22,7 @@ related:
   - ../concepts/null-space-control.md
   - ../overview/cpp-motion-control-open-source-libraries-map.md
 sources:
+  - ../../sources/repos/pinocchio-ik-pinned-example.md
   - ../../sources/papers/simulation.md
   - ../../sources/papers/urdd_beyond_urdf_arxiv_2512_23135.md
   - ../../sources/repos/dynibo.md
@@ -182,6 +184,23 @@ sequenceDiagram
 - [Pinocchio 快速上手指南](../queries/pinocchio-quick-start.md)
 - [C++ 运动控制开源库清单](../overview/cpp-motion-control-open-source-libraries-map.md)
 - 论文原文：<https://laas.hal.science/hal-01866228>；仓库：<https://github.com/stack-of-tasks/pinocchio>
+
+## 固定提交 14151ce：局部 IK 示例
+
+[固定源码归档](../../sources/repos/pinocchio-ik-pinned-example.md)与 [SII 2019 库论文](paper-pinocchio-sii-2019.md)的证据分开。Python 示例在关节局部坐标系计算相对位姿对数，再乘 `-Jlog6(iMd.inverse())` 才得到该误差的雅可比，不能直接用裸几何雅可比替代。阻尼线性系统给出切速度，以 `integrate` 更新配置。退出按容差或迭代上限，无碰撞、关节限位求解，也没有发硬件命令。
+
+```mermaid
+sequenceDiagram
+    participant E as Python IK example
+    participant P as Pinocchio
+    participant N as NumPy solver
+    E->>P: forwardKinematics 与相对位姿
+    P-->>E: SE3 对数误差与雅可比
+    E->>E: 用 Jlog6 校正误差线性化
+    E->>N: 求解阻尼线性系统
+    N-->>E: 切空间速度
+    E->>P: integrate 更新配置
+```
 
 ## 关联页面
 - [Query：Pinocchio 快速上手指南](../queries/pinocchio-quick-start.md)

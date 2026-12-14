@@ -2,7 +2,7 @@
 type: entity
 tags: [sim2real, tooling, deployment, hmi-opensource-table, repo, linux-foundation]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-14
 summary: "Mink：直接利用MuJoCo模型构建微分逆运动学，将末端位姿、质心和姿态任务转为带速度与配置限制的二次规划；它减少模型转换成本，适合在仿真控制或动作重定向中快速迭代任务权重。"
 related:
   - ../concepts/sim2real.md
@@ -14,6 +14,7 @@ related:
 original:
   - ../../sources/repos/mink-ik-primary-audit-20261208.md
 sources:
+  - ../../sources/repos/mink-ik-v130-pinned.md
   - ../../sources/repos/mink-ik-primary-audit-20261208.md
   - ../../sources/repos/mink-ik.md
   - ../../sources/repos/humanoid-motion-intelligence.md
@@ -89,6 +90,24 @@ sequenceDiagram
 ```
 
 图依据：`kevinzakka/mink`（`main` 分支）实际核读 `README.md`、`examples/arm_ur5e.py`、`src/mink/configuration.py`、`src/mink/solve_ik.py` 与 `src/mink/tasks/frame_task.py`；未运行本地仿真。
+
+## 1.3.0 固定提交：Panda 示例
+
+[固定源码核对](../../sources/repos/mink-ik-v130-pinned.md)记录的 `ab45779` 在项目元数据中标为 1.3.0；既有 1.4.0 时序保留，不混用版本。该 Panda 示例读取 mocap 目标后做若干次 IK 内迭代：加权任务与阻尼形成目标，limits 与 constraints 分别形成不等式和等式；求得切空间增量后除以步长返回速度，再由调用方积分。最后由外层写控制值并推进 MuJoCo，不是 IK 函数直接发电机指令。默认配置限位不等于碰撞与速度限位都已启用。
+
+```mermaid
+sequenceDiagram
+    participant E as arm_panda.py
+    participant I as solve_ik
+    participant Q as qpsolvers
+    participant M as MuJoCo
+    E->>I: 传配置、任务与 dt
+    I->>Q: 组装并求解切空间增量
+    Q-->>I: Delta q 或报告失败
+    I-->>E: Delta q 除以 dt
+    E->>E: 积分并检查末端残差
+    E->>M: 外层更新 ctrl 并步进
+```
 
 ## 关联页面
 

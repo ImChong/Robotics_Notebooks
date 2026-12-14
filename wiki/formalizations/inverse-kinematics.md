@@ -165,6 +165,16 @@ flowchart TB
 - [《具身智能基础》专栏](../overview/shenlan-embodied-ai-fundamentals-series.md) — 本篇为专栏 09
 - [足锁 IK（Orange Duck）](../methods/foot-locking-ik-orangeduck.md) — 动画侧两骨 IK + 足锁，与雅可比迭代互补
 
+## 经典出处与现代实现
+
+| 要查的问题 | 原始文献或实现 |
+| --- | --- |
+| 哪些机械臂构型能做解析归约 | [Pieper 1968 博士论文](../entities/paper-pieper-1968-manipulator-kinematics.md) |
+| 奇异附近为何不强求精确任务速度 | [Nakamura–Hanafusa 奇异鲁棒逆](../entities/paper-nakamura-hanafusa-singularity-robust-ik.md)；[Wampler 阻尼最小二乘](../entities/paper-wampler-damped-least-squares-ik.md) |
+| 将位姿误差闭合到关节参考生成 | [Siciliano 1990，Robotica](../entities/paper-siciliano-1990-closed-loop-ik.md)；[Pinocchio 官方局部迭代示例](../entities/pinocchio.md)（并非同一个二阶控制器） |
+| 多任务和不等式约束如何进入一步更新 | [Mink：MuJoCo 上的微分 IK](../entities/mink-ik.md) |
+| 用指数积到逆解和奇异性 | [Murray、Li、Sastry 教材](../entities/painode-025-amathematicalintroductiontorobot.md) |
+
 ## 参考来源
 
 - [Zane Hub：机械臂伸直与奇异点（含核对记录）](../../sources/blogs/zane-hub-arm-singularities.md)
