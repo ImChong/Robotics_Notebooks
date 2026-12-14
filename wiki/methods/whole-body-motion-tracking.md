@@ -60,6 +60,7 @@ flowchart LR
 锚点相对指标可能掩盖全局航迹漂移；可跟踪若干动作不等于能零样本完成任意技能。BeyondMimic 的部分导航与避障会用动捕定位，不能解释为纯本体感知。
 
 ## 关联页面
+- [Σ-0](../entities/paper-sigma-0.md)：用同一四参考全身跟踪接口执行跨来源示范，并在跟踪滞后时延长动作块。
 
 - [CanonMimic](../entities/paper-canonmimic.md)：把不同人形机器人的观测、动作和机体描述映射到一致的物理约定，再训练形态条件跟踪器。
 - [BriLL](../entities/paper-brill-lidar-locomotion.md)：把不可靠的地形绝对高度和局部可走几何分开建模，用机载 LiDAR 支撑感知行走。
