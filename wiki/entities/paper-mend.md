@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, multi-robot, uav, ugv, task-planning, masked-diffusion, neuro-symbolic, logic-constraints, graph-transformer, arl]
 status: complete
-updated: 2026-10-17
+updated: 2026-12-15
 project_id: mend
 arxiv: "2610.18850"
 project: https://hcrlab.gitlab.io/project/mend/
@@ -15,9 +15,13 @@ sources:
   - ../../sources/papers/mend_arxiv_2610_18850.md
   - ../../sources/sites/mend-project.md
 summary: "MEND（arXiv:2610.18850）：把 UAV-UGV 协同规划写成条件掩码生成，推理时用一阶逻辑可行性指示函数重加权动作分布，并按预测熵最低优先的顺序解掩码；仿真 T45-P10 上任务完成率 100%，较 MIP 真值慢约 4.28% 工期；项目页未列代码。"
+original:
+  - ../../sources/papers/mend_arxiv_2610_18850.md
 ---
 
 # MEND：带运行约束的 UAV-UGV 掩码神经符号扩散规划
+
+## 一句话定义
 
 **MEND 把无人机（UAV）与地面车（UGV）的协同任务规划建模为条件掩码生成：模型学习联合动作序列分布，推理时用逻辑可行性指示函数把不合规动作概率置零，并优先解掩码预测熵最低的位置。**
 
@@ -46,7 +50,7 @@ summary: "MEND（arXiv:2610.18850）：把 UAV-UGV 协同规划写成条件掩�
 | **机构** | University of Massachusetts Amherst；U.S. Army DEVCOM Army Research Laboratory（项目页与论文 HTML 所列） |
 | **作者** | Zihao Deng、Qianhuang Li、Maggie Wigness、John Rogers、Donghyun Kim、Hao Zhang（arXiv 页） |
 | **平台** | ROS 集成 Unity 3D 仿真（Starling-2 UAV、Warthog UGV，LiDAR 重建 10 km × 10 km 地图）；实物为 2 台 Crazyflie + 2 台 Limo 的混合现实案例 |
-| **数据** | 专家数据由 MIP 生成（受限 UAV 任务分配 + UGV 路径规划）；数据量在附录，未核实 |
+| **数据** | 专家数据由 MIP 生成（受限 UAV 任务分配 + UGV 路径规划）；每个任务配置 1,000 个合成实例，800 训练、200 测试（附录 E.2） |
 | **开源** | **未列代码**（2026-10-17 核查）：项目页仅有论文 PDF、附录、BibTeX 与占位视频链接，无 GitHub / 数据集；论文也无代码可用性声明 |
 
 ## 核心原理
@@ -72,7 +76,7 @@ flowchart TB
 ```
 
 - **重加权：** 可行动作之间的相对似然保持不变，只剔除不可行动作（论文 HTML）。
-- **误差界：** 论文的 Theorem 1 主张熵调度下的 KL 误差不大于无约束情形；证明在附录，本页未核实。
+- **误差界：** Theorem 1 的条件包括目标分布质量全在可行动作集内，以及未限制分布在该集合上分配正概率。在这些条件下，按可行集合归一化会减小或维持 KL 误差。附录 B.2 给出该比较的证明，任务完工时间另用实验衡量。
 
 ## 源码运行时序图
 
@@ -126,7 +130,7 @@ flowchart TB
 
 - **静态任务集：** 序列长度固定，动态任务到达未显式建模，靠重规划补充（论文所述）。
 - **联合推理依赖通信：** 受限通信下可能退化（论文所述）。
-- **专家数据依赖 MIP：** 数据规模与训练细节在附录，未核实。
+- **专家数据依赖 MIP：** 训练与测试均使用合成任务，移动与能耗模型变化会改变专家标签及可行集合。
 - **未开源：** 项目页无代码、无数据（2026-10-17），复现需自建。
 - **工期比较口径：** 论文称工期只应在全部方法完成时比较，但表中为所有方法列值；读表需注意。
 

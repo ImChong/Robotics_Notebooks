@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-04
+updated: 2026-12-15
 arxiv: "2611.03091"
 code: https://github.com/IDSCETHZurich/klasktron-il
 related:
@@ -20,6 +20,9 @@ sources:
   - ../../sources/repos/klasktron_il_adversarial_benchmark.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "KlaskTron-IL（arXiv:2611.03091）：以真人、增强与合成数据分层研究对抗模仿学习，分析行为克隆和判别奖励的局限；复现论文和部署真机采用不同动作限幅，结果不能直接混合。"
+original:
+  - ../../sources/papers/klasktron_il_adversarial_benchmark_arxiv_2611_03091.md
+  - ../../sources/repos/klasktron_il_adversarial_benchmark.md
 ---
 
 # KlaskTron-IL（arXiv:2611.03091）
@@ -39,7 +42,7 @@ summary: "KlaskTron-IL（arXiv:2611.03091）：以真人、增强与合成数据
 ## 为什么重要
 
 - 在接触对抗中检查模仿学习失效。
-- 开源结论：**已开源**（步骤 2.5，2026-11-04）。仓库可达（git ls-remote）。
+- 公开仿真、训练及评测代码和分层数据。
 - 同期同组工作见 [VLM 奖励评估、动作动力学与开放权重机器人智能体：具身智能小站 11-04 期 57 篇阅读坐标](../overview/embodied-station-2026-11-04-57-papers-technology-map.md)。
 
 ## 核心机制
@@ -49,33 +52,39 @@ summary: "KlaskTron-IL（arXiv:2611.03091）：以真人、增强与合成数据
 | **arXiv** | [2611.03091](https://arxiv.org/abs/2611.03091) |
 | **开源** | **已开源** |
 | **要点** | 以真人、增强与合成数据分层研究对抗模仿学习，分析行为克隆和判别奖励的局限；复现论文和部署真机采用不同动作限幅，结果不能直接混合。 |
-| **文内指标** | 公众号未给具体数字，本页不引用。 |
+| **文内指标** | 见下文的原文评测。 |
 
 ## 源码运行时序图
 
-以下为按仓库入口（`IDSCETHZurich/klasktron-il`）推断的通用运行链路；入库日仅核实仓库可达，未逐文件阅读，具体脚本名以 README 为准。
+以下对齐仓库 README 的 BC 入口与对应源码。
 
 ```mermaid
 sequenceDiagram
-  participant U as 用户
-  participant R as IDSCETHZurich/klasktron-il
-  participant E as 环境 / 数据
-  participant M as 模型 / 策略
-  U->>R: clone + 安装依赖（README）
-  U->>E: 准备基准 / 数据集或真机接口
-  U->>R: 训练或加载预训练权重
-  R->>M: 构建 KlaskTron-IL 模型
-  U->>R: 运行评测脚本
-  R->>E: 重置环境、取观测
-  E-->>M: 观测
-  M-->>E: 动作 / 预测
-  R-->>U: 指标与日志
+    participant C as configs/training/bc_baseline.json
+    participant T as train_BC_only.py
+    participant D as demo_dataset
+    participant P as BC 策略
+    participant E as evaluate_bc_results.py
+    C-->>T: 训练配置与数据格式
+    T->>D: 加载演示轨迹和分组
+    D-->>T: 轨迹与统计
+    T->>P: 训练并保存策略
+    E->>P: 使用已保存策略评估 BC
 ```
 
 ## 实验与评测
 
-- 公众号未给具体数字，本页不引用。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+- 合成轨迹从 8 万扩到 500 万步时，BC 在专家状态上的拟合提高，但闭环得分差距仍约为每局 0.015 球。
+- 稀疏奖励下 BC 初始化延长回合。稠密奖励条件下，论文报告的置信区间覆盖零。
+- BC-5M 在 ±0.2 m/s 限幅下完成一次零样本上机对照。
+
+## 工程实践
+
+先固定数据档和评测对手，再同时报告离线拟合、闭环得分和动作越界比例。人类数据的动作标签从位置差分恢复，论文建议遮蔽速度观测，以免标签泄漏。复用真机路径时按轴检查 ±0.2 m/s 的执行器辨识范围。
+
+## 局限与风险
+
+真机验证覆盖 PPO 专家和限幅后的一个 BC-5M 策略。GAIL 和 BC+RL 设置用到 ±1.0 m/s，缺少同等真机验证。官方 README 说明 Fig. 3 的原始运行工件、部分历史检查点和 BC-5M 的真机运行栈未随该仓发布。
 
 ## 与其他工作对比
 
@@ -85,7 +94,7 @@ sequenceDiagram
 
 **在接触对抗中检查模仿学习失效：以真人、增强与合成数据分层研究对抗模仿学习，分析行为克隆和判别奖励的局限；复现论文和部署真机采用不同动作限幅，结果不能直接混合。**
 
-1. 开源边界：**已开源** — 仓库可达（git ls-remote）。
+1. 公开仿真、训练及评测代码和分层数据。
 2. 核心机制：以真人、增强与合成数据分层研究对抗模仿学习，分析行为克隆和判别奖励的局限；复现论文和部署真机采用不同动作限幅，结果不能直接混合。
 3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
 
@@ -98,6 +107,8 @@ sequenceDiagram
 - [具身评测基准选型闭环（知识链）](../overview/hub-embodied-eval-benchmark.md)
 
 ## 参考来源
+
+- [KlaskTron-IL 官方仓库](../../sources/repos/klasktron_il_adversarial_benchmark.md)
 
 - [klasktron_il_adversarial_benchmark_arxiv_2611_03091.md](../../sources/papers/klasktron_il_adversarial_benchmark_arxiv_2611_03091.md)
 - [wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)

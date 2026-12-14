@@ -2,6 +2,8 @@
 
 > 来源归档（国内具身开源全景）
 
+- **核对范围：** 固定 agilexrobotics/mobile_aloha_sim @ f799ae0，通读两个 README、package.xml 与 DaBai 和 D435 的 display launch；对照既有 CMake 与启动程序记录。未启动 ROS 或 RViz。
+- **通读：** 已完成
 - **标题：** mobile_aloha_sim
 - **类型：** repo
 - **机构：** 松灵机器人

@@ -2,6 +2,8 @@
 
 > 来源归档（国内具身开源全景）
 
+- **核对范围：** 通读公开仓库 5fc4037c37c42bea99d7b84a082a562b3e5cd0fe 的 jaka_lumi_ros2/README.md，核对独立 body node、body/arm action server 与 MoveIt 启动入口及两个 action server 的轨迹处理。旧视觉抓取示例继续使用 2b3f730 的既有静态读码记录。未运行 ROS 或真机。
+- **通读：** 已完成
 - **标题：** JAKA_Lumi
 - **类型：** repo
 - **机构：** 节卡机器人

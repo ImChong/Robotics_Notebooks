@@ -2,6 +2,8 @@
 
 > 来源归档（国内具身开源全景）
 
+- **核对范围：** 固定 ti5robot/mechanical_arm_5_0_python @ 43992b8，核对顶层 README、src/gcc.sh 与 src/main.cpp，复核既有 Ti5BASIC.h、tool.h 接口记录。公开入口包含硬件相关的 CAN 库与 Python 3.10 链接依赖。未执行构建或下发指令。
+- **通读：** 已完成
 - **标题：** mechanical_arm_5_0_python
 - **类型：** repo
 - **机构：** 钛虎机器人

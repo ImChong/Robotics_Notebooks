@@ -2,6 +2,8 @@
 
 > 来源归档（awesome-physical-ai 策展索引级）
 
+- **核对范围：** 补接既有正文通读记录，并对照 [arXiv:2003.01197v3](https://arxiv.org/html/2003.01197) 的 §I–V，核对正式题名、图模型、CARLA 评测、泛化与实验边界。
+- **通读：** 已完成
 - **列表：** natnew（[natnew](https://github.com/natnew/awesome-physical-ai) / [aichr](https://github.com/aichr/awesome-physical-ai)）
 - **分组：** Safety & Robustness
 - **编号：** 315/384

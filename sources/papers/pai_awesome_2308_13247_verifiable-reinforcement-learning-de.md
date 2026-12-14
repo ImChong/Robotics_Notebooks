@@ -6,8 +6,7 @@
 - **分组：** Safety & Robustness
 - **编号：** 326/384
 - **入库日期：** 2026-09-20
-- **arXiv：** 2308.13247
-- **主链接：** <https://arxiv.org/abs/2308.13247>
+- **原文：** 待确认。策展清单所列 [arXiv:2308.13247](https://arxiv.org/abs/2308.13247) 实为 *Oligomorphic groups, categories of partial bijections, and ultrahomogeneous cubic spaces over finite fields*。
 - **代码：** 未在清单中标注
 - **清单摘要：** Survey-style work on formal verification approaches for RL controllers.
 - **沉淀到 wiki：** [`wiki/entities/paper-pai-2308-13247-verifiablereinforcementlearningde.md`](../../wiki/entities/paper-pai-2308-13247-verifiablereinforcementlearningde.md)

@@ -6,8 +6,7 @@
 - **分组：** Evaluation Methodology
 - **编号：** 109/384
 - **入库日期：** 2026-09-20
-- **arXiv：** 2306.13085
-- **主链接：** <https://arxiv.org/abs/2306.13085>
+- **原文：** 待确认。策展清单所列 [arXiv:2306.13085](https://arxiv.org/abs/2306.13085) 实为 *Harnessing Mixed Offline Reinforcement Learning Datasets via Trajectory Weighting*。
 - **代码：** 未在清单中标注
 - **清单摘要：** Methodology paper on why offline metrics mispredict deployed robot performance.
 - **沉淀到 wiki：** [`wiki/entities/paper-pai-2306-13085-evalvstrainmismatchkumaretal.md`](../../wiki/entities/paper-pai-2306-13085-evalvstrainmismatchkumaretal.md)

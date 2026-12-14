@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-15
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,8 @@ sources:
 summary: "松灵机器人 开源项目 mobile_aloha_sim（仿真环境）：官方仿真环境与模型接入：联调、策略回放与 Sim2Sim 验证…"
 institutions:
   - agilex
+original:
+  - ../../sources/repos/mobile_aloha_sim.md
 ---
 
 # mobile_aloha_sim
@@ -44,16 +46,22 @@ institutions:
 | 类别 | 仿真环境 |
 | 官方组织 | https://github.com/agilexrobotics |
 
+## 流程总览
+
+```mermaid
+flowchart LR
+    N0["DaBai 或 D435 启动参数"] --> N1["URDF 与 GUI 关节状态"]
+    N1["URDF 与 GUI 关节状态"] --> N2["robot_state_publisher"]
+    N2["robot_state_publisher"] --> N3["RViz 模型与坐标系"]
+```
+
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `mobile_aloha_sim` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+先用顶层 README 指向的 DaBai launch 检查关节命名、姿态以及 URDF 随动。若实际装的是 D435，相应 launch 加载另一份 URDF，需核对相机安装坐标。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+发布内容覆盖模型、网格和 RViz 显示入口。虽然 package.xml 声明 Gazebo 依赖，本文核对的两个 display launch 只启动状态发布与 RViz，动力学与控制策略需另行接入。
 
 ## 源码运行时序图
 

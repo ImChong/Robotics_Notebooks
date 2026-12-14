@@ -1,10 +1,12 @@
 ---
 type: entity
-tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
+tags: [paper, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-15
+project_id: ego-pmove
+doi: "10.1609/aaai.v40i10.37808"
 venue: "AAAI 2026"
-summary: "First method exploring cross-view gaze correlation, prompt-driven multi-view expert mixture architecture"
+summary: "Ego-PMOVE 通过提示解耦、三路视角专家和视角查询解码预测第一视角注视热图，覆盖配对和单视角基准。"
 related:
   - ../entities/awesome-egocentric-vision.md
   - ../overview/sun-awesome-ego-technology-map.md
@@ -12,21 +14,21 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../tasks/teleoperation.md
-original:
-  - ../../sources/papers/sun_awesome_ego_noarxiv_054_ego-pmove-prompt-aware-mixture-of-view-e.md
 sources:
   - ../../sources/papers/sun_awesome_ego_noarxiv_054_ego-pmove-prompt-aware-mixture-of-view-e.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
+original:
+  - ../../sources/papers/sun_awesome_ego_noarxiv_054_ego-pmove-prompt-aware-mixture-of-view-e.md
 ---
 
 # Ego-PMOVE
 
-**Ego-PMOVE: Prompt-aware Mixture of View Experts Network for Egocentric Gaze Prediction** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 054/249** 篇，分组 **25 Gaze Attention & Intention Prediction**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**Ego-PMOVE** 由电子科技大学团队发表在 AAAI 2026，论文研究如何用外视角视频补足第一视角注视预测。
 
 ## 一句话定义
 
-First method exploring cross-view gaze correlation, prompt-driven multi-view expert mixture architecture
+用可学习提示分离两种视角的共享与独有信息，将三支专家的输出融合为第一视角注视热图。
 
 ## 英文缩写速查
 
@@ -39,7 +41,7 @@ First method exploring cross-view gaze correlation, prompt-driven multi-view exp
 
 ## 为什么重要
 
-- First method exploring cross-view gaze correlation, prompt-driven multi-view expert mixture architecture
+- 用可学习提示分离两种视角的共享与独有信息，将三支专家的输出融合为第一视角注视热图。
 - 想横向对照同一分组的其他工作，可以从 [Awesome Egocentric Vision 技术地图](../overview/sun-awesome-ego-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome Egocentric Vision](../entities/awesome-egocentric-vision.md) 与下方关联的方法 / 任务页，可以接回对应的学习主线。
 
@@ -54,53 +56,58 @@ First method exploring cross-view gaze correlation, prompt-driven multi-view exp
 
 ## 核心机制（归纳）
 
-### 策展导读要点
-
-First method exploring cross-view gaze correlation, prompt-driven multi-view expert mixture architecture
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
-
-### 清单定位与阅读导航
+共享权重的 CLIP-ViT 从第一视角与外视角片段提取特征。PDM 按提示分离共享和各视角独有信息。MOVE 的共享专家关联语义，差异专家处理大小和位置偏移，第一视角补偿专家在外视角缺失时提供独立特征。软路由按输入加权聚合，再由 VQGD 逐级解码热图。
 
 ```mermaid
 flowchart LR
-  LIST["Awesome Egocentric Vision (054/249)<br/>分组: 25 Gaze Attention & Intention Prediction"] --> NODE["Ego-PMOVE<br/>(AAAI 2026)<br/>要点: First method exploring cross-view gaze correlation, pro…"]
-  NODE --> MAP["Egocentric Vision 技术地图"]
-  NODE --> REL["VLA / 模仿学习 / 操作与遥操作"]
-  NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
+    Inputs["第一视角与外视角视频"] --> Encoder["共享 CLIP-ViT"]
+    Encoder --> PDM["提示解耦 PDM"]
+    PDM --> Shared["视角共享专家"]
+    PDM --> Diff["视角差异专家"]
+    PDM --> Ego["第一视角补偿专家"]
+    Shared --> Router["软路由"]
+    Diff --> Router
+    Ego --> Router
+    Router --> Decoder["视角查询解码 VQGD"]
+    Decoder --> Heatmap["第一视角注视热图"]
 ```
+
+训练用注视热图的 KL 散度和跨视角对比损失。后者拉近共享特征，并区分两类视角独有特征。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://ojs.aaai.org/index.php/AAAI/article/view/37808) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-ego-technology-map.md) 同分组条目。
+| 设置 | 指标 |
+|---|---|
+| EgoMe 完整模型 | 验证 F1 53.44，测试 F1 53.98 |
+| EgoMe 验证消融 | 同设置纯第一视角 CLIP-ViT 的 F1 为 49.84，完整模型提升 3.60 个百分点 |
+| EgoMe 验证，移除全部外视角片段 | F1 52.61 |
+| 单视角基准 | Ego4D F1 46.52，EGTEA Gaze++ F1 48.39 |
+
+表 5 的丢弃实验与表 7 的单视角基准是不同实验。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-ego-technology-map.md) 的 **25 Gaze Attention & Intention Prediction** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+同一 EgoMe 验证协议下，单纯混合两种视角训练的 F1 为 50.06。表 2 中去掉共享、差异或补偿专家都会降低 F1，其中去掉差异专家后的降幅最大。
 
 ## 结论
 
-**这一页能给你的是「Ego-PMOVE」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+跨视角收益来自按视角分工的特征处理；补偿分支使模型在缺失外视角时仍能预测。
 
-- 可确证的只有清单坐标：分组 **25 Gaze Attention & Intention Prediction**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+1. 对比外视角可用和完全缺失两种设置，随 F1 一起记录召回率和精确率。
+2. 检查训练配对是否对应同一子动作，避免把时序错配当成视角差异。
+3. 将差异专家和软路由作为单独消融项，观察画面位置和尺度变化下的表现。
 
 ## 工程实践
 
-- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+复现实验时，从论文给出的 8 帧和 224 × 224 输入配置起步，分别保留 EgoMe 配对片段和单视角基准的官方划分。
 
 ### 源码运行时序图
 
-**不适用**：该条目清单与可公开访问的论文信息均未提供可独立运行与核验的官方开源代码仓库入口。
+**不适用**。AAAI 论文发布页与论文正文未列可独立运行的官方代码入口。
 
 ## 常见误区与局限
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+
+实验验证的是注视预测，抓取或交互任务需要另外评估。EgoMe 的第三人称观察者和第一人称模仿者执行相同子动作，训练对实际场景的迁移仍取决于动作匹配和摄像机差异。
 
 ## 关联页面
 

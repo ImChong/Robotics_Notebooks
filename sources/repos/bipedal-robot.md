@@ -2,6 +2,8 @@
 
 > 来源归档（国内具身开源全景）
 
+- **核对范围：** 固定 dmBots/bipedal-robot @ 957cbcc，核对中文总说明、MPC 安装与仿真/实机说明、Gazebo 和实机启动文件。运行时序复用同一提交既有 LeggedController、LeggedHWLoop、DmHW 与状态估计读码记录。本文工程路径聚焦 MPC，RL 子树作为入口导航。未运行。
+- **通读：** 已完成
 - **标题：** bipedal-robot
 - **类型：** repo
 - **机构：** 达妙科技

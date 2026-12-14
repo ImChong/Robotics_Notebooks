@@ -2,6 +2,8 @@
 
 ## 元数据
 
+- **核对范围：** 通读 [arXiv:2610.09573v1](https://arxiv.org/pdf/2610.09573v1) §I–VII、算法 1、表 I–IV、图 1–5。核对 TRACE 与 RECAP 全称、3D/4D 成功判据、仿真候选选优与真机单次执行的区别。项目页未列可运行源码。
+- **通读：** 已完成
 - **题目：** Point It, Strike It: Direction-Conditioned Dynamic Manipulation of Deformable Linear Objects
 - **作者：** Yi Yang, Xiang Fei, Lehong Wang, Zilin Dai, Ruogu Li, Jiting Cai, Liyao Chang, Xinyi Yang, Henry Kou, Ruijie Fu, Lu Li, Howie Choset
 - **单位（据 HTML 版）：** 卡内基梅隆大学机器人研究所（CMU RI）；上海交通大学；哈佛大学 SEAS（Zilin Dai）

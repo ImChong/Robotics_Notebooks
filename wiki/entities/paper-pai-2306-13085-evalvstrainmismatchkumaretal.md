@@ -1,9 +1,8 @@
 ---
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper, paper]
-status: complete
-updated: 2026-09-20
-arxiv: "2306.13085"
+status: draft
+updated: 2026-12-15
 summary: "Methodology paper on why offline metrics mispredict deployed robot performance."
 related:
   - ../entities/awesome-physical-ai-natnew.md
@@ -47,8 +46,7 @@ Methodology paper on why offline metrics mispredict deployed robot performance.
 | 编号 | 109/384 |
 | 分组 | Evaluation Methodology |
 | 来源清单 | natnew |
-| 主链接 | <https://arxiv.org/abs/2306.13085> |
-| arXiv | 2306.13085 |
+| 一手原文 | 待确认 |
 
 ## 核心机制（归纳）
 
@@ -71,7 +69,7 @@ flowchart LR
 ## 评测与指标
 
 - 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2306.13085) 为准。
+- 策展标题未匹配一手原文，评测口径暂无法核对。
 - 横向对照请回到 [技术地图](../overview/awesome-physical-ai-technology-map.md) 同分组条目。
 
 ## 与其他工作对比
@@ -114,11 +112,9 @@ flowchart LR
 - [`sources/repos/awesome-physical-ai-union-catalog.md`](../../sources/repos/awesome-physical-ai-union-catalog.md) — 双清单并集目录
 - [sources/repos/awesome-physical-ai-natnew.md](../../sources/repos/awesome-physical-ai-natnew.md)
 - [sources/repos/awesome-physical-ai-aichr.md](../../sources/repos/awesome-physical-ai-aichr.md)
-- 主链接：<https://arxiv.org/abs/2306.13085>
 - 核对（2026-11-02）：arXiv:2306.13085 实为《Harnessing Mixed Offline Reinforcement Learning Datasets via Trajectory Weighting》(Hong 等, 2023-06-22)，与本页不符，待查（候选 Kumar 等 2109.10813（离线 RL 工作流）主题与「离线指标错误预测部署表现」不完全吻合，未采用）
 
 ## 推荐继续阅读
 
 - [natnew/awesome-physical-ai](https://github.com/natnew/awesome-physical-ai)
 - [aichr/awesome-physical-ai](https://github.com/aichr/awesome-physical-ai)
-- [原文 / 官方入口](https://arxiv.org/abs/2306.13085)

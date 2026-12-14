@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-15
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,8 @@ sources:
 summary: "达妙科技 开源项目 open-dog（工程与工具）：公开达妙OpenDog01四足机器人资料，连接关节电机、机械结构和控制开发。…"
 institutions:
   - dmbots
+original:
+  - ../../sources/repos/open-dog.md
 ---
 
 # open-dog
@@ -44,16 +46,22 @@ institutions:
 | 类别 | 工程与工具 |
 | 官方组织 | https://github.com/dmBots |
 
+## 流程总览
+
+```mermaid
+flowchart LR
+    N0["速度目标与硬件状态"] --> N1["质心 NMPC"]
+    N1["质心 NMPC"] --> N2["全身控制"]
+    N2["全身控制"] --> N3["混合关节命令与 CAN 接口"]
+```
+
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `open-dog` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+按官方 README 分开验收 Gazebo 与实机配置。目标型号 dmgo 的状态读入和命令写出走对应 ROS 硬件接口。真机部署前先在台架检查已有时序图后记录的写入清零行为。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+对应四足原型有 12 个关节。开源说明覆盖 NMPC 和 WBC，同时将 RL 标为后续开放；足端传感缺失时使用实现里的替代逻辑，需检查估计与地面条件的适配。
 
 ## 源码运行时序图
 

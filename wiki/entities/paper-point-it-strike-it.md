@@ -3,7 +3,7 @@ type: entity
 project_id: deformy-rope-strike
 tags: [paper, manipulation, deformable, rope, dynamic-manipulation, flow-matching, simulation, sim2real, cmu, sjtu, harvard]
 status: complete
-updated: 2026-10-12
+updated: 2026-12-15
 arxiv: "2610.09573"
 venue: "arXiv 2026"
 project: https://deformx.github.io/DeformY
@@ -20,9 +20,13 @@ sources:
   - ../../sources/sites/deformy-rope-project.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
 summary: "Point It, Strike It（arXiv:2610.09573）：GPU 绳仿真 DeformX 2.0 + TRACE 数据生成 + 条件流匹配策略 + RECAP 8 次校准，单次挥绳让绳端到达指定 3D 位置与方向；真机三根绳 4D 目标 SR@10 由 50% 升至 79%；无公开代码。"
+original:
+  - ../../sources/papers/point_it_strike_it_arxiv_2610_09573.md
 ---
 
 # Point It, Strike It
+
+## 一句话定义
 
 **Point It, Strike It**（arXiv:2610.09573，CMU 机器人研究所等）研究**单次挥绳击打**：给定绳端目标 3D 位置与到达方向，机械臂一次开环挥动。系统由四部分组成：GPU 绳仿真 DeformX 2.0、数据生成方法 TRACE、条件流匹配策略、以及用 8 次真实挥动校准仿真并修正动作的 RECAP。
 
@@ -33,8 +37,8 @@ summary: "Point It, Strike It（arXiv:2610.09573）：GPU 绳仿真 DeformX 2.0 
 | DLO | Deformable Linear Object | 可变形线状物体，绳、线缆等 |
 | CFM | Conditional Flow Matching | 条件流匹配，生成式策略的训练目标 |
 | CEM | Cross-Entropy Method | 交叉熵采样优化，TRACE 的底层优化器 |
-| TRACE | 论文的数据生成方法（全称原文未展开核实） | 热启动、惩罚弯折与突变的可重复挥动生成 |
-| RECAP | 论文的残差校准策略（全称原文未展开核实） | 用少量真实挥动拟合仿真参数并输出修正动作 |
+| TRACE | Trace-rooted Adaptive Cross-Entropy | 热启动、惩罚弯折与突变的可重复挥动生成 |
+| RECAP | Residual Calibration Policy | 用少量真实挥动拟合仿真参数并输出修正动作 |
 | SR@5 / SR@10 | Success Rate within 5 / 10 cm | 绳端落点距目标不超过 5 / 10 cm 的成功率 |
 
 ## 为什么重要
@@ -98,7 +102,7 @@ CEM 优化 J = L_target + L_spd + L_lim + L_curv；最大归一化损失 ≤1 �
 - **真机 4D 目标**：SR@5 28/28/52%；SR@10 50/51/79%；平均距离 10.6/10.2/5.6 cm；平均角误差 8.2°/8.5°/5.1°。成功要求误差 ≤10° 且沿方向速度至少 1 m/s。Baseline 参照 Wiggle&Go（仿真网络估计参数、不修正动作）。
 - **仿真 5,700 个留出目标**：本文一次采样 73.5% / best-of-64 92.1% / 3.6 cm / 2.4°；朴素 FM 67.9% / 88.9% / 5.3 cm / 3.0°；回归 21.4% / 24.0 cm / 12.4°；最近邻 33.6% / 9.2 cm / 6.4°。
 - **数据生成消融**：CEM+示例覆盖 49.5%、best-of-64 68.5%；TRACE 无示例 96.8%、83.9%；TRACE 98.3%、92.1%。
-- 每根绳每种目标 25 个目标 × 3 次挥动，样本量小，未报告置信区间（原文未报告）。
+- 每根绳、每种目标类型各用 25 个目标，每个目标挥动 3 次。表 II 的 4D 指标还要求方向误差不超过 10°，且沿目标方向的速度至少为 1 m/s。
 
 ## 结论
 

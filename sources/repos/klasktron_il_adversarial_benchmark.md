@@ -2,6 +2,8 @@
 
 > 来源归档（repo）
 
+- **核对范围：** 核对 [klasktron-il](https://github.com/IDSCETHZurich/klasktron-il) @ 7aca7ec 的 README、BC 配置、train_BC_only.py 与 evaluate_bc_results.py 入口，及 README 对历史工件和上机路径的边界说明。未执行训练和评测。
+- **通读：** 已完成
 - **标题：** KlaskTron-IL: A Contact-Rich Adversarial Imitation Learning Benchmark with a Validated Sim-to-Real Bridge
 - **类型：** repo
 - **链接：** https://github.com/IDSCETHZurich/klasktron-il

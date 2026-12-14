@@ -2,6 +2,8 @@
 
 > 来源归档（paper）
 
+- **核对范围：** 通读 [arXiv:2611.03138v1](https://arxiv.org/pdf/2611.03138v1) §I–VI 与附录 A–C，核对 CoreXY 与状态估计、台架执行器辨识、自博弈课程、真机可靠性和人机对局。
+- **通读：** 已完成
 - **标题：** KlaskTron: An Open-Source Platform for Physical Adversarial Multi-Agent RL
 - **类型：** paper
 - **arXiv：** <https://arxiv.org/abs/2611.03138>

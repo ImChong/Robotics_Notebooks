@@ -2,6 +2,8 @@
 
 > 来源归档（ingest · 论文 v3）
 
+- **核对范围：** 对照 [arXiv:2606.03441v3](https://arxiv.org/html/2606.03441v3) 全文 §I–V，补接既有两阶段训练、视觉缺测补偿、主动感知消融、真机 Table II 与代码发布边界的阅读记录。
+- **通读：** 已完成
 - **类型：** paper / aerial robotics / visual control / reinforcement learning
 - **版本：** arXiv:2606.03441v3，2026-09-19
 - **作者（v3）：** Zihong Lu, Zongzhuo Liu, Huaxu Li, Yitao Zeng, Jinqiang Cui, Jie Mei, Youmin Gong, U Kei Cheang, Boyu Zhou

@@ -1,0 +1,171 @@
+页面	起始健康度	本次实测	待补项	证据或待核查点	对应记录
+wiki/concepts/dexterous-hand-payload-core-metrics.md	2/3	2/3	原文未通读	作者原文返回 HTTP 403，现有归档明确未获可核验全文；保留来源且不标通读：https://mp.weixin.qq.com/s/NpZV3edmsoHA65-PjTdLYA	remaining-331-health-2026-12-12.tsv
+wiki/concepts/electric-motor-fundamentals.md	1/3	1/3	阅读骨架、原文未通读	公众号原链接未取得正文，现存 raw 是单条 32 问占位描述，不足以对照原 FAQ 的内容或范围。	remaining-331-health-2026-12-12.tsv
+wiki/concepts/humanoid-joint-drive-control-framework.md	1/3	1/3	阅读骨架、原文未通读	现有完整一手材料仅覆盖特定 MIT 执行器与部分设备数字，公众号的 FOC／力矩／阻抗周期和故障例目前只有二手摘要。	remaining-331-health-2026-12-12.tsv
+wiki/concepts/joint-torque-sensor-selection.md	1/3	1/3	阅读骨架、原文未通读	作者原文返回 HTTP 403，本地 raw 只有导语和摘录指针，无法证明通读：https://mp.weixin.qq.com/s/_Rs6EmAOlqxzP_rLTppWqQ	remaining-331-health-2026-12-12.tsv
+wiki/concepts/open-source-humanoid-reproduction-gate.md	1/3	1/3	阅读骨架、原文未通读	公众号原发页不可访问，本地归档为短摘录，不能完整核对作者三层复现门禁和工时例据。	remaining-331-health-2026-12-12.tsv
+wiki/concepts/quarter-car-active-suspension-lqr-optimization.md	1/3	1/3	阅读骨架、原文未通读	公众号归档仅列结构与部分 RMS 数值；没有完整 MWORKS 模型、限值与仿真工况，同名四分之一车论文不能替代此案例。	remaining-331-health-2026-12-12.tsv
+wiki/methods/contact-net.md	1/3	1/3	阅读骨架、原文未通读	所引 Qin 2020《ContactNet: Weakly Supervised Learning of Grasping Surfaces》未找到可确认出版记录或作者原文；公开的 Bratta 等 ContactNet（UR 2024）是足式多接触规划，不是本节点的点云抓取。现有 perception.md 归档不等于该原文。	remaining-331-health-2026-12-12.tsv
+wiki/methods/two-phase-cfd-volume-of-fluid.md	2/3	2/3	原文未通读、status 未 complete	公众号留存正文止于 §6.1；Wiley 10.1002/fld.1934 的开放全文尚未定位。	—
+wiki/comparisons/acp-supermimic-php.md	1/3	1/3	阅读骨架、原文未通读、status 未 complete	现为截图草稿；三项工作比较涉及不同任务、数据和成功定义，尚未完整核验三个同版论文和窗口配置。	remaining-331-health-2026-12-12.tsv
+wiki/comparisons/locomotion-rl-vs-manipulation-learning-stack.md	1/3	1/3	阅读骨架、原文未通读	公众号原刊本次访问不可用，存档仅保留选型整理；未拿到深蓝具身智能第 12 篇完整正文。	remaining-331-health-2026-12-12.tsv
+wiki/comparisons/second-order-optimizers.md	1/3	1/3	阅读骨架、原文未通读	数值优化归档为 MVP 摘要；关联课程原档是未完成的大纲，未获得相关作者原文的完整组合。	remaining-331-health-2026-12-12.tsv
+wiki/comparisons/self-improving-agents-embodied-lifelong-learning.md	1/3	1/3	阅读骨架、原文未通读	现有比较档只记录摘要和项目页，不涵盖各项代码、策略、记忆等更新机制的一手全文。	remaining-331-health-2026-12-12.tsv
+wiki/overview/ame-1-to-ame-2-technology-map.md	1/3	1/3	阅读骨架、原文未通读	公众号原文的仓内快照只有 29 行基本信息表与 7 条要点，无法核对完整文章正文及系统对照的限定条件。	remaining-331-health-2026-12-12.tsv
+wiki/overview/collab-wm-12-papers-technology-map.md	2/3	2/3	原文未通读	原刊返回 Site Unavailable；本地 raw 仅有 13 行占位且正文带省略号。 一手入口：https://mp.weixin.qq.com/s/ZYnIkrJ-9H5KQw2z-AT0qQ	remaining-331-health-2026-12-12.tsv
+wiki/overview/contact-rich-sim-10-papers-technology-map.md	2/3	2/3	原文未通读	原始抓取文件只有 5 行元信息；无法将策展摘录及单篇论文当作该盘点全文。	remaining-331-health-2026-12-12.tsv
+wiki/overview/contact-wm-10-papers-technology-map.md	2/3	2/3	原文未通读	原始抓取文件只有 5 行元信息，没有作者原发正文；无法核对原发文章交叉分类。	remaining-331-health-2026-12-12.tsv
+wiki/overview/deep-rl-off-on-policy-evolution.md	1/3	1/3	阅读骨架、原文未通读	PinkRobot 原发 https://mp.weixin.qq.com/s/gfL23ksN1FeXNTp5kpUpsw 无法取得；站内归档明确「归纳，非全文」，PPO/SAC 分论文不能替代这篇特定演进文章。	remaining-331-health-2026-12-12.tsv
+wiki/overview/embodied-13-papers-technology-map.md	1/3	1/3	阅读骨架、原文未通读	原刊返回 Site Unavailable；本地 raw 只有标题并指向结构化摘要。ForgetMimic 或 DAVIS 的论文不等于完整 13 篇策展原稿。 一手入口：https://mp.weixin.qq.com/s/4QpQgKEw7BnLFzhG-05uzg	remaining-331-health-2026-12-12.tsv
+wiki/overview/embodied-ai-guide-wechat-album-curator.md	1/3	1/3	阅读骨架、原文未通读	专辑原始档案是五篇的链接与归纳摘要，部分旧标记有通读，但目前无法证明五篇原稿全链覆盖；项目仓库是同行资源，并非五篇发布原文。 一手入口：https://github.com/TianxingChen/Embodied-AI-Guide	remaining-331-health-2026-12-12.tsv
+wiki/overview/embodied-frontier-algorithms-technology-map.md	2/3	2/3	原文未通读	原始落盘是 5 行占位，博客归档只有 36 项节点映射，不能证明文章通读。	remaining-331-health-2026-12-12.tsv
+wiki/overview/embodied-research-12-papers-recover-wam-technology-map.md	1/3	1/3	阅读骨架、原文未通读	仅作者文章目录与归纳：没有保存原发 12 篇盘点正文，不能当作已通读。	remaining-331-health-2026-12-12.tsv
+wiki/overview/embodied-research-12-papers-technology-map.md	1/3	1/3	阅读骨架、原文未通读	原刊返回 Site Unavailable；本地 raw 只有 6 行占位与摘要指针。 一手入口：https://mp.weixin.qq.com/s/QltZwX6nm9x6rMc5zspjFQ	remaining-331-health-2026-12-12.tsv
+wiki/overview/embodied-resources-reliability-9-papers-technology-map.md	1/3	1/3	阅读骨架、原文未通读	作者原文返回 HTTP 403，本地 raw 明标「正文（归纳保留）」而非原文全文：https://mp.weixin.qq.com/s/LOvIa6vyWVntc8_UPzHAkg	remaining-331-health-2026-12-12.tsv
+wiki/overview/embodied-simulators-series-technology-map.md	1/3	1/3	阅读骨架、原文未通读	原作者总览的抓取明确丢失星标维度对照表，正文为结构化摘录，不以不同平台官方文档代替整篇横评。	remaining-331-health-2026-12-12.tsv
+wiki/overview/gwm-closed-loop-5-papers-technology-map.md	1/3	1/3	阅读骨架、原文未通读	仓内公众号原始快照正文明确为节选（18 行）；不能以五篇链接或各自摘要替代策展原文。	remaining-331-health-2026-12-12.tsv
+wiki/overview/karpathy-asd-ste100-llm-outputs.md	1/3	1/3	阅读骨架、原文未通读	已有 ASD-STE100 标准一手资料；本页还导读 Karpathy 原帖与机器之心文章，需核对原发范围。	—
+wiki/overview/mimic-control-evolution-lineage.md	1/3	1/3	阅读骨架、原文未通读	PinkRobot 原发 https://mp.weixin.qq.com/s/SEBbND3AJiPU-8hrw2aiBw 无法取得；站内现有非全文摘编，DeepMimic 与 BeyondMimic 各自材料不替代该七代策展原稿。	remaining-331-health-2026-12-12.tsv
+wiki/overview/modern-robotics-wechat-principles-series.md	2/3	2/3	原文未通读	现有专辑原始快照是十篇索引，尚未逐篇取得并核对同一版全文；不能用 Modern Robotics 教材替代公众号专辑。	remaining-331-health-2026-12-12.tsv
+wiki/overview/open-source-reproducibility-9-papers-technology-map.md	1/3	1/3	阅读骨架、原文未通读	虽有 2.2 KB 原始档案，内容只有开头、速览和 9 条链接，末尾指向提炼摘要，不能确认覆盖原文逐条正文。 一手入口：https://mp.weixin.qq.com/s/IDeWoG3ykIlyPJJcYpPLhg	remaining-331-health-2026-12-12.tsv
+wiki/overview/quadruped-vln-embodied-workshop.md	2/3	2/3	原文未通读	原始课程仅有截图整理和课表；没有完整教学讲义/演示，原档标未完成。	remaining-331-health-2026-12-12.tsv
+wiki/overview/retargeting-vs-general-tracking-speedup-2026-11.md	1/3	1/3	阅读骨架、原文未通读	站内归档明示未通读文章涉及的 16 份全文，仅核对摘要页及代码入口；未发现所述公众号完整版。	remaining-331-health-2026-12-12.tsv
+wiki/overview/robot-open-source-wechat-issue01-curator.md	2/3	2/3	原文未通读	原刊返回 Site Unavailable，仓库现有策展摘要与机器人项目的一手链接不能替代第 01 期全文。 一手入口：https://mp.weixin.qq.com/s/3mF9a5Iuk7-WMg4-jCfBtA	remaining-331-health-2026-12-12.tsv
+wiki/overview/senlanke-weekly-2026-09-14-18-technology-map.md	1/3	1/3	阅读骨架、原文未通读	两篇原始落盘各仅 9 行元信息；公众号访问未得完整正文。	remaining-331-health-2026-12-12.tsv
+wiki/overview/senlanke-weekly-2026-09-21-25-technology-map.md	1/3	1/3	阅读骨架、原文未通读	人形四足篇有 444 行原始归档，但同页要求的 Manipulation 15 篇原始落盘只有 5 行，未获该篇全文。	remaining-331-health-2026-12-12.tsv
+wiki/overview/senlanke-weekly-2026-10-19-23-humanoid-quadruped-technology-map.md	1/3	1/3	阅读骨架、原文未通读	访问原刊返回 Site Unavailable；站内只有 39 项索引，未获完整原刊。 一手入口：https://mp.weixin.qq.com/s/DBARqsgZl-RdP1LYvAS2rA	remaining-331-health-2026-12-12.tsv
+wiki/overview/senlanke-weekly-2026-10-26-30-humanoid-quadruped-technology-map.md	1/3	1/3	阅读骨架、原文未通读	访问原刊返回 Site Unavailable；站内只有 33 项索引，未获完整原刊。 一手入口：https://mp.weixin.qq.com/s/eNLudfSs4fI_9YEiBojtJQ	remaining-331-health-2026-12-12.tsv
+wiki/overview/vision-3d-perception-reconstruction.md	1/3	1/3	阅读骨架、原文未通读、status 未 complete	90 条独立一手链接仅初编且各来源明确未完成，地图处于草稿；不以几个样本总代替整个视觉研究地图。	remaining-331-health-2026-12-12.tsv
+wiki/overview/vla-evolution-lineage.md	1/3	1/3	阅读骨架、原文未通读	PinkRobot 原发 https://mp.weixin.qq.com/s/w2QP2RXmpA5juqUjyd0tsQ 无法取得；仓内归纳非全文，Figure 公告只覆盖一个旁证而非同篇作者稿。	remaining-331-health-2026-12-12.tsv
+wiki/overview/vla-tamp-planning-11-papers-technology-map.md	1/3	1/3	阅读骨架、原文未通读	原始抓取文件只有页眉/链接/备注，归档仅 11 项摘要；未得作者原发正文。	remaining-331-health-2026-12-12.tsv
+wiki/overview/vla-weekly-trends-2026-08-10-part2-technology-map.md	1/3	1/3	阅读骨架、原文未通读	第二篇原始抓取文件只有 5 行标题、链接及抓取备注；不能以二级摘要代替原文。	remaining-331-health-2026-12-12.tsv
+wiki/overview/vla-weekly-trends-2026-08-10-part3-technology-map.md	1/3	1/3	阅读骨架、原文未通读	第三篇原刊返回 Site Unavailable；本地 raw 仅 10 行并指向整理后索引。第一篇的完整原文不能替代第三篇。 一手入口：https://mp.weixin.qq.com/s/YangjxIBI8830OtlBBn61g	remaining-331-health-2026-12-12.tsv
+wiki/overview/vla-weekly-trends-2026-08-10-part4-technology-map.md	2/3	2/3	原文未通读	第四篇原始抓取只有 5 行元信息，不能挪用同系列第一篇/第二篇全文。	remaining-331-health-2026-12-12.tsv
+wiki/overview/vlm-manipulation-11-papers-technology-map.md	2/3	2/3	原文未通读	原刊返回 Site Unavailable；仓库只有 11 项结构化摘录，未找到该篇原始正文。 一手入口：https://mp.weixin.qq.com/s/nVdJLZxEXzWSfkKohM7mxg	remaining-331-health-2026-12-12.tsv
+wiki/overview/zhixing-microduck-primer-part1-zero-hardware-start.md	2/3	2/3	原文未通读	仓内为公众号导读与相邻合集，只有厂商 Microduck 的不同文本，迟未找到这篇 Part 1 完整原文。	remaining-331-health-2026-12-12.tsv
+wiki/overview/zhixing-microduck-primer-part2-play-without-code.md	2/3	2/3	原文未通读	第 2 篇体验只保留专辑入口和整理稿；找到的是第 4 篇原始落盘，不能作为本篇的全文。	remaining-331-health-2026-12-12.tsv
+wiki/overview/zhixing-microduck-primer-part3a-cloud-gpu-ppo-training.md	2/3	2/3	原文未通读	第 3 篇上部云训练只保留专辑入口和整理稿；找到的是第 4 篇原始落盘，不能作为本篇的全文。	remaining-331-health-2026-12-12.tsv
+wiki/overview/zhixing-microduck-primer-part3b-ppo-logs-onnx-export.md	2/3	2/3	原文未通读	第 3 篇下部导出只保留专辑入口和整理稿；找到的是第 4 篇原始落盘，不能作为本篇的全文。	remaining-331-health-2026-12-12.tsv
+wiki/queries/foundation-policy-for-humanoids.md	2/3	2/3	原文未通读	当前 rl_foundation_models 仅论文索引；可定位 RT-2 等独立原论文，但不足以完整核实本页的桌面、双臂、行走与全身多机体的对照及演示量阈值。	remaining-331-health-2026-12-12.tsv
+wiki/queries/humanoid-contact-character-control-guide.md	2/3	2/3	原文未通读	现有来源是二手飞书摘要与文件名，未获得能对应 GentleHumanoid、HTD、CLAW、Being-H07、OLAF、HiPAN、Zest 与 EFGCL 路线的整套一手证据；保留原评分。	remaining-331-health-2026-12-12.tsv
+wiki/queries/humanoid-voice-interaction-pipeline.md	2/3	2/3	原文未通读	第 8.2 节官方课页正文返回「请先登录」，未获得完整课程视频、讲义及实践材料：https://www.shenlanxueyuan.com/course/802/task/33927/show	remaining-331-health-2026-12-12.tsv
+wiki/queries/numerical-optimization-method-selection.md	2/3	2/3	原文未通读	Holland 与 Koza 的作者原文已分别有记录；PSO 文档混合不完整原稿与后续实现，数值优化课程只确认大纲，相关分支尚不能按同一范围标全。	remaining-331-health-2026-12-12.tsv
+wiki/queries/optimization-software-selection.md	2/3	2/3	原文未通读	课程 5.4 在当前来源只有「优化软件资源」标题，归档明示没有正式课程视频、讲义和代码。OSQP 与 acados 正式文档仅复核两个分支，不能代替整份多工具选型比较的一手基础。	remaining-331-health-2026-12-12.tsv
+wiki/entities/agibot-skillhand.md	2/3	2/3	原文未通读	现有公开材料据公众号综述，未发现可固定版本的同款 SkillHand 原厂规格或实现正文；不是其他智元手产品的通用名称。	remaining-331-health-2026-12-12.tsv
+wiki/entities/ascend-quadruped.md	2/3	2/3	原文未通读	交接及历史记录中官方仓链接返回 404；需核对迁移地址或作者版本。	—
+wiki/entities/cai-aa-freecad-automation-skill.md	2/3	2/3	原文未通读	本轮 git clone 返回 Repository not found；既有 README 和读码证据需按旧固定提交重新取得。	—
+wiki/entities/cloudflare-security-audit-skill.md	1/3	1/3	阅读骨架、原文未通读	现有原文的重点是代理化漏洞发现和可复用多阶段审计工作流；本批不展开该实现、复现实验或升级此页，保留原评分。	remaining-331-health-2026-12-12.tsv
+wiki/entities/cn-os-bipedal-robot.md	2/3	3/3	—	实测满分；正文已接入一手归档。	—
+wiki/entities/cn-os-jaka-lumi.md	2/3	3/3	—	实测满分；正文已接入一手归档。	—
+wiki/entities/cn-os-linkerhand-sim.md	2/3	2/3	原文未通读、status 未 complete	本轮官方公开仓地址返回 Repository not found；待查是否迁移或可取得旧固定提交。	—
+wiki/entities/cn-os-mechanical-arm-5-0-python.md	2/3	3/3	—	实测满分；正文已接入一手归档。	—
+wiki/entities/cn-os-mobile-aloha-sim.md	2/3	3/3	—	实测满分；正文已接入一手归档。	—
+wiki/entities/cn-os-open-dog.md	2/3	3/3	—	实测满分；正文已接入一手归档。	—
+wiki/entities/cn-os-roban-model-and-sim.md	2/3	3/3	—	实测满分；正文已接入一手归档。	—
+wiki/entities/dbhl-whole-body-loco.md	2/3	2/3	原文未通读、status 未 complete	官方项目确认 arXiv:2502.17219，库内已有同一论文正式详情 paper-notebook-humanoid-whole-body-locomotion-on-narrow-terrain；项目端仍 Code Coming Soon，未发现独立发布的可审计对象。	remaining-331-health-2026-12-12.tsv
+wiki/entities/ethercat-virtual-slave-sim.md	2/3	2/3	原文未通读	现有公众号原文已核对；页内两项具体实现仍缺各自可确认的官方入口。	—
+wiki/entities/holoboxing.md	1/3	1/3	阅读骨架、原文未通读	已获取 arXiv:2610.32909 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/human-body-and-accessories-dataset.md	2/3	2/3	原文未通读	数据集当前主卡和旧版镜像均未提供可核对的完整项目卡；平台通用文档不能确认此数据划分、各类数量与许可。	remaining-331-health-2026-12-12.tsv
+wiki/entities/motioncode.md	2/3	2/3	原文未通读	官网业务页可阅，未获运动数据字段、导出格式或可复核交付材料；延续明确缺口。	remaining-331-health-2026-12-12.tsv
+wiki/entities/nexus-humanoid.md	2/3	2/3	原文未通读、status 未 complete	旧节点指向同一 2609.39000 及同一项目主页；独立 canonical 为 wiki/entities/paper-nexus-terrain-adaptive-teleoperation.md，保留、不重复抬分。	remaining-331-health-2026-12-12.tsv
+wiki/entities/ouscar-ou-autostar.md	2/3	2/3	原文未通读、status 未 complete	官方预览 README 存在，但核心构建由 Windows 二进制提供，无法核对 STAR-CCM+ 操作执行链；维持既有证据边界。	remaining-331-health-2026-12-12.tsv
+wiki/entities/painode-176-attentionbasedmapencodingforgen.md	1/3	1/3	阅读骨架、原文未通读	同 DOI/全文已有独立 canonical paper-ame-attention-based-map-encoding（arXiv 2506.09588）；不将索引映射页作为第二论文节点提分。	remaining-331-health-2026-12-12.tsv
+wiki/entities/painode-332-eurekanvidia.md	1/3	1/3	阅读骨架、原文未通读	已获取 arXiv:2310.12931 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-aff-a-visual-affordance-reasoning-network-based-on-graph-att.md	2/3	2/3	原文未通读	IEEE 9978423 可定位题录/摘要，馆外未找到作者公开全文；图注意力的其它视觉推理论文不能当作 VAR-Net 正文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-aff-hierarchical-transformer-for-visual-affordance-understan.md	2/3	2/3	原文未通读	Murdoch 与 Edith Cowan 大学题录和作者数据入口可核对，没取得可达的 IROS 同版全文；数据页不能替代该论文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-aff-learning-affordance-space-in-physical-world-for-vision-b.md	2/3	2/3	原文未通读	IEEE 9196783 和索引能核对题名，未获作者版全文；相关实机可供性文章不是同一 ASPN。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-aff-object-affordance-detection-with-boundary-preserving-net.md	2/3	2/3	原文未通读	Springer DOI 10.1007/s00521-022-07446-4 与题名匹配，但检索所得为摘要/索引；同名 Boundary-Preserving Mask R-CNN 的 CVPR 文不是该机器人抓取工作。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-aff-object-affordance-detection-with-relationship-aware-netw.md	2/3	2/3	原文未通读	可定位出版社 DOI 10.1007/s00521-019-04336-0 和公开作者记录，未取得同篇正文；不把关系感知网络的不同论文当替代。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-aff-roboafford-a-dataset-and-benchmark-for-enhancing-object.md	2/3	2/3	原文未通读	作者项目页核对正确 DOI 为 10.1145/3746027.3758209；ACM PDF 返回 403，尚未取得 RoboAfford 原版全文。项目页的 RoboAfford++ 为独立论文。	—
+wiki/entities/paper-aff-visual-affordance-detection-using-an-efficient-attention.md	2/3	2/3	原文未通读	ScienceDirect PII S0925231221000278 对应本题但出版全文不可访问，所见转载只给摘要或购买入口。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-ai-scientists-last-exam.md	2/3	2/3	原文未通读	既有 GitHub 论文 PDF 原路径和发布 API 返回 404，待查仓库迁移后的论文版本。	—
+wiki/entities/paper-as-006-dynamic-modeling-for-reinforcement-learning-with.md	2/3	2/3	原文未通读	可定位 ICANN 2024 的 Yu 等人题录，但开放检索仅返回书目或 Springer 章节入口，未获同版全文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-as-007-dynamic-collaborative-optimization-of-end-to-end.md	2/3	2/3	原文未通读	ScienceDirect PII S0140366423000543 题名匹配，预览不含完整模型和实验；未找到作者同版公开稿。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-as-016-utilizing-reinforcement-learning-to-autonomously.md	2/3	2/3	原文未通读	可定位 2020 IEEE Aerospace Conference 目录与论文摘要；JPL 演示会议记录、另一篇 Autonomous Delay Tolerant Network Management 或引用它的论文不等于本篇全文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-as-038-sim-to-real-visual-grasping-via-state-representa.md	2/3	2/3	原文未通读	IEEE ICRA 9561302 与作者可确认，但目录和引文不含原文；未找到开放的会议全文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-as-039-unsupervised-adversarial-domain-adaptation-for-s.md	2/3	2/3	原文未通读	IEEE TIM DOI 10.1109/TIM.2023.3268458 和 KCL 机构书目已核；同名近似 ViTac workshop 全文是另一版本，不能冒充期刊原文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-as-061-longitudinal-vehicle-speed-estimation-for-four-w.md	2/3	2/3	原文未通读	已找到 IEEE 9204583 与 CiNii DOI 书目；未获得原论文的传感器误差、实验和结论全文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-as-082-adaptive-reinforcement-learning-with-llm-augment.md	2/3	2/3	原文未通读	定位 TechRxiv 的 11 页 PDF 引用与作者，但访问只回传开头；不能声称已完整读到实验与结论。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-as-103-a-brief-survey-of-sim2real-methods-for-robot-lea.md	2/3	2/3	原文未通读	Springer 10.1007/978-3-031-04870-8_16 章节与作者出版清单可查；没有核实到完整开放章节。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-as-105-a-survey-of-sim-to-real-transfer-techniques-appl.md	2/3	2/3	原文未通读	第一作者官方页提供的 PDF 仍指向 IEEE 9552429；未取得全文，较新的其他 Sim2Real survey 不是该文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-as-108-parallel-learning-overview-and-perspective-for-c.md	2/3	2/3	原文未通读	出版方确认 DOI 10.1109/JAS.2023.123375 与 pp.603–631，但可读 HTML 只见摘要和参考文献；未核对完整正文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-autane-autonomous-crane.md	2/3	2/3	原文未通读、status 未 complete	AAAS 页面在摘要后要求订阅，只开放补充、机构新闻和 PubMed 摘要；不能用补充材料冒充正文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-autobio-plus-lab-dexterous-benchmark.md	2/3	2/3	原文未通读	已获取 arXiv:2610.13643 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-bioagent.md	1/3	1/3	阅读骨架、原文未通读	已获取 arXiv:2610.41383 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-bioimpedance-eim-wearable-myography.md	2/3	2/3	原文未通读	Science Robotics DOI 页面提供摘要、补充图和访问提示；作者 Zenodo 数据与图表笔记本不是正文，未取得开放一手全文。 PubMed 42777071 为同题摘要；作者 Zenodo 22044875 明标补充数据，未见同篇完整公开稿。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-bledt-rpc-thesis.md	2/3	2/3	原文未通读	MIT DSpace 已定位 2020 年 160 页学位论文的独立下载入口；还需完成正文和实现章节核对。	—
+wiki/entities/paper-cadet-capability-diagnosis.md	2/3	2/3	原文未通读	已获取 arXiv:2609.38851 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-cl1-biological-neural-platform-kagan-2025.md	2/3	2/3	原文未通读、status 未 complete	节点所指为 Kagan 2025 CL1 平台文章，现有 arXiv 链接实际为另一项 CL API 论文；未将它当原文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-clotho-loose-inertial-garments.md	1/3	1/3	阅读骨架、原文未通读	Cardiff ORCA 确认有 12 MB CC BY 的发表版，但原 PDF 端点本轮未能读取，项目页和 PDF 封面预览不能代替全文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-context-language-models.md	2/3	2/3	原文未通读	已获取 arXiv:2609.37725 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-convergent-binocular-stereo.md	2/3	2/3	原文未通读	已下载的 arXiv:2512.07998 是相关 DIJIT 机器人头论文；需核对 DOI 10.1126/scirobotics.aec7205 对应正式全文。	—
+wiki/entities/paper-cortical-knowledge-word-learning.md	1/3	1/3	阅读骨架、原文未通读	Nature 官网正文端点未取得完整页面；PMC 的 PMC13376883 触发访问检查，补充 PDF 不视为正文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-data-augmented-adaptive-oscillators.md	2/3	2/3	原文未通读、status 未 complete	Portsmouth Research Portal 和 IEEE DOI 10.1109/TRO.2026.3742234 核实同篇题名、作者及摘要，但目录未提供可访问作者稿，未取得正文验证。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-dsgn.md	1/3	1/3	阅读骨架、原文未通读	已获取 arXiv:2610.34084 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-dtap-agent-safety-evaluation.md	2/3	2/3	原文未通读	已获取 arXiv:2605.04808 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-equivariant-attention-trade-offs.md	2/3	2/3	原文未通读	已获取 arXiv:2608.30417 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-evosteer.md	2/3	2/3	原文未通读	已获取 arXiv:2609.38661 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-ghosttac.md	1/3	1/3	阅读骨架、原文未通读	已获取 arXiv:2608.20817 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-gnn-transformer-escalator-anomaly.md	2/3	2/3	原文未通读	ACM DOI 和会议目录书目一致，公开入口本次没有取得该论文完整 PDF 正文；保留原分。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-ha-liu-multiple-contact-fall-planning.md	1/3	3/3	—	实测满分；正文已接入一手归档。	—
+wiki/entities/paper-human-superior-colliculus-predictive-7t.md	1/3	1/3	阅读骨架、原文未通读、status 未 complete	期刊正版正文已有公开来源，但既有草稿所需必要补充材料及部分分析链未全部复核，不解除 draft 封顶。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-humanoidumi.md	2/3	2/3	原文未通读	arXiv 最新版本为撤稿通知；未发现替代的同题正式发布版本。	—
+wiki/entities/paper-khosla-robot-dynamics-parameter-identification-1985.md	1/3	1/3	阅读骨架、原文未通读	CMU 官方档案确认 CDC 1985 pp. 1754–1760，但仅给摘要；网上作者 PDF 是后来扩展的 24 页《An Algorithm to Estimate Manipulator Dynamics Parameters》，不是本条的会议全文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-klasktron-il-adversarial-benchmark.md	1/3	3/3	—	实测满分；正文已接入一手归档。	—
+wiki/entities/paper-klasktron.md	1/3	3/3	—	实测满分；正文已接入一手归档。	—
+wiki/entities/paper-lcms2yield.md	2/3	2/3	原文未通读	出版物主要是自动化湿实验反应产率及化学优化；保留高层索引，不补具体反应、配方或闭环操作，不将未覆盖范围记为满分。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-loco-manip-161-126-n126.md	1/3	1/3	阅读骨架、原文未通读	Stanford 项目页上的 arXiv:2508.03068 与已有 Paper Notebooks 实体对应。旧清单页需要迁移入链和详情别名，避免重复计为两篇。	—
+wiki/entities/paper-mend.md	1/3	3/3	—	实测满分；正文已接入一手归档。	—
+wiki/entities/paper-multilinguality-hybrid-attention.md	2/3	2/3	原文未通读	已获取 arXiv:2609.35378 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-multimodal-legged-aerial-robot-sccm.md	1/3	3/3	—	实测满分；正文已接入一手归档。	—
+wiki/entities/paper-nakamura-hanafusa-singularity-robust-ik.md	2/3	2/3	原文未通读、status 未 complete	本次仅复验健康度，尚未完成一手资料核查。	sources/papers/nakamura-hanafusa-singularity-robust-ik.md
+wiki/entities/paper-notebook-unitree-h1-whitepaper.md	2/3	2/3	原文未通读	Paper Notebooks 深读笔记链接返回 404；宇树硬件规格页可访问，未取得条目标题所指的白皮书全文。	—
+wiki/entities/paper-np-throw.md	1/3	1/3	阅读骨架、原文未通读	已获取 arXiv:2609.00771 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-openflyv2.md	1/3	2/3	原文未通读、status 未 complete	已读 arXiv:2610.39287v3 正文及新仓评测入口；待核对正文引用的 S1–S7 和逐试验数据。	—
+wiki/entities/paper-osreward.md	2/3	2/3	原文未通读	已获取 arXiv:2607.28609 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-padp-projection-legged-loco-manipulation.md	2/3	2/3	原文未通读	IEEE Xplore 11692614 与 DOI 10.1109/LRA.2026.3734869 可核实 PADP 正确论文及摘要，未取到同篇公开正文；不替换为此前错配的 arXiv。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-pai-1909-11652-learningagileflightinthewild.md	1/3	1/3	阅读骨架、原文未通读	已获取 arXiv:2110.05113 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-pai-2003-01197-realisticadversarialdrivingwange.md	1/3	3/3	—	实测满分；正文已接入一手归档。	—
+wiki/entities/paper-pai-2306-13085-evalvstrainmismatchkumaretal.md	1/3	1/3	阅读骨架、原文未通读、status 未 complete	arXiv:2306.13085 实为 Harnessing Mixed Offline Reinforcement Learning Datasets via Trajectory Weighting，原策展题名尚无已确认的对应原文。	—
+wiki/entities/paper-pai-2308-13247-verifiablereinforcementlearningde.md	1/3	1/3	阅读骨架、原文未通读、status 未 complete	arXiv:2308.13247 实为 Oligomorphic groups, categories of partial bijections, and ultrahomogeneous cubic spaces over finite fields，原策展题名尚无已确认的对应原文。	—
+wiki/entities/paper-pai-2312-08591-robotlearningsurvey.md	1/3	1/3	阅读骨架、原文未通读、status 未 complete	arXiv:2312.08591 实为 Joint2Human: High-quality 3D Human Generation via Compact Spherical Embedding of 3D Joints，原策展题名尚无已确认的对应原文。	—
+wiki/entities/paper-parallel-attention-myoelectric-gesture-recognition.md	2/3	2/3	原文未通读	Springer DOI 10.1007/s42235-026-01012-7 明示订阅预览，只能读摘要、图索引和引文；未找到授权作者全文，无法复核完整采样协议。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-perchrl-2606-03441.md	1/3	3/3	—	实测满分；正文已接入一手归档。	—
+wiki/entities/paper-periodic-weak-spots.md	2/3	2/3	原文未通读	已获取 arXiv:2609.36322 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-phantomtac.md	1/3	1/3	阅读骨架、原文未通读	已获取 arXiv:2610.26174 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-point-it-strike-it.md	1/3	3/3	—	实测满分；正文已接入一手归档。	—
+wiki/entities/paper-robust-autonomous-navigation-mini-cheetah-vision.md	2/3	2/3	原文未通读	MIT Biomimetics Lab 期刊目录及 DOI 10.1109/IROS45743.2020.9340701 仅核实会议记录与摘要；MIT DSpace 1227275302-MIT.pdf 是 Dudzik 的相关学位论文，不是同篇 8 页 IROS 版本。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-sa-ego-008-privacy-and-ethical-challenges-in-egocentric-dat.md	2/3	2/3	原文未通读	节点只指 Indian Express 首页，检索未找到该标题可固定的原始稿；现有清单短摘不等于对应文章正文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-sa-ego-009-smart-glasses-and-gdpr-europe-s-regulatory-crack.md	2/3	2/3	原文未通读	节点只指 GDPRLocal 首页，检索未发现同一标题、可定版的官方正文；不以其它智能眼镜合规说明替代。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-sa-ego-054-ego-pmove-prompt-aware-mixture-of-view-experts-n.md	2/3	3/3	—	实测满分；正文已接入一手归档。	—
+wiki/entities/paper-sa-ego-175-d3net-dual-path-decoupling-distillation-for-adap.md	2/3	2/3	原文未通读	IEEE 11324280 能确认论文身份，检索仅发现摘要或需请求全文入口，未取得作者的可核验全文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-sa-ego-241-generalizable-dynamic-radiance-field-in-egocentr.md	2/3	2/3	原文未通读	交接实测 OpenReview 访问验证。未取得与页内标题一致的作者版全文。	—
+wiki/entities/paper-sa-ego-249-first-person-vision.md	2/3	2/3	原文未通读	IEEE 6232429 的题名与元信息可核对，现有资料没有相同版本的完整正文，不能将一般第一视角综述替代。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-sae-lane-change-dqn-2022.md	2/3	2/3	原文未通读、status 未 complete	SAE 10.4271/2022-01-0084 正式入口需订阅，未取得可校验的同题完整开放稿；不以摘要数字代替。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-self-evolving-wam-futuring.md	1/3	1/3	阅读骨架、原文未通读	HTTP 返回站点壳，未完成对动态页面内报告正文和评测的核对。	—
+wiki/entities/paper-silent-sabotage.md	1/3	1/3	阅读骨架、原文未通读	已获取 arXiv:2609.26184 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-smelt.md	2/3	3/3	—	实测满分；正文已接入一手归档。	—
+wiki/entities/paper-subcentimeter-pipeline-inspection-robot.md	2/3	2/3	原文未通读	Science Robotics 原刊 PDF 未取得；清华实验室发布与 PubMed 题录只核实身份和总体结果，不能替代 10.1126/scirobotics.abm8597 全文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-superdyno.md	1/3	1/3	阅读骨架、原文未通读	OpenReview PDF 本轮返回 HTTP 403；已记录项目页入口，尚未取得论文全文。	—
+wiki/entities/paper-tacslim-multifunctional-tactile-gripper.md	2/3	2/3	原文未通读、status 未 complete	已核实 IJRR 原刊 DOI 与 Bristol 机构页同一工作；可访问入口仅够核对摘要或题录，暂未取得正文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-tapdreamer-adversarial-patches-wam.md	1/3	1/3	阅读骨架、原文未通读	已获取 arXiv:2610.06814 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-tf8-reaction-force-sea-prosthesis.md	2/3	2/3	原文未通读	MIT DSpace 已核实 DOI 对应作者稿及 PDF 记录，但 PDF 正文下载/内容入口当前不可读取；未把项目页或学位论文当成该文全文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-through-human-eyes-humanoid-acceptance.md	2/3	2/3	原文未通读、status 未 complete	原版 10.1126/scirobotics.aek1050 仅找到 PubMed 摘要与波茨坦大学官方介绍，未取得同版全文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-transformer-gnn-highway-traffic-forecasting.md	2/3	2/3	原文未通读、status 未 complete	出版社标称提供完整文章，但正文打开遇到 Imperva 人机校验，未通过其他官方路线读到全文；保留 DOI 摘要核查。	remaining-331-health-2026-12-12.tsv
+wiki/entities/paper-trapvla.md	1/3	1/3	阅读骨架、原文未通读	已获取 arXiv:2608.26578 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-ultrabert.md	2/3	3/3	—	实测满分；正文已接入一手归档。	—
+wiki/entities/paper-unitexture-vla-adversarial.md	1/3	1/3	阅读骨架、原文未通读	已获取 arXiv:2608.13453 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-wetrobo.md	1/3	1/3	阅读骨架、原文未通读	已获取 arXiv:2609.18435 的公开论文文本，正文、必要附录或官方实现的逐项核对仍待完成。	—
+wiki/entities/paper-world-model-consultation-study.md	1/3	1/3	阅读骨架、原文未通读	现行仓库根目录已无历史 paper.pdf 文件，公开目录仍可访问；待核对新版论文入口与复现脚本。	—
+wiki/entities/paper-zhu-howe-halbach-pm-machines-review.md	1/3	1/3	阅读骨架、原文未通读	公开 PDF 指向 Halbach 原典，待核对 DOI 10.1049/ip-epa:20010479 的 Zhu 与 Howe 同题综述全文。	—
+wiki/entities/project-camx-camuva.md	2/3	2/3	原文未通读、status 未 complete	公开数据页与匿名站点 README 能核验许可和样本入口，但未找到该研究论文正文及实验附录；不以 CamX 网站替代 CamUVA 论文原文。	remaining-331-health-2026-12-12.tsv
+wiki/entities/pylabrobot.md	2/3	2/3	原文未通读、status 未 complete	论文归档已有通读；项目文档覆盖大量硬件与驱动，既有 original 指向的官方文档还未满足核对范围。	—
+wiki/entities/ros2-ethercat.md	2/3	2/3	原文未通读、status 未 complete	原转载只写 ROS2-ethercat，未给可区分的维护者或仓库，不能随机拿一个 SOEM、IgH 或 ros2_control 封装冒充。	remaining-331-health-2026-12-12.tsv
+wiki/entities/scenario-labs-skills.md	2/3	2/3	原文未通读、status 未 complete	已读顶层文档和部分技能。固定快照的其他技能正文未核完。	—
+wiki/entities/simplex-tetra-1.md	2/3	2/3	原文未通读	直接 HTTP 请求仅返回站点壳；交接记录可读性样本仍需核对完整官方技术报告。	—
+wiki/entities/soem-qt.md	2/3	2/3	原文未通读、status 未 complete	原文章只给出 soem-qt 名称，未定位仓库身份、版本及许可证。检索到 Ethercat-Lab、DynamicxEcatTool 与官方 SOEM 库，均不能证明是同一 Qt 封装，不以同类工具替代。	remaining-331-health-2026-12-12.tsv
+wiki/entities/stringman.md	1/3	1/3	阅读骨架、原文未通读、status 未 complete	作者 README 已验证主机与 Pi 分工，但本条既有范围含完整硬件、设备底层和 MCP 路径；目前没有通读设备底层和完整体系，保留草稿。	remaining-331-health-2026-12-12.tsv
+wiki/entities/tencent-hy4.md	1/3	1/3	阅读骨架、原文未通读、status 未 complete	公开预览 README 已核；正式版官网当前没有可读正文，不能将预览权重和微调文档替代正式版一手资料。	remaining-331-health-2026-12-12.tsv
+wiki/entities/unitree-dexterous-hand-services.md	2/3	2/3	原文未通读	已取三套服务仓说明及部分入口。第四套 linker_hand_service 本次 clone 失败，尚未完整核对。	—
+wiki/entities/wheeled-bipedal-robot.md	2/3	2/3	原文未通读	本轮官方仓 clone 返回 Repository not found，需确认是否迁移或取得已有源码所指版本。	—
+wiki/entities/zhaima-common-know-how.md	2/3	2/3	原文未通读	飞书浏览器读取分别卡在加载和文档块提取，已有摘录归档明确未逐段通读。	—

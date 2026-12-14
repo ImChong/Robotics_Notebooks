@@ -9,7 +9,7 @@ tags:
 - project
 - star-group
 status: complete
-updated: 2026-10-06
+updated: 2026-12-15
 arxiv: 2606.03441v3
 venue: Submitted to CoRL 2026
 summary: 两阶段视觉强化学习四旋翼敏捷栖停：先以动力学可行的随机平台运动做状态策略预训练，再用可见性门控观测、EKF可靠度提示和主动感知奖励微调，处理移动倾斜平台上的间歇视觉丢失。
@@ -19,9 +19,13 @@ sources:
 - ../../sources/sites/robotics_star_perchrl.md
 project_id: perchrl
 project: https://robotics-star.com/projects.html
+original:
+  - ../../sources/papers/perchrl_arxiv_2606_03441_v3.md
 ---
 
 # PerchRL
+
+## 一句话定义
 
 **PerchRL: Vision-Based Agile Perching on Inclined Platforms under Rapid and Irregular Motion**（arXiv:2606.03441v3）研究四旋翼仅凭机载视觉，在快速、非规则运动的倾斜平台上完成敏捷接触/栖停。核心难点不是单纯估计目标，而是在视场丢失期间决定何时继续追击、何时机动以重获目标，同时不把已经漂移的状态预测当成可靠观测。
 
@@ -47,16 +51,16 @@ project: https://robotics-star.com/projects.html
 | 版本 | arXiv v3，2026-09-19 修订；cs.RO / cs.LG |
 | 投稿状态 | STAR Group 页面标注 Submitted to CoRL 2026；不是已接收声明 |
 | 论文 | [arXiv:2606.03441v3](https://arxiv.org/abs/2606.03441v3) · [HTML](https://arxiv.org/html/2606.03441v3) · [PDF](https://arxiv.org/pdf/2606.03441v3) |
-| 项目页 | [STAR Group — PerchRL](https://robotics-star.com/projects.html)（独立归档见 [项目详情](#项目资源与工程补充)） |
+| 项目页 | [STAR Group — PerchRL](https://robotics-star.com/projects.html)（独立归档见 [项目详情](#工程实践与项目资源)） |
 | 代码 | 未公开；论文写明 source code will be released |
 
-## 问题设定与主张
+## 为什么重要
 
 目标平台由差速地面车承载，沿快速、非规则轨迹移动，平台面有较大固定倾角。四旋翼相机视场有限，强机动会使平台暂时离开视野。传统“感知—运动预测—约束轨迹优化”依赖准确预测且重规划开销高；早期端到端 RL 又容易记住固定直线/圆形轨迹，并通常把视觉丢失简化成可见性惩罚，缺少估计失效时的可靠性提示。
 
 PerchRL 的核心主张是把可见性作为控制策略显式感知的状态，而不仅是视觉检测器的前端问题：策略既能利用短时运动估计继续进场，也知道这个估计随着失去观测而逐渐不可信，并通过奖励学会兼顾平台追击与视线恢复。
 
-## 方法：两阶段学习管线
+## 核心原理：两阶段学习管线
 
 ```mermaid
 flowchart LR
@@ -118,7 +122,7 @@ Normal-I/Hard-I 是正文重点展示；六个场景的补充细节在论文视�
 | 仅用可见性惩罚的视觉 RL | 惩罚目标离开视野 | EKF 预测、随丢失时间衰减的可靠度和主动感知奖励联合处理缺测 |
 | Raw-image end-to-end | 策略直接消费像素 | 本文策略实际接收上游 detector 的间歇 6-DoF pose，不是像素策略 |
 
-## 贡献与适用边界
+## 局限与适用边界
 
 适用于：需要在移动平台上快速拦截/栖停，平台轨迹难以预先准确建模，且相机视场可能造成短时目标丢失的四旋翼任务。工程上值得借鉴的是“估计状态连续化 + 明示可靠度 + 主动感知 shaping”的组合，以及用时间历史而非固定轨迹记忆提升运动泛化。
 
@@ -139,7 +143,7 @@ ho_t) 是基于丢失时长的置信代理，不等同于经校准的协方差�
 
 PerchRL 把间歇视觉反馈显式纳入策略状态与训练目标：估计器保持输入连续，可靠度信号告诉策略预测何时变得陈旧，主动感知奖励再提供恢复视野的学习信号。仿真与真机结果支持其在本文测试平台上的可行性；Hard 场景 7/10 成功和固定相机/检测器依赖也说明它仍是针对特定视觉栖停系统的验证，而非通用无人机栖停保证。
 
-## 项目资源与工程补充
+## 工程实践与项目资源
 
 ### 项目身份
 
@@ -177,3 +181,7 @@ PerchRL 把间歇视觉反馈显式纳入策略状态与训练目标：估计器
 
 - [论文来源归档](../../sources/papers/perchrl_arxiv_2606_03441_v3.md) — v3 正文方法、训练设置、真机表与局限摘录
 - [STAR Group 官方项目页来源](../../sources/sites/robotics_star_perchrl.md) — 项目页、投稿状态与视频链接
+
+## 推荐继续阅读
+
+- [PerchRL v3](https://arxiv.org/html/2606.03441v3) — 对照 §III-C 与 Table II，区分策略输入的可靠度代理和实验中的感知丢失。

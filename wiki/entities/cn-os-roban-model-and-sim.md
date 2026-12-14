@@ -1,8 +1,8 @@
 ---
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-15
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -13,6 +13,8 @@ sources:
 summary: "乐聚机器人 开源项目 roban_model_and_sim（本体模型资产）：官方仿真环境与模型接入：联调、策略回放与 Sim2Sim 验证…"
 institutions:
   - leju
+original:
+  - ../../sources/repos/roban_model_and_sim.md
 ---
 
 # roban_model_and_sim
@@ -44,16 +46,22 @@ institutions:
 | 类别 | 本体模型资产 |
 | 官方组织 | https://github.com/LejuRobotics |
 
+## 流程总览
+
+```mermaid
+flowchart LR
+    N0["按钮先验位置或 D435 图像"] --> N1["taskNN ROS 任务脚本"]
+    N1["taskNN ROS 任务脚本"] --> N2["lss_roban 运动接口"]
+    N2["lss_roban 运动接口"] --> N3["BodyHub 指令"]
+```
+
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `roban_model_and_sim` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+先在已有 Roban ROS 环境确认 lss_roban 包、BodyHub 及 D435 图像话题。固定位置按键用 task01_press_button.py，视觉位置分支用 task02_press_button.py。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+仓库公开的是比赛脚本。机身模型、ROS 运动库及完整仿真资源需要从其他入口获得。
 
 ## 源码运行时序图
 

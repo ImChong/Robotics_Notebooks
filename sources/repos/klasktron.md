@@ -2,6 +2,8 @@
 
 > 来源归档（repo）
 
+- **核对范围：** 核对 klask_hardware @ c24077c4413a0b61b586b1e765041dc8260e1fd5 的 README、state_estimator_launch.py、state_estimator_node.py、motors_launch.py 与 player.cpp。PLAY 策略入口另见上游 klask_software README。未运行 ROS。
+- **通读：** 已完成
 - **标题：** KlaskTron: An Open-Source Platform for Physical Adversarial Multi-Agent RL
 - **类型：** repo
 - **链接：** https://github.com/IDSCETHZurich/klask_hardware

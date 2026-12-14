@@ -4,9 +4,11 @@
 
 - **标题：** OpenFlyV2: An onboard vision-language-action model for aerial perception and navigation
 - **类型：** paper
+- **核对范围：** 复核 [arXiv v3 正文](https://arxiv.org/pdf/2610.39287v3)、官方项目页、固定提交的仿真评测入口；正文引用的 S1–S7 与逐试验数据文件仍需核对。
+- **通读：** 未完成
 - **arXiv：** <https://arxiv.org/abs/2610.39287>
 - **PDF：** <https://arxiv.org/pdf/2610.39287>
-- **代码：** <https://github.com/Ideal-ljl/AeroBrain>
+- **代码：** <https://github.com/SHAILAB-IPEC/OpenFlyV2>（[原仓](https://github.com/Ideal-ljl/AeroBrain)提供迁移通知）
 - **入库日期：** 2026-10-30
 - **线索来源：** [机器人做错了，奖励为什么还在增加？｜附代码与项目入口](../blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)（具身智能小站，2026-10-30）
 - **一句话说明：** OpenFlyV2 共享视觉语言表征，用运动记忆与动作先验降低机载推理负担。
