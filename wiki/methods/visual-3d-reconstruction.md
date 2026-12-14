@@ -2,13 +2,14 @@
 type: method
 tags: [3d, vision, reconstruction]
 status: complete
-updated: 2026-12-13
+updated: 2026-12-14
 summary: "从图像、视频或深度观测恢复可用于测量、渲染或仿真的三维场景表示。"
 sources:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 original:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 related:
+  - ../entities/paper-grog3d.md
   - ../entities/paper-4danything.md
   - ../entities/paper-4k4world.md
   - ../entities/paper-3dgs-compression-survey.md
@@ -66,6 +67,8 @@ flowchart LR
 镜面、透明、弱纹理和运动物体挑战同视角一致性；可注册相机、低重投影误差和视觉清晰不是几何完整性保证。仿真还需要材质、质量和接触属性。
 
 ## 关联页面
+
+- [Grog3D](../entities/paper-grog3d.md)：用稀疏视图估计点云后补全场景网格，需区分可见几何与生成区域。
 
 - [4DAnything](../entities/paper-4danything.md)：从单目视频分离动态物体的逐帧形变与相机空间放置。
 
