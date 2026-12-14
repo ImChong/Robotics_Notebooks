@@ -4,7 +4,7 @@ project_id: canonmimic
 arxiv: "2612.17317"
 project: https://canonmimic.github.io/
 status: complete
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [paper, humanoid, motion-tracking]
 original:
   - ../../sources/papers/canonmimic_arxiv_2612_17317.md
@@ -48,7 +48,7 @@ flowchart LR
 
 ## 实验与评测
 
-表 II 在 16 种留出仿真机体上测试每种 9,049 条可重定向片段；三种子均值 94.4%，同样用 300 个训练机体的形态条件基线为 69.9%。项目页 98.5% 是八种机体更长训练的单种子结果。
+表 II 在 16 种留出仿真机体上测试每种 9,049 条可重定向片段；三种子均值 94.4%，同样用 300 个训练机体的形态条件基线为 69.9%。项目页 98.5% 是八种机体 × 9,049 段动作（共 72,392 对）、40,000 次更新的单种子结果，与表 II 不是同一实验。浏览器 WebGL 演示加载约 70 MB，仅用于体验仿真，不是公开训练代码或可独立下载的策略发布。
 
 ## 与对照方法比较
 
