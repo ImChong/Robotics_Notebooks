@@ -114,4 +114,4 @@ flowchart LR
 
 ## 延伸阅读
 
-- [The Robotics Data Market](../entities/thedataasset-robotics-data-market.md)：另一位独立经纪人的采集信号与买家分类，英文正文待核，不作为市场报价依据。
+- [The Robotics Data Market](../entities/thedataasset-robotics-data-market.md)：另一位独立经纪人（@TheDataAsset）的六类采集信号阶梯、地区饱和度、五层供给网络与六步履约验收观察；已通读英文原文，仍作为从业者观察对照而非市场报价依据。
