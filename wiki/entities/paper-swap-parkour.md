@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, quadruped, reinforcement-learning, locomotion, perception, parkour, world-model, symmetry, equivariant, rssm, amp, sim2real, zju]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-15
 arxiv: "2606.19928"
 related:
   - ../queries/robot-perception-stack-selection-loop.md
@@ -22,7 +22,7 @@ summary: "SWAP（arXiv:2606.19928）在 RSSM 潜变量世界模型与 Actor-Crit
 original: ../../sources/papers/swap_parkour_arxiv_2606_19928.md
 ---
 
-# SWAP：对称等变世界模型四足跑酷
+# SWAP：对称等变世界模型四足跑酷 | SWAP: Symmetric Equivariant World-Model for Agile Robot Parkour
 
 **SWAP**（*Symmetric Equivariant World-Model for Agile Robot Parkour*，Lan et al., [arXiv:2606.19928](https://arxiv.org/abs/2606.19928)，[项目页](https://swap-parkour.github.io/)）提出 **端到端对称等变潜变量世界模型 + 对称合规 Actor-Critic**，在 **Apollo 四足**（70×55 cm、72 kg）上实现 **213 cm 远跳** 与 **163 cm 攀台**——论文称在对比四足跑酷系统中为 **最远 / 最高** 绝对纪录；并对 **仅单侧训练、镜像 OOD 评测** 与多样 **户外非结构化场景** 展现 **零样本** 鲁棒性。
 
@@ -151,6 +151,9 @@ flowchart TB
 - [DreamWaQ++](./dreamwaq-plus.md) — 四足感知 loco 姊妹路线（隐式地形想象）
 
 ## 推荐继续阅读
+
+- [作者项目页 PDF](https://swap-parkour.github.io/github2/SWAP__arxiv_.pdf) · [arXiv v1 PDF](https://arxiv.org/pdf/2606.19928v1)：两版表 IV 均给出 2.13 m 跨沟和 1.63 m 攀台；这是作者在指定机器人上的实机上限展示，不是成功率或安全保证。
+- [WMP 独立论文节点](./paper-sa-2409-16784-wmp-world-model-based-perception-for-visual-legg.md)：用于对照潜变量世界模型，不是 SWAP 的源码。
 
 - Lan et al., [SWAP: Symmetric Equivariant World-Model for Agile Robot Parkour](https://arxiv.org/abs/2606.19928)（2026）
 - Lai et al., *World Model-based Perception for Visual Legged Locomotion*（ICRA 2025）— RSSM 视觉跑酷直接前作 / 无等变基线
