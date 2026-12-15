@@ -70,6 +70,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Game Autoresearch Bench](../entities/game-autoresearch-bench.md)：将研究算力、训练配方和留出评分分开评测。
+
 - [可编辑上下文的语言模型](../entities/paper-context-language-models.md)
 - [混合注意力层序与多语言](../entities/paper-multilinguality-hybrid-attention.md)
 - [分块 KV 压缩的周期盲区](../entities/paper-periodic-weak-spots.md)
