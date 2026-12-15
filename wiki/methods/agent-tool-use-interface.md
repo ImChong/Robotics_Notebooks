@@ -62,6 +62,7 @@ flowchart LR
 ## 关联页面
 
 - [OpenUI](../entities/thesys-openui.md)：把工具结果渲染为可交互界面；不代替工具执行与授权层。
+- [Logto](../entities/logto.md)：在与机器人任务服务对接时分开应用身份、API 权限与组织归属。
 
 - [Freehand](../entities/paper-freehand.md) — 比较少预设的通用工具与不同模型规模，明确外部权限边界不随接口简化而取消。
 
