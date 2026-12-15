@@ -79,6 +79,7 @@ CC BY-NC 4.0，部分复用组件各循上游 MIT。此为基于 supermimic_vibe
 - [固定版源码归档](../../sources/repos/instinctmj-supermimic.md)
 
 ## 关联页面
+- [InstinctMJ 的 ACP + SuperMimic 社区实现](instinctmj-acp-supermimic.md)：高程与深度两路，另有 [BotWorld 地形接触数据](dataset-acp-g1-parkour-botworld.md)，不属于 ACP 原论文官方实现。
 
 - [对抗运动先验](../methods/amp-reward.md)
 - [全身运动跟踪](../methods/whole-body-motion-tracking.md)
