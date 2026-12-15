@@ -75,6 +75,7 @@ flowchart LR
 - [gz_ros2_control Humble 官方集成文档](../../sources/sites/platform-method-robot-simulation-integration.md)
 
 ## 推荐继续阅读
+- [MoRA-World](../entities/mora-world.md)：用仿真几何约束视频观测，区分图像质量与闭环策略可靠性。
 
 - [Gazebo 控制插件说明](https://control.ros.org/humble/doc/gz_ros2_control/doc/index.html)
 
