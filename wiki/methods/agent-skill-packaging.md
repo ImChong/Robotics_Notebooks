@@ -61,6 +61,8 @@ flowchart LR
 
 ## 关联页面
 
+- [TeamAI CLI](../entities/tencent-teamai-cli.md)：以 Git 管理团队技能与工具配置，分发前仍需审查执行权限。
+
 - [MiniMax Code](../entities/paper-minimax-code.md)：在执行框架中测量技能与插件的复用收益，并计入上下文和维护开销。
 
 - [Pixelcore](../entities/pixelcore.md)：把创作说明、按需参考、引擎、脚手架和结果检查打包在同一个技能内。
