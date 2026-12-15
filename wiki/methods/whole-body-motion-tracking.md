@@ -60,6 +60,9 @@ flowchart LR
 锚点相对指标可能掩盖全局航迹漂移；可跟踪若干动作不等于能零样本完成任意技能。BeyondMimic 的部分导航与避障会用动捕定位，不能解释为纯本体感知。
 
 ## 关联页面
+
+- [DexAnchor：保持身体关系的灵巧人形重定向](../entities/paper-dexanchor.md)：从单目视频重建身手动作，把身体部位之间的接近和接触重定向，而不只追踪孤立关键点。
+- [双足侧向稳定：用强化学习调节降阶模型](../entities/paper-bipedal-frontal-plane-stability-rl.md)：让策略根据状态调整摆动腿长度，而保留 Raibert 式侧向落脚控制。
 - [Σ-0](../entities/paper-sigma-0.md)：用同一四参考全身跟踪接口执行跨来源示范，并在跟踪滞后时延长动作块。
 
 - [CanonMimic](../entities/paper-canonmimic.md)：把不同人形机器人的观测、动作和机体描述映射到一致的物理约定，再训练形态条件跟踪器。

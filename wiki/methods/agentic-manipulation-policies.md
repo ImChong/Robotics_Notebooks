@@ -125,6 +125,12 @@ Apple 的 RoboLab-120 实验同时变更了模型与 harness，报告 AMP1 + Gem
 
 ## 关联页面
 
+- [CollaParte：协作搭档节奏偏移评测](../entities/paper-collaparte.md)：把双臂示范中的一侧固定成独立搭档，测另一侧策略究竟是在等搭档，还是照训练节拍动作。
+- [Echo-RoboWorld：动作条件视频数据平台](../entities/paper-echo-roboworld.md)：把视频预测、双臂末端命令与数据出处成组保存，供机器人预训练与任务微调。
+- [PLAMI：冻结 VLA 的长程操作规划与干预](../entities/paper-plami.md)：让冻结的 VLA 负责常规执行，只在失败或卡住时调用推理智能体来重试或直接修正。
+- [VTA：用视觉想象指导闭环操作](../entities/paper-visual-thought-action-model.md)：让视频专家规划较长的视觉事件，再把视觉计划压成高频控制可复用的动作记忆。
+- [Thinker-RSI：可根据执行经验改进的人形机器人系统](../entities/paper-thinker-rsi.md)：分开积累可复用的任务编排经验和可用于更新底层策略的执行反馈。
+
 - [REVEAL](../entities/paper-reveal-inhand.md)：灵巧手边稳定持物，边主动翻转物体，露出被遮挡的目标标记。
 
 
