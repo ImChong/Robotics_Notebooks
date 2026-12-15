@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-16] ingest | 收录 InterHarness 作者项目页与仿真合成数据。
+
 ## [2026-12-15] ingest | 更新 WB-RSI 官方代码发布范围与瓶子回放时序，不新增重复节点。
 
 ## [2026-12-15] ingest | 收录 NVIDIA nanolize，以冻结行为检查约束仓库重写。
