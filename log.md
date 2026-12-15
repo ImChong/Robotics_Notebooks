@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-16] ingest | 收录 AnyShot 作者预览，分开记录 50 投演示、G1 动态动作和 A3 定点。
+
 ## [2026-12-16] ingest | 收录腾讯 TeamAI CLI 团队资源分发及运行时序。
 
 ## [2026-12-16] ingest | 收录 Game Autoresearch Bench 的算力预算、独立重训与评测源码。
