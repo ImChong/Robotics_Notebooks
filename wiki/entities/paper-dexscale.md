@@ -5,7 +5,7 @@ arxiv: "2612.04162"
 project: https://dex-scale-framework.github.io/
 tags: [paper, nvidia, reinforcement-learning, distributed-training, humanoid]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-16
 summary: "把强化学习的仿真采样、GPU 经验缓存和学习器拆分为各自可编辑和扩缩容的组件。"
 original: ../../sources/papers/dexscale_arxiv_2612_04162.md
 sources:
@@ -67,7 +67,7 @@ flowchart LR
 
 ## 源码运行时序图
 
-**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+**不适用**：2026-12-16 复核，官方项目页仍将训练代码标为待发布。公开的 [项目页仓库](https://github.com/dex-scale-framework/dex-scale-framework.github.io/tree/a68440a073f71a4754f24a3027bcd12ae3a7bac9) 只包含网站、演示媒体和论文 PDF；网页回放脚本不是训练框架。
 
 ## 工程实践
 
@@ -75,7 +75,7 @@ flowchart LR
 
 ## 局限与风险
 
-G1、H2 视频是仿真结果。论文未证明无限持续学习而不遗忘，项目页当时仍标源码待发布，未验证可运行实现、权重或数据。因此流程图是论文系统设计，不是已跑通的源码时序。
+[技能演示](https://dex-scale-framework.github.io/#skills)是仿真结果，作者说明未用示范或离线训练数据，部分技能承接较早学到的策略；这不等于所有技能从零训练，也不证明一个多技能真机策略。论文未证明无限持续学习而不遗忘，项目页当时仍标源码待发布，未验证可运行实现、权重或数据。因此流程图是论文系统设计，不是已跑通的源码时序。
 
 ## 结论
 
