@@ -60,6 +60,8 @@ flowchart LR
 锚点相对指标可能掩盖全局航迹漂移；可跟踪若干动作不等于能零样本完成任意技能。BeyondMimic 的部分导航与避障会用动捕定位，不能解释为纯本体感知。
 
 ## 关联页面
+
+- [AnyShot](../entities/anyshot-humanoid-basketball.md)：人形投篮演示，任务命中率与全身动作跟踪指标需分开。
 - [OnCue](../entities/paper-oncue.md)：冻结全身策略，校正外接手臂动作引起的编码器变化。
 
 - [SHADOW](../entities/paper-shadow-humanoid-control.md)：平地参考跨地形跟踪，利用地形与接触梯度学习落脚和起身。
