@@ -101,6 +101,8 @@ flowchart LR
 
 ## 推荐继续阅读
 
+- [RUA 三个月演进项目地图](../overview/robot-use-agent-december-2026-map.md)：16 项主线及其前史、基准和工程项目的独立详情。
+
 - [Agentic Robot 年度工程复盘](../entities/article-yusen-agentic-robot-evolution.md)：技能契约、上下文经验、快慢接管与部署评测；架构提案不是整机实测。
 
 - [JustRUA 官方项目与对照回放](https://zefanw.github.io/JustRUA/)
