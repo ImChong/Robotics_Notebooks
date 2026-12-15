@@ -11,6 +11,7 @@ sources:
   - ../../sources/papers/shadow_arxiv_2612_18505.md
 related:
   - ../methods/whole-body-motion-tracking.md
+  - ../tasks/stair-obstacle-perceptive-locomotion.md
   - ./paper-p-bfm.md
   - ./paper-supermimic.md
   - ./terrain-grounded-imagination.md
@@ -73,9 +74,14 @@ flowchart LR
 
 训练参考只有 44 个平地片段；留出动作规模不能代替留出传感器或真机验证。仿真中的接触概率校准也不能当作机载承重估计的独立验证。未核实到作者公开的训练仓库或权重，流程图来自论文，不是源码时序图。
 
+## 结论
+
+SHADOW 的主要证据是：在同一控制器中保留平地参考，并用地形几何和接触反馈引导动作学习，可改善仿真落脚和恢复；真机展示了部署可行性，未给出同规模的成功率。
+
 ## 关联页面
 
 - [全身运动跟踪](../methods/whole-body-motion-tracking.md)
+- [楼梯与障碍感知运动](../tasks/stair-obstacle-perceptive-locomotion.md)
 - [Unitree G1](./unitree-g1.md)
 
 ## 参考来源
