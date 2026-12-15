@@ -100,6 +100,7 @@ flowchart LR
 - [PEAR 原文归档](../../sources/papers/pear_robot_use_rl_mit_2026.md) · [Fast-RUA 原文归档](../../sources/papers/fast-rua.md)
 
 ## 推荐继续阅读
+- [ABC-Sim 机器人 VLM 后训练实录](../entities/abc-code-as-policy-post-training.md)：脚本教师、在线 RL 与自身成功轨迹的分阶段对照。
 
 - [RUA 三个月演进项目地图](../overview/robot-use-agent-december-2026-map.md)：16 项主线及其前史、基准和工程项目的独立详情。
 
