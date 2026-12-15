@@ -57,6 +57,7 @@ flowchart LR
 不能将相机 optical frame 套到全部传感器。同步与标定无法消除硬件噪声、非固定安装或不可观测偏置，应按实际环境检验。
 
 ## 关联页面
+- [NVIDIA Aerial ISAC SDK](../entities/nvidia-aerial-isac-sdk.md)：把蜂窝参考信号转成辅助环境观测，分开核对仿真、离线数据和基站实时实验。
 
 - [World Monitor](../entities/world-monitor.md)：以公开地震图层为例，比较观测时间、快照新鲜度和界面刷新时间。
 
