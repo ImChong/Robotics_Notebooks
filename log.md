@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-15] ingest | 收录 Jay Alammar 的图解 Transformer 原文与架构阅读路径
+
 ## [2026-12-15] ingest | 复用六个独立节点，更新 Lento 与 OpenSauce 原文、visloc-rs v0.6.0 和三项评测证据
 
 ## [2026-12-15] ingest | 收录 Beam Bots 机器人运行时与故障隔离边界
