@@ -6,7 +6,8 @@
 - **简称：** ResSafe
 - **类型：** paper / humanoid / safe-rl / residual-policy
 - **arXiv：** <https://arxiv.org/abs/2609.15988>
-- **PDF：** <https://arxiv.org/pdf/2609.15988>
+- **PDF：** <https://arxiv.org/pdf/2609.15988v1>
+- **HTML：** <https://arxiv.org/html/2609.15988v1>
 - **项目页：** <https://sciautonomy.github.io/ResSafe_Web/> — 归档见 [`sources/sites/ressafe-sciautonomy.md`](../sites/ressafe-sciautonomy.md)
 - **机构：** 加州大学伯克利分校（UC Berkeley）；加州大学洛杉矶分校（UCLA，部分作者）
 - **入库日期：** 2026-09-16
@@ -50,3 +51,8 @@
 
 - [x] 项目页 Code 状态核查（Coming Soon，2026-09-16）
 - [x] wiki 映射：`wiki/entities/paper-ressafe.md`
+
+## 2026-12-15 原文复核
+
+- 表 3 按四段参考分别报告每种方案 10 次真机测试；带载 #9350 的 DH 与 Baseline* 跌倒少于 ResSafe，不能把整体趋势写成逐项领先。
+- 图 4 的跨策略对照区分单 checkpoint 与多 checkpoint 训练。§7 明确方法无硬安全保证，也不使用外部感知。

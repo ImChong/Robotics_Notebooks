@@ -61,6 +61,8 @@ flowchart LR
 
 ## 关联页面
 
+- [SHADOW](../entities/paper-shadow-humanoid-control.md)：平地参考跨地形跟踪，利用地形与接触梯度学习落脚和起身。
+
 - [DexAnchor：保持身体关系的灵巧人形重定向](../entities/paper-dexanchor.md)：从单目视频重建身手动作，把身体部位之间的接近和接触重定向，而不只追踪孤立关键点。
 - [双足侧向稳定：用强化学习调节降阶模型](../entities/paper-bipedal-frontal-plane-stability-rl.md)：让策略根据状态调整摆动腿长度，而保留 Raibert 式侧向落脚控制。
 - [Σ-0](../entities/paper-sigma-0.md)：用同一四参考全身跟踪接口执行跨来源示范，并在跟踪滞后时延长动作块。

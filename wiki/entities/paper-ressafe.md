@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, safe-rl, residual-policy, unitree, berkeley]
 status: complete
-updated: 2026-09-16
+updated: 2026-12-15
 arxiv: "2609.15988"
 related:
   - ../methods/residual-policy-learning.md
@@ -16,10 +16,10 @@ sources:
   - ../../sources/papers/ressafe_arxiv_2609_15988.md
   - ../../sources/sites/ressafe-sciautonomy.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md
-summary: "ResSafe（arXiv:2609.15988，UC Berkeley）：名义策略管性能、残差策略学安全修正，作 G1 隐式安全过滤器；极端平衡与随机载荷仿真+真机；项目页 Code Coming Soon。"
+summary: "ResSafe（arXiv:2609.15988，UC Berkeley）：名义策略管性能、残差策略学安全修正，作 G1 隐式安全过滤器；极端平衡与随机载荷仿真+真机；当前项目页未提供公开实现链接。"
 ---
 
-# ResSafe：G1 残差安全过滤
+# ResSafe：G1 残差安全过滤 | ResSafe: Learning Safety Filtering with Residual Reinforcement Learning for Humanoids
 
 **ResSafe**（*Learning Safety Filtering with Residual Reinforcement Learning for Humanoids*，[arXiv:2609.15988](https://arxiv.org/abs/2609.15988)，[项目页](https://sciautonomy.github.io/ResSafe_Web/)）由 **加州大学伯克利分校（UC Berkeley）** 等提出：在 **Unitree G1** 上用 **残差强化学习** 实现 **隐式安全过滤** — 名义策略只追任务性能，残差策略学安全修正，改善 performance–safety–robustness 帕累托前沿。
 
@@ -50,7 +50,7 @@ summary: "ResSafe（arXiv:2609.15988，UC Berkeley）：名义策略管性能、
 | **机构** | UC Berkeley（通讯 `qugch@berkeley.edu`）；部分 UCLA 作者 |
 | **平台** | Unitree G1；仿真 Isaac Gym |
 | **任务** | 极端平衡、载荷扰动、参考跟踪 |
-| **开源** | 项目页 **Code (Coming Soon)** — 截至 2026-09-16 **待发布** |
+| **开源** | 截至 2026-12-15，项目页提供原文及视频，未见实现或权重链接 |
 
 ## 流程总览
 
@@ -68,13 +68,14 @@ flowchart LR
 
 ## 源码运行时序图
 
-**不适用（待发布）** — 项目页标注 **Code (Coming Soon)**。若开源，预期路径：加载 reference checkpoint → 训练/部署残差安全策略 → G1 真机或 Isaac Gym 闭环。
+**未核实到公开源码。** 上图按论文画出控制接口，不代表已经核验程序入口或运行时序。
 
 ## 实验与评测
 
 - **对照：** 名义参考策略、学习型安全过滤基线、单策略多 reward 训练。
 - **场景：** 随机载荷下的平衡运动；项目页 Figure 1 展示成功序列 vs 基线跌倒。
-- **结论方向：** 相对基线 **更安全**，跟踪性能仅有 **小幅度** 退化；仿真与硬件一致趋势。
+- **真机表 3：** 四段参考各试 10 次。以带载 #9350 为例，ResSafe 跌倒 2/10、根相对位置误差 49.81 mm；名义策略 10/10、84.13 mm；DH 1/10、67.88 mm；带跟踪奖励的 Baseline* 0/10、47.73 mm。ResSafe 在这一段不是最少跌倒的方案；在带载 #6337 则是 0/10，对照 Baseline* 为 5/10、DH 为 9/10。
+- **跨 checkpoint（图 4）：** 单一名义 checkpoint 上训练的残差，换 checkpoint 后跌倒显著增加；多 checkpoint 训练减轻退化，不代表能接任意名义控制器。
 
 ## 与其他工作对比
 
@@ -93,7 +94,7 @@ flowchart LR
 ## 局限与风险
 
 - **代码未发布：** 只能读论文/视频，不能复现训练细节。
-- **reference 依赖：** 安全残差绑定特定名义策略 checkpoint；换 reference 需验证泛化（论文声称可跨 checkpoint，仍须实测）。
+- **参考与观测边界：** 泛化取决于训练动作和名义策略的覆盖；论文 §7 明确指出过滤器不使用外部感知，不能把它当作地形或障碍安全感知。
 - **不是证书安全：** 残差过滤器无 CBF 式可证明不变集 — 部署仍需硬件急停与限位。
 
 ## 结论
@@ -103,7 +104,7 @@ flowchart LR
 1. **先解耦再谈 filter** — 名义策略别同时背性能与安全 multi-objective。
 2. **读载荷扰动实验** — 真机价值在鲁棒性，不在仿真高分 alone。
 3. **与显式 CBF 分工** — 需要证书时用 [Safety Filter](../concepts/safety-filter.md)；需要数据驱动修正时看 ResSafe。
-4. **跟进 Code 链接** — Coming Soon 状态入库日为 2026-09-16。
+4. **区分证据**：各真机动作只有 10 次试验，逐任务比较比只看总体结论更有用。
 5. **残差谱系定位** — 列入 [Residual Policy Learning](../methods/residual-policy-learning.md) 的「安全修正」支路。
 
 ## 关联页面
