@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, embodied-ai, vla, world-model, benchmark, technology-map, wechat]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-15
 related:
   - ../entities/paper-event2reward.md
   - ../entities/paper-tacos.md

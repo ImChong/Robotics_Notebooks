@@ -3,7 +3,7 @@ type: entity
 tags: [curated-list, physical-ai, embodied-ai, vla, edge-ai, ros]
 topic: [ecosystem]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-15
 related:
   - ./awesome-physical-ai-natnew.md
   - ./robotics-map.md
