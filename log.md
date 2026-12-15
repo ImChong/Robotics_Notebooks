@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-16] ingest | 收录 DexNDF 灵巧手几何先验、Sharpa 适配与零样本验证。
+
 ## [2026-12-16] ingest | 复核 DexScale 仿真技能演示和官方代码发布状态，更新原节点。
 
 ## [2026-12-16] ingest | 收录 TailRemote 原生主机、浏览器会话和基准口径。
