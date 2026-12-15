@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-15] ingest | 收录 InstinctMJ ACP + SuperMimic 社区分支及 BotWorld G1 地形接触数据。
+
 ## [2026-12-15] ingest | 收录 12 月 15 日热榜的 10 篇独立论文与公开源码入口。
 
 ## [2026-12-15] ingest | 收录 NVIDIA Aerial ISAC SDK：核对官方仓、感知数据与截图的试验范围。
