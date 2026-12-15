@@ -5,7 +5,8 @@
 - **原文：** [arXiv 摘要](https://arxiv.org/abs/2611.41697v1) · [PDF](https://arxiv.org/pdf/2611.41697v1) · [HTML](https://arxiv.org/html/2611.41697v1)
 - **作者：** Yutian Zhang、Siyuan Ma、Runhan Huang、Hanyu Zhu、Yudong Gao、Boshi Zhang、Fenghua Zhang、Yuhang Ming、Haozhen Chi、Dibo Hou、Xiaojin Huang、Qiaojun Yu；前三位共同一作。
 - **机构：** 浙江大学、清华大学、香港科技大学、南加州大学、上海交通大学、上海人工智能实验室（作者项目页列示）。
-- **项目页：** [作者项目主页](https://ytydt-reuz.github.io/WB-RSI-Website/)，包含 G1 演示；2026-12-02 核对，代码标为 Coming Soon，未确认公开的实现、训练轨迹和检查点。
+- **项目页：** [作者项目主页](https://ytydt-reuz.github.io/WB-RSI-Website/)，包含 G1 演示；论文项目地址中附带的复制标签已移除。
+- **源码：** [作者仓库固定快照](https://github.com/Ytydt-Reuz/WB-RSI/tree/962d6b4a52635477bbbdf064b8d6ffd7b047b39a)。2026-12-15 核对：作者公布两套 MuJoCo 示例与一套现场集成接口；原创代码 Apache-2.0，第三方资产与模型沿用上游条款。核对三个任务 README、瓶子任务 [回放入口](https://github.com/Ytydt-Reuz/WB-RSI/blob/962d6b4a52635477bbbdf064b8d6ffd7b047b39a/G1-bottle-knockdown/replay.py)、真机 [集成接口](https://github.com/Ytydt-Reuz/WB-RSI/blob/962d6b4a52635477bbbdf064b8d6ffd7b047b39a/G1-real-tape-pushing/integration.py)及预测适配说明，未运行。
 - **核对范围：** arXiv v1 全文（21 页），包括主文 §1–5、图 1–5、表 1–6 及附录 A–G 的统一指令接口、封存布局、消融和真机口径；核对作者页署名和代码状态。未重跑仿真或真机实验。
 - **通读：** 已完成
 

@@ -2,10 +2,11 @@
 type: entity
 tags: [paper, agentic, humanoid, loco-manipulation, world-model, active-perception]
 status: complete
-updated: 2026-12-02
+updated: 2026-12-15
 project_id: wb-rsi
 arxiv: "2611.41697"
 project: "https://ytydt-reuz.github.io/WB-RSI-Website/"
+code: https://github.com/Ytydt-Reuz/WB-RSI
 sources:
   - ../../sources/papers/wb_rsi_arxiv_2611_41697.md
 original:
@@ -72,7 +73,26 @@ flowchart TD
 
 ### 源码运行时序图
 
-**不适用**：已核对 arXiv:2611.41697 全文及参考来源，原文及公开主页均未提供可独立运行与核验的官方源码仓库入口。
+作者于 2026-12-13 发布了三个子项目：MuJoCo 地面箱子搬运、MuJoCo 高处瓶子击落，以及 G1 真机胶带推送接口。前两项是仿真实现，不是论文真机试验的复现。真机胶带示例要求使用者自行接入同步图像与关节反馈、桌面检测、现场限位和 SONIC 部署；50 Hz 指参考包的发送频率，不是智能体推理频率。
+
+以下时序依据固定版本的瓶子任务 `replay.py`。它重新执行物理仿真，但使用归档的预测帧，不在线生成预测。
+
+```mermaid
+sequenceDiagram
+    participant R as replay_native
+    participant A as 归档布局和预测帧
+    participant W as rank_displacements
+    participant S as NativeSession 与 SONIC
+    R->>A: 读取布局、参考结果和三组候选预测
+    R->>W: 按预测瓶子位移排序
+    W-->>R: 返回首选动作
+    R->>R: 校验与归档所选动作一致
+    R->>S: 初始化 MuJoCo，编译并执行扫臂参考
+    S-->>R: 返回仿真实测任务结果
+    R->>R: 保存排序报告，对照归档成功状态
+```
+
+对应的在线预测入口需要 CUDA、上游实现、Wan2.1 资源、提示嵌入及与 G1 43 维关节命令匹配的检查点；归档示例记录了检查点哈希，不能据此认定权重随仓发布。本文仅核对源码，未执行仿真或真机。
 
 ## 实验与结果
 
@@ -114,6 +134,7 @@ flowchart TD
 ## 参考来源
 
 - [arXiv v1 论文归档](../../sources/papers/wb_rsi_arxiv_2611_41697.md)
+- [官方实现与发布范围](https://github.com/Ytydt-Reuz/WB-RSI/tree/962d6b4a52635477bbbdf064b8d6ffd7b047b39a)
 - [作者项目页与真机演示](https://ytydt-reuz.github.io/WB-RSI-Website/)
 
 ## 推荐继续阅读
