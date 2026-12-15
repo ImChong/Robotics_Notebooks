@@ -187,6 +187,7 @@ $n<d$ 时自注意力层比循环层更省；$n$ 很大时需受限自注意力�
 - Vaswani, A., et al. (2017). *Attention Is All You Need*. NeurIPS. <https://arxiv.org/abs/1706.03762>
 
 ## 推荐继续阅读
+- [Jay Alammar 的《图解 Transformer》](../entities/illustrated-transformer.md)：从 Q/K/V 阅读到原始编码器—解码器，适合在看公式或模型代码前建立直觉。
 - [Understanding Positional Embeddings in Modern LLMs（Raschka，2026）](https://magazine.sebastianraschka.com/p/understanding-positional-embeddings)
 - [LLMs-from-scratch（Raschka 实体页）](../entities/llms-from-scratch-raschka.md) — 纯 PyTorch 实现 MHA/GPT 的系统教程
 - [原论文 PDF（arXiv:1706.03762）](https://arxiv.org/pdf/1706.03762)
