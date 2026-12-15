@@ -51,4 +51,4 @@
 ## 对 wiki 的映射
 
 - [paper-eureka-llm-reward-design](../../wiki/entities/paper-eureka-llm-reward-design.md)
-- 清单索引页（不含论文细节）：[painode-332-eurekanvidia](../../wiki/entities/painode-332-eurekanvidia.md)
+- [Awesome Physical AI 第 332 项归档](../repos/pai_awesome_paper_332_eureka-nvidia.md)

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, thesis, mpc, locomotion, quadruped, mit, control]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-15
 venue: "MIT PhD Thesis 2020"
 related:
   - ./paper-extracting-legged-locomotion-heuristics-rpc.md
@@ -14,6 +14,8 @@ sources:
   - ../../sources/papers/bledt_rpc_thesis_mit_2020.md
   - ../../sources/blogs/robot_daycare_mini_cheetah_2019.md
 summary: "Bledt MIT 博士论文（2020）：Regularized Predictive Control（RPC）框架——用正则启发式增强动态腿足鲁棒预测控制。"
+original:
+  - ../../sources/papers/bledt_rpc_thesis_mit_2020.md
 ---
 
 # Regularized Predictive Control Framework（Bledt Thesis）
@@ -44,7 +46,7 @@ summary: "Bledt MIT 博士论文（2020）：Regularized Predictive Control（RP
 |----|------|
 | **机构** | 麻省理工（MIT） |
 | **类型** | PhD dissertation |
-| **开源** | PDF 公开；实现能力见 Cheetah-Software / 后续论文实验 |
+| **开源** | PDF 公开；[MIT 平台仿真源码](../../sources/repos/cheetah-software.md)可查，未定位论文 RPC 求解器全部实现 |
 
 ## 核心原理
 
@@ -52,18 +54,22 @@ summary: "Bledt MIT 博士论文（2020）：Regularized Predictive Control（RP
 - RPC：把正则项/启发式当作一等公民——离线探索 → 提取简单模型 → 在线适应。
 - 目标：在不牺牲物理直觉的前提下逼近复杂动力学、吸收模型误差。
 
+第 3 章将机体状态、足端及地面反力放在同一预测时域求解；接触序列来自步态调度器。附录 B 列出接触期间足端静止、运动学、法向力和摩擦锥近似等约束。第 4 章以较弱的离线实时约束搜集求解结果，筛选状态与命令同目标量的关联，再用紧凑模型拟合，并在上线前检查相关性是否来自收集分布。
+
 ### 方法流程图
 
 ```mermaid
 flowchart LR
     A["离线轨迹优化与探索"] --> B["提取简单动力学模型与正则启发式"]
     B --> C["在线适应接入 MPC 代价函数"]
-    C --> D["配合 WBIC 执行动态腿足鲁棒控制"]
+    S["步态调度和状态估计"] --> C
+    C --> D["联合输出足位与地面反力"]
+    D --> E["按当前接触相位插值、送下层执行"]
 ```
 
 ## 源码运行时序图
 
-**不适用**（学位论文本身不是可运行软件发布；控制实现见 Cheetah-Software 与后续 RPC 论文）。
+**不适用**。已核对[论文所引平台源码归档](../../sources/repos/cheetah-software.md)。在固定提交中，`FSM_State.cpp` 保留指向 `runRegularizedPredictiveController` 的分支，仓库未提供该方法的函数体，无法画出论文 RPC 求解器的实际运行时序。
 
 ## 工程实践
 
@@ -71,14 +77,17 @@ flowchart LR
 |----|------|
 | 阅读顺序 | 本论著章节结构 → ICRA 2020 启发式短文 → Vision 导航系统文 |
 | 实现 | 在现有 MPC 代价上增加可辨识正则，而非推倒重来 |
-| 验证 | 对比「仅调增益」与「启发式正则」在扰动/速度包络上的差异 |
+| 第 5 章实现 | 预测离散时刻对齐下一次触地/离地，补偿估计到求解完成的延迟，并对不定期返回的解进行滤波 |
+| 验证 | 分开统计外环求解时间和内环执行频率，记录过渡时延峰值 |
 
 ## 评测
 
 | 维度 | 要点 |
 |------|------|
 | 平台语境 | Mini Cheetah 动态 locomotion |
-| 后续 | ICRA/IROS 论文给出硬件证据链 |
+| 第 6 章 | 图 6-1 比较逐步加入正则启发式后的运动包络；后续展示多步态、粗糙地形、模型偏差与冲击扰动 |
+| 求解时间 | 图 6-13 短时站立约 5.5 ms，稳定快步约 120 Hz，起步瞬间可达 20 ms |
+| 第 7 章 | 双足扩展为仿真个例；实机抗扰证据来自 Mini Cheetah |
 
 ## 结论
 
@@ -99,7 +108,7 @@ flowchart LR
 ## 局限与风险
 
 - 学位论文篇幅长，工程上优先读 ICRA 短文落地。
-- 无单一官方「RPC 包」仓库名。
+- 接触仍由外部步态调度器给出。简化刚体模型和仿真中的双足扩展不能证明真实人形控制性能。
 
 ## 关联页面
 

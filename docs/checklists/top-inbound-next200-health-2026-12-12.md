@@ -213,7 +213,7 @@
 
 ## 尚未升满的原因
 
-- 第 18 名 [nexus-humanoid](../../wiki/entities/nexus-humanoid.md)：旧节点指向同一 2609.39000 及同一项目主页；独立 canonical 为 wiki/entities/paper-nexus-terrain-adaptive-teleoperation.md，保留、不重复抬分。
+- 第 18 名 [nexus-humanoid](../../wiki/entities/paper-nexus-terrain-adaptive-teleoperation.md)：旧节点指向同一 2609.39000 及同一项目主页；独立 canonical 为 wiki/entities/paper-nexus-terrain-adaptive-teleoperation.md，保留、不重复抬分。
 - 第 31 名 [paper-humanoidumi](../../wiki/entities/paper-humanoidumi.md)：arXiv:2606.27239 最新 v2 为作者已撤稿记录，未找到替代的同题正式原文；不将历史 v1 当有效发布。
 - 第 58 名 [paper-zhu-howe-halbach-pm-machines-review](../../wiki/entities/paper-zhu-howe-halbach-pm-machines-review.md)：出版社 DOI 10.1049/ip-epa:20010479 和作者条目可定位综述；未获 2001 年同篇全文，White Rose 的 2002 离散分段和 2004 场分析是不同论文，不能替代。
 - 第 62 名 [deep-rl-off-on-policy-evolution](../../wiki/overview/deep-rl-off-on-policy-evolution.md)：PinkRobot 原发 https://mp.weixin.qq.com/s/gfL23ksN1FeXNTp5kpUpsw 无法取得；站内归档明确「归纳，非全文」，PPO/SAC 分论文不能替代这篇特定演进文章。

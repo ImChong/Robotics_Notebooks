@@ -1,19 +1,33 @@
 ---
 type: comparison
 tags: [humanoid, locomotion, reinforcement-learning, world-model, contact, comparison]
-status: draft
-updated: 2026-11-03
+status: complete
+updated: 2026-12-15
 summary: "比较 ACP 的接触规划、SuperMimic 的世界模型训练、PHP 的感知跑酷及社区版 SuperMimic Parkour 的关联与边界。"
 related:
   - ../entities/paper-acp-humanoid-mobility.md
   - ../entities/paper-supermimic.md
   - ../entities/paper-hrl-stack-22-perceptive-humanoid-parkour.md
   - ../entities/supermimic-parkour.md
+sources:
+  - ../../sources/papers/acp_arxiv_2610_31608.md
+  - ../../sources/papers/supermimic_arxiv_2610_28480.md
+  - ../../sources/papers/php_parkour_arxiv_2602_15827.md
+  - ../../sources/repos/php_parkour.md
+  - ../../sources/repos/supermimic-parkour.md
+original:
+  - ../../sources/papers/acp_arxiv_2610_31608.md
+  - ../../sources/papers/supermimic_arxiv_2610_28480.md
+  - ../../sources/papers/php_parkour_arxiv_2602_15827.md
+  - ../../sources/repos/php_parkour.md
+  - ../../sources/repos/supermimic-parkour.md
 ---
 
 # ACP、SuperMimic 与 PHP：接触规划、训练方法和跑酷数据
 
-这四项工作分别关注接触规划、世界模型训练、感知跑酷和社区跑酷复现，不能仅凭名称推断它们已经组合为同一个系统。
+## 一句话定义
+
+这张对照表用三篇论文及公开仓库区分在线接触规划、可微世界模型训练和跑酷动作数据，给出各自输入、输出与评测边界。
 
 ## 英文缩写速查
 
@@ -23,7 +37,11 @@ related:
 | PHP | Perceptive Humanoid Parkour | 利用感知与动作匹配进行人形跑酷的项目 |
 | BPTT | Backpropagation Through Time | 沿世界模型预测轨迹反传梯度的方法 |
 
-## 方法和关系
+## 为什么重要
+
+训练时的世界模型、部署时的接触规划，以及离线动作匹配都可能改变跑酷效果。对比时需先对齐训练和部署阶段，并明确哪些模块进入在线控制环。
+
+## 核心机制与关系
 
 | 项目 | 重点 | 推理或训练中使用的关键机制 | 实验范围 |
 |---|---|---|---|
@@ -45,12 +63,28 @@ flowchart TB
 
 触发本次整理的截图标有“ACP + super mimic”，画面还显示 `php_pretrained` 和预测左右脚的标注。但未找到该视频原帖、作者说明或对应代码，无法确认其采用了上述哪套实现，也不能把画面中参数当作论文实验结果。
 
-## 待核验
+## 工程实践
 
-- 获取视频原始链接或发布者提供的项目源码，核对模型、数据与控制链路。
-- 本次仅复核项目主页和仓库说明，尚未重新通读三篇论文全文或完整复核源码；本文为草稿，详细机制以各项目原文及已有实体页为入口。
+- **检查推理接口。** ACP 的接触规划器预测接下来 1.5 秒、9 个身体部位的接触；PHP 的学生在运行时读深度和本体。SuperMimic 的可微世界模型用于优化跟踪器，训练成本表不能当作部署时长。
+- **区分数据继承与验证。** PHP 公开动作匹配链；社区 SuperMimic Parkour 用该链的数据，再在仿真中训练和回放，不能继承 PHP 的真机结果。
+- **优先作同任务对照。** ACP 看组合地形、接触预测和控制消融，SuperMimic 看动作跟踪与训练预算，PHP 看连续跑酷与真机展示。对比时记录各自论文和源码版本。
+
+## 局限
+
+公开研究的任务、机器人接口和成功定义不同。这里的证据范围是各自已发布的方法与实现；截图原始视频的归属保留为独立的待考证事项。
+
+## 关联页面
+
+- [ACP 接触规划](../entities/paper-acp-humanoid-mobility.md)
+- [SuperMimic](../entities/paper-supermimic.md)
+- [PHP](../entities/paper-hrl-stack-22-perceptive-humanoid-parkour.md)
+- [SuperMimic Parkour](../entities/supermimic-parkour.md)
 
 ## 参考来源
+
+- [Perceptive Humanoid Parkour: Chaining Dynamic Human Skills via Motion Matching（arXiv:2602.15827）](../../sources/papers/php_parkour_arxiv_2602_15827.md)
+
+- [一手资料归档](../../sources/papers/supermimic_arxiv_2610_28480.md)
 
 - [ACP 论文归档](../../sources/papers/acp_arxiv_2610_31608.md) · [项目页](../../sources/sites/acp-attention-based-contacts.md)
 - [SuperMimic 实体与原文入口](../entities/paper-supermimic.md)

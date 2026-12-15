@@ -36,6 +36,6 @@ NEXUS（**N**eural e**X**ecution for **U**nified whole-body teleoperation **S**y
 
 ## 交叉链接
 
-- Wiki：[wiki/entities/nexus-humanoid.md](../../wiki/entities/nexus-humanoid.md)
+- Wiki：[wiki/entities/paper-nexus-terrain-adaptive-teleoperation.md](../../wiki/entities/paper-nexus-terrain-adaptive-teleoperation.md)
 - 仓库归档（仅静态站）：[sources/repos/nexus-humanoid-github-io.md](../repos/nexus-humanoid-github-io.md)
 - 相近路线：[Perceptive BFM](../../wiki/entities/paper-perceptive-bfm.md)（地形感知 + raw 运动参考）

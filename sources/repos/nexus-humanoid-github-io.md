@@ -9,7 +9,7 @@
 - **部署页：** https://nexus-humanoid.github.io/
 - **入库日期：** 2026-09-06
 - **一句话说明：** NEXUS 论文预告站的 GitHub Pages 源码（HTML/CSS/JS + 预览海报）；Paper / arXiv / Code 按钮均为 Coming Soon。
-- **沉淀到 wiki：** [wiki/entities/nexus-humanoid.md](../../wiki/entities/nexus-humanoid.md)
+- **沉淀到 wiki：** [wiki/entities/paper-nexus-terrain-adaptive-teleoperation.md](../../wiki/entities/paper-nexus-terrain-adaptive-teleoperation.md)
 
 ---
 
@@ -33,4 +33,4 @@
 ## 交叉链接
 
 - [sources/sites/nexus-humanoid-github-io.md](../sites/nexus-humanoid-github-io.md)
-- [wiki/entities/nexus-humanoid.md](../../wiki/entities/nexus-humanoid.md)
+- [wiki/entities/paper-nexus-terrain-adaptive-teleoperation.md](../../wiki/entities/paper-nexus-terrain-adaptive-teleoperation.md)

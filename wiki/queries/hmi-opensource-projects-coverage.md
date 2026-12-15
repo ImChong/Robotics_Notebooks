@@ -89,7 +89,7 @@ original:
 | [AMP_mjlab](https://github.com/ccrpRepo/AMP_mjlab) | [AMP_mjlab (G1 统一 AMP 策略)](../entities/amp-mjlab.md) |
 | [BFM-Zero](https://github.com/LeCAR-Lab/BFM-Zero) | [BFM-Zero](../entities/paper-bfm-zero.md) |
 | [Booster Gym](https://github.com/BoosterRobotics/booster_gym) | [Booster Gym](../entities/paper-notebook-booster-gym-an-end-to-end-rl-framework-for-human.md) |
-| [DBHL窄地形全身运动](https://whole-body-loco.github.io/) | [DBHL窄地形全身运动](../entities/dbhl-whole-body-loco.md) |
+| [DBHL窄地形全身运动](https://whole-body-loco.github.io/) | [DBHL窄地形全身运动](../entities/paper-notebook-humanoid-whole-body-locomotion-on-narrow-terrain.md) |
 | [DreamWaQ（社区实现）](https://github.com/Manaro-Alpha/DreamWaQ) | [DreamWaQ：盲走一阶段鲁棒行走](../methods/dreamwaq.md) · 同主题共用 |
 | [Generative Motion Prior](https://sites.google.com/view/humanoid-gmp) | [T-GMP](../entities/paper-motion-cerebellum-t-gmp.md) |
 | [Hiking in the Wild](https://project-instinct.github.io/hiking-in-the-wild/) | [Hiking in the Wild：可扩展感知跑酷框架](../entities/paper-hiking-in-the-wild.md) |

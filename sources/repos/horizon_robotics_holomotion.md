@@ -75,3 +75,7 @@
 | [holomotion_arxiv_2605_15336.md](../papers/holomotion_arxiv_2605_15336.md) | 方法、数据与系统叙述的论文级摘录 |
 | [HoloBoxing 论文](../papers/holoboxing_arxiv_2610_32909.md) | 高层拳击策略、训练配方与评测边界 |
 | 本文件 | 官方入口（代码 / 站点 / 权重 / 容器）一站式索引 |
+
+## HoloBoxing 评测入口核查
+
+[ecbbf2d3cc1ceac9776416778658489907a73565](https://github.com/HorizonRobotics/HoloMotion/tree/ecbbf2d3cc1ceac9776416778658489907a73565) 下的 `holoboxing/README.md`、`__main__.py`、`evaluation/cli.py`、`evaluation/validation.py` 和 `evaluation/qualification.py` 对齐仿真提交与计算性能验证。静态核对时未运行模型或控制真机。

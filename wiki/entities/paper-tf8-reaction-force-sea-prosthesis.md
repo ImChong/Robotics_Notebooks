@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, hardware, actuator, sea, prosthesis, bionics, lower-extremity, mit, impedance-control, biomechatronics]
 status: complete
-updated: 2026-09-19
+updated: 2026-12-15
 doi: "10.1109/TMRB.2021.3098921"
 venue: "IEEE TMRB 2021"
 related:
@@ -18,6 +18,8 @@ sources:
   - ../../sources/papers/tf8_springs_terrain_biorob_2020.md
   - ../../sources/sites/mit_tf8_personalized_bionics.md
 summary: "MIT TF8（MC-RFSEA）：moment-coupled cantilever-beam reaction-force SEA，无缆膝/踝 powered prosthesis 共用平台；gait-clamped 电能耗 co-design；175 N·m 峰值、110° RoM、~1.6 kg；确认未开源。"
+original:
+  - ../../sources/papers/tf8_reaction_force_sea_tmrb_2021.md
 ---
 
 # TF8 / MC-RFSEA：Reaction-Force Series Elastic 仿生膝踝假肢
@@ -40,7 +42,7 @@ summary: "MIT TF8（MC-RFSEA）：moment-coupled cantilever-beam reaction-force 
 ## 为什么重要
 
 - **假肢执行器 co-design 范本**：把 **subject-specific gait** kinematically clamp 到 SEA 动力学，再搜索 motor / gear / spring 的 **最小电能** 组合——与「先选电机再凑传动」的 ad-hoc 流程形成对照。
-- **SEA 在穿戴式场景的高性能实例**：相对 [Actuator 102 · 柔顺](../overview/humanoid-actuator-102-compliance-sensing.md) 中 Digit 等腿足 SEA，TF8 把 **反力传感 + 高带宽力矩控制** 推到 **175 N·m 峰值、286 W/kg 功率密度**，并做到 **~1.6 kg 膝系统**。
+- **SEA 在穿戴式场景的高性能实例**：相对 [Actuator 102 · 柔顺](../overview/humanoid-actuator-102-compliance-sensing.md) 中 Digit 等腿足 SEA，TF8 实现 **反力传感 + 闭环力矩控制**，台架上达到 **175 N·m 重复峰值**，并做到 **1.6 kg 执行器本体**。
 - **同一硬件、两种关节**：踝（35° 背屈 + 75° 跖屈）与膝（110°）共用 RFSEA 芯部，支撑 **Personalized Bionics for Dynamic Gait** 的「换弹簧板即换用户/profile」叙事。
 - **弹簧拓扑选型证据链**：[BioRob 2020 姊妹文](../../sources/papers/tf8_springs_terrain_biorob_2020.md) 说明 **并联弹簧平地省能、楼梯可能更费电** — 解释 TF8 为何走 **串联反力弹簧** 而非 PEA 路线（对照 [IIT 双凸轮 PEA 踝](./paper-dual-cam-parallel-elastic-ankle.md)）。
 
@@ -88,7 +90,7 @@ flowchart TB
 
 [BioRob 2020](../../sources/papers/tf8_springs_terrain_biorob_2020.md) 在同一框架下比较 **Ks / Kp / RoM**：**并联弹簧** 利于平地但对 **楼梯** 可能增 eCOT；**限制 RoM** 有时比可变传动+PS 更省能 — TF8 选 **串联 + 足够 RoM** 是 terrain-aware 折中。
 
-### 3）个性化：换弹簧板，不换电机芯
+### 3）驱动器匹配和可换弹簧
 
 - Thesis 强调 commercial prostheses 的 **one-size-fits-all** 局限；TF8 通过 **swap flat-plate composite spring** 调惯量匹配与动态，同一芯部可服务不同 **体重/步态/运动模式**（economy vs sport）。
 - 后续膝配置工程（Tony Shu、Eric Chun 等，见 [TF8 knee 升级页](https://elchun.github.io/project_pages/tf8_knee.html)）在既有踝硬件上增加 **end-of-travel stops** 与 **Verdin 电子栈** 集成 — 验证 **平台复用** 路径。
@@ -111,11 +113,13 @@ flowchart TB
 
 | 场景 | 指标（论文报告） |
 |------|------------------|
-| 台架 | 力矩/带宽/功率包络验证设计规格 |
-| 踝 · 平地 1.5 m/s | eCOT **0.053 J/kg**（TMRB preliminary）；N=3 膝下截肢 treadmill |
+| 台架 | 锁输出下重复峰值 **175 N·m**、闭环 −3 dB 带宽 **6.2 Hz**；50 N·m 阶跃上升时间 **72 ms**（§IV、图 10–11） |
+| 踝 · 平地 1.5 m/s | eCOT **0.053 J/kg**；1 位单侧膝下截肢参与者、28 个步态周期。电能 **28 ± 4 J/步态周期**，净机械能 **12 J/步态周期**（§IV、图 12–13） |
 | 踝 · 生物对齐 | 净正功 **0.2 J/kg**、峰值力矩 **1.5 N·m/kg**、峰值功率 **4.3 W/kg** 在 intact-limb **1 SD** 内（Thesis） |
-| 楼梯 | 1 受试 preliminary（Thesis）；BioRob 2020 提供 stairs eCOT 设计空间分析 |
+| 楼梯 | 另 1 位膝下截肢参与者展示上楼；第 3 位参与者试用膝踝组合（作者稿 §III、图 14）。BioRob 2020 另有楼梯能耗设计分析 |
 | 媒体验证 | [IEEE Spectrum Video Friday（2020-08）](https://spectrum.ieee.org/video-friday-mit-media-lab-tf8-bionic-ankle) — 约十余人试穿戴 |
+
+论文 §V 记录了一个复现边界。实测电机电感约 **30.3 μH**，低于标称 **0.168 mH**，与现用驱动器开关频率不匹配。作者观察到电流纹波及大负载转矩饱和，未能完整评估极限速度与功率。膝踝组合属于可行性展示；台架峰值和单受试者跑台测量应分别引用。
 
 ## 结论
 

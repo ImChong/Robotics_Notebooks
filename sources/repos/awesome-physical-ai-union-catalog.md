@@ -183,7 +183,7 @@
 | 173 | Universal Robots | `url:universal-robots.com` | Hardware Platforms | natnew | [`painode-173-universalrobots.md`](../../wiki/entities/painode-173-universalrobots.md) | 新建 |
 | 174 | xArm | `url:ufactory.cc` | Hardware Platforms | natnew | [`painode-174-xarm.md`](../../wiki/entities/painode-174-xarm.md) | 新建 |
 | 175 | ASAP: Aligning Simulation and Real-World Physics | `arxiv:2502.01143` | Key Papers | natnew | [`paper-notebook-asap-aligning-simulation-and-real-world-physics.md`](../../wiki/entities/paper-notebook-asap-aligning-simulation-and-real-world-physics.md) | 复用 |
-| 176 | Attention-Based Map Encoding for Generalized Legged Locomotion | `url:science.org/doi/10.1126/scirobotics.` | Key Papers | natnew | [`painode-176-attentionbasedmapencodingforgen.md`](../../wiki/entities/painode-176-attentionbasedmapencodingforgen.md) | 新建 |
+| 176 | Attention-Based Map Encoding for Generalized Legged Locomotion | `arxiv:2506.09588` | Key Papers | natnew | [`paper-ame-attention-based-map-encoding.md`](../../wiki/entities/paper-ame-attention-based-map-encoding.md) | 复用 |
 | 177 | Denoising World Model Learning for Humanoid Locomotion | `arxiv:2408.14472` | Key Papers | natnew | [`paper-notebook-advancing-humanoid-locomotion-mastering-challeng.md`](../../wiki/entities/paper-notebook-advancing-humanoid-locomotion-mastering-challeng.md) | 复用 |
 | 178 | Dex-UMI: A Benchmark for Generalizable Dexterous Manipulation | `arxiv:2602.16710` | Key Papers | natnew | [`paper-sa-2602-16710-egoscale-scaling-dexterous-manipulation-with-div.md`](../../wiki/entities/paper-sa-2602-16710-egoscale-scaling-dexterous-manipulation-with-div.md) | 复用 |
 | 179 | Expressive Whole-Body Control for Humanoid Robots | `arxiv:2402.16796` | Key Papers | natnew | [`paper-exbody-expressive-humanoid.md`](../../wiki/entities/paper-exbody-expressive-humanoid.md) | 复用 |
@@ -339,7 +339,7 @@
 | 329 | DextrAH-G | `url:sites.google.com/view/dextrah-g` | Sim-to-Real | natnew | [`painode-329-dextrahg.md`](../../wiki/entities/painode-329-dextrahg.md) | 新建 |
 | 330 | DeXtreme (NVIDIA) | `url:dextreme.org` | Sim-to-Real | natnew | [`painode-330-dextremenvidia.md`](../../wiki/entities/painode-330-dextremenvidia.md) | 新建 |
 | 331 | Domain Randomization (Tobin et al.) | `arxiv:1703.06907` | Sim-to-Real | natnew | [`paper-notebook-domain-randomization-for-transferring-deep-neura.md`](../../wiki/entities/paper-notebook-domain-randomization-for-transferring-deep-neura.md) | 复用 |
-| 332 | Eureka (NVIDIA) | `url:eureka-research.github.io` | Sim-to-Real | natnew | [`painode-332-eurekanvidia.md`](../../wiki/entities/painode-332-eurekanvidia.md) | 新建 |
+| 332 | Eureka (NVIDIA) | `arxiv:2310.12931` | Sim-to-Real | natnew | [`paper-eureka-llm-reward-design.md`](../../wiki/entities/paper-eureka-llm-reward-design.md) | 复用 |
 | 333 | Learning Agile Flight in the Wild | `arxiv:2110.05113` | Sim-to-Real | natnew | [`paper-pai-1909-11652-learningagileflightinthewild.md`](../../wiki/entities/paper-pai-1909-11652-learningagileflightinthewild.md) | 新建 |
 | 334 | Learning Dexterous In-Hand Manipulation (OpenAI) | `arxiv:1808.00177` | Sim-to-Real | natnew | [`paper-pai-1808-00177-learningdexterousinhandmanipulat.md`](../../wiki/entities/paper-pai-1808-00177-learningdexterousinhandmanipulat.md) | 新建 |
 | 335 | Learning Robust Perceptive Locomotion (Miki et al.) | `url:leggedrobotics.github.io/rl-percepti` | Sim-to-Real | natnew | [`paper-robust-perceptive-locomotion-wild.md`](../../wiki/entities/paper-robust-perceptive-locomotion-wild.md) | 复用 |

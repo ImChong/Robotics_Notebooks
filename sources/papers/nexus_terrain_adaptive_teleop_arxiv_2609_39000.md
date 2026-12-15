@@ -46,4 +46,4 @@
 ## 对 wiki 的映射
 
 - [NEXUS 论文实体页](../../wiki/entities/paper-nexus-terrain-adaptive-teleoperation.md)
-- [较早 NEXUS 预告页](../../wiki/entities/nexus-humanoid.md)（同一项目页 URL 的 2026-09-06 状态）
+- [较早 NEXUS 预告归档](../sites/nexus-humanoid-github-io.md)（同一项目页 URL 的 2026-09-06 状态）

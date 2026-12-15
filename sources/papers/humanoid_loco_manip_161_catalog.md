@@ -176,7 +176,7 @@
 | 123 | 从嘈杂的感官输入中学习人形足球机器人的敏捷前锋技能 | [paper-loco-manip-161-123-n123](../../wiki/entities/paper-loco-manip-161-123-n123.md) |
 | 124 | 学习人形机器人的足球技能：渐进式感知-行动框架 | [paper-loco-manip-161-124-n124](../../wiki/entities/paper-loco-manip-161-124-n124.md) |
 | 125 | 学习人形机器人视觉驱动的反应式足球技能 | [paper-loco-manip-161-125-n125](../../wiki/entities/paper-loco-manip-161-125-n125.md) |
-| 126 | 手眼自主配送 | [paper-loco-manip-161-126-n126](../../wiki/entities/paper-loco-manip-161-126-n126.md) |
+| 126 | 手眼自主配送 | [HEAD 论文](../../wiki/entities/paper-notebook-hand-eye-autonomous-delivery-learning-humanoid-n.md) |
 | 127 | 用于人形接触规划的自我视觉世界模型 | [paper-loco-manip-161-127-n127](../../wiki/entities/paper-hrl-stack-33-ego-vision-world-model-for-humanoid.md) |
 
 ## 07. 数据采集与遥操作系统
@@ -209,7 +209,7 @@
 | 142 | 具有实时基础地形重建的步态自适应感知人形运动 | [paper-loco-manip-161-142-n142](../../wiki/entities/paper-loco-manip-161-142-n142.md) |
 | 143 | 在人形操作的ACT模仿学习中，主动立体相机的性能优于多传感器设置 | [paper-loco-manip-161-143-act](../../wiki/entities/paper-loco-manip-161-131-open-television.md) |
 | 144 | 学习人对人的实时全身远程操作。 | [paper-loco-manip-161-144-n144](../../wiki/entities/paper-loco-manip-161-144-n144.md) |
-| 145 | 手眼自主配送 | [paper-loco-manip-161-145-n145](../../wiki/entities/paper-loco-manip-161-126-n126.md) |
+| 145 | 手眼自主配送 | [HEAD 论文](../../wiki/entities/paper-notebook-hand-eye-autonomous-delivery-learning-humanoid-n.md) |
 
 ## 09. 人形 VLA、世界模型与通用操作
 

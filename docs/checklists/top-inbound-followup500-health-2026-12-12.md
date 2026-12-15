@@ -515,7 +515,7 @@
 
 - 第 52 名 [holoboxing](../../wiki/entities/holoboxing.md)：本轮不扩写实体格斗控制/复现路径；未将动作跟踪或安全声明当作该专项系统已充分核验。
 - 第 55 名 [human-body-and-accessories-dataset](../../wiki/entities/human-body-and-accessories-dataset.md)：数据集当前主卡和旧版镜像均未提供可核对的完整项目卡；平台通用文档不能确认此数据划分、各类数量与许可。
-- 第 81 名 [painode-176-attentionbasedmapencodingforgen](../../wiki/entities/painode-176-attentionbasedmapencodingforgen.md)：同 DOI/全文已有独立 canonical paper-ame-attention-based-map-encoding（arXiv 2506.09588）；不将索引映射页作为第二论文节点提分。
+- 第 81 名 [painode-176-attentionbasedmapencodingforgen](../../wiki/entities/paper-ame-attention-based-map-encoding.md)：同 DOI/全文已有独立 canonical paper-ame-attention-based-map-encoding（arXiv 2506.09588）；不将索引映射页作为第二论文节点提分。
 - 第 100 名 [paper-aff-a-visual-affordance-reasoning-network-based-on-graph-att](../../wiki/entities/paper-aff-a-visual-affordance-reasoning-network-based-on-graph-att.md)：IEEE 9978423 可定位题录/摘要，馆外未找到作者公开全文；图注意力的其它视觉推理论文不能当作 VAR-Net 正文。
 - 第 101 名 [paper-aff-hierarchical-transformer-for-visual-affordance-understan](../../wiki/entities/paper-aff-hierarchical-transformer-for-visual-affordance-understan.md)：Murdoch 与 Edith Cowan 大学题录和作者数据入口可核对，没取得可达的 IROS 同版全文；数据页不能替代该论文。
 - 第 102 名 [paper-aff-learning-affordance-space-in-physical-world-for-vision-b](../../wiki/entities/paper-aff-learning-affordance-space-in-physical-world-for-vision-b.md)：IEEE 9196783 和索引能核对题名，未获作者版全文；相关实机可供性文章不是同一 ASPN。

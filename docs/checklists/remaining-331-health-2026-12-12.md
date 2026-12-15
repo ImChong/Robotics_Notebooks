@@ -37,7 +37,7 @@
 - 第 28 项 [gwm-closed-loop-5-papers-technology-map](../../wiki/overview/gwm-closed-loop-5-papers-technology-map.md)：仓内公众号原始快照正文明确为节选（18 行）；不能以五篇链接或各自摘要替代策展原文。
 - 第 29 项 [modern-robotics-wechat-principles-series](../../wiki/overview/modern-robotics-wechat-principles-series.md)：现有专辑原始快照是十篇索引，尚未逐篇取得并核对同一版全文；不能用 Modern Robotics 教材替代公众号专辑。
 - 第 31 项 [self-improving-agents-embodied-lifelong-learning](../../wiki/comparisons/self-improving-agents-embodied-lifelong-learning.md)：现有比较档只记录摘要和项目页，不涵盖各项代码、策略、记忆等更新机制的一手全文。
-- 第 32 项 [nexus-humanoid](../../wiki/entities/nexus-humanoid.md)：旧节点指向同一 2609.39000 及同一项目主页；独立 canonical 为 wiki/entities/paper-nexus-terrain-adaptive-teleoperation.md，保留、不重复抬分。
+- 第 32 项 [nexus-humanoid](../../wiki/entities/paper-nexus-terrain-adaptive-teleoperation.md)：旧节点指向同一 2609.39000 及同一项目主页；独立 canonical 为 wiki/entities/paper-nexus-terrain-adaptive-teleoperation.md，保留、不重复抬分。
 - 第 33 项 [paper-humanoidumi](../../wiki/entities/paper-humanoidumi.md)：arXiv:2606.27239 最新 v2 为作者已撤稿记录，未找到替代的同题正式原文；不将历史 v1 当有效发布。
 - 第 34 项 [paper-zhu-howe-halbach-pm-machines-review](../../wiki/entities/paper-zhu-howe-halbach-pm-machines-review.md)：出版社 DOI 10.1049/ip-epa:20010479 和作者条目可定位综述；未获 2001 年同篇全文，White Rose 的 2002 离散分段和 2004 场分析是不同论文，不能替代。 另查找到 IEEE 同题目录及作者 ResearchGate 的请求全文入口，公开结果仍仅摘要或引用。
 - 第 35 项 [deep-rl-off-on-policy-evolution](../../wiki/overview/deep-rl-off-on-policy-evolution.md)：PinkRobot 原发 https://mp.weixin.qq.com/s/gfL23ksN1FeXNTp5kpUpsw 无法取得；站内归档明确「归纳，非全文」，PPO/SAC 分论文不能替代这篇特定演进文章。
@@ -62,15 +62,15 @@
 - 第 54 项 [locomotion-rl-vs-manipulation-learning-stack](../../wiki/comparisons/locomotion-rl-vs-manipulation-learning-stack.md)：公众号原刊本次访问不可用，存档仅保留选型整理；未拿到深蓝具身智能第 12 篇完整正文。
 - 第 55 项 [open-source-humanoid-reproduction-gate](../../wiki/concepts/open-source-humanoid-reproduction-gate.md)：公众号原发页不可访问，本地归档为短摘录，不能完整核对作者三层复现门禁和工时例据。
 - 第 56 项 [cloudflare-security-audit-skill](../../wiki/entities/cloudflare-security-audit-skill.md)：现有原文的重点是代理化漏洞发现和可复用多阶段审计工作流；本批不展开该实现、复现实验或升级此页，保留原评分。
-- 第 57 项 [dbhl-whole-body-loco](../../wiki/entities/dbhl-whole-body-loco.md)：官方项目确认 arXiv:2502.17219，库内已有同一论文正式详情 paper-notebook-humanoid-whole-body-locomotion-on-narrow-terrain；项目端仍 Code Coming Soon，未发现独立发布的可审计对象。
+- 第 57 项 [dbhl-whole-body-loco](../../wiki/entities/paper-notebook-humanoid-whole-body-locomotion-on-narrow-terrain.md)：官方项目确认 arXiv:2502.17219，库内已有同一论文正式详情 paper-notebook-humanoid-whole-body-locomotion-on-narrow-terrain；项目端仍 Code Coming Soon，未发现独立发布的可审计对象。
 - 第 58 项 [ethercat-virtual-slave-sim](../../wiki/entities/ethercat-virtual-slave-sim.md)：原文章列出两个近似名字但均未给独立仓库，KickCAT 自带模拟是已知同类，不能把功能相似的其他仓库错认作原条目。
 - 第 59 项 [ouscar-ou-autostar](../../wiki/entities/ouscar-ou-autostar.md)：官方预览 README 存在，但核心构建由 Windows 二进制提供，无法核对 STAR-CCM+ 操作执行链；维持既有证据边界。
-- 第 60 项 [painode-332-eurekanvidia](../../wiki/entities/painode-332-eurekanvidia.md)：旧 PAI 清单行与已有 Eureka 正式论文节点 paper-eureka-llm-reward-design 指同一论文 arXiv:2310.12931；避免将清单指针再次作为独立项目提升。
+- 第 60 项 [painode-332-eurekanvidia](../../wiki/entities/paper-eureka-llm-reward-design.md)：旧 PAI 清单行与已有 Eureka 正式论文节点 paper-eureka-llm-reward-design 指同一论文 arXiv:2310.12931；避免将清单指针再次作为独立项目提升。
 - 第 61 项 [paper-ai-scientists-last-exam](../../wiki/entities/paper-ai-scientists-last-exam.md)：官方项目包含模拟及湿实验两个范围；既有原文档未提供可逐页解析论文核验记录，未将代码文档当成全文，不升级。
 - 第 62 项 [paper-convergent-binocular-stereo](../../wiki/entities/paper-convergent-binocular-stereo.md)：AAAS 的 DOI 正文跳门、PubMed 仅摘要；约克大学作者公开的是相关学位论文而非同一正式论文，暂不替代。
 - 第 63 项 [paper-data-augmented-adaptive-oscillators](../../wiki/entities/paper-data-augmented-adaptive-oscillators.md)：Portsmouth Research Portal 和 IEEE DOI 10.1109/TRO.2026.3742234 核实同篇题名、作者及摘要，但目录未提供可访问作者稿，未取得正文验证。
 - 第 64 项 [paper-ghosttac](../../wiki/entities/paper-ghosttac.md)：原文为针对触觉传感链的攻击研究；本轮不扩写实际攻击或复现机制，保留原分。
-- 第 65 项 [paper-loco-manip-161-126-n126](../../wiki/entities/paper-loco-manip-161-126-n126.md)：Stanford 项目与论文均确认 HEAD 规范 arXiv:2508.03068，当前节点与已有 paper-notebook-hand-eye-autonomous-delivery-learning-humanoid-n.md 重复；本轮不重复抬分。
+- 第 65 项 [paper-loco-manip-161-126-n126](../../wiki/entities/paper-notebook-hand-eye-autonomous-delivery-learning-humanoid-n.md)：Stanford 项目与论文均确认 HEAD 规范 arXiv:2508.03068，当前节点与已有 paper-notebook-hand-eye-autonomous-delivery-learning-humanoid-n.md 重复；本轮不重复抬分。
 - 第 67 项 [paper-notebook-unitree-h1-whitepaper](../../wiki/entities/paper-notebook-unitree-h1-whitepaper.md)：厂商 H1/H1-2 产品规格页可定位，但尚无与节点所称“Whitepaper”完全对应的公开一手白皮书。
 - 第 69 项 [paper-padp-projection-legged-loco-manipulation](../../wiki/entities/paper-padp-projection-legged-loco-manipulation.md)：IEEE Xplore 11692614 与 DOI 10.1109/LRA.2026.3734869 可核实 PADP 正确论文及摘要，未取到同篇公开正文；不替换为此前错配的 arXiv。
 - 第 70 项 [paper-point-it-strike-it](../../wiki/entities/paper-point-it-strike-it.md)：已核实是实验室柔性绳研究；既有详情含可用于复现定向高速打击的操作信息，因此本轮不扩写或升级该页。
@@ -100,7 +100,7 @@
 - 第 97 项 [cn-os-roban-model-and-sim](../../wiki/entities/cn-os-roban-model-and-sim.md)：精确仓库 LejuRobotics/roban_model_and_sim 的官方 GitHub Contents API README 返回 404；没有可固定的同项目资产或仿真说明。
 - 第 98 项 [holoboxing](../../wiki/entities/holoboxing.md)：本轮不扩写实体格斗控制/复现路径；未将动作跟踪或安全声明当作该专项系统已充分核验。
 - 第 99 项 [human-body-and-accessories-dataset](../../wiki/entities/human-body-and-accessories-dataset.md)：数据集当前主卡和旧版镜像均未提供可核对的完整项目卡；平台通用文档不能确认此数据划分、各类数量与许可。
-- 第 100 项 [painode-176-attentionbasedmapencodingforgen](../../wiki/entities/painode-176-attentionbasedmapencodingforgen.md)：同 DOI/全文已有独立 canonical paper-ame-attention-based-map-encoding（arXiv 2506.09588）；不将索引映射页作为第二论文节点提分。
+- 第 100 项 [painode-176-attentionbasedmapencodingforgen](../../wiki/entities/paper-ame-attention-based-map-encoding.md)：同 DOI/全文已有独立 canonical paper-ame-attention-based-map-encoding（arXiv 2506.09588）；不将索引映射页作为第二论文节点提分。
 - 第 101 项 [paper-aff-a-visual-affordance-reasoning-network-based-on-graph-att](../../wiki/entities/paper-aff-a-visual-affordance-reasoning-network-based-on-graph-att.md)：IEEE 9978423 可定位题录/摘要，馆外未找到作者公开全文；图注意力的其它视觉推理论文不能当作 VAR-Net 正文。
 - 第 102 项 [paper-aff-hierarchical-transformer-for-visual-affordance-understan](../../wiki/entities/paper-aff-hierarchical-transformer-for-visual-affordance-understan.md)：Murdoch 与 Edith Cowan 大学题录和作者数据入口可核对，没取得可达的 IROS 同版全文；数据页不能替代该论文。
 - 第 103 项 [paper-aff-learning-affordance-space-in-physical-world-for-vision-b](../../wiki/entities/paper-aff-learning-affordance-space-in-physical-world-for-vision-b.md)：IEEE 9196783 和索引能核对题名，未获作者版全文；相关实机可供性文章不是同一 ASPN。

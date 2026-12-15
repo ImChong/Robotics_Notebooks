@@ -7,10 +7,10 @@
 - **编号：** 176/384
 - **入库日期：** 2026-09-20
 - **arXiv：** （无 / 非 arXiv）
-- **主链接：** <https://www.science.org/doi/10.1126/scirobotics.adv5733>
+- **核实后的 DOI：** <https://doi.org/10.1126/scirobotics.adv3604>；[arXiv:2506.09588](https://arxiv.org/abs/2506.09588)。原策展链接的 DOI 尾号为 adv5733。
 - **代码：** 未在清单中标注
 - **清单摘要：** He et al. Attention-based exteroceptive encoder generalising perceptive locomotion across legged platforms (Science Robotics 2025).
-- **沉淀到 wiki：** [`wiki/entities/painode-176-attentionbasedmapencodingforgen.md`](../../wiki/entities/painode-176-attentionbasedmapencodingforgen.md)
+- **沉淀到 wiki：** [`wiki/entities/paper-ame-attention-based-map-encoding.md`](../../wiki/entities/paper-ame-attention-based-map-encoding.md)
 
 ---
 
@@ -23,6 +23,6 @@
 
 ## 对 wiki 的映射
 
-- 实体页：[`wiki/entities/painode-176-attentionbasedmapencodingforgen.md`](../../wiki/entities/painode-176-attentionbasedmapencodingforgen.md)
+- 实体页：[`wiki/entities/paper-ame-attention-based-map-encoding.md`](../../wiki/entities/paper-ame-attention-based-map-encoding.md)
 - 列表实体：[natnew](../../wiki/entities/awesome-physical-ai-natnew.md) · [aichr](../../wiki/entities/awesome-physical-ai-aichr.md)
 - 技术地图：[`wiki/overview/awesome-physical-ai-technology-map.md`](../../wiki/overview/awesome-physical-ai-technology-map.md)

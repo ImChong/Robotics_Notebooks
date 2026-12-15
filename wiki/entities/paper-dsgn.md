@@ -6,7 +6,7 @@ tags:
   - navigation
   - mobile-robot
 status: complete
-updated: 2026-10-28
+updated: 2026-12-15
 arxiv: "2610.34084"
 code: https://github.com/zuozysama/DSGN
 related:
@@ -19,6 +19,8 @@ sources:
   - ../../sources/repos/dsgn.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "DSGN（arXiv:2610.34084）：将区域巡查和目标围堵分别编码，再以情境门控协调分散覆盖与聚拢包围的切换。"
+original:
+  - ../../sources/papers/dsgn_arxiv_2610_34084.md
 ---
 
 # DSGN（arXiv:2610.34084）
@@ -32,61 +34,66 @@ summary: "DSGN（arXiv:2610.34084）：将区域巡查和目标围堵分别编�
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| DSGN | DSGN: A Dual-Stream Gated Network for Scalable Simultaneous Surveillance and Containment | 本文方法 / 基准的简称 |
+|---|---|---|
+| DSGN | Dual-Stream Gated Network | 双流编码与门控的模型 |
+| SSC | Simultaneous Surveillance and Containment | 仿真中区域巡查与目标约束联合任务 |
+| IQN | Implicit Quantile Network | 分布式价值学习基线 |
+| SR | Success Rate | 按指定任务与无碰撞条件统计完成比例 |
 
 ## 为什么重要
 
-- 多机器人巡查与围堵分开表示。概率先验约束模糊决策，适合研究随群体规模增长而加剧的任务冲突与协同。
-- 开源结论：**已开源**（步骤 2.5，2026-10-28）。仓库可达（git ls-remote）。
-- 同期同组工作见 [潜在动作、免渲染事件仿真与机器人评测：具身智能小站 10-28 期 59 篇阅读坐标](../overview/embodied-station-2026-10-28-59-papers-technology-map.md)。
+区域覆盖和局部协作的要求不同。双流网络允许用单独的标签类别观察任务切换，并检验规模变化时每一项任务会如何退化。
 
 ## 核心机制
 
-| 项 | 内容 |
-|----|------|
-| **arXiv** | [2610.34084](https://arxiv.org/abs/2610.34084) |
-| **开源** | **已开源** |
-| **要点** | 将区域巡查和目标围堵分别编码，再以情境门控协调分散覆盖与聚拢包围的切换。 |
-| **文内指标** | 公众号转述：概率先验约束模糊决策，适合研究随群体规模增长而加剧的任务冲突与协同。 |
-
-## 源码运行时序图
-
-以下为按仓库入口（`zuozysama/DSGN`）推断的通用运行链路；入库日仅核实仓库可达，未逐文件阅读，具体脚本名以 README 为准。
-
 ```mermaid
-sequenceDiagram
-  participant U as 用户
-  participant R as zuozysama/DSGN
-  participant E as 环境 / 数据
-  participant M as 模型 / 策略
-  U->>R: clone + 安装依赖（README）
-  U->>E: 准备基准 / 数据集或真机接口
-  U->>R: 训练或加载预训练权重
-  R->>M: 构建 DSGN 模型
-  U->>R: 运行评测脚本
-  R->>E: 重置环境、取观测
-  E-->>M: 观测
-  M-->>E: 动作 / 预测
-  R-->>U: 指标与日志
+flowchart LR
+  obs["局部仿真观测"] --> s["区域覆盖编码"]
+  obs --> c["目标关系编码"]
+  s --> g["情境条件下的向量门控"]
+  c --> g
+  g --> p["共享决策输出"]
+  p --> env["仿真反馈与任务指标"]
 ```
 
-## 实验与评测
+区域流汇集覆盖相关信息，目标流汇集目标和邻接关系。门控以可见性状态的 Beta 先验作正则项。作者对同一仿真任务保持网络输出接口一致，逐项消融先验和门控形状。
 
-- 公众号转述：概率先验约束模糊决策，适合研究随群体规模增长而加剧的任务冲突与协同。
-- **读法：** 本页为索引级摘要，依据公众号转述的官方摘要与仓库信息整理；逐项数字与 baseline 以原文 PDF 为准。
+## 评测与指标
 
-## 与其他工作对比
-
-- 横向索引见 [潜在动作、免渲染事件仿真与机器人评测：具身智能小站 10-28 期 59 篇阅读坐标](../overview/embodied-station-2026-10-28-59-papers-technology-map.md)；同 arXiv 不重复造页。
+- §IV 采用九套规模和密度组合。固定密度组随机器人数量调整地图，限制密度变化对规模比较的干扰。
+- 主比较每配置用 5 个种子，每种子 40 次随机起点试验。报告严格完成率、碰撞比例和阶段性耗时，时间统计注明所需的完成条件。
+- 作者观察到向量门控与先验有利于联合任务和切回区域巡查。这是同一模拟器上的外推实验。
 
 ## 结论
 
-**多机器人巡查与围堵分开表示：概率先验约束模糊决策，适合研究随群体规模增长而加剧的任务冲突与协同。**
+DSGN 以分开的两条任务表示和共享门控研究多机器人覆盖与局部协作的冲突。
 
-1. 开源边界：**已开源** — 仓库可达（git ls-remote）。
-2. 核心机制：将区域巡查和目标围堵分别编码，再以情境门控协调分散覆盖与聚拢包围的切换。
-3. 复现与选型前核对任务协议、硬件与基准口径，勿直接横比公众号摘录数字。
+- 横比时控制移动实体密度、预算、种子和无碰撞条件。
+- 分开读无条件完成率与已完成试验内的耗时。
+- 验证新动作空间或三维场景需要重新评估，论文未报告实体机器人实测。
+
+## 源码运行时序图
+
+以下为 [公开仓库固定提交](../../sources/repos/dsgn.md) 中的模拟评测入口。
+
+```mermaid
+sequenceDiagram
+  participant U as 评测者
+  participant R as run_experiment.py
+  participant E as MarineEnv
+  participant A as load_agent_factory
+  U->>R: 选择模拟规模与比较模型
+  R->>R: main_experiment_process 读取试验配置
+  R->>E: 初始化环境
+  R->>A: 创建候选代理并查找权重
+  R->>E: run_experiment 执行试验
+  E-->>R: 场景反馈及回合结果
+  R-->>U: 输出指标文件
+```
+
+## 工程实践与局限
+
+评测时核对权重是否加载成功，默认随机权重分支不能复现论文指标。实验是同一模拟器、二维场地及离散高层动作，后续连续控制和重复目标场景仍需验证。
 
 ## 关联页面
 

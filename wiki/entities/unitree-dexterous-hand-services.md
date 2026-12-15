@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, unitree, unitreerobotics, dexterous-hand, dds, teleoperation, manipulation]
 status: complete
-updated: 2026-08-16
+updated: 2026-12-15
 related:
   - ./unitree.md
   - ./unitree-g1.md
@@ -20,6 +20,11 @@ sources:
   - ../../sources/repos/unitree_ros2.md
   - ../../sources/repos/unitree.md
 summary: "Unitree 人形灵巧手/夹爪 Serial↔DDS 服务总页，合并 Dex1-1、Inspire RH56DFX、Brainco Revo2、Linker Hand 等桥接仓；统一说明主题命名、部署位置与和 lerobot/遥操作的衔接，避免四个重复 stub。"
+original:
+  - ../../sources/repos/dex1_1_service.md
+  - ../../sources/repos/dfx_inspire_service.md
+  - ../../sources/repos/brainco_hand_service.md
+  - ../../sources/repos/linker_hand_service.md
 ---
 
 # Unitree 灵巧手 Serial↔DDS 服务
@@ -28,7 +33,7 @@ summary: "Unitree 人形灵巧手/夹爪 Serial↔DDS 服务总页，合并 Dex1
 
 ## 一句话定义
 
-在计算单元（常为 G1 的 PC2 / Jetson）上运行的 Serial→DDS 守护进程，让遥操作与策略节点用统一主题控制不同品牌灵巧手/夹爪。
+在计算单元（常为 G1 的 PC2 / Jetson）上运行的 Serial→DDS 守护进程，让遥操作与策略节点用 DDS 指令与反馈控制灵巧手或夹爪；不同手型保留各自的主题和字段约定。
 
 ## 英文缩写速查
 
@@ -44,21 +49,34 @@ summary: "Unitree 人形灵巧手/夹爪 Serial↔DDS 服务总页，合并 Dex1
 ## 为什么重要
 
 - [`unitree_lerobot`](./unitree-lerobot.md) / [`xr_teleoperate`](./xr-teleoperate.md) 的数据与部署都假设手部主题可用。
-- 多手型并存时，最大坑是 **跑错 service 或 motor_id**，导致左右手镜像错误。
-- 合并叙述避免图谱出现四个几乎相同的「serial2dds」空节点。
+- 多手型并存时，先对照手型所用的服务、物理端口与左右侧识别。
+- 采数和回放应分别检查指令的尺度、关节顺序和反馈含义。
 
 ## 核心原理
 
 | 仓库 | 手型 | 备注 |
 |------|------|------|
 | [`dex1_1_service`](https://github.com/unitreerobotics/dex1_1_service) | Unitree Dex1-1 平行夹爪（单 M4010） | 主题示例：`rt/dex1/left|right/cmd|state` |
-| [`dfx_inspire_service`](https://github.com/unitreerobotics/dfx_inspire_service) | Inspire RH56DFX | 多指手 |
-| [`brainco_hand_service`](https://github.com/unitreerobotics/brainco_hand_service) | Brainco Revo2 | lerobot v0.2+ 转换支持 |
-| [`linker_hand_service`](https://github.com/unitreerobotics/linker_hand_service) | Linker Hand | Serial↔DDS |
+| [`dfx_inspire_service`](https://github.com/unitreerobotics/dfx_inspire_service) | Inspire RH56DFX | 默认 `rt/inspire/cmd`、`rt/inspire/state`，双手共 12 关节，右手在前 |
+| [`brainco_hand_service`](https://github.com/unitreerobotics/brainco_hand_service) | Brainco Revo2 | `rt/brainco/{side}/{cmd,state}`，每侧 6 项，`tau_est` 来自电流字段 |
+| [`linker_hand_service`](https://github.com/unitreerobotics/linker_hand_service) | Linker O6 | `rt/linker/{side}/{cmd,state}`，每侧 6 项，命令回调和反馈线程分开 |
 
 **Dex3 不在本表**：Unitree Dex3 是 **原生 DDS** 灵巧手（7 电机 + 压感），走 `unitree_hg` 的 `HandCmd` / `HandState`，主题形如 `/dex3/{left|right}/cmd` 与 `/lf/dex3/{left|right}/state`。官方 ROS 2 入口是 [`unitree_ros2` v0.3.0](./unitree-ros2.md) 的 `g1_dex3_example`，**不要**再套一层 Serial 服务。v0.3.0 手部 msg 已对齐 SDK2（字段重排，旧节点会静默错位）。
 
 **Dex1-1 典型数据流**：用户节点发布 `rt/dex1/right/cmd` → service（motor_id=0）→ 电机；状态经 `rt/dex1/right/state` 回传（左手 motor_id=1）。
+
+## 项目流程图
+
+```mermaid
+flowchart LR
+  u["策略或 XR 用户节点"] --> c["手型对应的 DDS 命令主题"]
+  c --> b["对应服务：检查侧别、字段与尺度"]
+  b --> s["串口、厂商 SDK 或 Modbus RTU"]
+  s <--> h["夹爪或灵巧手"]
+  s --> b
+  b --> f["DDS 状态主题"]
+  f --> u
+```
 
 ## 工程实践
 
@@ -72,7 +90,7 @@ sudo ./dex1_1_gripper_server --network eth0
 # 可选 --calibration 做夹爪标定
 ```
 
-其它手型按各仓 README 安装串口依赖并指定 DDS 网卡。采数前在 XR/仿真中确认左右手方向。
+Inspire H1 共用串口并用不同 ID 区分左右；G1 源码各开一根串口。BrainCo 由厂商 SDK 按 SKU 确认侧别，Linker 扫描串口后通过 Modbus 寄存器读写。采数前按手型逐侧确认方向与反馈。
 
 ## 局限与风险
 
@@ -149,6 +167,37 @@ sequenceDiagram
 ```
 
 图依据：dex1_1_service@ced3216，`main.cpp`（`main`、`Dex1GripperServer`、`MotorUnit::loop_`、`detectMotors_`、`runDDS`、`calibrate`）、`README.md`。未运行。`SerialPort`（`include/serialPort/SerialPort.h`）与 `unitreeMotor`（`include/unitreeMotor/unitreeMotor.h`）未打开阅读，图中仅依据 `main.cpp` 的调用关系表示；`RecurrentThread` 的周期单位未核对。
+
+### Inspire、BrainCo、Linker O6 入口
+
+| 服务 | 入口与调用路径 | 错误和接口边界 |
+|---|---|---|
+| Inspire | `inspire_h1 -s /dev/ttyUSB0` 或 `inspire_g1` → `InspireRunner::run` → `SetPosition` / `GetPosition` | 指令超时跳过写入，读失败累计 `lost`；命令仅消费 `q` |
+| BrainCo | `brainco_hand_server` → `find_hand` → `hand_worker` → `update_finger` | SDK 状态为空时本周期不发布。反馈电流字段不能直接当作测得的关节力矩 |
+| Linker | `linker_hand_server` → `HandDDSService::start` → `cmdCallback` / `stateLoop` | 要求至少六个指令项。命令和状态两侧访问同一串口，底层 `ModbusRTUChannel` 管理收发 |
+
+```mermaid
+sequenceDiagram
+  participant M as linker_hand_server / main
+  participant U as DDS 用户
+  participant D as HandDDSService
+  participant H as HandO6
+  participant C as ModbusRTUChannel
+  M->>H: 探测串口并读状态确认设备
+  M->>D: 按侧创建服务并 start
+  par DDS 订阅回调
+    U->>D: MotorCmds_
+    D->>H: setControlState
+    H->>C: writeRegisters
+  and 周期状态线程
+    D->>H: getAllState
+    H->>C: readRegisters
+    H-->>D: 手部状态
+    D-->>U: MotorStates_
+  end
+```
+
+以上为固定版本的静态源码核对。四套服务的提交和文件清单见下方来源归档。
 
 ## 参考来源
 

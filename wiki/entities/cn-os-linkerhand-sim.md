@@ -1,8 +1,10 @@
 ---
 type: entity
+project_id: linkerhand-simulation
+code: https://github.com/linkerbotai/linker_hand_sim
 tags: [repo, china-embodied-opensource, open-source, project]
-status: draft
-updated: 2026-09-06
+status: complete
+updated: 2026-12-15
 related:
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
   - ../entities/humanoid-motion-intelligence.md
@@ -10,16 +12,18 @@ related:
 sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/linkerhand-sim.md
-summary: "灵心巧手 开源项目 linkerhand-sim（移动操作）：提供LinkerHand仿真环境，用于抓取、控制和操作策略在真机前的验证。…"
+summary: "LinkerHand 官方仿真示例归档覆盖 Isaac Gym、MuJoCo 与 PyBullet，含手型资产、ROS 消息映射与可视化；迁移地址当前不可克隆。"
 institutions:
   - linkerbot
+original:
+  - ../../sources/repos/linkerhand-sim.md
 ---
 
 # linkerhand-sim
 
 ## 一句话定义
 
-**linkerhand-sim** 是 [灵心巧手](https://github.com/linker-bot) 公开的 **移动操作** 开源项目：提供LinkerHand仿真环境，用于抓取、控制和操作策略在真机前的验证。
+**linkerhand-sim** 是灵心巧手发布的灵巧手仿真示例集合，覆盖手型/左右侧资产、控制消息映射与物理步进。
 
 ## 英文缩写速查
 
@@ -42,18 +46,26 @@ institutions:
 |------|------|
 | 机构 | 灵心巧手 |
 | 类别 | 移动操作 |
-| 官方组织 | https://github.com/linker-bot |
+| 可固定版本 | 原厂归档 `linkerbotai/linker_hand_sim@b21e9fa` |
+| 入口 | Isaac Gym 独立控件、MuJoCo/ROS 1 与 ROS 2、PyBullet/ROS 1 与 ROS 2 |
+
+### 项目流程图
+
+```mermaid
+flowchart LR
+  cfg["选择手型与左右侧"] --> asset["加载对应 URDF 或 MuJoCo XML"]
+  cmd["JointState 或独立控件输入"] --> map["按手型映射关节目标"]
+  asset --> sim["仿真步进与可视化"]
+  map --> sim
+```
 
 ## 工程实践
 
-1. 从官方 GitHub/Gitee 组织检索 `linkerhand-sim` 仓库并核对 README 许可与依赖。
-2. 对照本库 [424 项覆盖索引](../queries/china-domestic-opensource-424-coverage.md) 查看同公司其它入口是否共用训练/部署链路。
-3. 若与既有方法页（如 RL 框架、VLA、SDK）主题相同，优先读关联页中的「开源入口」小节，避免重复维护平行叙事。
+先对齐手型、左右侧、应用的仿真器和 ROS 版本。ROS 1 MuJoCo 在 `/cb_<hand_type>_hand_control_cmd` 收消息，ROS 2 路径单独看其 README 和 launch。结对确认控制字段、关节方向和模型资产后再接上层策略。
 
 ## 局限与风险
 
-- 公众号清单为 **策展快照**（2026-09-06）；仓库更名、归档或许可证变化须回官方组织页核实。
-- **开源状态**：以仓库 README 与 release 为准（入库日按文章描述归纳，未逐仓 clone 验证）。
+官方旧仓已归档，README 所指迁移地址目前无法克隆。下面的调用链以可检出的官方归档为准。静态核对未运行仿真器；这些示例验证仿真接口，真机控制由各自 SDK 承担。
 
 ## 关联页面
 
@@ -96,11 +108,11 @@ sequenceDiagram
     end
 ```
 
-图依据：linker-bot/linkerhand-sim@539f03b，`README.md`、`linker_hand_mujoco_ros/README_CN.md`、`linker_hand_mujoco_ros/launch/linker_hand_mujoco.launch`、`linker_hand_mujoco_ros/scripts/linker_hand.py`、`linker_hand_mujoco_ros/scripts/utils/mapping.py`（检索 L10 映射表名称与范围，未逐项核对）。
+图依据：linkerbotai/linker_hand_sim@b21e9fa，`README.md`、`linker_hand_mujoco_ros/README_CN.md`、`linker_hand_mujoco_ros/launch/linker_hand_mujoco.launch`、`linker_hand_mujoco_ros/scripts/linker_hand.py`、`linker_hand_mujoco_ros/scripts/utils/mapping.py`（静态核对 L10 原生入口；其他模型映射按自身标定检查）。
 
 ## 参考来源
 
-- [linkerhand-sim 源码归档](../../sources/repos/linkerhand-sim.md)（<https://github.com/linker-bot/linkerhand-sim>）
+- [linkerhand-sim 源码归档](../../sources/repos/linkerhand-sim.md)（含迁移记录及可访问的原厂归档）
 
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
 
