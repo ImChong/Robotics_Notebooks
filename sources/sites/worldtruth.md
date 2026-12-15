@@ -5,4 +5,6 @@
 - **代码：** https://github.com/worldtruth-benchmark/WorldTruth
 - **附属资源：** https://huggingface.co/datasets/worldtruth-benchmark/WorldTruth-Challenge
 
-官方挑战数据有公开卡；代码仓在所核对版本只见许可，未核实可运行评估器。没有运行生成模型或裁判。
+12 月 11 日作者发布 Track A、Track T 评估代码。挑战输入、评估器、完整失败场景构建工具是三个独立发布项。
+
+- **发布方主页：** https://huggingface.co/worldtruth-benchmark

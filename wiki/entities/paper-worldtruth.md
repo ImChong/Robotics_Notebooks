@@ -3,7 +3,7 @@ type: entity
 project_id: worldtruth
 tags: [paper, robot-learning, tongji]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-15
 arxiv: "2612.11851"
 code: https://github.com/worldtruth-benchmark/WorldTruth
 project: https://worldtruth-benchmark.github.io/
@@ -55,11 +55,23 @@ flowchart LR
 
 ## 源码运行时序图
 
-**不适用。** 官方挑战数据有公开卡；代码仓在所核对版本只见许可，未核实可运行评估器。没有运行生成模型或裁判。
+作者于 12 月 11 日发布两个赛道的评估器。下图按固定版 CLI 静态核对；演示离线回放裁判输出，不代表运行了模型裁判。
+
+```mermaid
+sequenceDiagram
+  participant D as worldtruth-demo
+  participant M as 视频对清单与裁判响应
+  participant E as worldtruth-evaluate
+  participant R as 评分结果
+  D->>M: 生成合成视频、pairs.csv 和固定裁判响应
+  M->>E: 读取清单，选择赛道与指标
+  E->>E: 按选项使用 ReplayJudge 或相应评估器
+  E-->>R: 汇总并写出评估报告
+```
 
 ## 工程实践
 
-官方挑战数据有公开卡；代码仓在所核对版本只见许可，未核实可运行评估器。没有运行生成模型或裁判。
+可先用作者的离线合成示例核对清单格式和评分输出，再使用 [Track A 官方挑战数据](https://huggingface.co/datasets/worldtruth-benchmark/WorldTruth-Challenge)。挑战包公开初始帧、动作和末端位姿；不是完整构建流程。发布清单仍把失败场景构建 harness 和审阅界面列为待发布。本次只审阅源码，未运行模型或裁判。
 
 ## 评测
 
