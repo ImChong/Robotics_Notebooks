@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-15] ingest | 收录 OnCue 冻结全身策略的反馈解耦与精细操作验证
+
 ## [2026-12-15] ingest | 收录行星关节力控文章与偏振成像 DOI，补齐 SWAP 作者 PDF
 
 ## [2026-12-15] ingest | 收录 Jay Alammar 的图解 Transformer 原文与架构阅读路径
