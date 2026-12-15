@@ -6,6 +6,8 @@ updated: 2026-12-15
 tags: [humanoid, unitree-g1, locomotion, mujoco]
 summary: "在 mjlab 中重做 ACP 接触规划与跟踪流程，用 SuperMimic 的可微想象替代论文 PPO，并提供高程扫描和深度两路输入。"
 code: https://github.com/project-instinct/InstinctMJ/tree/acp
+code_scope: "acp 分支：src/instinct_mj/tasks/acp、src/instinct_mj/rl/acp 与 src/instinct_mj/scripts/acp"
+project_distinction: "独立 ACP 接触条件跟踪、接触规划与目标到达模块；同仓 supermimic 节点记录感知跟踪和 AMP 跑酷，不重复登记整个 InstinctMJ 仓库。"
 sources:
   - ../../sources/repos/instinctmj-acp.md
 original:
