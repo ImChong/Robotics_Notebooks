@@ -66,6 +66,7 @@ flowchart LR
 
 - [ReEmbody](../entities/paper-reembody.md)：借源示范生成目标本体的数据并微调，区分零目标真机示范与免训练。
 - [RoboSimReady](../entities/paper-robosimready.md)：在几何相似之外分别评估资产可加载、物理稳定和实际交互。
+- [Real2Gym](../entities/paper-real2gym.md)：把视频重建、仿真验证与技能复用接在一起；[GPT6-real2sim](../entities/gpt6-real2sim.md) 则可对照视觉拟合与接触复演之间的差距。
 - [InSpatio-R2S2R](../entities/inspatio-r2s2r.md)：同一双臂工位上对照三种策略与不同真机分布；公开物体资产不等于公开训练轨迹。
 
 - [Sim2Real](../concepts/sim2real.md)
