@@ -10,6 +10,7 @@ original:
   - ../../sources/papers/roboarena_arxiv_2506_18123.md
 related:
   - ../entities/roborookie.md
+  - ../entities/robodeploy-0.md
   - ../concepts/ai-agent-evaluation.md
   - ../overview/hub-embodied-eval-benchmark.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
@@ -86,6 +87,7 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 ## 关联页面
 
 - [RoboRookie](../entities/roborookie.md)：未知目标数量下，将找回比例和自主停止后的完整成功率分开记录。
+- [RoboDeploy-0](../entities/robodeploy-0.md)：五项工业工作流的同步仿真、异步仿真与双臂真机对照；按任务记录差异与节拍。
 
 - [PhAIL](../entities/paper-phail.md)：用共享真机工位、任务及参考策略，对不同轮次的试验进行难度和场次校准。
 - [MIRACLE](../entities/paper-miracle-imitation-benchmark.md)：将不含专家动作的同一组示范提供给不同机器人，检查从观察学到的技能是否能跨机体和初始状态工作。
