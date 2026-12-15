@@ -86,6 +86,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 
 ## 关联页面
 
+- [InterHarness](../entities/interharness.md)：让编码智能体组合技能以合成和检查仿真移动操作轨迹。
+
 - [OpenSauce](../entities/paper-opensauce.md)：任务技能保存跨平台经验，环境 MCP 承担本机接口。
 
 - [Unitree RobotSkills](../entities/unitree-robotskills.md) — 用技能规程与分步脚本衔接已有控制器，分拣以实拍证据验收，真机接入仍需标定。
