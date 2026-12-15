@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-15] ingest | 收录 InSpatio-R2S2R 双臂工位仿真到真机系统
+
 ## [2026-12-15] ingest | 收录 RoboDeploy-0：工业工位的双臂真机与仿真评测
 
 ## [2026-12-15] ingest | 收录 Entity3R：端到端实体感知几何基础模型
