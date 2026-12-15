@@ -569,6 +569,10 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-15] ingest | 收录 Experience-time Scaling 技术报告，区分经验技能更新与基础模型版本及评测口径变化。
+
+## [2026-12-15] ingest | 更新 WorldTruth 两轨评估代码、离线演示和挑战数据发布范围。
+
 ## [2026-12-15] lint | 复核 150 个未满分知识节点，补足 20 页一手依据与运行链，归并 5 个重复节点并保留旧详情跳转。
 
 ## [2026-12-15] ingest | 收录 InstinctMJ ACP + SuperMimic 社区分支及 BotWorld G1 地形接触数据。
