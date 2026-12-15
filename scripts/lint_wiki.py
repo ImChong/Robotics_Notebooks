@@ -2901,11 +2901,25 @@ def _check_eval_benchmark_crosslink(pages: list[Path], results: dict[str, Any]) 
         if not _tag_keyword_match(tags, EVAL_BENCHMARK_TAG_KEYWORDS):
             continue
 
-        # SPU 等 ai-for-science 基准评估湿实验结果预测，不是具身闭环任务。
-        # 已归 AI Agent 评测链的科学基准无需强连具身枢纽；同时带机器人/具身
-        # 领域标签的跨域基准仍检查，避免漏掉实验室机器人等真实用例。
-        if "ai-for-science" in tags and not _tag_keyword_match(
-            tags, ("robot", "embodied", "vla", "navigation", "manipulation", "locomotion")
+        # SPU 等 ai-for-science 基准评估湿实验结果预测，通用语言模型/自动科研/CAD
+        # 评测基准（language-model / ai-auto-research / cad）也非具身闭环任务。
+        # 已归各自评测链的非具身基准无需强连具身枢纽；同时带机器人/具身领域标签
+        # 的跨域基准仍检查，避免漏掉实验室机器人或具身仿真评测等真实用例。
+        non_embodied_markers = ("ai-for-science", "language-model", "ai-auto-research", "cad")
+        embodied_domain_keywords = (
+            "robot",
+            "embodied",
+            "vla",
+            "vln",
+            "navigation",
+            "manipulation",
+            "locomotion",
+            "humanoid",
+            "sim2real",
+            "dexterous",
+        )
+        if any(m in tags for m in non_embodied_markers) and not _tag_keyword_match(
+            tags, embodied_domain_keywords
         ):
             continue
 

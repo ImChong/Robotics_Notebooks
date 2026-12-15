@@ -1,5 +1,6 @@
 ---
 type: entity
+venue: "awesome-physical-ai (natnew) 策展索引条目；上游所列 arXiv:2308.13247 经核查与标题不匹配，待人工确认唯一原始出处"
 tags: [curated-index, physical-ai, awesome-physical-ai, paper, paper]
 status: draft
 updated: 2026-12-15

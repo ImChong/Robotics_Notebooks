@@ -324,6 +324,39 @@ def test_eval_benchmark_science_vs_robotics_domain(
     assert results["eval_benchmark_crosslink"] == ["wiki/entities/robotic-lab.md"]
 
 
+def test_eval_benchmark_non_embodied_llm_cad_exempt_while_embodied_flagged(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    wiki = _setup_wiki(tmp_path, monkeypatch, ("entities",))
+    llm_eval = wiki / "entities" / "paper-ultrabert.md"
+    llm_eval.write_text(
+        "---\ntype: entity\ntags: [paper, language-model, evaluation]\n"
+        "---\n纯语言编码器分类与检索评测。\n",
+        encoding="utf-8",
+    )
+    cad_bench = wiki / "entities" / "paper-3d-coding-survey.md"
+    cad_bench.write_text(
+        "---\ntype: entity\ntags: [paper, survey, cad, simulation, benchmark]\n"
+        "---\n程序化 CAD 几何生成基准综述。\n",
+        encoding="utf-8",
+    )
+    auto_res = wiki / "entities" / "paper-rsi-compass.md"
+    auto_res.write_text(
+        "---\ntype: entity\ntags: [paper, benchmarks, ai-auto-research]\n---\n递归自我改进基准。\n",
+        encoding="utf-8",
+    )
+    embodied_llm = wiki / "entities" / "paper-embodied-llm-eval.md"
+    embodied_llm.write_text(
+        "---\ntype: entity\ntags: [paper, language-model, embodied-ai, evaluation]\n"
+        "---\n具身多模态大模型评测，尚缺具身枢纽。\n",
+        encoding="utf-8",
+    )
+    results = _run(
+        lw._check_eval_benchmark_crosslink, [llm_eval, cad_bench, auto_res, embodied_llm]
+    )
+    assert results["eval_benchmark_crosslink"] == ["wiki/entities/paper-embodied-llm-eval.md"]
+
+
 def test_actuator_substring_lookalike_and_focal_loss_exempt(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
