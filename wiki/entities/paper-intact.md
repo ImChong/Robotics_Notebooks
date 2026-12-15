@@ -4,7 +4,7 @@ tags: [paper, world-models, jepa, latent-dynamics, model-based-planning, cem, se
 status: complete
 original:
   - ../../sources/papers/intact_arxiv_2607_26056_full_reading_2026_11_15.md
-updated: 2026-12-12
+updated: 2026-12-15
 arxiv: "2607.26056"
 code: https://github.com/zju3dv/INTACT-JEPA
 related:
@@ -168,6 +168,10 @@ sequenceDiagram
 - **延迟：** Direct **2.9–5.5 ms** vs CEM \(300\times30\) 约 **1.48 s**（约 **300×**；项目叙事）。
 
 论文单任务是 3 个训练 seed × 3 个评测 seed（0/1/42），各 100 episodes；共享编码器训练 5 epochs，但保留任务专属动作头与已知任务身份。论文 CLEAR-LeWM v0.5.1 Moderate 下 Direct / Guarded 为 **83.33 / 84.83%**，与官方口径不能合并；Reacher 的角度判据修订使 Direct 由 97.67% 变成 49.56%。当前代码另有 CLEAR v0.8 适配，不等于论文附录协议。（[原文、修订与实现核对](../../sources/papers/intact_arxiv_2607_26056_full_reading_2026_11_15.md)）
+
+### SADL 是另一个训练对照
+
+[上游 12 月 1 日 README 更新](https://github.com/zju3dv/INTACT-JEPA/blob/f0907464299f29a19844fdcae835f8a47749e5d9/README.md)指向 SADL 的训练和检查点。相同四任务、三个训练种子、与 SIGReg 匹配的设置中，一个 epoch 后的平均 Direct 成功率从 28.2% 到 95.6%。这里比较早期训练正则设置，不能拿 28.2% 当上表修订后 INTACT 的原始基准，也不是部署延迟改进。
 
 ## 结论
 
