@@ -90,6 +90,7 @@ flowchart TD
 - [RoboOH 2.0](../entities/robooh.md)：了解开源鸿蒙里的本体运行时、模型推理、中间件与板级适配。
 - [Multica](../entities/multica.md)：用于分派和审计研发任务，与机器人通信和控制运行时分开。
 - [Keploy](../entities/keploy.md)：录制任务服务的 HTTP 请求和依赖调用，用于接口回归；不能替代 ROS 2 时序或硬件联调。
+- [Redoc CE](../entities/redoc.md)：由 OpenAPI 生成上层任务服务的参考文档，不替代接口回归测试或实时控制。
 
 ## 参考来源
 
