@@ -1,7 +1,6 @@
 # Inherent Trade-offs when Enforcing Correct Data Symmetries in Multi-head Self-attention
 
+- **核对范围：** arXiv:2608.30417v2，全文 §§1–6、附录 A–E。核对基于 QK 归并的结构定理、秩约束与等变子簇的几何证明、教师学生与两类训练实验。
+- **通读：** 已完成
 - **原文：** [arXiv](https://arxiv.org/abs/2608.30417v2) · [PDF](https://arxiv.org/pdf/2608.30417v2).
-- **核对范围：** 正文等变参数与下界、§6 范围，图 7 示例；未逐步独立复算证明。
-- **通读：** 未完成
-- **尚未完成：** 原文技术证据已复核，未逐项核完全文和全部补充材料。
 - **对应条目：** [详情](../../wiki/entities/paper-equivariant-attention-trade-offs.md)。

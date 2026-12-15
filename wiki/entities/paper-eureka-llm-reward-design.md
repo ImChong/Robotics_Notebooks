@@ -13,7 +13,7 @@ updated: 2026-11-12
 arxiv: "2310.12931"
 code: https://github.com/eureka-research/Eureka
 related:
-  - ../entities/painode-332-eurekanvidia.md
+  - ../overview/awesome-physical-ai-technology-map.md
   - ../concepts/reward-design.md
   - ./paper-end-of-reward-engineering.md
   - ../methods/ppo.md
@@ -36,7 +36,7 @@ summary: "Eureka（arXiv:2310.12931，ICLR 2024）：把环境源码交给 GPT-4
 
 # Eureka：用编程大模型做奖励设计（arXiv:2310.12931）
 
-**Eureka**（*Eureka: Human-Level Reward Design via Coding Large Language Models*，Ma 等，NVIDIA / UPenn / Caltech / UT Austin，[arXiv:2310.12931](https://arxiv.org/abs/2310.12931)，ICLR 2024）是这篇论文的独立深读节点。站内 awesome 清单里的 Eureka 条目见 [Eureka (NVIDIA) 清单索引页](../entities/painode-332-eurekanvidia.md)：那一页只有清单坐标与一句话摘要，**没有**论文细节；本页不重复清单信息，只写论文本身。
+**Eureka**（*Eureka: Human-Level Reward Design via Coding Large Language Models*，Ma 等，NVIDIA / UPenn / Caltech / UT Austin，[arXiv:2310.12931](https://arxiv.org/abs/2310.12931)，ICLR 2024）是这篇论文的独立深读节点。Awesome Physical AI 将其列在 [Sim-to-Real 分组](../overview/awesome-physical-ai-technology-map.md)第 332 项。
 
 ## 一句话定义
 
@@ -206,7 +206,6 @@ Eureka 证明了编程大模型可以只凭环境源码和任务描述，写出�
 
 ## 关联页面
 
-- [Eureka (NVIDIA) 清单索引页](../entities/painode-332-eurekanvidia.md)：awesome-physical-ai 里的 Eureka 条目，仅有清单坐标；本页是同一工作的论文独立节点，同一 arXiv 的深读以本页为准
 - [奖励设计](../concepts/reward-design.md)
 - [奖励工程的终结：LLM 与多智能体协作（观点论文）](./paper-end-of-reward-engineering.md) — 将 Eureka 的单智能体奖励生成证据放到两条 MARL 路径与待验证假说中，勿误读为新多智能体实测。
 - [人形策略奖励函数](../concepts/humanoid-policy-reward-functions.md)

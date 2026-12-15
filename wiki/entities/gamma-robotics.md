@@ -12,7 +12,7 @@ related:
   - ./paper-gr-bc.md
   - ./paper-koda-egocentric-vla.md
   - ./paper-locomanilab.md
-  - ./nexus-humanoid.md
+  - ./paper-nexus-terrain-adaptive-teleoperation.md
   - ./paper-loco-manip-161-022-textop.md
   - ./paper-amp-survey-14-husky.md
   - ./paper-wnm-3d-vln.md
@@ -119,7 +119,7 @@ flowchart TB
 | [KODA](./paper-koda-egocentric-vla.md) | 把人类第一视角演示转成人形运动学和机载视角视频 | [部分代码](https://github.com/Gamma-Robot/KODA)；动作标签与训练待发布 |
 | [LocoManiLab](./paper-locomanilab.md) | 234 任务的人形移动操作测试床，统一数据、策略、全身控制器与部署 | [代码](https://github.com/Gamma-Robot/LocoManiLab)，MIT；README 称部分模型集成未端到端复验 |
 
-官网 Research 页还列出 TextOp、HUSKY、PRTS、Align-Then-stEer、AssemLM、SMART、WNM-3D、GN0 共 8 项工作，代码多在 TeleHuman 组织下，部分早于公司成立。本库把它们算作创始团队在 TeleAI 的成果，不计入公司路线；已收录的有 [TextOp](./paper-loco-manip-161-022-textop.md)、[HUSKY](./paper-amp-survey-14-husky.md)、[WNM-3D](./paper-wnm-3d-vln.md)。官网 NEXUS 卡片标题与 [NEXUS 研究预告页](./nexus-humanoid.md)一致，和 Gamma-Robot/NEXUS 仓库的论文标题不同，两者共用项目页。
+官网 Research 页还列出 TextOp、HUSKY、PRTS、Align-Then-stEer、AssemLM、SMART、WNM-3D、GN0 共 8 项工作，代码多在 TeleHuman 组织下，部分早于公司成立。本库把它们算作创始团队在 TeleAI 的成果，不计入公司路线；已收录的有 [TextOp](./paper-loco-manip-161-022-textop.md)、[HUSKY](./paper-amp-survey-14-husky.md)、[WNM-3D](./paper-wnm-3d-vln.md)。官网 NEXUS 卡片标题与 [NEXUS 研究预告页](./paper-nexus-terrain-adaptive-teleoperation.md)一致，和 Gamma-Robot/NEXUS 仓库的论文标题不同，两者共用项目页。
 
 ## 源码运行时序图
 
@@ -173,7 +173,7 @@ sequenceDiagram
 
 - [机器人基础模型公司路线对照](../comparisons/robot-foundation-model-company-paths-2026.md) — 伽马智能在三视角矩阵中的位置
 - [NEXUS](./paper-nexus-terrain-adaptive-teleoperation.md) · [TTCO](./paper-ttco-test-time-compute-humanoid-bfm.md) · [GR-BC](./paper-gr-bc.md) · [KODA](./paper-koda-egocentric-vla.md) · [LocoManiLab](./paper-locomanilab.md) — 署名公司的五篇开源工作
-- [TextOp](./paper-loco-manip-161-022-textop.md) · [HUSKY](./paper-amp-survey-14-husky.md) · [WNM-3D](./paper-wnm-3d-vln.md) · [NEXUS 研究预告](./nexus-humanoid.md) — 官网 Research 页列出的 TeleAI 团队工作
+- [TextOp](./paper-loco-manip-161-022-textop.md) · [HUSKY](./paper-amp-survey-14-husky.md) · [WNM-3D](./paper-wnm-3d-vln.md) · [NEXUS 研究预告](./paper-nexus-terrain-adaptive-teleoperation.md) — 官网 Research 页列出的 TeleAI 团队工作
 - [行为基础模型](../concepts/behavior-foundation-model.md) · [全身控制](../concepts/whole-body-control.md) · [Loco-Manipulation](../tasks/loco-manipulation.md) · [遥操作](../tasks/teleoperation.md)
 - [源策未来](./archon-robotics.md) — 同年成立、同在上海徐汇的人形基础模型公司
 

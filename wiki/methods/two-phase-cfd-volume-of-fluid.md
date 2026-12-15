@@ -1,17 +1,20 @@
 ---
 type: method
-status: draft
-updated: 2026-12-05
+status: complete
+updated: 2026-12-15
 tags: [cfd, simulation, multiphase, vof, numerical-methods]
-summary: "以不可压缩气泡为例，说明固定网格几何 VOF 的相通量、毛细力与压力耦合，以及三层验证。公众号全文待补。"
+summary: "以不可压缩气泡为例，说明固定网格几何 VOF 的相通量、毛细力与压力耦合，以及三层验证。以官方源码和原始基准核对。"
 sources:
-  - ../../sources/blogs/wechat_freedof_two_phase_cfd_2026-12-05.md
-original:
+  - ../../sources/repos/basilisk-geometric-vof.md
+  - ../../sources/papers/hysing-rising-bubble-benchmark.md
   - ../../sources/blogs/wechat_freedof_two_phase_cfd_2026-12-05.md
 related:
   - ./engineering-simulation-workflow.md
   - ../overview/cae-cfd-agent-skills-landscape.md
   - ../concepts/simulation-evaluation-infrastructure.md
+original:
+  - ../../sources/repos/basilisk-geometric-vof.md
+  - ../../sources/papers/hysing-rising-bubble-benchmark.md
 ---
 
 # Two-Phase CFD with Volume of Fluid | 用 VOF 求解气液两相流
@@ -29,6 +32,8 @@ VOF 在固定网格上记录每个单元的气相或液相体积分数，用跨�
 | PLIC | Piecewise Linear Interface Calculation | 混合单元内用直线或平面重构界面 |
 | CSF | Continuum Surface Force | 将表面张力作为界面附近体积力离散 |
 | CFL | Courant–Friedrichs–Lewy | 对流推进的时间步约束 |
+
+本文依据 Basilisk 的几何 VOF 实现和 Hysing 等的气泡基准。引发整理的自由度教程保留在参考来源。
 
 ## 为什么重要
 
@@ -62,10 +67,29 @@ flowchart LR
 
 在半径 1 mm、表面张力 0.072 N/m 的演算中，二维圆柱截面压差为 72 Pa，三维球泡为 144 Pa；仅是杨–拉普拉斯解析值。这些数不是求解器输出。Hysing Case 1 的 TP2D 数值参考包括最小圆度 0.9013、峰值上升速度 0.2417、末时刻质心高度 1.0813；它们不是实验真值，也不适用于三维或不同边界设置。未运行 CFD。
 
+### 静态液滴测试源码时序
+
+下面按 Basilisk 的 `src/test/spurious.c` 及其 include 核对测例入口。相通量与动量相容版本由对应求解器模块选择。
+
+```mermaid
+sequenceDiagram
+  participant T as spurious.c / main
+  participant E as Basilisk 事件循环
+  participant V as two-phase / VOF
+  participant N as centered / tension
+  T->>E: 初始化物性、网格和求解器
+  E->>V: init 初始化体积分数
+  loop 运行时步
+    E->>V: 推进体积分数
+    E->>N: 曲率作用与面速度压力修正
+    E->>T: logfile 统计寄生速度与界面误差
+  end
+```
+
 ## 局限与风险
 
 - 无相变、恒物性和不可压缩是假设。深水膨胀、传热、溶解、润湿及界面污染可能改变结论。固定网格允许拓扑变化，不代表未被分辨的薄液膜或破碎尺度已算准。
-- 教程缓存截止 §6.1，且公式有抽取缺失；本页先保留可核对方法。尚不总结未读到的 Level Set / 相场比较，也不把其他软件实现当作教程配套源码。
+- 比较曲线前区分 Hysing 的 Case 1 与 Case 2；后者在薄丝破裂及拓扑变化之后出现求解器分歧。自由度教程留存到 §6.1。当前正文以 Basilisk 代码和 Hysing 公开原始基准为依据。
 
 ## 关联页面
 
@@ -74,6 +98,10 @@ flowchart LR
 - [仿真评测基础设施](../concepts/simulation-evaluation-infrastructure.md)：保存输入、基准曲线与版本，使回归检查可追溯。
 
 ## 参考来源
+
+- [Hysing 等：二维上升气泡的定量计算基准](../../sources/papers/hysing-rising-bubble-benchmark.md)
+
+- [Basilisk 几何 VOF 与静态液滴测试](../../sources/repos/basilisk-geometric-vof.md)
 
 - [自由度FreeDof 教程归档（未通读）](../../sources/blogs/wechat_freedof_two_phase_cfd_2026-12-05.md)
 - [Hysing 等，二维上升气泡基准](https://doi.org/10.1002/fld.1934)

@@ -8,7 +8,7 @@ project: https://hbot-competition.horizon.auto/
 code: https://github.com/HorizonRobotics/HoloMotion
 code_scope: "holoboxing/"
 project_distinction: "HoloMotion 单仓中的独立 H-bot 拳击高层策略研究模块；学习比赛决策并复用冻结的全身跟踪器，不改写 HoloMotion 底层控制项目。"
-updated: 2026-10-27
+updated: 2026-12-15
 related:
   - ./holomotion.md
   - ../methods/reinforcement-learning.md
@@ -20,9 +20,13 @@ sources:
   - ../../sources/sites/hbot-competition.md
   - ../../sources/repos/horizon_robotics_holomotion.md
 summary: "HoloBoxing 在冻结的 HoloMotion V2 全身控制器之上训练人形拳击高层策略：32 维动作解码为五个身体点的未来目标，经测量状态模仿初始化后再强化学习；约 7 分钟只计额外训练，主要证据来自仿真。"
+original:
+  - ../../sources/papers/holoboxing_arxiv_2610_32909.md
 ---
 
 # HoloBoxing：复用全身跟踪器的人形拳击策略
+
+## 一句话定义
 
 **HoloBoxing** 是地平线面向 H-bot Track 2 的高层拳击策略方案：学习者负责比赛决策与未来身体目标，比赛提供的冻结 HoloMotion V2 控制器负责关节级跟踪执行。
 
@@ -46,7 +50,7 @@ summary: "HoloBoxing 在冻结的 HoloMotion V2 全身控制器之上训练人�
 
 1. **策略输入：** 比赛观测包含自状态历史、对手位置、剩余时间和比分差。
 2. **高层动作：** 高层网络输出 target_pose，形状 [1,225]，为骨盆、左右手腕、左右脚踝五个身体点在 20–100 ms 五个未来时刻的目标位姿；低层控制器读取这些目标和机器人状态。
-3. **低维解码：** 论文摘要说明学习到的 decoder 把 32 维动作映射到结构化目标窗口，避免 planner 直接回归所有未来位姿。
+3. **低维解码：** 论文 §3 说明学习到的 decoder 把 32 维动作映射到结构化目标窗口，避免 planner 直接回归所有未来位姿。
 4. **两阶段学习：** 先以测量状态模仿初始化 planner，再用强化学习改善交互行为；目标 decoder 与 HoloMotion 控制器冻结。
 5. **控制频率：** 教程接口为高层 50 Hz、仿真物理 200 Hz；这两种更新频率不可混为一谈。
 
@@ -69,7 +73,7 @@ flowchart LR
 
 ## 评测与结果
 
-论文摘要报告仿真拳击实验和组件对照，用于评估整体行为以及模仿初始化、目标表征的作用。官方教程另外定义竞赛链路性能指标和接口约束。现有摘要没有给出各胜率或消融的数值，因此这里不补写未经核对的指标。
+原文 §4–5 使用固定十轮仿真联赛，随机交换双方位置并记录初始状态种子。Elo 是该参评池的相对指标，需要与倒地和回放一起解读。表 1 中目标先验拟合 47.2 秒，新的训练进程 375.0 秒，合计 422.2 秒；竞赛教程另定义完整链路测时。
 
 ## 与其他工作对比
 
@@ -83,43 +87,39 @@ HoloBoxing 与 HoloMotion 在论文和代码层面有关联，但研究职责不
 
 ## 源码运行时序图
 
+以下为竞赛仿真资格检查的正常路径，依据 [HoloMotion 固定提交及源码归档](../../sources/repos/horizon_robotics_holomotion.md)。
+
 ```mermaid
 sequenceDiagram
-    autonumber
-    participant Data as holoboxing/data
-    participant Decoder as 32维目标decoder
-    participant SL as imitation初始化
-    participant RL as holoboxing/training
-    participant ONNX as 高层ONNX策略
-    participant Eval as evaluation仿真器
-    participant Tracker as 冻结HoloMotion V2
-    Data->>Decoder: 准备参考轨迹并拟合目标表征
-    Decoder->>SL: 提供五点未来目标
-    SL->>RL: 初始化planner参数
-    RL->>ONNX: 训练后导出策略
-    ONNX->>Eval: 读取比赛观测并预测target_pose
-    Eval->>Tracker: 传递身体点目标与机器人状态
-    Tracker-->>Eval: 返回29关节执行动作
-    Eval-->>ONNX: 下一步观测与比分
+  participant U as 仿真评测者
+  participant M as holoboxing / evaluation.cli
+  participant V as validation.validate_model
+  participant B as runtime.chain_benchmark
+  U->>M: 选择 ONNX 模型进行 validate
+  M->>V: 校验模型、资源和资格模式
+  opt 请求完整链路测时
+    V->>B: benchmark_model
+    B-->>V: 回传硬件和平均延迟
+  end
+  V-->>M: 资格检查报告
+  M-->>U: 输出 JSON 和通过状态
 ```
-
-该路径对应官方 holoboxing/README.md：策略训练与评估使用分层接口，竞赛评估时必须使用规定的冻结底层控制器。
 
 ## 局限与风险
 
-- **证据范围：** arXiv 摘要和教程描述的是仿真拳击；不能将其写成已验证的实机拳击能力。
+- **证据范围：** 论文评测和教程均使用仿真竞赛；不能将其写成已验证的实机拳击能力。
 - **时间口径：** 7 分钟仅计附加训练部分，不是包含数据处理与所有预训练的端到端成本。
 - **任务约束：** 高层输出的身体点目标依赖指定 tracker 和竞赛接口；不能直接替换成任意关节控制器。
 - **开放状态：** 教程/实现已开源，但底层 controller、模型参数及评估资源按竞赛规定提供；提交者不得修改指定 controller。
 
 ## 结论
 
-**HoloBoxing 的实用贡献是把拳击决策压缩成目标点规划并借助冻结 tracker 执行；7 分钟是额外训练口径，现有公开摘要的验证证据为仿真。**
+**HoloBoxing 的实用贡献是把拳击决策压缩成目标点规划并借助冻结 tracker 执行；7 分钟是额外训练口径，论文的竞赛验证证据来自仿真。**
 
 1. **先区分策略层级：** 训练对象是高层 planner，关节动作由比赛指定的 tracker 生成。
 2. **把指标对齐竞赛接口：** 输入输出张量、50 Hz 更新和完整链路延迟共同决定可提交性。
 3. **合理解读训练时间：** 约 7 分钟不包括预训练、数据准备、评测和搜索。
-4. **按仿真证据读结论：** 摘要提及组件对照但未给出具体数字，胜率结论需查阅论文正文与正式竞赛结果。
+4. **按仿真证据读结论：** Elo 只适用于固定参评池，跨论文比较要先对齐规则和候选。
 
 ## 关联页面
 

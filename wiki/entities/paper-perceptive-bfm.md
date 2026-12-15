@@ -222,7 +222,7 @@ sequenceDiagram
 | 路线 | 部署参考 | 地形感知 | 预训练/跟踪叙事 | 平台 |
 |------|----------|----------|-----------------|------|
 | **Perceptive BFM** | **Raw 人体参考** | 高程图 + identity-gated 残差 | BFM + PMT 四阶段 | G1 |
-| **[NEXUS](./nexus-humanoid.md)**（预告） | Live human motion（待论文） | **预告** terrain-aware | **Perceptive foundation policy**（无公开细节） | 待论文 |
+| **[NEXUS](./paper-nexus-terrain-adaptive-teleoperation.md)** | 人体实时动作 | 地形感知 | 从平地参考生成地形配对动作，再训练教师和学生 | arXiv:2609.39000；公开适配与训练源码 |
 | **SONIC / BFM** | 参考跟踪 | 通常无/弱 | 大规模 tracking 预训练 | 多具身 |
 | **RPL** | 跟踪专家 + 蒸馏 | 前/后深度 | 分地形专家 + DAgger | G1 |
 | **Hiking in the Wild** | 课程/技能向 | 深度跑酷 | 持续野外地形通过 | 人形 |
@@ -248,7 +248,7 @@ sequenceDiagram
 - [Terrain Adaptation](../concepts/terrain-adaptation.md)、[Privileged Training](../concepts/privileged-training.md)
 - [SONIC](./nvidia-sonic.md)、[BFM（CVAE）](./paper-behavior-foundation-model-humanoid.md)、[RPL](./paper-rpl-robust-humanoid-perceptive-locomotion.md)
 - [人形运动跟踪方法选型](../queries/humanoid-motion-tracking-method-selection.md)
-- [NEXUS（Research Preview）](./nexus-humanoid.md) — SJTU 预告：感知 foundation policy + 跨域全身 teleop；**待发布**，勿与本文混读
+- [NEXUS（地形适配遥操作）](./paper-nexus-terrain-adaptive-teleoperation.md) — 同类问题下对照手、足接触与地形配对参考
 - [Unitree G1](./unitree-g1.md)
 - [P-BFM](./paper-p-bfm.md) — 同面向感知条件全身控制；P-BFM 以地形无关意图空间、FB 学习和 ERI 为核心
 

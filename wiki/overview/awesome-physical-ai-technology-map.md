@@ -310,7 +310,7 @@ sources:
 | # | 条目 | 来源 |
 |---|------|------|
 | 175 | [ASAP: Aligning Simulation and Real-World Physics](../entities/paper-notebook-asap-aligning-simulation-and-real-world-physics.md) | natnew |
-| 176 | [Attention-Based Map Encoding for Generalized Legged Locomotion](../entities/painode-176-attentionbasedmapencodingforgen.md) | natnew |
+| 176 | [Attention-Based Map Encoding for Generalized Legged Locomotion](../entities/paper-ame-attention-based-map-encoding.md) | natnew |
 | 177 | [Denoising World Model Learning for Humanoid Locomotion](../entities/paper-notebook-advancing-humanoid-locomotion-mastering-challeng.md) | natnew |
 | 178 | [Dex-UMI: A Benchmark for Generalizable Dexterous Manipulation](../entities/paper-sa-2602-16710-egoscale-scaling-dexterous-manipulation-with-div.md) | natnew |
 | 179 | [Expressive Whole-Body Control for Humanoid Robots](../entities/paper-exbody-expressive-humanoid.md) | natnew |
@@ -521,7 +521,7 @@ sources:
 | 329 | [DextrAH-G](../entities/painode-329-dextrahg.md) | natnew |
 | 330 | [DeXtreme (NVIDIA)](../entities/painode-330-dextremenvidia.md) | natnew |
 | 331 | [Domain Randomization (Tobin et al.)](../entities/paper-notebook-domain-randomization-for-transferring-deep-neura.md) | natnew |
-| 332 | [Eureka (NVIDIA)](../entities/painode-332-eurekanvidia.md) | natnew |
+| 332 | [Eureka (NVIDIA)](../entities/paper-eureka-llm-reward-design.md) | natnew |
 | 333 | [Learning Agile Flight in the Wild](../entities/paper-pai-1909-11652-learningagileflightinthewild.md) | natnew |
 | 334 | [Learning Dexterous In-Hand Manipulation (OpenAI)](../entities/paper-pai-1808-00177-learningdexterousinhandmanipulat.md) | natnew |
 | 335 | [Learning Robust Perceptive Locomotion (Miki et al.)](../entities/paper-robust-perceptive-locomotion-wild.md) | natnew |

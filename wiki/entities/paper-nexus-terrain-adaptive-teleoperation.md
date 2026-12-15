@@ -6,7 +6,6 @@ updated: 2026-11-06
 arxiv: "2609.39000"
 code: https://github.com/Gamma-Robot/NEXUS
 related:
-  - ./nexus-humanoid.md
   - ./paper-perceptive-bfm.md
   - ./gamma-robotics.md
   - ../tasks/teleoperation.md
@@ -15,6 +14,8 @@ related:
   - ../concepts/terrain-adaptation.md
   - ../methods/teacher-student-dagger-training.md
 sources:
+  - ../../sources/repos/nexus-humanoid-github-io.md
+  - ../../sources/sites/nexus-humanoid-github-io.md
   - ../../sources/papers/nexus_terrain_adaptive_teleop_arxiv_2609_39000.md
   - ../../sources/blogs/humanoid_motion_intelligence_day2_locomotion_motion_priors_2026_10_03.md
 original:
@@ -142,9 +143,13 @@ sequenceDiagram
 
 ## 与同名工作区分
 
-本页对应 **arXiv:2609.39000** 的 *Perceptive Whole-Body Control for Terrain-Adaptive Teleoperation*。仓库中的 [较早 NEXUS 研究预告页](./nexus-humanoid.md)记录的是同一项目页 URL 在 2026-09-06 的状态，当时标题为 *A Perceptive Foundation Policy for Cross-Domain Whole-Body Teleoperation*，论文和代码均未发布。两页的项目页、第一作者和 X 帖相同；推测预告就是本文发布前的版本（题目在发布时更改），但论文没有说明两者关系。预告页保留作为预告期记录，技术内容以本页和论文为准。
+本页对应 **arXiv:2609.39000** 的 *Perceptive Whole-Body Control for Terrain-Adaptive Teleoperation*。仓库中的 [较早 NEXUS 研究预告归档](../../sources/sites/nexus-humanoid-github-io.md)记录的是同一项目页 URL 在 2026-09-06 的状态，当时标题为 *A Perceptive Foundation Policy for Cross-Domain Whole-Body Teleoperation*，论文和代码均未发布。原预告与论文共用项目地址、第一作者与发布帖。项目导航统一链接到本页，预告标题与发布状态留在来源归档。
 
 ## 参考来源
+
+- [nexus-humanoid-github-io](../../sources/repos/nexus-humanoid-github-io.md)
+
+- [nexus-humanoid-github-io](../../sources/sites/nexus-humanoid-github-io.md)
 
 - [NEXUS 论文来源归档（arXiv:2609.39000v1 全文核对）](../../sources/papers/nexus_terrain_adaptive_teleop_arxiv_2609_39000.md)
 - [arXiv:2609.39000](https://arxiv.org/abs/2609.39000)
@@ -164,7 +169,6 @@ sequenceDiagram
 - **地形条件参考生成**：PMT 内的 TCRS 只做脚轨迹采样优化、根高度调整和腿部 IK，非腿关节不动；NEXUS 同时处理手和脚接触。表 I 中 NEXUS 的非接触关节偏差（0.00984 / 0.01473 rad）远低于 TCRS（0.08884 / 0.12213 rad）；TCRS 在 64 次计时用例中各有 1 次和 5 次进程出错。
 - **感知运动跟踪 [PMT](./paper-perceptive-bfm.md)**：问题设定最接近，但平地上就在 100STYLE、LaFAN1 子集失败（SR 0），论文认为与其以行走和舞蹈为主的语料有关。
 - **地形无关 BFM（[SONIC](./nvidia-sonic.md)、[HoloMotion](./holomotion.md)、HumanoidGPT）**：平地上覆盖面与 NEXUS 接近，地形越陡 SR 降得越多。HoloMotion 在地形上的 MPKPE 更低（8.83 vs 10.15 cm），但误差只统计各自失败前的窗口，须与 SR 一起读。
-- **同名预告**：与 [早期 NEXUS 预告页](./nexus-humanoid.md) 的关系见上文「与同名工作区分」。
 
 ## 结论
 
@@ -186,7 +190,6 @@ NEXUS 的核心是用可规模化生成的平地—地形配对参考，把「�
 
 ## 关联页面
 
-- [nexus-humanoid](./nexus-humanoid.md)
 - [Perceptive BFM（PMT）](./paper-perceptive-bfm.md) — 主要对比对象
 - [伽马智能（Gamma Robotics）](./gamma-robotics.md) — 官方代码所在 GitHub 组织 Gamma-Robot
 - [teleoperation](../tasks/teleoperation.md)

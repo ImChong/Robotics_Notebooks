@@ -525,15 +525,15 @@
 - 第 110 名 [locomotion-rl-vs-manipulation-learning-stack](../../wiki/comparisons/locomotion-rl-vs-manipulation-learning-stack.md)：公众号原刊本次访问不可用，存档仅保留选型整理；未拿到深蓝具身智能第 12 篇完整正文。
 - 第 111 名 [open-source-humanoid-reproduction-gate](../../wiki/concepts/open-source-humanoid-reproduction-gate.md)：公众号原发页不可访问，本地归档为短摘录，不能完整核对作者三层复现门禁和工时例据。
 - 第 121 名 [cloudflare-security-audit-skill](../../wiki/entities/cloudflare-security-audit-skill.md)：现有原文的重点是代理化漏洞发现和可复用多阶段审计工作流；本批不展开该实现、复现实验或升级此页，保留原评分。
-- 第 140 名 [dbhl-whole-body-loco](../../wiki/entities/dbhl-whole-body-loco.md)：官方项目确认 arXiv:2502.17219，库内已有同一论文正式详情 paper-notebook-humanoid-whole-body-locomotion-on-narrow-terrain；项目端仍 Code Coming Soon，未发现独立发布的可审计对象。
+- 第 140 名 [dbhl-whole-body-loco](../../wiki/entities/paper-notebook-humanoid-whole-body-locomotion-on-narrow-terrain.md)：官方项目确认 arXiv:2502.17219，库内已有同一论文正式详情 paper-notebook-humanoid-whole-body-locomotion-on-narrow-terrain；项目端仍 Code Coming Soon，未发现独立发布的可审计对象。
 - 第 144 名 [ethercat-virtual-slave-sim](../../wiki/entities/ethercat-virtual-slave-sim.md)：原文章列出两个近似名字但均未给独立仓库，KickCAT 自带模拟是已知同类，不能把功能相似的其他仓库错认作原条目。
 - 第 163 名 [ouscar-ou-autostar](../../wiki/entities/ouscar-ou-autostar.md)：官方预览 README 存在，但核心构建由 Windows 二进制提供，无法核对 STAR-CCM+ 操作执行链；维持既有证据边界。
-- 第 164 名 [painode-332-eurekanvidia](../../wiki/entities/painode-332-eurekanvidia.md)：旧 PAI 清单行与已有 Eureka 正式论文节点 paper-eureka-llm-reward-design 指同一论文 arXiv:2310.12931；避免将清单指针再次作为独立项目提升。
+- 第 164 名 [painode-332-eurekanvidia](../../wiki/entities/paper-eureka-llm-reward-design.md)：旧 PAI 清单行与已有 Eureka 正式论文节点 paper-eureka-llm-reward-design 指同一论文 arXiv:2310.12931；避免将清单指针再次作为独立项目提升。
 - 第 169 名 [paper-ai-scientists-last-exam](../../wiki/entities/paper-ai-scientists-last-exam.md)：官方项目包含模拟及湿实验两个范围；既有原文档未提供可逐页解析论文核验记录，未将代码文档当成全文，不升级。
 - 第 191 名 [paper-convergent-binocular-stereo](../../wiki/entities/paper-convergent-binocular-stereo.md)：AAAS 的 DOI 正文跳门、PubMed 仅摘要；约克大学作者公开的是相关学位论文而非同一正式论文，暂不替代。
 - 第 200 名 [paper-data-augmented-adaptive-oscillators](../../wiki/entities/paper-data-augmented-adaptive-oscillators.md)：IEEE DOI、作者单位官方报道和 Portsmouth 元信息能够定位同篇，但未取得可读取正文的方法和验证页，仍保留原始边界。
 - 第 238 名 [paper-ghosttac](../../wiki/entities/paper-ghosttac.md)：原文为针对触觉传感链的攻击研究；本轮不扩写实际攻击或复现机制，保留原分。
-- 第 274 名 [paper-loco-manip-161-126-n126](../../wiki/entities/paper-loco-manip-161-126-n126.md)：Stanford 项目与论文均确认 HEAD 规范 arXiv:2508.03068，当前节点与已有 paper-notebook-hand-eye-autonomous-delivery-learning-humanoid-n.md 重复；本轮不重复抬分。
+- 第 274 名 [paper-loco-manip-161-126-n126](../../wiki/entities/paper-notebook-hand-eye-autonomous-delivery-learning-humanoid-n.md)：Stanford 项目与论文均确认 HEAD 规范 arXiv:2508.03068，当前节点与已有 paper-notebook-hand-eye-autonomous-delivery-learning-humanoid-n.md 重复；本轮不重复抬分。
 - 第 276 名 [paper-mabel](../../wiki/entities/paper-mabel.md)：论文原文已取得，但实体仍标明公开固件/仿真/学习源码调用链未完整核对，不解除 draft 封顶。
 - 第 293 名 [paper-notebook-unitree-h1-whitepaper](../../wiki/entities/paper-notebook-unitree-h1-whitepaper.md)：厂商 H1/H1-2 产品规格页可定位，但尚无与节点所称“Whitepaper”完全对应的公开一手白皮书。
 - 第 295 名 [paper-omniedu](../../wiki/entities/paper-omniedu.md)：同题 OmniEdu 正文可查，既有节点仍标 draft；模型、数据和对应完整复现入口未全部核对，本次保留原分。

@@ -4,12 +4,16 @@ project_id: tencent-hy4
 project: "https://hunyuan.tencent.com/research/hy4?langVersion=zh"
 code: "https://github.com/Tencent-Hunyuan/Hy4-preview"
 tags: [llm, agent, tencent, inference]
-status: draft
-updated: 2026-11-05
+status: complete
+updated: 2026-12-15
 summary: "腾讯混元 Hy4 系列面向长程智能体与生产力任务；预览版公开 MoE 架构、权重和微调代码，正式版加入视觉理解。"
 sources:
+  - ../../sources/repos/tencent-hy4.md
   - ../../sources/repos/tencent-hy4-preview.md
   - ../../sources/sites/tencent-hy4.md
+original:
+  - ../../sources/repos/tencent-hy4.md
+  - ../../sources/repos/tencent-hy4-preview.md
 ---
 
 # Tencent Hy4（腾讯混元 Hy4）
@@ -27,63 +31,64 @@ Hy4 是腾讯混元面向长程智能体和生产力任务的模型系列；正�
 | MTP | Multi-Token Prediction | 预览版用于投机解码的额外预测层 |
 | SFT | Supervised Fine-Tuning | 使用示范数据的监督微调 |
 
-## 核心信息与版本边界
+## 为什么重要
+
+预览版与正式版共用语言主干的若干规格，草稿器和输入模态有所不同。部署时按所选权重核对推理实现、模板和视觉资源。
+
+## 核心机制与版本边界
 
 | 项目 | 信息 |
 |------|------|
 | 机构 | 腾讯混元团队 |
 | 预览版 | 2026-08-28；主干 770B 参数、每 token 激活 49B；1M 上下文，以上不含额外 MTP 层 |
 | 正式版 | 2026-11-04 发布；腾讯云介绍称首次加入视觉理解，并加强长程任务、指令遵循与深度研究 |
-| 开放状态 | preview 权重、FP8 权重及微调脚本公开；正式版权重地址本次未核实 |
+| 开放状态 | preview 权重及微调公开；正式版发布指令版、指令 FP8 和预训练基座，使用 Tencent Hy License |
 
 预览版包含 78 层：首层 dense FFN，其余 77 层为 MoE，每层 256 个路由专家和 1 个共享专家，每 token 选 8 个路由专家及共享专家。注意力采用 Gated DSA 与 IndexCache，残差路径使用 iHC。MTP 另有 10B 总参数、0.7B 激活参数。以上均仅据 preview README，不外推至正式版。
 
 ## 项目流程图
 
-下图仅表达 preview README 明确描述的骨干模块及生成路径，不代表正式版内部实现。
+正式版在语言模型前端加入动态图像分辨率 ViT 与多模态适配器。DFly2 是独立的 5 层、3.3B 草稿器，重用正式版稀疏注意力的 KV 与索引。预览版的 MTP 参数不计入正式版规格。
 
 ```mermaid
-flowchart TD
-    input["输入 token"] --> backbone["78 层模型骨干"] --> output["生成输出"]
-    backbone --- attention["Gated DSA 与 IndexCache"]
-    backbone --- experts["77 层 MoE 与专家路由"]
-    backbone --- residual["iHC 残差路径"]
-    backbone --- mtp["MTP 层用于投机解码"]
+flowchart LR
+    text["文本输入"] --> tok["文本 token"]
+    media["图像或视频帧"] --> vit["ViT 与适配器"]
+    vit --> llm["Hy4 语言主干"]
+    tok --> llm
+    llm --> cache["稀疏 KV 缓存与索引"]
+    cache --> draft["DFly2 草稿"]
+    draft --> verify["正式模型验证、生成输出"]
+    llm --> verify
 ```
-
-图中无向连线仅表示组件归属，不表示计算顺序；层内数据路径仍需进一步核对。
 
 ## 源码运行时序图
 
-依据 preview 仓库 `509799be8cc7bfeb63353e7322b2daddf7f73a28` 的 `finetune/deepspeed_support/train.sh`、`train.py`；图为监督微调路径，非推理服务内部源码。
+时序以 [正式版固定提交](../../sources/repos/tencent-hy4.md) 的 DeepSpeed 视觉语言微调链为准。旧 preview 单模态训练入口见[预览版源码归档](../../sources/repos/tencent-hy4-preview.md)。
 
 ```mermaid
 sequenceDiagram
-    participant U as 用户
-    participant S as train.sh
-    participant D as DeepSpeed
-    participant T as train.py train
-    participant M as 模型与 tokenizer
-    participant X as SFTDataset
+    participant U as 训练者
+    participant S as train_vl.sh
+    participant T as train_vl.py
+    participant P as AutoProcessor
+    participant M as 图文模型
     participant H as Transformers Trainer
-    U->>S: 配置模型和数据路径并运行
-    S->>D: 启动 train.py 和训练参数
-    D->>T: 解析配置
-    T->>M: 加载 tokenizer 和预训练模型
-    T->>X: 读取 JSONL 并构建数据集
-    T->>H: 创建 Trainer 和数据整理器
-    T->>H: trainer.train
-    H->>X: 获取并编码样本
-    H->>M: 执行训练更新
+    U->>S: 指定权重与多模态 JSONL
+    S->>T: DeepSpeed 启动训练进程
+    T->>P: 载入文本、图像与视频处理器
+    T->>M: AutoModelForImageTextToText 加载权重
+    T->>T: make_vl_data_module 构造数据集和整理器
+    T->>H: 建立 Trainer 并训练
+    H->>M: 执行监督微调
 ```
 
-README 指出 LoRA 微调最低配置为 8 机 64 卡，每卡至少 96 GB 显存；这是其测试配置，不代表所有部署需求。官方推理示例使用 vLLM 或 SGLang 的 FP8 权重与 8 路张量并行，本次没有实测。
+## 工程实践与局限
 
-## 评测与局限
-
-腾讯 preview README 报告内部盲测：163 位专家、203 项工程任务，平均得分 2.99/4；对比模型分别为 GLM 5.3 的 2.92 和 Kimi K3 的 2.94。这是特定内部任务集，不能直接推广到机器人控制或任意评测。官方同时指出 preview 可能过度推理和反复验证。
-
-**待完成：** 正式版发布原文当前无法获取正文；须通读后核验正式版架构、评测和权重，再决定是否补全正式版流程。预览版骨干详细计算图还需对照其模型实现核实。当前未对微调或部署进行运行验证。
+- 对话服务的示例对应正式指令版或指令 FP8；正式基座是预训练权重。视觉输入按所用引擎、模型和处理器版本核对。
+- 正式版 README 的 770B/49B 指语言骨干；视觉编码器和 DFly2 分列。多模态显存和吞吐还受视觉输入量及上下文影响。
+- 预览版内部盲测与正式版不同任务的结果应分别阅读，本文未独立重跑模型评测。发布仓库提供微调样例，推理依赖 vLLM/SGLang 及相应模型实现。
+- 独立安全系统卡入口见来源归档，当前未取得全文，本文仅核对模型与公开实现。
 
 ## 关联页面
 
@@ -93,6 +98,8 @@ README 指出 LoRA 微调最低配置为 8 机 64 卡，每卡至少 96 GB 显�
 - [AI Model Inference and Serving · AI 模型推理与服务部署](../methods/ai-model-serving-inference.md)：其预览版采用 MoE 稀疏激活、Gated DSA 稀疏注意力与 MTP 投机解码层，在长上下文推理服务中面向计算效率与吞吐优化。
 
 ## 参考来源
+
+- [正式版权重及实现归档](../../sources/repos/tencent-hy4.md)
 
 - [预览版仓库归档](../../sources/repos/tencent-hy4-preview.md)
 - [正式版与预览版官方资料](../../sources/sites/tencent-hy4.md)

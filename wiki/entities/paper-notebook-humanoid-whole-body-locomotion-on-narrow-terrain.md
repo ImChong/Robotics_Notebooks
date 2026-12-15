@@ -7,6 +7,7 @@ arxiv: "2502.17219"
 summary: "Humanoid Whole-Body Locomotion on Narrow Terrain via Dynamic Balance and Reinforcement Learning：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
 original: ../../sources/papers/humanoid_pnb_humanoid-whole-body-locomotion-on-narrow-terrain.md
 sources:
+  - ../../sources/sites/dbhl-whole-body-loco.md
   - ../../sources/papers/humanoid_pnb_humanoid-whole-body-locomotion-on-narrow-terrain.md
 related:
   - ../overview/paper-notebook-category-05-locomotion.md
@@ -105,6 +106,8 @@ flowchart TD
 - 总索引：[humanoid-paper-notebooks-index.md](../overview/humanoid-paper-notebooks-index.md)
 
 ## 参考来源
+
+- [dbhl-whole-body-loco](../../sources/sites/dbhl-whole-body-loco.md)
 
 - [humanoid_pnb_humanoid-whole-body-locomotion-on-narrow-terrain.md](../../sources/papers/humanoid_pnb_humanoid-whole-body-locomotion-on-narrow-terrain.md)
 - [Robot Learning Paper Notebooks · PROGRESS.md](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/main/papers/PROGRESS.md)

@@ -20,6 +20,7 @@ related:
   - ../tasks/stair-obstacle-perceptive-locomotion.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/repos/pai_awesome_paper_176_attention-based-map-encoding-for-gen.md
   - ../../sources/papers/ame_arxiv_2506_09588.md
   - ../../sources/blogs/wechat_embodied_station_ame1_ame2_2026-09-10.md
   - ../../sources/repos/ame_locomotion_sii_fusc.md
@@ -161,6 +162,8 @@ flowchart LR
 - **G1 mjlab 移植未验证：** [senlanke/mimic](./smp-g1-mjlab.md) 已注册 `AME-G1*`，但 README / `MIGRATION.md` 标明未跑训练与行为对齐；要可运行 G1 复现先看 [SII-FUSC/AME_Locomotion](https://github.com/SII-FUSC/AME_Locomotion)（Isaac Lab）。
 
 ## 参考来源
+
+- [pai_awesome_paper_176_attention-based-map-encoding-for-gen](../../sources/repos/pai_awesome_paper_176_attention-based-map-encoding-for-gen.md)
 
 - [ame_arxiv_2506_09588.md](../../sources/papers/ame_arxiv_2506_09588.md)
 - [wechat_embodied_station_ame1_ame2_2026-09-10.md](../../sources/blogs/wechat_embodied_station_ame1_ame2_2026-09-10.md) — AME-1 vs AME-2 系统对照

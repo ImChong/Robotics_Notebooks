@@ -47,3 +47,7 @@
 
 亦见策展：[mit_mini_cheetah_learning_stack_curator](../personal/mit_mini_cheetah_learning_stack_curator.md)。
 
+
+## 论文 RPC 实现边界
+
+核对 [c71c5a138d3e418cc833e94e25357ceea8955daa](https://github.com/mit-biomimetics/Cheetah-Software/tree/c71c5a138d3e418cc833e94e25357ceea8955daa)。`FSM_State.cpp` 有 `runRegularizedPredictiveController` 调用与控制选项，仓内搜索只找到调用、声明和 RPC 参数/消息类型，未发现对应函数体。此快照可用于查阅仿真与控制宿主，无法按论文配置启动 RPC 求解器。

@@ -2,9 +2,11 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-12-10
-venue: "Authorea Preprints"
-summary: "LongchaoDa AwesomeSim2Real 收录；分组 Reward / Reward Shaping。 本页是清单索引，细节以原文为准。"
+updated: 2026-12-15
+venue: "TechRxiv 2023"
+project_id: alex-place-llm-augmented-reward
+doi: "10.36227/techrxiv.24708198.v1"
+summary: "双层优化学习 LLM 辅助奖励的权重和校正，以主任务回报检验策略，验证范围为 CartPole 与 Crafter。"
 related:
   - ../entities/awesome-sim2real.md
   - ../overview/lc-awesome-sim2real-technology-map.md
@@ -16,92 +18,63 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_noarxiv_082_adaptive-reinforcement-learning-with-llm.md
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
-original: ../../sources/papers/lc_awesome_sim2real_noarxiv_082_adaptive-reinforcement-learning-with-llm.md
+
+original:
+  - ../../sources/papers/lc_awesome_sim2real_noarxiv_082_adaptive-reinforcement-learning-with-llm.md
 ---
 
 # Adaptive Reinforcement Learning with LLM-augmented Reward Functions
 
-**Adaptive Reinforcement Learning with LLM-augmented Reward Functions** 收录于 [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real) **第 082/139** 篇，分组 **Reward / Reward Shaping**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
-
 ## 一句话定义
 
-LongchaoDa AwesomeSim2Real 收录；分组 Reward / Reward Shaping。 本页是清单索引，细节以原文为准。
+Alex Place 用任务主奖励作为外层目标，学习如何校正 LLM 提供的辅助奖励，再以内层更新策略。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| Sim2Real | Simulation to Real | 仿真策略迁移到真机 |
-| MDP | Markov Decision Process | 状态–动作–转移–奖励形式化 |
-| DR | Domain Randomization | 域随机化 |
-| FM | Foundation Model | 大模型/基础模型增强迁移 |
+|---|---|---|
+| LLM | Large Language Model | 生成可转为辅助奖励的建议 |
+| RL | Reinforcement Learning | 优化策略的交互学习方法 |
+| PPO | Proximal Policy Optimization | Crafter 实验中的对比方法 |
+| RND | Random Network Distillation | 用新颖性提供内在奖励的基线 |
 
 ## 为什么重要
 
-- LongchaoDa AwesomeSim2Real 收录；分组 Reward / Reward Shaping。 本页是清单索引，细节以原文为准。
-- 想横向对照同一分组的其他工作，可以从 [AwesomeSim2Real 技术地图](../overview/lc-awesome-sim2real-technology-map.md) 逐条展开。
-- 顺着列表实体 [AwesomeSim2Real](../entities/awesome-sim2real.md) 与站内 Sim2Real 方法/任务页，可以接回对应的学习主线。
+直接叠加提示模型建议可能改变策略追逐的目标。把任务得分作为外层评价，使辅助信号的权重可随环境反馈调整。AwesomeSim2Real 将该文列为第 082 项。
 
-## 核心信息
+## 核心机制
 
-| 字段 | 内容 |
-|------|------|
-| 编号 | 082/139 |
-| 分组 | Reward / Reward Shaping |
-| 出处 | Authorea Preprints |
-| 论文 | <https://www.techrxiv.org/users/707008/articles/692063-adaptive-reinforcement-learning-with-llm-augmented-reward-functions> |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-LongchaoDa AwesomeSim2Real 收录；分组 Reward / Reward Shaping。 本页是清单索引，细节以原文为准。
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
-
-### 清单定位与阅读导航
+辅助模型学习状态动作相关的建议系数及残差项。内层以由它们塑形后的奖励训练策略；外层看策略在主奖励上的回报并修正辅助模型。作者给出隐式梯度估计，通过策略梯度和二阶项近似处理内层解的依赖。
 
 ```mermaid
 flowchart LR
-  LIST["AwesomeSim2Real 清单 (082/139)<br/>分组: Reward / Reward Shaping"] --> NODE["Adaptive Reinforcement Learning with LLM-augmen…<br/>(Authorea Preprints)<br/>(清单索引 · 细节以原文为准)"]
-  NODE --> MAP["AwesomeSim2Real 技术地图"]
-  NODE --> REL["Sim2Real / RL / 运动与操作"]
-  NODE --> ORIG["原文 / 项目页<br/>(方法与实验核对入口)"]
+  obs["环境状态与任务描述"] --> llm["LLM 建议及其标量评分"]
+  llm --> shape["可学习的辅助奖励与校正项"]
+  shape --> inner["内层策略更新"]
+  inner --> outer["按主任务回报进行外层更新"]
+  outer --> shape
 ```
 
-## 评测与指标
+## 评测与结果
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://www.techrxiv.org/users/707008/articles/692063-adaptive-reinforcement-learning-with-llm-augmented-reward-functions) 为准。
-- 横向对照请回到 [技术地图](../overview/lc-awesome-sim2real-technology-map.md) 同分组条目。
-
-## 与其他工作对比
-
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/lc-awesome-sim2real-technology-map.md) 的 **Reward / Reward Shaping** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome 列表可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+- 图 1 的离散与连续 CartPole 比较有害、随机辅助奖励下的回报趋势；本文与 BIPARS 在作者试验中都表现出一定适应性。
+- 图 2 的 Crafter 从语言目标构建辅助信号，对照 ELLM、RND、APT 和 PPO，并展示不同任务完成曲线与种子间变动。
 
 ## 结论
 
-**这一页能给你的是「Adaptive Reinforcement Learning with LLM-augmented Reward Functions」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
+这篇预印本表明，在低维控制和二维游戏里，外层主任务回报可以用来调节语言建议对学习的影响。
 
-- 可确证的只有清单坐标：分组 **Reward / Reward Shaping**；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+- 比较时固定主任务回报，另报辅助信号产生方式。
+- 同时对照有帮助、随机和有害的辅助信息。
+- 实验只验证给定模拟环境与训练设置，不能推广到真机迁移或任意辅助奖励。
 
 ## 源码运行时序图
 
-**不适用**：截至本次核查，未确认该论文公开发布了可独立运行且已检出审计的官方源码仓库（仅论文 PDF/项目页，或所列代码库为空/待发布/尚未检索审计）。
+**不适用**。作者稿未给出官方可运行源码入口。
 
-## 工程实践
+## 工程实践与局限
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
-
-## 常见误区与局限
-
-1. 不要把 Awesome 条目的分组标签当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+应同时记录任务得分和辅助奖励，观察内层近似求解、隐式梯度估计与采样预算如何影响结果。该稿未给出来自真实机器人部署的评估。
 
 ## 关联页面
 
@@ -112,7 +85,7 @@ flowchart LR
 
 ## 参考来源
 
-- [`sources/papers/lc_awesome_sim2real_noarxiv_082_adaptive-reinforcement-learning-with-llm.md`](../../sources/papers/lc_awesome_sim2real_noarxiv_082_adaptive-reinforcement-learning-with-llm.md) — 本条目策展摘录
+- [`sources/papers/lc_awesome_sim2real_noarxiv_082_adaptive-reinforcement-learning-with-llm.md`](../../sources/papers/lc_awesome_sim2real_noarxiv_082_adaptive-reinforcement-learning-with-llm.md) — 公开作者稿与策展坐标
 - [`sources/papers/lc_awesome_sim2real_catalog.md`](../../sources/papers/lc_awesome_sim2real_catalog.md) — 列表总表
 - [`sources/repos/awesome-sim2real.md`](../../sources/repos/awesome-sim2real.md)
 - 论文：<https://www.techrxiv.org/users/707008/articles/692063-adaptive-reinforcement-learning-with-llm-augmented-reward-functions>

@@ -7,6 +7,8 @@ updated: 2026-11-05
 
 # Tencent Hy4 preview（腾讯混元 Hy4 预览版）
 
+- **核对范围：** 固定提交 509799be8cc7bfeb63353e7322b2daddf7f73a28 的 README、LICENSE、finetune 说明及 DeepSpeed 入口，核对预览版架构、推理与微调，未运行。
+- **通读：** 已完成
 - **机构：** 腾讯混元团队
 - **官方仓库：** https://github.com/Tencent-Hunyuan/Hy4-preview
 - **权重：** https://huggingface.co/tencent/Hy4-preview；[FP8](https://huggingface.co/tencent/Hy4-preview-FP8)

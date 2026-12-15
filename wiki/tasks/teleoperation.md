@@ -200,7 +200,7 @@ flowchart LR
 | [Being-M0.7](../entities/paper-being-m07-humanoid-latent-wam.md)（BeingBeyond 2026） | Unitree G1 | **PICO VR** 头显 + 手柄 + 踝 tracker；XRoboToolkit→SMPL→**SONIC** | 新版三任务全身 loco-manip 中训练与后训练 | **>1 万 h** 人数据预训练 **latent video-motion 先验** 后接地 |
 | [ω-0](../entities/paper-omega-0.md)（NTU / PKU / BAAI / HKUST-GZ 2026） | Unitree G1 + Inspire | **Pico VR** 头显 + 足 tracker + 手持扳机；ZED Mini ego + 房间 ZED depth；**SONIC** 遥操作策略 | ω-HOME **40.3 h / 24 任务** | 潜空间 foresight Joint WAM；评测 11 任务 Omni **SR 81.8%**；代码/数据 WIP |
 | **[Immersive Social VR+LLM](../entities/paper-immersive-social-vr-llm-humanoids.md)**（NYUAD 2026） | Unitree H1 + Inspire 手 | **Apple Vision Pro** + 语音 | 多模态遥操作录制（RGB/语音/关节/眼动） | **LLM 语音高层 locomotion** + VR 腕/指操作 + ROS 双向音频社交；新手抓放 **80%** / 社交传方块 **70%**；**系统未开源** |
-| **[NEXUS](../entities/nexus-humanoid.md)**（SJTU，Research Preview 2026） | （待论文） | Live human motion | — | **感知型 foundation policy** + **跨域全身遥操作** + **地形感知**（预览楼梯 sim/real）；Paper/Code **Coming Soon** |
+| **[NEXUS](../entities/paper-nexus-terrain-adaptive-teleoperation.md)**（TeleAI / SJTU 等，2026） | Unitree G1 | 人体实时动作 + 深度相机 | 近 1,000 小时配对参考 | 地形条件动作适配和全身遥操作；已发布训练源码及 G1 ONNX 权重，部署代码待发布 |
 | **[BeyondRetarget](../entities/paper-beyondretarget-monocular-humanoid.md)**（NJU 等 2026） | 八款人形（含 G1/R1/H1） | **单目 RGB**（1080p@30Hz 固定相机；非 XR） | 项目页 + 开源推理 | **跳过 SMPL 中间态** 端到端 motion；**~193 ms** 流式；真机 teleop 接 **SONIC + GR00T ZMQ**；当前 **base 版** |
 | **[MoViC](../entities/paper-movic-monocular-video-whole-body-control.md)**（HKU / NUS / BIT / EngineAI，2026） | **EngineAI PM01（24-DoF）** | **单目 RGB**，固定相机，视觉约 10 Hz | AMASS 等动作库训练；PM01 真机舞蹈/双臂搬箱/单臂提包 | **SAM 3D Body → GMR → FLD 50 Hz 外推 → θ 条件化 Transformer**；仿真跟踪成功率 **99%**（并非真机任务成功率）；代码待发布 |
 

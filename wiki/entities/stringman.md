@@ -4,8 +4,8 @@ project_id: stringman
 project: https://neufangled.com/stringman
 code: https://github.com/nhnifong/cranebot3-firmware
 tags: [robotics, manipulation, teleoperation, imitation-learning, open-source]
-status: draft
-updated: 2026-11-01
+status: complete
+updated: 2026-12-15
 related:
   - ./lerobot.md
   - ../tasks/manipulation.md
@@ -13,12 +13,15 @@ related:
 sources:
   - ../../sources/sites/stringman.md
   - ../../sources/repos/stringman.md
+summary: "Stringman 是 Neufangled 的房间尺度绳索驱动机器人，结合悬挂夹爪、外部控制器和可选 MCP 接口执行抓取实验。"
 original:
   - ../../sources/sites/stringman.md
-summary: "Stringman 是 Neufangled 的房间尺度绳索驱动机器人，结合悬挂夹爪、外部控制器和可选 MCP 接口执行抓取实验。"
+  - ../../sources/repos/stringman.md
 ---
 
 # Stringman：房间尺度绳索机器人
+
+## 一句话定义
 
 Stringman 是悬挂在房间上方的四线绳索驱动并联机器人，用于遥操作、模仿学习和抓取搬运实验。
 
@@ -30,6 +33,10 @@ Stringman 是悬挂在房间上方的四线绳索驱动并联机器人，用于�
 | MCP | Model Context Protocol | 使智能体发现与调用工具的接口协议 |
 | IMU | Inertial Measurement Unit | 测量末端惯性信息 |
 | IL | Imitation Learning | 用示范数据训练策略 |
+
+## 为什么重要
+
+视觉观测与绳长估计可以共享一个末端状态。主机集中做几何与行为协调，设备分别管理传感和卷线，并复用同一控制接口供遥操作、抓取和示范记录。
 
 ## 流程总览
 
@@ -50,25 +57,24 @@ flowchart TD
 
 ## 源码运行时序图
 
-以下是已核实的 MCP 入口与运动任务交互，设备内部控制细节仍待逐函数核实。
+上层机器人行为与组件伺服分开。以下时序依据固定提交，覆盖两组入口的正常路径。
 
 ```mermaid
 sequenceDiagram
-  actor User as 用户
-  participant CLI as stringman-headless
-  participant Obs as observer
-  participant Bridge as McpBridge
-  participant Agent as MCP 智能体
-  User->>CLI: 启动并传入 --mcp
-  CLI->>Obs: 调用 observer.main
-  Obs->>Bridge: 注册 McpBridge
-  Agent->>Bridge: get_state 和 get_image
-  Bridge-->>Agent: 状态与图像
-  Agent->>Bridge: move_to 或 grip
-  Bridge->>Obs: 创建异步运动任务
-  Bridge-->>Agent: 返回任务已启动
-  Agent->>Bridge: wait 查询运动结果
-  Bridge-->>Agent: 返回结果与事件
+  participant U as Playroom 或 MCP 客户端
+  participant O as stringman-headless / observer
+  participant C as ComponentClient
+  participant R as component-server / AnchorArpServer
+  participant S as DamiaoSpoolController
+  U->>O: 运动请求
+  O->>O: 合并位姿估计并计算各绳速度
+  O->>C: send_line_speed
+  C->>R: 经 WebSocket 发送本组件指令
+  R->>S: 对相应卷线器设置目标速度
+  S-->>R: 线长、速度和力矩记录
+  R-->>C: 组件遥测
+  C-->>O: 接收测量并更新估计
+  O-->>U: 状态或异步任务结果
 ```
 
 ## 工程实践与局限
@@ -77,11 +83,7 @@ sequenceDiagram
 - **自主能力：** 预设流程结合目标识别与抓取，并将物品放到指定位置；官方明确称仍为原型，尚不具备家电级可靠性。家具可能挡住绳索，当前没有自动避障。
 - **MCP：** 可读取状态、图像，发起运动、抓取和停止；代码执行工具需单独启用。工具启动动作后需等待结果，不能把接口接通等同于已解决自主整理。
 - **成本：** 2026-11-01 产品页显示成品 795 美元，安装、外部主机、运费与税费等需另行确认。本地 AI 推理需要加速硬件。
-- **开源：** 官方控制软件仓库公开且声明 Apache-2.0；打印与构建文档公开，硬件各部分许可应单独核对。
-
-## 核对状态
-
-本页依据产品页、使用指南及控制器、MCP 桥接源码编写；完整硬件与系统架构文档及设备侧低层调用链尚未通读核实，未在真机运行。此条目暂为草稿。
+- **开源：** 官方控制软件仓库公开且声明 Apache-2.0；打印与构建文档公开，官方下载页将所列硬件设计资料标为 CERN-OHL-W 2.0，网页和第三方依赖仍按各自发布条款使用。
 
 ## 关联页面
 

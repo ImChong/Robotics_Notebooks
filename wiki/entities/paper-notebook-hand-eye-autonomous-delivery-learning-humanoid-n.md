@@ -7,6 +7,8 @@ arxiv: "2508.03068"
 summary: "HEAD（Hand-Eye Autonomous Delivery）是一个直接从人类动作与视觉感知数据学人形导航、运动与触达的框架。采用模块化：高层规划器下达人形手与眼的目标位置与朝向，由低层策略控制全身动作来实现。具体地，低层全身控制器从大规模人类动捕学习跟踪三个点（双眼、左手、右手）；高层策略从 Aria 眼镜采集的人类第一视角数据学习。这种模块化把第一视角视觉感知与物理动作解耦，促进高效学习与对新场景的可扩展性。在仿真与真实世界评测，展示了人形在为人类设计的复杂环境中导航与触达的能力。"
 original: ../../sources/papers/humanoid_pnb_head.md
 sources:
+  - ../../sources/papers/loco_manip_161_survey_145_n145.md
+  - ../../sources/papers/loco_manip_161_survey_126_n126.md
   - ../../sources/papers/humanoid_pnb_head.md
 related:
   - ../overview/paper-notebook-category-08-navigation.md
@@ -199,6 +201,10 @@ HEAD 要：用模块化把感知与动作解耦，**直接从人类数据**学�
 - 重定向与 IK 工具：[mink-ik.md](mink-ik.md)，仿真训练框架：[isaac-gym.md](isaac-gym.md)
 
 ## 参考来源
+
+- [loco_manip_161_survey_145_n145](../../sources/papers/loco_manip_161_survey_145_n145.md)
+
+- [loco_manip_161_survey_126_n126](../../sources/papers/loco_manip_161_survey_126_n126.md)
 
 - [humanoid_pnb_head.md](../../sources/papers/humanoid_pnb_head.md)
 - 深读笔记：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/08_Navigation/HEAD__Hand-Eye_Autonomous_Delivery_Humanoid_Navigation_Locomotion_and_Reaching/HEAD__Hand-Eye_Autonomous_Delivery_Humanoid_Navigation_Locomotion_and_Reaching.html>

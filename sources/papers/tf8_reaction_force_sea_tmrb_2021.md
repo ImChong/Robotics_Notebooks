@@ -2,13 +2,16 @@
 
 > 来源归档
 
+- **核对范围：** MIT 机构归档作者稿及 engrXiv 预印本的 §§I–VI、表 I 和图 1–14；核对设计约束、台架辨识、三位参与者的不同试验和驱动器饱和。项目页未列出控制器、固件或 CAD 下载。
+- **通读：** 已完成
 - **标题：** Design and Preliminary Results of a Reaction Force Series Elastic Actuator for Bionic Knee and Ankle Prostheses
 - **类型：** paper（journal）
 - **作者：** Matthew E. Carney, Tony Shu, Roman Stolyarov, Jean-Francois Duval, Hugh M. Herr
 - **机构：** MIT Media Lab · Biomechatronics Group
 - **期刊：** IEEE Transactions on Medical Robotics and Bionics, vol. 3, no. 3, pp. 542–553, Aug. 2021
 - **DOI：** https://doi.org/10.1109/TMRB.2021.3098921
-- **预印本（engrXiv）：** https://engrxiv.org/3wt5j/
+- **作者预印本（engrXiv）：** [2021 年 2 月稿，12 页](https://engrxiv.org/preprint/download/577/1326)
+- **MIT 机构存档：** [记录](https://dspace.mit.edu/handle/1721.1/146075) · [作者稿 PDF](https://dspace.mit.edu/server/api/core/bitstreams/9894d659-02b4-47c4-a628-42066785d578/content)
 - **Media Lab 页：** https://www.media.mit.edu/publications/design-and-preliminary-results-of-a-reaction-force-series-elastic-actuator-for-bionic-knee-and-ankle-prostheses/
 - **项目页：** [mit_tf8_personalized_bionics](../sites/mit_tf8_personalized_bionics.md)
 - **入库日期：** 2026-09-19

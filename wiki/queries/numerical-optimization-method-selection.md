@@ -2,7 +2,7 @@
 type: query
 tags: [optimization, trajectory-optimization, optimal-control, constrained-optimization, method-selection]
 status: complete
-updated: 2026-11-20
+updated: 2026-12-15
 related:
   - ../methods/particle-swarm-optimization.md
   - ../methods/cma-es.md
@@ -25,6 +25,18 @@ sources:
   - ../../sources/courses/numerical_optimization_foundations_robotics.md
   - ../../sources/papers/malyuta_2021_convex_trajectory_generation_tutorial.md
 summary: "机器人数值优化方法选型：按问题结构（含时序动力学 / 一般 NLP / 约束处理 / 非凸几何）在 LQR·iLQR、拟牛顿 BFGS、罚/障碍/增广拉格朗日、凸松弛四类算法间分层组合。"
+original:
+  - ../../sources/courses/mit_underactuated_robotics.md
+  - ../../sources/courses/numerical-optimization-nocedal-wright-2006.md
+  - ../../sources/courses/boyd-vandenberghe-descent-and-barrier.md
+  - ../../sources/papers/topp_ra_arxiv_1707_07239.md
+  - ../../sources/papers/graesdal_tight_convex_relaxations_arxiv_2402_10312.md
+  - ../../sources/papers/blackmore_2010_minimum_landing_error_pdg.md
+  - ../../sources/papers/szmuk_2018_scvx_6dof_free_final_time.md
+  - ../../sources/papers/kennedy-eberhart-pso-icnn-1995.md
+  - ../../sources/papers/cma_es_tutorial_arxiv_1604_00772.md
+  - ../../sources/papers/genetic_algorithms_foundations.md
+  - ../../sources/papers/genetic_programming_foundations.md
 ---
 
 # Numerical Optimization Method Selection（机器人数值优化方法选型）
@@ -57,13 +69,13 @@ summary: "机器人数值优化方法选型：按问题结构（含时序动力�
 ```
 问题有沿时间的动力学约束（OCP / TrajOpt）？
 ├─ 是
-│   ├─ 系统近线性、二次代价 → LQR（一步 Riccati 解析反馈）
+│   ├─ 系统近线性、二次代价 → LQR（按时域做 Riccati 递推）
 │   ├─ 非线性动力学、要轨迹 → iLQR / DDP（Crocoddyl）
 │   ├─ 约束是锥/非凸几何（推力上下界、指向角），想让每步都是凸问题
 │   │     ├─ 能证明松弛无损（如 3-DoF 推力下界）→ LCvx：一次 SOCP，全局最优
 │   │     └─ 不能无损凸化（6-DoF 姿态、自由终端时间）→ SCvx：线性化 → SOCP 迭代
 │   └─ 有硬路径约束（接触力、关节限位）
-│         → iLQR/DDP 外套 增广拉格朗日 / 障碍法
+│         → iLQR/DDP 配合增广拉格朗日 / 障碍法，并检查最终约束残差
 └─ 否（一般 NLP，无显式时序结构）
     ├─ 无约束 / 罚到无约束、维度高 → 拟牛顿 L-BFGS（cuRobo 默认）
     ├─ 有等式/不等式约束
@@ -84,7 +96,7 @@ summary: "机器人数值优化方法选型：按问题结构（含时序动力�
 
 ## 分层组合的常见配方
 
-- **足式 MPC**：凸 MPC（QP）或 iLQR/DDP 为内核，硬约束用 [增广拉格朗日](../methods/penalty-barrier-augmented-lagrangian.md) 软化 → 实时 SQP-RTI。
+- **足式 MPC**：凸 MPC（QP）或 iLQR/DDP 为内核，硬约束由原生 QP 约束或 [增广拉格朗日](../methods/penalty-barrier-augmented-lagrangian.md) 外层处理。采用实时迭代时还要记录求解超时和可行性。
 - **机械臂运动生成**：[凸松弛](../methods/convex-relaxation-robotics.md) 或采样给初值 → [L-BFGS](../methods/quasi-newton-bfgs.md) 在 GPU 上批量细化（cuRobo 范式）。
 - **位姿/配准类感知**：[凸松弛](../methods/convex-relaxation-robotics.md) 求全局下界 → GNC 抗外点 → 局部 [拟牛顿](../methods/quasi-newton-bfgs.md) 精修。
 - **离线全身 TrajOpt**：[iLQR/DDP](../methods/lqr-ilqr.md) 主循环 + 障碍/AL 处理接触与限位。
@@ -139,6 +151,12 @@ flowchart TD
     NLPType -->|"本质非凸需全局下界"| Relax["凸松弛 (SDP/SOCP) -> GNC / 局部细化"]
 ```
 
+## 验收要看的量
+
+- 最小二乘先检查残差和雅可比。Nocedal 与 Wright §10.3 区分线搜索 GN 和信赖域 LM；病态诊断先核对残差尺度与秩。
+- 经过凸松弛、罚项或阶段化近似的候选，应回到原变量与原约束报告最大违反量，并区分可行解、下界和近似目标值。
+- 比较黑箱外层搜索时统一有效仿真预算、初值分布和随机种子。Hansen 的 CMA-ES 教程与 Kennedy–Eberhart 的原始 PSO 用于核对两类算法的更新对象。
+
 ## 关联页面
 
 - [LQR / iLQR](../methods/lqr-ilqr.md) — 结构利用型最优控制内核（Riccati / DDP）
@@ -154,6 +172,24 @@ flowchart TD
 - [遗传编程（GP）](../methods/genetic-programming.md) — 演化程序 / 表达式结构的黑箱搜索
 
 ## 参考来源
+
+- [The CMA Evolution Strategy: A Tutorial（arXiv:1604.00772）](../../sources/papers/cma_es_tutorial_arxiv_1604_00772.md)
+
+- [Particle Swarm Optimization — ICNN 1995](../../sources/papers/kennedy-eberhart-pso-icnn-1995.md)
+
+- [Successive Convexification for 6-DoF Mars Rocket Powered Landing with Free-Final-Time](../../sources/papers/szmuk_2018_scvx_6dof_free_final_time.md)
+
+- [Minimum-Landing-Error Powered-Descent Guidance for Mars Landing Using Convex Optimization](../../sources/papers/blackmore_2010_minimum_landing_error_pdg.md)
+
+- [一手资料归档](../../sources/papers/graesdal_tight_convex_relaxations_arxiv_2402_10312.md)
+
+- [一手资料归档](../../sources/papers/topp_ra_arxiv_1707_07239.md)
+
+- [Convex Optimization — descent directions and logarithmic barrier](../../sources/courses/boyd-vandenberghe-descent-and-barrier.md)
+
+- [Numerical Optimization (2nd ed.) — secant updates, step length and constraint penalties](../../sources/courses/numerical-optimization-nocedal-wright-2006.md)
+
+- [MIT Underactuated Robotics（Russ Tedrake）](../../sources/courses/mit_underactuated_robotics.md)
 
 - [PSO 原始研究与标准报告](../../sources/papers/pso_foundations_1995_2012.md) — 黑箱粒子群分支与稳定 / 全局最优的区别
 - [遗传算法基础来源](../../sources/papers/genetic_algorithms_foundations.md) — GA 编码、选择、交叉与变异的黑箱外层搜索

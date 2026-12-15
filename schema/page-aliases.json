@@ -341,7 +341,7 @@
     "entity-painode-169-reachymini": "entity-reachy-mini",
     "entity-paper-loco-manip-161-025-n025": "entity-paper-notebook-humanoid-manipulation-interface",
     "entity-paper-loco-manip-161-084-n084": "entity-paper-notebook-humanoid-manipulation-interface",
-    "entity-paper-loco-manip-161-145-n145": "entity-paper-loco-manip-161-126-n126",
+    "entity-paper-loco-manip-161-145-n145": "entity-paper-notebook-hand-eye-autonomous-delivery-learning-humanoid-n",
     "wiki-concepts-unet": "wiki-methods-unet",
     "wiki-methods-saycan": "entity-paper-saycan",
     "wiki-methods-octo-model": "entity-paper-octo",
@@ -375,6 +375,11 @@
     "entity-paper-loco-manip-161-069-humanoid": "entity-humanoid-everyday-dataset",
     "entity-paper-rcl-ref-024007cef3657e49b45b-uncertainty-aware-robotic-world-model-makes-offl": "entity-paper-sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot",
     "entity-paper-rcl-ref-6f620ba80d9567d982a6-learning-transferable-visual-models-from-natural": "entity-paper-clip",
-    "entity-paper-rcl-ref-e1a2abbaffcea1e2e971-unleashing-large-scale-video-generative-pre-trai": "entity-paper-shenlan-wm-09-gr1"
+    "entity-paper-rcl-ref-e1a2abbaffcea1e2e971-unleashing-large-scale-video-generative-pre-trai": "entity-paper-shenlan-wm-09-gr1",
+    "entity-dbhl-whole-body-loco": "entity-paper-notebook-humanoid-whole-body-locomotion-on-narrow-terrain",
+    "entity-nexus-humanoid": "entity-paper-nexus-terrain-adaptive-teleoperation",
+    "entity-painode-176-attentionbasedmapencodingforgen": "entity-paper-ame-attention-based-map-encoding",
+    "entity-paper-loco-manip-161-126-n126": "entity-paper-notebook-hand-eye-autonomous-delivery-learning-humanoid-n",
+    "entity-painode-332-eurekanvidia": "entity-paper-eureka-llm-reward-design"
   }
 }
