@@ -12,6 +12,7 @@ related:
   - ../entities/paper-omnifabric.md
   - ../entities/paper-grog3d.md
   - ../entities/paper-4danything.md
+  - ../entities/paper-entity3r.md
   - ../entities/paper-4k4world.md
   - ../entities/paper-3dgs-compression-survey.md
   - ../entities/paper-apollo-world.md
@@ -74,6 +75,7 @@ flowchart LR
 - [Grog3D](../entities/paper-grog3d.md)：用稀疏视图估计点云后补全场景网格，需区分可见几何与生成区域。
 
 - [4DAnything](../entities/paper-4danything.md)：从单目视频分离动态物体的逐帧形变与相机空间放置。
+- [Entity3R](../entities/paper-entity3r.md)：联合恢复无已知位姿输入的几何与跨视图实体 ID，分块仅作用于实体解码。
 
 - [Proteus：穿衣人体模板对齐](../entities/paper-proteus-clothed-humans.md)：将合成三维网格配准到共同人体拓扑，并在真实扫描上验证下游模型。
 
