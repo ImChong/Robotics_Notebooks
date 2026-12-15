@@ -82,6 +82,7 @@ flowchart TD
 **可靠送达不等于按时送达。** 即使启用了可靠传输，控制端仍要检查消息是否过期。换用非 ROS 2 的中间件，端点配置会变，但时间、坐标与故障处理规则仍要明确。
 
 ## 关联页面
+- [Beam Bots](../entities/beam-bots.md)：用 Elixir 监督树管理驱动进程，分开处理进程重启、撤防和故障确认。
 
 - [ROS 2 基础](../concepts/ros2-basics.md)：了解节点、话题和服务。
 - [机器人控制架构](robot-control-architecture.md)：明确控制链路各层的职责与时间要求。
