@@ -569,6 +569,10 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-15] ingest | 收录 Redoc CE API 参考文档工具
+
+## [2026-12-15] ingest | 收录 Real2Gym 与 GPT6-real2sim 两项视频到仿真工作
+
 ## [2026-12-15] ingest | 收录 InSpatio-R2S2R 双臂工位仿真到真机系统
 
 ## [2026-12-15] ingest | 收录 RoboDeploy-0：工业工位的双臂真机与仿真评测
