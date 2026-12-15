@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-16] ingest | 收录 UniFace Python 人脸分析与推理后端，区分模型许可。
+
 ## [2026-12-16] ingest | 收录 PhysGaussian 正式论文、作者仓与 MPM 源码时序。
 
 ## [2026-12-16] ingest | 收录 DexNDF 灵巧手几何先验、Sharpa 适配与零样本验证。
