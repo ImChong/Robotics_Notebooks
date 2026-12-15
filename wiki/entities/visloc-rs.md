@@ -5,7 +5,7 @@ project: https://rsasaki0109.github.io/visloc-rs/
 code: https://github.com/rsasaki0109/visloc-rs
 tags: [repo, rust, slam, visual-inertial, sfm, 3dgs, gaussian-splatting, mapping, navigation, independent-maintainer]
 status: complete
-updated: 2026-12-04
+updated: 2026-12-15
 related:
   - ./rigvis.md
   - ./orb-slam3.md
@@ -167,6 +167,10 @@ sequenceDiagram
 **12 月 3 日（北京时间）文档更新：** 上游将各项细表集中到 [docs/results.md](https://github.com/rsasaki0109/visloc-rs/blob/5e86186341aa8468f54df6f15b6763aa5e7ee019/docs/results.md)，README 保留速查表。其 Project Aria 的 LaMAria `sequence_1_19` 示例为约 1 km、15 分钟步行，双 SLAM 相机 + IMU、未启用回环。按官方评估器作 Sim(3) 对齐到伪真值后，visloc-rs 得 50.0，数据集示例附带的 OpenVINS 估计得 49.9。这个 0.1 分差只描述单条序列，不是可泛化的胜率，也不是未对齐的绝对误差。
 
 官方还报告 LaMAria test 五赛道 mean score 57.8、排第六；部分 GPU SfM 场景 COLMAP 更准、更多帧成功注册。请勿将不同数据集 ATE、PSNR、重定位成功率做跨任务横比。
+
+### v0.6.0：立体几何生成障碍物候选
+
+[v0.6.0 已打正式标签](https://github.com/rsasaki0109/visloc-rs/releases/tag/v0.6.0)，不再只是默认分支的 changelog。离线模块将立体点云投到鸟瞰网格，对高于 RANSAC 地面的点聚类生成候选框；检测器框可作为额外输入，不是候选生成的前提。作者在 18 段 KITTI 有 OXTS 位姿的序列上报告每帧找回 84% 的车、70% 的行人；这是候选覆盖，不是整套识别准确率或导航避障成功率。几何验证 F1 为 0.58，加入检测器重叠后为 0.69，单用该重叠信号也相当。
 
 ## 工程实践
 

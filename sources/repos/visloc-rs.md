@@ -84,3 +84,7 @@ cargo run --release --example basalt_euroc_online_slam_demo \
 - **核对版本：** [`5e86186341aa8468f54df6f15b6763aa5e7ee019`](https://github.com/rsasaki0109/visloc-rs/tree/5e86186341aa8468f54df6f15b6763aa5e7ee019)。
 - **实质变化：** [`b4333d8`](https://github.com/rsasaki0109/visloc-rs/commit/b4333d827042a805cd9b01ce04548a2a7d9e8342) 在 12 月 3 日 06:11（北京时间）将长评测移至 [详细结果](https://github.com/rsasaki0109/visloc-rs/blob/5e86186341aa8468f54df6f15b6763aa5e7ee019/docs/results.md)；[`bc2572e`](https://github.com/rsasaki0109/visloc-rs/commit/bc2572e9dcf4e700a5c87a2c0d98cdbb45b4dfc3) 新增速查表。这是评测文档改版，不是新算法版本或新基准成绩的声明。
 - **核对范围：** README 的 Project Aria 演示说明、详细结果中传感器模式及 VI-SLAM、[LaMAria 多相机技术记录](https://github.com/rsasaki0109/visloc-rs/blob/5e86186341aa8468f54df6f15b6763aa5e7ee019/docs/lamaria_multicam.md)。`sequence_1_19` 为约 1 km 步行；双 SLAM 相机 + IMU、未启用回环，官方评估对齐后得 50.0，OpenVINS 49.9 来自数据集演示提供的估计。未重跑数据集或采集硬件。
+
+## 本次复核
+
+2026-12-15：正式 [v0.6.0](https://github.com/rsasaki0109/visloc-rs/releases/tag/v0.6.0) 指向 `99b0140716404223d9fa808e1b95ebf87e0c50ef`。Release notes 核对立体点、地面拟合、鸟瞰聚类及离线 KITTI 候选评测；没有重跑基准。

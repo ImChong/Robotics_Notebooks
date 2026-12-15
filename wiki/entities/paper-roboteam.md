@@ -3,7 +3,7 @@ type: entity
 project_id: roboteam
 tags: [paper, robot-learning, hkust, microsoft]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-15
 arxiv: "2611.22138"
 project: https://changxuanfan.github.io/RoboTeam/
 code: https://github.com/changxuanfan/RoboTeam
@@ -77,7 +77,7 @@ sequenceDiagram
 
 ## 评测
 
-论文图 1 示例对比只提供机器人工具与追加代码工具时完成 13/36 与 28/36；不能脱离对应模型、配置与预算解释。长期任务要同时报任务完成、耗时、模型调用和控制碰撞。全为仿真；日志数据部分仍标为待发布。
+论文图 1 示例对比只提供机器人工具与追加代码工具时完成 13/36 与 28/36；不能脱离对应模型、配置与预算解释。长期任务要同时报任务完成、耗时、模型调用和控制碰撞。全为仿真。论文 §4–5 的自适应编排下，GPT-6.1-sol 与 Claude Opus 5.5 分别完成 28/36 和 27/36 项；前者典型任务约 3.5 小时、2.18 亿输入 token，34% 的原子步骤至少失败一次。耗时与 token 不是每个任务的固定成本。[公开视频集](https://huggingface.co/datasets/RoboTeam-Bench/RoboTeam-Videos)可查部分回放，仓库仍有视频标为待发布；回放不等于完整日志。
 
 ## 对比与消融
 

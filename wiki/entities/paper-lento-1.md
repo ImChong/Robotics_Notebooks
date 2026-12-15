@@ -2,10 +2,11 @@
 type: entity
 project_id: lento-1
 project: https://lento-1.github.io/
-venue: "Technical Report, 2026-12-14"
+arxiv: "2612.18627"
+venue: "arXiv, 2026"
 tags: [paper, robot-use-agent, imitation-learning, inference]
 status: complete
-updated: 2026-12-14
+updated: 2026-12-15
 original:
   - ../../sources/papers/lento_1_technical_report_2026_12_14.md
 sources:
@@ -89,7 +90,7 @@ sequenceDiagram
 
 ## 工程实践与局限
 
-将上传、感知、策略、执行和重试分段记时。可先复核有固定初始条件和计时口径的仿真回归，再判断真机使用价值。当前接口面向平行夹爪和运动学原语，不能据此推断灵巧手、柔性体或力敏插装可稳定部署；官方主页列出权重入口，但本库未下载验证。
+将上传、感知、策略、执行和重试分段记时。可先复核有固定初始条件和计时口径的仿真回归，再判断真机使用价值。当前接口面向平行夹爪和运动学原语，不能据此推断灵巧手、柔性体或力敏插装可稳定部署；[RLinf 模型卡](https://huggingface.co/RLinf/Lento-1.0)已公开，标注 Apache-2.0，并列明策略、观察器与辅助模型的分工；未下载或运行权重。
 
 ## 结论
 
@@ -102,6 +103,8 @@ sequenceDiagram
 - [Harness VLA / RPent](./paper-harness-vla.md) · [RUAInfer](./ruainfer.md) · [RLark](./rlark.md)
 
 ## 参考来源
+
+- [arXiv v1](https://arxiv.org/abs/2612.18627v1) · [作者权重](https://huggingface.co/RLinf/Lento-1.0)
 
 - [官方报告与固定 PDF 归档](../../sources/papers/lento_1_technical_report_2026_12_14.md)
 

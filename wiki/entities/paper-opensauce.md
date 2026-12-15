@@ -6,7 +6,7 @@ venue: "arXiv preprint, 2026"
 project: https://robot-opensauce.github.io/
 tags: [paper, robot-learning, agent-skills, sim2real, cross-embodiment]
 status: complete
-updated: 2026-12-14
+updated: 2026-12-15
 related:
   - ../methods/robot-agent-harness.md
   - ../methods/agent-skill-packaging.md
@@ -50,7 +50,7 @@ flowchart LR
 
 ## 工程实践
 
-记录技能版本、目标平台 MCP 和验收标准。[公开技能库](https://robot-opensauce.com/)可以浏览技能和复现记录；本次未核实整套实现仓库或统一许可证，方法图不当作源码时序，也未调用机器人。
+记录技能版本、目标平台 MCP 和验收标准。[公开技能库](https://robot-opensauce.com/)可以浏览技能和复现记录；论文 v2 声明平台与实验技能包采用 Apache-2.0，但本次未核实独立实现仓库，方法图不当作源码时序，也未调用机器人。
 
 ## 论文结果与局限
 
@@ -64,7 +64,9 @@ flowchart LR
 
 ## 对比
 
-主对照是同一编码智能体从头开发，不是直接对比所有 VLA/WAM。适配时间和 token 不含源端蒸馏成本，比较总开销应另计。
+- 表 2 主对照是同一编码智能体从头开发；作者报告适配时间减少 33.5%–46.5%、token 减少 29.8%–47.7%。适配开销不含源端蒸馏。
+- 表 3 是另一组窄对照：RoboSuite 三个目标任务中，OpenSauce 平均 100%，最佳测试学习基线 π0.5 为 61.3%。约 $0.88 是目标端 API 成本，约 $192 是该基线目标端计算成本，不是完整生命周期报价。LIBERO→LIBERO-Plus 三项对照为 83.3% 对 70.7%（π0.5）。
+- 表 4 在固定技能的 11 个仿真任务上换适配模型：DeepSeek V4.1 Flash 估算成本低 73.9%（$0.377→$0.099/任务），但耗时和 token 并未更少，独立测试成功率为 83.6%（GPT-6.1-sol 为 90.9%）。
 
 ## 结论
 
@@ -81,7 +83,7 @@ flowchart LR
 
 ## 推荐继续阅读
 
-- [原文 §3–4 与附录 D/F](https://arxiv.org/html/2612.17072v1)
+- [原文 §3–4 与附录 D/F](https://arxiv.org/html/2612.17072v2)
 - [官方技能库](https://robot-opensauce.com/)
 
 ## 参考来源
