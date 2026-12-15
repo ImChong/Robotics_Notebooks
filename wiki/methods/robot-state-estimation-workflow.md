@@ -64,6 +64,8 @@ flowchart LR
 
 ## 关联页面
 
+- [PINE：不依赖实录轨迹的人形状态估计](../entities/paper-pine-humanoid-state-estimation.md)：不用实录运动轨迹训练，用模型抽样状态和物理约束学习 IMU 传播后的校正。
+
 
 ### 跨领域时序建模：待阅读全文的来源
 
