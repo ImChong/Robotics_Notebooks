@@ -75,5 +75,6 @@ Z 轴力控打磨；滤波与饱和防冲击；与位置环分时切换。
 - [wechat_shenlan_robot_control_eight_paradigms.md](../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md) — 深蓝具身智能《机器人控制算法八大体系详解：从 PID 到强化学习》（<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>）
 
 ## 推荐继续阅读
+- [行星关节模组的力控问题](../entities/planetary-joint-force-control-zane-hub.md)：从回差、摩擦和传感位置追查接触力误差。
 
 - 深蓝具身智能原文：<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>

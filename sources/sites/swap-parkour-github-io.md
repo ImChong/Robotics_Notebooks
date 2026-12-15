@@ -34,3 +34,8 @@
 
 - 论文归档：[`sources/papers/swap_parkour_arxiv_2606_19928.md`](../papers/swap_parkour_arxiv_2606_19928.md)
 - Wiki 实体：[`wiki/entities/paper-swap-parkour.md`](../../wiki/entities/paper-swap-parkour.md)
+
+## 2026-12-15 复核
+
+- [作者项目页 PDF](https://swap-parkour.github.io/github2/SWAP__arxiv_.pdf)和 [arXiv v1 PDF](https://arxiv.org/pdf/2606.19928v1)均读取成功。文件哈希不同，但标题、作者与表 IV 的真机跨沟和攀台结果一致；以 arXiv v1 作版本引用。
+- 未核实 SWAP 自身的训练仓库，WMP 与 Extreme Parkour 不当作其代码。

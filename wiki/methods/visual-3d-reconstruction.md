@@ -112,6 +112,7 @@ flowchart LR
 - [方法一手资料与核对范围](../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md)
 
 ## 推荐继续阅读
+- [偏振三维成像综述](../entities/paper-polarization-3d-imaging-review.md)：偏振几何线索的期刊入口，正文待核。
 
 - [RIFT](../entities/paper-rift-interactive-world-reconstruction.md)：用单张室内照片检验重建场景能否重建、渲染、按正确的关节运动，并支持接触操作。
 
