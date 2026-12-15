@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-15] ingest | 收录 NVIDIA Aerial ISAC SDK：核对官方仓、感知数据与截图的试验范围。
+
 ## [2026-12-15] lint | 续查 170 个未满分节点，补核论文全文与官方运行入口并登记剩余证据缺口
 
 ## [2026-12-14] ingest | sources/blogs/thedataasset-robotics-data-market-2026-12.md — 通过 agent-reach 通读 @TheDataAsset 英文原文，升级机器人数据市场实体页至 complete (3/3) 并挂载具身数据纵深路线
