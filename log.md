@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-15] ingest | 收录 RoboDeploy-0：工业工位的双臂真机与仿真评测
+
 ## [2026-12-15] ingest | 收录 Entity3R：端到端实体感知几何基础模型
 
 ## [2026-12-15] ingest | 收录 MoRA-World 混合神经仿真与 ABC-Sim 机器人 VLM 后训练实录
