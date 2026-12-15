@@ -199,6 +199,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [DexNDF](../entities/paper-dexndf.md)：用物体与手型条件的关节先验修正候选，不代替接触验证。
+
 - [F2G-Pose](../entities/paper-f2g-pose.md) — 无实例 CAD 的单帧 RGB-D 物体 6D 位姿、尺寸与补全点云，可作为抓取规划上游输入；不直接输出夹爪抓取候选。
 
 - [Manipulation（操作任务）](../tasks/manipulation.md) — 抓取位姿估计在操作闭环中的位置
