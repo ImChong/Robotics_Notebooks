@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-15] ingest | 收录 Beam Bots 机器人运行时与故障隔离边界
+
 ## [2026-12-15] ingest | 收录 SHADOW 地形与接触梯度人形控制，复核 ResSafe 真机对照和项目发布状态
 
 ## [2026-12-15] ingest | 收录 Experience-time Scaling 技术报告，区分经验技能更新与基础模型版本及评测口径变化。
