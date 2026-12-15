@@ -63,6 +63,8 @@ flowchart LR
 
 ## 关联页面
 
+- [PhysGaussian](../entities/paper-physgaussian.md)：把高斯表征接入 MPM 以模拟并渲染变形。
+
 - [WorldScape 3.0](../entities/paper-worldscape-3.md)：用版本化白盒场景连接建场、物理与神经呈现；网页查看器不等同于论文运行栈。
 
 - [Scene-Designer](../entities/paper-scene-designer.md)：用同父候选比较与父子改进评价室内布局；设计得分与可交互仿真验收分开。
