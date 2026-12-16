@@ -3,7 +3,7 @@ type: entity
 project_id: dexforesight
 tags: [paper, dexterous-manipulation, world-action-models, vla, representation-alignment, sjtu, sharpa-robotics]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-16
 arxiv: "2611.11166"
 project: https://dexforesight.github.io/
 original: ../../sources/papers/dexforesight_arxiv_2611_11166.md
@@ -21,9 +21,9 @@ sources:
 summary: "DexForesight（arXiv:2611.11166）：训练时用离线深度、运动学手部点云和示范动作训练动作条件空间世界模型，冻结后把其 query 特征对齐到灵巧策略 latent；部署只用 RGB、语言与机器人状态。11 个 DexJoCo 仿真任务 49.4% 到 60.5%，3 个真机任务 58.3%。"
 ---
 
-# DexForesight（arXiv:2611.11166）
+# DexForesight：用隐式空间前瞻增强灵巧策略 | DexForesight: Grounding Dexterous Policies with Implicit Spatial Foresight
 
-**DexForesight**（*DexForesight: Grounding Dexterous Policies with Implicit Spatial Foresight*，[arXiv:2611.11166](https://arxiv.org/abs/2611.11166)，Sharpa Robotics / 上海交通大学等，2026-11-08 提交 v1）。项目页 <https://dexforesight.github.io/>（静态抓取只得到脚本骨架，内容未核实）。论文与项目页均未给出代码仓库，因此本页不填 `code:`。
+**DexForesight**（*DexForesight: Grounding Dexterous Policies with Implicit Spatial Foresight*，[arXiv:2611.11166](https://arxiv.org/abs/2611.11166)，Sharpa Robotics / 上海交通大学等，2026-11-08 提交 v1）。[官方项目页](https://dexforesight.github.io/)提供方法图和三项真机任务的演示入口。正文以 arXiv v2 为准。论文与项目页均未给出代码仓库，因此本页不填 `code:`。
 
 ## 一句话定义
 
@@ -92,7 +92,7 @@ flowchart LR
 - **基座：** 仿真在 GR00T N1.7 上增强；真机在经 370 小时语料预训练的 QwenVLA 上实现（第 4.1 节）。两者是不同基座，不能把仿真和真机的绝对数字混着比。
 - **评测规模：** 仿真 11 个 DexJoCo 任务、每任务 100 次；真机 3 个任务（Close Box、Insert Battery、Screw On Lid）、每任务 20 次、held-out 物体位置，各方法微调 30 个 epoch（第 4.1 节）。
 - **部署：** 保留 query reader 与上下文投影，上下文每个观测只算一次并在动作采样中复用（第 3.2 节）。
-- **复现：** 无公开代码，世界模型的核心超参在「Appendix ??」，v1 PDF 未附，**未核实**。
+- **复现：** 无公开代码，v1 曾有未解析附录引用；v2 去掉该引用，未提供独立的完整超参清单。
 
 ## 关键结果（作者报告）
 
@@ -137,7 +137,7 @@ flowchart LR
 - 仿真基座 GR00T N1.7 的对照中，Fast-WAM / Cosmos3 与 DexForesight 的预训练、数据规模是否对齐，论文未写清（推测：未必对齐）。
 - 表 4 的消融全在仿真，仅「无离线深度」一项给了真机数字；其余真机消融缺失。
 - 双臂任务提升很小（41.6% 对 Fast-WAM 39.8%），收益主要来自单臂。
-- 附录与图（Appendix ??、Figure ??）在 v1 中缺失，真机失败案例的可视化无法核对。
+- v2 图 4 给出平台与任务，§4.2 描述三项任务的失效现象；项目页的真机视频是示例，不是逐试次日志。
 - 无代码、无公开模型，独立复现目前不可行。
 
 ## 与其他工作对比
@@ -156,7 +156,7 @@ flowchart LR
 1. 仿真 11 个 DexJoCo 任务总成功率 49.4% → 60.5%，真机 3 任务 58.3%，均高于所列对照（表 1、表 2）。
 2. 直接加预测头只有 45.5%–53.1%，打乱教师的动作条件掉到 41.5%，说明动作条件与对齐方式是关键（表 4）。
 3. 部署只吃 RGB、语言与状态，推理 230.4 ms 对基座 227.4 ms（第 4.2 节）。
-4. 局限：真机仅 3 任务 × 20 次且无置信区间，仿真与真机基座不同，双臂增益很小，附录缺失、无代码。
+4. 局限：真机仅 3 任务 × 20 次且无置信区间，仿真与真机基座不同，相对最强外部对照的双臂增益有限，无已核实的公开实现。
 
 ## 关联页面
 
@@ -173,7 +173,8 @@ flowchart LR
 
 - [dexforesight_arxiv_2611_11166.md](../../sources/papers/dexforesight_arxiv_2611_11166.md)（本页「通读」依据）
 - [arXiv:2611.11166v1 PDF](https://arxiv.org/pdf/2611.11166v1)
-- [项目页](https://dexforesight.github.io/)（静态抓取，内容未核实）
+- [arXiv:2611.11166v2 PDF](https://arxiv.org/pdf/2611.11166v2)
+- [项目页与真机演示入口](https://dexforesight.github.io/)
 
 ## 继续阅读
 

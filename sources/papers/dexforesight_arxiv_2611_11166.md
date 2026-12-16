@@ -31,3 +31,8 @@
 ## 对 wiki 的映射
 
 - [paper-dexforesight](../../wiki/entities/paper-dexforesight.md)
+
+## 2026-12-16 版本复核
+
+- [v2 PDF](https://arxiv.org/pdf/2611.11166v2)，2026-11-10 修订，12 页。核对正文 §§1–5、表 1–4、图 4 及推理口径。仿真和真机主要结果同上；v2 不再引用未解析的附录编号，也未附完整超参清单。
+- [官方站](https://dexforesight.github.io/)的页面内容可读，列有 Close Box、Insert Battery、Screw On Lid 演示入口；未验证逐试次日志，没运行模型。未在作者入口核实公开训练实现或权重。

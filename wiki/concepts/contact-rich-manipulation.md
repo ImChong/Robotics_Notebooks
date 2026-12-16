@@ -268,3 +268,7 @@ flowchart TD
 ## 本体感知盲装配实例
 
 - [Blind Precise Assembly](../entities/paper-blind-proprioceptive-assembly.md) — 仅用关节状态与动作历史完成多样零件精密装配；`mjfit` 为训练提供带真实间隙的 MuJoCo 几何。
+
+### 灵巧手的任务、动作与接触三层
+
+[灵巧操作分层策略综述](../entities/paper-hierarchical-dexterous-policy-survey.md) 按职责拆分任务决策、动作生成和接触执行，强调在动作更新间响应滑移，并按层验收接触恢复和整任务成功。
