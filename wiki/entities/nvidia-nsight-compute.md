@@ -80,6 +80,8 @@ ncu --import policy_kernel.ncu-rep --page details
 
 ## 关联页面
 
+- [CUDA Cores](../concepts/cuda-cores.md) 与 [Tensor Cores](../concepts/tensor-cores.md) — 对照普通算术与矩阵乘加的实际执行路径。
+
 - [NVIDIA CUDA](./nvidia-cuda.md)：对照 stream、kernel 与 GPU 执行模型。
 - [TensorRT](./tensorrt.md)：对照引擎构建、推理运行与 kernel 级诊断。
 - [NVIDIA Jetson](./nvidia-jetson.md)：按目标板版本确认工具、驱动和计数器支持。
