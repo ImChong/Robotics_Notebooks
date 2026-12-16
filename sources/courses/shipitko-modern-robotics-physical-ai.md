@@ -7,3 +7,8 @@
 - **代码：** [官方仓库固定快照](https://github.com/oleg-Shipitko/modern-robotics/tree/38bf30ea052f68fcd32aabc02502f4b5f6239164)；[实验按钮与结果 UI](https://github.com/oleg-Shipitko/modern-robotics/blob/38bf30ea052f68fcd32aabc02502f4b5f6239164/lessons/l01/ui-lab2.js) · [训练和小场景模拟](https://github.com/oleg-Shipitko/modern-robotics/blob/38bf30ea052f68fcd32aabc02502f4b5f6239164/lessons/l01/sim.js)。
 - **许可：** 站点和仓库写明代码为 MIT，课程文字与插图为 CC BY-NC 4.0。
 - **对应节点：** [Modern Robotics and Physical AI](../../wiki/entities/course-shipitko-modern-robotics-physical-ai.md)。
+
+## 大纲核对（2026-12-16）
+
+- [英文 Program](https://modernrobotics.ru/en/#program) 的章节由页面脚本中的 `PARTS` 定义，`READY` 给出对应课页。按章节核对编号数为 4、8、3、8、6、7、6、5、8；编号合计 55，不含章末检查和词汇表。官网简介仍写 54，不把简介数字代替目录实数。
+- 新增选课路径是知识库的学习建议，不是作者规定的先修顺序。范围为大纲和直达链接核对，未逐课运行实验。
