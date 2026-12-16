@@ -208,3 +208,7 @@ flowchart TD
 - [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/)
 - [RKNN-Toolkit2](https://github.com/airockchip/rknn-toolkit2) / [RKNN Model Zoo](https://github.com/airockchip/rknn_model_zoo)
 - [D-Robotics rdk_model_zoo](https://github.com/D-Robotics/rdk_model_zoo) / [RDK S 工具链 FAQ](https://developer.d-robotics.cc/rdk_doc/en/rdk_s/FAQ/toolchain/)
+
+### 机器人主控选型案例
+
+- [Zane Hub：为什么机器人选用 RK3588](../entities/article-zane-hub-rk3588-robot-selection.md)：分开验收板端感知吞吐、控制尾延迟、量化精度和整机维护成本。
