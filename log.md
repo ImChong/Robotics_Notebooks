@@ -569,6 +569,10 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-16] ingest | 按 v2 更新 Thinker-RSI，独立收录 VLMs That Act 与 MiniDesk 源码时序。
+
+## [2026-12-16] ingest | 收录 Mobius 多智能体工作台：固定官方源码，区分黑板写入与异步投递，明确非商业许可。
+
 ## [2026-12-16] lint | 清零 2026-12-16 每日全量 lint 遗留 13 条信息型预警：复核更新 dynaretarget-vs-toporetarget-retargeting、新建 conjugate-gradient-vs-direct-solvers 选型对比页、补齐 9 篇 paper-* 实体对比/评测/结论章节、细化 lint_wiki.py 非具身 autoresearch 边界并补充单测
 
 ## [2026-12-16] ingest | 收录 Super Visual Mimic 视觉人形跑酷论文与源码
