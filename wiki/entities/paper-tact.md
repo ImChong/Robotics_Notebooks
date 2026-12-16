@@ -15,6 +15,8 @@ arxiv: "2612.14276"
 project: https://jingliangli.com/TACT/
 related:
   - ../concepts/tactile-sensing.md
+  - ../methods/tactile-impedance-control.md
+  - ../methods/in-hand-reorientation.md
   - ./paper-touch-in-the-loop.md
   - ../../roadmap/depth-contact-manipulation.md
 original:
@@ -109,6 +111,8 @@ TACT 的关键是把训练期的抓力排序和执行期的触觉反馈接起来
 ## 关联页面
 
 - [触觉感知](../concepts/tactile-sensing.md)
+- [触觉阻抗控制](../methods/tactile-impedance-control.md) — 直接调节物理阻抗，与 TACT 调节生成噪声坐标的控制接口不同。
+- [手内重定向](../methods/in-hand-reorientation.md) — TACT 以不改变原抓法为目标，不能把抓持成绩当作主动改变物体姿态的能力。
 - [Touch in the Loop：分层视触觉世界动作模型](./paper-touch-in-the-loop.md)
 - [接触丰富操作纵深路线](../../roadmap/depth-contact-manipulation.md)
 
