@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-16] ingest | 收录 Amazon Ora 与 SAID，更新南洋理工 RoMA-27B 官方评测和环境
+
 ## [2026-12-16] ingest | 收录 TrackBack 根轨迹锁定与关节参考修正
 
 ## [2026-12-16] ingest | 收录 12 月 16 日热榜十项及 AuxGeoWAM，补充 InSpatio-R2S2R 论文入口
