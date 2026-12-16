@@ -3,7 +3,7 @@
 pytest>=9.2.0
 pytest-cov>=7.1.0
 markdown-it-py>=4.3.0,<5
-ruff>=0.17.6
+ruff>=0.17.7
 mypy>=2.4.1
 types-PyYAML>=6.0.12.20261206
 pyyaml>=6.0.4
