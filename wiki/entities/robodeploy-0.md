@@ -4,11 +4,12 @@ project_id: robodeploy-0
 project: https://www.midcentury.xyz/blog/robodeploy-0
 tags: [benchmark, robotics, manipulation, sim2real]
 status: complete
-updated: 2026-12-15
+updated: 2026-12-16
 related:
   - ../methods/embodied-agent-benchmarking.md
   - ../methods/sim2real-transfer-workflow.md
   - ../tasks/manipulation.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 sources:
   - ../../sources/sites/midcentury-robodeploy-0.md
 original:
@@ -64,6 +65,7 @@ flowchart LR
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)：把完成、耗时、失败类型分开报告。
 - [Sim2Real 迁移流程](../methods/sim2real-transfer-workflow.md)：逐任务做仿真与真机对账，避免总均值掩盖差异。
 - [机器人操作](../tasks/manipulation.md)：接触、抓持、插接与双臂配合需要独立验收。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：四层具身评测选型与 sim↔real 校准决策链。
 
 ## 参考来源
 
