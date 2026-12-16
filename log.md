@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-17] ingest | 补充 HeyPCB Explore 硬件地图的实时入口、官方图解和板卡复用核查流程。
+
 ## [2026-12-17] ingest | 通读并收录 Physical Intelligence π₁，区分任务时域、吞吐量与未见本体迁移
 
 ## [2026-12-17] ingest | 收录 NVIDIA CUDA Cores 与 Tensor Cores 两个概念及官方源码时序
