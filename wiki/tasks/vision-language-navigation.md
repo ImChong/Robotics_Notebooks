@@ -225,6 +225,10 @@ flowchart LR
 - **方法要点：** OST 三图 + 启发式跨楼层（\(H_{\text{agent}}\)）+ 多视角 VLM 确认 + Kalman 行人预测；真机用 MPPI 连续跟踪。
 - **开源边界：** 截至 2026-07-24 **未发布** 官方代码/权重；可与已开源 [ASCENT](https://github.com/Zeying-Gong/ascent) / [VLFM](https://github.com/bdaiinstitute/vlfm) 对照读方法。
 
+### 路线分叉：到站率与指令响应分开测
+
+[NavBind](../entities/paper-navbind.md) 固定同一岔路口的观测、位姿和已走历史，只换指向可行分支的指令后缀。除了四步动作是否改变，还检查对应分支的参考动作是否变得更可能。既有榜单的到站率不替代这项诊断，短窗口也不替代整回合验收。
+
 ## 核心原理
 
 > 以下内容主要来自 R2R 原文通读（[归档](../../sources/papers/vln_task_reading_arxiv_1711_07280_reading_vlntask.md)），其后各代方法在此任务定义上演进。
