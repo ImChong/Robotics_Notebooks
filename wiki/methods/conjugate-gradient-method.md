@@ -5,6 +5,8 @@ status: complete
 updated: 2026-12-12
 related:
   - ./quasi-newton-bfgs.md
+  - ./truncated-newton.md
+  - ../comparisons/conjugate-gradient-vs-direct-solvers.md
   - ../formalizations/quadratic-programming.md
   - ../entities/numerical-optimization-curriculum.md
 original:
@@ -106,6 +108,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [共轭梯度法 vs 直接分解选型](../comparisons/conjugate-gradient-vs-direct-solvers.md) — SPD 线性系统与大型 QP 子问题下 CG/PCG、截断 CG 与 Cholesky 的选型对比。
+- [Truncated Newton（截断牛顿）](./truncated-newton.md) — 以 early-stop CG 求解近似牛顿步。
 - [Quadratic Programming](../formalizations/quadratic-programming.md)
 - [Quasi-Newton BFGS](./quasi-newton-bfgs.md)
 - [Numerical Optimization Curriculum](../entities/numerical-optimization-curriculum.md)
