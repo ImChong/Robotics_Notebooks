@@ -5,7 +5,7 @@ arxiv: "2611.41797"
 project: https://vlm-as-policy.github.io/RoMA
 code: https://github.com/vlm-as-policy/RoMA
 status: complete
-updated: 2026-12-04
+updated: 2026-12-16
 tags: [paper, simulation, vlm, robot-policy, ntu]
 summary: "编码智能体先批量构建带可验证成功判据的环境，再把视觉语言模型后训练成能按反馈输出操作原语的策略。"
 original:
@@ -70,6 +70,8 @@ LIBERO-Pro 从 100 扩至 5,000 个训练环境时由 11.07% 至 56.07%；RoboLa
 
 ## 与其他工作对比
 
+[Amazon FAR Ora](amazon-far-ora-roma.md) 是不同的 9B ROMA：用同一自回归序列交替输出语言推理与原生动作 token，并提供 30 Hz 双臂动作执行。此处的 RoMA-27B 指南洋理工 S-Lab 的合成环境后训练路线。
+
 [对照：Real2Worlds2Real](paper-real2worlds2real.md)。Real2Worlds2Real 由实景数字孪生扩增场景；RoMA 首先扩增可执行任务和判据，再让同类视觉语言模型学习操作。无人工操作示范不等于不使用已有扫描资产或预训练模型。
 
 ## 工程实践
@@ -100,7 +102,7 @@ sequenceDiagram
 
 ## 局限与风险
 
-公开例程只包含 2 条 SFT 样例与 4 条 RL 任务配置；未核实 5,000 个环境、6,835 条训练轨迹或完整环境生成与正式基准适配器已发布。23/30 真机结果来自十项任务各三次，不等于跨机型稳定性。权重和代码公开不等同于可重建原始训练过程。
+公开仓后来补了 [100 个 SAPIEN 环境](https://huggingface.co/datasets/h-siyuan/roma-envs)及启动器，也发布了 LIBERO-Pro 评测器。最新固定提交的 README 报告，发布的纯本体状态版评测配置实测 1,710/3,000（57.00%）；这是作者新公布的结果，论文原报 56.07%，本次未复跑。首批 100 个环境不等于全部 5,000 个，6,835 条完整训练轨迹未核实已公开。23/30 真机结果来自十项任务各三次，不等于跨机型稳定性。
 
 ## 结论
 

@@ -445,3 +445,7 @@ NVIDIA **SONIC** 项目页（[GEAR-SONIC](https://nvlabs.github.io/GEAR-SONIC/)�
 ### 双臂类人冗余解析
 
 [Human-Like Redundancy Resolution](../entities/paper-human-like-redundancy-resolution.md) 以肩—腕几何生成腕目标，并将自适应肘部偏好投影到腕任务零空间；注意公开运行示例是 JAKA K1 + Viser 可视化栈，不含真机输出路径。
+
+### 灵巧手的共享自主遥操作
+
+- [SAID](../entities/paper-said-dexterous-teleoperation.md)：让操作者给出手内物体运动意图，学生策略负责多指协调。
