@@ -154,6 +154,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Physical Intelligence π₁](../entities/paper-physical-intelligence-pi1.md) — 后续路线把动作引入多模态预训练，并拆分任务与运动两层推理。
+
 - [π₀ (Pi-zero) 策略模型](./pi0-policy.md) — π 系前代 flow-matching VLA 基线
 - [VLA（Vision-Language-Action）](./vla.md) — 通才策略模型族谱与工程瓶颈
 - [DPC](../entities/paper-dpc.md) — 异构数据先对齐到 G1 关节空间，对照本页的多模态提示混合（Symbiosis 2026-08）
