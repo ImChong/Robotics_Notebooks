@@ -258,6 +258,12 @@ flowchart LR
 3. **前置知识 → 核心问题 → 推荐做什么 → 推荐读什么 → 学完输出什么** — 工程化执行清单
 4. **常见误区 + 自测题** — 给资深读者快速校准
 
+文中的「动手试一试」选自 [Oleg Shipitko 的交互课程](../wiki/entities/course-shipitko-modern-robotics-physical-ai.md)。这些选做实验可以直接在浏览器里做，链接中的数字是英文课号。部分实验要按提示逐步解锁操作。先猜结果，再动手，记下哪次变化出乎意料。课内用的是简化场景，真机表现还要单独验证。
+
+> **动手试一试 · [0.1 换了灯光，还能找到杯子吗？](https://modernrobotics.ru/en/lessons/0-1-dve-paradigmy.html#lab1)**
+>
+> 让三只机械臂同时伸手去够杯子。一只按规则做，一只从示范中学，另一只用学到的方法找杯子、按规则规划路线。点 `Run`，先看换灯光的场景，再看有障碍物的场景。失败时，是没认出杯子，还是没绕开障碍物？
+
 ### 资深读者 skip-to 矩阵
 
 如果你已经在工作中接触过机器人控制，根据你能回答出的问题，可以直接跳到对应 L。**点击下面的按钮直达对应章节：**
@@ -463,6 +469,10 @@ flowchart TD
 - 理解雅可比矩阵是什么
 - 用 Modern Robotics 的 PoE 公式手写一个 2-3 自由度机械臂的 `FKinSpace` / `JacobianSpace`，再和 Pinocchio 输出对齐
 
+> **动手试一试 · [0.3 同一个目标，手臂有几种姿势？](https://modernrobotics.ru/en/lessons/0-3-kinematika-i-upravlenie.html#kin)**
+>
+> 左图调肩、肘角度，让夹爪碰到目标。右图把目标从两条虚线圆之间拖到外圈以外。在哪些位置能看到两种解，哪里一个解也没有？
+
 ### 推荐读什么
 - [Modern Robotics](../wiki/entities/modern-robotics-book.md) Ch 4-6：Forward Kinematics、Velocity Kinematics、Inverse Kinematics
 - [正向运动学](../wiki/formalizations/forward-kinematics.md) / [逆运动学](../wiki/formalizations/inverse-kinematics.md) / [雅可比矩阵](../wiki/formalizations/robot-jacobian.md)（深蓝《具身智能基础》08–10）
@@ -570,6 +580,12 @@ flowchart TD
 - **执行器 / 电机**：力矩常数、饱和、带宽、电流环；仿真里常被理想化 → [显式 / 隐式执行器建模](../wiki/concepts/implicit-explicit-actuator-modeling.md) / [Actuator Network](../wiki/methods/actuator-network.md)
 - **状态估计**：浮动基位姿 / 速度靠 IMU + 编码器融合，policy 的观测质量取决于它 → [State Estimation](../wiki/concepts/state-estimation.md)
 
+> **动手试一试 · 关节推得动吗？位置估得准吗？**
+>
+> [0.2 减速器](https://modernrobotics.ru/en/lessons/0-2-ustroystvo-robota.html#gear) · 点 `Push both`。同样的外力下，哪个关节更难被推动？对照表里的摩擦和惯量找原因。
+>
+> [0.4 状态估计](https://modernrobotics.ru/en/lessons/0-4-otsenka-sostoyaniya-i-planirovanie.html#kalman) · 在 `Dropout` 这一步，测距仪会中断 3 秒。观察卡尔曼滤波器标出的位置范围。信号中断和恢复时，这个范围怎么变？
+
 ### 学完输出什么
 - 能解释正逆动力学在机器人控制里的作用
 - 能理解 centroidal dynamics 为什么重要
@@ -646,6 +662,10 @@ flowchart TD
 - 用 qpOASES 或 OSQP 跑一个简单 QP
 - 理解 MPC 的滚动时域思想
 - 复现 Modern Robotics Ch 9 的三次/五次时间缩放轨迹，并给一个机械臂末端轨迹加 PD / computed torque tracking
+
+> **动手试一试 · [0.3 手臂不晃了，杯子就到位了吗？](https://modernrobotics.ru/en/lessons/0-3-kinematika-i-upravlenie.html#pd)**
+>
+> 在自由模式下固定 Kp，把阻尼 Kd 从零往上调，观察手臂来回摆动的幅度。再打开重力补偿，比较杯子停稳后离目标还差多远。两次调整各解决了什么问题？
 
 ### 推荐读什么
 - [Modern Robotics](../wiki/entities/modern-robotics-book.md) Ch 9、Ch 11：Trajectory Generation、Robot Control
@@ -1137,6 +1157,10 @@ flowchart TD
 - 理解 reward shaping、policy gradient、value function 的意义
 - 对照 [MDP](../wiki/formalizations/mdp.md) 五元组，能说清自己环境里的 $S,A,R,P,\gamma$ 各是什么
 
+> **动手试一试 · [5.1 去厨房，抄近路还是绕开水坑？](https://modernrobotics.ru/en/lessons/5-1-osnovy-rl.html#iterate)**
+>
+> 在 `Puddle` 这一步，两个机器人的奖励相同，折扣因子 γ 不同。点 `Compute both and send Ada` 看橙色路线。谁更愿意多走两步？试着用“有多看重以后的奖励”解释。
+
 **推荐读什么：**
 - [动手学强化学习（蘑菇书）](../wiki/entities/hands-on-rl-book.md) — 中文 RL 基础与 PPO/SAC 实践（[在线书](https://hrl.boyuai.com/) / [视频课](https://www.boyuai.com/elites/course/xVqhU42F5IDky94x)）
 - Spinning Up (OpenAI)
@@ -1298,6 +1322,10 @@ flowchart TD
 **推荐做什么：**
 - 用 MoCap 数据做 motion retargeting（展开见 [L5.4 动作重定向](#l54-动作重定向)）
 - 尝试 Behavior Cloning + DAgger
+
+> **动手试一试 · [1.2 机器人沿走廊行驶，走偏了怎么纠正？](https://modernrobotics.ru/en/lessons/1-2-dagger.html#curve)**
+>
+> 点数字画出两条曲线。灰线增加的是沿走廊中央行驶的示范，橙线增加的是机器人自己开、专家标出正确转向的记录。找两个标注量接近的点比较成功率。哪组数据教过机器人贴近墙时该怎么转？
 
 **推荐读什么：**
 - "ASE: Adversarial Skill Embeddings"
@@ -1468,6 +1496,10 @@ flowchart TD
 - 设计并训练一个完整的人形 RL + WBC pipeline
 - 做一次 sim2real 迁移
 - 调 domain randomization 参数观察效果
+
+> **动手试一试 · [5.4 杯子更重和指令更晚，哪个影响更大？](https://modernrobotics.ru/en/lessons/5-4-perenos-iz-simulyatsii.html#probe)**
+>
+> 从黑圈出发，横着点几格只改延迟，竖着点几格只改杯子质量，再到自由模式看电机与摩擦的影响。记下成功率明显下降的一组条件。往下点 [Train both arms](https://modernrobotics.ru/en/lessons/5-4-perenos-iz-simulyatsii.html#compare)，看训练时随机改变参数，能否让机械臂在更多条件下稳稳端住杯子。
 
 ### 推荐读什么
 - [Sim2Real](../wiki/concepts/sim2real.md)
@@ -1826,6 +1858,10 @@ flowchart TB
 
 好处：能表达多模态动作分布、整段动作时序一致、训练就是去噪回归所以稳定；代价：推理要多步去噪，延迟高。
 
+> **动手试一试 · [1.5 绕开水壶，走几步再改主意？](https://modernrobotics.ru/en/lessons/1-5-diffusion-policy.html#lab)**
+>
+> 扩散策略一次生成 16 步动作。在 `Execution horizon` 这一步，水壶会移位。分别执行 1、8、16 步再重新规划。哪种容易左右反复，哪种来不及躲开？看有多少次既没碰壶，也没换边。
+
 ### Diffusion → Flow Matching → DiT：为什么适合机器人
 
 - **Flow Matching**：回归所选概率路径的速度场，推理时沿 ODE 从噪声积分到动作；既可使用扩散路径，也可使用条件直线路径。条件路径直不保证学到的边缘轨迹也直，更不保证单步生成或一定快于扩散。π0 用 10 步是具体配方，延迟还取决于骨干、采样器、精度与硬件。
@@ -1934,6 +1970,10 @@ flowchart TB
 
 - 概念卡片：[VLA](../wiki/methods/vla.md) · [Foundation Policy](../wiki/concepts/foundation-policy.md)
 
+> **动手试一试 · [3.7 杯子在移动，谁负责跟上它？](https://modernrobotics.ru/en/lessons/3-7-dvukhurovnevye-arkhitektury.html#chase)**
+>
+> 点 `Run both arms` 看两只手追红杯，再到 `Switch` 这一步看中途改口要蓝杯会怎样。右图里，哪一层决定抓哪个杯子，哪一层根据新画面修正方向？这个演示用程序模拟两层分工。
+
 ### 学完输出什么
 - 能画出 π0 与 GR00T N1 的数据流，并指出二者在"VLM → 动作头"接口上的异同
 - 有 GPU 时，用 openpi 或 Isaac-GR00T 的示例跑通一次离线推理，记录单次推理耗时
@@ -1992,6 +2032,10 @@ World Model 不是"最新 AI"标签，它解决的是 VLA 落地时的四个具�
 2. **评测**：每个 checkpoint 都上真机测太贵 → 先在仿真 / 世界模型里筛。
 3. **长尾**：罕见失败场景难以在现实复现 → 合成出来训练和测试。
 4. **规划**：部分方法用世界模型"想象"动作后果再选动作（见 [WAM 纵深路线](depth-wam.md)）。
+
+> **动手试一试 · [7.1 世界模型能把推杯子的结果猜准多久？](https://modernrobotics.ru/en/lessons/7-1-world-models-dreamer.html#dream)**
+>
+> 画一条推杯子的路径，先用 0.2 m/s，再用 0.6 m/s。对照模拟桌面和模型预测，找出杯子位置开始明显偏离的时刻。回看训练记录，哪个速度超出了示范范围？
 
 ### 平台分工：每个模块在 pipeline 的哪一格
 
@@ -2083,6 +2127,12 @@ flowchart TB
 | **observation delay** | 传感数据到达策略时已过时 | 训练时没建模 → 状态估计与实际不符 |
 | **action delay** | 动作从输出到驱动器生效的延迟 | 总线排队、驱动器周期叠加 |
 | **hardware synchronization** | 多驱动器 / 传感器在同一时刻采样与执行 | 各关节不同步 → 全身协调失真；EtherCAT 分布式时钟用于解决它 |
+
+> **动手试一试 · 来得及抓吗？成功一次要花多少钱？**
+>
+> [8.6 延迟与可靠性](https://modernrobotics.ru/en/lessons/8-6-zaderzhki-realnoe-vremya.html#lab-queue) · 固定传送带速度，对比按顺序处理每帧（FIFO）和只取最新帧（Latest frame）的抓取误差。如果画面太旧，你会让夹爪继续、等待还是停下？
+>
+> [8.8 部署成本](https://modernrobotics.ru/en/lessons/8-8-ekonomika-vnedreniya.html#lab-calc) · 保持成功率和每次耗时不变，分别提高设备利用率、减少人工协助次数。分别记下改动前后完成一次任务的成本。哪种改法更省钱？
 
 ### 推荐读什么
 - 导出与推理：[ONNX](../wiki/entities/onnx.md)（[onnx.ai](https://onnx.ai/)）· [ONNX Runtime](../wiki/entities/onnxruntime.md)（[onnxruntime.ai](https://onnxruntime.ai/)）· [TensorRT](../wiki/entities/tensorrt.md)（[官方](https://developer.nvidia.com/tensorrt)）· [推理引擎对比](../wiki/comparisons/onnxruntime-vs-mnn-vs-tensorrt.md)
@@ -2191,6 +2241,7 @@ flowchart TB
 
 ## 参考来源
 
+- [Oleg Shipitko · Modern Robotics and Physical AI](https://modernrobotics.ru/en/#program) — 各层「动手试一试」的浏览器实验。课程编号与 Lynch 和 Park 的同名教材章节无关。
 - [Modern Robotics 官方 Ch 7](https://modernrobotics.northwestern.edu/nu-gm-book-resource/kinematics-of-closed-chains/) 与 [§11.5 Force Control](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-5-force-control/) — 教材章节与运动学/力控入口。
 - [MIT Underactuated Robotics · LQR](https://underactuated.mit.edu/lqr.html) — 有限时域、时变 LQR 与轨迹跟踪；终端代价的 Riccati 递推。
 - [Boyd & Vandenberghe, Convex Optimization §4.2–4.4](https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf) — 凸优化的全局最优性、严格凸与 QP；凸性不等同于唯一解或实时性。
