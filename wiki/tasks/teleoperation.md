@@ -135,6 +135,8 @@ flowchart LR
 - 多操作员数据融合策略
 
 ### 4. 人形干预接管 ≠ 专家示范（deployment-time）
+
+- [部署中的遥操接管与数据回流](../entities/article-embodied-epoch-teleoperation-deployment.md)：按需纠正与整段示范分开，另统计接管延迟、恢复和质量验收。
 机械臂 + 夹爪上较顺滑的 leader–follower / 3D 鼠标纠正，在 **全身 + 灵巧手人形** 上常出现 **对齐犹豫、回撤、重定向误差**。[ROVE](../entities/paper-rove-humanoid-vla-intervention.md)（arXiv:2606.17011）将 VLA rollout 近失败时的 MoCap 接管拆为 **rollout → adaptation → recovery**，并证明直接 HG-DAgger 式模仿干预会把 **adaptation 噪声** 学进策略；后训练应优先 **价值引导提取** 而非一律当专家 BC。产业侧对照：[CurrentWorld-0](../entities/current-robotics-currentworld.md) 把接管放进 **世界模型**（失败态保存 / 回滚 / 分支），避免在真机反复复现同一失败——与 ROVE 的真机 MoCap 接管互补，不是替代。
 
 ### 5. 双臂协调
