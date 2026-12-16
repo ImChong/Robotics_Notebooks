@@ -3,12 +3,17 @@ type: entity
 project_id: dynamimic-physics-informed-tracking
 tags: [paper, humanoid, motion-tracking, world-model, contact, anu, agibot, hkust-gz, bit]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-16
 arxiv: "2611.32944"
+project: https://xccyue.github.io/DynaMimic-site/
+code: https://github.com/AgibotTech/Dynamimic
+repository_owner: AgibotTech
 summary: "DynaMimic 学候选支撑连杆的接触力旋量与广义残差，用显式刚体动力学进行可微状态更新；同地形输入下改善 A3 Parkour 和 GRAIL 跟踪误差。"
 original: ../../sources/papers/dynamimic_arxiv_2611_32944.md
 sources:
   - ../../sources/papers/dynamimic_arxiv_2611_32944.md
+  - ../../sources/repos/agibot-dynamimic.md
+  - ../../sources/sites/dynamimic.md
 related:
   - ../tasks/humanoid-locomotion.md
   - ../methods/model-based-rl.md
@@ -18,7 +23,7 @@ related:
   - ./terrain-grounded-imagination.md
 ---
 
-# DynaMimic：用显式动力学训练人形动作跟踪 | A Physics-Informed World Model for Humanoid Motion Tracking
+# DynaMimic：用显式动力学训练人形动作跟踪 | DynaMimic: A Physics-Informed World Model for Humanoid Motion Tracking
 
 ## 一句话定义
 
@@ -63,11 +68,35 @@ flowchart LR
 
 先核对力矩参考点、坐标轴和控制时钟，再读误差。论文将仿真接触点的力矩平移到连杆原点，和同一点的空间雅可比配对，避免把作用点偏差留给残差网络。部署评估需要区分根相对姿态、全局漂移和非足接触切换；不能从单独的平均回报推断这些指标均改善。
 
-本图根据论文 Fig. 2 与 §3 绘制。截至 2026-11-30 未找到可核实的官方实现、权重或 A3 Parkour 下载入口，因此未附源码时序图，也未运行仿真或真机。
+方法图依据论文 v2 图 2 和 §3。官方代码和 A3 数据现已公开：[v1.0.0 数据](https://github.com/AgibotTech/Dynamimic/releases/tag/v1.0.0)包含 50 Hz 的 LAFAN（60 条）、Parkour（22 条）和 GRAIL（9,736 条）重定向轨迹与相关地形。代码采用 Apache-2.0，发布包不含预训练权重。先用官方训练入口生成检查点，再按相同传感输入、训练预算及测试协议对照。
 
-### 源码运行时序图
+## 源码运行时序图
 
-**不适用**：经核查论文/项目页与关联 `sources/` 归档，本项目未公开可运行的官方源码仓库或仅处于算法/基准描述阶段。
+以下对应固定版本的 [`scripts/eval.py`](https://github.com/AgibotTech/Dynamimic/blob/635a38501fbf0ee56e60ded9a1ee4f780cbbfa11/scripts/eval.py) 和 [`evaluation.py`](https://github.com/AgibotTech/Dynamimic/blob/635a38501fbf0ee56e60ded9a1ee4f780cbbfa11/supermimic/src/supermimic/evaluation.py)，是仿真评估，不是真机时序。
+
+```mermaid
+sequenceDiagram
+  participant E as scripts/eval.py
+  participant R as evaluation.rollout
+  participant A as actor
+  participant S as mjlab 环境
+  participant W as score_windows 与世界模型
+  E->>E: 选动作缓存和本地检查点
+  E->>R: 按批评估参考动作
+  R->>S: 从参考初态重置
+  loop 每个控制步
+    R->>A: 参考目标与本体历史
+    A-->>R: 关节动作
+    R->>S: env.step(action)
+    S-->>R: 状态、奖励与终止
+    opt 提供世界模型且有有效七步窗口
+      R->>W: 首帧真值与记录动作
+      W-->>R: wm.dynamics 逐步预测，返回加权误差
+    end
+  end
+  R-->>E: 逐轨迹指标和有效窗口统计
+  E->>E: summarize 并写 JSON
+```
 
 ## 实验与评测
 
@@ -82,6 +111,10 @@ flowchart LR
 
 表 5 的同分段消融：完整模型 240.63 mm，去接触监督 248.64 mm，去显式前向动力学 277.50 mm。表 2 的低强度非足接触组是 MPJPE 未改善的例外。A3 真机展示地面起身、侧手翻和越箱，原文未给完整成功率或多种子统计。
 
+v2 表 S4 新增公共动作对照：两模型使用 A3 SONIC 成功完成的 920 个窗口中相同的起点和动作，第 32 步（0.64 秒）连杆位置误差由 70.70 降至 33.57 mm。这是开环预测误差，不是 SONIC 跟踪成绩，也不是全部候选窗口。附录三种子实验中，40,000 轮在单张 H800 上估计分别需约 5 小时（DynaMimic）和 4 小时（SuperMimic）；模型参数较少不代表训练较快。表 S6 的 GRAIL 同输入完成率从 93.94% 升至 95.62%，但坡面从 99.95% 降至 99.68%。
+
+仓库另报 LAFAN1 留出 Subject 5 的五种子结果：无随机化的全局跟踪误差下降 15.0%；使用未在训练中出现的冻结 A3 SONIC 策略采样，两种世界模型共享 11,678 个七步动作窗口，第七步误差下降 44.3%。这一结果与论文表 S4 的 920 个 32 步窗口是两套协议。
+
 ## 对比
 
 [SuperMimic](./paper-supermimic.md) 的纯学习转移直接拟合状态变化；DynaMimic 将动力学方程嵌进可微模型。同地形条件化的对比才隔离出结构改动的收益：例如 A3 Parkour 的 SuperMimic 只增加高度图，就从 363.24 降到 66.15 mm。与 [Terrain Grounded Imagination](./terrain-grounded-imagination.md) 对照时，要区分人形参考动作跟踪与腿足地形运动训练。
@@ -95,7 +128,7 @@ flowchart LR
 
 ## 局限
 
-地形试验使用训练参考库和已配对的地形几何。世界模型预测误差在各自策略采样的轨迹上计算，不是用公共转移集做统一审计。结构化输出并不证明真实作用力准确，单卡实验也不能据此判断与 SuperMimic 的同目标墙钟速度孰优；真机演示不能外推到全库和任意地形。
+地形试验使用训练参考库和已配对的地形几何。正文七步误差来自各自策略轨迹，附录另有公共动作对照。公开训练和评估源码不代表包含原实验模型：需本地策略与世界模型检查点；公共动作实验若无缓存，还要另备 A3 SONIC 包和检查点。结构化输出并不证明真实作用力准确，单卡耗时也不能外推为达到同一性能阈值的速度；真机演示不能外推到全库和任意地形。
 
 ## 关联页面
 
@@ -104,7 +137,9 @@ flowchart LR
 
 ## 参考来源
 
-- [arXiv v1 官方全文、图表与开放边界](../../sources/papers/dynamimic_arxiv_2611_32944.md)
+- [arXiv v2 全文与附录核对](../../sources/papers/dynamimic_arxiv_2611_32944.md)
+- [官方代码、发布文件与复现条件](../../sources/repos/agibot-dynamimic.md)
+- [项目主页与演示](../../sources/sites/dynamimic.md)
 
 ## 推荐继续阅读
 

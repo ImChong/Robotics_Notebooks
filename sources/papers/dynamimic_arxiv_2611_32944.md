@@ -3,11 +3,11 @@
 - **类型：** paper
 - **作者：** Chaoyue Xing、Linyi Huang、Yiting He、Yixuan Yin、Siqi Hou、Yi Zhang、Liyuan Pan、Miaomiao Liu、Daqi Liu
 - **机构：** 澳大利亚国立大学、智元机器人、香港科技大学（广州）、北京理工大学
-- **提交日期：** 2026-11-24，arXiv v1，预印本。
-- **链接：** [摘要](https://arxiv.org/abs/2611.32944v1) · [HTML 全文](https://arxiv.org/html/2611.32944v1) · [PDF](https://arxiv.org/pdf/2611.32944v1)
-- **核对范围：** 通读正文 §§1–5，核对图 1–4、表 1–5、式 (1)–(10)；未运行仿真、训练或真机。
+- **提交日期：** 2026-11-24 初稿，2026-12-13 修订为 v2（arXiv 日期）。
+- **链接：** [摘要](https://arxiv.org/abs/2611.32944v2) · [HTML 全文](https://arxiv.org/html/2611.32944v2) · [PDF](https://arxiv.org/pdf/2611.32944v2)
+- **核对范围：** 核对 v2 正文 §§1–5、附录 A–C，含表 S1–S6；未运行仿真、训练或真机。
 - **通读：** 已完成
-- **开放状态：** 截至 2026-11-30，论文未附可核实的官方代码或模型链接，未找到独立项目页、权重或 A3 Parkour 下载入口。GRAIL 是独立上游数据。
+- **开放状态：** [官方实现与数据](../repos/agibot-dynamimic.md)已发布，未提供预训练权重。[项目主页记录](../sites/dynamimic.md)。
 - **对应节点：** [DynaMimic](../../wiki/entities/paper-dynamimic.md)
 
-§3 将接触力与力矩预测、残差力和已知动力学结合，再用 32 步想象更新跟踪策略。§4 分开报告 LAFAN1、同地形输入的 A3 Parkour/GRAIL、消融与 A3 真机展示。全球坐标与根相对 MPJPE 不同；各方法的世界模型误差基于其各自策略访问的轨迹。
+§3 将接触力与力矩预测、残差力和已知动力学结合，再用 32 步想象更新跟踪策略。§4 分开报告 LAFAN1、同地形输入的 A3 Parkour/GRAIL、消融与 A3 真机展示。全球坐标与根相对 MPJPE 不同；正文七步误差基于各自策略轨迹；附录 C.2 另报共享 A3 SONIC 动作的 32 步预测。C.3 补充三种子和单 H800 训练耗时估计，C.4 分地形完成率，坡面未改善。
