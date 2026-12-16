@@ -245,6 +245,8 @@ sequenceDiagram
 - [动作重定向纵深路线](../../roadmap/depth-motion-retargeting.md)
 - [具身数据纵深路线](../../roadmap/depth-embodied-data.md)
 
+- [TrackBack](paper-trackback.md)：基于闭环执行反馈修正估计后的关节参考，与直接从视频估计参考分工不同。
+
 ## 参考来源
 
 - [beyondretarget_arxiv_2609_29850.md](../../sources/papers/beyondretarget_arxiv_2609_29850.md)
