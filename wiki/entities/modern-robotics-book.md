@@ -120,6 +120,8 @@ flowchart TD
 
 ## 关联页面
 
+- [Oleg Shipitko 的现代机器人与物理 AI 课程](./course-shipitko-modern-robotics-physical-ai.md)：另一个独立课程，用浏览器实验覆盖模仿学习、VLA 和世界模型，并非本教材的在线版。
+
 - [正向运动学](../formalizations/forward-kinematics.md) — Ch 4 DH/连乘对照；部署侧再接 PoE
 - [逆运动学](../formalizations/inverse-kinematics.md) — Ch 6 解析 / 数值 / 冗余
 - [雅可比矩阵](../formalizations/robot-jacobian.md) — Ch 5 空间/物体雅可比与力对偶
