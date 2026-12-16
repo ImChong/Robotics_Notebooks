@@ -1,12 +1,13 @@
 ---
 type: entity
 project_id: inspatio-r2s2r
+arxiv: "2612.21930"
 project: https://r2s2r.inspatio.com/
 code: https://github.com/inspatio/InSpatio-R2S2R
 repository_owner: inspatio
 tags: [repo, sim2real, manipulation, imitation-learning, dataset]
 status: complete
-updated: 2026-12-15
+updated: 2026-12-16
 related:
   - ../methods/sim2real-transfer-workflow.md
   - ../methods/robot-learning-data-pipelines.md
@@ -99,6 +100,8 @@ sequenceDiagram
 - [机器人操作](../tasks/manipulation.md)：此处的成功条件是入篮，不可外推到复杂接触工艺。
 
 ## 参考来源
+
+- [arXiv:2612.21930v1 全文](https://arxiv.org/html/2612.21930v1)：复核表 3 的三个真机划分与附录 D 的对象范围；此为既有技术报告的公开论文入口，不另建实体。
 
 - [项目页](https://r2s2r.inspatio.com/) · [作者报告](https://github.com/inspatio/InSpatio-R2S2R/blob/4a076bbc238db27791240d719d78ae33aec5048a/docs/InSpatio-R2S2R.pdf) · [官方源码](https://github.com/inspatio/InSpatio-R2S2R/tree/4a076bbc238db27791240d719d78ae33aec5048a)
 - [Hugging Face](https://huggingface.co/datasets/inspatio/R2S2R) · [ModelScope](https://www.modelscope.cn/datasets/InSpatio/R2S2R)

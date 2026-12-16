@@ -98,3 +98,7 @@ sequenceDiagram
 ## 接触感知重定向实现
 
 - [EMR](../entities/paper-emr-motion-retargeting.md)：离线预计算几何代理，在 CPU 上统一处理行走、灵巧手与全身物体交互。
+
+### 近期工作（2026-12-16）
+
+- [用接触压力重定向 VR 示范](../entities/paper-impress-pressure-retargeting.md)

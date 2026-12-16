@@ -105,3 +105,8 @@ flowchart LR
 
 - [RLDS：格式及数据转换](https://github.com/google-research/rlds#dataset-format)
 - [LeRobotDataset v3：文件布局和流式读写](https://huggingface.co/docs/lerobot/lerobot-dataset-v3)
+
+### 近期工作（2026-12-16）
+
+- [用共享行为 token 混合训练人类与机器人数据](../entities/paper-ego-mint-policy.md)
+- [JEPA 操作策略的非官方复现](../entities/open-solved-jepa.md)

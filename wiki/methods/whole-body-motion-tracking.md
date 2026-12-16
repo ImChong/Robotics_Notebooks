@@ -106,3 +106,9 @@ flowchart LR
 ## 障碍与工作区约束
 
 - [Safety-Conditioned Motion Tracking](../entities/paper-safety-conditioned-motion-tracking.md)：从普通动作追踪器继续训练，显式输入障碍近接信息。
+
+### 近期工作（2026-12-16）
+
+- [从文本直接生成闭环人形动作](../entities/paper-direct-text-humanoid.md)
+- [按任务目标调度人形动作跟踪器](../entities/paper-matcha-humanoid.md)
+- [用约束强化学习训练人形安全跟踪](../entities/paper-supersafe-humanoid.md)

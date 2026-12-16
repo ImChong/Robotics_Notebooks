@@ -727,3 +727,10 @@ flowchart TB
 ## Runway Praxis-1：视频预训练转机器人控制
 
 - [Runway Praxis-1](../entities/runway-praxis-1.md) 通过视频生成预训练、具身视频中训练与联合视频—动作中训练，将 26.9B MoE 视频骨干和 314M 动作专家结合；在窗口联合去噪时用视频骨干中间特征生成机器人动作块。官方已发布权重、MuJoCo 闭环与微调/服务代码；报告称 RoboLab-120 成功率为 555/1200（46.2%），属于其指定协议的报告值。该项目与同名的第一视角全身操作 Praxis 是独立工作。
+
+### 近期工作（2026-12-16）
+
+- [用辅助几何去噪训练世界动作模型](../entities/paper-auxgeowam.md)
+- [用物体运动表征预训练机器人操作](../entities/paper-scalemore.md)
+- [用当前交互目标引导少样本操作](../entities/paper-spotlight-wam.md)
+- [把三维点跟踪器改造成操作策略](../entities/paper-track-action-model-tam.md)
