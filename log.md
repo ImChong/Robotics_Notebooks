@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-16] ingest | 收录 HoloAgent-1 技术报告，区分新版演示与旧版公开代码
+
 ## [2026-12-16] ingest | 收录 DriveCache 驾驶视频缓存调度
 
 ## [2026-12-16] ingest | 收录 RoboSandbox_API：统一环境接口、两套适配器及 WonderSim 动作回放
