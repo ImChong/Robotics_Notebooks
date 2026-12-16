@@ -10,6 +10,7 @@ summary: "用任务决策、动作生成、接触执行三层梳理灵巧操作�
 original: ../../sources/papers/hierarchical-dexterous-policy-survey-arxiv-2612-24999.md
 sources:
   - ../../sources/papers/hierarchical-dexterous-policy-survey-arxiv-2612-24999.md
+  - ../../sources/sites/dexterous-policy-survey.md
 related:
   - ../methods/vla.md
   - ../methods/imitation-learning.md
@@ -56,6 +57,20 @@ flowchart TD
 
 S2 与 S1 按输出职责判定，S1 与 S0 按是否在上级命令间闭环处理接触判定，不按模型名或某个固定频率。一个 WAM 为另一策略生成视频计划时可承担 S2，利用预测为自身产出动作时则承担 S1。S0 也不必只靠显式力传感；综述把隐式状态反馈、显式接触观测、柔顺响应、力目标控制分开讨论。
 
+### 200 毫秒内，三个时钟不能混读
+
+[作者的交互时序图](https://sage-physicalai.github.io/dexmanip_survey.github.io/#layers)在 0–200 ms 窗口内画了四行：关节伺服 **500 Hz**（2 ms 一次）、原始触觉采样**最高 180 Hz**、相机 **30 Hz**（约 33 ms 一帧），以及视觉重规划 **1–10 Hz**（图中为 10 Hz，约 100 ms 一次）。
+
+```mermaid
+flowchart LR
+    A["40 ms：滑移开始"] --> B["63 ms：触觉检出"]
+    B --> C["约 66.7 ms：下一相机帧"]
+    C --> D["100 ms：图中下一视觉重规划刻度"]
+    B -.-> E["S0 可在上层刷新前修正指令；图未标定纠偏完成时刻"]
+```
+
+图中的约 23 ms 是「滑移发生 → 触觉检出」，不是纠偏完成时延。相机拿到新帧也不等于策略已经重规划。工程验收应分别记录事件、检出、控制指令更新及物体重新稳定的时间。这是时序示意，不是某台机器人上的测量结果，也不是 S0/S1 的固定分界频率。
+
 ## 实验与评测
 
 文章没有训练并横测一个新系统。作者建议把抓取保持、接触切换、滑移恢复和整任务成功分开，固定另外两层再替换一层；还要检查接口互换是否要求重新训练。人形全身操作应在同一次评测中看抓握、物体运动和身体平衡，而非分别取各环节最优数字。
@@ -84,7 +99,7 @@ S2 与 S1 按输出职责判定，S1 与 S0 按是否在上级命令间闭环处
 
 ## 参考来源
 
-- [论文 v1](https://arxiv.org/pdf/2612.24999v1) · [交互式综述](https://sage-physicalai.github.io/dexmanip_survey.github.io/) · [一手资料笔记](../../sources/papers/hierarchical-dexterous-policy-survey-arxiv-2612-24999.md)
+- [论文 v1](https://arxiv.org/pdf/2612.24999v1) · [作者英文 PDF](https://sage-physicalai.github.io/dexmanip_survey.github.io/assets/main_en.pdf) · [分层及时序图的核对记录](../../sources/sites/dexterous-policy-survey.md) · [一手资料笔记](../../sources/papers/hierarchical-dexterous-policy-survey-arxiv-2612-24999.md)
 
 ## 推荐继续阅读
 
