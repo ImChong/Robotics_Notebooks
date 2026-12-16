@@ -58,6 +58,8 @@ flowchart LR
 
 ## 关联页面
 
+- [RoboSandbox_API：跨仿真器的策略评测接口](../entities/project-robosandbox-api.md)
+
 - [SuperArt：用一致超二次曲面分解可动对象](../entities/paper-superart.md)：从多个关节状态的点云恢复一组可跨状态重用的几何基元与关节运动。
 - [PushVine：带可移动物体的藤蔓机器人仿真与规划](../entities/paper-pushvine.md)：在藤蔓机器人仿真中让物体根据接触、质量和摩擦移动，再规划多次推动或回缩。
 
