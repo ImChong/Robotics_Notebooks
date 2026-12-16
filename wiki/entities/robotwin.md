@@ -152,6 +152,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [Steer-S1：RoboTwin 2.0 可引导世界动作模型](paper-steer-s1.md)
+
 - [首届蚂蚁灵波具身大模型挑战赛（2026）](./robbyant-embodied-ai-challenge-2026.md) — 统一模型、数据隔离、仿真评测与真机决赛的赛事应用
 
 - [Lumina 具身智能社区](./lumina-embodied.md) — Guide 与 RoboTwin 2.0 Talk 的社区入口
