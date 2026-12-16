@@ -10,6 +10,7 @@ project_distinction: Apollo 单仓内独立文档与 API 的运行时子系统�
 updated: '2026-12-16'
 tags:
 - repo
+- baidu
 - middleware
 - autonomous-driving
 summary: Apollo 的自动驾驶运行时，负责组件装载、消息通信、协程调度及记录回放，不负责计算感知、规划或控制算法。
@@ -43,7 +44,7 @@ Cyber RT 是百度 Apollo 的开源运行时：让感知、定位和规划等组
 
 | 项 | 内容 |
 | --- | --- |
-| 机构 | 百度 Apollo |
+| 机构 | 百度（Baidu）Apollo 团队 |
 | 核对版本 | Apollo `v11.0.0`（`89a633d`），不是独立 Cyber RT 发布号 |
 | 开放范围 | Apollo 主仓中的 `cyber/` 运行时、文档、示例及工具，Apache-2.0 |
 
