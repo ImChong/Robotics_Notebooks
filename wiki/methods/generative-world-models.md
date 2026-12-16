@@ -422,6 +422,10 @@ sequenceDiagram
 
 把世界模型当**策略评测环境**，关心的不再是画面，而是三件事：动作是否被忠实执行、rollout 会不会漂、虚拟成功率能否预测真机排名。
 
+### 文本环境：比较同一任务的原环境执行与动作回放
+
+[BehR-WM](../entities/paper-behr-text-world-models.md) 在 WebShop 和 TextWorld 比较预测观测能否保留下一步决策，并用逐任务成功交集检查回放一致性。这是软件环境校准协议，可用于借鉴实验设计，但不提供机器人接触或真机迁移证据。
+
 ### 下一尺度自回归长程 WM + 虚实校准（示例：WALL-SS）
 
 [WALL-SS](../entities/paper-wall-ss.md)（自变量机器人，[arXiv:2608.26239](https://arxiv.org/abs/2608.26239)）把 clip 级扩散换成 **InfinityStar next-scale AR**：观察–动作写成因果序列，粗尺度钉状态转移、细尺度补接触；有界时间–尺度记忆支撑约 **60 s** 流式；on-policy 视觉对齐只优化动作跟随与长程一致性。WorldArena 风格动作跟随 **0.290**（Cosmos3-Nano **0.044**）；**600** 组虚实配对成功率 MAE **0.062**、\(r=0.93\)。相对 Ctrl-World，卖点是 **自回归长程 + 校准协议**，不是合成 SFT；**训练推理代码待发布**。
