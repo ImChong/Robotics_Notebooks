@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-16] ingest | 收录 ManimCode 教学动画视觉纠错论文并补验证闭环关联。
+
 ## [2026-12-16] ingest | 收录 NavBind 分叉导航指令评测，核对到站率及成对动作结果。
 
 ## [2026-12-16] ingest | 扩展 Modern Robotics and Physical AI 课程大纲及选课路线，补九部分 Mermaid 图。
