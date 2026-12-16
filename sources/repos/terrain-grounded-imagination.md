@@ -24,3 +24,5 @@
 - **三条实现：** `tgi/` 是 G1 2.5D 高程图，`tgi_g1_3d/` 是 G1 3D 体素感知，`tgi_anymal/` 是 ANYmal-D 3D 接触。核对该版本 README、训练循环、感知入口、环境后端配置及评测脚本；未运行 Isaac Lab、训练或真机复现。
 - **源码关系：** `policy_io.build_mdp` 用地面高程与悬空结构构造距离查询，并给策略接入 `LidarVoxels`；`Trainer.policy_update` 在回放起点重建扫描历史，短想象中按步重投射。深度感知不是由世界模型直接生成。
 - **口径：** 论文 §IV-D 的 G1 3D 使用 PhysX；发布包的 `env_cfg.py` 配置 Newton MJWarp。README 的 2,048 回合不含推扰。该分支避让展示与使用高程图的 G1 真机展示分开，不能把论文中的仿真成绩视作硬件表现。
+
+- **2026-12-16 复核：** [最新快照 7dc5dbe](https://github.com/leggedrobotics/terrain-grounded-imagination/tree/7dc5dbe007f109e70dd404fcd83120882ac3813d)，保留旧快照供论文与各实现复现口径对照。

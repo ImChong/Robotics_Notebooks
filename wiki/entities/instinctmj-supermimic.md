@@ -88,3 +88,7 @@ CC BY-NC 4.0，部分复用组件各循上游 MIT。此为基于 supermimic_vibe
 ## 推荐继续阅读
 
 - [开发者文档与代码树](https://github.com/project-instinct/InstinctMJ/tree/f40bcf0f20123147f7c518ec6da989e511c4ec11)
+
+### 2026-12-16 与其他实现复核
+
+分支截至本次仍为 f40bcf0。Render 和 Latent 是深度视觉跟踪的两种想象接口；不要把这两个历史成功率当作下方 AMP 目标跑酷的成绩，也不要把 Latent 路线理解成冻结真值高程图 AE。
