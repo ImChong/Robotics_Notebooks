@@ -109,3 +109,7 @@ flowchart LR
 - [JustRUA 官方项目与对照回放](https://zefanw.github.io/JustRUA/)
 - [X-Harness 官方项目与可交互研究结果](https://google-research.github.io/x-as-policies/)
 - [MobileRUA 官方项目与演示](https://kaname-madoka18.github.io/mobilerua-page/)
+
+### 近期工作（2026-12-16）
+
+- [把自己的执行片段变成上下文示范](../entities/paper-self-shot-icl.md)
