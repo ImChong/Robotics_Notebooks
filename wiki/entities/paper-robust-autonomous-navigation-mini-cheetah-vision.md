@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, navigation, vision, quadruped, locomotion, mit, rpc]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-16
 venue: "IROS 2020"
 related:
   - ./mit-mini-cheetah.md

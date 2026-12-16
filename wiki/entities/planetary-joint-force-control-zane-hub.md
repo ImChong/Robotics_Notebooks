@@ -2,7 +2,7 @@
 type: entity
 tags: [article, force-control, actuator, gearbox]
 status: complete
-updated: 2026-12-15
+updated: 2026-12-16
 summary: "Zane Hub 的力控工程文章，按传动回差、低速摩擦、刚度与反射惯量、力矩测量区分误差来源。"
 original: ../../sources/blogs/zane-hub-planetary-joint-force-control.md
 sources:
@@ -11,6 +11,7 @@ related:
   - ../methods/direct-force-feedback-control.md
   - ../methods/admittance-control.md
   - ../concepts/implicit-explicit-actuator-modeling.md
+  - ../queries/actuator-drive-chain-selection-loop.md
 ---
 
 # 行星关节模组的机械臂在力控上会有什么问题吗？ | Force-Control Challenges in Planetary-Geared Robot Joints
@@ -58,6 +59,7 @@ flowchart LR
 
 - [直接力反馈控制](../methods/direct-force-feedback-control.md)
 - [导纳控制](../methods/admittance-control.md)
+- [执行器驱动链选型闭环](../queries/actuator-drive-chain-selection-loop.md)：把执行器建模、摩擦/背隙辨识与总线闭环串联的选型决策链。
 
 ## 参考来源
 
