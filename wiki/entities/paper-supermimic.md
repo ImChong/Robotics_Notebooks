@@ -275,3 +275,7 @@ sequenceDiagram
 
 - [SuperMimic 官方项目页与浏览器演示](https://supermimic.github.io/)
 - [SONIC 项目页](https://nvlabs.github.io/GEAR-SONIC/) — 对照理解模型无关大规模 motion-tracking 的算力路线。
+
+### 相关后续工作
+
+- [Super Visual Mimic](paper-super-visual-mimic.md)：在可微动作模仿之上增加地形探针与深度策略，联合训练特权跟踪器和视觉策略。
