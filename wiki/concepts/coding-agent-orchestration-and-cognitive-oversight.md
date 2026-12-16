@@ -181,6 +181,8 @@ flowchart TD
 
 ## 关联页面
 
+- [Mobius 多智能体工作台](../entities/mobius-system-mobius.md)：通过科研黑板在角色间分发提醒，但验收仍需要独立复核。
+
 - [Orca：多 Agent 工作区组织工具](../entities/stablyai-orca.md) — worktree 与会话用于并行拆分，合并及真机验收仍需独立门禁。
 
 - [Coding Agent 验证闭环](../methods/coding-agent-verification-loops.md) — 把 E2E / 属性 / 差分测试、独立门禁与故障复盘落实到可执行验证。
