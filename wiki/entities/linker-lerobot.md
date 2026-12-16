@@ -4,7 +4,7 @@ project_id: linker-lerobot
 project: https://github.com/linkerbot-org/linker-lerobot
 code: https://github.com/linkerbot-org/linker-lerobot
 repository_owner: linkerbot-org
-tags: [robot-learning, teleoperation, dexterous-hand, dataset]
+tags: [robot-learning, teleoperation, dexterous-hand]
 status: complete
 updated: 2026-12-16
 summary: "在 LeRobot 0.6.1 上加入灵巧手与机械臂采集工作台、人工接管和携带硬件契约的训练部署流程。"
