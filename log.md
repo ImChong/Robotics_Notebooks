@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-16] ingest | 收录 TrackBack 根轨迹锁定与关节参考修正
+
 ## [2026-12-16] ingest | 收录 12 月 16 日热榜十项及 AuxGeoWAM，补充 InSpatio-R2S2R 论文入口
 
 ## [2026-12-16] ingest | 收录 UniFace Python 人脸分析与推理后端，区分模型许可。
