@@ -1,12 +1,13 @@
 ---
 type: entity
 project_id: heypcb-ai-pcb-designer
+title_en: "HeyPCB and Circuit World Explore"
 institutions: [heypcb]
 project: https://heypcb.ai/
 tags: [software, eda, pcb, generative-ai, hardware, robotics]
 status: complete
 date: 2026-10-23
-updated: 2026-11-16
+updated: 2026-12-17
 related:
   - ../overview/hub-actuator-drive-chain.md
   - ./altium-designer.md
@@ -45,12 +46,21 @@ summary: "HeyPCB 是 AI 辅助 PCB 设计服务，可从自然语言需求生成
 
 Circuit World 是另一项相关能力：它将开放硬件板按所用器件、平台和标签组织，便于从已有设计开始。其目录页面展示的板卡各自带有许可证标记；目录收录本身不代表这些设计使用相同许可证。
 
+## Circuit World Explore：从板卡地图找到可复用设计
+
+[Explore 地图](https://heypcb.ai/explore)是发现入口，[Circuit World](https://heypcb.ai/world)是板卡目录。打开 Explore 实测可看到按主题组织的地图，页面当时显示 **42,221 BOARDS**，该数字是站点动态计数，不是独立核验过的开源项目数。
+
+1. **找同类板卡**：从机器人、电源、开发板等主题放大，再点具体设计；例如做传感器转接板，可先查同接口的板子，不必从整机项目盲找。
+2. **进详情核对出处**：按[官方图解](https://heypcb.ai/blog/we-built-a-map-of-open-source-hardware)，详情可查看来源、许可、尺寸、器件与网络。先追溯上游仓库和版本，再判断设计能否复用。产品演示使用 Corne 键盘板说明流程，并非机器人板卡实测。
+3. **再决定下载还是分叉**：官方支持下载设计文件或在编辑器中分叉。下板前确认原理图、PCB、封装库是否齐全，复核 ERC/DRC、BOM、接口与板厂约束。浏览、分叉与通过检查都不等于电气或制造验收。
+
 ## 机制与架构图
 
 ```mermaid
 flowchart LR
     Req["自然语言硬件需求 (电源 / 接口 / 电压电流 / 尺寸)"] --> AI["HeyPCB AI 辅助 EDA 服务"]
-    CW["Circuit World 开放硬件板目录参考"] -.-> AI
+    Map["Explore 按主题找板"] --> CW["Circuit World 核对源文件和许可"]
+    CW -.->|下载或分叉| KiCad
     AI --> Gen["生成原理图、PCB 布局与器件/规则检查"]
     Gen --> KiCad["交付可编辑 KiCad 工程与制造文件"]
     KiCad --> Review["硬件工程师在 KiCad 复核 (网络表 / ERC / DRC / Gerber)"]
@@ -93,8 +103,9 @@ flowchart LR
 ## 推荐继续阅读
 
 - [KiCad 官方文档](https://docs.kicad.org/) — 查看和复核生成的 KiCad 工程
-- [HeyPCB Circuit World](https://heypcb.ai/) — 浏览开放硬件板目录
+- [HeyPCB Explore](https://heypcb.ai/explore) — 从主题地图找板
+- [Circuit World](https://heypcb.ai/world) — 浏览板卡目录
 
 ## 源码运行时序图
 
-不适用：本次读完的官方首页未提供服务端可运行源码；不能从产品宣传推定内部实现。
+不适用：这次补的是 Explore/Circuit World 的公开页面，未核实平台服务端的可运行实现。[官方 KiCad 插件](https://heypcb.ai/kicad)标注 MIT，不代表目录或服务端开源。
