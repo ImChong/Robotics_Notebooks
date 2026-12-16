@@ -66,6 +66,8 @@ flowchart LR
 
 ## 关联页面
 
+- [HoloAgent-1：导航、操作与异构多机器人编排](../entities/paper-holoagent-1.md)
+
 - [MatNWM](../entities/paper-matnwm.md)：用两次少步推演的平均代价排序候选路线；画面质量与开环轨迹误差分开验收。
 - [EchoNav](../entities/paper-echonav.md)：从短 RGB 历史估计局部占用及可靠性，保留未知区域后交给路径规划器。
 
