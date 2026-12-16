@@ -341,6 +341,8 @@ README 的 SOTA 模型表（固定提交 `9e5ee98`）逐项对应独立详情节
 
 ## 关联页面
 
+- [Linker LeRobot](./linker-lerobot.md)：面向机械臂与灵巧手的下游采集、训练、部署集成。
+
 - [Xbotics 具身智能教程（21 讲）](./xbotics-embodied-ai-handbook.md) — 以 LeRobot 为主线的中文实践课（采集 / ACT / SmolVLA 微调 / 真机部署）
 - [LeRobot EnvHub](../concepts/lerobot-envhub.md) — Hub 仿真环境的加载契约与安全注意
 - [LeRobotDataset v3.0](../concepts/lerobot-dataset-v3.md) — 数据集目录布局、流式与 v2.1 迁移
