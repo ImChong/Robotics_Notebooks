@@ -80,6 +80,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [同系列前篇：VLM 开始行动](./blog-srinivasan-vlms-that-act.md)：用 GUI 教学环境解释动作定位和闭环验收。
+
 - [同作者：VLM 内部发生了什么](./blog-srinivasan-what-happens-inside-a-vlm.md) — 先查视觉证据有没有影响回答，再进入动作表征与物理闭环。
 
 - [动作分块](../methods/action-chunking.md)
