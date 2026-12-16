@@ -197,6 +197,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [Genmo Mochi 2](./paper-mochi-2.md) — 另一种设计：执行时保留因果视频主干，但从潜特征直接解码动作，不渲染 RGB。
+
 - [Generative World Models (生成式世界模型)](../methods/generative-world-models.md) — 训练保留视频共训而推理跳过未来视频去噪，需区分表征监督和在线想象开销。
 - [VLA（Vision-Language-Action）](../methods/vla.md) — Action DiT 输出动作块用于策略执行，评估延迟时须对齐动作时域与任务协议。
 
