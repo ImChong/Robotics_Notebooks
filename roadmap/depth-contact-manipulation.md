@@ -183,6 +183,7 @@ flowchart LR
 - [TouchHub：人类手套到灵巧手的触觉重定向](../wiki/entities/paper-touchhub.md) — 将手套接触位置与响应映射到机器人触觉阵列，免重训转换训练期触觉信号
 - [ContactForge：共享接触世界模型摊薄灵巧技能成本](../wiki/entities/paper-contactforge.md) — 让独立技能策略共享显式预测手物接触的可微世界模型
 - [DexReach：任务驱动全身抓取与在线接触安全过滤](../wiki/entities/paper-dexreach.md) — 在实际臂姿下重求手指接触与可承受力，并联动转运规划与在线约束过滤
+- [TACT：触觉反馈调节生成动作的抓力](../wiki/entities/paper-tact.md) — 区分同一抓法内的力度调节、异步动作块生成与触觉快环；对照直接加入触觉输入的策略。
 - [Touch in the Loop：分层视触觉世界动作模型](../wiki/entities/paper-touch-in-the-loop.md) — 结合 TouchAtlas（32,081 条轨迹 / 26 种接触行为）的分层视触觉 WAM 富接触操作
 - [REVEAL：灵巧手在手操作中的主动视觉探索](../wiki/entities/paper-reveal-inhand.md) — 面向遮挡物体状态辨识的智能体式在手翻动探索（arXiv:2612.16866）
 - [MorphMPC：可微接触 MPC 跨本体灵巧操作迁移](../wiki/entities/paper-morphmpc.md) — 从人类示范复用物体运动与接触意图，按实测状态闭环求解目标手控制
