@@ -14,6 +14,7 @@ original:
 sources:
 - ../../sources/repos/repo-apolloauto-apollo.md
 related:
+- ./apollo-cyber-rt.md
 - ../methods/trajectory-optimization.md
 - ../methods/model-predictive-control.md
 ---
@@ -94,6 +95,8 @@ sequenceDiagram
 - 仓库采用 `Apache-2.0` 许可证，但 README 免责声明明确开源仓只包含算法与流程代码，未包含商业化车辆部署所需的网络安全防御组件。
 
 ## 关联页面
+
+- [Apollo Cyber RT 运行时](./apollo-cyber-rt.md) — 组件 API、双输入触发语义与通信路径。
 
 - [trajectory-optimization](../methods/trajectory-optimization.md)
 - [model-predictive-control](../methods/model-predictive-control.md)
