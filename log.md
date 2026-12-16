@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-17] ingest | 收录 NVIDIA CUDA Cores 与 Tensor Cores 两个概念及官方源码时序
+
 ## [2026-12-17] ingest | 通读 Genmo Mochi 2 技术报告，收录世界模型、实机控制接口与评测口径
 
 ## [2026-12-16] ingest | 收录 Apollo Cyber RT 官方文档与运行时源码，补齐 Apollo 全栈仓库交叉链接
