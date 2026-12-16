@@ -2902,10 +2902,16 @@ def _check_eval_benchmark_crosslink(pages: list[Path], results: dict[str, Any]) 
             continue
 
         # SPU 等 ai-for-science 基准评估湿实验结果预测，通用语言模型/自动科研/CAD
-        # 评测基准（language-model / ai-auto-research / cad）也非具身闭环任务。
+        # 评测基准（language-model / ai-auto-research / autoresearch / cad）也非具身闭环任务。
         # 已归各自评测链的非具身基准无需强连具身枢纽；同时带机器人/具身领域标签
         # 的跨域基准仍检查，避免漏掉实验室机器人或具身仿真评测等真实用例。
-        non_embodied_markers = ("ai-for-science", "language-model", "ai-auto-research", "cad")
+        non_embodied_markers = (
+            "ai-for-science",
+            "language-model",
+            "ai-auto-research",
+            "autoresearch",
+            "cad",
+        )
         embodied_domain_keywords = (
             "robot",
             "embodied",

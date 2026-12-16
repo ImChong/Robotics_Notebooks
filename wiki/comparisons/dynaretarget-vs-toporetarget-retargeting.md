@@ -3,10 +3,12 @@
 type: comparison
 tags: [motion-retargeting, humanoid, dexterous-manipulation, loco-manipulation, sampling-based-optimization, reinforcement-learning, contact-rich-manipulation, comparison, engineering-selection, horizon-robotics]
 status: complete
-updated: 2026-06-18
+updated: 2026-12-16
 sources:
   - ../../sources/papers/dynaretarget_arxiv_2602_06827.md
   - ../../sources/papers/toporetarget_arxiv_2606_16272.md
+  - ../../sources/repos/sbto.md
+  - ../../sources/repos/toporetarget.md
 related:
   - ../concepts/motion-retargeting.md
   - ../concepts/motion-retargeting-pipeline.md
@@ -31,7 +33,7 @@ summary: "DynaRetarget 与 TopoRetarget 两条 2026 接触保真重定向路线�
 | 方法 | 一句话 | 论文 / 仓库 |
 |------|--------|-------------|
 | **DynaRetarget / SBTO** | IK 参考 → 增量时域 **SBTO**（CEM + MuJoCo rollout）精炼为动力学可行轨迹 → PPO 跟踪零样本上真机。 | [arXiv:2602.06827](https://arxiv.org/abs/2602.06827)；[Atarilab/sbto](https://github.com/Atarilab/sbto) |
-| **TopoRetarget** | 共享拓扑 **interaction mesh** + 距离加权 **Laplacian** 优化保留手–物交互，配轻量 PPO 残差跟踪上灵巧手。 | [arXiv:2606.16272](https://arxiv.org/abs/2606.16272) |
+| **TopoRetarget** | 共享拓扑 **interaction mesh** + 距离加权 **Laplacian** 优化保留手–物交互，配轻量 PPO 残差跟踪上灵巧手。 | [arXiv:2606.16272](https://arxiv.org/abs/2606.16272)；[wuji-technology/toporetarget](https://github.com/wuji-technology/toporetarget) |
 
 ## 英文缩写速查
 
@@ -149,10 +151,12 @@ flowchart TD
 
 ## 参考来源
 
-- [dynaretarget_arxiv_2602_06827.md](../../sources/papers/dynaretarget_arxiv_2602_06827.md) — DynaRetarget / SBTO 论文消化（增量时域、285 motions 结果）。
-- [toporetarget_arxiv_2606_16272.md](../../sources/papers/toporetarget_arxiv_2606_16272.md) — TopoRetarget interaction mesh + Laplacian、ContactPose / Pen-Spin 结果。
+- [dynaretarget_arxiv_2602_06827.md](../../sources/papers/dynaretarget_arxiv_2602_06827.md) — DynaRetarget / SBTO 论文消化（arXiv v3 全文核对，增量时域、285 motions 结果）。
+- [toporetarget_arxiv_2606_16272.md](../../sources/papers/toporetarget_arxiv_2606_16272.md) — TopoRetarget interaction mesh + Laplacian、ContactPose / Pen-Spin 结果（arXiv v2 全文核对）。
+- [sbto.md](../../sources/repos/sbto.md) — DynaRetarget 核心 SBTO 官方实现（`Atarilab/sbto`）核对。
+- [toporetarget.md](../../sources/repos/toporetarget.md) — TopoRetarget 官方实现（`wuji-technology/toporetarget`）核对。
 - DynaRetarget：[arXiv:2602.06827](https://arxiv.org/abs/2602.06827)；项目页 <https://atarilab.github.io/dynaretarget.io/>；代码 <https://github.com/Atarilab/sbto>。
-- TopoRetarget：[arXiv:2606.16272](https://arxiv.org/abs/2606.16272)；项目页 <https://tsinghua-mars-lab.github.io/toporetarget-web/>。
+- TopoRetarget：[arXiv:2606.16272](https://arxiv.org/abs/2606.16272)；项目页 <https://tsinghua-mars-lab.github.io/toporetarget-web/>；代码 <https://github.com/wuji-technology/toporetarget>。
 
 ## 关联页面
 

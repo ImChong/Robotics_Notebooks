@@ -345,6 +345,18 @@ def test_eval_benchmark_non_embodied_llm_cad_exempt_while_embodied_flagged(
         "---\ntype: entity\ntags: [paper, benchmarks, ai-auto-research]\n---\n递归自我改进基准。\n",
         encoding="utf-8",
     )
+    game_auto = wiki / "entities" / "game-autoresearch-bench.md"
+    game_auto.write_text(
+        "---\ntype: entity\ntags: [repo, benchmark, reinforcement-learning, autoresearch]\n"
+        "---\n游戏策略自动研究基准。\n",
+        encoding="utf-8",
+    )
+    embodied_auto = wiki / "entities" / "robot-autoresearch-bench.md"
+    embodied_auto.write_text(
+        "---\ntype: entity\ntags: [repo, benchmark, autoresearch, manipulation]\n"
+        "---\n具身操作策略自动研究基准，尚缺具身枢纽。\n",
+        encoding="utf-8",
+    )
     embodied_llm = wiki / "entities" / "paper-embodied-llm-eval.md"
     embodied_llm.write_text(
         "---\ntype: entity\ntags: [paper, language-model, embodied-ai, evaluation]\n"
@@ -352,9 +364,13 @@ def test_eval_benchmark_non_embodied_llm_cad_exempt_while_embodied_flagged(
         encoding="utf-8",
     )
     results = _run(
-        lw._check_eval_benchmark_crosslink, [llm_eval, cad_bench, auto_res, embodied_llm]
+        lw._check_eval_benchmark_crosslink,
+        [llm_eval, cad_bench, auto_res, game_auto, embodied_auto, embodied_llm],
     )
-    assert results["eval_benchmark_crosslink"] == ["wiki/entities/paper-embodied-llm-eval.md"]
+    assert results["eval_benchmark_crosslink"] == [
+        "wiki/entities/robot-autoresearch-bench.md",
+        "wiki/entities/paper-embodied-llm-eval.md",
+    ]
 
 
 def test_actuator_substring_lookalike_and_focal_loss_exempt(
