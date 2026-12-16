@@ -17,6 +17,7 @@ arxiv: "2604.13824"
 code: https://github.com/Ricardo-H/behr-wm
 related:
   - ../methods/generative-world-models.md
+  - ../methods/embodied-agent-benchmarking.md
   - ./paper-worldtruth.md
   - ../../roadmap/depth-agentic-robotics.md
 original:
@@ -141,6 +142,7 @@ sequenceDiagram
 ## 关联页面
 
 - [生成式世界模型：评测与虚实校准](../methods/generative-world-models.md)
+- [具身智能体评测方法](../methods/embodied-agent-benchmarking.md) — 将原环境执行与动作回放配对的思路用于验收设计，并保留独立的真机成功判据。
 - [WorldTruth：检验操作失败能否被保留](./paper-worldtruth.md)
 - [Agentic Robotics 纵深路线：公平归因评测](../../roadmap/depth-agentic-robotics.md)
 
