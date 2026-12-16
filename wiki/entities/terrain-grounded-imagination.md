@@ -172,3 +172,7 @@ TGI 值得借鉴的不是一个未经复现的倍率，而是把已知地形几�
 
 - [SuperMimic](paper-supermimic.md)：先读仿真数据如何进入短想象训练。
 - [Watch Your Step](paper-watch-your-step.md)：再读策略如何根据预测落点选择局部地形。
+
+### 2026-12-16 与其他实现复核
+
+最新 [7dc5dbe 源码与运行说明](https://github.com/leggedrobotics/terrain-grounded-imagination/tree/7dc5dbe007f109e70dd404fcd83120882ac3813d) 区分 G1 2.5D、G1 3D 和 ANYmal-D 3D。README 的 G1 2.5D 默认 8,192 环境、4 万次、RTX PRO 6000 约 7.5 小时，不适用于另两配方。显式地形查询与接触力预测也不同于共享高程图 AE；G1 硬件楼梯和床垫仅为定性验证。

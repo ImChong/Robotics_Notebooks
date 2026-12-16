@@ -95,3 +95,11 @@ flowchart TB
 
 - [ACP 官方项目页](https://leggedrobotics.github.io/ACP/) · [SuperMimic 官方项目页](https://supermimic.github.io/)
 - [PHP 项目页](https://php-parkour.github.io/) · [SuperMimic Parkour 社区仓库](https://github.com/yhx1203/supermimic_parkour)
+### 四套地形感知／跑酷实现怎么分
+
+| 实现 | 训练中的地形或参考接口 | 不应混同 |
+| --- | --- | --- |
+| [InstinctMJ SuperMimic](../entities/instinctmj-supermimic.md) | 深度逐步渲染或预测深度 latent；另有 AMP 目标跑酷任务 | 历史跟踪成功率不是 AMP 跑酷成绩 |
+| [SuperMimic Parkour](../entities/supermimic-parkour.md) | PHP 动作与地形上的可微跟踪训练 | README 跨越视频不是真机统计 |
+| [TGI](../entities/terrain-grounded-imagination.md) | 显式可微地形查询加接触动力学预测 | G1 与 ANYmal-D 的后端和测试协议分别记录 |
+| [SuperMimic-perceptive](../entities/supermimic-perceptive.md) | 仿真真值高程图的冻结共享 AE | 没接真实深度与在线地图，不能作真机部署结论 |
