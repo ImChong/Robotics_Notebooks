@@ -152,6 +152,10 @@ flowchart TD
 - [Herdr](../entities/herdr.md)：终端常驻与重连。进程可继续的前提不要与界面可恢复混用。
 - [Paseo](../entities/paseo-agent-workspace.md) 与 [Happy](../entities/happy-agent-sync.md)：对比自托管客户端链路与加密会话同步，分别核对中继、可见元数据与服务权益。
 
+### 渲染成功之外的验收
+
+[ManimCode](../entities/paper-manimcode.md) 把执行报错与渲染后的视觉审阅分开：编译通过后，还要看图文是否重叠、内容是否正确；反复修订时保留评分最好的可渲染版本。
+
 ## 关联页面
 
 - [HKUDS Game-Anything](../entities/hkuds-game-anything.md)：将编程智能体制作的游戏交给真人试玩和自动规则核验，再独立评测在游戏里行动的策略。
