@@ -77,6 +77,8 @@ flowchart LR
 
 ## 关联页面
 
+- [UniPath](../entities/paper-unipath-multimodal-reasoning.md)：同一个理解与生成模型怎样按输入选择推理路径。
+
 - [动作分词](../formalizations/vla-tokenization.md)
 - [跨模态注意力](../formalizations/cross-modal-attention.md)
 - [VLA](./vla.md)
