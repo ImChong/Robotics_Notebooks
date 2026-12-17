@@ -218,6 +218,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [HERON-WorldRUA](heron-worldrua.md)：Agent Track 的仿真条目，分别记录过程分、成功率和规划等待。
+
 - [HWM-0](./hwm-0.md) — 团队项目页 RoboDojo Sim 与独立 Preview 推理资产版本分开核对，不能仅凭模型名对比分数。
 
 - [RoboChallenge Zero](./paper-robochallenge-zero.md) — 月度刷新真机操作任务、以严格零样本协议检验固定系统版本；与 RoboDojo 的 sim-and-real 评测维度互补，不能直接比较成功率
