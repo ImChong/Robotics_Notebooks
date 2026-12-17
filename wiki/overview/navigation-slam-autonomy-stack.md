@@ -306,3 +306,7 @@ flowchart TB
 ## 扩展阅读：三维视觉与神经重建
 
 - [视觉感知与三维重建研究地图](./vision-3d-perception-reconstruction.md) — 跨 VIO/LIO、点云检测、深度、结构光、NeRF 与 3DGS 的原始研究导航（全批次精读未完成）。
+
+## 有界缓存与长期关键帧地图
+
+- [KV-SLAM](../entities/paper-kv-slam.md) 用全局历史视角按需重建局部缓存，覆盖同次建图的重访定位；作者在单 RTX 4090 上报告 7-Scenes 34.9 FPS、KITTI 8.0 FPS。
