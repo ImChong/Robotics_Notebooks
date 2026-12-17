@@ -79,6 +79,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [Persim Labs Human2Sim](../entities/persim-labs-human2sim.md)：人类视频重建与重定向之后，在仿真中模仿、强化学习，再用真机观测校准。
+
 - [MimicPhys](../entities/paper-mimicphys.md)：固定同一跟踪器，利用短窗可微执行误差修正生成端参考，并区分生成误差和实际执行误差。
 - [DexRetargetBench：灵巧手物交互重定向评测](../entities/dexretargetbench.md)：固定人手示范、目标机器人和仿真条件，检验控制器能否闭环复现示范物体的运动，而不只比较手部姿态。
 

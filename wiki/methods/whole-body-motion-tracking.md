@@ -61,6 +61,9 @@ flowchart LR
 
 ## 关联页面
 
+- [SuperMimic 后续八项研究](../overview/supermimic-differentiable-control-part-2.md)
+- [路径条件 A3](../entities/paper-path-conditioned-humanoid-motion-priors.md) · [Human, Meta-Human, Humanoid](../entities/paper-human-meta-human-humanoid.md) · [Kin-Π](../entities/paper-kin-pi.md) · [DynaFlow+](../entities/paper-dynaflow-plus.md)
+
 - [AnyShot](../entities/anyshot-humanoid-basketball.md)：人形投篮演示，任务命中率与全身动作跟踪指标需分开。
 - [OnCue](../entities/paper-oncue.md)：冻结全身策略，校正外接手臂动作引起的编码器变化。
 

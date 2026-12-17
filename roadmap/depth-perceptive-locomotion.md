@@ -177,6 +177,8 @@ flowchart LR
 
 ## Stage 4 系统整合（导航栈 / 真机部署）
 
+- [A3 路径条件控制](../wiki/entities/paper-path-conditioned-humanoid-motion-priors.md)：单独计本体网络延迟与整机控制节拍。
+
 ### 核心问题
 - 局部越障策略怎么接上全局导航（waypoint 从哪来、语义目标怎么下发）
 - 真机上感知延迟、里程漂移、外参标定误差怎么处理
