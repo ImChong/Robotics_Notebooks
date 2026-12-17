@@ -70,6 +70,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Hyper-INRs](../entities/paper-hyper-inrs.md)：在一次超网络前向中生成坐标网络参数；区分辐射场渲染和物理资产。
+
 - [OmniFabric](../entities/paper-omnifabric.md)：分开评估服装裁片几何、纹理和下游布料仿真。
 
 - [Grog3D](../entities/paper-grog3d.md)：用稀疏视图估计点云后补全场景网格，需区分可见几何与生成区域。

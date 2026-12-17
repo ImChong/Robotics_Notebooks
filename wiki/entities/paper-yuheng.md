@@ -3,7 +3,7 @@ type: entity
 project_id: yuheng-progress-model
 tags: [paper, robotics, progress-model, reward-model, in-context-learning, manipulation]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-17
 arxiv: "2611.38542"
 project: https://primotion-ai.github.io/yuheng.github.io/
 code: https://github.com/primotion-ai/Yuheng
@@ -73,6 +73,8 @@ flowchart LR
 表 1 的综合分汇总进度排序和终局判别等协议；不同对照各用其原生支持的参考或文字接口。相对 GPT-6-Astra 的 0.2 个百分点仅是该协议的点估计。与 [Robometer](./paper-robometer.md) 相比，关键差别是推理时显式输入用户定义的视觉进度锚点；[RynnValue](./cn-os-rynnvalue.md) 预测的是剩余时间，不应直接比帧级进度误差。
 
 ## 工程实践
+
+- [官方模型卡与文件](https://huggingface.co/primotion-ai/Yuheng/tree/main) 标明：4B 为单个 FP32 safetensors（下载约 17.76 GB），27B 为 22 个 FP32 分片及索引（约 104.35 GB）；作者预估转 FP16 后仅权重分别为 8.27 和 48.59 GiB，未含激活及运行开销。
 
 - 用“同一成功标准、不同执行速度”的多条序列和失败前缀做验证。分开看排序、标定误差、误判成功、倒退检测。
 - 先用文件夹离线评分确认锚点覆盖关键步骤再考虑在线使用。别把进度模型当独立安全停机信号；校验条件和控制器应独立。
