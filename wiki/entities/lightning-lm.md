@@ -12,6 +12,7 @@ sources:
   - ../../sources/repos/lightning-lm.md
 related:
   - ../methods/lidar-odometry-fusion.md
+  - ../methods/robot-state-estimation-workflow.md
   - ./fast-lio.md
   - ./lidar-localization-ros2.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
@@ -95,6 +96,7 @@ sequenceDiagram
 ## 关联
 
 - [LiDAR 里程计与融合](../methods/lidar-odometry-fusion.md)：对照前端如何利用点云与 IMU。
+- [机器人状态估计与定位](../methods/robot-state-estimation-workflow.md)：接入导航时区分短时连续的里程计与可能因地图配准发生跳变的全局位姿。
 - [lidar_localization_ros2](./lidar-localization-ros2.md)：对照仅消费已有地图的工程，以及其单独的 BBS 全局初始化。
 
 ## 参考来源
