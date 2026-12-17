@@ -282,6 +282,8 @@ flowchart LR
 - [SAVE-WAM](../wiki/entities/paper-save-wam.md) — 执行层段级校验，区分成功率恢复、推理重叠与真实回合时长。
 - [动作后果技术地图（2026-07 策展）](../wiki/overview/robot-world-models-action-consequence-technology-map.md)
 - [DSWAM](../wiki/entities/paper-dswam-dual-system-wam.md) · [DynaWM](../wiki/entities/paper-dynawm-vla-online-correction.md) · [DreamSteer](../wiki/entities/paper-dreamsteer-vla-deployment-steering.md)
+- [Cosmos-Latent-Policy](../wiki/entities/paper-cosmos-latent-policy.md) — 对照路线：视频生成器负责训练期监督，部署时动作专家只读查询与视觉状态。
+- [RoboWorld4D](../wiki/entities/paper-roboworld4d.md) — 显式几何引导路线：部署持续预测 3D 目标流；分别核对预测、策略及真机节拍。
 - **训练期蒸馏的低延迟对照：** [W2A](../wiki/entities/paper-w2a-world-priors-action-models.md) — 用 Cosmos-Predict2 中间层世界先验监督 action DiT，推理时不再运行视频模型；LIBERO 95.9%、A100 预测 55 ms（论文报告）。它不属于部署时执行/修正/筛选三种显式 WAM 接口，适合用来比较「世界知识内化在权重中」与「上线保留世界模型」的延迟及泛化边界；官方算法代码尚未公开（2026-11-16 核查）。
 - [VT-WAM](../wiki/entities/paper-vt-wam-visuotactile-contact-rich.md) · [MECo-WAM](../wiki/entities/paper-meco-wam-4d-geometry-cotraining.md)
 - [VTAM v2](../wiki/entities/paper-sa-2603-23481-vtam-video-tactile-action-models-for-complex-phy.md) — Stage I 训练视触觉未来预测、Stage II 训练动作专家；推理跳过完整视频去噪，适合比较触觉世界监督与部署延迟。

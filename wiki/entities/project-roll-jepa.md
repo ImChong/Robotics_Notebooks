@@ -71,7 +71,9 @@ sequenceDiagram
 
 ## 工程实践
 
-8、20 或其他训练细节不要从显卡耗时反推；复验须固定种子、检查点和每任务回合数。未在本地运行训练或机器人评测。
+- 最佳结果对应 Unfreeze-at-30、epoch 44、seed 8；Goal / Spatial / Object / Long 分别为 97.6% / 98.6% / 98.6% / 92.0%，每个任务 50 次。
+- [数据下载](https://modelscope.cn/models/yangfan97/roll_jepa_libero/files)；参考渲染用 MuJoCo 3.3.7、robosuite 1.4.1。README 区分捆绑依赖的 robosuite 1.4.0 / Gym 0.25.2 与参考转换的 1.4.1 / 0.26.2。复验时锁定相机和渲染栈，不混用已渲染数据。
+- 固定快照未见 LICENSE，不据源码公开推断可以再分发；本次未运行训练或评测。
 
 ## 局限与风险
 

@@ -1,12 +1,13 @@
 ---
 type: entity
 project_id: super-visual-mimic
+arxiv: "2612.23596"
 project: https://supervisualmimic.github.io/
 code: https://github.com/SuperVisualMimic/SuperVisualMimic
 repository_owner: SuperVisualMimic
 tags: [paper, humanoid, parkour, whole-body-control, differentiable-world-model]
 status: complete
-updated: 2026-12-16
+updated: 2026-12-17
 original:
   - ../../sources/papers/super-visual-mimic-paper.md
 sources:
@@ -98,9 +99,11 @@ sequenceDiagram
 - [全身运动跟踪](../methods/whole-body-motion-tracking.md)
 - [楼梯与障碍地形](../tasks/stair-obstacle-perceptive-locomotion.md)
 - [SuperMimic](paper-supermimic.md)
+- [感知运动纵深](../../roadmap/depth-perceptive-locomotion.md)
 
 ## 参考来源
 
+- [arXiv:2612.23596v1](https://arxiv.org/abs/2612.23596v1)；arXiv 署名机构为耶鲁、MIT、UC San Diego，作者项目页另外展示普林斯顿和悉尼大学机构标识。
 - [官方论文 PDF](https://supervisualmimic.github.io/SuperVisualMimic.pdf) · [作者项目页](https://supervisualmimic.github.io/) · [固定源码](https://github.com/SuperVisualMimic/SuperVisualMimic/tree/42daf89e35883aa81397f41116cc6ec3c31d7d61) · [来源归档](../../sources/papers/super-visual-mimic-paper.md)。
 
 ## 推荐继续阅读

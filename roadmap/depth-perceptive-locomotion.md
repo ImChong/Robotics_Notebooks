@@ -136,6 +136,7 @@ flowchart LR
 
 - [Forget-Me-Not](../wiki/entities/paper-forget-me-not.md)：对照短窗与长时视觉记忆，检验已离开视野的踏石在等待、倒退和搬箱时能否复用。
 - [G1-SSR 双向台阶](../wiki/entities/g1-ssr.md)：前视深度与地形记忆支持倒退，比较新旧观测接口。
+- [Super Visual Mimic](../wiki/entities/paper-super-visual-mimic.md)：共享运动解码器联合训练特权跟踪与视觉策略；区分跨仿真与真机部署。
 - [InstinctMJ SuperMimic](../wiki/entities/instinctmj-supermimic.md)：区分仿真渲染深度、模型预测深度潜变量与独立 AMP 目标跑酷。
 
 - [ViSiR-Parkour](../wiki/entities/paper-visir-parkour.md) — 对照地形重分配、双目度量深度和 A2 真机定量评测，另读野外演示边界。

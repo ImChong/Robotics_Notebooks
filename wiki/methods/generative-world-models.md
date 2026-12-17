@@ -380,6 +380,9 @@ sequenceDiagram
 
 ## WAM 与潜空间：把世界模型装进策略
 
+- [Cosmos-Latent-Policy](../entities/paper-cosmos-latent-policy.md)：训练可查询的视频条件表征，部署不运行视频生成器。
+- [RoboWorld4D](../entities/paper-roboworld4d.md)：上线保留显式三维目标流，按动作块刷新并交给执行策略。
+
 与「先生成视频再选优」的级联用法相对，这一类把**预测未来与输出动作放进同一个策略对象**，卖点是闭环延迟与动作可推断性，而非像素逼真度。
 
 ### 工程折中：潜空间世界–动作（示例：Being-H0.7）
