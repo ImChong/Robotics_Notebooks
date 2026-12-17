@@ -91,6 +91,7 @@ flowchart LR
 - [LiDAR 与深度相机选型及融合](../wiki/comparisons/lidar-depth-camera-selection.md) — 从失效覆盖、量程和同步误差确定感知配置。
 - [State Estimation](../wiki/concepts/state-estimation.md) 与 [Sensor Fusion](../wiki/concepts/sensor-fusion.md)
 - [MERLoc](../wiki/entities/paper-merloc.md) — 预渲染可通行空间的 3DGS 参考视图，以空间姿态近邻替代纯外观检索。
+- [Lightning-LM](../wiki/entities/lightning-lm.md) — ROS 2 激光惯性建图与分块地图定位；回环和二维栅格可选，离线 3DGS 不在定位闭环里。
 - [lidar_slam：点云制作与跨会话地图维护](../wiki/entities/rsasaki-lidar-slam.md) — 对照 rosbag → Autoware 地图包、长时地图冷启动与变化更新的实验边界。
 - [GN10 PointCloud Localization](../wiki/entities/gn10-pointcloud-localization.md) — 已有静态地图上的 ESDF + CUDA 3D 纹理扫描匹配；从无手动初始位姿到丢失后的全局重定位，区别于 FAST-LIO 的连续里程计 / 建图。
 - [lidar_localization_ros2](../wiki/entities/lidar-localization-ros2.md) — 预建 PCD/PLY 地图中的 BBS 全局初始化 + NDT/GICP scan-to-map，支持无 GPS / 无手动首位姿的 ROS 2 定位，另需警惕对称地图误匹配；与上条 GN10 的 ESDF/CUDA 实现互补。
