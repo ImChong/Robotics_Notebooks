@@ -70,6 +70,8 @@ flowchart LR
 
 ## 关联页面
 
+- [双旋转相对位姿](../entities/paper-birotation-relative-pose.md)：从已标定两视图的点对应细化相对旋转与平移方向。
+
 - [Ani4D](../entities/paper-ani4d.md)：把单目视频重建成同一绑定资产上的骨骼动画，区别于逐帧生成网格。
 
 - [Hyper-INRs](../entities/paper-hyper-inrs.md)：在一次超网络前向中生成坐标网络参数；区分辐射场渲染和物理资产。
