@@ -169,3 +169,7 @@ $$ x(0) = x_0, \quad x(T) \in \mathcal{X}_f $$
 - [FARO 论文摘录（arXiv:2607.18362）](../../sources/papers/faro_arxiv_2607_18362.md) — 接触显式嵌套可行性剪枝
 - [AHMP 论文摘录（Humanoids 2025）](../../sources/papers/ahmp_humanoids_2025.md)
 - [SE(3) 切空间 TO 摘录（arXiv:2508.11520）](../../sources/papers/se3_tangent_to_arxiv_2508_11520.md)
+
+## 声明式全身轨迹编译：AnyMotion
+
+- [AnyMotion](../entities/anymotion.md) 用同一编译器把明确声明的接触相、目标和避障条件转成离线优化问题，再将参考交给闭环跟踪器。复用代价不等于移除约束，也不等于一套权重跨本体。
