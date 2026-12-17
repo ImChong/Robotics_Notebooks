@@ -4,8 +4,8 @@ project_id: unitree-robotskills
 code: https://github.com/unitreerobotics/unitree_robotskills
 tags: [unitree, agentic, robot-skills, manipulation, navigation]
 status: complete
-updated: 2026-12-11
-summary: "宇树公开的机器人技能库，用 SKILL.md、任务脚本与观测核验把高层智能体接到既有控制器；固定版本包含 10 个技能、8 类任务。"
+updated: 2026-12-17
+summary: "宇树公开的机器人技能库，用 SKILL.md、任务脚本与观测核验把高层智能体接到既有控制器；12 月 15 日的固定快照列 13 个技能、10 类任务。"
 original:
   - ../../sources/repos/unitree-robotskills.md
 sources:
@@ -40,9 +40,9 @@ related:
 | 项目 | 内容 |
 |---|---|
 | 机构 | 宇树科技（Unitree Robotics） |
-| 固定版本 | [ee11abbb](https://github.com/unitreerobotics/unitree_robotskills/tree/ee11abbb6970f969efb1207e960459f137c91d41) |
+| 初次核对快照（下方分拣源码使用） | [ee11abbb](https://github.com/unitreerobotics/unitree_robotskills/tree/ee11abbb6970f969efb1207e960459f137c91d41) |
 | 平台 | R1-D、R1-7a、G1-D；以各技能的机型表为准 |
-| 范围 | 10 个技能目录、8 类任务：导航、画图、象棋、五子棋、做三明治、马克笔分拣、台面整理、叠衬衫 |
+| 更新快照与范围 | [f0f3f2e](https://github.com/unitreerobotics/unitree_robotskills/tree/f0f3f2eaa9eca4c6fd1eb5389512f521babda6fe)：13 个技能、10 类任务；分机型的画图、象棋和叠衣分别计目录，又各归为同一类 |
 | 开源状态 | 技能说明与任务代码已公开；仓库 Apache-2.0，第三方组件各自授权 |
 
 ## 流程总览
@@ -87,11 +87,12 @@ sequenceDiagram
 
 - 分拣示例的控制端需要自行提供，仓内是参考 HTTP 客户端；逆运动学使用 R1-7a 模型，腕部相机、手眼关系及桌面需要重新核查。源码检查与急停是两道不同的边界。
 - 依次区分脚本执行成功、物体处于目标位置和任务完成。分拣以俯视图片复核格位及是否齐平，未确认的笔不计入完成。运行日志便于分辨识别、抓取、插放还是验收失败。
+- 新增 G1-D／R1-D 共用导航的中英文智能体规程；它补的是技能发现和「观察、执行、复核」说明，不代表同时新增底层导航算法。R1-D 还列出卧室整理、烤面包和叠衣；README 明确，合并后的卧室流程仍待真机端到端验证。
 - 仓库 README 说明技能会继续增加。保留提交号而非只记录首页数字，以免后续增加技能导致版本口径混淆。
 
 ## 局限与风险
 
-官方展示的是具体机型与场景的真机演示；视频加速且剪减等待，没有据此推出跨机型成功率、实时性或通用性。R1-D 五子棋出现在视频区，但没有列在该提交公开的 10 个技能目录表内。停止脚本不等于已下发轨迹取消。本次仅静态核对，未运行模型或真机。
+官方展示的是具体机型与场景的真机演示；视频加速且剪减等待，没有据此推出跨机型成功率、实时性或通用性。R1-D 五子棋出现在视频区，但更新后技能表仍只把五子棋列为 G1-D。停止脚本不等于已下发轨迹取消。本次仅静态核对，未运行模型或真机。
 
 ## 关联页面
 
