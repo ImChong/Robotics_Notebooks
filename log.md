@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-17] ingest | 复核 DINOv3 v1 并补充官方 ViT-S/16 的稠密特征接口
+
 ## [2026-12-17] ingest | 收录 SuperMimic 运控八项研究、Persim Labs Human2Sim 与 FAR-1 Manipulation，补充 SuperSafe 和 Ora
 
 ## [2026-12-17] ingest | 收录 Cosmos-Latent-Policy、RoboWorld4D；补充 Super Visual Mimic、Roll-JEPA 和宇树 RobotSkills 一手资料
