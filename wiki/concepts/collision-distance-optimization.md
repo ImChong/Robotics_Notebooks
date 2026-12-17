@@ -9,6 +9,7 @@ sources:
   - ../../sources/papers/trajopt-and-convex-set-distance-collision-sections.md
   - ../../sources/courses/numerical_optimization_foundations_robotics.md
 related:
+  - ./sdf.md
   - ../entities/curobo.md
   - ../entities/paper-points-as-tori.md
   - ../concepts/safety-filter.md
@@ -97,6 +98,7 @@ flowchart LR
 
 ## 关联页面
 
+- [SDF：有向距离场](./sdf.md) — 有向距离场数学定义、TSDF/ESDF 区分及符号约定
 - [cuRobo](../entities/curobo.md)
 - [Smooth Navigation Path Generation](../methods/smooth-navigation-path-generation.md)
 - [Convex Relaxation in Robotics](../methods/convex-relaxation-robotics.md)

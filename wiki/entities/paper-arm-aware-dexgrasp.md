@@ -107,6 +107,7 @@ flowchart LR
 - [Manipulation](../tasks/manipulation.md)
 - [Manipulation](../tasks/manipulation.md)
 - [GOAG](./paper-goag.md)
+- [SDF：有向距离场](../concepts/sdf.md) — 环境避障 SDF 约束基础概念
 - [VLA·预测·抓取 9 篇技术地图](../overview/vla-predict-grasp-9-papers-technology-map.md)
 
 ## 参考来源
