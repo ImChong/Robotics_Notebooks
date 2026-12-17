@@ -3,7 +3,7 @@ type: entity
 project_id: dinov3
 tags: [paper, vision-foundation-model, self-supervised-learning, dense-features, meta-ai, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-17
 arxiv: "2508.10104"
 venue: "Transactions on Machine Learning Research"
 project: https://ai.meta.com/research/dinov3/
@@ -85,6 +85,7 @@ flowchart LR
 
 - 用官方仓库的 Torch Hub 本地入口及独立获得的权重。固定 checkpoint、patch size、输入裁剪与归一化；保持 RGB 图像与相机标定的几何关系，并记录显存和端到端延迟。
 - ViT-S/16 输入 224×224 有 14×14=196 个空间 token（不含 CLS 和 register token）。需要空间布局时调用 `forward_features(x)["x_norm_patchtokens"]` 或中间层接口，而非把 `model(x)` 的 CLS 输出强行 reshape。
+- **下游张量接口：** ViT-S/16 通道数为 384。对已经归一化、边长为 16 的整数倍的 RGB 批次，`forward_features(x)["x_norm_patchtokens"]` 是 `[B, (H/16)×(W/16), 384]`；`model.get_intermediate_layers(x, n=1, reshape=True)[0]` 直接得到 `[B, 384, H/16, W/16]`。两者都排除 CLS 和 register token。224×224 是 14×14，448×448 是 28×28，空间 token 数是四倍，不代表整条推理链时延正好四倍。
 - 面向[操作任务](../tasks/manipulation.md)，先量化手部、自遮挡和目标邻域的跨帧稳定性，再比较冻结骨干加同一策略头的成功率；不要直接拿论文分割数值替代闭环验收。
 
 ## 源码运行时序图
