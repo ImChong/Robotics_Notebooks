@@ -193,3 +193,5 @@ flowchart TD
 - [Addy Osmani — How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
 - [Claude Code team — How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)
 - [Claude Code 官方最佳实践](https://code.claude.com/docs/en/best-practices)
+
+- [Google 生态 AI 开发工具链选型图](../overview/google-ai-development-toolchain-map.md) — 从技能、开发框架、终端、实测调试到部署区分工具职责，不以仓库热度代替验证。
