@@ -32,6 +32,10 @@ summary: "多模态底座到多工位观察与回流。"
 
 这个案例把「多模态底座」和「多工位观察与回流」放在同条链路上；两端的数据与验收口径需要分开。
 
+## 团队与署名
+
+公告署名为 **Amazon FAR Technical Staff**。[官方贡献者 PDF](https://far.amazon/blog/far-1-manipulation/media/far-1-manipulation-core-contributors.pdf) 把模型训练、数据与算力基础设施、软硬件、仿真和运营支持分开记名，并分别列出 FAR-1 Manipulation 项目负责人与 FAR 团队负责人。组内按姓氏排序，不表示贡献先后。这是署名附件，不是操作模型的技术报告。
+
 ## 核心机制
 
 在 FAR-1 多模态底座上训练操作策略，用真机评测驱动复训。每轮规模预训练之间做小步中训练消融；在 Scan Anything 工位取货、翻找条码、对准扫描窗口并分流异常品。当前操作头为 flow 路线，后续才计划切换纯离散动作；不同于 Ora 的已发布权重。
