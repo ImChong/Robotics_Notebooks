@@ -185,6 +185,8 @@ $$
 
 ## 关联页面
 
+- [EXTRA：从关节反馈学习接触残差](../entities/paper-extra.md)
+
 - [TouchMeter](../entities/paper-touchmeter.md)：用触觉变化和夹爪事件给进度模型补中间监督，减少把机械臂空移动当作任务进展。
 - [SHEAR](../entities/paper-shear-haptic-demonstration.md)：在 SpaceMouse 控制方向上，把压缩接触力呈现为旋钮阻力，帮助操作者采集会主动调力的示范。
 

@@ -63,6 +63,8 @@ flowchart LR
 
 ## 关联页面
 
+- [POKEBOT：用手机与力探针辨识交互物性](../entities/paper-pokebot.md)
+
 - [DriveCache：驾驶视频去噪缓存](../entities/paper-drivecache.md)
 
 - [PhysGaussian](../entities/paper-physgaussian.md)：把高斯表征接入 MPM 以模拟并渲染变形。
