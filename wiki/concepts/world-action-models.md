@@ -734,3 +734,7 @@ flowchart TB
 - [用物体运动表征预训练机器人操作](../entities/paper-scalemore.md)
 - [用当前交互目标引导少样本操作](../entities/paper-spotlight-wam.md)
 - [把三维点跟踪器改造成操作策略](../entities/paper-track-action-model-tam.md)
+
+## 推理时先想象再行动：Optimist
+
+- [Optimist](../entities/optimist-world-action-value.md) 在推理时生成未来视频表征，再预测相对夹爪动作；作者在五套留出真机配置上评估。统一末端接口能复用策略，但不会消除采集同步与机器人适配。
