@@ -124,6 +124,8 @@ Apple 的 RoboLab-120 实验同时变更了模型与 harness，报告 AMP1 + Gem
 - **任务覆盖：** 静态桌面操作的高成功率不能外推出复杂动态操作、非刚体接触或开放世界安全部署。
 
 ## 关联页面
+
+- [ActiveMoMa](../entities/paper-activemoma.md)：从失败快照核验候选并蒸馏重试、重规划与技能参数。
 - [Experience-time Scaling](../entities/experience-time-scaling-post-weight-robotics.md)：冻结基础模型，跨回合改进技能代码；分阶段练习后仍用整任务修补交接。
 
 - [CollaParte：协作搭档节奏偏移评测](../entities/paper-collaparte.md)：把双臂示范中的一侧固定成独立搭档，测另一侧策略究竟是在等搭档，还是照训练节拍动作。

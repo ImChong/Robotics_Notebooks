@@ -228,6 +228,7 @@ flowchart LR
 **一、独立验证与因果故障归因**
 - [FormalGen](../wiki/entities/paper-formalgen.md) — 设计期验证的对照：Lean 核对机制组合，有限元检验数值，二者都不代替物理测量。
 - [Agentic Robotics 模型、技能、反馈与课程对照研究（631 配置）](../wiki/entities/paper-agentic-robotics-controlled-study.md) — 量化证明语义级 Per-skill 反馈（52% vs Per-episode 25%）与对象相对几何对自修复的关键作用，及 privileged→perception 课程陷阱。
+- [ActiveMoMa](../wiki/entities/paper-activemoma.md) — 从仿真失败快照核验重试与替代目标，把主动恢复蒸馏到可迁移的技能编排器。
 - [Critic in the Loop：三系统异步视觉 Critic 框架](../wiki/entities/paper-agentic-2603-05185.md) — 在快慢双系统 VLA 之外增加异步视觉 Critic（System 3）触发事件驱动中断与停滞重规划。
 - [AgentChord：预编译前向恢复任务图](../wiki/entities/paper-agentic-2605-11951.md) — 执行前编入恢复分支，扰动触发时无需重调 MLLM 即可低延迟切换恢复路径。
 - [CoVer-VLA](../wiki/entities/paper-agentic-2602-12281.md) 与 [VERITAS：视觉验证器驱动 Best-of-N 引导](../wiki/entities/paper-agentic-2606-18247.md) — 用对齐验证器与静态像素路径点在推理期筛选并回收成功轨迹。
