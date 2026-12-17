@@ -569,6 +569,10 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-17] ingest | 收录 KV-SLAM 单目稠密建图与性能口径
+
+## [2026-12-17] ingest | 核对 NVIDIA Dex 四库源码、ADEPT 仿真边界与许可
+
 ## [2026-12-17] ingest | 收录 AnyMotion 统一轨迹编译、闭环跟踪和浏览器仿真
 
 ## [2026-12-17] ingest | 收录 Optimist：跨本体双臂操作的世界动作价值模型
