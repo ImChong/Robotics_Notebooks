@@ -70,6 +70,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Ani4D](../entities/paper-ani4d.md)：把单目视频重建成同一绑定资产上的骨骼动画，区别于逐帧生成网格。
+
 - [Hyper-INRs](../entities/paper-hyper-inrs.md)：在一次超网络前向中生成坐标网络参数；区分辐射场渲染和物理资产。
 
 - [OmniFabric](../entities/paper-omnifabric.md)：分开评估服装裁片几何、纹理和下游布料仿真。

@@ -131,6 +131,7 @@ flowchart LR
 - [HiPHI](../wiki/entities/paper-hiphi.md) — 90 Hz / 55 关节 BVH 与同步物体 CSV/OBJ；先统一厘米/米、Y-up 与时间，再做人体–物体联合重定向；数据门控，Viewer 已开放
 - [人形参考动作数据集对比](../wiki/comparisons/humanoid-reference-motion-datasets.md) — 选型主入口
 - [GVHMR](../wiki/entities/gvhmr.md)、[SAM 3D Body](../wiki/entities/sam-3d-body.md)、[FreeMoCap](../wiki/entities/freemocap.md) — 视频/低成本采集
+- [Ani4D](../wiki/entities/paper-ani4d.md) — Stage 2 单目视频恢复任意类别的单棵动画骨架；产物是源动作参考，不包含到目标机器人的关节映射或动力学验收。
 - [FAB](../wiki/entities/paper-fab.md) — Stage 2 单目视频稠密点与接触估计，进一步对齐静态场景并生成G1参考；人体帧率与整段优化耗时分开评估。
 - [HumanCalib](../wiki/entities/humancalib.md) — Stage 2 多相机采集的**外参前处理**：同步视频 + 已知内参 + 身高，由走路人体估计相机几何/尺度/竖直方向，导出 Pose2Sim；不是最终人体动作或重定向结果
 - [EgoMo3R](../wiki/entities/paper-egomo3r.md) — 第一视角视频→统一场景与 SMPL-X 全身运动，可作为重定向前的参考动作数据源；本身不执行机器人重定向

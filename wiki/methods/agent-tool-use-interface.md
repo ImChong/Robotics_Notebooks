@@ -61,6 +61,8 @@ flowchart LR
 
 ## 关联页面
 
+- [PdfCraft](../entities/pdfcraft.md)：本地 PDF 操作封装为结构化 CLI 工具和可选 MCP，而非让智能体直接操控界面。
+
 - [OpenUI](../entities/thesys-openui.md)：把工具结果渲染为可交互界面；不代替工具执行与授权层。
 - [Logto](../entities/logto.md)：在与机器人任务服务对接时分开应用身份、API 权限与组织归属。
 
