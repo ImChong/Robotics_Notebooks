@@ -1,6 +1,7 @@
 ---
 type: entity
 project_id: persim-labs-human2sim
+institutions: [persim-labs]
 project: https://persimlabs.ai/blog/announcement/
 tags: [robot-learning, manipulation]
 status: complete
