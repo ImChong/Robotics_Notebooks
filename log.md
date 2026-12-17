@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-17] ingest | 收录 Cosmos-Latent-Policy、RoboWorld4D；补充 Super Visual Mimic、Roll-JEPA 和宇树 RobotSkills 一手资料
+
 ## [2026-12-17] ingest | 核对 Google 生态 AI 开发工具清单，补充独立节点与工具链选型图，区分个人仓库与归档项目。
 
 ## [2026-12-17] ingest | 收录 ESEnv-2k 首批 20 类 200 个 USDZ 环境，固定数据版本并补充 EmbodiedSmith 论文与纵深路线。
