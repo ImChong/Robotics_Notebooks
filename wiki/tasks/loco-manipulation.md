@@ -388,6 +388,8 @@ flowchart TD
 
 ## 关联页面
 
+- [Emelia](../entities/paper-emelia.md)：以过程筛选、闭环跟踪与 DAgger 扩展目标条件移动操作。
+
 - [WholeDex](../entities/paper-wholedex.md)：以抓取几何组合人体视频动作与目标物体，生成离线参考后另训跟踪策略。
 
 - [HuScale](../entities/paper-huscale.md)：物体系关键点标定与原子技能组合生成示教，区分数据采集的真机验证和 KeypointVLA 部署。
