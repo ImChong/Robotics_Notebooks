@@ -17,15 +17,17 @@ tags:
 - xjtu
 - baai
 status: complete
-updated: '2026-11-27'
+updated: '2026-12-17'
 project_id: agentic-2610-07969
 arxiv: '2610.07969'
 original:
 - ../../sources/papers/paper-agentic-2610-07969.md
 sources:
 - ../../sources/papers/paper-agentic-2610-07969.md
+- ../../sources/datasets/esenv-2k.md
 - ../../sources/repos/awesome-agentic-robots-survey-index.md
 related:
+- dataset-esenv-2k.md
 - paper-towards-agentic-robots-survey.md
 - ../overview/awesome-agentic-robots-node-index.md
 - ../methods/vla.md
@@ -69,9 +71,9 @@ EmbodiedSmith 是一个面向机器人基础模型的仿真数据生成引擎，
 | 机构 | 香港科技大学广州校区（HKUST-GZ）、小米机器人实验室（Xiaomi Robotics）、Southeastern University、清华大学（Tsinghua）、浙江大学（ZJU）、西湖大学（Westlake University）、共生知行（Symbiosis Robotics）、北京大学（PKU）、西安交通大学（XJTU）、北京智源人工智能研究院（BAAI） |
 | 发表时间 | 2026-10-06（arXiv v1 预印本） |
 | 论文链接 | [arXiv:2610.07969](https://arxiv.org/abs/2610.07969) / [HTML 全文](https://arxiv.org/html/2610.07969) |
-| 项目与代码 | 未发布独立项目页或官方代码仓库（文中 `Genesis-Embodied-AI/genesis-world` 与 `NVlabs/GR00T-WholeBodyControl` 为外部依赖底座） |
+| 项目与代码 | [项目页](https://embodiedsmith.github.io/esenv-2k/)与[发布 Hub](https://github.com/EmbodiedSmith/embodiedsmith-project)可访问；生成器仍待发布 |
 | 清单分类 | `environment.task_generation`（来源条目：`survey_ax_2610_07969`） |
-| 开源状态 | 未确认开源代码（截至 2026-11-27 核查正文与参考链接未见本文代码发布） |
+| 开源状态 | [ESEnv-2k](./dataset-esenv-2k.md) 首批公开 200 个场景包；不等于完整 2,000 个场景或生成源码公开 |
 
 ## 核心原理
 
@@ -198,7 +200,7 @@ flowchart TD
 
 ## 局限与风险
 
-- **无公开可运行源码：** 截至 2026-11-27 论文未公开 EmbodiedSmith 代码库、自建资产索引或 Harness 实现，外部团队无法直接端到端复现，且文中提及物理资产生成向场景生成器的完全自动合入仍属后续工作。
+- **无公开可运行源码：** 截至 2026-12-17 发布 Hub 仍未开放 EmbodiedSmith 生成器、自建资产索引或 Harness 实现，外部团队无法直接端到端复现，且文中提及物理资产生成向场景生成器的完全自动合入仍属后续工作。
 - **可变形体与物理保真度简化：** 论文 §3.1 明确记录所评测的可变形体实现采用了均质材料的简化程序化表征，且释放后不完全回弹被列为已知局限（仅作记录而非验收拦截项）。
 - **推理与仿真开销偏高：** 单次示范生成会话依赖高推理力度模型（`gpt-5.6-sol`）平均产生约 40k 输出 Token，复杂固定长程任务达 78k Token，并需配合 30 Hz Isaac Sim 多次回放验证。
 - **真机 Sim2Real 缺口：** 论文 §4.3 下游策略评测全部在仿真 Simple / Random 设定下完成，未报告将所生成数据用于真实机器人部署的成功率实测。
@@ -223,6 +225,8 @@ flowchart TD
 - [NVIDIA GR00T Whole-Body Control（论文人形控制引用的外部仓库）](https://github.com/NVlabs/GR00T-WholeBodyControl)
 
 ## 参考来源
+
+- [ESEnv-2k 首批发布归档](../../sources/datasets/esenv-2k.md)
 
 - [EmbodiedSmith 原文核对归档](../../sources/papers/paper-agentic-2610-07969.md)
 - [官方 Awesome Agentic Robots 快照归档](../../sources/repos/awesome-agentic-robots-survey-index.md)
