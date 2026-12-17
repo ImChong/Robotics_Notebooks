@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-manipulation, rl-pretraining, sim2real, geometric-fabric, visuo-tactile, fmb, nvidia, umich]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-17
 original:
   - ../../sources/papers/adept_arxiv_2608_19182.md
 arxiv: "2608.19182"
@@ -18,7 +18,7 @@ sources:
   - ../../sources/papers/adept_arxiv_2608_19182.md
   - ../../sources/sites/adept-dexterity-github-io.md
   - ../../sources/blogs/wechat_embodied_station_8_papers_world_model_memory_2026-08-21.md
-summary: "ADEPT（arXiv:2608.19182，NVIDIA/密歇根）：16 primitive reposing RL 预训练 + BC/critic-warmup/conservative PPO 后训练 + 两阶段 vision distill；Kuka–Allegro 与 Flexiv–Sharpa zero-shot 真机 FMB/dish；触觉 8/10 vs 纯视觉 3/10；代码 Coming soon。"
+summary: "ADEPT（arXiv:2608.19182，NVIDIA/密歇根）：16 primitive reposing RL 预训练 + BC/critic-warmup/conservative PPO 后训练 + 两阶段 vision distill；Kuka–Allegro 与 Flexiv–Sharpa zero-shot 真机 FMB/dish；触觉 8/10 vs 纯视觉 3/10；Dex 1.0.0 已提供仿真插入配方。"
 ---
 
 # ADEPT：灵巧操作 RL 预训练与后训练
@@ -57,7 +57,7 @@ summary: "ADEPT（arXiv:2608.19182，NVIDIA/密歇根）：16 primitive reposing
 | **预训练** | 16 primitive shapes；ADR + PBT；reaching→grasp→lift→reorient→transport→repose |
 | **下游** | FMB star / square-round peg insertion；dish-rack placement |
 | **低层** | Joint-space **Geometric Fabric**（全 Cspace，非 PCA  grasp 子空间） |
-| **开源** | **待发布**（截至 **2026-08-22** [项目页 Code → Coming soon](https://adept-dexterity.github.io/)） |
+| **开源** | [Dex 1.0.0 公开仿真配方](./nvidia-dex.md)，不含论文真机路径 |
 
 ## 核心原理
 
@@ -97,7 +97,7 @@ Flexiv Student 额外融合五指 TacMap depth + binary contact + SaTA-style FiL
 
 ## 源码运行时序图
 
-**不适用** — 截至入库日（2026-08-21）项目页 **Code Coming soon**，无官方 GitHub。若开源，预期路径：`pre_train`（primitives + fabric + PBT）→ `post_train`（FMB/dish task）→ DAgger distill → 真机 fabric 接口部署。
+公开的 [Dex 配方与运行时序](./nvidia-dex.md#工程实践)覆盖仿真的 reposing → FMB 插入教师 → 视觉或视触觉学生。仓库没有论文真机驱动链，也未确立论文实验原始源码版本。
 
 ## 工程实践
 
@@ -153,7 +153,7 @@ Flexiv Student 额外融合五指 TacMap depth + binary contact + SaTA-style FiL
 4. **Beyond pretrain coverage** — dish 任务说明 post-train 可学 **qualitatively new** grasp（flip-regrasp），不只 refine 已有模式。
 5. **Fabric** — full Cspace 暴露完整 kinematic dexterity，sim-real 共享低层。
 6. **触觉** — Flexiv 上 **8/10 vs 3/10**；部署 contact-rich 任务应默认 visuo-tactile。
-7. **开源** — 截至 2026-08-22 **Coming soon**；工程复现需等 NVIDIA 发布 sim 栈。
+7. **开源** — Dex 1.0.0 已公开维护版仿真配方；论文原始实验与真机复现仍需另行验证。
 
 ## 与其他工作对比
 

@@ -3,12 +3,17 @@ type: entity
 project_id: dexscale
 arxiv: "2612.04162"
 project: https://dex-scale-framework.github.io/
-tags: [paper, nvidia, reinforcement-learning, distributed-training, humanoid]
+code: https://github.com/NVlabs/DexScale
+repository_owner: NVlabs
+tags: [paper, repo, nvidia, reinforcement-learning, distributed-training, humanoid]
 status: complete
-updated: 2026-12-16
+updated: 2026-12-17
 summary: "把强化学习的仿真采样、GPU 经验缓存和学习器拆分为各自可编辑和扩缩容的组件。"
-original: ../../sources/papers/dexscale_arxiv_2612_04162.md
+original:
+  - ../../sources/papers/dexscale_arxiv_2612_04162.md
+  - ../../sources/repos/dexscale-v1.md
 sources:
+  - ../../sources/repos/dexscale-v1.md
   - ../../sources/papers/dexscale_arxiv_2612_04162.md
 related:
   - ../methods/reinforcement-learning.md
@@ -67,7 +72,18 @@ flowchart LR
 
 ## 源码运行时序图
 
-**不适用**：2026-12-16 复核，官方项目页仍将训练代码标为待发布。公开的 [项目页仓库](https://github.com/dex-scale-framework/dex-scale-framework.github.io/tree/a68440a073f71a4754f24a3027bcd12ae3a7bac9) 只包含网站、演示媒体和论文 PDF；网页回放脚本不是训练框架。
+2026-12-17 已核对 [官方发布源码](https://github.com/NVlabs/DexScale/blob/333a34ff0a60efd3ba37654d364e2381f994e14f/src/dex_scale/runners/rollout.py)与[学习器入口](https://github.com/NVlabs/DexScale/blob/333a34ff0a60efd3ba37654d364e2381f994e14f/src/dex_scale/runners/learner.py)，下图来自静态核对。
+
+```mermaid
+sequenceDiagram
+    participant A as rollout runner
+    participant B as GPU replay
+    participant C as learner runner
+    A->>B: 发布已采集轨迹
+    B->>C: 读取经验并更新策略
+    C-->>A: 返回执行状态或更新结果
+```
+
 
 ## 工程实践
 
@@ -75,7 +91,7 @@ flowchart LR
 
 ## 局限与风险
 
-[技能演示](https://dex-scale-framework.github.io/#skills)是仿真结果，作者说明未用示范或离线训练数据，部分技能承接较早学到的策略；这不等于所有技能从零训练，也不证明一个多技能真机策略。论文未证明无限持续学习而不遗忘，项目页当时仍标源码待发布，未验证可运行实现、权重或数据。因此流程图是论文系统设计，不是已跑通的源码时序。
+[技能演示](https://dex-scale-framework.github.io/#skills)是仿真结果，作者说明未用示范或离线训练数据，部分技能承接较早学到的策略；这不等于所有技能从零训练，也不证明一个多技能真机策略。论文未证明无限持续学习而不遗忘，训练源码现已发布；本次未实跑，也未验证论文策略权重或 rollout 数据。发布许可限 NVIDIA 处理器上的非商业研究或评估。
 
 ## 结论
 
@@ -85,6 +101,8 @@ DexScale 给出如何持续运行并修改大型 RL 实验的架构；最有辨�
 
 - [强化学习](../methods/reinforcement-learning.md) · [PPO](../methods/ppo.md)
 - [智能体规划与反馈](../methods/agent-planning-feedback.md) · [人形机器人运动](../tasks/humanoid-locomotion.md)
+
+- [DexRL](./nvidia-dexrl.md) 提供算法与经验契约；[Dex](./nvidia-dex.md) 提供灵巧任务。
 
 ## 参考来源
 

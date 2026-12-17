@@ -667,3 +667,11 @@ Manipulation 不是单个「抓取策略」，而是感知 → 抓取 → 接触
 - [Eden：Genesis 任务配置与训练部署框架](../entities/eden-embodied-ai-nexus.md) — 将操作任务定义、并行训练和 sim2sim 接通。
 - [Hebbian RUA：工具化机械臂智能体](../entities/hebbian-rua.md) — 把模型决策与实时执行和安全检查分层。
 - [SO-ARM102：开源领从机械臂](../entities/so-arm102-robonine.md) — LeRobot 演示采集和硬件/夹爪选型入口。
+
+
+## NVIDIA Dex 灵巧操作工具链
+
+- [Dex](../entities/nvidia-dex.md) 组合任务并训练教师与感知学生；仓库内运行部署接仿真 plant。
+- [DexRL](../entities/nvidia-dexrl.md) 定义策略、学习算法与回放，[DexScale](../entities/paper-dexscale.md) 可将采集、节点本地 GPU 经验与学习解耦。
+- [Fabrics](../entities/nvidia-fabrics.md) 负责几何控制层。控制器设计不等于整机安全认证。
+- [ADEPT](../entities/paper-adept-dexterity.md) 的历史真机结果，与 Dex 发布的 FMB 仿真训练配方分开看。
