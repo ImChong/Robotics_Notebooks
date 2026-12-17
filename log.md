@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-17] ingest | 收录 HERON-WorldRUA 官方榜单、空仓状态与 InnerLoop 适配器
+
 ## [2026-12-17] ingest | 收录 Hyper-INRs 论文与组件源码，补充玉衡公开权重文件与体积
 
 ## [2026-12-17] ingest | 直接收录 Ora 官方主页的动作块、时延和 RL 评测说明
