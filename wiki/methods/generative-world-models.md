@@ -557,6 +557,10 @@ sequenceDiagram
 
 ## 关联页面
 
+- [SAGE-DEXMAN：用三维点流和手部运动学约束灵巧手 WAM](../entities/paper-sage-dexman.md)
+
+- [ROLL-JEPA：分段潜空间预测训练操作策略](../entities/project-roll-jepa.md)
+
 - [JAM](../entities/paper-jam.md)：在共享潜在状态上同时学习动作生成与状态转移。
 
 - [GenLPO](../entities/paper-genlpo.md)：从多视角驾驶生成误差构造局部偏好对，后训练世界模型。
