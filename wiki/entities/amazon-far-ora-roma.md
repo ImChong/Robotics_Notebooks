@@ -6,7 +6,7 @@ code: https://github.com/amazon-far/Ora
 repository_owner: amazon-far
 tags: [repo, robot-policy, bimanual-manipulation, action-token, long-context]
 status: complete
-updated: 2026-12-16
+updated: 2026-12-17
 original:
   - ../../sources/repos/amazon-far-ora-roma.md
 sources:
@@ -79,6 +79,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [FAR-1 Manipulation](amazon-far-1-manipulation.md)：2026-12-16 公告所述的操作头依然走连续 flow；离散动作是后续计划，不能把 FAR-1 的扫码结果归给 Ora。
+
 - [机器人策略学习](../methods/robot-policy-learning.md)
 - [双臂操作](../tasks/bimanual-manipulation.md)
 - [RoMA-27B](paper-roma-vlm-policy.md)
@@ -89,5 +91,7 @@ sequenceDiagram
 - [固定快照与核查范围](../../sources/repos/amazon-far-ora-roma.md)。
 
 ## 推荐继续阅读
+
+待读：[Ora 官方主页](https://ora-omni.github.io/)。先看长任务里什么时候输出推理、什么时候输出动作，再回到代码对照动作块提交与下一帧采样。
 
 先对照官方 playground 的 `lockstep` 与实机时钟，再读 StationServer 的块开始采样、排队和执行完成回传。

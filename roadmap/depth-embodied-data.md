@@ -256,6 +256,8 @@ flowchart LR
 
 ## Stage 5 配比、缩放律与数据飞轮：从"攒数据"到"数据会自己长"
 
+- [FAR-1 Manipulation](../wiki/entities/amazon-far-1-manipulation.md)：两轮规模预训练之间做中训练单变量消融，并用实物闭环评测决定保留项。
+
 ### 前置知识
 - Stage 0–4 内容
 - 了解 [具身规模法则](../wiki/concepts/embodied-scaling-laws.md) 的基本读法

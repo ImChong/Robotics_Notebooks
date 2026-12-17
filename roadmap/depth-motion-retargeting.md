@@ -284,6 +284,9 @@ flowchart LR
 
 ## Stage 5 下游闭环：重定向产物怎么进入训练与遥操作
 
+- [Human, Meta-Human, Humanoid](../wiki/entities/paper-human-meta-human-humanoid.md)：接触重定向后追加动力学与接触、步态验收。
+- [Persim Labs Human2Sim](../wiki/entities/persim-labs-human2sim.md)：重定向给仿真提供动作先验，真机反馈用于校准而非直接训练策略。
+
 **重定向不是终点：产物要经得起全身跟踪训练与实时遥操作的检验。**
 
 ### 前置知识
