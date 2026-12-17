@@ -8,8 +8,10 @@ tags: [repo, robot-policy, bimanual-manipulation, action-token, long-context]
 status: complete
 updated: 2026-12-17
 original:
+  - ../../sources/sites/amazon-far-ora.md
   - ../../sources/repos/amazon-far-ora-roma.md
 sources:
+  - ../../sources/sites/amazon-far-ora.md
   - ../../sources/repos/amazon-far-ora-roma.md
 related:
   - ../methods/robot-policy-learning.md
@@ -45,6 +47,18 @@ flowchart LR
     D --> E["双臂执行与观测采样"]
     E --> A
 ```
+
+## 官方技术说明：模型每次读什么、输出什么
+
+- 每个约 167 ms 的决策周期（约 6 Hz）读取三路相机、20 维本体观测与新指令。首个输出 token 决定开始文本推理、生成动作块或结束回合。
+- 一个动作块用五个离散 token 表示，冻结的 12.6M 参数 FSQ 解码器联合还原五步双臂动作；每步共 20 个连续量（每臂相对平移 3、旋转表示 6、夹爪 1）。观测时刻为 t，动作块瞄准 30 Hz 时序的 t+5 至 t+9；块内各步都以 t 时刻实测末端位姿为锚点。**动作 token 不是逐关节角，也不是一个 token 对应一帧动作。**
+- 例行观测及动作从全注意力 KV 缓存淘汰，指令、纠正和推理轮次及其触发观测则保留；Gated DeltaNet 的循环状态仍经过所有轮次。百万 token 指整个回合流，不表示百万 token 都同时保留在全注意力 KV 中。
+
+## 实验与评测
+
+- 官网同初态对照：29 项 ABC 仿真、每项 20 个固定起点，强化学习前后 **263/580（45.3%）→421/580（72.6%）**；104 项仿真总体是 20.2%→46.3%。另报 FP8 400/580（69.0%），不可与主结果混用，也不是室外或真机成功率。
+- 单请求延迟图：NVIDIA B200、TensorRT-LLM BF16 + DFlash2，五 token 动作块中位数 **58.6 ms**（72 次，包含观测预填充），中途推理文本的解码中位数 **78.8 ms**（54 次，预填充后开始计时）。两者统计区间不同，不是电机端到端延迟。
+- 终点奖励要求一直保持目标到回合结束；作者观察到强化学习后模型倾向保持不动而非主动结束。任务验收应另计停止可靠性与过期动作。
 
 ## 工程实践
 
@@ -88,10 +102,11 @@ sequenceDiagram
 ## 参考来源
 
 - [官方 GitHub](https://github.com/amazon-far/Ora) · [检查点](https://huggingface.co/collections/Amazon-FAR/ora-6b20afcb4bc1fc17457e350c) · [官方演示入口](https://huggingface.co/spaces/Amazon-FAR/Ora)。
+- [作者主页正文与评测核查](../../sources/sites/amazon-far-ora.md)。
 - [固定快照与核查范围](../../sources/repos/amazon-far-ora-roma.md)。
 
 ## 推荐继续阅读
 
-待读：[Ora 官方主页](https://ora-omni.github.io/)。先看长任务里什么时候输出推理、什么时候输出动作，再回到代码对照动作块提交与下一帧采样。
+[Ora 官方技术说明](https://ora-omni.github.io/#approach)。先看长任务里什么时候输出推理、什么时候输出动作，再回到代码对照动作块提交与下一帧采样。
 
 先对照官方 playground 的 `lockstep` 与实机时钟，再读 StationServer 的块开始采样、排队和执行完成回传。
