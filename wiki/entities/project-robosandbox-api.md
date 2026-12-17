@@ -13,6 +13,7 @@ sources:
 related:
   - ../methods/robot-simulation-integration.md
   - ../methods/robot-software-integration.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../entities/robodojo.md
   - ../entities/robotwin.md
 summary: "WondayAI 的 Apache-2.0 Python SDK，通过同一会话接口接入本地环境、WebSocket RPC 或 Docker；提供 RoboDojo、RoboTwin 适配器和 WonderSim 录制动作回放。"
@@ -95,6 +96,7 @@ sequenceDiagram
 
 - [机器人仿真集成](../methods/robot-simulation-integration.md)
 - [机器人软件集成](../methods/robot-software-integration.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 统一仿真评测的会话与 RPC 调用契约，同时保持各基准的坐标系、动作语义与评分独立。
 - [RoboDojo](robodojo.md)
 - [RoboTwin](robotwin.md)
 

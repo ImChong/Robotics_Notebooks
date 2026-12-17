@@ -12,6 +12,7 @@ sources:
 related:
   - ../tasks/vision-language-navigation.md
   - ../methods/ai-benchmark-evaluation.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./paper-rcl-2507-05240-streamvln-streaming-vision-and-language-navigati.md
 ---
 
@@ -89,6 +90,7 @@ NavTrust 等指令改写通常保留预期路线，测试同义改写下是否�
 
 - [视觉语言导航](../tasks/vision-language-navigation.md)
 - [AI 基准评测](../methods/ai-benchmark-evaluation.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 在分叉口固定观测与历史以诊断指令–动作绑定，避免用整回合到站率掩盖局部指令忽略。
 
 ## 推荐继续阅读
 
