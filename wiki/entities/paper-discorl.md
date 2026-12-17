@@ -4,7 +4,7 @@ type: entity
 tags: [rl, meta-learning, algorithm-discovery, google-deepmind]
 status: complete
 created: 2026-10-12
-updated: 2026-12-15
+updated: 2026-12-17
 project_id: discorl
 doi: "10.1038/s41586-025-09761-x"
 venue: "Nature 2025"

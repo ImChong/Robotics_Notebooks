@@ -2,6 +2,7 @@
 type: entity
 status: complete
 project_id: genmo-mochi-2
+venue: "Genmo Technical Report (2026-12-14)"
 project: https://www.genmo.ai/blog/mochi2
 updated: '2026-12-17'
 tags:
@@ -89,6 +90,11 @@ flowchart LR
 | YAM 动作条件模拟 | 40 个留出回合，120 秒处末端误差中位数 1.2 cm；无动作条件 22.7 cm | 从生成视频用动作头估计末端位置，与实录对比；不是真机跟踪误差 |
 | WorldJudge | 9 个公开对比模型中首位，1154.2 Elo | 作者组织的匿名视频比较，不是机器人任务成功率 |
 | 想象内策略改进 | MolmoAct2 由 45% 到 55% | 是 40 任务的想象评测，经模型判断，未据此验证实机提升 |
+
+## 与其他工作对比
+
+- **对比 [Fast-WAM](./paper-fast-wam.md)**：Fast-WAM 关注测试期是否需要显式生成未来视频；Mochi 2 保留同一 45B 稀疏因果视频主干，同时支持给动作生成视频（Simulate）与从预测潜特征直接解码动作（Act），无需先渲染 RGB 再做动作识别。
+- **对比视频生成与策略微调范式**：在 WorldJudge 匿名视频对比中位居 9 个公开对比模型首位（1154.2 Elo），且在 40 任务的想象评测中将 MolmoAct2 从 45% 提升至 55%，但后者经模型判断而非实机复测。
 
 ## 局限与风险
 

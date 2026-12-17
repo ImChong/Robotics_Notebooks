@@ -4,6 +4,7 @@ project_id: holoagent-1
 tags: [paper, agentic-robotics, navigation, manipulation, multi-robot]
 status: complete
 updated: 2026-12-16
+venue: "Horizon Robotics Technical Report"
 project: https://horizonrobotics.github.io/robot_lab/holoagent_1/
 original: ../../sources/papers/holoagent-1-technical-report.md
 sources:

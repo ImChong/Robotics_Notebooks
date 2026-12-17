@@ -2,6 +2,7 @@
 type: entity
 status: complete
 project_id: physical-intelligence-pi1
+venue: "Physical Intelligence Technical Report (2026-12)"
 project: https://www.pi.website/blog/pi1
 updated: '2026-12-17'
 tags: [paper, vla, manipulation, physical-intelligence]
@@ -79,6 +80,11 @@ flowchart LR
 | 吞吐量 | π₁ 30.6、π₀.₇ 9.9 次成功/小时 | 墙钟计时同时体现动作速度和通过任务的能力；不是每小时推理次数 |
 | 未见本体迁移 | 仿真 8 种新本体；实机 Dexmate Vega-1P 与 FANUC CRX-30iA 在简单操作中平均任务进度均超过 90% | 真机每方法/平台/任务按报告用 10 次；任务进度非成功率，不能外推到长程灵巧任务 |
 | 超长专用任务 | 做菜、洗衣归位、线束、制造备料等 | 含任务家族或任务级微调，与前述通用评测及零样本迁移是不同证据 |
+
+## 与其他工作对比
+
+- **对比 [π₀.₇](../methods/pi07-policy.md) 与 π₀.₅**：在以专家遥操时长衡量的物理任务时域上（约 50% 任务进度处拟合），π₁ 达到 6 分 53 秒，对比 π₀.₇ 的 39 秒与 π₀.₅ 的 8 秒；吞吐量上 π₁ 为 30.6 次成功/小时，对比 π₀.₇ 为 9.9 次成功/小时。
+- **对比基于现成 VLM 的 VLA 改造路径**：π₁ 不直接采用 Qwen3-VL，而是以 Qwen3 8B 纯语言模型初始化并从头训练 ViT，在多模态预训练阶段即联合引入动作与未来视频潜变量监督。
 
 ## 局限与风险
 

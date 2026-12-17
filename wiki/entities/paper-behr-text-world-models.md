@@ -19,6 +19,7 @@ related:
   - ../methods/generative-world-models.md
   - ../methods/embodied-agent-benchmarking.md
   - ./paper-worldtruth.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../../roadmap/depth-agentic-robotics.md
 original:
   - ../../sources/papers/behr-text-world-models.md
@@ -119,6 +120,12 @@ sequenceDiagram
 | TextWorld 代理评测，Qwen3-0.6B，表 5 | WM-only 假阳性 85/200 → 19/200 | 表 5 对比 WM 与 Real 标签；不要与表 3 的 W2R 成功率混算 |
 | WebShop 前瞻，Qwen3-8B，表 6 | 无前瞻 14.5%；W2W 前瞻 24.0%；BehR 前瞻 25.5% | 主要增益来自加前瞻；同协议更换世界模型多 1.5 个百分点 |
 
+## 与其他工作对比
+
+- **对比文本重叠指标（F1 / EM）**：表 1 诊断显示，F1 重叠给「删除无关项」打 0.803、给「删除目标」打 0.961，将决策致命错误排在更轻位置；BehR 分别给出 0.763 与 0.100，优先保留会改变下一步动作的信息。
+- **对比 Word2World（W2W）**：BehR 从 W2W 的监督微调权重起步，在 WebShop（Qwen2.5-7B 世界模型 / Qwen3-8B 评测智能体）将 CR_pw 从 0.345 提至 0.483（W2R 成功率 12.0% → 13.5%）；在 WebShop 前瞻设置中，同协议下 BehR（25.5%）比 W2W（24.0%）高 1.5 个百分点。
+- **对比 [WorldTruth](./paper-worldtruth.md)**：二者均检验世界模型是否保真地支撑下游决策与失败复现，BehR 聚焦文本交互环境的 Real/WM/W2R 成对动作回放，WorldTruth 面向物理操作失败场景。
+
 ## 结论
 
 这篇论文最值得复用的是区分「模拟看起来对」和「模拟导出的决策在原环境仍然有效」。
@@ -144,6 +151,7 @@ sequenceDiagram
 - [生成式世界模型：评测与虚实校准](../methods/generative-world-models.md)
 - [具身智能体评测方法](../methods/embodied-agent-benchmarking.md) — 将原环境执行与动作回放配对的思路用于验收设计，并保留独立的真机成功判据。
 - [WorldTruth：检验操作失败能否被保留](./paper-worldtruth.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 区分世界模型交互（WM）与原环境成对回放（W2R）的评测口径。
 - [Agentic Robotics 纵深路线：公平归因评测](../../roadmap/depth-agentic-robotics.md)
 
 ## 参考来源
