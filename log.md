@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-17] ingest | 收录 Ani4D 单目骨骼动画与 PdfCraft 文档工具，区分动画重建和机器人重定向。
+
 ## [2026-12-17] ingest | 收录 KV-SLAM 单目稠密建图与性能口径
 
 ## [2026-12-17] ingest | 核对 NVIDIA Dex 四库源码、ADEPT 仿真边界与许可
