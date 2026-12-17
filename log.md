@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-17] ingest | 收录 AnyMotion 统一轨迹编译、闭环跟踪和浏览器仿真
+
 ## [2026-12-17] ingest | 收录 Optimist：跨本体双臂操作的世界动作价值模型
 
 ## [2026-12-17] ingest | 收录 HERON-WorldRUA 官方榜单、空仓状态与 InnerLoop 适配器
