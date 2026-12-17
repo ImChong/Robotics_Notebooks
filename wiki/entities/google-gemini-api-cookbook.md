@@ -1,5 +1,6 @@
 ---
 type: entity
+repository_owner: google-gemini
 project_id: google-gemini-api-cookbook
 title_en: "Gemini API Cookbook"
 code: https://github.com/google-gemini/cookbook

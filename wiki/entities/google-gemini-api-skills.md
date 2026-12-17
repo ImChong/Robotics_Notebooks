@@ -1,5 +1,6 @@
 ---
 type: entity
+repository_owner: google-gemini
 project_id: google-gemini-api-skills
 title_en: "Gemini API Skills"
 code: https://github.com/google-gemini/gemini-skills

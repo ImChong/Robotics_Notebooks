@@ -1,5 +1,6 @@
 ---
 type: entity
+repository_owner: google
 project_id: google-langextract
 title_en: "LangExtract"
 code: https://github.com/google/langextract

@@ -1,5 +1,6 @@
 ---
 type: entity
+repository_owner: google-labs-code
 project_id: google-stitch-skills
 title_en: "Stitch Design Skills"
 code: https://github.com/google-labs-code/stitch-skills

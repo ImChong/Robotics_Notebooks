@@ -1,5 +1,6 @@
 ---
 type: entity
+repository_owner: googleapis
 project_id: google-mcp-toolbox-for-databases
 title_en: "MCP Toolbox for Databases"
 code: https://github.com/googleapis/mcp-toolbox

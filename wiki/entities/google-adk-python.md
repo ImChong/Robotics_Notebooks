@@ -1,5 +1,6 @@
 ---
 type: entity
+repository_owner: google
 project_id: google-adk-python
 title_en: "Agent Development Kit for Python"
 code: https://github.com/google/adk-python

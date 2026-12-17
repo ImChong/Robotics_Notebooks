@@ -1,5 +1,6 @@
 ---
 type: entity
+repository_owner: google
 project_id: google-agents-cli
 title_en: "Agents CLI"
 code: https://github.com/google/agents-cli

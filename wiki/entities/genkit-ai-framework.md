@@ -1,5 +1,6 @@
 ---
 type: entity
+repository_owner: genkit-ai
 project_id: genkit-ai-framework
 title_en: "Genkit"
 code: https://github.com/genkit-ai/genkit

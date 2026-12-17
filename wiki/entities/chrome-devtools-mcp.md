@@ -1,5 +1,6 @@
 ---
 type: entity
+repository_owner: ChromeDevTools
 project_id: chrome-devtools-mcp
 title_en: "Chrome DevTools MCP"
 code: https://github.com/ChromeDevTools/chrome-devtools-mcp

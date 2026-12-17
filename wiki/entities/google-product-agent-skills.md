@@ -1,5 +1,6 @@
 ---
 type: entity
+repository_owner: google
 project_id: google-product-agent-skills
 title_en: "Google Agent Skills"
 code: https://github.com/google/skills

@@ -1,5 +1,6 @@
 ---
 type: entity
+repository_owner: google-gemini
 project_id: google-gemini-api-cli
 title_en: "Gemini API CLI"
 code: https://github.com/google-gemini/gemini-api-cli
