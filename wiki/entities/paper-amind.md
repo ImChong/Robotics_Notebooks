@@ -1,5 +1,6 @@
 ---
 type: entity
+project_id: amind
 arxiv: "2612.24836"
 project: https://artificer-ai-lab.github.io/AMiND/
 tags: [paper, robotics, robot-learning]
@@ -36,6 +37,8 @@ summary: "把过去看见的关键图像细节交给动作专家，而不只在�
 ## 核心机制
 
 智能体用外部文本记忆维护阶段、按观察校验前一步是否成功；每个动作块前把文本进度、历史关键帧的视觉 KV 和当前画面的区域标记写进工作记忆，动作专家通过原生注意力读取。
+
+真机验证另计：ARX 双臂 Press 20/20、Cover 18/20，对照 Fast-WAM 分别为 0/20、2/20。附录 D 中，WAM 部分相对 165 ms 基线多 22 ms，但计入智能体等待后，仿真平均额外开销为每动作块 220 ms；这两种数字不等同于真机端到端时延。工作记忆最多保留三个关键帧。
 
 ```mermaid
 flowchart LR

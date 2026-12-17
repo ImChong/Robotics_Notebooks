@@ -1,5 +1,6 @@
 ---
 type: entity
+project_id: reset-vla-failure-detection
 arxiv: "2612.24820"
 tags: [paper, robotics, robot-learning]
 status: complete
@@ -35,6 +36,8 @@ summary: "在机器人还来得及纠错时，利用动作块连续偏离发出�
 ## 核心机制
 
 从 VLA 相邻动作块提取顺序相关的相对特征，用回合级成败监督学习因果证据。在线用可自重置的 SR 统计量累积证据，以跨任务校准的固定阈值触发 RUA 闭环接管。
+
+表 1 中七组 20,500 个回合的默认误报率（FPR）12.7%、时间加权准确率（TWA）69.6%；更严格阈值为 5.9% 与 67.6%。表 3 的 LIBERO-10 成对告警子集：MiniMax-M4 为 10/50→23/50，DeepSeek 为 14/66→26/66，门关闭任务反而退步。不是未经选择的总体成功率，也不是真机部署。
 
 ```mermaid
 flowchart LR

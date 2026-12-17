@@ -1,5 +1,6 @@
 ---
 type: entity
+project_id: robotouch
 arxiv: "2612.24575"
 project: https://yanglei18.github.io/RoboTouch-Project/
 code: https://github.com/yanglei18/RoboTouch
@@ -37,6 +38,8 @@ summary: "在物理任务不变的条件下，将触觉观测故障注入闭环�
 ## 核心机制
 
 用可用性、保真度、时间完整性和上下文一致性四类组织 14 种故障，只改策略接收的触觉流，保留视觉及物理环境。用配对条件区分正常触觉、故障触觉及无触觉。
+
+附录 A 区分覆盖与可比性：29 个模型—任务配对，每个配对以相同初始种子做正常与 14 个故障条件、各 100 回合，406 只计故障条件。四种模型真正共有的是五项任务。每类故障只采用一个强度，不代表故障在真实部署的发生概率。
 
 ```mermaid
 flowchart LR

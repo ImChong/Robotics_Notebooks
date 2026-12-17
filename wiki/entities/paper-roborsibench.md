@@ -1,5 +1,6 @@
 ---
 type: entity
+project_id: roborsibench
 arxiv: "2612.25122"
 project: https://scalelab-evolve.github.io/roborsibench.github.io/
 tags: [paper, robotics, robot-learning]
@@ -36,6 +37,8 @@ summary: "把允许反复试错的练习与只能一次作答的考试分离。"
 ## 核心机制
 
 30 项仿真任务采用课程与技能依赖组织。练习可重置但有控制步数预算；冻结带版本的经验，考试用冻结产物在单次试验中执行，然后比较零样本、直接练习和 DAG 技能迁移。
+
+15 项盲测目标、每项五个留出种子：DAG 转移使 EmbodiedEvo 和 RPent 的自主成功率各提升 5.3 个百分点；表 9 同时出现负迁移。表 10 的 Supermarket B3 从 4.0 提升到 46.4 进度点，但仍 0/5 完成。附录 A/B 提供关键帧和任务依赖；DAG 可累积多项前置练习的预算，不能解释为等预算优势。
 
 ```mermaid
 flowchart LR

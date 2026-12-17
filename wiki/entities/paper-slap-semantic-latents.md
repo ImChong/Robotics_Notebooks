@@ -1,5 +1,6 @@
 ---
 type: entity
+project_id: slap-semantic-latents
 arxiv: "2612.24777"
 tags: [paper, robotics, robot-learning]
 status: complete
@@ -34,7 +35,7 @@ summary: "用一次前向预测未来的语义特征，从中间层读取动作�
 
 ## 核心机制
 
-从视频预训练初始化；后训练用一次前向回归未来的 DINO 语义特征，动作专家读取主干中间层 KV 来去噪动作。它不是将预测像素视频交给另一个规划器。
+LIBERO-Plus：SLAP 80.8%，有机器人预训练的 Flex-π Joint 80.9%；作者报告前者所用机器人数据约为后者的 1/50、推理速度约为 2.2 倍。这里的 2.2 倍是速度，不是成功率。在四项真机任务（每项 30 条示范）的另一组对照中，SLAP 在分布内／分布外为 95.0%／87.5%，π0.5 为 85.0%／58.8%。附录 B 的 RoboTwin 给出总成功率 90.0%，不是真机指标。
 
 ```mermaid
 flowchart LR
