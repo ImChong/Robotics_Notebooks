@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-17] ingest | 补录 Amazon FAR-1 Manipulation 官方团队贡献附件，沿用现有节点。
+
 ## [2026-12-17] ingest | 收录 ActiveMoMa 验证式主动恢复与公开代码、权重、数据。
 
 ## [2026-12-17] ingest | 收录同济 MIAS 双旋转相对位姿论文，区分纯旋转、平移方向和尺度。
