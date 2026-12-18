@@ -4,7 +4,7 @@ project_id: slap-semantic-latents
 arxiv: "2612.24777"
 tags: [paper, robotics, robot-learning]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 original:
   - ../../sources/papers/slap-semantic-latents-arxiv-2612-24777.md
 sources:
@@ -45,6 +45,10 @@ flowchart LR
 ## 实验与评测
 
 论文在 LIBERO-Plus 与 Flex-π Joint 比较，报告两倍以上表现、约五十分之一的训练数据口径；真机为每任务 30 条示范的另一组实验，与 π0.5 比较时分布外条件优势更明显。
+
+## 与其他工作对比
+
+在 LIBERO-Plus 强扰动基准（Table 1）上，SLAP 取得 80.8% 总体成功率，优于 Fast-WAM（+10.6 个百分点），并与 Flex-$\pi$（Joint，80.9%）持平；但 OpenVLA（约 97 万条示范）、$\pi_0$（约 1 万小时机器人数据）与 Flex-$\pi$（约 500 小时）均依赖大规模机器人预训练，而 SLAP 未做大规模机器人预训练、机器人数据量约为 Flex-$\pi$ 的 1/50 且推理速度快约 2.2 倍。在四项真机任务（每任务 30 条示范）中，SLAP 分布内/分布外成功率达 95.0%/87.5%，优于 $\pi_{0.5}$ 的 85.0%/58.8%；区别于在后训练阶段继续预测未来像素的 WAM，SLAP 改预测冻结 DINO 语义潜变量，降低了光照与外观干扰。
 
 ## 工程实践
 

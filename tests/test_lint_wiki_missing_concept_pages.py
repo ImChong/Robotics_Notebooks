@@ -381,3 +381,13 @@ def test_mano_concept_page_prevents_flagging(tmp_path, monkeypatch) -> None:
     ]
     results = _run(pages)
     assert results["missing_concept_pages"] == []
+
+
+def test_google_org_name_ignored_as_covered_elsewhere(tmp_path, monkeypatch) -> None:
+    wiki = _setup_wiki(tmp_path, monkeypatch)
+    pages = [
+        _page(wiki, f"p{i}.md", "仓库所有者 `google`（**Google** 工具生态）。")
+        for i in range(lw.MISSING_CONCEPT_PAGE_MIN_PAGES)
+    ]
+    results = _run(pages)
+    assert results["missing_concept_pages"] == []

@@ -7,6 +7,7 @@
 - **类型：** paper / generative-model / vae
 - **arXiv：** <https://arxiv.org/abs/1312.6114> · PDF：<https://arxiv.org/pdf/1312.6114.pdf>
 - **会议：** ICLR 2014
+- **通读：** 已完成
 - **入库日期：** 2026-09-21
 - **一句话说明：** 用 **重参数化技巧** 把变分推断做成可反向传播的编码器–解码器，最大化 ELBO，得到连续可采样的潜空间。
 

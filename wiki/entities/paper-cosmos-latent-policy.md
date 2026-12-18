@@ -5,7 +5,7 @@ arxiv: "2612.23913"
 project: https://zyshan0929.github.io/Cosmos-Latent-Policy/
 tags: [paper, manipulation]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 original:
   - ../../sources/papers/cosmos-latent-policy-arxiv-2612-23913.md
 sources:
@@ -52,6 +52,10 @@ flowchart LR
 - 仿真：LIBERO 99.1%，RoboTwin 2.0 90.8%。LIBERO-Plus 七类扰动平均是 91.5%，其中机器人初始状态扰动为 **88.1%**；直接用 LIBERO 策略对整个 LIBERO-Plus 零样本评估是 84.1%，不是 91.5%。
 - 效率：图 4 在 SimplerEnv 官方步数限制下对比 65.4% 与 64.4%（共享中训练设置）。9B 策略后训练 FLOPs 和等效 GPU 时分别是 16B Cosmos3-Nano 对照的约 1/2.7 和 1/1.9；同 GPU 动作块 240 ms，约为该对照的 1/5，与 Fast-WAM 接近。这不包含全部一次性训练成本，也不是感知到电机的端到端延迟。
 - 真机：UR7e 五项任务每项 50 条训练示范、4 个种子各试 10 次，共 200 次。平均 **81.0%（162/200），π0.5 为 54.5%（109/200）**。
+
+## 与其他工作对比
+
+在标准 LIBERO（Table 1）上，Cosmos-Latent-Policy（99.1%）与主流 VLA/WAM（Xiaomi-Robotics-0 98.9%、LingBot-VA 98.5%、World Guidance 98.5%、π0.5 97.1%）持平；在七类扰动的 LIBERO-Plus 上取得 91.5% 平均成功率（初始状态扰动 88.1%），高于 World Guidance（84.8%）、Motus（83.3%）与 Cosmos3-Nano。在效率上，9B 策略相比 16B Cosmos3-Nano 对照在匹配 SimplerEnv 成功率时后训练 FLOPs 与 GPU 时分别减少约 2.7× 与 1.9×，动作块延迟（240 ms）降至约 1/5（接近部署不生成视频的 Fast-WAM）；UR7e 真机五项任务均值为 81.0%，高于 π0.5 的 54.5%。与推理期仍需预测未来视频的 WAM 相比，该工作把视频生成器只留在第一阶段作为潜空间监督。
 
 ## 源码运行时序图
 

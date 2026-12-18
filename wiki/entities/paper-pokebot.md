@@ -4,7 +4,7 @@ project_id: pokebot
 title_en: "PokeBot: Physics-Ready Digital Twins from a Phone and a Poke"
 tags: [robotics, manipulation]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 arxiv: "2612.25144"
 code: https://github.com/curryabalone/PokeBot-Code
 project: https://poke-it-bot.github.io/
@@ -52,6 +52,10 @@ flowchart LR
 ## 实验与评测
 
 35 个物体及关节部件的 404 次留出推碰中，相对 VLM 猜物性基线，运动预测误差下降 58%–72%；三种本体另有 129 次真机回合。
+
+## 与其他工作对比
+
+在 35 个物体及关节部件的 404 次留出推碰测试中（§4），PokeBot 相对仅凭单帧照片或推碰视频做零样本物性猜测的 VLM 基线，将运动预测误差降低 58%–72%；论文同时对照了仿真器默认资产库与无力传感纯视觉拟合，指出无力拟合在接触激励未知或摩擦–质量耦合时辨识误差更大。区别于只依赖视觉外观猜测物性或需要实验室专用动捕台的方法，PokeBot 通过手机 RGB-D 与低成本力探针同步标定交互参数，并在 3 种机器人本体的 129 次真机推/关门等任务上验证了仿真拟合参数的可迁移性。
 
 ## 源码运行时序图
 

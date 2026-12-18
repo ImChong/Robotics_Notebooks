@@ -6,7 +6,7 @@ project: https://agencodeweb.github.io/
 code: https://github.com/Panda-Shawn/AGenCode
 tags: [paper, agentic-robotics, dexterous-manipulation, humanoid]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 summary: "编程智能体在训练仿真中反复修订非神经闭环策略，冻结代码和参数后，在隔离的留出实例上评估。"
 original: ../../sources/papers/agencode-arxiv-2612-20951.md
 sources:
@@ -58,6 +58,10 @@ flowchart LR
 | Allegro 手内旋转，4,096 留出实例 | 94.4%，HORA 68.4%；平均旋转量较低，平均力矩较高 |
 | G1 仿真 | 跟踪 100%，搬箱 71%，不是与神经基线匹配接口的比较 |
 | xArm7–XHand 真机 | 50 个物体中 48 个在最多三次内抓取成功，不是单次试验成功率；双臂和 LEAP 手内旋转是演示 |
+
+## 与其他工作对比
+
+在同观测与同训练实例的闭环协议下，AGenCode 冻结的非神经代码策略在 XHand 灵巧抓取（18,200 留出实例）达到 98.95% 成功率，高于闭环 PPO（96.92%；开环 TROGrasp++ 为 84.74%，协议不同不直接排序）；在双臂举升（10,140 留出实例）达到 97.19%，高于闭环 PPO（79.42%）；在 Allegro 手内旋转（4,096 留出实例）达到 94.4% 成功率，高于 HORA Stage-1 冻结策略（68.4%），但平均旋转角度更低且平均力矩更高。相比端到端神经策略，AGenCode 将试错开销转移到开发阶段的编程智能体，换取评估期可读、可审计的确定性控制代码，但仍依赖任务包契约与感知前端（如真机抓取使用 SAM 2 分割）。
 
 ## 结论
 

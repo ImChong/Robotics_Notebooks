@@ -5,7 +5,7 @@ arxiv: "2612.23210"
 project: https://cnlintum.github.io/RoboWorld4D/
 tags: [paper, manipulation]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 original:
   - ../../sources/papers/roboworld4d-arxiv-2612-23210.md
 sources:
@@ -51,6 +51,10 @@ flowchart LR
 - 仿真：LIBERO **96.1%**（表 5），ManiSkill3 最优为 **87.2%**（DiT 动作头，100 条示范/任务；DP 动作头 80.7%）。不同基线的示范预算与协议见附录 E。
 - 速度：同 RTX 5090，366 点的预测头约 **25.6 ms**（项目页四舍五入为 26 ms），20 步扩散对照 **509 ms**；连上策略后，论文分别报告 DP 约 **107 ms**、DiT 约 **123 ms**，不能把预测耗时当整条控制链耗时。
 - 真机：Franka FR3 四任务以 10 Hz 执行动作。表 4 中 RoboWorld4D+DP **20/40**，官方 DP **9/40**；换用 DiT 策略时是 **18/40**，DiT 对照 **5/40**。每任务仅 10 次，不能将结果写成不限任务的成功率。
+
+## 与其他工作对比
+
+在 Franka FR3 四项真机操作对比（Table 4，同示范同摆放每任务 10 次）中，RoboWorld4D+DP 达到 50.0%（20/40），高于官方 DP（22.5%，9/40）与 RoboFlow4D+DP（10.0%，4/40）；RoboWorld4D+DiT 达到 45.0%（18/40，平均耗时 28.3 s），高于官方 Dita DiT（12.5%，5/40，77.5 s）与 RoboFlow4D+DiT（17.5%，7/40，47.0 s）。在仿真（Table 5）上取得 LIBERO 96.1% 与 ManiSkill3 87.2%（DiT 动作头），且 366 点一次前向预测约 25.6 ms，显著快于 20 步扩散基线（509 ms）。区别于逐像素视频预测或无刚体耦合的 4D 流方法，RoboWorld4D 用刚体运动耦合保证同物体点轨迹协调。
 
 ## 源码运行时序图
 

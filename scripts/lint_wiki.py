@@ -1108,6 +1108,9 @@ MISSING_CONCEPT_COVERED_ELSEWHERE: set[str] = {
     # 由 entities/nvidia-*.md（Isaac Lab、Jetson、CUDA、GEAR Lab 等）分项承载，
     # 机构不是概念/方法，不建 concepts/nvidia.md。
     "nvidia",
+    # google：机构与 GitHub 组织名（`google` 仓库所有者，由 entities/google-*.md 等
+    # 工具实体页分项承载），机构不是概念/方法，不建 concepts/google.md。
+    "google",
     # sharpa：公司名（灵巧手厂商 Sharpa，论文作者单位与 **Sharpa** 手 / hot3d `sharpa` 本体键），
     # canonical 节点已是 entities/sharpa-robotics.md 与 sharpa-w02-hand.md；与 nvidia 同类
     # 「机构/产品归 entities」，不建 concepts/sharpa.md。

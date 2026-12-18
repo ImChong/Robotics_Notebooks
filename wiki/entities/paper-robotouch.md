@@ -6,7 +6,7 @@ project: https://yanglei18.github.io/RoboTouch-Project/
 code: https://github.com/yanglei18/RoboTouch
 tags: [paper, robotics, robot-learning]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 original:
   - ../../sources/papers/robotouch-arxiv-2612-24575.md
 sources:
@@ -49,6 +49,10 @@ flowchart LR
 ## 实验与评测
 
 8 项操作、4 类模型、406 个模型／任务／故障条件。作者报告平均成功率相对下降 8.5%–41.2%，故障下两类模型低于各自无触觉基线；这里不是下降 8.5–41.2 个百分点。
+
+## 与其他工作对比
+
+与现有视觉触觉操作基准（Table 1）相比，VTDexManip（6 项任务、仿真二值力传感、仅 1 种噪声）、ManiFeel（9 项任务、GelSight R1.5）、UniVTAC（8 项任务、GelSight Mini）与 SoftVTBench（40 项任务、GelSight Mini）均在理想触觉或单一噪声下评测；RoboTouch（8 项任务、GelSight Mini）则是首个专注触觉观测鲁棒性的闭环基准，系统覆盖可用性、保真度、时间完整性与上下文一致性四维共 14 类故障，并通过配对条件将故障表现与无触觉基线直接对照。
 
 ## 工程实践
 

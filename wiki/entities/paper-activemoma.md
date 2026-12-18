@@ -7,7 +7,7 @@ code: https://github.com/Gamma-Robot/ActiveMoMa
 institutions: [gamma-robotics, teleai]
 tags: [paper, mobile-manipulation, agentic-robotics]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 summary: "ActiveMoMa 在学生策略的失败仿真快照上实际执行多个候选，用结果蒸馏重试或重规划、技能参数和新目标。"
 original: ../../sources/papers/activemoma-arxiv-2612-03729.md
 sources:
@@ -64,6 +64,10 @@ flowchart LR
 | 最难 3 项 | 失败后无效调用 8.9 → 5.2 次/回合，约减少 42% | 所有调用或总时长都减少 42% |
 | 仿真推理计时 | 学生 RTX 5090 中位数 1.65 秒/调用，教师在该计时负载下 15.3 秒 | 控制频率、其他显卡性能或所有负载下的倍数 |
 | Astribot S1，附录表 16 | 不可达黄块案例中，学生 3/3 次改抓另一块并放齐，底座 0/3；学生有一次耗尽调用预算 | 大样本真机总体成功率，或每次都提前主动结束 |
+
+## 与其他工作对比
+
+在 BEHAVIOR-1K（6 项任务、120 个未见实例，Table 1）中，ActiveMoMa（72.4% 平均分、最难 3 项 50.6%、1.65 秒/调用）显著高于未核验教师蒸馏（66.4%，最难 3 项 36.4%）、DAgger（64.5%，最难 3 项 33.7%）、OWMM-Agent/AIDA-OWMM 口径 SFT（61.3%，最难 3 项 28.7%）与未微调 Qwen3-VL-8B 基座（51.0%，最难 3 项 13.6%、0.92 秒/调用），并接近 GPT-6 教师（73.4%，最难 3 项 49.1%、15.3 秒/调用）。在 140 状态的决策测试中，ActiveMoMa 对不可恢复/可恢复失败的重规划率为 54%/13%（$J=41$），高于未核验蒸馏（3%/0%，$J=3$）与 DAgger（10%/0%，$J=10$）；相比仅保留成功重试的基线，核验「改换目标/重规划」是拉开最难任务差距的关键。
 
 ## 结论
 

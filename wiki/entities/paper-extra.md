@@ -4,7 +4,7 @@ project_id: extra
 title_en: "Camera is All You Need: Teaching VLA Contact-rich Manipulation without Force Sensors"
 tags: [robotics, manipulation]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 arxiv: "2612.24864"
 original:
   - ../../sources/papers/extra.md
@@ -50,6 +50,10 @@ flowchart LR
 ## 实验与评测
 
 每个策略–任务格为单一训练种子的 20 次真机试验；KUKA iiwa 上四任务平均 π₀.₅ 40.0%→85.0%，UR5e 上同法重新训练后双任务平均 42.5%→82.5%。不是同一组权重跨机器人零样本。
+
+## 与其他工作对比
+
+在双臂 KUKA iiwa 7 四项接触丰富任务（Table 1，每格 20 次试验）上，接入 ExTra 无传感器外力矩估计的 $\pi_{0.5}$ 将平均成功率从 40.0% 提升至 85.0%（`TA-VLA` 65.0% → 85.0%，`FACT (Joint)` 51.3% → 80.0%），高于直接读取真实力/力矩传感器的命令训练基线（`TA-VLA` 实测 65.0%、`FACT (Joint)` 实测 51.3%、`FACT (Wrench)` 实测 47.5%）。在 UR5e（Plug 与 Button）上，ExTra + $\pi_{0.5}$ 达到 82.5%，高于纯 $\pi_{0.5}$（42.5%）、`TA-VLA` 实测（62.5%）与 `FACT (Wrench)` 实测（77.5%）。区别于直接把力信号喂给策略或端到端重训力控 VLA 的方案，ExTra 将接触修正解耦为冻结 VLA 示范到达位置与基于外力矩估计的残差偏移。
 
 ## 源码运行时序图
 

@@ -5,7 +5,7 @@ arxiv: "2612.25122"
 project: https://scalelab-evolve.github.io/roborsibench.github.io/
 tags: [paper, robotics, robot-learning]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 original:
   - ../../sources/papers/roborsibench-arxiv-2612-25122.md
 sources:
@@ -48,6 +48,10 @@ flowchart LR
 ## 实验与评测
 
 论文用 6,000 控制步的练习预算开展自我改进及迁移对照，并在考试侧做细粒度核验；控制步数不是大模型调用次数，也不是训练轨迹条数。
+
+## 与其他工作对比
+
+与现有具身评测基准（Table 1）相比，LIBERO、CALVIN、RoboTwin 2.0、RoboDojo 与 CaP-Bench 主要评估固定或零样本策略，未隔离练习历史与考试评测；EmbodiedCLBench 虽区分学习与测试以衡量组合迁移，但基于离线状态转移图、预渲染视图与离散动作，而非连续物理控制。RoboRSIBench 在连续物理仿真中按技能依赖有向无环图（DAG）组织任务，在匹配留出实例上对比 Zero-Shot、Direct Practice 与 DAG Transfer；在 15 项盲测目标（每项 5 种子）上，DAG 迁移使 EmbodiedEvo 与 RPent 的自主成功率各提升 5.3 个百分点（表 9 亦记录了负迁移案例）。
 
 ## 工程实践
 

@@ -5,6 +5,7 @@ status: complete
 updated: 2026-12-10
 summary: "自编码器学习压缩–重建；VAE 在潜空间上加先验与重参数化，得到可采样的连续表征，是世界模型与运动流形的经典生成底座。"
 related:
+  - ./vae.md
   - ../formalizations/generative-foundations.md
   - ./generative-adversarial-network.md
   - ./diffusion-model.md
@@ -75,6 +76,7 @@ flowchart LR
 
 ## 关联页面
 
+- [变分自编码器（VAE 独立概念页）](./vae.md)
 - [生成式模型基础](../formalizations/generative-foundations.md)
 - [GAN](./generative-adversarial-network.md)
 - [扩散模型](./diffusion-model.md)

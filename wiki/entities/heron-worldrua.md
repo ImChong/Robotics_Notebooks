@@ -5,7 +5,7 @@ code: https://github.com/Noetix-Robotics/HERON-WorldRUA
 repository_owner: Noetix-Robotics
 tags: [repo, robot-use-agent, manipulation, benchmark]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 original:
   - ../../sources/repos/heron-worldrua.md
 sources:
@@ -13,6 +13,7 @@ sources:
 related:
   - ../methods/robot-agent-harness.md
   - ../methods/embodied-agent-benchmarking.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./robodojo.md
   - ./xpolicylab.md
 summary: "HERON-WorldRUA 是 RoboDojo Agent Track 榜单条目，配套公开适配器为 InnerLoop。Noetix 命名仓仍空，成绩来自仿真而非真机。"
@@ -85,6 +86,7 @@ sequenceDiagram
 
 - [机器人智能体执行框架](../methods/robot-agent-harness.md)
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 纳入 RoboDojo Agent Track 榜单条目与规划等待口径对照
 - [RoboDojo](robodojo.md) · [XPolicyLab](xpolicylab.md)
 - [具身评测纵深](../../roadmap/depth-embodied-eval.md)
 
