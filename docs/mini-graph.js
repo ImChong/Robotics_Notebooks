@@ -382,6 +382,7 @@
         nodeG.select('circle')
           .attr('fill-opacity', 0.9)
           .attr('r', nodeRadius);
+        placeLabels();
         return;
       }
       var activeId = activeNode.id;
@@ -418,6 +419,7 @@
           if (neighbors.has(n.id)) return nodeRadius(n) * 1.08;
           return nodeRadius(n);
         });
+      placeLabels();
     }
 
     function applyMiniGraphTheme() {
@@ -433,51 +435,30 @@
       if (previewMode === '2d' && (hoveredNode2d || pinnedNode)) {
         apply2dHoverState(hoveredNode2d || pinnedNode);
       }
-      if (perspCtrl && perspCtrl.isEnabled()) perspCtrl.refreshTheme();
     }
 
-    // 预览仅标出放得下的枢纽。按屏幕坐标避让，缩放后重新选择，详情仍可悬停或轻触查看。
+    var initialScale = 1;
+    var renderLabels;
     function placeLabels() {
-      if (!label || !layoutDone) return;
-      if (document.documentElement.dataset.ui !== 'tech') {
-        label.text(classicLabel).attr('display', null).attr('font-size', '10px').attr('dy', function (d) { return nodeRadius(d) + 11; });
-        return;
-      }
+      if (!renderLabels || !layoutDone || previewMode !== '2d') return;
+      var classic = document.documentElement.dataset.ui === 'classic';
       var view = d3.zoomTransform(miniSvg);
-      var font = W < 430 ? 11 : 13;
-      var occupied = [];
-      var visible = new Map();
-      nodes.toSorted(function (a, b) { return b._degree - a._degree; }).forEach(function (d) {
-        var title = d.label.split(/[（(·]/)[0].trim();
-        if (!title || title.length > 18 || visible.size >= (W < 430 ? 3 : 7)) return;
-        var width = font * (title.replace(/[^\x20-\x7e]/g, 'xx').length * 0.56 + 1);
-        var x = view.applyX(d.x), y = view.applyY(d.y);
-        var radius = nodeRadius(d) * view.k * 0.55;
-        if (x < width / 2 || x > W - width / 2 || y < 0 || y > H) return;
-        for (var sign of [1, -1]) {
-          var cy = y + sign * (radius + font * 0.85);
-          if (cy < 50 || cy > H - 12) continue;
-          if (occupied.some(function (box) {
-            return Math.abs(box.y - cy) < font * 1.6 && Math.abs(box.x - x) < (width + box.width) / 2;
-          })) continue;
-          occupied.push({ x: x, y: cy, width: width });
-          visible.set(d, { title: title, dy: (cy - y + font * 0.35) / view.k });
-          break;
-        }
-      });
-      label.attr('font-size', font / view.k).attr('display', function (d) { return visible.has(d) ? null : 'none'; })
-        .filter(function (d) { return visible.has(d); })
-        .text(function (d) { return visible.get(d).title; })
-        .attr('dy', function (d) { return visible.get(d).dy; });
-      nodeG.filter(function (d) { return visible.has(d); }).raise();
+      renderLabels(view, W, H - (classic ? 54 : 0), initialScale);
+      miniSvg.classList.toggle('is-zoomed', view.k > initialScale * 1.05);
     }
 
     var zoom = d3.zoom().scaleExtent([0.3,4])
-      // 桌面滚轮/拖拽 + 触屏单指平移与双指捏合缩放统一启用
-      .filter(function(ev){ return (!ev.ctrlKey || ev.type === 'wheel') && !ev.button; })
+      .extent(function () { return [[0, 0], [W, H]]; })
+      .filter(function(ev){
+        if (ev.touches) return ev.touches.length > 1 || miniSvg.classList.contains('is-zoomed');
+        return (!ev.ctrlKey || ev.type === 'wheel') && !ev.button;
+      })
       .on('start', function(){ svg.style('cursor', 'grabbing'); })
-      .on('zoom', function(ev){ g.attr('transform', ev.transform); })
-      .on('end', function(){ svg.style('cursor', 'grab'); placeLabels(); });
+      .on('zoom', function(ev){
+        g.attr('transform', ev.transform);
+        placeLabels();
+      })
+      .on('end', function(){ svg.style('cursor', 'grab'); });
     svg.style('cursor', 'grab').call(zoom).on('dblclick.zoom',null);
 
     function verticalStrength() {
@@ -623,15 +604,24 @@
       .attr('fill', function(d){ return nodeFill(d); })
       .attr('fill-opacity', 0.9);
 
-    function classicLabel(d) {
-      return d.label.length > 12 ? d.label.slice(0, 12) + '…' : d.label;
+    nodeG.attr('aria-label', function (d) { return d.label; });
+    label = nodeG.append('text').text(function (d) { return d.label; });
+    if (window.RNPreviewLabels) {
+      renderLabels = window.RNPreviewLabels.createSvg(label, function (d) {
+        var tech = document.documentElement.dataset.ui === 'tech';
+        var active = pinnedNode || hoveredNode2d;
+        var factor = tech ? 0.55 : 1;
+        if (active === d) factor = 1.3 * (tech ? 0.8 : 1);
+        else if (active && previewAdj[active.id]?.has(d.id)) factor *= 1.08;
+        return nodeRadius(d) * factor;
+      }, function (d) {
+        return d === (pinnedNode || hoveredNode2d) ? Infinity :
+          (miniHighlightSet && miniHighlightSet.has(d.id) ? 1e6 : 0) + d._degree;
+      });
+      document.fonts?.ready.then(function () { renderLabels.reset(); placeLabels(); });
+    } else {
+      label.attr('display', 'none');
     }
-    label = nodeG.append('text')
-      .text(classicLabel)
-      .attr('dy', function(d){ return nodeRadius(d)+11; })
-      .attr('text-anchor','middle')
-      .attr('font-size','10px')
-      .attr('pointer-events','none');
 
     // ── 搜索联动：首页搜索框输入时，背景图谱高亮相关节点、其余淡出 ──
     function tokenizeMini(q) {
@@ -642,6 +632,7 @@
     var miniHighlightSet = null;
     function clearHighlight() {
       miniHighlightSet = null;
+      placeLabels();
       nodeG.classed('mini-node-dim', false).classed('mini-node-hit', false);
       line.classed('mini-edge-dim', false);
       if (telemetryLinkageEl) telemetryLinkageEl.hidden = true;
@@ -666,6 +657,7 @@
       // 预览图只含前 50 度数节点，命中可能为空；此时不淡出，避免整图变暗却无高亮的困惑
       if (!hitCount) { clearHighlight(); return; }
       miniHighlightSet = new Set(Object.keys(hitSet));
+      placeLabels();
       nodeG.classed('mini-node-dim', function(d){ return !hitSet[d.id]; });
       nodeG.classed('mini-node-hit', function(d){ return !!hitSet[d.id]; });
       line.classed('mini-edge-dim', function(d){
@@ -696,6 +688,8 @@
 
     var observer = new MutationObserver(function() {
       applyMiniGraphTheme();
+      if (perspCtrl && perspCtrl.isEnabled()) perspCtrl.refreshTheme();
+      if (renderLabels) renderLabels.reset();
       placeLabels();
     });
     observer.observe(document.documentElement, {
@@ -708,7 +702,7 @@
         .attr('x1',function(d){ return d.source.x; }).attr('y1',function(d){ return d.source.y; })
         .attr('x2',function(d){ return d.target.x; }).attr('y2',function(d){ return d.target.y; });
       nodeG.attr('transform', function(d){ return 'translate('+d.x+','+d.y+')'; });
-      if (forceContours === true) placeLabels();
+      placeLabels();
       if (renderContours && !entranceActive && previewMode === '2d') renderContours(forceContours);
     }
 
@@ -767,6 +761,7 @@
       var availW = Math.max(120, W - padX);
       var availH = Math.max(120, H - topPad - botPad);
       var scale = Math.min(2.2, Math.max(0.3, Math.min(availW / spanX, availH / spanY)));
+      initialScale = scale;
       var targetCy = topPad + availH / 2;
       svg.call(zoom.transform, d3.zoomIdentity.translate(W / 2 - scale * cx, targetCy - scale * cy).scale(scale));
       return { cx: cx, cy: cy };
@@ -914,6 +909,7 @@
           nodeCount: nodes.length,
           persist: false,
           usePreviewTerrainHeight: true,
+          adaptivePreviewLabels: true,
           softPeakHighlight: true,
           allowTouchOrbit: true,
           defaultDistance: 1.92,
@@ -1003,7 +999,10 @@
             renderPositions();
           },
           onStateChange: function (st) {
-            previewMode = (st && st.enabled) ? '3d' : '2d';
+            // 旋转也会发出视角更新。仅切换模式时更新按钮和 SVG，避免逐帧重建渲染批次。
+            var mode = st && st.enabled ? '3d' : '2d';
+            if (mode === previewMode) return;
+            previewMode = mode;
             setModeButtons(previewMode);
             applyMiniGraphTheme();
           },

@@ -42,6 +42,7 @@ const OPTIONAL_ASSETS = [
   'wiki-type-labels.js',
   'graph-tooltip.js',
   'graph-node-size.js',
+  'graph-preview-labels.js',
   'graph-force-params.js',
   'graph-perspective.js',
   'graph-terrain-worker.js',
