@@ -145,3 +145,6 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 ## 新增研究入口
 
 - [从 VLM 潜特征定位的实时操作](../entities/paper-robolive-latent2target.md)：把 VLM 的低频推理、连续目标定位和机器人的高频控制分开运行。
+
+- [RobotsHub：从 Skydive 到 Robot Harness](../entities/article-robotshub-skydive-robot-harness.md)：用三重时间尺度解释任务决策、执行与经验更新。
+- [HexaFuture SkyRUA](../entities/skyrua-hexafuture.md) 与 [RoboParty skydive-RUA](../entities/skydive-rua-roboparty.md)：分别核对停表和持续步进仿真的证据边界。
