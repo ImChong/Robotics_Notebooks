@@ -569,6 +569,14 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## 2026-12-18 ingest | RobotsHub RUA 与 Robot Harness
+
+归档 RobotsHub 文章及两个独立 Skydive 机器人实验项目；区分仿真时钟、决策延迟和独立物理验收。
+
+## [2026-12-18] ingest | 收录 WMsysID 世界模型系统辨识与 MK1 两类真机验证。
+
+## [2026-12-18] ingest | 收录第二批机器人评测资料，补齐 Cardea、Sage-DexMan、Ora 和 Real2Sim-Anything。
+
 ## [2026-12-18] ingest | 更新 InterEvolve 原文与公开代码，独立收录 DeltaSR 视频超分。
 
 ## [2026-12-18] ingest | 独立收录 Narcissus 仿真孪生与 SageVLA-D0 高频接触操作。
