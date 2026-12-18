@@ -14,6 +14,7 @@ related:
   - ../methods/imitation-learning.md
   - ../methods/behavior-cloning.md
   - ../overview/shenlan-robot-grasping-manipulation-curriculum.md
+project: https://proceedings.mlr.press/v48/le16.html
 ---
 
 # SIMILE：平滑的顺序模仿学习 / Smooth Imitation Learning for Online Sequence Prediction
@@ -50,6 +51,10 @@ flowchart LR
 ## 评测与对比
 
 优先按上述设置理解证据。此处是原文或公开文档的对照笔记，未独立运行代码、仿真或真机。
+
+## 原文核对与使用边界
+
+虚拟训练标签混合相同时序上的预录专家动作与学习器动作，无需在线专家查询；输出插值为确定性连续动作，不是随机选策略。无时域长度依赖的界要求收缩条件；案例是广播摄像控制。
 
 ## 局限与风险
 

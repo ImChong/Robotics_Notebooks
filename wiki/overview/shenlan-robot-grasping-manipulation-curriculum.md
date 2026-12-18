@@ -86,7 +86,7 @@ flowchart LR
 | 图中主题 | 知识库入口 |
 |---|---|
 | 平面抓取、数据与指标 | 🆕 [平面与空间抓取检测](../methods/planar-vs-spatial-grasp-detection.md) · 🆕 [GG-CNN](../entities/paper-gg-cnn.md) · 🆕 [GR-ConvNet](../entities/paper-gr-convnet.md) · 🆕 [NBMOD](../entities/paper-nbmod.md) |
-| Grasp-Det-Seg | 🆕 [联合实例分割与抓取检测](../methods/joint-grasp-detection-segmentation.md)。截图未列作者或论文全名，归到方法节点，注明同类一手代表而不猜课程对应论文。 |
+| Grasp-Det-Seg | 🆕 [联合实例分割与抓取检测](../methods/joint-grasp-detection-segmentation.md)。作者仓名 grasp_det_seg_cnn 最接近截图标签；节点并列 RGB-only ICRA 原文和深度感知的 BMVC 扩展，不把截图短名当作课程的确切论文引用。 |
 | 6DoF 抓取的管线、数据与度量 | 🆕 [6-DOF GraspNet](../entities/paper-6dof-graspnet.md) · [GraspNet-1Billion](../entities/painode-218-graspnet1billion.md) · [Contact-GraspNet](../entities/painode-214-contactgraspnet.md) · [抓取策略选型](../queries/grasp-policy-selection.md) |
 | 视觉运动策略、料箱杂乱、语言抓取、多指灵巧抓取 | [抓取枢纽](hub-grasp.md) · [扩散策略](../methods/diffusion-policy.md) · [开放词汇部件抓取](../entities/paper-aff-2406-05951-open-vocabulary-part-based-grasping.md) · [DexGraspNet](../entities/paper-rcl-2210-02697-dexgraspnet-a-large-scale-robotic-dexterous-gras.md) |
 
@@ -95,7 +95,7 @@ flowchart LR
 | 图中主题 | 知识库入口 |
 |---|---|
 | 模仿学习、MDP、BC 与数据/评测、闭环偏移 | [模仿学习](../methods/imitation-learning.md) · 🆕 [MDP / POMDP](../concepts/mdp-pomdp.md) · [行为克隆](../methods/behavior-cloning.md) · [闭环 Covariate Shift](../concepts/closed-loop-covariate-shift.md) · [具身测评](../methods/embodied-agent-benchmarking.md) |
-| 交互专家、顺序归约、DAgger、SIMLe、特权老师 | 🆕 [顺序模仿归约](../entities/paper-sequential-reductions.md) · [DAgger](../methods/dagger.md) · 🆕 [SIMILE](../entities/paper-simile.md)（按方法语境匹配图中 SIMLe） · [特权教师与学生](../methods/teacher-student-dagger-training.md) |
+| 交互专家、顺序归约、DAgger、SIMLe、特权老师 | 🆕 [顺序模仿归约](../entities/paper-sequential-reductions.md) · [DAgger](../methods/dagger.md) · 🆕 [SIMILE](../entities/paper-simile.md)（2016，与 [SMILe](../entities/paper-sequential-reductions.md) 2010 不同；截图拼写不足以唯一确定） · [特权教师与学生](../methods/teacher-student-dagger-training.md) |
 | 逆强化学习、序列/生成式模仿、GAIL | [逆强化学习](../methods/inverse-reinforcement-learning.md) · [动作块](../methods/action-chunking.md) · [扩散策略](../methods/diffusion-policy.md) · 🆕 [GAIL](../entities/paper-gail.md) |
 
 ### 第六章：强化学习
@@ -115,7 +115,7 @@ flowchart LR
 | VLA vs VLM/LLM 与视觉运动策略 | [VLA](../methods/vla.md) · [语言模型控制接口](../concepts/llm-robotics-control-interfaces.md) · [规划反馈](../methods/agent-planning-feedback.md) |
 | Transformer 实现/变体、生成模型、VAE、扩散训练 | [Transformer](../concepts/transformer.md) · [Illustrated Transformer](../entities/illustrated-transformer.md) · [ViT](../concepts/vision-transformer.md) · [VAE](../concepts/vae.md) · [Diffusion](../concepts/diffusion-model.md) · 🆕 [DDPM](../entities/paper-ddpm.md) |
 | ACT 架构、序列解码、扩散策略与训练/推理 | [ACT](../entities/paper-act.md) · [动作块与时间集成](../methods/action-chunking.md) · [Diffusion Policy](../methods/diffusion-policy.md)；轨迹按块预测与逐 token 自回归应与执行时钟分开。 |
-| ALOHA Unleashed、Mobile ALOHA、YAY | 🆕 [ALOHA Unleashed](../entities/paper-aloha-unleashed.md) · 🆕 [Mobile ALOHA 原论文](../entities/paper-mobile-aloha.md)（不同于 [社区实现](../entities/repo-markfzp-mobile-aloha.md)） · [Yell At Your Robot](../entities/paper-agentic-2403-12910.md) |
+| ALOHA Unleashed、Mobile ALOHA、YAY | 🆕 [ALOHA Unleashed](../entities/paper-aloha-unleashed.md) · [Mobile ALOHA 原论文与官方实现](../entities/repo-markfzp-mobile-aloha.md)（复用既有独立节点） · [Yell At Your Robot](../entities/paper-agentic-2403-12910.md) |
 | Microsoft 机器人实验与 LLM 系列、SayCan、Code as Policies | 🆕 [微软 ChatGPT for Robotics](../entities/paper-chatgpt-robotics.md) · [SayCan](../entities/paper-saycan.md) · [Code as Policies 原论文](../entities/paper-pai-2209-07753-codeaspolicies.md)；课表没有枚举 Microsoft 系列的其他项目，不额外认领。 |
 | CoT、机器人规划、翻译/验证与 PDDL、PaLM-E | 🆕 [CoT 提示](../entities/paper-chain-of-thought.md) · [ECoT](../entities/paper-ecot.md) · [LLM+P](../entities/paper-llm-p.md) · [规划反馈](../methods/agent-planning-feedback.md) · [PaLM-E](../entities/paper-palm-e-embodied-language-model.md) |
 | RT-1、RT-2、RT-X、RT-H、AutoRT | [RT-1](../entities/paper-rt-1.md) · [RT-2](../entities/paper-rt-2.md) · [Open X-Embodiment / RT-X](../entities/paper-open-x-embodiment.md) · 🆕 [RT-H](../entities/paper-rt-h.md) · 🆕 [AutoRT](../entities/paper-autort.md) |

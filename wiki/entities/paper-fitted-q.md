@@ -14,6 +14,7 @@ related:
   - ../methods/value-based-reinforcement-learning.md
   - ../methods/reinforcement-learning.md
   - ../overview/shenlan-robot-grasping-manipulation-curriculum.md
+project: https://jmlr.org/papers/v6/ernst05a.html
 ---
 
 # Fitted Q Iteration：批量 Q 回归 / Tree-Based Batch Mode Reinforcement Learning
@@ -51,6 +52,10 @@ flowchart LR
 ## 评测与对比
 
 优先按上述设置理解证据。此处是原文或公开文档的对照笔记，未独立运行代码、仿真或真机。
+
+## 原文核对与使用边界
+
+用同一批转移从零 Q 开始每轮重新生成贝尔曼监督标签。固定归一化回归核的结论是收敛到经验算子固定点，不等于有限数据上的真实最优。Totally Randomized Trees 冻结树形而非叶值，Extra-Trees 不共享该严格保证。
 
 ## 局限与风险
 

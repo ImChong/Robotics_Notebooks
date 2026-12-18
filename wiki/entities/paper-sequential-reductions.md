@@ -14,6 +14,7 @@ related:
   - ../methods/imitation-learning.md
   - ../methods/dagger.md
   - ../overview/shenlan-robot-grasping-manipulation-curriculum.md
+project: https://proceedings.mlr.press/v9/ross10a.html
 ---
 
 # 顺序模仿的学习归约 / Efficient Reductions for Imitation Learning
@@ -50,6 +51,10 @@ flowchart LR
 ## 评测与对比
 
 优先按上述设置理解证据。此处是原文或公开文档的对照笔记，未独立运行代码、仿真或真机。
+
+## 原文核对与使用边界
+
+Forward Training 按时间步训练不同子策略。SMILe 在训练期逐步撤走专家直接执行但仍向专家取标签，部署重归一化移除专家。行为克隆的二次时域界是最坏情形，近线性上界依赖恢复成本假设。实验是两个视频游戏，不是真机。
 
 ## 局限与风险
 

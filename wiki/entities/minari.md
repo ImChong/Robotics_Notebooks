@@ -46,6 +46,20 @@ flowchart LR
   N0 --> N1 --> N2 --> N3
 ```
 
+## 源码运行时序图
+
+按 [固定源码 0cfe2ae](https://github.com/Farama-Foundation/Minari/tree/0cfe2ae840017b59a0d48edfc137cb525aba8f59) 静态核对 `DataCollector.step；storage/local.py；MinariDataset.sample_episodes`。选择不放回抽样；本次源码核对不涉及实际采集或仿真。
+
+```mermaid
+sequenceDiagram
+  participant I as 输入和入口
+  participant M as 核心处理
+  participant O as 结果与输出
+  I->>M: 包装器调用 env.step，保留 terminated 和 truncated
+  M->>M: EpisodeBuffer 追加记录，任一结束标志触发保存；create_dataset 冲刷未结束记录并标作截断
+  M-->>O: load_dataset 先读本地，可配置缺少时下载；sample_episodes 以随机索引回读 EpisodeData
+```
+
 ## 工程实践
 
 固定 dataset_id 与版本、原 Gymnasium 环境规格及采样顺序。观察序列通常比动作序列多一帧；从 episode 重建 transition 时分别处理 terminal 与 truncated。

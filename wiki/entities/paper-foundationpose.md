@@ -45,6 +45,20 @@ flowchart LR
   N0 --> N1 --> N2 --> N3
 ```
 
+## 源码运行时序图
+
+按 [固定源码 a1b694b](https://github.com/NVlabs/FoundationPose/tree/a1b694b83e633c2cb6115b9063d940a687759392) 静态核对 `run_demo.py；estimater.py`。作者有 CAD 的示例，未检查硬件。有效深度点少于四个时走初始化的提前返回分支，不能当可靠姿态。
+
+```mermaid
+sequenceDiagram
+  participant I as 输入和入口
+  participant M as 核心处理
+  participant O as 结果与输出
+  I->>M: 首帧读彩色、深度和掩码；调用 register
+  M->>M: 构造姿态假设，PoseRefinePredictor.predict 后由 ScorePredictor.predict 排序
+  M-->>O: 保存 pose_last；后续 track_one 只细化并写 ob_in_cam 文本
+```
+
 ## 工程实践
 
 论文分别测 model-based 与 model-free，以及检测和追踪；不同模式的频率不能互换。
@@ -52,6 +66,10 @@ flowchart LR
 ## 评测与对比
 
 优先按上述设置理解证据。此处是原文或公开文档的对照笔记，未独立运行代码、仿真或真机。
+
+## 原文核对与使用边界
+
+无 CAD 分支通常使用 16 张带标定 RGB-D 参考并优化目标自己的神经场；共享位姿网络无需为每物体微调，不等于零参考。RTX 3090 单对象初始化约 1.3 s，成功初始化后的纯细化跟踪约 32 Hz。YCB-Video 的该设定用扰动过的真值框，不是开放场景自动检测结果。
 
 ## 局限与风险
 

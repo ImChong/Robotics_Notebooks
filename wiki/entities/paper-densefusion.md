@@ -45,13 +45,31 @@ flowchart LR
   N0 --> N1 --> N2 --> N3
 ```
 
+## 源码运行时序图
+
+按 [固定源码 f7af2d9](https://github.com/j96w/DenseFusion/tree/f7af2d99a38890183fe1c97d84f6bf1488a175f5) 静态核对 `tools/eval_ycb.py；lib/network.py`。这是 YCB 离线评测，未调用真实抓手。
+
+```mermaid
+sequenceDiagram
+  participant I as 输入和入口
+  participant M as 核心处理
+  participant O as 结果与输出
+  I->>M: 读取 RGB-D 及 PoseCNN 离线掩码/实例区域并反投影
+  M->>M: PoseNet 预测四元数、偏移及置信度，取最高置信候选
+  M-->>O: PoseRefineNet 默认迭代两次，组合变换并写前后预测 MAT
+```
+
 ## 工程实践
 
-LineMOD、YCB-Video 的位姿指标和真实机器人抓放是不同测试；先做实例分割再估姿。
+LineMOD、YCB-Video 的位姿指标和真实机器人清台抓取是不同测试；先做实例分割再估姿。
 
 ## 评测与对比
 
 优先按上述设置理解证据。此处是原文或公开文档的对照笔记，未独立运行代码、仿真或真机。
+
+## 原文核对与使用边界
+
+同掩码的表 1 比较中，精化使 YCB-Video 的 ADD-S 小于 2 cm 的比例由 93.2% 到 96.8%；AUC 从 93.0 到 93.1。作者在 Toyota HSR 上对五个已知物体各尝试 12 次清台抓取，成功率为 73%，没有单报验证放置效果。
 
 ## 局限与风险
 

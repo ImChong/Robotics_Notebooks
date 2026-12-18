@@ -45,6 +45,20 @@ flowchart LR
   N0 --> N1 --> N2 --> N3
 ```
 
+## 源码运行时序图
+
+按 [固定源码 183c6f6](https://github.com/skumra/robotic-grasping/tree/183c6f68c44c1c7ff0f07707e2db6fcfd6840d2d) 静态核对 `run_grasp_generator.py；GraspGenerator.run/generate`。available 文件只表明产出候选，不确认机械臂到达、碰撞检查或抓取成功。
+
+```mermaid
+sequenceDiagram
+  participant I as 输入和入口
+  participant M as 核心处理
+  participant O as 结果与输出
+  I->>M: 轮询请求文件，camera.get_image_bundle 读对齐 RGB-D
+  M->>M: CameraData.get_data 预处理；model.predict 与 post_process_output 生成抓取图
+  M-->>O: detect_grasps 取首个候选，以深度反投影和相机外参转到机器人系并保存 xyz+yaw
+```
+
 ## 工程实践
 
 Cornell/Jacquard 的图像矩形命中和真实抓取成功率分开；论文亦报告不同物体组的机器人实验。
@@ -52,6 +66,10 @@ Cornell/Jacquard 的图像矩形命中和真实抓取成功率分开；论文亦
 ## 评测与对比
 
 优先按上述设置理解证据。此处是原文或公开文档的对照笔记，未独立运行代码、仿真或真机。
+
+## 原文核对与使用边界
+
+支持 n 通道输入，RGB-D 只是配置之一。Cornell 按图像分割 97.7%，按物体划分 96.6%；Jacquard 94.6%。矩形命中要求 IoU 大于 0.25、角差小于 30°；Baxter 家用集 334/350，对抗集 93/100，不和图像命中混报。
 
 ## 局限与风险
 

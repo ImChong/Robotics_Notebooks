@@ -45,6 +45,22 @@ flowchart LR
   N0 --> N1 --> N2 --> N3
 ```
 
+## 源码运行时序图
+
+按 [固定源码 0c50aa7](https://github.com/dougsm/ggcnn/tree/0c50aa7600e8a30d44c5c85cebd6e3394a81f30e) 静态核对 `eval_ggcnn.py；models/common.py`。此路径只评离线图片，不等于论文技术中的腕部 PBVS；周期不可套用。
+
+```mermaid
+sequenceDiagram
+  participant I as 输入和入口
+  participant M as 核心处理
+  participant O as 结果与输出
+  I->>M: Cornell/Jacquard 数据加载器读图像，默认深度开而 RGB 关
+  M->>M: GGCNN.compute_loss 内调用 forward，预测质量、角度余弦正弦和宽度
+  M-->>O: post_process_output 转回角度/宽度，可选计算矩形匹配、出图或导出
+```
+
+作者另一公开仓的 [ROS1/Kinova 闭环示例](https://github.com/dougsm/ggcnn_kinova_grasping/tree/61f8970f2a190e44c9732d6064cdc72c7a49adaf) 中，`run_ggcnn.py::depth_callback` 在深度回调中裁图、填洞、预测并发布抓取目标；`kinova_closed_loop_grasp.py::command_callback` 在伺服开启时根据当前位姿更新速度参考，再由独立的 100 Hz 循环发布。100 Hz 是代码中的命令发布配置，不是网络、相机或实测硬件频率。本次未运行。
+
 ## 工程实践
 
 论文报告未见对抗形状物体集 83%、家用物体集 88%、动态杂乱条件 81%；各自是作者设定，不与 Cornell 图像准确率直接对比。
@@ -52,6 +68,10 @@ flowchart LR
 ## 评测与对比
 
 优先按上述设置理解证据。此处是原文或公开文档的对照笔记，未独立运行代码、仿真或真机。
+
+## 原文核对与使用边界
+
+动态移动条件下，对抗形状 66/80、家用物体 106/120；动态杂乱 76/94。6 ms 网络、19 ms 管线及约 50 Hz 能力与试验深度输入 30 Hz 区分；末端接近目标约 70 mm 后不再更新抓取目标。
 
 ## 局限与风险
 
