@@ -24,6 +24,8 @@
   <link rel="preload" href="fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#0a0b0d" />
+  <!-- 在外部样式加载前声明跨页过渡，保证首页与路线、节点详情互跳时及时生效。 -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <script src="theme-init.js"></script>
   <script id="sponsor-js" src="sponsor.js?v=2" async fetchpriority="low"></script>
   <link rel="preload" href="exports/site-catalog-v1.json" as="fetch" crossorigin />

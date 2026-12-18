@@ -204,6 +204,20 @@
     let measuringRaf = 0;
     let measuringUsesTimeout = false;
 
+    // 窄屏将样式与语言按钮移入抽屉，保留原控件的状态和监听器。
+    const tools = document.getElementById('homeMobileTools');
+    if (tools && headerRight && window.matchMedia) {
+      const phone = window.matchMedia('(max-width: 639px)');
+      const language = document.getElementById('homeLanguageToggle');
+      const moveTools = function () {
+        if (phone.matches && root.dataset.ui !== 'classic') tools.append(uiStyleToggle, language);
+        else if (tools.childElementCount) themeToggle.before(uiStyleToggle, language);
+      };
+      moveTools();
+      phone.addEventListener?.('change', moveTools);
+      window.addEventListener('rn:uichange', moveTools);
+    }
+
     function syncMenuIcon(isOpen) {
       if (openIcon) openIcon.hidden = isOpen;
       if (closeIcon) closeIcon.hidden = !isOpen;
@@ -365,7 +379,8 @@
       if (!href || !/^#.+/.test(href)) return null;
       return document.querySelector(href);
     })
-    .filter(Boolean);
+    // 桌面导航与移动菜单共享锚点，滚动时每个区块只测量一次。
+    .filter((section, index, sections) => section && sections.indexOf(section) === index);
 
   function updateActive() {
     if (subnavSections.length) {
@@ -382,11 +397,22 @@
     }
     if (mainNavSections.length) {
       var activeMainId = '';
+      var activeTop = -Infinity;
       var threshold = 150;
       for (var k = 0; k < mainNavSections.length; k++) {
-        if (mainNavSections[k].getBoundingClientRect().top <= threshold) {
-          activeMainId = '#' + mainNavSections[k].id;
+        var sectionTop = mainNavSections[k].getBoundingClientRect().top;
+        // 两张路线卡在桌面端并排，优先标记实际点击的锚点。
+        var sectionId = '#' + mainNavSections[k].id;
+        if (sectionTop <= threshold && (sectionTop > activeTop || sectionId === location.hash)) {
+          activeTop = sectionTop;
+          activeMainId = sectionId;
         }
+      }
+      // 高屏到底时，最后一个区块的标题仍可能低于导航高亮线。
+      var lastSection = mainNavSections[mainNavSections.length - 1];
+      if (lastSection.id === 'home-hub-section' && window.scrollY > 0 &&
+          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+        activeMainId = '#' + lastSection.id;
       }
       for (var m = 0; m < mainNavLinks.length; m++) {
         var isMatch = activeMainId && mainNavLinks[m].getAttribute('href') === activeMainId;
@@ -397,6 +423,7 @@
 
   if (subnavSections.length || mainNavSections.length) {
     let ticking = false;
+    window.addEventListener('hashchange', updateActive);
     // ⚡ Bolt Optimization: Throttle scroll event using requestAnimationFrame
     // Expected impact: Prevents excessive layout recalculations during scrolling, reducing main thread jank.
     window.addEventListener('scroll', function() {
@@ -654,6 +681,10 @@
     return parseHeroStatNumber(el, fallback);
   }
 
+  function heroNumber(value) {
+    return value.toLocaleString('en-US');
+  }
+
   function animateCountUp(el, target, options) {
     options = options || {};
     var duration = typeof options.duration === 'number' ? options.duration : 1100;
@@ -666,7 +697,7 @@
 
     el.classList.remove('is-count-pending');
     el.classList.add('is-counting');
-    el.style.minWidth = Math.max(String(end).length, 1) + 'ch';
+    el.style.minWidth = Math.max(heroNumber(end).length, 1) + 'ch';
     el.textContent = '0';
     lastShown = 0;
 
@@ -674,7 +705,7 @@
       if (cancelled || finished) return;
       finished = true;
       if (lastShown !== end) {
-        el.textContent = String(end);
+        el.textContent = heroNumber(end);
         lastShown = end;
       }
       el.classList.remove('is-counting');
@@ -686,7 +717,7 @@
       var t = Math.min(1, (now - startTs) / duration);
       var value = Math.round(end * easeOutCubic(t));
       if (value !== lastShown) {
-        el.textContent = String(value);
+        el.textContent = heroNumber(value);
         lastShown = value;
       }
       if (t < 1) {
@@ -701,9 +732,9 @@
     return {
       setTarget: function (next) {
         end = Math.max(0, Math.round(Number(next) || 0));
-        el.style.minWidth = Math.max(String(end).length, 1) + 'ch';
+        el.style.minWidth = Math.max(heroNumber(end).length, 1) + 'ch';
         if (finished) {
-          el.textContent = String(end);
+          el.textContent = heroNumber(end);
           lastShown = end;
         }
       },
@@ -718,7 +749,7 @@
   function setHeroStatStatic(el, value) {
     if (!el) return;
     var end = Math.max(0, Math.round(Number(value) || 0));
-    el.textContent = String(end);
+    el.textContent = heroNumber(end);
     el.classList.remove('is-counting', 'is-count-pending');
     el.style.minWidth = '';
   }
@@ -1724,13 +1755,23 @@
     );
   }
 
+  // 双语长标题只提取已有中文标题，保留原文供悬停和旧版使用。
+  function homeLatestTitle(label) {
+    var parts = label.split(' | ');
+    if (parts.length === 2 && /[\u4e00-\u9fff]/.test(parts[0]) && !/[\u4e00-\u9fff]/.test(parts[1])) {
+      return parts[0];
+    }
+    var translation = label.match(/^[^（\u4e00-\u9fff]{30,}（([^（）]*[\u4e00-\u9fff][^（）]*)）$/);
+    return translation ? translation[1] : label;
+  }
+
   function renderLatestWikiNode(homeStats, wikiActivity) {
     var mount = document.getElementById('homeLatestWikiModule');
     if (!mount) return;
     mount.classList.remove('data-loading');
     var items = homeLatestItemsOf(homeStats);
 
-    // 首页紧凑模式（mount 带 data-compact）：默认只列最近新增节点（最多 5 条）；
+    // 首页紧凑模式：新版展示最近三条新增及摘要，旧版保留五条，切换时不重新加载。
     // 完整时间线与活跃度热力图迁至 change-log.html（可点「显示维护节点」）
     if (mount.hasAttribute('data-compact')) {
       var compactItems = collectHomeCompactAddedNodes(items, wikiActivity, 5);
@@ -1743,10 +1784,14 @@
       for (var cri = 0; cri < maxRows; cri++) {
         var rowMeta = compactItems[cri];
         var rowType = wikiTypeLabel(rowMeta.type, 'updates');
+        var fullTitle = rowMeta.label || rowMeta.detail_id;
+        var title = homeLatestTitle(fullTitle);
+        var summary = rowMeta.summary;
         compactRows +=
-          '<li class="home-latest-row"><span class="home-latest-row-date">' +
+          '<li class="home-latest-row' + (cri >= 3 ? ' classic-only' : '') + '">' +
+          '<time class="home-latest-row-date">' +
           escapeHtml(rowMeta.recency ? String(rowMeta.recency) : '') +
-          '</span>' +
+          '</time>' +
           renderActionBadgeCell(rowMeta.action, 'home-latest-row-badge') +
           '<span class="home-latest-row-type">' +
           escapeHtml(rowType) +
@@ -1754,10 +1799,13 @@
           renderHealthBar(rowMeta) +
           '<span class="home-latest-row-main"><a href="' +
           escapeHtml(latestNodeHref(rowMeta)) +
-          '">' +
-          escapeHtml(rowMeta.label || rowMeta.detail_id) +
+          '" title="' + escapeHtml(fullTitle) + '">' +
+          (title === fullTitle ? escapeHtml(title) :
+            '<span class="tech-only">' + escapeHtml(title) + '</span>' +
+            '<span class="classic-only">' + escapeHtml(fullTitle) + '</span>') +
           renderUpdatesItemRepoStar(rowMeta) + '</a>' +
           renderUpdatesItemCommunityCat(rowMeta) +
+          (summary ? '<span class="home-latest-row-summary tech-only">' + escapeHtml(summary) + '</span>' : '') +
           '</span></li>';
       }
       mount.innerHTML =
@@ -8832,7 +8880,7 @@
       });
   }
 
-  // ── 首页路线预览：桌面 8 个、窄屏 4 个，纵深路线优先展示最新里程碑 ──────
+  // ── 首页路线预览：新版按技术领域和地区，旧版按时间 ──────
   function setUntilFoundHidden(el, hide) {
     if (!el) return;
     if (hide) {
@@ -8871,8 +8919,14 @@
       : (isEn ? 'Search company roadmaps…' : sourceZh);
   }
   // 公司 / 实验室标签切换：同一张卡内只显示一个面板
+  var orgQueries = { company: '', lab: '' };
   function showOrgTab(name) {
     if (!orgRoutesCard) return;
+    var current = orgRoutesCard.querySelector('[data-org-tab].is-active');
+    if (orgSearch && current && current.dataset.orgTab !== name) {
+      orgQueries[current.dataset.orgTab] = orgSearch.value;
+      orgSearch.value = orgQueries[name];
+    }
     syncOrgSearchPlaceholder(name);
     animateHomeLinksToggle(orgRoutesCard, function () {
       var tabs = orgRoutesCard.querySelectorAll('[data-org-tab]');
@@ -8955,6 +9009,148 @@
     links._sbRaf = window.requestAnimationFrame(flushScrollbar);
   }
 
+  // 每条路线只有一个真实链接。切换旧版时恢复原有的年代顺序和全局预览。
+  var researchGroups = [
+    ['control', '硬件与控制', 'motor'],
+    ['learning', '策略学习', 'graduation'],
+    ['model', '具身模型', 'layers'],
+    ['sim', '数据与仿真', 'digital-twin'],
+    ['task', '任务与应用', 'robot-arm']
+  ];
+  var regionGroups = [['domestic', '国内'], ['overseas', '海外']];
+
+  function groupHomeLinks(links, groups) {
+    if (!links) return;
+    var items = Array.from(links.querySelectorAll('a'));
+    var research = links === routeLinks;
+    var years = new Map();
+    var buckets = new Map(groups.map(function (group) { return [group[0], []]; }));
+    items.forEach(function (link) {
+      if (link.dataset.foundedYear) {
+        var year = document.createElement('span');
+        year.className = 'org-year';
+        year.textContent = link.dataset.foundedYear;
+        years.set(link, year);
+      }
+      var key = link.dataset.group;
+      if (!buckets.has(key)) {
+        key = 'other';
+        if (!buckets.has(key)) {
+          buckets.set(key, []);
+          groups = groups.concat([['other', '其他']]);
+        }
+      }
+      buckets.get(key).push(link);
+    });
+    var sections = [];
+    groups.forEach(function (group) {
+      var children = buckets.get(group[0]);
+      if (!children.length) return;
+      if (research) {
+        children.sort(function (a, b) {
+          return Number(b.hasAttribute('data-preview')) - Number(a.hasAttribute('data-preview'));
+        });
+      }
+      var section = document.createElement('div');
+      section.className = 'directory-group';
+      var heading = document.createElement('h4');
+      if (group[2] && window.RNIcons) heading.innerHTML = window.RNIcons.svg(group[2]);
+      var name = document.createElement('span');
+      name.setAttribute('data-home-copy', '');
+      name.textContent = group[1];
+      var size = document.createElement('small');
+      heading.append(name, size);
+      var list = document.createElement('div');
+      list.className = 'directory-items';
+      section.append(heading, list);
+      sections.push({ section: section, list: list, size: size, items: children });
+    });
+    function regroup() {
+      var grouped = document.documentElement.dataset.ui === 'tech';
+      links.classList.toggle('is-grouped', grouped);
+      if (grouped) {
+        years.forEach(function (year, link) { link.appendChild(year); });
+        sections.forEach(function (group) { group.list.append(...group.items); });
+        links.replaceChildren(...sections.map(function (group) { return group.section; }));
+        document.dispatchEvent(new CustomEvent('rn:i18n-refresh', { detail: links }));
+      } else {
+        years.forEach(function (year) { year.remove(); });
+        links.replaceChildren(...items);
+      }
+    }
+    regroup();
+    window.addEventListener('rn:uichange', regroup);
+    return function (expanded, attribute, filter) {
+      var mobile = homePreviewMedia && homePreviewMedia.matches;
+      var count = research ? (mobile ? 2 : 3) : (mobile ? 3 : 5);
+      sections.forEach(function (group) {
+        var matched = 0;
+        group.items.forEach(function (link, index) {
+          if (!filter) {
+            var extra = index >= count;
+            link.toggleAttribute(attribute, extra);
+            setUntilFoundHidden(link, extra && !expanded);
+          }
+          if (!filter || !link.hidden) matched++;
+        });
+        group.size.textContent = String(matched);
+        group.section.hidden = !matched;
+      });
+    };
+  }
+
+  var groupPreviews = new Map();
+  function setupDirectory(links, groups) {
+    if (links) groupPreviews.set(links, groupHomeLinks(links, groups));
+  }
+  setupDirectory(routeLinks, researchGroups);
+
+  // 复用原链接的英文名、机构年份与真实目标；说明浮窗不占据标签布局。
+  if (routeLinks) {
+    var note = document.createElement('div');
+    note.id = 'homeRouteNote';
+    note.lang = 'en';
+    note.setAttribute('role', 'tooltip');
+    note.hidden = true;
+    document.body.appendChild(note);
+    var activeRoute;
+    function closeRouteNote() {
+      if (activeRoute) activeRoute.removeAttribute('aria-describedby');
+      activeRoute = null;
+      note.hidden = true;
+    }
+    function openRouteNote(event) {
+      if (!routeLinks.classList.contains('is-grouped') || event.pointerType === 'touch') return;
+      var link = event.target.closest('a[data-note]');
+      if (!link || link === activeRoute) return;
+      closeRouteNote();
+      activeRoute = link;
+      link.setAttribute('aria-describedby', note.id);
+      var term = link.querySelector('.route-en');
+      note.textContent = (term ? term.textContent.slice(1, -1) + ' — ' : '') + link.dataset.note;
+      note.hidden = false;
+      var rect = link.getBoundingClientRect();
+      var x = rect.left + (rect.width - note.offsetWidth) / 2;
+      var above = rect.top - note.offsetHeight - 8;
+      note.style.left = Math.max(12, Math.min(x, window.innerWidth - note.offsetWidth - 12)) + 'px';
+      note.style.top = (above > 72 ? above : rect.bottom + 8) + 'px';
+    }
+    routeLinks.addEventListener('pointerover', openRouteNote);
+    routeLinks.addEventListener('pointerout', function (event) {
+      if (activeRoute && !activeRoute.contains(event.relatedTarget)) closeRouteNote();
+    });
+    routeLinks.addEventListener('focusin', openRouteNote);
+    routeLinks.addEventListener('focusout', closeRouteNote);
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && activeRoute) {
+        event.preventDefault();
+        closeRouteNote();
+      }
+    });
+    window.addEventListener('scroll', closeRouteNote, { passive: true, capture: true });
+    window.addEventListener('resize', closeRouteNote);
+  }
+
   function applyHomeLinksFilter(links, toggle, emptyEl, query) {
     if (!links) return false;
     var q = String(query || '').trim().toLowerCase();
@@ -8969,13 +9165,16 @@
     var items = links.querySelectorAll('a');
     var matched = 0;
     for (var fi = 0; fi < items.length; fi++) {
-      var haystack = (items[fi].textContent + ' ' + (items[fi].getAttribute('href') || '')).toLowerCase();
+      var group = items[fi].closest('.directory-group');
+      var groupName = group ? group.querySelector('h4 span').textContent : '';
+      var haystack = (items[fi].textContent + ' ' + groupName + ' ' + (items[fi].getAttribute('href') || '')).toLowerCase();
       var hit = haystack.indexOf(q) !== -1;
       items[fi].hidden = !hit;
       if (hit) matched++;
     }
     links.hidden = matched === 0;
     if (toggle) toggle.hidden = true;
+    if (links.classList.contains('is-grouped')) groupPreviews.get(links)(false, null, true);
     if (emptyEl) emptyEl.hidden = matched > 0;
     syncHomeLinksScrollbar(links);
     return true;
@@ -8983,6 +9182,10 @@
 
   function syncHomePreviewItems(links, attribute, expanded, latest) {
     var items = links.querySelectorAll('a');
+    if (links.classList.contains('is-grouped')) {
+      groupPreviews.get(links)(expanded, attribute, false);
+      return links.querySelectorAll('[' + attribute + ']');
+    }
     var count = homePreviewMedia && homePreviewMedia.matches ? 4 : 8;
     for (var pi = 0; pi < items.length; pi++) {
       var extra = latest ? pi < items.length - count : pi >= count;
@@ -9142,7 +9345,6 @@
   function pulseMiniGraphExpandHint() {
     pulseHintElement(document.getElementById('mini-graph-expand'));
     pulseHintElement(document.getElementById('mini-graph-open-btn'));
-    pulseHintElement(document.getElementById('mini-graph-telemetry-link'));
   }
 
   function getScrollPaddingTopPx() {
@@ -9267,7 +9469,7 @@
     });
   }
 
-  // 首页「公司路线」卡：桌面露出前 8 家，窄屏前 4 家
+  // 首页「公司路线」卡
   var companyToggle = document.getElementById('homeCompanyToggle');
   var companyLinks = document.getElementById('homeCompanyLinks');
   function sortHomeOrgLinks(links) {
@@ -9280,6 +9482,7 @@
     }
     items.sort(function (a, b) { return window.OrgRouteOrder.compare(route(a), route(b)); });
     items.forEach(function (link) { links.appendChild(link); });
+    setupDirectory(links, regionGroups);
   }
   function setHomeCompaniesExpanded(expanded) {
     if (!companyToggle || !companyLinks) return;
@@ -9382,6 +9585,7 @@
     if (companyToggle) setHomeCompaniesExpanded(companyToggle.getAttribute('aria-expanded') === 'true');
     if (labToggle) setHomeLabsExpanded(labToggle.getAttribute('aria-expanded') === 'true');
   }
+  if (routeLinks) window.addEventListener('rn:uichange', refreshHomeRoutePreviews);
   if (homePreviewMedia && (routeLinks || companyLinks || labLinks)) {
     if (typeof homePreviewMedia.addEventListener === 'function') {
       homePreviewMedia.addEventListener('change', refreshHomeRoutePreviews);
@@ -9483,7 +9687,7 @@
   // 只隐藏登记时完全位于视口下方的元素：首屏不闪、JS 失败时内容照常可见、截图不留白。
   // 列表与正文多为异步渲染，用 MutationObserver 登记后来插入（或取消 hidden）的元素；
   // 祖先仍在等待入场时子元素不再单独登记，随祖先一起出现，避免位移叠加。
-  if (!document.getElementById('graph-wrap') && !prefersReducedMotion && typeof IntersectionObserver !== 'undefined') {
+  if (!routeLinks && !document.getElementById('graph-wrap') && !prefersReducedMotion && typeof IntersectionObserver !== 'undefined') {
     var REVEAL_MS = 800;
     var REVEAL_STAGGER_MS = 70;
     var REVEAL_BATCH_MAX = 1000;

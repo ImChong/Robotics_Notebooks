@@ -25,6 +25,8 @@
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- 在外部样式加载前声明跨页过渡，保证首页与路线、节点详情互跳时及时生效。 -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <script src="theme-init.js"></script>
   <script id="sponsor-js" src="sponsor.js?v=2" async fetchpriority="low"></script>
   <link rel="preload" href="exports/home-stats.json" as="fetch" crossorigin />
@@ -38,21 +40,21 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="header-start">
-        <a href="index.html" class="site-title" aria-label="机器人技术栈地图首页" data-home-copy><svg class="site-brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 9.5L12 6.5L20 9.5L27.5 6.5V22.5L20 25.5L12 22.5L4.5 25.5V9.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.5V22.5M20 9.5V25.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5"/><path d="M8.5 19.5L16 14.5L23.5 12" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.5" cy="19.5" r="2.1" fill="var(--accent)"/><circle cx="16" cy="14.5" r="2.3" fill="var(--accent)"/><circle cx="23.5" cy="12" r="2.3" fill="var(--accent)"/></svg>Robotics Notebooks | 机器人技术栈地图</a>
+        <a href="index.html" class="site-title" aria-label="机器人技术栈地图首页" data-home-copy><svg class="site-brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 9.5L12 6.5L20 9.5L27.5 6.5V22.5L20 25.5L12 22.5L4.5 25.5V9.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.5V22.5M20 9.5V25.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5"/><path d="M8.5 19.5L16 14.5L23.5 12" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.5" cy="19.5" r="2.1" fill="var(--accent)"/><circle cx="16" cy="14.5" r="2.3" fill="var(--accent)"/><circle cx="23.5" cy="12" r="2.3" fill="var(--accent)"/></svg>Robotics Notebooks</a>
         <nav class="main-nav" aria-label="主导航" data-home-copy>
+          <a href="#hero" data-home-copy>概览</a>
           <a href="#home-start" data-home-copy>入口</a>
+          <a href="#home-more-routes" data-home-copy>研究方向</a>
+          <a href="#home-org-routes" data-home-copy>机构路线</a>
           <a href="#wiki-search" data-home-copy>搜索</a>
           <a href="#home-latest-wiki-section" data-home-copy>最新</a>
           <a href="#home-hub-section" data-home-copy>枢纽</a>
-          <a href="graph.html" data-home-copy>图谱</a>
-          <a href="star-history.html" data-home-copy>趋势</a>
-          <a href="discovery.html" data-home-copy>发现</a>
         </nav>
       </div>
       <div class="header-spacer"></div>
       <div class="header-right">
         <a href="discovery.html" class="github-link classic-only" data-home-copy>发现</a>
-        <a href="https://github.com/ImChong/Robotics_Notebooks" class="github-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/ImChong/Robotics_Notebooks" class="github-link" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         <button type="button" id="uiStyleToggle" class="version-toggle" aria-pressed="false" aria-label="切换到旧版样式" title="切换到旧版样式" data-home-copy>旧版</button>
         <button type="button" id="homeLanguageToggle" class="home-language-toggle" aria-label="Switch homepage to English" hidden>English</button>
         <button id="themeToggle" class="theme-toggle" aria-label="切换白天黑夜模式" title="切换白天黑夜模式" data-home-copy>
@@ -72,13 +74,17 @@
     <ul>
       <li><a href="#hero"><span data-nav-label data-home-copy>顶部</span><span class="mobile-nav-index">00</span></a></li>
       <li><a href="#home-start"><span data-nav-label data-home-copy>入口</span><span class="mobile-nav-index">01</span></a></li>
+      <li><a href="#home-more-routes"><span data-nav-label data-home-copy>研究方向</span><span class="mobile-nav-index">01a</span></a></li>
+      <li><a href="#home-org-routes"><span data-nav-label data-home-copy>机构路线</span><span class="mobile-nav-index">01b</span></a></li>
       <li><a href="#wiki-search"><span data-nav-label data-home-copy>搜索</span><span class="mobile-nav-index">02</span></a></li>
       <li><a href="#home-latest-wiki-section"><span data-nav-label data-home-copy>最新</span><span class="mobile-nav-index">03</span></a></li>
       <li><a href="#home-hub-section"><span data-nav-label data-home-copy>枢纽</span><span class="mobile-nav-index">04</span></a></li>
       <li><a href="graph.html"><span data-nav-label data-home-copy>图谱</span><span class="mobile-nav-index">↗</span></a></li>
       <li><a href="star-history.html"><span data-nav-label data-home-copy>趋势</span><span class="mobile-nav-index">↗</span></a></li>
       <li><a href="discovery.html"><span data-nav-label data-home-copy>发现</span><span class="mobile-nav-index">↗</span></a></li>
+      <li><a href="https://github.com/ImChong/Robotics_Notebooks" target="_blank" rel="noopener noreferrer">GitHub<span class="mobile-nav-index">↗</span></a></li>
     </ul>
+    <div id="homeMobileTools"></div>
   </nav>
 
   <main id="main-content">
@@ -88,55 +94,17 @@
         <div class="hero-frame">
           <div class="hero-primary">
             <div class="hero-primary-top">
-              <p class="hero-kicker tech-only" data-home-copy>[00] 机器人研究与工程知识库 · RL / IL · SIM2REAL</p>
+              <p class="hero-kicker tech-only" data-home-copy>机器人研究与工程知识库</p>
               <span class="hero-badge classic-only" data-home-copy><i class="hero-badge-dot" aria-hidden="true"></i>持续更新的机器人技术栈地图</span>
               <h1 class="hero-title" data-home-copy>面向人形机器人<br />从运动控制到<span style="white-space:nowrap" data-home-copy>物理智能</span></h1>
-              <p class="hero-meta-line tech-only" data-home-copy>HUMANOID CONTROL · VLA · WORLD MODELS · REAL-WORLD DEPLOYMENT</p>
-              <p class="hero-subtitle" data-home-copy>先选一个入口，沿 <strong data-home-copy>路线、图谱、模块、论文</strong> 逐步深入。</p>
+              <p class="hero-subtitle" data-home-copy>从经典控制到强化学习，沿路线查阅论文、开源代码与真机部署笔记。</p>
             </div>
 
             <div class="hero-primary-bottom">
               <div class="hero-actions tech-only">
                 <a class="btn-primary hero-cta" href="#home-start"><span data-home-copy>探索入口</span><span class="btn-arrow" aria-hidden="true">→</span></a>
-                <div class="hero-social-row">
-                  <a class="link-draw" href="#wiki-search" data-focus-search data-trace-target="wiki-search-panel" data-home-copy>知识检索</a>
-                  <a class="link-draw" href="#home-latest-wiki-section" data-home-copy>最新更新</a>
-                  <a class="link-draw" href="#home-hub-section" data-home-copy>核心枢纽</a>
-                  <a class="link-draw" href="star-history.html" data-home-copy>增长趋势</a>
-                  <a class="link-draw" href="discovery.html" data-home-copy>研究发现</a>
-                </div>
+                <a class="hero-search-link" href="#wiki-search" data-focus-search data-trace-target="wiki-search-panel" data-home-copy><svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.4 10.4 3.4 3.4"/></svg>知识检索</a>
               </div>
-
-              <ul class="hero-stats" aria-label="知识库当前规模" data-home-copy>
-                <li class="hero-stat">
-                  <a class="hero-stat-num" id="heroNodeCount" href="graph.html" aria-label="查看知识图谱（知识节点）" data-home-copy>5410</a>
-                  <span class="hero-stat-label" data-home-copy>知识节点</span>
-                </li>
-                <li class="hero-stat">
-                  <a class="hero-stat-num" id="heroEdgeCount" href="graph.html" aria-label="查看知识图谱（互链关系）" data-home-copy>47285</a>
-                  <span class="hero-stat-label" data-home-copy>互链关系</span>
-                </li>
-                <li class="hero-stat">
-                  <a class="hero-stat-num" id="heroMainRouteCount" href="#home-start-main-route" aria-label="定位到从零开始入口卡" data-home-copy>1</a>
-                  <span class="hero-stat-label" data-home-copy>主路线</span>
-                </li>
-                <li class="hero-stat">
-                  <!-- 运行时由首页路线入口数量同步，部署时更新兜底统计 -->
-                  <a class="hero-stat-num" id="heroDepthRouteCount" href="#home-more-routes" aria-label="定位到更多路线入口卡" data-home-copy>26</a>
-                  <span class="hero-stat-label" data-home-copy>纵深路线</span>
-                </li>
-                <li class="hero-stat">
-                  <!-- 运行时由首页「公司路线」入口按钮数量同步 -->
-                  <a class="hero-stat-num" id="heroCompanyCount" href="#home-company-routes" aria-label="定位到公司路线入口卡" data-home-copy>16</a>
-                  <span class="hero-stat-label" data-home-copy>公司路线</span>
-                </li>
-                <li class="hero-stat">
-                  <!-- 运行时由首页「实验室路线」入口按钮数量同步 -->
-                  <a class="hero-stat-num" id="heroLabCount" href="#home-lab-routes" aria-label="定位到实验室路线入口卡" data-home-copy>4</a>
-                  <span class="hero-stat-label" data-home-copy>实验室路线</span>
-                </li>
-              </ul>
-              <script src="hero-count-init.js"></script>
             </div>
           </div>
 
@@ -144,10 +112,7 @@
             <div class="container">
               <h2 class="section-title classic-only" data-home-copy>知识图谱预览</h2>
               <div class="kin-header tech-only">
-                <span class="kin-title" data-home-copy>知识图谱预览 · TOP-50 枢纽</span>
-                <div class="kin-controls">
-                  <a class="kin-icon-btn" id="mini-graph-open-btn" href="graph.html" aria-label="打开完整图谱" title="打开完整图谱" data-home-copy>↗</a>
-                </div>
+                <a class="kin-icon-btn" id="mini-graph-open-btn" href="graph.html" aria-label="打开完整图谱" title="打开完整图谱" data-home-copy>知识图谱 · Top 50<span aria-hidden="true">↗</span></a>
               </div>
               <div id="mini-graph-wrap">
                 <svg id="mini-graph-svg"></svg>
@@ -159,28 +124,41 @@
                 <div id="mini-graph-stats"></div>
                 <a href="graph.html" id="mini-graph-expand" data-home-copy>打开完整图谱 →</a>
               </div>
-              <div class="kin-telemetry tech-only">
-                <div class="kin-metric">
-                  <span class="kin-metric-key">VIEW</span>
-                  <span class="kin-metric-val" id="miniGraphTelemetryMode" data-home-copy>2D 力导图</span>
-                </div>
-                <div class="kin-metric">
-                  <span class="kin-metric-key">SAMPLE</span>
-                  <span class="kin-metric-val" data-home-copy>Top-50 枢纽</span>
-                </div>
-                <div class="kin-metric">
-                  <span class="kin-metric-key">LINKAGE</span>
-                  <span class="kin-metric-val" id="miniGraphTelemetryLinkage" data-home-copy>实时搜索联动</span>
-                </div>
-                <div class="kin-metric">
-                  <span class="kin-metric-key">GRAPH</span>
-                  <a class="kin-metric-val kin-metric-link" id="mini-graph-telemetry-link" href="graph.html" data-home-copy>完整图谱 ↗</a>
-                </div>
-              </div>
+              <span id="miniGraphTelemetryLinkage" class="tech-only" aria-live="polite" hidden></span>
               <div id="mini-graph-tooltip" class="graph-hover-tooltip hidden" role="tooltip" aria-hidden="true"></div>
             </div>
           </section>
         </div>
+        <ul class="hero-stats" aria-label="知识库当前规模" data-home-copy>
+          <li class="hero-stat">
+            <a class="hero-stat-num" id="heroNodeCount" href="graph.html" aria-label="查看知识图谱（知识节点）" data-home-copy>5410</a>
+            <span class="hero-stat-label" data-home-copy>知识节点</span>
+          </li>
+          <li class="hero-stat">
+            <a class="hero-stat-num" id="heroEdgeCount" href="graph.html" aria-label="查看知识图谱（互链关系）" data-home-copy>47285</a>
+            <span class="hero-stat-label" data-home-copy>互链关系</span>
+          </li>
+          <li class="hero-stat">
+            <a class="hero-stat-num" id="heroMainRouteCount" href="#home-start-main-route" aria-label="定位到从零开始入口卡" data-home-copy>1</a>
+            <span class="hero-stat-label" data-home-copy>主路线</span>
+          </li>
+          <li class="hero-stat">
+            <!-- 运行时由首页路线入口数量同步，部署时更新兜底统计 -->
+            <a class="hero-stat-num" id="heroDepthRouteCount" href="#home-more-routes" aria-label="定位到更多路线入口卡" data-home-copy>26</a>
+            <span class="hero-stat-label" data-home-copy>纵深路线</span>
+          </li>
+          <li class="hero-stat">
+            <!-- 运行时由首页「公司路线」入口按钮数量同步 -->
+            <a class="hero-stat-num" id="heroCompanyCount" href="#home-company-routes" aria-label="定位到公司路线入口卡" data-home-copy>16</a>
+            <span class="hero-stat-label" data-home-copy>公司路线</span>
+          </li>
+          <li class="hero-stat">
+            <!-- 运行时由首页「实验室路线」入口按钮数量同步 -->
+            <a class="hero-stat-num" id="heroLabCount" href="#home-lab-routes" aria-label="定位到实验室路线入口卡" data-home-copy>4</a>
+            <span class="hero-stat-label" data-home-copy>实验室路线</span>
+          </li>
+        </ul>
+        <script src="hero-count-init.js"></script>
       </div>
     </section>
 
@@ -189,31 +167,35 @@
         <div class="band-head tech-only">
           <div>
             <p class="band-kicker" data-home-copy>01 / 探索入口</p>
-            <h2 class="section-title" data-home-copy>路线矩阵与知识入口</h2>
+            <h2 class="section-title" data-home-copy>学习与研究路线</h2>
           </div>
           <div class="band-aside">
-            <span class="projects-index-badge" data-home-copy>ROADMAPS · RESEARCH · PLATFORMS</span>
+            <a class="ledger-link" href="graph.html" data-home-copy>知识图谱</a>
+            <a class="ledger-link" href="star-history.html" data-home-copy>增长趋势</a>
+            <a class="ledger-link" href="discovery.html" data-home-copy>研究发现</a>
           </div>
         </div>
         <div class="card-grid home-entry-grid">
           <a class="card home-entry-card" id="home-start-main-route" href="roadmap.html?id=roadmap-motion-control">
-            <span class="home-entry-label" data-home-copy>从零开始</span>
-            <h3 data-home-copy>一条主线打通具身智能全栈</h3>
+            <svg class="entry-icon tech-only" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 24h12a4 4 0 0 0 0-8H11a4 4 0 0 1 0-8h14m-4-4 4 4-4 4"/><circle cx="6" cy="24" r="3"/></svg>
+            <h3 data-home-copy>从零开始</h3>
+            <span class="entry-description" data-home-copy>从机器人建模、运动控制学到真机部署</span>
             <span class="home-entry-link" data-home-copy>进入主路线 →</span>
           </a>
           <a class="card home-entry-card" href="#wiki-search" data-focus-search data-trace-target="wiki-search-panel">
-            <span class="home-entry-label" data-home-copy>项目查询</span>
-            <h3 data-home-copy>查找框架、论文与机器人平台</h3>
+            <svg class="entry-icon tech-only" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 24H5V6h22v7M5 11h22m-18-2.5h1m13 15 5 5"/><circle cx="20" cy="20" r="5.5"/></svg>
+            <h3 data-home-copy>项目查询</h3>
+            <span class="entry-description" data-home-copy>查找框架、论文与机器人平台</span>
             <span class="home-entry-link" data-home-copy>搜索知识库 →</span>
           </a>
-          <a class="card home-entry-card" href="#mini-graph-section" data-trace-target="mini-graph-wrap" data-pulse-hint="mini-graph-expand mini-graph-open-btn mini-graph-telemetry-link">
+          <a class="card home-entry-card classic-only" href="#mini-graph-section" data-trace-target="mini-graph-wrap" data-pulse-hint="mini-graph-expand mini-graph-open-btn">
             <span class="home-entry-label" data-home-copy>知识图谱</span>
             <h3 data-home-copy>俯瞰节点与连接全貌</h3>
             <span class="home-entry-link" data-home-copy>查看图谱预览 →</span>
           </a>
           <div class="card home-entry-card home-entry-card-more" id="home-more-routes">
             <div class="home-entry-card-head">
-              <span class="home-entry-label" data-home-copy>更多路线</span>
+              <h3 data-home-copy>研究方向</h3>
               <input
                 type="search"
                 id="homeRouteSearch"
@@ -222,9 +204,8 @@
                 aria-label="搜索纵深路线"
                 autocomplete="off"
                 data-home-copy
-              / enterkeyhint="search">
+                enterkeyhint="search" />
             </div>
-            <h3 data-home-copy>按研究方向进入纵深路线</h3>
             <!-- 按各方向起点里程碑的历史顺序排列：
                  PCB 设计（Eisler 印制电路专利 1936）→ 遥操作（Goertz 主从机械手 1954）→ 火箭回收控制（Apollo 登月舱动力下降制导 1969）→ 力矩电机设计（FOC 1971）→ 传统控制（ZMP 1972）→ 整机硬件（WABOT-1 1973）→ 机器人建模与数字孪生（Orlandea ADAMS 1973）→ 安全控制（CLF 1983）→ RSI（EURISKO 自改启发式 1983）→ 接触操作（阻抗控制 1985）
                  → 导航（概率 SLAM 1986）→ 模型架构（反向传播 1986）→ 双/多机器人协作（多机器人闭链协同操作力学 1987）→ 模仿学习（行为克隆 1988）→ 强化学习（Q-learning 1989）
@@ -234,45 +215,43 @@
                  → 具身模型测评（RLBench 标准化视觉操作评测套件 2019）
                  → 感知越障（2020s）→ 智能体机器人（SayCan 与 Code as Policies 2022）→ 动作生成（MDM 2022）→ 扩散与流匹配策略（Diffusion Policy 2023）→ VLA（RT-2 确立 VLA，2023）
                  → Real2Sim（3D Gaussian Splatting 规模化重建 2023）→ WAM（World Action Models 综述形式化，2026）
-                 默认折叠：桌面展示里程碑最新的 8 条，窄屏展示最新 4 条，
-                 其余路线标记 data-route-extra + hidden，
-                 由 main.js 的展开按钮（#homeRouteToggle）控制显隐 -->
+                 静态入口保持历史顺序，默认界面按 data-group 分组并按组预览。 -->
             <div class="home-entry-route-links" id="homeRouteLinks">
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-pcb-design" data-route-extra hidden="until-found">PCB 设计<span class="route-en">（PCB Design）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-teleoperation" data-route-extra hidden="until-found">遥操作<span class="route-en">（Teleoperation）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-rocket-landing" data-route-extra hidden="until-found">火箭回收控制<span class="route-en">（Rocket Landing）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-torque-motor-design" data-route-extra hidden="until-found">力矩电机设计<span class="route-en">（Torque Motor Design）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-classical-control" data-route-extra hidden="until-found">传统控制<span class="route-en">（Classical Control）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-humanoid-hardware-design" data-route-extra hidden="until-found">整机硬件<span class="route-en">（Humanoid Hardware）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-robot-modeling-digital-twin" data-route-extra hidden="until-found">机器人建模与数字孪生<span class="route-en">（Robot Modeling &amp; Digital Twin）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-safe-control" data-route-extra hidden="until-found">安全控制<span class="route-en">（Safe Control）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-rsi" data-route-extra hidden="until-found">递归自我改进<span class="route-en">（RSI）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-contact-manipulation" data-route-extra hidden="until-found">接触操作<span class="route-en">（Contact Manipulation）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-navigation" data-route-extra hidden="until-found">导航<span class="route-en">（Navigation）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-model-architecture" data-route-extra hidden="until-found">模型架构<span class="route-en">（Model Architecture）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-multi-robot-collaboration" data-route-extra hidden="until-found">双/多机器人协作<span class="route-en">（Multi-Robot Collaboration）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-imitation-learning" data-route-extra hidden="until-found">模仿学习<span class="route-en">（Imitation Learning）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-rl-locomotion" data-route-extra hidden="until-found">强化学习运动控制<span class="route-en">（RL Locomotion）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-loco-manipulation" data-route-extra hidden="until-found">移动操作<span class="route-en">（Loco-Manipulation）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-humanoid-soccer" data-route-extra hidden="until-found">人形足球<span class="route-en">（Humanoid Soccer）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-motion-retargeting" data-route-extra hidden="until-found">动作重定向<span class="route-en">（Motion Retargeting）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-car-racing" data-route-extra hidden="until-found">AI 竞速赛车<span class="route-en">（Autonomous Car Racing）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-humanoid-swarm-performance" data-route-extra hidden="until-found">人形群控展演<span class="route-en">（Swarm Performance）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-drone-racing" data-route-extra hidden="until-found">AI 竞速无人机<span class="route-en">（Autonomous Drone Racing）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-cross-embodiment" data-route-extra hidden="until-found">跨本体迁移<span class="route-en">（Cross-Embodiment）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-sim2real" data-route-extra hidden="until-found">仿真到真机迁移<span class="route-en">（Sim2Real）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-humanoid-boxing" data-route-extra hidden="until-found">人形拳击<span class="route-en">（Humanoid Boxing）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-icl" data-route-extra hidden="until-found">具身上下文学习<span class="route-en">（ICL）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-bfm" data-route-extra hidden="until-found">人形行为基础模型<span class="route-en">（BFM）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-embodied-eval" data-route-extra hidden="until-found">具身测评<span class="route-en">（Embodied Evaluation）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-perceptive-locomotion">感知越障<span class="route-en">（Perceptive Locomotion）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-agentic-robotics">智能体机器人<span class="route-en">（Agentic Robotics）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-motion-generation">动作生成<span class="route-en">（Motion Generation）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-robotics-diffusion-dit-flow">扩散与流匹配策略<span class="route-en">（Diffusion &amp; Flow Matching）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-vla">视觉-语言-动作模型<span class="route-en">（VLA）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-real2sim">真实到仿真<span class="route-en">（Real2Sim）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-embodied-data">具身数据<span class="route-en">（Embodied Data）</span></a>
-              <a class="btn-secondary" href="roadmap.html?id=roadmap-depth-wam">世界-动作模型<span class="route-en">（WAM）</span></a>
+              <a class="btn-secondary" data-group="control" data-note="Follow the design of printed circuit boards for robots." href="roadmap.html?id=roadmap-depth-pcb-design" data-route-extra hidden="until-found">PCB 设计<span class="route-en">（PCB Design）</span></a>
+              <a class="btn-secondary" data-group="sim" data-note="Control robots remotely and collect demonstrations." href="roadmap.html?id=roadmap-depth-teleoperation" data-route-extra hidden="until-found">遥操作<span class="route-en">（Teleoperation）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="Study guidance and control for rocket landing." href="roadmap.html?id=roadmap-depth-rocket-landing" data-route-extra hidden="until-found">火箭回收控制<span class="route-en">（Rocket Landing）</span></a>
+              <a class="btn-secondary" data-group="control" data-note="Connect torque requirements to motor design." href="roadmap.html?id=roadmap-depth-torque-motor-design" data-route-extra hidden="until-found">力矩电机设计<span class="route-en">（Torque Motor Design）</span></a>
+              <a class="btn-secondary" data-group="control" data-note="Explore classical methods for stabilizing robot motion." data-preview href="roadmap.html?id=roadmap-depth-classical-control" data-route-extra hidden="until-found">传统控制<span class="route-en">（Classical Control）</span></a>
+              <a class="btn-secondary" data-group="control" data-note="Explore the hardware that makes up a humanoid robot." href="roadmap.html?id=roadmap-depth-humanoid-hardware-design" data-route-extra hidden="until-found">整机硬件<span class="route-en">（Humanoid Hardware）</span></a>
+              <a class="btn-secondary" data-group="sim" data-note="Build robot models and their digital twins." href="roadmap.html?id=roadmap-depth-robot-modeling-digital-twin" data-route-extra hidden="until-found">机器人建模与数字孪生<span class="route-en">（Robot Modeling &amp; Digital Twin）</span></a>
+              <a class="btn-secondary" data-group="control" data-note="Learn how controllers enforce safety constraints." data-preview href="roadmap.html?id=roadmap-depth-safe-control" data-route-extra hidden="until-found">安全控制<span class="route-en">（Safe Control）</span></a>
+              <a class="btn-secondary" data-group="model" data-note="Study recursive self-improvement in learning systems." href="roadmap.html?id=roadmap-depth-rsi" data-route-extra hidden="until-found">递归自我改进<span class="route-en">（RSI）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="Control contact forces during manipulation." data-preview href="roadmap.html?id=roadmap-depth-contact-manipulation" data-route-extra hidden="until-found">接触操作<span class="route-en">（Contact Manipulation）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="Plan routes and navigate through environments." data-preview href="roadmap.html?id=roadmap-depth-navigation" data-route-extra hidden="until-found">导航<span class="route-en">（Navigation）</span></a>
+              <a class="btn-secondary" data-group="model" data-note="Compare architectures used in robot learning." href="roadmap.html?id=roadmap-depth-model-architecture" data-route-extra hidden="until-found">模型架构<span class="route-en">（Model Architecture）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="Coordinate multiple robots on shared tasks." href="roadmap.html?id=roadmap-depth-multi-robot-collaboration" data-route-extra hidden="until-found">双/多机器人协作<span class="route-en">（Multi-Robot Collaboration）</span></a>
+              <a class="btn-secondary" data-group="learning" data-note="Learn robot behaviors from demonstrations." data-preview href="roadmap.html?id=roadmap-depth-imitation-learning" data-route-extra hidden="until-found">模仿学习<span class="route-en">（Imitation Learning）</span></a>
+              <a class="btn-secondary" data-group="learning" data-note="Train locomotion policies with reinforcement learning." data-preview href="roadmap.html?id=roadmap-depth-rl-locomotion" data-route-extra hidden="until-found">强化学习运动控制<span class="route-en">（RL Locomotion）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="Coordinate locomotion with manipulation." data-preview href="roadmap.html?id=roadmap-depth-loco-manipulation" data-route-extra hidden="until-found">移动操作<span class="route-en">（Loco-Manipulation）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="Study perception and control in humanoid soccer." href="roadmap.html?id=roadmap-depth-humanoid-soccer" data-route-extra hidden="until-found">人形足球<span class="route-en">（Humanoid Soccer）</span></a>
+              <a class="btn-secondary" data-group="learning" data-note="Adapt motion to a different robot body." href="roadmap.html?id=roadmap-depth-motion-retargeting" data-route-extra hidden="until-found">动作重定向<span class="route-en">（Motion Retargeting）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="Explore autonomous racing at high speed." href="roadmap.html?id=roadmap-depth-car-racing" data-route-extra hidden="until-found">AI 竞速赛车<span class="route-en">（Autonomous Car Racing）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="Synchronize groups of humanoids in a performance." href="roadmap.html?id=roadmap-depth-humanoid-swarm-performance" data-route-extra hidden="until-found">人形群控展演<span class="route-en">（Swarm Performance）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="Study high-speed flight through racing gates." href="roadmap.html?id=roadmap-depth-drone-racing" data-route-extra hidden="until-found">AI 竞速无人机<span class="route-en">（Autonomous Drone Racing）</span></a>
+              <a class="btn-secondary" data-group="learning" data-note="Transfer skills between different robot bodies." href="roadmap.html?id=roadmap-depth-cross-embodiment" data-route-extra hidden="until-found">跨本体迁移<span class="route-en">（Cross-Embodiment）</span></a>
+              <a class="btn-secondary" data-group="sim" data-note="Transfer policies from simulation to real robots." data-preview href="roadmap.html?id=roadmap-depth-sim2real" data-route-extra hidden="until-found">仿真到真机迁移<span class="route-en">（Sim2Real）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="Explore control for humanoid boxing." href="roadmap.html?id=roadmap-depth-humanoid-boxing" data-route-extra hidden="until-found">人形拳击<span class="route-en">（Humanoid Boxing）</span></a>
+              <a class="btn-secondary" data-group="model" data-note="Adapt robot behavior using examples in context." href="roadmap.html?id=roadmap-depth-icl" data-route-extra hidden="until-found">具身上下文学习<span class="route-en">（ICL）</span></a>
+              <a class="btn-secondary" data-group="model" data-note="Explore general motion models for humanoid robots." data-preview href="roadmap.html?id=roadmap-depth-bfm" data-route-extra hidden="until-found">人形行为基础模型<span class="route-en">（BFM）</span></a>
+              <a class="btn-secondary" data-group="sim" data-note="Compare evaluation methods for embodied models." href="roadmap.html?id=roadmap-depth-embodied-eval" data-route-extra hidden="until-found">具身测评<span class="route-en">（Embodied Evaluation）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="Use perception to negotiate obstacles." href="roadmap.html?id=roadmap-depth-perceptive-locomotion">感知越障<span class="route-en">（Perceptive Locomotion）</span></a>
+              <a class="btn-secondary" data-group="model" data-note="Explore how agents plan and execute robot tasks." href="roadmap.html?id=roadmap-depth-agentic-robotics">智能体机器人<span class="route-en">（Agentic Robotics）</span></a>
+              <a class="btn-secondary" data-group="learning" data-note="Generate motion sequences for robots." href="roadmap.html?id=roadmap-depth-motion-generation">动作生成<span class="route-en">（Motion Generation）</span></a>
+              <a class="btn-secondary" data-group="learning" data-note="Compare diffusion and flow matching for action generation." href="roadmap.html?id=roadmap-depth-robotics-diffusion-dit-flow">扩散与流匹配策略<span class="route-en">（Diffusion &amp; Flow Matching）</span></a>
+              <a class="btn-secondary" data-group="model" data-note="Study how vision and language inform robot actions." data-preview href="roadmap.html?id=roadmap-depth-vla">视觉-语言-动作模型<span class="route-en">（VLA）</span></a>
+              <a class="btn-secondary" data-group="sim" data-note="Reconstruct real scenes and systems in simulation." data-preview href="roadmap.html?id=roadmap-depth-real2sim">真实到仿真<span class="route-en">（Real2Sim）</span></a>
+              <a class="btn-secondary" data-group="sim" data-note="Explore data collection and processing for embodied AI." data-preview href="roadmap.html?id=roadmap-depth-embodied-data">具身数据<span class="route-en">（Embodied Data）</span></a>
+              <a class="btn-secondary" data-group="model" data-note="Explore how world models connect predictions and actions." data-preview href="roadmap.html?id=roadmap-depth-wam">世界-动作模型<span class="route-en">（WAM）</span></a>
             </div>
             <p class="home-card-search-empty" id="homeRouteSearchEmpty" hidden data-home-copy>未找到匹配的纵深路线</p>
             <button type="button" id="homeRouteToggle" class="home-entry-link home-route-toggle" aria-expanded="false" aria-controls="homeRouteLinks" data-home-copy>展开全部 35 条纵深路线 ↓</button>
@@ -291,70 +270,71 @@
                 aria-label="搜索公司或实验室路线"
                 autocomplete="off"
                 data-home-copy
-              / enterkeyhint="search">
+                enterkeyhint="search" />
             </div>
+            <p class="year-note tech-only" data-home-copy>年份为机构成立或团队起步时间，部分为估计值。</p>
           <div class="home-org-panel" id="home-company-routes" role="tabpanel" aria-labelledby="homeOrgTabCompany">
-            <h3 data-home-copy>按公司查看具身基础模型与人形技术演进</h3>
+            <h3 class="classic-only" data-home-copy>按公司查看具身基础模型与人形技术演进</h3>
             <!-- 按成立年份从早到晚排序；同年顺序不代表已确认的精确先后。
                  按成立年份排序，缺失时按最早知识节点日期；元数据与 docs/company-roadmaps.json 一致（tests/test_company_roadmaps.py 校验）；
-                 默认桌面露出前 8 家、窄屏前 4 家，其余 data-company-extra + hidden，由 main.js 控制 -->
+                 新版界面按 data-group 在各地区内排序，旧版按全局年份预览 -->
             <div class="home-entry-route-links" id="homeCompanyLinks">
-              <a class="btn-secondary" data-founded-year="1993" data-first-node-date="2020-10" href="company.html?id=nvidia">英伟达<span class="route-en">（NVIDIA）</span></a>
-              <a class="btn-secondary" data-founded-year="1999" data-first-node-date="2019-05" href="company.html?id=alibaba">阿里巴巴<span class="route-en">（Alibaba）</span></a>
-              <a class="btn-secondary" data-founded-year="2010" data-first-node-date="2021-10" href="company.html?id=gdm">Google DeepMind</a>
-              <a class="btn-secondary" data-founded-year="2014" data-first-node-date="2024-08" href="company.html?id=1x">1X</a>
-              <a class="btn-secondary" data-founded-year="2015" data-first-node-date="2019-02" href="company.html?id=agility">敏捷机器人<span class="route-en">（Agility Robotics）</span></a>
-              <a class="btn-secondary" data-founded-year="2016" data-first-node-date="2023-10" href="company.html?id=unitree">宇树<span class="route-en">（Unitree）</span></a>
-              <a class="btn-secondary" data-founded-year="2016" data-first-node-date="2026-03" href="company.html?id=xpeng">小鹏机器人<span class="route-en">（XPENG Robotics）</span></a>
-              <a class="btn-secondary" data-founded-year="2017" data-first-node-date="2026-09" href="company.html?id=deeprobotics">云深处<span class="route-en">（Deep Robotics）</span></a>
-              <a class="btn-secondary" data-founded-year="2020" data-first-node-date="2025-09" href="company.html?id=motphys" data-company-extra hidden="until-found">谋先飞<span class="route-en">（Motphys）</span></a>
-              <a class="btn-secondary" data-founded-year="2021" data-first-node-date="2025-09" href="company.html?id=xiaomi" data-company-extra hidden="until-found">小米机器人<span class="route-en">（Xiaomi Robotics）</span></a>
-              <a class="btn-secondary" data-founded-year="2021" data-first-node-date="2025-03" href="company.html?id=westlake" data-company-extra hidden="until-found">西湖机器人<span class="route-en">（Westlake Robotics）</span></a>
-              <a class="btn-secondary" data-founded-year="2022" data-first-node-date="2024-11" href="company.html?id=limx" data-company-extra hidden="until-found">逐际动力<span class="route-en">（LimX）</span></a>
-              <a class="btn-secondary" data-founded-year="2022" data-first-node-date="2025-02" href="company.html?id=figure" data-company-extra hidden="until-found">Figure</a>
-              <a class="btn-secondary" data-founded-year="2023" data-first-node-date="2024-10" href="company.html?id=agibot" data-company-extra hidden="until-found">智元<span class="route-en">（AgiBot）</span></a>
-              <a class="btn-secondary" data-founded-year="2023" data-first-node-date="2025-07" href="company.html?id=skild" data-company-extra hidden="until-found">Skild AI</a>
-              <a class="btn-secondary" data-founded-year="2023" data-first-node-date="2025-05" href="company.html?id=galbot" data-company-extra hidden="until-found">银河通用<span class="route-en">（Galbot）</span></a>
-              <a class="btn-secondary" data-founded-year="2023" data-first-node-date="2025-08" href="company.html?id=galaxea" data-company-extra hidden="until-found">星海图<span class="route-en">（Galaxea）</span></a>
-              <a class="btn-secondary" data-founded-year="2023" data-first-node-date="2024-04" href="company.html?id=robotera" data-company-extra hidden="until-found">星动纪元<span class="route-en">（ROBOTERA）</span></a>
-              <a class="btn-secondary" data-founded-year="2023" data-first-node-date="2025-09" href="company.html?id=xsquare" data-company-extra hidden="until-found">自变量机器人<span class="route-en">（X Square Robot）</span></a>
-              <a class="btn-secondary" data-founded-year="2023" data-first-node-date="2024-10" href="company.html?id=lightwheel" data-company-extra hidden="until-found">光轮智能<span class="route-en">（Lightwheel）</span></a>
-              <a class="btn-secondary" data-founded-year="2023" data-first-node-date="2025-10" href="company.html?id=noetix" data-company-extra hidden="until-found">松延动力<span class="route-en">（Noetix）</span></a>
-              <a class="btn-secondary" data-founded-year="2024" data-first-node-date="2024-10" href="company.html?id=pi" data-company-extra hidden="until-found">Physical Intelligence</a>
-              <a class="btn-secondary" data-founded-year="2024" data-first-node-date="2026-08" href="company.html?id=light" data-company-extra hidden="until-found">亮源新创<span class="route-en">（Light Origins）</span></a>
-              <a class="btn-secondary" data-founded-year="2024" data-first-node-date="2026-01" href="company.html?id=robbyant" data-company-extra hidden="until-found">蚂蚁灵波<span class="route-en">（Robbyant）</span></a>
-              <a class="btn-secondary" data-founded-year="2024" data-first-node-date="2025-06" href="company.html?id=generalist" data-company-extra hidden="until-found">Generalist AI</a>
-              <a class="btn-secondary" data-founded-year="2024" data-first-node-date="2025-09" href="company.html?id=amazon-far" data-company-extra hidden="until-found">亚马逊<span class="route-en">（Amazon FAR）</span></a>
-              <a class="btn-secondary" data-founded-year="2024" data-first-node-date="2026-03" href="company.html?id=rhoda" data-company-extra hidden="until-found">Rhoda AI</a>
-              <a class="btn-secondary" data-founded-year="2024" data-first-node-date="2025-10" href="company.html?id=sharpa" data-company-extra hidden="until-found">夏帕机器人<span class="route-en">（Sharpa Robotics）</span></a>
-              <a class="btn-secondary" data-founded-year="2024" data-first-node-date="2025-06" href="company.html?id=spirit-ai" data-company-extra hidden="until-found">千寻智能<span class="route-en">（Spirit.AI）</span></a>
-              <a class="btn-secondary" data-founded-year="2024" data-first-node-date="2025-11" href="company.html?id=sunday" data-company-extra hidden="until-found">周日机器人<span class="route-en">（Sunday Robotics）</span></a>
-              <a class="btn-secondary" data-founded-year="2025" data-first-node-date="2024-03" href="company.html?id=rewardai" data-company-extra hidden="until-found">励元智能<span class="route-en">（Reward AI）</span></a>
-              <a class="btn-secondary" data-founded-year="2025" data-first-node-date="2026-01" href="company.html?id=roboparty" data-company-extra hidden="until-found">萝博派对<span class="route-en">（RoboParty）</span></a>
-              <a class="btn-secondary" data-founded-year="2025" data-first-node-date="2024-10" href="company.html?id=beingbeyond" data-company-extra hidden="until-found">智在无界<span class="route-en">（BeingBeyond）</span></a>
-              <a class="btn-secondary" data-founded-year="2025" data-first-node-date="2024-09" href="company.html?id=noitom" data-company-extra hidden="until-found">诺亦腾机器人<span class="route-en">（Noitom Robotics）</span></a>
-              <a class="btn-secondary" data-founded-year="2026" data-first-node-date="2026-09" href="company.html?id=deltai" data-company-extra hidden="until-found">德塔智能<span class="route-en">（Delta Intelligence）</span></a>
-              <a class="btn-secondary" data-founded-year="2026" data-first-node-date="2026-08" href="company.html?id=symbiosis" data-company-extra hidden="until-found">共生知行<span class="route-en">（Symbiosis Robotics）</span></a>
-              <a class="btn-secondary" data-founded-year="2026" data-first-node-date="2026-09" href="company.html?id=liauto" data-company-extra hidden="until-found">理想汽车<span class="route-en">（Li Auto）</span></a>
-              <a class="btn-secondary" data-founded-year="2026" data-first-node-date="2026-09" href="company.html?id=simate" data-company-extra hidden="until-found">硅基伙伴<span class="route-en">（Simate）</span></a>
-              <a class="btn-secondary" data-founded-year="2026" data-first-node-date="2026-05" href="company.html?id=aether" data-company-extra hidden="until-found">Aether AI</a>
-              <a class="btn-secondary" data-founded-year="2026" data-first-node-date="2026-06" href="company.html?id=archon" data-company-extra hidden="until-found">源策未来<span class="route-en">（Archon Robotics）</span></a>
-              <a class="btn-secondary" data-founded-year="2026" data-first-node-date="2026-09" href="company.html?id=gamma" data-company-extra hidden="until-found">伽马智能<span class="route-en">（Gamma Robotics）</span></a>
+              <a class="btn-secondary" data-group="overseas" data-founded-year="1993" data-first-node-date="2020-10" href="company.html?id=nvidia">英伟达<span class="route-en">（NVIDIA）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="1999" data-first-node-date="2019-05" href="company.html?id=alibaba">阿里巴巴<span class="route-en">（Alibaba）</span></a>
+              <a class="btn-secondary" data-group="overseas" data-founded-year="2010" data-first-node-date="2021-10" href="company.html?id=gdm">Google DeepMind</a>
+              <a class="btn-secondary" data-group="overseas" data-founded-year="2014" data-first-node-date="2024-08" href="company.html?id=1x">1X</a>
+              <a class="btn-secondary" data-group="overseas" data-founded-year="2015" data-first-node-date="2019-02" href="company.html?id=agility">敏捷机器人<span class="route-en">（Agility Robotics）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2016" data-first-node-date="2023-10" href="company.html?id=unitree">宇树<span class="route-en">（Unitree）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2016" data-first-node-date="2026-03" href="company.html?id=xpeng">小鹏机器人<span class="route-en">（XPENG Robotics）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2017" data-first-node-date="2026-09" href="company.html?id=deeprobotics">云深处<span class="route-en">（Deep Robotics）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2020" data-first-node-date="2025-09" href="company.html?id=motphys" data-company-extra hidden="until-found">谋先飞<span class="route-en">（Motphys）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2021" data-first-node-date="2025-09" href="company.html?id=xiaomi" data-company-extra hidden="until-found">小米机器人<span class="route-en">（Xiaomi Robotics）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2021" data-first-node-date="2025-03" href="company.html?id=westlake" data-company-extra hidden="until-found">西湖机器人<span class="route-en">（Westlake Robotics）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2022" data-first-node-date="2024-11" href="company.html?id=limx" data-company-extra hidden="until-found">逐际动力<span class="route-en">（LimX）</span></a>
+              <a class="btn-secondary" data-group="overseas" data-founded-year="2022" data-first-node-date="2025-02" href="company.html?id=figure" data-company-extra hidden="until-found">Figure</a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2023" data-first-node-date="2024-10" href="company.html?id=agibot" data-company-extra hidden="until-found">智元<span class="route-en">（AgiBot）</span></a>
+              <a class="btn-secondary" data-group="overseas" data-founded-year="2023" data-first-node-date="2025-07" href="company.html?id=skild" data-company-extra hidden="until-found">Skild AI</a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2023" data-first-node-date="2025-05" href="company.html?id=galbot" data-company-extra hidden="until-found">银河通用<span class="route-en">（Galbot）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2023" data-first-node-date="2025-08" href="company.html?id=galaxea" data-company-extra hidden="until-found">星海图<span class="route-en">（Galaxea）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2023" data-first-node-date="2024-04" href="company.html?id=robotera" data-company-extra hidden="until-found">星动纪元<span class="route-en">（ROBOTERA）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2023" data-first-node-date="2025-09" href="company.html?id=xsquare" data-company-extra hidden="until-found">自变量机器人<span class="route-en">（X Square Robot）</span></a>
+              <a class="btn-secondary" data-group="overseas" data-founded-year="2023" data-first-node-date="2024-10" href="company.html?id=lightwheel" data-company-extra hidden="until-found">光轮智能<span class="route-en">（Lightwheel）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2023" data-first-node-date="2025-10" href="company.html?id=noetix" data-company-extra hidden="until-found">松延动力<span class="route-en">（Noetix）</span></a>
+              <a class="btn-secondary" data-group="overseas" data-founded-year="2024" data-first-node-date="2024-10" href="company.html?id=pi" data-company-extra hidden="until-found">Physical Intelligence</a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2024" data-first-node-date="2026-08" href="company.html?id=light" data-company-extra hidden="until-found">亮源新创<span class="route-en">（Light Origins）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2024" data-first-node-date="2026-01" href="company.html?id=robbyant" data-company-extra hidden="until-found">蚂蚁灵波<span class="route-en">（Robbyant）</span></a>
+              <a class="btn-secondary" data-group="overseas" data-founded-year="2024" data-first-node-date="2025-06" href="company.html?id=generalist" data-company-extra hidden="until-found">Generalist AI</a>
+              <a class="btn-secondary" data-group="overseas" data-founded-year="2024" data-first-node-date="2025-09" href="company.html?id=amazon-far" data-company-extra hidden="until-found">亚马逊<span class="route-en">（Amazon FAR）</span></a>
+              <a class="btn-secondary" data-group="overseas" data-founded-year="2024" data-first-node-date="2026-03" href="company.html?id=rhoda" data-company-extra hidden="until-found">Rhoda AI</a>
+              <a class="btn-secondary" data-group="overseas" data-founded-year="2024" data-first-node-date="2025-10" href="company.html?id=sharpa" data-company-extra hidden="until-found">夏帕机器人<span class="route-en">（Sharpa Robotics）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2024" data-first-node-date="2025-06" href="company.html?id=spirit-ai" data-company-extra hidden="until-found">千寻智能<span class="route-en">（Spirit.AI）</span></a>
+              <a class="btn-secondary" data-group="overseas" data-founded-year="2024" data-first-node-date="2025-11" href="company.html?id=sunday" data-company-extra hidden="until-found">周日机器人<span class="route-en">（Sunday Robotics）</span></a>
+              <a class="btn-secondary" data-group="overseas" data-founded-year="2025" data-first-node-date="2024-03" href="company.html?id=rewardai" data-company-extra hidden="until-found">励元智能<span class="route-en">（Reward AI）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2025" data-first-node-date="2026-01" href="company.html?id=roboparty" data-company-extra hidden="until-found">萝博派对<span class="route-en">（RoboParty）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2025" data-first-node-date="2024-10" href="company.html?id=beingbeyond" data-company-extra hidden="until-found">智在无界<span class="route-en">（BeingBeyond）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2025" data-first-node-date="2024-09" href="company.html?id=noitom" data-company-extra hidden="until-found">诺亦腾机器人<span class="route-en">（Noitom Robotics）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2026" data-first-node-date="2026-09" href="company.html?id=deltai" data-company-extra hidden="until-found">德塔智能<span class="route-en">（Delta Intelligence）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2026" data-first-node-date="2026-08" href="company.html?id=symbiosis" data-company-extra hidden="until-found">共生知行<span class="route-en">（Symbiosis Robotics）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2026" data-first-node-date="2026-09" href="company.html?id=liauto" data-company-extra hidden="until-found">理想汽车<span class="route-en">（Li Auto）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2026" data-first-node-date="2026-09" href="company.html?id=simate" data-company-extra hidden="until-found">硅基伙伴<span class="route-en">（Simate）</span></a>
+              <a class="btn-secondary" data-group="overseas" data-founded-year="2026" data-first-node-date="2026-05" href="company.html?id=aether" data-company-extra hidden="until-found">Aether AI</a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2026" data-first-node-date="2026-06" href="company.html?id=archon" data-company-extra hidden="until-found">源策未来<span class="route-en">（Archon Robotics）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2026" data-first-node-date="2026-09" href="company.html?id=gamma" data-company-extra hidden="until-found">伽马智能<span class="route-en">（Gamma Robotics）</span></a>
             </div>
             <p class="home-card-search-empty" id="homeCompanySearchEmpty" hidden data-home-copy>未找到匹配的公司路线</p>
             <button type="button" id="homeCompanyToggle" class="home-entry-link home-route-toggle" aria-expanded="false" aria-controls="homeCompanyLinks" data-home-copy>展开全部 41 家公司 ↓</button>
           </div>
           <div class="home-org-panel" id="home-lab-routes" role="tabpanel" aria-labelledby="homeOrgTabLab" hidden="until-found">
-            <h3 data-home-copy>按实验室查看具身智能研究演进</h3>
+            <h3 class="classic-only" data-home-copy>按实验室查看具身智能研究演进</h3>
             <!-- 按成立年份排序，缺失时按最早知识节点日期；元数据与 lab-roadmaps.json 一致；桌面预览前 8 个、窄屏前 4 个，不足时全部展示。 -->
             <div class="home-entry-route-links" id="homeLabLinks">
-              <a class="btn-secondary" data-founded-year="2015" data-first-node-date="2016-10" href="lab.html?id=eth-rsl">ETH RSL</a>
-              <a class="btn-secondary" data-founded-year="2019" data-first-node-date="2025-06" href="lab.html?id=hku-mmlab">香港大学<span class="route-en">（MMLab）</span></a>
-              <a class="btn-secondary" data-founded-year="2021" data-first-node-date="2025-03" href="lab.html?id=opendrivelab">香港大学<span class="route-en">（OpenDriveLab）</span></a>
-              <a class="btn-secondary" data-founded-year="2022" data-first-node-date="2022-08" href="lab.html?id=rai">RAI Institute</a>
-              <a class="btn-secondary" data-founded-year="2023" data-first-node-date="2024-03" href="lab.html?id=lecar">CMU LeCAR</a>
-              <a class="btn-secondary" data-founded-year="2024" data-first-node-date="2025-04" href="lab.html?id=teleai">中国电信人工智能研究院<span class="route-en">（TeleAI）</span></a>
-              <a class="btn-secondary" data-founded-year="2026" data-first-node-date="2026-07" href="lab.html?id=roboparty-lab">RoboParty Lab</a>
+              <a class="btn-secondary" data-group="overseas" data-founded-year="2015" data-first-node-date="2016-10" href="lab.html?id=eth-rsl">ETH RSL</a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2019" data-first-node-date="2025-06" href="lab.html?id=hku-mmlab">香港大学<span class="route-en">（MMLab）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2021" data-first-node-date="2025-03" href="lab.html?id=opendrivelab">香港大学<span class="route-en">（OpenDriveLab）</span></a>
+              <a class="btn-secondary" data-group="overseas" data-founded-year="2022" data-first-node-date="2022-08" href="lab.html?id=rai">RAI Institute</a>
+              <a class="btn-secondary" data-group="overseas" data-founded-year="2023" data-first-node-date="2024-03" href="lab.html?id=lecar">CMU LeCAR</a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2024" data-first-node-date="2025-04" href="lab.html?id=teleai">中国电信人工智能研究院<span class="route-en">（TeleAI）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2026" data-first-node-date="2026-07" href="lab.html?id=roboparty-lab">RoboParty Lab</a>
             </div>
             <p class="home-card-search-empty" id="homeLabSearchEmpty" hidden data-home-copy>未找到匹配的实验室路线</p>
             <button type="button" id="homeLabToggle" class="home-entry-link home-route-toggle" aria-expanded="false" aria-controls="homeLabLinks" hidden data-home-copy>展开全部 7 个实验室 ↓</button>
@@ -371,18 +351,16 @@
             <p class="band-kicker tech-only" data-home-copy>02 / 知识检索</p>
             <h2 class="section-title" data-home-copy>搜索知识库</h2>
           </div>
-          <div class="band-aside tech-only">
-            <span class="projects-index-badge" data-home-copy>INSTANT INDEX · COMMUNITY FILTER</span>
-          </div>
         </div>
         <div class="search-bar-wrap" id="wiki-search-panel">
+          <svg class="search-icon tech-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
           <input
             id="wikiSearchInput"
             type="search"
-            placeholder="搜索概念、方法或任务：MPC、PPO、Diffusion Policy…"
+            placeholder="搜索概念、论文或项目，如 PPO"
             aria-label="搜索知识页面"
             autocomplete="off"
-           data-home-copy/ enterkeyhint="search">
+           data-home-copy enterkeyhint="search" />
           <select id="wikiCommunityFilter" aria-label="按社区过滤" data-home-copy>
             <option value="" data-home-copy>全部社区</option>
           </select>
@@ -431,7 +409,7 @@
             <button type="button" id="homeHubTabCommunity" class="home-hub-tab" aria-pressed="false" hidden data-home-copy>社区</button>
           </div>
         </div>
-        <p class="section-subtitle" data-home-copy>按站内互链总数（无向度数）排序，从与其他条目连接最多的核心页开始探索。</p>
+        <p class="section-subtitle classic-only" data-home-copy>按站内互链总数（无向度数）排序，从与其他条目连接最多的核心页开始探索。</p>
         <div id="homeHubPanelAll" class="home-hub-panel data-loading" aria-live="polite">
           <p class="data-meta" data-home-copy>正在加载互链统计…</p>
         </div>

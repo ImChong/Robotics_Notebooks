@@ -69,6 +69,7 @@ from export_minimal import (
 from lint_wiki import has_section
 from markdown_it import MarkdownIt
 from original_reading import original_fully_read
+from search_indexing import extract_summary as extract_plain_summary
 from utils.community_labels import community_short_label, load_topics
 from utils.markdown import (
     extract_internal_links as _extract_md_links,
@@ -1836,6 +1837,20 @@ def _compute_graph_stats(
         max_items=latest_nodes_max,
         community_labels=_community_label_map(community_meta),
     )
+    # 首页只展示最近三条新增的首句；复用节点摘要，避免首屏另取全库索引或正文。
+    recent = [item for item in latest_wiki_nodes if item.get("action") == "added"][:3]
+    previews = {item["path"]: item for item in recent}
+    for node in nodes:
+        if node["id"] not in previews:
+            continue
+        summary = extract_plain_summary("", {"summary": node.get("summary")})
+        if summary:
+            sentence = re.split(r"(?<=[。！？])|(?<=[.!?])\s+", summary, maxsplit=1)[0]
+            if re.search(r"[\u4e00-\u9fff]$", sentence):
+                sentence += "。"
+            previews[node["id"]]["summary"] = (
+                sentence if len(sentence) <= 180 else sentence[:179] + "…"
+            )
     if not latest_wiki_nodes and nodes:
         best = max(
             nodes,
