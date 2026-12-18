@@ -275,6 +275,9 @@ sequenceDiagram
 
 ## 关联页面
 
+- [MonoCatch：单目视觉下的灵巧手接抛物](../entities/paper-monocatch.md)：拦截位置对了也可能因反弹掉落，因此应把接触、接稳与投出分开验收。
+
+
 - [PHASE：用历史视觉缓存区分任务阶段](../entities/paper-phase.md)
 
 - [DemoShift-Bench](../entities/paper-demoshift-bench.md)：将日常示范的视频视角、速度、干扰和语言冲突分别纳入策略评测。

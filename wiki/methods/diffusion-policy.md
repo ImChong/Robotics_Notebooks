@@ -190,6 +190,12 @@ Diffusion Policy 通常预测一段动作序列（Action Chunk），而不是单
 
 ## 关联页面
 
+- [L1FT：世界动作模型的单步动作预测](../entities/paper-l1ft.md)：把动作侧去噪步数作为独立变量，避免把更快出图误报成更快出动作。
+- [Cardea：按状态调节对未来画面的依赖](../entities/paper-cardea.md)：任务不同、同一任务状态也不同，是否需要未来想象可以作为单独的可测选择。
+- [WAIM：跨本体的世界动作图像模型](../entities/paper-waim.md)：跨机器人动作编码不一致，可先对齐空间运动表示，再让各控制头解释成自身命令。
+- [EtherWM：分钟级机器人视频世界模型](../entities/paper-etherwm.md)：分钟级画面质量和候选轨迹排序需要两种独立的评测。
+
+
 - [SuGA](../entities/paper-suga.md)：检查动作去噪各阶段的跨任务干扰，不用总体梯度相似性掩盖局部冲突。
 
 - [Relate2Act](../entities/paper-relate2act.md) 先估计当前命令、关系和物体角色，再用对象几何历史条件化扩散动作头；评测可把换步错误与动作失败分开。
