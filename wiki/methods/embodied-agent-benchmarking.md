@@ -91,6 +91,9 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 
 ## 关联页面
 
+- [MOSAIC：后给指令的机器人操作评测](../entities/paper-mosaic-late-bound-manipulation.md)：检索错和执行错常被同一个成功率掩盖，这个协议让两者能被分别度量。
+
+
 - [RoboRookie](../entities/roborookie.md)：未知目标数量下，将找回比例和自主停止后的完整成功率分开记录。
 - [RoboDeploy-0](../entities/robodeploy-0.md)：五项工业工作流的同步仿真、异步仿真与双臂真机对照；按任务记录差异与节拍。
 
