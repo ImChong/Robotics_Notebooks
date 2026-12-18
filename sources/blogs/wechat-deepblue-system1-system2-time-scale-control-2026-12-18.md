@@ -4,8 +4,8 @@
 - **发布：** 2026-12-18 11:18（ReadGZH 显示）。
 - **原文：** <https://mp.weixin.qq.com/s/NTkkjbDIchZTKuvYnFhBHg>
 - **读取入口：** [ReadGZH 文字及公式](https://api.readgzh.site/rd?s=NTkkjbDIchZTKuvYnFhBHg)。
-- **通读：** 未完成
-- **核对边界：** 正文、可提取公式及结语已读；原文将分层频率表嵌入图片，图片未能读取，故不标完整通读。
+- **通读：** 已完成
+- **核对边界：** 已核对提取正文、公式及结语，并打开[原文分层频率表图片](https://mmbiz.qpic.cn/sz_mmbiz_png/uwFbeBKoFGcRkjibLWO7kvRdhGfp164SP2rH5zSyj91ujYNm0TQgaPQ5jYGmn0VKSroh1GXicccIljWcsYaMKeyPXh0aCNGW8ITssdlCqLRLo/640?wx_fmt=png&from=appmsg)逐行核对七层数据。图中给的是示例范围，不是硬件实测；周期与频率的端点含取整。
 - **知识页：** [快慢系统与分层控制](../../wiki/entities/article-deepblue-system1-system2-time-scale-control.md)。
 
 ## 理论出处
