@@ -127,6 +127,11 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 - [RoboArena：真机配对评测实例](./roboarena.md)
 - [DTU-Bench](../entities/paper-dtu-bench.md)：从同一物理中间状态对照旧/新指令，拆开中途切换、短期达标与终态。
 
+## 近期评测样例
+
+- [Embodied-SafeWorld](../entities/paper-embodied-safeworld.md)：对照安全与危险任务，区分生成结果与仿真后果。
+- [RoboQuiz 1.0](../entities/paper-roboquiz-1.md) 与 [e2RUA](../entities/paper-e2rua.md)：同场景对照探针、预测与执行，实机单独统计。
+
 ## 参考来源
 
 - [RoboArena 论文全文核对归档](../../sources/papers/roboarena_arxiv_2506_18123.md)

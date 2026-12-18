@@ -45,6 +45,8 @@ flowchart LR
 
 团队：ucwxb（官方仓库所有者）；仓库将 e2RUA 列为引用论文。2026-12-18 08:56 北京时间 Upstar Robotics 日榜第 5，24 小时 +30 星；周榜第 8，7 天 +284 星。官方提供 DROID microwave 和 bottle 示例，分别回放已有 Franka 控制并导出评分记录。
 
+[robot-assets-v1](https://github.com/ucwxb/Real2Sim-Anything/releases/tag/robot-assets-v1)独立发布五类共 25 个机器人描述，包含目录 JSON、压缩资产和 SHA-256 清单。可读目录和资产可校验不等于任一机型的物理参数已验证。[e2RUA](./paper-e2rua.md)是 README 引用的研究；项目与 [RoboQuiz](./paper-roboquiz-1.md)的引用关系不代表共用全部评测。
+
 ## 局限与对比边界
 
 回放已有录制不等于新模型闭环成功；场景精校有独立模型与渲染器依赖，未在本次运行。代码 Apache-2.0，第三方资产保留上游许可。
