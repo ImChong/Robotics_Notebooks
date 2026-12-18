@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-18] ingest | 更新 InterEvolve 原文与公开代码，独立收录 DeltaSR 视频超分。
+
 ## [2026-12-18] ingest | 独立收录 Narcissus 仿真孪生与 SageVLA-D0 高频接触操作。
 
 ## [2026-12-18] ingest | 收录 XRetarget 跨人形动作重定向论文与纵深路线。
