@@ -64,6 +64,8 @@ flowchart LR
 - [机器人软件系统集成](robot-software-integration.md)
 - [轨迹优化](trajectory-optimization.md)
 
+- [快慢控制分层与奇异摄动](../entities/article-deepblue-system1-system2-time-scale-control.md)：区分动力学时间尺度、模型推理延迟与接口有效期。
+
 ## 参考来源
 
 - [ros2_control Humble 控制管理器与硬件接口](../../sources/sites/platform-method-robot-control-architecture.md)
