@@ -365,6 +365,22 @@ test('homepage Hero tech actions follow ordered anchors and translate in English
   });
   const doc = dom.window.document;
   const title = doc.querySelector('#hero .hero-title');
+  const kicker = doc.querySelector('#hero .hero-kicker');
+  assert.equal(kicker.textContent, '[00] 机器人技术栈地图');
+  assert.equal(doc.querySelectorAll('#hero .hero-frame > .hero-stats > .hero-stat').length, 6);
+  assert.ok(doc.querySelector('#mini-graph-section .kin-header #miniGraphMode2d'));
+  assert.ok(doc.querySelector('#mini-graph-wrap + .graph-readout #mini-graph-open-btn'));
+  const size = doc.getElementById('miniGraphSize');
+  size.textContent = '3 个节点 · 2 条连线';
+  const series = [...doc.querySelectorAll('.series-links a')];
+  const seriesLabels = () => series.map(a => a.firstChild.nodeValue.trim());
+  assert.deepEqual(seriesLabels(), ['个人主页', '论文笔记', 'Sim2Sim', '动作重定向']);
+  assert.deepEqual(series.map(a => a.href), [
+    'https://imchong.github.io/index.html',
+    'https://imchong.github.io/Robot_Learning_Paper_Notebooks/',
+    'https://imchong.github.io/Robot_Learning_Sim2Sim_Online/',
+    'https://imchong.github.io/Robot_Retarget_Online/',
+  ]);
   assert.equal(title.childNodes[0].nodeValue, '面向人形机器人');
   assert.equal(title.querySelector('br').nextSibling.nodeValue, '从运动控制到');
   assert.equal(title.querySelector('span').textContent, '物理智能');
@@ -403,6 +419,9 @@ test('homepage Hero tech actions follow ordered anchors and translate in English
   dom.window.eval(homeI18nJs);
 
   assert.equal(title.childNodes[0].nodeValue, 'Humanoid Robotics');
+  assert.equal(kicker.textContent, '[00] Robotics Knowledge Map');
+  assert.equal(size.textContent, '3 nodes · 2 links');
+  assert.deepEqual(seriesLabels(), ['Homepage', 'Paper Notebooks', 'Sim2Sim', 'Motion Retargeting']);
   assert.equal(title.querySelector('br').nextSibling.nodeValue, 'From Motion Control to ');
   assert.equal(title.querySelector('span').textContent, 'Physical AI');
   assert.equal(links[0].querySelector('span[data-home-copy]')?.textContent.trim(), 'Explore Gateways');
@@ -413,5 +432,8 @@ test('homepage Hero tech actions follow ordered anchors and translate in English
     ['01 / GATEWAYS', '02 / SEARCH', '03 / LATEST', '04 / HUBS'],
   );
 
+  doc.getElementById('homeLanguageToggle').click();
+  assert.equal(size.textContent, '3 个节点 · 2 条连线');
+  assert.equal(kicker.textContent, '[00] 机器人技术栈地图');
   dom.window.close();
 });
