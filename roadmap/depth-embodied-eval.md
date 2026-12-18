@@ -188,6 +188,7 @@ flowchart LR
 - [2026 BEHAVIOR Challenge](../wiki/entities/behavior-challenge-2026.md) — 100 项长程家务任务的赛事协议：主排名 Q-score 是末状态 BDDL 谓词部分完成度，不等于 full-task success；同时核对 RGB-D+proprio 观测限制与公开/隐藏实例划分
 - [机器人操作基准审计](../wiki/entities/paper-manipulation-benchmark-audit.md) — 检查语言捷径、统计显著性、测试条件过拟合与训练数据来源，作为解释 LIBERO/CALVIN 等高分的对照读物
 - [RoboInF：操作指令保真度](../wiki/entities/paper-roboinf.md) — 同场景更换指令，比较任务达成与全部过程约束联合通过；清晰和随机外观用同一批案例。
+- [XSteer：策略可引导性](../wiki/entities/paper-xsteer.md) — 配对原任务与改动任务，分别测分步指令或视觉标记、跨布局示范和重试历史有没有真正改变行为。
 - [Robots’ Last Exam：长程职业流程仿真评测](../wiki/entities/robots-last-exam.md) — 分开测单步与整链交付，比较两类执行约束，验收交付物、相关过程和稳定性。
 - [Embodied First Exam 失败分析](../wiki/entities/embodied-first-exam.md) — **Stage 3 过程指标实例**：用配对模式、阶段图和独立判据分开观察权限、重试、时序与失败归因；提示消融与策略榜单不使用同一分母。
 - [Benchmarking Physical Agency (WorldLeague)](../wiki/entities/paper-worldleague.md) — 以轨迹目标项与完整物理条件评测，区分问答、动作完成及最终目标。
