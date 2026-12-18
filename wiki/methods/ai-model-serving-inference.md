@@ -74,6 +74,7 @@ flowchart LR
 最大吞吐配置未必符合尾延迟目标。网络抖动、批形状不匹配和显存峰值均需单独评估；无法接受超时的实时环应本地独立运行，不能用服务 p50 宣称闭环时序保障。
 
 ## 关联页面
+- [DeltaSR](../entities/paper-deltasr.md)：以视频超分为例，区分理论事件算量、单模型延迟与编解码之后的端到端吞吐。
 
 - [NVIDIA Triton Inference Server](../entities/nvidia-triton-inference-server.md)：调度与实际后端执行的边界，以及队列和客户端尾延迟的拆分。
 
