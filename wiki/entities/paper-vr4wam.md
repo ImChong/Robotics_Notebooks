@@ -3,7 +3,7 @@ type: entity
 project_id: vr4wam
 tags: [paper, robotics, robot-learning]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-18
 arxiv: "2612.12528"
 project: https://robbyant-research.github.io/VR4WAM/
 code: https://github.com/robbyant-research/VR4WAM
@@ -13,6 +13,7 @@ sources:
   - ../../sources/papers/vr4wam.md
   - ../../sources/repos/vr4wam.md
   - ../../sources/sites/vr4wam.md
+  - ../../sources/models/vr4wam.md
 related:
   - ../methods/generative-world-models.md
   - ../methods/behavior-cloning.md
@@ -68,9 +69,37 @@ sequenceDiagram
   E-->>O: 写出参数及评测所需的统计文件
 ```
 
+### 异步部署代码路径
+
+[rtc_policy_runner.py](https://github.com/robbyant-research/VR4WAM/blob/625d85a201b8a603d51af03665b9c87a7da26ad0/scripts/deploy/rtc_policy_runner.py) 与 [rtc_inference.py](https://github.com/robbyant-research/VR4WAM/blob/625d85a201b8a603d51af03665b9c87a7da26ad0/src/vr4wam/research/rtc_inference.py) 的静态核对。下图是异步、仍有旧动作可执行的常规分支；不把控制 tick 的示例值当成硬件实测频率。
+
+```mermaid
+sequenceDiagram
+  participant C as 控制周期
+  participant R as 异步 RTC 调度
+  participant W as 后台推理
+  C->>R: 新观测与当前参考锚点
+  R->>W: 旧动作剩余前缀重锚后，异步请求下一块
+  R-->>C: 继续从当前动作块取指令
+  W-->>R: 解码为物理坐标的动作块
+  C->>R: 后续周期检查新块
+  R-->>C: 按已过去的步数对齐后切换
+```
+
 ## 评测与证据
 
 约 24,000 小时双臂数据的预训练版本，在 RoboTwin、RoboCasa 取得作者报告的领先成绩；RoboDojo 的领先限定为无记忆策略。要把分布内拟合和分布外泛化分开比较。 Feature Forcing 有额外计算开销；作者报告的真机结果建立在任务专用后训练上。
+
+按论文附录 E 表 9，规模化预训练后再微调的百分比；三列为 Wan VAE / V-JEPA 2.1 / 耦合版：
+
+| 基准与条件 | Wan VAE | V-JEPA 2.1 | 耦合版 |
+|---|---:|---:|---:|
+| LIBERO-Plus，论文的原任务指令口径 | 77.5 | 78.8 | 87.1 |
+| RoboTwin 2.0，干净场景 | 85.8 | 89.0 | 89.1 |
+| RoboTwin 2.0，随机化场景 | 61.8 | 67.1 | 67.0 |
+| RoboCasa-Panda，24 项 | 64.1 | 62.8 | 70.0 |
+
+耦合版在 LIBERO-Plus 提升 8.3 个百分点（对最强单空间），但 RoboTwin 随机化场景与单 V-JEPA 2.1 基本持平。附录 F 的评测器发布指令是另一口径，不能混报。Feature Forcing 在推理时**不运行第二个视觉编码器**，但会多一次世界 Transformer 前向来预测辅助特征；不等于没有额外推理开销，也不解码未来画面。
 
 ## 与其他工作的对比
 
@@ -89,6 +118,8 @@ sequenceDiagram
 
 官方代码和模型公开，约 24,000 小时预训练原始数据不公开。复现时需匹配训练与评测的空间组合、动作归一化统计、数据版和检查点。
 
+[固定权重发布](../../sources/models/vr4wam.md)有 3 个预训练权重和 12 个仿真基准微调权重，含 32 维 PCA 接口与各基准归一化统计。优先按基准与变体下载，不要把预训练权重直接当目标基准的微调策略。模型卡标注单份约 12 GB，文件大小不等于运行显存；不应假定 8 GB 显卡可以直接加载。报告中的真机任务专用权重不在该清单。
+
 ## 局限与风险
 
 特定骨干、预训练编码器与评测分布的结论，不代表所有 WAM 或真机条件；已有权重不等于能从原始数据复训。FR3 管插入经过 46 条指定任务示范后训练；耦合版在分布内为 15/20、未见初始位置为 9/20。
@@ -103,6 +134,7 @@ sequenceDiagram
 - [论文原文归档](../../sources/papers/vr4wam.md)
 - [官方发布材料](../../sources/repos/vr4wam.md)
 - [官方项目入口](../../sources/sites/vr4wam.md)
+- [官方模型卡与版本固定的发布清单](../../sources/models/vr4wam.md)
 
 ## 推荐继续阅读
 
