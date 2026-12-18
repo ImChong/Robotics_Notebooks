@@ -178,6 +178,7 @@ flowchart LR
 - [GMR vs NMR vs ReActor 选型对比](../wiki/comparisons/gmr-vs-nmr-vs-reactor.md) — 谱系主入口
 - [DynaRetarget / SBTO](../wiki/methods/dynaretarget-sbto-motion-retargeting.md) 与 [SPIDER](../wiki/methods/spider-physics-informed-dexterous-retargeting.md) — 物理感知扩展
 - [MotionSkill：单视频跨机体运动参考](../wiki/entities/paper-motionskill-cross-embodiment.md) — 区分共享参考与逐机体训练的低层策略。
+- [XRetarget](../wiki/entities/paper-xretarget.md) — 跨人形迁移连杆方向与足接触时序，不固定源落脚位置；离线运动学参考与 G1 跟踪部署分层。
 - [单图场景接触引导重定向](../wiki/entities/paper-rgb-scene-contact-retargeting.md) — 在人体源端和机器人足底两次修正接触几何。
 - [Contact-Anchored Retargeting](../wiki/entities/paper-contact-anchored-retargeting-residual-dexterous.md) — 先用物理残差学习补全人类示范接触，再按接触位置和顺序重定向到机器人手，最后修复动力学可行性。
 - [KDMR](../wiki/entities/paper-kdmr.md) — GRF 锚定多接触全身轨迹优化（CasADi + Pinocchio），把 heel–toe 接触日程与动力学/无滑约束一并写进 NLP；相对 GMR 下游跟踪误差降约 27–47%（Walk/Twister），G1 零样本部署；宣称发表时开源，截至入库日无官方代码
