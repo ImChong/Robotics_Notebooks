@@ -55,6 +55,8 @@ flowchart LR
 
 对照 [代码智能体验证](../methods/coding-agent-verification-loops.md)中「提出结果」与「独立核验」的区别。语言生态见 [Rust](./rust-language.md)。
 
+- [智能体规划与反馈](../methods/agent-planning-feedback.md)：静态审阅得到的线索可作为回查反馈，不应替代独立核验。
+
 ## 参考来源
 
 - [官方资料归档](../../sources/repos/zword.md)
