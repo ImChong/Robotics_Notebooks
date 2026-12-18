@@ -98,5 +98,7 @@ flowchart LR
 
 ## 推荐继续阅读
 
+- [按八章课表学习抓取与操作](shenlan-robot-grasping-manipulation-curriculum.md)：从经典规划和视觉估姿一路走到 VLA 与部署。
+
 - [Manipulation 任务页](../tasks/manipulation.md)
 - [AnyGrasp vs GraspNet 选型对比](../comparisons/anygrasp-vs-graspnet.md)

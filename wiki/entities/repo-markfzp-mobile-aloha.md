@@ -1,24 +1,28 @@
 ---
 type: entity
 status: complete
-project_id: repo-markfzp-mobile-aloha
-updated: '2026-12-10'
+project_id: mobile-aloha
+updated: '2026-12-18'
 tags:
 - repo
 - github
 summary: MarkFzp/mobile-aloha 的独立仓库级详情；双臂移动操作遥操作与 HDF5 示范数据采集工程仓，配套 Interbotix 四臂、RealSense 相机与 AgileX Tracer 底盘。
 code: https://github.com/MarkFzp/mobile-aloha
 repository_owner: MarkFzp
+arxiv: "2401.02117"
+project: https://mobile-aloha.github.io/
 original:
+- ../../sources/papers/shenlan-course-mobile-aloha.md
 - ../../sources/repos/repo-markfzp-mobile-aloha.md
 sources:
+- ../../sources/papers/shenlan-course-mobile-aloha.md
 - ../../sources/repos/repo-markfzp-mobile-aloha.md
 related:
 - ../methods/imitation-learning.md
 - ../methods/robotic-manipulation-systems.md
 ---
 
-# mobile-aloha 仓库详情 | MarkFzp/mobile-aloha
+# Mobile ALOHA：双臂移动操作论文与官方实现 / Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation
 
 ## 一句话定义
 
@@ -55,6 +59,16 @@ flowchart LR
     D --> E["record_episodes.py 同步采集图像与关节流"]
     E --> F["输出 episode_N.hdf5 供 ACT++ 训练"]
 ```
+
+## 论文方法与实验
+
+作者训练仓固定 [26bab07](https://github.com/MarkFzp/act-plus-plus/tree/26bab0789d05b7496bacef04f5c6b2541a4403b5) 的 `imitate_episodes.py::eval_bc`：载入权重与归一化统计，读取多相机与关节状态，预测 16 维动作块；真机分支取错位的手臂/底盘前后段，反归一后调用 `env.step(target_qpos, base_action)`。其中 13 步的底盘补偿是固定实现配置，不能直接套给其他平台。
+
+论文将 14 维双臂关节/夹爪动作与 2 维底盘速度联合建模；输入为多视角图像和机器人自身状态。静态 ALOHA 轨迹对底盘动作补零；合训与只用移动示范在相同任务上做对照。
+
+7 项移动任务中 Cook Shrimp、High Five 各 20 条，另 5 项各 50 条；Cook Shrimp 只评 5 次，其余各 20 次。合训 825 条静态示范、底盘维补零并均衡采样两类数据。正文与附录的相机频率写法不同，不能拿其中之一当统一规格。
+
+软件职责分别由作者的 [硬件遥操与采集](https://github.com/MarkFzp/mobile-aloha) 和 [模型训练与评估](https://github.com/MarkFzp/act-plus-plus) 仓承担。两者都是官方实现，不是第三方复现。
 
 ## 源码运行时序图
 
@@ -107,5 +121,7 @@ sequenceDiagram
 - [档案与版本信息](../../sources/repos/repo-markfzp-mobile-aloha.md)
 
 ## 继续阅读
+
+- [抓取与操作课表第七章](../overview/shenlan-robot-grasping-manipulation-curriculum.md)
 
 - [返回按主题索引](../../references/repos/robotics-and-ai-project-links.md)
