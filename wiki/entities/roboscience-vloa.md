@@ -2,7 +2,7 @@
 type: entity
 tags: [roboscience, vloa, visics, world-models, manipulation, differentiable-physics, cross-embodiment, dexterous-manipulation, object-centric, foundation-model]
 status: complete
-updated: 2026-07-19
+updated: 2026-12-18
 related:
   - ../methods/generative-world-models.md
   - ../methods/vla.md
@@ -11,6 +11,7 @@ related:
   - ../overview/world-models-route-01-cascade.md
   - ../overview/robot-world-models-training-loop-taxonomy.md
   - ../entities/molmo-motion.md
+  - ./robomirage.md
   - ../entities/newton-physics.md
   - ../entities/sunday-robotics-act2.md
 sources:
@@ -51,7 +52,7 @@ original: ../../sources/sites/roboscience.md
 
 - **级联 WM + 策略的产业样本**：与 [Generative World Models](../methods/generative-world-models.md) 综述中的 **级联路线**（[world-models-route-01-cascade](../overview/world-models-route-01-cascade.md)）一致，但中间表示选 **物体中心 3D 点轨迹** 而非全视频 latent——与 [MolmoMotion](./molmo-motion.md) 的 metric 3D 轨迹路线可对照阅读。
 - **「去哪」与「怎么去」解耦**：世界模型学物理演化；操作模型 **轨迹条件** 学接触与力控，避免为每个新物体重训子技能库（博文反「原子技能库」叙事）。
-- **自研仿真栈**：**RoboMirage** 声称刚体–软体–铰接体统一接触、工业级稳定性与 Python API，与 [Newton](./newton-physics.md)、[Brax](./brax.md) 等 **可微物理** 实体并列时需注意 **闭源、无公开 benchmark**。
+- **自研仿真栈**：[RoboMirage](./robomirage.md) 单独归档。新版已有原厂开环抓取基准报告；仿真-真机匹配率不是抓取成功率，且未核实有公开新版引擎代码。可对照 [Newton](./newton-physics.md) 与 [Brax](./brax.md) 的公开实现。
 - **数据飞轮口径**：**>100 万小时** 物体中心互联网视频（周增数十万小时）+ **100 亿条** RoboMirage 仿真操纵（2026 目标 1T）——可作为 **产业 Scaling Law** 声明样本，尚无可独立核验的数据发布。
 - **团队与资本**：CEO 田野（前 Apple AI Platform 技术负责人）；首席科学家邵林（NUS，UniGrasp / SAM-RL 等）；2026-02 Pre-A 数亿元、2026-06 A 轮 10 亿元（见 [sources/sites/roboscience.md](../../sources/sites/roboscience.md)）。
 
