@@ -569,6 +569,8 @@ op: ingest
 
 [2026-12-12] ingest | 收录 VAIC：单目视频辅助人体佩戴 IMU 标定与源码时序
 
+## [2026-12-18] ingest | 收录 12 月 18 日机器人热榜的 9 篇论文与 Real2Sim-Anything，补齐正文出处、评测口径和 Mermaid 图。
+
 ## [2026-12-18] ingest | 收录 Freefall 语音桌面智能体，核对动作循环、平台限制与数据流。
 
 ## [2026-12-18] ingest | 收录 Lightning-LM 激光惯性建图与分块定位，核对官方源码、3DGS 与实验口径。
