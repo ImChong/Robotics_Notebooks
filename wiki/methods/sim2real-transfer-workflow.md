@@ -61,6 +61,9 @@ flowchart LR
 
 ## 关联页面
 
+- [Real2Sim-Anything：从录像重建可评分的仿真任务](../entities/real2sim-anything.md)：同一个项目把场景复原、物理校准和轨迹验收拆成独立产物，比较时可定位失败在哪一环。
+
+
 - [ASRC](../entities/paper-asrc-sim-real-cotraining.md)：将真机和仿真的数据采集与策略训练错开，用更多的新鲜轨迹推进在线更新。
 
 

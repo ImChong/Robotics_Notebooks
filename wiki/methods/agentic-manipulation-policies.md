@@ -125,6 +125,11 @@ Apple 的 RoboLab-120 实验同时变更了模型与 harness，报告 AMP1 + Gem
 
 ## 关联页面
 
+- [StreamRUA：全双工流式机器人使用智能体](../entities/paper-streamrua.md)：机械执行速度慢于语言输出时，真正的瓶颈不只在第一条动作，更在队列会变旧。
+- [Act2See：主动探测与结构化关节记忆](../entities/paper-act2see.md)：门轴方向不能始终靠看出来，真实试探的结果需要在后续步骤中可复用。
+- [GigaBrain-R0：精细操作的在线强化学习](../entities/paper-gigabrain-r0.md)：用训练期样本效率、最终策略和监督器负担三个口径评估在线学习。
+
+
 - [AGenCode](../entities/paper-agencode.md)：开发时由智能体写策略并迭代，执行时用冻结的闭环程序。
 
 - [ActiveMoMa](../entities/paper-activemoma.md)：从失败快照核验候选并蒸馏重试、重规划与技能参数。
