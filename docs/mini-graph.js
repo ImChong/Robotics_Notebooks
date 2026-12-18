@@ -761,8 +761,9 @@
       var spanX = Math.max(1, maxX - minX);
       var spanY = Math.max(1, maxY - minY);
       var padX = 96;
-      var topPad = 48;
-      var botPad = document.documentElement.dataset.ui === 'tech' ? 26 : 56;
+      var tech = document.documentElement.dataset.ui === 'tech';
+      var topPad = tech ? 26 : 48;
+      var botPad = tech ? 26 : 56;
       var availW = Math.max(120, W - padX);
       var availH = Math.max(120, H - topPad - botPad);
       var scale = Math.min(2.2, Math.max(0.3, Math.min(availW / spanX, availH / spanY)));
@@ -1063,6 +1064,9 @@
       window.requestAnimationFrame(syncViewportSize);
     });
 
+    // 只报告当前预览子图，整站规模由首页六项统计提供。
+    var previewSize = document.getElementById('miniGraphSize');
+    if (previewSize) previewSize.textContent = nodes.length + ' 个节点 · ' + edges.length + ' 条连线';
     statsEl.textContent = '预览：全站连接度 Top-' + PREVIEW_TOP_N + ' 枢纽节点';
   }).catch(function(){});
 })();

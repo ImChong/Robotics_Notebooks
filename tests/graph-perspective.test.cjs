@@ -730,6 +730,7 @@ test('homepage mini-graph preview renders WebGL 3D terrain on 3D toggle with sea
     await new Promise(resolve => setTimeout(resolve, 25));
   }
   assert.ok(svg.querySelector('.graph-2d-contour[d]'));
+  assert.equal(w.document.getElementById('miniGraphSize').textContent, '3 个节点 · 2 条连线');
   assert.ok(!stage.contains(svg), 'mini-graph SVG sits cleanly alongside WebGL terrain stage');
   assert.equal(stage.hidden, true);
   assert.equal(w.RNMiniGraph.getMode(), '2d');
@@ -773,6 +774,7 @@ test('homepage mini-graph preview renders WebGL 3D terrain on 3D toggle with sea
   assert.equal(btn2d.getAttribute('aria-pressed'), 'false');
   assert.equal(btn3d.getAttribute('aria-pressed'), 'true');
   assert.equal(expand.getAttribute('href'), 'graph.html?view=perspective');
+  assert.equal(w.document.getElementById('mini-graph-open-btn').getAttribute('href'), 'graph.html?view=perspective');
 
   // 3D hover picks node, highlights connected 3D arcs, and clears cleanly on pointerleave
   stage.getBoundingClientRect = () => ({ left: 0, top: 0, width: 700, height: 480 });

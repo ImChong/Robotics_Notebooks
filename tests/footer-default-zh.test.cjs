@@ -21,8 +21,10 @@ test('all docs pages with a site footer default to the Chinese footer', () => {
     }
 
     const hasLangToggle = Boolean(document.getElementById('homeLanguageToggle'));
-    const text = footer.textContent.replace(/\s+/g, ' ').trim();
-    const authorLink = footer.querySelector('a');
+    const copyright = footer.querySelector('.container > p');
+    assert.ok(copyright, `${name} footer should include a copyright line`);
+    const text = copyright.textContent.replace(/\s+/g, ' ').trim();
+    const authorLink = copyright.querySelector('a');
     assert.ok(authorLink, `${name} footer should link to the author page`);
     assert.equal(authorLink.getAttribute('href'), 'https://imchong.github.io/index.html');
     assert.equal(authorLink.textContent.trim(), '刘冲', `${name} footer author should default to Chinese`);

@@ -22,9 +22,10 @@
     '学习与研究路线': 'Learning and research paths',
     '从机器人建模、运动控制学到真机部署': 'From robot modeling and motion control to deployment',
     '年份为机构成立或团队起步时间，部分为估计值。': 'Founding or team start year. Some dates are estimates.',
-    '机器人研究与工程知识库': 'Robotics research and engineering',
-    '从经典控制到强化学习，沿路线查阅论文、开源代码与真机部署笔记。': 'Explore papers, open-source code and deployment notes, from classical control to reinforcement learning.',
-    '知识图谱 · Top 50': 'Knowledge graph · Top 50',
+    '[00] 机器人技术栈地图': '[00] Robotics Knowledge Map',
+    '从经典控制到强化学习，按研究方向查阅论文、开源代码和真机部署笔记，追踪公司与实验室的技术路线。': 'Explore papers, code and deployment notes from classical control to reinforcement learning. Follow the work of robotics companies and labs.',
+    '刘冲的其他项目': 'More from Chong Liu', '个人主页': 'Homepage',
+    '论文笔记': 'Paper Notebooks', '动作重定向': 'Motion Retargeting',
     '搜索概念、论文或项目，如 PPO': 'Search the knowledge base',
     '搜索': 'Search',
     '最新': 'Latest',
@@ -100,7 +101,7 @@
     '搜索知识页面': 'Search knowledge pages', '按社区过滤': 'Filter by community',
     '热门主题': 'Popular topics', '全部社区': 'All communities',
     '最新知识节点': 'Latest knowledge nodes', '加载中…': 'Loading…',
-    '知识图谱预览': 'Knowledge graph preview',
+    '知识图谱预览': 'Graph preview',
     '预览 2D / 3D 切换': 'Switch preview between 2D and 3D',
     '打开完整图谱 →': 'Open the full graph →',
     '互链枢纽 · Top 10': 'Most connected · Top 10',
@@ -179,6 +180,7 @@
     [/^首次需下载约 (\d+) MB$/, 'Requires ~$1 MB initial download'],
     [/^互链 (\d+)$/, 'Connections $1'], [/^· (\d+) 项$/, '· $1 results'],
     [/^(\d+) 个节点命中$/, '$1 hits'],
+    [/^(\d+) 个节点 · (\d+) 条连线$/, '$1 nodes · $2 links'],
     [/^预览：全站连接度 Top-(\d+) 枢纽节点$/, 'Preview: top $1 nodes by connections'],
     [/^别名命中: /, 'Alias match: '], [/^核心标签命中: /, 'Tag match: '],
     [/^标题命中: /, 'Title match: ']
@@ -249,7 +251,7 @@
     roots.forEach(function (root) { if (root) apply(root); });
   });
   function observeMounts() {
-    ['uiStyleToggle', 'mobileUiStyleToggle', 'miniGraphTelemetryLinkage',
+    ['uiStyleToggle', 'mobileUiStyleToggle', 'miniGraphTelemetryLinkage', 'miniGraphSize',
       'homeRouteToggle', 'homeCompanyToggle', 'homeLabToggle', 'wikiCommunityFilter', 'wikiSearchResults',
       'homeLatestWikiModule', 'homeHubPanelAll', 'homeHubPanelPaper', 'homeHubPanelCommunity',
       'mini-graph-stats', 'mini-graph-tooltip', 'sponsorDialog'

@@ -7,6 +7,8 @@
 
 ## 一、 视觉降噪 (Visual De-cluttering)
 
+- [x] 首页与[刘冲个人主页](https://imchong.github.io/index.html)统一系列风格（2026-12-18，接续 [#4922](https://github.com/ImChong/Robotics_Notebooks/pull/4922)）。沿用本站字体和深浅主题，不新增配色。桌面端按个人主页的 64px 顶栏、7∶5 分栏、编号小标题与细线数据格排版。右栏展示可交互的知识图谱，图上切换 2D 和 3D，图下显示当前节点数、连线数与完整图谱入口。手机按介绍、操作、统计、图谱排序。页脚串联个人主页、论文笔记、Sim2Sim 与动作重定向。后续调整时，在 1440px 和 390px 对照两站首屏，并核查窄屏站名、中英文切换、图谱跳转与页脚链接。
+
 - [x] 首页技术目录与移动端检索（2026-12-18，[#4874](https://github.com/ImChong/Robotics_Notebooks/issues/4874)）。按 taste-skill 审核桌面和手机布局，沿用原有深浅主题、蓝色强调和图谱社区配色。顶栏提供 7 个页内锚点，首屏保留两个主要操作、实时统计与图谱。35 条纵深路线按 5 组筛选，机构按国内和海外分列，公司与实验室各自保留搜索词，年份含团队起步时间和估计值。最新 3 项复用图谱导出的首句摘要，互链榜保留全站、论文和社区切换。核查 320、390、768、1024、1440 像素布局，并在手机和桌面实测 VLA 路线及 PPO 详情跳转。
 
 - [x] 公司与实验室技术路线新增「时间 × 路线 Git 地铁演进图」（2026-12-11）：在 `docs/company-roadmaps.json`（41 家公司 397 节点）与 `docs/lab-roadmaps.json`（7 家实验室 54 节点）全量补齐技术分支 `routes` 与节点级 `node_key` / `route` / `parents` DAG 演进边，并升级 `docs/company-roadmap.js`、`docs/main.js`、`docs/style.css` 在 `company.html` / `lab.html` 面板顶部嵌入可横向拖拽、支持月/季度自动分桶、悬停演进链追踪与站内悬停预览、点击泳道联动筛选、点击节点平滑滚动定位高亮及 `<dialog closedby="any">` 全屏缩放总览的技术路线图；同步补充 `tests/company-subway-roadmap.test.cjs` 及 Python 校验。

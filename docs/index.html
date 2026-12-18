@@ -94,10 +94,10 @@
         <div class="hero-frame">
           <div class="hero-primary">
             <div class="hero-primary-top">
-              <p class="hero-kicker tech-only" data-home-copy>机器人研究与工程知识库</p>
+              <p class="hero-kicker tech-only" data-home-copy>[00] 机器人技术栈地图</p>
               <span class="hero-badge classic-only" data-home-copy><i class="hero-badge-dot" aria-hidden="true"></i>持续更新的机器人技术栈地图</span>
               <h1 class="hero-title" data-home-copy>面向人形机器人<br />从运动控制到<span style="white-space:nowrap" data-home-copy>物理智能</span></h1>
-              <p class="hero-subtitle" data-home-copy>从经典控制到强化学习，沿路线查阅论文、开源代码与真机部署笔记。</p>
+              <p class="hero-subtitle" data-home-copy>从经典控制到强化学习，按研究方向查阅论文、开源代码和真机部署笔记，追踪公司与实验室的技术路线。</p>
             </div>
 
             <div class="hero-primary-bottom">
@@ -108,57 +108,61 @@
             </div>
           </div>
 
-          <section class="section section-alt hero-viewport" id="mini-graph-section">
+          <ul class="hero-stats" aria-label="知识库当前规模" data-home-copy>
+            <li class="hero-stat">
+              <a class="hero-stat-num" id="heroNodeCount" href="graph.html" aria-label="查看知识图谱（知识节点）" data-home-copy>5410</a>
+              <span class="hero-stat-label" data-home-copy>知识节点</span>
+            </li>
+            <li class="hero-stat">
+              <a class="hero-stat-num" id="heroEdgeCount" href="graph.html" aria-label="查看知识图谱（互链关系）" data-home-copy>47285</a>
+              <span class="hero-stat-label" data-home-copy>互链关系</span>
+            </li>
+            <li class="hero-stat">
+              <a class="hero-stat-num" id="heroMainRouteCount" href="#home-start-main-route" aria-label="定位到从零开始入口卡" data-home-copy>1</a>
+              <span class="hero-stat-label" data-home-copy>主路线</span>
+            </li>
+            <li class="hero-stat">
+              <!-- 运行时由首页路线入口数量同步，部署时更新兜底统计 -->
+              <a class="hero-stat-num" id="heroDepthRouteCount" href="#home-more-routes" aria-label="定位到更多路线入口卡" data-home-copy>26</a>
+              <span class="hero-stat-label" data-home-copy>纵深路线</span>
+            </li>
+            <li class="hero-stat">
+              <!-- 运行时由首页「公司路线」入口按钮数量同步 -->
+              <a class="hero-stat-num" id="heroCompanyCount" href="#home-company-routes" aria-label="定位到公司路线入口卡" data-home-copy>16</a>
+              <span class="hero-stat-label" data-home-copy>公司路线</span>
+            </li>
+            <li class="hero-stat">
+              <!-- 运行时由首页「实验室路线」入口按钮数量同步 -->
+              <a class="hero-stat-num" id="heroLabCount" href="#home-lab-routes" aria-label="定位到实验室路线入口卡" data-home-copy>4</a>
+              <span class="hero-stat-label" data-home-copy>实验室路线</span>
+            </li>
+          </ul>
+          <script src="hero-count-init.js"></script>
+
+          <section class="section section-alt hero-viewport" id="mini-graph-section" aria-labelledby="miniGraphTitle">
             <div class="container">
-              <h2 class="section-title classic-only" data-home-copy>知识图谱预览</h2>
-              <div class="kin-header tech-only">
-                <a class="kin-icon-btn" id="mini-graph-open-btn" href="graph.html" aria-label="打开完整图谱" title="打开完整图谱" data-home-copy>知识图谱 · Top 50<span aria-hidden="true">↗</span></a>
-              </div>
-              <div id="mini-graph-wrap">
-                <svg id="mini-graph-svg"></svg>
-                <div id="mini-graph-perspective-stage" class="graph-perspective-stage" hidden aria-label="3D 地形预览"></div>
+              <div class="kin-header">
+                <h2 class="section-title" id="miniGraphTitle"><span data-home-copy>知识图谱预览</span><span class="tech-only"> · TOP 50</span></h2>
                 <div class="mini-graph-mode" role="group" aria-label="预览 2D / 3D 切换" data-home-copy>
                   <button type="button" id="miniGraphMode2d" class="mini-graph-mode-btn is-active" aria-pressed="true">2D</button>
                   <button type="button" id="miniGraphMode3d" class="mini-graph-mode-btn" aria-pressed="false">3D</button>
                 </div>
+              </div>
+              <div id="mini-graph-wrap">
+                <svg id="mini-graph-svg"></svg>
+                <div id="mini-graph-perspective-stage" class="graph-perspective-stage" hidden aria-label="3D 地形预览"></div>
                 <div id="mini-graph-stats"></div>
                 <a href="graph.html" id="mini-graph-expand" data-home-copy>打开完整图谱 →</a>
               </div>
-              <span id="miniGraphTelemetryLinkage" class="tech-only" aria-live="polite" hidden></span>
+              <div class="graph-readout tech-only">
+                <span id="miniGraphSize" data-home-copy></span>
+                <span id="miniGraphTelemetryLinkage" aria-live="polite" hidden></span>
+                <a class="kin-icon-btn" id="mini-graph-open-btn" href="graph.html" aria-label="打开完整图谱" data-home-copy>完整图谱 <span aria-hidden="true">↗</span></a>
+              </div>
               <div id="mini-graph-tooltip" class="graph-hover-tooltip hidden" role="tooltip" aria-hidden="true"></div>
             </div>
           </section>
         </div>
-        <ul class="hero-stats" aria-label="知识库当前规模" data-home-copy>
-          <li class="hero-stat">
-            <a class="hero-stat-num" id="heroNodeCount" href="graph.html" aria-label="查看知识图谱（知识节点）" data-home-copy>5410</a>
-            <span class="hero-stat-label" data-home-copy>知识节点</span>
-          </li>
-          <li class="hero-stat">
-            <a class="hero-stat-num" id="heroEdgeCount" href="graph.html" aria-label="查看知识图谱（互链关系）" data-home-copy>47285</a>
-            <span class="hero-stat-label" data-home-copy>互链关系</span>
-          </li>
-          <li class="hero-stat">
-            <a class="hero-stat-num" id="heroMainRouteCount" href="#home-start-main-route" aria-label="定位到从零开始入口卡" data-home-copy>1</a>
-            <span class="hero-stat-label" data-home-copy>主路线</span>
-          </li>
-          <li class="hero-stat">
-            <!-- 运行时由首页路线入口数量同步，部署时更新兜底统计 -->
-            <a class="hero-stat-num" id="heroDepthRouteCount" href="#home-more-routes" aria-label="定位到更多路线入口卡" data-home-copy>26</a>
-            <span class="hero-stat-label" data-home-copy>纵深路线</span>
-          </li>
-          <li class="hero-stat">
-            <!-- 运行时由首页「公司路线」入口按钮数量同步 -->
-            <a class="hero-stat-num" id="heroCompanyCount" href="#home-company-routes" aria-label="定位到公司路线入口卡" data-home-copy>16</a>
-            <span class="hero-stat-label" data-home-copy>公司路线</span>
-          </li>
-          <li class="hero-stat">
-            <!-- 运行时由首页「实验室路线」入口按钮数量同步 -->
-            <a class="hero-stat-num" id="heroLabCount" href="#home-lab-routes" aria-label="定位到实验室路线入口卡" data-home-copy>4</a>
-            <span class="hero-stat-label" data-home-copy>实验室路线</span>
-          </li>
-        </ul>
-        <script src="hero-count-init.js"></script>
       </div>
     </section>
 
@@ -431,6 +435,12 @@
   <footer class="footer">
     <div class="container">
       <p data-home-copy>© <a href="https://imchong.github.io/index.html" target="_blank" rel="noopener noreferrer" data-home-copy>刘冲</a> 2026 · 机器人技术栈地图</p>
+      <nav class="series-links tech-only" aria-label="刘冲的其他项目" data-home-copy>
+        <a href="https://imchong.github.io/index.html" data-home-copy>个人主页 <span aria-hidden="true">↗</span></a>
+        <a href="https://imchong.github.io/Robot_Learning_Paper_Notebooks/" data-home-copy>论文笔记 <span aria-hidden="true">↗</span></a>
+        <a href="https://imchong.github.io/Robot_Learning_Sim2Sim_Online/" data-home-copy>Sim2Sim <span aria-hidden="true">↗</span></a>
+        <a href="https://imchong.github.io/Robot_Retarget_Online/" data-home-copy>动作重定向 <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
   </footer>
 
