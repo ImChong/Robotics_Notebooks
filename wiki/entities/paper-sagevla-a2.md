@@ -106,6 +106,7 @@ sequenceDiagram
 Wuji 灵巧操作及跟随参考视频属于微调后的专门场景，不能并入预训练本体零样本结论。未来可变时域和更自适应的推理切换尚未作为当前功能验证。
 
 ## 关联页面
+- [SageVLA-D0](./paper-sagevla-d0.md)：独立的双系统接触操作研究，用异步腕力反馈修正机械臂轨迹。
 
 - [视觉语言动作模型](../methods/vla.md)
 - [移动操作](../tasks/loco-manipulation.md)
