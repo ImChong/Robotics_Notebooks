@@ -5,7 +5,7 @@ arxiv: "2612.22298"
 project: https://kdyun0118.github.io/dynaflow-plus/
 tags: [paper, humanoid, control]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 original:
   - ../../sources/papers/dynaflow-plus.md
 sources:
@@ -48,6 +48,10 @@ flowchart LR
 ## 实验与评测
 
 表 I：BONES-SEED 抽样 32,446 段仿真，完整法跟踪完成率 99.85%，去掉窗口衔接为 33.90%；去掉价值估计为 97.58%。分布外 LAFAN1 跟踪完成率 67.5%。作者另展示 G1 的六点 VR 遥操迁移，未报告可与上述仿真通过率比较的真机统计。
+
+## 与其他工作对比
+
+在全身运动跟踪（Table I，25% BONES-SEED 与未见 LAFAN1）上，DynaFlow+ 仅用 264 h 语料即在 BONES-SEED 取得 99.85% SR（MPJPE 14.0 mm / G-MPJPE 30.1 mm），优于 SuperMimic（99.81% / 21.0 mm / 138.3 mm）、ProtoMotions（95.61% / 48.5 mm / 508.9 mm）与 TWIST2（91.41% / 108.2 mm / 822.5 mm）；在未见 LAFAN1 上取得 67.5% SR 与最低误差（30.5 mm / 85.2 mm，对比 SuperMimic 65.0% / 36.6 mm / 1551.1 mm）。在 5/3/1 点稀疏关键点条件生成（Table II）上，单阶段 DynaFlow+ 达到 99.85%/99.85%/99.78% SR（G-MPKPE 38.2/35.8/25.2 mm），优于多阶段蒸馏的 MaskedMimic DAgger（99.43%/99.28%/98.20%）与 ScaleBFM-global（99.84%/99.79%/99.64%），无需独立的规划器或跟踪蒸馏阶段。
 
 ## 源码运行时序图
 

@@ -4,7 +4,7 @@ project_id: phase
 title_en: "PHASE: History-Aware Perception for Memory-Dependent Robot Manipulation"
 tags: [robotics, manipulation]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 arxiv: "2612.24579"
 project: https://phase-policy.github.io/
 original:
@@ -51,6 +51,10 @@ flowchart LR
 ## 实验与评测
 
 RMBench 中 PHASE-QwenOFT 平均成功率 77.1%；xArm7 四个记忆任务上，X-VLA 20.0%→72.5%。
+
+## 与其他工作对比
+
+在 RMBench（Table 1）上，在不使用额外事件标注或视频世界模型的 VLA 组中，PHASE-QwenOFT 取得 77.1% 平均成功率，高于 MemoryVLA（41.7%）、无历史基线 X-VLA（12.8%）与 $\pi_{0.5}$（10.4%）；将 PHASE 接入 X-VLA（仅增 0.3% 可训练参数）与 OpenWAM 后，RMBench 成功率分别从 12.8% 升至 58.2%、从 26.0% 升至 61.6%。使用额外关键帧/事件标注或视频世界模型的基线（如 BridgeVLA++ 96.0%、SimpleMemVLA 94.0%、LingBot-VA 78.2%）在表中单独分组列出，训练监督口径不同。与需要重训宿主或写入外部文本规划器的记忆方案不同，PHASE 仅单阶段微调调制视觉 token，保持宿主架构不变。
 
 ## 源码运行时序图
 

@@ -5,7 +5,7 @@ arxiv: "2505.02025"
 project: https://mias.group/birotation-solution/
 tags: [paper, computer-vision, pose-estimation, calibration]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 summary: "用两个旋转将标定双视图的相对位姿约化为三个轴向候选，在 SO(3) 上优化几何残差，再恢复旋转和无尺度平移方向。"
 original: ../../sources/papers/birotation-relative-pose-arxiv-2505-02025.md
 sources:
@@ -56,6 +56,10 @@ flowchart LR
 - **YFCC100M，表 VII：** 密集匹配、MAGSAC 初始化，@10° AUC 从 67.40 降到 64.88。作者把高外点率下的差距联系到 MAGSAC 的外点剔除。
 - **纯旋转，表 III：** 旋转不超过 5° 的密集匹配组，@5° 为 98.35，Hartley 98.29；同组稀疏匹配反而是 98.11 对 98.57。不能只凭一组数据宣称全场景最佳。
 - 还比较了立体相机在线外参和单目视觉里程计；里程计评估中的尺度对齐不是算法恢复公制尺度。
+
+## 与其他工作对比
+
+在 ScanNet（Table I）密集匹配下，以 Nistér 五点法初始化的双旋转细化将 AUC@1°/3°/5°/10° 从 0.56/6.84/15.24/31.49 提升至 1.08/9.56/18.65/33.08，优于 Helmke et al.（0.05/0.89/2.76/7.42）、Zhao（0.00/0.04/0.23/1.49）、Zhao et al.（0.63/6.34/12.83/26.16）及 Ling et al.（0.83/8.39/16.55/32.15）。在 YFCC100M（Table II）密集匹配中，@1°/3°（10.15/32.02）高于 Ling et al.（9.50/31.81）与 Nistér（6.57/26.84），但 @5°/10°（45.89/63.45）略低于 Ling et al.（46.59/65.51），且在高外点率下用 MAGSAC 初始化时 @10° 会从 67.40 降至 64.88。在纯旋转数据（Table III，$\le 5^\circ$）上，经典本质矩阵方法（Nistér/Helmke）退化到约 52.9%–53.6%（@5°），而双旋转保持 98.35%（@5°），与专门的纯旋转求解器（Zhao 97.80%、Ling et al. 97.75%）处于同一水平。
 
 ## 结论
 

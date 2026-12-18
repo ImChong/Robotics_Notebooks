@@ -4,7 +4,7 @@ project_id: sage-dexman
 title_en: "Grounding Dexterous World Action Models in Physical Representations"
 tags: [robotics, manipulation]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 arxiv: "2612.24998"
 original:
   - ../../sources/papers/sage-dexman.md
@@ -50,6 +50,10 @@ flowchart LR
 ## 实验与评测
 
 22 项仿真及六项真机灵巧操作，相对最强受测对照平均成功率分别提高 5.6 和 16.7 个百分点。
+
+## 与其他工作对比
+
+在 Bench2Dex 22 项五指灵巧手仿真任务（Table 1，每任务 200 次、120k 更新预算）中，Sage-DexMan 取得 53.2% SR 与 73.5% LSCR，优于最强基线 Cosmos 3（高出 5.6 个百分点 SR 与 4.6 个百分点 LSCR；在 16/22 项任务提升 SR、17/22 项提升 LSCR），也优于同用 Cosmos 3 底座与相同示范的四种适配方案（其中最强 OpenWAM 为 46.2% SR / 67.0% LSCR）。在 6 项真机灵巧操作中，平均成功率较最强基线高出 16.7 个百分点。区别于隐式学习视频–动作对应的 WAM，Sage-DexMan 将手物三维点流与手部可微正运动学显式接入视频先验。
 
 ## 源码运行时序图
 

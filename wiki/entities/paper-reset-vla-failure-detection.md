@@ -4,7 +4,7 @@ project_id: reset-vla-failure-detection
 arxiv: "2612.24820"
 tags: [paper, robotics, robot-learning]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 original:
   - ../../sources/papers/reset-vla-failure-detection-arxiv-2612-24820.md
 sources:
@@ -47,6 +47,10 @@ flowchart LR
 ## 实验与评测
 
 论文跨 3 种 VLA、3 种基准形成 7 个实验组；检测要同时看误报与提前量。接管带来的增益若在触发告警的子集上统计，不是全回合无条件成功率。
+
+## 与其他工作对比
+
+在跨 7 个未见任务基准–策略队列（20,500 个回合、150 对任务–策略，Table 1）上，ReSET（`floor0` 标量校准）取得 12.7% FPR、89.5% wACC、69.6% TWA 与 90.8% ER（`np20+youden` 档位：5.9% FPR、92.5% wACC），优于基于 FCP/sFCP 的基线方法：Cosine $k$-NN（21.2% FPR / 75.1% wACC / 63.0% TWA）、Step-BCE（20.3% / 73.5% / 62.4%）、SAFE-LSTM（23.6% / 72.1% / 62.6%）、SAFE-MLP（23.3% / 82.8% / 65.9%）与 Hide-and-Seek（37.3% / 74.7% / 60.4%）。与仅做回合终局分类或单帧异常打分的基线不同，ReSET 通过自重置 Shiryaev–Roberts 序贯统计量在低误报下提供可触发闭环接管的提前告警窗口。
 
 ## 工程实践
 

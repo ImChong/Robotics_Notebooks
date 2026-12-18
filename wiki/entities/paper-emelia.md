@@ -6,7 +6,7 @@ project: https://nangongyeee.github.io/Emelia/
 code: https://github.com/Nangongyeee/Emelia
 tags: [paper, humanoid, loco-manipulation, world-action-model]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 summary: "Emelia 让探索策略采样稀疏目标，用结果与步态筛选轨迹，再以闭环跟踪和 DAgger 反哺目标条件策略。"
 original: ../../sources/papers/emelia-arxiv-2612-16207.md
 sources:
@@ -61,6 +61,10 @@ flowchart LR
 | Isaac Gym，5 项，每项 4,096 个未见目标 | 651 → 8,211 条参考；平均覆盖 40.8 → 128 格，成功率 52.85% → 77.93%。100% 指覆盖格子，不是成功率 |
 | MuJoCo 零样本，探索器对照 | 过程筛选后 74.1%，只看终点的条件 40.7% |
 | Unitree G1，6 项、4 个方向 | 122/128、零跌倒；50 Hz、OptiTrack 位姿输入；拉箱不在五项公开仿真示例中 |
+
+## 与其他工作对比
+
+与基于固定种子库的参考跟踪路线（Seed：ULTRA 开源数据集，平均覆盖 40.8/128 格、5 项 OOD 成功率 52.85%）相比，Emelia 经过 3 轮「探索–掌握–蒸馏」把参考库从 651 条扩充至 8,211 条，网格覆盖达到 128/128，5 项 OOD 成功率提升至 77.93%（ID：85.92% → 87.74%）。在跨仿真迁移对比（§IV-B）中，仅按终点筛选的探索器在零样本 MuJoCo 中成功率为 40.7%，而加入步态与交互过程筛选后达到 74.1%；部署时采用只接收目标位置的 FSQ 学生策略并由冻结 SONIC 解码，区别于需要全程稠密参考轨迹或高层 TAMP 规划的方案。
 
 ## 结论
 

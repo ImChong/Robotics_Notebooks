@@ -5,7 +5,7 @@ arxiv: "2612.23185"
 project: https://swjthedad.github.io/hmh/
 tags: [paper, humanoid, control]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 original:
   - ../../sources/papers/human-meta-human-humanoid.md
 sources:
@@ -49,6 +49,10 @@ flowchart LR
 ## 实验与评测
 
 InterCap 18 段接触识别 Macro-F1 0.941 对 0.690。六任务 125 段视频中 85 段通过参考生成，每段 128 次随机试验。10,880 次 MuJoCo-Warp 仿真不在回合中重置物体；参考跟踪 76.7%，附加禁止下肢接触 73.6%，再加姿态及步态限制 46.3%。
+
+## 与其他工作对比
+
+在 12 条固定纸箱与拖把参考轨迹的受控对比（Table 4，S2 每条 64 次试验）中，稳定化世界模型控制（Stabilized WM Phase II）取得 65.9% 总体成功率与 76.9% 平均完成度，优于基线世界模型控制器（Baseline WM Phase II：44.3% SR / 63.2% CF）及关节 PD 回放（0.0% SR / 16.1% CF）。相对已有重定向与视频转人形框架（Table 5）：InterMimic 依赖多目动捕且未覆盖室内障碍，VideoMimic 支持单目视频与地形家具但缺少五指灵巧手与自由物体动力学，HDMI/OmniRetarget/EMR/HOI-Retarget 亦各自缺失五指动作、双足平衡或室内障碍建模，而本工作在同一闭环仿真管线中同时支持上述维度。
 
 ## 源码运行时序图
 

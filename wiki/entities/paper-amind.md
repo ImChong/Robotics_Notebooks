@@ -5,7 +5,7 @@ arxiv: "2612.24836"
 project: https://artificer-ai-lab.github.io/AMiND/
 tags: [paper, robotics, robot-learning]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 original:
   - ../../sources/papers/amind-arxiv-2612-24836.md
 sources:
@@ -48,6 +48,10 @@ flowchart LR
 ## 实验与评测
 
 作者报告 RMBench 平均成功率 95.8%，RoboTwin-MeM 为 92.1%。这两个分数分别对应各自的记忆任务基准。
+
+## 与其他工作对比
+
+在 RMBench（Table 1，9 项记忆依赖操作任务）中，AMiND（95.8%）相对其底座 Fast-WAM（5.9%，仅看当前帧）提升显著，也高于其他记忆增强世界动作模型（MaP-WAM 83.3%、MemoryWAM 83.0%、LingBot-VA 78.2%、DiM-WAM 69.8%）、记忆增强 VLA（SimpleMemVLA 94.0%、EvoMem-VLA 80.7%、EventVLA 67.9%、MemoryVLA 41.8%）以及传统智能体管线（RoboHarness 77.2%、Orchestra 68.2%、AR-WAM 67.8%）。与通过文本/框选向策略发指令的智能体基线不同，AMiND 由 VLM 智能体维护阶段并把进度、关键帧与区域标记直接写入动作专家的原生 KV 缓存；与端到端记忆 WAM 相比，它将记忆选择逻辑解耦给外部 VLM。
 
 ## 工程实践
 

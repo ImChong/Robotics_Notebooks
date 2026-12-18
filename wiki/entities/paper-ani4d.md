@@ -7,7 +7,7 @@ project: https://7angel4.github.io/ani-4d/
 code: https://github.com/7angel4/Ani4D
 tags: [paper, computer-vision, 4d-reconstruction, motion-capture]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 summary: "Ani4D 从单目视频恢复单棵骨架的时序姿态，用原网格和蒙皮生成可编辑动画；没有绑定资产时，可先用首帧生成。"
 original: ../../sources/papers/ani4d-arxiv-2612-06393.md
 sources:
@@ -64,6 +64,10 @@ flowchart LR
 | AniBench，首帧生成资产 | 前馈 CD-4D 0.0764、形状优化后 0.0736 | 初始几何和绑定有额外误差，不与真值资产组混用。对照 ActionMesh 的 CLIP 和 FVD 仍优于 Ani4D |
 | MeshBench，首帧生成资产 | 50 段、6 帧，优化后 CD-4D 0.1105，对照 Mesh4D 0.1136 | 这是短窗与指定评测设置的结果 |
 | 推理速度 | 单张 AMD MI355X，每 16 帧平均 166.7 秒；两个阶段峰值分别 12.0、14.3 GiB | 未计加载、首帧资产生成及可选形状优化；不是实时性能 |
+
+## 与其他工作对比
+
+在 AniBench 真值首帧网格与骨架设置下（Table 1a），Ani4D（+形状优化）取得 0.0378 CD-4D 与 0.0355 MPJPE（前馈版 0.0408 / 0.0364），优于 Mesh4D（0.0594 / 0.0527）、SkelMo（0.0616 / 0.0565）、ActionMesh（0.0620 / 0.0516）与 Motion 3-to-4（0.0666 / 0.0569），外观 PSNR（19.75 vs. 18.83）与 FVD（333.6 vs. 381.9）同样占优。在纯视频输入设置下（Table 1b，TRELLIS.2 + SkinTokens 生成首帧），Ani4D 优化后 CD-4D 为 0.0736，优于 ActionMesh（0.0886）与 Motion 3-to-4（0.0926），但 ActionMesh 在 CLIP/FVD 上仍具竞争力；在 MeshBench 6 帧短窗对比中（Table 2），Ani4D 优化后 CD-4D 为 0.1105，略优于 Mesh4D（0.1136）与 ActionMesh（0.1149）。
 
 ## 结论
 

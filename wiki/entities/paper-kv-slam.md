@@ -7,7 +7,7 @@ project: https://booksource1.github.io/kv-slam/
 institutions: [imperial-college]
 tags: [paper, slam, monocular, dense-reconstruction]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-18
 summary: "KV-SLAM 用有界局部 KV 缓存追踪当前图像，在几何支持不足时从全局关键帧地图重建上下文。"
 original: ../../sources/papers/kv-slam-arxiv-2612-00050.md
 sources:
@@ -68,6 +68,28 @@ flowchart TD
 | KITTI | 8.0 |
 
 作者在 EuRoC 报告闭环使 ATE 从 0.128 m 降至 0.098 m；TUM 与 7-Scenes 在报告精度下无变化。项目页跨楼层案例有 16,200 帧，速率 25.6 FPS，与 7-Scenes 口径不同。
+
+## 评测与证据
+
+| 基准 | KV-SLAM 平均 ATE (m) | 口径说明 |
+|---|---:|---|
+| TUM RGB-D（Table 1） | 0.030 | Sim(3) 对齐，单目 RGB |
+| 7-Scenes（Table 1） | 0.045 | Sim(3) 对齐，34.9 FPS 端到端 |
+| EuRoC（Table 1） | 0.098 | 11 序列中 10 个进前二；闭环前 0.128 m |
+| KITTI（Table 2） | 15.43 | 室外大尺度驾驶序列，8.0 FPS |
+| Oxford Spires（Table 2） | 2.67 | 含跨室内外 Keble College 05（1.40 m） |
+
+## 与其他工作对比
+
+在室内基准（Table 1）中，KV-SLAM 在 TUM RGB-D（0.030 m）、7-Scenes（0.045 m）与 EuRoC（0.098 m）均取得最低平均 ATE，优于 DROID-SLAM（0.130 / 0.073 / 0.805 m）、MASt3R-SLAM（0.060 / 0.066 / 0.167 m）、VGGT-SLAM 2.0（0.037 / 0.068 / 0.152 m，EuRoC 降幅约 36%）、LingBot-Map（0.045 / 0.077 / 0.607 m）与 LoGeR（0.087 / 0.076 / 1.113 m）。在室外大尺度基准（Table 2）中，KV-SLAM 在 KITTI（15.43 m）与 Oxford Spires（2.67 m）较最优基线 LoGeR（25.40 / 6.58 m）分别降低 39% 与 59% 的 ATE，并大幅优于同用冻结 $\pi^3$X 骨干的 $\pi^3$X-SLAM（221.68 / 26.02 m），说明有界局部 KV 缓存与按需全局地图重建有效避免了流式推理漂移。
+
+## 结论
+
+KV-SLAM 证明冻结多视图几何基础模型（$\pi^3$X）配合有界局部 KV 缓存与全局关键帧地图检索，无需微调即可在室内外单目场景实现高精度实时稠密 SLAM。
+
+- 对比同骨干基线时需固定分辨率与关键帧预算，不能把 Sim(3) 对齐后的 ATE 当作无对齐绝对米制精度。
+- 重访场景优先走历史视角缓存重建与双向点图验证，可复用长期地图而不线性膨胀关键帧数。
+- 后端仅做位姿图全局对齐而不对重叠点图做稠密表面融合，对双层表面敏感的下游建图需另加融合后处理。
 
 ### 源码运行时序图
 
