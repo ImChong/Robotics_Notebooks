@@ -213,6 +213,7 @@ flowchart LR
 ### 推荐读什么
 - [DualVLN：慢像素目标与快扩散动作](../wiki/entities/paper-rcl-2512-08186-ground-slow-move-fast-a-dual-system-foundation-m.md) — 对照离散单步导航、物理控制与动态障碍评测。
 - [RevolveVLN：演化式自中心记忆](../wiki/entities/paper-revolvevln.md) — 对照持续更新历史视觉内容、显式重算相对坐标，以及仿真成功率与轮式真机展示的边界。
+- [IndoorUAV-v2：室内无人机视觉语言导航](../wiki/entities/paper-indooruav-v2.md) — 把跨房间到达、终点误差、路径对齐和碰撞分开评分，注意公开的非物理示例与论文仿真口径不同。
 - [StreamVLN：流式视觉与语言导航](../wiki/entities/paper-rcl-2507-05240-streamvln-streaming-vision-and-language-navigati.md) — 对照上下文保留与每步推理时延，复查 Habitat 验证输入。
 - [LightNav-0.5](../wiki/entities/lightnav-0-5.md) — 对照程序化场景扩展、全景与针孔输入，以及公开航点服务和不可复现的自建评测边界。
 - [视觉–语言导航（VLN）任务页](../wiki/tasks/vision-language-navigation.md) — 主线索引页
