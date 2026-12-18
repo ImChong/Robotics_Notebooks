@@ -632,7 +632,7 @@ test('detail mini-graph retries terrain loading, initializes WebGL on demand and
       };
     },
   });
-  for (const file of ['vendor/d3.min.js', 'graph-node-size.js']) w.eval(readDoc(file));
+  for (const file of ['vendor/d3.min.js', 'graph-node-size.js', 'graph-preview-labels.js']) w.eval(readDoc(file));
   const main = readDoc('main.js');
   w.eval(main.slice(main.indexOf('  function renderDetailMiniMap('), main.indexOf('  function renderDetailPage(')));
   w.renderDetailMiniMap({ path: current }, {});
@@ -644,6 +644,11 @@ test('detail mini-graph retries terrain loading, initializes WebGL on demand and
   const stage = dom.getElementById('detailMiniMapPerspective');
   const neighbors = [...dom.querySelectorAll('#detailMiniMapSvg g.mini-node')];
   assert.equal(neighbors.length, 2);
+  const svg = dom.getElementById('detailMiniMapSvg');
+  const k = w.d3.zoomTransform(svg).k;
+  svg.dispatchEvent(new w.WheelEvent('wheel', { deltaY: -300, clientX: 350, clientY: 175 }));
+  assert.ok(w.d3.zoomTransform(svg).k > k, 'detail view accepts zooming beyond the initial fit');
+  assert.ok(svg.querySelector('.mini-node-current text:not([display="none"])'));
   assert.equal(loads, 1);
   assert.equal(mock.stats.drawCalls, 0);
   assert.equal(dom.querySelectorAll('#detailMiniMapSvg .graph-2d-contour').length, 0);
@@ -715,7 +720,8 @@ test('homepage mini-graph preview renders WebGL 3D terrain on 3D toggle with sea
   };
 
   w.eval(readFileSync(resolve(__dirname, '../docs/vendor/d3.min.js'), 'utf8'));
-  w.eval(readFileSync(resolve(__dirname, '../docs/graph-node-size.js'), 'utf8'));
+  w.eval(readDoc('graph-node-size.js'));
+  w.eval(readDoc('graph-preview-labels.js'));
   w.eval(readFileSync(resolve(__dirname, '../docs/graph-perspective.js'), 'utf8'));
   w.eval(miniGraphJs);
 
@@ -1088,7 +1094,8 @@ test('homepage 3D node drag resolves 2D circle overlaps upon switching back to 2
   };
 
   w.eval(readFileSync(resolve(__dirname, '../docs/vendor/d3.min.js'), 'utf8'));
-  w.eval(readFileSync(resolve(__dirname, '../docs/graph-node-size.js'), 'utf8'));
+  w.eval(readDoc('graph-node-size.js'));
+  w.eval(readDoc('graph-preview-labels.js'));
   w.eval(readFileSync(resolve(__dirname, '../docs/graph-perspective.js'), 'utf8'));
   w.eval(miniGraphJs);
   await new Promise((r) => setTimeout(r, 90));
@@ -1449,7 +1456,8 @@ test('homepage 3D preview enables Y1 softPeakHighlight without altering light mo
   };
 
   hw.eval(readFileSync(resolve(__dirname, '../docs/vendor/d3.min.js'), 'utf8'));
-  hw.eval(readFileSync(resolve(__dirname, '../docs/graph-node-size.js'), 'utf8'));
+  hw.eval(readDoc('graph-node-size.js'));
+  hw.eval(readDoc('graph-preview-labels.js'));
   hw.eval(readFileSync(resolve(__dirname, '../docs/graph-perspective.js'), 'utf8'));
   hw.eval(miniGraphJs);
   await new Promise((r) => setTimeout(r, 80));
@@ -1800,4 +1808,126 @@ test('3D terrain entry transitions directly from top-down to oblique view withou
 
   runScenario(false);
   runScenario(true);
+});
+
+test('3D previews place as many labels as fit, reuse text metrics and respect zoom', () => {
+  const dom = new JSDOM('<div><div id="stage"></div></div>', { runScripts: 'outside-only' });
+  const w = dom.window;
+  const stageEl = w.document.getElementById('stage');
+  const { gl, ctx2d } = makeMockCanvasEnv();
+  const boxes = [];
+  let measures = 0;
+  ctx2d.measureText = text => { measures++; return { width: text.length * 6 }; };
+  ctx2d.clearRect = () => { boxes.length = 0; };
+  ctx2d.roundRect = (x, y, width, height) => boxes.push({ x, y, width, height });
+  ctx2d.fillText = text => { boxes.at(-1).text = text; };
+  w.HTMLCanvasElement.prototype.getContext = kind => kind === '2d' ? ctx2d : gl;
+  w.matchMedia = q => ({ matches: q.includes('prefers-reduced-motion') });
+  w.eval(readDoc('graph-preview-labels.js'));
+  w.eval(readDoc('graph-perspective.js'));
+  const viewport = { width: 900, height: 600 };
+  const nodes = Array.from({ length: 25 }, (_, i) => ({
+    id: 'n' + i, label: i === 12 ? 'PPO (Proximal Policy Optimization)' : 'Node ' + i,
+    x: (i % 5) * 100, y: Math.floor(i / 5) * 100,
+  }));
+  const ctrl = w.RNGraphPerspective.createController({
+    wrapEl: stageEl.parentNode, stageEl, persist: false, nodeCount: nodes.length,
+    adaptivePreviewLabels: true, usePreviewTerrainHeight: true,
+    getViewportSize: () => viewport,
+    getGraphData: () => ({ nodes, edges: [], sidebarNode: nodes[12] }),
+  });
+  function checkBounds() {
+    assert.ok(boxes.length > 0, 'preview retains labels at this zoom');
+    for (const [i, a] of boxes.entries()) {
+      assert.ok(a.x >= 0 && a.x + a.width <= viewport.width && a.y >= 0 && a.y + a.height <= viewport.height);
+      for (const b of boxes.slice(i + 1)) {
+        assert.ok(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y);
+      }
+    }
+  }
+  try {
+    assert.equal(ctrl.setEnabled(true, { instant: true }), true);
+    assert.ok(boxes.length > 9, 'a sparse preview is not limited to the full graph budget');
+    checkBounds();
+    assert.ok(boxes.some(b => b.text === 'PPO'));
+    const initial = measures;
+    ctrl.syncViewport();
+    ctrl.refreshTheme();
+    assert.equal(measures, initial);
+    for (let i = 0; i < 5; i++) {
+      stageEl.dispatchEvent(new w.WheelEvent('wheel', { deltaY: -100, clientX: 450, clientY: 300 }));
+      checkBounds();
+    }
+    assert.ok(boxes.some(b => b.text === nodes[12].label));
+    for (let i = 0; i < 14; i++) {
+      stageEl.dispatchEvent(new w.WheelEvent('wheel', { deltaY: 100, clientX: 450, clientY: 300 }));
+      checkBounds();
+    }
+    viewport.width = 300;
+    viewport.height = 188;
+    ctrl.syncViewport();
+    checkBounds();
+  } finally {
+    ctrl.destroy();
+    w.close();
+  }
+});
+
+test('mobile homepage coalesces orbit events into one draw and restores full detail after release', async () => {
+  const dom = new JSDOM(indexHtml, { url: 'https://example.test/', runScripts: 'outside-only' });
+  const w = dom.window;
+  const { gl, ctx2d, stats } = makeMockCanvasEnv();
+  w.matchMedia = q => ({ matches: q.includes('pointer: coarse'), addEventListener() {}, removeEventListener() {} });
+  w.devicePixelRatio = 3;
+  w.HTMLCanvasElement.prototype.getContext = kind => kind === '2d' ? ctx2d : gl;
+  const counts = [];
+  gl.drawElements = (_mode, count) => counts.push(count);
+  w.RNLinkGraph = { ensure: async () => ({
+    nodes: [{ id: 'one', label: 'PPO' }, { id: 'two', label: 'MPC' }],
+    edges: [{ source: 'one', target: 'two' }],
+  }) };
+  try {
+    for (const file of ['vendor/d3.min.js', 'graph-node-size.js', 'graph-preview-labels.js', 'graph-perspective.js', 'mini-graph.js']) {
+      w.eval(readDoc(file));
+    }
+    await new Promise(setImmediate);
+    w.document.getElementById('miniGraphMode3d').click();
+    const stage = w.document.getElementById('mini-graph-perspective-stage');
+    const canvas = stage.querySelector('.graph-terrain-gl');
+    const labels = stage.querySelector('.graph-terrain-labels');
+    const width = canvas.width;
+    const full = counts.at(-1);
+    const uploads = stats.buffersUploaded;
+    const pending = new Map();
+    let next = 0;
+    w.requestAnimationFrame = fn => { pending.set(++next, fn); return next; };
+    w.cancelAnimationFrame = id => pending.delete(id);
+    const frame = () => {
+      assert.equal(pending.size, 1);
+      const [id, callback] = pending.entries().next().value;
+      pending.delete(id);
+      callback();
+    };
+    const touch = (type, x) => {
+      const event = new w.MouseEvent(type, { clientX: x, clientY: 8 });
+      Object.defineProperties(event, { pointerId: { value: 1 }, pointerType: { value: 'touch' } });
+      stage.dispatchEvent(event);
+    };
+    counts.length = 0;
+    touch('pointerdown', 8);
+    for (let x = 20; x < 180; x += 10) touch('pointermove', x);
+    assert.equal(counts.length, 0, 'pointer events do not draw synchronously');
+    frame();
+    assert.ok(counts.length === 1 && counts[0] < full && counts[0] > 0);
+    assert.ok(canvas.width < width);
+    assert.equal(labels.width, width, 'text stays sharp while moving');
+    assert.equal(stats.buffersUploaded, uploads, 'rotation reuses the same geometry');
+    touch('pointerup', 180);
+    frame();
+    assert.equal(counts.at(-1), full);
+    assert.equal(canvas.width, width);
+    assert.equal(pending.size, 0);
+  } finally {
+    w.close();
+  }
 });

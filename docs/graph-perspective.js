@@ -1828,12 +1828,14 @@
   /* ── WebGL 3D 地形渲染器 ── */
 
   function createWebGLTerrainRenderer(glCanvas, labelCanvas, opts) {
-    var gl = glCanvas.getContext('webgl2', { antialias: true, alpha: true, powerPreference: 'high-performance' });
+    // 小屏预览由高分辨率画布和着色器处理细节，免去额外的多重采样开销。
+    var glOptions = { antialias: !opts.touchPreview, alpha: true, powerPreference: 'high-performance' };
+    var gl = glCanvas.getContext('webgl2', glOptions);
     var isWebGL2 = !!gl;
     var hasDerivatives = true;
     if (!gl) {
-      gl = glCanvas.getContext('webgl', { antialias: true, alpha: true }) ||
-        glCanvas.getContext('experimental-webgl', { antialias: true, alpha: true });
+      gl = glCanvas.getContext('webgl', glOptions) ||
+        glCanvas.getContext('experimental-webgl', glOptions);
       hasDerivatives = !!(gl && gl.getExtension('OES_standard_derivatives'));
     }
     if (!gl) return null;
@@ -1858,6 +1860,7 @@
     var terrainPrevGradBuf = gl.createBuffer();
     var terrainIdxBuf = gl.createBuffer();
     var terrainIdxCount = 0;
+    var orbitIdxCount = 0;
     var uploadedGridSize = 0;
     var uploadedExtent = -1;
     var cachedEdgeAdjRef = null;
@@ -2065,6 +2068,7 @@
     var width = 1200;
     var height = 800;
     var dpr = 1;
+    var labelDpr = 1;
     var currentField = null;
     var cachedNodes3d = [];
     var cachedPolyNodes = [];
@@ -2106,19 +2110,22 @@
     var blLoc = resolveLocs(blurProg, ['aQuadPos'], ['tTex', 'uDir']);
     var poLoc = resolveLocs(postProg, ['aQuadPos'], ['tScene', 'tBloom', 'uRes', 'uTime', 'uIsDark', 'uBlurAmp', 'uBloomAmp', 'uGrainAmp']);
 
-    function resize(w, h, nextDpr) {
+    function resize(w, h, nextDpr, quickOrbit) {
       width = Math.max(1, Math.round(w));
       height = Math.max(1, Math.round(h));
-      dpr = Math.max(1, Math.min(opts.dprCap || 2, nextDpr || 1));
+      labelDpr = Math.max(1, Math.min(opts.dprCap || 2, nextDpr || 1));
+      dpr = quickOrbit ? 1 : labelDpr;
       var pxW = Math.max(1, Math.round(width * dpr));
       var pxH = Math.max(1, Math.round(height * dpr));
       if (glCanvas.width !== pxW || glCanvas.height !== pxH) {
         glCanvas.width = pxW;
         glCanvas.height = pxH;
       }
-      if (labelCanvas && (labelCanvas.width !== pxW || labelCanvas.height !== pxH)) {
-        labelCanvas.width = pxW;
-        labelCanvas.height = pxH;
+      var textW = Math.round(width * labelDpr);
+      var textH = Math.round(height * labelDpr);
+      if (labelCanvas && (labelCanvas.width !== textW || labelCanvas.height !== textH)) {
+        labelCanvas.width = textW;
+        labelCanvas.height = textH;
       }
       gl.viewport(0, 0, pxW, pxH);
     }
@@ -2163,19 +2170,25 @@
             xz[off + 1] = wz;
           }
         }
-        var indices = new Uint16Array((G - 1) * (G - 1) * 6);
+        // 共用顶点和高度场。触屏旋转时改读同一缓冲区后半段的稀疏索引，松手恢复原网格。
+        terrainIdxCount = (G - 1) * (G - 1) * 6;
+        orbitIdxCount = opts.touchPreview ? Math.ceil((G - 1) / 2) ** 2 * 6 : 0;
+        var indices = new Uint16Array(terrainIdxCount + orbitIdxCount);
         var ptr = 0;
-        for (var r = 0; r < G - 1; r++) {
-          for (var c = 0; c < G - 1; c++) {
-            var i0 = r * G + c;
-            var i1 = i0 + 1;
-            var i2 = i0 + G;
-            var i3 = i2 + 1;
-            indices[ptr++] = i0; indices[ptr++] = i2; indices[ptr++] = i1;
-            indices[ptr++] = i1; indices[ptr++] = i2; indices[ptr++] = i3;
+        function writeGrid(step) {
+          for (var r = 0; r < G - 1; r += step) {
+            for (var c = 0; c < G - 1; c += step) {
+              var i0 = r * G + c;
+              var i1 = i0 + Math.min(step, G - 1 - c);
+              var i2 = i0 + Math.min(step, G - 1 - r) * G;
+              var i3 = i2 + (i1 - i0);
+              indices[ptr++] = i0; indices[ptr++] = i2; indices[ptr++] = i1;
+              indices[ptr++] = i1; indices[ptr++] = i2; indices[ptr++] = i3;
+            }
           }
         }
-        terrainIdxCount = indices.length;
+        writeGrid(1);
+        if (orbitIdxCount) writeGrid(2);
         gl.bindBuffer(gl.ARRAY_BUFFER, terrainXZBuf);
         gl.bufferData(gl.ARRAY_BUFFER, xz, gl.STATIC_DRAW);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, terrainIdxBuf);
@@ -2460,6 +2473,7 @@
         var radius = pn.baseRadius;
         if (pn.hovered) radius *= 1.10;
         else if (pn.selected || pn.focused) radius *= 1.06;
+        if (opts.previewLayout) pn.drawRadius = radius;
         for (var q = 0; q < quadCorners.length; q += 2) {
           sPos.push(pn.wx, pn.wy, pn.wz);
           sQuad.push(quadCorners[q], quadCorners[q + 1], radius);
@@ -2703,14 +2717,37 @@
       gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
     }
 
+    // 预览画布只用三种字号与字重。旋转时复用测量值，避免每帧重新测量中英文长标题。
+    var previewWidths = opts.previewLayout && new Map();
+    var settledNames = opts.previewLayout && new Map();
+    var lastPreviewFrame;
+    function measurePreviewLabel(item, text) {
+      var key = item.font + text;
+      if (!previewWidths.has(key)) {
+        labelCtx.font = item.font;
+        previewWidths.set(key, labelCtx.measureText(text).width + 10);
+      }
+      return previewWidths.get(key);
+    }
+
     function drawLabelsOverlay(viewProj, renderOpts) {
       if (!labelCtx || !labelCanvas) return;
+      // 地形的光效会持续刷新；预览视角、节点批次与画布不变时可直接保留上一帧文字。
+      if (opts.previewLayout) {
+        var prev = lastPreviewFrame;
+        if (prev && prev.nodes === cachedPolyNodes && prev.width === width && prev.height === height && prev.dpr === labelDpr &&
+            prev.opts.showLabels === renderOpts.showLabels && prev.opts.isDark === renderOpts.isDark &&
+            prev.opts.quickOrbit === renderOpts.quickOrbit && prev.opts.labelFade === renderOpts.labelFade &&
+            prev.opts.heightScale === renderOpts.heightScale && prev.opts.forceSettle === renderOpts.forceSettle &&
+            viewProj.every(function (n, i) { return n === prev.matrix[i]; })) return;
+        lastPreviewFrame = { nodes: cachedPolyNodes, width: width, height: height, dpr: labelDpr, matrix: viewProj, opts: renderOpts };
+      }
       labelCtx.setTransform(1, 0, 0, 1, 0, 0);
       labelCtx.clearRect(0, 0, labelCanvas.width, labelCanvas.height);
       lastCommunityHitboxes = [];
       if (renderOpts.showLabels === false) return;
 
-      labelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      labelCtx.setTransform(labelDpr, 0, 0, labelDpr, 0, 0);
       var isDarkTheme = !!renderOpts.isDark;
       var getLabelText = renderOpts.getLabelText || function (n) { return n.label || n.id; };
       var camDist = renderOpts.distance || 1.92;
@@ -2896,63 +2933,15 @@
         }
       }
 
-      // 2. 节点标签：仅真正 hovered / selected / routeFocus 主节点免碰撞，所有 1-hop 邻居参与完整避让！
-      var primaryId = lastHighlightCenterId;
-      var candidates = [];
-      for (i = 0; i < cachedPolyNodes.length; i++) {
-        var n3 = cachedPolyNodes[i];
-        if (!n3.visible && !n3.focused) continue;
-        if (hasHoverFocus && !n3.focused && !n3.neighbor) continue;
-        var mXZ = evalForceMotionXZ(n3.wx, n3.wz, forceSettle, 0.026);
-        var labelLift = Math.max(0.025, (n3.baseRadius || 0) * 0.92 + 0.014);
-        var pt = projectWorldToScreen(mXZ[0], n3.wy * heightScale + labelLift, mXZ[1], viewProj, width, height);
-        if (!pt) continue;
-        if (pt[0] < 24 || pt[0] > width - 24 || pt[1] < 24 || pt[1] > height - 24 || pt[2] < -1 || pt[2] > 1) continue;
-        var isPrimaryFocus = !!(primaryId && n3.node.id === primaryId);
-        candidates.push({
-          n3: n3,
-          sx: pt[0],
-          sy: pt[1] - 11,
-          isPrimaryFocus: isPrimaryFocus,
-          priority: (isPrimaryFocus ? 2000000 : (n3.focused ? 300000 : (n3.neighbor ? 100000 : 0))) + n3.deg * 10 - pt[2],
-        });
+      function nodeLabelFont(n3, isPrim) {
+        var fontPx = isPrim ? 12 : (n3.degNorm > 0.72 ? 11.5 : 10.5);
+        return (isPrim || n3.degNorm > 0.72 ? '700 ' : '500 ') + fontPx + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif';
       }
-      candidates.sort(function (a, b) { return b.priority - a.priority; });
 
-      labelCtx.textAlign = 'center';
-      labelCtx.textBaseline = 'middle';
-
-      var drawn = 0;
-      for (i = 0; i < candidates.length && drawn < maxLabels; i++) {
-        var c = candidates[i];
+      function paintNodeLabel(c, txt, drawX, drawY, tw, th) {
         var isPrim = c.isPrimaryFocus;
-        var rawTxt = String(getLabelText(c.n3.node) || c.n3.node.id);
-        var txt = rawTxt.length > 18 ? rawTxt.slice(0, 17) + '…' : rawTxt;
-        var fontPx = isPrim ? 12 : (c.n3.degNorm > 0.72 ? 11.5 : 10.5);
-        labelCtx.font = (isPrim || c.n3.degNorm > 0.72 ? '700 ' : '500 ') + fontPx + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif';
-        var tw = labelCtx.measureText(txt).width + 10;
-        var th = isPrim ? 20 : 17;
-        var drawX = Math.max(tw / 2 + 12, Math.min(width - tw / 2 - 12, c.sx));
-        if (Math.abs(drawX - c.sx) > 16) continue;
         var bx0 = drawX - tw / 2;
-        var by0 = c.sy - th / 2;
-        if (by0 < 14 || by0 + th > height - 28) continue;
-        if (by0 < 50 && bx0 + tw > width - 144) continue;
-        var padCollisionX = hasHoverFocus ? 5 : 9;
-        var padCollisionY = hasHoverFocus ? 4 : 7;
-        var overlaps = false;
-        if (!isPrim) {
-          for (j = 0; j < placed.length; j++) {
-            var pb = placed[j];
-            if (bx0 < pb[2] + padCollisionX && bx0 + tw > pb[0] - padCollisionX && by0 < pb[3] + padCollisionY && by0 + th > pb[1] - padCollisionY) {
-              overlaps = true;
-              break;
-            }
-          }
-        }
-        if (overlaps) continue;
-        placed.push([bx0, by0, bx0 + tw, by0 + th]);
-
+        var by0 = drawY - th / 2;
         labelCtx.save();
         labelCtx.globalAlpha = labelFade * (isPrim ? 1.0 : 0.90);
         labelCtx.fillStyle = isPrim
@@ -2973,8 +2962,91 @@
         labelCtx.fillStyle = isPrim
           ? (isDarkTheme ? '#ffffff' : '#141412')
           : (isDarkTheme ? 'rgba(232, 237, 243, 0.92)' : 'rgba(30, 32, 36, 0.90)');
-        labelCtx.fillText(txt, drawX, c.sy + 0.5);
+        labelCtx.fillText(txt, drawX, drawY + 0.5);
         labelCtx.restore();
+      }
+
+      // 2. 预览以球心和球半径的屏幕投影避让，完整图谱继续沿用原有的层级与标注位置。
+      var primaryId = lastHighlightCenterId;
+      var candidates = [];
+      for (i = 0; i < cachedPolyNodes.length; i++) {
+        var n3 = cachedPolyNodes[i];
+        if (!n3.visible && !n3.focused) continue;
+        var dimmed = hasHoverFocus && !n3.focused && !n3.neighbor;
+        if (dimmed && !opts.previewLayout) continue;
+        var mXZ = evalForceMotionXZ(n3.wx, n3.wz, forceSettle, 0.026);
+        var labelLift = opts.previewLayout ? 0 : Math.max(0.025, (n3.baseRadius || 0) * 0.92 + 0.014);
+        var pt = projectWorldToScreen(mXZ[0], n3.wy * heightScale + labelLift, mXZ[1], viewProj, width, height);
+        if (!pt || pt[2] < -1 || pt[2] > 1) continue;
+        if (!opts.previewLayout && (pt[0] < 24 || pt[0] > width - 24 || pt[1] < 24 || pt[1] > height - 24)) continue;
+        var isPrimaryFocus = !!(primaryId && n3.node.id === primaryId);
+        var candidate = {
+          n3: n3,
+          x: pt[0],
+          y: opts.previewLayout ? pt[1] : pt[1] - 11,
+          isPrimaryFocus: isPrimaryFocus,
+          priority: (isPrimaryFocus ? 2000000 : (n3.focused ? 300000 : (n3.neighbor ? 100000 : 0))) + n3.deg * 10 - pt[2],
+        };
+        if (opts.previewLayout) {
+          candidate.primary = isPrimaryFocus;
+          candidate.r = n3.drawRadius * height * POINT_SCALE_FACTOR / (2 * pt[3]);
+          candidate.height = isPrimaryFocus ? 20 : 17;
+          candidate.font = nodeLabelFont(n3, isPrimaryFocus);
+          // 手势过程中只重排此前可见的名字，其余球体仍占位。松手后重新尝试所有名称。
+          candidate.text = renderOpts.quickOrbit
+            ? settledNames.get(n3.node.id) || ''
+            : (dimmed ? '' : String(getLabelText(n3.node) || n3.node.id));
+        }
+        candidates.push(candidate);
+      }
+
+      labelCtx.textAlign = 'center';
+      labelCtx.textBaseline = 'middle';
+      if (opts.previewLayout) {
+        var labels = opts.previewLayout(candidates, {
+          width: width, height: height, zoom: opts.defaultDistance / camDist, measure: measurePreviewLabel,
+        });
+        if (!renderOpts.quickOrbit) settledNames.clear();
+        labels.forEach(function (box) {
+          if (!renderOpts.quickOrbit) settledNames.set(box.item.n3.node.id, box.text);
+          labelCtx.font = box.item.font;
+          paintNodeLabel(box.item, box.text, box.x, box.y, box.width, box.height);
+        });
+        return;
+      }
+      candidates.sort(function (a, b) { return b.priority - a.priority; });
+
+      var drawn = 0;
+      for (i = 0; i < candidates.length && drawn < maxLabels; i++) {
+        var c = candidates[i];
+        var isPrim = c.isPrimaryFocus;
+        var rawTxt = String(getLabelText(c.n3.node) || c.n3.node.id);
+        var txt = rawTxt.length > 18 ? rawTxt.slice(0, 17) + '…' : rawTxt;
+        labelCtx.font = nodeLabelFont(c.n3, isPrim);
+        var tw = labelCtx.measureText(txt).width + 10;
+        var th = isPrim ? 20 : 17;
+        var drawX = Math.max(tw / 2 + 12, Math.min(width - tw / 2 - 12, c.x));
+        if (Math.abs(drawX - c.x) > 16) continue;
+        var bx0 = drawX - tw / 2;
+        var by0 = c.y - th / 2;
+        if (by0 < 14 || by0 + th > height - 28) continue;
+        if (by0 < 50 && bx0 + tw > width - 144) continue;
+        var padCollisionX = hasHoverFocus ? 5 : 9;
+        var padCollisionY = hasHoverFocus ? 4 : 7;
+        var overlaps = false;
+        if (!isPrim) {
+          for (j = 0; j < placed.length; j++) {
+            var pb = placed[j];
+            if (bx0 < pb[2] + padCollisionX && bx0 + tw > pb[0] - padCollisionX && by0 < pb[3] + padCollisionY && by0 + th > pb[1] - padCollisionY) {
+              overlaps = true;
+              break;
+            }
+          }
+        }
+        if (overlaps) continue;
+        placed.push([bx0, by0, bx0 + tw, by0 + th]);
+
+        paintNodeLabel(c, txt, drawX, c.y, tw, th);
         drawn += 1;
       }
       labelCtx.globalAlpha = 1;
@@ -3138,7 +3210,11 @@
       bindAttrib(tLoc.a.aPrevGrad, terrainPrevGradBuf, 2, activeAttrs);
       useAttrs(activeAttrs);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, terrainIdxBuf);
-      gl.drawElements(gl.TRIANGLES, terrainIdxCount, gl.UNSIGNED_SHORT, 0);
+      if (renderOpts.quickOrbit && orbitIdxCount) {
+        gl.drawElements(gl.TRIANGLES, orbitIdxCount, gl.UNSIGNED_SHORT, terrainIdxCount * Uint16Array.BYTES_PER_ELEMENT);
+      } else {
+        gl.drawElements(gl.TRIANGLES, terrainIdxCount, gl.UNSIGNED_SHORT, 0);
+      }
 
       // 2. 实心不透明枢纽球与背景圆球（共同先写入深度，材质与 3D 立体视图 Lambert 着光一致）
       var camRight = [cam.view[0], cam.view[4], cam.view[8]];
@@ -3332,6 +3408,7 @@
 
       // 6. HiDPI 屏幕空间标签叠加层（100% 保持锐利文字）
       drawLabelsOverlay(cam.viewProj, {
+        quickOrbit: renderOpts.quickOrbit,
         isDark: isDarkTheme,
         isLite: renderOpts.isLite,
         showLabels: renderOpts.showLabels,
@@ -3587,6 +3664,7 @@
 
     var env = detectEnvironment(opts.nodeCount || 0);
     var tier = resolveCapabilityTier(env);
+    var touchPreview = !!opts.adaptivePreviewLabels && env.coarsePointer;
     var enabled = false;
     var draggingSlider = false;
     var params = persist ? loadStoredParams(tier) : resolveDefaultForTier(tier);
@@ -3689,8 +3767,11 @@
       if (!renderer && tier !== 'unsupported') {
         try {
           renderer = createWebGLTerrainRenderer(glCanvas, labelCanvas, {
-            dprCap: (tier === 'lite' || degradedPerf) ? 1.5 : 2,
+            touchPreview: touchPreview,
+            dprCap: (tier === 'lite' && !touchPreview) || degradedPerf ? 1.5 : 2,
             softPeakHighlight: !!opts.softPeakHighlight,
+            previewLayout: opts.adaptivePreviewLabels && typeof window !== 'undefined' && window.RNPreviewLabels?.layout,
+            defaultDistance: defaultDist,
           });
         } catch (_e) {
           renderer = null;
@@ -3711,7 +3792,7 @@
     var liveSimSync = false;
 
     function rebuildFieldAndBatches() {
-      if (!renderer || !enabled) return;
+      if (!renderer || !enabled || (terrainField && !terrainDirty && !batchesDirty)) return;
       var data = getGraphData() || {};
       var nodes = data.nodes || [];
       var edges = data.edges || [];
@@ -3910,10 +3991,6 @@
         sweepGlint: !!sweepGlint,
         forceMotion: !!forceMotion,
       };
-      if (renderRaf && typeof cancelAnimationFrame === 'function') {
-        cancelAnimationFrame(renderRaf);
-        renderRaf = 0;
-      }
       renderNow();
     }
 
@@ -3940,6 +4017,8 @@
     }
 
     function renderNow(fromRaf) {
+      // 同步刷新接管已排队的一帧，避免两条 RAF 循环同时推进同一相机。
+      if (!fromRaf && renderRaf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(renderRaf);
       renderRaf = 0;
       if (!enabled || tier === 'unsupported' || isTabHidden()) return;
       var r = ensureStageCanvases();
@@ -3959,7 +4038,8 @@
 
       var vp = getViewportSize();
       var baseDpr = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
-      r.resize(vp.width || 1200, vp.height || 800, degradedPerf ? 1 : baseDpr);
+      var quickOrbit = touchPreview && !!(pinchState || (dragState && dragState.isTouch && dragState.moved && dragState.mode === 'orbit'));
+      r.resize(vp.width || 1200, vp.height || 800, degradedPerf ? 1 : baseDpr, quickOrbit);
 
       var keepGoing = false;
       if (reboundAnim && stepReboundAnim()) {
@@ -4045,7 +4125,7 @@
           labelFade = 1;
         }
       } else {
-        var dampK = (tier === 'reduced' || draggingSlider) ? 1 : (1 - Math.exp(-dt * 12));
+        var dampK = (tier === 'reduced' || draggingSlider || quickOrbit) ? 1 : (1 - Math.exp(-dt * 12));
         smoothCam.pitch += (targetCam.pitch - smoothCam.pitch) * dampK;
         smoothCam.yaw = wrapYawDeg(smoothCam.yaw + wrapYawDeg(targetCam.yaw - smoothCam.yaw) * dampK);
         smoothCam.distance += (targetCam.distance - smoothCam.distance) * dampK;
@@ -4087,6 +4167,7 @@
       if (ambientEnabled || idleOrbiting) keepGoing = true;
 
       r.render(renderParams, renderCam, {
+        quickOrbit: quickOrbit,
         isDark: isDark(),
         bgColor: getBgColor(),
         isLite: tier === 'lite',
@@ -4520,6 +4601,8 @@
     }
 
     function onPointerUp(ev) {
+      // 即便最后一个触摸事件没有改变视角，仍需提交一帧完整精度的地形和文字。
+      if (touchPreview && (pinchState || (dragState && dragState.mode === 'orbit' && dragState.moved))) scheduleRender();
       flushSaveParams();
       if (ev.pointerId != null) activePointers.delete(ev.pointerId);
       if (pinchState) {

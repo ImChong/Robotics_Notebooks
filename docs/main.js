@@ -7855,7 +7855,7 @@
       var hoverTip = setupGraphHoverTooltip(tooltipEl);
       hoverTip.bindBlankDismiss(svgEl, '.mini-node, .mini-node-current');
       hoverTip.bindOutsideDismiss(wrap, document.body);
-      var flatHint = hoverTip.isMobile ? '拖动节点 · 点按预览' : '拖动节点 · 拖拽空白处平移 · 点击跳转';
+      var flatHint = hoverTip.isMobile ? '双指缩放 · 点按预览' : '滚轮缩放 · 拖动平移 · 点击跳转';
 
       function setGraphHint(hint) {
         if (metaEl) metaEl.textContent = neighborLabel + ' · ' + hint;
@@ -7909,18 +7909,26 @@
       var lineLayer = panRoot.append('g');
       var nodeLayer = panRoot.append('g');
 
+      var initialScale = 1;
+      var renderLabels;
+      function placeLabels() {
+        if (!renderLabels || inPerspective) return;
+        var view = d3.zoomTransform(svgEl);
+        renderLabels(view, W, H, initialScale);
+        svgEl.classList.toggle('is-zoomed', view.k > initialScale * 1.05);
+      }
       var zoom = d3.zoom()
         .extent(function () { return [[0, 0], [W, H]]; })
-        .scaleExtent([0.1, 1])
+        .scaleExtent([0.1, 4])
         .clickDistance(4)
-        .filter(function (event) {
-          if (event.type === 'wheel' || event.type === 'dblclick') return false;
-          // 触屏在节点上拖动时移动节点，从空白处滑动时仍可滚动页面。
-          if (event.type.indexOf('touch') === 0) return false;
-          return !event.button;
+        .filter(function (ev) {
+          if (inPerspective) return false;
+          if (ev.touches) return ev.touches.length > 1 || svgEl.classList.contains('is-zoomed');
+          return (!ev.ctrlKey || ev.type === 'wheel') && !ev.button;
         })
         .on('zoom', function (ev) {
           panRoot.attr('transform', ev.transform);
+          placeLabels();
         });
       svg.call(zoom).on('dblclick.zoom', null);
 
@@ -8027,6 +8035,7 @@
       detailLinkBridge.highlightMiniNode = function (path) {
         nodeG.classed('mini-node-linked', function (d) { return !!path && d.id === path; });
         linkedNode = nodes.find(function (d) { return d.id === path; }) || null;
+        placeLabels();
         if (perspective) perspective.syncData(false);
       };
 
@@ -8034,19 +8043,25 @@
         .attr('r', function (d) { return detailMiniNodeRadius(d); })
         .attr('fill', function (d) { return nodeFill(d); })
         .attr('fill-opacity', 0.9);
-      nodeG.append('text')
-        .text(function (d) { return d.label.length > 10 ? d.label.slice(0, 10) + '…' : d.label; })
-        .attr('dy', function (d) { return detailMiniNodeRadius(d) + 11; })
-        .attr('text-anchor', 'middle')
-        .attr('font-size', '10px')
-        .style('fill', 'var(--text-muted)')
-        .attr('pointer-events', 'none');
+      nodeG.attr('aria-label', function (d) { return d.label; });
+      var labels = nodeG.append('text').text(function (d) { return d.label; });
+      if (window.RNPreviewLabels) {
+        renderLabels = window.RNPreviewLabels.createSvg(labels, function (d) {
+          return detailMiniNodeRadius(d) + (d.isCurrent || d === linkedNode ? 1.2 : 0);
+        }, function (d) {
+          return d.isCurrent ? Infinity : d === linkedNode ? 1e6 : d._degree;
+        });
+        document.fonts?.ready.then(function () { renderLabels.reset(); placeLabels(); });
+      } else {
+        labels.attr('display', 'none');
+      }
 
       function renderPositions(forceContours) {
         line
           .attr('x1', function (d) { return d.source.x; }).attr('y1', function (d) { return d.source.y; })
           .attr('x2', function (d) { return d.target.x; }).attr('y2', function (d) { return d.target.y; });
         nodeG.attr('transform', function (d) { return 'translate(' + d.x + ',' + d.y + ')'; });
+        placeLabels();
         if (renderContours && !inPerspective) renderContours(forceContours);
       }
 
@@ -8082,6 +8097,7 @@
         var cx = (x0 + x1) / 2;
         var cy = (y0 + y1) / 2;
         var scale = Math.min(1, (W - 16) / (x1 - x0), (H - 16) / (y1 - y0));
+        initialScale = scale;
         svg.call(zoom.transform, d3.zoomIdentity.translate(W / 2 - scale * cx, H / 2 - scale * cy).scale(scale));
       }
 
@@ -8140,6 +8156,7 @@
                 nodeCount: nodes.length,
                 persist: false,
                 usePreviewTerrainHeight: true,
+                adaptivePreviewLabels: true,
                 defaultDistance: 2.1,
                 getGraphData: function () {
                   return { nodes: nodes, edges: edges, getNodeColor: nodeFill, sidebarNode: linkedNode || nodes[0] };
@@ -8176,7 +8193,7 @@
 
       function resizeGraph() {
         if (perspective && perspective.isEnabled()) perspective.syncViewport();
-        else fitFlatView();
+        else if (viewport.clientWidth !== W || viewport.clientHeight !== H) fitFlatView();
       }
       if (typeof ResizeObserver === 'function') new ResizeObserver(resizeGraph).observe(viewport);
       else window.addEventListener('resize', resizeGraph);

@@ -1014,6 +1014,7 @@ a.hero-stat-num:focus-visible {
   touch-action: none;
 }
 #mini-graph-svg { position: relative; display: block; touch-action: none; }
+#mini-graph-wrap > #mini-graph-svg:not(.is-zoomed) { touch-action: pan-y; }
 #mini-graph-wrap > #mini-graph-svg {
   width: 100%;
   height: 100%;
@@ -2365,7 +2366,16 @@ button.home-wiki-heatmap-cell.is-active {
 .detail-mini-map-svg:active {
   cursor: grabbing;
 }
-.detail-mini-map-svg text { font-family: var(--font-sans); }
+.detail-mini-map-svg text {
+  font-family: var(--font-sans);
+  fill: var(--text-muted);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+/* 初始状态可纵向滚动页面，放大后允许在图中单指平移。 */
+.detail-mini-map-svg.is-zoomed { touch-action: none; }
 .detail-mini-map-svg .mini-node,
 .detail-mini-map-svg .mini-node-current {
   touch-action: none;
@@ -7778,7 +7788,7 @@ a.kb-chat-citation-passage:hover {
     border-radius: 0;
     box-shadow: none;
   }
-  & #mini-graph-svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+  & #mini-graph-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   & .kin-header, & .graph-readout {
     padding: 9px 16px;
     color: var(--ink-muted);
