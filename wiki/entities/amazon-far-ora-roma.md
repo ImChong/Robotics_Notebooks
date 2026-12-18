@@ -83,6 +83,10 @@ sequenceDiagram
     P->>M: 动作继续执行时提交新观测
 ```
 
+### 演示与部署入口不是同一个
+
+[公开 Space](https://huggingface.co/spaces/Amazon-FAR/Ora)是可提交图像或视频来交互的网页演示，不是在浏览器里直接操作真机。YAM 实机与仿真工位分别有[公开部署说明](https://github.com/amazon-far/Ora/tree/a5a61e684e6cfc5e9ae503f6fc1ee1f8a7e2f3da/docs)。部署条件与报告中的 30 Hz 播放频率不要混作网页响应速率。
+
 ## 与其他工作对比
 
 [南洋理工 RoMA-27B](paper-roma-vlm-policy.md) 后训练于 5,000 个合成环境，输出带标定的操作原语并按轮读取反馈。Amazon Ora 的实机数据、原生动作 token 和连续控制部署是另一条路线，不复用对方成功率或训练配方。

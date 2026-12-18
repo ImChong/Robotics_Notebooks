@@ -51,13 +51,17 @@ flowchart LR
 
 22 项仿真及六项真机灵巧操作，相对最强受测对照平均成功率分别提高 5.6 和 16.7 个百分点。
 
+### v2 与公开仓库复查
+
+Bench2Dex 22 项、每项 200 次，成功率 53.2%（同协议 Cosmos 3 为 47.6%）；六项真实实验每项 20 次、每任务 100 条示范，平均 62.5%（对照 45.8%）。真机异步每执行 16 步请求新块，不把这个间隔当作电机频率。[仓库固定快照](https://github.com/Sage-PhysicalAI/Sage-DexMan/tree/456068b1174cf3a0b343469606075129ac6ea10a)只有 README 和媒体，预计 2027 年 1 月底开源，不是已发布的可运行实现。
+
 ## 与其他工作对比
 
 在 Bench2Dex 22 项五指灵巧手仿真任务（Table 1，每任务 200 次、120k 更新预算）中，Sage-DexMan 取得 53.2% SR 与 73.5% LSCR，优于最强基线 Cosmos 3（高出 5.6 个百分点 SR 与 4.6 个百分点 LSCR；在 16/22 项任务提升 SR、17/22 项提升 LSCR），也优于同用 Cosmos 3 底座与相同示范的四种适配方案（其中最强 OpenWAM 为 46.2% SR / 67.0% LSCR）。在 6 项真机灵巧操作中，平均成功率较最强基线高出 16.7 个百分点。区别于隐式学习视频–动作对应的 WAM，Sage-DexMan 将手物三维点流与手部可微正运动学显式接入视频先验。
 
 ## 源码运行时序图
 
-不适用：论文 Code 链接通向 Intern Robotics 通用文档，未核实 Sage-DexMan 独立可运行入口；[论文所列项目页](https://sage-physicalai.github.io/dexman/)也未打开。
+不适用：已核对作者项目页和独立 GitHub 仓库，后者尚未发布训练或推理实现。
 
 ## 工程实践
 
@@ -81,8 +85,8 @@ flowchart LR
 ## 参考来源
 
 - [一手资料核对记录](../../sources/papers/sage-dexman.md)
-- [原文](https://arxiv.org/html/2612.24998v1)
+- [原文](https://arxiv.org/html/2612.24998v2)
 
 ## 推荐继续阅读
 
-- [原始实验与实现细节](https://arxiv.org/html/2612.24998v1)
+- [原始实验与实现细节](https://arxiv.org/html/2612.24998v2)

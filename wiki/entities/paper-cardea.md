@@ -45,6 +45,8 @@ flowchart LR
 
 团队：University of Massachusetts Amherst，Xiuyu Yang 等。RoboTwin 2.0 七个困难任务每项 100 个留出场景，动态门控平均 63.8%，最佳端点 59.7%，三固定门值 oracle 61.3%。真机作者报告 45% 对 25% 和 30%。
 
+v1 §5.6、表 8 给出的真机平台是双臂 RealMan，任务为 Adapter Packing；Cardea 9/20、无视频端点 5/20、联合建模端点 6/20，Fast-WAM 5/20。策略先在重建仿真中训练，此处只有一个真机任务。[仓库固定快照](https://github.com/UMass-Embodied-AGI/Cardea/tree/0164c5928edd88e53b1a9a0f584fe3fa6e82)只有 README、图片和 LICENSE，未见模型实现。
+
 ## 局限与对比边界
 
 门控权重不是物理安全保证；论文标注代码和模型待发布。
