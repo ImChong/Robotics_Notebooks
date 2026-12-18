@@ -61,6 +61,8 @@ flowchart LR
 - [机器人软件集成](../methods/robot-software-integration.md)：接口、时间戳和单位需要独立验证。
 - [Zword](./zword.md)：独立的 Rust 实现案例，不是语言规范。
 
+- [智能体工具接口](../methods/agent-tool-use-interface.md)：将 Rust 日志解析器封装为工具时，语言负责内存约束，工具接口还要约定输入格式、输出结构和错误返回。
+
 ## 参考来源
 
 - [Rust 官方资料归档](../../sources/repos/rust-language.md)
