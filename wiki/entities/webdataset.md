@@ -72,6 +72,7 @@ sequenceDiagram
 顺序读不等于随机寻址；缓冲区打乱不是全局均匀排列。分片数量、尺寸、坏样本过滤和每轮长度都影响各 worker 的有效样本数。`wids` 是独立的索引式读取路径，这里不把它当作默认行为。代码与文档已审，未做存储吞吐实测。
 
 ## 关联页面
+- [CounterStrike-10K 多视角数据](dataset-counterstrike-10k.md)：同一回合打包、索引取窗并标记视角缺失的公开案例。
 
 - [机器人学习数据管线](../methods/robot-learning-data-pipelines.md)
 - [机器人策略学习](../methods/robot-policy-learning.md)
