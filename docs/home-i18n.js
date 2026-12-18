@@ -14,6 +14,18 @@
     '移动端导航': 'Mobile navigation',
     '打开或关闭导航菜单': 'Open or close navigation menu',
     '顶部': 'Top',
+    '概览': 'Overview', '研究方向': 'Research', '机构路线': 'Organizations',
+    '硬件与控制': 'Hardware & control', '策略学习': 'Policy learning',
+    '具身模型': 'Embodied models', '数据与仿真': 'Data & simulation',
+    '任务与应用': 'Applications', '其他': 'Other',
+    '国内': 'China', '海外': 'International',
+    '学习与研究路线': 'Learning and research paths',
+    '从机器人建模、运动控制学到真机部署': 'From robot modeling and motion control to deployment',
+    '年份为机构成立或团队起步时间，部分为估计值。': 'Founding or team start year. Some dates are estimates.',
+    '机器人研究与工程知识库': 'Robotics research and engineering',
+    '从经典控制到强化学习，沿路线查阅论文、开源代码与真机部署笔记。': 'Explore papers, open-source code and deployment notes, from classical control to reinforcement learning.',
+    '知识图谱 · Top 50': 'Knowledge graph · Top 50',
+    '搜索概念、论文或项目，如 PPO': 'Search the knowledge base',
     '搜索': 'Search',
     '最新': 'Latest',
     '枢纽': 'Hubs',
@@ -142,7 +154,7 @@
   // This allowlist excludes route links, company links, hot-topic labels, titles, summaries and graph nodes.
   var selector = [
     '[data-home-copy]', '#uiStyleToggle', '#mobileUiStyleToggle', '#homeNavToggle', '#homeNavMenu', '#backToTop', '#kbChatToggle', '#fabMainToggle',
-    '#miniGraphTelemetryMode', '#miniGraphTelemetryLinkage',
+    '#miniGraphTelemetryLinkage',
     '#homeRouteToggle', '#homeCompanyToggle', '#homeLabToggle', '#wikiCommunityFilter option[value=""]',
     '#homeLatestWikiModule > .data-meta', '#homeLatestWikiModule .home-latest-more a',
     '#homeLatestWikiModule .updates-badge', '.home-latest-row-type',
@@ -237,7 +249,7 @@
     roots.forEach(function (root) { if (root) apply(root); });
   });
   function observeMounts() {
-    ['uiStyleToggle', 'mobileUiStyleToggle', 'miniGraphTelemetryMode', 'miniGraphTelemetryLinkage',
+    ['uiStyleToggle', 'mobileUiStyleToggle', 'miniGraphTelemetryLinkage',
       'homeRouteToggle', 'homeCompanyToggle', 'homeLabToggle', 'wikiCommunityFilter', 'wikiSearchResults',
       'homeLatestWikiModule', 'homeHubPanelAll', 'homeHubPanelPaper', 'homeHubPanelCommunity',
       'mini-graph-stats', 'mini-graph-tooltip', 'sponsorDialog'

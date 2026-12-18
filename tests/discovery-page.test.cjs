@@ -95,7 +95,7 @@ test('curated picks artifacts and DailyArxiv references are removed from discove
   assert.equal(swJs.includes('discovery-picks.json'), false);
 });
 
-test('homepage and discovery share unified 2-char header/mobile nav links, i18n, SW, and narrow-screen header CSS', () => {
+test('homepage anchors and discovery links preserve mobile navigation, i18n, SW, and narrow-screen header CSS', () => {
   const indexDom = new JSDOM(readDoc('index.html'));
   const discoveryDom = new JSDOM(readDoc('discovery.html'));
   const indexDoc = indexDom.window.document;
@@ -106,7 +106,7 @@ test('homepage and discovery share unified 2-char header/mobile nav links, i18n,
 
   assert.deepEqual(
     Array.from(indexDoc.querySelectorAll('.site-header .main-nav a')).map((a) => a.textContent.trim()),
-    expectedDesktopNav,
+    ['概览', '入口', '研究方向', '机构路线', '搜索', '最新', '枢纽'],
   );
   assert.deepEqual(
     Array.from(discoveryDoc.querySelectorAll('.site-header .main-nav a')).map((a) => a.textContent.trim()),
@@ -114,7 +114,7 @@ test('homepage and discovery share unified 2-char header/mobile nav links, i18n,
   );
   assert.deepEqual(
     Array.from(indexDoc.querySelectorAll('#mobileNavSheet a [data-nav-label]')).map((el) => el.textContent.trim()),
-    expectedMobileNav,
+    ['顶部', '入口', '研究方向', '机构路线', '搜索', '最新', '枢纽', '图谱', '趋势', '发现'],
   );
   assert.deepEqual(
     Array.from(discoveryDoc.querySelectorAll('#mobileNavSheet a [data-nav-label]')).map((el) => el.textContent.trim()),
@@ -129,7 +129,7 @@ test('homepage and discovery share unified 2-char header/mobile nav links, i18n,
   }
 
   assert.equal(
-    indexDoc.querySelector('#hero .hero-social-row a[href="discovery.html"]')?.textContent.trim(),
+    indexDoc.querySelector('#home-start .band-aside a[href="discovery.html"]')?.textContent.trim(),
     '研究发现',
   );
   assert.equal(discoveryDoc.getElementById('discovery-heading')?.textContent.trim(), '研究发现');

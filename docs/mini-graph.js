@@ -4,7 +4,6 @@
   var statsEl  = document.getElementById('mini-graph-stats');
   var expandEl = document.getElementById('mini-graph-expand');
   var openBtnEl = document.getElementById('mini-graph-open-btn');
-  var telemetryLinkEl = document.getElementById('mini-graph-telemetry-link');
   var tooltip  = document.getElementById('mini-graph-tooltip');
   if (!miniWrap || !miniSvg) return;
 
@@ -437,21 +436,60 @@
       if (perspCtrl && perspCtrl.isEnabled()) perspCtrl.refreshTheme();
     }
 
+    // 预览仅标出放得下的枢纽。按屏幕坐标避让，缩放后重新选择，详情仍可悬停或轻触查看。
+    function placeLabels() {
+      if (!label || !layoutDone) return;
+      if (document.documentElement.dataset.ui !== 'tech') {
+        label.text(classicLabel).attr('display', null).attr('font-size', '10px').attr('dy', function (d) { return nodeRadius(d) + 11; });
+        return;
+      }
+      var view = d3.zoomTransform(miniSvg);
+      var font = W < 430 ? 11 : 13;
+      var occupied = [];
+      var visible = new Map();
+      nodes.toSorted(function (a, b) { return b._degree - a._degree; }).forEach(function (d) {
+        var title = d.label.split(/[（(·]/)[0].trim();
+        if (!title || title.length > 18 || visible.size >= (W < 430 ? 3 : 7)) return;
+        var width = font * (title.replace(/[^\x20-\x7e]/g, 'xx').length * 0.56 + 1);
+        var x = view.applyX(d.x), y = view.applyY(d.y);
+        var radius = nodeRadius(d) * view.k * 0.55;
+        if (x < width / 2 || x > W - width / 2 || y < 0 || y > H) return;
+        for (var sign of [1, -1]) {
+          var cy = y + sign * (radius + font * 0.85);
+          if (cy < 50 || cy > H - 12) continue;
+          if (occupied.some(function (box) {
+            return Math.abs(box.y - cy) < font * 1.6 && Math.abs(box.x - x) < (width + box.width) / 2;
+          })) continue;
+          occupied.push({ x: x, y: cy, width: width });
+          visible.set(d, { title: title, dy: (cy - y + font * 0.35) / view.k });
+          break;
+        }
+      });
+      label.attr('font-size', font / view.k).attr('display', function (d) { return visible.has(d) ? null : 'none'; })
+        .filter(function (d) { return visible.has(d); })
+        .text(function (d) { return visible.get(d).title; })
+        .attr('dy', function (d) { return visible.get(d).dy; });
+      nodeG.filter(function (d) { return visible.has(d); }).raise();
+    }
+
     var zoom = d3.zoom().scaleExtent([0.3,4])
       // 桌面滚轮/拖拽 + 触屏单指平移与双指捏合缩放统一启用
       .filter(function(ev){ return (!ev.ctrlKey || ev.type === 'wheel') && !ev.button; })
       .on('start', function(){ svg.style('cursor', 'grabbing'); })
       .on('zoom', function(ev){ g.attr('transform', ev.transform); })
-      .on('end', function(){ svg.style('cursor', 'grab'); });
+      .on('end', function(){ svg.style('cursor', 'grab'); placeLabels(); });
     svg.style('cursor', 'grab').call(zoom).on('dblclick.zoom',null);
 
+    function verticalStrength() {
+      return document.documentElement.dataset.ui === 'tech' ? 0.22 : 0.06;
+    }
     var sim = d3.forceSimulation(nodes)
       .force('link', d3.forceLink(edges).id(function(d){ return d.id; }).distance(60).strength(0.32))
       .force('charge', d3.forceManyBody().strength(-200).distanceMax(300))
       .force('center', d3.forceCenter(W/2, H/2).strength(0.08))
       .force('collision', d3.forceCollide().radius(function(d){ return nodeRadius(d) + 5; }).strength(0.65).iterations(1))
       .force('x', d3.forceX(W/2).strength(0.06))
-      .force('y', d3.forceY(H/2).strength(0.06))
+      .force('y', d3.forceY(H/2).strength(verticalStrength()))
       .velocityDecay(0.52)
       .alphaDecay(0.04)
       .alphaMin(0.006)
@@ -585,8 +623,11 @@
       .attr('fill', function(d){ return nodeFill(d); })
       .attr('fill-opacity', 0.9);
 
+    function classicLabel(d) {
+      return d.label.length > 12 ? d.label.slice(0, 12) + '…' : d.label;
+    }
     label = nodeG.append('text')
-      .text(function(d){ return d.label.length>12 ? d.label.slice(0,12)+'…' : d.label; })
+      .text(classicLabel)
       .attr('dy', function(d){ return nodeRadius(d)+11; })
       .attr('text-anchor','middle')
       .attr('font-size','10px')
@@ -597,14 +638,13 @@
       return String(q || '').toLowerCase().split(/[^a-z0-9一-鿿]+/i)
         .filter(function(t){ return t.length >= 2; });
     }
-    var telemetryModeEl = document.getElementById('miniGraphTelemetryMode');
     var telemetryLinkageEl = document.getElementById('miniGraphTelemetryLinkage');
     var miniHighlightSet = null;
     function clearHighlight() {
       miniHighlightSet = null;
       nodeG.classed('mini-node-dim', false).classed('mini-node-hit', false);
       line.classed('mini-edge-dim', false);
-      if (telemetryLinkageEl) telemetryLinkageEl.textContent = '实时搜索联动';
+      if (telemetryLinkageEl) telemetryLinkageEl.hidden = true;
       if (perspCtrl && perspCtrl.isEnabled()) perspCtrl.syncData(false);
     }
     function highlightNodes(idList, query) {
@@ -633,7 +673,10 @@
         var t = (d.target && d.target.id) || d.target;
         return !(hitSet[s] && hitSet[t]);
       });
-      if (telemetryLinkageEl) telemetryLinkageEl.textContent = hitCount + ' 个节点命中';
+      if (telemetryLinkageEl) {
+        telemetryLinkageEl.hidden = false;
+        telemetryLinkageEl.textContent = hitCount + ' 个节点命中';
+      }
       if (perspCtrl && perspCtrl.isEnabled()) perspCtrl.syncData(false);
     }
     window.RNMiniGraph = {
@@ -653,6 +696,7 @@
 
     var observer = new MutationObserver(function() {
       applyMiniGraphTheme();
+      placeLabels();
     });
     observer.observe(document.documentElement, {
       attributes: true,
@@ -664,6 +708,7 @@
         .attr('x1',function(d){ return d.source.x; }).attr('y1',function(d){ return d.source.y; })
         .attr('x2',function(d){ return d.target.x; }).attr('y2',function(d){ return d.target.y; });
       nodeG.attr('transform', function(d){ return 'translate('+d.x+','+d.y+')'; });
+      if (forceContours === true) placeLabels();
       if (renderContours && !entranceActive && previewMode === '2d') renderContours(forceContours);
     }
 
@@ -717,7 +762,7 @@
       var spanY = Math.max(1, maxY - minY);
       var padX = 96;
       var topPad = 48;
-      var botPad = 56;
+      var botPad = document.documentElement.dataset.ui === 'tech' ? 26 : 56;
       var availW = Math.max(120, W - padX);
       var availH = Math.max(120, H - topPad - botPad);
       var scale = Math.min(2.2, Math.max(0.3, Math.min(availW / spanX, availH / spanY)));
@@ -736,7 +781,7 @@
         miniSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
         sim.force('center', d3.forceCenter(W / 2, H / 2).strength(0.08));
         sim.force('x', d3.forceX(W / 2).strength(0.06));
-        sim.force('y', d3.forceY(H / 2).strength(0.06));
+        sim.force('y', d3.forceY(H / 2).strength(verticalStrength()));
         if (layoutDone) fit2dViewport();
       }
       if (perspCtrl) perspCtrl.syncViewport();
@@ -857,12 +902,6 @@
       }
       if (openBtnEl) {
         openBtnEl.setAttribute('href', targetHref);
-      }
-      if (telemetryLinkEl) {
-        telemetryLinkEl.setAttribute('href', targetHref);
-      }
-      if (telemetryModeEl) {
-        telemetryModeEl.textContent = in3d ? '3D 地形' : '2D 力导图';
       }
     }
 

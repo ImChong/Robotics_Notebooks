@@ -53,7 +53,7 @@ test('style.css defines English compact tier, title ellipsis, and intrinsic coll
   );
 });
 
-test('homepage and discovery render identical 7 single-word English nav links', async () => {
+test('homepage and discovery render 7 single-word English nav links', async () => {
   const indexDom = new JSDOM(readDoc('index.html'), {
     url: 'https://imchong.github.io/Robotics_Notebooks/index.html',
     runScripts: 'outside-only',
@@ -64,7 +64,7 @@ test('homepage and discovery render identical 7 single-word English nav links', 
   const indexNav = Array.from(indexDom.window.document.querySelectorAll('.site-header .main-nav a')).map((a) =>
     a.textContent.trim(),
   );
-  assert.deepEqual(indexNav, EXPECTED_EN_NAV);
+  assert.deepEqual(indexNav, ['Overview', 'Gateways', 'Research', 'Organizations', 'Search', 'Latest', 'Hubs']);
   for (const label of indexNav) {
     assert.equal(/\s/.test(label), false, `homepage English nav label "${label}" stays single-word`);
   }

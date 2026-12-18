@@ -92,7 +92,7 @@ test('theme-init.js defaults to data-ui="tech" and restores classic/light theme-
   assert.equal(classicLight.metaContent, '#ffffff');
 });
 
-test('index.html embeds #mini-graph-section in 7+5 Hero frame and classic mode relocates it above hubs', () => {
+test('index.html embeds #mini-graph-section in the Hero frame and classic mode relocates it above hubs', () => {
   const indexHtml = readDoc('index.html');
   const mainJs = readDoc('main.js');
   const dom = new JSDOM(indexHtml, {
@@ -186,12 +186,21 @@ test('homepage Band 03 renders a single visible "查看全部更新 →" link in
   window.collectHomeCompactAddedNodes = (items) => items;
   window.eval(mainJs.slice(start, end));
 
-  window.renderLatestWikiNode(
-    { latest_wiki_nodes: [{ detail_id: 'sample', label: 'Sample', recency: '2026-11-24', action: 'added' }] },
-    null,
-  );
+  const nodes = Array.from({ length: 5 }, (_, i) => ({
+    detail_id: `sample-${i}`, label: '控制方法 | Control Methods',
+    recency: '2026-11-24', action: 'added', summary: i < 3 ? '对比三种控制方法。' : '',
+  }));
+  window.renderLatestWikiNode({ latest_wiki_nodes: nodes }, null);
 
   const section = window.document.getElementById('home-latest-wiki-section');
+  assert.equal(section.querySelectorAll('.home-latest-row').length, 5);
+  assert.equal(section.querySelectorAll('.home-latest-row:not(.classic-only)').length, 3);
+  assert.equal(section.querySelectorAll('.home-latest-row-summary.tech-only').length, 3);
+  assert.equal(section.querySelector('.home-latest-row-summary').textContent, nodes[0].summary);
+  const latestLink = section.querySelector('.home-latest-row-main a');
+  assert.equal(latestLink.querySelector('.tech-only').textContent, '控制方法');
+  assert.equal(latestLink.querySelector('.classic-only').textContent, nodes[0].label);
+  assert.equal(latestLink.title, nodes[0].label);
   const headerLink = section.querySelector('.band-aside.tech-only > a.ledger-link[href="change-log.html"]');
   const compactMore = section.querySelector('#homeLatestWikiModule .home-latest-more');
   assert.ok(headerLink, 'tech mode header exposes .ledger-link inside .band-aside.tech-only');
@@ -256,9 +265,8 @@ test('clicking mini-graph entry card highlights full-graph buttons twice after b
   const wrap = window.document.getElementById('mini-graph-wrap');
   const expandBtn = window.document.getElementById('mini-graph-expand');
   const openBtn = window.document.getElementById('mini-graph-open-btn');
-  const telemetryLink = window.document.getElementById('mini-graph-telemetry-link');
   const entryCard = window.document.querySelector('a.home-entry-card[data-trace-target="mini-graph-wrap"]');
-  assert.ok(wrap && expandBtn && openBtn && telemetryLink && entryCard);
+  assert.ok(wrap && expandBtn && openBtn && entryCard);
 
   wrap.scrollIntoView = () => {};
   window.document.getElementById('mini-graph-section').scrollIntoView = () => {};
@@ -273,23 +281,17 @@ test('clicking mini-graph entry card highlights full-graph buttons twice after b
 
   assert.equal(expandBtn.classList.contains('is-pulse-hint'), true, 'classic #mini-graph-expand gets .is-pulse-hint');
   assert.equal(openBtn.classList.contains('is-pulse-hint'), true, 'tech #mini-graph-open-btn gets .is-pulse-hint');
-  assert.equal(telemetryLink.classList.contains('is-pulse-hint'), true, 'tech #mini-graph-telemetry-link gets .is-pulse-hint');
 
   const clearTimers = timers.filter((t) => !t.cleared && t.ms === 1800);
-  assert.equal(clearTimers.length, 3, 'all three pulse targets schedule 1800ms cleanup');
+  assert.equal(clearTimers.length, 2, 'both pulse targets schedule 1800ms cleanup');
   clearTimers.forEach((t) => t.cb());
   assert.equal(openBtn.classList.contains('is-pulse-hint'), false, '.is-pulse-hint clears after TOGGLE_HINT_MS');
-  assert.equal(telemetryLink.classList.contains('is-pulse-hint'), false);
 
   window.__pulseMiniGraphExpandHint();
   assert.equal(openBtn.classList.contains('is-pulse-hint'), true, 'hash arrival helper also highlights tech buttons');
-  assert.equal(telemetryLink.classList.contains('is-pulse-hint'), true);
 
-  assert.match(styleCss, /:root:not\(\[data-ui="classic"\]\)\s+\.kin-icon-btn\.is-pulse-hint\s*\{[^}]*animation:\s*kin-icon-btn-pulse\s+0\.85s\s+ease\s+2/);
-  assert.match(styleCss, /:root:not\(\[data-ui="classic"\]\)\s+\.kin-metric-link\.is-pulse-hint\s*\{[^}]*animation:\s*home-route-toggle-hint\s+0\.85s\s+ease\s+2/);
-  assert.match(styleCss, /:root:not\(\[data-ui="classic"\]\)\s+\.kin-metric:has\(\.kin-metric-link\.is-pulse-hint\)\s*\{[^}]*animation:\s*kin-metric-cell-pulse\s+0\.85s\s+ease\s+2/);
+  assert.match(styleCss, /:root:not\(\[data-ui="classic"\]\)\s+\.kin-icon-btn\.is-pulse-hint\s*\{[^}]*animation:\s*home-route-toggle-hint\s+0\.85s\s+ease\s+2/);
   assert.ok(miniGraphJs.includes("document.getElementById('mini-graph-open-btn')"));
-  assert.ok(miniGraphJs.includes("document.getElementById('mini-graph-telemetry-link')"));
 
   dom.window.close();
 });
@@ -368,32 +370,23 @@ test('homepage Hero tech actions follow ordered anchors and translate in English
   assert.equal(title.querySelector('span').textContent, '物理智能');
   const links = Array.from(doc.querySelectorAll('#hero .hero-actions.tech-only a'));
 
-  assert.equal(links.length, 6, 'Hero .hero-actions.tech-only renders 6 action links');
+  assert.equal(links.length, 2, 'Hero keeps two primary actions');
+  const nav = [...doc.querySelectorAll('.main-nav a')];
+  assert.equal(new Set(nav.map(a => a.hash)).size, 7);
+  for (const a of nav) assert.ok(doc.getElementById(a.hash.slice(1)), a.href);
   assert.ok(links[0].classList.contains('btn-primary') && links[0].classList.contains('hero-cta'));
   assert.equal(links[0].getAttribute('href'), '#home-start');
   assert.equal(links[0].querySelector('span[data-home-copy]')?.textContent.trim(), '探索入口');
 
-  assert.ok(links[1].classList.contains('link-draw'));
+  assert.ok(links[1].classList.contains('hero-search-link'));
   assert.equal(links[1].getAttribute('href'), '#wiki-search');
   assert.equal(links[1].hasAttribute('data-focus-search'), true);
   assert.equal(links[1].getAttribute('data-trace-target'), 'wiki-search-panel');
   assert.equal(links[1].textContent.trim(), '知识检索');
 
-  assert.ok(links[2].classList.contains('link-draw'));
-  assert.equal(links[2].getAttribute('href'), '#home-latest-wiki-section');
-  assert.equal(links[2].textContent.trim(), '最新更新');
-
-  assert.ok(links[3].classList.contains('link-draw'));
-  assert.equal(links[3].getAttribute('href'), '#home-hub-section');
-  assert.equal(links[3].textContent.trim(), '核心枢纽');
-
-  assert.ok(links[4].classList.contains('link-draw'));
-  assert.equal(links[4].getAttribute('href'), 'star-history.html');
-  assert.equal(links[4].textContent.trim(), '增长趋势');
-
-  assert.ok(links[5].classList.contains('link-draw'));
-  assert.equal(links[5].getAttribute('href'), 'discovery.html');
-  assert.equal(links[5].textContent.trim(), '研究发现');
+  const extra = [...doc.querySelectorAll('#home-start .band-aside a')];
+  assert.deepEqual(extra.map(a => a.getAttribute('href')), ['graph.html', 'star-history.html', 'discovery.html']);
+  assert.deepEqual(extra.map(a => a.textContent), ['知识图谱', '增长趋势', '研究发现']);
 
   const kickers = [
     doc.querySelector('#home-start .band-kicker'),
@@ -414,10 +407,7 @@ test('homepage Hero tech actions follow ordered anchors and translate in English
   assert.equal(title.querySelector('span').textContent, 'Physical AI');
   assert.equal(links[0].querySelector('span[data-home-copy]')?.textContent.trim(), 'Explore Gateways');
   assert.equal(links[1].textContent.trim(), 'Knowledge Search');
-  assert.equal(links[2].textContent.trim(), 'Latest Updates');
-  assert.equal(links[3].textContent.trim(), 'Core Hubs');
-  assert.equal(links[4].textContent.trim(), 'Trends');
-  assert.equal(links[5].textContent.trim(), 'Discovery');
+  assert.deepEqual(extra.map(a => a.textContent), ['Knowledge graph', 'Trends', 'Discovery']);
   assert.deepEqual(
     kickers.map((el) => el?.textContent.trim()),
     ['01 / GATEWAYS', '02 / SEARCH', '03 / LATEST', '04 / HUBS'],

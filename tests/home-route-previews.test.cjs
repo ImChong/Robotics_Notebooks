@@ -41,6 +41,36 @@ function home(extraLabs = 0, width = 1280) {
 
 const visible = links => [...links.children].filter(link => !link.hidden);
 
+test('navigation distinguishes adjacent cards and selects hubs at the end of a tall viewport', () => {
+  const dom = home();
+  const w = dom.window;
+  const d = w.document;
+  const navStart = source.indexOf('  const subnavLinks =');
+  const navEnd = source.indexOf('  const matchHtmlRegExp', navStart);
+  assert.ok(navStart >= 0 && navEnd > navStart);
+  const tops = [-780, -180, 82, 82, 590, 910, 1400];
+  const links = [...d.querySelectorAll('.main-nav a[href^="#"]')];
+  for (const [index, link] of links.entries()) {
+    d.querySelector(link.hash).getBoundingClientRect = () => ({ top: tops[index] });
+  }
+  w.eval(source.slice(navStart, navEnd));
+  const expectSection = hash => {
+    w.history.replaceState(null, '', hash);
+    w.dispatchEvent(new w.Event('hashchange'));
+    for (const menu of ['.main-nav', '.mobile-nav-sheet']) {
+      assert.equal(d.querySelector(menu + ' a.active').hash, hash);
+    }
+  };
+  expectSection('#home-more-routes');
+  expectSection('#home-org-routes');
+  tops.splice(0, tops.length, -2000, -1400, -1100, -1100, -600, -160, 198);
+  w.innerHeight = 1080;
+  w.scrollY = 2000;
+  Object.defineProperty(d.documentElement, 'scrollHeight', { value: 3080 });
+  expectSection('#home-hub-section');
+  dom.window.close();
+});
+
 for (const width of [1280, 860, 390, 320]) test(`route and company previews respect ${width}px and restore their order and scroll`, () => {
   const dom = home(0, width);
   const count = width <= 860 ? 4 : 8;
@@ -172,5 +202,68 @@ test('labs beyond eight remain expandable and English controls update after togg
   assert.equal(toggle.textContent, `Show all ${totalLabs} labs ↓`);
   d.getElementById('homeLanguageToggle').click();
   assert.equal(toggle.textContent, `展开全部 ${totalLabs} 个实验室 ↓`);
+  dom.window.close();
+});
+
+for (const width of [1440, 390]) test(`grouped homepage at ${width}px keeps filters, regions and legacy ordering`, () => {
+  const dom = home(0, width);
+  const w = dom.window;
+  const d = w.document;
+  const byId = id => d.getElementById(id);
+  const routes = byId('homeRouteLinks');
+  const companies = byId('homeCompanyLinks');
+  const labs = byId('homeLabLinks');
+  const sourceOrder = [...routes.children];
+  const switchStyle = ui => {
+    d.documentElement.dataset.ui = ui;
+    w.dispatchEvent(new w.Event('rn:uichange'));
+  };
+  const filter = (name, value) => {
+    const input = byId('home' + name + 'Search');
+    input.value = value;
+    input.dispatchEvent(new w.Event('input'));
+  };
+  switchStyle('tech');
+  const shown = list => [...list.querySelectorAll('a:not([hidden])')];
+  assert.equal(routes.children.length, 5);
+  for (const group of routes.children) assert.equal(shown(group).length, width > 860 ? 3 : 2);
+  assert.ok(sourceOrder.every(a => a.dataset.note && a.dataset.group && routes.contains(a)));
+  byId('homeRouteToggle').click();
+  assert.equal(shown(routes).length, sourceOrder.length);
+  filter('Route', 'VLA');
+  assert.equal(routes.querySelectorAll('.directory-group:not([hidden])').length, 1);
+  const [vla] = shown(routes);
+  assert.equal(vla.getAttribute('href'), 'roadmap.html?id=roadmap-depth-vla');
+  vla.focus();
+  assert.equal(byId('homeRouteNote').textContent, 'VLA — ' + vla.dataset.note);
+  d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape' }));
+  assert.equal(byId('homeRouteNote').hidden, true);
+  filter('Route', 'no-match-123');
+  assert.equal(byId('homeRouteSearchEmpty').hidden, false);
+  filter('Route', '');
+  assert.equal(shown(routes).length, sourceOrder.length);
+  byId('homeRouteToggle').click();
+  assert.equal(shown(routes).length, width > 860 ? 15 : 10);
+  for (const list of [companies, labs]) {
+    assert.equal(list.children.length, 2);
+    for (const group of list.children) {
+      const years = [...group.querySelectorAll('a')].map(link => {
+        assert.equal(link.querySelector('.org-year').textContent, link.dataset.foundedYear);
+        return Number(link.dataset.foundedYear);
+      });
+      assert.deepEqual(years, [...years].sort((a, b) => a - b));
+    }
+  }
+  filter('Org', 'nvidia');
+  assert.equal(shown(companies)[0].dataset.group, 'overseas');
+  byId('homeOrgTabLab').click();
+  assert.equal(byId('homeOrgSearch').value, '');
+  filter('Org', 'OpenDriveLab');
+  assert.equal(shown(labs)[0].dataset.group, 'domestic');
+  filter('Org', '');
+  assert.equal(labs.querySelectorAll('.directory-group:not([hidden])').length, 2);
+  switchStyle('classic');
+  assert.deepEqual([...routes.children], sourceOrder);
+  assert.equal(d.querySelector('.org-year'), null);
   dom.window.close();
 });
