@@ -157,6 +157,7 @@ flowchart TD
 [ManimCode](../entities/paper-manimcode.md) 把执行报错与渲染后的视觉审阅分开：编译通过后，还要看图文是否重叠、内容是否正确；反复修订时保留评分最好的可渲染版本。
 
 ## 关联页面
+- [Zword：可追溯的二进制反编译](../entities/zword.md)：用 Rust 实现的静态反编译器，把机器码翻成 C 伪代码，并区分原始证据与推断。
 
 - [HKUDS Game-Anything](../entities/hkuds-game-anything.md)：将编程智能体制作的游戏交给真人试玩和自动规则核验，再独立评测在游戏里行动的策略。
 
