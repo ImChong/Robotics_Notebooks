@@ -1,10 +1,9 @@
 # Birdview（Qiuner/birdview）
 
-- **核对范围：** 固定提交 5dfc2d31b98a30491207a606f89ea790e80eec69：[README.md](https://github.com/Qiuner/birdview/blob/5dfc2d31b98a30491207a606f89ea790e80eec69/README.md), [SKILL.md](https://github.com/Qiuner/birdview/blob/5dfc2d31b98a30491207a606f89ea790e80eec69/SKILL.md), [src/birdview.mts](https://github.com/Qiuner/birdview/blob/5dfc2d31b98a30491207a606f89ea790e80eec69/src/birdview.mts), [src/deliver.mts](https://github.com/Qiuner/birdview/blob/5dfc2d31b98a30491207a606f89ea790e80eec69/src/deliver.mts), [src/validate.mts](https://github.com/Qiuner/birdview/blob/5dfc2d31b98a30491207a606f89ea790e80eec69/src/validate.mts), [src/render.mts](https://github.com/Qiuner/birdview/blob/5dfc2d31b98a30491207a606f89ea790e80eec69/src/render.mts), [LICENSE](https://github.com/Qiuner/birdview/blob/5dfc2d31b98a30491207a606f89ea790e80eec69/LICENSE)；静态阅读，未执行 Skill 或 CLI。
+- **核对范围：** [v0.5.0 README](https://github.com/Qiuner/birdview/blob/v0.5.0/README.md)、[SKILL.md](https://github.com/Qiuner/birdview/blob/v0.5.0/SKILL.md)、[安装说明](https://github.com/Qiuner/birdview/blob/v0.5.0/docs/installation.md)、[发布说明](https://github.com/Qiuner/birdview/blob/v0.5.0/docs/release-notes-0.5.0.md)与[审阅契约](https://github.com/Qiuner/birdview/blob/v0.5.0/references/review-contract.md)。静态核对 [CLI](https://github.com/Qiuner/birdview/blob/v0.5.0/src/birdview.mts)、[交付](https://github.com/Qiuner/birdview/blob/v0.5.0/src/deliver.mts)及[审阅渲染](https://github.com/Qiuner/birdview/blob/v0.5.0/src/render-review.mts)路径；未安装或执行该 Skill。
 - **通读：** 已完成
 
-**复核要点：** 固定版本的交付路径先读文件并校验，再按选择编译受审约束或走纯架构分支，提前准备所有产物后才写入。交付回执明确把视觉审查标注为未执行、实现验证标注为未核实；HTML 生成成功不代表范围之外无改动。
-
+**复核要点（2026-12-19）：** v0.5.0 的审阅 JSON 使用 v3，并要求评级与理由。交付路径先校验、按需编译约束，再渲染写出；审阅路径可对仓库逐行核对引文。代理声明的范围、评级与实际改动需要独立验证。下方保留 2026-09-21 首次入库快照。
 
 > 来源归档
 
