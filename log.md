@@ -587,6 +587,8 @@ op: ingest
 
 [2026-12-19] ingest | 收录 Raschka 的 LLM 架构演进文章，核对公开预览并标注付费正文缺口
 
+## [2026-12-19] ingest | sources/repos/birdview.md — 更新 Birdview v0.5.0 审阅与约束
+
 ## [2026-12-19] ingest | sources/papers/shadow_arxiv_2612_18505.md — 补充 SHADOW 真机演示范围及平地参考训练条件
 
 ## [2026-12-19] ingest | 收录 NVIDIA SuperSONIC 技术报告
