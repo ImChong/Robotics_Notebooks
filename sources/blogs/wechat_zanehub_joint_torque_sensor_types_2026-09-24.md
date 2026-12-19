@@ -6,9 +6,12 @@
 - **类型：** blog
 - **作者：** Zane Hub（Zane Zhang；第三方工程解读，非厂商官方）
 - **原始链接：** https://mp.weixin.qq.com/s/_Rs6EmAOlqxzP_rLTppWqQ
+- **发布日期：** 2026-09-24
 - **入库日期：** 2026-09-24
 - **抓取方式：** WebFetch（curl 遇 CAPTCHA；Camoufox 本环境未预装）
 - **原始抓取落盘：** [`sources/raw/wechat_zanehub_joint_torque_sensor_types_2026-09-24.md`](../raw/wechat_zanehub_joint_torque_sensor_types_2026-09-24.md)
+- **核对范围：** 2026-12-19 在 Orca 浏览器通读作者发布的五节正文，核对力矩感知路线、单轴与六维传感的分工、国际品牌表与国内厂商条目、七项选型参数及文末判断，并查看全部四幅配图。型号规格与行业数字按原文口径记录。
+- **通读：** 已完成
 - **一句话说明：** 力控关节力矩感知四路线（电流环估力、双编码器差值、应变片物理传感、SAW/磁弹性非接触）+ 关节级 vs 六维力边界 + 国际/国内品牌与模组厂商选配趋势 + 七参数选型清单。
 - **沉淀到 wiki：** [`wiki/concepts/joint-torque-sensor-selection.md`](../../wiki/concepts/joint-torque-sensor-selection.md)
 - **姊妹文：** [`wechat_zanehub_joint_module_self_development_workflow.md`](wechat_zanehub_joint_module_self_development_workflow.md)、[`wechat_zane_zhang_joint_encoder_comparison_2026-09-23.md`](wechat_zane_zhang_joint_encoder_comparison_2026-09-23.md)、[`wechat_zanehub_robot_joint_bearing_selection.md`](wechat_zanehub_robot_joint_bearing_selection.md)
@@ -32,7 +35,7 @@
 
 - 串在减速器之后、输出法兰之前；人形旋转执行器成本约 **30%**（次于谐波 ~36%，高于无框电机 ~13.5%）
 - 惠斯通全桥，灵敏度 2–3 mV/V；标定后精度 **0.1–0.5% FS**
-- 代表：**Bota BTS-T**（±25–300 N·m，7 mm 薄盘，4 kHz，500% 过载）、**宇立 M221X**、**坤维 KWR61N150**、**FUTEK**、**Aidin ATSB**
+- 代表：**Bota BTS-T**（±25 至 ±300 N·m，多数型号厚 7 mm，T300 厚 9 mm，最高 4 kHz 采样，标称过载 500%）、**宇立 M221X**、**坤维 KWR61N150**、**FUTEK**、**Aidin ATSB**
 - **SAW**（Sensor Technology TorqSense）：无源转子、非接触；关节大批量场景尚少
 - **磁弹性**：大型台架为主，关节内少见
 

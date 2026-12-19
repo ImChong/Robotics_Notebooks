@@ -1,6 +1,6 @@
 ---
 type: concept
-tags: [robotics, curriculum, manipulation]
+tags: [robotics, curriculum, manipulation, contact]
 status: complete
 updated: 2026-12-19
 summary: "形封闭是几何约束，不借助摩擦。对一阶判定使用接触法向的约束；不通过一阶测试不等于任何几何下都没有更高阶限制。"

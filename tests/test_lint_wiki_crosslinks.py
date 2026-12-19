@@ -304,6 +304,36 @@ def test_list_style_tags_flagged(
     assert _run(checker, [page])[key] == [f"wiki/{subpath}"]
 
 
+@pytest.mark.parametrize(
+    ("tag_field", "expected"),
+    [
+        pytest.param("tags: [robotics, curriculum, manipulation]", [], id="general-curriculum"),
+        pytest.param(
+            "tags: [robotics, curriculum, manipulation, contact]",
+            ["wiki/concepts/course-concept.md"],
+            id="contact-curriculum",
+        ),
+        pytest.param(
+            "tags: [force-control]", ["wiki/concepts/course-concept.md"], id="force-control-inline"
+        ),
+        pytest.param(
+            "tags:\n  - force-control",
+            ["wiki/concepts/course-concept.md"],
+            id="force-control-list",
+        ),
+    ],
+)
+def test_contact_control_crosslink_requires_specific_tags(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, tag_field: str, expected: list[str]
+) -> None:
+    wiki = _setup_wiki(tmp_path, monkeypatch, ("concepts",))
+    page = wiki / "concepts" / "course-concept.md"
+    page.write_text(f"---\ntype: concept\n{tag_field}\n---\n未回链。\n", encoding="utf-8")
+
+    results = _run(lw._check_contact_control_crosslink, [page])
+    assert results["contact_control_crosslink"] == expected
+
+
 def test_eval_benchmark_science_vs_robotics_domain(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

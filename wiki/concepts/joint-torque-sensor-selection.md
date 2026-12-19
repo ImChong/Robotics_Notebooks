@@ -2,9 +2,10 @@
 type: concept
 tags: [hardware, actuator, joint-module, humanoid, force-control, torque-sensor]
 status: complete
-updated: 2026-09-24
+updated: 2026-12-19
 related:
   - ../queries/actuator-drive-chain-selection-loop.md
+  - ../queries/contact-wrench-closed-loop.md
   - ./joint-encoder-selection.md
   - ./joint-module-self-development-workflow.md
   - ./robot-joint-bearing-selection.md
@@ -12,6 +13,8 @@ related:
   - ./tactile-sensing.md
   - ../overview/humanoid-hardware-101-actuation-sensing-chain.md
   - ../overview/humanoid-hardware-101-integrated-actuators.md
+original:
+  - ../../sources/blogs/wechat_zanehub_joint_torque_sensor_types_2026-09-24.md
 sources:
   - ../../sources/blogs/wechat_zanehub_joint_torque_sensor_types_2026-09-24.md
 summary: "力控关节力矩反馈四路线：电流环估力、双编码器差值、应变片物理传感、SAW/磁弹性；关节级单轴 vs 末端六维力分层；选型盯量程/刚度/带宽/温补/标定闭环。"
@@ -38,10 +41,12 @@ summary: "力控关节力矩反馈四路线：电流环估力、双编码器差�
 ## 为什么重要
 
 - **力控物理起点在传感：** 算法再强，测不到真实输出力矩则恒力/柔顺/碰撞检测都会系统性偏。
-- **成本与尺寸硬约束：** 人形旋转执行器中扭矩传感约占 **~30%** 成本（次于谐波 ~36%）；串入传感必然 **增轴向尺寸、降串联刚度**。
+- 原文估算扭矩传感器约占人形旋转执行器成本的 30%，谐波减速器约占 36%。串联布置增加轴向占用，选型时还需评估关节刚度。
 - **与编码器选型耦合：** [双编码器](./joint-encoder-selection.md) 差值可「零成本」估力矩，但 **不能替代** 标定过的物理传感器做精密力控 — 本页与编码器页互补。
 
-## 力矩感知四路线
+## 核心原理
+
+### 力矩感知四路线
 
 ```mermaid
 flowchart TB
@@ -57,14 +62,14 @@ flowchart TB
   NC --> niche["大扭矩 / 台架 / 特殊场景"]
 ```
 
-### ① 电流环估力矩
+#### ① 电流环估力矩
 
 $$ \tau_m \approx K_t \cdot I_q \qquad \tau_j \approx \eta \cdot i \cdot K_t \cdot I_q $$
 
 - **局限：** 摩擦随温度/转速漂移；谐波柔轮变形、齿隙、偏心使映射 **慢时变非线性**；减速比越大，摩擦不确定性在输出端放大越厉害。
 - **适用：** 判断「撞没撞」的碰撞检测；**不适用** 恒力打磨、精密装配。
 
-### ② 双编码器差值
+#### ② 双编码器差值
 
 $$ \Delta\theta = \theta_{\mathrm{out}} - \theta_m / i \qquad \hat\tau_j \approx K_{\mathrm{eq}} \cdot \Delta\theta $$
 
@@ -73,7 +78,7 @@ $$ \Delta\theta = \theta_{\mathrm{out}} - \theta_m / i \qquad \hat\tau_j \approx
 - **零差云控 eRob T 版** 等采用此路线：**零增厚、零刚度损失、零额外传感成本** — 「够用哲学」，非权宜之计。
 - 详见 [关节编码器选型](./joint-encoder-selection.md)「双编码器与力矩估计」。
 
-### ③ 应变片式（当前主流）
+#### ③ 应变片式（当前主流）
 
 - 位置：**减速器之后、输出法兰之前** 串入或嵌入；轴面 45° 方向主应变 + 惠斯通全桥，灵敏度典型 **2–3 mV/V**。
 - 结构：**测量梁 / 辐条剪切 + 中孔走线** — 区别于通用扭矩传感器的关节集成要求。
@@ -82,7 +87,7 @@ $$ \Delta\theta = \theta_{\mathrm{out}} - \theta_m / i \qquad \hat\tau_j \approx
 
 | 品牌 | 代表系列 | 特点 |
 |------|----------|------|
-| Bota Systems（瑞士） | BTS-T25–T300 | 7 mm 薄盘、4 kHz、500% 过载、EtherCAT |
+| Bota Systems（瑞士） | BTS-T25–T300 | 多数型号厚 7 mm，T300 厚 9 mm，最高 4 kHz 采样，标称过载 500%，EtherCAT |
 | 宇立仪器 SRI（中国） | M221X | 10–800 N·m，协作关节大量应用 |
 | 坤维科技（中国） | KWR61N150 等 | 61 mm 外径紧凑关节传感 |
 | FUTEK（美国） | 定制薄型 | 协作谐波关节 |
@@ -90,12 +95,12 @@ $$ \Delta\theta = \theta_{\mathrm{out}} - \theta_m / i \qquad \hat\tau_j \approx
 
 > HBK、Kistler、ME-Meßsysteme 等更多出现在 **台架标定与出厂试验**，而非直接嵌入关节；关节级集成供应由 Bota、宇立、坤维等机器人向厂商主导。
 
-### ④ 非接触式（SAW / 磁弹性）
+#### ④ 非接触式（SAW / 磁弹性）
 
 - **SAW：** 转子无源、无滑环；Sensor Technology TorqSense 为代表 — 射频成本高，关节 **大批量** 场景应用尚少。
 - **磁弹性：** 大型动力总成测试为主；温漂与逐件标定门槛高，关节内更少见。
 
-## 关节力矩 vs 末端六维力
+### 关节力矩 vs 末端六维力
 
 | 维度 | 关节力矩传感器 | 六维 F/T 传感器 |
 |------|----------------|-----------------|
@@ -106,15 +111,17 @@ $$ \Delta\theta = \theta_{\mathrm{out}} - \theta_m / i \qquad \hat\tau_j \approx
 
 勿混为一谈 — 两者 **不可互相替代**；分层架构是性价比最优解（文内判断）。
 
-## 模组厂商趋势
+## 工程实践
+
+### 模组厂商趋势
 
 - **泰科智能 MJBX：** 谐波 + 电机 + 抱闸 + 编码器 + 驱动 + **可选扭矩传感** 一体。
 - **零差云控 eRob：** 后缀 **N**（无力矩传感）/ **T**（双编码器差值）；物理扭矩传感仍为选项。
 - **趋势：** 力矩传感从「选配」走向 **髋/腰/大腿等力控强需求部位的标配**。
 
-## 选型七参数（工程清单）
+### 选型七参数（工程清单）
 
-1. **量程与过载** — 峰值含撞击工况；**500% 过载** 使碰撞时传感非易损件（Bota 系列为参照）。
+1. **量程与过载** — 按关节峰值和冲击工况核对量程、允许过载与测试条件。原文以 Bota BTS-T 系列的标称 500% 过载为参照。
 2. **刚度代价** — 串联合成：
 
 $$ \frac{1}{K_{\mathrm{joint}}} = \frac{1}{K_{\mathrm{gear}}} + \frac{1}{K_{\mathrm{sensor}}} + \frac{1}{K_{\mathrm{shaft}}} $$
@@ -127,7 +134,9 @@ $$ \frac{1}{K_{\mathrm{joint}}} = \frac{1}{K_{\mathrm{gear}}} + \frac{1}{K_{\mat
 6. **结构接口** — 中孔直径、外径厚度、标准谐波法兰适配；**7 mm 级薄盘** 为关节集成主流形态。
 7. **标定与数据闭环** — 索取出厂标定报告；确认传感数据 **能否进入驱动器控制环并对上层开放** — 比精度表更关键。
 
-## 常见误区
+## 局限与风险
+
+### 常见误区
 
 - 把 **电流估力** 当精密力控 — 摩擦与非线性传动在输出端不可忽略。
 - 用 **双编差值** 替代标定过的物理传感做恒力装配 — 传动内部状态无法解耦。
@@ -140,6 +149,7 @@ $$ \frac{1}{K_{\mathrm{joint}}} = \frac{1}{K_{\mathrm{gear}}} + \frac{1}{K_{\mat
 - [自研关节模组开发流程](./joint-module-self-development-workflow.md) — 五件套中的力矩传感选项
 - [执行器驱动链选型闭环](../queries/actuator-drive-chain-selection-loop.md) — 力矩指令到真机执行的全链
 - [力控制基础](./force-control-basics.md) — 末端 F/T 与阻抗控制语境
+- [接触力旋量闭环](../queries/contact-wrench-closed-loop.md) — 对照关节力矩反馈、接触力旋量估计与末端六维力感知的分工
 - [Humanoid Hardware 101 · 传动与感知链](../overview/humanoid-hardware-101-actuation-sensing-chain.md)
 
 ## 推荐继续阅读

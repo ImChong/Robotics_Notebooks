@@ -2,7 +2,7 @@
 type: concept
 tags: [robotics, dynamics, simulation, calibration, system-identification, sim2real, force-control]
 status: complete
-updated: 2026-11-28
+updated: 2026-12-19
 original:
   - ../../sources/blogs/wechat_zanehub_dynamics_simulation_vs_calibration_2026-11-10.md
 related:
@@ -13,6 +13,7 @@ related:
   - ./joint-friction-models.md
   - ./friction-compensation.md
   - ./humanoid-closed-loop-inertia-calibration.md
+  - ../queries/contact-wrench-closed-loop.md
   - ./physics-fidelity-sim2real-gap.md
   - ./inverse-dynamics-model.md
   - ./sim2real.md
@@ -102,6 +103,7 @@ flowchart LR
 - [系统辨识](./system-identification.md) · [关节执行器参数辨识](../methods/joint-actuator-parameter-identification.md) · [联合辨识实验设计](../methods/sim2real-joint-sysid-experiment-design.md)
 - [重力补偿](./gravity-compensation.md) · [关节摩擦模型](./joint-friction-models.md) · [摩擦补偿](./friction-compensation.md) · [逆动力学模型](./inverse-dynamics-model.md)
 - [人形闭环惯量标定](./humanoid-closed-loop-inertia-calibration.md) · [物理保真与 sim2real 差距](./physics-fidelity-sim2real-gap.md) · [Sim2Real](./sim2real.md) · [域随机化](./domain-randomization.md)
+- [接触力旋量闭环](../queries/contact-wrench-closed-loop.md) — 追踪动力学参数误差如何影响接触力估计与闭环控制
 - [Adams](../entities/adams.md) · [MuJoCo](../entities/mujoco.md) · [Isaac Sim](../entities/isaac-sim.md)
 - [机器人数字孪生](./digital-twin.md) · [机器人建模与数字孪生纵深路线](../../roadmap/depth-robot-modeling-digital-twin.md) — 正向仿真与反向标定如何闭环交付可信数字孪生
 

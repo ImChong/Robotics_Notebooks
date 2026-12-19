@@ -1,6 +1,6 @@
 ---
 type: concept
-tags: [robotics, curriculum, manipulation]
+tags: [robotics, curriculum, manipulation, contact]
 status: complete
 updated: 2026-12-19
 summary: "把摩擦切向力和力矩转到同一个物体系，以接触原子扳手的正包络是否覆盖空间判定。在离散锥近似下可用正生成或原点内点测试。"

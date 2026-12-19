@@ -2,7 +2,7 @@
 type: concept
 tags: [sea, series-elastic-actuator, resonance, actuator, force-control, damping, notch-filter, disturbance-observer, humanoid]
 status: complete
-updated: 2026-11-17
+updated: 2026-12-19
 summary: "SEA 谐振抑制：串联弹性引入电机与负载的相对振动模态；通过扫频辨识、物理阻尼、带宽/陷波整形与模型观测器，在稳定裕度、力控带宽和柔顺之间取舍。"
 original:
   - ../../sources/blogs/wechat_embodied_daily_sea_resonance_suppression_2026_11_11.md
@@ -16,6 +16,7 @@ related:
   - ../overview/humanoid-actuator-102-compliance-sensing.md
   - ../../roadmap/depth-torque-motor-design.md
   - ../queries/actuator-drive-chain-selection-loop.md
+  - ../queries/contact-wrench-closed-loop.md
 ---
 
 # SEA 谐振抑制 / Series Elastic Actuator Resonance Suppression
@@ -129,6 +130,7 @@ flowchart LR
 - [Humanoid Actuator 102：柔顺与力感知](../overview/humanoid-actuator-102-compliance-sensing.md) — 传感结构与模组综合约束。
 - [力矩控制电机设计纵深路线](../../roadmap/depth-torque-motor-design.md) — Stage 5 的带宽测量和模态诊断。
 - [执行器驱动链选型闭环](../queries/actuator-drive-chain-selection-loop.md) — 本页对应其执行器建模与辨识层的弹性模态稳定性问题。
+- [接触力旋量闭环](../queries/contact-wrench-closed-loop.md) — 将执行器谐振、反馈时延与接触控制带宽放在同一闭环中评估。
 
 ## 参考来源
 
