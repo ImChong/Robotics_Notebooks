@@ -1977,20 +1977,13 @@ button.home-wiki-heatmap-cell.is-active {
   text-align: center;
   white-space: normal;
   overflow-wrap: anywhere;
-  /* 「中文（English）」拆两行：中文主行 + 英文小字副行，保持列宽不被英文撑开 */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 }
-.home-entry-route-links .route-en {
-  max-width: 100%;
-  margin-top: 2px;
-  font-size: .72rem;
-  line-height: 1.2;
-  opacity: .75;
-  white-space: normal;
-}
+/* 英文别名由 home-i18n.js 读取，首屏与无脚本模式只显示默认中文名。 */
+.home-entry-route-links .route-en { display: none; }
 /* 展开态限高 360px（桌面约 5.5 行按钮，半截行提示可滑动），其余在卡内上下滚动，不把首页拉长。
    滚动条 + 6px 间距用负右外边距挪进卡片 20px 右内边距，胶囊宽度/位置与折叠态一致，展开/收起不跳动；
    --links-sb 是 main.js 实测的滚动条宽度（overlay 滚动条为 0）。
@@ -8046,7 +8039,6 @@ a.kb-chat-citation-passage:hover {
     transform: none;
     opacity: 1;
   }
-  & .is-grouped .route-en { display: none; }
   & .home-org-panel .is-grouped {
     grid-template-columns: repeat(2,minmax(0,1fr));
     column-gap: 24px;
@@ -8082,15 +8074,6 @@ a.kb-chat-citation-passage:hover {
     border-radius: var(--r-btn);
   }
   & .home-org-panel a:hover .org-year { color: var(--accent); }
-  & #homeLabLinks a:has(.route-en) { flex-wrap: wrap; justify-content: flex-start; }
-  & #homeLabLinks .org-year { margin-left: auto; }
-  & #homeLabLinks .route-en {
-    display: inline;
-    margin: 0 auto 0 0;
-    opacity: 1;
-    font: 400 .8rem/1.4 var(--font-sans);
-    color: inherit;
-  }
   & .home-route-toggle {
     margin-top: auto;
     color: var(--accent);

@@ -7,11 +7,11 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self'; worker-src 'self' blob:; frame-src https://challenges.cloudflare.com; connect-src 'self' data: blob: https://cdn.jsdelivr.net https://challenges.cloudflare.com https://*.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="description" content="Robotics Notebooks - 面向人形机器人与 Physical AI 的技术栈导航，系统梳理运动控制、强化学习、模仿学习、Sim2Real、VLA、世界模型与真机部署。"  data-home-copy/>
-  <meta name="keywords" content="Robotics Notebooks, 机器人技术栈, Humanoid Robot, Motion Control, Reinforcement Learning, Imitation Learning, Whole-Body Control"  data-home-copy/>
+  <meta name="description" content="面向人形机器人与物理智能的技术栈导航，系统梳理运动控制、强化学习、模仿学习、仿真到真机迁移、视觉-语言-动作模型、世界模型与真机部署。"  data-home-copy/>
+  <meta name="keywords" content="机器人技术栈, 人形机器人, 运动控制, 强化学习, 模仿学习, 全身控制"  data-home-copy/>
   <meta name="author" content="Chong Liu" />
-  <meta property="og:title" content="Robotics Notebooks | 机器人技术栈地图"  data-home-copy/>
-  <meta property="og:description" content="面向人形机器人与 Physical AI 的技术栈导航，系统梳理运动控制、强化学习、模仿学习、Sim2Real、VLA、世界模型与真机部署。"  data-home-copy/>
+  <meta property="og:title" content="机器人技术栈地图"  data-home-copy/>
+  <meta property="og:description" content="面向人形机器人与物理智能的技术栈导航，系统梳理运动控制、强化学习、模仿学习、仿真到真机迁移、视觉-语言-动作模型、世界模型与真机部署。"  data-home-copy/>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Robotics Notebooks" />
   <meta property="og:url" content="https://imchong.github.io/Robotics_Notebooks/" />
@@ -20,7 +20,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://imchong.github.io/Robotics_Notebooks/" />
-  <title data-home-copy>Robotics Notebooks | 机器人技术栈地图</title>
+  <title data-home-copy>机器人技术栈地图</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon-home.svg" />
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -40,7 +40,7 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="header-start">
-        <a href="index.html" class="site-title" aria-label="机器人技术栈地图首页" data-home-copy><svg class="site-brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 9.5L12 6.5L20 9.5L27.5 6.5V22.5L20 25.5L12 22.5L4.5 25.5V9.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.5V22.5M20 9.5V25.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5"/><path d="M8.5 19.5L16 14.5L23.5 12" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.5" cy="19.5" r="2.1" fill="var(--accent)"/><circle cx="16" cy="14.5" r="2.3" fill="var(--accent)"/><circle cx="23.5" cy="12" r="2.3" fill="var(--accent)"/></svg>Robotics Notebooks</a>
+        <a href="index.html" class="site-title" aria-label="机器人技术栈地图首页" data-home-copy><svg class="site-brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 9.5L12 6.5L20 9.5L27.5 6.5V22.5L20 25.5L12 22.5L4.5 25.5V9.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.5V22.5M20 9.5V25.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5"/><path d="M8.5 19.5L16 14.5L23.5 12" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.5" cy="19.5" r="2.1" fill="var(--accent)"/><circle cx="16" cy="14.5" r="2.3" fill="var(--accent)"/><circle cx="23.5" cy="12" r="2.3" fill="var(--accent)"/></svg>机器人技术栈地图</a>
         <nav class="main-nav" aria-label="主导航" data-home-copy>
           <a href="#hero" data-home-copy>概览</a>
           <a href="#home-start" data-home-copy>入口</a>
@@ -142,15 +142,15 @@
           <section class="section section-alt hero-viewport" id="mini-graph-section" aria-labelledby="miniGraphTitle">
             <div class="container">
               <div class="kin-header">
-                <h2 class="section-title" id="miniGraphTitle"><span data-home-copy>知识图谱预览</span><span class="tech-only"> · TOP 50</span></h2>
-                <div class="mini-graph-mode" role="group" aria-label="预览 2D / 3D 切换" data-home-copy>
-                  <button type="button" id="miniGraphMode2d" class="mini-graph-mode-btn is-active" aria-pressed="true">2D</button>
-                  <button type="button" id="miniGraphMode3d" class="mini-graph-mode-btn" aria-pressed="false">3D</button>
+                <h2 class="section-title" id="miniGraphTitle"><span data-home-copy>知识图谱预览</span><span class="tech-only" data-home-copy> · 前 50 名</span></h2>
+                <div class="mini-graph-mode" role="group" aria-label="切换二维与三维预览" data-home-copy>
+                  <button type="button" id="miniGraphMode2d" class="mini-graph-mode-btn is-active" aria-pressed="true" data-home-copy>二维</button>
+                  <button type="button" id="miniGraphMode3d" class="mini-graph-mode-btn" aria-pressed="false" data-home-copy>三维</button>
                 </div>
               </div>
               <div id="mini-graph-wrap">
                 <svg id="mini-graph-svg"></svg>
-                <div id="mini-graph-perspective-stage" class="graph-perspective-stage" hidden aria-label="3D 地形预览"></div>
+                <div id="mini-graph-perspective-stage" class="graph-perspective-stage" hidden data-home-copy aria-label="三维地形预览"></div>
                 <div id="mini-graph-stats"></div>
                 <a href="graph.html" id="mini-graph-expand" data-home-copy>打开完整图谱 →</a>
               </div>
@@ -221,41 +221,41 @@
                  → Real2Sim（3D Gaussian Splatting 规模化重建 2023）→ WAM（World Action Models 综述形式化，2026）
                  静态入口保持历史顺序，默认界面按 data-group 分组并按组预览。 -->
             <div class="home-entry-route-links" id="homeRouteLinks">
-              <a class="btn-secondary" data-group="control" data-note="Follow the design of printed circuit boards for robots." href="roadmap.html?id=roadmap-depth-pcb-design" data-route-extra hidden="until-found">PCB 设计<span class="route-en">（PCB Design）</span></a>
-              <a class="btn-secondary" data-group="sim" data-note="Control robots remotely and collect demonstrations." href="roadmap.html?id=roadmap-depth-teleoperation" data-route-extra hidden="until-found">遥操作<span class="route-en">（Teleoperation）</span></a>
-              <a class="btn-secondary" data-group="task" data-note="Study guidance and control for rocket landing." href="roadmap.html?id=roadmap-depth-rocket-landing" data-route-extra hidden="until-found">火箭回收控制<span class="route-en">（Rocket Landing）</span></a>
-              <a class="btn-secondary" data-group="control" data-note="Connect torque requirements to motor design." href="roadmap.html?id=roadmap-depth-torque-motor-design" data-route-extra hidden="until-found">力矩电机设计<span class="route-en">（Torque Motor Design）</span></a>
-              <a class="btn-secondary" data-group="control" data-note="Explore classical methods for stabilizing robot motion." data-preview href="roadmap.html?id=roadmap-depth-classical-control" data-route-extra hidden="until-found">传统控制<span class="route-en">（Classical Control）</span></a>
-              <a class="btn-secondary" data-group="control" data-note="Explore the hardware that makes up a humanoid robot." href="roadmap.html?id=roadmap-depth-humanoid-hardware-design" data-route-extra hidden="until-found">整机硬件<span class="route-en">（Humanoid Hardware）</span></a>
-              <a class="btn-secondary" data-group="sim" data-note="Build robot models and their digital twins." href="roadmap.html?id=roadmap-depth-robot-modeling-digital-twin" data-route-extra hidden="until-found">机器人建模与数字孪生<span class="route-en">（Robot Modeling &amp; Digital Twin）</span></a>
-              <a class="btn-secondary" data-group="control" data-note="Learn how controllers enforce safety constraints." data-preview href="roadmap.html?id=roadmap-depth-safe-control" data-route-extra hidden="until-found">安全控制<span class="route-en">（Safe Control）</span></a>
-              <a class="btn-secondary" data-group="model" data-note="Study recursive self-improvement in learning systems." href="roadmap.html?id=roadmap-depth-rsi" data-route-extra hidden="until-found">递归自我改进<span class="route-en">（RSI）</span></a>
-              <a class="btn-secondary" data-group="task" data-note="Control contact forces during manipulation." data-preview href="roadmap.html?id=roadmap-depth-contact-manipulation" data-route-extra hidden="until-found">接触操作<span class="route-en">（Contact Manipulation）</span></a>
-              <a class="btn-secondary" data-group="task" data-note="Plan routes and navigate through environments." data-preview href="roadmap.html?id=roadmap-depth-navigation" data-route-extra hidden="until-found">导航<span class="route-en">（Navigation）</span></a>
-              <a class="btn-secondary" data-group="model" data-note="Compare architectures used in robot learning." href="roadmap.html?id=roadmap-depth-model-architecture" data-route-extra hidden="until-found">模型架构<span class="route-en">（Model Architecture）</span></a>
-              <a class="btn-secondary" data-group="task" data-note="Coordinate multiple robots on shared tasks." href="roadmap.html?id=roadmap-depth-multi-robot-collaboration" data-route-extra hidden="until-found">双/多机器人协作<span class="route-en">（Multi-Robot Collaboration）</span></a>
-              <a class="btn-secondary" data-group="learning" data-note="Learn robot behaviors from demonstrations." data-preview href="roadmap.html?id=roadmap-depth-imitation-learning" data-route-extra hidden="until-found">模仿学习<span class="route-en">（Imitation Learning）</span></a>
-              <a class="btn-secondary" data-group="learning" data-note="Train locomotion policies with reinforcement learning." data-preview href="roadmap.html?id=roadmap-depth-rl-locomotion" data-route-extra hidden="until-found">强化学习运动控制<span class="route-en">（RL Locomotion）</span></a>
-              <a class="btn-secondary" data-group="task" data-note="Coordinate locomotion with manipulation." data-preview href="roadmap.html?id=roadmap-depth-loco-manipulation" data-route-extra hidden="until-found">移动操作<span class="route-en">（Loco-Manipulation）</span></a>
-              <a class="btn-secondary" data-group="task" data-note="Study perception and control in humanoid soccer." href="roadmap.html?id=roadmap-depth-humanoid-soccer" data-route-extra hidden="until-found">人形足球<span class="route-en">（Humanoid Soccer）</span></a>
-              <a class="btn-secondary" data-group="learning" data-note="Adapt motion to a different robot body." href="roadmap.html?id=roadmap-depth-motion-retargeting" data-route-extra hidden="until-found">动作重定向<span class="route-en">（Motion Retargeting）</span></a>
-              <a class="btn-secondary" data-group="task" data-note="Explore autonomous racing at high speed." href="roadmap.html?id=roadmap-depth-car-racing" data-route-extra hidden="until-found">AI 竞速赛车<span class="route-en">（Autonomous Car Racing）</span></a>
-              <a class="btn-secondary" data-group="task" data-note="Synchronize groups of humanoids in a performance." href="roadmap.html?id=roadmap-depth-humanoid-swarm-performance" data-route-extra hidden="until-found">人形群控展演<span class="route-en">（Swarm Performance）</span></a>
-              <a class="btn-secondary" data-group="task" data-note="Study high-speed flight through racing gates." href="roadmap.html?id=roadmap-depth-drone-racing" data-route-extra hidden="until-found">AI 竞速无人机<span class="route-en">（Autonomous Drone Racing）</span></a>
-              <a class="btn-secondary" data-group="learning" data-note="Transfer skills between different robot bodies." href="roadmap.html?id=roadmap-depth-cross-embodiment" data-route-extra hidden="until-found">跨本体迁移<span class="route-en">（Cross-Embodiment）</span></a>
-              <a class="btn-secondary" data-group="sim" data-note="Transfer policies from simulation to real robots." data-preview href="roadmap.html?id=roadmap-depth-sim2real" data-route-extra hidden="until-found">仿真到真机迁移<span class="route-en">（Sim2Real）</span></a>
-              <a class="btn-secondary" data-group="task" data-note="Explore control for humanoid boxing." href="roadmap.html?id=roadmap-depth-humanoid-boxing" data-route-extra hidden="until-found">人形拳击<span class="route-en">（Humanoid Boxing）</span></a>
-              <a class="btn-secondary" data-group="model" data-note="Adapt robot behavior using examples in context." href="roadmap.html?id=roadmap-depth-icl" data-route-extra hidden="until-found">具身上下文学习<span class="route-en">（ICL）</span></a>
-              <a class="btn-secondary" data-group="model" data-note="Explore general motion models for humanoid robots." data-preview href="roadmap.html?id=roadmap-depth-bfm" data-route-extra hidden="until-found">人形行为基础模型<span class="route-en">（BFM）</span></a>
-              <a class="btn-secondary" data-group="sim" data-note="Compare evaluation methods for embodied models." href="roadmap.html?id=roadmap-depth-embodied-eval" data-route-extra hidden="until-found">具身测评<span class="route-en">（Embodied Evaluation）</span></a>
-              <a class="btn-secondary" data-group="task" data-note="Use perception to negotiate obstacles." href="roadmap.html?id=roadmap-depth-perceptive-locomotion">感知越障<span class="route-en">（Perceptive Locomotion）</span></a>
-              <a class="btn-secondary" data-group="model" data-note="Explore how agents plan and execute robot tasks." href="roadmap.html?id=roadmap-depth-agentic-robotics">智能体机器人<span class="route-en">（Agentic Robotics）</span></a>
-              <a class="btn-secondary" data-group="learning" data-note="Generate motion sequences for robots." href="roadmap.html?id=roadmap-depth-motion-generation">动作生成<span class="route-en">（Motion Generation）</span></a>
-              <a class="btn-secondary" data-group="learning" data-note="Compare diffusion and flow matching for action generation." href="roadmap.html?id=roadmap-depth-robotics-diffusion-dit-flow">扩散与流匹配策略<span class="route-en">（Diffusion &amp; Flow Matching）</span></a>
-              <a class="btn-secondary" data-group="model" data-note="Study how vision and language inform robot actions." data-preview href="roadmap.html?id=roadmap-depth-vla">视觉-语言-动作模型<span class="route-en">（VLA）</span></a>
-              <a class="btn-secondary" data-group="sim" data-note="Reconstruct real scenes and systems in simulation." data-preview href="roadmap.html?id=roadmap-depth-real2sim">真实到仿真<span class="route-en">（Real2Sim）</span></a>
-              <a class="btn-secondary" data-group="sim" data-note="Explore data collection and processing for embodied AI." data-preview href="roadmap.html?id=roadmap-depth-embodied-data">具身数据<span class="route-en">（Embodied Data）</span></a>
-              <a class="btn-secondary" data-group="model" data-note="Explore how world models connect predictions and actions." data-preview href="roadmap.html?id=roadmap-depth-wam">世界-动作模型<span class="route-en">（WAM）</span></a>
+              <a class="btn-secondary" data-group="control" data-note="了解机器人印制电路板的设计流程。" data-note-en="Follow the design of printed circuit boards for robots." href="roadmap.html?id=roadmap-depth-pcb-design" data-route-extra hidden="until-found">印制电路板设计<span class="route-en">（PCB Design）</span></a>
+              <a class="btn-secondary" data-group="sim" data-note="远程操控机器人，采集示范数据。" data-note-en="Control robots remotely and collect demonstrations." href="roadmap.html?id=roadmap-depth-teleoperation" data-route-extra hidden="until-found">遥操作<span class="route-en">（Teleoperation）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="研究火箭着陆时的制导与控制。" data-note-en="Study guidance and control for rocket landing." href="roadmap.html?id=roadmap-depth-rocket-landing" data-route-extra hidden="until-found">火箭回收控制<span class="route-en">（Rocket Landing）</span></a>
+              <a class="btn-secondary" data-group="control" data-note="根据输出力矩需求设计电机。" data-note-en="Connect torque requirements to motor design." href="roadmap.html?id=roadmap-depth-torque-motor-design" data-route-extra hidden="until-found">力矩电机设计<span class="route-en">（Torque Motor Design）</span></a>
+              <a class="btn-secondary" data-group="control" data-note="了解如何用经典控制方法保持机器人运动稳定。" data-note-en="Explore classical methods for stabilizing robot motion." data-preview href="roadmap.html?id=roadmap-depth-classical-control" data-route-extra hidden="until-found">传统控制<span class="route-en">（Classical Control）</span></a>
+              <a class="btn-secondary" data-group="control" data-note="了解人形机器人的硬件组成。" data-note-en="Explore the hardware that makes up a humanoid robot." href="roadmap.html?id=roadmap-depth-humanoid-hardware-design" data-route-extra hidden="until-found">整机硬件<span class="route-en">（Humanoid Hardware）</span></a>
+              <a class="btn-secondary" data-group="sim" data-note="为机器人建模，构建对应的数字孪生系统。" data-note-en="Build robot models and their digital twins." href="roadmap.html?id=roadmap-depth-robot-modeling-digital-twin" data-route-extra hidden="until-found">机器人建模与数字孪生<span class="route-en">（Robot Modeling &amp; Digital Twin）</span></a>
+              <a class="btn-secondary" data-group="control" data-note="了解控制器如何让机器人满足安全约束。" data-note-en="Learn how controllers enforce safety constraints." data-preview href="roadmap.html?id=roadmap-depth-safe-control" data-route-extra hidden="until-found">安全控制<span class="route-en">（Safe Control）</span></a>
+              <a class="btn-secondary" data-group="model" data-note="研究学习系统如何通过反复自我改进提升能力。" data-note-en="Study recursive self-improvement in learning systems." href="roadmap.html?id=roadmap-depth-rsi" data-route-extra hidden="until-found">递归自我改进<span class="route-en">（RSI）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="在操作过程中控制机器人与物体之间的接触力。" data-note-en="Control contact forces during manipulation." data-preview href="roadmap.html?id=roadmap-depth-contact-manipulation" data-route-extra hidden="until-found">接触操作<span class="route-en">（Contact Manipulation）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="规划行进路线，引导机器人到达目标位置。" data-note-en="Plan routes and navigate through environments." data-preview href="roadmap.html?id=roadmap-depth-navigation" data-route-extra hidden="until-found">导航<span class="route-en">（Navigation）</span></a>
+              <a class="btn-secondary" data-group="model" data-note="比较机器人学习中常用的模型架构。" data-note-en="Compare architectures used in robot learning." href="roadmap.html?id=roadmap-depth-model-architecture" data-route-extra hidden="until-found">模型架构<span class="route-en">（Model Architecture）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="协调多台机器人共同完成任务。" data-note-en="Coordinate multiple robots on shared tasks." href="roadmap.html?id=roadmap-depth-multi-robot-collaboration" data-route-extra hidden="until-found">双/多机器人协作<span class="route-en">（Multi-Robot Collaboration）</span></a>
+              <a class="btn-secondary" data-group="learning" data-note="让机器人从示范中学习动作。" data-note-en="Learn robot behaviors from demonstrations." data-preview href="roadmap.html?id=roadmap-depth-imitation-learning" data-route-extra hidden="until-found">模仿学习<span class="route-en">（Imitation Learning）</span></a>
+              <a class="btn-secondary" data-group="learning" data-note="用强化学习训练机器人的行走等运动策略。" data-note-en="Train locomotion policies with reinforcement learning." data-preview href="roadmap.html?id=roadmap-depth-rl-locomotion" data-route-extra hidden="until-found">强化学习运动控制<span class="route-en">（RL Locomotion）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="协调机器人的移动与操作。" data-note-en="Coordinate locomotion with manipulation." data-preview href="roadmap.html?id=roadmap-depth-loco-manipulation" data-route-extra hidden="until-found">移动操作<span class="route-en">（Loco-Manipulation）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="研究人形机器人踢足球时的感知与控制。" data-note-en="Study perception and control in humanoid soccer." href="roadmap.html?id=roadmap-depth-humanoid-soccer" data-route-extra hidden="until-found">人形足球<span class="route-en">（Humanoid Soccer）</span></a>
+              <a class="btn-secondary" data-group="learning" data-note="调整动作，使其适配另一种机器人本体。" data-note-en="Adapt motion to a different robot body." href="roadmap.html?id=roadmap-depth-motion-retargeting" data-route-extra hidden="until-found">动作重定向<span class="route-en">（Motion Retargeting）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="研究赛车如何在高速行驶中自主驾驶。" data-note-en="Explore autonomous racing at high speed." href="roadmap.html?id=roadmap-depth-car-racing" data-route-extra hidden="until-found">无人驾驶赛车<span class="route-en">（Autonomous Car Racing）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="让多台人形机器人在表演中同步运动。" data-note-en="Synchronize groups of humanoids in a performance." href="roadmap.html?id=roadmap-depth-humanoid-swarm-performance" data-route-extra hidden="until-found">人形群控展演<span class="route-en">（Swarm Performance）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="研究无人机如何高速穿过竞速门。" data-note-en="Study high-speed flight through racing gates." href="roadmap.html?id=roadmap-depth-drone-racing" data-route-extra hidden="until-found">自主竞速无人机<span class="route-en">（Autonomous Drone Racing）</span></a>
+              <a class="btn-secondary" data-group="learning" data-note="将已学技能迁移到不同构型的机器人上。" data-note-en="Transfer skills between different robot bodies." href="roadmap.html?id=roadmap-depth-cross-embodiment" data-route-extra hidden="until-found">跨本体迁移<span class="route-en">（Cross-Embodiment）</span></a>
+              <a class="btn-secondary" data-group="sim" data-note="把仿真中学到的策略迁移到真实机器人上。" data-note-en="Transfer policies from simulation to real robots." data-preview href="roadmap.html?id=roadmap-depth-sim2real" data-route-extra hidden="until-found">仿真到真机迁移<span class="route-en">（Sim2Real）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="研究人形机器人的拳击动作控制。" data-note-en="Explore control for humanoid boxing." href="roadmap.html?id=roadmap-depth-humanoid-boxing" data-route-extra hidden="until-found">人形拳击<span class="route-en">（Humanoid Boxing）</span></a>
+              <a class="btn-secondary" data-group="model" data-note="让机器人根据上下文中的示例调整行为。" data-note-en="Adapt robot behavior using examples in context." href="roadmap.html?id=roadmap-depth-icl" data-route-extra hidden="until-found">具身上下文学习<span class="route-en">（ICL）</span></a>
+              <a class="btn-secondary" data-group="model" data-note="了解人形机器人的通用运动模型。" data-note-en="Explore general motion models for humanoid robots." data-preview href="roadmap.html?id=roadmap-depth-bfm" data-route-extra hidden="until-found">人形行为基础模型<span class="route-en">（BFM）</span></a>
+              <a class="btn-secondary" data-group="sim" data-note="比较具身智能模型的评测方法。" data-note-en="Compare evaluation methods for embodied models." href="roadmap.html?id=roadmap-depth-embodied-eval" data-route-extra hidden="until-found">具身测评<span class="route-en">（Embodied Evaluation）</span></a>
+              <a class="btn-secondary" data-group="task" data-note="利用环境感知信息引导机器人越过障碍。" data-note-en="Use perception to negotiate obstacles." href="roadmap.html?id=roadmap-depth-perceptive-locomotion">感知越障<span class="route-en">（Perceptive Locomotion）</span></a>
+              <a class="btn-secondary" data-group="model" data-note="了解智能体如何规划并执行机器人任务。" data-note-en="Explore how agents plan and execute robot tasks." href="roadmap.html?id=roadmap-depth-agentic-robotics">智能体机器人<span class="route-en">（Agentic Robotics）</span></a>
+              <a class="btn-secondary" data-group="learning" data-note="为机器人生成连续的动作序列。" data-note-en="Generate motion sequences for robots." href="roadmap.html?id=roadmap-depth-motion-generation">动作生成<span class="route-en">（Motion Generation）</span></a>
+              <a class="btn-secondary" data-group="learning" data-note="比较扩散与流匹配两种动作生成方法。" data-note-en="Compare diffusion and flow matching for action generation." href="roadmap.html?id=roadmap-depth-robotics-diffusion-dit-flow">扩散与流匹配策略<span class="route-en">（Diffusion &amp; Flow Matching）</span></a>
+              <a class="btn-secondary" data-group="model" data-note="了解机器人如何根据视觉信息和语言指令选择动作。" data-note-en="Study how vision and language inform robot actions." data-preview href="roadmap.html?id=roadmap-depth-vla">视觉-语言-动作模型<span class="route-en">（VLA）</span></a>
+              <a class="btn-secondary" data-group="sim" data-note="在仿真环境中重建真实场景与系统。" data-note-en="Reconstruct real scenes and systems in simulation." data-preview href="roadmap.html?id=roadmap-depth-real2sim">真实到仿真<span class="route-en">（Real2Sim）</span></a>
+              <a class="btn-secondary" data-group="sim" data-note="了解具身智能数据的采集与处理流程。" data-note-en="Explore data collection and processing for embodied AI." data-preview href="roadmap.html?id=roadmap-depth-embodied-data">具身数据<span class="route-en">（Embodied Data）</span></a>
+              <a class="btn-secondary" data-group="model" data-note="了解世界模型如何将预测与动作决策联系起来。" data-note-en="Explore how world models connect predictions and actions." data-preview href="roadmap.html?id=roadmap-depth-wam">世界-动作模型<span class="route-en">（WAM）</span></a>
             </div>
             <p class="home-card-search-empty" id="homeRouteSearchEmpty" hidden data-home-copy>未找到匹配的纵深路线</p>
             <button type="button" id="homeRouteToggle" class="home-entry-link home-route-toggle" aria-expanded="false" aria-controls="homeRouteLinks" data-home-copy>展开全部 35 条纵深路线 ↓</button>
@@ -333,12 +333,12 @@
             <!-- 按成立年份排序，缺失时按最早知识节点日期；元数据与 lab-roadmaps.json 一致；桌面预览前 8 个、窄屏前 4 个，不足时全部展示。 -->
             <div class="home-entry-route-links" id="homeLabLinks">
               <a class="btn-secondary" data-group="overseas" data-founded-year="2015" data-first-node-date="2016-10" href="lab.html?id=eth-rsl">ETH RSL</a>
-              <a class="btn-secondary" data-group="domestic" data-founded-year="2019" data-first-node-date="2025-06" href="lab.html?id=hku-mmlab">香港大学<span class="route-en">（MMLab）</span></a>
-              <a class="btn-secondary" data-group="domestic" data-founded-year="2021" data-first-node-date="2025-03" href="lab.html?id=opendrivelab">香港大学<span class="route-en">（OpenDriveLab）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2019" data-first-node-date="2025-06" href="lab.html?id=hku-mmlab">香港大学 MMLab<span class="route-en">（HKU MMLab）</span></a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2021" data-first-node-date="2025-03" href="lab.html?id=opendrivelab">香港大学 OpenDriveLab<span class="route-en">（HKU OpenDriveLab）</span></a>
               <a class="btn-secondary" data-group="overseas" data-founded-year="2022" data-first-node-date="2022-08" href="lab.html?id=rai">RAI Institute</a>
               <a class="btn-secondary" data-group="overseas" data-founded-year="2023" data-first-node-date="2024-03" href="lab.html?id=lecar">CMU LeCAR</a>
               <a class="btn-secondary" data-group="domestic" data-founded-year="2024" data-first-node-date="2025-04" href="lab.html?id=teleai">中国电信人工智能研究院<span class="route-en">（TeleAI）</span></a>
-              <a class="btn-secondary" data-group="domestic" data-founded-year="2026" data-first-node-date="2026-07" href="lab.html?id=roboparty-lab">RoboParty Lab</a>
+              <a class="btn-secondary" data-group="domestic" data-founded-year="2026" data-first-node-date="2026-07" href="lab.html?id=roboparty-lab">萝博派对实验室<span class="route-en">（RoboParty Lab）</span></a>
             </div>
             <p class="home-card-search-empty" id="homeLabSearchEmpty" hidden data-home-copy>未找到匹配的实验室路线</p>
             <button type="button" id="homeLabToggle" class="home-entry-link home-route-toggle" aria-expanded="false" aria-controls="homeLabLinks" hidden data-home-copy>展开全部 7 个实验室 ↓</button>
@@ -361,7 +361,7 @@
           <input
             id="wikiSearchInput"
             type="search"
-            placeholder="搜索概念、论文或项目，如 PPO"
+            placeholder="搜索概念、论文或项目，如强化学习"
             aria-label="搜索知识页面"
             autocomplete="off"
            data-home-copy enterkeyhint="search" />
@@ -405,7 +405,7 @@
         <div class="home-hub-head">
           <div>
             <p class="band-kicker tech-only" data-home-copy>04 / 核心枢纽</p>
-            <h2 class="section-title" id="home-hub-heading" data-home-copy>互链枢纽 · Top 10</h2>
+            <h2 class="section-title" id="home-hub-heading" data-home-copy>互链枢纽 · 前 10 名</h2>
           </div>
           <div class="home-hub-tabs" role="group" aria-label="切换全站 / 论文 / 社区互链枢纽" data-home-copy>
             <button type="button" id="homeHubTabAll" class="home-hub-tab is-active" aria-pressed="true" data-home-copy>全站</button>

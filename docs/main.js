@@ -857,6 +857,7 @@
     var homeCommunityFilter = document.getElementById('wikiCommunityFilter');
     if (homeCommunityFilter && graphStats && Array.isArray(graphStats.communities) &&
         !homeCommunityFilter.getAttribute('data-communities-populated')) {
+      window.RNHomeI18n?.registerCommunities(graphStats.communities);
       homeCommunityFilter.setAttribute('data-communities-populated', '1');
       var preservedCommunity = homeCommunityFilter.value;
       var sortedCommunities = graphStats.communities.toSorted(function (a, b) {
@@ -1081,7 +1082,7 @@
     for (var gi = 0; gi < labels.length; gi++) {
       lines.push(labels[gi] + '（' + (meta.health_gaps & (1 << gi) ? 0 : 1) + '/1）');
     }
-    if (meta.health_gaps & HEALTH_GAP_STATUS) lines.push('status 未完成，按 stub / draft 封顶');
+    if (meta.health_gaps & HEALTH_GAP_STATUS) lines.push('条目尚未完成，得分按存根或草稿状态封顶');
     return lines;
   }
   // 小条本体：亮 score 格（0–3），lines 为信息框各行
@@ -1165,6 +1166,7 @@
       return target && target.closest ? target.closest('.node-health[data-health-tip]') : null;
     }
     var lastTouch = 0;
+    document.addEventListener('rn:home-language-change', hide);
     document.addEventListener('pointerup', function (ev) {
       if (ev.pointerType === 'mouse') return;
       lastTouch = Date.now();
@@ -7656,6 +7658,8 @@
     document.addEventListener('mouseover', function (ev) {
       if (state.hoverTip.isMobile || state.lastPointerType === 'touch') return;
       var link = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      // 首页纵深入口有自己的本地化说明，避免同时弹出通用节点预览。
+      if (link && link.matches('#homeRouteLinks a[data-note]')) return;
       var pid = extractNodeLinkId(link);
       if (!pid) return;
       var currentPageId = currentPageIdFromLocation();
@@ -9122,11 +9126,10 @@
   }
   setupDirectory(routeLinks, researchGroups);
 
-  // 复用原链接的英文名、机构年份与真实目标；说明浮窗不占据标签布局。
+  // 浮窗与入口共用当前显示名称，语言切换后关闭旧提示。
   if (routeLinks) {
     var note = document.createElement('div');
     note.id = 'homeRouteNote';
-    note.lang = 'en';
     note.setAttribute('role', 'tooltip');
     note.hidden = true;
     document.body.appendChild(note);
@@ -9137,14 +9140,14 @@
       note.hidden = true;
     }
     function openRouteNote(event) {
-      if (!routeLinks.classList.contains('is-grouped') || event.pointerType === 'touch') return;
+      if (event.pointerType === 'touch') return;
       var link = event.target.closest('a[data-note]');
       if (!link || link === activeRoute) return;
       closeRouteNote();
       activeRoute = link;
       link.setAttribute('aria-describedby', note.id);
-      var term = link.querySelector('.route-en');
-      note.textContent = (term ? term.textContent.slice(1, -1) + ' — ' : '') + link.dataset.note;
+      var description = document.documentElement.lang === 'en' ? link.dataset.noteEn : link.dataset.note;
+      note.textContent = link.textContent.split('（')[0].trim() + ' — ' + description;
       note.hidden = false;
       var rect = link.getBoundingClientRect();
       var x = rect.left + (rect.width - note.offsetWidth) / 2;
@@ -9152,6 +9155,8 @@
       note.style.left = Math.max(12, Math.min(x, window.innerWidth - note.offsetWidth - 12)) + 'px';
       note.style.top = (above > 72 ? above : rect.bottom + 8) + 'px';
     }
+    document.addEventListener('rn:home-language-change', closeRouteNote);
+    window.addEventListener('rn:uichange', closeRouteNote);
     routeLinks.addEventListener('pointerover', openRouteNote);
     routeLinks.addEventListener('pointerout', function (event) {
       if (activeRoute && !activeRoute.contains(event.relatedTarget)) closeRouteNote();
@@ -9183,8 +9188,10 @@
     var matched = 0;
     for (var fi = 0; fi < items.length; fi++) {
       var group = items[fi].closest('.directory-group');
-      var groupName = group ? group.querySelector('h4 span').textContent : '';
-      var haystack = (items[fi].textContent + ' ' + groupName + ' ' + (items[fi].getAttribute('href') || '')).toLowerCase();
+      var heading = group && group.querySelector('h4 span');
+      var groupName = heading ? heading.dataset.searchNames || heading.textContent : '';
+      var haystack = [items[fi].textContent, items[fi].dataset.searchNames, groupName,
+        items[fi].getAttribute('href')].join(' ').toLowerCase();
       var hit = haystack.indexOf(q) !== -1;
       items[fi].hidden = !hit;
       if (hit) matched++;
@@ -9975,6 +9982,7 @@
           '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(label) + '</option>'
         );
       }
+      window.RNHomeI18n?.registerCommunities(sorted);
       communityFilter.innerHTML = opts.join('');
       if (preserved) {
         communityFilter.value = preserved;
@@ -10231,7 +10239,7 @@
         ? roadmapHref(resultId)
         : ('detail.html?id=' + encodeURIComponent(resultId));
       var graphUrl = 'graph.html?focus=' + encodeURIComponent(item.id);
-      var typeLabel = wikiTypeLabel(item.page_type, 'node');
+      var typeLabel = wikiTypeLabel(item.page_type, 'updates');
       if (!typeLabel && item.path) {
         typeLabel = item.path.split('/').slice(1, 3).join(' / ');
       }
@@ -10697,7 +10705,7 @@
     document.addEventListener('click', function(e) {
       var tag = e.target.closest('[data-wiki-tag]');
       if (!tag) return;
-      var term = tag.getAttribute('data-wiki-tag');
+      var term = tag.textContent.trim() || tag.getAttribute('data-wiki-tag');
       if (term && searchInput) {
         searchInput.value = term;
         if (communityFilter) communityFilter.value = '';
