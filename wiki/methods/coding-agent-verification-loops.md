@@ -8,7 +8,7 @@ tags:
   - testing
   - human-in-the-loop
 status: complete
-updated: 2026-12-12
+updated: 2026-12-19
 summary: "Coding Agent 验证闭环将 E2E、属性测试、差分测试和独立评审组成有证据的交付门禁；强调在真实系统运行、按 diff 触发可靠性检查、隔离审查规则，并用事故反例持续校准验证器。"
 related:
   - ../entities/rust-anything.md
@@ -157,6 +157,7 @@ flowchart TD
 [ManimCode](../entities/paper-manimcode.md) 把执行报错与渲染后的视觉审阅分开：编译通过后，还要看图文是否重叠、内容是否正确；反复修订时保留评分最好的可渲染版本。
 
 ## 关联页面
+- [Anthropic Rattle](../entities/anthropic-rattle.md)：将具体程序契约变成证明义务，并把已验证性质限定在模型及可信基础假设内。
 - [Zword：可追溯的二进制反编译](../entities/zword.md)：用 Rust 实现的静态反编译器，把机器码翻成 C 伪代码，并区分原始证据与推断。
 
 - [HKUDS Game-Anything](../entities/hkuds-game-anything.md)：将编程智能体制作的游戏交给真人试玩和自动规则核验，再独立评测在游戏里行动的策略。
