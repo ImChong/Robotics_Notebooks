@@ -2,7 +2,7 @@
 type: method
 tags: [agent, skills, workflow]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-19
 summary: "把可复用任务指引、工具约束与可选脚本组织成可按需加载的技能。"
 sources:
   - ../../sources/sites/method-agent-skill-packaging-primary-20261126.md
@@ -60,6 +60,7 @@ flowchart LR
 规范验证关注名称、目录与前置字段，不验证事实准确性、可移植性或脚本安全。产品可能使用不同的发现及权限模型，跨客户端迁移前要重测。
 
 ## 关联页面
+- [Jane Street Socratic Tutor](../entities/janestreet-socratic-tutor.md)：仅用 Markdown 规定按掌握证据推进的教学流程，不需要独立运行脚本。
 
 - [TeamAI CLI](../entities/tencent-teamai-cli.md)：以 Git 管理团队技能与工具配置，分发前仍需审查执行权限。
 
