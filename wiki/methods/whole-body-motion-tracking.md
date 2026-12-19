@@ -128,3 +128,7 @@ flowchart LR
 | [URA](../entities/paper-ura-humanoid.md) | 用目标机日志校准世界模型，再更新跟踪器权重 | 真机适配与仿真跨机体结果需分列 |
 | [MATCHA](../entities/paper-matcha-humanoid.md) | 冻结跟踪器，由上层选择或回退参考帧 | 调度提升不等于跟踪器参数改善 |
 | [DIRECT](../entities/paper-direct-text-humanoid.md) | 把本体反馈纳入文本到动作的生成与执行 | 仿真参考跟踪率不等于真机文本任务成功率 |
+
+## 跨技能的运动与意图接口
+
+- [SuperSONIC](../entities/paper-supersonic.md)：共享 64 维运动码和 32 维意图码，让导航、地形通过和拾放共用同一控制器。见正文的动作与意图分工、早期控制器数据重编码，以及附录 F 中分层的执行时钟。
