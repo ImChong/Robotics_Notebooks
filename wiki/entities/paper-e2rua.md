@@ -3,7 +3,7 @@ type: entity
 project_id: paper-e2rua
 arxiv: "2612.10501"
 status: complete
-updated: 2026-12-18
+updated: 2026-12-19
 tags: [paper, robotics, benchmark]
 summary: "在同一回合配对能力问答与在线执行，再以冻结执行模型对照接口修订前后的进展。"
 original: ../../sources/papers/paper-e2rua.md
@@ -12,6 +12,7 @@ sources:
 related:
   - ../methods/embodied-agent-benchmarking.md
   - ../methods/ai-benchmark-evaluation.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # e2RUA：评测和改进视觉语言机器人智能体 | Evaluating and Evolving Vision-Language Robot-Use Agents
@@ -73,6 +74,7 @@ flowchart LR
 
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)：把能力、预测、执行和结果分开记。
 - [AI 基准评测](../methods/ai-benchmark-evaluation.md)：保留分母、环境、评分器和试验条件。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对照能力问答与在线执行配对评测在具身基准选型中的定位。
 
 ## 参考来源
 

@@ -2,7 +2,7 @@
 type: concept
 tags: [robotics, curriculum, manipulation]
 status: complete
-updated: 2026-12-18
+updated: 2026-12-19
 summary: "把摩擦切向力和力矩转到同一个物体系，以接触原子扳手的正包络是否覆盖空间判定。在离散锥近似下可用正生成或原点内点测试。"
 original:
   - ../../sources/notes/shenlan-course-force-closure-original.md
@@ -11,6 +11,7 @@ sources:
 related:
   - ../methods/grasp-pose-estimation.md
   - form-closure.md
+  - ../queries/contact-wrench-closed-loop.md
   - ../overview/shenlan-robot-grasping-manipulation-curriculum.md
 ---
 
@@ -58,6 +59,7 @@ flowchart LR
 
 - [grasp-pose-estimation](../methods/grasp-pose-estimation.md)
 - [form-closure](form-closure.md)
+- [接触力旋量闭环知识链](../queries/contact-wrench-closed-loop.md)：将接触力锥与抓取扳手空间衔接至接触估计与力位闭环控制
 
 ## 参考来源
 
