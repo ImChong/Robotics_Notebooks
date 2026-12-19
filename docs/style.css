@@ -7604,7 +7604,8 @@ a.kb-chat-citation-passage:hover {
   & .hero-stat:has(a:hover, a:focus-visible) { background: var(--surface-hover); }
   & .hero-stat-num {
     font: 500 1.125rem/1.35rem var(--font-mono);
-    color: var(--accent);
+    color: var(--text);
+    color: light-dark(var(--text), #fff);
     white-space: nowrap;
   }
   & .hero-stat-num::after { content: ""; position: absolute; inset: 0; }
