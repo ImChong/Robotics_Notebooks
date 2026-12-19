@@ -148,3 +148,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 
 - [RobotsHub：从 Skydive 到 Robot Harness](../entities/article-robotshub-skydive-robot-harness.md)：用三重时间尺度解释任务决策、执行与经验更新。
 - [HexaFuture SkyRUA](../entities/skyrua-hexafuture.md) 与 [RoboParty skydive-RUA](../entities/skydive-rua-roboparty.md)：分别核对停表和持续步进仿真的证据边界。
+
+## 近期研究与实现
+
+- [AnyDive：可打断的跨设备语音代理](../entities/anydive.md)：把语音交互、模型会话与动作适配分开，让用户能在执行中改变指令。
+- [PEAR-Go：用原子任务与短推理训练 Robot-Use Agent](../entities/paper-pear-go.md)：用比较容易验证成败的短子任务训练，再让同一代理串接完整操作，同时压缩跨子任务上下文。

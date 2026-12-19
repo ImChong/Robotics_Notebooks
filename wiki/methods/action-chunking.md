@@ -348,3 +348,7 @@ ACT 评测中开启 temporal_agg 时每步查询策略并重叠融合。同时�
 - [Sergey Levine：表达力更强的连续动作策略](../overview/sergey-levine-diffusion-expressive-policies.md) — 生成式动作头如何使长 chunk 在实践上可行
 - [滚动预测执行（Receding Horizon）](../concepts/receding-horizon-policy-execution.md) — DP 经典 RH vs ACT TE 一手对照
 - [FluxVLA Engine](../entities/fluxvla-engine.md) — 工程平台侧的 chunk 执行：RTC + 加速推理后端 + 远程 GPU 服务
+
+## 近期研究与实现
+
+- [DirectAct：动作专家单次直接预测动作块](../entities/paper-directact.md)：保留高层模型提供的条件，让动作专家直接回归整块动作而不滚动去噪。

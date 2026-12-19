@@ -152,3 +152,8 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 - [RoboTouch](../entities/paper-robotouch.md)：正文第 3–4 节、评测指标及作者仓库 README
 - [ReSET](../entities/paper-reset-vla-failure-detection.md)：正文第 3–4 节及跨任务阈值校准片段
 - [RoboRSIBench](../entities/paper-roborsibench.md)：正文第 3–5 节和任务协议片段
+
+## 近期研究与实现
+
+- [ARC-AGI-3D：抽象目标下的三维具身执行评测](../entities/paper-arc-agi-3d.md)：用同一个场景起点和验收谓词对照具体指令与抽象指令，再将高层动作和原生控制单独评估。
+- [COOK-E：长时程厨房中的人机协作评测](../entities/paper-cook-e.md)：在厨房里同时检验机器人有没有完成任务，以及它有没有让人更忙、等得更久。
