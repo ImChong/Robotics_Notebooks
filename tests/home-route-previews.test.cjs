@@ -381,3 +381,106 @@ test('async homepage UI and accessibility hints follow language, leaving node co
   assert.equal(bar.dataset.healthTip, '健康度 2/3\n阅读骨架（1/1）');
   dom.window.close();
 });
+
+for (const ui of ['tech', 'classic']) test(`desktop ${ui} toggles all lists from either side without changing labels`, async () => {
+  // Six extra labs exceed the grouped desktop limit of five in a single region.
+  const dom = home(6, 1440);
+  const w = dom.window;
+  const d = w.document;
+  d.documentElement.dataset.ui = ui;
+  w.dispatchEvent(new w.Event('rn:uichange'));
+  w.eval(read('docs/home-i18n.js'));
+  const byId = id => d.getElementById(id);
+  const toggles = ['Route', 'Company', 'Lab'].map(kind => byId('home' + kind + 'Toggle'));
+  const lists = ['Route', 'Company', 'Lab'].map(kind => byId('home' + kind + 'Links'));
+  const preview = lists.map(list => [...list.querySelectorAll('a:not([hidden])')]);
+  const labels = toggles.map(btn => btn.textContent);
+  const check = expanded => {
+    toggles.forEach((btn, i) => {
+      assert.equal(btn.getAttribute('aria-expanded'), String(expanded));
+      assert.equal(btn.getAttribute('aria-controls'), lists.map(list => list.id).join(' '));
+      assert.equal(lists[i].classList.contains('is-expanded'), expanded);
+      assert.deepEqual([...lists[i].querySelectorAll('a:not([hidden])')],
+        expanded ? [...lists[i].querySelectorAll('a')] : preview[i]);
+    });
+  };
+  check(false);
+  toggles[0].click();
+  check(true);
+  assert.deepEqual(toggles.map(btn => btn.textContent), ['收起纵深路线 ↑', '收起公司列表 ↑', '收起实验室列表 ↑']);
+  toggles[1].click();
+  check(false);
+  assert.deepEqual(toggles.map(btn => btn.textContent), labels);
+  lists[0].dispatchEvent(new w.Event('beforematch', { bubbles: true }));
+  check(true);
+  toggles[0].click();
+  toggles[1].click();
+  byId('homeOrgTabLab').click();
+  check(true);
+  assert.equal(toggles[2].hidden, false);
+  toggles[2].click();
+  check(false);
+  byId('homeLanguageToggle').click();
+  toggles[2].click();
+  await new Promise(setImmediate);
+  check(true);
+  assert.deepEqual(toggles.map(btn => btn.textContent), ['Collapse roadmaps ↑', 'Collapse companies ↑', 'Collapse labs ↑']);
+  toggles[0].click();
+  byId('homeOrgTabCompany').click();
+  await new Promise(setImmediate);
+  check(false);
+  assert.equal(toggles[0].textContent, `Show all ${lists[0].querySelectorAll('a').length} roadmaps ↓`);
+  assert.equal(toggles[1].textContent, `Show all ${lists[1].querySelectorAll('a').length} companies ↓`);
+  dom.window.close();
+});
+
+test('linked toggles preserve independent filters, including inactive organization queries', () => {
+  const dom = home(0, 861);
+  const w = dom.window;
+  const d = w.document;
+  const byId = id => d.getElementById(id);
+  const filter = (name, value) => {
+    const input = byId('home' + name + 'Search');
+    input.value = value;
+    input.dispatchEvent(new w.Event('input'));
+  };
+  filter('Route', 'VLA');
+  byId('homeCompanyToggle').click();
+  assert.equal(byId('homeRouteToggle').hidden, true);
+  assert.equal(visible(byId('homeRouteLinks')).length, 1);
+  filter('Route', '');
+  assert.equal(visible(byId('homeRouteLinks')).length, byId('homeRouteLinks').children.length);
+  filter('Org', 'nvidia');
+  byId('homeOrgTabLab').click();
+  filter('Org', 'OpenDriveLab');
+  byId('homeRouteToggle').click();
+  assert.equal(visible(byId('homeLabLinks')).length, 1);
+  assert.match(visible(byId('homeCompanyLinks'))[0].href, /id=nvidia$/);
+  byId('homeOrgTabCompany').click();
+  assert.equal(byId('homeOrgSearch').value, 'nvidia');
+  filter('Org', '');
+  assert.equal(visible(byId('homeCompanyLinks')).length, 8);
+  assert.equal(byId('homeCompanyToggle').getAttribute('aria-expanded'), 'false');
+  dom.window.close();
+});
+
+test('mobile lists stay independent and a partially expanded layout synchronizes on desktop', () => {
+  const dom = home(0, 860);
+  const d = dom.window.document;
+  const toggles = ['Route', 'Company', 'Lab'].map(kind => d.getElementById('home' + kind + 'Toggle'));
+  const states = () => toggles.map(btn => btn.getAttribute('aria-expanded') === 'true');
+  toggles[0].click();
+  assert.deepEqual(states(), [true, false, false]);
+  toggles[1].click();
+  toggles[0].click();
+  assert.deepEqual(states(), [false, true, false]);
+  dom.resizePreview(861);
+  assert.deepEqual(states(), [true, true, true]);
+  toggles[0].click();
+  dom.resizePreview(860);
+  d.getElementById('homeOrgTabLab').click();
+  toggles[2].click();
+  assert.deepEqual(states(), [false, false, true]);
+  assert.deepEqual(toggles.map(btn => btn.getAttribute('aria-controls')), ['homeRouteLinks', 'homeCompanyLinks', 'homeLabLinks']);
+  dom.window.close();
+});
