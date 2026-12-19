@@ -10,7 +10,7 @@ tags:
   - agent-infrastructure
   - open-source
 status: complete
-updated: 2026-09-21
+updated: 2026-12-19
 related:
   - ./archify.md
   - ./superpowers-obra.md
@@ -29,13 +29,13 @@ summary: "Birdview（Qiuner/birdview，MIT）是编码代理 Skill：改代码�
 original: ../../sources/repos/birdview.md
 ---
 
-# Birdview
+# Birdview：编码智能体的架构与改动范围图 | Birdview: Architecture and Change Maps for Coding Agents
 
 **Birdview**（[Qiuner/birdview](https://github.com/Qiuner/birdview)，MIT）是面向 Codex、Claude Code、DeepSeek Harness 等宿主的 **Agent Skill + Node 工具链**：代理在编辑源码前 **先理解并映射项目架构**，把模块职责、文件归属、关系与 **源码证据** 写入 `.birdview/architecture.json`；执行任务时再写 `activity.jsonl` 声明 **计划触达范围、进度与检查结果**，校验后渲染为 **浏览器可直接打开的 HTML**（无需部署服务）。项目页：[qiuner.github.io/birdview](https://qiuner.github.io/birdview/)。
 
 ## 一句话定义
 
-把「代理认为系统长什么样、这次打算改哪里、依据哪些文件」编译成 **可校验、可浏览、可对照** 的架构图 — **改码前的范围门禁**，不是 diff 替代品，也不是自动观测代理行为的监控系统。
+把「代理认为系统长什么样、这次打算改哪里、依据哪些文件」编译成 **可校验、可浏览、可对照** 的架构图 — **改码前的范围确认**，不是 diff 替代品，也不是自动观测代理行为的监控系统。
 
 ## 英文缩写速查
 
@@ -53,7 +53,7 @@ original: ../../sources/repos/birdview.md
 |------|------|
 | 作者 | Qiuner（独立维护） |
 | 许可 | MIT |
-| Stars（入库日） | ~483（GitHub，以克隆时为准） |
+| 本次核对版本 | [v0.5.0](https://github.com/Qiuner/birdview/releases/tag/v0.5.0)，Node.js ≥ 18 |
 | 官方站 | [qiuner.github.io/birdview](https://qiuner.github.io/birdview/) |
 | 开源状态 | **已开源** — 代码、Schema、示例与测试均在 GitHub；npm 包未公开发布，安装走 `npx skills add`；见 [项目页核查](../../sources/sites/birdview.md) |
 
@@ -72,8 +72,8 @@ original: ../../sources/repos/birdview.md
 | **Stage 1：Map** | 代理读源码 → 创建/更新 `architecture.json` → 模块链到 source evidence |
 | **Stage 2：Change** | 同一图上标注计划模块/文件、当前步骤、验证记录 → `activity.jsonl` |
 | **校验与渲染** | `validate.mjs` 检查 schema 与跨记录规则 → `render.mjs` 生成自包含 HTML |
-| **模式** | 默认 **on-demand**；可选 **auto**（每次改码前强制 map）；`birdview.mjs mode` 写 `AGENTS.md` / `CLAUDE.md` |
-| **查看器** | Architecture / Changes / Side by Side；模块详情、关系过滤、深浅主题、中英切换 |
+| **模式** | 默认 **on-demand**；可选 **auto**（要求代理在改码前先制图）；`birdview.mjs mode` 写 `AGENTS.md` / `CLAUDE.md` |
+| **查看器** | Architecture（含 Changes 范围叠层）/ Constraints / Review；按提供的数据展示 |
 | **实现** | TypeScript/JavaScript；`schemas/`、`scripts/`、`assets/` 查看器、`test/` 契约测试 |
 
 ### 流程总览
@@ -94,7 +94,7 @@ flowchart TD
 
 ## 源码运行时序图
 
-固定提交中的 `src/birdview.mts` 与 `src/deliver.mts`，仅静态核对。
+v0.5.0 的 `src/birdview.mts` 与 `src/deliver.mts`，仅静态核对。
 
 ```mermaid
 sequenceDiagram
@@ -121,6 +121,13 @@ sequenceDiagram
   end
 ```
 
+## v0.5.0 更新：约束与架构审阅
+
+- **Architecture** 显示模块与证据；若提供代理活动记录，可叠加改动范围与未声明的直接邻接模块。邻接关系是复核提示，不是已经改动的证明。
+- **Constraints** 展示人工或代理审阅过的规则及覆盖缺口。约束发现支持重复 `--entry` 补充其他 Markdown 规则入口；缺失或非 Markdown 入口记为未解决，不自动成为有效规则。
+- **Review** 并排展示现状与建议，附源码引文和迁移取舍。v0.5.0 要求审阅 JSON 使用 `schemaVersion: "3"` 并明确 `verdict`；旧 v2 JSON 须重新评估后迁移，不能只改版本号。评级是对已检查范围的判断，不是合规认证。
+- 审阅渲染顺序是读取 JSON → 校验 → 若提供 `--repo` 则逐行核对引文 → 写出 HTML；不带仓库时引文为未核验。参见 [发布说明](https://github.com/Qiuner/birdview/blob/v0.5.0/docs/release-notes-0.5.0.md)与[审阅渲染源码](https://github.com/Qiuner/birdview/blob/v0.5.0/src/render-review.mts)。
+
 ## 工程实践
 
 **一手资料复核：** 固定版本的交付路径先读文件并校验，再按选择编译受审约束或走纯架构分支，提前准备所有产物后才写入。交付回执明确把视觉审查标注为未执行、实现验证标注为未核实；HTML 生成成功不代表范围之外无改动。
@@ -136,7 +143,7 @@ sequenceDiagram
 
 ## 局限与风险
 
-- **代理声明，非 ground truth：** 校验保证 JSON 结构与跨记录规则；**不证明** 架构划分正确或 evidence 文件存在 — 人仍需 spot-check 模块边界。
+- **代理声明，非 ground truth：** 校验保证 JSON 结构与跨记录规则；**不证明** 架构划分正确；审阅流程加 `--repo` 可核对引用文本，但不能证明推论正确 — 人仍需 spot-check 模块边界。
 - **不自动观测：** v0.1 无 live hook；activity 是代理 **自述**，不能替代 git log、CI 或 IDE 遥测。
 - **刷新成本：** 每次更新须重新 render 并 **手动刷新浏览器**；无 WebSocket 自动同步。
 - **确认是 agent 引导：** HTML 不写锁仓库；material scope 变化应重新确认 — 别把「看过一次图」当成永久批准。
