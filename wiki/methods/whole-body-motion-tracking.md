@@ -115,3 +115,7 @@ flowchart LR
 - [从文本直接生成闭环人形动作](../entities/paper-direct-text-humanoid.md)
 - [按任务目标调度人形动作跟踪器](../entities/paper-matcha-humanoid.md)
 - [用约束强化学习训练人形安全跟踪](../entities/paper-supersafe-humanoid.md)
+
+## 跨技能的运动与意图接口
+
+- [SuperSONIC](../entities/paper-supersonic.md)：共享 64 维运动码和 32 维意图码，让导航、地形通过和拾放共用同一控制器。见正文的动作与意图分工、早期控制器数据重编码，以及附录 F 中分层的执行时钟。
