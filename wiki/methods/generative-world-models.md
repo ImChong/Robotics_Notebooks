@@ -804,3 +804,9 @@ sequenceDiagram
 
 - [世界动作模型的视觉表征研究](../entities/paper-vr4wam.md)：固定 WAM 架构、逐项改变状态空间，用受控实验分离视觉表征与网络规模的影响。
 - [仅用第一视角人类数据预训练 WAM](../entities/paper-lend-me-your-hands.md)：用受控对照衡量第一视角人类数据能替代多少机器人预训练收益。
+
+## 近期研究与实现
+
+- [RoboForcing：跨本体流式动作条件视频世界模型](../entities/paper-roboforcing.md)：用像素平面的关键点轨迹将人手和机械夹爪的动作统一成视频预测条件。
+- [WAMology：世界动作模型的受控设计对照](../entities/paper-wamology.md)：在统一训练与评测协议下拆分视频预训练、视频监督、未来条件、动作耦合与感知表征的作用。
+- [SwiftWAM：从零训练的滚动多跨度潜状态世界动作模型](../entities/paper-swiftwam.md)：用冻结视觉特征学习紧凑的多跨度未来，动作端只读取最接近执行时刻的计划。
