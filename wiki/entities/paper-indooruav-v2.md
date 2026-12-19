@@ -3,7 +3,7 @@ type: entity
 project_id: indooruav-v2
 tags: [paper, benchmark, vln, simulation]
 status: complete
-updated: 2026-12-18
+updated: 2026-12-19
 arxiv: "2612.20084"
 project: https://valyentinee.github.io/IndoorUAV-v2/
 code: https://github.com/valyentinee/IndoorUAV-v2
@@ -18,6 +18,7 @@ sources:
 related:
   - ../tasks/vision-language-navigation.md
   - ../methods/embodied-agent-benchmarking.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./paper-worldvln-aerial-vln-wam.md
 ---
 
@@ -98,6 +99,7 @@ sequenceDiagram
 
 - [视觉–语言导航](../tasks/vision-language-navigation.md)
 - [具身智能体评测方法](../methods/embodied-agent-benchmarking.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对照室内无人机 VLN/VLA 碰撞与区域到达指标在具身基准选型中的口径。
 - [WorldVLN](paper-worldvln-aerial-vln-wam.md)：原方法页所述 IndoorUAV 是上一代任务协议，不能把对应结果直接当作 v2 分数。
 
 ## 参考来源

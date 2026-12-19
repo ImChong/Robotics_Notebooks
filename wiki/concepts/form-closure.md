@@ -2,7 +2,7 @@
 type: concept
 tags: [robotics, curriculum, manipulation]
 status: complete
-updated: 2026-12-18
+updated: 2026-12-19
 summary: "形封闭是几何约束，不借助摩擦。对一阶判定使用接触法向的约束；不通过一阶测试不等于任何几何下都没有更高阶限制。"
 original:
   - ../../sources/notes/shenlan-course-form-closure-original.md
@@ -11,6 +11,7 @@ sources:
 related:
   - ../methods/grasp-pose-estimation.md
   - force-closure.md
+  - ../queries/contact-wrench-closed-loop.md
   - ../overview/shenlan-robot-grasping-manipulation-curriculum.md
 ---
 
@@ -57,6 +58,7 @@ flowchart LR
 
 - [grasp-pose-estimation](../methods/grasp-pose-estimation.md)
 - [force-closure](force-closure.md)
+- [接触力旋量闭环知识链](../queries/contact-wrench-closed-loop.md)：与无摩擦法向几何约束互补，衔接接触力旋量表示与力控闭环
 
 ## 参考来源
 

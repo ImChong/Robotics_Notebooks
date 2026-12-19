@@ -3,7 +3,7 @@ type: entity
 project_id: paper-roboquiz-1
 arxiv: "2612.25717"
 status: complete
-updated: 2026-12-18
+updated: 2026-12-19
 tags: [paper, robotics, benchmark]
 code: https://github.com/roboquiz/roboquiz
 summary: "以匹配的仿真案例比较具身判断、动作条件视频与闭环政策，另用独立真机试验检查部署。"
@@ -13,6 +13,7 @@ sources:
 related:
   - ../methods/embodied-agent-benchmarking.md
   - ../methods/ai-benchmark-evaluation.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # RoboQuiz 1.0：具身判断、预测与部署四轨评测 | Towards General Physical Agents
@@ -93,6 +94,7 @@ sequenceDiagram
 
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)：把能力、预测、执行和结果分开记。
 - [AI 基准评测](../methods/ai-benchmark-evaluation.md)：保留分母、环境、评分器和试验条件。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对照四轨匹配案例在具身基准选型中的评测维度与真机分工。
 
 ## 参考来源
 

@@ -3,7 +3,7 @@ type: entity
 project_id: paper-embodied-safeworld
 arxiv: "2612.21936"
 status: complete
-updated: 2026-12-18
+updated: 2026-12-19
 tags: [paper, robotics, benchmark]
 summary: "比较危险与匹配的安全任务，并分别观察生成视频和闭环仿真中的行为结果。"
 original: ../../sources/papers/paper-embodied-safeworld.md
@@ -12,6 +12,7 @@ sources:
 related:
   - ../methods/embodied-agent-benchmarking.md
   - ../methods/ai-benchmark-evaluation.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # Embodied-SafeWorld：以人为中心的具身安全评测 | A Comprehensive Benchmark for Human-Centric Safety in Embodied AI
@@ -72,6 +73,7 @@ Vista 衡量视觉预测里发生了什么，Arena 衡量控制器的仿真执�
 
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)：把能力、预测、执行和结果分开记。
 - [AI 基准评测](../methods/ai-benchmark-evaluation.md)：保留分母、环境、评分器和试验条件。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：对照人本安全成对评测在具身基准选型中的覆盖边界。
 
 ## 参考来源
 

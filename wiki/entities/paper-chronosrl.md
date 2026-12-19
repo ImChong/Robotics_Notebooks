@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, locomotion]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-19
 arxiv: "2609.36238"
 related:
   - ../tasks/locomotion.md
