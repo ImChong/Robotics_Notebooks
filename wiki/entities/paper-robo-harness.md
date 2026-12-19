@@ -204,6 +204,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [RoboCoEvo](./paper-robocoevo.md)：独立预印本，用失败模式生成纠错数据并后训练 VLA；不等同于固定策略上的部署恢复。
+
 - [VLA](../methods/vla.md) — 异构编排语境下的 VLA 定位
 - [Harness VLA](./paper-harness-vla.md) — 名称相近的冻结 VLA harness（勿混）
 - [DeepSeek Harness](./deepseek-harness.md) — **同名不同物**：DeepSeek 的 LLM agent 运行时，不是具身策略编排
