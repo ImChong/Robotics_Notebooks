@@ -110,3 +110,8 @@ flowchart LR
 
 - [用共享行为 token 混合训练人类与机器人数据](../entities/paper-ego-mint-policy.md)
 - [JEPA 操作策略的非官方复现](../entities/open-solved-jepa.md)
+
+## 近期研究与实现
+
+- [FOCUS：按动作可观测性筛选机器人示范](../entities/paper-focus-observability.md)：判断示范里决定动作的线索是否真的出现在部署策略能看到的输入中。
+- [DexLoop：边缘执行与云端异步真机后训练](../entities/paper-dexloop.md)：让机器人侧继续实时执行和收集纠错样本，云端独立更新策略并回传版本。

@@ -1,0 +1,79 @@
+---
+type: entity
+project_id: paper-pear-go
+arxiv: "2612.29072"
+code: https://github.com/czg1225/PEAR-Go
+status: complete
+updated: 2026-12-19
+tags: [robotics, robot-agent-harness, reinforcement-learning]
+summary: "用比较容易验证成败的短子任务训练，再让同一代理串接完整操作，同时压缩跨子任务上下文。"
+original: ../../sources/papers/paper-pear-go.md
+sources:
+  - ../../sources/papers/paper-pear-go.md
+related:
+  - ../methods/robot-agent-harness.md
+  - ../methods/reinforcement-learning.md
+---
+
+# PEAR-Go：用原子任务与短推理训练 Robot-Use Agent / PEAR-Go: Learning to Use Robots Efficiently
+
+## 一句话定义
+
+用比较容易验证成败的短子任务训练，再让同一代理串接完整操作，同时压缩跨子任务上下文。
+
+## 英文缩写速查
+
+| 缩写 | 英文全称 | 含义 |
+| --- | --- | --- |
+| RUA | Robot-Use Agent | 通过工具控制和观察机器人 |
+
+## 为什么重要
+
+长任务只给末尾的成败奖励，往往只有少数滚动提供有用的训练信号。先练短子任务，让信号更密，再核验完整任务是否得益。
+
+## 方法与核心原理
+
+沿示范中的夹爪事件切分原子任务，从不同进度初始化短轨迹，再加入长任务训练；限制推理长度，执行时清理已完成子任务的视觉历史和推理内容。
+
+```mermaid
+flowchart TD
+  N0["示范按夹爪事件切段"] --> N1
+  N1["短任务可验证强化学习"] --> N2
+  N2["加入完整任务训练"] --> N3
+  N3["执行时清理已完成子任务上下文"]
+```
+
+## 评测与对比
+
+作者报告同基线对比，LIBERO 从 73.4% 提到 76.5%，推理 token 成本降低 78%。应分别记录 token、环境步数和墙钟时间。
+
+### 原文补充核对
+
+附录 C.1 区分了示范和训练监督：1,955 条示范用于恢复 10,492 个经过验证的起始状态，加上 2,000 个基准起始状态共 12,492 个；示范动作不进入强化学习损失。表 2 的 78% 指每回合生成 token 减少，不是延迟。表 3 另测上下文丢弃：LIBERO 每轮上下文 18.5k→10.8k、成功率 76.5%→76.2%；RoboLab 72.1k→22.3k、26.8%→24.9%。附录 B.3 的时延估算只计解码，不含预填充和执行。
+
+## 工程实践
+
+下面是公开入口的静态调用顺序，不是运行结果。
+
+```mermaid
+flowchart TD
+  N0["Hydra 合成配置"] --> N1
+  N1["准备评估配置"] --> N2
+  N2["创建无教师的评估运行器"] --> N3
+  N3["进入具身 rollout 评估"]
+```
+
+## 局限
+
+依赖可用的切分、初始化及子任务验收。 token 降幅不是闭环延迟降幅，不能据此外推真机。
+
+## 关联
+
+- [Robot Agent Harness](../methods/robot-agent-harness.md)
+- [Reinforcement Learning](../methods/reinforcement-learning.md)
+
+
+## 参考来源与继续阅读
+
+- [作者原文](https://arxiv.org/abs/2612.29072v1) · [核对记录](../../sources/papers/paper-pear-go.md)
+- [固定版本的源码入口](https://github.com/czg1225/PEAR-Go/blob/2b632a87d446967cde7e0c048580b73ee248971c/pear/eval/embodied.py)（静态核对，未执行）
