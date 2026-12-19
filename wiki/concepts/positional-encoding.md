@@ -163,6 +163,7 @@ sequenceDiagram
 - **具身迁移需重新定义坐标**：机器人同时有视觉 patch、语言、动作及时间戳；如何使用多轴/时间位置编码需查对应 VLA 源码及实验，不能从一维语言 RoPE 直接推断成效。
 
 ## 关联页面
+- [中美大模型如何互相借鉴](../entities/raschka-us-china-llm-architecture-lineage.md)：结合原始技术报告核对 RoPE 的引用与实现差异。
 
 - [Transformer](./transformer.md) — 位置编码所在的整体网络架构
 - [多头注意力](./multi-head-attention.md) — Q/K/V 与 head 维度
