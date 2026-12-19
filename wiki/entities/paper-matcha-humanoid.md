@@ -5,7 +5,7 @@ arxiv: "2612.22832"
 project: https://matcha-humanoid.github.io/
 tags: [paper, whole-body-control]
 status: complete
-updated: 2026-12-16
+updated: 2026-12-19
 original:
   - ../../sources/papers/matcha-humanoid-arxiv-2612-22832.md
 sources:
@@ -43,6 +43,8 @@ flowchart LR
 ```
 
 ## 实验与评测
+
+未见过的动作片段拼成长任务时，MATCHA 在 Isaac Sim 和 MuJoCo 分别完成 84.1% 与 68.5%；同列最佳单跟踪器为 46.5% 与 40.8%。去掉回退并重新训练后分别为 75.4% 与 58.9%。这些是仿真长任务结果，不是下面的真机短参考试验。
 
 §IV-H 与表 VI：G1 上 10 个短参考各做 3 次，成功 28/30，手写硬切 14/30；同起点和保护，均未加交接平滑。腕优先降低某些手部误差时也可能增大骨盆误差。
 
