@@ -14,6 +14,7 @@ related:
   - ../entities/paper-dreamer-latent-imagination.md
   - ../entities/paper-planet-latent-dynamics.md
   - ../entities/paper-supermimic.md
+  - ../entities/paper-ma-bptt.md
 original: ../../sources/courses/d2l-bptt-chapter-8-5.md
 sources:
   - ../../sources/courses/d2l-bptt-chapter-8-5.md
@@ -93,6 +94,8 @@ BPTT（通过时间反向传播）是把多个时间步的计算图展开后用�
 
 - 可微仿真路线：[Differentiable Simulation](./differentiable-simulation.md)；同类思路的人形案例（短时想象 rollout 上的解析梯度）：[SuperMimic](../entities/paper-supermimic.md)。
 - BPTT 最初广泛用于 RNN 训练（文中表述）。
+
+- 多智能体例子：[MA-BPTT](../entities/paper-ma-bptt.md) 让团队回报梯度沿时间回传，也沿接触和观测传到其他智能体。
 
 ## 参考来源
 
