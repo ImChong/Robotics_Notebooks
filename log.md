@@ -583,6 +583,8 @@ op: ingest
 
 [2026-12-19] ingest | 通读并收录 Jane Street Socratic Tutor 独立节点，补充 Agent Skill 封装回链
 
+[2026-12-19] ingest | 收录 Anthropic Rattle，区分程序契约、后端定理和部署假设
+
 ## [2026-12-19] ingest | 收录 NVIDIA SuperSONIC 技术报告
 
 - 通读官方 123 页技术报告 v0，新增独立实体与全身追踪回链；区分策略请求、动作输出、总线频率以及真机评测口径。
