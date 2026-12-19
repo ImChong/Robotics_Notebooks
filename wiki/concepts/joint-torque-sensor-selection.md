@@ -2,9 +2,10 @@
 type: concept
 tags: [hardware, actuator, joint-module, humanoid, force-control, torque-sensor]
 status: complete
-updated: 2026-09-24
+updated: 2026-12-19
 related:
   - ../queries/actuator-drive-chain-selection-loop.md
+  - ../queries/contact-wrench-closed-loop.md
   - ./joint-encoder-selection.md
   - ./joint-module-self-development-workflow.md
   - ./robot-joint-bearing-selection.md
@@ -140,6 +141,7 @@ $$ \frac{1}{K_{\mathrm{joint}}} = \frac{1}{K_{\mathrm{gear}}} + \frac{1}{K_{\mat
 - [自研关节模组开发流程](./joint-module-self-development-workflow.md) — 五件套中的力矩传感选项
 - [执行器驱动链选型闭环](../queries/actuator-drive-chain-selection-loop.md) — 力矩指令到真机执行的全链
 - [力控制基础](./force-control-basics.md) — 末端 F/T 与阻抗控制语境
+- [接触力旋量闭环](../queries/contact-wrench-closed-loop.md) — 对照关节力矩反馈、接触力旋量估计与末端六维力感知的分工
 - [Humanoid Hardware 101 · 传动与感知链](../overview/humanoid-hardware-101-actuation-sensing-chain.md)
 
 ## 推荐继续阅读

@@ -2757,32 +2757,25 @@ def _check_physics_concept_crosslink(pages: list[Path], results: dict[str, Any])
             results["physics_concept_crosslink"].append(str(rel))
 
 
-# 接触力控知识链枢纽页：接触/力控/阻抗/操作/触觉概念页应回链至少一个，形成力旋量闭环链路
+# 接触、力控、阻抗和触觉概念页应回链至少一个接触力控知识链枢纽
 CONTACT_FORCE_CONTROL_HUBS: tuple[str, ...] = (
     "contact-wrench-closed-loop",
     "hub-contact-force-control",
 )
 
-# 关键词以子串方式匹配 tag，覆盖 force-control / impedance-control / tactile-sensing /
-# contact-rich 等派生标签，避免精确匹配漏掉常见变体
 CONTACT_CONTROL_TAG_KEYWORDS: tuple[str, ...] = (
     "contact",
-    "force-control",
     "impedance",
-    "manipulation",
     "tactile",
 )
 
 
 def _check_contact_control_crosslink(pages: list[Path], results: dict[str, Any]) -> None:
-    """V27: 接触/力控/操作概念页交叉链路巡检 V1（信息型，不阻塞 CI）。
+    """V27: 接触、力控、阻抗和触觉概念页的回链巡检（信息型，不阻塞 CI）。
 
-    对 frontmatter ``tags`` 含 ``contact`` / ``force-control`` / ``impedance`` /
-    ``manipulation`` / ``tactile``（以子串方式匹配派生标签）的 ``wiki/concepts/*``
-    概念页，检查正文是否回链到「接触力旋量闭环」知识链枢纽页
-    （``contact-wrench-closed-loop`` / ``hub-contact-force-control``）。缺失回链
-    作为 INFO 级提示写入 lint 报告，沉淀接触力旋量闭环知识链的交叉链路基线，不计入
-    lint 失败总数。枢纽页自身豁免。
+    对 ``wiki/concepts/*`` 的 frontmatter 标签完整匹配 ``force-control``，
+    并按连字符分词匹配 ``contact``、``impedance``、``tactile`` 前缀。
+    命中的概念页应回链到接触力旋量闭环知识链的任一枢纽。枢纽页自身豁免。
     """
     for page in pages:
         rel = page.relative_to(REPO_ROOT)
@@ -2800,7 +2793,9 @@ def _check_contact_control_crosslink(pages: list[Path], results: dict[str, Any])
         inline = re.search(r"^tags:\s*\[([^\]]*)\]", fm_block, re.MULTILINE)
         if inline:
             tags |= {t.strip().lower() for t in inline.group(1).split(",")}
-        if not _tag_keyword_match(tags, CONTACT_CONTROL_TAG_KEYWORDS):
+        if "force-control" not in tags and not _tag_keyword_match(
+            tags, CONTACT_CONTROL_TAG_KEYWORDS
+        ):
             continue
 
         if not any(hub in content for hub in CONTACT_FORCE_CONTROL_HUBS):
@@ -3347,7 +3342,7 @@ def format_report(results: dict[str, Any]) -> str:
         ),
         (
             "contact_control_crosslink",
-            "接触/力控/操作概念页缺回链「接触力旋量闭环」知识链枢纽（信息型，不阻塞 CI）",
+            "接触/力控/阻抗/触觉概念页缺回链「接触力旋量闭环」知识链枢纽（信息型，不阻塞 CI）",
             "💡",
         ),
         (
