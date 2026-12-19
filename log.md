@@ -581,6 +581,8 @@ op: ingest
 
 归档文章及理论出处，区分奇异摄动、异步模型与实际控制时序。
 
+[2026-12-19] ingest | 通读并收录 Jane Street Socratic Tutor 独立节点，补充 Agent Skill 封装回链
+
 ## [2026-12-19] ingest | 收录 NVIDIA SuperSONIC 技术报告
 
 - 通读官方 123 页技术报告 v0，新增独立实体与全身追踪回链；区分策略请求、动作输出、总线频率以及真机评测口径。
