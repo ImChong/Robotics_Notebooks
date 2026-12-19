@@ -9,6 +9,8 @@
 - **入库日期：** 2026-09-24
 - **抓取方式：** WebFetch（curl 遇 CAPTCHA；Camoufox 本环境未预装）
 - **原始抓取落盘：** [`sources/raw/wechat_zanehub_joint_torque_sensor_types_2026-09-24.md`](../raw/wechat_zanehub_joint_torque_sensor_types_2026-09-24.md)
+- **核对范围：** 核对仓库留存的引言和结构化摘录。2026-12-19 通过浏览器和 Agent Reach 的公开网页通道打开原始链接，均进入微信公众号环境验证页。正文与图表待通读。
+- **通读：** 未完成
 - **一句话说明：** 力控关节力矩感知四路线（电流环估力、双编码器差值、应变片物理传感、SAW/磁弹性非接触）+ 关节级 vs 六维力边界 + 国际/国内品牌与模组厂商选配趋势 + 七参数选型清单。
 - **沉淀到 wiki：** [`wiki/concepts/joint-torque-sensor-selection.md`](../../wiki/concepts/joint-torque-sensor-selection.md)
 - **姊妹文：** [`wechat_zanehub_joint_module_self_development_workflow.md`](wechat_zanehub_joint_module_self_development_workflow.md)、[`wechat_zane_zhang_joint_encoder_comparison_2026-09-23.md`](wechat_zane_zhang_joint_encoder_comparison_2026-09-23.md)、[`wechat_zanehub_robot_joint_bearing_selection.md`](wechat_zanehub_robot_joint_bearing_selection.md)
