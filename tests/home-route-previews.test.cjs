@@ -235,7 +235,7 @@ for (const width of [1440, 390]) test(`grouped homepage at ${width}px keeps filt
   const [vla] = shown(routes);
   assert.equal(vla.getAttribute('href'), 'roadmap.html?id=roadmap-depth-vla');
   vla.focus();
-  assert.equal(byId('homeRouteNote').textContent, 'VLA — ' + vla.dataset.note);
+  assert.equal(byId('homeRouteNote').textContent, '视觉-语言-动作模型 — ' + vla.dataset.note);
   d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape' }));
   assert.equal(byId('homeRouteNote').hidden, true);
   filter('Route', 'no-match-123');
@@ -265,5 +265,222 @@ for (const width of [1440, 390]) test(`grouped homepage at ${width}px keeps filt
   switchStyle('classic');
   assert.deepEqual([...routes.children], sourceOrder);
   assert.equal(d.querySelector('.org-year'), null);
+  dom.window.close();
+});
+
+test('every route has localized pointer and keyboard previews, including after a saved English start', () => {
+  const dom = home();
+  const w = dom.window;
+  const d = w.document;
+  const byId = id => d.getElementById(id);
+  const toggle = byId('homeLanguageToggle');
+  const tip = byId('homeRouteNote');
+  const routes = [...byId('homeRouteLinks').querySelectorAll('a')];
+  const titles = routes.map(a => [a.firstChild.data, a.querySelector('.route-en').textContent.slice(1, -1)]);
+  const hrefs = routes.map(a => a.href);
+  w.localStorage.setItem('robotics-home-language', 'en');
+  w.eval(read('docs/home-i18n.js'));
+  d.documentElement.dataset.ui = 'tech';
+  w.dispatchEvent(new w.Event('rn:uichange'));
+  byId('homeRouteToggle').click();
+  for (const en of [true, false, true]) {
+    assert.equal(d.documentElement.lang, en ? 'en' : 'zh-CN');
+    assert.equal(tip.hidden, true);
+    assert.equal(d.querySelector('[aria-describedby="homeRouteNote"]'), null);
+    routes.forEach((a, i) => {
+      const title = titles[i][Number(en)];
+      assert.equal(a.textContent, title);
+      assert.equal(a.href, hrefs[i]);
+      assert.match(a.dataset.note, /[\u4e00-\u9fff]/);
+      assert.doesNotMatch(a.dataset.noteEn, /[\u4e00-\u9fff]/);
+      for (const kind of ['pointerover', 'focusin']) {
+        a.dispatchEvent(new w.Event(kind, { bubbles: true }));
+        assert.equal(tip.hidden, false);
+        assert.equal(tip.closest('[lang]').lang, d.documentElement.lang);
+        assert.equal(tip.textContent, title + ' — ' + (en ? a.dataset.noteEn : a.dataset.note));
+        assert.equal(a.getAttribute('aria-describedby'), tip.id);
+        d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape' }));
+        assert.equal(tip.hidden, true);
+      }
+    });
+    const input = byId('homeRouteSearch');
+    input.value = en ? '视觉-语言-动作模型' : 'VLA';
+    input.dispatchEvent(new w.Event('input'));
+    const [vla] = routes.filter(a => !a.hidden);
+    assert.equal(vla.textContent, en ? 'VLA' : '视觉-语言-动作模型');
+    input.value = '';
+    input.dispatchEvent(new w.Event('input'));
+    routes[0].dispatchEvent(new w.Event('pointerover', { bubbles: true }));
+    toggle.click();
+  }
+  dom.window.close();
+});
+
+test('organization labels switch without losing aliases, years, filters or distinct HKU labs', () => {
+  const dom = home(0, 390);
+  const w = dom.window;
+  const d = w.document;
+  const byId = id => d.getElementById(id);
+  w.eval(read('docs/home-i18n.js'));
+  d.documentElement.dataset.ui = 'tech';
+  w.dispatchEvent(new w.Event('rn:uichange'));
+  const filter = byId('homeOrgSearch');
+  filter.value = '英伟达';
+  filter.dispatchEvent(new w.Event('input'));
+  byId('homeLanguageToggle').click();
+  filter.dispatchEvent(new w.Event('input'));
+  const nvidia = d.querySelector('#homeCompanyLinks a:not([hidden])');
+  assert.equal(nvidia.firstChild.data, 'NVIDIA');
+  assert.equal(nvidia.querySelector('.org-year').textContent, '1993');
+  assert.doesNotMatch(byId('homeCompanyLinks').textContent + byId('homeLabLinks').textContent, /[\u4e00-\u9fff]/);
+  byId('homeOrgTabLab').click();
+  assert.equal(filter.placeholder, 'Search lab roadmaps…');
+  const labs = [...d.querySelectorAll('#homeLabLinks a')];
+  assert.equal(new Set(labs.map(a => a.firstChild.data)).size, labs.length);
+  d.documentElement.dataset.ui = 'classic';
+  w.dispatchEvent(new w.Event('rn:uichange'));
+  assert.equal(nvidia.textContent, 'NVIDIA');
+  byId('homeLanguageToggle').click();
+  assert.equal(nvidia.textContent, '英伟达');
+  assert.equal(filter.placeholder, '搜索实验室路线…');
+  assert.equal(new Set(labs.map(a => a.firstChild.data)).size, labs.length);
+  dom.window.close();
+});
+
+test('async homepage UI and accessibility hints follow language, leaving node content intact', async () => {
+  const dom = home();
+  const w = dom.window;
+  const d = w.document;
+  const byId = id => d.getElementById(id);
+  w.eval(read('docs/home-i18n.js'));
+  byId('homeLanguageToggle').click();
+  w.RNHomeI18n.registerCommunities([{ label: '世界模型（World Models） 社区' }]);
+  byId('wikiCommunityFilter').innerHTML = '<option value="wm">世界模型（World Models） 社区 (12)</option>';
+  byId('homeHubCommunitySelect').innerHTML = '<option value="wm">世界模型 · 12</option>';
+  byId('wikiHotTopics').innerHTML = '<button data-wiki-tag="世界模型" title="世界模型 社区 · 12 个节点">世界模型</button>';
+  byId('themeToggle').title = '切换到黑夜模式 (Ctrl+Shift+L)';
+  byId('homeHubPanelAll').innerHTML = '<span class="home-hub-row-main"><a>世界模型</a>' +
+    '<span class="updates-item-cat">世界模型</span></span>' +
+    '<span class="node-health" data-health-tip="健康度 2/3\n阅读骨架（1/1）" aria-label="健康度 2/3；阅读骨架（1/1）"></span>';
+  await new Promise(setImmediate);
+  const chip = byId('wikiHotTopics').firstChild;
+  const bar = d.querySelector('.node-health');
+  assert.equal(chip.textContent, 'World Models');
+  assert.equal(chip.title, 'World Models community · 12 nodes');
+  assert.equal(byId('themeToggle').title, 'Switch to dark mode (Ctrl+Shift+L)');
+  assert.equal(byId('wikiCommunityFilter').textContent, 'World Models (12)');
+  assert.equal(byId('homeHubCommunitySelect').textContent, 'World Models · 12');
+  assert.equal(d.querySelector('.updates-item-cat').textContent, 'World Models');
+  assert.equal(d.querySelector('.home-hub-row-main a').textContent, '世界模型');
+  assert.equal(bar.dataset.healthTip, 'Health 2/3\nReading structure (1/1)');
+  assert.equal(bar.getAttribute('aria-label'), 'Health 2/3, Reading structure (1/1)');
+  byId('homeLanguageToggle').click();
+  assert.equal(chip.title, '世界模型 社区 · 12 个节点');
+  assert.equal(byId('wikiCommunityFilter').textContent, '世界模型 (12)');
+  assert.equal(byId('wikiCommunityFilter').value, 'wm');
+  assert.equal(bar.dataset.healthTip, '健康度 2/3\n阅读骨架（1/1）');
+  dom.window.close();
+});
+
+for (const ui of ['tech', 'classic']) test(`desktop ${ui} toggles all lists from either side without changing labels`, async () => {
+  // Six extra labs exceed the grouped desktop limit of five in a single region.
+  const dom = home(6, 1440);
+  const w = dom.window;
+  const d = w.document;
+  d.documentElement.dataset.ui = ui;
+  w.dispatchEvent(new w.Event('rn:uichange'));
+  w.eval(read('docs/home-i18n.js'));
+  const byId = id => d.getElementById(id);
+  const toggles = ['Route', 'Company', 'Lab'].map(kind => byId('home' + kind + 'Toggle'));
+  const lists = ['Route', 'Company', 'Lab'].map(kind => byId('home' + kind + 'Links'));
+  const preview = lists.map(list => [...list.querySelectorAll('a:not([hidden])')]);
+  const labels = toggles.map(btn => btn.textContent);
+  const check = expanded => {
+    toggles.forEach((btn, i) => {
+      assert.equal(btn.getAttribute('aria-expanded'), String(expanded));
+      assert.equal(btn.getAttribute('aria-controls'), lists.map(list => list.id).join(' '));
+      assert.equal(lists[i].classList.contains('is-expanded'), expanded);
+      assert.deepEqual([...lists[i].querySelectorAll('a:not([hidden])')],
+        expanded ? [...lists[i].querySelectorAll('a')] : preview[i]);
+    });
+  };
+  check(false);
+  toggles[0].click();
+  check(true);
+  assert.deepEqual(toggles.map(btn => btn.textContent), ['收起纵深路线 ↑', '收起公司列表 ↑', '收起实验室列表 ↑']);
+  toggles[1].click();
+  check(false);
+  assert.deepEqual(toggles.map(btn => btn.textContent), labels);
+  lists[0].dispatchEvent(new w.Event('beforematch', { bubbles: true }));
+  check(true);
+  toggles[0].click();
+  toggles[1].click();
+  byId('homeOrgTabLab').click();
+  check(true);
+  assert.equal(toggles[2].hidden, false);
+  toggles[2].click();
+  check(false);
+  byId('homeLanguageToggle').click();
+  toggles[2].click();
+  await new Promise(setImmediate);
+  check(true);
+  assert.deepEqual(toggles.map(btn => btn.textContent), ['Collapse roadmaps ↑', 'Collapse companies ↑', 'Collapse labs ↑']);
+  toggles[0].click();
+  byId('homeOrgTabCompany').click();
+  await new Promise(setImmediate);
+  check(false);
+  assert.equal(toggles[0].textContent, `Show all ${lists[0].querySelectorAll('a').length} roadmaps ↓`);
+  assert.equal(toggles[1].textContent, `Show all ${lists[1].querySelectorAll('a').length} companies ↓`);
+  dom.window.close();
+});
+
+test('linked toggles preserve independent filters, including inactive organization queries', () => {
+  const dom = home(0, 861);
+  const w = dom.window;
+  const d = w.document;
+  const byId = id => d.getElementById(id);
+  const filter = (name, value) => {
+    const input = byId('home' + name + 'Search');
+    input.value = value;
+    input.dispatchEvent(new w.Event('input'));
+  };
+  filter('Route', 'VLA');
+  byId('homeCompanyToggle').click();
+  assert.equal(byId('homeRouteToggle').hidden, true);
+  assert.equal(visible(byId('homeRouteLinks')).length, 1);
+  filter('Route', '');
+  assert.equal(visible(byId('homeRouteLinks')).length, byId('homeRouteLinks').children.length);
+  filter('Org', 'nvidia');
+  byId('homeOrgTabLab').click();
+  filter('Org', 'OpenDriveLab');
+  byId('homeRouteToggle').click();
+  assert.equal(visible(byId('homeLabLinks')).length, 1);
+  assert.match(visible(byId('homeCompanyLinks'))[0].href, /id=nvidia$/);
+  byId('homeOrgTabCompany').click();
+  assert.equal(byId('homeOrgSearch').value, 'nvidia');
+  filter('Org', '');
+  assert.equal(visible(byId('homeCompanyLinks')).length, 8);
+  assert.equal(byId('homeCompanyToggle').getAttribute('aria-expanded'), 'false');
+  dom.window.close();
+});
+
+test('mobile lists stay independent and a partially expanded layout synchronizes on desktop', () => {
+  const dom = home(0, 860);
+  const d = dom.window.document;
+  const toggles = ['Route', 'Company', 'Lab'].map(kind => d.getElementById('home' + kind + 'Toggle'));
+  const states = () => toggles.map(btn => btn.getAttribute('aria-expanded') === 'true');
+  toggles[0].click();
+  assert.deepEqual(states(), [true, false, false]);
+  toggles[1].click();
+  toggles[0].click();
+  assert.deepEqual(states(), [false, true, false]);
+  dom.resizePreview(861);
+  assert.deepEqual(states(), [true, true, true]);
+  toggles[0].click();
+  dom.resizePreview(860);
+  d.getElementById('homeOrgTabLab').click();
+  toggles[2].click();
+  assert.deepEqual(states(), [false, false, true]);
+  assert.deepEqual(toggles.map(btn => btn.getAttribute('aria-controls')), ['homeRouteLinks', 'homeCompanyLinks', 'homeLabLinks']);
   dom.window.close();
 });

@@ -1066,6 +1066,6 @@
     // 只报告当前预览子图，整站规模由首页六项统计提供。
     var previewSize = document.getElementById('miniGraphSize');
     if (previewSize) previewSize.textContent = nodes.length + ' 个节点 · ' + edges.length + ' 条连线';
-    statsEl.textContent = '预览：全站连接度 Top-' + PREVIEW_TOP_N + ' 枢纽节点';
+    statsEl.textContent = '预览：全站连接度前 ' + PREVIEW_TOP_N + ' 名的枢纽节点';
   }).catch(function(){});
 })();

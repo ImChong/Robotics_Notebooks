@@ -857,6 +857,7 @@
     var homeCommunityFilter = document.getElementById('wikiCommunityFilter');
     if (homeCommunityFilter && graphStats && Array.isArray(graphStats.communities) &&
         !homeCommunityFilter.getAttribute('data-communities-populated')) {
+      window.RNHomeI18n?.registerCommunities(graphStats.communities);
       homeCommunityFilter.setAttribute('data-communities-populated', '1');
       var preservedCommunity = homeCommunityFilter.value;
       var sortedCommunities = graphStats.communities.toSorted(function (a, b) {
@@ -1081,7 +1082,7 @@
     for (var gi = 0; gi < labels.length; gi++) {
       lines.push(labels[gi] + '（' + (meta.health_gaps & (1 << gi) ? 0 : 1) + '/1）');
     }
-    if (meta.health_gaps & HEALTH_GAP_STATUS) lines.push('status 未完成，按 stub / draft 封顶');
+    if (meta.health_gaps & HEALTH_GAP_STATUS) lines.push('条目尚未完成，得分按存根或草稿状态封顶');
     return lines;
   }
   // 小条本体：亮 score 格（0–3），lines 为信息框各行
@@ -1165,6 +1166,7 @@
       return target && target.closest ? target.closest('.node-health[data-health-tip]') : null;
     }
     var lastTouch = 0;
+    document.addEventListener('rn:home-language-change', hide);
     document.addEventListener('pointerup', function (ev) {
       if (ev.pointerType === 'mouse') return;
       lastTouch = Date.now();
@@ -7656,6 +7658,8 @@
     document.addEventListener('mouseover', function (ev) {
       if (state.hoverTip.isMobile || state.lastPointerType === 'touch') return;
       var link = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      // 首页纵深入口有自己的本地化说明，避免同时弹出通用节点预览。
+      if (link && link.matches('#homeRouteLinks a[data-note]')) return;
       var pid = extractNodeLinkId(link);
       if (!pid) return;
       var currentPageId = currentPageIdFromLocation();
@@ -8937,6 +8941,10 @@
   }
   // 公司 / 实验室标签切换：同一张卡内只显示一个面板
   var orgQueries = { company: '', lab: '' };
+  function orgSearchValue(name) {
+    var current = orgRoutesCard && orgRoutesCard.querySelector('[data-org-tab].is-active');
+    return current && current.dataset.orgTab === name && orgSearch ? orgSearch.value : orgQueries[name];
+  }
   function showOrgTab(name) {
     if (!orgRoutesCard) return;
     var current = orgRoutesCard.querySelector('[data-org-tab].is-active');
@@ -8945,7 +8953,7 @@
       orgSearch.value = orgQueries[name];
     }
     syncOrgSearchPlaceholder(name);
-    animateHomeLinksToggle(orgRoutesCard, function () {
+    animateHomeLinksToggle(homeToggleCards(orgRoutesCard), function () {
       var tabs = orgRoutesCard.querySelectorAll('[data-org-tab]');
       for (var oti = 0; oti < tabs.length; oti++) {
         var on = tabs[oti].getAttribute('data-org-tab') === name;
@@ -8965,7 +8973,7 @@
           }
         }
       }
-    }, false, []);
+    }, []);
   }
   if (orgRoutesCard) {
     orgRoutesCard.querySelector('.home-org-tabs').addEventListener('click', function (event) {
@@ -9122,11 +9130,10 @@
   }
   setupDirectory(routeLinks, researchGroups);
 
-  // 复用原链接的英文名、机构年份与真实目标；说明浮窗不占据标签布局。
+  // 浮窗与入口共用当前显示名称，语言切换后关闭旧提示。
   if (routeLinks) {
     var note = document.createElement('div');
     note.id = 'homeRouteNote';
-    note.lang = 'en';
     note.setAttribute('role', 'tooltip');
     note.hidden = true;
     document.body.appendChild(note);
@@ -9137,14 +9144,14 @@
       note.hidden = true;
     }
     function openRouteNote(event) {
-      if (!routeLinks.classList.contains('is-grouped') || event.pointerType === 'touch') return;
+      if (event.pointerType === 'touch') return;
       var link = event.target.closest('a[data-note]');
       if (!link || link === activeRoute) return;
       closeRouteNote();
       activeRoute = link;
       link.setAttribute('aria-describedby', note.id);
-      var term = link.querySelector('.route-en');
-      note.textContent = (term ? term.textContent.slice(1, -1) + ' — ' : '') + link.dataset.note;
+      var description = document.documentElement.lang === 'en' ? link.dataset.noteEn : link.dataset.note;
+      note.textContent = link.textContent.split('（')[0].trim() + ' — ' + description;
       note.hidden = false;
       var rect = link.getBoundingClientRect();
       var x = rect.left + (rect.width - note.offsetWidth) / 2;
@@ -9152,6 +9159,8 @@
       note.style.left = Math.max(12, Math.min(x, window.innerWidth - note.offsetWidth - 12)) + 'px';
       note.style.top = (above > 72 ? above : rect.bottom + 8) + 'px';
     }
+    document.addEventListener('rn:home-language-change', closeRouteNote);
+    window.addEventListener('rn:uichange', closeRouteNote);
     routeLinks.addEventListener('pointerover', openRouteNote);
     routeLinks.addEventListener('pointerout', function (event) {
       if (activeRoute && !activeRoute.contains(event.relatedTarget)) closeRouteNote();
@@ -9183,8 +9192,10 @@
     var matched = 0;
     for (var fi = 0; fi < items.length; fi++) {
       var group = items[fi].closest('.directory-group');
-      var groupName = group ? group.querySelector('h4 span').textContent : '';
-      var haystack = (items[fi].textContent + ' ' + groupName + ' ' + (items[fi].getAttribute('href') || '')).toLowerCase();
+      var heading = group && group.querySelector('h4 span');
+      var groupName = heading ? heading.dataset.searchNames || heading.textContent : '';
+      var haystack = [items[fi].textContent, items[fi].dataset.searchNames, groupName,
+        items[fi].getAttribute('href')].join(' ').toLowerCase();
       var hit = haystack.indexOf(q) !== -1;
       items[fi].hidden = !hit;
       if (hit) matched++;
@@ -9214,10 +9225,10 @@
 
   function setHomeRoutesExpanded(expanded) {
     if (!routeToggle || !routeLinks) return;
+    routeToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     if (applyHomeLinksFilter(routeLinks, routeToggle, routeSearchEmpty, routeSearch && routeSearch.value)) return;
     var extras = syncHomePreviewItems(routeLinks, 'data-route-extra', expanded, true);
     routeToggle.hidden = extras.length === 0;
-    routeToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     routeToggle.textContent = expanded ? '收起纵深路线 ↑' : '展开全部 ' + routeLinks.querySelectorAll('a').length + ' 条纵深路线 ↓';
     if (routeLinks) {
       routeLinks.classList.toggle('is-expanded', !!expanded);
@@ -9448,41 +9459,41 @@
     scrollEntryCardIntoView(card, hash, onReady, 'center');
   }
 
-  /** 展开 / 收起路线按钮组：卡片高度平滑过渡，展开时新露出的按钮依次淡入（减动 / 无 WAAPI 时直接切换） */
-  function animateHomeLinksToggle(card, applyToggle, expanded, extras) {
-    if (prefersReducedMotion || !card || typeof card.animate !== 'function') {
+  /** 展开 / 收起路线按钮组：桌面端联动，窄屏端保持各自独立。 */
+  function homeListsLinked() {
+    return !homePreviewMedia || !homePreviewMedia.matches;
+  }
+  function homeToggleCards(card) {
+    return homeListsLinked() ? [moreRoutesCard, orgRoutesCard].filter(Boolean) : [card];
+  }
+
+  // 两栏共享网格行。先一起测量，再一次性切换内容，避免一栏的动画高度干扰另一栏。
+  function animateHomeLinksToggle(cards, applyToggle, extraGroups) {
+    if (prefersReducedMotion || !cards.every(function (card) { return card && typeof card.animate === 'function'; })) {
       applyToggle();
       return;
     }
-    // 连点时从当前动画中的高度接着过渡
-    var startHeight = card.getBoundingClientRect().height;
-    if (card._homeLinksAnim) card._homeLinksAnim.cancel();
+    var starts = cards.map(function (card) { return card.getBoundingClientRect().height; });
+    cards.forEach(function (card) {
+      if (card._homeLinksAnim) card._homeLinksAnim.cancel();
+    });
     applyToggle();
-    var endHeight = card.getBoundingClientRect().height;
-    if (Math.abs(endHeight - startHeight) > 1) {
-      // overflow 写进关键帧：动画结束 / 取消即自动还原，不与描边特效争用 inline overflow
+    var ends = cards.map(function (card) { return card.getBoundingClientRect().height; });
+    cards.forEach(function (card, i) {
+      if (Math.abs(ends[i] - starts[i]) <= 1) return;
       card._homeLinksAnim = card.animate(
-        [{ height: startHeight + 'px', overflow: 'hidden' }, { height: endHeight + 'px', overflow: 'hidden' }],
+        [{ height: starts[i] + 'px', overflow: 'hidden' }, { height: ends[i] + 'px', overflow: 'hidden' }],
         { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
       );
-    }
-    if (!expanded) return;
-    for (var ei = 0; ei < extras.length; ei++) {
-      extras[ei].animate(
-        // 位移会让短列表末行越过滚动边界，临时出现滚动条并挤窄全部按钮。
-        [{ opacity: 0 }, { opacity: 1 }],
-        { duration: 300, delay: Math.min(ei * 16, 320), easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
-      );
-    }
-  }
-
-  if (routeToggle) {
-    setHomeRoutesExpanded(false);
-    routeToggle.addEventListener('click', function () {
-      var expanded = routeToggle.getAttribute('aria-expanded') === 'true';
-      animateHomeLinksToggle(moreRoutesCard, function () {
-        setHomeRoutesExpanded(!expanded);
-      }, !expanded, routeLinks ? routeLinks.querySelectorAll('[data-route-extra]') : []);
+    });
+    // 各栏独立从第 0 项开始淡入，避免右栏等左栏播完才出现。
+    extraGroups.forEach(function (extras) {
+      extras.forEach(function (link, index) {
+        link.animate(
+          [{ opacity: 0 }, { opacity: 1 }],
+          { duration: 300, delay: Math.min(index * 16, 320), easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
+        );
+      });
     });
   }
 
@@ -9503,10 +9514,10 @@
   }
   function setHomeCompaniesExpanded(expanded) {
     if (!companyToggle || !companyLinks) return;
-    if (applyHomeLinksFilter(companyLinks, companyToggle, companySearchEmpty, orgSearch && orgSearch.value)) return;
+    companyToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    if (applyHomeLinksFilter(companyLinks, companyToggle, companySearchEmpty, orgSearchValue('company'))) return;
     var extras = syncHomePreviewItems(companyLinks, 'data-company-extra', expanded, false);
     companyToggle.hidden = extras.length === 0;
-    companyToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     companyLinks.classList.toggle('is-expanded', expanded);
     syncHomeLinksScrollbar(companyLinks);
     companyToggle.textContent = expanded
@@ -9514,71 +9525,69 @@
       : '展开全部 ' + companyLinks.querySelectorAll('a').length + ' 家公司 ↓';
   }
   if (companyLinks) sortHomeOrgLinks(companyLinks);
-  if (companyToggle && companyLinks) {
-    setHomeCompaniesExpanded(false);
-    companyToggle.addEventListener('click', function () {
-      var expanded = companyToggle.getAttribute('aria-expanded') !== 'true';
-      animateHomeLinksToggle(companyRoutesCard, function () {
-        setHomeCompaniesExpanded(expanded);
-      }, expanded, companyLinks.querySelectorAll('[data-company-extra]'));
-    });
-  }
-
   // 公司 / 实验室均优先成立年份，缺失时取最早节点日期；预览前先排序。
   var labToggle = document.getElementById('homeLabToggle');
   var labLinks = document.getElementById('homeLabLinks');
   function setHomeLabsExpanded(expanded) {
     if (!labToggle || !labLinks) return;
-    if (applyHomeLinksFilter(labLinks, labToggle, labSearchEmpty, orgSearch && orgSearch.value)) return;
+    labToggle.setAttribute('aria-expanded', String(expanded));
+    if (applyHomeLinksFilter(labLinks, labToggle, labSearchEmpty, orgSearchValue('lab'))) return;
     var extras = syncHomePreviewItems(labLinks, 'data-lab-extra', expanded, false);
     labToggle.hidden = extras.length === 0;
-    labToggle.setAttribute('aria-expanded', String(expanded));
     labLinks.classList.toggle('is-expanded', expanded);
     syncHomeLinksScrollbar(labLinks);
     labToggle.textContent = expanded
       ? '收起实验室列表 ↑'
       : '展开全部 ' + labLinks.querySelectorAll('a').length + ' 个实验室 ↓';
   }
+  if (labLinks) sortHomeOrgLinks(labLinks);
+
+  var homeLists = [];
+  if (routeToggle && routeLinks) {
+    setHomeRoutesExpanded(false);
+    homeLists.push({ toggle: routeToggle, links: routeLinks, card: moreRoutesCard, set: setHomeRoutesExpanded, extra: 'data-route-extra' });
+  }
+  if (companyToggle && companyLinks) {
+    setHomeCompaniesExpanded(false);
+    homeLists.push({ toggle: companyToggle, links: companyLinks, card: orgRoutesCard, set: setHomeCompaniesExpanded, extra: 'data-company-extra' });
+  }
   if (labToggle && labLinks) {
-    sortHomeOrgLinks(labLinks);
     setHomeLabsExpanded(false);
-    labToggle.addEventListener('click', function () {
-      var expanded = labToggle.getAttribute('aria-expanded') !== 'true';
-      animateHomeLinksToggle(labRoutesCard, function () {
-        setHomeLabsExpanded(expanded);
-      }, expanded, labLinks.querySelectorAll('[data-lab-extra]'));
-    });
+    homeLists.push({ toggle: labToggle, links: labLinks, card: orgRoutesCard, set: setHomeLabsExpanded, extra: 'data-lab-extra' });
   }
 
-  if (routeLinks) {
-    routeLinks.addEventListener('beforematch', function () {
-      setHomeRoutesExpanded(true);
-    });
+  function isHomeListExpanded(list) {
+    return list.toggle.getAttribute('aria-expanded') === 'true';
   }
-  if (companyLinks) {
-    companyLinks.addEventListener('beforematch', function () {
-      setHomeCompaniesExpanded(true);
-    });
+
+  // 桌面端同步两个机构标签的状态。筛选只影响本栏展示，清空后恢复最近一次展开状态。
+  function changeHomeList(source, expanded, animate) {
+    var targets = homeListsLinked() ? homeLists : [source];
+    function apply() {
+      targets.forEach(function (list) { list.set(expanded); });
+    }
+    if (!animate) return apply();
+    var extraGroups = [];
+    if (expanded) {
+      targets.forEach(function (list) {
+        if (!list.toggle.hidden && !list.links.closest('[hidden]')) {
+          extraGroups.push(list.links.querySelectorAll('[' + list.extra + ']'));
+        }
+      });
+    }
+    animateHomeLinksToggle(homeToggleCards(source.card), apply, extraGroups);
   }
-  if (labLinks) {
-    labLinks.addEventListener('beforematch', function () {
-      setHomeLabsExpanded(true);
+
+  homeLists.forEach(function (list) {
+    list.toggle.addEventListener('click', function () {
+      changeHomeList(list, !isHomeListExpanded(list), true);
     });
-  }
-  if (orgRoutesCard) {
-    orgRoutesCard.addEventListener('beforematch', function (event) {
-      var target = event.target;
-      var panel = target && target.closest ? target.closest('.home-org-panel') : null;
-      if (!panel) return;
-      if (panel.id === 'home-lab-routes') {
-        showOrgTab('lab');
-        setHomeLabsExpanded(true);
-      } else if (panel.id === 'home-company-routes') {
-        showOrgTab('company');
-        setHomeCompaniesExpanded(true);
-      }
+    var panel = list.links.closest('.home-org-panel');
+    (panel || list.links).addEventListener('beforematch', function () {
+      if (panel) showOrgTab(list.links === labLinks ? 'lab' : 'company');
+      changeHomeList(list, true, false);
     });
-  }
+  });
 
   if (routeSearch && routeToggle) {
     routeSearch.addEventListener('input', function () {
@@ -9597,10 +9606,23 @@
     });
   }
 
+  function syncHomeListControls() {
+    var linked = homeListsLinked();
+    var controls = homeLists.map(function (list) { return list.links.id; }).join(' ');
+    homeLists.forEach(function (list) {
+      list.toggle.setAttribute('aria-controls', linked ? controls : list.links.id);
+    });
+  }
+  syncHomeListControls();
+
   function refreshHomeRoutePreviews() {
-    if (routeToggle) setHomeRoutesExpanded(routeToggle.getAttribute('aria-expanded') === 'true');
-    if (companyToggle) setHomeCompaniesExpanded(companyToggle.getAttribute('aria-expanded') === 'true');
-    if (labToggle) setHomeLabsExpanded(labToggle.getAttribute('aria-expanded') === 'true');
+    syncHomeListControls();
+    // 从窄屏回到桌面时保留已展开的内容，避免突然收起用户正在浏览的列表。
+    var linked = homeListsLinked();
+    var expanded = linked && homeLists.some(isHomeListExpanded);
+    homeLists.forEach(function (list) {
+      list.set(linked ? expanded : isHomeListExpanded(list));
+    });
   }
   if (routeLinks) window.addEventListener('rn:uichange', refreshHomeRoutePreviews);
   if (homePreviewMedia && (routeLinks || companyLinks || labLinks)) {
@@ -9975,6 +9997,7 @@
           '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(label) + '</option>'
         );
       }
+      window.RNHomeI18n?.registerCommunities(sorted);
       communityFilter.innerHTML = opts.join('');
       if (preserved) {
         communityFilter.value = preserved;
@@ -10231,7 +10254,7 @@
         ? roadmapHref(resultId)
         : ('detail.html?id=' + encodeURIComponent(resultId));
       var graphUrl = 'graph.html?focus=' + encodeURIComponent(item.id);
-      var typeLabel = wikiTypeLabel(item.page_type, 'node');
+      var typeLabel = wikiTypeLabel(item.page_type, 'updates');
       if (!typeLabel && item.path) {
         typeLabel = item.path.split('/').slice(1, 3).join(' / ');
       }
@@ -10697,7 +10720,7 @@
     document.addEventListener('click', function(e) {
       var tag = e.target.closest('[data-wiki-tag]');
       if (!tag) return;
-      var term = tag.getAttribute('data-wiki-tag');
+      var term = tag.textContent.trim() || tag.getAttribute('data-wiki-tag');
       if (term && searchInput) {
         searchInput.value = term;
         if (communityFilter) communityFilter.value = '';
