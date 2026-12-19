@@ -2,7 +2,7 @@
 type: method
 tags: [humanoid, motion, control]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-19
 summary: "使人形机器人在动态和接触约束下追踪时间对齐的参考全身运动，而非只重放关节角。"
 sources:
   - ../../sources/papers/beyondmimic_reading_arxiv_2508_08241.md
@@ -13,6 +13,8 @@ related:
   - motion-retargeting-gmr.md
   - beyondmimic.md
   - ../tasks/humanoid-locomotion.md
+  - ../entities/paper-motif-optical-motion-capture.md
+  - ../entities/paper-ura-humanoid.md
 ---
 
 # Whole-Body Motion Tracking · 人形全身动作跟踪
@@ -115,3 +117,14 @@ flowchart LR
 - [从文本直接生成闭环人形动作](../entities/paper-direct-text-humanoid.md)
 - [按任务目标调度人形动作跟踪器](../entities/paper-matcha-humanoid.md)
 - [用约束强化学习训练人形安全跟踪](../entities/paper-supersafe-humanoid.md)
+
+
+### 从动作数据到真机跟踪：五项工作的分工
+
+| 工作 | 处理哪一层 | 验证时不要混淆 |
+|---|---|---|
+| [MOTIF](../entities/paper-motif-optical-motion-capture.md) | 采集身体和手指，给出文本与重定向参考 | 参考数据与身体跟踪完成率不等于手指或真机操作验证 |
+| [MooM](../entities/paper-moom.md) | 把视频、动捕、文本和关键帧映射成跨机体参考 | 生成关节轨迹不等于闭环控制 |
+| [URA](../entities/paper-ura-humanoid.md) | 用目标机日志校准世界模型，再更新跟踪器权重 | 真机适配与仿真跨机体结果需分列 |
+| [MATCHA](../entities/paper-matcha-humanoid.md) | 冻结跟踪器，由上层选择或回退参考帧 | 调度提升不等于跟踪器参数改善 |
+| [DIRECT](../entities/paper-direct-text-humanoid.md) | 把本体反馈纳入文本到动作的生成与执行 | 仿真参考跟踪率不等于真机文本任务成功率 |
