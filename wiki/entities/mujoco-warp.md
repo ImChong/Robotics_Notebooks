@@ -2,7 +2,7 @@
 type: entity
 tags: [software, simulation, physics-engine, gpu, mujoco, mujoco-warp, warp, deepmind, nvidia]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-19
 related:
   - ./nvidia-warp.md
   - ./newton-physics.md
@@ -18,12 +18,13 @@ related:
 original:
   - ../../sources/repos/mujoco-warp-primary-audit-20261208.md
 sources:
+  - ../../sources/papers/hybrid-analytic-differentiability-arxiv-2612-29429.md
   - ../../sources/repos/mujoco-warp-primary-audit-20261208.md
   - ../../sources/repos/mujoco-warp.md
   - ../../sources/repos/nvidia-warp.md
   - ../../sources/repos/newton-physics.md
   - ../../sources/repos/mjlab.md
-summary: "MuJoCo Warp（MJWarp，PyPI：mujoco-warp）是 DeepMind 与 NVIDIA 在 NVIDIA Warp 上实现的 GPU 高吞吐 MuJoCo，作为 Newton 的主要刚体后端；多数场景可当 CPU MuJoCo 的 drop-in。Warp 可微尚未接通。"
+summary: "MuJoCo Warp（MJWarp，PyPI：mujoco-warp）是 DeepMind 与 NVIDIA 在 NVIDIA Warp 上实现的 GPU 高吞吐 MuJoCo，作为 Newton 的主要刚体后端；多数场景可当 CPU MuJoCo 的 drop-in。公开开发版本为部分配置提供可选步进反传。"
 code: https://github.com/google-deepmind/mujoco_warp
 ---
 
@@ -43,7 +44,7 @@ code: https://github.com/google-deepmind/mujoco_warp
 | MJX | MuJoCo XLA | 两种实现中，JAX 后端才支持自动微分 |
 | MJCF | MuJoCo XML Format | 模型与场景描述；MJWarp 尽量 drop-in |
 | PGS | Projected Gauss–Seidel | CPU MuJoCo 求解器之一；MJWarp **尚未支持** |
-| AD | Automatic Differentiation | Warp 核可微，但 MJWarp 步进 **尚未接通** |
+| AD | Automatic Differentiation | 公开开发版本包含可选步进反传，支持范围需按版本核对 |
 | RL | Reinforcement Learning | 上层经 Playground / mjlab / Isaac Lab 使用本后端 |
 
 ## 为什么重要
@@ -60,7 +61,7 @@ code: https://github.com/google-deepmind/mujoco_warp
 | **计算** | [Warp](./nvidia-warp.md) kernel；目标硬件是 **NVIDIA GPU** |
 | **引擎层** | 被 [Newton](./newton-physics.md) 收成可插拔 `Solver`；也可单独 `pip install mujoco-warp` |
 | **渲染** | 批量 GPU 光线追踪：多世界多相机；网格 / 纹理 / heightfield / Flex / 高斯溅射 / 光照阴影 |
-| **可微** | **尚未可用**（[issue #500](https://github.com/google-deepmind/mujoco_warp/issues/500)）。要 JAX 反传先评估 [MJX](./mujoco-mjx.md) |
+| **可微** | 公开开发提交已有可选 `wp.Tape` 步进反传；不能外推到全部模型或已安装 PyPI 版本。见[混合解析微分](./paper-hybrid-analytic-differentiability.md) |
 
 相对 CPU MuJoCo 的功能覆盖例（固定开发树 README；核对时应以拟安装版本的官方特性表为准）：
 
@@ -146,7 +147,7 @@ sequenceDiagram
 
 ## 局限与风险
 
-- **误区：「GPU MuJoCo = 可微 MuJoCo」。** Warp 框架可微，**本仓库的步进还没有接到 AD**。Newton 页上的 `diffsim_*` 示例走的是 **其他 Warp 求解器**，不要默认 MJWarp 路径可反传。
+- **误区：「GPU MuJoCo = 可微 MuJoCo」。** 不能仅凭 GPU 后端或其他求解器的示例推断可微性。公开开发提交注册了 `step_backward`，但刚体分支要求独立输出、Newton 求解器和受支持的积分器、接触与执行器配置。
 - **误区：「换成 MJWarp 就能保留全部 CPU 特性」。** 比对所选版本的积分器、求解器、插件和 Flex 特性表；已有软体或渲染示例不等于所有 Flex 组合都支持。缺所需实现时改模型或回到 CPU [MuJoCo](./mujoco.md)。
 - **误区：「用 JAX 包裹就能对 Warp 仿真求梯度」。** MJX-Warp 经 JAX 调用并不提供动力学自动微分；需梯度时核对 MJX-JAX 及其模型特性支持。
 - **硬件**：有意义的速度依赖 NVIDIA GPU；CPU 仅调试。macOS 受 [Warp](./nvidia-warp.md) 限制（无 Metal）。
@@ -154,7 +155,9 @@ sequenceDiagram
 
 ## 关联页面
 
-- [Model Predictive Path Integral (MPPI)](../methods/mppi.md) — GPU 批量 rollout 可作为采样式预测控制的候选计算后端，需实测模型延迟和接触误差；此关系不依赖尚未接通的 Warp 可微能力。
+- [混合解析可微物理仿真](./paper-hybrid-analytic-differentiability.md)：在同一世界的正向解处重建 Hessian 做约束伴随，再结合核自动微分和解析 VJP；入口及限制按公开提交静态核对。
+
+- [Model Predictive Path Integral (MPPI)](../methods/mppi.md) — GPU 批量 rollout 可作为采样式预测控制的候选计算后端，需实测模型延迟和接触误差；此关系不依赖可选的 Warp 步进反传。
 
 - [NVIDIA Warp](./nvidia-warp.md) — 计算底座；`warp.sim` 已弃用
 - [Newton Physics](./newton-physics.md) — 以本实现为主要刚体后端的多求解器引擎
