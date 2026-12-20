@@ -1,9 +1,13 @@
 ---
 type: entity
+project_id: gnm-head
+arxiv: "2607.23687"
+project: https://google.github.io/GNM/head/index.html
 tags: [perception, 3dmm, face-model, human-mesh, open-source, google, parametric-model]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-20
 related:
+  - ./gnm-prediction.md
   - ../queries/robot-perception-stack-selection-loop.md
   - ./sam-3d-body.md
   - ./hfhpe.md
@@ -13,11 +17,14 @@ related:
   - ../methods/wilor.md
 sources:
   - ../../sources/repos/gnm.md
-original: ../../sources/repos/gnm.md
+  - ../../sources/papers/gnm_head_arxiv_2607_23687.md
+original:
+  - ../../sources/repos/gnm.md
+  - ../../sources/papers/gnm_head_arxiv_2607_23687.md
 summary: "GNM Head 是 Google GNM 生态首期开源的高保真参数化 3D 头脸统计模型，解耦身份、表情、头姿与平移，含眼球/牙齿/舌头解剖，并提供多深度学习后端与语义表情/身份采样。"
 ---
 
-# GNM Head（GNM 生态）
+# GNM Head：参数化人头模型 / A Generative aNthropometric Model of the Human Head
 
 ## 一句话定义
 
@@ -65,6 +72,14 @@ flowchart LR
   MESH --> DOWN[Avatar / 渲染 / 脸驱动 rig]
 ```
 
+## 技术报告与 12 月更新
+
+[7 月技术报告](https://arxiv.org/html/2607.23687v1)描述约 5,000 人、15 万扫描样本的采集，以及注册、局部统计基和线性混合蒙皮。共同面部区域的 15,000 个留出扫描上，平均 scan-to-mesh 是 GNM 0.748 mm、标准 FLAME 0.971 mm；该数字不是手机视频的逐帧重建误差。单视图合成对照另用约 7,000 个真值对应点，平均 1.683 对 2.172 mm，同样不能套给 Prediction。
+
+固定版本发布接口为身份 253、表情 383（其中舌部 32 个系数）、4 个旋转关节和全局平移；32 不是 32 个离散舌头动作。报告表 1 列 31 个舌部基和总表情 382，并在 §3.7.2 另述舌部均值；读取资产时按发布 README 的接口，不用论文表手填数组。
+
+12 月 17 日发布的 [GNM Prediction](./gnm-prediction.md) 是另一个可运行模块：从 RGB 推断 GNM 参数，并非头部统计模型直到 12 月才首次开源。
+
 ## 源码运行时序图
 
 `google/GNM` 的核心可运行实现位于主仓子包 `gnm/shape/`（支持 NumPy / JAX / PyTorch / TensorFlow 后端），典型运行流程包括「远程加载权重资产 + 语义采样器解码参数 + 参数化网格前向蒙皮生成」：
@@ -102,12 +117,12 @@ sequenceDiagram
 1. **环境：** Python **3.13** 虚拟环境；`git clone` 后 `cd gnm/gnm/shape`，按需求 `pip install -e ".[pytorch]"` 等（见 [官方 README](https://github.com/google/GNM/tree/main/gnm/shape)）。
 2. **入门：** 运行 `demos/` 下 notebook；用 `gnm_colab_viewer.py` 快速查看随机/语义采样结果。
 3. **与感知模型对接：** 若上游网络回归 GNM 参数，需对齐 **v3.0 参数化约定** 与相机投影（`fitting_utils/`、`visualization/` 提供优化与投影辅助）。
-4. **生态演进：** README 称后续将发布更完整 **全身 GNM** 与感知栈；集成时锁定版本并关注主仓 Release。
+4. **生态演进：** 感知套件已发布，尚未见官方全身 GNM 权重。v3 示例用于理解网格生成；12 月的 Prediction 示例用 v4。
 
 ## 局限与风险
 
 - **首期仅 Head：** 截至入库日 **无官方全身 GNM 权重**；全身运动仍依赖 SMPL/MHR 等其它模型，跨模型对齐需自行处理。
-- **引用与论文：** 仓内 BibTeX 标注 **coming soon**；学术引用需跟进官方更新。
+- **引用与论文：** Head 报告已公开；Prediction 的独立报告仍待发布。
 - **非物理仿真器：** 输出为 **运动学统计网格**，不含接触、肌肉或生物力学；驱动实体机器人头需额外机械限位与执行器映射。
 - **与 HMR 分工：** GNM Head 是 **生成式先验模型**；单张 RGB 推理仍需配合拟合/学习式回归（对比 [SAM 3D Body](./sam-3d-body.md) 的端到端 HMR）。
 
@@ -122,6 +137,8 @@ sequenceDiagram
 - [Visual 3D Reconstruction · 视觉三维重建流程](../methods/visual-3d-reconstruction.md)：可作为单目或四维人脸视觉三维重建管线的参数化头脸先验模型，提供解耦的身份与表情网格表示。
 
 ## 参考来源
+
+- [GNM Head 技术报告通读归档](../../sources/papers/gnm_head_arxiv_2607_23687.md)
 
 - [GNM 仓库归档](../../sources/repos/gnm.md)
 - [GNM GitHub](https://github.com/google/GNM)
