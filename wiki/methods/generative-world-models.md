@@ -2,8 +2,9 @@
 type: method
 tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-20
 related:
+  - ../entities/paper-film-world-model.md
   - ../entities/paper-vld-wam.md
   - ../entities/paper-worldtrace-addressable-memory-video-world-models.md
   - ../entities/paper-lejepa.md
@@ -559,6 +560,8 @@ sequenceDiagram
 [World-T³](../entities/paper-world-t3.md) 以位姿索引的测试时训练记忆保存历史视觉特征，在有界上下文之外改善场景重访一致性；作者在 B200 上报告实时生成。
 
 ## 关联页面
+
+- [Film World Model](../entities/paper-film-world-model.md)：先执行持续的三维故事状态，再按机位观察并生成外观；区分跨镜头一致和真实接触有效性。
 
 - [DualWM](../entities/paper-dualwm.md) — 同一网络先出特征供规划，按需继续生成视频；区分它与直接输出动作的 WAM。
 
