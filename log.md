@@ -587,6 +587,8 @@ op: ingest
 
 [2026-12-19] ingest | 收录 Raschka 的 LLM 架构演进文章，核对公开预览并标注付费正文缺口
 
+## [2026-12-20] ingest | 收录 AMDA 的 AMD GPU CUDA 兼容计算栈
+
 ## [2026-12-20] ingest | 收录蜘蛛网启发的抗损柔性触觉传感论文
 
 ## [2026-12-20] ingest | 收录 Google GNM Prediction 并补全 GNM Head 技术报告
