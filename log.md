@@ -587,6 +587,10 @@ op: ingest
 
 [2026-12-19] ingest | 收录 Raschka 的 LLM 架构演进文章，核对公开预览并标注付费正文缺口
 
+## [2026-12-20] ingest | 补齐 WayTrace 官方项目页与单次决策样例
+
+## [2026-12-20] ingest | 收录 NVIDIA NOCA 电脑操作智能体与官方白皮书
+
 ## [2026-12-20] ingest | 补录 Metamorphysics 0.1.27 软件预览与 CPU 冒烟验证
 
 ## [2026-12-20] ingest | 收录哈工大深圳 Σ₀ 双先验人形移动操作论文
