@@ -587,6 +587,8 @@ op: ingest
 
 [2026-12-19] ingest | 收录 Raschka 的 LLM 架构演进文章，核对公开预览并标注付费正文缺口
 
+## [2026-12-20] ingest | 收录 AGCCD 夹爪与控制器协同设计
+
 ## [2026-12-20] ingest | 收录 Raschka 12 月 LLM 研究月报、Qwen4 与 Inkling 循环对照
 
 ## [2026-12-20] ingest | sources/patents/us20260394048a1_figure_head_neck_assembly.md — 收录 Figure AI 双足机器人头颈总成申请
