@@ -5,6 +5,7 @@ status: complete
 updated: 2026-09-29
 code: https://github.com/NVIDIA/OpenShell
 related:
+  - ./nvidia-noca.md
   - ./nvidia-open-agent-safety-platform.md
   - ./agent-reach.md
   - ./hermes-agent.md
@@ -39,6 +40,8 @@ summary: "NVIDIA OpenShell（Apache 2.0）是自主 AI agent 的开源安全运�
 | DPU | Data Processing Unit | 与 [OASP](./nvidia-open-agent-safety-platform.md) 中 BlueField 带外层互补 |
 
 ## 为什么重要
+
+[NVIDIA NOCA](nvidia-noca.md) 是 OpenShell 的应用案例：OpenShell 隔离智能体，NOCA 负责目标会话控制、操作记录和原生完成检查。
 
 - **Prompt guardrail 的硬上限：**  compromised 或 drift 的 agent 可忽略系统提示；OpenShell 把约束放在 **环境层**（Landlock/网络代理/进程身份），与 [Agentic Coding 软件工程基础](../concepts/agentic-coding-software-fundamentals.md) 中「安全可靠」项同向，但是 **基础设施级** 实现。
 - **与「能力脚手架」正交：** [Agent Reach](./agent-reach.md) 解决 **读搜渠道安装**；OpenShell 解决 **跑 agent 时的 exfiltration / 越权写 / 凭证泄露**——二者可同时使用。
