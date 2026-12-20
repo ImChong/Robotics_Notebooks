@@ -587,6 +587,8 @@ op: ingest
 
 [2026-12-19] ingest | 收录 Raschka 的 LLM 架构演进文章，核对公开预览并标注付费正文缺口
 
+## [2026-12-20] ingest | 收录 LoopDVR 与 COCO 参数显存延迟对照
+
 ## [2026-12-20] ingest | 补齐 WayTrace 官方项目页与单次决策样例
 
 ## [2026-12-20] ingest | 收录 NVIDIA NOCA 电脑操作智能体与官方白皮书
