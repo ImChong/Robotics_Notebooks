@@ -119,6 +119,7 @@ sequenceDiagram
 - **过度手写 kernel**：多数机器人团队应优先框架与 TRT；CUDA 文档价值在 **理解瓶颈与版本**，而非全面 kernel 开发。
 
 ## 关联页面
+- [AMDA](./amda.md)：第三方 AMD GPU 用户态兼容栈，仅覆盖经验证的 CUDA 程序与接口，不是官方 CUDA 后端。
 
 - [NVIDIA cuGeo 地理空间处理库](./nvidia-cugeo.md) — CUDA 加速的矢量空间 SQL、坐标转换和栅格处理。
 
