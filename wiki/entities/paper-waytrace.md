@@ -6,7 +6,7 @@ tags:
   - navigation
   - human-robot-interaction
 status: complete
-updated: 2026-11-07
+updated: 2026-12-20
 arxiv: "2611.05129"
 project: https://way-trace.github.io/
 related:
@@ -17,6 +17,7 @@ related:
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
 original:
   - ../../sources/papers/waytrace_arxiv_2611_05129.md
+  - ../../sources/sites/waytrace-project.md
 sources:
   - ../../sources/papers/waytrace_arxiv_2611_05129.md
   - ../../sources/sites/waytrace-project.md
@@ -59,7 +60,7 @@ summary: "WayTrace：面向具身城市导航的地图—语言—像素轨迹�
 | 高层 | Google Routes/OSM + GNSS 粗路段定位 + Qwen3.8-Flash-Next 远端编排 |
 | 中层 | RynnBrain-9B 衍生的语言条件 trace predictor，先 goal 后 10 点像素轨迹 |
 | 低层 | 双目深度投影、地面过滤、4.5 m 前视目标、5 Hz RL 导航 |
-| 公开资源状态 | **论文承诺未来发布**环境、基准、数据、模型、代码；**尚未验证到官方仓库 URL**；项目主页读取受阻，不能判定已开源 |
+| 公开资源状态 | 官方项目页已可访问，提供四条路线录像、评测展示和单次决策数据；Code、Dataset、Demo 仍为 coming soon，未核实发布模型权重或可运行机器人代码 |
 
 ## 流程总览
 
@@ -109,6 +110,8 @@ flowchart TD
 - 系统**不**把 VLM 输出视作无碰撞轨迹；高层仍可能预测穿过动态/静态障碍的线，地面过滤与底层避障承担几何可执行性。
 
 ## 工程实践
+
+[项目页的 Snipes 决策样例](https://way-trace.github.io/assets/decision/decision.json)把接口落到了具体数据：`goal_uv` 是二维归一化终点，`trace_uv` 是十个二维点，`bev_walked_xy_m` 是米制的已走历史。记录中 `trace_latency_s=1.371` 只对应这次轨迹预测，不是相机到控制的总延迟，也不是控制周期；网页是在回放这条已有记录，并未重新推理。
 
 | 模块 | 论文实现与复现关注点 |
 |------|----------------------|
@@ -171,7 +174,7 @@ flowchart TD
 
 ## 源码运行时序图
 
-**不适用（尚无可核实的官方可运行源码入口）。** 论文在 Introduction 承诺将发布仿真、基准、数据、模型和代码；项目页本次读取受阻。以上「流程总览」是**按论文方法图绘制**，不是按实际源码运行调用链绘制。官方代码链接与具体脚本入口确认后，才能补 ```mermaid 的 `sequenceDiagram`。
+**不适用（尚无可核实的官方可运行源码入口）。** 论文在 Introduction 承诺将发布仿真、基准、数据、模型和代码；项目页可阅读，但开源入口仍是占位。以上「流程总览」是**按论文方法图绘制**，不是按实际源码运行调用链绘制。官方代码链接与具体脚本入口确认后，才能补 ```mermaid 的 `sequenceDiagram`。
 
 ## 关联页面
 
@@ -184,11 +187,11 @@ flowchart TD
 ## 参考来源
 
 - [WayTrace arXiv v1 全文通读与逐项实验核对](../../sources/papers/waytrace_arxiv_2611_05129.md) — **本页一手技术依据**
-- [WayTrace 项目主页核查记录](../../sources/sites/waytrace-project.md) — URL 可验证，项目主页正文与开源入口待核实
+- [WayTrace 项目主页核查记录](../../sources/sites/waytrace-project.md) — 通读主页，核对单次决策与发布状态
 - [早期发现线索：具身智能小站 11-05 盘点](../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md) — 不作为实验数据依据
 
 ## 推荐继续阅读
 
 - [论文 HTML v1](https://arxiv.org/html/2611.05129v1)（含附录 A–F、表 V–XI）
 - [论文 PDF v1](https://arxiv.org/pdf/2611.05129v1)
-- [WayTrace 项目主页](https://way-trace.github.io/)（本次网页读取受阻）
+- [WayTrace 项目主页](https://way-trace.github.io/)（任务回放与单次决策展示）
