@@ -106,6 +106,8 @@ flowchart LR
 
 ## 典型上手路径
 
+- [从最小闭环入门机器人](article-zane-hub-robotics-entry-closed-loop.md)：从仿真与遥操基线走到 ACT，再看是否有必要上更大的策略。
+
 下面四步对应上图，参数只写出关键项，完整用法以 [官方文档](https://huggingface.co/docs/lerobot/index) 为准：
 
 ```bash

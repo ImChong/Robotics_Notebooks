@@ -89,6 +89,7 @@ flowchart LR
 - 对比 BC 和 DAgger 在长时程任务上的效果差异
 
 ### 推荐读什么
+- [从最小闭环入门机器人](../wiki/entities/article-zane-hub-robotics-entry-closed-loop.md) — 初学者用同一个任务串起仿真、遥操、示范和真机评测。
 
 - [CodeScaff](../wiki/entities/paper-codescaff.md) — 用成功程序初始化教师探索，再用 DAgger 补学生访问状态中的纠错。
 
