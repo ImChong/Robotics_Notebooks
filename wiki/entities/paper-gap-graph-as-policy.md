@@ -237,6 +237,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [AGCCD](./paper-agccd.md)：使用技能图描述夹爪控制，并把机械结构也纳入迭代设计。
+
 - [Agentic Robotics 纵深路线](../../roadmap/depth-agentic-robotics.md)
 - [VLA 纵深路线](../../roadmap/depth-vla.md)
 

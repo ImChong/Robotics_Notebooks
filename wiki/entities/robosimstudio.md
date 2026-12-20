@@ -181,6 +181,8 @@ RoboSimStudio 的主要价值是把场景构建、物理建模和人机反馈连
 
 ## 关联页面
 
+- [AGCCD](./paper-agccd.md)：将仿真反馈用于联合修订夹爪机构和控制图；该论文六项仿真任务使用 MuJoCo。
+
 - [Agentic Robotics 六条研究路线对照](../comparisons/agentic-robotics-six-paths-2026.md) — 区分系统验收、推理后训练、VLA、全身跟踪、触觉与 Real2Sim 的接口和评测边界。
 
 - [Manipulation](../tasks/manipulation.md) — Real2Sim 场景应围绕操作目标、接触过程和真机复验构建。
