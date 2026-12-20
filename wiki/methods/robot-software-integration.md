@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, software, integration]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-20
 summary: "把传感器、控制器和应用接起来，让问题能沿数据链路定位，让故障有明确的处理方式。"
 sources:
   - ../../sources/repos/awesome-agentic-robots-survey-index.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/platform-method-robot-software-integration.md
 related:
+  - ../entities/tasks-md.md
   - ../concepts/ros2-basics.md
   - robot-control-architecture.md
   - robot-sensor-integration.md
@@ -103,3 +104,7 @@ flowchart TD
 
 - [ROS 2 官方文档：QoS 策略及兼容性](https://docs.ros.org/en/rolling/Concepts/Intermediate/About-Quality-of-Service-Settings.html)
 - [ROS 2 QoS 官方设计说明](https://design.ros2.org/articles/qos)
+
+## 联调任务看板
+
+[Tasks.md](../entities/tasks-md.md) 可以把联调卡片和检查步骤保存在独立 Markdown 文件里；卡片链接验收证据，但不代替试验日志、代码审查或变更记录。
