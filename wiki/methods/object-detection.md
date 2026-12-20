@@ -7,8 +7,9 @@ tags:
   - real-time
   - robotics
 status: complete
-updated: 2026-12-11
+updated: 2026-12-20
 related:
+  - ../entities/paper-archeone-3d.md
   - ../entities/paper-loopdvr.md
   - ../entities/transformer-cv-curriculum.md
   - ../queries/robot-perception-stack-selection-loop.md
@@ -181,6 +182,7 @@ sequenceDiagram
 [Annotator-Free Object Detection via Foundation Model Collaboration](../entities/paper-annotator-free-object-detection-foundation-model-collaboration.md)（arXiv:2611.06195）将 **SAM 候选 → CLIP 语义对齐 → LVLM 词表/标注 → YOLO World 自精炼** 组合为目标数据集无需人工 bbox/类别标签的离线构建管线；原文报告 COCO **60.8 AP**、LVIS **47.4 AP**（AP@[.50:.95]）。Landmark 聚类用于摊销 LVLM 离线查询，**并非**直接增加机载推理 FPS。COCO OVD 的一个对照实验使用基础类 ground truth 训练，且截至 2026-11-23 未发现本文公开可运行代码，详见论文独立节点的监督/性能口径说明。
 
 ## 关联页面
+- [ArcheOne-3D](../entities/paper-archeone-3d.md)：比较按类别找目标和按语言指代直接输出米制三维框。
 
 - [LoopDVR](../entities/paper-loopdvr.md)：在检测器内跨层共享权重，适合分别比较参数、显存和延迟。
 - [基础模型协作免标注检测（独立论文）](../entities/paper-annotator-free-object-detection-foundation-model-collaboration.md) — 目标域伪标签自动生成和开放世界检测器自精炼
