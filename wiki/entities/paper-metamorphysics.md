@@ -9,6 +9,7 @@ summary: "用同一物理引擎串联工位数字孪生、并行策略预演与 
 original: ../../sources/papers/paper-metamorphysics.md
 sources:
   - ../../sources/papers/paper-metamorphysics.md
+  - ../../sources/repos/metamorphysics-pypi-0-1-27.md
 related:
   - mujoco-warp.md
   - isaac-lab.md
@@ -55,11 +56,31 @@ flowchart LR
 - 附录 F 是另一组独立演示：从同一长方形销初态采样 2304 次，提起 2292 次，模拟完成 145 次（6.3%）；仅 7 个完成轨迹通过更严格的全接触对 1 mm 重叠筛查。挑选第 387 条只用于可视化，未由这次预演向真机发出抓取指令。
 - 附录 E：PiPER 策略周期 40 ms，主机 CAN 调度 5 ms，驱动本地闭环；相机分别 30 和 15 Hz，不能把其中任何一个频率当成电机内环频率。附录 C 的 Wuji 优化 10.2 倍以未受争用的 Isaac Lab 中位数为分母，且每配置一枚训练种子。
 
-正文结论写代码将发布；与 Newton 的融合为计划，不把 Bullet、TDS 或 Newton 上游仓库当作本论文代码。
+## 软件预览 0.1.27
+
+论文结论写代码将发布；现已核实作者发布的 [PyPI 0.1.27](https://pypi.org/project/metamorphysics/0.1.27/)。这一版的文件列表只有 Linux x86-64 的 CPython 3.11–3.14 wheel。实查 3.12 wheel，内有 CPU/CUDA 原生扩展、可阅读的 Python 示例，以及部分 CUDA 源文件；**没有核实到可下载的完整引擎源码包**。PyPI 说明提到从源码归档编译，但不能把构建说明当作已经发布的归档。PyPI 指向的 Bullet 4 主页当前未能公开访问。
+
+- **已跑通：** Linux x86-64、CPython 3.12，运行 `python -I -m metamorphysics_examples render_boxes 3 3 3 --cpu --headless --steps 60`，27 个方块完成 20 帧预热及 60 帧测量，结束时没有方块中心低于地面。
+- **未复现：** CUDA PPO、论文表 III 的 4096 环境速度，以及 PiPER 真机流程。预览版里的 PiPER 示例是仿真。GPU 兼容性须另查构建架构；发布指南列出的默认 wheel **构建目标**不含 RTX 3070 的 SM 86，不能据此承诺预编译包能在该卡上运行 CUDA。
 
 ### 源码运行时序图
 
-未核实到官方可运行源码。附录 A 给出 `World.step` 和可拆分的接触处理示例，但它们是论文公开示例，不是已检查、运行的上游仓库。
+按 0.1.27 wheel 内的 `metamorphysics_examples/__main__.py` 与 `render_boxes.py` 核对并运行了 CPU 路径。下图到原生绑定边界，不推断 wheel 内未公开的求解器实现。
+
+```mermaid
+sequenceDiagram
+    participant CLI as 示例启动器
+    participant Demo as render_boxes.py
+    participant World as CPU World
+    CLI->>Demo: 解析示例名并用 runpy 启动
+    Demo->>World: 创建场景、注册形状并加入地面及方块
+    Demo->>World: finalize
+    loop 预热和测量，每帧按子步推进
+        Demo->>World: step(dt)
+    end
+    World-->>Demo: 状态和接触统计
+    Demo-->>CLI: 输出计时和方块高度
+```
 
 ## 结论
 
@@ -88,7 +109,8 @@ MMP 同时处理场景孪生和训练吞吐。
 ## 参考来源与推荐继续阅读
 
 - [论文原文（arXiv v1）](https://arxiv.org/abs/2612.29337v1)
-- [来源与核对范围](../../sources/papers/paper-metamorphysics.md)
+- [论文来源与核对范围](../../sources/papers/paper-metamorphysics.md)
+- [PyPI 0.1.27 软件预览核对记录](../../sources/repos/metamorphysics-pypi-0-1-27.md)
 
 ## 关联页面
 
