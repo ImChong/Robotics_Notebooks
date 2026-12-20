@@ -10,6 +10,7 @@ original: ../../sources/papers/paper-spec-wam.md
 sources:
   - ../../sources/papers/paper-spec-wam.md
 related:
+  - ../methods/action-chunking.md
   - ../methods/generative-world-models.md
   - paper-openwam.md
   - paper-fast-wam.md
@@ -75,6 +76,7 @@ Spec-WAM 用到达的新观测决定预计算能否复用。
 
 - [纵深路线](../../roadmap/depth-wam.md)
 
+- [动作分块](../methods/action-chunking.md)：对照当前块的执行窗口、下一块的预计算，以及观测到达后的切换条件。
 - [生成式世界模型](../methods/generative-world-models.md)
 - [OpenWAM](paper-openwam.md)
 - [Fast-WAM](paper-fast-wam.md)

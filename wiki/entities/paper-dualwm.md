@@ -11,6 +11,7 @@ original: ../../sources/papers/paper-dualwm.md
 sources:
   - ../../sources/papers/paper-dualwm.md
 related:
+  - ../methods/model-predictive-control.md
   - ../methods/generative-world-models.md
   - paper-rcl-ref-aa9c28fbf4242ea03696-droid-a-large-scale-in-the-wild-robot-manipulati.md
 ---
@@ -81,6 +82,7 @@ DualWM 将候选动作规划的特征输出和完整视频生成分开。
 
 - [纵深路线](../../roadmap/depth-wam.md)
 
+- [模型预测控制（MPC）](../methods/model-predictive-control.md)：对照基于预测模型反复评估候选、执行一段后重规划的闭环结构。
 - [生成式世界模型](../methods/generative-world-models.md)
 - [DROID 数据集](paper-rcl-ref-aa9c28fbf4242ea03696-droid-a-large-scale-in-the-wild-robot-manipulati.md)
 
