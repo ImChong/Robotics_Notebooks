@@ -157,6 +157,7 @@ flowchart LR
 - 对比 diffusion policy 和 LSTM BC 在同样任务上的效果
 
 ### 推荐读什么
+- [SFEdit](../wiki/entities/paper-sfedit-flow-policy-optimization.md) — 对照流策略生成与强化学习动作编辑，在冻结策略外适配。
 - "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion" (Chi et al., 2023)
 - [Diffusion Policy](../wiki/methods/diffusion-policy.md)
 - [Xbotics Handbook 第10讲](../wiki/entities/xbotics-handbook-lecture-10.md) — ACT 源码、LIBERO 与 SO-101 混合数据实战；对照 CVAE、扩散和连续流，分开理解预测时域与执行时域。

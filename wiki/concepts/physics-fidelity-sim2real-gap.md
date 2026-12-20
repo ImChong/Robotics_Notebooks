@@ -127,6 +127,8 @@ flowchart TD
 
 ## 关联页面
 
+- [Metamorphysics](../entities/paper-metamorphysics.md) — 并行策略预演、数字孪生和半速真机重放；训练吞吐另行度量。
+
 - [Query：接触力旋量闭环知识链](../queries/contact-wrench-closed-loop.md) — 接触物理保真度决定仿真中力旋量闭环控制能否 sim2real 迁移
 - 纵深汇总：[仿真物理保真度（知识链汇总）](../overview/hub-physics-fidelity.md)
 - 端到端决策：[仿真物理保真度链路选型](../queries/simulation-physics-fidelity.md)

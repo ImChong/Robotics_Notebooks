@@ -227,6 +227,7 @@ flowchart LR
 ### 推荐读什么
 
 **一、独立验证与因果故障归因**
+- [ARISE](../wiki/entities/paper-arise-stage-structured-skill-tree.md) — 在执行前用分阶段技能树审阅并改写冻结策略提议的末端轨迹。
 - [FormalGen](../wiki/entities/paper-formalgen.md) — 设计期验证的对照：Lean 核对机制组合，有限元检验数值，二者都不代替物理测量。
 - [Agentic Robotics 模型、技能、反馈与课程对照研究（631 配置）](../wiki/entities/paper-agentic-robotics-controlled-study.md) — 量化证明语义级 Per-skill 反馈（52% vs Per-episode 25%）与对象相对几何对自修复的关键作用，及 privileged→perception 课程陷阱。
 - [ActiveMoMa](../wiki/entities/paper-activemoma.md) — 从仿真失败快照核验重试与替代目标，把主动恢复蒸馏到可迁移的技能编排器。

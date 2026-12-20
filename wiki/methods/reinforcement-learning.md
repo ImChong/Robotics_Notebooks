@@ -313,6 +313,9 @@ flowchart LR
 - **残差式用法**：已有控制器/先验打底时，RL 只学补偿量 $a=a_{\text{base}}+\Delta a$，样本效率与安全性同时改善。见 [Residual Policy Learning](./residual-policy-learning.md) 及谱系论文（[Residual RL](../entities/paper-residual-rl-robot-control.md)、[RPL](../entities/paper-residual-policy-learning.md)、[ResMimic](../entities/paper-resmimic.md)、[RuN](../entities/paper-notebook-run-residual-policy-for-natural-humanoid-locomot.md)）。
 
 ## 参考来源
+
+- [SFEdit](../entities/paper-sfedit-flow-policy-optimization.md) — 对照流策略生成与强化学习动作编辑，在冻结策略外适配。
+
 - [Paras Chopra：非步行物体的强化学习仿真演示](../../sources/videos/paraschopra-making-non-walking-objects-walk-2026-12-07.md)
 - [DiscoRL Nature 2025](../../sources/papers/discorl_nature_2025.md) — 自动发现学习规则的双层优化与跨环境证据
 - [RobotsHub：万字解析运控 PPO](../../sources/blogs/wechat_robotshub_ppo_locomotion_fundamentals.md) — MDP → 策略梯度 → GAE → PPO 的运控教学链

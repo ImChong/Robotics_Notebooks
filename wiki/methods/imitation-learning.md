@@ -275,6 +275,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [WISP](../entities/paper-wisp-weight-space-programming.md) — 对照直接写小网络权重与逐拍查询 VLM：触觉闭环保留在本地。
+
 - [MonoCatch：单目视觉下的灵巧手接抛物](../entities/paper-monocatch.md)：拦截位置对了也可能因反弹掉落，因此应把接触、接稳与投出分开验收。
 
 

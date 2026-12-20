@@ -169,6 +169,8 @@ flowchart TB
 
 ## 关联页面
 
+- [Imitative Autonomous Play](../entities/paper-imitative-autonomous-play.md) — 从小规模遥操 play 训练自动采集策略，再用真实交互训练动力学模型。
+
 - [Teleoperation（遥操作）](../tasks/teleoperation.md) — 教法层 teleop 谱系与 UMI 系无机器人采集对照
 - [Imitation Learning](../methods/imitation-learning.md) — 演示 → 策略的学习范式
 - [IMU：原理、算法与摄像头驱动协同](./imu-principles-algorithms-camera-sync.md) — 设备层 IMU 与视觉惯性 SLAM 上游
