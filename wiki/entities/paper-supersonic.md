@@ -2,8 +2,9 @@
 type: entity
 project_id: paper-supersonic
 project: https://nvlabs.github.io/SuperSONIC/
+venue: "NVIDIA GEAR 技术报告（v0，2026-12-18）"
 status: complete
-updated: 2026-12-19
+updated: 2026-12-20
 tags: [humanoid, loco-manipulation, whole-body-control, perceptive-locomotion, motion-token]
 summary: "NVIDIA SuperSONIC 将视觉导航、越障和拾放接入同一全身运动接口：上层预测运动与意图潜码，G1 的低层控制器结合本体反馈解码为关节目标。"
 original: ../../sources/papers/paper-supersonic.md
@@ -66,9 +67,19 @@ flowchart TD
 
 另一个 30 物体的重编码试验中，直接重编码为 63.3%，匹配扭矩和反馈后在两个目标 WBC 上分别为 86.7% 和 96.7%，源 WBC 为 86.7%。这不是上表 100 次真机拾取的消融。
 
+## 结论
+
+**SuperSONIC 通过统一运动与意图潜码，让多个感知技能复用同一套全身控制接口。**
+
+1. 更换控制器时，按报告的实验同时检查参考关节扭矩和受扰后的反馈响应，并抽查重编码后的拾取效果。
+2. 评测拾放、楼梯和导航时逐项写明成功判据及重试次数。表 7–11 的试验协议对应不同能力，汇报时应保留各自分母。
+3. 集成时区分策略请求、潜码解码和硬件重发的频率，按动作时间戳检查异步推理完成后仍有效的步数。
+
 ## 工程实践
 
 附录 F 区分了四个时钟：相机 **30 Hz**；示例异步策略请求在操作/导航 **1 Hz**、地形/摇杆 **2.5 Hz**；动作块逐步送给 WBC **50 Hz**；硬件进程 **500 Hz** 用 DDS 重发最新关节目标。500 Hz 不是重新推理。新块到达时跳过推理期间已经过去的步数。先对齐采样时间戳、动作序号、夹爪毫米单位和训练/部署编码器版本，再比较闭环时延。
+
+以下时序依据报告附录 F 的部署接口。
 
 ```mermaid
 sequenceDiagram
@@ -87,21 +98,24 @@ sequenceDiagram
   S0-->>Client: 状态反馈
 ```
 
+## 源码运行时序图
+
+**不适用**。截至 2026-12-20，官方项目页的代码入口标注为「Code Coming soon」。[SuperSONIC 项目页](https://nvlabs.github.io/SuperSONIC/)
+
 ## 局限
 
-BONES-SEED 动作追踪评测中 98.5% 的记录与训练记录重叠；训练参考上的全身控制评测也不等于未见场景。附录 H 的拾放仿真为隔离参考追踪关闭了机器人与桌面的碰撞，不能用来证明现场避免碰撞。报告中的楼宇长程演示不是大样本成功率。官方项目页仍写代码即将发布，所以上图来自报告接口而非源码执行，未复跑仿真和真机。
+BONES-SEED 动作追踪评测中 98.5% 的记录与训练记录重叠；训练参考上的全身控制评测也不等于未见场景。附录 H 的拾放仿真为隔离参考追踪关闭了机器人与桌面的碰撞，不能用来证明现场避免碰撞。报告中的楼宇长程演示不是大样本成功率。
 
-## 关联
+## 关联页面
 
 - [全身运动追踪](../methods/whole-body-motion-tracking.md)：从单纯跟踪扩展为可供上层多个感知技能共用的接口。
 - [感知步行](../methods/pie-perceptive-locomotion.md)：本方法把相机感知置于上层，低层只用本体反馈和潜码。
 - [NVIDIA SONIC](./nvidia-sonic.md)：同为运动潜码控制，SuperSONIC 增加独立意图通道和多任务感知学习。
 
-## 结论
+## 参考来源
 
-SuperSONIC 的复用点是同一套全身控制接口，不是把所有任务塞进同一种观察或动作频率。比较时要保留任务提示、试验是否允许重试、动作块刷新与低层执行频率这三个边界。
+- [NVIDIA 技术报告通读记录](../../sources/papers/paper-supersonic.md)
 
-## 参考来源与继续阅读
+## 推荐继续阅读
 
-- [NVIDIA 技术报告 v0](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf)：§§2–5、表 7–11、附录 D、F、H。
-- [作者项目页](https://nvlabs.github.io/SuperSONIC/) · [通读记录](../../sources/papers/paper-supersonic.md)。
+- 阅读 §2–5、表 7–11 和附录 D、F、H，核对模型接口、试验协议与部署时序。[NVIDIA 技术报告 v0](https://nvlabs.github.io/SuperSONIC/SuperSONIC_v0.pdf)
