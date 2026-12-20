@@ -587,6 +587,8 @@ op: ingest
 
 [2026-12-19] ingest | 收录 Raschka 的 LLM 架构演进文章，核对公开预览并标注付费正文缺口
 
+## [2026-12-20] ingest | 收录 Zane Hub 第 424 篇：以最小闭环入门机器人
+
 ## [2026-12-20] ingest | 收录 12 月 20 日机器人热榜：动作表征、世界模型、物理仿真、灵巧操作和自动采集
 
 ## [2026-12-19] ingest | sources/repos/birdview.md — 更新 Birdview v0.5.0 审阅与约束
