@@ -4,7 +4,7 @@ project_id: paper-pear-go
 arxiv: "2612.29072"
 code: https://github.com/czg1225/PEAR-Go
 status: complete
-updated: 2026-12-19
+updated: 2026-12-20
 tags: [robotics, robot-agent-harness, reinforcement-learning]
 summary: "用比较容易验证成败的短子任务训练，再让同一代理串接完整操作，同时压缩跨子任务上下文。"
 original: ../../sources/papers/paper-pear-go.md
@@ -26,6 +26,8 @@ related:
 | 缩写 | 英文全称 | 含义 |
 | --- | --- | --- |
 | RUA | Robot-Use Agent | 通过工具控制和观察机器人 |
+| RL | Reinforcement Learning | 用滚动试验的奖励更新代理 |
+| GRPO | Group Relative Policy Optimization | 根据同组滚动的相对收益优化代理 |
 
 ## 为什么重要
 
@@ -51,29 +53,52 @@ flowchart TD
 
 附录 C.1 区分了示范和训练监督：1,955 条示范用于恢复 10,492 个经过验证的起始状态，加上 2,000 个基准起始状态共 12,492 个；示范动作不进入强化学习损失。表 2 的 78% 指每回合生成 token 减少，不是延迟。表 3 另测上下文丢弃：LIBERO 每轮上下文 18.5k→10.8k、成功率 76.5%→76.2%；RoboLab 72.1k→22.3k、26.8%→24.9%。附录 B.3 的时延估算只计解码，不含预填充和执行。
 
+## 结论
+
+**用可重置、可验收的短任务提高强化学习信号密度，再用完整任务检验代理能否把各步接起来。**
+
+1. 从示范的夹爪事件切分任务，并验证每个恢复的起点和子任务验收条件。论文以示范恢复初始状态，策略更新来自代理自己的滚动轨迹。
+2. 分别记录每回合生成 token、环境步数和墙钟时延。表 2 的 78% 降幅只适用于 LIBERO 上每回合生成的 token 数。
+3. 对上下文丢弃做单独的开关对照，同时看成功率和每轮输入规模。表 3 的 LIBERO 与 RoboLab 在这一项上的取舍不同。
+
 ## 工程实践
 
-下面是公开入口的静态调用顺序，不是运行结果。
+比较上下文丢弃开关时用相同的模型目录、评测回合和生成预算。分开读取成功率、生成 token 和每轮上下文规模。
+
+## 源码运行时序图
+
+下图静态核对了 README 的 LIBERO 快速评测路径。[评测入口](https://github.com/czg1225/PEAR-Go/blob/2b632a87d446967cde7e0c048580b73ee248971c/examples/pear_go/eval.sh) · [评测运行器](https://github.com/czg1225/PEAR-Go/blob/2b632a87d446967cde7e0c048580b73ee248971c/pear/eval/embodied.py)
 
 ```mermaid
-flowchart TD
-  N0["Hydra 合成配置"] --> N1
-  N1["准备评估配置"] --> N2
-  N2["创建无教师的评估运行器"] --> N3
-  N3["进入具身 rollout 评估"]
+sequenceDiagram
+  participant CLI as examples/pear_go/eval.sh
+  participant Recipe as examples/eval/eval_libero.sh
+  participant Eval as pear.eval.embodied
+  participant Rollout as 代理循环与 LIBERO 环境
+  CLI->>CLI: 选取待评测回合并启动 Ray
+  CLI->>Recipe: 传入回合清单与模型目录
+  Recipe->>Eval: 用 Hydra 参数启动评测
+  Eval->>Eval: 由 EmbodiedEvaluationRunner 构建评测器
+  Eval->>Rollout: 按会话配额提交回合
+  Rollout-->>Eval: 返回已完成的 rollout
+  Eval->>Eval: 写入回合 JSONL 与汇总 JSON
+  Recipe-->>CLI: 返回评测状态
+  CLI->>CLI: 聚合本次评测的各分段结果
 ```
 
 ## 局限
 
 依赖可用的切分、初始化及子任务验收。 token 降幅不是闭环延迟降幅，不能据此外推真机。
 
-## 关联
+## 关联页面
 
 - [Robot Agent Harness](../methods/robot-agent-harness.md)
 - [Reinforcement Learning](../methods/reinforcement-learning.md)
 
+## 参考来源
 
-## 参考来源与继续阅读
+- [原文与源码核对记录](../../sources/papers/paper-pear-go.md)
 
-- [作者原文](https://arxiv.org/abs/2612.29072v1) · [核对记录](../../sources/papers/paper-pear-go.md)
-- [固定版本的源码入口](https://github.com/czg1225/PEAR-Go/blob/2b632a87d446967cde7e0c048580b73ee248971c/pear/eval/embodied.py)（静态核对，未执行）
+## 推荐继续阅读
+
+- 将表 2 的长任务成绩和生成成本、表 3 的上下文消融与附录 C.1 的起点构造对照阅读。[作者原文 v1](https://arxiv.org/abs/2612.29072v1)

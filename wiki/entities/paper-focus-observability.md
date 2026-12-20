@@ -4,7 +4,7 @@ project_id: paper-focus-observability
 arxiv: "2612.29411"
 project: https://focus-observability.github.io/
 status: complete
-updated: 2026-12-19
+updated: 2026-12-20
 tags: [robotics, robot-learning-data-pipelines, imitation-learning]
 summary: "判断示范里决定动作的线索是否真的出现在部署策略能看到的输入中。"
 original: ../../sources/papers/paper-focus-observability.md
@@ -26,6 +26,8 @@ related:
 | 缩写 | 英文全称 | 含义 |
 | --- | --- | --- |
 | CMI | Conditional Mutual Information | 给定策略观测后辅助观测提供的动作信息 |
+| GMM | Gaussian Mixture Model | 用多个高斯分量表示可能的示范动作 |
+| KL | Kullback–Leibler Divergence | 衡量引入辅助观测前后动作分布的差异 |
 
 ## 为什么重要
 
@@ -51,20 +53,35 @@ flowchart TD
 
 算法 1 每个有效时刻从带辅助输入的混合高斯抽 1,024 个样本，估计两个动作密度的负 KL 后按轨迹平均排序。历史辅助取 t−40，两种辅助观测都不交给部署策略。图 4 的 +20.5 个百分点是额外视角 +17.2、历史 +23.8 的平均，六项任务等权；每种配置只训一份策略。两路观测同时遗漏关键线索时，得分仍可能虚高。
 
+## 结论
+
+**筛选示范前先查清部署观测能否解释示范动作，再按任务校准保留比例。**
+
+1. 给训练期的可观测性估计器加入能补齐线索的视角或历史帧。两套输入共同遗漏线索时，应人工抽查得分较高的轨迹。
+2. 用部署策略的闭环成功率比较多档保留比例。本文六项任务保留 60% 时的平均收益来自两种辅助观测设定，各任务应单独验证。
+3. 检查低分轨迹中的稀有物体、姿态和动作。删除这些轨迹前，评估部署输入能否补充线索，以及删减会损失哪些任务覆盖。
+
 ## 工程实践
 
 先固定评测任务与对照配置，分别保存策略和执行环境版本，再按论文的统计口径对照数据。
+
+## 源码运行时序图
+
+**不适用**。截至 2026-12-20，官方项目页的代码入口标注为「Coming soon」。[FOCUS 项目页](https://focus-observability.github.io/)
 
 ## 局限
 
 辅助观测须能提供政策输入漏掉的动作线索。低分不是示范动作本身错误；固定保留比例可能损失长尾覆盖，需逐任务校准。
 
-## 关联
+## 关联页面
 
 - [Robot Learning Data Pipelines](../methods/robot-learning-data-pipelines.md)
 - [Imitation Learning](../methods/imitation-learning.md)
 
+## 参考来源
 
-## 参考来源与继续阅读
+- [原文核对记录](../../sources/papers/paper-focus-observability.md)
 
-- [作者原文](https://arxiv.org/abs/2612.29411v1) · [核对记录](../../sources/papers/paper-focus-observability.md)
+## 推荐继续阅读
+
+- 对照算法 1 的轨迹评分与图 4 的保留比例消融。[作者原文 v1](https://arxiv.org/abs/2612.29411v1)

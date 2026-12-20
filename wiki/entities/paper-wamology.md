@@ -4,7 +4,7 @@ project_id: paper-wamology
 arxiv: "2612.29375"
 project: https://research.nvidia.com/labs/srl/projects/wamology/
 status: complete
-updated: 2026-12-19
+updated: 2026-12-20
 tags: [robotics, generative-world-models, imitation-learning]
 summary: "在统一训练与评测协议下拆分视频预训练、视频监督、未来条件、动作耦合与感知表征的作用。"
 original: ../../sources/papers/paper-wamology.md
@@ -26,6 +26,8 @@ related:
 | 缩写 | 英文全称 | 含义 |
 | --- | --- | --- |
 | WAM | World Action Model | 融合未来预测和动作建模 |
+| VAE | Variational Autoencoder | 将视频压缩为用于预测的潜状态 |
+| OOD | Out of Distribution | 指超出训练分布的评测条件 |
 
 ## 为什么重要
 
@@ -51,20 +53,35 @@ flowchart TD
 
 图 4 / 附录 D.1：RoboLab-120 的完整设定 38.4%，保留视频损失但只给动作头上下文 13.9%，在相同上下文接口下再去掉视频损失 2.6%，不可把总差都归给视频损失。语义和视角不是同一种扰动：仅上下文在 LIBERO Plus/PRO/MAX 新相机子集反而高 6.6/18.7/3.8 个百分点。表 4 真机历史版本 80.0% 对 60.6%，但每块执行 15 对 24 步；附录表 17 的同为 15 步仿真对照才固定了动作长度。
 
+## 结论
+
+**未来预测和视频监督的贡献随数据与测试分布而变，应在受控条件下逐项衡量。**
+
+1. 先只改动作头能读取的信息，再固定这个接口比较保留和去掉视频损失。RoboLab-120 的 38.4%、13.9% 和 2.6% 对应这三个设定。
+2. 分别报告饱和的近分布基准、变化指令和新相机视角。同一种未来条件在不同扰动下可能产生不同收益。
+3. 比较真机模型版本前，对齐每个动作块执行的步数。表 4 的两项结果分别来自每块执行 15 步和 24 步的设置，附录表 17 提供同为 15 步的仿真对照。
+
 ## 工程实践
 
 先固定评测任务与对照配置，分别保存策略和执行环境版本，再按论文的统计口径对照数据。
+
+## 源码运行时序图
+
+**不适用**。论文说明将发布代码和模型。截至 2026-12-20，官方项目页尚未列出可运行入口。[WAMology 项目页](https://research.nvidia.com/labs/srl/projects/wamology/)
 
 ## 局限
 
 不能从单个基准推断视频分支普遍无用或普遍必要；表中结果的前提包括数据、表征、观察视角和相同的训练协议。
 
-## 关联
+## 关联页面
 
 - [Generative World Models](../methods/generative-world-models.md)
 - [Imitation Learning](../methods/imitation-learning.md)
 
+## 参考来源
 
-## 参考来源与继续阅读
+- [原文核对记录](../../sources/papers/paper-wamology.md)
 
-- [作者原文](https://arxiv.org/abs/2612.29375v1) · [核对记录](../../sources/papers/paper-wamology.md)
+## 推荐继续阅读
+
+- 对照图 4 和附录 D.1 的条件消融，以及附录表 17 的动作块长度对照。[作者原文 v1](https://arxiv.org/abs/2612.29375v1)

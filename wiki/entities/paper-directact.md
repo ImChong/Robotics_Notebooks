@@ -4,7 +4,7 @@ project_id: paper-directact
 arxiv: "2612.29037"
 code: https://github.com/iPPLab/DirectAct
 status: complete
-updated: 2026-12-19
+updated: 2026-12-20
 tags: [robotics, action-chunking, imitation-learning]
 summary: "保留高层模型提供的条件，让动作专家直接回归整块动作而不滚动去噪。"
 original: ../../sources/papers/paper-directact.md
@@ -26,6 +26,8 @@ related:
 | 缩写 | 英文全称 | 含义 |
 | --- | --- | --- |
 | VLA | Vision–Language–Action | 以图像和语言为条件产生动作 |
+| WAM | World Action Model | 为动作预测提供视觉和未来状态条件的模型 |
+| FM | Flow Matching | 本文用来对照多步去噪动作专家的训练方法 |
 
 ## 为什么重要
 
@@ -51,29 +53,54 @@ Fast-WAM/RoboTwin 的整体分数差距小于 0.25 个百分点；作者报告�
 
 直接预测器沿用动作专家，把投影后的动作内容置零、时间条件固定为 0（保留位置编码），用归一化示范动作块训练。RoboTwin 上把原来训练好的流匹配策略直接改成一步只有 79.06%，重新训练的 DirectAct 为 91.03%，十步流匹配为 91.26%。Franka 真机为 88.5% 对 89.5%，其中插圆柱为 41/50 对 50/50；30 Hz 是动作指令刷新。表 7 实测真机计算链路的专家/整策略约 5.06/44.90 ms，不含感知到电机全链路。
 
+## 结论
+
+**按直接预测目标重训动作专家，可在论文多项基准上接近十步流匹配的整体表现。**
+
+1. 消融时将已有流匹配模型改成一步的结果与直接预测重训的结果分列。RoboTwin 的 79.06% 和 91.03% 分属这两个设置。
+2. 在同一观测对应多条可行路线的任务上，检查直接回归是否输出了夹在路线中间的动作。对插入等精度敏感任务，逐项汇报成功率。
+3. 部署计时分开记录动作专家、整套策略计算和感知到执行的闭环周期。表 7 的 5.06 ms 与 44.90 ms 对应前两项。
+
 ## 工程实践
 
-下面是公开入口的静态调用顺序，不是运行结果。
+FastWAM 和 OpenPI 路径接收不同的预处理观测。使用对应的模型身份、检查点和归一化数据，并检查动作块的形状。
+
+## 源码运行时序图
+
+下图静态核对了 `docs/INFERENCE.md` 所列的 `scripts/infer.py` 命令。输出是归一化的动作数组，可供下一步接入策略或仿真接口。[推理文档](https://github.com/iPPLab/DirectAct/blob/f3400b1df565317c80d5a2f8969bb083652d1e9c/docs/INFERENCE.md) · [命令入口](https://github.com/iPPLab/DirectAct/blob/f3400b1df565317c80d5a2f8969bb083652d1e9c/scripts/infer.py)
 
 ```mermaid
-flowchart TD
-  N0["读取模型身份、检查点与归一化 NPZ"] --> N1
-  N1["加载策略"] --> N2
-  N2["按模型身份指定专家步数并运行"] --> N3
-  N3["校验形状并写归一化动作 NPZ"]
+sequenceDiagram
+  participant CLI as scripts/infer.py
+  participant Registry as directact_common.registry
+  participant Fast as FastWAM
+  participant Pi as OpenPI 策略
+  CLI->>Registry: 解析模型身份和检查点
+  Registry-->>CLI: 返回配置与权重路径
+  CLI->>CLI: 读取预处理观测 NPZ
+  alt FastWAM
+    CLI->>Fast: 加载原生配置，调用 infer_action
+    Fast-->>CLI: 返回动作块
+  else OpenPI
+    CLI->>Pi: 封装 Observation，调用 sample_actions
+    Pi-->>CLI: 返回动作块
+  end
+  CLI->>CLI: 检查形状与有限值，写动作 NPZ
 ```
 
 ## 局限
 
 演示中同一状态兼容互冲路线时，直接回归可能落到两条路线中间；需分清多样性来自场景可见差别还是同一观测的多种正确动作。
 
-## 关联
+## 关联页面
 
 - [Action Chunking](../methods/action-chunking.md)
 - [Imitation Learning](../methods/imitation-learning.md)
 
+## 参考来源
 
-## 参考来源与继续阅读
+- [原文与源码核对记录](../../sources/papers/paper-directact.md)
 
-- [作者原文](https://arxiv.org/abs/2612.29037v1) · [核对记录](../../sources/papers/paper-directact.md)
-- [固定版本的源码入口](https://github.com/iPPLab/DirectAct/blob/f3400b1df565317c80d5a2f8969bb083652d1e9c/scripts/infer.py)（静态核对，未执行）
+## 推荐继续阅读
+
+- 查看一步流匹配消融、多路线示范对照和真机分项结果。[作者原文 v1](https://arxiv.org/abs/2612.29037v1)
