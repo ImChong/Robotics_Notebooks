@@ -216,6 +216,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [Σ₀（哈工大深圳）：双先验驱动人形移动操作](../wiki/entities/paper-sigma0-hitsz-loco-manipulation.md) — 对照分开的交互与运动预训练，以及 64 维 SONIC 身体潜变量和 14 维手目标的部署分工。
+
 - [HEX：人形跨本体的形态感知动作专家](../wiki/entities/paper-loco-manip-161-038-hex.md) — 对照 VLM 历史缓存、本体状态预测与全身动作生成的接口。
 
 - [SomaWAM](../wiki/entities/paper-somawam.md)：以力矩着色骨架和结构化接触关系建模全身交互；只在训练时预测骨架，真机以任务进度评估。
