@@ -79,6 +79,8 @@ SONIC 原生命令保留控制器特定的执行语义；Σ-0 以几何换取跨
 
 ## 关联页面
 
+- 同名消歧：[哈工大（深圳）Σ₀](paper-sigma0-hitsz-loco-manipulation.md)（arXiv:2612.23701）分开预训手交互与身体协调先验，并经 SONIC 执行；不是本论文。
+
 - [人形全身动作跟踪](../methods/whole-body-motion-tracking.md)
 - [移动操作](../tasks/loco-manipulation.md)
 - [SONIC](nvidia-sonic.md)
