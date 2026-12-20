@@ -14,9 +14,9 @@ A robotics technology-stack knowledge base / robotics research and engineering w
 
 ## Live Demo
 
-[![Site walkthrough showing instant search, Q&A citations, graph node details, and rotating and zooming the 3D terrain](media/site-demo.gif)](https://imchong.github.io/Robotics_Notebooks/)
+[![Site walkthrough showing how to find the VLA roadmap, search the wiki, check Q&A sources, inspect a graph node and rotate and zoom the 3D terrain](media/site-demo.gif)](https://imchong.github.io/Robotics_Notebooks/)
 
-- The **home page** provides entry points for learning paths, search, and the graph. **Find a project** and **Knowledge graph** scroll to and highlight their sections. Enter keywords to find knowledge pages instantly. [Open the live site](https://imchong.github.io/Robotics_Notebooks/)
+- On the **home page**, select **Explore Gateways** to browse roadmaps by topic, company or lab. **Find a project** takes you to the search box, where you can look up wiki pages by keyword. **Knowledge graph** opens the full graph. [Open the live site](https://imchong.github.io/Robotics_Notebooks/)
 - Open **AI Knowledge Q&A** with the chat button in the bottom-right corner. Enter a question or choose a starter prompt, then expand the cited excerpts or open the source pages. The GIF shows excerpts returned by the built-in wiki search mode.
 - In the **knowledge graph**, nodes represent pages, colors identify technical communities, and edges link related pages. Hover over a node for a summary, or click it to see its connection count, related nodes, and a link to its page. Use the top toolbar to switch between **2D**, **3D Terrain (3D 地形)**, and **3D Spatial (3D 立体)**. Drag to pan in 2D or drag an empty area to orbit in 3D Terrain. Scroll to zoom. In 3D Terrain, peak height reflects node connectivity. Use **Parameters (参数)** to adjust peak height and the viewing angle. [Open the knowledge graph](https://imchong.github.io/Robotics_Notebooks/graph.html)
 
