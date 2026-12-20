@@ -9,6 +9,7 @@ original:
   - ../../sources/sites/figure-helix-models.md
   - ../../sources/blogs/figure_ai_helix_25_zero_shot_30_home_generalization.md
 related:
+  - ./patent-figure-head-neck-assembly-us20260394048a1.md
   - ./helix-25.md
   - ./humanoid-robot.md
   - ./1x-technologies.md
@@ -87,6 +88,7 @@ flowchart LR
 - [Helix 02 全身架构](./helix-02.md)：与本页互补，按独立发布物核对架构和开放范围。
 
 ## 关联页面
+- [Figure 双足机器人头颈总成申请](./patent-figure-head-neck-assembly-us20260394048a1.md)：核对相机、曲面壳体、状态灯和柔性颈罩，区分公开申请与量产规格。
 
 - [Figure 穿戴式示教数据采集申请](./patent-figure-portable-data-collection-us20260364774a1.md) — 区分上肢传感量、机器人控制目标与真机回读；勿与 Index 的众包视频混为一谈。
 - [人形机器人](./humanoid-robot.md)
