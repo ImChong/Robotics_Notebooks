@@ -587,6 +587,8 @@ op: ingest
 
 [2026-12-19] ingest | 收录 Raschka 的 LLM 架构演进文章，核对公开预览并标注付费正文缺口
 
+## [2026-12-20] ingest | sources/patents/us20260394048a1_figure_head_neck_assembly.md — 收录 Figure AI 双足机器人头颈总成申请
+
 ## [2026-12-20] ingest | sources/papers/archeone-3d-arxiv-2612-19038.md — 收录指令驱动三维定位，核对源码、模型和评测发布边界
 
 ## [2026-12-20] ingest | 收录 LoopDVR 与 COCO 参数显存延迟对照
