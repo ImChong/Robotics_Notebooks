@@ -2,7 +2,7 @@
 type: method
 tags: [agent, tools, interfaces]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-20
 summary: "为智能体访问外部程序、数据或服务定义可调用接口和结果反馈。"
 sources:
   - ../../sources/sites/method-agent-tool-use-interface-primary-20261126.md
@@ -10,6 +10,9 @@ sources:
 original:
   - ../../sources/sites/method-agent-tool-use-interface-primary-20261126.md
 related:
+  - ../entities/humanoit.md
+  - ../entities/talos-engine.md
+  - ../entities/kawaii-physics.md
   - ./agent-skill-packaging.md
   - ../entities/interoperable-context-letter.md
   - ./coding-agent-verification-loops.md
@@ -88,3 +91,7 @@ flowchart LR
 ## 推荐继续阅读
 
 - [Model Context Protocol：Tools（2025-06-18）](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)
+
+## 角色和游戏编辑器中的工具边界
+
+[Humanoit](../entities/humanoit.md) 使用本地配对与编辑权限；[Talos Engine](../entities/talos-engine.md) 将场景编辑和自测回放分开；[Kawaii Physics](../entities/kawaii-physics.md) 的工具用于编辑器调参与采样，不参与逐帧动画求解。
