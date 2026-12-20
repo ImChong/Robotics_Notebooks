@@ -3,7 +3,7 @@ type: entity
 project_id: inkling-2-mini
 tags: [foundation-model, multimodal, llm, transformer, moe, agentic, edge-ai]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-20
 project: https://thinkingmachines.ai/news/inkling-2-mini/
 weights: https://huggingface.co/thinkingmachines/Inkling-2-Mini
 related:
@@ -107,6 +107,10 @@ flowchart TD
 **原文的变量循环研究模型**在 Think Fast no-CoT 50% horizon 上从 1 pass **16 s** 增至 3 passes **37 s**，3 遍后多数任务收益趋缓；在正确回答的 GPQA Diamond 题目中，1→5 pass 的平均 CoT 从 **3,703** 缩至 **1,661 tokens**。这些实验不能拿来声称固定三遍的发布模型拥有动态循环开关，也不能证明“内部推理完全可监控”。LinuxArena 的探索性评测未发现随 loop 数增加的单调恶化规律，其具体监控模型、抽样与训练配置限制详见官方博客。
 
 **证据边界：** 没有公开机器人真机闭环、sim2real 成功率、控制频率或动作预测误差结果；上表不是 VLA/WAM 比赛成绩。跨模型的 harness/推理开关可能不同，比较需统一条件复测。
+
+## 12 月补充：Base 与可变循环检查点
+
+[Inkling 2 Mini Base](https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base) 是后训练之前的固定三遍原始权重；[可变循环研究检查点](https://huggingface.co/thinkingmachines/TML-d24-varloop-research) 是另一个权重发布。后者才是 [Raschka 的 DGX Spark 循环次数对照](./raschka-december-2026-llm-roundup.md)使用的对象：同一 4096 token 提示，vLLM 0.35.0、batch 1、禁用推测解码、生成 128 token、每档五次取中位数，1/2/3 遍分别为 68.0/48.6/37.8 token/s。不把它当作 Base 或助手版的吞吐承诺，也不把解码吞吐当任务成功率。
 
 ## 工程实践
 
