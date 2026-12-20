@@ -93,6 +93,8 @@ flowchart LR
 - 在纸上画出一条 Cascaded 管线的信息流：观测 → 未来表征 → IDM / 动作头 → 控制
 
 ### 推荐读什么
+- [DualWM](../wiki/entities/paper-dualwm.md) — 同一网络先出特征供规划，按需继续生成视频；区分它与直接输出动作的 WAM。
+- [Pelican-Sim 2.0](../wiki/entities/paper-pelican-sim-2-0.md) — 区分可组合视觉条件的视频仿真与直接输出控制的策略。
 - [Generative World Models](../wiki/methods/generative-world-models.md) · [Model-Based RL](../wiki/methods/model-based-rl.md)
 - [机器人世界模型训练闭环 taxonomy](../wiki/overview/robot-world-models-training-loop-taxonomy.md)
 - [2026 开源世界模型 11 项技术对照](../wiki/comparisons/open-source-world-models-11-2026.md) — Stage 1 的横向选型入口；区分可玩视频、可执行引擎、3D 世界资产与 latent 想象模型，避免把视觉生成当作物理控制。
@@ -276,6 +278,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [Spec-WAM](../wiki/entities/paper-spec-wam.md) — 提前生成后用当期反馈核验，将块间复用和块内去噪加速分开。
 - [MatNWM](../wiki/entities/paper-matnwm.md) — 导航世界模型的候选筛选案例：平均少步推演代价而非追求画面清晰度；不直接预测机器人动作。
 
 - [Φ-WAM：控制相关潜在转移与证据门控](../wiki/entities/paper-phi-wam.md) — 预测未来残差不取代当前观测；门值是预测一致性信号，强相机扰动和执行时延需独立验收。

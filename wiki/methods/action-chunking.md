@@ -261,6 +261,8 @@ ACT 评测中开启 temporal_agg 时每步查询策略并重叠融合。同时�
 
 ## 参考来源
 
+- [Spec-WAM](../entities/paper-spec-wam.md) — 提前生成后用当期反馈核验，将块间复用和块内去噪加速分开。
+
 - [sources/papers/imitation_learning.md](../../sources/papers/imitation_learning.md) — ACT / ALOHA / action chunking 的核心背景
 - [sources/papers/diffusion_and_gen.md](../../sources/papers/diffusion_and_gen.md) — 生成式动作序列与长时域输出方式
 - [sources/papers/humanoid_touch_dream.md](../../sources/papers/humanoid_touch_dream.md) — HTD 在人形接触丰富型操作中结合 action chunks 和 touch dreaming

@@ -222,6 +222,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [Imitative Autonomous Play](../wiki/entities/paper-imitative-autonomous-play.md) — 从小规模遥操 play 训练自动采集策略，再用真实交互训练动力学模型。
 - [ESEnv-2k：房间级文本生成仿真环境](../wiki/entities/dataset-esenv-2k.md) — 用同类型场景的不同 USDZ 变体检查布局与资产泛化；首批场景包不等于带动作标签的训练轨迹。
 - [训练数据从哪里来](../wiki/concepts/training-data-supervision-across-stack.md) — 语言模型数据工程的对照阅读：将候选生成、独立验收与留出评估分离；实验配方不直接迁移到机器人。
 - [Ego2Wrist](../wiki/entities/paper-ego2wrist.md) — 头戴视频到双腕视频与 HCC 筛选：验证合成视觉增量，同时保留真实数据流；尚无下游策略结果。

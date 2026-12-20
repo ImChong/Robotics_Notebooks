@@ -129,6 +129,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [WISP](../wiki/entities/paper-wisp-weight-space-programming.md) — 对照直接写小网络权重与逐拍查询 VLM：触觉闭环保留在本地。
 - [Fan Shi：仿真回归（IEEE RAS TCOptRob）](../wiki/entities/talk-fan-shi-simulation-is-back-tcoptrob-2026.md) — 分开看衣物接触保真、部署时 MPPI 修正，以及置信度门控进度奖励。
 - [FBI](../wiki/entities/paper-sa-2508-14441-fbi-learning-dexterous-in-hand-manipulation-with.md) — 用点云场景流估计密集接触，和实测触觉输入做对照。
 - [VLA-Touch](../wiki/entities/paper-sa-2507-17294-vla-touch-enhancing-vision-language-action-model.md) — 分别用触觉描述修正高层计划、用插值控制修正低层动作。

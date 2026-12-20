@@ -590,6 +590,12 @@ sequenceDiagram
 
 ## 参考来源
 
+- [EgoCraft](../entities/paper-egocraft.md) — 将人类第一视角视频按动作、视觉动力学和具身问答监督路由。
+
+- [ARISE](../entities/paper-arise-stage-structured-skill-tree.md) — 在执行前用分阶段技能树审阅并改写冻结策略提议的末端轨迹。
+
+- [ActAlign](../entities/paper-actalign.md) — 动作嵌入重建补充表征监督，特别关注相机和起始状态变化。
+
 - [Physical Intelligence 官网技术文章索引](../../sources/sites/pi-website-technical-articles.md) — π₀ 至 π₀.₇ 的官方博客：动作表示、分层指令、知识隔离、实时执行、经验 RL、人视频迁移与伙伴部署。
 
 - [wechat_pinkrobot_vla_evolution_hierarchical_2026-09-17.md](../../sources/blogs/wechat_pinkrobot_vla_evolution_hierarchical_2026-09-17.md) — PinkRobot：VLA 从动作 token 到分层具身智能体的演进综述

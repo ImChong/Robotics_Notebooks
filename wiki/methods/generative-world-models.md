@@ -560,6 +560,10 @@ sequenceDiagram
 
 ## 关联页面
 
+- [DualWM](../entities/paper-dualwm.md) — 同一网络先出特征供规划，按需继续生成视频；区分它与直接输出动作的 WAM。
+
+- [Pelican-Sim 2.0](../entities/paper-pelican-sim-2-0.md) — 区分可组合视觉条件的视频仿真与直接输出控制的策略。
+
 - [SAGE-DEXMAN：用三维点流和手部运动学约束灵巧手 WAM](../entities/paper-sage-dexman.md)
 
 - [ROLL-JEPA：分段潜空间预测训练操作策略](../entities/project-roll-jepa.md)

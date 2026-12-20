@@ -182,6 +182,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [EgoCraft](../wiki/entities/paper-egocraft.md) — 将人类第一视角视频按动作、视觉动力学和具身问答监督路由。
+- [ActAlign](../wiki/entities/paper-actalign.md) — 动作嵌入重建补充表征监督，特别关注相机和起始状态变化。
 - [MiDiVLA](../wiki/entities/paper-midivla.md) — 多尺度潜动作学习，最粗层监督策略预训练；与机器人动作微调分开。
 
 - [SuGA](../wiki/entities/paper-suga.md) — 多任务后训练先定位哪类去噪阶段、哪些模块冲突，再决定采样和梯度路由。
