@@ -5,7 +5,7 @@ code: https://github.com/voyager-so/physika
 repository_owner: voyager-so
 status: complete
 updated: 2026-12-20
-tags: [software, 3d, game-development]
+tags: [repo, software, 3d, game-development]
 summary: "把 Blender 刚体场景送给独立 Jolt 进程求解，再装回 Blender 动画和缓存。"
 original:
   - ../../sources/repos/physika.md

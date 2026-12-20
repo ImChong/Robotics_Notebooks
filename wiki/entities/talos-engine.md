@@ -2,6 +2,7 @@
 type: entity
 project_id: talos-engine
 project: https://talosengine.ai/
+institutions: [cadarn]
 status: complete
 updated: 2026-12-20
 tags: [software, 3d, game-development]

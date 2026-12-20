@@ -5,7 +5,7 @@ code: https://github.com/azakhary/humanoit
 repository_owner: azakhary
 status: complete
 updated: 2026-12-20
-tags: [software, 3d, game-development]
+tags: [repo, software, 3d, game-development]
 summary: "在浏览器编辑角色形体、头发、衣物和动画，通过本地 MCP 把部分编辑操作交给代理。"
 original:
   - ../../sources/repos/humanoit.md

@@ -1,6 +1,7 @@
 # Talos Engine 官方资料
 
 - **官方入口：** https://talosengine.ai/
+- **运营方：** [Cadarn Inc.](https://talosengine.ai/beta-terms/) 运营 Talos Engine 测试计划；条款说明引擎由其许可方拥有。
 - **版本与范围：** 文档 0.8；Windows x64 编辑器，邀请制测试；引擎源码需要另外协议。
 - **核对范围：** 官方 0.8 入门、编辑器、Argus、首个行为场景、自测和回放文档，以及官网许可和测试条款；未获得引擎私有源码。
 - **通读：** 已完成

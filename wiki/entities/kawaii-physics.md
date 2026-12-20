@@ -5,7 +5,7 @@ code: https://github.com/pafuhana1213/KawaiiPhysics
 repository_owner: pafuhana1213
 status: complete
 updated: 2026-12-20
-tags: [software, 3d, game-development]
+tags: [repo, software, 3d, game-development]
 summary: "在 Unreal AnimGraph 中给头发、衣物等骨骼加次级摆动；另有编辑器工具用于参数修改、巡视和测试。"
 original:
   - ../../sources/repos/kawaii-physics.md

@@ -5,7 +5,7 @@ code: https://github.com/ycwdjb599-hub/anime-character-studio
 repository_owner: ycwdjb599-hub
 status: complete
 updated: 2026-12-20
-tags: [software, 3d, game-development]
+tags: [repo, software, 3d, game-development]
 summary: "让编码助手以 Blender 脚本构建角色草模，再用多视角渲染、用户反馈和回滚反复修形。"
 original:
   - ../../sources/repos/anime-character-studio.md
