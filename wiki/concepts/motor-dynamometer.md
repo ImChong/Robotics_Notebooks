@@ -7,6 +7,7 @@ original:
   - ../../sources/sites/magtrol_dynamometer_manuals.md
   - ../../sources/repos/odrive_based_electric_motor_dynamometer.md
 related:
+  - ../methods/robot-joint-nvh-testing.md
   - ./motor-torque-speed-curve.md
   - ./motor-torque-current-curve.md
   - ../overview/motor-design-workflow.md
@@ -125,6 +126,8 @@ flowchart TB
 | 标准正文未入库 | 本页映射公开元数据与厂商清单；执行试验须购买/查阅 GB/T、IEC 全文 |
 
 ## 关联页面
+
+- [旋转关节 NVH 台架测试](../methods/robot-joint-nvh-testing.md)：从测功机负载扩展到同步声压、壳体振动、转速及电流采集；将负载机背景与被测模组分开。
 
 - [电机转矩-转速曲线（TN 曲线）](./motor-torque-speed-curve.md)
 - [电机转矩-电流曲线（TI 曲线）](./motor-torque-current-curve.md)
