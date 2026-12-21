@@ -1,6 +1,8 @@
 ---
 
 type: entity
+project: https://tonyzhaozh.github.io/aloha/
+code: https://github.com/tonyzhaozh/aloha
 status: complete
 title: ALOHA (双臂遥操作硬件)
 tags: [hardware, teleoperation, dual-arm, dataset-collection, deepmind, stanford, google]

@@ -13,6 +13,7 @@ from xml.sax.saxutils import escape
 
 import yaml
 from build_search_index import generate_search_index
+from detail_resources import PREFIX, with_resource_links
 from search_indexing import parse_frontmatter, strip_frontmatter
 from utils.markdown import (
     extract_internal_links,
@@ -790,12 +791,15 @@ def build_item(path: Path) -> dict[str, Any]:
     fm = parse_frontmatter(text)
     body_text = strip_frontmatter(text)
     title = extract_title(body_text, path.stem)
+    content = extract_body_markdown(body_text)
+    if path.relative_to(ROOT).parts[0] != "roadmap":
+        content = with_resource_links(path, fm, content, ROOT)
     item: dict[str, Any] = {
         "id": path_to_id(path, ROOT),
         "title": title,
         "path": rel(path),
         "summary": extract_summary(body_text, fm),
-        "content_markdown": extract_body_markdown(body_text),
+        "content_markdown": content,
         "tags": infer_tags(path, title, text),
         "related": collect_markdown_links(text, path),
         "source_links": collect_reference_sources(body_text, path),
@@ -1247,6 +1251,9 @@ def generate_sitemap(items: List[Dict], base_url: str = BASE_URL) -> str:
 def main() -> None:
     items = [build_item(p) for p in collect_paths()]
     attach_paper_notebook_links(items)
+    details = [item for item in items if item["type"] != "roadmap_page"]
+    linked = sum(item["content_markdown"].startswith(PREFIX) for item in details)
+    print(f"Primary resources on {linked}/{len(details)} detail pages (excluding roadmaps)")
     site_payload = build_site_data(items)
 
     write_page_exports(site_payload, EXPORTS_DIR, mirror_dirs=(DOCS_EXPORT_DIR,))

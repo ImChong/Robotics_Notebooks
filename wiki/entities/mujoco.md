@@ -1,5 +1,8 @@
 ---
 type: entity
+project: https://mujoco.org/
+code: https://github.com/google-deepmind/mujoco
+docs: https://mujoco.readthedocs.io/en/stable/overview.html
 tags:
 - software
 - simulation

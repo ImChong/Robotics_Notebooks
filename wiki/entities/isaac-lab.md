@@ -1,5 +1,7 @@
 ---
 type: entity
+code: https://github.com/isaac-sim/IsaacLab
+docs: https://isaac-sim.github.io/IsaacLab/v2.1.0/
 tags:
 - entity
 - simulator

@@ -61,6 +61,8 @@ def _frontmatter(page_type: str, title: str, dataset: bool = False) -> str:
         "status: draft\n"
         f"updated: {today}\n"
         f'summary: "TODO：一句话概括「{title}」是什么、为什么重要。"\n'
+        "# 仅填已核对的一手资源，导出自动生成正文首行「相关链接」。\n"
+        "# project / arxiv（编号加引号）/ code / docs / dataset / weights / tutorial\n"
         "related:\n"
         "  - ../TODO/related-page.md\n"
         "sources:\n"
@@ -82,7 +84,7 @@ _TAIL_BLOCK = (
     "## 参考来源\n\n"
     "- [TODO 来源标题](../../sources/TODO/source.md)\n\n"
     "## 推荐继续阅读\n\n"
-    "- [TODO 外部资料标题](https://example.com)\n"
+    "- TODO 按需列出已核对的外部参考资料\n"
 )
 
 
@@ -219,14 +221,7 @@ def build_skeleton(page_type: str, title: str, dataset: bool = False, paper: boo
     if dataset:
         return _frontmatter(page_type, title, dataset=True) + "\n" + _body_dataset(title)
     if paper:
-        fm = _frontmatter(page_type, title)
-        # 论文页默认补 arxiv 占位，便于过 paper 元数据巡检
-        fm = fm.replace(
-            "status: draft\n",
-            'status: draft\narxiv: "TODO"\n',
-            1,
-        )
-        return fm + "\n" + _body_paper(title)
+        return _frontmatter(page_type, title) + "\n" + _body_paper(title)
     body = _body_query(title) if page_type == "query" else _body_standard(title)
     return _frontmatter(page_type, title) + "\n" + body
 

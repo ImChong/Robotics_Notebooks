@@ -35,7 +35,7 @@ related:
   - ./paper-notebook-egomi-learning-active-vision-and-whole-body-mani.md
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
 papers:
-  - 2610.18950
+  - '2610.18950'
 ---
 
 # λ₀ / HumanVerse-500 / OpenLambda

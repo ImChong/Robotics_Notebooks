@@ -2669,6 +2669,44 @@ button.home-wiki-heatmap-cell.is-active {
 .detail-markdown-body .detail-code-block {
   margin: 0 0 1em;
 }
+/* The resource group wraps as a unit when it fits. Dots sit in the gap,
+   clipped at the start of each new line. Link labels never break in half. */
+.detail-markdown-body .related-resources {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: .2em;
+  padding-bottom: .8em;
+  border-bottom: 1px solid var(--border);
+}
+.related-resources[lang="en"] {
+  column-gap: .65em;
+}
+.related-resources > span {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.4em;
+  overflow: clip;
+}
+.related-resources a {
+  position: relative;
+  white-space: nowrap;
+  font-weight: 500;
+  outline-offset: -1px;
+}
+.related-resources a::before {
+  content: '·';
+  width: 1.4em;
+  position: absolute;
+  right: 100%;
+  text-align: center;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+@media (max-width: 580px) {
+  .related-resources a { line-height: 2.25; }
+  .detail-markdown-body .related-resources { padding-bottom: .65em; }
+}
 .detail-markdown-body .mermaid {
   text-align: center;
   margin: 1.5rem 0;
