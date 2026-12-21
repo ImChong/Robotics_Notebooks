@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, embodied-ai, vla, world-model, benchmark, technology-map, wechat]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-21
 related:
   - ../entities/paper-curobov2-fast.md
   - ../entities/paper-halo-perceptive-humanoid-motion-sim.md
@@ -87,7 +87,7 @@ flowchart TB
 | Failure-Boundary Profiles | [paper-failure-boundary-profiles](../entities/paper-failure-boundary-profiles.md) | 已开源 |
 | STARE | [paper-stare](../entities/paper-stare.md) | 已开源 |
 | Commodity-Price Closed-Loop Evaluation | [paper-commodity-price-closed-loop-evaluation](../entities/paper-commodity-price-closed-loop-evaluation.md) | 已开源 |
-| MessyNav | [paper-messynav](../entities/paper-messynav.md) | 待发布 |
+| MessyNav | [paper-messynav](../entities/paper-messynav.md) | 原文与真机演示可读；代码待发布 |
 | VABAR | [paper-vabar-variational-automation-benchmark](../entities/paper-vabar-variational-automation-benchmark.md)（复用） | 已开源 |
 
 ## 工程实践与局限

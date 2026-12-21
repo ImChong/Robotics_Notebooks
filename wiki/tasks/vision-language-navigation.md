@@ -2,7 +2,7 @@
 type: task
 tags: [vln, navigation, embodied-ai, vision-language, matterport]
 summary: "视觉–语言导航（VLN）要求智能体在三维环境中依据自然语言指令执行一系列离散或连续动作到达目标，是连接语言理解与空间运动规划的基准任务。"
-updated: 2026-12-12
+updated: 2026-12-21
 status: complete
 related:
   - ../entities/paper-agentic-2609-27720.md
@@ -259,6 +259,8 @@ flowchart LR
 - **误区**：「只用仿真轨迹训练就能覆盖真实室内。」真实视频的引入（含自动指令生成）是为了丰富 **语言风格与行走模式**，但仍需评估在标准基准上的可迁移性。
 
 ## 与其他页面的关系
+
+- [MessyNav](../entities/paper-messynav.md)：目标给的是世界坐标，而不是路线指令；VLM 判断具体障碍能否安全移动，Nav2 和机械臂仍分工执行。适合对照只做几何绕行的导航。
 
 - **多机关系导航**：[CoRelNav](../entities/paper-agentic-2609-27720.md) 将两车的同实例证据用于核验终点关系；以任务语义和缺失观测联合分配前沿，区分仿真真值感知与双车真机示例。
 - **技术地图**：[VLN 10 篇论文技术地图](../overview/vln-10-papers-technology-map.md) — 2018–2024 代表性工作按「数据集/平台 → 算法框架」两组入口串读，贯穿减负演进线（R2R → NaVid）。
