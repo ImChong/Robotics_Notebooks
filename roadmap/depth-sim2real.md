@@ -90,6 +90,7 @@ flowchart LR
 - [Webots 的 ROS 2 闭环接入](../wiki/entities/webots.md) — 用差速小车逐层核对马达单位、消息类型、TF 与仿真时钟；连接口不等于对齐物理。
 - [System Identification](../wiki/concepts/system-identification.md)
 - [MuJoCo SysID（官方系统辨识工具箱）](../wiki/entities/mujoco-sysid.md) — Stage 1 动力学对齐实操入口：真机日志 + MjSpec + 有界最小二乘，检查惯量/阻尼/摩擦拟合与可辨识性
+- [URA 真机适配](../wiki/entities/paper-ura-humanoid.md) — 用目标机日志校准预训练世界模型，再在模型内更新动作跟踪器；与重调物理仿真器的方案对照。
 - [Implicit / Explicit 执行器建模](../wiki/concepts/implicit-explicit-actuator-modeling.md) · [Armature 建模](../wiki/concepts/armature-modeling.md)
 - [Actuator Network](../wiki/methods/actuator-network.md) — 数据驱动执行器模型
 - [MotorFit：BAM 数据采集、辨识与验证工具](../wiki/entities/motorfit.md) — Stage 1 实机记录 → 留出集评估 → MuJoCo/Newton/mjlab 单摆回放（仅 M1 torque-MIT 单摆，不等于整机模型）
