@@ -2,8 +2,9 @@
 type: entity
 tags: [repo, china-embodied-opensource, open-source, project, runtime, ros2]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-21
 related:
+  - ./agibot-link-u-os.md
   - ./agibot-aimdk-x2.md
   - ./cn-os-agibot-x2-urdf.md
   - ../overview/china-domestic-embodied-opensource-76-companies-technology-map.md
@@ -142,6 +143,8 @@ sequenceDiagram
 - 源码核对（2026-11-02）：AimRT/AimRT@a44d058，读过 README.md、src/runtime/main/main.cc、src/runtime/core/aimrt_core.cc、src/runtime/core/plugin/plugin_manager.cc、src/runtime/core/plugin/plugin_loader.cc、src/runtime/core/module/module_manager.cc、src/runtime/core/module/module_loader.cc；时序图依据以上文件，未运行代码。
 
 ## 推荐继续阅读
+
+- [灵渠 OS（Link-U OS）](./agibot-link-u-os.md)：把 AimRT 接入 A2 双足运控、仿真和产品包部署；AimRT 本身不提供这套行走策略。
 
 - [AimRT 发布说明](https://docs.aimrt.org/release_notes/index.html)
 - [AimDK X2 官方文档](https://x2-aimdk.agibot.com/zh-cn/latest/index.html)
