@@ -587,6 +587,8 @@ op: ingest
 
 [2026-12-19] ingest | 收录 Raschka 的 LLM 架构演进文章，核对公开预览并标注付费正文缺口
 
+## [2026-12-21] ingest | MAGE — 天然标尺、米制尺度估计与单图深度
+
 ## [2026-12-21] ingest | 收录 Meta Muse Glimmer 1.5 与 muse-inference
 
 ## [2026-12-20] ingest | 收录 Film World Model 动态故事世界与多机位观测
