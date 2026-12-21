@@ -227,6 +227,7 @@ flowchart LR
 ### 推荐读什么
 
 **一、独立验证与因果故障归因**
+- [Elad Gil 的 2027 AI 展望](../wiki/entities/article-elad-gil-ai-10x-2027.md) — 观点补读：将能力进步与现场部署分开，用同任务对照检查多代理协作的净收益。
 - [ARISE](../wiki/entities/paper-arise-stage-structured-skill-tree.md) — 在执行前用分阶段技能树审阅并改写冻结策略提议的末端轨迹。
 - [FormalGen](../wiki/entities/paper-formalgen.md) — 设计期验证的对照：Lean 核对机制组合，有限元检验数值，二者都不代替物理测量。
 - [Agentic Robotics 模型、技能、反馈与课程对照研究（631 配置）](../wiki/entities/paper-agentic-robotics-controlled-study.md) — 量化证明语义级 Per-skill 反馈（52% vs Per-episode 25%）与对象相对几何对自修复的关键作用，及 privileged→perception 课程陷阱。

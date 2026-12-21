@@ -2,7 +2,7 @@
 type: method
 tags: [agentic, robotics, planning]
 status: complete
-updated: 2026-12-14
+updated: 2026-12-21
 summary: "以技能契约、执行状态和限额恢复连接任务规划与机器人控制；模型提议技能，调度器和控制层分别守住执行边界。"
 sources:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
 related:
+  - ../entities/article-elad-gil-ai-10x-2027.md
   - ../entities/paper-opensauce.md
   - ../concepts/llm-robotics-control-interfaces.md
   - ../concepts/behavior-tree-vla-orchestration.md
@@ -135,6 +136,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 - [具身智能体项目索引（延伸检索）](../../sources/repos/awesome-agentic-robots-survey-index.md)
 
 ## 推荐继续阅读
+
+- [Elad Gil 的 2027 AI 展望](../entities/article-elad-gil-ai-10x-2027.md)：以观点引出多代理治理，实际部署仍按权限、失败恢复与人类接管验收。
 
 - [EmbodiedExploreGym](../entities/paper-embodied-explore-gym.md)：将主动探索、状态记忆与任务完成放在同一 UnrealZoo 回合中评测；仿真工具负责路径落地，而非由模型输出底层控制量。
 - [EmbodiedBrain](../entities/paper-embodiedbrain-3d-visual-harness.md)：让冻结的视觉语言模型在统一三维空间内主动写记忆，并通过俯视图选择可执行的导航目标。
