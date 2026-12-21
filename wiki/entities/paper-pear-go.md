@@ -66,6 +66,8 @@ flowchart TD
 
 比较上下文丢弃开关时用相同的模型目录、评测回合和生成预算。分开读取成功率、生成 token 和每轮上下文规模。
 
+**先验收环境，再跑模型。** [LIBERO-Atomic 作者数据卡](https://huggingface.co/datasets/Zigeng/LIBERO-Atomic) 发布的是 12,492 个起始状态和验收条件，不是等量动作轨迹。默认表格约 8 MB，和约 5 GB 的相机图像包分开。作者的 `examples/check_install.py` 用已知动作在 CPU 上覆盖 64 个起点，不需要模型。建议先分别核验空手与已持物两种复位：例如 `demo:libero_spatial/0/demo_6/t45` 是已经夹住碗的状态；仅恢复 `sim_state` 不够，还要恢复夹爪命令并重设臂控制器目标。原生夹爪命令 +1 表示闭合；高层 `AtomicEnv.act` 的宽度增量为正表示张开，0 表示保持，不能混用。该数据没有留出划分，2,000 条 `trial` 起点来自标准 LIBERO 评测，不应算作未见起点。本页未实际运行这项检查。
+
 ## 源码运行时序图
 
 下图静态核对了 README 的 LIBERO 快速评测路径。[评测入口](https://github.com/czg1225/PEAR-Go/blob/2b632a87d446967cde7e0c048580b73ee248971c/examples/pear_go/eval.sh) · [评测运行器](https://github.com/czg1225/PEAR-Go/blob/2b632a87d446967cde7e0c048580b73ee248971c/pear/eval/embodied.py)
@@ -99,8 +101,7 @@ sequenceDiagram
 ## 参考来源
 
 - [官方代码及评测配方](https://github.com/czg1225/PEAR-Go)
-- 作者 README 链出的 [27B LIBERO 权重](https://huggingface.co/Zigeng/PEAR-Go-27B-LIBERO) 和 [LIBERO-Atomic 数据](https://huggingface.co/datasets/Zigeng/LIBERO-Atomic)。本次未下载权重或跑数据；权重不是 RoboLab 专训版。
-
+- [27B LIBERO 权重与文件树](https://huggingface.co/Zigeng/PEAR-Go-27B-LIBERO/tree/076dae2)：两份 safetensors 合计约 55.7 GB，压低生成 token 不等于压低权重体积。模型卡标注 Apache-2.0；LIBERO-Atomic 数据卡标注 CC BY 4.0，配套代码另有许可说明。未下载权重或数据，未验证 8 GB 显卡部署。
 
 - [原文与源码核对记录](../../sources/papers/paper-pear-go.md)
 
