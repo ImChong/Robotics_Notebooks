@@ -561,6 +561,12 @@ sequenceDiagram
 
 ## 关联页面
 
+- [GAF-WAM](../entities/paper-gaf-wam.md)：让动作专家直接读取几何。
+- [Graph2Act-VLA](../entities/paper-graph2act-vla.md)：用物体关系图描述阶段目标。
+- [CoWM](../entities/paper-cowm.md)：按算力预算做动作一致的潜空间规划。
+- [SpikeWAM](../entities/paper-spikewam-closed-loop.md)：用脉冲世界动作模型高效做闭环规划。
+
+
 - [Film World Model](../entities/paper-film-world-model.md)：先执行持续的三维故事状态，再按机位观察并生成外观；区分跨镜头一致和真实接触有效性。
 
 - [DualWM](../entities/paper-dualwm.md) — 同一网络先出特征供规划，按需继续生成视频；区分它与直接输出动作的 WAM。
