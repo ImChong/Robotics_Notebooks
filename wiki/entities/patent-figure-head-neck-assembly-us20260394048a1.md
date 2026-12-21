@@ -79,6 +79,7 @@ flowchart LR
 - [机器人视觉感知](../methods/robot-visual-perception.md)：从相机防护、安装、标定到感知输入。
 - [立体匹配基础模型](../methods/stereo-matching-foundation-models.md)：相机装了两台和能输出可靠视差是两回事。
 - [小鹏颈部交叉轴推杆申请](patent-xpeng-cn120620279a-neck-cross-axis-pushrod.md)：对比颈部传动与头部封装各自处理的问题，不推断机构相同。
+- 头部相机布置可从视场覆盖、装配公差和外参可标定性评审。传感器层的相关判据见[机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)。
 
 ## 参考来源
 

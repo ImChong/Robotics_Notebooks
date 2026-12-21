@@ -2,7 +2,7 @@
 type: method
 tags: [optimization, numerical-methods, unconstrained-optimization, line-search]
 status: complete
-updated: 2026-06-23
+updated: 2026-12-21
 related:
   - ./newtons-method.md
   - ./gauss-newton.md
@@ -33,7 +33,7 @@ summary: "线搜索最速下降与阻尼牛顿法：非凸无约束 NLP 的基�
 | GD | Gradient Descent | 梯度下降，最速下降特例 |
 | GN | Gauss-Newton | 最小二乘的 Hessian 近似，类阻尼牛顿 |
 | iLQR | iterative Linear Quadratic Regulator | forward pass 常用线搜索确定步长 |
-| LM | Levenberg-Marquardt | Hessian 加阻尼 $\lambda I$ 保证下降 |
+| LM | Levenberg-Marquardt | 在最小二乘的局部模型中引入阻尼项 |
 
 ## 为什么重要
 

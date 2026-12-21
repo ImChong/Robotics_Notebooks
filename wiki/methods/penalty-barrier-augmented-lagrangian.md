@@ -2,7 +2,7 @@
 type: method
 tags: [optimization, penalty-method, barrier-method, augmented-lagrangian, constrained-optimization]
 status: complete
-updated: 2026-06-23
+updated: 2026-12-21
 related:
   - ../formalizations/kkt-conditions.md
   - ../formalizations/symmetric-cone-programming.md
@@ -45,7 +45,7 @@ summary: "罚函数、障碍法与 PHR 增广拉格朗日：将约束优化转�
 |------|--------|------|
 | **外点罚** | $\min f + \mu \|h\|^2 + \mu \|\max(g,0)\|^2$ | 实现简单；$\mu\to\infty$ 病态 |
 | **障碍（内点）** | $\min f - \mu \sum \log(-g_i)$ | 保持严格可行；需内点初值 |
-| **增广拉格朗日 PHR** | $\min f + \lambda^T h + \frac{\rho}{2}\|h\|^2$ + … | 乘子更新，收敛快；对称锥有锥投影版 |
+| **增广拉格朗日 PHR** | $\min f + \lambda^T h + \frac{\rho}{2}\|h\|^2$ + … | 用等式残差更新乘子。对称锥有对应的锥投影形式。 |
 
 ### PHR 等式约束示意
 

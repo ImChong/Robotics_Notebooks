@@ -75,6 +75,7 @@ flowchart LR
 - [测功机](../concepts/motor-dynamometer.md)：设置可复核负载。
 - [关节模组自研流程](../concepts/joint-module-self-development-workflow.md)：把安装、回差和力矩纹波纳入工况。
 - [关节模组工程师的电机设计判断](../queries/joint-module-engineer-motor-design-literacy.md)：以一致边界比较供应商方案。
+- 在电机驱动层同步记录注入电流、壳体振动和声压，以核对特定阶次的降噪效果。相关层级见[执行器驱动链选型闭环](../queries/actuator-drive-chain-selection-loop.md)。
 
 ## 参考来源
 

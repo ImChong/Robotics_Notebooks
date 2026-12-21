@@ -2,7 +2,7 @@
 type: formalization
 tags: [optimization, sensitivity, trajectory-optimization, automatic-differentiation]
 status: complete
-updated: 2026-06-23
+updated: 2026-12-21
 related:
   - ../methods/trajectory-optimization.md
   - ../methods/lqr-ilqr.md
@@ -66,13 +66,13 @@ $$
 
 ## 工程实践：函数光滑化
 
-非光滑项（如 $\|x\|_1$、max、碰撞惩罚）常用 Huber、log-barrier、softplus 光滑化后再做伴随，否则次梯度方法或 smoothing 技巧并用。
+绝对值惩罚可用 Huber 近似，正部惩罚可用 softplus 近似，再对实际使用的可微代价求梯度。对数障碍用于严格可行域内的不等式约束。
 
 ## 机制/计算流程图
 
 ```mermaid
 flowchart LR
-    A["非光滑项处理: Huber / log-barrier / softplus 光滑化"] --> B["前向 rollout: 积分 dx/dt = f(x, u) 并存轨迹 x(t)"]
+    A["非光滑惩罚项处理: Huber 或 softplus 近似"] --> B["前向 rollout: 积分 dx/dt = f(x, u) 并存轨迹 x(t)"]
     B --> C["终端边界条件: lambda(T) = dPhi/dx(T)"]
     C --> D["反向积分伴随 ODE: -dlambda/dt = dH/dx, H = L + lambda^T f"]
     D --> E["提取梯度: dJ/du = dH/du, dJ/dx0 = lambda(0)"]

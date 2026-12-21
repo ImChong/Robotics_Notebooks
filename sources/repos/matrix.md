@@ -15,7 +15,7 @@
 
 ## 开源状态
 
-- **已开源**：公开仓库（以 README 与 release 为准）。
+- 2026-12-21 复核官方 README、下载指南和自定义场景入口。公开仓库提供文档、示例和辅助工具。Linux 模拟器、引擎与机器人模型合在 Base 运行包，经 BOS 完整包或 GitHub Release 分卷分发。此前静态阅读的源码范围见上文，分发复核未运行新版模拟器。[官方仓库](https://github.com/zsibot/matrix) · [下载与校验](https://github.com/zsibot/matrix/blob/main/docs/Release_Download_CN.md)
 
 ## 对 wiki 的映射
 

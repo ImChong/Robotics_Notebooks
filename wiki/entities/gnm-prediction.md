@@ -6,7 +6,7 @@ code: https://github.com/google/GNM
 code_scope: gnm/prediction
 project_distinction: "GNM 仓库内独立发布的图像推理与拟合套件，有专用模型卡、权重和运行入口，不是 Head 几何模型的重复页面。"
 institution: Google
-tags: [perception, face-model, 3d-reconstruction, open-source, google]
+tags: [facial-landmarks, face-model, 3d-reconstruction, open-source, google]
 status: complete
 updated: 2026-12-20
 summary: "GNM Prediction 用 729 个二维关键点、单帧 GNM 参数回归和 JAX 跨帧拟合，从单目素材重建可驱动头部网格，并可导出 68 个 Android OpenXR 表情通道。"

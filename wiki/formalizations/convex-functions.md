@@ -2,7 +2,7 @@
 type: formalization
 tags: [optimization, convex-optimization, numerical-methods, foundational]
 status: complete
-updated: 2026-06-23
+updated: 2026-12-21
 related:
   - ./kkt-conditions.md
   - ./quadratic-programming.md
@@ -20,7 +20,7 @@ summary: "凸集与凸函数：机器人 QP/MPC/TrajOpt 中「可解、可证、
 
 ## 一句话定义
 
-> 若 $f(\alpha x + (1-\alpha)y) \le \alpha f(x) + (1-\alpha)f(y)$ 对所有 $x,y$ 与 $\alpha\in[0,1]$ 成立，则 $f$ 为凸函数；机器人里「二次代价 + 线性/仿射约束」几乎总是凸问题。
+> 凸函数的定义域是凸集，且对域内任意 $x,y$ 与 $\alpha\in[0,1]$ 都满足 $f(\alpha x + (1-\alpha)y) \le \alpha f(x) + (1-\alpha)f(y)$。带仿射约束且目标 Hessian 半正定的二次规划是常见例子。
 
 ## 英文缩写速查
 
@@ -34,8 +34,8 @@ summary: "凸集与凸函数：机器人 QP/MPC/TrajOpt 中「可解、可证、
 
 ## 为什么重要
 
-- **QP / 凸 MPC 可解性**：Hessian $\succeq 0$ 时，WBC、质心 MPC 有全局最优且多项式时间可解。
-- **稳定性与唯一性**：严格凸 + 可行域有内点时，最优解唯一，热启动有效。
+- 在凸可行域上优化凸目标时，任一局部最优解都是全局最优解。
+- 严格凸目标在凸可行域上若能取得最小值，该解唯一。
 - **非凸问题的判据**：TrajOpt、NMPC 非凸时，需要凸松弛（见 [Convex Relaxation](../methods/convex-relaxation-robotics.md)）或好的初值。
 
 ## 核心原理（核心结构）
@@ -51,7 +51,7 @@ summary: "凸集与凸函数：机器人 QP/MPC/TrajOpt 中「可解、可证、
 
 ### 凸函数判别
 
-可微时：$f$ 凸 $\Leftrightarrow$ $\nabla^2 f(x) \succeq 0$ 处处成立。
+若 $f$ 在开凸域上二次可微，则它为凸函数当且仅当 $\nabla^2 f(x) \succeq 0$ 在该域处处成立。
 
 **Jensen 不等式（定义等价形式）**：
 
@@ -69,7 +69,7 @@ $$f(\alpha x + (1-\alpha) y) \le \alpha f(x) + (1-\alpha) f(y), \quad \alpha \in
 
 - **梯度** $\nabla f$：一阶下降方向
 - **Hessian** $\nabla^2 f$：曲率；[Newton](../methods/newtons-method.md) / [Gauss-Newton](../methods/gauss-newton.md) 的核心
-- **强凸**：$\nabla^2 f \succ 0$ 时收敛更快、条件数更好
+- **强凸**要求存在同一个 $\mu>0$，使整个域内都有 $\nabla^2 f(x) \succeq \mu I$。
 
 ## 机器人中的典型用法
 
@@ -82,7 +82,7 @@ $$f(\alpha x + (1-\alpha) y) \le \alpha f(x) + (1-\alpha) f(y), \quad \alpha \in
 
 ## 工程实践
 
-- **一阶与二阶判别（Boyd & Vandenberghe Ch. 3 § 3.1）**：构建机器人优化代价函数时，核验目标二阶 Hessian $\nabla^2 f(x) \succeq 0$ 即可保证任意局部最优即全局最优；强凸（$\mu I \preceq \nabla^2 f$）进一步保证解唯一且条件数良性。
+- 构建机器人优化问题时，同时检查目标的凸性和可行域的凸性，再据此判断局部解是否也是全局解。[Boyd 与 Vandenberghe 第 3 章核对记录](../../sources/papers/boyd_cvxbook_ch3_convex_functions.md)
 
 ## 机制/计算流程图
 
