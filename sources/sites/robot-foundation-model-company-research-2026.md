@@ -3,7 +3,7 @@
 - **类型：** 多站点资料索引（官方博客、研究页与项目页）
 - **收录日期：** 2026-09-28
 - **索引补核：** 2026-10-05（新增四家公司索引，开放范围按下列项目归档的核查日期）
-- **范围：** 以公司路线现有 30 家公司名单为范围，归档可追踪的官方技术入口；具体模型和版本以原文为准。
+- **范围：** 以[公司路线](../../docs/company-roadmaps.json)收录的团队为范围，归档可追踪的官方技术入口；具体模型和版本以原文为准。
 - **RAI 路线增补：** 2026-10-08，研究所背景、官方事件时间和现有控制/操作/部署项目，见 [RAI 归档](./rai-institute.md)。
 - **路线增补：** 2026-10-06，复用既有 RoboParty 归档并补核 Party OS 当前入口。
 - **车企机器人部门增补：** 2026-10-09，新增小鹏机器人、小米机器人与理想汽车具身团队，复用既有论文与专利归档。
@@ -19,6 +19,7 @@
 - **敏捷机器人增补：** 2026-11-20，核对 Agility Robotics `/resources?tab=research-%2B-analysis#tab-group`（Research + Analysis 全部 7 篇，含 WEF 2026 PDF 与 4 篇 IEEE Spectrum）、Engineering Insights / Executive Perspectives、Digit 5 工程规格、CAP/RaaS 与 Nasdaq AGLT 上市公告，以及 GitHub（仅 `cassie-doc` EOL + 8 DevOps fork）与 Hugging Face（0 模型）开源核查；新建公司与 Motor Cortex WBC 实体页，见 [官网归档](./agility-robotics.md)。
 - **周日机器人增补：** 2026-12-08，核对 Sunday Robotics 官网 `/blog` 全部 6 条条目（ACT-1 零机器人数据预训练、Series B $165M/$1.15B、ACT-2 Preview 与 Solve 三元组、Memo 家庭 Beta 部署报告）、`/technology` 27-DoF 整机与 48h 飞轮规格、`/company` 2024 成立依据，以及 GitHub（`sunday-robotics` 仅 5 个运维 fork）与 HF（0 资产）开源核查；新建公司与 ACT-1 实体页，更新 ACT-2、Memo Beta 与 Solve 概念页，见 [官网归档](./sunday-robotics.md)。
 - **阿里巴巴增补：** 2026-12-11，汇总阿里巴巴集团（1999-06-28 成立，与蚂蚁集团 Robbyant 独立区分）旗下达摩院 Rynn 系列、高德 ABot/DreamX 系列、通义 Wan/Qwen-Robot 与 MNN 端侧引擎等 31 个时间线节点的开源仓、HuggingFace 权重、许可证与 arXiv 首版提交日期核查，见 [多团队入口归档](./alibaba-robotics.md)。
+- **京东探索研究院增补：** 2026-12-21，核对具身智能团队三个技术页、五篇精选论文与后续 JoyAI-RA 0.5，见[官网与日期归档](./joyai-embodied-ai.md)。
 - **说明：** 此页是原始入口索引；跨路线归纳见 [公司技术路线对照](../../wiki/comparisons/robot-foundation-model-company-paths-2026.md)。
 
 | 公司 / 团队 | 官方技术入口 | 代表性主题 / 阅读线索 | 开放程度及核查入口 |
@@ -58,6 +59,7 @@
 | 诺亦腾机器人（Noitom Robotics） | [NEAR Lab](https://noitomrobotics.com/research/)、[Tech Blog](https://noitomrobotics.com/tech-blog/)、[ModalityNet](https://modalitynet.com/) | Adam-U 联合遥操作平台、人体多模态数据、HiPHI 与人形重定向研究 | HiPHI 研究数据门控访问；PNDbotics 有部分遥操作实现，各数据和 SDK 分别核查。[官方资料归档](./noitom-robotics.md) |
 | 周日机器人 Sunday Robotics | [Blog](https://www.sunday.ai/blog)、[Technology](https://www.sunday.ai/technology)、[Company](https://www.sunday.ai/company)、[Beta Program](https://www.sunday.ai/beta-program) | Skill Capture Glove（1:1 三指手共设计）+ Skill Transform + ACT-1 / ACT-2、Solve 评测标准、Memo 27-DoF 轮式整机与 20 户家庭 Beta；[官网归档](./sunday-robotics.md) | 全栈闭源：模型权重、训练/推理代码、手套数据集与 Memo 硬件未公开；`github.com/sunday-robotics` 仅 5 个 Apache-2.0 运维 fork，`HF = 0`；成立年份 **2024**（`/company` 载 Tony Zhao 2024 退学创业，GitHub 组织创建于 2024-04-28） |
 | 阿里巴巴 Alibaba | [DAMO Academy](https://damo.alibaba.com/)、[AMAP-CVLab](https://github.com/amap-cvlab)、[AMAP-ML](https://github.com/AMAP-ML)、[QwenLM](https://github.com/QwenLM)、[alibaba/MNN](https://github.com/alibaba/MNN) | 达摩院 Rynn（`WorldVLA`、`RynnVLA-002`、`RynnUnify`、`RynnWorld-*`）、高德 `ABot` / `DreamX-World`、通义 `Wan` / `Qwen-Robot`、端侧引擎 `MNN` 与 `EgoAlign`/`λ₀`；[多团队入口归档](./alibaba-robotics.md) | 多团队分别开放：主流仓库（`RynnUnify`、`RynnWorld-Latent`、`DreamX-World`、`Qwen-Robot*`、`MNN` 等）公开代码与 HF 权重，`ABot-AgentOS` 未开源，个别仓缺根目录 `LICENSE` 或含 `# placeholder` 占位权重；公司成立年份 **1999**（官网 `1999-06-28`） |
+| 京东探索研究院 JoyAI | [Embodied AI](https://research.joyai.com/team/embodied-ai) | EgoLive 数据、JoyAI-Sim 仿真评测、JoyAI-RA 操作模型与两项视觉语言导航研究 | [数据商城需登录](./egolive.md)，仿真示例依赖云资产，模型和导航实现逐项见[开放范围](./joyai-embodied-ai.md) |
 
 ## 核查边界
 

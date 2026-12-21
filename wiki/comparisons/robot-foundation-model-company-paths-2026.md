@@ -2,7 +2,7 @@
 type: comparison
 tags: [embodied-ai, vla, world-action-model, humanoid, whole-body-control, sim2real]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-21
 related:
   - ../entities/robotera.md
   - ../entities/rai-institute.md
@@ -29,6 +29,7 @@ related:
   - ../entities/agility-wbc-foundation-model.md
   - ../entities/sunday-robotics.md
   - ../entities/alibaba.md
+  - ../entities/joyai.md
   - ./autonomous-driving-embodied-intelligence-2013-2026.md
 original:
   - ../../sources/papers/gr00t_n1_reading_arxiv_2503_14734_company_paths.md
@@ -55,6 +56,7 @@ sources:
   - ../../sources/sites/agility-robotics.md
   - ../../sources/sites/sunday-robotics.md
   - ../../sources/sites/alibaba-robotics.md
+  - ../../sources/sites/joyai-embodied-ai.md
 summary: "按世界/动作基础模型、通用人形整机、强全身控制三种阅读视角，对照多家团队的公开技术路线与复现边界。"
 ---
 
@@ -165,6 +167,7 @@ flowchart TB
 | [Agility Robotics 敏捷机器人](../entities/agility-robotics.md) | ○ | ● | ● | Digit 1–5 整机与[硬件第一性](../entities/paper-physical-ai-mechanical-hardware.md)、[WBC Motor Cortex & Isaac Lab Sim2Real](../entities/agility-wbc-foundation-model.md)、Cognition/Skills/Controls 三层栈、IGX Thor + Halos 协作安全与 CAP/RaaS |
 | [Sunday Robotics 周日机器人](../entities/sunday-robotics.md) | ● | ○ |  | [ACT-1](../entities/sunday-robotics-act1.md)（1:1 Skill Capture Glove + Skill Transform）、[ACT-2](../entities/sunday-robotics-act2.md)、[Solve 标准](../concepts/robotics-solve-standard.md)、Memo 27-DoF 轮式整机与[家庭 Beta](../entities/sunday-memo-home-beta.md) |
 | [阿里巴巴（Alibaba）](../entities/alibaba.md) | ● |  | ○ | 达摩院 Rynn 系列（`WorldVLA`、`RynnVLA-002`、`RynnUnify`、`RynnWorld-Latent`）、高德 `ABot`/`DreamX-World`、通义 `Wan`/`Qwen-Robot`、端侧引擎 `MNN` 与 `EgoAlign`/`λ₀` 第一视角人机对齐与全身预训练（与蚂蚁集团 Robbyant 独立建档） |
+| [京东探索研究院（JoyAI）](../entities/joyai.md) | ● |  |  | [EgoLive](../entities/paper-ego-02-egolive.md) 记录人类示范，[JoyAI-Sim](../entities/paper-joyai-sim.md) 检查轨迹与筛选策略，[JoyAI-RA 0.5](../entities/paper-joyai-ra-05.md) 同时利用视频动态与动作标签。仿真案例聚焦桌面操作。 |
 
 NVIDIA 的 ○ 对应 Cosmos 世界生成；Light Origins 的 ○ 对应 Light-O1 的视觉语言动作预训练（见[来源索引](../../sources/sites/robot-foundation-model-company-research-2026.md)）；德塔智能的 ○ 对应 Δ₀ 全身控制器的人体动作跟踪训练与 real-to-sim-to-real 评测（见 [deltai.com 归档](../../sources/sites/deltai-com.md)）；Reward AI 的 ○ 对应 OM-1 与仿真 RL 训练的异步高频控制层跨工业臂 / 人形部署（见 [rewardai.com 归档](../../sources/sites/rewardai.md)）；Symbiosis 的 ● 对应 DPC 对「VLA/WAM → 冻结全身跟踪器」接口的替代主张，○ 对应 DriftDistill 闭环恢复蒸馏（见 [DPC 项目页归档](../../sources/sites/symbiosis-robotics-dpc.md)）。千寻智能（Spirit AI）的 ① 对应 Diverse Collection、Spirit-v1.5 / 闭源 Spirit v1.6（VLA + 世界模型）与 Legato / Emergent Transfer / VGE 等基础模型研究，② 的 ○ 对应 Moz1 / Moz2 全力控轮式人形、`MozRobot SDK`、STO 安全阻抗控制、Agent 模糊指令翻译及 OpenHLM 全身 VLA（另注：uDAS 数据金字塔与 v1.6 模型闭源，RoboArena 2026 年 6–8 月登顶与榜单改版撤榜口径见[官网归档](../../sources/sites/spirit-ai.md)）。
 
@@ -251,6 +254,7 @@ Sunday Robotics（2024 年成立，见 `/company` 载 Tony Zhao 2024 年退学�
 | Agility Robotics | ❌ | ❌ | ❌ | 现役 Digit 控制、[`Motor Cortex` WBC](../entities/agility-wbc-foundation-model.md) 与 Agility Arc 均闭源；[`github.com/agilityrobotics`](https://github.com/agilityrobotics) 9 个公开仓中仅 `cassie-doc`（61★，已标注 End of Life 文档仓）与机器人相关，其余均为 CI/DevOps fork；`HF Models = 0`（[核查](../../sources/sites/agility-robotics.md)） |
 | Sunday Robotics | ❌ | ❌ | ❌ | ACT-1/ACT-2 模型、Skill Capture Glove / Skill Transform、手套数据与 Memo 硬件全栈闭源；`github.com/sunday-robotics` 仅 5 个 0★ Apache-2.0 基础设施 fork（`uvloop` 等）；`HF = 0`（[核查](../../sources/sites/sunday-robotics.md)） |
 | 阿里巴巴（Alibaba） | 🟡 | 🟡 | 🟡 | 多团队分别开放：`Wan`、`RynnVLA-002`、`RynnUnify`、`RynnWorld-Latent`、`DreamX-World 1.0`、`ABot-PhysWorld`、`Qwen-Robot*` 与 `MNN` 提供公开代码/权重，`ABot-AgentOS` 等未开源，部分仓缺少根目录 `LICENSE` 或含 `# placeholder` 占位权重（[核查](../../sources/sites/alibaba-robotics.md)） |
+| 京东探索研究院（JoyAI） | ❌ | ❌ | ❓ | EgoLive 的商城入口需登录，下载范围和许可待核实。JoyAI-Sim 提供云端评测示例，未见工具链完整源码或 JoyAI-RA 权重。两项导航研究的发布情况见[逐项核对](../../sources/sites/joyai-embodied-ai.md)。 |
 
 > ✅/🟡 只表示“存在公开入口”，不代表完整训练配方可复现；本表于 2026-10-05 补核薄弱项目，其余沿用各页注明日期的归档；公司有任一公开资产不表示所有版本均开放。
 
@@ -314,8 +318,11 @@ flowchart LR
 - [敏捷机器人（Agility Robotics）](../entities/agility-robotics.md) 与 [Agility WBC Foundation Model](../entities/agility-wbc-foundation-model.md) — 机械动力学第一性、Isaac Lab 闭链 Sim2Real、`<1M` LSTM Motor Cortex、IGX Thor + Halos 协作安全与 CAP/RaaS 商用闭环
 - [周日机器人（Sunday Robotics）](../entities/sunday-robotics.md) — 1:1 Skill Capture Glove 零遥操作数据飞轮、ACT-1/ACT-2、Solve 评测标准与 20 户真实家庭 Beta 部署
 - [阿里巴巴（Alibaba）](../entities/alibaba.md) — 达摩院 Rynn 系列、高德 ABot/DreamX 系列、通义 Wan/Qwen-Robot 与 MNN 端侧栈的多团队世界/动作基础模型全谱
+- [京东探索研究院（JoyAI）](../entities/joyai.md) — 比较人类动作标注、机器人轨迹筛选和真机评测各能回答什么问题。
 
 ## 参考来源
+
+- [京东探索研究院具身智能团队、论文版本与资源核查](../../sources/sites/joyai-embodied-ai.md)
 
 - [Sunday Robotics 官网、技术规格与开源核查（2026-12-08）](../../sources/sites/sunday-robotics.md)
 - [阿里巴巴具身智能研究多团队入口与开源核查（2026-12-11）](../../sources/sites/alibaba-robotics.md)
@@ -341,7 +348,7 @@ flowchart LR
 - [1X Redwood 策略补核](../../sources/sites/1x-redwood-policy.md)
 - [Gemini Robotics 1.5 发布](../../sources/sites/gemini-robotics-15.md)
 
-- [30 家公司官方技术入口与开放程度索引](../../sources/sites/robot-foundation-model-company-research-2026.md)
+- [公司官方技术入口与开放程度索引](../../sources/sites/robot-foundation-model-company-research-2026.md)
 - [RoboParty Party OS 技术入口补核](../../sources/repos/party_os.md)
 - [智在无界 Research 站核查](../../sources/sites/research-beingbeyond-com.md)
 - [小鹏机器人 UniT 项目归档](../../sources/sites/xpeng-robotics-unit.md)

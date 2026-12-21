@@ -5,6 +5,8 @@ summary: "视觉–语言导航（VLN）要求智能体在三维环境中依据�
 updated: 2026-12-21
 status: complete
 related:
+  - ../entities/paper-dual-anchoring.md
+  - ../entities/paper-joint-on-off-vln.md
   - ../entities/paper-agentic-2609-27720.md
   - ../entities/paper-mcp-spatial-semantic-navigation.md
   - ../entities/paper-mosu2.md
@@ -62,6 +64,8 @@ related:
 original:
   - ../../sources/papers/vln_task_reading_arxiv_1711_07280_reading_vlntask.md
 sources:
+  - ../../sources/papers/dual-anchoring-arxiv-2604-17473.md
+  - ../../sources/papers/jop-vln-arxiv-2607-13461.md
   - ../../sources/blogs/wechat_shenlan_five_embodied_model_taxonomy.md
   - ../../sources/blogs/wechat_shenlan_vln_repro_four_paradigms_2026.md
   - ../../sources/repos/sceneverse-pp.md
@@ -229,6 +233,10 @@ flowchart LR
 
 [NavBind](../entities/paper-navbind.md) 固定同一岔路口的观测、位姿和已走历史，只换指向可行分支的指令后缀。除了四步动作是否改变，还检查对应分支的参考动作是否变得更可能。既有榜单的到站率不替代这项诊断，短窗口也不替代整回合验收。
 
+### 走错路口时，如何定位原因
+
+如果智能体在正确路线上提前转弯，可用 [Dual-Anchoring](../entities/paper-dual-anchoring.md) 的两个信号检查它认为已完成的指令和最近经过的地标。如果已经走偏，原示范可能没有覆盖当前视角。[JOP-VLN](../entities/paper-joint-on-off-vln.md) 回放策略实际走过的状态，让专家重新标动作，再选取模型最不确定的样本探索。评测时可分开统计首次偏航和偏航后恢复。
+
 ## 核心原理
 
 > 以下内容主要来自 R2R 原文通读（[归档](../../sources/papers/vln_task_reading_arxiv_1711_07280_reading_vlntask.md)），其后各代方法在此任务定义上演进。
@@ -285,6 +293,8 @@ flowchart LR
 - **动态社会 token streaming VLN**：[SPARK-VLN](../entities/paper-spark-vln.md) — 隐状态流 + flow 快规划器；Idealized/Realistic 人中心基准；未开源（arXiv:2607.16806）。
 
 ## 参考来源
+
+- [Dual-Anchoring 论文及补充材料](../../sources/papers/dual-anchoring-arxiv-2604-17473.md) · [JOP-VLN 训练与消融](../../sources/papers/jop-vln-arxiv-2607-13461.md)
 
 - [深蓝具身智能：VLN 四范式新手复现推荐](../../sources/blogs/wechat_shenlan_vln_repro_four_paradigms_2026.md) — Habitat/R2R 可跑通开源栈策展
 - [WorldVLN 论文摘录（arXiv:2605.15964）](../../sources/papers/worldvln_arxiv_2605_15964.md) — 空中 VLN · 自回归 WAM

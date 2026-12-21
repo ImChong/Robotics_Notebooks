@@ -2,7 +2,7 @@
 type: overview
 tags: [egocentric, ego-survey, category-hub, data-collection, dataset]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-21
 summary: "Ego 9 篇专题 · 01 数据采集（2 篇）— 机器人数据贵，Ego 让人类成为分布式采集者；核心是把「日常第一视角」做成可过滤、可规模化的训练素材。旁路对照：Ego4D、Ego-OSCAR/Stereo-550、EgoVerse、EgoWorld-100W、RekaDaily-10k、RekaCS2-10k、Unidata Pico 4 Ultra 量产采集与 Macrodata 度量手轨迹配方。"
 related:
   - ./ego-9-papers-technology-map.md
@@ -25,6 +25,7 @@ related:
   - ../entities/paper-vbot-exo2ego-policy.md
   - ../entities/paper-humancoin-human-intent-egocentric-manipulation.md
 sources:
+  - ../../sources/papers/ego_survey_02_egolive.md
   - ../../sources/papers/humancoin_human_intent_egocentric_manipulation_arxiv_2611_26434.md
   - ../../sources/sites/maxinsights-official.md
   - ../../sources/blogs/maxinsights-beyond-1m-hours-physical-ai-data.md
@@ -59,6 +60,8 @@ original:
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
 | Ego | Egocentric Vision | 第一人称视角感知与控制 |
+| IMU | Inertial Measurement Unit | 惯性测量单元，辅助估计头戴相机的运动 |
+| SLAM | Simultaneous Localization and Mapping | 同步定位与建图，EgoLive 用双目与惯性信号估计相机轨迹 |
 
 ## 为什么重要
 
@@ -121,6 +124,8 @@ flowchart LR
 - [TSING-EGO PRO](../entities/tsing-ego-pro.md) — 清研精准面向工业操作的第一视角采集方案；详细参数仍需核实
 
 ## 参考来源
+
+- [EgoLive 采集、自动标注和精度实验](../../sources/papers/ego_survey_02_egolive.md)
 
 - [HumanCOIN 论文原文归档](../../sources/papers/humancoin_human_intent_egocentric_manipulation_arxiv_2611_26434.md)
 

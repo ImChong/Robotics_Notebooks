@@ -93,6 +93,7 @@ flowchart LR
 - [数据手套 vs 视觉遥操作](../wiki/comparisons/data-gloves-vs-vision-teleop.md) — 灵巧采集的选型对照
 - [Xbotics 第9讲：操作数据闭环](../wiki/entities/xbotics-handbook-lecture-09.md) — 从 SO-101 遥操作到 LeRobot episode 及回放质检。
 - [EgoScale](../wiki/methods/egoscale.md) · [EgoMimic](../wiki/entities/paper-ego-03-egomimic.md) — 第一视角人视频作为可缩放监督源
+- [EgoLive](../wiki/entities/paper-ego-02-egolive.md) — 从头戴双目和惯性时间戳追到手部轨迹与子任务指令，分别验收深度误差和语义标注。
 - [机器人训练数据市场：2027 展望](../wiki/comparisons/robotics-training-data-market-2027.md) — 从访谈价格、设备证据到试采验收，明确有效小时和闭环收益。
 - [机器人数据市场：独立经纪人的观察](../wiki/entities/thedataasset-robotics-data-market.md) — 六类采集信号阶梯、地区供给饱和度、五层供给网络与六步履约验收对照。
 - [Panthera-HT 六轴主从遥操平台](../wiki/entities/cn-os-panthera-ht-main.md) — Stage 1 的硬件与 LeRobot 数据采集实例，可观察关节/相机时间对齐与有效样本率
@@ -267,6 +268,7 @@ flowchart LR
 **方向 A：混合配比是配方问题，不是加总问题**
 - [机器人策略到底需要多少数据？（Voxel51 综述）](../wiki/overview/voxel51-robot-policy-training-data.md) — 把数据预算拆解为场景覆盖、关键动作质量、失败恢复与留出闭环收益，而非用总小时数预测成功率
 - 五层金字塔的取点即配方：[Data Pyramid](../wiki/entities/paper-data-pyramid-embodied-manipulation.md) 从数据配方视角分析具身脑 / VLA / WAM 三类基础模型，说明同一批数据对不同模型族的价值并不相同
+- [京东 JoyAI 具身智能团队](../wiki/entities/joyai.md) — 按采集、仿真筛选、策略训练对照同一团队的报告，区分数据集发布规模和模型实际使用的训练规模。
 - 跨形态混合训练常优于单一形态，且**多样性往往比单任务高精度更重要**（[Embodied Scaling Laws](../wiki/concepts/embodied-scaling-laws.md) 核心观察 1–2）；但混合比例本身是超参，需要自己的消融
 
 **方向 B：缩放曲线怎么读（也怎么被误读）**

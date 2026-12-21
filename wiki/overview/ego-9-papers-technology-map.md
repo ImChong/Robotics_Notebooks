@@ -2,7 +2,7 @@
 type: overview
 tags: [egocentric, ego, data-collection, imitation-learning, world-models, survey, embodied-ai]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-21
 related:
   - ./ego-category-01-data-collection.md
   - ./ego-category-02-human-to-robot.md
@@ -19,6 +19,7 @@ related:
 original:
   - ../../sources/blogs/wechat_ego_9_papers_reading_ego9tm.md
 sources:
+  - ../../sources/papers/ego_survey_02_egolive.md
   - ../../sources/blogs/wechat_embodied_ai_lab_ego_9_papers_survey.md
   - ../../sources/raw/wechat_ego_9_papers_2026-06-01.md
   - ../../sources/papers/ego_9_papers_catalog.md
@@ -101,7 +102,7 @@ flowchart TB
 | # | 工作 | 分组 | Wiki |
 |---|------|------|------|
 | 01 | AoE | 01 | [paper-ego-01-aoe](../entities/paper-ego-01-aoe.md) |
-| 02 | EgoLive | 01 | [paper-ego-02-egolive](../entities/paper-ego-02-egolive.md) |
+| 02 | EgoLive | 01 | [双目采集与标注质量评测](../entities/paper-ego-02-egolive.md) |
 | 03 | EgoMimic | 02 | [paper-ego-03-egomimic](../entities/paper-ego-03-egomimic.md) |
 | 04 | EMMA | 02 | [paper-ego-04-emma](../entities/paper-ego-04-emma.md) |
 | 05 | Gaze2Act | 02 | [paper-ego-05-gaze2act](../entities/paper-ego-05-gaze2act.md) |
@@ -140,6 +141,8 @@ flowchart TB
 - [Agent Reach](../entities/agent-reach.md) — 本文微信抓取工具链
 
 ## 参考来源
+
+- [EgoLive 采集、自动标注和精度实验](../../sources/papers/ego_survey_02_egolive.md)
 
 - [wechat_embodied_ai_lab_ego_9_papers_survey.md](../../sources/blogs/wechat_embodied_ai_lab_ego_9_papers_survey.md)
 - [wechat_ego_9_papers_2026-06-01.md](../../sources/raw/wechat_ego_9_papers_2026-06-01.md)
