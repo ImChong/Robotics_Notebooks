@@ -193,6 +193,7 @@ flowchart LR
 - 复现或静态走读 [GaP](../wiki/entities/paper-gap-graph-as-policy.md) 仓中的工作流执行器与静态类型检查思路，为你自己的操作任务画出「感知节点 → 抓取节点 → 验证节点 → 恢复子图」的有向计算图（并标明哪些节点可接入 VLA staging）。
 
 #### 推荐读什么
+- [Explicit Intelligence：预编译状态图与闭环纠偏](../wiki/entities/paper-explicit-intelligence.md) — 编码智能体在物理孪生迭代，部署时无需在线大模型；区分真机货架跨目标复用与孪生跨场景迁移。
 - [GaP（Graph-as-Policy）](../wiki/entities/paper-gap-graph-as-policy.md) — 多智能体离线将 VA 任务编译为 MORSL 类型检查计算图，经仿真排练自学习后由轻量 edge 解释器零 LLM 延迟执行；并可 staging VLA 提升成功率。
 - [ASPIRE：进化搜索与技能库蒸馏](../wiki/methods/aspire.md) — 闭环执行引擎暴露逐原语多模态 trace 供编码智能体修补，再将验证通过的程序蒸馏入可扩展技能库，实现跨任务与跨本体上下文加速。
 - [HiPhys-RSI：BEHAVIOR 2026 冠军结构化扩展 Pipeline](../wiki/entities/paper-hiphys-rsi.md) — 冻结编码智能体离线诊断并迭代修订可执行机器人 Pipeline，推理时按 policy cards 路由 Pipeline 或 VLA。
