@@ -4,7 +4,7 @@ project_id: paper-directact
 arxiv: "2612.29037"
 code: https://github.com/iPPLab/DirectAct
 status: complete
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [robotics, action-chunking, imitation-learning]
 summary: "保留高层模型提供的条件，让动作专家直接回归整块动作而不滚动去噪。"
 original: ../../sources/papers/paper-directact.md
@@ -98,6 +98,10 @@ sequenceDiagram
 - [Imitation Learning](../methods/imitation-learning.md)
 
 ## 参考来源
+
+- [作者代码与评测口径](https://github.com/iPPLab/DirectAct/blob/main/docs/RESULTS.md) · [官方 README 声明的模型](https://huggingface.co/ipplab/DirectAct) 与 [多路线数据](https://huggingface.co/datasets/ipplab/DirectAct-MultiRoute)。本次未下载权重或数据。
+- 仓库的 [许可正文](https://github.com/iPPLab/DirectAct/blob/main/LICENSE) 与 README 说明：项目贡献为 MIT，第三方代码与模型素材保留原条款，不能只靠 GitHub 许可证字段判断。
+
 
 - [原文与源码核对记录](../../sources/papers/paper-directact.md)
 

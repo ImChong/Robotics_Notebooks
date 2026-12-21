@@ -2,9 +2,10 @@
 type: entity
 project_id: paper-cook-e
 arxiv: "2612.27404"
+project: https://worv-ai.github.io/COOK-E/
 code: https://github.com/worv-ai/COOK-E
 status: complete
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [robotics, embodied-agent-benchmarking, ai-benchmark-evaluation]
 summary: "在厨房里同时检验机器人有没有完成任务，以及它有没有让人更忙、等得更久。"
 original: ../../sources/papers/paper-cook-e.md
@@ -98,6 +99,9 @@ sequenceDiagram
 - 多人任务的成功率需配合等待、贡献和团队效率来解释。参见[具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)。
 
 ## 参考来源
+
+- [项目页](https://worv-ai.github.io/COOK-E/) · [作者实现与 MIT 许可说明](https://github.com/worv-ai/COOK-E#license)
+
 
 - [原文与源码核对记录](../../sources/papers/paper-cook-e.md)
 

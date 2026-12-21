@@ -2,9 +2,10 @@
 type: entity
 project_id: paper-pear-go
 arxiv: "2612.29072"
+project: https://czg1225.github.io/PEAR-Go-Project-Page/
 code: https://github.com/czg1225/PEAR-Go
 status: complete
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [robotics, robot-agent-harness, reinforcement-learning]
 summary: "用比较容易验证成败的短子任务训练，再让同一代理串接完整操作，同时压缩跨子任务上下文。"
 original: ../../sources/papers/paper-pear-go.md
@@ -96,6 +97,10 @@ sequenceDiagram
 - [Reinforcement Learning](../methods/reinforcement-learning.md)
 
 ## 参考来源
+
+- [官方代码及评测配方](https://github.com/czg1225/PEAR-Go)
+- 作者 README 链出的 [27B LIBERO 权重](https://huggingface.co/Zigeng/PEAR-Go-27B-LIBERO) 和 [LIBERO-Atomic 数据](https://huggingface.co/datasets/Zigeng/LIBERO-Atomic)。本次未下载权重或跑数据；权重不是 RoboLab 专训版。
+
 
 - [原文与源码核对记录](../../sources/papers/paper-pear-go.md)
 
