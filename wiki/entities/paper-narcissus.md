@@ -5,7 +5,7 @@ arxiv: "2612.26114"
 project: https://jin-cao-tma.github.io/narcissus/
 tags: [paper, real-to-sim, sim2real, digital-twin, manipulation]
 status: complete
-updated: 2026-12-18
+updated: 2026-12-21
 summary: "Narcissus 从视频与已知机器人几何构建可执行孪生，分离快速物理与离线光学，再用真机日志校准接触、硬件扰动与恢复流程。"
 original: ../../sources/papers/narcissus-arxiv-2612-26114.md
 sources:
@@ -81,6 +81,8 @@ flowchart LR
 “Any-Video, Any-Robot”是框架定位，不表示任意无标定视频都足够；上游跟踪与深度估计误差会传入孪生。报告称框架开源，但项目页代码按钮当前仅链接到 Robota 的说明性仓库快照，未发现论文的可运行实现。
 
 ## 关联页面
+
+- [General Instinct UMI2Sim2Real](./general-instinct-umi2sim2real.md)：用双夹爪手持真机示范做留出接触复演，再训练并蒸馏视觉运动策略。
 
 - [Real2Sim 纵深路线](../../roadmap/depth-real2sim.md)：放在真实日志回灌和仿真到真机验收阶段。
 
