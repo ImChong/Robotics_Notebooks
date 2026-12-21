@@ -12,6 +12,7 @@ code: https://github.com/NVlabs/GR00T-WholeBodyControl
 project: https://nvlabs.github.io/GEAR-SONIC/
 summary: "SONIC 是 NVIDIA 的可规模扩展人形全身动作跟踪控制策略：将海量 MoCap 轨迹跟踪作为预训练目标并三轴扩展（网络/数据/算力），经专用编码器 + FSQ 统一 64-d 潜 token 接口接入 VR、视频、文本/音乐、交互规划与 GR00T N1.5 VLA，官方训练/部署仓为 NVlabs/GR00T-WholeBodyControl。"
 related:
+  - ./paper-hoi2roi.md
   - ../concepts/whole-body-control.md
   - ../concepts/sim2real.md
   - ../concepts/behavior-foundation-model.md
@@ -440,6 +441,8 @@ sequenceDiagram
 - **演示与论文的边界**：官网视频突出系统集成；**可重复协议、随机种子与定量对比**仍以论文与仓库 `eval_agent_trl.py` / 文档站评测脚本为准。
 
 ## 关联页面（与其他页面的关系）
+
+- [HOI2ROI](./paper-hoi2roi.md)：接近段保留原版 SONIC，并在运动潜码上加实时位移修正；近箱后切到读取物体估计的微调版。
 
 - [SuperMimic](./paper-supermimic.md) — 用可微世界模型降低动作跟踪训练成本的相关路线：在 129,514 个 BONES-SEED 训练动作上，SONIC 已发布 checkpoint 失败 179 个，SuperMimic 单卡 H100 3 h 失败 25 个、双卡 9.8 h 失败 0 个（训练动作覆盖率，非未见动作泛化；硬件与评估口径不同；arXiv:2610.28480）
 - [sim2real leaderboard 映射](./egalahad-sim2real.md) — SONIC 三个运行配置共用本项目实体
