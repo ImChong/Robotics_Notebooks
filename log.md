@@ -611,6 +611,8 @@ op: ingest
 - 复用既有 URA 论文节点，按报告与官方实验页区分留出步行迁移、同舞蹈适配、动作演示与全局/局部误差。
 - 补充 Sim2Real 路线入口及离线更新/在线控制的工程边界。
 
+## [2026-12-21] ingest | 收录 Chaser Robotics 显式智能：参数化技能、物理孪生核验与真机闭环执行
+
 ## [2026-12-21] ingest | sources/sites/joyai-embodied-ai.md — 接入京东探索研究院具身智能公司路线，串联 EgoLive、JoyAI-Sim 与两版 JoyAI-RA，补齐导航状态漂移和偏航纠正研究。数据商城需登录，云端评测示例依赖挂载资产，未见完整模型实现与权重。
 
 ## [2026-12-21] ingest | 收录 Elad Gil 的 2027 AI 展望
