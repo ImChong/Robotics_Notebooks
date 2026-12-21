@@ -63,6 +63,12 @@ flowchart LR
 
 ## 关联页面
 
+- [GrimoDex：跨本体灵巧操作的机器人使用代理](../entities/paper-grimodex.md)：区分 Bench2Dex 模拟接触与真机抓握证据。
+- [RAC-Nav：拥挤环境中的社交导航评测](../entities/paper-rac-nav.md)：验证场景时钟在代理推理等待期间是否继续。
+- [SOFT-VLA：无本体测量的软体机器人控制](../entities/paper-soft-vla.md)：软体气动环境中区分模型状态真值与相机及命令输入。
+- [GMRM：子空间感知的广义平均反射质量](../entities/paper-gmrm.md)：在任务相关子空间核验模型的反射质量。
+- [腱驱平面连续体的残差稳定动力学](../entities/paper-residual-stabilized-continuum-dynamics.md)：验证腱驱软体骨架模拟的残差与动态形状。
+
 - [POKEBOT：用手机与力探针辨识交互物性](../entities/paper-pokebot.md)
 
 - [DriveCache：驾驶视频去噪缓存](../entities/paper-drivecache.md)
