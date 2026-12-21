@@ -587,6 +587,8 @@ op: ingest
 
 [2026-12-19] ingest | 收录 Raschka 的 LLM 架构演进文章，核对公开预览并标注付费正文缺口
 
+## [2026-12-21] ingest | HOI2ROI：SONIC 潜码纠偏、缺陷感知微调与 G1 搬箱
+
 ## [2026-12-21] ingest | PMM：监督跟踪、生成器联训与平地公开实现
 
 ## [2026-12-21] ingest | AnyDive — 补 macOS Preview 5、Android 预览与数据边界
