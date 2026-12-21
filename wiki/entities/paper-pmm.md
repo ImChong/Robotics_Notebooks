@@ -2,7 +2,7 @@
 type: entity
 project_id: paper-pmm
 tags: [paper, repo, humanoid, motion-tracking, world-model, motion-generation]
-status: complete
+status: draft
 updated: 2026-12-21
 arxiv: "2612.26671"
 project: https://physicalizing.github.io/
