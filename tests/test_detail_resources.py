@@ -173,9 +173,13 @@ def test_standalone_lead_consolidates_paper_versions_but_retains_unique_context(
     body = intro + "\n\n## 一句话定义\n正文"
     actual = with_resource_links(tmp_path / ENTITY, meta, body, tmp_path)
     assert actual == f"{PREFIX} [项目主页]({SITE}) · [arXiv]({PAPER})\n\n## 一句话定义\n正文"
-    for extra in (" · [补充阅读](https://lab.org/notes)", "（版本说明）"):
-        annotated = body.replace(intro, intro + extra)
-        assert with_resource_links(tmp_path / ENTITY, meta, annotated, tmp_path).endswith(annotated)
+    annotated = body.replace(intro, intro + "（版本说明）")
+    assert with_resource_links(tmp_path / ENTITY, meta, annotated, tmp_path).endswith(annotated)
+    extra = "[补充阅读](https://lab.org/notes)"
+    mixed = with_resource_links(
+        tmp_path / ENTITY, meta, body.replace(intro, intro + " · " + extra), tmp_path
+    )
+    assert mixed.count(SITE) == 1 and mixed.endswith(extra + "\n\n## 一句话定义\n正文")
 
 
 def test_model_card_and_dataset_in_a_standalone_row(tmp_path):
@@ -195,3 +199,20 @@ def test_model_snapshot_in_archive_does_not_duplicate_model_homepage(tmp_path):
     source.write_text(f"- **通读：** 已完成\n- **项目页：** <{model}/tree/main>\n")
     meta = {"project": model, "code": model, "original": "../../sources/sites/paper-demo.md"}
     assert detail_resources(tmp_path / ENTITY, meta, "正文", tmp_path) == [("模型权重", model)]
+
+
+def test_official_benchmark_is_grouped_with_a_standalone_row(tmp_path):
+    doc = "https://hindsight.ai/oss/"
+    repo = "https://github.com/hindsightai/hindsight"
+    benchmark = "https://benchmarks.hindsight.ai/"
+    body = (
+        f"[官方仓库]({repo}) · [文档]({doc}) · "
+        f"[技术报告](https://arxiv.org/abs/2512.12818v1) · [官方评测]({benchmark})\n\n正文"
+    )
+    rendered = with_resource_links(
+        tmp_path / ENTITY, {"arxiv": "2512.12818", "code": repo}, body, tmp_path
+    )
+    assert rendered == (
+        f"{PREFIX} [arXiv](https://arxiv.org/abs/2512.12818) · [GitHub]({repo}) · "
+        f"[官方文档]({doc}) · [官方评测]({benchmark})\n\n正文"
+    )

@@ -32,6 +32,7 @@ FIELDS = {
     "数据集": ("dataset",),
     "模型权重": ("weights", "model", "models"),
     "搭建教程": ("tutorial",),
+    "官方评测": (),
     "专利原文": ("patent",),
     "原文": ("original_url",),
 }
@@ -301,6 +302,8 @@ def _entity_fields(path: Path, body: str) -> Iterator[tuple[str, str]]:
         for label, url in INTRO_LINK.findall(line):
             if label in ROLE:
                 yield ROLE[label], url
+            elif label == "官方评测" and not INTRO_LINK.sub("", line).strip(" ·"):
+                yield "官方评测", url
             elif label == "官方介绍":
                 yield "项目主页", url
             elif label.endswith("数据卡") and url.startswith("https://huggingface.co/datasets/"):
@@ -421,15 +424,10 @@ def with_resource_links(path: Path, meta: Mapping[str, object], body: str, root:
         lead,
     )
     # Some pages already have a standalone row with paper HTML/PDF variants.
-    # Keep it intact if it has any prose or a resource we did not promote.
+    # Preserve extra links and leave paragraphs with any prose untouched.
     existing = INTRO_LINK.findall(lead)
-    if (
-        existing
-        and not INTRO_LINK.sub("", lead).strip(" ·")
-        and all(repeated(url) for _, url in existing)
-    ):
-        body = rest.lstrip("\n")
-    else:
-        body = lead + sep + rest
+    if existing and not INTRO_LINK.sub("", lead).strip(" ·"):
+        lead = " · ".join(match[0] for match in INTRO_LINK.finditer(lead) if not repeated(match[2]))
+    body = lead + sep + rest if lead else rest.lstrip("\n")
     row = " · ".join(f"[{label}]({url})" for label, url in links)
     return f"{PREFIX} {row}\n\n{body}"

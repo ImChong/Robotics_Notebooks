@@ -8236,7 +8236,7 @@
     const english = {
       '项目主页': 'Project Page', '论文': 'Paper', '代码': 'Code',
       '官方文档': 'Documentation', '数据集': 'Dataset', '模型权重': 'Model Weights',
-      '搭建教程': 'Setup Guide', '专利原文': 'Patent', '原文': 'Original'
+      '搭建教程': 'Setup Guide', '官方评测': 'Benchmarks', '专利原文': 'Patent', '原文': 'Original'
     };
     const labels = anchors.map(a => a.textContent);
     function updateLanguage() {
