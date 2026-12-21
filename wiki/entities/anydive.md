@@ -50,18 +50,40 @@ flowchart TD
 
 README 的 LIBERO 示例要求执行途中说「停在物体上方，先别抓」，用腕部画面观察停在哪里；这是演示规程，不是测出的取消时延。
 
-## 工程实践
+## 源码运行时序图
 
-下面是公开入口的静态调用顺序，不是运行结果。
+以下是 `benchmarks live` 的 LIBERO / RoboDojo 浏览器控制台路径。桌面 Pilot 的本地语音暂停和 ROSWorld 的操作链不能直接套用到这条路径。
 
 ```mermaid
-flowchart TD
-  N0["场景帧进入流循环"] --> N1
-  N1["检查帧与当前指令"] --> N2
-  N2["协调器请求模型"] --> N3
-  N3["提交当前轮结果"] --> N4
-  N4["适配器输出动作"]
+sequenceDiagram
+    participant U as 浏览器麦克风
+    participant V as Realtime 转写
+    participant C as LiveConsoleServer
+    participant M as 视觉决策模型
+    participant S as 仿真适配器
+    U->>V: 连续上传 24 kHz PCM
+    V-->>U: 检出说话，只更新提示
+    Note over C,S: 此刻旧动作可能仍在执行
+    V->>C: 转写完成，调用 instruct
+    C->>C: 递增任务版本，取消上一轮模型请求
+    C->>S: 请求抢占旧动作
+    S-->>C: 流式返回画面及状态
+    C->>M: 按当前目标和画面规划
+    M-->>C: 返回带请求编号的候选动作
+    alt 任务版本与请求编号都有效
+        C->>S: 按最新状态补偿残余位移并提交动作
+    else 回复已经过时
+        C->>C: 不下发
+    end
 ```
+
+在 [转写服务](https://github.com/jd-opensource/AnyDive/blob/955dde63ef96abfda9f7be5cab69378314e5a70e/benchmarks/live/voice.py#L98-L141)，`speech_started` 只记录当前任务版本并发提示，**不是喊出第一个字就暂停**；同一版本的有效转写完成才触发 `instruct`。在 [控制台](https://github.com/jd-opensource/AnyDive/blob/955dde63ef96abfda9f7be5cab69378314e5a70e/benchmarks/live/server.py#L407-L471)，控制台更新目标、取消旧请求并调用 `preempt_action`；旧回复即使迟到也不能通过任务版本与请求编号检查。停止是请求后端抢占，不会撤销已实际执行的动作。源码检查未测得声学起点到仿真停稳的端到端时延。
+
+## 工程实践
+
+- 项目给出的桌面「本地检测说话即暂缓下一输入」、桌面播报可打断、RUA「转写完成后更换目标」不是同一时序。官方 README 在路线图仍将**自研全双工语音模型**列为开发中；已公开的是集成语音提供方的交互框架，不能据此称其模型权重已经开放。
+- 如果要测取消，分别记录发声、收到完整转写、调用抢占以及最后一次旧动作生效的时间，并用腕部画面核查；控制台模型请求和动作派发耗时不等于上述整段时延。
+- ROSWorld 的 `LO` → `LOVE` 例子是**仿真 Franka 探针操作虚拟机键盘**，追加 `VE`，不是物理机械臂部署。公开视频的双 ARX-X5 片段用于打开编辑器；不要把这两段主角混写。
 
 ### 两个客户端预览版
 
