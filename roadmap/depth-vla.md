@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 12474)
-Total output lines: 401
-
 # 视觉-语言-动作模型（VLA）
 
 **首屏导读**：
@@ -205,7 +202,75 @@ flowchart LR
 - [SALA](../wiki/entities/paper-sala-latent-actions.md) — 人类视频潜在动作的无配对语义对齐，连接机器人控制锚点与预/后训练扩展
 - [Xiaomi-Robotics-1](../wiki/entities/xiaomi-robotics-1.md) — 10 万小时 embodiment-free UMI 预训练 + 跨本体后训练，验证数据/模型规模双向可预测 scaling；`XiaomiRobotics/Xiaomi-Robotics-1`（Apache-2.0）已开源 5B 权重与评测/后训练代码，10 万小时预训练管线未公开
 - [JoyAI-RA 0.5](../wiki/entities/paper-joyai-ra-05.md) — VLWA：latent-action 隐式对齐吃无标签人视频 + 130-D 规范动作显式对齐吃可靠轨迹，双通道监督把人视频当主缩放轴；AgiBot G1 真机 seen 92.0/unseen 75.5 大幅超 π₀.₅（74.0），人视频缩放在最大测试规模仍未见饱和；确认未开源
-- [ACE-Data-0](../wiki/entities/paper-ace-data-0.md) — 真实家居双尺度同步度量 HOI/HSI（ego/exo/运动/物体/音频/触觉）；150 h 中规模高保真人类演示层，与 EgoScale/RekaDaily「拼小时」互补；HF 数据集 API 已设为公开非门…2474 tokens truncated…史记忆改善长任务中遮挡与状态歧义
+- [ACE-Data-0](../wiki/entities/paper-ace-data-0.md) — 真实家居双尺度同步度量 HOI/HSI（ego/exo/运动/物体/音频/触觉）；150 h 中规模高保真人类演示层，与 EgoScale/RekaDaily「拼小时」互补；HF 数据集 API 已设为公开非门控（`gated: false`，约 22.18 TB），README 仍留旧 Coming Soon 标记；训练代码未见
+- [RoboEdit](../wiki/entities/paper-roboedit.md) — 把人类操作 RGB 视频编辑为物理 plausible 机器人视频 + 3D hand states，自动构造 14M 帧 RoboEdit-14M（7 种本体）；编辑 SOTA + 真机 Franka 下游控制；`v4` 增补项目页 `roboedit.github.io`，仍无公开代码/数据仓
+- [Ego2Robot](../wiki/entities/paper-ego2robot.md) — 第一人称人视频经重定向 + 臂合成 + 三级质检，合成 15 形态 18,561 h 机器人数据；与真机共训提升 RoboTwin 解耦 OOD；合成管线、LeRobot 转换与 RoboTwin 评测代码已在官方仓开源，完整 18,561 h 合成数据与权重仍未公开
+- [Spirit-v1.5](../wiki/entities/cn-os-spirit-v1-5.md) — [千寻智能](../wiki/entities/spirit-ai.md)开源操作基础模型（`Qwen3-VL-4B` + 18 层 `BaseDiT`，MIT 代码 / Apache-2.0 HF 权重）；主打非脚本 Open-Ended Diverse Collection 替代 Clean Data，微调未见任务所需迭代步数减少 40% 并曾登 RoboChallenge Table30 榜首（预训练全量语料未公开）
+- [Amazon FAR-1](../wiki/entities/paper-amazon-far-1.md) — 62B 原生机器人多模态底座：快速视觉解码与 60B 离散 MoE 推理路径分工，注意本发布主要验证感知与具身理解，未公开权重/源码
+- [Physical Words (PhysWord)](../wiki/entities/paper-physical-words-latent-reasoning-manipulation.md) — NVIDIA：以原子物理动作词汇作为潜在推理语义锚点，将隐藏状态与未来观测潜在表示对齐
+- [Less Fusion, Same Action](../wiki/entities/paper-less-fusion-same-action.md) — 下游适配时仅保留浅层跨专家注意力，检验 MoT 机器人策略冗余融合裁剪后的动作保持边界
+- [Spirit v1.8（千寻智能）](../wiki/entities/spirit-v1-8.md) — 先以数据覆盖缺口、跨本体配比和训练采样优化缩放曲线，再扩大数据规模；公开 Moz1/Franka 权重及推训代码（`Spirit-AI-Tech/spirit-v1.8` MIT 已开源）
+- [GEN-1.6（Generalist AI）](../wiki/entities/generalist-gen16.md) — 聚焦提升具身基础模型预训练算力效率、动作预测精度与长上下文记忆（厂商技术报告，早期伙伴访问）
+
+### 学完输出什么
+- 能说清 VLA 数据金字塔（真机演示 / 仿真 / 人类视频 / 互联网视频）各层的作用与代价
+- 一次完整的开源 VLA 复现或消融记录
+
+---
+
+## Stage 4 部署与系统整合
+
+**论文里的成功率不等于产线上的可用性：推理延迟、任务编排与分层接口是 VLA 落地的三大工程问题。**
+
+### 前置知识
+- Stage 3 内容
+
+### 核心问题
+- 真机部署的工程问题：推理延迟、异步 action chunk 执行（Xiaomi-Robotics-0）
+- 延迟与泛化的取舍：大模型更聪明但更慢，边缘侧怎么选（延迟–泛化权衡）
+- 多技能长时程任务怎么编排：行为树 + VLA 的分工边界在哪
+- 当任务需要人形全身（搬箱、开门带行走）时，VLA 输出什么接口给低层——这是 [BFM 纵深](depth-bfm.md) Stage 4 的正题
+
+### 推荐做什么
+- 测量一个开源 VLA 在目标硬件上的端到端延迟（拍照 → 动作下发），画出延迟分解表。若瓶颈落在特定的 GPU kernel，再用 [Nsight Compute](../wiki/entities/nvidia-nsight-compute.md) 对照算力和访存指标。
+- 用行为树把 2–3 个 VLA 技能串成一个长时程任务，观察失败恢复逻辑
+
+### 推荐读什么
+
+- [PyRUA-Coder 1.0](../wiki/entities/paper-pyrua-coder.md) — 可执行代码承载动作，注释保留任务上下文；区分单轮生成与闭环耗时。
+- [MobileRUA](../wiki/entities/paper-mobilerua.md) — 用两级动作原语与地图运行移动操作；对照两套仿真协议和模型等待预算。
+
+- [具身 AI 高效可信执行综述](../wiki/entities/paper-efficient-trustworthy-embodied-execution.md) — 以动作片段交接为单位，统一测量推理、核验、共享资源与恢复后的任务节拍；同样的保障要求下再比较调度策略。
+
+- [LIBERO-PRO：评估策略对环境和指令扰动的鲁棒性](../wiki/entities/paper-agentic-2510-03827.md) — 给同一检查点增加对象、指令和布局扰动对照。
+- [Ora（Amazon FAR）](../wiki/entities/amazon-far-ora-roma.md) — 在同一自回归序列交替输出推理和双臂动作。区分 30 Hz 执行频率、每 167 ms 的动作块预算与整条任务的闭环耗时。
+- [NVIDIA Nsight Systems](../wiki/entities/nvidia-nsight-systems.md) — 对齐 CPU 与 GPU 时间线，定位拷贝、同步和推理等待；端到端时延另用设备时间戳验收。
+- [Anvil-1](../wiki/entities/anvil-rt.md) — Jetson 上的 π₀.₅ 量化推理；区分单动作块和完整闭环延迟。
+- [NVIDIA Triton Inference Server](../wiki/entities/nvidia-triton-inference-server.md) — 远端策略服务的版本、排队和实例调度；实测端到端尾延迟，本机控制环不要代交给服务。
+- [ALV](../wiki/entities/paper-alv.md) — 从全身动作接口经语言训练到视觉重规划；公开实现未覆盖完整视觉阶段。
+- [RoboHarness-RL](../wiki/entities/paper-roboharness-rl.md) — 观察任务执行框架、策略和长程评测之间的边界。
+- [Metric-VLA](../wiki/entities/paper-metric-vla.md) — RGB-D 与运动学更新物体六自由度状态，用目标残差闭合动作块执行回路。
+- [Xbotics 第12讲：VLA 微调实战](../wiki/entities/xbotics-handbook-lecture-12.md) — 结合仿真与硬件部署检查数据和模型输出，而非只看训练损失。
+- [Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness](../wiki/entities/paper-embo-harness.md) — 模型直接作为策略时，比较视觉输入、动作接口和辅助 VLA 的贡献。
+- [intrinsic-core](../wiki/entities/intrinsic-core.md) — 本地运行时、硬件抽象和工业部署接口的工程参考。
+- [Dobot Nexus](../wiki/entities/dobot-nexus.md) — 对照 π0/π0.5 训练、Artifact 导出与 14 维部署接口；不要把路线图中的 WAM 当成现有运行能力。
+- [PGX：人形长程任务的物理接地执行](../wiki/entities/paper-pgx-2611-26596.md) — 对照「单个 VLA 承担全任务」：谓词 FSM 负责阶段与恢复，WCL 负责位置精度，同权重 GR00T 咖啡任务 C0 35%→80%；源码暂无公开入口。
+- [H-VLA（关键动作→规划）](../wiki/entities/paper-h-vla.md) — 统一双臂相机坐标、关键末端目标与连续规划接口；关注相机标定和阶段间失效。
+- [Co-VLA（双臂协同 SAE/LAC）](../wiki/entities/paper-co-vla.md) — 共享/残差双臂结构加执行期修正，逐项对照 Handover 与 OOD 任务的正负增益。
+- [VLA 动作到关节力矩的执行链路](../wiki/concepts/vla-action-to-joint-torque.md) — 从模型动作反归一化、IK 与阻抗控制贯通到关节力矩与伺服电流环，核对模式、频率和安全约束。
+- [Agentic-Teacher：失败驱动 VLA 后训练](../wiki/entities/paper-agentic-teacher-2611-17394.md)：定向生成纠错演示并通过流匹配损失过滤。
+- [PEAR：仿真强化学习训练机器人原生推理模型](../wiki/entities/paper-pear-robot-use-rl.md)：记录大模型动作接口与分布式 rollout 部署前验收。
+- [Towards Agentic Robots：模型、数据、环境与 Harness 综述](../wiki/entities/paper-towards-agentic-robots-survey.md) — 固定 arXiv:2610.20442v1 的四域十七类地图；对照 VLA 执行器与工具编排、状态交接、失败恢复及分层实时控制，不是可直接部署的算法。
+- [HITCH：VLM 通过主动三维测量与全身 harness 操作 G1](../wiki/entities/paper-hitch.md) — 作为端到端 VLA 的分层接口对照：VLM 选图像点取深度、下发骨盆/躯干/手/行走/视线命令，规划器与 50 Hz 跟踪器执行；只用五个基础任务的仿真教师轨迹微调后，在**作者修改相机与指令的协议**下实现 SIMPLE 51.1%、HumanoidArena 四任务子集 42.5%，不可直接横比官方榜单。
+- [InSync：用轮级反馈对齐高层规划与低层执行](../wiki/entities/paper-insync-2612-04415.md) — 冻结 π₀.₅ 或 Cosmos3 执行器，只训练规划器；区分仿真不一致率、跨执行器迁移和双臂真机定性演示。
+- [nanoAstra：原生文本语义步与流式执行](../wiki/entities/paper-nanoastra.md) — **Stage 4 执行接口**：状态/进度 + 双臂原语，前缀续写隐藏部分推理等待；比较 paused、blocking、streaming 的不同成功率口径。
+- [ActionCodec2](../wiki/entities/paper-actioncodec2-streaming-action-tokenizer.md) — Stage 4 动作端低延迟：误差反馈量化 + Set-BPE 逐步解码；流式 token 输出与实际闭环执行需分别验证
+- [JustRUA](../wiki/entities/paper-justrua-robot-use-agents.md) — RoboDojo 受控对照：实测状态、估深、短运动步进与 Coding Actor
+- [SOLVE](../wiki/entities/paper-solve-sparse-keyposes.md) — 将语言推理落到少量有序关键位姿，与直接输出整个轨迹的策略对照。
+- [ACE-CaP-0](../wiki/entities/paper-ace-cap-0.md) — 开发期按需示范/仿真，冻结代码策略在执行期脱离编码 Agent
+- [Reins](../wiki/entities/paper-reins-robot-harness.md) — 多模态 Agent 通过三维感知、条件化动作链与并行旁白驱动真机
+- [Uni-Robot-Agent / OpenRUA](../wiki/entities/paper-uni-robot-agent.md) — Stage 4 统一 Tool/环境适配器、带回执的执行与资源调度；同一 Qwen 在 RoboDojo 的 1.90→31.39 是跨 harness 比较而非新权重训练。工程侧可对照已发布 ARX ONE 与仅源码可用的 Piper-X；复现实验应区分 Score/SR、相机标定、深度输入和真机安全条件。
+- [STVLA](../wiki/entities/paper-stvla-spatial-temporal-memory.md) — 用空间几何与有界历史记忆改善长任务中遮挡与状态歧义
 - [HeLM](../wiki/entities/paper-helm-2611-02660.md) — 事件触发的语言状态更新与跨指令记忆，适合对照视觉记忆和分层执行的任务边界。
 - [Xiaomi-Robotics-0](../wiki/entities/xiaomi-robotics-0.md) — 异步 action chunk 部署
 - [ARP：异步机器人策略](../wiki/entities/paper-asynchronous-robot-policies.md) — 将 VLM 低频语义缓存与自带实时视觉的高频动作专家分进程运行，训练显式建模缓存陈旧和执行延迟；动态扰动更稳，但通用 RoboLab 仍落后 π0.5（官方源码/权重待发布）
