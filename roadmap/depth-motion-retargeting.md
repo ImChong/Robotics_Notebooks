@@ -65,7 +65,6 @@ flowchart LR
 - [动作重定向知识链汇总](../wiki/overview/hub-motion-retargeting.md)
 - [2026 下半年动作重定向选型：17 项论文与工具](../wiki/overview/motion-retargeting-landscape-2026-h2.md) — 先按动捕／遥操、整库转换、交互接触与动力学精炼选工具，再在目标本体上验收。
 - [Character Animation vs Robotics](../wiki/concepts/character-animation-vs-robotics.md) — 两界评价标准差异
-- [UniRig：静态网格的自动绑定](../wiki/entities/paper-unirig-2504-12451.md) — 识别上游 rig 生成、动作输入与机器人运动重定向之间的边界。
 - [运动学可行与动力学可行](../wiki/concepts/kinematic-vs-dynamic-feasibility.md) — 「能摆出这个姿势」≠「站得住、跟得上」，与本页动画/机器人评价线差异同源
 - [Motion Retargeting Pipeline](../wiki/concepts/motion-retargeting-pipeline.md) — 管线定位
 - [四足机器人](../wiki/entities/quadruped-robot.md) — 四足支线的目标平台特征：支撑域、步态、控制频率
@@ -119,7 +118,7 @@ flowchart LR
 - SMPL 系表示为什么成为事实标准，重定向前要做哪些统一化
 - 数据质量维度：脚滑、漂移、穿透、抖动怎么量化与过滤
 - 数据集的"重定向就绪度"怎么评估
-- 四足支线的数据源为什么更"脏"：动物光学动捕稀缺且多为私有，实践中依赖 **视频关键点估计** 与 **动画骨架**（如 LaFAN1 dog set），噪声、缺帧、无全局基座轨迹是常态；也没有 SMPL 那样的统一参数化模型可依赖
+- 四足支线如何选数据：公开视频估计的关键点、动画骨架轨迹和动物动捕各有不同的噪声与缺测。先核对骨架拓扑、全局基座轨迹与足端接触相位。
 
 ### 推荐做什么
 - 下载一段 AMASS 数据与一段视频估计（GVHMR）数据，对比两者的脚部接触质量
@@ -127,7 +126,7 @@ flowchart LR
 - 四足方向：取一段动物片段（如 motion_imitation 自带的 `dog_pace` / `dog_trot`），统计足端接触相位与基座速度是否自洽——不自洽的片段正是四足重定向脚滑的源头
 
 ### 推荐读什么
-- [AMASS](../wiki/entities/amass.md) 与 [LAFAN1](../wiki/entities/lafan1-dataset.md) — 动捕数据基座
+- [AMASS](../wiki/entities/amass.md) 与 [LaFAN1](../wiki/entities/lafan1-dataset.md) — 人体动捕数据基座。LaFAN1 提供人体 BVH 序列，供下方 PAN 跨骨架对照使用。
 - [HiPHI](../wiki/entities/paper-hiphi.md) — 90 Hz / 55 关节 BVH 与同步物体 CSV/OBJ；先统一厘米/米、Y-up 与时间，再做人体–物体联合重定向；数据门控，Viewer 已开放
 - [人形参考动作数据集对比](../wiki/comparisons/humanoid-reference-motion-datasets.md) — 选型主入口
 - [GVHMR](../wiki/entities/gvhmr.md)、[SAM 3D Body](../wiki/entities/sam-3d-body.md)、[FreeMoCap](../wiki/entities/freemocap.md) — 视频/低成本采集
@@ -142,7 +141,7 @@ flowchart LR
 - [ViDiHand2](../wiki/entities/paper-vidihand2.md) — 单目第一视角视频与相机内参 → 公制双手相机系轨迹；是 Stage 2 数据标注源，不是机器人本体重定向或在线控制。
 - [Motion Data Quality](../wiki/concepts/motion-data-quality.md) 与 [LiMMT / GQS 动作数据整编](../wiki/methods/limmt-gqs-motion-curation.md) — 质量量化
 - [motion_imitation（四足）](../wiki/entities/motion-imitation-quadruped.md) — `data/motions/` 里的动物片段是四足重定向最容易拿到的起步数据
-- [LaFAN1](../wiki/entities/lafan1-dataset.md) 与 [PAN Motion Retargeting](../wiki/entities/pan-motion-retargeting.md) — 动画侧四足骨架数据（dog set）与人↔狗互映射演示
+- [PAN Motion Retargeting](../wiki/entities/pan-motion-retargeting.md) — 人↔狗的跨骨架动画对照。人体侧用 LaFAN1，四足侧用 AI4Animation 发布的独立犬类动捕。两套数据的准备步骤见 [PAN 官方 README](https://github.com/hlcdyy/pan-motion-retargeting#2-download-the-datasets)。
 - [VAIC：单段视频标定身体佩戴 IMU](../wiki/entities/paper-vaic.md)（SIGGRAPH Asia 2026，ETH SIPLAB）— 从单段视频完成穿戴式惯性动捕标定，降低外设动捕准备门槛
 
 ### 学完输出什么
@@ -274,6 +273,7 @@ flowchart LR
 - [human2humanoid](../wiki/entities/human2humanoid.md) 与 [MimicKit](../wiki/entities/mimickit.md) — 与遥操作栈 / 模仿训练框架同仓的重定向入口
 - [fairmotion](../wiki/entities/fairmotion.md) — BVH / AMASS IO 与 FK 的上游数据基础设施（已归档，仍是格式转换的参照实现）
 - [Blender](../wiki/entities/blender.md) 与 [Robot Viewer](../wiki/entities/robot-viewer.md) — 通用 DCC 侧骨骼编辑与多格式（URDF/MJCF/USD）快速查看
+- [UniRig：静态网格的自动绑定](../wiki/entities/paper-unirig-2504-12451.md) — 动画侧上游工具。它从静态网格生成骨架与蒙皮，供后续动作工具输入使用。
 - [Quick Finger Collision](../wiki/entities/quick-finger-collision.md) — DCC 侧的手指与道具贴合修整；可作参考姿势制作对照，不是机器人重定向或接触动力学求解器。
 - [Generative Motion Rig（Disney）](../wiki/entities/generative-motion-rig.md) — 艺术家侧 generative keyframing 的闭源对照，看"编辑器接生成模型"能到什么程度
 - [足锁 IK（Orange Duck 配方）](../wiki/methods/foot-locking-ik-orangeduck.md) 与 [GenoView-InverseKinematics](../wiki/entities/genoview-inverse-kinematics.md) — 动画侧同一问题（已有轨迹 → 人工修整 → 重新导出）的参考实现：两骨 IK + 惯性化足锁 + 趾速接触启发式 + 离线 PBD 式全局脚滑修正；把"脚滑"当速度误差而非摩擦模型，可与上面三条机器人重定向编辑链路对照
@@ -349,7 +349,7 @@ flowchart LR
 **方向 D：重定向即数据引擎**
 - 大规模重定向管线为 BFM / 全身跟踪基座批量生产训练数据
 - 关键词：[OmniRetarget 数据集](../wiki/entities/omniretarget-dataset.md)、[Query：人形训练数据管线](../wiki/queries/humanoid-training-data-pipeline.md)、[BFM 纵深路线](depth-bfm.md)
-- [BeyondRetarget Plus：互联网视频到人形参考动作](../wiki/entities/paper-beyondretarget-monocular-humanoid.md#beyondretarget-plus-2026-11-22-扩展) — Stage 6 离线数据引擎案例：移动相机/全局轨迹、冻结 TRAM/VIMO 与 C-RC1 后处理；与 base 实时遥操作能力分开验证。
+- [BeyondRetarget Plus：互联网视频到人形参考动作](../wiki/entities/paper-beyondretarget-monocular-humanoid.md) — 读详情页的 Plus 扩展一节，核对移动相机的全局轨迹、冻结 TRAM/VIMO 与 C-RC1 后处理。base 版实时遥操作另行评估。
 
 ---
 

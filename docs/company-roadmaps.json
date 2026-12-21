@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-21",
   "comparison_id": "wiki-comparisons-robot-foundation-model-company-paths-2026",
   "lenses": {
     "wam": "世界 / 动作模型",
@@ -4988,7 +4988,7 @@
         "humanoid",
         "wbc"
       ],
-      "summary": "Amazon 内部的 Frontier AI & Robotics 研究与工程团队：交互保留重定向与数据生成 → 全身跟踪 / 残差操作 → 便携遥操作数采 → 深度感知行走、跑酷与攀梯；holosoma 提供训练与部署框架，开放范围按各项目核查。",
+      "summary": "Amazon 的 Frontier AI & Robotics 团队覆盖交互保留重定向、全身控制和感知越障，holosoma 提供训练与部署框架。多模态分支覆盖 FAR-1 底座、基于它的操作策略及 Ora 的长上下文双臂控制。",
       "official": "https://github.com/amazon-far",
       "routes": [
         {
@@ -5119,6 +5119,34 @@
           ]
         },
         {
+          "date": "2026-12",
+          "title": "Ora",
+          "track": "长上下文多模态控制",
+          "desc": "9B 模型在同一自回归序列交替输出视觉语言推理与双臂动作 token。已发布推理、仿真评测代码与权重，训练入口仍待发布。",
+          "id": "entity-amazon-far-ora-roma",
+          "url": "https://ora-omni.github.io/",
+          "date_note": "按官方 BF16 权重仓 2026-12 的发布记录。",
+          "date_source": "https://huggingface.co/api/models/Amazon-FAR/Ora-BF16",
+          "node_key": "ora",
+          "route": "multimodal",
+          "parents": []
+        },
+        {
+          "date": "2026-12",
+          "title": "FAR-1 Manipulation",
+          "track": "操作后训练 / 多站评测",
+          "desc": "在 FAR-1 底座上训练操作策略，以中训练消融和 Scan Anything 1.0 多站真机测评指导复训。官方公开了评测仪表板。",
+          "id": "entity-amazon-far-1-manipulation",
+          "url": "https://far.amazon/blog/far-1-manipulation/",
+          "date_note": "Amazon FAR 官方操作公告发布于 2026-12-16。",
+          "date_source": "https://far.amazon/blog/far-1-manipulation/",
+          "node_key": "far-1-manipulation",
+          "route": "multimodal",
+          "parents": [
+            "far-1"
+          ]
+        },
+        {
           "date": "",
           "title": "holosoma",
           "track": "训练 / 推理框架",
@@ -5143,7 +5171,7 @@
       "lenses": [
         "wam"
       ],
-      "summary": "闭源的视频预测控制路线：互联网规模视频预训练 + 少量机器人数据后训练，逆动力学模型把预测画面转成动作（DVA）；3 篇研究博文依次给出数据效率、真机 scaling 与触觉扩展，无代码 / 权重，数字均为自报。",
+      "summary": "Rhoda 的 DVA 以网络视频预训练预测未来画面，经机器人数据后训练后用逆动力学模型生成动作。四篇官方研究博文覆盖数据效率、规模、触觉和移动操作，评测数字均为公司自报。",
       "official": "https://www.rhoda.ai/research",
       "routes": [
         {
@@ -5187,6 +5215,21 @@
           "url": "https://www.rhoda.ai/research/giving-robots-a-sense-of-touch",
           "date_note": "官网研究页只写 Oct 13；年份据文末引用块与页脚 © 2026 判定。",
           "node_key": "tactile-dva",
+          "route": "dva",
+          "parents": [
+            "dva-futurevision"
+          ]
+        },
+        {
+          "date": "2026-11",
+          "title": "Mobile DVA",
+          "track": "移动操作",
+          "desc": "同一预测视频驱动底盘与机械臂。公司自报在已有操作经验上追加 15 分钟移动数据，托盘搬运在新实验室三种布局下的成功率为 88.3%。",
+          "id": "entity-rhoda-direct-video-action",
+          "url": "https://www.rhoda.ai/research/mobile-dva",
+          "date_note": "官方博文标注 Nov 3，文末引用块标注 2026 年。",
+          "date_source": "https://www.rhoda.ai/research/mobile-dva",
+          "node_key": "mobile-dva",
           "route": "dva",
           "parents": [
             "dva-futurevision"

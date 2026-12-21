@@ -248,7 +248,7 @@ flowchart LR
 
 ### 前置知识
 - Stage 0 内容（Stage 1–3 可按需跳过）
-- [RL 运动控制纵深](depth-rl-locomotion.md) 或 [传统模型控制纵深](depth-classical-control.md) Stage 0–2 水平：能训出/跑起一个 locomotion 或 whole-body tracking 策略
+- 评测 RL 步态策略前，完成 [RL 运动控制纵深](depth-rl-locomotion.md) Stage 2 的训练与留出仿真评估。评测模型控制器时，按对象参考 [传统模型控制纵深](depth-classical-control.md) Stage 3（MPC）或 Stage 4（TSID / WBC）。
 
 ### 核心问题
 - **只报 MPJPE 为什么会骗人**：MPJPE 通常只在**已执行片段**上取平均，早早触发终止的 rollout 反而误差更小——必须与 Succ（终止准则下的跑完比例）联报，否则"更准"可能只是"死得更早"

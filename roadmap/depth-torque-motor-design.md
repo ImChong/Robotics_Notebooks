@@ -35,7 +35,7 @@ flowchart LR
 
 **和主路线的关系：**
 - 本路线位于主路线 L0–L2 之下的**硬件底座层**，任意阶段可切入；建议在主路线 L2（动力学）前后进入，此时"关节力矩"已经从抽象符号变成物理需求
-- [传统模型控制纵深](depth-classical-control.md) Stage 4 的 WBC 与 [RL 运动控制纵深](depth-rl-locomotion.md) 的策略最终都输出关节力矩指令；这条指令假设的"力矩源"就是本路线的交付物
+- [传统模型控制纵深](depth-classical-control.md) Stage 4 的力矩型 WBC 可直接求关节力矩。[RL 运动控制纵深](depth-rl-locomotion.md) 的策略还可以输出关节目标位置，由低层 PD 计算力矩。两种接口最终都依赖关节模组兑现所需力矩。
 - sim2real 里的执行器建模（[Actuator Network](../wiki/methods/actuator-network.md)、[Implicit/Explicit 建模](../wiki/concepts/implicit-explicit-actuator-modeling.md)）在 Stage 6 与台架数据闭环——硬件团队交付的不只是模组，还有它的可仿真模型
 
 ---

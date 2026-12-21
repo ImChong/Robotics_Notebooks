@@ -11,16 +11,16 @@
 ```mermaid
 flowchart LR
   MAIN["主路线：运动控制 → 物理智能全栈<br/>(motion-control.md · L-1 至 L12)"]
-  HW["硬件与建模底座<br/>PCB · 电机 · 整机硬件 · 建模与数字孪生"]
-  CTRL["经典控制与安全<br/>LIP/ZMP/MPC/WBC · CLF/CBF/Safe RL · 火箭回收"]
-  SKILL["运动、操作与多机<br/>RL Locomotion · 感知越障 · 接触操作 · 移动操作 · 多机协作 · 遥操作"]
-  LEARN["学习范式与生成<br/>模仿学习 · 动作重定向 · 扩散/流匹配 · 动作生成 · ICL · BFM · RSI"]
-  FM["大模型、仿真与数据<br/>Agentic Robotics · VLA · WAM · Real2Sim · Sim2Real · 具身数据 · 具身测评"]
-  MAIN --> HW
+  CTRL["硬件与控制<br/>PCB · 力矩电机 · 传统控制<br/>整机硬件 · 安全控制"]
+  LEARN["策略学习<br/>模仿学习 · RL 运动控制 · 动作重定向<br/>跨本体迁移 · 动作生成 · 扩散与流匹配"]
+  MODEL["具身模型<br/>RSI · 模型架构 · ICL · BFM<br/>智能体机器人 · VLA · WAM"]
+  DATA["数据与仿真<br/>遥操作 · 机器人建模与数字孪生 · Sim2Real<br/>具身测评 · Real2Sim · 具身数据"]
+  TASK["任务与应用<br/>火箭回收 · 接触操作 · 导航 · 多机协作<br/>移动操作 · 人形足球 · AI 竞速赛车 · 人形群控展演<br/>AI 竞速无人机 · 人形拳击 · 感知越障"]
   MAIN --> CTRL
-  MAIN --> SKILL
   MAIN --> LEARN
-  MAIN --> FM
+  MAIN --> MODEL
+  MAIN --> DATA
+  MAIN --> TASK
 ```
 
 ## 主路线（核心）

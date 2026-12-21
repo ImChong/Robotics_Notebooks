@@ -147,6 +147,7 @@ flowchart LR
 - [灵巧操作数据管线与 RL 训练基建指南](../wiki/queries/dexterous-manipulation-data-pipeline.md) — 清洗产物如何接上训练基建
 - [Anneal：第一视角视频联合标注](../wiki/entities/dexgem-anneal.md) — Stage 2 对照相机与世界坐标的手部误差及子任务时间轴，分开审计原始输出和额外几何优化。
 - [AgiBot 真机数据质量隐藏变量（arXiv:2611.22388）](../wiki/entities/paper-hidden-variables-real-robot-data-quality-2611-22388.md) — Stage 2 质检前置：以真实遥操作与 π₀.₅ 真机对照检查决策可见性、关节零位对齐、冗余路程和轨迹连续性；避免只按成功率收录。
+- [FOCUS：按动作可观测性筛选示范](../wiki/entities/paper-focus-observability.md) — 用额外相机视角或历史帧检查部署输入是否漏掉关键线索。辅助观测用于离线筛选，部署策略沿用原输入。
 - [SPL Hockey Goalie 3D](../wiki/entities/spl-hockey-goalie-3d.md) — 单守门员 81 次射门的 19 点人体–冰球三维时序样本；比较 60 Hz 最近邻配对、缺测 null 与轨迹平滑的真实数据质量边界
 - [Data Pyramid：DataPyramid LeRobot v3 质量清洗](../wiki/entities/paper-data-pyramid-embodied-manipulation.md) — 六类数据转为统一格式并按帧标注 `quality.valid` 的官方开源案例；区分处理清单、可下载范围与质量版本
 - [HumanNet](../wiki/entities/humannet.md) — 采集 → 处理 → 标注三阶段大规模管线，含 robot-ready 子集的量化判据
@@ -240,7 +241,7 @@ flowchart LR
 - [Real2Sim 纵深](depth-real2sim.md) 与 [SimFoundry](../wiki/entities/paper-simfoundry-real2sim-scene-generation.md) — 仿真侧资产供给的姊妹路线
 - [Movens-Zero / Movens-5M](../wiki/entities/paper-movens-zero.md) — Stage 4 视频→机器人动作的规模化数据实例：15M 人类序列经修复、G1 重定向、闭环跟踪筛选为论文报告的 5M 可执行轨迹；分清 HF 预览与全量 tar shards 及 `other` 许可
 - [PHUMA](../wiki/entities/dataset-bfm-phuma.md) 与 [动作重定向纵深](depth-motion-retargeting.md) — 人 → 本体折算的物理可靠性侧
-- [BeyondRetarget Plus（单目人体视频 → 多机运动数据）](../wiki/entities/paper-beyondretarget-monocular-humanoid.md#beyondretarget-plus-2026-11-22-扩展) — Stage 4 海量离线人视频折算：移动相机/世界轨迹 + C-RC1，须量化失败片段与许可证
+- [BeyondRetarget Plus（单目人体视频 → 多机运动数据）](../wiki/entities/paper-beyondretarget-monocular-humanoid.md) — 读详情页的 Plus 扩展一节。离线转换使用移动相机、世界轨迹与 C-RC1，评估时还要统计失败片段并核对许可证。
 - [SoftMimicGen](../wiki/entities/paper-softmimicgen.md) — 少量遥操作示范 + 子任务标注 + 自动轨迹生成，批量合成毛巾 / 绳索 / 毛绒玩具等可变形物体操作数据（ICRA 2026）
 - [Agentic Data Curation](../wiki/entities/paper-agentic-data-curation.md) — 编码智能体追踪学生 rollout 失败并反查特权 GaP 教师节点，迭代修订演示生成程序与配比（`XinyueZhuXY/agentic-data-curation` 已开源）
 - [SimScale](../wiki/entities/paper-simscale-agentic.md) — 类别级资产生成器 + 单条仿真示范扩展多几何、多姿态双臂训练数据并迁真机（`ARISE-Initiative/simscale` 已开源）
