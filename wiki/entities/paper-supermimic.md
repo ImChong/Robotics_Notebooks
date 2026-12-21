@@ -253,6 +253,8 @@ sequenceDiagram
 - [全身控制（WBC）](../concepts/whole-body-control.md) — 人形整体协调控制任务背景。
 - [模仿学习](../methods/imitation-learning.md) — 从参考动作学习跟踪策略的相关方法。
 
+- [PMM](./paper-pmm.md) — 将监督跟踪路径的梯度继续传给上游运动生成器；已发布的实验是虚拟角色步态，不是真机控制。
+
 ## 参考来源
 - [石麻笔记：廖洽源 SuperMimic 作者访谈](../../sources/talks/wechat-shima-qiayuan-liao-supermimic-interview-2026-12-10.md)
 - [HybridRobotics/supermimic 研究团队开源代码及源码核查](../../sources/repos/supermimic-hybridrobotics.md)
