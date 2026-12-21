@@ -179,6 +179,7 @@ flowchart LR
 - 把失败 rollout 按模式聚类（抓取失败 / 子任务切换失败 / 超时 / 过压），而不是只报一个均值
 
 ### 推荐读什么
+- [EmbodiGrade](../wiki/entities/paper-embodigrade.md) — 固定预算对照 10 个泛化维度；分看零样本工作场景仿真、少样本真机和成功但扣安全分的情况。
 - [RoboDojo](../wiki/entities/robodojo.md) — 统一 sim-and-real 评测：42 仿真五维任务 + 18 真机任务，Isaac 异构并行 + RealEval 云真机；verified 上榜须开源训推与权重
 - [HERON-WorldRUA](../wiki/entities/heron-worldrua.md)：Agent Track 个案，比较排除 Open 的分数／成功率及等待时钟。
 - [RoboLab-120（NVIDIA）](../wiki/entities/robolab.md) — 120 项桌面通用操作任务，聚焦真机训练策略零样本仿真评测、成功率/子任务得分/执行事件与语言、视觉扰动；与 RoboDojo 的 sim+real 协议互补。

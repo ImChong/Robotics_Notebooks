@@ -2,13 +2,14 @@
 type: method
 tags: [robotics, evaluation, benchmark]
 status: complete
-updated: 2026-12-14
+updated: 2026-12-21
 summary: "固定任务与预算做可复现回归，或用配对盲测比较开放式真机表现；两类评测分别报告成功、进度与失效。"
 sources:
   - ../../sources/papers/roboarena_arxiv_2506_18123.md
 original:
   - ../../sources/papers/roboarena_arxiv_2506_18123.md
 related:
+  - ../entities/paper-embodigrade.md
   - ../entities/paper-amind.md
   - ../entities/paper-slap-semantic-latents.md
   - ../entities/paper-robotouch.md
@@ -128,6 +129,8 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 - [DTU-Bench](../entities/paper-dtu-bench.md)：从同一物理中间状态对照旧/新指令，拆开中途切换、短期达标与终态。
 
 ## 近期评测样例
+
+- [EmbodiGrade](../entities/paper-embodigrade.md)：在单变量成对布局上测泛化，把工作场景的零样本仿真和少样本真机分开，并检验开环误差能否预测闭环排名。
 
 - [Embodied-SafeWorld](../entities/paper-embodied-safeworld.md)：对照安全与危险任务，区分生成结果与仿真后果。
 - [RoboQuiz 1.0](../entities/paper-roboquiz-1.md) 与 [e2RUA](../entities/paper-e2rua.md)：同场景对照探针、预测与执行，实机单独统计。
