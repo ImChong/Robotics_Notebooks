@@ -2,7 +2,7 @@
 type: entity
 tags: [course, quadruped, reinforcement-learning, sim2real, locomotion, curriculum, motrix]
 status: complete
-updated: 2026-06-23
+updated: 2026-12-21
 related:
   - ./matrix-simulation-platform.md
   - ./roamerx-navigation.md
@@ -95,7 +95,7 @@ flowchart LR
 
 ### 第 4–5 章 RL 运动控制
 
-- 4.1 PPO → [PPO](../methods/ppo.md)
+- 4.4 PPO → [PPO](../methods/ppo.md)
 - 4.3 Trot / 奖励 → [Gait Generation](../concepts/gait-generation.md)、[Reward Design](../concepts/reward-design.md)
 - 5.1 DR → [Domain Randomization](../concepts/domain-randomization.md)
 - 5.2 课程学习 → [Curriculum Learning](../concepts/curriculum-learning.md)
@@ -144,11 +144,11 @@ flowchart LR
 
 ## 推荐继续阅读
 
-- 深蓝学院课程页：[四足机器人：从动力学建模到强化学习](https://www.shenlanxueyuan.com/course/858)
+- [深蓝学院《四足机器人：从动力学建模到强化学习》](https://www.shenlanxueyuan.com/course/932)
 - [MATRiX GitHub](https://github.com/zsibot/matrix)
 - [RoamerX Open](https://github.com/zsibot/genisom_roamerx_open)
 - [Motion Control Roadmap](../../roadmap/motion-control.md)
 
 ## 参考来源
 
-- [sources/courses/quadruped_control_simulation_rl_curriculum.md](../../sources/courses/quadruped_control_simulation_rl_curriculum.md) — 主办方公开介绍及目录复核；与旧策展四项目编号区分。
+- 主办方公开页同时列有八章大纲和四项实践宣传卡。本页的 Project 1–6 编号按八章大纲。[课程大纲归档](../../sources/courses/quadruped_control_simulation_rl_curriculum.md)

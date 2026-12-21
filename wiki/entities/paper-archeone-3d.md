@@ -107,6 +107,7 @@ sequenceDiagram
 - [目标检测](../methods/object-detection.md)：区分传统 2D/3D 检测与指令驱动定位。
 - [机器人视觉感知](../methods/robot-visual-perception.md)：把三维框视为感知输出，并明确相机到机器人坐标的转换。
 - [RoboTwin](robotwin.md)：对照 VLA 下游操作的仿真评测边界。
+- 三维检测框进入操作策略前，复核从相机坐标到任务坐标的变换。相关接口见[机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)。
 
 ## 参考来源
 

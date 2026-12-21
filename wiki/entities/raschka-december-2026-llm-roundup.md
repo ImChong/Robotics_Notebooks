@@ -2,7 +2,7 @@
 type: entity
 project_id: raschka-december-2026-llm-roundup
 project: https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4
-tags: [article, llm, transformer, inference, benchmarking]
+tags: [article, llm, language-model, transformer, inference, benchmarking]
 status: complete
 updated: 2026-12-20
 summary: "Raschka 的 12 月月报：对照循环 Transformer 的计算代价、Qwen4 的本地内存开销，以及 Harness 与开放权重榜单的评测口径。"

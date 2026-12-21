@@ -3,7 +3,7 @@
 type: entity
 tags: [simulation, quadruped, differentiable-physics, mujoco, unreal-engine, genisom, gpu-parallel, nvidia]
 status: complete
-updated: 2026-06-23
+updated: 2026-12-21
 related:
   - ./unreal-engine-5.md
   - ./quadruped-control-curriculum.md
@@ -18,12 +18,12 @@ original:
 sources:
   - ../../sources/courses/quadruped_control_simulation_rl_curriculum.md
   - ../../sources/repos/matrix.md
-summary: "MATRiX 是智身科技（GENISOM AI）开源的高保真联合仿真平台：MuJoCo 可微物理 + UE5 视觉渲染 + GPU 并行，支撑四足 SysID、PPO 训练与 Sim2Real 部署链。"
+summary: "MATRiX 将 MuJoCo 接触物理与 UE5 渲染结合，用于机器人感知和运动控制仿真。公开仓库提供文档、示例和辅助工具，Linux 模拟器通过运行时压缩包发布。"
 ---
 
 # MATRiX（智身科技联合仿真平台）
 
-**MATRiX** 是 [智身科技 / GENISOM AI](https://github.com/zsibot) 开源的机器人 **联合仿真与训练平台**：将 **MuJoCo 高精度（可微）物理** 与 **Unreal Engine 5 高保真渲染** 集成，支持 **GPU 并行** 强化学习、系统辨识与 Sim2Real 验证。课程与 IROS 2025 四足挑战赛冠军队将其作为 **仿真—实机统一实验台**。
+**MATRiX** 是智身科技（GENISOM AI）的机器人联合仿真平台，集成 MuJoCo 接触物理与 Unreal Engine 5 渲染。四足课程用这套平台串联系统辨识、PPO 训练与 Sim2Real 验证。[官方仓库](https://github.com/zsibot/matrix)
 
 ## 一句话定义
 
@@ -33,29 +33,29 @@ summary: "MATRiX 是智身科技（GENISOM AI）开源的高保真联合仿真�
 
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
-| MATRiX | — | 智身科技开源联合仿真平台（MuJoCo + UE5） |
+| MATRiX | — | 智身科技联合仿真平台（MuJoCo + UE5） |
 | UE5 | Unreal Engine 5 | 高保真视觉渲染与场景编辑 |
 | MuJoCo | Multi-Joint dynamics with Contact | 接触丰富的刚体物理与可微后端 |
 | GPU | Graphics Processing Unit | 并行环境 rollout 与梯度计算 |
-| PPO | Proximal Policy Optimization | 平台内置/对接的主流 loco 训练算法 |
+| PPO | Proximal Policy Optimization | 四足课程实验使用的策略优化算法 |
 | SysID | System Identification | 可借助可微仿真做参数梯度拟合 |
 | Sim2Real | Simulation to Real | 平台宣称完整仿真—部署工具链 |
 | ZSL-1 | Zsibot Legged Platform | 智身四足机型，课程 Project 默认载体 |
 
 ## 为什么重要
 
-1. **打破「物理仿真 vs 视觉仿真」割裂**：JSON 自定义场景自动生成 MuJoCo XML 与 UE 场景，视觉与碰撞体对齐（见 [Custom Scene Tutorial](https://github.com/zsibot/matrix/blob/main/docs/Custom_Scene_Tutorial_CN.md)）。
-2. **可微 + 并行兼顾**：支持 `jax.grad` 类系统辨识与 **4096 并行** PPO 训练，课程强调 **不依赖 Isaac Gym** 也能完成 loco 训练。
-3. **与 RoamerX 导航栈同生态**：同一厂商提供 [RoamerX](./roamerx-navigation.md) 导航框架，Project 4 可直接做「目标点 → 导航 → RL 步态」闭环。
+1. UE5 渲染与 MuJoCo 碰撞物理可以在同一场景中验证。官方文档给出了通过命令行加载自定义 MJCF 场景的方法。[地图启动与自定义场景](https://github.com/zsibot/matrix/blob/main/docs/Map_Startup_CN.md)
+2. 四足课程覆盖可微系统辨识和 PPO 并行训练。课程配置与 Linux 仿真器发布包的组件清单分别以各自的官方文档为准。[四足课程](./quadruped-control-curriculum.md)
+3. 课程大纲的 Project 6 将目标点导航与 RL 步态接在一起。[RoamerX](./roamerx-navigation.md)
 
 ## 核心原理：核心能力
 
 | 能力 | 说明 |
 |------|------|
 | 可微物理 | MuJoCo 后端支持梯度反传，用于 SysID 与可微控制研究 |
-| GPU 并行 | 大规模并行环境，对标 Isaac Gym 训练吞吐 |
+| GPU 并行 | 四足课程用并行环境训练 PPO 步态 |
 | 多机型 | ZSL-1、Unitree Go2 等四足模型与 SDK 对接 |
-| 自定义场景 | JSON → MuJoCo XML + UE 场景；静态障碍、动态行人、多样地形 |
+| 自定义场景 | 官方运行时可加载自定义 MJCF 场景，并通过 JSON 配置机器人、传感器与控制模式 |
 | Sim2Real | SDK 底层接口部署策略；课程含摩擦补偿与 DR 对比实验 |
 
 ## 与其他仿真器的关系
@@ -66,7 +66,7 @@ summary: "MATRiX 是智身科技（GENISOM AI）开源的高保真联合仿真�
 
 ## 工程实践
 
-- **部署与复现提示：** 使用本节点方法或资产前，请对照「参考来源」及关联页面核实代码/权重开放状态、评测设定与硬件约束。
+- 官方 README 将文档、示例和辅助工具放在公开仓库，将 Linux 模拟器、引擎与机器人模型放在 Base 运行包。完整包走 BOS，GitHub Releases 提供分卷入口。[下载与校验](https://github.com/zsibot/matrix/blob/main/docs/Release_Download_CN.md)
 
 ## 常见误区与局限
 - **误区：「MATRiX = 又一个 Isaac Gym」。** 核心是 **MuJoCo+UE 联合** 与智身硬件/SDK 闭环，而非 Omniverse 生态。
@@ -74,15 +74,13 @@ summary: "MATRiX 是智身科技（GENISOM AI）开源的高保真联合仿真�
 
 ## 源码运行时序图
 
-入口：解压 Release 运行时后，在运行时目录执行 `./UeSim.sh`；另开终端执行 `python3 Tools/zenoh_sensor_receiver.py --key 'rt/**'`（仓库内 Python 工具，需 eclipse-zenoh、numpy、opencv-python）
-
-仓库内只含启动脚本与 Python 工具。UE/MuJoCo 运行时二进制 `UeSim/Binaries/Linux/UeSim` 以 Release 资产分发、不在本仓库中，下图中标为「闭源运行时」，未读取其实现。
+下图对应早期归档提交 `55ad3fe`。在该版本的运行时目录启动 `./UeSim.sh` 后，可用仓库中的 `Tools/zenoh_sensor_receiver.py` 订阅传感器话题。图止于已核对的启动与订阅接口，运行时内部以二进制边界表示。
 
 ```mermaid
 sequenceDiagram
     participant U as 用户 shell
     participant L as scripts 启动脚本 UeSim.sh（仓库内）
-    participant B as 闭源运行时 UeSim 二进制（Release 资产）
+    participant B as UeSim 运行包中的二进制
     participant Z as Zenoh 会话
     participant T as Tools/zenoh_sensor_receiver.py main()
     participant D as decode_sensor_sample 与 CDR 解析

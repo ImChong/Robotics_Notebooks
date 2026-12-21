@@ -85,6 +85,7 @@ flowchart LR
 
 - [机器人视觉感知流程](../methods/robot-visual-perception.md)：相机点图进入控制前仍须变换到任务坐标。
 - [机器人仿真场景生成](../methods/robot-simulation-scene-generation.md)：米制资产大小只是物理场景构建的一项输入。
+- 尺度估计用于三维提升时，沿重投影和任务坐标变换追踪米制误差。相关步骤见[机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)。
 
 ## 参考来源
 

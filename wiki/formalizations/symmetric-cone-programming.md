@@ -2,7 +2,7 @@
 type: formalization
 tags: [optimization, conic-optimization, friction-cone, trajectory-optimization]
 status: complete
-updated: 2026-06-23
+updated: 2026-12-21
 related:
   - ./friction-cone.md
   - ./quadratic-programming.md
@@ -35,7 +35,7 @@ summary: "对称锥规划：将摩擦锥、范数约束与 TOPP 等机器人问�
 
 ## 为什么重要
 
-- **精确摩擦锥**：SOC 比 polyhedral 线性化更紧（见 [Friction Cone](./friction-cone.md)）。
+- 圆形库仑摩擦锥可用 SOC 精确表示。采用多面体近似时需注明近似方向。[摩擦锥](./friction-cone.md)
 - **TOPP / 时间最优**：一些路径参数化问题通过变量替换和上图形式使用二阶锥；不能把所有路径速度或动力学约束一概称为锥约束。
 - **姿态 / 抓取松弛**：SDP 松弛旋转矩阵 $R^TR=I$。
 
@@ -79,7 +79,7 @@ flowchart TD
 ## 局限与常见误区
 
 - **所有锥问题都有实时解**：SDP 规模一大就难实时；SOCP 中等规模可行。
-- **锥规划 = 凸**：锥规划指结构；目标/约束还需保持凸性。
+- 标准形式用线性目标和进入凸锥的仿射映射。若改用一般非线性映射，需重新判断可行域的凸性。
 - **与 NMPC 混淆**：NMPC 一般非凸 NLP，锥规划是其凸子问题或松弛。
 
 ## 关联页面

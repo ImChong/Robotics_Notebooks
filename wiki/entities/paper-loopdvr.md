@@ -107,6 +107,7 @@ sequenceDiagram
 - [目标检测](../methods/object-detection.md)
 - [模型压缩](../methods/ai-model-compression.md)
 - [DINOv3](paper-rcl-2508-10104-dinov3.md)
+- 选用权重复用检测器时，同时测检测精度、参数存储与目标设备延迟。相关判据见[机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)。
 
 ## 参考来源
 
