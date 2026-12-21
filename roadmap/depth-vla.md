@@ -128,6 +128,7 @@ flowchart LR
 - [Robotics Transformer（RT 系列）](../wiki/methods/robotics-transformer-rt-series.md)、[RT-1](../wiki/entities/paper-rt-1.md)、[RT-2](../wiki/entities/paper-rt-2.md)、[OpenVLA](../wiki/entities/paper-openvla.md)、[Octo](../wiki/entities/paper-octo.md)
 - [π0](../wiki/entities/paper-pi0.md) 与 [π0.7](../wiki/methods/pi07-policy.md)
 - [StarVLA-α](../wiki/entities/paper-starvla-alpha.md) — 强 VLM 加轻量动作头的受控基线，区分 specialist、generalist 与不同本体的评测协议。
+- [RoLT](../wiki/entities/paper-rolt.md) — 用普通文本预测稀疏动作关键点，比较动作表示与执行/规划重叠。
 - [SayCan](../wiki/entities/paper-saycan.md) 与 [DIAL 指令增强](../wiki/methods/dial-instruction-augmentation.md)
 - [Xbotics 第11讲：VLA 模型导览](../wiki/entities/xbotics-handbook-lecture-11.md) — 配合第 8 讲的闭环例子，按动作接口和评测口径比较 OpenVLA 与 π₀ 家族。
 - [ELMO](../wiki/entities/paper-elmo-dynamic-action-chunking.md) — 按语义动态分段动作，观察条件解码器与高层计划联合训练。

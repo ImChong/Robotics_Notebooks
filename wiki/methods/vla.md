@@ -2,7 +2,7 @@
 type: method
 tags: [vla, vision-language-action, foundation-policy, manipulation, rt2, pi0, pi07, vam]
 status: complete
-updated: 2026-12-20
+updated: 2026-12-21
 summary: "VLA（Vision-Language-Action）把语言、视觉和动作统一进一个多模态策略模型，是 manipulation、loco-manipulation 与端到端驾驶等任务上最具代表性的 foundation policy 实例化路径，使机器人能够直接从自然语言与图像条件生成控制动作；真机部署受推理延迟约束，常以 action chunk 异步执行衔接低层控制器。"
 related:
   - ../entities/paper-web-vla.md
@@ -663,6 +663,8 @@ sequenceDiagram
 - [VioLA：从人类数据学习人形通用控制](../entities/paper-viola-human-data-control.md) — human/robot 共享动作潜空间，预测身体与手部潜变量并由冻结控制器执行。
 
 ## 关联页面
+
+- [RoLT：稀疏动作文本](../entities/paper-rolt.md) · 双时刻输入，普通文本输出，与同设置 OFT 头对照。
 
 - [面向数字与物理环境多模态智能体的系统一决策模型](../entities/paper-vlx-decide.md)
 - [面向嵌入式 VLA 的硬件感知闭环评测](../entities/paper-vla-hil.md)
