@@ -3,7 +3,7 @@ type: entity
 status: complete
 project_id: paper-l1ft
 updated: 2026-12-18
-arxiv: 2612.27170
+arxiv: '2612.27170'
 venue: arXiv
 tags: [paper, robotics, manipulation]
 summary: "从预训练 WAM 出发，以示范动作块的 L1 损失监督一次去噪；保留原模型架构、任务条件和非动作训练目标。"

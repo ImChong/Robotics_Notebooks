@@ -35,13 +35,13 @@ TEMPLATE = """\
 ## 核心论文摘录（MVP）
 
 ### 1) [论文标题]（[作者], [年份]）
-- **链接：** <https://arxiv.org/abs/XXXX.XXXXX>
+- **链接：** TODO 填写已核对的论文原文链接
 - **核心贡献：** TODO — 请填写核心贡献
 - **对 wiki 的映射：**
   - [TODO](../../wiki/methods/TODO.md)
 
 ### 2) [论文标题]（[作者], [年份]）
-- **链接：** <https://arxiv.org/abs/XXXX.XXXXX>
+- **链接：** TODO 填写已核对的论文原文链接
 - **核心贡献：** TODO — 请填写核心贡献
 - **对 wiki 的映射：**
   - [TODO](../../wiki/concepts/TODO.md)
@@ -50,6 +50,7 @@ TEMPLATE = """\
 
 - [ ] 论文摘要填写
 - [ ] wiki 页面映射确认
+- [ ] 将已核对的一手入口写入对应 wiki 页的 project / arxiv（加引号）/ code 等字段，导出自动生成「相关链接」
 - [ ] 关联 wiki 页面的参考来源段落已添加 ingest 链接
 """
 

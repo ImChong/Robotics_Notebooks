@@ -5,6 +5,7 @@
 - **标题：** LeRobot README（huggingface/lerobot，main 分支）
 - **类型：** repo / readme
 - **原文：** <https://github.com/huggingface/lerobot/blob/main/README.md>（2026-11 通过代理取得 raw 全文，201 行）
+- **官方文档：** <https://huggingface.co/docs/lerobot/index>
 - **一句话说明：** Hugging Face 的 PyTorch 机器人学习库：统一 `Robot` 接口、LeRobotDataset 格式、多类策略实现、`lerobot-eval` / `lerobot-rollout` 评测与部署，以及按包名自动发现的第三方硬件插件。
 - **核对范围：** 通读 README 全文（Quick Start、Robots & Control、LeRobot Dataset、SoTA Models 表、Inference & Evaluation、Third-Party Hardware、Resources、Citation、Contribute）。README 链接的官方文档各章节（安装、硬件、各策略 README、inference 文档）和源码未逐篇阅读，本归档不核对它们的细节；ICLR 2026 论文（arXiv:2602.22818）仅读到 README 中的引用信息，未读全文。
 - **通读：** 已完成

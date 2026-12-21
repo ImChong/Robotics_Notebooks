@@ -1,5 +1,8 @@
 ---
 type: entity
+project: https://opengalaxea.github.io/GalaxeaVLA/
+arxiv: '2509.00576'
+dataset: https://huggingface.co/datasets/OpenGalaxea/Galaxea-Open-World-Dataset
 tags:
   - dataset
   - real-robot

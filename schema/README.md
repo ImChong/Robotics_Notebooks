@@ -15,6 +15,7 @@
 | [canonical-facts.json](canonical-facts.json) | `lint_wiki.py` 矛盾检测用的事实规则数据 |
 | [institutions.json](institutions.json) | 研究机构/公司规范名称与 tag 别名注册表（`中文（English）`） |
 | [topics.json](topics.json) | 知识图谱 17 个固定社区主题定义 |
+| [unavailable-resources.json](unavailable-resources.json) | 详情正文首行跳过的已复核失效地址，保留文末引用 |
 | [page-aliases.json](page-aliases.json) | 已合并或更名页面的旧 ID → canonical ID 重定向映射 |
 | [abbrev-glossary.json](abbrev-glossary.json) | 英文缩写权威词典与规范大小写别名 |
 | [search-regression-cases.json](search-regression-cases.json) | 搜索质量回归测试用例数据 |

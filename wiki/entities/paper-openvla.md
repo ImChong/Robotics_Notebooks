@@ -1,5 +1,7 @@
 ---
 type: entity
+project: https://openvla.github.io/
+weights: https://huggingface.co/openvla/openvla-7b
 tags:
 - paper
 - vla

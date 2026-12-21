@@ -8217,6 +8217,48 @@
     });
   }
 
+  // Keep the Markdown readable without JS. Enhance only the generated first
+  // paragraph, reusing anchors that already passed the Markdown sanitizer.
+  function enhanceResourceLinks(content) {
+    const row = content.querySelector(':scope > p:first-child');
+    const heading = row && row.firstElementChild;
+    if (!heading || heading.tagName !== 'STRONG' || heading.textContent !== '相关链接：') return;
+    const anchors = Array.from(row.querySelectorAll(':scope > a'));
+    if (!anchors.length || Array.from(row.childNodes).some(node =>
+      node !== heading && !anchors.includes(node) && !/^[\s·]*$/.test(node.textContent)
+    )) return;
+
+    const group = document.createElement('span');
+    group.append(...anchors);
+    row.replaceChildren(heading, group);
+    row.classList.add('related-resources');
+
+    const english = {
+      '项目主页': 'Project Page', '论文': 'Paper', '代码': 'Code',
+      '官方文档': 'Documentation', '数据集': 'Dataset', '模型权重': 'Model Weights',
+      '搭建教程': 'Setup Guide', '专利原文': 'Patent', '原文': 'Original'
+    };
+    const labels = anchors.map(a => a.textContent);
+    function updateLanguage() {
+      let lang = new URLSearchParams(window.location.search).get('lang');
+      if (!lang) {
+        try { lang = localStorage.getItem('robotics-home-language'); } catch (_) { /* optional */ }
+      }
+      const en = /^en(-|$)/i.test(lang || document.documentElement.lang);
+      row.lang = en ? 'en' : 'zh-CN';
+      heading.textContent = en ? 'Related links:' : '相关链接：';
+      anchors.forEach((anchor, i) => {
+        const label = labels[i];
+        anchor.textContent = en ? label.replace(/^[^ ]+/, word => english[word] || word) : label;
+      });
+    }
+    updateLanguage();
+    document.addEventListener('rn:home-language-change', updateLanguage);
+    window.addEventListener('storage', event => {
+      if (event.key === 'robotics-home-language') updateLanguage();
+    });
+  }
+
   function renderDetailPage(siteData) {
     if (!siteData || !siteData.pages) return;
 
@@ -8393,6 +8435,7 @@
         contentEl,
         contentMarkdown ? renderMarkdownContent(contentMarkdown, detailHeadings, detailMarkdownContext) : '<p>这篇知识页暂无正文。</p>'
       );
+      enhanceResourceLinks(contentEl);
       removeLoadingState(contentEl);
       renderDetailMath(contentEl);
       detailMermaidPromise = renderDetailMermaid(contentEl);

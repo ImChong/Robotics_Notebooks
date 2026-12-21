@@ -83,6 +83,21 @@ python3 scripts/ingest_paper.py my_topic --title "..." --desc "..."
 
 > **为什么单独成步**：大量机器人论文的复现入口在项目页而非 arXiv；漏查会导致 wiki 误写「暂无代码」或漏收官方仓库，损害选型与复现判断。
 
+#### 详情正文首行的相关链接
+
+在对应 wiki 页的 frontmatter 中填写已打开并核对作者、项目名和版本的一手资料。以 OpenVLA 为例：
+
+```yaml
+project: https://openvla.github.io/
+arxiv: "2406.09246"
+code: https://github.com/openvla/openvla
+weights: https://huggingface.co/openvla/openvla-7b
+```
+
+- 按需补充 [可选字段](page-types.md#yaml-frontmatter-规范)。arXiv 编号用字符串，多个编号用 `papers` 列表。无对应资源时省略字段，不猜仓库名，不填示例地址、占位仓库、第三方实现或综述引用。
+- 运行 `make export` 后核对覆盖统计与详情页。站点会在小图谱下方的「正文」首行生成 **相关链接：** [项目主页](https://openvla.github.io/) · [arXiv](https://arxiv.org/abs/2406.09246) · [GitHub](https://github.com/openvla/openvla) · [模型权重](https://huggingface.co/openvla/openvla-7b)。链接标签跟随首页语言偏好，也可在详情地址追加 `&lang=en` 验证英文。不要再手写一行，文末「参考来源」、`sources` 与 `original` 仍需完整保留。
+- 老节点优先沿用明确字段，缺项时才从实体导语、资料表或已通读且能唯一对应的原文归档提取。归属不明时省略。若复查确认官方地址返回 404，在 [失效入口清单](unavailable-resources.json) 中登记并更新检查日期。地址恢复后再移除。超时、限流或临时服务故障不加入清单，导出过程不联网。
+
 ### 步骤 3：判断是否沉淀到 `wiki/`
 
 #### 一篇论文一个独立详情节点，同一研究成果不重复（CI 门禁）
