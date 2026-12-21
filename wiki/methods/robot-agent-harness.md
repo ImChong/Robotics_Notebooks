@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
 related:
+  - ../entities/paper-explicit-intelligence.md
   - ../entities/article-elad-gil-ai-10x-2027.md
   - ../entities/paper-opensauce.md
   - ../concepts/llm-robotics-control-interfaces.md
