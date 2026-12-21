@@ -1473,6 +1473,126 @@
       ]
     },
     {
+      "key": "joyai",
+      "name": "京东探索研究院（JoyAI）",
+      "founded_year": 2004,
+      "founded_source": "https://ir.jd.com/zh-hans/management/liuqiangdong",
+      "founded_note": "按京东投资者关系页面所载 JD.com 创立年份排序。1998 年为线下业务起点，具身智能团队成立日期未见官网说明。",
+      "lenses": [
+        "wam"
+      ],
+      "summary": "京东具身智能团队用 EgoLive 记录人类操作，用 JoyAI-Sim 检查轨迹和评测策略，用 JoyAI-RA 学习跨本体操作。导航研究分别关注如何记住路线进度、如何在走偏后恢复。",
+      "official": "https://research.joyai.com/team/embodied-ai",
+      "routes": [
+        {
+          "key": "ra",
+          "title": "操作基础模型"
+        },
+        {
+          "key": "data",
+          "title": "数据与仿真评测"
+        },
+        {
+          "key": "vln",
+          "title": "视觉语言导航"
+        }
+      ],
+      "nodes": [
+        {
+          "date": "2026-04",
+          "title": "Dual-Anchoring",
+          "track": "VLN / 状态漂移",
+          "desc": "用已完成的指令片段和最近经过的地标监督导航模型，减少长路径上的进度误判。联合研究，论文承诺发布代码与标注数据。",
+          "id": "entity-paper-dual-anchoring",
+          "url": "https://arxiv.org/abs/2604.17473",
+          "date_note": "arXiv:2604.17473 首版提交于 2026-04-19。团队页标为 6 月，v4 于 6 月 23 日提交。",
+          "date_source": "https://arxiv.org/abs/2604.17473",
+          "node_key": "dual-anchoring",
+          "route": "vln",
+          "parents": []
+        },
+        {
+          "date": "2026-04",
+          "title": "JoyAI-RA 0.1",
+          "track": "VLA / 跨本体操作",
+          "desc": "将 EgoLive 人手轨迹重定向到目标机器人，与仿真、真机数据对齐后训练动作专家。官网 JoyAI-RA 技术报告对应此版。",
+          "id": "entity-paper-sa-2604-13863-joyai-ra-0-1-a-foundation-model-for-robotic-auto",
+          "url": "https://research.joyai.com/joyai-ra",
+          "date_note": "arXiv:2604.20100 首版提交于 2026-04-22。详情按 4 月 23 日的 v2 解读。",
+          "date_source": "https://arxiv.org/abs/2604.20100",
+          "node_key": "ra-01",
+          "route": "ra",
+          "parents": []
+        },
+        {
+          "date": "2026-04",
+          "title": "EgoLive",
+          "track": "第一视角采集",
+          "desc": "头戴双目与惯性传感器记录 346 个真实作业任务，共 1,680 小时。标注包括手部轨迹、深度和子任务指令。数据商城需登录。",
+          "id": "entity-paper-ego-02-egolive",
+          "url": "https://research.joyai.com/egolive",
+          "date_note": "arXiv:2604.23570 首版提交于 2026-04-26。此为数据集论文日期，0.1 报告已使用该数据。",
+          "date_source": "https://arxiv.org/abs/2604.23570",
+          "node_key": "egolive",
+          "route": "data",
+          "parents": []
+        },
+        {
+          "date": "2026-06",
+          "title": "JoyAI-Sim",
+          "track": "数字孪生 / 仿真评测",
+          "desc": "从真实任务校准数字孪生，筛选策略。反向把人类示范转换为满足机器人约束的训练数据。云端评测示例依赖挂载资产。",
+          "id": "entity-paper-joyai-sim",
+          "url": "https://research.joyai.com/joyai-sim",
+          "date_note": "arXiv:2606.16776 首版提交于 2026-06-15。初稿名为 DataLadder，7 月 15 日的 v3 使用现名。",
+          "date_source": "https://arxiv.org/abs/2606.16776",
+          "node_key": "joyai-sim",
+          "route": "data",
+          "parents": []
+        },
+        {
+          "date": "2026-07",
+          "title": "JOP-VLN",
+          "track": "VLN / 偏航纠正",
+          "desc": "为策略走过的状态补上专家动作，在难以判断的路口比较多种走法。Go2 演示使用场景内微调，公开仓库仅含展示材料。",
+          "id": "entity-paper-joint-on-off-vln",
+          "url": "https://qingrongh.github.io/JOP-VLN/",
+          "date_note": "arXiv:2607.13461 首版提交于 2026-07-15。",
+          "date_source": "https://arxiv.org/abs/2607.13461",
+          "node_key": "jop-vln",
+          "route": "vln",
+          "parents": []
+        },
+        {
+          "date": "2026-08",
+          "title": "JoyAI-RA 0.5",
+          "track": "VLWA / 双动作对齐",
+          "desc": "无动作标签的视频提供动态信息，可靠轨迹提供 130 维动作监督。该版单独报告人类视频规模消融，未见公开模型权重。",
+          "id": "entity-paper-joyai-ra-05",
+          "url": "https://joyai-ra-05.github.io/",
+          "date_note": "arXiv:2608.05674 首版提交于 2026-08-06。由同系列独立报告补入。",
+          "date_source": "https://arxiv.org/abs/2608.05674",
+          "node_key": "ra-05",
+          "route": "ra",
+          "parents": [
+            "ra-01"
+          ]
+        },
+        {
+          "date": "",
+          "title": "JoyAI 具身智能团队",
+          "track": "JD / 研究总览",
+          "desc": "对照人类示范、仿真评测与操作策略的接口，区分两篇导航研究的目标，并核查代码、权重和数据获取条件。",
+          "id": "entity-joyai",
+          "url": "https://research.joyai.com/team/embodied-ai",
+          "date_note": "持续更新的团队主页，未注明首发日期。",
+          "node_key": "team",
+          "route": "ra",
+          "parents": []
+        }
+      ]
+    },
+    {
       "key": "gdm",
       "name": "Google DeepMind",
       "founded_year": 2010,

@@ -97,6 +97,7 @@ flowchart LR
 - "A Reduction of Imitation Learning and Stochastic Gradient Descent to Online Learning" (Ross & Bagnell, 2010)
 - [Imitation Learning](../wiki/methods/imitation-learning.md)
 - [Behavior Cloning](../wiki/methods/behavior-cloning.md) 与 [DAgger](../wiki/methods/dagger.md)
+- [JOP-VLN](../wiki/entities/paper-joint-on-off-vln.md) — 从导航偏航后的专家重标，区分采集时的接管动作和训练时使用的动作标签。
 - [闭环协变量偏移](../wiki/concepts/closed-loop-covariate-shift.md) — 同环境下对照专家轨迹离线误差与策略闭环失败，判断要补哪类恢复数据。
 - [Inverse Reinforcement Learning](../wiki/methods/inverse-reinforcement-learning.md) — 演示 → 奖励 → 策略；GAIL 只匹配占用
 - [RL vs IL 对比](../wiki/comparisons/rl-vs-il.md)

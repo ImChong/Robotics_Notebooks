@@ -125,3 +125,10 @@
 - 未收入：智驾 / 通用视觉论文（XPENG 6 项）、联合署名或第三方牵头（GroundingPI、τ₀-VLA、EffVLA、FastStair、HEFT、FoldNet++、PASSAGE、Open X-Embodiment）、合作新闻稿与融资类（Lightwheel 合作稿、PeritasAI）、低置信或日期靠推断（LeIsaac、AimRT、CTS、RT-1 / DreamerV3 / dm_control、各 SDK 仓）、`sources/repos/unitree.md` 已限定范围的 SDK / 仿真桥仓（unitree_sdk2 / mujoco / ros2）。
 - 无 wiki 页面的官方发布不新建页面，留作后续入库：Figure 03、1X NEO 发布、LimX Oli、XPENG Fe0 / Si0 / Capek 0.5、Delta D1 等。
 - 待核对：AgiBot `GO-2` 节点日期 2026-01 取自 arXiv:2601.11404，而 wiki 页写 2026-06 发布，日期口径未统一，本次未改。
+
+### 京东探索研究院 JoyAI 公司路线（2026-12-21）
+
+- 首页加入国内公司入口，按 JD.com 创立年份 2004 排序。官网未注明具身智能团队成立日期。
+- [团队总览](../../wiki/entities/joyai.md)与六个独立论文节点覆盖操作基础模型、数据与仿真评测、视觉语言导航。官网精选五篇，另收同系列 JoyAI-RA 0.5。时间线按论文首版提交日排序，团队页保留空日期。
+- [官方入口与版本依据](../../sources/sites/joyai-embodied-ai.md)区分 EgoLive 商城访问、JoyAI-Sim 云端示例和模型权重。Dual-Anchoring 与 JOP-VLN 分别核查实现，未将项目展示仓登记为训练代码。
+- 公司路线专项测试 10 项、相关前端测试 54 项通过。浏览器核对中英文搜索、按论文名搜索及三条路线的筛选与重置，七个详情 ID 均命中站点目录。8 个变更页和 27 个未改动的直接关联页健康度均为 3/3。
