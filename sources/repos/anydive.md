@@ -9,7 +9,6 @@
 ## 客户端预览一手资料补录
 
 - **核对范围：** 根 README 与平台矩阵、[桌面客户端 README](https://github.com/jd-opensource/AnyDive/blob/main/anydive/README.md)、[Android 配对指南](https://github.com/jd-opensource/AnyDive/blob/main/mobile_anydive/PHONE_EN.md)及下列两份发布说明；静态对照 Android 固定标签下三份会话和视觉入口，未运行安装包、模型或机器人。
-- **通读：** 已完成
 - [macOS v0.1.0 Preview 5](https://github.com/jd-opensource/AnyDive/releases/tag/macos-v0.1.0-preview.5)：官方发布页记录提交 `6d8b30a`。设备端转写、云端任务模型、重新取图是三个不同边界。
 - [Android v0.1.15 Preview 1](https://github.com/jd-opensource/AnyDive/releases/tag/android-v0.1.15-preview.1)：官方发布页记录提交 `0c0f36c`。配套 Mac 后端、只读和授权控制需区分；暂停不能逆转已完成的动作。
 - 固定标签源码：[语音会话](https://github.com/jd-opensource/AnyDive/blob/android-v0.1.15-preview.1/mobile_anydive/realtime.py) · [手机控制会话](https://github.com/jd-opensource/AnyDive/blob/android-v0.1.15-preview.1/mobile_anydive/native/live.py) · [视觉规划入口](https://github.com/jd-opensource/AnyDive/blob/android-v0.1.15-preview.1/mobile_anydive/native/model.py)。
