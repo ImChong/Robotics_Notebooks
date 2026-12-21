@@ -61,6 +61,8 @@ flowchart LR
 
 ## 关联页面
 
+- [MAGE](../entities/paper-mage.md)：用图中标尺给相对点图定标，并将尺度先验学入单图模型；仍需校准坐标和验证工位尺度。
+
 - [UniFace](../entities/yakhyo-uniface.md)：区分通用分析接口、任务专用模型和实际推理后端。
 
 - [MARS 1.0](../entities/paper-mars-correspondence-segmentation.md)：用正点附近的外观和位置找对应区并生成细粒度单物体 mask；mask 不等于可抓取点或接触模型。
