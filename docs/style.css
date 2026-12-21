@@ -2712,7 +2712,9 @@ button.home-wiki-heatmap-cell.is-active {
   margin: 1.5rem 0;
   overflow-x: auto;
 }
-.detail-markdown-body .mermaid svg {
+:is(.detail-markdown-body, .kb-chat-md-body) .mermaid > svg {
+  display: block;
+  margin-inline: auto;
   max-width: 100%;
   height: auto;
 }
@@ -2721,18 +2723,26 @@ button.home-wiki-heatmap-cell.is-active {
 :root[data-theme="dark"] svg[aria-roledescription="sequence"] rect.rect {
   fill-opacity: 0.18;
 }
+/* Mask the lifeline immediately behind message and loop text. */
+svg[aria-roledescription="sequence"] :is(.messageText, .loopText, .loopText > tspan) {
+  paint-order: stroke fill;
+  stroke: var(--surface) !important;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
 :is(.mermaid, .mermaid-lightbox-body) foreignObject {
   overflow: visible;
 }
-.detail-markdown-body .mermaid .nodeLabel,
-.selftest-answers .mermaid .nodeLabel,
-.roadmap-markdown-body .mermaid .nodeLabel {
+:is(.mermaid, .mermaid-lightbox-body) .nodeLabel {
   display: inline-block;
   line-height: 1.35;
 }
 /* Keep Mermaid's wrap mode so labels fit the foreignObject measured during layout. */
 :is(.mermaid, .mermaid-lightbox-body) foreignObject p {
   text-wrap: inherit;
+}
+:is(.mermaid, .mermaid-lightbox-body) foreignObject :is(.nodeLabel, .edgeLabel) p {
+  text-wrap-style: balance;
 }
 /* Mermaid emits label breaks as newlines in a flex row when the label contains math. */
 :is(.mermaid, .mermaid-lightbox-body) :is(.nodeLabel, .edgeLabel) > div:has(> .katex > math) {
@@ -2786,6 +2796,13 @@ button.home-wiki-heatmap-cell.is-active {
     display: table;
     margin: .25rem auto 0;
     opacity: 1;
+  }
+  .detail-markdown-body .mermaid.mermaid-scrollable::after {
+    content: '↔ 左右滑动查看更多 · 轻触放大';
+    content: '↔ 左右滑动查看更多 · 轻触放大' / '';
+    position: sticky;
+    inset: auto;
+    left: 0;
   }
 }
 .mermaid-lightbox {
@@ -6643,10 +6660,6 @@ a.card:active { transform: translateY(-1px); }
   max-width: 100%;
   text-align: center;
   position: relative;
-}
-.kb-chat-md-body .mermaid svg {
-  max-width: 100%;
-  height: auto;
 }
 .kb-chat-md-body .mermaid.mermaid-zoomable {
   cursor: zoom-in;

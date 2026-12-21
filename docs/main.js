@@ -2880,7 +2880,8 @@
   var MERMAID_FONT_SIZE_PX = 14;
   var MERMAID_FONT_SIZE_MOBILE_PX = 12;
   var MERMAID_LIGHTBOX_FONT_SCALE = 1.75;
-  var MERMAID_LABEL_OVERFLOW_PAD = 8;
+  var MERMAID_MIN_SCALE = 0.85;
+  var MERMAID_FLOW_HEADER = /^(\s*(?:%%[^\n]*\n\s*)*(?:flowchart|graph)[ \t]+)(LR|TB|TD)\b/i;
 
   function getMermaidFontSizePx() {
     if (typeof window !== 'undefined' && window.matchMedia
@@ -3005,18 +3006,22 @@
       securityLevel: 'strict',
       // Native MathML avoids positioning KaTeX HTML inside WebKit's SVG foreignObject.
       legacyMathML: true,
+      sequence: { diagramMarginX: 12 },
       flowchart: {
         useMaxWidth: false,
         htmlLabels: true,
+        minNodeWidth: 48,
+        diagramPadding: 12,
         padding: 22,
         nodeSpacing: 42,
         rankSpacing: 48,
-        wrappingWidth: 220
+        wrappingWidth: fontSizePx === MERMAID_FONT_SIZE_MOBILE_PX ? 180 : 220
       }
     });
   }
 
-  /** htmlLabels 下 foreignObject 常比 nodeLabel 略窄且 overflow:hidden，补扩节点框避免裁切。 */
+  // Keep the geometry Mermaid used to route the edges. CSS lets labels paint
+  // past fractional foreignObject bounds without expanding every node.
   function fixMermaidSvgLabels(svg) {
     if (!svg) return;
     // Some WebKit math fonts give KaTeX's overbar glyphs zero width. Use a
@@ -3026,38 +3031,6 @@
       if (accent.getBoundingClientRect().width || !accent.parentElement.getBoundingClientRect().width) return;
       accent.textContent = '\u00af';
     });
-    Array.from(svg.querySelectorAll('.node')).forEach(function (node) {
-      var fo = node.querySelector('foreignObject');
-      if (!fo) return;
-      var inner = fo.querySelector('div, span');
-      if (!inner) return;
-      var pad = MERMAID_LABEL_OVERFLOW_PAD;
-      var needW = inner.scrollWidth + pad;
-      var needH = inner.scrollHeight + pad;
-      var curW = fo.clientWidth;
-      var curH = fo.clientHeight;
-      var deltaW = Math.max(0, needW - curW);
-      var deltaH = Math.max(0, needH - curH);
-      if (deltaW === 0 && deltaH === 0) return;
-      fo.setAttribute('width', String(needW));
-      fo.setAttribute('height', String(needH));
-      var shape = node.querySelector('rect.label-container, rect.basic');
-      if (shape) {
-        var rw = parseFloat(shape.getAttribute('width') || '0');
-        var rh = parseFloat(shape.getAttribute('height') || '0');
-        var rx = parseFloat(shape.getAttribute('x') || '0');
-        var ry = parseFloat(shape.getAttribute('y') || '0');
-        shape.setAttribute('width', String(rw + deltaW));
-        shape.setAttribute('height', String(rh + deltaH));
-        shape.setAttribute('x', String(rx - deltaW / 2));
-        shape.setAttribute('y', String(ry - deltaH / 2));
-      }
-    });
-  }
-
-  function patchMermaidSvgLabels(container) {
-    if (!container) return;
-    Array.from(container.querySelectorAll('.mermaid svg')).forEach(fixMermaidSvgLabels);
   }
 
   // 图谱节点浮窗（graph-tooltip.js / mini-graph.js / graph.html）复用正文同一套公式渲染：
@@ -3148,6 +3121,58 @@
     return loadExternalAsset({ url: MERMAID_CDN_URL, integrity: MERMAID_CDN_INTEGRITY });
   }
 
+  // Try a top-down layout only for long horizontal flows that would otherwise
+  // become unreadable. Measure it in the same CSS context and keep the first
+  // SVG if the alternative fails or spreads branches out even further.
+  async function tryVerticalMermaidFlow(node, source, original) {
+    var probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;left:-10000px;top:0;visibility:hidden;width:max-content;';
+    probe.textContent = source.replace(MERMAID_FLOW_HEADER, '$1TB');
+    node.appendChild(probe);
+    try {
+      await window.mermaid.run({ nodes: [probe] });
+      var vertical = probe.querySelector('svg.flowchart');
+      var box = vertical && vertical.viewBox.baseVal;
+      if (box && box.height > 0 && box.width > 0 && box.width < original.viewBox.baseVal.width) {
+        vertical.setAttribute('data-mermaid-vertical', '');
+        original.replaceWith(vertical);
+        return vertical;
+      }
+    } catch (_err) {
+      // The original diagram is still usable.
+    } finally {
+      probe.remove();
+    }
+    return original;
+  }
+
+  async function fitMermaidDiagram(node, source) {
+    var svg = node.querySelector('svg');
+    if (!svg || !svg.viewBox.baseVal.width) return;
+    var box = svg.viewBox.baseVal;
+    var available = node.clientWidth;
+    var flow = source.match(MERMAID_FLOW_HEADER);
+    var horizontal = flow && flow[2].toUpperCase() === 'LR';
+    if (horizontal && available && box.width * MERMAID_MIN_SCALE > available && box.width > 2 * box.height) {
+      svg = await tryVerticalMermaidFlow(node, source, svg);
+    }
+    // Sequence labels default to 16px, so 75% still gives 12px text.
+    var scale = svg.getAttribute('aria-roledescription') === 'sequence' ? 0.75 : MERMAID_MIN_SCALE;
+    svg.style.minWidth = Math.floor(svg.viewBox.baseVal.width * scale) + 'px';
+    var scrollable = node.scrollWidth > available;
+    node.classList.toggle('mermaid-scrollable', scrollable);
+    // Start wide top-down flows on the nodes, not in an empty margin reserved
+    // for a feedback edge. Horizontal flows and sequences start on the left.
+    if (scrollable && flow && (!horizontal || svg.hasAttribute('data-mermaid-vertical'))) {
+      var group = svg.querySelector('g.nodes');
+      if (group) {
+        var bounds = group.getBoundingClientRect();
+        node.scrollLeft = bounds.left - svg.getBoundingClientRect().left + (bounds.width - available) / 2;
+      }
+    }
+    fixMermaidSvgLabels(svg);
+  }
+
   // Mermaid's configuration is global. Apply it when the render starts so
   // lazy diagrams and enlarged previews cannot change one another's settings.
   var mermaidRenderQueue = Promise.resolve();
@@ -3160,7 +3185,7 @@
       }
       return normalizeMermaidSource(source);
     });
-    function run() {
+    async function run() {
       var root = document.documentElement;
       var theme = root.getAttribute('data-theme');
       var ui = root.getAttribute('data-ui');
@@ -3169,9 +3194,11 @@
         node.textContent = sources[index];
       });
       initializeMermaidRenderer(fontSizePx);
-      return window.mermaid.run({ nodes: nodes }).catch(function () {}).then(function () {
-        if (theme !== root.getAttribute('data-theme') || ui !== root.getAttribute('data-ui')) return run();
-      });
+      await window.mermaid.run({ nodes: nodes }).catch(function () {});
+      for (var i = 0; i < nodes.length; i++) {
+        await fitMermaidDiagram(nodes[i], sources[i]);
+      }
+      if (theme !== root.getAttribute('data-theme') || ui !== root.getAttribute('data-ui')) return run();
     }
     var needsKatexStyles = typeof window.MathMLElement === 'undefined' && sources.some(function (source) {
       return /\$\$.+?\$\$/.test(source);
@@ -3284,7 +3311,7 @@
     return renderMermaidNodesInBatches(container, immediate);
   }
 
-  /** 实际渲染：加载组件、恢复源码、mermaid.run，再补做标签溢出修正与放大绑定。 */
+  /** 实际渲染：加载组件、恢复源码、按容器宽度排版，再绑定放大预览。 */
   function renderMermaidNodes(container, nodes) {
     nodes = nodes.filter(function (node) { return !mermaidNodeRendering(node); });
     if (!nodes.length) return Promise.resolve();
@@ -3300,7 +3327,6 @@
       if (typeof window.mermaid === 'undefined') { markDone(); return; }
       return runThemedMermaid(nodes, getMermaidFontSizePx()).then(function () {
         markDone();
-        patchMermaidSvgLabels(container);
         enhanceMermaidZoomTargets(container);
         bindMermaidZoom(container);
       });
@@ -3647,6 +3673,9 @@
     if (!source || !String(source).trim()) {
       return Promise.resolve(inlineSvg ? cloneMermaidSvgForLightbox(inlineSvg) : null);
     }
+    if (inlineSvg && inlineSvg.hasAttribute('data-mermaid-vertical')) {
+      source = source.replace(MERMAID_FLOW_HEADER, '$1TB');
+    }
     var sandbox = document.createElement('div');
     sandbox.setAttribute('aria-hidden', 'true');
     sandbox.style.cssText = 'position:fixed;left:-10000px;top:0;visibility:hidden;pointer-events:none;width:max-content;max-width:none;';
@@ -3658,7 +3687,6 @@
     var hiFontPx = Math.round(getMermaidFontSizePx() * MERMAID_LIGHTBOX_FONT_SCALE);
     return runThemedMermaid([node], hiFontPx).catch(function () {}).then(function () {
       var hiSvg = node.querySelector('svg');
-      if (hiSvg) fixMermaidSvgLabels(hiSvg);
       if (sandbox.parentNode) document.body.removeChild(sandbox);
       if (hiSvg) return cloneMermaidSvgForLightbox(hiSvg);
       return inlineSvg ? cloneMermaidSvgForLightbox(inlineSvg) : null;
