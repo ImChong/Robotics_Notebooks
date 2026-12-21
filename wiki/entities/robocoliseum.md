@@ -2,7 +2,7 @@
 type: entity
 tags: [agibot, benchmark, simulation, vla, evaluation, leaderboard, genie-sim, lerobot, manipulation]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-21
 related:
   - ./genie-sim-3.md
   - ./dexmal-dm05.md
@@ -14,14 +14,18 @@ related:
   - ../methods/vla.md
 original:
   - ../../sources/repos/genie_sim_robocoliseum.md
+  - ../../sources/sites/openai-voyager-robotics.md
 sources:
+  - ../../sources/sites/openai-voyager-robotics.md
   - ../../sources/sites/robocoliseum.md
   - ../../sources/repos/genie_sim_robocoliseum.md
   - ../../sources/repos/genie_sim.md
 summary: "RoboColiseum：智元 Genie Sim 在线仿真挑战赛，Challenge API 提交 instruction/spatial/manip/robust 四类任务，使用本地推理 Agent 的 WebSocket 隧道评测；已核对官方 skill、协议及 CoRobotPolicy 源码，官网另展示 Overall 聚合榜。"
 ---
 
-# RoboColiseum（Genie Sim 仿真挑战赛）
+# RoboColiseum / Genie Sim 仿真挑战赛
+
+**相关链接：** [项目主页](https://robocoliseum.ai/) · [官方评测](https://openai.com/zh-Hans-CN/index/voyager/#coliseum) · [代码](https://github.com/AgibotTech/genie_sim/tree/main/source/geniesim_benchmark/skills/robocoliseum)
 
 **RoboColiseum**（[官网](https://robocoliseum.ai/)，[榜单](https://robocoliseum.ai/leaderboard)）是智元在 **[Genie Sim 3.0](./genie-sim-3.md)** 上运营的 **在线仿真挑战赛与排行榜**：参赛者下载 **LeRobot v2.1** 训练数据、在自有 GPU 上部署 VLA/操纵策略，经 **WebSocket 反向隧道** 接入托管网关，在 **G2_omnipicker** 等仿真任务上评测并上榜。**评测 job 每次只选一个 board；模型显示名来自已审核的账户资料，并非 POST 请求中的 `model_name`。**Challenge 文档、数据下载脚本与推理协议集成于 [AgibotTech/genie_sim](https://github.com/AgibotTech/genie_sim/tree/main/source/geniesim_benchmark/skills/robocoliseum)。
 
@@ -84,6 +88,21 @@ flowchart LR
 | [Genie Sim Benchmark](./genie-sim-3.md) | 智元五类能力仿真评测叙事 | 同仿真栈；RoboColiseum 为 **在线挑战赛产品化** |
 | [RoboDojo](./robodojo.md) | sim+real 统一操纵评测 | 更重 **真机 RealEval** 与 XPolicyLab 适配；RoboColiseum 当前以 **Genie Sim 隧道仿真** 为主 |
 | LIBERO / RoboTwin 等 | 固定任务套件仿真榜 | 可互补；RoboColiseum 强调 **智元 G2 本体 + 四榜分拆 + 隧道提交** |
+
+### OpenAI Voyager：GPT-Ada 内部配对评测与 RoboColiseum II
+
+[OpenAI 官方发布页](https://openai.com/zh-Hans-CN/index/voyager/#coliseum)将 **RoboColiseum II** 列在机器人评测图表中。正文称 GPT-Ada 在采用同一组 **50 个任务**的内部仿真与实验室真机比较中均优于此前的 OpenAI 模型。仿真场景由 AI 构建以贴近实物环境，物体响应由物理仿真器计算。**该结果不是 RoboColiseum II 的真机成绩，也不能用来替代主办方公开榜的分数。** 上文的四榜枚举、隧道和 G2 示例描述的是已有 Challenge 协议，不据此推定 Season II 或 Voyager 的接口。
+
+```mermaid
+flowchart LR
+  A[相同的内部任务集合] --> B[AI 构建匹配场景]
+  B --> C[物理仿真中执行]
+  A --> D[实验室真机中执行]
+  C --> E[分别与早期 OpenAI 模型比较]
+  D --> E
+```
+
+花瓶演示的关键是**主动换视角再纠偏**，不是一次开环抓放。官方把四次会话约 73 分钟剪为 58 秒，且原始时长含断连中断，不能换算为单次动作延迟。钢琴案例有研究者反馈与仿真试验，只证明一个乐段内的迭代表现，不证明在线权重更新。发布没有提供该机器人闭环的执行代码、权重、逐次日志或控制频率，故不补画 GPT-Ada 源码时序图；下文旧 Challenge 时序图与此是两条链路。
 
 ## 源码运行时序图
 
@@ -175,6 +194,8 @@ sequenceDiagram
 - [具身智能体评测方法](../methods/embodied-agent-benchmarking.md)：对照任务设置、接口与评估指标。
 
 ## 参考来源
+
+- [OpenAI Voyager 机器人章节归档](../../sources/sites/openai-voyager-robotics.md)
 
 - [官方 Challenge Skills README 与任务套件](https://github.com/AgibotTech/genie_sim/tree/main/source/geniesim_benchmark/skills/robocoliseum)
 - [官方推理协议（SKILL.md）](https://github.com/AgibotTech/genie_sim/blob/main/source/geniesim_benchmark/skills/robocoliseum/challenge-inference-protocol/SKILL.md)
