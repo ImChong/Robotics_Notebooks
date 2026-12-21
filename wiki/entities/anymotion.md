@@ -6,7 +6,7 @@ repository_owner: fan-ziqi
 project: https://fan-ziqi.github.io/anymotion/
 tags: [repo, trajectory-optimization, whole-body-control, mujoco]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-21
 summary: "AnyMotion 用声明式全身优化求参考轨迹，再用 BlinkMimic 2 训练闭环跟踪器；浏览器可运行导出策略。"
 original: ../../sources/repos/anymotion.md
 sources:
@@ -97,6 +97,9 @@ sequenceDiagram
 - [BlinkMimic](./blinkmimic.md)：上游技术谱系；AnyMotion 是不同的系统项目。
 
 ## 参考来源
+
+- [作者 README 链出的发布版论文 PDF](https://github.com/fan-ziqi/anymotion/releases/latest/download/paper.pdf)：归档中的通读对象为固定提交的 TeX 正文与附录，并非本次另行下载的 PDF；公开 arXiv ID 未确认。
+
 
 - [固定版本来源归档](../../sources/repos/anymotion.md)
 - [项目页与浏览器演示](https://fan-ziqi.github.io/anymotion/)

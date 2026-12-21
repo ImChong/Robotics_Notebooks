@@ -4,7 +4,7 @@ project_id: paper-directact
 arxiv: "2612.29037"
 code: https://github.com/iPPLab/DirectAct
 status: complete
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [robotics, action-chunking, imitation-learning]
 summary: "保留高层模型提供的条件，让动作专家直接回归整块动作而不滚动去噪。"
 original: ../../sources/papers/paper-directact.md
@@ -65,6 +65,8 @@ Fast-WAM/RoboTwin 的整体分数差距小于 0.25 个百分点；作者报告�
 
 FastWAM 和 OpenPI 路径接收不同的预处理观测。使用对应的模型身份、检查点和归一化数据，并检查动作块的形状。
 
+**LIBERO Huber 导出。** 作者公布的 `pi_vla_libero_directact_huber` 是 4.89 GiB 的 BF16 Orbax 推理导出，不含恢复训练所需的优化器等状态。动作 7 维、状态 8 维；每次预测 10 步，执行前 5 步后重新观测。需匹配 tokenizer、[检查点配置](https://huggingface.co/ipplab/DirectAct/blob/main/libero/directact/huber/config.json) 和 [LIBERO 归一化统计](https://huggingface.co/ipplab/DirectAct/blob/main/normalization/libero.json)，用 FP32 做动作反归一化。体积是发布文件的数字，不是峰值显存，未验证 RTX 3070 8 GB 能否跑完策略和仿真。
+
 ## 源码运行时序图
 
 下图静态核对了 `docs/INFERENCE.md` 所列的 `scripts/infer.py` 命令。输出是归一化的动作数组，可供下一步接入策略或仿真接口。[推理文档](https://github.com/iPPLab/DirectAct/blob/f3400b1df565317c80d5a2f8969bb083652d1e9c/docs/INFERENCE.md) · [命令入口](https://github.com/iPPLab/DirectAct/blob/f3400b1df565317c80d5a2f8969bb083652d1e9c/scripts/infer.py)
@@ -98,6 +100,10 @@ sequenceDiagram
 - [Imitation Learning](../methods/imitation-learning.md)
 
 ## 参考来源
+
+- [作者代码与评测口径](https://github.com/iPPLab/DirectAct/blob/main/docs/RESULTS.md)
+- [作者模型卡和检查点](https://huggingface.co/ipplab/DirectAct) · [权重单独条款](https://huggingface.co/ipplab/DirectAct/blob/main/LICENSE.md)（Wan 与 PaliGemma 衍生权重分别适用其条款）· [多路线数据](https://huggingface.co/datasets/ipplab/DirectAct-MultiRoute)（可在清单中检查种子和 A/B 路线，不等于下载了演示轨迹）。
+- 仓库的 [许可正文](https://github.com/iPPLab/DirectAct/blob/main/LICENSE) 与 README 说明：项目贡献为 MIT，第三方代码与模型素材保留原条款，不能只靠 GitHub 许可证字段判断。
 
 - [原文与源码核对记录](../../sources/papers/paper-directact.md)
 
