@@ -200,6 +200,7 @@ flowchart LR
 - [NVIDIA Nsight Systems](../wiki/entities/nvidia-nsight-systems.md) — 对齐 CPU 与 GPU 时间线，定位拷贝、同步和推理等待；端到端时延另用设备时间戳验收。
 - [Beszel：轻量自托管主机监控](../wiki/entities/beszel.md) — 给训练、仿真与推理主机补资源历史和告警；控制周期仍用独立时间戳或 trace 验收。
 - [ONNX](../wiki/entities/onnx.md) · [ONNX Runtime vs MNN vs TensorRT](../wiki/comparisons/onnxruntime-vs-mnn-vs-tensorrt.md)
+- [智元灵渠 OS（Link-U OS）](../wiki/entities/agibot-link-u-os.md) — A2 Alpha 的 Isaac Gym → ONNX → MuJoCo / 真机控制链，重点对照并联踝映射及策略与控制循环的不同节拍。
 - [Open Duck Mini](../wiki/entities/open-duck-mini.md) — 低成本平台全链路 sim2real 公开参考
 - [NVIDIA Isaac Lab · Spot Locomotion Sim2Real](../wiki/entities/nvidia-isaac-lab-spot-locomotion-sim2real.md) — 官方教程：Isaac-Velocity-Flat-Spot-v0 训平地速度跟踪，Jetson Orin 上 ONNX 推理 + Spot SDK 零样本部署
 - [NVIDIA Isaac Lab · UR10e Industrial Assembly Sim2Real](../wiki/entities/nvidia-isaac-lab-ur10e-industrial-assembly-sim2real.md) — 官方案例：RL 出 motion/insertion、Isaac ROS 做 6D 感知、UR Direct Torque 阻抗环 500 Hz 真机执行的零样本装配
