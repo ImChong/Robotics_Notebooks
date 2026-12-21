@@ -2,7 +2,7 @@
 type: overview
 tags: [hub, hub-tactile, haptic, force, contact, visuo-tactile]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-21
 original:
   - ../../sources/papers/tactile_based_manipulation_survey_reading_hubtac.md
 summary: "触觉与力觉闭环知识链汇总：覆盖触觉传感、视触觉融合、阻抗/力控与接触估计，强调「摸得着」对抓取与 loco-manip 稳定性的作用。"
@@ -75,6 +75,8 @@ summary: "触觉与力觉闭环知识链汇总：覆盖触觉传感、视触觉�
 - 力学驱动方法在接触复杂、难建模时退化；真机触觉 RL 受数据成本与传感器磨损限制。
 
 ## 继续阅读
+
+- [机器人皮肤四条路线与整手验收](../entities/article-robotics-forward-robot-skin-2026.md)：从七家访谈提炼空抓、温升与零漂、磨损和换件复标的核查项。
 
 - [Tactile-Based Robotic Manipulation 综述](../entities/paper-tactile-based-robotic-manipulation-survey.md)、[Tactile-Guided Robot Learning 综述](../entities/paper-tactile-guided-robot-learning-survey.md)、[TF-ART](../entities/paper-tf-art-tactile-force-survey.md)
 - [Tactile Sensing](../concepts/tactile-sensing.md)、[Contact-Rich Manipulation](../concepts/contact-rich-manipulation.md)
