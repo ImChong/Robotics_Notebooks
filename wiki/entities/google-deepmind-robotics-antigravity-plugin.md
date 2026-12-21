@@ -2,7 +2,7 @@
 type: entity
 tags: [robotics, coding-agent, mujoco, sim2real, google-deepmind]
 status: complete
-updated: 2026-11-28
+updated: 2026-12-21
 project_id: google-deepmind-robotics-antigravity-plugin
 project: https://github.com/google-deepmind/robotics-antigravity-plugin
 code: https://github.com/google-deepmind/robotics-antigravity-plugin
@@ -11,6 +11,7 @@ original:
   - ../../sources/repos/robotics-antigravity-plugin.md
 sources:
   - ../../sources/repos/robotics-antigravity-plugin.md
+  - ../../sources/blogs/google-antigravity-walking-chrome-dino.md
 related:
   - ./lyapunov-vorynel.md
   - ./robokit-openrobokit.md
@@ -94,6 +95,9 @@ sequenceDiagram
 夹持余量或力/卡滞阈值并不是物体最终到达目标区的证据，目标应另用新帧或可信场景状态验收。
 
 ## 工程实践
+
+**2026 年 12 月 0.2.0 更新。** 固定快照的目录是四个功能插件与一个导览插件：规划控制、仿真、硬件设计、人机交互，另加 Robotics Overview。上面的 0.1.13 时序保留为已核对的旧抓放版本，不当作新包或恐龙的控制调用。新仿真技能公开了通用 RL 任务检查入口 `rl_task_check.py`，会做源码检查和可选环境短步进；不是已经训练好的策略。官方 [Walking Chrome Dino 案例](./google-walking-chrome-dino.md) 展示这些工具如何帮助设计、排查与部署，但未公开其专用代码和权重。
+
 
 官方安装入口有 Antigravity 插件及单项 skills；Marketplace 版已捆绑七项 MuJoCo API 技能，GitHub 安装则按仓库说明从 [MuJoCo 官方技能目录](https://github.com/google-deepmind/mujoco/tree/main/doc/skills)补齐。读源码时先钉版本，再确认匹配的引擎、模型和设备适配；部分可选 Gemini 感知技能才需要自备 API 凭据。仿真可从模型读准确几何；不要跨仿真、实物直接复用 `.robot_calibration.json`。
 

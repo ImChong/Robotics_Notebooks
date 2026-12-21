@@ -24,3 +24,10 @@
 ## 对 wiki 的映射
 
 - [独立详情节点](../../wiki/entities/google-deepmind-robotics-antigravity-plugin.md)
+
+
+## 2026-12-21 增量复核：0.2.0 开发工作流
+
+- 固定提交：[`d4a1de712f7be21e3838fe1a67ae9b92c97361bb`](https://github.com/google-deepmind/robotics-antigravity-plugin/tree/d4a1de712f7be21e3838fe1a67ae9b92c97361bb)；查看根 README、发现清单及五个 `plugin.json`、仿真和硬件设计指南。
+- [通用 RL 任务检查源码](https://github.com/google-deepmind/robotics-antigravity-plugin/blob/d4a1de712f7be21e3838fe1a67ae9b92c97361bb/plugins/robotics_simulation/skills/mujoco-playground-rl/scripts/rl_task_check.py)提供任务目录静态检查和有限值/步进冒烟入口；未执行。公开插件不等于公开任何一个展示原型的完整工程。
+- [官方恐龙案例和完整字幕归档记录](../blogs/google-antigravity-walking-chrome-dino.md)。
