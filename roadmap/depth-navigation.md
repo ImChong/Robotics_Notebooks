@@ -271,6 +271,7 @@ flowchart LR
 
 **方向 C：导航–操作联合（OVMM）**
 - 导航终点姿态直接决定操作成败，分阶段流水线的错配怎么闭环
+- [MessyNav：把安全的障碍物挪开再导航](../wiki/entities/paper-messynav.md) — VLM 先判可供性，再交给 Nav2 与机械臂；论文真机 10/15，对照纯规划 6/15，夜间离线结果反而退步。
 - 关键词：[3D-IC](../wiki/entities/paper-3d-ic-joint-navigation-manipulation-planning.md)、[REALM](../wiki/entities/paper-realm-last-3-meter-vln-grounding.md)、[Loco-Manipulation 纵深路线](depth-loco-manipulation.md)
 
 **方向 D：导航世界模型与新载体**
