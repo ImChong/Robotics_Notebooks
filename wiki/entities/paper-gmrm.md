@@ -72,3 +72,7 @@ SCARA 零位翻译 Jacobian 秩 2；GMRM 1.04 kg，旧指标发散。Panda 真�
 ## 推荐继续阅读
 
 - [任务与场景的复现边界](../methods/robot-simulation-scene-generation.md)
+
+## 实验数据
+
+- [同作者 GMRM 数据仓库](https://github.com/chaoyuefei/paper-gmrm-data)提供日志和多种速度条件的实验 CSV，未见完整操作或复现协议。
