@@ -139,7 +139,7 @@ flowchart LR
 - [SPIN：Self-Play Fine-Tuning](../wiki/entities/paper-spin-self-play-fine-tuning.md) — ICML 2024 的语言模型有界权重迭代基线：旧模型生成负例、SFT 参考数据作外部锚、SPINTrainer 对比优化；非机器人自博弈实验
 - [Terminal-RSI](../wiki/entities/paper-terminal-rsi.md) — Stage 2 终端权重迭代对照：重写验收轨迹与继承价值模型交替，严格完成与过程分开看；不是机器人评测。
 - [TT-RSI](../wiki/entities/paper-tt-rsi-2611-30965.md) — Stage 2 语言模型对照：相邻解答经冻结教师蒸馏，比较无标签适配、未见题迁移与纠错/破坏率，无真机结论。
-- [Motus2](../wiki/entities/paper-motus2.md) — 真机权重级有界闭环的代表；五任务宏平均 84%，MBRL+Planning 75%；官方 GitHub 仓与 HF 主页已公开，截至核查仓内仅占位 README、可运行代码与权重尚未发布
+- [Motus2](../wiki/entities/paper-motus2.md) — 真机权重级有界闭环。论文的 84% 是五任务宏平均，MBRL+Planning 的 75% 来自 Put Phone 和 Multi-Finger 两任务。2026-12-21 复核，[官方仓](https://github.com/shengshu-ai/Motus2) 已公开视频预训练、视频–动作预训练、监督微调与记忆模块代码，并提供 [Stage 1 视频预训练权重](https://huggingface.co/motus-robotics/Motus2_stage1)。Stage 2 权重仍列为待发布，复现论文的真机闭环还需核对后续模型和环境。
 - [WeightCode：可执行权重程序与留出验证](../wiki/entities/paper-weightcode.md) — 冻结 LLM 生成可迁移参数编辑并进行受限候选筛选；作为**权重改造与验证方法的对照**，论文并未证明递归自我改进或机器人真机能力。
 - [Cortex：把上下文巩固进参数](../wiki/entities/paper-cortex-parametric-memory.md) — FFN 参数记忆、前瞻查询与 CR/RR 测评的对照材料；论文主要研究文本 LLM，**不是**机器人真机自改进或完整 RSI 闭环
 - [AOPSI：仿真辅助滚动采集改进世界动作模型](../wiki/entities/paper-aopsi.md) — 在策略执行失败的仿真场景中用可访问场景状态诊断并辅助重试，再用成功轨迹更新 WAM 权重；注意区分仿真特权辅助与开放真机自改进边界

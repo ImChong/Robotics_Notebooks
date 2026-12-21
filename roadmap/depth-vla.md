@@ -63,8 +63,7 @@ flowchart LR
 - [ICLR 2027 机器人 VLA/WAM 研究现状](../wiki/overview/iclr-2027-robot-vla-wam-state.md) — 基于 1,162 篇投稿与公开技术报告梳理 VLA/WAM 研究脉络与实测榜单走势
 - [从 VLM 到 VLA：机器人控制的动作表征（教程）](../wiki/entities/blog-srinivasan-from-vlms-to-vlas.md) — 用 CPU 小实验直观拆解连续动作表征、动作分块、推理等待与评测样本量
 - [LLMs-from-scratch（Raschka）](../wiki/entities/llms-from-scratch-raschka.md) — **可选前置**：Transformer/GPT 从零实现；配套 [YouTube 播放列表](https://www.youtube.com/playlist?list=PLTKMiZHVd_2IIEsoJrWACkIxLRdfMlw11)
-- [Karpathy Zero to Hero（YouTube）](../wiki/entities/andrej-karpathy.md) — **可选技术轨前置**：[10 集播放列表](https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ)（micrograd → GPT → GPT-2）；配套 [`nn-zero-to-hero`](https://github.com/karpathy/nn-zero-to-hero)
-- [Andrej Karpathy LLM 科普（YouTube）](../wiki/entities/andrej-karpathy.md) — **可选前置（偏直觉）**：[Intro to LLMs（~1 h）](https://www.youtube.com/watch?v=zjkBMFhNj_g) → [Deep Dive into LLMs（~3.5 h）](https://www.youtube.com/watch?v=7xTGNNLPyMI)；建立 pretrain/SFT/RLHF、工具调用与上下文窗口心智模型，再读 VLA 论文更省力
+- [Andrej Karpathy 的 LLM 教程](../wiki/entities/andrej-karpathy.md) — **可选前置**。技术轨读 [Zero to Hero 播放列表](https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ) 与 [配套代码](https://github.com/karpathy/nn-zero-to-hero)。概念轨从 [Intro to LLMs](https://www.youtube.com/watch?v=zjkBMFhNj_g) 接到 [Deep Dive into LLMs](https://www.youtube.com/watch?v=7xTGNNLPyMI)，先建立预训练、后训练、工具调用与上下文窗口的基本概念。
 - [LLM OS（Karpathy）](../wiki/concepts/llm-os-karpathy.md) — **可选前置**：理解高层语言模型、上下文记忆与外部工具的资源协调；不是机器人低层实时控制架构。
 
 ### 学完输出什么
@@ -243,7 +242,7 @@ flowchart LR
 - [具身 AI 高效可信执行综述](../wiki/entities/paper-efficient-trustworthy-embodied-execution.md) — 以动作片段交接为单位，统一测量推理、核验、共享资源与恢复后的任务节拍；同样的保障要求下再比较调度策略。
 
 - [LIBERO-PRO：评估策略对环境和指令扰动的鲁棒性](../wiki/entities/paper-agentic-2510-03827.md) — 给同一检查点增加对象、指令和布局扰动对照。
-- [OpenFlyV2](../wiki/entities/paper-openflyv2.md) — 机载语言导航，按同一评测版本对照动作块更新频率与全链路时延。
+- [Ora（Amazon FAR）](../wiki/entities/amazon-far-ora-roma.md) — 在同一自回归序列交替输出推理和双臂动作。区分 30 Hz 执行频率、每 167 ms 的动作块预算与整条任务的闭环耗时。
 - [NVIDIA Nsight Systems](../wiki/entities/nvidia-nsight-systems.md) — 对齐 CPU 与 GPU 时间线，定位拷贝、同步和推理等待；端到端时延另用设备时间戳验收。
 - [Anvil-1](../wiki/entities/anvil-rt.md) — Jetson 上的 π₀.₅ 量化推理；区分单动作块和完整闭环延迟。
 - [NVIDIA Triton Inference Server](../wiki/entities/nvidia-triton-inference-server.md) — 远端策略服务的版本、排队和实例调度；实测端到端尾延迟，本机控制环不要代交给服务。
@@ -389,6 +388,7 @@ flowchart LR
   - [跨本体迁移](depth-cross-embodiment.md) — 统一动作–状态接口与多本体混训机制
   - [智能体机器人（Agentic Robotics）](depth-agentic-robotics.md) — 在 S2/Harness 中调度、编排、监控并验证冻结 VLA 技能（本路线提供 S1 动作策略，Agentic Robotics 负责任务编排与恢复）
   - [RSI 递归自我改进](depth-rsi.md) — 真机部署后的持续自改进与验证锚闭环
+- 机载部署的待核读案例：[OpenFlyV2](../wiki/entities/paper-openflyv2.md)。比较动作块更新频率和全链路时延前，还需核对 arXiv v3 的补充材料 S1–S7 与逐试验记录。
 
 ## 参考来源
 

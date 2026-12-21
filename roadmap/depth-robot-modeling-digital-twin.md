@@ -122,11 +122,17 @@ flowchart LR
 - **四大描述格式怎么选、怎么分工**：[URDF](../wiki/concepts/urdf-robot-description.md) 做 ROS/Pinocchio 运动树通用入口，MJCF 做 MuJoCo 接触/执行器/闭链原生体，SDFormat 做 Gazebo 世界与原生传感器描述，OpenUSD（`UsdPhysics`）做跨工具协作与大规模仿真/数字孪生容器
 - **从 STEP 到 URDF/Xacro 的工程管线**：使用 [step2urdf](../wiki/entities/step2urdf.md)、[URDF-Studio](../wiki/entities/urdf-studio.md)、[StackForce](../wiki/entities/stackforce.md) 或 CAD 导出插件时，如何按模块拆 Xacro、分离 `visual` 与 `collision`、做凸分解（CoACD/VHACD）或基本体包络代理
 - **OpenUSD 资产组织与协作**：Layer、Reference、Payload、Variant（LIVERPS）与 Instancing 如何让多工程师在不互相覆盖的前提下并行维护视觉、碰撞与传感器层
-- **跨格式转换的五大高频失真点**：`UsdPhysics` 角度用**度**而 URDF/MJCF/SDF 用**弧度**；URDF 默认关节轴 `(1,0,0)` vs SDF `(0,0,1)`；URDF 省略 `<inertial>` 变零质量 vs OpenUSD 按水密度估算；URDF 惯量积负号约定；MuJoCo 对非凸 mesh 默认静默取凸包
+- **跨格式转换的五处检查**
+  1. **关节角度**：URDF 和 SDFormat 的转动关节限位用弧度，`UsdPhysics` 用度。MJCF 的角度字段须看 `compiler/angle`，转动关节限位默认用度，编译后用弧度。
+  2. **关节轴**：显式填写轴及参考系。URDF 的缺省轴为 `(1,0,0)`，SDFormat 1.12 的 `<axis><xyz>` 缺省值为 `(0,0,1)`。
+  3. **质量**：URDF 省略 `<inertial>` 表示未提供惯性参数，导入后行为取决于工具。OpenUSD 在无显式质量与密度且有碰撞体积时，以默认密度估算质量。
+  4. **惯量积**：统一质心位置、惯量参考轴和 CAD 导出的惯量积符号。
+  5. **碰撞几何**：用普通 MuJoCo mesh 做碰撞时，按凸包核查凹槽等细节。
 - **现成开源机器人模型目录**：何时自己从头建，何时从公开模型库（[robot_descriptions.py](../wiki/entities/robot-descriptions-py.md) 等）起步并二次核验
 
 ### 推荐读什么
 - [URDF vs MJCF vs SDFormat vs OpenUSD：机器人描述格式横向对比](../wiki/comparisons/urdf-vs-mjcf-vs-sdf-vs-openusd.md) — **本阶段核心选型页**（逐条对齐一手官方规范）
+- [SDF 缩写辨析](../wiki/concepts/sdf.md) — 在格式管线中指 SDFormat 的 XML 描述，在距离查询与碰撞代价中常指有向距离场。
 - [URDF（统一机器人描述格式）](../wiki/concepts/urdf-robot-description.md) · [MJCF（MuJoCo XML 模型格式）](../wiki/concepts/mjcf.md) 与 [机器人模型描述与资产接入](../wiki/methods/robot-model-description-workflow.md) — `<link>`/`<joint>`/`<inertial>`、嵌套 `<body>` 与 `<default>` 继承机制
 - [轮式双臂人形 URDF 建模与工具链](../wiki/queries/wheeled-dual-arm-humanoid-urdf-workflow.md) — 从 CAD 零位、xacro 分层到跨仿真器转换的七步实操细节（含惯性 `rpy` 与 `mimic` 陷阱）
 - [step2urdf](../wiki/entities/step2urdf.md) · [URDF-Studio](../wiki/entities/urdf-studio.md) · [StackForce](../wiki/entities/stackforce.md) — 浏览器端与工作站级 CAD→URDF/MJCF/USD 转换工具链
@@ -155,7 +161,7 @@ flowchart LR
 ### 核心问题
 - **刚体 10 参数的物理一致性与惯量积陷阱**：为什么单位阵占位、任意放大主惯量或直接照抄正号 CAD 非对角惯量会让模型发飘或穿地；如何对齐主轴使惯量积为零并检验三角不等式（$J_1 + J_2 \ge J_3$）
 - **连杆惯量 vs 转子折算惯量（`armature`）严格分账**：高减速比关节中电机转子折算惯量 $N^2 I_r$ 往往比连杆本身还大，为何必须写进执行器 `armature` 而非直接加进 URDF 连杆 `<mass>`
-- **超越单树：并联/闭链机构怎么建**：人形推杆踝、四连杆膝、行星滚柱丝杠或指尖连杆在 URDF 中不能直接建真闭环；如何在 MJCF（`<equality>` + 空间腱）、SDFormat（闭环图 + `must_be_loop_joint`）与 OpenUSD（`excludeFromArticulation`）中正确表达姿态相关的非线性传动比与限位耦合
+- **超越单树：并联/闭链机构怎么建**：在 MJCF 用等式约束或空间腱构造闭链，在 SDFormat 用关节图表达环路，在 OpenUSD 用 `excludeFromArticulation` 指定留在 articulation 树之外的关节。SDFormat 的 `physics/simbody/must_be_loop_joint` 是 Simbody 的切环选项，使用其他后端时要单独验证其闭链支持。
 - **执行器与关节摩擦建模**：Implicit vs Explicit 执行器差异；粘滞阻尼、库仑摩擦、Stribeck 效应与减速器背隙（backlash）何时必须进入模型
 - **接触动力学与可微仿真**：硬接触 LCP vs 凸优化软接触（MuJoCo `solref`/`solimp`）vs 可微仿真/软体耦合（FEM/MPM/XPBD）对抓握、滑移和足地冲击的影响
 

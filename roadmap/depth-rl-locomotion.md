@@ -57,6 +57,7 @@ flowchart LR
 - 对比 on-policy（PPO）和 off-policy（SAC）的训练曲线
 
 ### 推荐读什么
+- [马尔可夫与部分可观测决策过程（MDP / POMDP）](../wiki/concepts/mdp-pomdp.md) — 区分仿真器状态与机载传感观测，再判断策略是否需要历史或状态估计。
 - [强化学习工程实践：环境、训练、调参与 ROS 2 落地](../wiki/overview/guyueju-rl-engineering-ros2.md) — 在调算法前先自检 step/reset、终止与截断，再对照训练、独立评估和安全接入。
 
 - [Xbotics 第14讲：强化学习入门](../wiki/entities/xbotics-handbook-lecture-14.md) — 以 G1 仿真行走串起策略梯度和 PPO。

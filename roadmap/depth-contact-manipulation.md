@@ -69,6 +69,7 @@ flowchart LR
 
 ### 推荐读什么
 - [Contact Dynamics](../wiki/concepts/contact-dynamics.md)
+- [抓取形封闭](../wiki/concepts/form-closure.md) · [抓取力封闭](../wiki/concepts/force-closure.md) — 先用无摩擦接触判断物体运动是否受限，再用带摩擦的接触扳手判断能抵抗哪些外扰。
 - [Force Control 基础](../wiki/concepts/force-control-basics.md)
 - [Impedance Control](../wiki/concepts/impedance-control.md) 与 [力位混合控制](../wiki/concepts/hybrid-force-position-control.md)
 - [Whole-Body Control](../wiki/concepts/whole-body-control.md)
