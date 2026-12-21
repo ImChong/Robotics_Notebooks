@@ -4,8 +4,9 @@ project_id: anydive
 project: https://github.com/jd-opensource/AnyDive
 code: https://github.com/jd-opensource/AnyDive
 status: complete
-updated: 2026-12-19
-tags: [robotics, robot-agent-harness, humanoid-voice-interaction]
+updated: 2026-12-21
+repository_owner: jd-opensource
+tags: [repo, robotics, robot-agent-harness, humanoid-voice-interaction]
 summary: "把语音交互、模型会话与动作适配分开，让用户能在执行中改变指令。"
 original: ../../sources/repos/anydive.md
 sources:
@@ -26,6 +27,8 @@ related:
 | 缩写 | 英文全称 | 含义 |
 | --- | --- | --- |
 | RUA | Robot-Use Agent | 通过接口观察并操作机器人的代理 |
+| CUA | Computer-Use Agent | 通过界面操作电脑的代理 |
+| LAN | Local Area Network | Android 预览与 Mac 后端配对所用的本地网络 |
 
 ## 为什么重要
 
@@ -58,6 +61,31 @@ flowchart TD
   N2["协调器请求模型"] --> N3
   N3["提交当前轮结果"] --> N4
   N4["适配器输出动作"]
+```
+
+### 两个客户端预览版
+
+| 发布 | 新增或完善 | 使用边界 |
+| --- | --- | --- |
+| [macOS v0.1.0 Preview 5](https://github.com/jd-opensource/AnyDive/releases/tag/macos-v0.1.0-preview.5) | Apple 芯片版 Pilot 支持设备端 Apple Speech；播报可打断，模糊目标可暂停提问，收到回答后重新截图再继续。 | 本机转写不等于整个任务离线：文本及必要截图仍发给所选任务模型；DMG 为临时签名、未经过 Apple 公证。 |
+| [Android v0.1.15 Preview 1](https://github.com/jd-opensource/AnyDive/releases/tag/android-v0.1.15-preview.1) | Android 13+ 真机通过配对的 Mac 后端接受语音或文字；快速导航可中途纠正。 | 同一可信局域网不等于没有云端传输；画面、指令和可选音频仍经 Mac 传给 OpenAI。快速模式可能在画面切换时点偏。 |
+
+Android 的路径与桌面 Pilot 不同。下面按官方配对指南及固定标签的入口整理，未运行：
+
+```mermaid
+sequenceDiagram
+    participant P as Android 手机
+    participant M as Mac 控制后端
+    participant R as 语音会话
+    participant V as 视觉规划
+    P->>M: 提供实时画面和可选语音
+    opt 使用语音
+        M->>R: 发送语音与近期截图
+        R-->>M: 返回完整任务指令
+    end
+    M->>V: 当前画面和任务指令
+    V-->>M: 规划下一步动作
+    M-->>P: 启用控制后才派发操作
 ```
 
 ## 局限
