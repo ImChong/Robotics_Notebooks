@@ -39,6 +39,29 @@ python3 examples/roadmap/realtime.py --out runs/roadmap/n3
 
 三组均为 T3 教学仿真。N1 在平面模型中模拟接触约束失效，N2 在停稳点更新二维障碍，N3 采用虚拟时钟。保留这些假设，避免将软件结果外推到整机。准备把示范用于训练时，另按[具身数据练习](../../roadmap/depth-embodied-data.md#lab-d34)检查扩增前后的来源分组。
 
+<a id="elective-labs"></a>
+
+## 双机会车与三个跨路线实验
+
+在仓库根目录任选一条命令运行，均使用 Python 3.10+ 标准库。默认结果存入 `runs/roadmap/` 下各自的子目录。要保留原始结果，用 `--out` 指定另一个目录。
+
+```bash
+python3 examples/roadmap/conflicts.py
+python3 examples/roadmap/conflicts.py --ticks 3 --out runs/roadmap/d13-short
+python3 examples/roadmap/calibration.py
+python3 examples/roadmap/slip.py
+python3 examples/roadmap/identify.py
+```
+
+| 先做哪一项 | 打开记录 | 可复核的失败 |
+|---|---|---|
+| [D13 双机会车](../../roadmap/depth-multi-robot-collaboration.md#lab-d13) | 对照 `d13/results.json` 和 `d13-short/results.json` 的 `joint` | 缩到三拍后 7/8 台次到达，只有 3/4 队次完成。查哪次是超时，哪种策略会死锁 |
+| [N4 相机标定](../../roadmap/depth-contact-manipulation.md#lab-n4) | `n4/points.csv` 与 `n4/summary.json`，按 `case` 对齐 | 把同一份位姿误差带到[台阶边缘](../../roadmap/depth-perceptive-locomotion.md#lab-d28)，找出高差合格但位置超限的一组 |
+| [N5 指腹止滑](../../roadmap/depth-contact-manipulation.md#lab-n5) | `n5/feedback.csv` 与 `n5/summary.json`，按场景和反馈方式对齐 | 比较相机遮挡和触觉丢失，检查过载时报警后继续滑移的拍数 |
+| [N6 转轴辨识](../../roadmap/depth-robot-modeling-digital-twin.md#lab-n6) | `n6/replay.csv` 与 `n6/summary.json`，按 `split` 分组 | 留出整条轨迹，比较两个模型的速度误差，检查换负载后结论是否仍成立 |
+
+N4 为 T2 合成点几何核对。D13、N5、N6 是 T3 教学仿真，分别限制在离散图、单个指腹和单个转轴。所有数值用于核对样例，实机需重新标定并验证保护条件。
+
 ## 项目一　站住、迈步、停稳
 
 从[状态估计 M03](../../roadmap/motion-control.md#module-m03)接到[传统运控 M05](../../roadmap/motion-control.md#module-m05)。[模型与控制器](walk.py)采用矢状面线性倒立摆，固定质心高度 0.80 m，地面水平，步长单位为米。左右脚在侧视图上可重叠。

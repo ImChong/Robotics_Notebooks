@@ -239,6 +239,23 @@ flowchart LR
 - [System Identification](../wiki/concepts/system-identification.md) · [MuJoCo SysID](../wiki/entities/mujoco-sysid.md) — 有界最小二乘、可辨识性分析与参数回写 MjSpec/URDF
 - [人形整机闭环惯量标定](../wiki/concepts/humanoid-closed-loop-inertia-calibration.md) · [PRIME](../wiki/entities/prime-system-id.md) — 绑定机身序列号的运动学/惯量/IMU/足底力闭环标定架构
 
+<a id="lab-n6"></a>
+
+### N6 系统辨识与标定 · 换一条轨迹还能预测吗
+
+先用水平转轴核对[系统辨识](../wiki/concepts/system-identification.md)流程。运行 `python3 examples/roadmap/identify.py`，读 `runs/roadmap/n6/summary.json` 和 `replay.csv`。[示例](../examples/roadmap/identify.py)固定零位和力矩单位，只估计惯量 J 与黏性阻尼 b。三条记录均含未建模的小幅周期扰动力矩。
+
+1. **只拟合第一条**　从 `fit` 的四段正反力矩取样，每 10 ms 一拍。用相邻速度之差除以采样周期得到角加速度。以角加速度和本拍角速度为两列，最小二乘拟合 `τ ≈ Jα + bω`。若只记录匀速，无法确定惯量，应拒绝拟合。合成真值为 0.020 kg·m² 和 0.080 N·m·s/rad。
+2. **冻结参数再回放**　用不同初速与正弦力矩生成整条 `holdout`。两个模型都只读首帧实测速度，随后独立积分。`t_s` 是输入时刻，同一行的预测和 `next_speed_rad_s` 都对应下一拍。逐条计算速度 RMSE。显式欧拉积分还要检查零输入倍率，若 `Δt·b/J ≥ 2`，先解决离散化问题。
+3. **只换负载**　`load_change` 沿用留出初速和力矩，将真实惯量与阻尼改为 0.035 和 0.10。保留冻结模型，记录新负载下的退化。若据此调整参数，下一次验收要留出新轨迹。
+
+| 速度 RMSE（rad/s） | 标称参数 | 拟合参数 | 决定 |
+|---|---:|---:|---|
+| 同负载留出 | 0.4461 | 0.0012 | 可继续验证这一负载 |
+| 换负载留出 | 0.1542 | 0.4991 | 拒绝把这一组参数推广到新负载 |
+
+**T3 验收**　交三条轨迹的编号、参数、逐拍残差与两次决定。把有效负载范围带给 [Sim2Real](depth-sim2real.md#sysid-replay)。[单车辨识](depth-car-racing.md#lab-d19)复用按整条轨迹留出的做法，另建车辆模型。这里仅验证合成数据上的辨识流程，机身参数回写另按[下方两档验证](#lab-d07)准备证据。
+
 <a id="lab-d07"></a>
 
 ### 同一份模型的两档验证
