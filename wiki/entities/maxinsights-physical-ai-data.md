@@ -3,7 +3,7 @@ type: entity
 project_id: maxinsights-physical-ai-data-services
 tags: [physical-ai, egocentric-data, data-collection, robot-learning, dataset]
 status: complete
-updated: 2026-11-12
+updated: 2026-12-22
 project: https://www.maxinsights.ai/
 related:
   - ../overview/ego-category-01-data-collection.md
@@ -14,6 +14,7 @@ sources:
   - ../../sources/sites/maxinsights-official.md
   - ../../sources/blogs/maxinsights-beyond-1m-hours-physical-ai-data.md
   - ../../sources/blogs/dyna-2-million-hour-scaling-law.md
+  - ../../sources/blogs/wechat-embodied-epoch-robot-data-supply-2026-12-22.md
 summary: "Maxinsights 是一家自述位于旧金山湾区的 Physical AI 第一人称多模态数据服务商；官网披露累计经验与月产能指标，但未公开代码、可下载数据集或客户级数据来源。"
 ---
 
@@ -43,17 +44,20 @@ Maxinsights 的公开定位是工业化采集与加工服务。它体现了具�
 
 Maxinsights 的官方研究文章把具身数据供给分为两条互补维度：**Experience Scale（经验规模）**指采集小时数与环境、任务覆盖；**Experience Density（经验密度）**指每段记录保留的手/身体、物体与接触等可学习物理信息。作者使用“有效经验 ≈ 小时数 × 每小时信息量”作为**核算框架而非实测拟合定律**。同一小时视频未必有同样的训练价值。
 
-以下是根据官网业务步骤与研究文章整理的**概念流程图**，并非 Maxinsights 公开的内部系统架构或已验证的自动化程度：
+下图概括官网与 MaxSLAM 技术博客披露的主干。重跑和补采两条返工分支来自具身纪元的案例报道。
 
 ```mermaid
 flowchart LR
     A[任务设计与覆盖规划] --> B[真实场景采集]
     B --> C[视频及可选多模态信号]
-    C --> D[动作理解与手部/身体/空间状态恢复]
-    D --> E[同步、自动质量检查与专家复核]
+    C --> H[标定与时间对齐]
+    H --> D[空间状态恢复与动作标注]
+    D --> E[自动质量检查与专家复核]
     E --> F[结构化训练数据]
     E -->|疑难样本| G[人工复核与修正]
     G --> E
+    E -->|原始记录完整，处理有误| D
+    E -->|关键观测缺失，无法补足| B
 ```
 
 官方文章主张用端到端质检通过率、每小时新增物理信息和物理状态覆盖衡量数据价值；后两项仍是作者提出的待标准化指标。公司官网还把训练、真实环境评估和部署反馈描述为发展方向，不能据此认为其完整部署闭环已获第三方验证。
@@ -89,13 +93,15 @@ Maxinsights 的官方文章讨论了 Dyna-2，并提出“经验规模”和“�
 
 ## 源码运行时序图
 
-**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+**不适用**：商业数据管线及 MaxSLAM 的官方材料未提供可独立运行的源码入口。
 
 ## 工程实践与开放状态
 
 - 官网描述的生产流程包括任务设计、采集、动作理解、姿态/空间状态恢复、自动检查和人工复核；触觉、力等高密度信号依赖额外传感设备，不能假定每段第一人称视频均具备。
 - 官网自述与 **Genesis AI / GENE-26.5** 存在第一人称数据合作，但此表述仅证明公司公开声明了该关系，尚不能据此量化实际交付、授权条件或模型贡献。
-- 截至 2026-11-12，检查到的官网和研究文章没有链接可公开下载的训练数据、算法权重或完整运行代码，**源码运行时序图不适用**；无法据这些材料复现其商业数据管线。
+- 截至 2026-12-22，官网首页及 MaxSLAM 技术博客的核查范围内未见相应的可公开下载数据、权重或运行代码。数据交付范围及许可须按具体样本与合同核查。
+- **记录返工原因与处理结果。** 具身纪元报道的案例将后处理失败和采集缺失分流。若遮挡可由另一视角补足，或原始画面完整但跟踪或语言标注失败，可调整后处理重跑。若全部视角漏掉关键动作，需把失败原因与采集任务一起反馈给现场补采。可以按任务和设备记录首次通过率、重跑通过率和补采反馈时延。
+- **同时核对误差和覆盖。** MaxSLAM 官方技术博客在四类任务、20 段序列的内部评估中，报告左相机对齐动捕后的绝对轨迹误差均方根为 4.24 mm，位姿输出覆盖 99.9% 的输入帧。误差只统计能匹配参考的有效位姿。手部或夹爪精度需另用对应的参考轨迹验收。
 
 ## 局限与风险
 
@@ -119,12 +125,14 @@ Maxinsights 的官方文章讨论了 Dyna-2，并提出“经验规模”和“�
 - [Dyna-2](./dyna-2.md)
 - [机器人学习数据管线 · Robot Learning Data Pipelines](../methods/robot-learning-data-pipelines.md)：了解将原始多模态采集数据加工为时间对齐且可复现训练集的数据管线规范。
 - [EgoScale](../methods/egoscale.md)：对照利用大规模第一人称人类操作视频预训练具身视觉语言动作策略的方法路线。
+- [具身数据纵深路线](../../roadmap/depth-embodied-data.md)（Stage 2：清洗、质量与标注）
 
 ## 参考来源
 
 - [Maxinsights 官方网站归档](../../sources/sites/maxinsights-official.md)
 - [Maxinsights 官方研究文章摘录](../../sources/blogs/maxinsights-beyond-1m-hours-physical-ai-data.md)
 - [Dyna-2 官方技术报告摘录](../../sources/blogs/dyna-2-million-hour-scaling-law.md)
+- [具身纪元行业解读归档](../../sources/blogs/wechat-embodied-epoch-robot-data-supply-2026-12-22.md)
 
 ## 推荐继续阅读
 

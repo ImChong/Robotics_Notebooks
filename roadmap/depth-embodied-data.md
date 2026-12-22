@@ -143,6 +143,7 @@ flowchart LR
 
 - [ARISE](../wiki/entities/paper-arise.md) — 用 AR 在执行前预览并修正策略动作，形成干预数据。
 - [Embodied Data Cleaning（具身数据清洗）](../wiki/concepts/embodied-data-cleaning.md) — 时序对齐 / 异常过滤 / 重定向修复 / 分段剪辑四步管线，本阶段的核心页
+- [Maxinsights：第一人称数据质检案例](../wiki/entities/maxinsights-physical-ai-data.md#工程实践与开放状态) — 按质检结果分流后处理重跑与现场补采，对照相机轨迹误差和位姿输出覆盖率。
 - [Motion Data Quality](../wiki/concepts/motion-data-quality.md) — 用四轴口径给清洗结果打分
 - [Auto-labeling Pipelines](../wiki/methods/auto-labeling-pipelines.md) — VLM 自动生成描述与成功率标签
 - [灵巧操作数据管线与 RL 训练基建指南](../wiki/queries/dexterous-manipulation-data-pipeline.md) — 清洗产物如何接上训练基建

@@ -25,7 +25,13 @@ Maxinsights 将自己定位为旧金山湾区的 Physical AI 与第一人称数�
 - 本次核对不能由上述首页及研究文章证实 **2024 年成立、5000 名采集员网络**或 **Google DeepMind、Figure 的客户关系**。官网当前披露的现场操作人员口径为 3,500+。
 - Dyna Robotics 的 Dyna-2 技术报告称其人类视频语料来自“数据合作方及内部采集”，但没有点名合作方；该报告不能单独证明 Maxinsights 是 Dyna-2 的数据供应商。
 
+## 2026-12-22 补充核查
+
+- 通过 Orca 复查官网首页及 [MaxSLAM 官方技术博客](https://www.maxinsights.ai/maxslam.html) 的第 1–6 节、评估表及示例说明。核查范围内未见 MaxSLAM 可运行代码、权重或评测数据下载入口。比较表所列第三方开源基线与 MaxSLAM 实现分别记录。
+- 官方技术博客披露内部评估覆盖四类任务、20 段序列。对齐动捕参考后，左相机位置绝对轨迹误差的均方根为 **4.24 mm**，输入帧的位姿输出完整度为 **99.9%**。前一指标只纳入能匹配参考的有效样本，后一指标纳入全部输入帧。两项均为相机侧内部评估。
+
 ## Wiki 映射
 
 - [Maxinsights：Physical AI 第一人称数据服务](../../wiki/entities/maxinsights-physical-ai-data.md)
 - [Ego 分类 01：数据采集](../../wiki/overview/ego-category-01-data-collection.md)
+- [具身纪元行业解读归档](../blogs/wechat-embodied-epoch-robot-data-supply-2026-12-22.md)
