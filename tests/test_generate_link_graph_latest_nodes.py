@@ -116,8 +116,16 @@ class LatestWikiNodesWindowTest(unittest.TestCase):
             out = glg.latest_wiki_nodes_from_log(self.nodes, max_items=0)
         self.assertEqual(out, [])
 
-    def test_home_preview_includes_only_first_sentence_of_three_additions(self) -> None:
-        summaries = ["维护。", "训练 **PPO**。第二句。", "Use v1.2. Details.", "测" * 200, "更多。"]
+    def test_home_preview_includes_only_first_sentence_of_five_additions(self) -> None:
+        summaries = [
+            "维护。",
+            "训练 **PPO**。第二句。",
+            "Use v1.2. Details.",
+            "测" * 200,
+            "第四条。",
+            "第五条。第二句。",
+            "更多。",
+        ]
         nodes = [
             dict(_node(f"wiki/concepts/test-{i}.md"), detail_id=f"test-{i}", summary=text)
             for i, text in enumerate(summaries)
@@ -130,7 +138,7 @@ class LatestWikiNodesWindowTest(unittest.TestCase):
             stats = glg._compute_graph_stats(nodes, [], [], {})
         self.assertEqual(
             [entry.get("summary") for entry in stats["latest_wiki_nodes"]],
-            [None, "训练 PPO。", "Use v1.2.", "测" * 179 + "…", None],
+            [None, "训练 PPO。", "Use v1.2.", "测" * 179 + "…", "第四条。", "第五条。", None],
         )
 
 

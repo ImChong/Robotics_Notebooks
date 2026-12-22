@@ -1837,8 +1837,8 @@ def _compute_graph_stats(
         max_items=latest_nodes_max,
         community_labels=_community_label_map(community_meta),
     )
-    # 首页只展示最近三条新增的首句；复用节点摘要，避免首屏另取全库索引或正文。
-    recent = [item for item in latest_wiki_nodes if item.get("action") == "added"][:3]
+    # 首页展示最近五条新增的首句，复用节点摘要，避免首屏另取全库索引或正文。
+    recent = [item for item in latest_wiki_nodes if item.get("action") == "added"][:5]
     previews = {item["path"]: item for item in recent}
     for node in nodes:
         if node["id"] not in previews:

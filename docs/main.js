@@ -1773,7 +1773,7 @@
     mount.classList.remove('data-loading');
     var items = homeLatestItemsOf(homeStats);
 
-    // 首页紧凑模式：新版展示最近三条新增及摘要，旧版保留五条，切换时不重新加载。
+    // 首页两种样式共用最近五条新增，新版额外展示首句摘要。
     // 完整时间线与活跃度热力图迁至 change-log.html（可点「显示维护节点」）
     if (mount.hasAttribute('data-compact')) {
       var compactItems = collectHomeCompactAddedNodes(items, wikiActivity, 5);
@@ -1782,15 +1782,14 @@
         return;
       }
       var compactRows = '';
-      var maxRows = Math.min(compactItems.length, 5);
-      for (var cri = 0; cri < maxRows; cri++) {
+      for (var cri = 0; cri < compactItems.length; cri++) {
         var rowMeta = compactItems[cri];
         var rowType = wikiTypeLabel(rowMeta.type, 'updates');
         var fullTitle = rowMeta.label || rowMeta.detail_id;
         var title = homeLatestTitle(fullTitle);
         var summary = rowMeta.summary;
         compactRows +=
-          '<li class="home-latest-row' + (cri >= 3 ? ' classic-only' : '') + '">' +
+          '<li class="home-latest-row">' +
           '<time class="home-latest-row-date">' +
           escapeHtml(rowMeta.recency ? String(rowMeta.recency) : '') +
           '</time>' +
