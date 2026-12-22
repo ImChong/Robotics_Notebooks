@@ -234,6 +234,7 @@ flowchart LR
 - 关键词：[真机安全 RL 微调](../wiki/concepts/safe-real-world-rl-fine-tuning.md)、[ASRC（有限真机异步仿真—实机同策略训练）](../wiki/entities/paper-asrc-sim-real-cotraining.md)（清华/华为，arXiv:2612.16584）、[SLowRL](../wiki/entities/paper-slowrl-safe-lora-locomotion-sim2real.md)、[FADA](../wiki/entities/paper-fada-humanoid.md)、[LIFT](../wiki/entities/lift-humanoid.md)、[SplitAdapter](../wiki/entities/paper-splitadapter-load-aware-loco-manipulation.md)
 
 - [ShadowMimic：冻结本体响应模型做真机维护](../wiki/entities/paper-shadowmimic.md) — 短时延迟在线补偿，持续的执行器或惯量偏差走日志辨识、离线重训与回归；低地面摩擦另做诊断。
+- [WMsysID](../wiki/entities/paper-wmsysid.md) — 从真机短窗异步估计摩擦与左右手负载，把估计值和不确定度送给条件策略，并用固定中点作对照。
 
 **方向 B：Real2Sim 与数字孪生**
 - 从单目/真机视频构造接触动力学可信的仿真资产与 digital cousins，反向补齐仿真侧；本方向的完整展开见 [Real2Sim 纵深](depth-real2sim.md)（本路线的反向补集）
