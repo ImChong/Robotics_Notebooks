@@ -192,6 +192,7 @@ flowchart TB
 | 人形 G1 | **深度** | [Echo in the Steps](../entities/paper-echo-in-the-steps.md) | 显著性 prior + **门控记忆** + 交替对称损失；稀疏踏点/窄梁；CoRL 2026；Jetson Orin NX；代码 Coming Soon |
 | 人形 | **深度**（策展） | [Deep Whole-body Parkour](../entities/paper-deep-whole-body-parkour.md) | 全身跑酷，与 PHP 同簇 |
 | 四足 Go1 | **单目深度** | [Extreme Parkour](../entities/extreme-parkour.md) | 端到端跑酷；两阶段特权 scandots → 深度蒸馏 |
+| 轮足 Go2-W | **深度块可信度 + 本体历史** | [TrustLoco](../entities/paper-trustloco.md) | 视觉退化时保持同一策略；爬台与跳沟分别评估 |
 | 四足 Go1 | **原始深度 + 去噪 RSSM** | [DAWN](../entities/paper-dawn.md) | 带噪到干净重建 + 潜状态对齐；50 Hz 控制 / 10 Hz 深度；训练与仿真回放已开源，真机入口未见 |
 | 四足 Apollo | **深度 + RSSM WM** | [SWAP](../entities/paper-swap-parkour.md) | 对称等变潜变量世界模型 + 等变 Actor-Critic；2.13 m 远跳 / 1.63 m 攀台 |
 | 四足 | **扫描地形 + 深度 / 本体感知** | [FCTS](../entities/paper-fcts-failure-guided-curriculum.md) | 局部失败条件化生成训练地形，再以预算约束 MCTS 搜索课程；扫描施工场地路线测试，项目页未列代码 |

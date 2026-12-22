@@ -149,6 +149,7 @@ flowchart LR
 - [Robot Parkour Learning](../wiki/entities/paper-robot-parkour-learning.md) — CoRL 2023 五技能 DAgger 蒸馏先例（**已开源**）
 - [地形自适应四足最优步态与风格（2026）](../wiki/entities/paper-terrain-adaptive-quadruped-gaits.md) — **步态选择而非技能切换**：CPG+PPO 学 11 种步态，冻结后按能耗/机身稳定/关节平滑度选步态，Go1/Go2 机载深度越障；适合作为本 Stage 的可解释多步态对照
 - [Extreme Parkour](../wiki/entities/extreme-parkour.md)
+- [TrustLoco](../wiki/entities/paper-trustloco.md) — Go2-W 按深度块可信度做融合；全遮挡可爬台，不能据此盲跳沟。
 - [ANYmal Parkour 深读笔记](../wiki/entities/paper-notebook-anymal-parkour-robust-perceptive-locomotion.md)
 - [Humanoid Parkour Learning 深读笔记](../wiki/entities/paper-notebook-humanoid-parkour-learning.md)
 - [Footstep Planning](../wiki/concepts/footstep-planning.md) — 与 model-based 落脚点方法对照
