@@ -8,7 +8,7 @@ const { JSDOM } = require('jsdom');
 
 const source = readFileSync(resolve(__dirname, '../docs/main.js'), 'utf8');
 const themeStart = source.indexOf('  var MERMAID_FONT_SIZE_PX =');
-const themeEnd = source.indexOf('  /** htmlLabels 下 foreignObject');
+const themeEnd = source.indexOf('  window.RNMath =');
 const currencyStart = source.indexOf('  function isCurrencyDollarPair(');
 const currencyEnd = source.indexOf('  function renderInlineMarkdown(');
 const loaderStart = source.indexOf('  // ── 公式与图表组件按内容加载（编号 9）──');
@@ -56,7 +56,6 @@ function harness(options = {}) {
       head,
       body: { appendChild() {}, removeChild() {} },
     },
-    patchMermaidSvgLabels() {},
     enhanceMermaidZoomTargets() {},
     bindMermaidZoom() {},
   });
@@ -75,6 +74,7 @@ function mermaidNode(textContent = 'graph TD; A-->B') {
     getAttribute: (name) => attributes.get(name) ?? null,
     setAttribute: (name, value) => attributes.set(name, value),
     removeAttribute: (name) => attributes.delete(name),
+    querySelector: () => null,
     textContent,
   };
 }
@@ -152,6 +152,89 @@ test('Mermaid only loads the KaTeX stylesheet for formula diagrams without nativ
   await h.context.renderDetailMermaid(withDiagram(mermaidNode('flowchart LR\n  A["$x_t$"]')));
   assert.deepEqual(h.appended, [MERMAID_JS, KATEX_CSS]);
   assert.equal(h.configs.at(-1).legacyMathML, true);
+});
+
+test('a wide horizontal flow uses the narrower layout in the article and preview, keeping its source', async (t) => {
+  const { context } = harness();
+  const { window } = new JSDOM('<article><div class="mermaid"></div></article>');
+  t.after(() => window.close());
+  context.document = window.document;
+  const host = window.document.querySelector('.mermaid');
+  Object.defineProperty(host, 'clientWidth', { value: 800 });
+  const original = '%% diagram\nflowchart LR\n  A["LR"] --> B\n  B -->|反馈| A';
+  host.textContent = original;
+  const calls = [];
+  context.window.mermaid = {
+    initialize() {},
+    async run({ nodes: [node] }) {
+      calls.push(node.textContent);
+      const vertical = node.textContent.includes('flowchart TB');
+      node.innerHTML = '<svg class="flowchart" viewBox="0 0 ' + (vertical ? '600 720' : '1600 250') + '">' +
+        '<g class="node"><rect class="basic" width="120" height="48"/>' +
+        '<foreignObject width="88" height="24"><div>LR</div></foreignObject></g></svg>';
+    },
+  };
+  await context.renderDetailMermaid(host.parentElement);
+  assert.equal(host.getAttribute('data-mermaid-source'), original);
+  assert.equal(host.children.length, 1);
+  assert.equal(host.firstChild.viewBox.baseVal.width, 600);
+  assert.equal(host.querySelector('rect').getAttribute('width'), '120', 'do not expand boxes over routed arrows');
+  assert.equal(host.querySelector('foreignObject').getAttribute('width'), '88');
+
+  vm.runInContext(source.slice(source.indexOf('  function getMermaidSvgLayoutSize('),
+    source.indexOf('  function revealMermaidLightboxStage(')), context);
+  const preview = await context.renderMermaidSvgForLightbox(host);
+  const topDown = original.replace('flowchart LR', 'flowchart TB');
+  assert.deepEqual(calls, [original, topDown, topDown]);
+  assert.equal(preview.getAttribute('width'), '600');
+  assert.equal(host.getAttribute('data-mermaid-source'), original);
+});
+
+test('fitting diagrams keep their direction and wide diagrams retain readable dimensions on fallback', async (t) => {
+  const { context } = harness();
+  const { window } = new JSDOM('<div class="mermaid"></div>');
+  t.after(() => window.close());
+  context.document = window.document;
+  const host = window.document.querySelector('.mermaid');
+  Object.defineProperty(host, 'clientWidth', { value: 320 });
+  let attempts = 0;
+  context.window.mermaid = {
+    async run({ nodes: [probe] }) {
+      if (++attempts === 1) throw new Error('layout failed');
+      probe.innerHTML = '<svg class="flowchart" viewBox="0 0 1800 600"></svg>';
+    },
+  };
+  async function fit(text, dimensions, role = 'flowchart-v2') {
+    host.innerHTML = '<svg aria-roledescription="' + role + '" viewBox="0 0 ' + dimensions + '"></svg>';
+    const original = host.firstChild;
+    await context.fitMermaidDiagram(host, text);
+    assert.equal(host.children.length, 1);
+    assert.equal(host.firstChild, original);
+    return original.style.minWidth;
+  }
+  await fit('flowchart LR\nA --> B', '300 110');
+  await fit('flowchart TB\nsubgraph X\ndirection LR\nA --> B\nend', '1600 300');
+  assert.equal(await fit('sequenceDiagram\nA->>B: start', '1200 400', 'sequence'), '900px');
+  assert.equal(attempts, 0);
+  assert.equal(await fit('graph LR; A --> B', '1600 300'), '1360px');
+  assert.equal(await fit('flowchart LR\nA --> B', '1600 300'), '1360px');
+  assert.equal(attempts, 2);
+});
+
+test('scrollable top-down flows start on the nodes and leave feedback margins reachable', async (t) => {
+  const { context } = harness();
+  const { window } = new JSDOM('<div class="mermaid"><svg viewBox="0 0 800 900"><g class="nodes"/></svg></div>');
+  t.after(() => window.close());
+  const host = window.document.querySelector('.mermaid');
+  Object.defineProperties(host, { clientWidth: { value: 320 }, scrollWidth: { value: 680 } });
+  host.querySelector('svg').getBoundingClientRect = () => ({ left: 40 });
+  host.querySelector('g').getBoundingClientRect = () => ({ left: 280, width: 240 });
+  await context.fitMermaidDiagram(host, 'flowchart TD\nA --> B');
+  assert.ok(host.classList.contains('mermaid-scrollable'));
+  assert.equal(host.scrollLeft, 200);
+  host.scrollLeft = 0;
+  await context.fitMermaidDiagram(host, 'flowchart LR\nA --> B');
+  assert.equal(host.scrollLeft, 0);
 });
 
 test('in-flight diagrams retry with the current theme before the next render starts', async () => {
