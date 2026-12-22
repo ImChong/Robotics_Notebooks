@@ -613,6 +613,11 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-22] ingest | 当日机器人热榜：运行时、双目建图与人形重置
+
+- 建立 Native-RUA、SceneFields、AuroRUA、Continual RUA 与 ResetBot 的独立论文详情和原文归档。
+- 两项公开实现补运行时序；区分仿真、真机与代码证据。
+
 ## [2026-12-21] ingest | 收录 Chaser Robotics 显式智能：参数化技能、物理孪生核验与真机闭环执行
 
 ## [2026-12-21] ingest | sources/sites/joyai-embodied-ai.md — 接入京东探索研究院具身智能公司路线，串联 EgoLive、JoyAI-Sim 与两版 JoyAI-RA，补齐导航状态漂移和偏航纠正研究。数据商城需登录，云端评测示例依赖挂载资产，未见完整模型实现与权重。
