@@ -33,6 +33,7 @@ flowchart LR
 
 - 用同一套控制器、模型版本和任务比较标称工况与扰动工况。需要从头训练策略时，先看 [RL 纵深](depth-rl-locomotion.md) 或 [模仿学习纵深](depth-imitation-learning.md)。
 - 只有电脑也可以在 Stage 4 完成 **[T3 仿真](motion-control.md#practice-evidence)**，列出尚待实测的域差。**T4 实测**只覆盖实际接入的部件或整机及其测试工况。
+- 已有轨迹日志时，从 [Stage 4 的单次失败复跑](#lab-d23)开始，先确认能复现相同故障，再换模型或重训。
 
 **和主路线的关系：**
 - 本路线展开[主路线 L6](motion-control.md#l6-sim2real-chain)。掌握 L3 的反馈基础后，带上 L4 的模型控制器、L5.2 的行走策略或同等可运行的仿真基线即可切入。
@@ -201,6 +202,23 @@ flowchart LR
 | T4 整机（选做） | 核验急停、限幅、防护和接管权限后，按平台规程从受保护的低风险工况开始，演练人工接管与复位。 | 接管在约定时限内生效，原控制源失去指令权，复位前不会自行恢复运动。记录实际工况和复测结果。 |
 
 有第二套仿真器时，按 [Sim2Real 检查单](../wiki/queries/sim2real-checklist.md) 复跑同一批用例，单列 sim2sim 差异。研究练习可在仿真中保持平均延迟相同，对比固定延迟与突发抖动下的跟踪误差和超时保护触发率。
+
+<a id="lab-d23"></a>
+
+### 单次失败复跑 · 沿控制时钟找出第一处偏差
+
+在仓库根目录运行[共用 CPU 样例](../examples/roadmap/README.md)。第一条命令生成整批结果。保留代码版本和 `failure.json`，在全新进程中只执行第二条命令，检查能否独立复现选中的失败。
+
+```bash
+python3 examples/roadmap/run.py
+python3 examples/roadmap/run.py --replay runs/roadmap/failure.json
+```
+
+1. **核对条件。** 从 `runs/roadmap/summary.json` 找出清单对应的控制器与种子，核对模型、初态、指令、周期和限幅。对照正常（`nominal`）、观测延迟（`delayed`）和修复（`repaired`），保持其他条件不变。
+2. **定位故障。** 在 `runs/roadmap/steps.csv` 中按同一控制时刻对齐，计算观测年龄 `t_s − sensor_s`。把首个异常采样、估计位置 `est_x_m` 相对真值 `x_m` 的偏差、限幅前后 `cmd_zmp_m` 与 `zmp_m` 的差和终止状态依次标出。真值仅供离线核对。复跑时对照原记录的首个失败时刻和原因，若不一致，先核对版本和配置。
+3. **验证修复。** 本例恢复正确的采样索引。对照正常回合复算质心均方根误差、饱和占比和最大约束残差。只有时序恢复、失败消失且指标满足事先冻结的条件才算修复通过。用独立校准集选容差，记录单位和版本，不因某次失败而放宽判据。
+
+**带回 [M08](motion-control.md#module-m08)。** 交一份能单独复跑的失败清单和三组对照，标明 [M03 观测](motion-control.md#module-m03)与 [M05 控制器](motion-control.md#module-m05)或 [M07 策略](motion-control.md#module-m07)各自的版本。这个 T3 练习只验证模拟的采样延迟。上表的断流、接管与重新授权仍需逐项测试，未接入的目标板、驱动和整机均标为待验证。
 
 ### 推荐读什么
 - [Xbotics-Embodied-Guide](../wiki/entities/xbotics-embodied-guide.md) — 起步导航：从仿真学习与 LeRobot 示例定位 Sim2Real 方向；并非独立部署框架，逐项落地仍用下列工程检查单
