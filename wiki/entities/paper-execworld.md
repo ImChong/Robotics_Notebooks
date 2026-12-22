@@ -4,13 +4,16 @@ status: complete
 project_id: paper-execworld
 arxiv: "2612.31059"
 venue: arXiv
+project: https://execworld.github.io/
 updated: 2026-12-22
 tags: [paper, robotics, manipulation, hit]
 summary: "从具身视频建场景后，同时执行演示任务和额外探测任务，以执行证据修正仿真和策略。"
 sources:
   - ../../sources/papers/execworld_arxiv_2612_31059.md
+  - ../../sources/sites/execworld.md
 original:
   - ../../sources/papers/execworld_arxiv_2612_31059.md
+  - ../../sources/sites/execworld.md
 related:
   - ../methods/generative-world-models.md
   - ../methods/embodied-agent-benchmarking.md
@@ -82,7 +85,7 @@ Video2World 上 V2WScore 68.14，世界构建成功 100%，仿真操作成功 58
 
 对齐功能约束可能以几何尺寸偏差为代价；小子集按人工精修参考分层选取。论文没有据此验证真机部署，V2WScore 也不是概率。
 
-论文给出的[项目页](https://execworld.github.io/)当前未能访问，未核对该页发布内容；未确认有公开实现。
+[官方项目页](https://execworld.github.io/)可查看交互场景和反馈；其[代码入口](https://github.com/ExecWorld/execworld)截至 2026-12-22 只有 README 和素材，README 将实现列为待发布。
 
 ## 关联页面
 
@@ -93,6 +96,8 @@ Video2World 上 V2WScore 68.14，世界构建成功 100%，仿真操作成功 58
 ## 参考来源
 
 - [预印本一手资料归档](../../sources/papers/execworld_arxiv_2612_31059.md)
+
+- [官方项目页归档](../../sources/sites/execworld.md)
 
 ## 推荐继续阅读
 
