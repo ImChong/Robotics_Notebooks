@@ -613,6 +613,8 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-22] ingest | sources/papers/vistream-mbzuai.md — 收录 MBZUAI 的流式视觉惯性紧耦合论文，对照 RSS 前序初始化并核实 GPL-3.0 源码、外部基准与上游权重
+
 ## [2026-12-22] ingest | sources/blogs/wechat-embodied-epoch-robot-data-supply-2026-12-22.md — 收录具身纪元供应链案例，在 Maxinsights 节点补充质检返工与相机轨迹验收口径
 
 ## [2026-12-22] ingest | sources/papers/wmsysid-arxiv-2612-25700.md — 复核 WMsysID v1、补齐公开演示资源和部署证据并挂载迁移路线
