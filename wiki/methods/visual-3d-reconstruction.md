@@ -70,6 +70,8 @@ flowchart LR
 
 ## 关联页面
 
+- [VIStream（MBZUAI）](../entities/paper-vistream-mbzuai.md)：用惯性约束和稀疏地标联合估计度量位姿与逐帧深度尺度，再累积流式点云。
+
 - [双旋转相对位姿](../entities/paper-birotation-relative-pose.md)：从已标定两视图的点对应细化相对旋转与平移方向。
 
 - [Ani4D](../entities/paper-ani4d.md)：把单目视频重建成同一绑定资产上的骨骼动画，区别于逐帧生成网格。
