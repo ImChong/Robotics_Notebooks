@@ -6,7 +6,8 @@
 - **日期：** 2026-12-18（arXiv v1 投稿）
 - **arXiv：** [2612.30834v1](https://arxiv.org/abs/2612.30834v1)
 - **原文：** [HTML](https://arxiv.org/html/2612.30834v1) · [PDF](https://arxiv.org/pdf/2612.30834v1)
-- **核对范围：** arXiv v1 HTML § I–VI、表 I–II、图 1–6 和附录 A–B。论文给出的[项目页](https://manicycle.github.io/)当前未能访问，未核对该页发布内容；未确认有公开实现。
+- **核对范围：** arXiv v1 HTML § I–VI、表 I–II、图 1–6 和附录 A–B。另核对官方项目页及其代码入口，见下方配套归档。
+- **项目配套：** [官方网站归档](../sites/manicycle.md) · [开源实现归档](../repos/manicycle.md)
 - **通读：** 已完成
 
 ## 原文要点
