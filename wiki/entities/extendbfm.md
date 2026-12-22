@@ -2,9 +2,10 @@
 type: entity
 project_id: extendbfm
 project: https://extendbfm.github.io/
-tags: [project, humanoid, bfm, motion-tracking, loco-manipulation, sim2real, unitree-g1]
+arxiv: "2612.26057"
+tags: [paper, project, humanoid, bfm, motion-tracking, loco-manipulation, sim2real, unitree-g1]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-22
 related:
   - ../concepts/behavior-foundation-model.md
   - ../tasks/loco-manipulation.md
@@ -12,8 +13,11 @@ related:
   - ./paper-scaling-bfm-humanoid.md
   - ./paper-omnicontact-humanoid-loco-manipulation.md
 sources:
+  - ../../sources/papers/extendbfm_arxiv_2612_26057.md
   - ../../sources/sites/extendbfm-project.md
-original: ../../sources/sites/extendbfm-project.md
+original:
+  - ../../sources/papers/extendbfm_arxiv_2612_26057.md
+  - ../../sources/sites/extendbfm-project.md
 summary: "ExtendBFM 用附着于身体与物体的点集统一训练目标，用参考位姿与接触标签指挥同一个冻结的人形全身控制器。"
 ---
 
@@ -52,11 +56,29 @@ flowchart LR
     E --> H["全身运动和接触执行"]
 ```
 
+## 数据准备与训练
+
+论文 §III-C：231,000 段约 1,292 小时、50 Hz 的参考动作，验证集另有 25,109 段。训练三类数据分别为平地运动 195,180 段（1,077 h）、地形交互 25,395 段（63 h）、物体交互 10,425 段（152 h）。全部重定向至 G1；物体交互另携带物体轨迹及碰撞模型，剔除不具物理可行性的参考。部分 HiPHI/OMOMO 动作在无物体与有物体两组都出现，不能把它们视为完全独立的原始动作。
+
+64 GPU × 2048 环境、每次 PPO rollout 64 步（约 839 万 transitions/轮）；仿真 200 Hz / actor 50 Hz。每 1,000 次迭代重新统计参考动作失败率，加权更多采样尚未掌握的动作。
+
+## 控制器输入输出
+
+| 输入组（§III-B、III-D） | 维度或时序、含义 |
+|---|---|
+| 本体状态 | 投影重力 3、根角速度 3、29 关节相对默认位姿、29 关节速度；当前本体分量合计 64（不含历史动作） |
+| 历史 | 最近 10 步本体状态及对应 29 维动作；独立线性 tokenizer 交错编码 |
+| 运动目标 | 未来 offset 0–5（0–0.1 s），15 连杆位姿及相对当前连杆的差；Sparse-6 为骨盆、双踝、头、双腕 |
+| 接触目标 | 每参考帧 5 个二值标签（骨盆、双腕、双脚）加 5 个有效性位；平地无标注时禁用接触输入，不是命令五处都不得接触 |
+| 输出 | actor 的读出映射到 29 维目标关节位置；经关节 PD 跟踪；训练与 shared MuJoCo 策略频率 50 Hz |
+
+Appendix A：离线从重定向后的碰撞模型算接触距离，≤25 mm 作有接触标签，任一区域穿透目标 >3 cm 的参考被排除。这是参考几何标签，**不是实测接触力**。Actor/critic 各自 4 层 Transformer、4 头、宽度 256，约 3M 参数；critic 另用特权观测。论文未提供用于实际部署的展平索引或 29 关节精确次序。
+
 ## 部署：参考回放与视觉重规划
 
 - **回放。** 将动作重定向并对齐场景后，按时序发送参考和接触标签。作者用这条链路做三组仿真评测，也在真机展示行走和物体交互。
-- **在线规划。** 地形实验把头部深度图留给上层流匹配规划器，不直接传给控制器。规划器每 0.2 秒读过去 1 秒的本体感知与深度，预测未来 1 秒共 51 帧的 6 连杆目标与接触标签。作者为每种地形分别训练规划器，复用同一冻结控制器。
-- **Reference forcing。** 在线或离线轨迹都要转换成相对当前根坐标的控制窗口。作者用上一时刻指令中的根位置（可选同时用偏航角）代替实测定位。这样不依赖外部定位，但跟踪误差会累积，不能把它理解成消除漂移，也不是整个系统不需要环境感知。
+- **在线规划。** 地形实验把头部深度图留给上层流匹配规划器，不直接传给控制器。规划器每 0.2 秒读过去 1 秒的本体感知与深度，预测未来 1 秒共 51 帧的 6 连杆目标与接触标签。附录 C 明确上层本体输入 51 帧（50 Hz），深度输入 11 帧（10 Hz，每张 18×32），生成结果以采集时头部相机为坐标系；流匹配采样 10 Euler 步，默认 5 Hz 重规划。上层每地形独立一套 planner，不是统一感知高层策略。作者为每种地形分别训练规划器，复用同一冻结控制器。
+- **Reference forcing。** 在线或离线轨迹都要转换成相对当前根坐标的控制窗口。作者项目页称用上一时刻指令中的根位置（可选同时用偏航角）代替实测定位。这样不依赖外部定位，但跟踪误差会累积，不能把它理解成消除漂移，也不是整个系统不需要环境感知。
 
 ## 结果及适用范围
 
@@ -70,17 +92,25 @@ flowchart LR
 
 由上层在线生成参考、每类地形各 96 个仿真回合时，上楼梯、下楼梯和斜坡成功率分别为 83.3%、81.2% 和 62.5%。这组是闭环规划结果，不能和地形回放的 98.5% 混为一谈。官方展示了真实 Unitree G1 的运行片段，未见相应规模的真机成功率表，也未独立复现。
 
+### 论文新增的评测口径
+
+- 横向对比是同一 MuJoCo G1，物理与 PD 步长 1 ms、控制器每 20 ms 更新。回放中整段逐帧检查 14 连杆平均世界系误差 <0.5 m；Object 还要求任一手的模拟接触状态不能连续 2 s 与参考不一致。原 OmniRetarget 365 条箱子片段中 54 条参考从未手碰箱子，却按发布集保留；63.6% 不能解释为所有样本都实现成功搬运或精确物体终态。
+- 附录 B、图 5：接触标签前后移最多 0.4 s 时 Object SR 在 60.3%–64.4%；去掉全部接触段且有效位仍为 1 时 46.3%。因此“未知/不使用”与“明确不接触”是不同指令。
+- 表 V/VI、附录 D：三地形共 288 个闭环仿真回合，5 Hz 默认 75.7% 成功、0% 跌倒；70 个失败中多数为越出地形或超程。无跌倒不是完成，也不意味着真机安全。附录 E 六个坐下样本同一参考下保留/移除骨盆接触标签，座面平均接触力为 109/89 N，属于仿真示例，不是显式力命令精度。
+- 与 ScaleBFM / OmniContact 的关键区别是身体跟踪目标同时对物体点的实际响应负责，而不是单纯追求动作外观或直接读取物体真值；没有证据证明未对齐参考或开放环境下仍能实现相同成功率。
+
 ## 参考来源与发布状态
 
+- [arXiv v1 原文](https://arxiv.org/abs/2612.26057v1) 和 [论文全文及附录核对记录](../../sources/papers/extendbfm_arxiv_2612_26057.md)
 - [extendbfm-project](../../sources/sites/extendbfm-project.md)
 - [作者项目页（含技术正文、消融与视频）](https://extendbfm.github.io/)
 - [项目网站快照](https://github.com/extendbfm/extendbfm.github.io/blob/ee65f99f0b9c39cfc6ceff9b8e7df484374acb69/index.html)：归档的是网站，不是训练或真机运行代码。
 - 作者：Kangning Yin、Weishuai Zeng、Xiang Zhuo、Qiang Zhang、Yang Li、Kailin Li、Dahua Lin、Ming Zhou、Weinan Zhang。机构：上海交通大学、香港中文大学、上海人工智能实验室、上海创智学院、中国科学技术大学。
-- 截至 2026-12-08，官网的 Paper、arXiv、Code 均为待发布，未核实到可运行源码、检查点或完整论文。流程图依据项目正文，不当作源码运行时序。
+- 截至 2026-12-22，论文已在 arXiv 发布并通读；网站按钮仍显示 Paper、arXiv 和 Code 待发布，不能用网站状态否定论文已发布。未发现官方可运行源码、检查点或完整训练数据。流程图依据论文和项目正文，不当作源码运行时序。
 
 ## 源码运行时序图
 
-**不适用**：链接仓 `extendbfm/extendbfm.github.io` 截至本次核查为空仓库（0 文件），无公开可执行源码。
+**不适用**：站点仓公开静态网页而非控制实现；尚未核实官方训练/部署代码，不虚构源码时序。
 
 ## 工程实践与局限
 
