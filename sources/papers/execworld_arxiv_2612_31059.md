@@ -6,7 +6,8 @@
 - **日期：** 2026-12-18（arXiv v1 投稿）
 - **arXiv：** [2612.31059v1](https://arxiv.org/abs/2612.31059v1)
 - **原文：** [HTML](https://arxiv.org/html/2612.31059v1) · [PDF](https://arxiv.org/pdf/2612.31059v1)
-- **核对范围：** arXiv v1 HTML § 1–5、表 1–3、图及附录 A–C。论文给出的[项目页](https://execworld.github.io/)当前未能访问，未核对该页发布内容；未确认有公开实现。
+- **核对范围：** arXiv v1 HTML § 1–5、表 1–3、图及附录 A–C。另核对官方项目页及其代码入口，见下方配套归档。
+- **项目配套：** [官方网站归档](../sites/execworld.md) · [实现待发布仓库](https://github.com/ExecWorld/execworld)
 - **通读：** 已完成
 
 ## 原文要点
