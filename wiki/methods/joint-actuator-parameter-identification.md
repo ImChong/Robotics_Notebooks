@@ -163,6 +163,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [ShadowMimic：冻结本体预测器做等效执行器辨识](../entities/paper-shadowmimic.md) — 用机载命令与本体日志拟合，不需要辨识时滚动模拟器；用留出闭环而不是一步拟合误差选模型。
+
 - [PINN 原论文](../entities/paper-raissi-pinn-2019.md) — 物理残差联合拟合连续场与未知参数；用作方法对照，不能代替机器人台架可辨识性验证。
 
 - [SSRM（稳态响应法）](./ssrm-steady-state-response-method.md) — 恒速/恒扭矩先拆 $B,T_c,T_{\mathrm{bias}}$，再进动态段
