@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, localization, estimation]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-22
 summary: "融合机器人传感器和运动信息，估计位置、姿态、速度及其不确定性。"
 sources:
   - ../../sources/sites/methods-primary-robot-state-estimation-workflow-2026-11-26.md
@@ -63,6 +63,8 @@ flowchart LR
 滤波器输出频率不等于真实新增信息速率。量测超时后的纯预测可维持输出，误差仍会随时间增大；未标定、不同步或高度相关的输入可能导致看似稳定但有偏的结果。
 
 ## 关联页面
+
+- [VIStream（MBZUAI）](../entities/paper-vistream-mbzuai.md)：把无特征初始化、稀疏跟踪和模型几何因子接入单目视觉惯性滑窗。
 
 - [PINE：不依赖实录轨迹的人形状态估计](../entities/paper-pine-humanoid-state-estimation.md)：不用实录运动轨迹训练，用模型抽样状态和物理约束学习 IMU 传播后的校正。
 
