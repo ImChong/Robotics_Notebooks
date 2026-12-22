@@ -1,5 +1,7 @@
 # 运动控制主路线讲解视频：源稿与生成脚本
 
+[白天与黑夜双版完整讲解](full/README.md) · [L4.1 独立样片](l41/README.md)
+
 主路线摘要直接展示[原版逐级讲解](../../roadmap/motion-control.md#roadmap-video)。下文介绍这 24 章视频的复现步骤。
 
 把 [主路线：运动控制 → 物理智能全栈成长路线](../../roadmap/motion-control.md)（站点 `roadmap.html?id=roadmap-motion-control`）做成一支逐级讲解视频：L−1 → L0–L7 → L8–L12，每一层讲清核心要点与原理，路线里的自测题直接在讲解中给出答案。
