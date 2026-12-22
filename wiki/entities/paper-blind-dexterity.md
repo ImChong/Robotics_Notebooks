@@ -2,13 +2,14 @@
 type: entity
 tags: [paper, humanoid, manipulation, proprioception, interactive-perception, sim2real, unitree, tu-darmstadt, dfki]
 status: complete
-updated: 2026-11-23
+updated: 2026-12-22
 project_id: blind-dexterity
 arxiv: "2608.29487"
 project: https://aditya.bhatts.org/BlindDexterity/
 original:
   - ../../sources/papers/blind_dexterity_arxiv_2608_29487.md
 related:
+  - ./paper-blind-skateboarder.md
   - ./unitree-g1.md
   - ../tasks/loco-manipulation.md
   - ../tasks/manipulation.md
@@ -162,6 +163,8 @@ flowchart LR
 - **未开源：** 奖励与域随机化细节暂不可复现。
 
 ## 关联页面
+
+- [The Blind Skateboarder](./paper-blind-skateboarder.md) — 独立后续论文：八个专用技巧策略通过足位漏斗课程串接；前作只包含登板，不应与后续 Ollie/Manual 等混为同一研究。
 
 - [Unitree G1](./unitree-g1.md) — 实验平台
 - [Loco-manipulation](../tasks/loco-manipulation.md) — 全身操作任务语境

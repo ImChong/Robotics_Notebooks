@@ -268,6 +268,7 @@ flowchart LR
 
 **方向 A：接触丰富的全身交互**
 - 从"搬规则箱子"到倚靠、翻越、多点接触交互
+- [The Blind Skateboarder](../wiki/entities/paper-blind-skateboarder.md) — 无视觉的动态板面接触与足位收敛，独立模仿技能通过前置/结束 idle 接续。
 - 关键词：[Loco-Manip 接触五段链路技术地图](../wiki/overview/loco-manip-contact-technology-map.md)、[接触操作纵深路线](depth-contact-manipulation.md)
 
 **方向 B：导航–操作联合**
