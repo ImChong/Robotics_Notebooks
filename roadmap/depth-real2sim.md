@@ -195,6 +195,7 @@ flowchart LR
 - 用 object/scene/task cousins 对一个基础场景做一次可控扩增，验证 held-out 物体/布局上的泛化
 
 ### 推荐读什么
+- [ExecWorld：演示回放与探测任务共同校验仿真孪生](../wiki/entities/paper-execworld.md) — 把视觉残差、物理有效性和任务约束分开；V2WScore 不是实机成功率。
 
 - [Scene-Designer：室内场景编辑与比较](../wiki/entities/paper-scene-designer.md) — 布局生成对照：以候选场景的相对质量训练编辑器；这不是从实景重建，动力学与闭环任务仍需另验。
 

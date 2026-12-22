@@ -130,6 +130,7 @@ flowchart LR
 - 有哪些专门针对 contact-rich 的学习方法
 
 ### 推荐读什么
+- [FAKP：视觉关键点与触觉预测工具传力](../wiki/entities/paper-force-aware-keypoint-policies.md) — 夹钳留出测试，区分工具几何、接触状态与动作结果。
 
 - [WISP](../wiki/entities/paper-wisp-weight-space-programming.md) — 对照直接写小网络权重与逐拍查询 VLM：触觉闭环保留在本地。
 - [Fan Shi：仿真回归（IEEE RAS TCOptRob）](../wiki/entities/talk-fan-shi-simulation-is-back-tcoptrob-2026.md) — 分开看衣物接触保真、部署时 MPPI 修正，以及置信度门控进度奖励。
