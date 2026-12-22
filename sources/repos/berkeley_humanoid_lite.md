@@ -9,7 +9,10 @@
 - **项目页：** https://lite.berkeley-humanoid.org/
 - **文档：** https://berkeley-humanoid-lite.gitbook.io/docs
 - **论文：** https://arxiv.org/abs/2504.17249
-- **许可：** MIT
+- **核对范围：** 2026-12-22 通读 [984741a 的 README](https://github.com/HybridRobotics/berkeley-humanoid-lite/blob/984741a3623c93b0583ccfdc479f1f8b1c4d900e/README.md)，包括目录、发布入口、贡献、许可和引用。未验证实机和 CAD 文件。
+- **通读：** 已完成
+- **版本分工：** `source/berkeley_humanoid_lite/` 放训练环境，`_assets` 包含 URDF、MJCF、USD 与导出脚本，`_lowlevel` 对应实机程序。CAD 和打印件从文档的 Releases 另取。
+- **许可：** README 将代码列为 MIT，其他资产列为 CC BY-SA 4.0。
 - **星标（截至 2026-07-25）：** ~1442
 - **入库日期：** 2026-07-25
 - **一句话说明：** 低成本 3D 打印开源人形：整机 CAD、摆线关节、电机/控制参数、BOM、底层控制、Isaac Lab 训练与实机部署。

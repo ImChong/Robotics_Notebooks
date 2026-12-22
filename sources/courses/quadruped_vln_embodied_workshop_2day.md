@@ -1,20 +1,21 @@
 # 四足 × VLN × 具身智能：2 天线下实战 + 1 月线上答疑（课程大纲）
 
-- **核对范围：** 受付费墙、登录/验证码拦截、访问失效或缺乏开放全文限制，暂未获取可核验的一手全文；仅保留既有元信息与公开摘要线索。
-- **通读：** 未完成
+- **官方大纲：** [深蓝学院《四足机器人 VLN 线下实训营》](https://www.shenlanxueyuan.com/course/918)，2026 年第六期公开页面，核对于 2026-12-22。
+- **核对范围：** 通读公开大纲全文，包括课程安排、四项实践和设备清单。此处归档的是日程，不包含学员专属的讲义、代码与答疑。
+- **通读：** 已完成
 
 > 来源归档（ingest）
 
 - **标题：** 2 Days Offline Practical Combat + 1 Month Online Q&A Guidance（四足机器人 / VLN / 具身智能实战营）
 - **类型：** course
-- **来源：** 具身智能研究室课程日程截图整理（硬件：四足 + LiDAR + 相机 + NVIDIA Orin NX + RTX 4070 工作站）
+- **早期线索：** 具身智能研究室课程日程截图整理（硬件：四足 + LiDAR + 相机 + NVIDIA Orin NX + RTX 4070 工作站）
 - **收录日期：** 2026-08-04
-- **一句话说明：** 以 TravExplorer 导航框架与 OpenClaw 语音控制为项目主线，串联四足建图定位、Habitat 语义感知、SAM3/BLIP-2 零样本目标导航与仿真→真机部署。
+- **一句话说明：** 以 TravExplorer 导航框架与 OpenClaw 语言控制为项目主线，串联四足建图定位、Habitat 语义感知、SAM3/BLIP-2 零样本目标导航与仿真→真机部署。
 
 ## 为什么值得保留
 
 - 把 **传统导航 → VLN → 零样本 ObjectNav** 的任务演进压进两天可练链路，并点名 **TravExplorer / OpenClaw / Habitat / SAM3 / BLIP-2** 等可复现节点。
-- 硬件栈（Orin NX + LiDAR + 四足 + 4070）与本库四足导航、语义建图、边缘部署文档直接对齐。
+- 官网列出 Go2 / Go2-W、Mid-360、RealSense、Orin Nano 与 RTX 4070 工作站（Ubuntu 20.04、ROS 1）。旧截图归档写 Orin NX，无法确定对应班次。
 - 可作为「截图技术点 → 独立 wiki 详情节点」的覆盖验收清单。
 
 ## 日程与技术点
@@ -24,7 +25,7 @@
 | 类型 | 内容 |
 |------|------|
 | 技术点 | 四足导航任务与应用场景；传统导航 → VLN；TravExplorer 框架下的导航任务 |
-| 项目 | **OpenClaw**：部署 OpenClaw，实现四足语音指令控制 |
+| 项目 | **OpenClaw**：部署 OpenClaw，实现四足语言指令控制 |
 
 ### Day 1 下午（14:00–18:00）— 四足运动控制进阶
 
@@ -58,7 +59,7 @@
 | 四足分层栈 / 高低层接口 | [hierarchical-quadruped-navigation-stack](../../wiki/concepts/hierarchical-quadruped-navigation-stack.md) |
 | 建图定位 / LiDAR | [state-estimation](../../wiki/concepts/state-estimation.md)、[lidar-sensing](../../wiki/concepts/lidar-sensing.md)、[lidar-odometry-fusion](../../wiki/methods/lidar-odometry-fusion.md) |
 | 局部规划与动态避障 | [dwa](../../wiki/methods/dwa.md)、[dynamic-obstacle-filtering](../../wiki/concepts/dynamic-obstacle-filtering.md) |
-| Orin NX | [jetson-orin-nx](../../wiki/entities/jetson-orin-nx.md) |
+| Orin NX（旧截图） | [jetson-orin-nx](../../wiki/entities/jetson-orin-nx.md) |
 | 语义认知地图 | [embodied-semantic-cognitive-map](../../wiki/concepts/embodied-semantic-cognitive-map.md) |
 | 视觉–语言特征融合 | [vision-language-feature-fusion](../../wiki/concepts/vision-language-feature-fusion.md) |
 | Habitat | [habitat-sim](../../wiki/entities/habitat-sim.md) |

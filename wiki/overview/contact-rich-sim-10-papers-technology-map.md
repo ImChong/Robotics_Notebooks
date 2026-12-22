@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, simulation, contact-rich, vla, technology-map]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-22
 related:
   - ../entities/paper-rapid-vlm-rl.md
   - ../entities/paper-gala.md
@@ -17,6 +17,17 @@ related:
   - ../concepts/sim2real.md
   - ../methods/vla.md
   - ../tasks/manipulation.md
+original:
+  - ../../sources/papers/rapid_vlm_rl_arxiv_2609_21767_fulltext_audit_20261212.md
+  - ../../sources/papers/gala_arxiv_2609_21948_fulltext_audit_20261212.md
+  - ../../sources/papers/crisp_arxiv_2609_21761.md
+  - ../../sources/papers/last500-20261212-583.md
+  - ../../sources/papers/skelwam_arxiv_2609_21983.md
+  - ../../sources/papers/health-next500-474-parts.md
+  - ../../sources/papers/last500-inbound-health-20261212-176.md
+  - ../../sources/papers/psr_vla_arxiv_2609_21753.md
+  - ../../sources/papers/wm_compositional_cl_benchmark_arxiv_2609_22055.md
+  - ../../sources/papers/last500-20261212-597.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md
   - ../../sources/raw/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md
@@ -50,18 +61,18 @@ summary: "具身智能小站 2026-09-21 十篇盘点：并行 VLM 奖励、跨�
 
 ## 完整索引
 
-| # | 论文 | 开源 | 详情 |
-|---|------|------|------|
-| 01 | RAPID | **已开源** | [paper-rapid-vlm-rl](../entities/paper-rapid-vlm-rl.md) |
-| 02 | GALA | **待发布** | [paper-gala](../entities/paper-gala.md) |
-| 03 | CRISP | **已开源** | [paper-crisp](../entities/paper-crisp.md) |
-| 04 | SeeQ | **待发布** | [paper-seeq](../entities/paper-seeq.md) |
-| 05 | SkelWAM | **待发布** | [paper-skelwam](../entities/paper-skelwam.md) |
-| 06 | PARTS | **待发布** | [paper-parts](../entities/paper-parts.md) |
-| 07 | CARF | **待发布** | [paper-carf](../entities/paper-carf.md) |
-| 08 | PSR-VLA | **待发布** | [paper-psr-vla](../entities/paper-psr-vla.md) |
-| 09 | Compositional CL WM Benchmark | **待发布** | [paper-wm-compositional-cl-benchmark](../entities/paper-wm-compositional-cl-benchmark.md) |
-| 10 | Sim2Real Chunk VLA Pipeline | **已开源** | [paper-sim2real-chunk-vla-pipeline](../entities/paper-sim2real-chunk-vla-pipeline.md) |
+| # | 论文 | 开放情况（收录时） | 详情 | 原文记录 |
+|---|------|------|------|---|
+| 01 | RAPID | 声明发布，归档未核到代码 | [paper-rapid-vlm-rl](../entities/paper-rapid-vlm-rl.md) | [2609.21767](../../sources/papers/rapid_vlm_rl_arxiv_2609_21767_fulltext_audit_20261212.md) |
+| 02 | GALA | **待发布** | [paper-gala](../entities/paper-gala.md) | [2609.21948](../../sources/papers/gala_arxiv_2609_21948_fulltext_audit_20261212.md) |
+| 03 | CRISP | **已开源** | [paper-crisp](../entities/paper-crisp.md) | [2609.21761](../../sources/papers/crisp_arxiv_2609_21761.md) |
+| 04 | SeeQ | **待发布** | [paper-seeq](../entities/paper-seeq.md) | [2609.22085](../../sources/papers/last500-20261212-583.md) |
+| 05 | SkelWAM | **待发布** | [paper-skelwam](../entities/paper-skelwam.md) | [2609.21983](../../sources/papers/skelwam_arxiv_2609_21983.md) |
+| 06 | PARTS | **待发布** | [paper-parts](../entities/paper-parts.md) | [2609.21788](../../sources/papers/health-next500-474-parts.md) |
+| 07 | CARF | **待发布** | [paper-carf](../entities/paper-carf.md) | [2609.21982](../../sources/papers/last500-inbound-health-20261212-176.md) |
+| 08 | PSR-VLA | **待发布** | [paper-psr-vla](../entities/paper-psr-vla.md) | [2609.21753](../../sources/papers/psr_vla_arxiv_2609_21753.md) |
+| 09 | Compositional CL WM Benchmark | **待发布** | [paper-wm-compositional-cl-benchmark](../entities/paper-wm-compositional-cl-benchmark.md) | [2609.22055](../../sources/papers/wm_compositional_cl_benchmark_arxiv_2609_22055.md) |
+| 10 | Sim2Real Chunk VLA Pipeline | **已开源** | [paper-sim2real-chunk-vla-pipeline](../entities/paper-sim2real-chunk-vla-pipeline.md) | [2609.21817](../../sources/papers/last500-20261212-597.md) |
 
 ## 核心原理与路线架构图
 
@@ -74,14 +85,17 @@ flowchart TD
     Skim --> Sub2["VLA 与真机迁移: PSR-VLA / Sim2Real Chunk VLA Pipeline"]
 ```
 
+## 为什么重要
+
+RAPID 解决并行仿真里的奖励标注瓶颈，CRISP 研究几何与接触求解。两类优化都能影响最终训练结果，排查时要分开。
+
 ## 工程实践
 
-- **按开源进度先跑已开源栈：** 10 篇中仅 RAPID、CRISP 与 Sim2Real Chunk VLA Pipeline 已开源，其余 7 篇处于待发布状态；仿真调试与奖励标注验证建议先从 RAPID 与 CRISP 入手。
-- **区分表示偏差与物理求解偏差：** 排查仿真真机落差时应同时审计世界模型表征（SeeQ/SkelWAM/CARF）和动作块时序衔接。
+固定初始姿态和动作回放，先按 CRISP 的插接问题比较穿透深度，再固定接触模型，比较 RAPID 的标注请求数与训练耗时。若奖励吞吐提高而穿透分布未变，应把收益记在训练效率一栏。
 
 ## 局限与边界
 
-- **索引定位：** 本地图梳理自 2026-09-21 公众号 10 篇盘点索引，各篇实验数值与完整推导见独立 `paper-*` 实体页；来源侧未留存公众号全文原文归档。
+GALA 表中的跨形态迁移成绩依赖具体训练与测试本体。仿真插孔的几何误差、奖励标注速度和真机操作成功率没有共同分母。RAPID 论文列出仓库，原文复核时未能匿名获取其实现。
 
 ## 关联页面
 
@@ -91,6 +105,8 @@ flowchart TD
 - [RAPID](../entities/paper-rapid-vlm-rl.md)
 
 ## 参考来源
+
+盘点文章用于确定选题和分组。索引中各篇的「原文记录」链接指向本库已通读的论文归档，版本、图表位置和适用条件见对应记录。
 
 - [wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md](../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md)
 

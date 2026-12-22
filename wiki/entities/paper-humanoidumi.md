@@ -15,10 +15,10 @@ tags:
   - baai
   - unitree-g1
 status: complete
-updated: 2026-12-10
+updated: 2026-12-22
 arxiv: "2606.27239"
-venue: "2026 · arXiv"
-summary: "HumanoidUMI（arXiv:2606.27239，BAAI）用 PICO 4 VR 追踪与 UMI 式双夹爪无机器人采集五个全身关键点、腕部 fisheye 视觉和夹爪开度；高层 Diffusion Policy 预测 H=48 的 47-D 关键点动作块，Spatial Keypoint Retargeting 只缩放腿部垂直距离并保留度量结构，再由 learned whole-body controller 在 Unitree G1 上执行五类真实全身操作任务。"
+venue: "arXiv v1 (2026-06-25), withdrawn in v2 (2026-07-07)"
+summary: "HumanoidUMI 已撤回。此页保留 v1 的五点 / 七点全身重定向、Unitree G1 真机消融与示范采集记录，作者指定后续更新见 BifrostUMI。"
 original: ../../sources/papers/humanoidumi_arxiv_2606_27239.md
 sources:
   - ../../sources/papers/humanoidumi_arxiv_2606_27239.md
@@ -37,11 +37,11 @@ related:
 
 # HumanoidUMI
 
-**HumanoidUMI: Bridging Robot-Free Demonstrations and Humanoid Whole-Body Manipulation**（arXiv:2606.27239，BAAI）收录于 [具身智能研究室 Loco-Manip 接触专题](../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md) **01 接触数据** 组。它把 **Universal Manipulation Interface（UMI）** 的无机器人示范思想扩展到人形全身：操作者穿戴 PICO VR 并手持 UMI 式夹爪即可采集全身关键点、腕部视觉与夹爪动作，随后通过高层策略、空间关键点重定向和低层全身控制器迁移到 **Unitree G1**。
+> **版本提示**　作者在 [2026-07-07 的撤回说明](https://arxiv.org/abs/2606.27239v2)中指定后续更新归入 [BifrostUMI](./paper-bifrost-umi.md)。本页保留 [2026-06-25 的 v1](https://arxiv.org/pdf/2606.27239v1) 便于追溯，不将两条记录重复计入独立实验。
 
 ## 一句话定义
 
-HumanoidUMI 用 **VR-UMI robot-free data collection → sparse keypoint Diffusion Policy → Spatial Keypoint Retargeting → learned whole-body controller** 的层级结构，把自然人类示范变成可部署的人形全身操作技能。
+HumanoidUMI 用双腕图像和人体关键点采集无机器人示范，再由扩散策略、空间关键点重定向和全身控制器将示范迁移到 Unitree G1。
 
 ## 英文缩写速查
 
@@ -88,8 +88,11 @@ flowchart TB
     g1["Unitree G1\n真实五类任务"]
     tracker --> g1
   end
-  keypoints --> policy
-  action --> bridge
+  keypoints -->|"采集时在线重定向"| scale
+  grippers -->|"双腕图像"| obs
+  ik -->|"采集时记录下肢关节"| obs
+  g1 -->|"部署时编码器反馈"| obs
+  action --> scale
   ik --> tracker
 ```
 
@@ -126,23 +129,15 @@ SKR 的核心思想是“少缩放，保几何”：
 4. 通过加权 IK 求解 robot-native reference：root position、root orientation、29 个 G1 关节。
 5. 第一阶段优先足端支撑和朝向，第二阶段细化 pelvis 与 TCP；七关键点版本额外激活膝部约束。
 
-这解释了为什么 GMR 替换 SKR 会显著降低桌面操作任务成功率：全局缩放会把“人手到物体”的真实空间关系扭曲掉。
+图 6 比较的是整套重定向方案。SKR 保留手与目标的度量关系，但这组对照不能把效果单独归给垂直缩放系数。
 
 ### 4）Low-level whole-body controller
 
 低层控制器在 MJLab 中训练，用本体反馈跟踪 SKR 输出的短时 reference motion chunk。输入包含当前 proprioceptive state 与重采样 reference window，输出 **29-D residual joint-position action**，再经裁剪/缩放和 PD 控制发送到 Unitree G1。这个分层让高层策略只关心任务几何，平衡与接触稳定由 WBC 负责。
 
-### 5）实验任务与消融
+### 5）采集与部署的接口
 
-| 任务 | 考察能力 |
-|------|----------|
-| Cluttered tabletop pick-and-place | 腕部视觉定位、单臂抓取、放置 |
-| Bimanual vegetable collection | 双臂协调与对象切换 |
-| Dynamic ball shooting | 时序敏感释放；latency matching 关键 |
-| Under-table waste disposal | 后退、屈膝、躯干下探、受限空间释放 |
-| Walking coffee delivery | 前行、稳定停止、伸手递送 |
-
-论文报告：替换 SKR 为 GMR 会降低前两类 manipulation 成功率；去掉 latency matching 会伤害 dynamic shooting；去掉膝关键点会削弱 under-table / walking delivery 这类腰腿协同任务。
+每次查询用左右腕各一张 224 × 224 图像和三帧下半身状态。采集时用在线重定向结果得到 12 个腿关节与 3 个腰关节的角度，部署时从机器人编码器读取。相对关键点位姿按当前骨盆坐标还原，两个夹爪宽度保持绝对量。
 
 ## 工程实践
 
@@ -151,24 +146,26 @@ SKR 的核心思想是“少缩放，保几何”：
 | 机器人 | Unitree G1，29 actuated DoF |
 | 采集设备 | PICO 4 VR、脚/腰 trackers、双手持 gripper、fisheye wrist cameras、磁编码器 |
 | 控制频率 | 低层 whole-body controller 50 Hz；高层预测 H=48 chunk |
-| 关键软件 | DINOv2 图像编码、Diffusion Policy、mink/MuJoCo IK、MJLab whole-body controller、Unitree SDK |
-| 项目页核查 | <https://baai-aether.github.io/HumanoidUMI> 页面按钮标注 **Code(Coming Soon)** |
-| 编号不一致 | 项目页 BibTeX 写作 **BifrostUMI / arXiv:2605.03452**，而本页按用户指定与 arXiv 抓取记录维护 **HumanoidUMI / arXiv:2606.27239**；复现时需核对官方后续命名 |
-| 源码运行时序图 | **不适用**：没有可运行官方代码仓库；项目页只显示 code coming soon |
+| 关键软件 | DINOv2 图像编码、Diffusion Policy、两阶段加权 IK、MJLab whole-body controller、Unitree SDK |
+| 项目页核查 | [旧入口](https://baai-aether.github.io/HumanoidUMI/)已迁往 [BifrostUMI](https://baai-aether.github.io/BifrostUMI/) |
 
-### 源码运行时序图
+## 源码运行时序图
 
-**不适用**：论文对应 arXiv 条目已撤稿（withdrawn），无公开 PDF 或官方可执行源码仓库。
+不适用。2026-12-22 复查，作者项目页仍标注 Code Soon，未提供该版本的采集、训练、部署实现或数据下载。上图按论文描述绘制。
 
 ## 实验与评测
 
-| 评测问题 | 证据 |
-|----------|------|
-| Robot-free demos 能否部署 | G1 上完成桌面 pick-place、双臂蔬菜收集、动态投球、桌下扔垃圾、行走递咖啡 |
-| SKR 是否必要 | GMR 替换 SKR 后 manipulation 成功率下降 |
-| 延迟匹配是否必要 | dynamic ball-shooting 去掉 latency matching 后下降 |
-| 膝关键点是否必要 | under-table / walking delivery 中五关键点不如七关键点可靠 |
-| 采集效率 | 10 分钟有效示范数高于 TWIST2；novice walking coffee delivery 为 **61 vs 1** |
+以下是 v1 图 6–7 的 G1 真机结果，图注各标 20 次独立试验。不同任务移除的组件不同。
+
+| 任务 | 完整方案 | 对照方案 | 改动 |
+|---|---:|---:|---|
+| 杂物桌面取放 | 95% | 25% | 用 GMR 替换 SKR |
+| 双臂收集蔬菜 | 85% | 15% | 用 GMR 替换 SKR |
+| 动态投球 | 90% | 0% | 去掉延迟匹配 |
+| 桌下扔垃圾 | 90% | 65% | 七关键点减为五个 |
+| 行走递咖啡 | 85% | 55% | 七关键点减为五个 |
+
+表 I 单独统计十分钟内的有效示范数。递咖啡时，新手在 HumanoidUMI 与 TWIST2 下分别采到 61 条和 1 条，熟练者分别为 62 条和 5 条。样本只含两名操作者，不能将新手的倍数当作平均加速。
 
 ## 与相邻路线对比
 
@@ -185,9 +182,9 @@ SKR 的核心思想是“少缩放，保几何”：
 
 - 真正起作用的是 SKR 的「少缩放、保几何」——只在 pelvis-local 垂直方向对腿部关键点乘 **0.75** 高度补偿，TCP 之间的度量关系不做全局 rescale；换成 GMR 后桌面操作成功率下降，说明被扭曲的正是「手到物体」的真实空间关系。
 - 高层 Diffusion Policy 预测的是 **47-D（七关键点 65-D）关键点动作块** 而非 29 个 G1 关节，形态耦合被推给 SKR + WBC；因此低层控制器不支持的姿态/接触就是硬边界。
-- 消融给出三条依赖：latency matching 之于 dynamic ball shooting、膝关键点之于 under-table / walking delivery、SKR 之于桌面操作，任一缺失对应任务即退化。
+- 消融给出三条依赖：latency matching 之于 动态投球、膝关键点之于 under-table / walking delivery、SKR 之于桌面操作，任一缺失对应任务即退化。
 - 采集效率是它相对 robot-in-the-loop 遥操作的主要论据（10 分钟有效示范数高于 TWIST2，novice walking coffee delivery **61 vs 1**），但仍需 PICO trackers + 双 gripper 及时间同步、相机/夹爪延迟标定。
-- 定位上与 [WT-UMI](./paper-loco-manip-07-wt-umi.md)（偏触觉/力监督的全身遥操作）互补；代码标注 Coming Soon，且项目页 BibTeX 的命名/编号与本页不一致，复现前须核对官方后续发布。
+- 定位上与 [WT-UMI](./paper-loco-manip-07-wt-umi.md)（偏触觉/力监督的全身遥操作）互补。引用最新结果请查 [BifrostUMI](./paper-bifrost-umi.md)。
 
 ## 局限与风险
 
@@ -195,7 +192,7 @@ SKR 的核心思想是“少缩放，保几何”：
 - **低层控制器是强假设**：如果 WBC 不支持某种姿态/接触，高层再准确也无法部署。
 - **硬件仍需定制**：采集不需要 G1，但需要 PICO trackers 与双 gripper，且要做时间同步、相机延迟和夹爪延迟校准。
 - **跨平台复用需重新标定**：SKR 的 leg scale、IK frame offset、controller action scale 都与 G1 形态绑定。
-- **代码未开放**：外部目前无法完整验证采集、SKR、WBC 训练和部署栈。
+- **未见公开实现**：外部目前无法完整验证采集、SKR、WBC 训练和部署栈。
 
 ## 关联页面
 
@@ -213,7 +210,7 @@ SKR 的核心思想是“少缩放，保几何”：
 
 - [HumanoidUMI 来源摘录](../../sources/papers/humanoidumi_arxiv_2606_27239.md)
 - [具身智能研究室 Loco-Manip 接触专题](../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md)
-- arXiv: <https://arxiv.org/abs/2606.27239>
+- [v1 全文](https://arxiv.org/pdf/2606.27239v1) · [v2 撤回记录](https://arxiv.org/abs/2606.27239v2)
 - 项目页：<https://baai-aether.github.io/HumanoidUMI>
 
 ## 推荐继续阅读

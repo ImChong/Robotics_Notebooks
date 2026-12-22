@@ -1,6 +1,7 @@
 # HumanoidUMI: Bridging Robot-Free Demonstrations and Humanoid Whole-Body Manipulation
-- **核对范围：** arXiv:2606.27239 官方页面已撤稿（withdrawn），无公开 PDF 或 HTML 正文可核对；仅保留既有摘要记录。
-- **通读：** 未完成
+- **核对范围：** 2026-12-22 通读 [arXiv:2606.27239v1 固定版 PDF](https://arxiv.org/pdf/2606.27239v1) 全 8 页（2026-06-25，摘要、§I–V、图 1–7、公式 1–7、表 I 和参考文献），逐项核对图 6–7 的柱状图、采集效率和 [v2 撤回说明](https://arxiv.org/abs/2606.27239v2)。
+- **通读：** 已完成
+- **版本关系：** 2026-07-07 作者撤回此条，说明原拟替换 [2605.03452](https://arxiv.org/abs/2605.03452)，后续更新在该编号。此处仅归档撤回前的 v1。
 
 > 来源归档（ingest）
 
@@ -10,8 +11,9 @@
 - **项目页：** <https://baai-aether.github.io/HumanoidUMI>
 - **机构：** Beijing Academy of Artificial Intelligence（BAAI）
 - **入库日期：** 2026-07-03
-- **更新日期：** 2026-07-22
-- **开源状态：** 待发布；项目页按钮写明 **Code(Coming Soon)**，截至 2026-07-22 未发现官方可运行仓库。项目页 BibTeX 又写作 **BifrostUMI / arXiv:2605.03452**，需后续核对官方命名。
+- **更新日期：** 2026-12-22
+- **开源状态：** [原项目页](https://baai-aether.github.io/HumanoidUMI/)指向 [BifrostUMI](https://baai-aether.github.io/BifrostUMI/)，页面列出论文，代码标注 Code Soon，未见采集数据下载。
+
 - **一句话说明：** **PICO VR + UMI 式夹爪** 采集骨盆、左右 TCP、左右脚等稀疏关键点、腕部视角与夹爪动作；高层 Diffusion Policy 预测关键点动作块，经 **Spatial Keypoint Retargeting** 与 learned whole-body controller 在 **Unitree G1** 五类真机任务验证，无需机器人遥操作即可采集全身 loco-manip 示范。
 
 ## 摘要要点
@@ -33,17 +35,16 @@
 
 ## 实验与数字
 
-- **任务：** cluttered tabletop pick-and-place、bimanual vegetable collection、dynamic ball-shooting、under-table waste disposal、walking coffee delivery。
+- **任务：** cluttered tabletop pick-and-place、bimanual vegetable collection、dynamic ball throwing、under-table waste disposal、walking coffee delivery。
 - **吞吐对比：** 10 分钟内有效示范数，HumanoidUMI 在 bimanual、throw trash、walk + coffee 均高于 TWIST2；novice walk + coffee 为 **61 vs 1**，experienced user 为 **62 vs 5**。
-- **消融：** GMR 替换 SKR 会削弱 manipulation 任务；去掉 latency matching 会伤害 dynamic shooting；去掉膝关键点会削弱 under-table / walking delivery。
+- **消融：** GMR 替换 SKR 会削弱 manipulation 任务；去掉 latency matching 会伤害 动态投掷；去掉膝关键点会削弱 under-table / walking delivery。
 - **部署：** Unitree G1 上验证单臂、双臂、动态释放、屈膝伸身、行走递送五类全身操作。
 
 ## 开源 / 复现状态
 
-- **代码：** 项目页显示 **Code(Coming Soon)**，未发现官方 GitHub 仓库。
-- **数据：** 未发现公开数据下载链接。
-- **项目页命名：** 页面标题为 HumanoidUMI，但 BibTeX 为 `BifrostUMI`、arXiv `2605.03452`；本 source 仍按用户指定 arXiv `2606.27239` 维护，并在 wiki 中注明风险。
-- **复现边界：** 需要 PICO 4 VR、脚/腰 trackers、双 gripper 硬件、DINOv2/DP/SKR/mink/MJLab/Unitree SDK 全链路实现。
+图 6 的桌面、双臂、投球三项完整方案成功率为 95%、85%、90%，对应消融为 25%、15%、0%。图 7 加入膝关键点后，扔垃圾由 65% 到 90%，递咖啡由 55% 到 85%。图注各标 20 次独立试验。表 I 的采集效率另按两名操作者、每人每项 10 分钟统计。
+
+v1 §III-C 给出加权逆运动学与关节约束，没有指定求解器实现。项目页为后续稿件，复现时应分清版本。
 
 ## 对 wiki 的映射
 
