@@ -36,6 +36,40 @@ function render(md, markdownContext) {
   return JSDOM.fragment(context.renderMarkdownContent(md, undefined, markdownContext));
 }
 
+test('roadmap bookmarks survive Markdown rendering and stay with their collapsed chapter', () => {
+  const article = JSDOM.fragment('<article></article>').firstChild;
+  article.append(render([
+    '## Previous',
+    '<a id="l1-序言机器人技术栈全景--怎么读这条路线"></a>',
+    '## Introduction',
+    '<a id="30-秒看懂一台机器人在干嘛"></a>',
+    '### Overview',
+    '<a id="一本贯穿全程的教材modern-robotics"></a>',
+    '### Textbook',
+    '## Learning',
+    '<a id="l54-动作重定向"></a>',
+    '### Retargeting',
+    '<a id="module-m07"></a>',
+    '### M07',
+    '<a id="not a bookmark"></a>',
+    '<a id="extra" class="extra"></a>',
+  ].join('\n\n')));
+  const start = source.indexOf('  function wrapRoadmapCollapsibleMajorHeadings(');
+  const end = source.indexOf('  function wrapRoadmapTimelineSections(', start);
+  assert.ok(start >= 0 && end > start);
+  vm.runInNewContext(source.slice(start, end) + '\nwrapRoadmapCollapsibleMajorHeadings(article);',
+    { article, document: article.ownerDocument });
+  const bookmarks = Array.from(article.querySelectorAll('a[id]'), a =>
+    [a.id, a.closest('details').querySelector('summary h2').id]);
+  assert.deepEqual(bookmarks, [
+    ['l1-序言机器人技术栈全景--怎么读这条路线', 'Introduction'],
+    ['30-秒看懂一台机器人在干嘛', 'Introduction'],
+    ['一本贯穿全程的教材modern-robotics', 'Introduction'],
+    ['l54-动作重定向', 'Learning'],
+    ['module-m07', 'Learning'],
+  ]);
+});
+
 function readWiki(name) {
   const file = 'wiki/overview/' + name + '.md';
   return [readFileSync(resolve(root, file), 'utf8'), file];

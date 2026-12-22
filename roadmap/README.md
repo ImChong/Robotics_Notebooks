@@ -28,7 +28,15 @@ flowchart LR
 - **[主路线：运动控制 → 物理智能全栈成长路线](motion-control.md)**（Physical AI & Robot Learning）  
   含 L−1 序言 → L0–L6 主干 → L7 出口 → L8–L12 Physical AI 扩展的完整阶段。覆盖人形运动控制的传统控制主干（LIP/ZMP → Centroidal → MPC → TSID/WBC）、RL/IL 扩展与 sim2real 实战，再向上接 Transformer / 动作生成（Diffusion · Flow Matching · DiT）/ VLA（π0 · GR00T）/ 世界模型（Cosmos），向下接 ONNX / ROS2 / 实时总线的真机部署。
 
-第一次做项目，可从[90 天路径](motion-control.md#project-90-days)开始。已有基础时，按[模块与章节对照](motion-control.md#module-map)选入口。掌握关节反馈后，带一条能复跑的传统控制器或学习策略就能做 [L6 迁移验证](motion-control.md#l6-sim2real-chain)。按[五级验收](motion-control.md#practice-evidence)区分仿真、台架和整机证据。
+第一次做项目，从[90 天路径](motion-control.md#project-90-days)开始。已有项目时，在[三种入口](motion-control.md#module-entry)中选择起点，再按 [M00–M12 先修表](motion-control.md#module-map)查漏。具备状态估计与关节反馈基础后，带一条可复跑的控制器或策略进入 [M08 迁移与部署](motion-control.md#module-m08)，从 [L6 仿真回归](motion-control.md#l6-sim2real-chain)开始。按[五级验收](motion-control.md#practice-evidence)区分仿真、台架和整机证据。
+
+**先跑一次，再选章节。** 在仓库根目录执行 `python3 examples/roadmap/run.py`，只需 Python 3.10 以上版本和 CPU。按[样例说明](../examples/roadmap/README.md)对照正常、延迟和修复记录。三项练习共用同一套平面模型。
+
+| 项目 | 先看什么 | 接着做什么 |
+|---|---|---|
+| 站住、迈步、停稳 | [观测对时](motion-control.md#module-m03)和[摆动足时序](depth-classical-control.md#lab-d05) | 对齐支撑切换和质心误差，区分运动学检查与接触实测 |
+| 比较控制器 | [固定指令与初态](depth-rl-locomotion.md#lab-d15)，对照解析反馈、BC 和 PPO | [单独复跑失败](depth-sim2real.md#lab-d23)，按[配对协议](depth-embodied-eval.md#lab-d27)报告结果 |
+| 按指令取物 | 先看固定基座，再查[移动取放](motion-control.md#module-m12) | 检查物体是否释放且落入目标区，复核漏抓后的重试与退出 |
 
 ## 纵深路线（按目标选其一深入）
 

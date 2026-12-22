@@ -66,3 +66,6 @@ docs/exports/graph-badge.json
 media/**/out/
 media/**/cache/
 media/**/stage.*.built.html
+
+# Local logs produced by the CPU roadmap lab
+/runs/roadmap/
