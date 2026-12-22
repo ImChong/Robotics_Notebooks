@@ -3,7 +3,7 @@ type: task
 tags: [loco-manipulation, humanoid, whole-body, manipulation, locomotion]
 status: complete
 summary: "Loco-Manipulation 关注机器人边移动边操作的全身协调问题。2025-2026 年的趋势正从分层控制扩展到生成模型、VLA 与触觉增强的统一全身感知控制。"
-updated: 2026-12-14
+updated: 2026-12-22
 original:
   - ../../sources/papers/humanoid_loco_manipulation_survey_reading_arxiv_2501_02116.md
 sources:
@@ -670,3 +670,7 @@ flowchart TD
 ## 双人形协同搬运案例
 
 - [EgoCo](../entities/paper-egoco-collaborative-carrying.md)：以共享物体为中心，在双 G1 上用机载 LiDAR 与无线共识过门搬箱。
+
+## 带预载中间状态与目标条件强化学习
+
+- [ResetBot](../entities/paper-resetbot.md)：恢复带预载与控制器历史的支撑状态，使用冻结全身跟踪器做 RL 探索。
