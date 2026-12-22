@@ -5,13 +5,14 @@ arxiv: "2612.30082"
 code: https://github.com/facebookresearch/RoLT
 tags: [paper, vla, manipulation, action-chunk, meta]
 status: complete
-updated: 2026-12-21
+updated: 2026-12-22
 summary: "Meta 的 RoLT 把操作轨迹压成少量文本关键点，用标准视觉语言模型训练，边执行边规划以减少仿真控制的块间等待。"
 original:
   - ../../sources/papers/rolt-arxiv-2612-30082.md
 sources:
   - ../../sources/papers/rolt-arxiv-2612-30082.md
   - ../../sources/repos/facebookresearch-rolt.md
+  - ../../sources/sites/rolt.md
 related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
@@ -22,16 +23,19 @@ related:
 
 ## 一句话定义
 
-把一段密集轨迹改写成几条带时距、位移或角度、夹爪事件的数字文本，由标准视觉语言模型生成，再解码为逐步动作；不是让机器人实时执行自由文本。
+RoLT 用标准视觉语言模型生成结构化文本动作关键点，再插值为逐步可执行的机器人动作。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
 | --- | --- | --- |
+| RoLT | Robot Learning with Text | 使用普通文本作为机器人动作的训练与输出接口 |
 | RDP | Ramer–Douglas–Peucker | 按误差容限简化轨迹并保留关键点 |
 | VLM | Vision-Language Model | 用普通语言词表输出动作文本 |
 | PWE | Plan While Execute | 执行旧动作时提前规划下一段 |
 | SFT | Supervised Fine-Tuning | 用动作文本和交叉熵微调模型 |
+| OFT | Optimized Fine-Tuning | 此处指作者按 StarVLA 配方搭建的并行连续动作头对照 |
+| VLA | Vision-Language-Action Model | 从视觉与语言条件产生动作的策略 |
 
 ## 核心信息
 
@@ -39,7 +43,7 @@ related:
 | --- | --- |
 | 机构 | Meta（Meta） |
 | 论文 | arXiv:2612.30082v1；Zhipeng Cai、Shugao Ma、Xitong Yang 等 |
-| 骨干与证据 | 主要用 Qwen3.5-4B；三项独立仿真评测，无真机定量结果 |
+| 骨干与证据 | 主模型为 Qwen3.5-4B，LIBERO 另测 Qwen3.5-0.8B（98.1%）。三项仿真分别训练和评测。 |
 
 ## 为什么重要
 
@@ -48,8 +52,9 @@ related:
 ## 核心机制
 
 - **训练输入：** 两个时刻的图像和任务文字，LIBERO、RoboTwin 2.0、RoboCasa-GR1 的历史间隔分别是 0.2、2.0、0.2 秒；不是统一帧距或视频生成。
-- **输出：** 关键点时间差、整数字段和夹爪事件。LIBERO 的字段表示末端相对位姿变化，平移用毫米、旋转用度；另两套基准用关节角变化。简化误差限约束的是训练轨迹近似，不是模型预测误差，更不是碰撞或控制安全保证。
-- **在线衔接：** 旧块未执行完就请求新块，给模型已承诺的动作作前缀，再接续未执行部分；论文图 3 的两步只是示意，发布脚本的提前步数为 LIBERO/RoboTwin 3 步、GR1 7 步。
+- **训练目标：** 每套基准独立以预训练 Qwen3.5 初始化，对动作文本做标准 SFT 和交叉熵训练，沿用语言输出层及普通词表，无新增动作头、动作专家或专用动作 token。论文实验无额外机器人预训练或跨数据集联合训练。论文主 PWE 配方先训练执行完再规划的版本，再用带动作前缀的样本微调。公开脚本默认从第一阶段即混入此类样本，步数也不同，详见[源码归档](../../sources/repos/facebookresearch-rolt.md)。
+- **动作关键点：** 每条记录含距上一关键点的控制步数、整数位移或角度及按需写出的夹爪事件。RDP 用误差阈值简化示范，并保留开合等离散切换。发布实现中，LIBERO 用末端相对位姿（毫米、度），RoboTwin 用双臂相对关节角（度）。论文 §4 将 RoboCasa-GR1 概括为关节角变化，仓库默认 GR-1 配置实际使用双臂和腰的绝对关节目标（度），双手输出开、合或空闲三个等级。
+- **执行与在线衔接：** 仿真侧解析文本并展开逐步指令。LIBERO 对平移作线性插值、旋转作球面线性插值，再以控制器目标位姿为锚点换算成增量命令。PWE 在旧块尾段发起新规划，把这段已承诺动作写进输出前缀，接续时跳过已经执行的步。发布脚本分别提前 3、3、7 步，论文图 3 用两步示意。
 
 ```mermaid
 flowchart LR
@@ -64,13 +69,17 @@ flowchart LR
 
 ## 仿真评测与对比
 
-| 仿真基准 | RoLT 边执行边规划 | 同骨干双时刻的 OFT 对照 |
-| --- | --- | --- |
-| LIBERO | 99.1% | 98.3% |
-| RoboTwin 2.0 clean / random | 89.3% / 88.4% | 88.3% / 88.1% |
-| RoboCasa-GR1 | 61.0% | 51.2% |
+| 仿真基准 | RoLT 执行完再规划 | RoLT 边执行边规划 | 同设置 OFT |
+| --- | --- | --- | --- |
+| LIBERO 四套件平均 | 99.1% | 99.1% | 98.3% |
+| RoboTwin 2.0 clean / random | 88.2% / 88.0% | 89.3% / 88.4% | 88.3% / 88.1% |
+| RoboCasa-GR1 | 58.5% | 61.0% | 51.2% |
 
-表 3–4 是作者结果；不是所有外部对照都被超过：例如 RoboTwin 的 VLAct-OFT 分别是 92.5%/90.8%，RoboCasa-GR1 的 UCAG-P 为 62.0%。LIBERO 消融从 94.0% 经双时刻到 95.6%，再加 RDP 到 99.1%；约五倍文本压缩不等于全链路五倍加速。图 4 和图 9 的 15–20 Hz 是 H100 对比条件下的基准动作执行频率，不是新动作块生成频率或电机控制频率。
+### 对比条件
+
+表 3–4 的同设置 OFT 由作者按 StarVLA 配方训练，匹配骨干、基准训练数据和双时刻输入。执行完再规划的 RoLT 在 RoboTwin 两项均低于该对照，换成 PWE 后分别高 1.0 和 0.3 个百分点。摘要的 88.9% 汇总 clean 与 random 两个条件。外部结果的机器人预训练与训练预算各异，RoboTwin 的 VLAct-OFT 表列 92.5%／90.8%，RoboCasa-GR1 的 UCAG-P 表列 62.0%。
+
+LIBERO 消融从单时刻稠密文本 94.0% 经双时刻到 95.6%，再加 RDP 到 99.1%，输出约缩短五倍。双时刻改用专用动作 token 的对照为 92.8%。图 4 在单张 H100 上比较速度，OFT 侧也用 vLLM。PWE 将规划等待覆盖在已有动作的执行窗口内，达到三项基准的 15–20 Hz 动作执行频率。图 9 的 LIBERO 细分是 vLLM 加流式解码 14.5 Hz、每块等待 151 ms，加 DFlash 后 16.1 Hz／98 ms，再加 PWE 达 20 Hz。这组数字衡量仿真动作步，块生成仍有时延。
 
 ## 结论
 
@@ -86,20 +95,24 @@ flowchart LR
 
 ```mermaid
 sequenceDiagram
-    participant Entry as eval.sh 与 eval_libero.py
+    participant Entry as scripts/eval.sh 与 eval_libero.py
+    participant Ep as evaluator.Episode
     participant Env as LIBERO 仿真
     participant Srv as serve_libero.py
     participant Codec as plan_codec
-    Entry->>Srv: 启动本地 vLLM 服务
+    Entry->>Srv: eval_libero.py 启动本地 vLLM 服务
+    Entry->>Ep: 初始化并运行仿真回合
     loop 闭环分块执行
-        Env-->>Entry: 返回图像与当前控制锚点
-        Entry->>Srv: 发送图像、指令和已承诺的动作前缀
-        Srv-->>Entry: 返回动作文本
-        Entry->>Codec: 解析关键帧并插值
-        Codec-->>Entry: 返回逐步目标
-        Entry->>Env: 执行动作并预发下一规划请求
+        Env-->>Ep: 返回仿真观测
+        Ep->>Srv: 经 ipc.PlanClient 发送图像、指令和已承诺动作前缀
+        Srv-->>Ep: 返回受语法约束的文本续写及生成时间戳
+        Ep->>Codec: 合并前缀，按控制器目标锚点解码
+        Codec-->>Ep: 返回插值后的逐步目标
+        Ep->>Env: 调用 env.step 推进，接续时跳过已执行的前缀
     end
 ```
+
+LIBERO 客户端同步接收文本和时间戳，`Episode` 据此在仿真中计入需要等待的保持步，并统计动作执行频率。
 
 ## 工程实践
 
@@ -107,19 +120,22 @@ sequenceDiagram
 
 ## 局限与风险
 
-未核实公开 RoLT 权重下载入口，未执行 GPU 训练或评测。公开仓库采用 CC BY-NC 4.0；不要按 Apache/MIT 许可理解。仿真控制频率及成功率不能推到真实机械臂，也不证明无需动作专用模型就能完成任意任务。
+- **开放状态（2026-12-22）：** 官方公开训练、数据预处理和仿真评测，代码许可为 CC BY-NC 4.0。三套基准数据由上游公开发布，脚本从其仓库下载后本地处理。README 将 RoLT 权重标为待发布，已公开的 Qwen3.5 和 DFlash 初始权重可用于自行训练。各入口见[源码归档](../../sources/repos/facebookresearch-rolt.md)。
+- **适用范围：** 论文证据限于三个逐基准训练的仿真操作策略。RDP 约束的是示范关键点插值的近似误差，实际预测精度、接触保持和真机控制性能仍需独立验证。本次核查未运行 GPU 训练或评测。
 
 ## 关联页面
-- [机器人操作任务](../tasks/manipulation.md)
 
+- [机器人操作任务](../tasks/manipulation.md)
 - [VLA 方法](../methods/vla.md)
 - [StarVLA 框架](./paper-starvla-framework.md)
 - [VLA 纵深路线](../../roadmap/depth-vla.md)
+- [具身模型测评路线](../../roadmap/depth-embodied-eval.md)
 
 ## 参考来源
 
 - [论文通读归档](../../sources/papers/rolt-arxiv-2612-30082.md)
 - [公开源码归档](../../sources/repos/facebookresearch-rolt.md)
+- [官方项目发布入口归档](../../sources/sites/rolt.md)
 
 ## 推荐继续阅读
 
