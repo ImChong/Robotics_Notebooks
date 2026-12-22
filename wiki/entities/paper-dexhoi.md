@@ -20,6 +20,8 @@ related:
   - ../concepts/embodied-data-cleaning.md
   - paper-contactforge.md
   - paper-hiphi.md
+  - ../methods/model-based-rl.md
+  - ../methods/imitation-learning.md
 summary: "400 Hz 八视角 RGB 人手—物体交互数据；以三维重建、物体动力学预测和仿真灵巧手跟踪验证高时间分辨率的价值。"
 ---
 
@@ -103,6 +105,10 @@ flowchart TD
 
 34 步在 15 Hz 是约 2.27 秒，在 400 Hz 是 85 ms，因此预测误差不能解释为同一物理时间长度下仅靠频率提高的收益。跟踪时间占比也不是多个独立真机回合的成功率。论文没有给出该策略的实际机器人控制频率或真机验证。
 
+## 对比与选型
+
+与 [基于模型强化学习](../methods/model-based-rl.md) 的接触模型训练和 [模仿学习](../methods/imitation-learning.md) 的人类示范迁移相比，DexHOI 主要交付上游数据和三组可分开评估的基准。它不是为所有本体统一动作接口的数据集。
+
 ## 工程实践
 
 数据卡列出的接口适合按帧读同步多视角输入。需要关注世界到相机与物体到世界变换方向、米制位姿与毫米制网格顶点差异，以及变动的第一视角外参。相关记录见[数据格式核查](../../sources/datasets/dexhoi.md)。
@@ -131,6 +137,8 @@ DexHOI 的价值是高速、对齐且有几何标注的人手交互轨迹，而�
 - [具身数据清洗](../concepts/embodied-data-cleaning.md)
 - [ContactForge：使用 DexHOI 的接触世界模型](paper-contactforge.md)
 - [HiPHI：人手物交互采集对照](paper-hiphi.md)
+- [基于模型强化学习](../methods/model-based-rl.md)
+- [模仿学习](../methods/imitation-learning.md)
 - [具身数据纵深路线](../../roadmap/depth-embodied-data.md)
 
 ## 推荐继续阅读
