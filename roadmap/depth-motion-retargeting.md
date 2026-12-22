@@ -138,6 +138,7 @@ flowchart LR
 - [FMPose3D](../wiki/entities/paper-fmpose3d-monocular-3d-pose-flow-matching.md) — 条件 Flow Matching 单目 2D→3D 姿态提升，3 步 ODE 多假设 + RPEA 聚合，可作视频→稀疏 3D 骨架的轻量上游
 - [PEAR](../wiki/entities/paper-pear-pixel-aligned-expressive-hmr.md) 与 [ViDiHand](../wiki/entities/paper-vidihand.md) — 表达级数据源前沿：单图 SMPL-X 身/脸/手 >100 FPS 实时恢复（SIGGRAPH 2026）与 egocentric 双手 4D 视频扩散估计
 - [MANO（参数化人手网格模型）](../wiki/concepts/mano.md) — 手部参数化网格与 PCA 协同流形标准（SMPL+H / SMPL-X 手部自由度底座，非商业科研许可）
+- [SilHand](../wiki/entities/paper-silhand.md) — 多视角已标定二值 mask 恢复公制人手几何；区别参考渲染 Clean、真实分割与下游机器人重定向，右手推理与数据已发布。
 - [ViDiHand2](../wiki/entities/paper-vidihand2.md) — 单目第一视角视频与相机内参 → 公制双手相机系轨迹；是 Stage 2 数据标注源，不是机器人本体重定向或在线控制。
 - [Motion Data Quality](../wiki/concepts/motion-data-quality.md) 与 [LiMMT / GQS 动作数据整编](../wiki/methods/limmt-gqs-motion-curation.md) — 质量量化
 - [motion_imitation（四足）](../wiki/entities/motion-imitation-quadruped.md) — `data/motions/` 里的动物片段是四足重定向最容易拿到的起步数据

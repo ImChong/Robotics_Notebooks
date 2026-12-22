@@ -25,6 +25,7 @@ related:
   - ../entities/dataset-ho-3d.md
   - ../entities/paper-oscar.md
   - ../entities/paper-vidihand.md
+  - ../entities/paper-silhand.md
   - ../entities/paper-4d-hof.md
   - ../queries/contact-wrench-closed-loop.md
   - ../../roadmap/depth-motion-retargeting.md
@@ -61,6 +62,8 @@ summary: "MANO（Romero 等，SIGGRAPH Asia 2017）是 MPI-IS 基于 2,018 次�
 | 许可边界 | **仅限非商业科研/教育/艺术用途**；需用户注册签署协议后从 [mano.is.tue.mpg.de](https://mano.is.tue.mpg.de/) 下载，**禁止随第三方仓库再分发** |
 
 ## 为什么重要
+
+- [SilHand](../entities/paper-silhand.md) 使用多视角掩码和公制投影恢复手腕位姿、AMANO 解剖参数与 MANO 形状；标注几何与真实分割的评价分开。
 
 - **手-物数据集与视觉估计的事实接口：** 从 [HO-3D](../entities/dataset-ho-3d.md)、HRDexDB、AffordPose 到单目/第一视角手部重建模型（如 [WiLoR](../methods/wilor.md)、HaMeR、[ViDiHand](../entities/paper-vidihand.md)、[4D-HOF](../entities/paper-4d-hof.md)），普遍输出统一的 MANO 形状 $\vec{\beta}$、姿态 $\vec{\theta}$ 与相机系平移，避免各数据集和检测器定义互不兼容的骨骼拓扑。
 - **人→灵巧手重定向与跨本体桥接：** 灵巧操作与模仿学习管线常先从人类视频恢复 MANO 序列，再经 IK/优化或统一动作空间映射到五指灵巧手或机器人末端（例如 [OSCAR](../entities/paper-oscar.md) 将 2D 运动学骨架统一扩展到人类 MANO 手，[UHAS](../methods/uhas-unified-hand-action-space.md) 用 MANO 演示人手向真机 LEAP 手的微调热启动）。
