@@ -89,6 +89,7 @@ flowchart LR
 - 对比 BC 和 DAgger 在长时程任务上的效果差异
 
 ### 推荐读什么
+- [ManiCycle：从既有策略的失败证据补采教师示范](../wiki/entities/paper-manicycle.md) — 对照定向 DAgger 式微调、动作头编辑和同起点闭环验收。
 - [从最小闭环入门机器人](../wiki/entities/article-zane-hub-robotics-entry-closed-loop.md) — 初学者用同一个任务串起仿真、遥操、示范和真机评测。
 
 - [CodeScaff](../wiki/entities/paper-codescaff.md) — 用成功程序初始化教师探索，再用 DAgger 补学生访问状态中的纠错。
@@ -159,6 +160,7 @@ flowchart LR
 - 对比 diffusion policy 和 LSTM BC 在同样任务上的效果
 
 ### 推荐读什么
+- [GFC：按轨迹几何结构构造生成策略的扰动](../wiki/entities/paper-gfc.md) — 显式比较动作块耦合，并区分前向噪声与学习的终点源。
 - [SFEdit](../wiki/entities/paper-sfedit-flow-policy-optimization.md) — 对照流策略生成与强化学习动作编辑，在冻结策略外适配。
 - "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion" (Chi et al., 2023)
 - [Diffusion Policy](../wiki/methods/diffusion-policy.md)
