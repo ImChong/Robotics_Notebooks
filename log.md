@@ -613,6 +613,8 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-22] ingest | sources/papers/kodii-rover-navigation.md — 收录视觉路标导航、实车验收及多仓实现的复现边界
+
 ## [2026-12-22] ingest | sources/papers/360-jepa.md — 收录全景跨朝向表征学习，核对代码、权重与恢复数据的公开范围
 
 ## [2026-12-22] ingest | sources/papers/vistream-mbzuai.md — 收录 MBZUAI 的流式视觉惯性紧耦合论文，对照 RSS 前序初始化并核实 GPL-3.0 源码、外部基准与上游权重
