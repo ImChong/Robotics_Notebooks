@@ -613,6 +613,8 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-22] ingest | LightNav-0.5 Flash — 核验官方发布视频、八项 SR 与端侧客户端频率，新建独立节点；Flash 权重未公开。
+
 ## [2026-12-22] ingest | ExtendBFM：补入 arXiv v1 论文与附录，更新原有节点的输入、数据和评测边界
 
 ## [2026-12-22] ingest | ZDTaichu5.1-4B：通读官方技术文章、模型和两类数据，核对后训练和评测入口
