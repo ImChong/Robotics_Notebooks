@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全栈成长主路线 · Robotics Notebooks</title>
+<style>
+:root {color-scheme:light; --bg:#f5f4f0;--surface:#fff;--ink:#111214;--muted:#595b61;--accent:#1947c2;--tint:#e7ecf9;--line:#d7d7d7}
+:root[data-mode=dark] {color-scheme:dark;--bg:#0a0b0d;--surface:#111317;--ink:#efeff1;--muted:#8f949e;--accent:#5ca4ff;--tint:#19222f;--line:#37383c}
+* {box-sizing:border-box}
+body {margin:0 auto;max-width:1780px;padding:0 3vw 32px;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,"Noto Sans CJK SC",sans-serif}
+header,aside h2 {display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line)}
+header {height:68px}
+strong {display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+h1 {font-size:clamp(22px,2.4vw,36px);margin:22px 0 16px;letter-spacing:-.03em}
+h2 {font-size:17px;margin:0;padding:12px 16px}
+button {background:transparent;color:inherit;border:0;cursor:pointer;font:inherit}
+button:hover,button:focus-visible {color:var(--accent);background:var(--tint)}
+#switch {display:flex;border:1px solid var(--line);background:var(--surface);padding:3px}
+#switch button {padding:3px 13px;font-size:14px;font-weight:600}
+#switch [aria-pressed=true] {background:var(--accent);color:var(--surface)}
+main {display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,27vw,420px);align-items:start;gap:22px}
+section {container-type:inline-size}
+video {display:block;width:100%;aspect-ratio:16/9;background:#111317;border:1px solid var(--line)}
+/* 暂停时控制条位于画面下方，保留整行字幕。 */
+video:not(:fullscreen) {height:calc(56.25cqw + 78px);object-position:center top}
+aside {background:var(--surface);border:1px solid var(--line)}
+nav {max-height:calc(100vh - 255px);min-height:250px;overflow:auto}
+nav button {position:relative;display:grid;grid-template-columns:1fr auto;width:100%;text-align:left;gap:4px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px}
+nav [aria-current] {box-shadow:inset 4px 0 var(--accent);background:var(--tint)}
+time,small {font:13px/1.6 ui-monospace,monospace;color:var(--muted)}
+nav b {grid-column:1/-1;font-weight:500}
+nav span,a {color:var(--accent);font-weight:600}
+details {margin-top:16px;border-block:1px solid var(--line);padding:12px 0}
+summary {cursor:pointer;font-weight:600}
+ul {padding-left:1.4em;margin-bottom:0;font-size:14px;line-height:2;color:var(--muted)}
+a {text-underline-offset:4px}
+p {color:var(--muted)}
+@media (max-width:940px) {main {grid-template-columns:1fr;gap:16px} nav {max-height:45vh} header {height:56px} strong {font-size:14px} #switch button {padding:3px 9px} h1 {margin:12px 0}}
+</style>
+<header>
+  <strong><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9l8-3 8 3 8-3v16l-8 3-8-3-8 3zM12 6v16m8-13v16"/><path d="M8 19l8-5 8-2" stroke="var(--accent)" stroke-width="3"/></svg>Robotics Notebooks</strong>
+  <div id="switch" role="group" aria-label="切换视频主题"><button data-mode="light">白天</button><button data-mode="dark">黑夜</button></div>
+</header>
+<h1>全栈成长主路线</h1>
+<main>
+  <section>
+    <video controls playsinline preload="auto" aria-label="从运动控制到物理智能，完整讲解"></video>
+    <p hidden>视频加载失败。请把两个 MP4 和本页放在同一个文件夹中，保留原文件名。</p>
+    <details><summary>本章资料</summary><!--SOURCES--></details>
+  </section>
+  <aside><h2>章节目录 <small></small></h2><nav aria-label="章节跳转"><!--CHAPTERS--></nav></aside>
+</main>
+<script>
+const video = document.querySelector('video');
+const tabs = [...document.querySelectorAll('#switch button')];
+const chapters = [...document.querySelectorAll('nav button')];
+const lists = [...document.querySelectorAll('details ul')];
+const directory = document.querySelector('nav');
+const message = document.querySelector('p');
+let current = -1;
+function highlight(force = false) {
+  const index = chapters.filter(b => Number(b.dataset.time) <= video.currentTime + .001).length - 1;
+  if (index < 0 || (current === index && force !== true)) return;
+  current = index;
+  chapters.forEach((b,i) => {
+    if (index === i) b.setAttribute('aria-current','true');
+    else b.removeAttribute('aria-current');
+    lists[i].hidden = i !== index;
+  });
+  const selected = chapters[index];
+  const rect = selected.getBoundingClientRect(), area = directory.getBoundingClientRect();
+  if (rect.top < area.top || rect.bottom > area.bottom)
+    directory.scrollTop += rect.top - area.top - area.height / 3;
+  const count = String(index + 1).padStart(2,'0');
+  document.querySelector('small').textContent = count + ' / ' + chapters.length;
+  document.querySelector('summary').textContent = '第 ' + count + ' 章资料与复算入口';
+}
+function play() {
+  video.play().catch(e => { if (e.name === 'NotSupportedError') message.hidden = false; });
+}
+function choose(mode) {
+  if (document.documentElement.dataset.mode === mode) return;
+  const position = video.currentTime, resume = !video.paused, rate = video.playbackRate;
+  document.documentElement.dataset.mode = mode;
+  tabs.forEach(b => b.setAttribute('aria-pressed', String(mode === b.dataset.mode)));
+  message.hidden = true;
+  video.src = 'fullstack-' + mode + '.mp4';
+  video.currentTime = position;
+  video.playbackRate = rate;
+  if (resume) play();
+}
+tabs.forEach(b => b.onclick = () => choose(b.dataset.mode));
+chapters.forEach(b => b.onclick = () => { video.currentTime = Number(b.dataset.time); play(); });
+video.ontimeupdate = video.onseeked = video.onloadeddata = highlight;
+window.addEventListener("resize", () => highlight(true));
+video.onerror = () => { message.hidden = false; };
+choose(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+highlight();
+</script>
+</html>

@@ -1,0 +1,15 @@
+{
+  "n": 9,
+  "level": "L4.1",
+  "module": "M05",
+  "title": "只靠左脚，能停住吗？",
+  "scenes": [],
+  "source": "../l41/story.py",
+  "refs": [
+    ["Sardain 与 Bessonnet，2004", "https://doi.org/10.1109/TSMCA.2004.832811", "共面接触与零力矩点"],
+    ["Kajita 等，2003", "https://people.csail.mit.edu/katiebyl/kb/DW2008/papers_of_tangential_interest/kajita03.pdf", "倒立摆与预览控制"],
+    ["Englsberger 与 Ott，2012", "https://elib.dlr.de/79926/1/JohannesEnglsberger_HumanoidsPaper_2012.pdf", "捕获点方程"],
+    ["Englsberger 等，2013", "https://elib.dlr.de/87255/1/IROS_2013_FinalSubmission_JEnglsberger.pdf", "发散分量"],
+    ["Unitree G1 与仓库步行实验", "https://github.com/ImChong/Robotics_Notebooks/blob/5ec13d8599eb124b191d7a000bb4215caffb9cef/media/roadmap-motion-control-video/l41/SOURCES.md", "URDF、仿真与验收"]
+  ]
+}
