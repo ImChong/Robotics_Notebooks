@@ -2,35 +2,14 @@
 
 import json
 import subprocess
-import sys
-from functools import lru_cache
 
-from catalog import CACHE, FPS, OUT, PILOT, PREVIEW, SR, narration, read, save
-
-sys.path.insert(0, str(PILOT))
-import verify as sample  # noqa: E402
-
-
-@lru_cache(None)
-def lip():
-    return sample.preview_timeline()[:-1]  # 片尾文献在全片最后统一呈现
+from catalog import CACHE, FPS, OUT, PREVIEW, SR, narration, read, save
 
 
 def block(n):
     """片内时间以整数帧保存，语音起止保留毫秒。"""
     doc = read(n)
     items = []
-    if n == 9:
-        for j, s in enumerate(lip()):
-            items.append(
-                dict(
-                    index=j,
-                    start=round(s["start"] * FPS),
-                    end=round(s["end"] * FPS),
-                    cues=s["cues"],
-                )
-            )
-        return items
     cursor = 0
     for j, scene in enumerate(doc["scenes"]):
         path, _ = narration(n, j, scene)
@@ -74,49 +53,33 @@ def assemble():
     docs = [
         "# 逐章资料与复算入口",
         "",
-        "章节时间为视频内时间。取放故障与步行回放来自仓库样例，模型示意和论文实验在各章分别标注。",
+        "章节时间为视频内时间。L 标记知识章节，M 标记动手练习，T 标记实际验证到了哪一步。片中已解释主干概念，以下链接供复算与延伸阅读。",
         "",
     ]
     with (CACHE / "track.pcm").open("wb") as track:
         for n in range(1, 25):
             part = block(n)
             data = read(n)
-            name = f"{n:02}  {data['level']}  {data['title']}"
-            docs.extend([f"## {stamp(pos / FPS)[:8]} · {name}", ""])
+            name = f"{n:02}  {data['title']}"
+            docs.extend(
+                [
+                    f"## {stamp(pos / FPS)[:8]} · {name}",
+                    "",
+                    f"知识章节 {data['level']}　·　动手练习 {data['module']}",
+                    "",
+                ]
+            )
             for ref, url, topic in data["refs"]:
                 docs.append(f"- [{ref}]({url}) · {topic}")
             docs.append("")
-            if n == 9:
-                pcm = subprocess.check_output(
-                    [
-                        "ffmpeg",
-                        "-v",
-                        "error",
-                        "-i",
-                        str(sample.VIDEO),
-                        "-map",
-                        "0:a:0",
-                        "-t",
-                        str(part[-1]["end"] / FPS),
-                        "-ac",
-                        "1",
-                        "-ar",
-                        str(SR),
-                        "-f",
-                        "s16le",
-                        "-",
-                    ]
-                )
-                track.write(pcm)
             for i in part:
-                if n != 9:
-                    if "refs" in i:
-                        track.write(bytes((i["end"] - i["start"]) * SR // FPS * 2))
-                    else:
-                        j = i["index"]
-                        track.write(
-                            narration(n, j, data["scenes"][j])[0].with_suffix(".pcm").read_bytes()
-                        )
+                if "refs" in i:
+                    track.write(bytes((i["end"] - i["start"]) * SR // FPS * 2))
+                else:
+                    j = i["index"]
+                    track.write(
+                        narration(n, j, data["scenes"][j])[0].with_suffix(".pcm").read_bytes()
+                    )
                 for q in i["cues"]:
                     subs.extend(
                         [
@@ -127,7 +90,23 @@ def assemble():
                     )
             end = pos + part[-1]["end"]
             assert track.tell() == end * (SR // FPS) * 2, (n, end, track.tell())
-            chapters.append(dict(n=n, name=name, start=pos, end=end))
+            chapters.append(
+                dict(
+                    n=n,
+                    name=name,
+                    level=data["level"],
+                    module=data["module"],
+                    start=pos,
+                    end=end,
+                    demos=[
+                        dict(
+                            start=pos + item["start"], title=data["scenes"][item["index"]]["title"]
+                        )
+                        for item in part
+                        if "refs" not in item
+                    ],
+                )
+            )
             meta.extend(
                 ["[CHAPTER]", f"TIMEBASE=1/{FPS}", f"START={pos}", f"END={end}", f"title={name}"]
             )

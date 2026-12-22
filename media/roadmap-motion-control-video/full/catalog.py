@@ -24,10 +24,10 @@ def read(n):
     raw = json.loads((ROOT / "chapters" / f"{n:02d}.json").read_text())
     if raw["n"] != n or not raw["refs"]:
         raise ValueError(f"{n} 编号或来源缺失")
+    assert raw["scenes"], n
     for j, scene in enumerate(raw["scenes"]):
-        if n != 9:
-            assert len(scene["rows"]) == 3 and all(len(r) == 2 for r in scene["rows"]), (n, j)
-            assert len(scene["lines"]) >= 3
+        assert len(scene["rows"]) == 3 and all(len(r) == 2 for r in scene["rows"]), (n, j)
+        assert len(scene["lines"]) >= 3
     return raw
 
 
@@ -43,3 +43,11 @@ def save(path, value):
     tmp = path.with_suffix(".new")
     tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
     tmp.replace(path)
+
+
+# 章节编号只用于定位。屏幕上一直用同一项任务串起各段。
+def stage(n):
+    return next(i for i, last in enumerate((3, 7, 12, 17, 21, 24)) if n <= last)
+
+
+STAGES = ("认清任务", "伸手对准", "迈步站稳", "学习动作", "看懂指令", "检查结果")

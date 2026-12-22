@@ -23,14 +23,12 @@ def moments(n, item):
     for q in item["cues"]:
         grid.update((round(q["start"] * FPS + 0.4999), round(q["end"] * FPS + 0.4999)))
     if "refs" not in item:
-        if n == 9:
-            step = 2 if j in (0, 2, 3, 4, 7, 9, 12, 13, 16, 17) else 4
-        elif (n, j) in ((1, 0), (3, 0), (5, 1), (16, 0), (16, 1), (16, 2)):
-            step = 5
-        elif n in (4, 5, 7, 8, 10, 11, 16, 19, 20, 24) or (n == 1 and j in (1, 2, 5)):
-            step = 10
-        else:
-            step = 18
+        # 大幅运动时插入更多姿态。其余图解只在内容改变时存帧。
+        step = (
+            4
+            if (n, j) in {(1, 0), (1, 3), (8, 1), (9, 0), (9, 1), (9, 6), (16, 0), (16, 1)}
+            else 10
+        )
         grid.update(range(a, b, step))
     return sorted(f for f in grid if a <= f < b)
 
@@ -65,7 +63,7 @@ def video(theme, n, crf=24):
             for index in changes:
                 paint(surf, theme, n, item, index)
                 pixels = surf.get_data()
-                ident = hash(pixels.toreadonly().tobytes())
+                ident = bytes(pixels)
                 iskey = index - key >= FPS * 11
                 if ident == last and not iskey and index != end - 1:
                     continue

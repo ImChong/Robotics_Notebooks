@@ -26,7 +26,7 @@ def picture(theme, n):
             "-preset",
             "medium",
             "-crf",
-            "25",
+            "26",
             "-threads",
             "4",
             "-vf",

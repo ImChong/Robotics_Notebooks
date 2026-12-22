@@ -35,6 +35,11 @@ summary {cursor:pointer;font-weight:600}
 ul {padding-left:1.4em;margin-bottom:0;font-size:14px;line-height:2;color:var(--muted)}
 a {text-underline-offset:4px}
 p {color:var(--muted)}
+#demos {padding-top:14px}
+#demos div:not([hidden]) {display:flex;flex-wrap:wrap;gap:6px}
+#demos button {font-size:14px;padding:5px 11px;border:1px solid var(--line);text-align:left}
+#demos [aria-current] {color:var(--accent);background:var(--tint);border-color:var(--accent)}
+@media (max-width:940px) {#demos div:not([hidden]) {flex-wrap:nowrap;overflow:auto} #demos button {white-space:nowrap}}
 @media (max-width:940px) {main {grid-template-columns:1fr;gap:16px} nav {max-height:45vh} header {height:56px} strong {font-size:14px} #switch button {padding:3px 9px} h1 {margin:12px 0}}
 </style>
 <header>
@@ -46,6 +51,7 @@ p {color:var(--muted)}
   <section>
     <video controls playsinline preload="auto" aria-label="从运动控制到物理智能，完整讲解"></video>
     <p hidden>视频加载失败。请把两个 MP4 和本页放在同一个文件夹中，保留原文件名。</p>
+    <div id="demos" role="group" aria-label="本章演示跳转"><!--DEMOS--></div>
     <details><summary>本章资料</summary><!--SOURCES--></details>
   </section>
   <aside><h2>章节目录 <small></small></h2><nav aria-label="章节跳转"><!--CHAPTERS--></nav></aside>
@@ -57,15 +63,29 @@ const chapters = [...document.querySelectorAll('nav button')];
 const lists = [...document.querySelectorAll('details ul')];
 const directory = document.querySelector('nav');
 const message = document.querySelector('p');
-let current = -1;
+const groups = [...document.querySelectorAll('#demos div')];
+const cues = groups.map(row => [...row.querySelectorAll('button')]);
+let current = -1, active = null;
 function highlight(force = false) {
   const index = chapters.filter(b => Number(b.dataset.time) <= video.currentTime + .001).length - 1;
-  if (index < 0 || (current === index && force !== true)) return;
+  if (index < 0) return;
+  const demo = cues[index].filter(b => Number(b.dataset.cue) <= video.currentTime + .001).pop();
+  if (demo !== active || force === true) {
+    if (active) active.removeAttribute('aria-current');
+    active = demo;
+    if (active) {
+      active.setAttribute('aria-current','true');
+      groups[index].hidden = false;
+      const row = groups[index];
+      row.scrollLeft += active.getBoundingClientRect().left - row.getBoundingClientRect().left - 12;
+    }
+  }
+  if (current === index && force !== true) return;
   current = index;
   chapters.forEach((b,i) => {
     if (index === i) b.setAttribute('aria-current','true');
     else b.removeAttribute('aria-current');
-    lists[i].hidden = i !== index;
+    lists[i].hidden = groups[i].hidden = i !== index;
   });
   const selected = chapters[index];
   const rect = selected.getBoundingClientRect(), area = directory.getBoundingClientRect();
@@ -90,6 +110,7 @@ function choose(mode) {
   if (resume) play();
 }
 tabs.forEach(b => b.onclick = () => choose(b.dataset.mode));
+cues.flat().forEach(b => b.onclick = () => { video.currentTime = Number(b.dataset.cue); play(); });
 chapters.forEach(b => b.onclick = () => { video.currentTime = Number(b.dataset.time); play(); });
 video.ontimeupdate = video.onseeked = video.onloadeddata = highlight;
 window.addEventListener("resize", () => highlight(true));

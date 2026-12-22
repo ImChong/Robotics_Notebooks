@@ -30,7 +30,7 @@ def process(n, j, scene):
     audio, cues = pilot.prepare(script, path, aligned, 0.32, 1)
     head = int(0.32 * SR)
     # 章节入口多留一点看题时间，揭晓答案前留独立思考时间。
-    rest = 3.1 if j == len(read(n)["scenes"]) - 2 else 0.56
+    rest = scene.get("pause", 1.45 if j == len(read(n)["scenes"]) - 1 else 0.70)
     frame = SR // FPS
     length = ((head + len(audio) + int(rest * SR) + frame - 1) // frame) * frame
     with pcm.open("wb") as f:
@@ -43,8 +43,6 @@ def process(n, j, scene):
 
 def prepare(numbers):
     for n in numbers:
-        if n == 9:
-            continue
         for j, s in enumerate(read(n)["scenes"]):
             if not process(n, j, s):
                 raise FileNotFoundError(narration(n, j, s)[0])

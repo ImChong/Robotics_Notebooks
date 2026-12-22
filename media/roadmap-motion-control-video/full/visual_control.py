@@ -1,6 +1,5 @@
-"""L0–L4.4 理论示意与按公式复算的轨迹。d 的坐标为 840 × 510。"""
+"""从桌面坐标到全身控制的动态示意。d 的坐标为 840 × 510。"""
 
-from functools import lru_cache
 from math import cos, pi, sin, sqrt
 
 
@@ -53,171 +52,6 @@ def axes(d, x, y, r):
     d.dot(x, y, 8, "ink")
 
 
-def grid(d):
-    for x in range(132, 790, 151):
-        d.line(x, 79, x, 403, "line", 2)
-    for y in (104, 255, 406):
-        d.line(60, y, 795, y, "line", 2)
-    d.arrow(54, 255, 805, 255, "muted", 3)
-    d.arrow(132, 415, 132, 45, "muted", 3)
-    for i in range(3):
-        d.text(132 + i * 151, 292, str(i), 32, "muted")
-
-
-def geometry(d, j, t):
-    if j == 0:
-        d.robot("piper", 0, 0, 0, 472, 446)
-        x = 590 + 77 * ramp(t, 0.6, 1)
-        d.line(485, 155, 780, 155, "line")
-        d.line(485, 316, 780, 316, "line")
-        d.arrow(x - 82, 289, x + 71, 177, "accent", 8)
-        d.dot(x - 82, 289, 12, "red")
-        d.text(653, 107, "朝向", 37, "accent", True)
-        d.text(618, 367, "标记点", 37, "red", True)
-        note(d, "PiPER 模型   ·   平面示意")
-    elif j in (1, 2, 4):
-        grid(d)
-        a = pi / 2 * ramp(t, 0.32, 0.7) if j == 1 else pi / 2
-        x = 0 if j == 1 else 302 * ramp(t, 0.10, 0.56)
-        if j == 4:
-            x = 302 * (1 - ramp(t, 0.12, 0.36))
-            a = pi / 2 * (1 - ramp(t, 0.4, 0.69))
-        if j in (1, 4):
-            arc(d, 132, 255, 151, 0, pi / 2, "line", False)
-        if j in (2, 4):
-            d.line(132, 104, 434, 104, "orange", 3, True)
-            d.line(132, 255, 132, 104, "line", 6, True)
-        u, v = 132 + x + 151 * cos(a), 255 - 151 * sin(a)
-        d.arrow(132 + x, 255, u, v, "accent", 8)
-        d.dot(132 + x, 255, 10, "ink")
-        d.dot(u, v, 11, "red")
-        d.text(630, 110, f"点  ({(u - 132) / 151:.1f}, {(255 - v) / 151:.1f})", 35, "red", True)
-        d.text(630, 360, f"方向  ({cos(a):.1f}, {sin(a):.1f})", 34, "accent", True, limit=330)
-        note(
-            d,
-            {1: "固定原点  ·  逆时针转动", 2: "箭尖 − 箭尾 = 方向向量", 4: "先退两格，再反向旋转"}[
-                j
-            ],
-        )
-    elif j == 3:
-        note(d, "平面齐次变换", 56)
-        # 二维旋转 90°，沿横轴平移 2 格。
-        w = 1 if t < 2 / 3 else 0
-        for k, m in enumerate((["0", "−1", "2"], ["1", "0", "0"], ["0", "0", "1"])):
-            y = 155 + 86 * k
-            for i, v in enumerate(m):
-                d.rect(63 + 82 * i, y - 39, 79, 78, "soft" if i < 2 else "alt")
-                d.text(103 + i * 82, y, v, 44, "orange" if i == 2 else "accent", True)
-            d.text(451, y, ["1", "0", str(w)][k], 44, "orange" if k == 2 else "ink", True)
-            d.text(691, y, [str(2 * w), "1", str(w)][k], 44, "green", True)
-        for x, width in ((55, 263), (392, 118), (632, 118)):
-            for xx, s in [(x, 1), (x + width, -1)]:
-                d.poly(
-                    [(xx + 13 * s, 111), (xx, 111), (xx, 371), (xx + 13 * s, 371)], None, "muted", 3
-                )
-        d.text(356, 240, "×", 46)
-        d.text(571, 240, "=", 46)
-        note(d, "点补 1，保留平移" if w else "方向补 0，平移项消失")
-    else:
-        ruler(d, 112, 174, 293, 2, 10)
-        d.arrow(112, 130, 112 + 586 * ramp(t, 0, 0.3), 130, "accent", 8)
-        d.text(403, 67, "标尺   ·   毫米", 36)
-        panel(d, 180, 323, "20 毫米", 227)
-        d.arrow(315, 323, 460, 323, "muted")
-        good = j == 6 and t > 0.16
-        panel(d, 625, 323, "0.02 米" if good else "20 米", 265, "green" if good else "red")
-        note(d, "20 米 ÷ 0.02 米 = 1000" if j == 6 else "正反都用错，往返误差仍为零")
-
-
-def kinematics(d, j, t):
-    if j < 2:
-        wrist = j == 1 and t >= 0.47
-        k = 0 if not j else (31 + 30 * ramp(t, 0.47, 0.79) if wrist else 30 * ramp(t, 0.02, 0.31))
-        d.robot("piper", k, 0, 8, 472, 450)
-        x, y = 626, 259
-        d.text(x, 66, "转第六轴" if wrist else ("转第一轴" if j else "起始姿势"), 38, "ink", True)
-        a = pi / 2 * ((k - 31) / 30 if wrist else k / 30)
-        if wrist:
-            arc(d, x, y, 105, 0, 2 * pi, "line", False)
-            ax, ay = 95 * cos(a), 95 * sin(a)
-            d.line(x - ax, y + ay, x + ax, y - ay, "muted", 8)
-            d.dot(x + ax, y - ay, 13, "accent")
-            d.dot(x, y, 12, "red")
-        else:
-            axes(d, 537, 336, 211)
-            arc(d, 537, 336, 170, 0, pi / 2, "line", False)
-            d.dot(537 + 170 * cos(a), 336 - 170 * sin(a), 13, "red")
-        note(d, "PiPER 模型    ·    红点为夹爪基座原点")
-    elif j in (2, 3):
-        a = (200, 389)
-        l = 173
-        r = sqrt(2) if j == 2 else sqrt(2) + 0.86 * ramp(t, 0, 0.48)
-        if j == 3 and 0.18 <= t <= 0.38:
-            r = 2
-        b = (200 + l * r / sqrt(2), 389 - l * r / sqrt(2))
-        d.line(*a, 551, 38, "line", 4, True)
-        arc(d, *a, l * 2, 0.1, pi / 2, "line", False)
-        d.dot(*b, 23, "soft", "red", 5)
-        h = sqrt(max(0, 1 - r * r / 4))
-        for sign, c in ((1, "accent"), (-1, "green")):
-            if sign < 0 and (r >= 2 or j == 2 and t < 0.55):
-                continue
-            joint = (
-                a[0] + l * (min(1, r / 2) + sign * h) / sqrt(2),
-                a[1] - l * (min(1, r / 2) - sign * h) / sqrt(2),
-            )
-            rod(d, a, joint, c)
-            rod(d, joint, (a[0] + l * min(2, r) / sqrt(2), a[1] - l * min(2, r) / sqrt(2)), c)
-        d.text(
-            690,
-            213,
-            "两解" if r < 2 else ("一解" if r == 2 else "无解"),
-            55,
-            "red" if r > 2 else "accent",
-            True,
-        )
-        d.text(685, 290, "每杆一格", 34, "muted")
-        note(d, "理想平面双杆   ·   只约束末端位置")
-    elif j == 5:
-        axes(d, 149, 329, 147)
-        d.arrow(149, 329, 284, 194, "orange", 7)
-        d.arrow(580, 327, 716, 249, "accent", 5)
-        d.arrow(580, 327, 502, 191, "green", 5)
-        d.arrow(580, 327, 715, 192, "orange", 7)
-        d.arrow(352, 268, 446, 268, "muted")
-        note(d, "同一物理量，换一组坐标轴", 64)
-        note(d, "功率 = 力 · 线速度 + 力矩 · 角速度" if t > 0.55 else "参考点对齐    ·    排列一致")
-    elif j == 6:
-        note(d, "中心差分  ·  角度扰动放大示意", 56)
-        x, y = 407, 370
-        d.line(x, y, x, 116, "muted", 3, True)
-        for sign, c in ((1, "accent"), (-1, "green")):
-            if sign < 0 and t < 0.25:
-                continue
-            rod(d, (x, y), (x - sign * 106, 144), c)
-            d.text(x - sign * 195, 127, "+δ" if sign > 0 else "−δ", 42, c, True)
-        if t > 0.48:
-            d.arrow(505, 144, 319, 144, "orange", 6)
-        note(d, "[ p(q + δ) − p(q − δ) ] ÷ (2δ)")
-    else:
-        col = min(5, int(t * 7)) if j == 4 else (5 if t < 0.52 else 0)
-        for k in range(6):
-            x = 256 + 86 * k
-            hot = k == col
-            d.text(x, 67, str(k + 1), 34, "accent" if hot else "muted", True)
-            for r in range(6):
-                y = 123 + r * 49
-                d.rect(x - 40, y - 21, 80, 43, "soft" if hot else "alt")
-                if hot and j == 7 and r < 3:
-                    d.text(x, y, "369" if r == 1 and col == 0 else "0", 32, "accent", True)
-                else:
-                    d.dot(x, y, 7, ("green" if r >= 3 else "accent") if hot else "line")
-        d.text(110, 172, "线速度", 36, "accent", True)
-        d.text(110, 320, "角速度", 36, "green", True)
-        d.line(47, 246, 764, 246, "line", 2)
-        note(d, "每根轴对应一列   ·   示意" if j == 4 else "原点位置部分  ·  毫米 / 弧度，取整")
-
-
 def clock(d, t, support=False):
     x = 112
     n = 5 if support else 8
@@ -233,246 +67,6 @@ def clock(d, t, support=False):
         d.arrow(x, 176, x + width * active, 176, "accent", 6)
     note(d, "控制周期   20 毫秒", 72)
     note(d, "左脚支撑    →    双脚支撑" if support else "旧样本    →    当前时刻")
-
-
-def friction(d, j, t):
-    note(d, "单点接触    ·    法向 100 牛", 48)
-    d.poly([(407, 375), (267, 95), (547, 95)], "soft", "accent", 3)
-    d.line(95, 376, 742, 376, "muted")
-    d.arrow(407, 375, 407, 133, "ink", 5)
-    if j == 4:
-        d.text(616, 155, "静摩擦锥", 34, "accent")
-        d.arrow(407, 375, 407 + 121 * ramp(t, 0.48, 0.77), 133, "green", 6)
-        note(d, "静摩擦上限 = 100 × 0.5 = 50 牛")
-    else:
-        d.arrow(407, 375, 407 - 97 * ramp(t, 0.02, 0.35), 133, "orange", 7)
-        d.arrow(407, 375, 310, 375, "orange", 6)
-        d.text(199, 303, "40 牛", 37, "orange", True)
-        if j == 7 and t > 0.08:
-            d.arrow(425, 342, 650, 342, "red", 6)
-            d.text(647, 285, "正在滑动", 36, "red", True)
-        else:
-            d.text(648, 275, "滑动？", 38, "muted", True)
-        note(d, "动摩擦力 = 100 × 0.4 = 40 牛" if j == 7 else "四十牛在锥内，脚就没滑吗？")
-    d.dot(407, 375, 11, "ink")
-
-
-def dynamics(d, j, t):
-    if j == 0:
-        d.rect(140, 221, 95, 177, "alt", "line")
-        rod(d, (188, 218), (431, 218))
-        rod(d, (431, 218), (655, 218), "green")
-        d.rect(606, 139, 98, 66, "soft", "muted")
-        d.arrow(655, 219, 655, 373, "red", 7)
-        d.text(728, 309, "重力", 34, "red")
-        arc(d, 188, 218, 80, 0, pi * ramp(t, 0.15, 0.54), "orange")
-        note(d, "静止   ·   用电机力矩平衡重力矩")
-    elif j == 1:
-        d.robot("hero", 6, 0, 0, 474, 444)
-        axes(d, 588, 274, 148)
-        d.arrow(588, 274, 493, 355, "violet")
-        arc(d, 588, 274, 84, -1.2, -1.2 + 1.9 * ramp(t, 0.3, 0.7), "orange")
-        note(d, "基座 6 项   +   关节 29 项")
-    elif j in (2, 3):
-        note(d, "接触点的速度映射" if j == 2 else "全身动力学   ·   按行分块", 55)
-        for i, (x, s) in enumerate(
-            zip(
-                (210, 465, 686),
-                ("全身速度", "接触雅可比", "点速度")
-                if j == 2
-                else ("惯性与偏置", "电机项", "接触项"),
-            )
-        ):
-            d.text(x, 129, s, 35, "ink", True)
-            for k in range(2):
-                if j == 2:
-                    continue
-                content = (("基座", "关节"), ("0", "τ"), ("基座", "关节"))[i][k]
-                panel(
-                    d,
-                    x,
-                    211 + k * 105,
-                    content,
-                    170,
-                    "muted"
-                    if i == 1 and k == 0
-                    else ("accent" if k == 0 else "green")
-                    if t >= i / 3
-                    else "muted",
-                )
-        if j == 2:
-            d.arrow(118, 190, 772, 190, "accent", 6)
-            if t > 0.24:
-                d.arrow(772, 284, 118, 284, "green", 6)
-                for x, s in zip((181, 452, 702), ("广义力", "雅可比转置", "接触力")):
-                    d.text(x, 352, s, 35, "green", True)
-            note(d, "35 项" if t < 0.24 else "力沿反方向映射回全身")
-        else:
-            for x, s in ((339, "="), (575, "+")):
-                d.text(x, 269, s, 45, "muted", True)
-            note(d, "上方六行没有直接电机输入" if t > 0.5 else "基座 6 行    ·    驱动 29 行")
-    elif j == 5:
-        clock(d, t)
-    else:
-        friction(d, j, t)
-
-
-@lru_cache(None)
-def response(limit):
-    q, v, h = 0.1, 0, 0.01
-    points = []
-    for k in range(201):
-        u = min(limit, max(-limit, -100 * q - 10 * v))
-        points.append((k, q, u))
-        q, v = q + h * v + h * h * u / 2, v + h * u
-    return points
-
-
-def control(d, j, t):
-    if j == 0:
-        d.line(421, 359, 421, 104, "line", 4, True)
-        a = 0.65 * (1 - ramp(t, 0.16, 0.85))
-        rod(d, (421, 359), (421 + 233 * sin(a), 359 - 233 * cos(a)))
-        arc(d, 421, 359, 142, 0.92, pi / 2, "orange")
-        d.text(300, 129, "零位", 37, "green", True)
-        note(d, "回零方向   ·   偏角放大示意")
-    elif j == 1:
-        note(d, "第一拍    ·    力矩 / 牛米", 63)
-        for i, (s, c, v) in enumerate([("请求", "orange", 10), ("执行", "accent", 4)]):
-            y = 190 + 113 * i
-            d.text(105, y, s, 36, c, True)
-            d.rect(189, y - 25, 537, 50, "alt")
-            scale = ramp(t, 0, 0.25) if i == 0 else ramp(t, 0.26, 0.52)
-            d.rect(726 - v * 52 * scale, y - 25, v * 52 * scale, 50, c)
-            d.text(778, y, "−" + str(v), 35, c, True)
-        d.line(518, 132, 518, 377, "red", 4, True)
-        note(d, "10 毫秒后   ·   −0.04 弧度 / 秒" if t > 0.55 else "负向限制   −4 牛米")
-    elif j == 2:
-        zoom = t > 0.30
-        f = lambda k, q: (
-            (99 + 670 * k / 200, 249 - 5220 * q) if zoom else (99 + 670 * k / 200, 344 - 2280 * q)
-        )
-        d.line(99, 87, 99, 389, "muted", 2)
-        d.line(99, f(0, 0)[1], 769, f(0, 0)[1], "muted", 3)
-        if not zoom:
-            d.rect(99, 91, 33.5, 253, "soft")
-        for limit, c in [(100, "muted"), (4, "accent")]:
-            points = [f(k, q) for k, q, u in response(limit) if not zoom or 92 <= f(k, q)[1] <= 390]
-            d.poly(points, None, c, 5)
-            if zoom:
-                k = 80 if limit == 100 else 84
-                d.line(*f(k, 0), f(k, 0)[0], 397, c, 3, True)
-                d.dot(*f(k, response(limit)[k][1]), 7, c)
-                if t > 0.62:
-                    d.text(
-                        481 if limit == 100 else 679,
-                        160,
-                        "0.80 秒" if limit == 100 else "0.84 秒",
-                        32,
-                        c,
-                        True,
-                    )
-        for k in (0, 1, 2):
-            d.text(99 + 335 * k, 424, str(k) + " s", 31, "muted")
-        d.text(222, 54, "不限幅", 35, "muted", True)
-        d.text(595, 54, "限幅 ±4 牛米", 35, "accent", True)
-        note(d, "放大零位附近的超调" if zoom else "角度响应    ·    左侧为限幅区", 478)
-    elif j == 3:
-        note(d, "限速下寻找误差最小的解", 58)
-        d.rect(189, 105, 308, 264, "soft")
-        d.line(75, 369, 791, 369, "muted")
-        d.poly([(x, 332 - 0.001 * (x - 610) ** 2) for x in range(158, 783, 4)], None, "accent", 5)
-        d.line(497, 96, 497, 372, "red", 4, True)
-        x = 610 - 113 * ramp(t, 0.45, 0.88)
-        d.dot(x, 332 - 0.001 * (x - 610) ** 2, 13, "green")
-        d.text(327, 176, "允许范围", 36, "accent")
-        d.text(620, 207, "速度上限", 34, "red")
-        note(d, "横轴为关节速度    ·    纵轴为误差平方")
-    elif j == 4:
-        note(d, "靠近限位时的两种预测", 54)
-        d.line(86, 128, 775, 128, "red", 4, True)
-        d.text(155, 91, "关节限位", 33, "red")
-        d.line(86, 365, 248, 310, "ink", 7)
-        for k in range(5):
-            d.line(248 + 91 * k, 310 - 49 * k, 339 + 91 * k, 261 - 49 * k, "orange", 4, True)
-        d.poly(
-            [
-                (248 + i * 10, 310 - 155 * (1 - (1 - i / 46) ** 2))
-                for i in range(1 + int(46 * ramp(t, 0.18, 0.75)))
-            ],
-            None,
-            "green",
-            6,
-        )
-        d.dot(248, 310, 10)
-        note(d, "过去  ←     现在     →  未来")
-    elif j == 5:
-        dx = 120 * ramp(t, 0.04, 0.45)
-        d.rect(669, 95, 53, 293, "muted")
-        d.rect(91 + dx, 192, 109, 111, "soft", "accent", 5)
-        pts = [
-            (200 + dx + (469 - dx) * i / 16, 247 + (0 if i in (0, 16) else 43 * (-1) ** i))
-            for i in range(17)
-        ]
-        d.poly(pts, None, "accent", 6)
-        d.arrow(551, 127, 551 - dx, 127, "orange", 6)
-        note(d, "运动偏差 → 力" if t < 0.5 else "测到外力 → 调整运动参考")
-    else:
-        note(d, "延迟一拍的速度反馈", 61)
-        d.line(420, 121, 420, 375, "line", 3, True)
-        for i, x in enumerate([219, 620]):
-            d.text(x, 163, "上一拍" if not i else "当前", 35, "muted")
-            d.dot(x, 253, 11, "ink")
-            d.arrow(x, 253, x + 145 * (-1) ** i, 253, "accent", 7)
-            if i == 0 or t > 0.55:
-                d.arrow(x, 335, x - 145, 335, "orange", 7)
-        note(
-            d,
-            "蓝色速度 × 橙色阻尼力矩    →    正功率"
-            if t > 0.5
-            else "速度已经反向，阻尼仍在用旧读数",
-        )
-
-
-def summary_model(d, j, t):
-    if j in (5, 6):
-        clock(d, t, True)
-    elif j in (0, 4):
-        d.robot("hero" if j == 4 else "feet", 13 + 31 * t, 0, 5, 504, 429)
-        if j == 4:
-            d.text(634, 145, "35", 61, "accent", True)
-            d.arrow(634, 200, 634, 279, "muted")
-            d.text(634, 335, "29", 61, "green", True)
-            note(d, "全身速度分量    →    关节力矩个数")
-        else:
-            d.dot(627, 157, 21, "accent")
-            d.line(627, 170, 555, 352, "ink", 8)
-            d.line(520, 355, 753, 355, "muted")
-            d.dot(555, 351, 11, "green")
-            note(d, "接触几何    →    质点示意")
-    elif j == 1:
-        axes(d, 233, 361, 283)
-        d.rect(276, 226, 104, 102, "soft", "green", 4)
-        d.dot(321, 269, 10, "green")
-        d.line(321, 269, 482, 170, "muted", 3, True)
-        d.dot(482, 170, 16, "accent")
-        d.arrow(482, 170, 482 + 186 * ramp(t, 0.24, 0.6), 170, "accent", 6)
-        d.arrow(482, 170, 482, 170 - 90 * ramp(t, 0.35, 0.72), "green", 6)
-        d.text(656, 327, "水平俯视", 34, "muted")
-        note(d, "前后、左右各有位置和速度")
-    elif j == 2:
-        angular(d, t)
-    elif j == 3:
-        note(d, "右脚悬空时，地面力为零", 65)
-        for i in range(7):
-            x = 125 + i * 96
-            d.dot(x, 337, 10, "green")
-            d.dot(x, 337 - 146 * sin(i * pi / 6), 10, "accent")
-            if i in (0, 6):
-                d.arrow(x, 323, x, 190, "orange", 5)
-        x = 125 + 576 * t
-        d.line(x, 127, x, 375, "muted", 3, True)
-        note(d, "预测未来受力    →    用新观测重算")
 
 
 def angular(d, t):
@@ -503,164 +97,824 @@ def force_arm(d, x, labels):
         )
 
 
-def momentum(d, j, t):
-    if j in (0, 2):
-        note(d, "腾空示意    ·    忽略空气阻力", 53)
-        q = ramp(t, 0.19, 0.83)
-        # 侧视图，将双臂合为一条杆。各部分相反转动，仅示意方向。
-        x, y = 408, 268
-        tilt = -0.34 * q
-        shoulder = x - 103 * sin(tilt), y - 103 * cos(tilt)
-        d.line(x + 93 * sin(tilt), y + 93 * cos(tilt), *shoulder, "ink", 28)
-        d.dot(x - 145 * sin(tilt), y - 145 * cos(tilt), 27, "ink")
-        sweep = 0.17 + 1.14 * q
-        hand = shoulder[0] + 167 * sin(sweep), shoulder[1] + 167 * cos(sweep)
-        rod(d, shoulder, hand)
-        d.dot(x, y, 13, "green")
-        arc(d, x, y, 163, pi * 0.90, pi * 0.90 - 0.71 * q, "orange")
-        arc(d, *shoulder, 205, -1.09, -1.09 + 0.79 * q, "accent")
-        d.text(155, 182, "躯干", 36, "orange", True)
-        d.text(735, 253, "手臂", 36, "accent", True)
+def block(d, x, y, r=23):
+    d.rect(x - r, y - r, 2 * r, 2 * r, "red")
+    d.dot(x, y, 4, "bg")
+
+
+def grip(d, x, y, c="accent"):
+    d.poly([(x - 27, y - 15), (x - 27, y + 25), (x + 27, y + 25), (x + 27, y - 15)], None, c, 8)
+    d.line(x, y + 25, x, y + 47, c, 12)
+    d.dot(x, y, 7, c)
+
+
+def geometry(d, j, t):
+    if j == 5:
+        x = 177 + 302 * ramp(t, 0.33, 0.65)
+        a = 0.5 * pi * ramp(t, 0.0, 0.31)
+        for i in range(4):
+            d.line(177 + i * 151, 118, 177 + i * 151, 329, "line", 3)
+        d.line(177, 176, 630, 176, "line", 3)
+        ruler(d, 177, 327, 151, 3, 1)
+        d.line(177, 327, 328, 327, "line", 10)
+        arc(d, 177, 327, 151, 0, pi / 2, "muted", False)
+        d.arrow(x, 327, x + 151 * cos(a), 327 - 151 * sin(a), "accent", 9)
+        d.dot(x, 327, 11, "ink")
+        if t > 0.33:
+            d.arrow(177, 111, x, 111, "orange", 5)
+        note(d, "逆时针转 90°" if t < 0.33 else "起点向右平移两格", 55)
+        note(d, "尺长始终是一格" if t < 0.66 else "尺尖位置    右 2 格，上 1 格")
+        return
+    if j == 6:
+        a = pi / 2 * ramp(t, 0, 0.29) - pi / 4 * ramp(t, 0.52, 0.8)
+        x, y, r = 254, 224, 151
+        d.dot(x, y, r, None, "line", 4)
+        for k, c in enumerate(["accent", "green"]):
+            b = a + pi / 2 * k
+            d.arrow(x, y, x + r * cos(b), y - r * sin(b), c, 7)
+        d.dot(x, y, 9, "ink")
+        if t < 0.5:
+            for k, c in enumerate(["accent", "green"]):
+                b = a + pi / 2 * k
+                panel(d, 548 + 143 * k, 119, ["原右轴", "原上轴"][k], 130, c)
+                for i, v in enumerate([cos(b), sin(b)]):
+                    d.text(548 + 143 * k, 223 + 83 * i, f"{v + 0.00001:.2f}", 37, c, True)
+            note(d, "每列记录一根轴转动后的方向")
+        else:
+            d.line(x + r, y, x, y - r, "muted", 3, True)
+            d.dot(x + r / 2, y - r / 2, 9, "orange")
+            d.line(x, y, x + r / 2, y - r / 2, "orange", 5)
+            d.text(638, 176, "圆弧中点", 38, "accent", True)
+            d.text(638, 259, "直线中点", 38, "orange", True)
+            note(d, "转过 45°    ·    沿圆弧走，长度不变")
+        return
+    for k in range(9):
+        d.line(136 + k * 70, 40, 136 + k * 70, 390, "line", 2)
+    for k in range(6):
+        d.line(136, 40 + 70 * k, 696, 40 + 70 * k, "line", 2)
+    d.rect(136, 40, 560, 350, None, "muted", 3)
+    if j or t > 0.35:
+        d.arrow(136, 390, 740, 390, "accent", 5)
+        d.arrow(136, 390, 136, 19, "green", 5)
+        d.text(784, 390, "右", 36, "accent", True)
+        d.text(81, 44, "上", 36, "green", True)
+    d.dot(136, 390, 11, "ink")
+    block(d, 556, 110)
+    if j < 2:
+        if j:
+            d.arrow(136, 390, 136 + 420 * ramp(t, 0.01, 0.29), 390, "orange", 7)
+            if t > 0.3:
+                d.arrow(556, 390, 556, 390 - 256 * ramp(t, 0.3, 0.62), "orange", 7)
+            d.text(334, 351, "6 格", 35, "orange", True)
+            if t > 0.38:
+                d.text(632, 256, "4 格", 35, "orange", True)
+        note(d, "桌角为起点    ·    每格 5 厘米" if not j or t < 0.6 else "右 30 厘米，上 20 厘米")
+        return
+    x = 276 if j == 2 else (276 + 70 * ramp(t, 0.25, 0.62) if j == 3 else 346)
+    if j in (2, 8):
+        d.line(x, 250, x, 390, "muted", 3, True)
         if j == 2:
-            d.arrow(x, 267, x, 407, "green", 6)
-        note(d, "总角动量保持不变" if j == 2 else "内部转动可以彼此抵消")
-    elif j == 1:
-        angular(d, t)
-    elif j in (3, 6, 7):
-        x = 339 + 225 * (ramp(t, 0.20, 0.58) if j != 3 else ramp(t, 0.12, 0.40))
-        force_arm(d, x, j != 3)
+            d.line(136, 250, x, 250, "muted", 3, True)
+        d.arrow(x + 32, 250, 556, 250, "accent", 6)
+        if t > 0.33:
+            d.arrow(556, 250, 556, 135, "green", 6)
+        d.text((x + 556) / 2, 298, "4 格" if j == 2 else "15 厘米", 35, "accent", True)
+        if t > 0.33:
+            d.text(651, 176, "2 格" if j == 2 else "10 厘米", 35, "green", True)
+        note(d, "从夹爪中心量到红方块中心" if j == 2 else "剩下的距离    →    交给肩和肘")
+    elif j == 3:
+        if t > 0.35:
+            grip(d, 276, 250, "line")
+        d.arrow(x, 250, x, 141, "green", 7)
+        note(d, "向右移动一格    ·    箭头仍然朝上")
+    elif j == 4:
+        d.arrow(x, 250, 556, 110, "accent", 6)
+        if t > 0.53:
+            f = ramp(t, 0.53, 0.87)
+            d.arrow(x - 180 * f, 250 + 97 * f, 556 - 180 * f, 110 + 97 * f, "green", 6)
+        note(d, "同一向量    ·    向右三格，向上两格")
+    elif j == 7:
+        d.line(556, 137, 556, 322, "muted", 3, True)
+        d.line(346, 324, 486, 324, "green", 10)
+        d.text(416, 366, "允许范围", 32, "green", True)
+        x += 140 * ramp(t, 0.27, 0.73)
+        d.arrow(x, 186, 556, 186, "orange", 5)
+        note(d, "电脑试算    ·    最多右移两格" if t < 0.7 else "走满两格后，横向仍差一格")
+    grip(d, x, 250)
+
+
+def kinematics(d, j, t):
+    if j < 2:
+        wrist = j == 1 and t >= 0.62
+        k = (
+            12 * ramp(t, 0.24, 0.8)
+            if not j
+            else (31 + 30 * ramp(t, 0.62, 0.94) if wrist else 30 * ramp(t, 0.25, 0.57))
+        )
+        d.robot("piper", k, 0, 8, 472, 450)
+        x, y = 626, 259
+        d.text(
+            x, 66, "转第六轴" if wrist else ("转第一轴" if j else "底座带动手臂"), 38, "ink", True
+        )
+        a = pi / 2 * ((k - 31) / 30 if wrist else k / 30)
+        if wrist:
+            arc(d, x, y, 105, 0, 2 * pi, "line", False)
+            ax, ay = 95 * cos(a), 95 * sin(a)
+            d.line(x - ax, y + ay, x + ax, y - ay, "muted", 8)
+            d.dot(x + ax, y - ay, 13, "accent")
+            d.dot(x, y, 12, "red")
+        else:
+            axes(d, 537, 336, 211)
+            arc(d, 537, 336, 170, 0, pi / 2, "line", False)
+            d.dot(537 + 170 * cos(a), 336 - 170 * sin(a), 13, "red")
+        note(d, "PiPER 模型    ·    红点在夹爪底部")
+
+    elif j == 2:
+        a = 0.56 * ramp(t, 0.11, 0.46)
+        b = a + 1.49 * ramp(t, 0.48, 0.78)
+        e = (135 + 256 * cos(a), 361 - 256 * sin(a))
+        p = (e[0] + 187 * cos(b), e[1] - 187 * sin(b))
+        arc(d, 135, 361, 256, 0, 0.56, "line", False)
+        if t >= 0.46:
+            arc(d, *e, 187, 0.56, 0.56 + 1.49, "line", False)
+        rod(d, (135, 361), e)
+        rod(d, e, p, "green")
+        d.text(79, 358, "肩", 36, "accent", True)
+        d.text(e[0] + 29, e[1] + 47, "肘", 36, "green", True)
+        d.text(p[0] + 58, p[1], "手", 36, "ink", True)
+        note(d, "先转肩    →    肘的位置改变    →    再弯肘")
+    elif j in (3, 4):
+        for x in [167, 323, 479, 635]:
+            d.line(x, 151, x, 307, "line", 3)
+        for y in [151, 307]:
+            d.line(167, y, 635, y, "line", 3)
+        ruler(d, 167, 338, 156, 3, 1)
+        a = (167, 307)
+        b = (323, 151)
+        far = j == 4 and t >= 0.65
+        if j == 4 and t > 0.31 and not far:
+            d.poly([a, (323, 307), b], None, "line", 11)
+            e = (167, 151)
+        else:
+            e = (323, 307)
+        block(d, 635 if far else 323, 307 if far else 151, 26)
+        rod(d, a, e)
+        rod(d, e, (479, 307) if far else b, "green")
+        if far:
+            d.arrow(500, 307, 601, 307, "orange", 5)
+        note(d, "每段一格    ·    从肩膀量起", 62)
+        note(
+            d,
+            ("已知角度，求位置" if t < 0.33 else "已知位置，求角度")
+            if j == 3
+            else ("伸直仍差一格" if far else "手的位置相同，肘的位置不同"),
+        )
+    elif j in (5, 6):
+        s, e, p = (170, 373), (434, 373), (434, 205)
+        rod(d, s, e)
+        rod(d, e, p, "green")
+        d.text(125, 374, "肩", 36, "accent", True)
+        d.text(488, 374, "肘", 36, "green", True)
+        # 两个单位角速度下的瞬时切线，方向与肩到手、肘到手的连线垂直。
+        a = 0.40
+        q = (p[0] - 168 * a, p[1] - 264 * a)
+        v = 168 * a * (1 + ramp(t, 0.32, 0.6) if j == 6 else 1)
+        if j == 5:
+            if t < 0.33:
+                arc(d, *s, sqrt(264**2 + 168**2), 0.5667, 1.05, "line", False)
+            elif t < 0.66:
+                arc(d, *e, 168, pi / 2, pi / 2 + 0.72, "line", False)
+        if j == 6 or t < 0.33 or t > 0.65:
+            d.arrow(*p, *q, "accent", 6)
+        if t >= 0.33 or j == 6:
+            h = q if t > 0.65 else p
+            d.arrow(*h, h[0] - v, h[1], "green", 6)
+        if t > 0.65:
+            d.arrow(*p, q[0] - v, q[1], "orange", 6)
+        for k, (s, c) in enumerate(
+            [("肩的贡献", "accent"), ("肘的贡献", "green"), ("合成速度", "orange")]
+        ):
+            if t >= k / 3 or (k == 1 and j == 6):
+                d.text(643, 103 + 96 * k, s, 37, c, True)
+        note(d, "同一姿势下，把两支箭头首尾相接" if j == 5 else "肘转得快一倍，绿色箭头长一倍")
+    elif j == 7:
+        rod(d, (129, 260), (367, 260))
+        rod(d, (367, 260), (605, 260), "green")
+        if t > 0.22:
+            d.arrow(605, 260, 605, 67, "accent", 8)
+            d.arrow(605, 260, 605, 357, "green", 8)
+        if t > 0.55:
+            d.line(627, 260, 747, 260, "red", 4, True)
+            d.text(694, 220, "缺失", 34, "red", True)
+        note(d, "同一时刻，手只能沿竖直方向起步")
+    else:
+        d.robot("piper", 62 + 10 * ramp(t, 0.45, 0.84), 0, 0, 459, 448)
+        d.line(483, 345, 783, 345, "muted", 6)
+        block(d, 632, 317 - 77 * ramp(t, 0.57, 0.85), 28)
+        y = 317 - 77 * ramp(t, 0.57, 0.85)
+        dx = 50 - 17 * ramp(t, 0.32, 0.54)
+        d.poly(
+            [(632 - dx, y + 13), (632 - dx, y - 48), (632 + dx, y - 48), (632 + dx, y + 13)],
+            None,
+            "accent",
+            8,
+        )
+        d.line(632, y - 48, 632, y - 97, "accent", 12)
+        note(d, "机械臂模型    ·    重新核对距离与桌沿")
+
+
+def shoe(d, x, y, c="accent"):
+    d.line(94, y, 751, y, "muted", 4)
+    for px in range(105, 760, 157):
+        d.line(px, y, px - 51, y + 44, "line", 5)
+    d.line(419, y - 69, 419, y + 48, "muted", 3, True)
+    d.poly(
+        [
+            (x - 72, y - 94),
+            (x - 4, y - 94),
+            (x + 7, y - 53),
+            (x + 86, y - 34),
+            (x + 88, y),
+            (x - 72, y),
+        ],
+        "soft",
+        c,
+        5,
+    )
+    d.dot(x, y, 9, c)
+
+
+def dynamics(d, j, t):
+    if j < 4:
+        lift = 99 * ramp(t, 0.25, 0.67) if j == 2 else 0
+        x = (436 + 202 * ramp(t, 0.24, 0.62)) if j == 1 else 638
+        y = 268 - lift
+        e = (355 + lift * 0.07, 268 - lift * 0.24)
+        rod(d, (105, 268), e)
+        rod(d, e, (638, y), "green")
+        d.text(103, 318, "肩", 37, "accent", True)
+        d.text(326, e[1] + 48, "肘", 37, "green", True)
+        if j != 3:
+            d.rect(x - 73, y - 65, 146, 51, "soft", "violet", 6)
+            d.line(x - 66, y - 40, x + 46, y - 40, "violet", 4)
+            d.text(x, y - 106, "同一本书" if j else "书", 35, "violet", True)
+        else:
+            block(d, x, y - 47, 32)
+        d.arrow(x, y - 11, x, y + 86, "red", 7)
+        if j == 0:
+            if t > 0.4:
+                arc(d, 355, 268, 79, 1.3, -0.58, "red")
+            if t > 0.65:
+                arc(d, 355, 268, 137, -0.36, 1.3, "orange")
+            note(d, "书向下压" if t < 0.65 else "电机提供反方向的力矩")
+        elif j == 1:
+            d.line(355, 356, x, 356, "orange", 6)
+            d.dot(355, 356, 8, "orange")
+            note(d, "离肘部越远，书的力矩越大")
+        elif j == 2:
+            d.arrow(554, y, 554, y - 67 - lift * 0.4, "orange", 6)
+            if t > 0.51:
+                arc(d, 105, 268, 85, 0.2, 1.3, "accent")
+            if t > 0.63:
+                arc(d, *e, 90, 0.39, 1.5, "green")
+            note(d, "先托住，再加速抬起")
+        else:
+            if t > 0.23:
+                d.line(355, 359, x - 10, 359, "green", 7)
+            if t > 0.47:
+                d.line(105, 392, x - 10, 392, "accent", 7)
+            note(d, "同一股向下的力，对肩膀的力矩更大")
+    elif j == 4:
+        d.robot("hero", 84, 52, 7, 367, 367)
+        d.rect(91, 367, 277, 33, "soft", "muted", 4)
+        if t > 0.22:
+            block(d, 297, 168)
+        d.arrow(214, 426, 214, 297, "green", 7)
+        for k, label in enumerate(["空手", "托住方块"]):
+            x = 473 + 194 * k
+            h = 171 + 72 * k * ramp(t, 0.28, 0.69)
+            d.rect(x - 46, 338 - h, 92, h, "accent" if not k else "green")
+            d.text(x, 384, label, 34, "ink", True)
+        d.line(402, 338, 764, 338, "muted", 3)
+        d.line(401, 167, 768, 167, "muted", 3, True)
+        note(d, "重新站稳后，秤的读数增大    ·    示意")
+    elif j == 5:
+        d.robot("hero", 76, 7, 7, 422, 422)
+        for i, (dx, dy, c) in enumerate(
+            [(142, 0, "accent"), (-91, 97, "orange"), (0, -140, "green")]
+        ):
+            d.arrow(601, 224, 601 + dx, 224 + dy, c, 6)
+            if t > 0.36:
+                arc(d, 601 + dx * 0.64, 224 + dy * 0.64, 36, 0.3, 4.9, c)
+        d.dot(601, 224, 10, "ink")
+        if t > 0.68:
+            d.arrow(218, 423, 218, 318, "green", 7)
+        note(d, "整个身体    ·    三个方向移动，三种转动")
+    elif j == 7:
+        x = 273 + 270 * ramp(t, 0.04, 0.77)
+        shoe(d, 419, 363, "green")
+        rod(d, (x, 124), ((x + 419) * 0.5 + 91, 201))
+        rod(d, ((x + 419) * 0.5 + 91, 201), (419, 285), "green")
+        d.arrow(x, 76, x + 128, 76, "accent", 6)
+        d.text(x - 70, 76, "身体", 34, "accent", True)
+        d.arrow(406, 225, 260, 225, "orange", 5)
+        note(d, "脚踩稳时    ·    相对身体，脚在后退")
+    else:
+        x = 419 - (147 * ramp(t, 0.32, 0.78) if j == 6 else 126 * ramp(t, 0.16, 0.52))
+        shoe(d, x, 329)
+        d.text(419, 399, "地砖接缝", 34, "muted", True)
+        if j == 6:
+            d.arrow(x, 317, x, 108, "green", 7)
+            d.arrow(x + 10, 318, x + 176, 318, "orange", 7)
+            d.text(x + 212, 239, "摩擦力向前", 33, "orange", True)
+            d.text(x - 96, 99, "支撑力", 35, "green", True)
+            note(d, "摩擦不足时，鞋底可能向后滑")
+        else:
+            d.line(419, 116, 419, 249, "line", 4, True)
+            d.line(x, 116, x, 227, "line", 4, True)
+            if t > 0.25:
+                d.arrow(419, 151, x, 151, "orange", 6)
+            note(d, "始终贴地" if t < 0.52 else "沿地面滑了 2 厘米", 72)
+            note(d, "贴住地面也可能在滑动")
+
+
+def spring(d, x, y, w, c="accent"):
+    d.poly(
+        [(x, y)] + [(x + k * w / 16, y + (-1) ** k * 19) for k in range(1, 16)] + [(x + w, y)],
+        None,
+        c,
+        6,
+    )
+
+
+def control(d, j, t):
+    if j in (0, 7, 8):
+        x = (
+            5 * min(1, 2 * t) + 8
+            if j == 0
+            else 13 + 2 * ramp(t, 0.23, 0.53)
+            if j == 7
+            else 15 + 2 * ramp(t, 0, 0.37)
+        )
+        px = 120 + 60 * (x - 8)
+        d.line(540, 93, 540, 342, "red", 3, True)
+        block(d, 540, 120)
+        grip(d, px, 249)
+        if j == 7 and t > 0.28:
+            grip(d, 420, 249, "muted")
+        if j == 7 and t > 0.63:
+            d.arrow(540, 195, 660, 195, "orange", 6)
+        if j == 8:
+            d.arrow(540, 196, px, 196, "orange", 6)
+        if j == 0 and t > 0.52:
+            d.arrow(px, 196, 540, 196, "orange", 6)
+        d.line(120, 335, 720, 335, "muted", 3)
+        for i in range(11):
+            d.text(120 + 60 * i, 374, str(i + 8), 32, "ink")
+            d.line(120 + 60 * i, 335, 120 + 60 * i, 347, "muted", 3)
+        note(d, "水平位移    /    厘米", 48)
         note(
             d,
             {
-                3: "作用线偏离质心，产生力矩",
-                6: "相同的力，作用线平移",
-                7: "力矩大小   0  →  5 牛米",
+                0: "15 − 13 = 2 厘米",
+                7: "灰色是旧位置，蓝色是当前位置",
+                8: "17 − 15 = 2 厘米    ·    越过目标",
             }[j],
         )
+    elif j == 1:
+        d.line(86, 325, 775, 325, "muted", 4)
+        d.line(690, 105, 690, 351, "red", 6)
+        d.text(690, 64, "停车线", 35, "red", True)
+        for x in [174, 359]:
+            d.dot(x, 268, 53, None, "ink", 6)
+        d.poly(
+            [(174, 268), (236, 180), (290, 268), (174, 268), (322, 183), (359, 268)],
+            None,
+            "accent",
+            8,
+        )
+        d.line(319, 184, 343, 161, "accent", 8)
+        d.line(220, 178, 250, 178, "accent", 8)
+        d.arrow(419, 214, 489 + 168 * ramp(t, 0.31, 0.57), 214, "orange", 8)
+        d.line(412, 375, 690, 375, "green", 6)
+        d.text(549, 409, "2 米", 34, "green", True)
+        note(d, "同样的距离，速度越快越要提前刹车", 473)
+    elif j in (2, 6):
+        x = 230 + 226 * ramp(t, 0.04, 0.55) + 39 * ramp(t, 0.55, 0.89)
+        if j == 6:
+            x = 290 + 260 * ramp(t, 0.02, 0.32) - 55 * ramp(t, 0.68, 0.91)
+            block(d, 600, 232, 42)
+            d.line(119, 245, 197, 245, "muted", 20)
+            spring(d, 197, 245, x - 197)
+            d.line(x, 193, x, 284, "accent", 16)
+            if t > 0.31:
+                d.arrow(548, 149, 410, 149, "orange", 7)
+            note(d, "碰到后，允许手稍稍退让")
+        else:
+            d.line(633, 102, 633, 347, "muted", 8)
+            spring(d, x, 218, 633 - x)
+            d.rect(x - 42, 170, 84, 96, "soft", "accent", 6)
+            d.arrow(x, 122, x + (633 - x) * 0.64, 122, "green", 7)
+            if t > 0.29:
+                d.arrow(x, 320, x - 150 + 95 * ramp(t, 0.44, 0.78), 320, "orange", 7)
+            note(d, "弹簧把手拉回目标", 58, "green")
+            note(d, "向右运动时，阻尼朝左", 402, "orange")
+    elif j == 3:
+        d.arrow(96, 367, 755, 367, "muted", 4)
+        d.arrow(96, 367, 96, 75, "muted", 4)
+        d.text(98, 44, "偏差", 33, "ink", True)
+        d.text(724, 420, "时间", 34, "ink", True)
+        pts = [(96 + 6 * i, 192 + 114 * ramp(i, 60, 100)) for i in range(101)]
+        k = int(100 * ramp(t, 0.04, 0.9))
+        d.poly([(96, 367)] + pts[: k + 1] + [(pts[k][0], 367)], "soft", None)
+        d.poly(pts[: k + 1], None, "accent", 6)
+        d.line(*pts[k], pts[k][0], 367, "green", 5)
+        d.dot(*pts[k], 10, "accent")
+        if t > 0.36:
+            d.text(280, 273, "积累的偏差", 34, "accent", True)
+        if t > 0.64:
+            d.text(583, 171, "变化快慢", 35, "orange", True)
+        note(d, "当前值、累计量和变化快慢")
     elif j == 4:
-        for i in range(6):
-            for k in range(35):
-                d.rect(63 + 15 * k, 120 + 39 * i, 11, 32, "accent" if k < 35 * t else "line")
-            d.dot(727, 134 + 39 * i, 10, "green" if i < 3 else "orange")
-        d.arrow(612, 233, 687, 233, "muted", 5)
-        note(d, "输入 35 项   ·   输出 6 项", 58)
-        note(d, "质心动量矩阵    ·    维数示意")
+        for k, (label, val, c) in enumerate([("请求", 10, "orange"), ("实际", 4, "green")]):
+            y = 173 + k * 135
+            d.text(99, y, label, 37, "ink", True)
+            w = 49 * val * ramp(t, 0.44 + 0.14 * k, 0.72 + 0.13 * k)
+            d.rect(167, y - 26, w, 52, c)
+            d.text(167 + w + 80, y, str(val) + " 牛米", 35, c, True)
+        d.line(363, 89, 363, 368, "muted", 4, True)
+        note(d, "电机上限    4 牛米", 53)
+        note(d, "前馈先托住，反馈再修正")
+    elif j == 5:
+        d.arrow(117, 371, 738, 371, "muted", 4)
+        d.arrow(420, 371, 420, 56, "muted", 4)
+        for sign in (-1, 1):
+            k = int(100 * ramp(t, 0.02, 0.7))
+            pts = [(420 + sign * i * 2.62, 361 - 247 * (i / 100) ** 2) for i in range(k + 1)]
+            d.poly(pts, None, "accent", 6)
+            d.dot(*pts[-1], 10, "accent")
+        d.text(329, 72, "分数", 37, "ink", True)
+        d.text(420, 409, "0", 32, "ink", True)
+        d.text(683, 410, "偏差", 34, "ink", True)
+        note(d, "偏差平方    ·    偏得越远，分数越高", 475)
+
+
+def footprint(d, x, y, c):
+    d.rect(x - 49, y - 24, 97, 48, "soft", c, 4)
+    d.line(x + 16, y - 19, x + 16, y + 19, c, 5)
+
+
+def walking(d, j, t):
+    if j == 0:
+        d.rect(560, 47, 230, 347, "soft", "muted", 5)
+        d.text(676, 101, "课桌", 36, "ink", True)
+        block(d, 647, 219, 30)
+        x = 179 + 375 * ramp(t, 0.14, 0.45) - 147 * ramp(t, 0.54, 0.82)
+        c = "green" if t > 0.72 else "orange"
+        for y in (147, 292):
+            footprint(d, x, y, c)
+        d.arrow(x, 219, x + 240, 219, c, 7)
+        d.line(407, 65, 407, 378, "green", 3, True)
+        note(
+            d,
+            "太远，够不到"
+            if t < 0.26
+            else "太近，可能撞到桌沿"
+            if t < 0.69
+            else "脚与桌沿有空隙，手能碰到方块",
+        )
+    elif j == 1:
+        k = 86 if t < 0.3 else 99 * ramp(t, 0.3, 0.82)
+        d.robot("feet", k, 28, 4, 527, 432)
+        for i in range(2):
+            c = "green" if not i or k >= 72 else "muted"
+            footprint(d, 660, 126 + i * 174, c)
+            d.text(
+                660,
+                191 + i * 174,
+                "左脚支撑" if not i else "右脚落地" if k >= 72 else "右脚腾空",
+                35,
+                c,
+                True,
+            )
+        note(d, "G1 模型    ·    支撑转换示意")
+    elif j == 2:
+        f = ramp(t, 0.19, 0.62)
+        x = 420 + 95 * f
+        d.rect(102, 210, 636, 44, "soft", "muted", 5)
+        for i in range(31):
+            d.line(120 + i * 20, 210, 120 + i * 20, 229 if i % 5 else 241, "muted", 3)
+        if f > 0:
+            d.rect(574, 210 - 77 * f, 115, 77 * f, "orange")
+        d.poly([(x, 255), (x - 55, 352), (x + 55, 352)], "soft", "green", 5)
+        d.dot(x, 232 - 31 * f, 15, "accent")
+        d.text(x, 104, "质心", 38, "accent", True)
+        d.line(x, 140, x, 180, "accent", 3, True)
+        note(d, "多放一块橡皮，平衡点向右移动")
+    elif j in (3, 4):
+        pts = [(124 + 5.93 * i, 224 - 60 * sin(i * 0.02 * pi)) for i in range(101)]
+        k = int(100 * ramp(t, 0.02, 0.9))
+        for i in range(3):
+            footprint(
+                d,
+                224 + 196 * i,
+                339 if i % 2 == 0 else 123,
+                "green" if i < 2 or t > 0.82 else "muted",
+            )
+        d.poly(pts, None, "line", 5)
+        d.poly(pts[: k + 1], None, "accent", 6)
+        x, y = pts[k]
+        d.dot(x, y, 12, "accent")
+        if j == 3:
+            d.arrow(x, y, x + 84, y, "green", 6)
+            d.arrow(x, y, x, y - 60 * cos(k * 0.02 * pi), "orange", 6)
+            note(d, "前后和左右    ·    都要记位置与速度")
+        else:
+            d.robot("hero", 92 * ramp(t, 0.44, 0.9), 604, 6, 213, 213)
+            note(d, "脚印是计划，踩实后才能分担重量")
+    elif j == 5:
+        clock(d, t, True)
     else:
-        note(d, "TALOS  全身跟踪   ·   论文数据", 55)
-        arc(d, 215, 252, 118, 0, 2 * pi, "line", False)
-        d.dot(215 + 118 * cos(2 * pi * t), 252 - 118 * sin(2 * pi * t), 16, "accent")
-        d.text(215, 255, "圆轨迹", 35, "muted")
-        d.rect(425, 192, 332, 52, "alt")
-        d.rect(425, 192, 332 * 0.91 * ramp(t, 0.27, 0.6), 52, "accent")
-        d.line(757, 125, 757, 307, "red", 4, True)
-        d.text(711, 105, "10 ms", 33, "red")
-        d.text(576, 298, "平均 9.1 ms", 36, "accent", True)
-        note(d, "一次迭代    ·    偶有超时")
+        k = 51 * ramp(t, 0, 0.4)
+        d.robot("hero", k, 0, 8, 416, 416)
+        d.dot(421, 232, 12, "accent")
+        d.line(421, 85, 421, 376, "muted", 3, True)
+        for i, (lab, c) in enumerate([("慢走", "green"), ("快走", "orange")]):
+            y = 144 + i * 175
+            d.text(509, y - 56, lab, 35, c, True)
+            d.arrow(421, y, 421 + (140 + 190 * i) * ramp(t, 0.14, 0.54), y, c, 8)
+        note(d, "同一位置    ·    箭头越长，速度越快")
+
+
+def momentum(d, j, t):
+    if j == 0:
+        d.robot("hero", 96 * ramp(t, 0, 0.81), 4, 5, 433, 433)
+        x = 521 + 139 * ramp(t, 0.08, 0.8)
+        d.line(493, 222, 752, 222, "line", 5, True)
+        d.dot(x, 222, 18, "accent")
+        d.arrow(x + 19, 222, x + 94, 222, "accent", 6)
+        d.text(617, 123, "质心", 38, "accent", True)
+        note(d, "只看一个点，分不出手臂怎样摆")
+    elif j in (1, 2):
+        f = ramp(t, 0.21, 0.74)
+        x, y = 314, 244
+        a = 0.33 * f
+        d.dot(x, y, 136, "soft", "muted", 5)
+        d.line(x, y - 159, x, y + 160, "line", 3, True)
+        d.line(x - 138 * sin(a), y + 138 * cos(a), x + 138 * sin(a), y - 138 * cos(a), "orange", 7)
+        shoulders = []
+        for sign in [-1, 1]:
+            s = (x + sign * 78 * cos(a), y + sign * 78 * sin(a))
+            h = (s[0] - 131 * sin(0.96 * f), s[1] - 131 * cos(0.96 * f))
+            shoulders.append(s)
+            rod(d, s, h)
+        rod(d, *shoulders, "orange")
+        d.dot(x, y, 38, "bg", "ink", 5)
+        arc(d, x, y, 183, pi / 2, pi / 2 + 1.03 * f, "accent")
+        arc(d, x, y, 175, 0.88, 0.88 - 1.19 * f, "orange")
+        d.text(646, 155, "手臂向左", 37, "accent", True)
+        d.text(646, 276, "椅背向右", 37, "orange", True)
+        note(d, "从头顶向下看" if j == 1 else "无外力矩时，总角动量保持不变")
+    elif j in (3, 4):
+        x = 339 + 207 * (ramp(t, 0.51, 0.87) if j == 3 else 1 - ramp(t, 0.32, 0.56))
+        force_arm(d, x, False)
+        if x > 468:
+            arc(d, 339, 199, 80, -0.41, 1.33, "orange")
+        note(d, "作用线穿过质心" if x < 370 else "偏离质心    ·    产生力矩")
+    elif j == 5:
+        for i in range(2):
+            x = 134 + 164 * ramp(t, 0, 0.75)
+            y = 157 + 205 * i
+            d.poly(
+                [
+                    (x - 33, y - 97),
+                    (x, y - 97),
+                    (x + 30, y),
+                    (x + 207, y),
+                    (x + 232, y - 57),
+                    (x + 18, y - 57),
+                ],
+                None,
+                "accent",
+                7,
+            )
+            if i:
+                for k in range(3):
+                    d.rect(x + 52, y - 30 * (k + 1), 122, 24, ["orange", "green", "violet"][k])
+            for dx in [43, 181]:
+                d.dot(x + dx, y + 21, 16, "bg", "ink", 7)
+            d.arrow(x + 248, y - 31, x + 365, y - 31, "green", 7)
+            d.text(131, y + 49, "装满书" if i else "空车", 36, "ink", True)
+        note(d, "速度相同    ·    总质量越大，线动量越大")
+    elif j == 6:
+        angular(d, t)
+    else:
+        d.robot("hero", 68 * ramp(t, 0.1, 0.82), 4, 9, 358, 415)
+        d.arrow(338, 218, 421, 218, "muted", 6)
+        for k, (c, label) in enumerate([("accent", "线动量"), ("orange", "角动量")]):
+            y = 162 + k * 169
+            d.text(607, y - 78, label, 37, c, True)
+            for i in range(3):
+                d.rect(467 + 99 * i, y - 35, 82, 70, "soft", c, 4)
+                d.text(508 + 99 * i, y, ["前后", "左右", "上下"][i], 31, c, True)
+        note(d, "从全身运动汇总出六项，细节会丢失")
+
+
+def reach(d, t, back=False, move_block=False):
+    # 用等长连杆画出手的行程。尺上零点在手的初始位置，目标距此 8 厘米。
+    x = 286 + 240 * (1 - ramp(t, 0.06, 0.54) if back else ramp(t, 0.17, 0.69))
+    bx = 670 - 92 * (1 - ramp(t, 0.18, 0.53)) if move_block else 670
+    d.line(52, 289, 781, 289, "muted", 4)
+    d.line(91, 173, 91, 289, "muted", 22)
+    h = (91, 260)
+    e = ((x + 91) / 2, 260 - sqrt(max(0, 218**2 - ((x - 91) / 2) ** 2)))
+    rod(d, h, e)
+    rod(d, e, (x, 260), "green")
+    block(d, bx, 260, 28)
+    if not move_block:
+        ruler(d, 286, 347, 48, 8, 1)
+        d.line(526, 104, 526, 339, "muted", 3, True)
+        if t > 0.53 and not back:
+            d.arrow(526, 183, 670, 183, "orange", 5)
+            d.text(600, 133, "差 3 厘米", 33, "orange", True)
+    else:
+        d.arrow(x + 15, 260, bx - 35, 260, "orange", 5)
+        d.text(638, 168, "新位置", 34, "red", True)
 
 
 def plan(d, j, t):
-    if j == 1:
-        path(d, ["动力学", "可行计划", "代价"], t)
-        note(d, "足离地  →  该脚接触力为零")
-    elif j == 2:
-        note(d, "速度改变量的平方和", 58)
-        for k, (v, c) in enumerate([(100, "muted"), (50, "accent")]):
-            x = 107 + k * 387
-            for i, a in enumerate([v, 100 - v]):
-                h = 2.04 * a * ramp(t, 0, 0.35)
-                d.rect(x + i * 118, 341 - h, 98, h, c)
-                d.text(x + i * 118 + 49, 307 - h, str(a), 35, c, True)
-            d.line(x - 30, 343, x + 242, 343, "ink", 3)
-            d.text(x + 109, 411, "10 000" if not k else "5 000", 45, c, True)
+    if j < 5:
+        # 10 像素代表一厘米。虚线为每拍的计划，实线为已经执行的路程。
+        base = 78
+        a = (0, 20, 40, 50, 60)
+        d.line(678, 165, 678, 312, "green", 4, True)
+        for k in range(3):
+            d.rect(base + k * 200, 186, 200, 120, "soft", "muted", 3)
+        for k in [0, 20, 40, 60]:
+            d.text(base + k * 10, 357, str(k), 34, "ink", True)
+        note(d, "距起点的距离    /    厘米", 43)
+        if j <= 2:
+            if j == 2 and t > 0.33:
+                d.line(base, 282, 678, 282, "orange", 4)
+                for k in range(5):
+                    d.dot(base + k * 150, 282, 10, "orange")
+            d.line(base, 218, 678, 218, "accent", 5, True)
+            for k, v in enumerate(a):
+                x = base + v * 10
+                if j != 2 or t > 0.14:
+                    d.dot(x, 218, 10, "accent")
+                    d.text(x, 136, "起点" if k == 0 else f"{k} 拍", 31, "ink", True)
+            f = 4 * ramp(t, 0.12, 0.81)
+            k = min(3, int(f))
+            x = base + 10 * (a[k] + (f - k) * (a[k + 1] - a[k]))
+            d.dot(x, 218, 16, "accent", "bg", 4)
+            note(
+                d,
+                [
+                    "每格 20 厘米，最后一格分两拍走完",
+                    "从当前位置出发，虚线表示预测",
+                    "快慢不同，经过的地方相同",
+                ][j],
+            )
+        else:
+            d.line(base, 206, base + 200, 206, "muted", 4, True)
+            d.dot(base + 200, 206, 10, "muted")
+            x = base + 250 * (ramp(t, 0.02, 0.49) if j == 3 else 1)
+            d.line(base, 278, x, 278, "accent", 7)
+            d.dot(x, 278, 13, "accent")
+            if j == 3:
+                d.text(186, 135, "计划 20", 34, "muted", True)
+                if t > 0.42:
+                    d.text(391, 135, "实际 25", 34, "accent", True)
+                if t > 0.65:
+                    d.arrow(x, 255, x + 400, 255, "orange", 6)
+            else:
+                y = 728 - 50 * ramp(t, 0.26, 0.56)
+                d.arrow(x, 143, y, 143, "orange", 6)
+                d.text(216, 143, "已走 25", 35, "accent", True)
+                d.text(568, 249, "还剩 35" if t > 0.49 else "原计划剩 40", 35, "orange", True)
+            note(d, "实线是已经走过的距离" if j == 3 else "从 25 厘米处，按新的速度重新规划")
     elif j == 5:
-        note(d, "计划还有效吗？", 65)
-        d.line(100, 238, 761, 238, "line", 9)
-        d.line(522, 130, 522, 338, "red", 4, True)
-        d.text(522, 104, "截止时刻", 33, "red")
-        d.arrow(100, 238, 100 + 627 * ramp(t, 0, 0.52), 238, "orange", 7)
-        d.text(643, 310, "旧解过期", 35, "orange", True)
-        note(d, "拒绝过期动作  →  备用控制器" if t > 0.45 else "计算迟到")
+        x = 96 + 125 * ramp(t, 0.47, 0.75)
+        d.rect(x - 17, 130, 534, 207, "soft", "accent", 5)
+        for i in range(5):
+            c = "green" if i == 0 and t > 0.24 else "accent" if i < 4 or t > 0.54 else "muted"
+            d.arrow(96 + i * 125, 207, 207 + i * 125, 207, c, 5)
+            d.text(154 + i * 125, 269, f"第 {i + 1} 拍", 31, c, True)
+        d.dot(x, 207, 11, "ink")
+        d.text(x + 250, 78, "向前看四拍", 36, "accent", True)
+        note(d, "执行一拍后，窗口也向前移动一拍")
+    elif j == 6:
+        for i, lab in enumerate(["左脚", "右脚"]):
+            y = 147 + 109 * i
+            d.text(91, y, lab, 35, "ink", True)
+            for k in range(4):
+                c = "green" if not i or k >= 2 else "muted"
+                d.rect(154 + 156 * k, y - 36, 138, 72, "soft", c, 4)
+                d.text(223 + 156 * k, y, "踩地" if c == "green" else "腾空", 34, c, True)
+                if not i:
+                    d.text(223 + 156 * k, 61, f"第 {k + 1} 拍", 32, "ink", True)
+        d.arrow(166, 343, 451, 343, "muted", 4)
+        d.text(309, 388, "右脚地面力为零", 33, "muted", True)
+        note(d, "先排好接触时刻，可以简化计算")
+    elif j == 7:
+        d.arrow(109, 358, 754, 358, "muted", 4)
+        d.arrow(109, 358, 109, 69, "muted", 4)
+        d.text(105, 45, "位置", 35, "ink", True)
+        d.text(713, 403, "时间", 35, "ink", True)
+        a = [(113, 345), (270, 250), (427, 162), (584, 119), (741, 101)]
+        for p, q in zip(a, a[1:]):
+            d.line(*p, *q, "accent", 5, True)
+        b = a[:2] + [(427, 216), (584, 170), (741, 130)]
+        k = min(4, int(5 * ramp(t, 0.04, 0.64)))
+        d.poly(b[: k + 1], None, "orange", 6)
+        for p in b[: k + 1]:
+            d.dot(*p, 9, "orange")
+        d.line(270, 250, 270, 358, "muted", 3, True)
+        d.text(270, 400, "开始偏离", 34, "ink", True)
+        note(d, "虚线是计划，实线是实际记录")
     else:
-        vx = [100, 50, 0]
-        x = lambda k: 142 + k * 195
-        y = lambda a: 375 - 2.63 * a
-        d.line(95, 375, 800, 375, "muted", 3)
-        for i in range(4):
-            d.text(x(i), 415, f"第 {i} 拍", 31, "muted")
-        for k in range(2):
-            d.line(x(k), y(vx[k]), x(k + 1), y(vx[k + 1]), "muted", 4, True)
-        d.dot(x(0), y(100), 11)
-        d.text(76, y(100), "100", 34, "accent", True)
-        d.text(x(1) - 49, y(50) + 35, "50", 34, "muted")
-        if j != 0 or t > 0.7:
-            d.line(x(0), y(100), x(1), y(50), "accent", 7)
-            d.dot(x(1), y(50), 10)
-        if j >= 3 and (j != 3 or t > 0.35):
-            d.arrow(x(1), y(50), x(1), y(90), "orange", 6)
-            d.dot(x(1), y(90), 11, "orange")
-            d.text(x(1) - 18, y(90) - 40, "90", 36, "orange", True)
-            if j == 7:
-                for k in range(2):
-                    d.line(x(k + 1), y(90 - 45 * k), x(k + 2), y(45 - 45 * k), "green", 5, True)
-                d.text(x(2), y(45) - 39, "45", 35, "green", True)
-            elif j == 6:
-                d.text(x(2), y(45), "？", 62, "green", True)
-            elif j == 4 and t > 0.4:
-                d.rect(x(1) - 12, 116, 420, 241, None, "green", 3)
-                d.text(x(2) + 61, 176, "新窗口", 36, "green", True)
-        note(d, "速度  /  毫米每秒", 46)
-        note(d, "实线已执行    ·    虚线是计划", 474)
+        reach(d, t, move_block=True)
+        note(d, "停到桌边后，重新量手和方块的距离")
 
 
 def whole_body(d, j, t):
-    if j in (0, 3, 6, 7):
-        cup = 440 + 280 * ramp(t, 0, 0.78) if j == 0 else 720
-        reach = min(cup, 510)
-        d.line(78, 306, 790, 306, "muted", 4)
-        d.rect(cup - 30, 209, 60, 94, "soft", "orange", 5)
-        d.dot(cup + 47, 251, 17, None, "orange", 5)
-        d.line(160, 169, 160, 303, "muted", 23)
-        joint = (160 + (reach - 160) / 2, 221 - sqrt(max(0, 175**2 - ((reach - 160) / 2) ** 2)))
-        rod(d, (160, 221), joint)
-        rod(d, joint, (reach, 221), "green")
-        d.line(510, 124, 510, 309, "red", 3, True)
-        if j:
-            ruler(d, 160, 327, 70, 8, 1)
-            note(d, "手掌前移距离  /  厘米", 52)
+    if j in (0, 3, 5, 8):
+        if j == 0:
+            lean = 56 * (ramp(t, 0.02, 0.3) - ramp(t, 0.42, 0.77))
+            x = 224 + lean
+            d.line(60, 390, 772, 390, "muted", 4)
+            d.line(183, 379 - lean * 0.4, 282, 379, "ink", 16)
+            rod(d, (223, 371), (227, 246))
+            rod(d, (227, 246), (x, 120))
+            d.dot(x, 71, 30, "soft", "accent", 5)
+            rod(d, (x, 144), (x + 138, 153), "green")
+            rod(d, (x + 138, 153), (x + 283, 153), "green")
+            d.line(439, 198, 758, 198, "muted", 10)
+            d.line(712, 198, 712, 388, "muted", 10)
+            block(d, 600, 162, 33)
+            note(d, "向前探身，留意脚跟" if t < 0.5 else "脚跟放回地面，再考虑伸手")
         else:
-            note(d, "平面伸手示意   ·   目标越移越远", 52)
-        if j and t > 0.28:
-            d.arrow(514, 155, 720, 155, "orange", 5)
-            d.text(616, 119, "差 3 厘米", 32, "orange", True)
-        if j == 6:
-            note(d, "允许误差" if t < 0.36 else "必须前移至少八厘米")
-        elif j == 7:
-            note(d, "区间无交集    →    请求回退")
+            reach(d, t, j == 8)
+            note(
+                d,
+                {
+                    3: "手掌前移距离    /    厘米",
+                    5: "最多前移 5 厘米，目标要求至少 8 厘米",
+                    8: "先收手，再换一个站位",
+                }[j],
+            )
+    elif j in (1, 7):
+        d.robot("hero", 82, 0, 0, 441, 441)
+        if j == 1:
+            labels = ["脚底支撑", "腰腿配合", "肩肘限位"]
+            ys = [371, 223, 122]
         else:
-            note(d, "手掌到达上限" if reach < cup else "杯子仍在可达范围")
-    elif j == 1:
-        for k, (y, c) in enumerate([(159, "green"), (365, "red")]):
-            d.line(122, y, 735, y, "muted", 3)
-            x = 280 + 225 * t * k
-            d.rect(x - 86, y - 53, 172, 52, "soft", c, 4)
-            d.dot(x, y, 9, c)
-            if k:
-                d.arrow(x + 90, y - 25, x + 197, y - 25, c, 5)
-        note(d, "初速为零   ·   停留原地", 51)
-        note(d, "初速非零   ·   仍在滑动")
+            labels = ["手脚目标", "加速度和力", "电机力矩"]
+            ys = [184, 344, 117]
+        for i, lab in enumerate(labels):
+            if t >= i / 3:
+                y = ys[i]
+                d.arrow(535, y, 342, y, "green" if i == 0 else "accent", 5)
+                d.text(660, y, lab, 35, "ink", True)
+        note(d, "从脚到手，检查全身能否配合" if j == 1 else "统一计算，再检查电机力矩上限")
     elif j == 2:
-        friction(d, 4, t)
+        shoe(d, 419, 160, "green")
+        shoe(d, 419 + 190 * ramp(t, 0.32, 0.93), 360, "orange")
+        d.text(169, 97, "静止", 37, "green", True)
+        d.text(169, 306, "匀速滑动", 36, "orange", True)
+        note(d, "两只脚的加速度都为零，只有上面一只停住")
     elif j == 4:
-        note(d, "任务空间逆动力学", 69)
-        panel(d, 198, 184, "加速度", 219)
-        panel(d, 198, 321, "接触力", 219, "green")
-        d.arrow(324, 183, 490, 238, "accent" if t > 0.3 else "muted")
-        d.arrow(324, 321, 490, 266, "green")
-        panel(d, 635, 252, "驱动行", 235, "orange" if t < 0.66 else "accent")
-        note(d, "已知加速度和接触力，恢复关节力矩")
-    else:
-        path(d, ["任务误差", "约束残差", "求解状态"], t)
-        note(d, "已知不可行  ≠  计算超时")
+
+        def pt(x):
+            return (123 + x * 73, 360 - 4.24 * (8 - x) ** 2)
+
+        d.rect(123, 82, 365, 278, "soft")
+        ruler(d, 123, 360, 73, 8, 1)
+        d.arrow(123, 360, 123, 51, "muted", 4)
+        d.text(281, 48, "剩余距离的平方", 33, "ink", True)
+        d.poly([pt(i / 10) for i in range(81)], None, "line", 5)
+        d.poly([pt(i / 10) for i in range(51)], None, "accent", 7)
+        d.line(488, 83, 488, 360, "green", 4, True)
+        for x, lab, c, start in [(4, "4² = 16", "accent", 0.23), (5, "3² = 9", "green", 0.41)]:
+            if t >= start:
+                d.dot(*pt(x), 11, c)
+                d.text(629, 125 + 77 * (x - 4), lab, 38, c, True)
+        note(d, "手向前伸的距离    /    厘米", 473)
+    elif j == 6:
+        for i, (w, lab, c) in enumerate(
+            [
+                (644, "脚底摩擦力在上限内", "muted"),
+                (456, "保持身体稳定", "green"),
+                (238, "尽量伸手", "accent"),
+            ]
+        ):
+            if t >= i * 0.28:
+                d.rect(420 - w / 2, 82 + 109 * i, w, 88, "soft", c, 4)
+                d.text(420, 126 + 109 * i, lab, 36, c, True)
+                if i:
+                    d.arrow(420, 166 + 109 * (i - 1), 420, 189 + 109 * (i - 1), c, 4)
+        note(d, "在不破坏前面结果的前提下，再往下选")
 
 
 def draw(d, n, j, t):
@@ -669,7 +923,7 @@ def draw(d, n, j, t):
         5: kinematics,
         6: dynamics,
         7: control,
-        8: summary_model,
+        8: walking,
         10: momentum,
         11: plan,
         12: whole_body,

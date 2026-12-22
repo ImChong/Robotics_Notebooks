@@ -56,7 +56,7 @@ def synth(job):
 
 
 def jobs(chapters):
-    return [narration(n, j, s) for n in chapters if n != 9 for j, s in enumerate(read(n)["scenes"])]
+    return [narration(n, j, s) for n in chapters for j, s in enumerate(read(n)["scenes"])]
 
 
 if __name__ == "__main__":

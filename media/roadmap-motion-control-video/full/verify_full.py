@@ -6,7 +6,7 @@ import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
-from catalog import FPS, OUT, PILOT, PREVIEW, read
+from catalog import FPS, OUT, PREVIEW, read
 
 
 def require(condition, detail):
@@ -28,7 +28,11 @@ def validate_text(chapters):
     for n, c in enumerate(chapters, 1):
         z = read(n)
         require(
-            c["n"] == n and c["name"] == f"{n:02}  {z['level']}  {z['title']}", (n, "章节名称不符")
+            c["n"] == n
+            and c["name"] == f"{n:02}  {z['title']}"
+            and c["level"] == z["level"]
+            and c["module"] == z["module"],
+            (n, "章节名称不符"),
         )
         require(c["start"] == last and c["end"] > last, (n, "章节时间不连续"))
         last = c["end"]
@@ -36,25 +40,24 @@ def validate_text(chapters):
             1 <= len(z["refs"]) <= 5 and all(url.startswith("https://") for _, url, _ in z["refs"]),
             (n, "片尾资料布局或链接异常"),
         )
-        expected = [s.partition("|")[0] for scene in z["scenes"] for s in scene["lines"]]
-        if n == 9:
-            sample = (PILOT / "preview/l41.zh.vtt").read_text().strip().split("\n\n")[1:]
-            expected = [
-                q.splitlines()[-1]
-                for q in sample
-                if stamp(q.split()[0]) < c["end"] / FPS - c["start"] / FPS
-            ]
-        for text in expected:
-            interval, line = data[idx].splitlines()
-            start, end = map(stamp, interval.split(" --> "))
-            require(
-                text == line
-                and c["start"] / FPS <= start < end <= c["end"] / FPS
-                and prev <= start,
-                (n, idx, line),
-            )
-            idx += 1
-            prev = end
+        demos = c["demos"]
+        require(
+            [q["title"] for q in demos] == [s["title"] for s in z["scenes"]], (n, "演示名称不符")
+        )
+        require(demos[0]["start"] == c["start"], (n, "首幕时间不符"))
+        for j, demo in enumerate(demos):
+            a = demo["start"] / FPS
+            b = (demos[j + 1]["start"] if j + 1 < len(demos) else c["end"]) / FPS
+            require(c["start"] / FPS <= a < b <= c["end"] / FPS, (n, j, "演示时间不连续"))
+            for cue in z["scenes"][j]["lines"]:
+                interval, line = data[idx].splitlines()
+                start, end = map(stamp, interval.split(" --> "))
+                require(
+                    cue.partition("|")[0] == line and a <= start < end <= b and prev <= start,
+                    (n, j, idx, line),
+                )
+                idx += 1
+                prev = end
     require(idx == len(data), "多余字幕")
     print("逐句匹配", idx, "条，时间有序且没有跨章", flush=True)
 

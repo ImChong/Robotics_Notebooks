@@ -2,16 +2,12 @@
 
 import argparse
 import importlib
-import sys
 from functools import lru_cache
 
 import cairo
 from board import Board
-from catalog import CACHE, FPS, PILOT, read
-from cut import block, lip
-
-sys.path.insert(0, str(PILOT))
-import render as pilot  # noqa: E402
+from catalog import CACHE, FPS, STAGES, read, stage
+from cut import block
 
 W, H = 1920, 1080
 
@@ -49,7 +45,7 @@ def head(d, n, data):
         d.dot(a, b, 3.4, "accent")
     d.text(149, 52, "Robotics Notebooks", 37, "ink", True, "left")
     d.line(529, 31, 529, 73, "line", 2)
-    d.text(557, 52, "技术路线指南", 33, "ink", True, "left")
+    d.text(557, 52, "全栈成长主路线", 33, "ink", True, "left")
     d.text(1832, 51, f"{n:02} / 24", 35, "muted", False, "right", mono=True)
     for k in range(24):
         d.rect(1110 + k * 22, 47, 16, 9, "accent" if k < n else "line")
@@ -57,11 +53,16 @@ def head(d, n, data):
 
 
 def card(d, n, doc, scene, j, t):
-    level = doc["level"]
-    d.text(85, 159, "全栈成长主路线", 34, "accent", True, "left")
-    d.text(359, 159, "/", 32, "muted")
-    d.text(395, 159, level + "    " + doc["title"], 34, "muted", False, "left", 1084)
-    d.text(1833, 157, doc["module"], 35, "accent", True, "right", 303)
+    # 让听众一直看得到整件事进行到哪一步。
+    current = stage(n)
+    for index, label in enumerate(STAGES):
+        x = 80 + index * 298
+        col = "accent" if index == current else "muted"
+        if index == current:
+            d.rect(x, 124, 258, 69, "soft")
+        d.text(x + 129, 157, label, 37, col, index == current)
+        if index + 1 < len(STAGES):
+            d.arrow(x + 267, 157, x + 290, 157, "line", 4)
     d.text(83, 252, scene["title"], 71, "ink", True, "left", 1554)
     d.text(
         1832, 255, f"{j + 1:02} / {len(doc['scenes']):02}", 32, "muted", False, "right", mono=True
@@ -73,7 +74,7 @@ def card(d, n, doc, scene, j, t):
     d.c.clip()
     name = (
         "main"
-        if n in [1, 2, 3, 24]
+        if n in [1, 2, 3, 9, 24]
         else "control"
         if n < 13
         else "learning"
@@ -83,7 +84,8 @@ def card(d, n, doc, scene, j, t):
     importlib.import_module("visual_" + name).draw(d, n, j, t)
     d.c.restore()
     for i, (label, explain) in enumerate(scene["rows"]):
-        active = min(2, int(t * 3)) == i
+        step = min(2, int(t * 3))
+        active = step == i
         y = 332 + i * 168
         if active:
             d.rect(973, y, 863, 162, "soft")
@@ -92,8 +94,11 @@ def card(d, n, doc, scene, j, t):
             d.line(987, y + 165, 1828, y + 165, "line", 2)
         d.dot(1020, y + 46, 8, "accent" if active else "muted")
         d.text(1053, y + 45, label, 37, "accent" if active else "muted", True, "left", 735)
+        if i > step:
+            continue
         d.text(1047, y + 109, explain, 48, "ink", active, "left", 759)
-    d.text(83, 913, scene["key"], 46, "accent", True, "left", 1675)
+    if t >= 0.53:
+        d.text(83, 913, scene["key"], 46, "accent", True, "left", 1675)
 
 
 def caption(d, text):
@@ -110,7 +115,7 @@ def references(d, i):
         n = 2 * i + 1 + side
         x = 84 + side * 892
         z = document(n)
-        d.text(x, 298, f"{n:02}   {z['level']}    {z['title']}", 39, "accent", True, "left", 830)
+        d.text(x, 298, f"{n:02}   {z['title']}", 39, "accent", True, "left", 830)
         for j, (name, link, scope) in enumerate(z["refs"]):
             y = 352 + j * 117
             d.line(x, y, x + 837, y, "line", 2)
@@ -118,36 +123,6 @@ def references(d, i):
             d.text(x + 5, y + 84, scope, 33, "muted", False, "left", 827)
     d.line(0, 958, W, 958, "line", 2)
     d.text(960, 1015, "逐章链接见随片资料  /  SOURCES.md", 42, "muted")
-
-
-def draw_lip(d, j, secs):
-    # 用样片同一组几何与数据，所有颜料在光栅化之前按网页主题切换。
-    s = lip()[j]
-    key = s["name"]
-    p = d.p
-    pilot.c = d.c
-    pilot.FG, pilot.BG, pilot.DIM, pilot.SOFT = p["ink"], p["page"], p["muted"], p["muted"]
-    pilot.TEAL, pilot.BLUE, pilot.FIRE, pilot.GOLD = p["green"], p["accent"], p["red"], p["orange"]
-    # Python 函数默认颜色在导入时绑定，显式替换默认色。
-    for fun in (pilot.txt, pilot.mid, pilot.formula):
-        v = list(fun.__defaults__)
-        v[1 if fun == pilot.formula else 0] = p["ink"]
-        fun.__defaults__ = tuple(v)
-    b = pilot.Beat(s, secs)
-    if key in ("intro", "contact", "end"):
-        pilot.g1(b, key)
-    elif key in ("pressure", "balance"):
-        pilot.pressure(b, key)
-    elif key in ("model", "force", "brake"):
-        pilot.mechanics(b, key)
-    elif key in ("question", "compare"):
-        pilot.compare(b, key)
-    elif key in ("land", "quiz", "clip"):
-        pilot.landing(b, key)
-    else:
-        getattr(pilot, {"plan": "planning"}.get(key, key))(b)
-    d.rect(817, 15, 243, 75, "page")
-    d.text(940, 49, "L4.1", 38, "accent", True)
 
 
 document = lru_cache(None)(read)
@@ -172,10 +147,7 @@ def paint(surf, theme, n, item, frame):
     if "refs" in item:
         references(d, item["refs"])
         return
-    if n == 9:
-        draw_lip(d, j, secs)
-    else:
-        card(d, n, doc, doc["scenes"][j], j, progress(item, secs))
+    card(d, n, doc, doc["scenes"][j], j, progress(item, secs))
     caption(d, next((q["text"] for q in item["cues"] if q["start"] <= secs < q["end"]), ""))
     surf.flush()
 
