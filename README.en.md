@@ -44,7 +44,7 @@ Start with the [Motion Control and Physical AI roadmap](roadmap/motion-control.m
 |-----------|------------|
 | Explore the knowledge graph visually | [Knowledge Graph](https://imchong.github.io/Robotics_Notebooks/graph.html) |
 | Follow a structured learning path | [Motion Control → Full-Stack Physical AI](roadmap/motion-control.md) |
-| Follow a failed trial from detection to replay | [Project guide · 7 chapters](https://imchong.github.io/Robotics_Notebooks/roadmap.html?id=roadmap-motion-control#project-video) · [Original course · 24 chapters](roadmap/motion-control.md#roadmap-video) (Chinese narration and captions) |
+| Study motion control chapter by chapter | [Original course · 24 chapters](https://imchong.github.io/Robotics_Notebooks/roadmap.html?id=roadmap-motion-control#roadmap-video) (Chinese narration and captions) · [Chapter timestamps](roadmap/motion-control.md#roadmap-video) |
 | Run an experiment on a CPU | [Walking, controller comparison and pick-and-place](examples/roadmap/README.md) · [Calibration, slip feedback and two-robot coordination](examples/roadmap/README.md#elective-labs) |
 | Check prerequisites and graduation criteria | [M00–M12 modules](roadmap/motion-control.md#module-map) · [Five levels of evidence](roadmap/motion-control.md#practice-evidence) · [Return to the main project](roadmap/motion-control.md#return-work) |
 | Choose a specialized path | [38 paths and 237 stages](roadmap/README.md) · [First reading, task-specific work and research replication](roadmap/README.md#reading-levels) |

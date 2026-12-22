@@ -44,7 +44,7 @@
 |---------|------|
 | 可视化探索知识图谱 | [知识图谱](https://imchong.github.io/Robotics_Notebooks/graph.html) |
 | 有一条路线照着走 | [运动控制 → 物理智能全栈成长路线](roadmap/motion-control.md) |
-| 跟一次失败回放选课 | [项目导读 · 7 章](https://imchong.github.io/Robotics_Notebooks/roadmap.html?id=roadmap-motion-control#project-video) · [原版逐级讲解 · 24 章](roadmap/motion-control.md#roadmap-video) |
+| 按章节学习运动控制 | [原版逐级讲解 · 24 章](https://imchong.github.io/Robotics_Notebooks/roadmap.html?id=roadmap-motion-control#roadmap-video) · [章节时间点](roadmap/motion-control.md#roadmap-video) |
 | 在 CPU 上动手 | [步行、控制对照和取物](examples/roadmap/README.md) · [从标定、止滑或双机会车开始](examples/roadmap/README.md#elective-labs) |
 | 核对先修和结业条件 | [M00–M12 模块表](roadmap/motion-control.md#module-map) · [五级验收](roadmap/motion-control.md#practice-evidence) · [把纵深成果带回主线](roadmap/motion-control.md#return-work) |
 | 按问题选方向 | [38 条纵深，237 个阶段](roadmap/README.md) · [起步、任务选读与研究复现](roadmap/README.md#reading-levels) |

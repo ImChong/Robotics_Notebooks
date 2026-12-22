@@ -1,6 +1,6 @@
 # 成长路线总览
 
-先用[项目导读](motion-control.md#project-video)看过期的观测数据怎样改变测试结果，再按[四种现有条件](motion-control.md#equipment-start)选第一次实验。已有章节书签时可继续看[原版 24 章](motion-control.md#roadmap-video)。
+想先看原理，可以按章节观看[原版逐级讲解](motion-control.md#roadmap-video)（1:39:40，24 章）。想直接动手，按[四种现有条件](motion-control.md#equipment-start)选第一次实验。
 
 ## 路线设计原则
 

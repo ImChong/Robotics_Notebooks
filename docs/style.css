@@ -3014,11 +3014,6 @@ svg[aria-roledescription="sequence"] :is(.messageText, .loopText, .loopText > ts
   display: inline-block;
   padding-block: 0.35rem;
 }
-.detail-markdown-body .roadmap-video-archive > summary {
-  cursor: pointer;
-  padding-block: 0.65rem;
-  font-weight: 600;
-}
 .detail-markdown-body ul,
 .detail-markdown-body ol {
   padding-left: 1.4em;
