@@ -123,7 +123,7 @@ sequenceDiagram
 
 ## 推荐继续阅读
 
-- [DexHOI 数据论文](https://arxiv.org/abs/2611.39826)
+- [DexHOI 数据集与评测](paper-dexhoi.md)
 
 ## 参考来源
 
