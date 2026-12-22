@@ -2,7 +2,7 @@
 type: method
 tags: [agentic, robotics, planning]
 status: complete
-updated: 2026-12-21
+updated: 2026-12-22
 summary: "以技能契约、执行状态和限额恢复连接任务规划与机器人控制；模型提议技能，调度器和控制层分别守住执行边界。"
 sources:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
@@ -157,3 +157,9 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 
 - [AnyDive：可打断的跨设备语音代理](../entities/anydive.md)：把语音交互、模型会话与动作适配分开，让用户能在执行中改变指令。
 - [PEAR-Go：用原子任务与短推理训练 Robot-Use Agent](../entities/paper-pear-go.md)：用比较容易验证成败的短子任务训练，再让同一代理串接完整操作，同时压缩跨子任务上下文。
+
+### 2026-12-22：执行证据与恢复
+
+- [Native-RUA](../entities/paper-native-rua.md)：按动作停止事件返回可检查的回执；使用动作前后观测更新锚点。
+- [AuroRUA](../entities/paper-aurorua.md)：在快照中重启错误根因所在回合，把成功纠错回放转成训练数据。
+- [Continual RUA](../entities/paper-continual-rua.md)：用异步事件与证据记忆把现场状态延续到下一任务。
