@@ -613,6 +613,10 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-22] ingest | sources/papers/wmsysid-arxiv-2612-25700.md — 复核 WMsysID v1、补齐公开演示资源和部署证据并挂载迁移路线
+
+## [2026-12-22] ingest | sources/papers/rolt-arxiv-2612-30082.md — 复核训练与动作实现差异、仿真对照及代码数据公开与权重待发布边界
+
 ## [2026-12-22] ingest | 收录 SilHand 多视角二值掩码人手重建，核对 Clean 与真实分割协议、AMANO 数据格式及推理源码。
 
 ## [2026-12-22] ingest | 收录 DexHOI 高速人手交互数据集，核对 400 Hz 采集、三项基准、仿真条件与受控发布许可。
