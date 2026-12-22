@@ -132,6 +132,7 @@ sequenceDiagram
 
 ## 关联页面
 
+- [轮式漫游车视觉导航栈](./paper-kodii-rover-navigation.md) — 视觉路标触发 Nav2 地图目标，车载转换层把跟踪指令接到四轮独立转向底盘。
 - [PythonRobotics](./python-robotics.md) — 规划/跟踪算法入门代码
 - [导航·SLAM·自动驾驶栈总览](../overview/navigation-slam-autonomy-stack.md)
 - [LiDAR / LIO / VIO 选型](../comparisons/lidar-slam-lio-vio-selection.md)
