@@ -5,7 +5,7 @@ project: https://cs329z.stanford.edu/
 code: https://github.com/cs329z/lecture5-frameworks
 tags: [course, stanford, ai-agent, agent-harness, evaluation]
 status: complete
-updated: 2026-11-28
+updated: 2026-12-22
 summary: "斯坦福 CS 329Z（2026 秋季）从检索、工具与决策循环出发，比较工作流和智能体，并通过两份作业及期末项目练习构建、评估与限定系统行为。"
 original:
   - ../../sources/courses/cs329z-engineering-ai-agents.md
@@ -51,6 +51,18 @@ related:
 | 课程主页 | [课表、课件与已公开视频](https://cs329z.stanford.edu/) |
 | 第 1 讲 | [Stanford Online：What Are AI Agents?](https://www.youtube.com/watch?v=DGI4vucR71w) |
 | 代码入口 | [课程组织](https://github.com/cs329z)、[Lecture 5](https://github.com/cs329z/lecture5-frameworks)、[HW1](https://github.com/cs329z/assignment1-harness)、[HW2](https://github.com/cs329z/assignment2-evals) |
+
+## 课表怎么读
+
+| 周次 | 官方课表主题 | 自学时重点检查什么 |
+|---|---|---|
+| 1–3 | 智能体基础、给应用开发者的 LLM、检索、工具调用、框架编排 | 同一个任务先做固定流程，然后对照自己手写的工具循环和框架版本。 |
+| 4–5 | 设计模式与上下文、记忆、多智能体、优化 | 先验证失败来自状态、工具还是评分，再决定改提示、模型或编排。 |
+| 6–7 | Terminal-Bench 客座课、智能体数据、数据质量、基准设计 | 把优化用轨迹与保留评测分开；定义任务请求、初始环境、停止条件、评分器。 |
+| 8–9 | Andrew Ng 对谈、评估器与基础设施、SWE-bench 客座课、安全边界 | 用可测终态验证能验证的部分，再校准模型评分；权限和隐私约束另测。 |
+| 10–期末 | 第 10 周停课；第 11 周讲编程与主动式智能体，之后展示期末项目 | 用可复现的试验和对照评价项目，不把单次 demo 当作成功率。 |
+
+课程主线可按三份交付物练习：**HW1 做执行框架、HW2 做独立评分、期末项目做基线对比和失败分析**。官方还要求期中原型和期末代码都有可运行的 README；期末复现评分会依照 README 跑一个实例，不会重跑整套评测。[项目要求](https://cs329z.stanford.edu/project.html)
 
 ## 核心机制与流程总览
 
@@ -107,17 +119,30 @@ sequenceDiagram
   end
 ```
 
-离线用公开 SDK 和本地服务验证了 7 项读写与错误处理；没有运行 Notebook 模型调用或外部日历。
+上一轮入库用公开 SDK 和本地服务验证了 7 项读写与错误处理；没有运行 Notebook 模型调用或外部日历。
 
 ## 工程实践
 
 先用虚构工单做 5–10 条可重放样本，包含成功、信息不足、超时、重复请求和应拒绝的输入。为工具写清参数和副作用，给每次试验记录模型、版本和预算，评分优先检查最终环境状态。迁移到机器人任务时，日历案例只提供编排与评测思路；真机另需状态检查、权限、急停与独立控制保护。
 
+### 迁移到机器人平台 SDK：先做一条闭环验收
+
+用纯仿真的桌面抓放做练习。固定同一个初始快照，让固定脚本和智能体分别执行一次正常任务、一次目标不可达任务、一次重复请求。评测记录至少包含：
+
+| 四元组 | 一个可落地的写法 |
+|---|---|
+| 请求 | 把蓝色方块放进指定托盘。 |
+| 环境 | 固定仿真版本、初始快照和工具权限。 |
+| 停止条件 | 成功、超时或执行端拒绝；任务结束后不继续调用动作。 |
+| 评分器 | 读仿真终态判断物体是否留在托盘内；超时、拒绝、重复执行分开记录，不靠模型自报。 |
+
+每个请求保留工具输入、执行回执和终态；在不同种子和留出任务复测后，再比较方案。这个例子是本站对课程四元组的迁移建议，不是课程原有机器人实验。
+
 ## 局限与风险
 
 - 学期课表为动态页面。公开第一讲与课表上已有的播放链接可以使用，不等于全部录像均公开。
 - 两个作业仓库是起步材料。HW1 的 adapter 留空是作业设计，不能把它当可直接部署的成品；HW2 的示例也不代表评测已完成。
-- Lecture 5 的完整演示涉及外部模型和额外依赖。本次未调用 provider，也未运行 Temporal 或 Harbor；不以 TinyCal 的通过结果证明整个系统可靠。
+- Lecture 5 的完整演示涉及外部模型和额外依赖。上一轮实测未调用 provider、未运行 Temporal 或 Harbor；本次只复核课程原文，没有重跑示例；不以 TinyCal 的通过结果证明整个系统可靠。
 
 ## 关联页面
 
@@ -137,3 +162,4 @@ sequenceDiagram
 
 - [Stanford CS 329Z 项目成功条件与可复现性要求](https://cs329z.stanford.edu/project.html)
 - [课程首页与各课次材料](https://cs329z.stanford.edu/)
+- [学生论文短讲](https://cs329z.stanford.edu/paper-videos.html)：选看记忆、Harness 和评测专题。这是学生讲解，不是作者原文。
