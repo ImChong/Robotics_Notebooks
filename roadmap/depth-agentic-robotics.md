@@ -147,6 +147,7 @@ flowchart LR
 - [RHO：Repositories-as-Policies 编程智能体优化](../wiki/entities/paper-agentic-2606-16458.md) — 训练期围绕多文件策略仓库做演化搜索，部署期收敛为低开销或单轮零代码生成运行。
 - [Poke & Wiggle 第 3 章：代码技能 vs 端到端策略对比](../wiki/entities/paw-agentic-robotics-fable.md) — 同真机布局对比智能体编写的 Python 技能与端到端策略在成功、恢复、耗时和成本上的真实权衡。
 - [PyRUA-Coder 1.0：面向实时开放世界操作的机器人使用智能体](../wiki/entities/paper-pyrua-coder.md) — 27B 策略每轮生成可执行 Python 单元并以行间注释保留任务目标与失败上下文（`DAGroup-PKU/PyRUA-Lean` Apache-2.0 已开源）。
+- [ZDTaichu5.1-4B](../wiki/entities/zdtaichu-5-1-4b.md) — 多模态 RUA 可选择既有 VLA 或 Direct EEF；公开 SFT/在线 RL 入口与任务清单，RoboDojo 专项权重和真机脚本未发布。
 - [Fast-RUA：后训练实时机器人使用智能体](../wiki/entities/paper-fast-rua.md) — 星动纪元（ROBOTERA）：将 3D 目标定位与几何测量委托给 Python 工具，经短推理 SFT + 在线 RL 训练低延迟本地 RUA（`roboterax/Fast-RUA`）。
 
 ---
@@ -322,25 +323,7 @@ flowchart LR
 
 ### 前置知识
 - Stage 0–4 完整内容
-- 熟悉系统级延迟 profiling（TTFT、推理周期、网络抖动）或分布式通信框架（ROS 2 / DDS）
-
-### 核心问题
-- 为什么“不固定 Harness 比较两家大模型”或“在暂停仿真里跑 30 秒思考再动”会制造虚假繁荣？**控制变量评测协议**应如何分别隔离基础模型、Harness、工具接口、重试预算与真实墙钟时限？
-- 面对 10–100 Hz 控制需求，VLA / VLM 推理性能的 Roofline 瓶颈在哪？如何用 KV Cache 共享、云边协同切分、轻量 C++ 运行时与实时动作块拼接满足硬实时约束？
-- 从单臂 L1/L2 走向 **多技能并行（ACAP）、多机产线调度（IMR-LLM）、个性化长期人机交互（M2HRI）与科学实验（LabVLA）等 L3–L4 持续职责**，目前仍存在哪些真实阻塞？
-
-### 推荐做什么
-- 为你的 Agentic Robot 系统建立一份**五轴验收仪表盘**：① 固定 Harness 下的模型消融、② 固定模型下的 Harness 消融、③ Paused vs Live 世界实时掉分幅度、④ 成功–延迟–Token 成本三轴曲线、⑤ 异常停机与人工接管率。
-- 使用 [VLA-Perf](../wiki/entities/paper-agentic-2602-18397.md) 或同类 Roofline/延迟剖析方法，测出你目标硬件上的真实推理耗时分布。
-
-### 推荐读什么
-
-- [Anthropic FDE 智能体交付手册](../wiki/entities/anthropic-fde-agent-playbook.md)：用书面验收、影子运行与上线签署组织交付证据；这是企业软件流程参考，不替代本阶段的真机安全与实时评测。
-
-**一、公平归因评测与高保真基准**
-- [BehR：文本世界模型的行为一致性](../wiki/entities/paper-behr-text-world-models.md) — 用原环境与世界模型动作回放的逐任务交集识别被总成功率掩盖的偏差，作为软件评测协议参考。
-- [Embodied Agent Benchmarking · 具身智能体评测方法](../wiki/methods/embodied-agent-benchmarking.md) 与 [AI Agent 评测](../wiki/concepts/ai-agent-evaluation.md) — 制定固定任务回归、真机盲测与防 grader 泄漏/过拟合的评估规范。
-- [VABAR：变体自动化可复现仿真基准](../wiki/entities/paper-vabar-variational-automation-benchmark.md) — 6 类产线操作任务 × 2 档难度 × 33 项技能，带四类失败归因与人工图 vs 自动生成图严格对照。
+- 熟悉系统级延迟 profiling（TTFT…937 tokens truncated…fb务 × 2 档难度 × 33 项技能，带四类失败归因与人工图 vs 自动生成图严格对照。
 - [RoboLab（通用策略高保真评测）](../wiki/entities/robolab.md) 与 [KinDER（运动学与动力学物理推理基准）](../wiki/entities/paper-agentic-2604-25788.md) — 分别补足高保真真机排名一致性（Spearman ρ=0.94）与物理推理/TAMP/FM 横向标尺。
 - [Agentic AI for Robot Control: Flexible but still Fragile](../wiki/entities/paper-agentic-2602-13081.md) — 真实揭露基于强推理模型构建跨平台控制代理的「一天快速迁移灵活性」与「长程任务脆弱性」。
 - [EmbodiedExploreGym](../wiki/entities/paper-embodied-explore-gym.md)、[DTU-Bench（中途改指令评测）](../wiki/entities/paper-dtu-bench.md)、[RoboEscape（可验证多房间逃生室）](../wiki/entities/paper-roboescape.md) 与 [PAW-GEN-10 真机评测](../wiki/entities/paw-reality-check.md) — 覆盖主动探索、动态切目标、长程逻辑与真机同布局配对评测。
