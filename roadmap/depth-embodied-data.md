@@ -179,6 +179,28 @@ flowchart LR
 - **厂商模型的数据供给例子**：[KUAVO-VLA-1.0](../wiki/entities/kuavo-vla-1.md) 声称使用 600+ 小时 Kuavo 真机数据开展二次训练；其配套数据目前需申请审核，截图数字和许可边界见实体页。
 - **数据集选型与许可**：参考运动与操作数据集在规模、模态、许可上差异巨大（[数据集选型对照](../wiki/comparisons/humanoid-reference-motion-datasets.md)）；[NVIDIA Physical AI 数据集](../wiki/entities/nvidia-physical-ai-datasets.md) 等集合存在**部分子集门控**，选型时须先核查可商用边界
 
+<a id="lab-d34"></a>
+
+### 在扩增前冻结源轨迹清单
+
+从 [M00](motion-control.md#module-m00) 的数据版本和 [M06](motion-control.md#module-m06) 的切分记录开始。先给每条原始采集分配全局唯一的 `source_id`，再按源轨迹分配 `train`、`val`、`test`。裁窗、改视角、翻转和再次增强都继承最初来源与集合。接管与人工修正区间沿用[遥操作标注](depth-teleoperation.md#lab-d02)，不能因裁窗而丢失。
+
+| 字段 | 约定 |
+|---|---|
+| `sample_id`、`parent_id` | 样本唯一编号与直接父样本。源行的父编号留空 |
+| `source_id`、`split` | 源行的样本编号与冻结的集合。所有后代必须一致 |
+| `scene_id`、`object_id` | 原始场景与物体分组。若评测承诺未见场景或物体，分别启用组间隔离 |
+
+**T2 检查。** 在仓库根目录用 Python 3.10+ 运行[切分检查器](../examples/roadmap/splits.py)。第一条命令先把三条源轨迹的集合写入 `frozen.json`，再各生成两个带扰动的副本（位置序列见 `positions_m.json`），另写一份故意错放的清单。第二条检查合法清单，第三条应报告错放的样本和源编号并以非零状态退出。
+
+```bash
+python3 examples/roadmap/splits.py --demo runs/roadmap/splits
+python3 examples/roadmap/splits.py runs/roadmap/splits/manifest.csv --frozen runs/roadmap/splits/frozen.json --isolate scene_id object_id
+python3 examples/roadmap/splits.py runs/roadmap/splits/leak.csv
+```
+
+真实数据使用相同列名。把扩增前的 `source_id → split` 映射另存为只读 JSON 对象并用 `--frozen` 指定，即使整个来源连同所有后代同时换组也能拦截。省略该选项只能检查当前清单的内部一致性。检查器核查清单中的父子关系和源编号，不会从像素推断未登记的副本。多源拼接应先把共同来源归为同一组再切分。动作单位、控制模式和归一化统计另写入版本化说明，交给 [VLA 首次微调](depth-vla.md#lab-d32) 和 [M10](motion-control.md#module-m10)。
+
 ### 推荐做什么
 - 把自己一批数据导出成 LeRobot 兼容格式，跑通"别人 clone 下来能直接训"的最小闭环
 - 挑 3 个公开数据集（如 [AMASS](../wiki/entities/amass.md)、[AgiBot World 2026](../wiki/entities/agibot-world-2026.md)、[Humanoid Everyday](../wiki/entities/humanoid-everyday-dataset.md)），逐条核对模态、许可与本体元数据是否齐备
@@ -199,7 +221,7 @@ flowchart LR
 - [WebDataset](../wiki/entities/webdataset.md) · [NVIDIA DALI](../wiki/entities/nvidia-dali.md) — 大规模具身多模态训练数据的 TAR 分片流式读取与 CPU/GPU 异步解码预处理底座
 
 ### 学完输出什么
-- 一份自己数据的格式说明（schema + 元数据字段 + 许可）
+- 数据格式说明（字段、单位、采样时钟、来源与许可）、冻结清单、自动检查结果和一次泄漏反例。
 - 能说清跨具身聚合在自己场景下**能借到什么、借不到什么**
 
 ---
@@ -220,6 +242,11 @@ flowchart LR
 - **扩增的失真边界**：合成数据同样要过 Stage 2 的清洗口径，否则只是把 gap 从采集端搬到了训练集里
 
 ### 推荐做什么
+
+**先查泄漏。** 每次扩增后重新运行 [Stage 3 检查器](#lab-d34)。以源轨迹为单位报告各集合数量和交集，任何交集非空都应在训练前拦截。验证和测试的副本只用于相应集合的鲁棒性评测。按[具身测评](depth-embodied-eval.md#lab-d27)合并同源结果，不能把增强副本当作独立样本。
+
+**研究对照**　固定训练预算，用独立仿真场景作外部参照。把按样本随机切分作为专门的泄漏反例，与按源轨迹分组比较，报告两种内部成功率各自偏离外部结果多少。
+
 - 为同一任务准备三份等预算数据（纯真机 / 真机+仿真 / 真机+人视频），在同一策略上比下游成功率，量出自己场景的"折算率"
 - 挑一类长尾失败（滑脱、遮挡、错抓），用生成式增强补 200 条，验证补的是不是模型真正缺的分布
 

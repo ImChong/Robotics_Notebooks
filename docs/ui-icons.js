@@ -32,7 +32,7 @@
     document: '<path d="M4.2 2.5h5.2l2.6 2.6v8.4H4.2V2.5Z"/><path d="M9.4 2.5v2.6H12M6 8h4M6 10.6h3"/>',
     'code-repo': '<path d="M5.5 4.8L2.5 8l3 3.2M10.5 4.8L13.5 8l-3 3.2M9 3.6L7 12.4"/>',
 
-    // 36 Depth roadmap topic icons (E3)
+    // Depth roadmap topic icons (E3)
     pcb: '<rect x="5" y="5" width="6" height="6" rx="1"/><path d="M6.8 2.5V5M9.2 2.5V5M6.8 11v2.5M9.2 11v2.5M2.5 6.8H5M2.5 9.2H5M11 6.8h2.5M11 9.2h2.5"/>',
     gamepad: '<rect x="2.2" y="5" width="11.6" height="6.6" rx="3.1"/><path d="M5.6 7v2.6M4.3 8.3h2.6"/><circle cx="10.4" cy="7.7" r="0.7" fill="currentColor" stroke="none"/><circle cx="11.7" cy="9" r="0.7" fill="currentColor" stroke="none"/>',
     rocket: '<path d="M9.8 2.5c1.8.2 3.5 1.9 3.7 3.7l-3.9 3.9-3.7-3.7 3.9-3.9Z"/><path d="M5.9 6.4 3.4 7l2 2M9.6 10.1l-.6 2.5-2-2M3.3 12.7l1.8-1.8"/><circle cx="9.8" cy="6.2" r="0.9" fill="currentColor" stroke="none"/>',
@@ -73,11 +73,14 @@
     'motion-control': 'compass',
     'pcb-design': 'pcb',
     teleoperation: 'gamepad',
+    'state-estimation': 'heart-pulse',
+    'motion-planning': 'map-route',
     'rocket-landing': 'rocket',
     'torque-motor-design': 'motor',
     'classical-control': 'ruler-angle',
     'humanoid-hardware-design': 'wrench',
     'robot-modeling-digital-twin': 'digital-twin',
+    'realtime-systems': 'clock',
     'safe-control': 'shield',
     rsi: 'cycle',
     'contact-manipulation': 'gripper',

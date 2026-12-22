@@ -3,7 +3,7 @@
 **首屏导读**：
 
 - **为谁**：想让机器人边走边动手（搬箱、开门、端托盘）的人。
-- **路径**：Stage 0–5 · 行走 × 操作耦合 → 全身控制基座 → 数据入口 → 全身技能学习 → 统一模型（生成式 / VLA / WAM）→ 进阶方向。
+- **路径**　Stage 0–3 从行走与操作耦合到搬运技能。接触、导航和触觉任务可直接去 Stage 5。选用统一模型时加读 Stage 4。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支。
 
 ## 路线一览
@@ -17,7 +17,10 @@ flowchart LR
   S4["<b>Stage 4</b><br/>统一模型<br/><em>生成式 / VLA / WAM</em>"]
   S5["<b>Stage 5</b><br/>进阶方向<br/><em>接触 / 导航联合 / 产业栈</em>"]
 
-  S0 --> S1 --> S2 --> S3 --> S4 --> S5
+  S0 --> S1 --> S2 --> S3
+  S3 -->|"接触 / 导航 / 触觉"| S5
+  S3 -. "选做统一模型" .-> S4
+  S4 --> S5
 
   classDef stage fill:#142a3a,stroke:#3498db,stroke-width:2px,color:#fff
   class S0,S1,S2,S3,S4,S5 stage
@@ -30,9 +33,9 @@ flowchart LR
 - 每个阶段都有前置知识、核心问题、推荐做什么、推荐读什么、学完输出什么
 
 **和主路线的关系：**
-- 本路线是主路线 L4（WBC）与 L5（RL / IL）之后的综合应用方向，对应 L7.3 操作层的全身化扩展
+- 带 [M05 传统控制](motion-control.md#module-m05)或 [M07 学习控制](motion-control.md#module-m07)中的一条可复跑行走基线，再加 [M09 桌面抓放](motion-control.md#module-m09)。
 - 上肢精细接触问题在 [接触操作纵深](depth-contact-manipulation.md) 展开，本路线聚焦"移动中的操作"
-- 高层语义接口（听懂"把箱子搬到厨房"）依赖 [VLA 纵深](depth-vla.md)，全身行为先验依赖 [BFM 纵深](depth-bfm.md)
+- 需要语义指令时参考 [VLA 纵深](depth-vla.md)，使用 [BFM 纵深](depth-bfm.md)的全身行为先验时接入[目标过期与恢复记录](depth-bfm.md#lab-d26)。
 
 ---
 
@@ -41,8 +44,8 @@ flowchart LR
 **先建立问题意识：为什么"独立优化行走和操作再简单合并"通常不可行。**
 
 ### 前置知识
-- 主路线 L2–L4 水平：理解浮动基动力学、质心动力学与 WBC 的基本概念
-- 分别跑过一个 locomotion 策略和一个桌面操作策略（仿真即可）
+- 理解浮动基、质心与接触约束。独立跑通过一种行走控制器和一项桌面操作。
+- 使用全身控制器时补主路线 L4 的 WBC。仿真即可。
 
 ### 核心问题
 - 全身动力学耦合：手臂运动如何干扰质心平衡、步态如何干扰末端精度
@@ -72,7 +75,7 @@ flowchart LR
 
 ### 前置知识
 - Stage 0 内容
-- [RL 纵深路线](depth-rl-locomotion.md) Stage 0–2 水平：能在仿真里训练 locomotion 策略
+- 采用已有控制器时核对可用指令、观测和控制周期。自行训练行走策略时再补 [RL 纵深路线](depth-rl-locomotion.md) Stage 0–2。
 
 ### 核心问题
 - 经典分层（HLC 给末端目标 + LLC 全身执行）与端到端全身策略的取舍
@@ -150,13 +153,23 @@ flowchart LR
 
 ### 前置知识
 - Stage 2 内容
-- [模仿学习纵深](depth-imitation-learning.md) Stage 2–3 水平（retargeting 与 Diffusion Policy）
+- **按数据来源选先修**　目标机器人遥操作示范先检查对时和动作单位。跨骨架的人体参考接[模仿学习纵深](depth-imitation-learning.md) Stage 2，核对单段跟踪。合成示范须留出未见场景。仅在策略采用扩散模型时补该路线 Stage 3。
 
 ### 核心问题
 - 预训练全身先验 + 物体条件残差（ResMimic）为什么比从零训任务策略高效
 - 视觉分层 sim2real（VisualMimic）：关键点跟踪低层 + 深度 visuomotor 高层怎么切
 - 负载与动力学变化怎么在线适配（SplitAdapter 的因子化 latent）
 - 全身模仿的数据侧技巧：上身全库 + 下身精选库（CWI）解决什么问题
+
+<a id="lab-d16"></a>
+
+### 把“没抓住”拆成站位、抓稳与运送
+
+先做[规划实验](depth-motion-planning.md#lab-n2)，读取 `runs/roadmap/n2/handoff.json`。`reroute` 到达 `ready` 后，将 `final_xy_m` 从基座系变换到任务系，复核目标是否可达。`blocked` 返回 `hold`、`reason=no_path` 且 `can_hold=true` 时停止下发抓取，记录换站位请求。若检查点返回 `unsafe`，中止仿真，不能假定原地保持仍然安全。换站后重新观测并重算，旧轨迹作废。平面规划只覆盖手臂接近，底盘、箱体与支撑碰撞另验。
+
+在同一仿真搬箱任务中，交叉改变起点和负载，冻结抓取器与控制周期。逐回合检查到达可抓取站位、提起后无相对滑移、送到目标并平稳放下。分别报每段成功数与进入该段的回合数，再以所有起始回合为分母报端到端成功率。把站位不可达、接触失效与运输失衡分开，交给 [M12](motion-control.md#module-m12)。
+
+**T3 对照**　用相同起点、箱体和负载，比较先定底盘再规划手臂与联合选择站位和末端姿态。若用 BFM，附同一轮的失衡和重授权时间线。进入 Stage 5 做接触或导航时，复用这份回放即可。
 
 ### 推荐做什么
 - 在开源全身跟踪基座（GMT / SONIC 类）上加一个物体条件残差任务，跑通仿真搬箱
@@ -264,7 +277,7 @@ flowchart LR
 ## Stage 5 进阶方向
 
 ### 前置知识
-- Stage 4 内容
+- 完成 [Stage 3 的分段验收](#lab-d16)即可做接触、导航或触觉增强。只有研究统一模型与技能执行的联动时才需要 Stage 4。
 
 **方向 A：接触丰富的全身交互**
 - 从"搬规则箱子"到倚靠、翻越、多点接触交互

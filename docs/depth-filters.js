@@ -1,6 +1,6 @@
 /*
  * 路线视图（Depth Filters）单一事实源。
- * 包含主路线 roadmap/motion-control.md + 策展的 35 条 roadmap/depth-*.md 纵深路线；
+ * 包含主路线 roadmap/motion-control.md + 策展的 38 条 roadmap/depth-*.md 纵深路线；
  * 由 graph.html（路线筛选）、detail.html（「所属路线」）与 roadmap.html（「路线视图」徽标）共享。
  *
  * 命中优先级（与 graph.html nodeMatchesDepth 一致）：
@@ -20,16 +20,19 @@
 (function (global) {
   'use strict';
 
-  /* 主路线置顶，其后与首页 / roadmap/README 一致的纵深历史顺序（35 条）。 */
+  /* 主路线置顶，其后与首页 / roadmap/README 一致的纵深历史顺序（38 条）。 */
   var DEPTH_ORDER = [
     'motion-control',
     'pcb-design',
     'teleoperation',
+    'state-estimation',
+    'motion-planning',
     'rocket-landing',
     'torque-motor-design',
     'classical-control',
     'humanoid-hardware-design',
     'robot-modeling-digital-twin',
+    'realtime-systems',
     'safe-control',
     'rsi',
     'contact-manipulation',
@@ -64,11 +67,14 @@
     'motion-control': 'roadmap/motion-control.md',
     'pcb-design': 'roadmap/depth-pcb-design.md',
     'teleoperation': 'roadmap/depth-teleoperation.md',
+    'state-estimation': 'roadmap/depth-state-estimation.md',
+    'motion-planning': 'roadmap/depth-motion-planning.md',
     'rocket-landing': 'roadmap/depth-rocket-landing.md',
     'torque-motor-design': 'roadmap/depth-torque-motor-design.md',
     'classical-control': 'roadmap/depth-classical-control.md',
     'humanoid-hardware-design': 'roadmap/depth-humanoid-hardware-design.md',
     'robot-modeling-digital-twin': 'roadmap/depth-robot-modeling-digital-twin.md',
+    'realtime-systems': 'roadmap/depth-realtime-systems.md',
     'safe-control': 'roadmap/depth-safe-control.md',
     'rsi': 'roadmap/depth-rsi.md',
     'contact-manipulation': 'roadmap/depth-contact-manipulation.md',
@@ -309,6 +315,24 @@
         'wiki/comparisons/data-gloves-vs-vision-teleop.md'
       ])
     },
+    'state-estimation': {
+      segments: new Set(['state-estimation', 'contact-estimation', 'kalman-filter', 'inertial-odometry', 'sensor-fusion']),
+      ids: mergeIds('state-estimation', [
+        'wiki/overview/hub-state-estimation.md',
+        'wiki/concepts/state-estimation.md',
+        'wiki/concepts/contact-estimation.md'
+      ])
+    },
+    'motion-planning': {
+      segments: new Set(['motion-planning', 'trajectory-optimization', 'footstep-planning', 'rrt', 'collision-detection']),
+      ids: mergeIds('motion-planning', [
+        'wiki/methods/rrt.md',
+        'wiki/methods/rrt-connect.md',
+        'wiki/methods/trajectory-optimization.md',
+        'wiki/concepts/footstep-planning.md',
+        'wiki/concepts/kinematic-vs-dynamic-feasibility.md'
+      ])
+    },
     'rocket-landing': {
       segments: new Set([
         'rocket', 'convexification', 'powered-descent'
@@ -433,6 +457,17 @@
         'wiki/entities/robot-viewer.md',
         'wiki/entities/mjswan.md',
         'wiki/entities/paper-urdd-universal-robot-description-directory.md'
+      ])
+    },
+    'realtime-systems': {
+      segments: new Set(['rtos', 'real-time-control', 'realtime-scheduling', 'ethercat', 'ros2', 'inference-deployment-profiling']),
+      ids: mergeIds('realtime-systems', [
+        'wiki/concepts/rtos-realtime-scheduling.md',
+        'wiki/concepts/ros2-basics.md',
+        'wiki/queries/real-time-control-middleware-guide.md',
+        'wiki/queries/robot-inference-deployment-profiling.md',
+        'wiki/concepts/software-in-the-loop.md',
+        'wiki/concepts/hardware-in-the-loop.md'
       ])
     },
     'safe-control': {
@@ -1211,6 +1246,18 @@
       wikiPath: DEPTH_HUB_IDS.teleoperation,
       description: '人形全身与手指遥操作，采集高质量示范数据并支持实时接管。'
     },
+    'state-estimation': {
+      icon: 'heart-pulse',
+      label: '状态估计与多传感器融合（State Estimation）',
+      wikiPath: DEPTH_HUB_IDS['state-estimation'],
+      description: '用惯导与足接触估计速度，检验滑移对控制的影响。'
+    },
+    'motion-planning': {
+      icon: 'map-route',
+      label: '运动规划与轨迹生成（Motion Planning）',
+      wikiPath: DEPTH_HUB_IDS['motion-planning'],
+      description: '生成避障轨迹，检查时序、跟踪与重规划。'
+    },
     'rocket-landing': {
       icon: 'rocket',
       label: '火箭回收控制（Rocket Landing）',
@@ -1240,6 +1287,12 @@
       label: '机器人建模与数字孪生（Robot Modeling & Digital Twin）',
       wikiPath: DEPTH_HUB_IDS['robot-modeling-digital-twin'],
       description: 'CAD 准备 → URDF/MJCF/SDF/OpenUSD → 物理与闭链 → 仿真三层 → 标定 V&V → SIL/HIL 与数字孪生。'
+    },
+    'realtime-systems': {
+      icon: 'clock',
+      label: '机器人实时系统与部署工程（Real-Time Systems and Deployment）',
+      wikiPath: DEPTH_HUB_IDS['realtime-systems'],
+      description: '检查控制时限、指令过期、保护接管与版本回退。'
     },
     'safe-control': {
       icon: 'shield',

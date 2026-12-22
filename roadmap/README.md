@@ -38,19 +38,32 @@ flowchart LR
 | 比较控制器 | [固定指令与初态](depth-rl-locomotion.md#lab-d15)，对照解析反馈、BC 和 PPO | [单独复跑失败](depth-sim2real.md#lab-d23)，按[配对协议](depth-embodied-eval.md#lab-d27)报告结果 |
 | 按指令取物 | 先看固定基座，再查[移动取放](motion-control.md#module-m12) | 检查物体是否释放且落入目标区，复核漏抓后的重试与退出 |
 
+### 用同一份实验结果接通两个方向
+
+三条共用路线均有六个阶段。只有 CPU 时，先按[实验说明](../examples/roadmap/README.md#shared-labs)跑通一条，再带着同一份日志去下游验收。N1–N3 是路线编号，彼此没有先修顺序。
+
+| 要解决的问题 | 先做哪个实验 | 两处复用 |
+|---|---|---|
+| 同一控制器为什么在脚滑时失稳 | [N1 状态估计与多传感器融合](depth-state-estimation.md#lab-n1) | [传统控制](depth-classical-control.md#lab-d05)查限幅，[RL 运控](depth-rl-locomotion.md#lab-d15)查冻结策略的输入 |
+| 规划器绕过障碍后，什么时候可以抓取 | [N2 运动规划与轨迹生成](depth-motion-planning.md#lab-n2) | [接触操作](depth-contact-manipulation.md#lab-d10)查停稳，[移动操作](depth-loco-manipulation.md#lab-d16)查无路时的返回 |
+| 控制按时响应，为什么还是要拒收动作 | [N3 机器人实时系统与部署工程](depth-realtime-systems.md#lab-n3) | [遥操作](depth-teleoperation.md#lab-d02)查接管，[Sim2Real](depth-sim2real.md#lab-d23)查版本回退 |
+
 ## 纵深路线（按目标选其一深入）
 
-主路线偏"先打通主干"，下列三十五条纵深路线**各自独立**，从主路线某个阶段衔接出去，可单独阅读。
+主路线偏"先打通主干"，下列三十八条纵深路线**各自独立**，从主路线某个阶段衔接出去，可单独阅读。
 
-排序说明：按各方向**起点里程碑的历史顺序**排列（与首页按钮、README 一致）——越靠前的方向理论积淀越深，越靠后的方向越依赖学习方法与算力：
+目录沿用各方向代表性里程碑的时间顺序，便于和首页、README 对照。学习时按项目需要和先修表选方向。
 
 - [如果目标是 PCB 设计（电路基础 → 首板上电检查 → 原理图与布局 → 调试与量产）](depth-pcb-design.md) —— 从第一块板开始核对极性、供电与限流，排查故障时使用仿真或全程断电的教学板（起点：Eisler 印制电路专利，1936）
 - [如果目标是遥操作（人形全身遥操作 + 手指遥操作 → 示范数据/实时接管）](depth-teleoperation.md) —— 想让人实时操控人形并采集高质量示范数据（起点：Goertz 主从机械手遥操作，1954）
+- [如果目标是状态估计与多传感器融合](depth-state-estimation.md) —— 用惯导与足接触估计速度，检验滑移对控制的影响（起点：卡尔曼滤波，1960）
+- [如果目标是运动规划与轨迹生成](depth-motion-planning.md) —— 生成避障轨迹，检查时序、跟踪与重规划（起点：A* 搜索，1968）
 - [如果目标是火箭回收控制（动力下降制导 → 无损凸化 → 6-DoF 序列凸化 → 姿态与推力矢量 → 导航与机载求解 → 全剖面回收）](depth-rocket-landing.md) —— 想让火箭自主返回并在指定点竖直落稳（起点：Apollo 登月舱动力下降制导，1969）
 - [如果目标是力矩控制电机设计（指标 → 电磁热 → FOC 力矩闭环 → 关节模组）](depth-torque-motor-design.md) —— 想把关节电机从任务指标一路做到可验收的力矩闭环模组（起点：磁场定向控制 FOC，1971）
 - [如果目标是传统模型控制（LIP/ZMP → MPC → WBC）](depth-classical-control.md) —— 想系统掌握 model-based 人形控制主干（起点：ZMP 判据，1972）
 - [如果目标是人形整机硬件设计（指标预算 → 机械与电气 → 通信 → 整机验收）](depth-humanoid-hardware-design.md) —— 设计整机并分别验证安全回路响应与机构停稳（起点：WABOT-1 全尺寸人形整机，1973）
 - [如果目标是机器人建模与数字孪生（CAD 准备 → URDF/MJCF/USD → 物理与闭链 → 仿真三层 → 标定 V&V → SIL/HIL 数字孪生）](depth-robot-modeling-digital-twin.md) —— 想把机器人从 CAD 装配体一路做成物理可信的仿真资产与可联调的数字孪生（起点：Orlandea ADAMS 多体动力学仿真，1973）
+- [如果目标是机器人实时系统与部署工程](depth-realtime-systems.md) —— 检查控制时限、指令过期、保护接管与版本回退（起点：Liu 与 Layland 实时调度，1973）
 - [如果目标是安全控制（CLF / CBF / Safe RL）](depth-safe-control.md) —— 想加可证明的安全约束（起点：CLF，1983）
 - [如果目标是 RSI（递归自我改进）](depth-rsi.md) —— 想让「改进机制本身」被自动改进，并把这套闭环用到真机策略上（起点：EURISKO 自改启发式，1983）
 - [如果目标是接触丰富的操作任务](depth-contact-manipulation.md) —— 想做装配、插拔、双臂协同等精细接触（起点：阻抗控制，1985）

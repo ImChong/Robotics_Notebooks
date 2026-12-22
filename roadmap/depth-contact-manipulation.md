@@ -13,7 +13,7 @@ flowchart LR
   S0["<b>Stage 0</b><br/>操作基础<br/><em>区分 prehensile / contact-rich</em>"]
   S1["<b>Stage 1</b><br/>接触力建模与控制<br/><em>Impedance / Admittance</em>"]
   S2["<b>Stage 2</b><br/>IL 用于操作<br/><em>ACT / Diffusion Policy</em>"]
-  S3["<b>Stage 3</b><br/>Contact-Rich 策略进阶<br/><em>真机 + FT sensor</em>"]
+  S3["<b>Stage 3</b><br/>Contact-Rich 策略进阶<br/><em>力觉核验 · 实机选做</em>"]
 
   S0 --> S1 --> S2 --> S3
 
@@ -129,7 +129,22 @@ flowchart LR
 - 如何在 sim2real 中处理 contact-rich 任务的接触不一致问题
 - 有哪些专门针对 contact-rich 的学习方法
 
+<a id="lab-d10"></a>
+
+### 先验证接近轨迹与力觉，再做插装
+
+**起步只读两篇。** 先用[触觉与力觉总览](../wiki/overview/hub-tactile.md)区分传感器测到的量，再用[接触操作实践指南](../wiki/queries/contact-rich-manipulation-guide.md)选插装任务及停止条件。准备 [M04 反馈](motion-control.md#module-m04) 与 [M09 坐标标定](motion-control.md#module-m09)。
+
+1. **预接触**　运行[规划与重规划实验](depth-motion-planning.md#lab-n2)。读 `runs/roadmap/n2/trajectory.csv` 的 `scenario=reroute`，在本例确认全程最小净距至少 4 mm、末帧误差不超过 1 mm、末速不超过 1 mm/s。`handoff.json` 的 `reroute.status` 还须为 `ready`，才可把基座系 `final_xy_m` 用作候选平面位置。接入插装时另定高度与朝向，复核臂杆和工具碰撞，接触力单独验收。
+2. **调零与补偿**　区分传感器零偏和工具自重。用多组无外接触姿态估计偏置，按工具质量、质心和当前姿态扣除重力扳手，避免重复扣除已在调零时计入的负载。用未参与标定的姿态检查空载残差，再用已知载荷核对符号和量值。
+3. **力与时钟**　设 R 把传感器系转到工具系，p 为工具原点指向传感器原点的向量，均用工具系表达。补偿后有 `F工具 = R F传感器`、`τ工具 = R τ传感器 + p × F工具`。按采样时刻对齐位姿、力与动作，报告时间偏移及插值方法。
+4. **T3 验收**　在仿真插装中分别注入固定零偏和两拍时间错位，按预先固定的力阈值和持续时间检测接触。对照仿真真值，提交校正前后的接触时刻误差、峰值力及漏检次数。同步示范交给[模仿学习](depth-imitation-learning.md)。T4 另交多姿态空载残差、已知载荷误差与实测峰值，注明载荷和保护范围。
+
+**研究对照**　对同一组插装起点与传感延迟，比较仅视觉和视觉加力反馈的成功率及峰值力，保留超限中止的回合。
+
 ### 推荐读什么
+
+以下按任务选读。做腕部力控先查力觉标定与插装，做灵巧抓取再查指端触觉和滑移，设计策略时按传感模态选论文。
 - [FAKP：视觉关键点与触觉预测工具传力](../wiki/entities/paper-force-aware-keypoint-policies.md) — 夹钳留出测试，区分工具几何、接触状态与动作结果。
 
 - [WISP](../wiki/entities/paper-wisp-weight-space-programming.md) — 对照直接写小网络权重与逐拍查询 VLM：触觉闭环保留在本地。
@@ -141,7 +156,7 @@ flowchart LR
 - [Toccata](../wiki/entities/paper-toccata.md) — 用可微接触世界模型训练灵巧手跟踪；对比 PPO 时分别报告成功率和预算。
 - [CaTS](../wiki/entities/paper-cats-tactile-supervisor.md) — 对照示范提供的阶段计划、共享的触觉模式和运行时监督规则，逐层定位接触失败。
 - [DexMimicAnything](../wiki/entities/paper-dexmimicanything.md) — 学单一手物跟踪器，将局部接触几何与可微世界模型用于未见工具；先分清预录跟踪与在线遥操。
-- [触觉与力觉（知识链汇总）](../wiki/overview/hub-tactile.md) — 本阶段的触觉与力觉闭环枢纽入口
+- [触觉与力觉（知识链汇总）](../wiki/overview/hub-tactile.md) — 回查力觉、触觉的传感与控制分工
 - [Tactile Sensing](../wiki/concepts/tactile-sensing.md) 与 [视触融合](../wiki/concepts/visuo-tactile-fusion.md)
 - [触觉 Scaling：跨硬件接触经验如何复用](../wiki/comparisons/tactile-scaling-data-infrastructure-2026.md) — 先检查六类传感器的物理可观测性、标定/时序/安装与数据事件覆盖，再选择 FTP-1、LingBot-Touch 等表征及 T-Rex 高频反馈路线。
 - [视觉触觉智能综述（VBTS Survey，arXiv:2608.15490）](../wiki/entities/paper-vision-based-tactile-intelligence.md) — 以传感器硬件三轴、触觉学习层次、数据/仿真和 Sim2Real 为地图，先选接触观测需求，再选传感器与策略结构
@@ -196,12 +211,12 @@ flowchart LR
 - Luo et al., *DEFT: Dexterous Fine-Grained Manipulation Transformer* (2024)
 
 ### 推荐做什么
-- 尝试在真机上部署 ACT 策略，使用 FT sensor 记录接触力
+- 先在仿真核对传感时序和停止条件。有获准使用的受保护台架时，选做 ACT 部署并记录六维力与力矩。
 - 分析失败案例，找出接触力误差模式
 
 ### 学完输出什么
 - 能识别 contact-rich sim2real 迁移的主要瓶颈
-- 能设计 FT sensor feedback 的简单修正机制
+- 将力觉校验结果、峰值力和失败时序交给 [M12](motion-control.md#module-m12)，据此设计力反馈修正并复测。
 
 ---
 
@@ -212,7 +227,7 @@ flowchart LR
 | Stage 0 | 区分 prehensile / contact-rich | [Contact-Rich Manipulation](../wiki/concepts/contact-rich-manipulation.md) |
 | Stage 1 | 阻抗 / 导纳 / 力控 | [Impedance Control](../wiki/concepts/impedance-control.md) |
 | Stage 2 | IL 用于操作 | [Imitation Learning](../wiki/methods/imitation-learning.md) |
-| Stage 3 | 真机接触与触觉 | [Query：接触丰富操作实践指南](../wiki/queries/contact-rich-manipulation-guide.md) |
+| Stage 3 | 预接触、力觉标定与插装验收 | [Query：接触丰富操作实践指南](../wiki/queries/contact-rich-manipulation-guide.md) |
 
 ## 和其他页面的关系
 
