@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>机器人路线 · 项目导读</title>
+<style>
+* { box-sizing:border-box }
+:root { --ink:#102c3b; --green:#087564; --paper:#f4f4ee; --ice:#d9ede6; --lime:#c2f46c; --hot:#ff986a; --muted:#a7c1c7 }
+body { margin:0; font:28px 'Noto Sans CJK SC', sans-serif; background:var(--paper); color:var(--ink); width:1600px; height:900px; padding:46px 66px 0; font-variant-numeric:tabular-nums }
+header, .line { display:flex; align-items:center; justify-content:space-between }
+header { font-size:25px; font-weight:700 }
+header b { color:var(--green); margin-right:18px; letter-spacing:2px }
+nav { display:flex; gap:9px; margin-left:auto; margin-right:24px }
+nav i { width:58px; height:7px; background:#d0d9d7 }
+nav i.past { background:var(--green) }
+h1 { margin:24px 0 35px; font-size:61px; letter-spacing:-1px; line-height:1.28 }
+main { display:grid; grid-template-columns:510px 1fr; gap:47px; height:469px }
+#list { display:grid; grid-template-rows:repeat(4,1fr); gap:8px }
+.step { display:grid; grid-template-columns:61px 1fr; align-items:center; border-top:1px solid #ced7d4; padding:0 12px 0 16px }
+.step.on { background:#d6ede3; border-color:transparent; border-radius:12px; box-shadow:inset 6px 0 var(--green) }
+.step .n { font:bold 27px monospace; color:var(--green) }
+.step b { font-size:30px }
+.step small { display:block; font-size:23px; color:#425b62; margin-top:4px }
+#view { background:var(--ink); border-radius:19px; color:var(--paper); padding:30px 38px; height:469px; position:relative; overflow:hidden }
+#view h2 { font-size:26px; font-weight:500; color:var(--muted); margin:0; display:flex; justify-content:space-between }
+#view .body { margin-top:20px }
+#view .note { position:absolute; left:38px; bottom:26px; right:38px; font-size:24px; color:#d3e7e2 }
+#view b { color:var(--lime) }
+#view em { font-style:normal; color:var(--hot) }
+#view svg { width:100%; display:block }
+#view .row { padding:11px 0; min-height:62px; border-bottom:1px solid #395360; display:grid; grid-template-columns:1fr 1.3fr 1.25fr; align-items:center; gap:14px; font-size:27px }
+#view .row > :not(:first-child) { text-align:center }
+#view .row:first-child { font-size:22px; color:var(--muted); min-height:41px; padding-top:0 }
+#view .row.selected { color:var(--lime); font-weight:bold }
+#subtitle { text-wrap:balance; font-weight:500; font-size:39px; line-height:1.44; width:1458px; margin:35px auto 0; min-height:118px; display:grid; align-items:center; text-align:center }
+</style>
+<header><div><b>ROBOTICS NOTEBOOKS</b>项目导读</div><nav></nav><div id="chapter"></div></header>
+<h1></h1>
+<main><section id="list"></section><section id="view"></section></main>
+<div id="subtitle"></div>
+<script>
+const $ = selector => document.querySelector(selector)
+function table(rows, step) {
+  return rows.map((row,i) => '<div class="row '+(i===step+1?'selected':'')+'">'+
+    row.map(v=>'<span>'+v+'</span>').join('')+'</div>').join('')
+}
+function trace(data, repaired) {
+  const x=t=>67+t*144, y=v=>238-2.46*v
+  const series=(dots,color)=>'<polyline points="'+dots.map(([t,v])=>x(t)+','+y(v)).join(' ')+'" stroke="'+color+'" fill="none" stroke-width="4"/>'
+  let svg='<svg viewBox="0 0 835 312" fill="#bcd1d5" font-size="22">'
+  svg+='<rect x="211" y="40" width="216" height="222" fill="#ff986a" opacity=".09"/>'
+  for (const n of [0,20,40,60,80]) svg+='<path d="M67 '+y(n)+'h720" stroke="#395666"/><text x="47" y="'+(y(n)+7)+'" text-anchor="end">'+n+'</text>'
+  for (let i=0;i<6;i++) svg+='<text x="'+x(i)+'" y="294" text-anchor="middle">'+i+'</text>'
+  svg+='<text x="808" y="294">s</text><text x="22" y="22">mm</text><text x="319" y="22" fill="var(--hot)" text-anchor="middle">误读缓存</text>'
+  svg+=series(data.delayed,'var(--hot)')
+  if (repaired) svg+=series(data.repaired,'var(--lime)')
+  return svg+'</svg>'
+}
+function draw([story,i,k,data]) {
+  const part=story[i], pad=n=>String(n).padStart(2,'0')
+  $('nav').innerHTML=story.map((_,j)=>'<i class="'+(j<=i?'past':'')+'"></i>').join('')
+  $('#chapter').textContent=pad(i+1)+' / '+pad(story.length)+'　'+part.chapter
+  $('h1').textContent=part.title
+  $('#list').innerHTML=part.steps.map((s,n)=>'<div class="step '+(k===n?'on':'')+'"><span class="n">'+pad(n+1)+'</span><div><b>'+s.label+'</b><small>'+s.value+'</small></div></div>').join('')
+  $('#subtitle').textContent=part.steps[k].voice
+  let head='', note='', body=''
+  switch (part.layout) {
+    case 'failure':
+    case 'replay': {
+      const fixed=i===1 && k>=2
+      head='质心水平位置误差　·　种子 10'
+      body=trace(data,fixed)
+      note=fixed?'<em>误读缓存</em>　 /　 <b>修正索引</b>　　　　其他条件保持不变':
+        i===0?'<em>全程误差 31.04 mm</em>　　　　限幅占比 16%　 /　上限 5%':'1.00 s − 0.84 s = <em>0.16 s</em>　　　　8 拍 × 20 ms'
+      break
+    }
+    case 'entry':
+      head='第一份可复核的记录'
+      body=table([['手上已有','先查什么','交什么'],['电脑','观测时间','失败回放'],['策略','输入与动作','冻结配置'],['控制器','限幅与恢复','反馈曲线'],['设备','保护与接管','分级实测']],k)
+      note='目标板、部件台架、整机　 /　 <b>分别验收</b>'
+      break
+    case 'path':
+      head='迁移验证　·　最低准备'
+      body=table([['模块','能力','证据'],['M03','状态估计','采样与送达'],['M04','反馈控制','限幅与恢复'],['M05 / M07','二选一','已有基线亦可'],['M08','迁移验证','故障回归']], k<3?k:-1)
+      note=k===3?'<b>完整项目</b>　补齐两类控制器，再接入操作与任务决策':'M03 ＋ M04 ＋ 一条基线　 →　 <b>M08</b>'
+      break
+    case 'fair':
+      head='五个相同种子　·　旧观测条件'
+      body=table([['控制器','通过回合','提前中止'],['反馈控制','0 / 5','1 / 5'],['行为克隆','0 / 5','1 / 5'],['强化学习','0 / 5','2 / 5']],-1)
+      note=['评测种子 10 – 14　 /　每次误读前 8 拍的记录','<em>未通过</em>　包含提前中止和跑完但未达标','误差均值只包含跑完全程的回合','这些结果只适用于本次平面仿真的设置'][k]
+      break
+    case 'task':
+      head='固定基座　·　取放核验示意'
+      body=table([['步骤','观察','决定'],['选物','目标为红色','确认编号'],['抓空','物体没有抬起','禁止搬运'],['重试','重新确认位置','限次再抓'],['放下','释放且在区内','核验成功']],k)
+      note='独立观察物体状态　 /　 <b>检查最终结果</b>'
+      break
+    case 'return':
+      if(k<3){
+        head='转轴速度均方根误差　·　rad/s'
+        body=table([['留出条件','标称模型','拟合模型'],['相同负载','0.4461','<b>0.0012</b>'],['更换负载','0.1542','<em>0.4991</em>']],-1)
+        note='N6 系统辨识　 /　 两条测试轨迹都不参与拟合'
+      } else {
+        head='本讲依据　·　仓库原始实验与路线'
+        body='<div style="font-size:28px;line-height:1.9"><b>主路线与验收等级</b>　roadmap/motion-control.md<br><b>纵深目录</b>　roadmap/README.md<br><br>examples/roadmap/<br>run.py　·　walk.py　·　manipulation.py　·　identify.py</div>'
+        note='运行方法与证据边界　 /　 examples/roadmap/README.md'
+      }
+  }
+  $('#view').innerHTML='<h2>'+head+'<span>'+part.module+'</span></h2><div class="body">'+body+'</div><div class="note">'+note+'</div>'
+}
+</script>
+</html>

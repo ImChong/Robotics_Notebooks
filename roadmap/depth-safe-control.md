@@ -6,6 +6,15 @@
 - **路径**：Stage 0–4 · 数学基础 → CLF / CBF → CLF + CBF 进 WBC / MPC → 真机分层安全壳；Safe RL 为学习策略的选读分支。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　先用[李雅普诺夫稳定性](../wiki/formalizations/lyapunov.md)检查单关节反馈能否让误差收敛，再用[控制障碍函数](../wiki/concepts/control-barrier-function.md)检查关节会不会越界。对位置约束逐次求导，判断力矩最早出现在哪一步。
+- **任务选读**　在[关节限位仿真](#lab-d08)中把约束与力矩限幅求交。T3 逐拍核对最小裕量，单列无解、超时和两拍之间越界。训练策略时再读 Stage 3。
+- **研究复现**　从固定停机条件走到 [Safe-Stop](../wiki/entities/paper-safe-stop-humanoid.md) 的可停性判断。在同一仿真机型、初态和扰动下，切换策略能否减少跌倒且不增加超距次数？
+- **带回主线**　把可行力矩区间交给 [M05](motion-control.md#module-m05)，把保护触发与失败回放交给 [M08](motion-control.md#module-m08)。
+
 ## 路线一览
 
 ```mermaid

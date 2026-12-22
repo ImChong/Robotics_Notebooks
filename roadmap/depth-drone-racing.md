@@ -6,6 +6,15 @@
 - **路径**：Stage 0–3 完成动力学、感知、规划与跟踪。用跟踪控制器直接进入 Stage 5，或先做 Stage 4 的竞速 RL。两条分支共用飞控接口与接管检查，Stage 6 选学多机仿真。
 - **纵深路线**：衔接[运动控制主路线](motion-control.md)的 L2（动力学与状态估计）与 L4–L5（轨迹优化/RL），并与[火箭回收控制](depth-rocket-landing.md)、[传统控制](depth-classical-control.md)、[Sim2Real](depth-sim2real.md) 共用刚体最优控制与延迟辨识框架；起点里程碑为 **2016 年首届 IROS 自主无人机竞速赛**。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　熟悉刚体运动与反馈控制后，读[四旋翼微分平坦性](../wiki/concepts/quadrotor-differential-flatness.md)，从一段平滑参考检查加速度、推力方向与姿态之间的关系。
+- **任务选读**　带 Stage 3 跟踪器直达[仿真接管测试](#lab-d21)（T3）。七门赛道上模拟指令断流，执行过期动作或接管超时均判失败。要训练竞速策略再读 Stage 4。
+- **研究复现**　参考[学习控制与几何控制对照](../wiki/entities/paper-rl-vs-gc.md)，两组使用相同的前馈信息、轨迹和推理时限。加入相同观测延迟后，过门率与跟踪误差的差异还在吗？
+- **带回主线**　向 [M08](motion-control.md#module-m08) 交过门记录、超时计数与接管时间线。仿真、拆桨台架和受控实飞分别报告。
+
 ## 路线一览
 
 ```mermaid
@@ -36,7 +45,7 @@ flowchart LR
 - **适用人群：** 做**敏捷无人机穿越、机载单目/双目竞速、高速轨迹优化或空中 RL Sim2Real** 的研究者，以及需要理解「什么时候解析几何控制足够、什么时候必须上采样优化或 RL」的控制工程师。
 - **前置要求**　熟悉刚体运动学、状态估计、反馈控制与 Python。轨迹跟踪分支按需补轨迹优化，训练竞速策略再补 PyTorch 与 PPO。
 - 通过 Stage 5 的仿真接管测试即可完成 **[T3 仿真](motion-control.md#practice-evidence)**。台架和受控首飞均为选做，接管记录按测试环境分别带回[主线 L6](motion-control.md#l6-sim2real-chain)。
-- **全节点 100% 满健康度保障：** 本路线 Stage 0–6 全部挂载核心 wiki 节点均完成一手论文或源码入口核查，可直接作为研究设计与工程排障参考手册。
+- 复现前核对论文的控制接口、仿真器版本和源码开放范围。缺少原始权重时注明替代方案，另报自训结果。
 
 **与相邻路线的分工：**
 - **vs [火箭回收控制](depth-rocket-landing.md)：** 火箭回收同样求解强推力约束 6-DoF 时间/燃料最优规划并跟踪姿态内环，但其核心是变质量着陆与 LCvx/SCvx 凸化；无人机竞速面向高 TWR 多旋翼连续多门框穿过、高速气动阻力与高帧率机载视觉漂移。
@@ -177,6 +186,8 @@ flowchart LR
 - [Betaflight](../wiki/entities/betaflight.md) · [PX4 Autopilot](../wiki/entities/px4-autopilot.md)
 - [系统辨识（System Identification）](../wiki/concepts/system-identification.md) · [域随机化（Domain Randomization）](../wiki/concepts/domain-randomization.md) · [控制环路延迟建模](../wiki/formalizations/control-loop-latency-modeling.md)
 - [Sim2Real](../wiki/concepts/sim2real.md) · [Sim2Real 检查清单](../wiki/queries/sim2real-checklist.md)
+
+<a id="lab-d21"></a>
 
 ### 推荐做什么
 - **仿真回归**　用已有 Blackbox / ULog 数据或仿真参数设置内环滞后与指令延迟，注明来源。复测七门赛道，只在仿真中注入断流，检查超时指令是否被拒绝、备用控制是否按预设时限接管。

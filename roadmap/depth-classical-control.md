@@ -6,6 +6,15 @@
 - **路径**：Stage 0–4 · 动力学与优化基础 → LIP/ZMP → DCM → Centroidal 轨迹优化 → MPC → TSID / WBC 与真机落地。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　带上状态估计和关节反馈，先用[线性倒立摆](../wiki/concepts/lip-zmp.md)画出质心与支撑区的关系，再看速度如何影响下一步落点。
+- **任务选读**　先用 CPU 做[单步时序](#lab-d05)。提前切换支撑或落脚后未停稳均保留失败帧。T3 验冲击时换用带接触动力学的仿真，再接 Stage 4 全身控制。
+- **研究复现**　从固定落脚点走到[可捕获性约束的足步规划](../wiki/entities/paper-capturability-footstep-mpc.md)。固定走廊、推扰序列和求解时限，允许调整落点后，恢复率与超时率如何变化？
+- **带回主线**　给 [M05](motion-control.md#module-m05) 交足端参考、实际触地时刻和未恢复回合，区分运动学回放与接触仿真。
+
 ## 路线一览
 
 ```mermaid

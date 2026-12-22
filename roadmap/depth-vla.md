@@ -6,6 +6,15 @@
 - **路径**：Stage 0–5 · 具身模型全景 → 模仿学习基座 → VLA 主线（RT → OpenVLA → π0）→ 数据与 Scaling → 部署整合 → 进阶方向。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支；与 [BFM 纵深](depth-bfm.md)构成"任务级语义 / 身体级协调"的姊妹路线。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　准备图像、指令和对时的动作示范。先读[行为克隆](../wiki/methods/behavior-cloning.md)，解释同一幅画面下换目标词会改变哪些动作维度。
+- **任务选读**　先用 CPU 做[动作往返](#lab-d32)（T2）。用正负单轴和夹爪开合排查单位、符号与归一化，任一维超差先查接口。通过后再微调，部署时读 Stage 4。
+- **研究复现**　对照 [OpenVLA](../wiki/entities/paper-openvla.md) 的离散动作与 [π₀](../wiki/entities/paper-pi0.md) 的连续动作块。固定视觉语言骨干、示范量、训练步数和推理时限，仅换解码方案，精细放置误差能否下降？
+- **带回主线**　将逐维误差与指令换色后的选物记录交给 [M10](motion-control.md#module-m10)，分别报告编解码与闭环结果。
+
 ## 路线一览
 
 ```mermaid

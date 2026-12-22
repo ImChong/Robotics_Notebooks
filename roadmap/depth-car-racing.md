@@ -6,6 +6,15 @@
 - **路径**　Stage 0–3 完成车辆建模、定位、赛车线规划和单车抓地控制，直接进入 Stage 6 系统辨识与安全验证。Stage 4 漂移和 Stage 5 强化学习与多车对抗可独立选修。
 - **纵深路线**：衔接[运动控制主路线](motion-control.md)的 L1–L5（动力学建模、状态估计、MPC 与强化学习），并与[安全控制](depth-safe-control.md)、[传统模型控制](depth-classical-control.md)、[导航](depth-navigation.md)和[AI 竞速无人机](depth-drone-racing.md)呼应；起点里程碑为 **2004 年 DARPA 无人车沙漠竞速挑战赛（Grand Challenge）**。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　掌握离散反馈后，读[轮胎摩擦圆](../wiki/concepts/vehicle-tire-dynamics-friction-circle.md)。在同一弯道改变制动量，检查轮胎还剩多少侧向力余量。
+- **任务选读**　带单车基线直接做[留出圈辨识与保护](#lab-d19)。在 T3 仿真中分别注入转向延迟和指令中断，记录越界和接管失败。漂移与多车博弈按需选读。
+- **研究复现**　用 [F1TENTH Gym](../wiki/entities/f1tenth-gym.md) 比较纯追踪与考虑约束的预测控制。固定赛道、轮胎、初态和每拍计算预算，缩短圈速是否牺牲完赛率？圈速只在共同完赛的回合比较。
+- **带回主线**　向 [M08](motion-control.md#module-m08) 提交留出误差、最小边界余量和一次接管回放，台架与实车另报。
+
 ## 路线一览
 
 ```mermaid

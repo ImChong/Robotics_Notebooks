@@ -183,7 +183,7 @@
           <a class="card home-entry-card" id="home-start-main-route" href="roadmap.html?id=roadmap-motion-control">
             <svg class="entry-icon tech-only" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 24h12a4 4 0 0 0 0-8H11a4 4 0 0 1 0-8h14m-4-4 4 4-4 4"/><circle cx="6" cy="24" r="3"/></svg>
             <h3 data-home-copy>从零开始</h3>
-            <span class="entry-description" data-home-copy>从机器人建模、运动控制学到真机部署</span>
+            <span class="entry-description" data-home-copy>按现有条件选起点，复跑步行与取物实验</span>
             <span class="home-entry-link" data-home-copy>进入主路线 →</span>
           </a>
           <a class="card home-entry-card" href="#wiki-search" data-focus-search data-trace-target="wiki-search-panel">
@@ -210,16 +210,7 @@
                 data-home-copy
                 enterkeyhint="search" />
             </div>
-            <!-- 按各方向起点里程碑的历史顺序排列：
-                 PCB 设计（Eisler 印制电路专利 1936）→ 遥操作（Goertz 主从机械手 1954）→ 状态估计与多传感器融合（卡尔曼滤波，1960） → 运动规划与轨迹生成（A* 搜索，1968） → 火箭回收控制（Apollo 登月舱动力下降制导 1969）→ 力矩电机设计（FOC 1971）→ 传统控制（ZMP 1972）→ 整机硬件（WABOT-1 1973）→ 机器人建模与数字孪生（Orlandea ADAMS 1973）→ 机器人实时系统与部署工程（Liu 与 Layland 实时调度，1973） → 安全控制（CLF 1983）→ RSI（EURISKO 自改启发式 1983）→ 接触操作（阻抗控制 1985）
-                 → 导航（概率 SLAM 1986）→ 模型架构（反向传播 1986）→ 双/多机器人协作（多机器人闭链协同操作力学 1987）→ 模仿学习（行为克隆 1988）→ 强化学习（Q-learning 1989）
-                 → 移动操作（移动操作臂协调 1994）→ 人形足球（首届 RoboCup 1997）→ 动作重定向（Gleicher 1998）
-                 → 人形群控展演（央视春晚 540 台 Alpha 1S 群舞 2016）→ 跨本体迁移（Devin 等模块化多机器人策略 2017）→ Sim2Real（域随机化 DR 2017）
-                 → 人形拳击（MuJoCo 人形对抗自博弈 2017）→ BFM（DeepMimic 2018）
-                 → 具身模型测评（RLBench 标准化视觉操作评测套件 2019）
-                 → 感知越障（2020s）→ 智能体机器人（SayCan 与 Code as Policies 2022）→ 动作生成（MDM 2022）→ 扩散与流匹配策略（Diffusion Policy 2023）→ VLA（RT-2 确立 VLA，2023）
-                 → Real2Sim（3D Gaussian Splatting 规模化重建 2023）→ WAM（World Action Models 综述形式化，2026）
-                 静态入口保持历史顺序，默认界面按 data-group 分组并按组预览。 -->
+            <!-- 入口顺序与 depth-filters.js 的 DEPTH_ORDER 同步，展示时按方向分组。 -->
             <div class="home-entry-route-links" id="homeRouteLinks">
               <a class="btn-secondary" data-group="control" data-note="了解机器人印制电路板的设计流程。" data-note-en="Follow the design of printed circuit boards for robots." href="roadmap.html?id=roadmap-depth-pcb-design" data-route-extra hidden="until-found">印制电路板设计<span class="route-en">（PCB Design）</span></a>
               <a class="btn-secondary" data-group="sim" data-note="远程操控机器人，采集示范数据。" data-note-en="Control robots remotely and collect demonstrations." href="roadmap.html?id=roadmap-depth-teleoperation" data-route-extra hidden="until-found">遥操作<span class="route-en">（Teleoperation）</span></a>

@@ -6,6 +6,15 @@
 - **路径**：Stage 1–8 · Diffusion Policy → DiT 配方 → RDT-1B → π₀ → GR00T N1 / N1.5 → Dita → PredActor。
 - **纵深路线**：专题路线：与 [VLA 纵深](depth-vla.md) Stage 1–2 重叠，但按动作生成机制的演进排序。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　准备带时间戳的取放示范，先读[滚动执行](../wiki/concepts/receding-horizon-policy-execution.md)。标出预测的动作块中真正送给控制器的前几步。
+- **任务选读**　先读 Stage 1、4，通过动作编解码往返测试，再做[采样器对照](#lab-d31)。T2 核对实际网络求值次数和耗时，T3 在同一批仿真布局上计入超时与抓空。研究骨干再回 Stage 2。
+- **研究复现**　从 [Diffusion Policy](../wiki/entities/paper-diffusion-policy.md) 的去噪读到 [π₀](../wiki/entities/paper-pi0.md) 的速度场。固定编码器、动作跨度和训练预算，按相同求值次数与相同截止时间选优，结论会逆转吗？
+- **带回主线**　交给 [M10](motion-control.md#module-m10) 两种预算下的成功率、端到端延迟和首个超期动作块。
+
 ## 路线一览
 
 ```mermaid

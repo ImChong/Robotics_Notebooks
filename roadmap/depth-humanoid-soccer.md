@@ -7,6 +7,15 @@
 - **动手入口**　有带时间戳的球场观测和自定位记录，先做 [球速与重捕获回放](#lab-d17)。接入追球和射门前再补 Stage 1。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　拿到相机标定、曝光时间和机身位姿齐全的球场记录，先读[目标检测](../wiki/methods/object-detection.md)。用转头观察静止球的片段确认已扣除相机自运动。
+- **任务选读**　离线先做[估速与重捕获](#lab-d17)（T2），分别统计误捕与超时。接入追球前补 Stage 1，T3 仿真中对过期位置出脚一次就判失败。
+- **研究复现**　从逐帧检测到[视觉驱动的反应式技能](../wiki/entities/paper-hrl-stack-26-learning-vision-driven-reactive-socc.md)。冻结踢球策略，对同一批遮挡和变向轨迹比较位置保持与匀速外推，位置误差改善会提高射门命中率吗？
+- **带回主线**　将相机到球场的坐标变换、估速误差和一次误捕的时间线交回 [M09](motion-control.md#module-m09)。
+
 ## 路线一览
 
 ```mermaid
@@ -19,9 +28,11 @@ flowchart LR
   S5["<b>Stage 5</b><br/>进阶方向<br/><em>整队系统 / 端到端 / 体育谱系</em>"]
 
   S0 --> S1 --> S2 --> S3 --> S4 --> S5
+  Log["已标定的球场记录"] -->|离线回放| S2
+  S1 -->|闭环所需运动基座| S3
 
   classDef stage fill:#14321f,stroke:#27ae60,stroke-width:2px,color:#fff
-  class S0,S1,S2,S3,S4,S5 stage
+  class S0,S1,S2,S3,S4,S5,Log stage
 ```
 
 ## 这条路径怎么用
@@ -90,7 +101,7 @@ flowchart LR
 - [WBC vs RL 对比](../wiki/comparisons/wbc-vs-rl.md) — 运动基座两条路线的取舍
 
 ### 学完输出什么
-- 一个能接受任意速度/航向命令、被碰撞后能爬起的行走基座
+- 一个能在标定范围内跟踪速度和航向、在仿真扰动后尝试恢复的行走基座。记录越界指令的拒收和恢复失败次数。
 - 能说清"足球用的行走"与"通用 locomotion"在命令空间与课程设计上的差异
 
 ---

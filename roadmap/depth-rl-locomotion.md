@@ -6,6 +6,15 @@
 - **路径**：Stage 0–5 · RL 基础 → locomotion 概念 → RL + Locomotion 方法 → Sim2Real → 进阶；MPC / WBC + RL 为可选分支。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　有 Python 环境即可用 CPU 跑平面样例。读[部分可观测决策](../wiki/concepts/mdp-pomdp.md)，指出仿真真值和策略在本拍实际能读到的量。
+- **任务选读**　按[配对协议](#lab-d15)复跑相同指令（T3），先查终止原因，再算速度误差。平面失稳标记只适用于简化模型。有人形策略时另做关节级仿真，混合控制选读 Stage 3。
+- **研究复现**　从单帧反馈扩展到历史观测。用 [RSL-RL](../wiki/entities/rsl-rl.md) 固定 PPO 训练步数、奖励和随机扰动，比较两种输入在留出延迟下的跌倒率与推理耗时。
+- **带回主线**　向 [M07](motion-control.md#module-m07) 提交权重版本、初态种子、跟踪曲线和一次限幅前后的命令。
+
 ## 路线一览
 
 ```mermaid

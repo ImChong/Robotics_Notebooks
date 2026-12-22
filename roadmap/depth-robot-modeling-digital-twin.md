@@ -6,6 +6,15 @@
 - **路径**：Stage 0–5 全链主干（建模分层 → CAD 准备 → 描述格式管线 → 动力学/闭链/接触 → 仿真三层与场景 → 标定与 V&V）+ Stage 6（SIL/HIL 在环闭环；产线多机 OpenUSD 孪生按项目选读）。
 - **纵深路线**：[运动控制主路线](motion-control.md) 与 [Sim2Real](depth-sim2real.md) / [Real2Sim](depth-real2sim.md) / [整机硬件设计](depth-humanoid-hardware-design.md) 共用的正向工程建模与孪生底座。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　能读关节坐标系与质量属性时，用 [URDF](../wiki/concepts/urdf-robot-description.md) 追踪一个连杆的原点、质心与惯量。先核对单位和轴向，再调参数。
+- **任务选读**　已有 Stage 4 模型与场景时，从[跨引擎核对](#lab-d07)入手。T3 比较相同姿态下的重力补偿力矩，符号相反先查导入。只有 CPU 也能做[整条轨迹留出](#lab-n6)。
+- **研究复现**　参照 [MuJoCo SysID](../wiki/entities/mujoco-sysid.md)，从标称值走到参数拟合。用相同激励、初速和留出轨迹，增加摩擦参数能否降低未见轨迹的速度误差？换负载再测。
+- **带回主线**　给 [M08](motion-control.md#module-m08) 交模型版本、最差帧及有效负载范围。T4 机身标定另附设备编号和实测残差。
+
 ## 路线一览
 
 ```mermaid

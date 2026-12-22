@@ -3,8 +3,17 @@
 **首屏导读**：
 
 - **为谁**：想用一个 checkpoint 控住人形全身的人。
-- **路径**：Stage 0–5 · 全景与前置 → RL locomotion 与动捕基座 → 跟踪主线（DeepMimic → HOVER）→ 预训练三线 → 适应与整合 → 进阶方向。
+- **路径**　从头训练走 Stage 0–3，依次看全景、运动基座、跟踪与预训练。已有跟踪器可从 Stage 2 直接到 Stage 4 检验接口，再按需读 Stage 5。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支；与 [VLA 纵深](depth-vla.md)构成"身体级协调 / 任务级语义"的姊妹路线。
+
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　带一段留出动作和可运行的全身跟踪器，读[行为基础模型](../wiki/concepts/behavior-foundation-model.md)，分清高层目标与低层每拍执行的动作。
+- **任务选读**　确认 [Stage 2 跟踪器](#tracking-d26)能闭环运行后，先做[过期目标仿真](#lab-d26)（T3）。目标过期后仍执行即判失败。失衡后检查是否等到稳定并重新授权才恢复。
+- **研究复现**　从整段参考跟踪到 [HOVER](../wiki/entities/paper-bfm-14-hover.md) 的多目标接口。固定同一模型、初态和延迟，减少可用目标点后，被遮掉目标的关节跟踪误差与跌倒率怎样变化？
+- **带回主线**　给 [M12](motion-control.md#module-m12) 一份目标编号到实际执行的时间线，列出拒收原因和未恢复回合。
 
 ## 路线一览
 
@@ -18,6 +27,7 @@ flowchart LR
   S5["<b>Stage 5</b><br/>进阶方向<br/><em>感知增强 / 评测 / 工业案例</em>"]
 
   S0 --> S1 --> S2 --> S3 --> S4 --> S5
+  S2 -->|复用已有跟踪器| S4
 
   classDef stage fill:#142a3a,stroke:#1abc9c,stroke-width:2px,color:#fff
   class S0,S1,S2,S3,S4,S5 stage
@@ -102,7 +112,7 @@ flowchart LR
 **BFM 的第一条主干：动作跟踪谱系一步步走向"多模式统一控制"。**
 
 ### 前置知识
-- Stage 1 内容
+- Stage 1 的运动基座和参考，或已验证的跟踪器及与目标机型对齐的留出动作。
 
 ### 核心问题
 - DeepMimic 怎么用模仿 reward 把动捕片段变成可执行策略
@@ -187,8 +197,8 @@ flowchart LR
 **预训练出的行为先验怎么用：微调、层次化，以及当前人形系统的主流工程形态——高层 VLA + 低层 BFM。**
 
 ### 前置知识
-- Stage 3 内容
-- [VLA 纵深](depth-vla.md) Stage 2 水平（知道 VLA 输出什么）
+- 验证高低层接口时，带 Stage 2 的跟踪器和带时戳的目标序列即可。需要预训练行为先验时补 Stage 3。
+- 接入语言策略时，先按 [VLA 纵深](depth-vla.md) Stage 2 核对动作表示和输出频率。
 
 ### 核心问题
 - 适应两线：微调（LoRA / task token）vs 层次化（高层规划 + BFM 低层执行）

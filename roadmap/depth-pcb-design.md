@@ -6,6 +6,15 @@
 - **路径**：Stage 0–7 · 电路零基础 → 第一块板（KiCad）→ 原理图 → Layout → 调试 bring-up → 按项目选读（功率与混合信号 / 高速 SI/PI / EMC 与量产）。
 - **纵深路线**：[力矩电机设计纵深](depth-torque-motor-design.md)与[整机硬件设计纵深](depth-humanoid-hardware-design.md) Stage 4 共用的板级能力底座。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　会用电压和电流算功率即可。跟 [KiCad](../wiki/entities/kicad.md) 画一块带限流电阻的指示灯板，沿电源和地各追一次电流，查回路在哪里闭合。
+- **任务选读**　做驱动板走 Stage 5，按[板级记录](#pcb-measurement)在 T3 仿真中注入采样偏置。若保护未按预设条件触发，保留原始波形。做高速载板改读 Stage 6。
+- **研究复现**　从直流压降估算转向 [Qucs-S 瞬态仿真](../wiki/entities/qucs-s.md)。固定电源内阻、负载阶跃和电容容量，只改变走线寄生电感，最低供电电压还满足规格吗？
+- **带回主线**　给 [M00](motion-control.md#module-m00) 交工程版本、断电检查单和中止条件。T4 实测另附板号、限流设置与测点。
+
 ## 路线一览
 
 ```mermaid

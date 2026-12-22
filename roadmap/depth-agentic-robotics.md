@@ -4,7 +4,16 @@
 
 - **为谁**：想让机器人用「基础模型 + 具身执行框架（Harness）」自主规划、编写或调用技能、核验物理结果并从失败中恢复的人。
 - **路径**　Stage 0–1 明确边界与技能契约，Stage 2 按任务选一支，Stage 3 核验物理效果与安全恢复。固定技能直达 Stage 5 公平评测与部署。需要后训练或闭环进化时加读 Stage 4。
-- **纵深路线**：衔接[运动控制主路线](motion-control.md)的 L5 与 L8–L12 之上；起点里程碑为 **2022 年 [SayCan](../wiki/entities/paper-saycan.md) 与 [Code as Policies](../wiki/entities/paper-pai-2209-07753-codeaspolicies.md)**。与 [VLA 纵深](depth-vla.md)、[WAM 纵深](depth-wam.md)、[RSI 纵深](depth-rsi.md)构成「单策略动作 / 前向预测 / 元改进 / 系统级编排闭环」的协同路线。
+- **纵深路线**　已有技能和物理核验条件即可从接口契约开始。训练技能或接入基础模型时，再选读[运动控制主路线](motion-control.md)的 L5 或 L8–L12。起点里程碑为 **2022 年 [SayCan](../wiki/entities/paper-saycan.md) 与 [Code as Policies](../wiki/entities/paper-pai-2209-07753-codeaspolicies.md)**。与 [VLA 纵深](depth-vla.md)、[WAM 纵深](depth-wam.md)、[RSI 纵深](depth-rsi.md)构成「单策略动作 / 前向预测 / 元改进 / 系统级编排闭环」的协同路线。
+
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　用可调用的抓取和放置技能，按[执行框架](../wiki/methods/robot-agent-harness.md)写出前置条件与可观测结果，区分接口返回、物体移动和最终交付。
+- **任务选读**　固定技能先核对 Stage 1 的工具契约，走 Stage 2B 或 2C，接 Stage 3 和[取放验收](#lab-d29)（T3）。在仿真里注入抓空、遮挡和过期命令，出现越权重试即判保护失败。无需先做 Stage 4 后训练。
+- **研究复现**　从 [SayCan](../wiki/entities/paper-saycan.md) 的技能选择走到[逐技能反馈](../wiki/entities/paper-agentic-robotics-controlled-study.md)。固定规划模型、布局和时间预算，增加物理反馈能否减少重复动作？
+- **带回主线**　给 [M11](motion-control.md#module-m11) 提交调用、核验、重规划与退出记录，附失败前后物体状态。
 
 ## 路线一览
 

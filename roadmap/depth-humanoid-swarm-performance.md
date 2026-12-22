@@ -6,6 +6,15 @@
 - **路径**：Stage 0–5 · 展演谱系与两大范式 → 单机动作基座 → 群舞同步 → 编队走位 → 群体特技仿真 → 进阶方向。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支；简写 HSP（Humanoid Swarm Performance）。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　能在仿真里单机跟踪一段动作后，读[多机器人协调](../wiki/concepts/humanoid-multi-robot-coordination.md)。让两机按同一时间轴回放，区分时钟偏移和实际动作滞后。
+- **任务选读**　按 Stage 2–3 检查同步与队形，再做[四机失步仿真](#lab-d20)（T3）。一机落后时检查相邻机扫过的空间。间距越界或过早入列均判失败。
+- **研究复现**　从单机动作跟踪到[长时舞台表演](../wiki/entities/paper-festival-video-stage-dance.md)。固定编舞、初态和丢包序列，局部重同步比整队暂停快多少，最小间距是否仍达标？
+- **带回主线**　把节拍偏差、最近距离和恢复时刻交给 [M08](motion-control.md#module-m08)。低速排练的实测范围单列。
+
 ## 路线一览
 
 ```mermaid
@@ -171,6 +180,8 @@ flowchart LR
 - 特技的群体编排：接力式（依次空翻的波浪）、镜像式（对称武术阵）、协同式（多机搬举/对抛）三类编排对同步与安全的要求梯度
 - 多机物理协作的前沿：[TeamHOI](../wiki/entities/paper-amp-survey-17-teamhoi.md) 的去中心化多人协作搬运、[TeamPlay](../wiki/entities/paper-bfm-23-teamplay.md) 的协作行为基座——从"各跳各的"到"力学耦合"的跨越
 - 结合[多机协作纵深](depth-multi-robot-collaboration.md) Stage 5–6，检查动作扫过的空间、制动距离和定位误差。触发[跌倒恢复](../wiki/tasks/balance-recovery.md)后，何时能重新入列？
+
+<a id="lab-d20"></a>
 
 ### 推荐做什么
 - **四机仿真**　选一段含高动态动作的编舞，先约定最小安全间距和节拍容差。正常回放后，固定队形与初态，注入单机失步。间距不足时中止，位置和节拍均恢复后才允许入列。

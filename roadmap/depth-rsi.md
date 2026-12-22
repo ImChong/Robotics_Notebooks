@@ -6,6 +6,15 @@
 - **路径**　Stage 0 判别边界 → Stage 3 确定评测 → 按改进对象选读记忆、权重或工作流 → Stage 5 研究过程与治理。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支；与[具身数据纵深](depth-embodied-data.md)构成"改数据 / 改改进机制本身"的姊妹路线。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　准备一条可复跑基线和独立判分器。读[递归自我改进](../wiki/concepts/recursive-self-improvement.md)，先区分本轮任务得分与下一轮改进能力。
+- **任务选读**　按[评测协议](#lab-d09)锁定调试、筛选与盲测三份清单。只改记忆读 Stage 1，只改流程读 Stage 4。T2 检查候选选择记录，一旦用盲测反馈筛选候选，就废弃此次评测并另留盲测集。
+- **研究复现**　参考 [ReMe](../wiki/entities/paper-reme-procedural-memory.md)，从固定经验库改为按使用成效淘汰经验。固定模型、检索预算和起始库，在同一批新布局上，失败重复率是否降低？
+- **带回主线**　给 [M12](motion-control.md#module-m12) 交冻结版本、逐任务配对结果与回退原因，单列受益任务和退化任务。
+
 ## 路线一览
 
 ```mermaid
