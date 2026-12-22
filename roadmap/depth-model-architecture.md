@@ -141,6 +141,7 @@ flowchart LR
 - [RAEv2：改进表征自编码器基线](../wiki/entities/paper-raev2-improved-representation-autoencoders.md) — Stage2 的冻结视觉 backbone → 生成 latent：末 K 层聚合 + REPA 与低开销 guidance；RECON 仅验证导航未来帧，不是闭环策略。
 - [Volt](../wiki/entities/paper-volt.md) → [VINO](../wiki/entities/paper-vino.md) — 从 3D 体积 Transformer 骨干到冻结点云自监督表征；VINO 提供分割和跨域配准特征评测，不等同于可直接上机的 SLAM / 控制策略（`AdrianKruse/VINO` 已开源特征提取/评测代码与 HF 预训练权重，预训练代码待发布）
 - [DINOv3](../wiki/entities/paper-rcl-2508-10104-dinov3.md) — 比较冻结视觉骨干的 CLS 与 patch 接口，学习用 Gram anchoring 维持局部相似性，并分别验证视觉质量和机器人闭环收益。
+- [360°-JEPA](../wiki/entities/paper-360-jepa.md) — 用无标注全景适配预训练视觉骨干，对照正立、倾斜和极区的冻结感知。
 - [Segment Anything](../wiki/entities/paper-segment-anything.md) — 用可提示掩码理解视觉基础模型的输出接口，区分缓存图像编码后的提示延迟与整条感知链。
 - [OV-SAM3D](../wiki/entities/ov-sam3d.md) · [OVO](../wiki/entities/ovo-semantic-mapping.md) · [2D→3D 语义提升 Gap](../wiki/concepts/2d-to-3d-semantic-lifting-gap.md) — 对照离线多视角提升与在线语义地图，检查位姿、身份关联和异步更新如何改变策略输入。
 - [地形潜表征](../wiki/concepts/terrain-latent-representation.md) — 编码器输出不必可读，只需支撑正确落脚
