@@ -160,7 +160,7 @@ test('latest and hub rows keep .node-health inline-flex on mobile and reset nega
   );
 });
 
-test('homepage Band 03 renders a single visible "查看全部更新 →" link in both tech and classic modes', () => {
+test('homepage shows five latest nodes and one visible "查看全部更新 →" link in both styles', () => {
   const indexHtml = readDoc('index.html');
   const mainJs = readDoc('main.js');
   const styleCss = readDoc('style.css');
@@ -170,33 +170,30 @@ test('homepage Band 03 renders a single visible "查看全部更新 →" link in
     runScripts: 'outside-only',
   });
   const { window } = dom;
-  const start = mainJs.indexOf('  // ── 首页知识节点活跃度热力图');
+  const start = mainJs.indexOf('  function homeLatestItemsOf(');
   const end = mainJs.indexOf('  function roadmapHref(', start);
   assert.ok(start >= 0 && end > start, 'renderLatestWikiNode slice located');
 
   window.escapeHtml = (s) => String(s);
   window.latestNodeHref = () => 'detail.html?id=sample';
   window.wikiTypeLabel = () => '实体';
-  window.renderActionBadgeCell = () => '<span class="home-latest-row-badge"></span>';
-  window.renderUpdatesItemSuffix = () => '';
   window.renderUpdatesItemRepoStar = () => '';
   window.renderUpdatesItemCommunityCat = () => '';
-  window.renderHealthBar = () => '<span class="node-health"></span>';
-  window.homeLatestItemsOf = (stats) => stats.latest_wiki_nodes;
-  window.collectHomeCompactAddedNodes = (items) => items;
   window.eval(mainJs.slice(start, end));
 
-  const nodes = Array.from({ length: 5 }, (_, i) => ({
+  const nodes = Array.from({ length: 6 }, (_, i) => ({
     detail_id: `sample-${i}`, label: '控制方法 | Control Methods',
-    recency: '2026-11-24', action: 'added', summary: i < 3 ? '对比三种控制方法。' : '',
+    recency: '2026-11-24', action: 'added', summary: `节点 ${i} 的摘要。`,
   }));
   window.renderLatestWikiNode({ latest_wiki_nodes: nodes }, null);
 
   const section = window.document.getElementById('home-latest-wiki-section');
   assert.equal(section.querySelectorAll('.home-latest-row').length, 5);
-  assert.equal(section.querySelectorAll('.home-latest-row:not(.classic-only)').length, 3);
-  assert.equal(section.querySelectorAll('.home-latest-row-summary.tech-only').length, 3);
-  assert.equal(section.querySelector('.home-latest-row-summary').textContent, nodes[0].summary);
+  assert.equal(section.querySelectorAll('.home-latest-row:not(.classic-only)').length, 5);
+  assert.deepEqual(
+    Array.from(section.querySelectorAll('.home-latest-row-summary.tech-only'), (el) => el.textContent),
+    nodes.slice(0, 5).map((node) => node.summary),
+  );
   const latestLink = section.querySelector('.home-latest-row-main a');
   assert.equal(latestLink.querySelector('.tech-only').textContent, '控制方法');
   assert.equal(latestLink.querySelector('.classic-only').textContent, nodes[0].label);
