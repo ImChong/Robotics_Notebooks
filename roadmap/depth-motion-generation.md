@@ -30,7 +30,7 @@ flowchart LR
 - 每个阶段都有前置知识、核心问题、推荐做什么、推荐读什么、学完输出什么
 
 **和主路线的关系：**
-- 本路线是主路线 L5（RL 与模仿学习）之后偏"数据与规划侧"的进阶方向，生成产物经 [动作重定向纵深](depth-motion-retargeting.md) 与跟踪器（SONIC / BeyondMimic 一系）才能落到真机
+- 从 [M06 数据基础](motion-control.md#module-m06)和 [M02 本体建模](motion-control.md#module-m02)进入。跨骨架数据经[动作重定向纵深](depth-motion-retargeting.md)转换，生成动作交跟踪器（如 SONIC 或 BeyondMimic）做仿真验证。
 - 与 [BFM 纵深](depth-bfm.md) 在"动作先验"上互补：BFM 把行为先验压进策略权重，动作生成把行为先验放在显式的运动学轨迹层
 - 如果最终目标是"语言指令 → 人形整机执行"，本路线 Stage 3–4 与 [VLA 纵深](depth-vla.md) 的分层接口设计相互印证
 
@@ -170,13 +170,23 @@ flowchart LR
 
 ### 前置知识
 - Stage 3 内容
-- [RL 纵深路线](depth-rl-locomotion.md) Stage 0–2 水平（能在仿真里训练跟踪策略）
+- **调用已有跟踪器**　完成 Stage 3 即可。核对根坐标、帧率、关节顺序、接触标签和跟踪器所需的未来参考长度。实时运行把等待参考的时间计入延迟。
+- **自行训练或联合训练**　先过 [M07 单段参考跟踪](motion-control.md#module-m07)与 [BFM Stage 2](depth-bfm.md#tracking-d26) 的留出动作对照。[RL 纵深路线](depth-rl-locomotion.md) Stage 2 的平地速度策略只能证明走路能力。
 
 ### 核心问题
 - 生成器进控制环的分布偏移问题：闭环微调（closed-loop fine-tuning）为什么必要
 - 推理延迟怎么压：少步去噪、TensorRT、receding-horizon 异步重规划
 - 生成式中间件的位置选择：地形条件规划器（ETH G1）、恢复中间层（Heracles）、多模态接口（OMG）、实时身体 API（MotionBricks）
 - token 化生成控制器（GPC）与轨迹级扩散生成的范式差异
+
+<a id="lab-d30"></a>
+
+### 先隔离参考质量，再改变跟踪器
+
+同一动作族取动捕与生成片段，用同一套重定向和时间缩放，锁定仿真初态、扰动、时长和跟踪器权重。按动作族分别记录两类输入的原始片段数、被筛掉的片段数、跟踪完成率、支撑脚滑和提前终止原因。生成片段被筛掉也要计入端到端分母。
+
+- **T3 调用**　交冻结权重版本、可执行动作集和失败回放，定位问题来自参考越限、跟踪能力还是参考到达过晚。研究时固定文本、随机种子及推理预算，比较仅运动学约束与物理引导采样的可跟踪比例。
+- **T3 训练**　先在未参与训练的片段复查上述指标，再做在线重规划。分别报告生成器冻结、跟踪器冻结和联合更新的训练步数。把接口故障送到 [BFM Stage 4](depth-bfm.md#lab-d26)，把动作集交 [M12](motion-control.md#module-m12)。
 
 ### 推荐做什么
 - 精读 ETH G1 三阶段耦合（数据增广 → 离线预训练 → 冻结生成器闭环微调），画出数据流图
@@ -194,7 +204,7 @@ flowchart LR
 - [Muninn](../wiki/entities/paper-muninn-trajectory-diffusion-acceleration.md) — training-free 轨迹扩散缓存加速：probe 稳定性 + conformal 标定偏差预算，最高约 4.6× 墙钟加速且可证轨迹偏离界，可直接叠在现有扩散规划器 / Diffusion Policy 上
 
 ### 学完输出什么
-- 能为"生成器 + 跟踪器"耦合系统设计训练与部署方案（含延迟预算）
+- 一份注明调用或训练方式的跟踪报告，附可执行动作、拒绝片段与在线延迟预算。
 - 对"生成器放在栈的哪一层"有基于任务的判断
 
 ---

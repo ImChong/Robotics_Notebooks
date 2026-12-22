@@ -3,7 +3,7 @@
 **首屏导读**：
 
 - **为谁**：想从人类演示数据让机器人学会技能的人。
-- **路径**：Stage 0–6 · 时序基础 → BC / DAgger → 分支选读（视觉操作：Diffusion Policy；人体技能：重定向 + 对抗技能学习）→ 部署与迁移 → 进阶。
+- **路径**　Stage 0–1 练时序和行为克隆。视觉操作接 Stage 3。人体动作接 Stage 2 的重定向与单段跟踪，想组合多种技能再选 Stage 4。两条分支都能进入 Stage 5–6。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支。
 
 ## 路线一览
@@ -12,14 +12,17 @@
 flowchart LR
   S0["<b>Stage 0</b><br/>时序建模基础<br/><em>LSTM / Transformer</em>"]
   S1["<b>Stage 1</b><br/>BC / DAgger<br/><em>核心概念</em>"]
-  S2["<b>Stage 2</b><br/>Motion Retargeting<br/><em>MoCap → 机器人</em>"]
+  S2["<b>Stage 2</b><br/>动作重定向<br/><em>MoCap → 机器人</em>"]
+  Track["单段闭环跟踪<br/>参考 → 动作误差"]
   S3["<b>Stage 3</b><br/>Diffusion Policy<br/><em>生成式动作</em>"]
   S4["<b>Stage 4</b><br/>Skill Embedding<br/><em>ASE / 对抗式</em>"]
   S5["<b>Stage 5</b><br/>Sim2Real<br/><em>真机迁移</em>"]
   S6["<b>Stage 6</b><br/>进阶方向<br/><em>Video / 多模态 / 长时程</em>"]
 
   S0 --> S1
-  S1 --> S2 --> S4
+  S1 --> S2 --> Track
+  Track -. "组合多技能" .-> S4
+  Track --> S5
   S1 --> S3
   S3 --> S5
   S4 --> S5 --> S6
@@ -33,7 +36,7 @@ flowchart LR
 - 目标读者是有深度学习基础、想理解如何让机器人从人类演示中学习技能的人
 - 重点不是理论证明，而是：从数据到策略的完整 pipeline
 - 每个阶段都有前置知识、核心问题、推荐做什么、推荐读什么、学完输出什么
-- **按任务分支**：视觉操作先走 Stage 0 → 1 → 3；人体参考到全身技能走 Stage 0 → 1 → 2 → 4，并补 [RL 基础](depth-rl-locomotion.md)。Stage 5 按数据来源选择迁移或真机部署检查，不要求先学完另一支。
+- **按任务分支**　从 [M06](motion-control.md#module-m06) 的分组示范进入。视觉操作用目标机器人示范，走 Stage 0 → 1 → 3。人体参考走 Stage 0 → 1 → 2，完成单段跟踪后可直接去 Stage 5。要训练跟踪器时补 [RL 基础](depth-rl-locomotion.md)，要组合技能时选 Stage 4。两路共用[源轨迹分组清单](depth-embodied-data.md#lab-d34)。
 
 **和主路线的关系：**
 - 模仿学习（IL）和强化学习（RL）在很多实际项目里是组合使用，不是非此即彼
@@ -135,8 +138,18 @@ flowchart LR
 - [DexLink](../wiki/entities/paper-dexlink-chained-hand-object-poses.md) — 从稀疏手物模板重定向并串接参考，残差学习负责闭环修正。
 - "ASE: Adversarial Skill Embeddings" (Peng et al., 2022) — 有 retargeting pipeline 描述
 
+<a id="lab-d14"></a>
+
+### 一段步行先做成闭环
+
+从[动作重定向](depth-motion-retargeting.md#lab-d18)取一段带时戳、根姿态、关节映射和足接触标签的参考。按[全身跟踪管线](../wiki/concepts/whole-body-tracking-pipeline.md)对齐起始朝向、基座和采样率。检查第一帧是否可达，再在仿真里逐步送入跟踪器。只回放运动学姿态无法检查失衡。
+
+- **T3 起步**　可先固定已有跟踪器。将实际执行轨迹和参考对齐，逐帧算关节角误差、足端距离与支撑期脚滑。标出首次越界或失衡及其前一拍观测。给相同起点加观测噪声再跑，逐组报告完成数、总数和提前终止原因。
+- **训练与对照**　要自己训练，按 [M07](motion-control.md#module-m07) 先在单片段学跟踪，再用未参加训练的片段测泛化。研究时固定训练步数、初态和留出动作，比较过滤脚滑片段和保留全部示范对跟踪误差与跌倒率的影响。
+- **视觉操作分支**　已有机器人图像和动作对时数据时，从 Stage 1 直接到 Stage 3。取行为克隆作对照，按 [M10](motion-control.md#module-m10) 验证动作分块与闭环执行。
+
 ### 学完输出什么
-- 一段成功 retargeting 到人形机器人模型上的人类走路数据
+- 一段重定向后的参考、同一片段的物理跟踪回放和误差表。注明使用现成权重还是独立训练。
 - 对骨骼结构差异导致的问题有第一手直觉
 
 ---
@@ -182,7 +195,7 @@ flowchart LR
 **单个技能会了，怎么让机器人同时掌握多个技能、并在新场景里组合？**
 
 ### 前置知识
-- Stage 1 内容与 [RL 基础](depth-rl-locomotion.md)；使用人体动捕时补 Stage 2，Stage 3 的扩散策略按需选读
+- Stage 1 内容与 [RL 基础](depth-rl-locomotion.md)。人体动捕分支先交 [Stage 2 单段跟踪](#lab-d14)，Stage 3 的扩散策略按需选读。
 
 ### 核心问题
 - 什么是 skill embedding，为什么需要把技能压缩到隐空间
@@ -218,7 +231,7 @@ flowchart LR
 先确认数据域：仿真训练的策略需要验证 Sim2Real；直接用目标真机示范训练的策略，重点是部署接口与留出场景泛化，不必先经历一次仿真迁移。
 
 ### 前置知识
-- Stage 3 或 Stage 4 内容，按操作策略/全身技能分支选择
+- 从 Stage 3 的操作策略、Stage 2 已通过单段验收的跟踪器或 Stage 4 的多技能策略中任选一种。
 - 理解 sim2real gap 的基本概念
 
 ### 核心问题
@@ -228,7 +241,7 @@ flowchart LR
 - 怎么判断一个 IL 策略是"真的学会了"还是"在记忆演示"
 
 ### 推荐做什么
-- 给 Stage 3 或 Stage 4 训练的策略加动作空间噪声和观测噪声，观察鲁棒性；Stage 2 的重定向产物须先进入跟踪训练，不能当作策略直接部署
+- 在仿真中分别注入动作与观测噪声，比较同一起点的完成率。使用人体参考时部署对象是已验证的跟踪策略，保留参考轨迹用于计算误差。
 - 仿真训练分支设计一个简单的 domain randomization 实验；真机示范分支则核对观测/动作接口、时延，并在留出物体或摆位上评测
 
 ### 推荐读什么

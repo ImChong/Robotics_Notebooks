@@ -19,6 +19,26 @@ python3 examples/roadmap/run.py --replay runs/roadmap/failure.json
 | `replay.csv`、`replay.json` | 修复后观测年龄和质心误差是否恢复？ |
 | `tasks.json` | 抓取命令发出后，物体是否真的被提起、释放并放进目标区？ |
 
+<a id="shared-labs"></a>
+
+## 三条可独立运行的纵深实验
+
+每条命令都从自己的输入开始，使用 Python 3.10+ 标准库，无需先运行 `run.py`。下面的子目录彼此独立，重复运行会覆盖本实验的同名结果。可用 `--out` 保留另一组对照。
+
+```bash
+python3 examples/roadmap/estimation.py --out runs/roadmap/n1
+python3 examples/roadmap/planning.py --out runs/roadmap/n2
+python3 examples/roadmap/realtime.py --out runs/roadmap/n3
+```
+
+| 入口 | 第一处检查 | 用同一份输出继续 |
+|---|---|---|
+| [N1 估计与融合](../../roadmap/depth-state-estimation.md#lab-n1) | 在 `n1/metrics.csv` 选同一测试种子和滑移工况，固定控制器后改变估计器 | [反馈控制](../../roadmap/depth-classical-control.md#lab-d05)与 [PPO](../../roadmap/depth-rl-locomotion.md#lab-d15) 分别核对中止与限幅 |
+| [N2 规划与轨迹](../../roadmap/depth-motion-planning.md#lab-n2) | 比较 `n2/handoff.json` 的 `reroute` 与 `blocked`，按场景查看 `trajectory.csv` | [接触操作](../../roadmap/depth-contact-manipulation.md#lab-d10)取候选位置，[移动操作](../../roadmap/depth-loco-manipulation.md#lab-d16)处理无路可走 |
+| [N3 实时系统](../../roadmap/depth-realtime-systems.md#lab-n3) | 查 `n3/timing.csv` 的异步第 6 拍，对照响应时间、观测年龄和执行标记 | 用 `events.csv` 的 [teleop](../../roadmap/depth-teleoperation.md#lab-d02) 和 [rollback](../../roadmap/depth-sim2real.md#lab-d23) 各复盘一次接管 |
+
+三组均为 T3 教学仿真。N1 在平面模型中模拟接触约束失效，N2 在停稳点更新二维障碍，N3 采用虚拟时钟。保留这些假设，避免将软件结果外推到整机。准备把示范用于训练时，另按[具身数据练习](../../roadmap/depth-embodied-data.md#lab-d34)检查扩增前后的来源分组。
+
 ## 项目一　站住、迈步、停稳
 
 从[状态估计 M03](../../roadmap/motion-control.md#module-m03)接到[传统运控 M05](../../roadmap/motion-control.md#module-m05)。[模型与控制器](walk.py)采用矢状面线性倒立摆，固定质心高度 0.80 m，地面水平，步长单位为米。左右脚在侧视图上可重叠。

@@ -61,6 +61,50 @@ console.log(JSON.stringify({
         self.assertTrue(data["hasLoco"])
         self.assertTrue(data["hasMotionGen"])
 
+    def test_route_indexes_and_graph_follow_the_same_order(self):
+        order = json.loads(
+            _run_depth_filters_node(
+                """
+const keys = DF.DEPTH_ORDER.filter(k => k !== 'motion-control');
+for (const key of keys) {
+  const id = 'roadmap/depth-' + key + '.md';
+  if (DF.DEPTH_META[key].wikiPath !== id || !DF.matches({id}, key)) throw Error(key);
+}
+console.log(JSON.stringify(keys));
+"""
+            )
+        )
+        homepage = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        links = homepage.split('id="homeRouteLinks"')[1].split("</div>")[0]
+        self.assertEqual(re.findall(r'id=roadmap-depth-([\w-]+)"', links), order)
+        routes = ROOT / "roadmap"
+        self.assertCountEqual(order, [p.stem[6:] for p in routes.glob("depth-*.md")])
+        for file, heading in [
+            (ROOT / "README.md", ""),
+            (ROOT / "README.en.md", ""),
+            (routes / "README.md", "## 纵深路线"),
+            (routes / "motion-control.md", "## 可选纵深"),
+        ]:
+            section = file.read_text(encoding="utf-8")
+            if heading:
+                section = section.split(heading, 1)[1].split("\n## ", 1)[0]
+            keys = re.findall(r"\]\((?:roadmap/)?depth-([\w-]+)\.md\)", section)
+            self.assertEqual(keys, order, file.name)
+
+    def test_shared_experiments_reach_both_downstream_exercises(self):
+        roadmap = ROOT / "roadmap"
+        for key, tag, consumers in [
+            ("state-estimation", "lab-n1", ("classical-control", "rl-locomotion")),
+            ("motion-planning", "lab-n2", ("contact-manipulation", "loco-manipulation")),
+            ("realtime-systems", "lab-n3", ("teleoperation", "sim2real")),
+        ]:
+            source = (roadmap / f"depth-{key}.md").read_text(encoding="utf-8")
+            self.assertEqual(source.count(f'<a id="{tag}"></a>'), 1)
+            for name in consumers:
+                text = (roadmap / f"depth-{name}.md").read_text(encoding="utf-8")
+                self.assertIn(f"(depth-{key}.md#{tag})", text)
+                self.assertIn(f"(depth-{name}.md", source)
+
     def test_hyphenated_segments_match_normalized_path_substring(self):
         """Multi-token segments must survive [/._-] splitting (the historic bug)."""
         out = _run_depth_filters_node(

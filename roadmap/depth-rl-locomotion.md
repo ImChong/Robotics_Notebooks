@@ -120,6 +120,8 @@ flowchart LR
 
 **CPU 起步。** 在仓库根目录运行 `python3 examples/roadmap/run.py`。按[共用样例](../examples/roadmap/README.md)的测试种子 10–14 与工况配对，比较解析反馈、由其示范拟合的行为克隆（BC），以及从 BC 初值继续训练的 PPO-Clip。从 `runs/roadmap/summary.json` 对照质心误差、饱和占比和失败原因。这个 5 秒实验中的 PPO 只学平面质心反馈。关节级 PPO 步态和全身动作跟踪需要分别验证。
 
+**冻结策略，换观测。** 复跑[接触辅助状态估计](depth-state-estimation.md#lab-n1)。在 `runs/roadmap/n1/metrics.csv` 选 `controller=ppo`，对齐 `seed` 与 `condition`，按 `estimator` 分组。先数 `fall_proxy`，再比较完整回合的 `estimation_rmse_m_s` 和 `velocity_rmse_m_s`。用同一份 `steps.csv` 核实策略只得到估计状态。更换估计器时不重训策略，避免把输入质量和策略变化混在一起。
+
 **人形 PPO 练习。** 先在独立校准集上试跑，按机型确定可达的前向速度 `v`、偏航角速度 `w`、控制周期、限位和停稳容差，写入配置后冻结。训练、调参与最终评测使用不同的种子。以下给出一份可直接复用的平地仿真协议。
 
 | 项目 | 两套控制器共用的条件 |

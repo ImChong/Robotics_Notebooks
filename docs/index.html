@@ -211,7 +211,7 @@
                 enterkeyhint="search" />
             </div>
             <!-- 按各方向起点里程碑的历史顺序排列：
-                 PCB 设计（Eisler 印制电路专利 1936）→ 遥操作（Goertz 主从机械手 1954）→ 火箭回收控制（Apollo 登月舱动力下降制导 1969）→ 力矩电机设计（FOC 1971）→ 传统控制（ZMP 1972）→ 整机硬件（WABOT-1 1973）→ 机器人建模与数字孪生（Orlandea ADAMS 1973）→ 安全控制（CLF 1983）→ RSI（EURISKO 自改启发式 1983）→ 接触操作（阻抗控制 1985）
+                 PCB 设计（Eisler 印制电路专利 1936）→ 遥操作（Goertz 主从机械手 1954）→ 状态估计与多传感器融合（卡尔曼滤波，1960） → 运动规划与轨迹生成（A* 搜索，1968） → 火箭回收控制（Apollo 登月舱动力下降制导 1969）→ 力矩电机设计（FOC 1971）→ 传统控制（ZMP 1972）→ 整机硬件（WABOT-1 1973）→ 机器人建模与数字孪生（Orlandea ADAMS 1973）→ 机器人实时系统与部署工程（Liu 与 Layland 实时调度，1973） → 安全控制（CLF 1983）→ RSI（EURISKO 自改启发式 1983）→ 接触操作（阻抗控制 1985）
                  → 导航（概率 SLAM 1986）→ 模型架构（反向传播 1986）→ 双/多机器人协作（多机器人闭链协同操作力学 1987）→ 模仿学习（行为克隆 1988）→ 强化学习（Q-learning 1989）
                  → 移动操作（移动操作臂协调 1994）→ 人形足球（首届 RoboCup 1997）→ 动作重定向（Gleicher 1998）
                  → 人形群控展演（央视春晚 540 台 Alpha 1S 群舞 2016）→ 跨本体迁移（Devin 等模块化多机器人策略 2017）→ Sim2Real（域随机化 DR 2017）
@@ -223,11 +223,14 @@
             <div class="home-entry-route-links" id="homeRouteLinks">
               <a class="btn-secondary" data-group="control" data-note="了解机器人印制电路板的设计流程。" data-note-en="Follow the design of printed circuit boards for robots." href="roadmap.html?id=roadmap-depth-pcb-design" data-route-extra hidden="until-found">印制电路板设计<span class="route-en">（PCB Design）</span></a>
               <a class="btn-secondary" data-group="sim" data-note="远程操控机器人，采集示范数据。" data-note-en="Control robots remotely and collect demonstrations." href="roadmap.html?id=roadmap-depth-teleoperation" data-route-extra hidden="until-found">遥操作<span class="route-en">（Teleoperation）</span></a>
+              <a class="btn-secondary" data-group="control" data-note="用惯导与足接触估计速度，检验滑移对控制的影响。" data-note-en="Fuse inertial and contact data and test the effect of slip on tracking." href="roadmap.html?id=roadmap-depth-state-estimation" data-route-extra hidden="until-found">状态估计与多传感器融合<span class="route-en">（State Estimation）</span></a>
+              <a class="btn-secondary" data-group="control" data-note="生成避障轨迹，检查时序、跟踪与重规划。" data-note-en="Plan collision-free motion and test timing, tracking and replanning." href="roadmap.html?id=roadmap-depth-motion-planning" data-route-extra hidden="until-found">运动规划与轨迹生成<span class="route-en">（Motion Planning）</span></a>
               <a class="btn-secondary" data-group="task" data-note="研究火箭着陆时的制导与控制。" data-note-en="Study guidance and control for rocket landing." href="roadmap.html?id=roadmap-depth-rocket-landing" data-route-extra hidden="until-found">火箭回收控制<span class="route-en">（Rocket Landing）</span></a>
               <a class="btn-secondary" data-group="control" data-note="根据输出力矩需求设计电机。" data-note-en="Connect torque requirements to motor design." href="roadmap.html?id=roadmap-depth-torque-motor-design" data-route-extra hidden="until-found">力矩电机设计<span class="route-en">（Torque Motor Design）</span></a>
               <a class="btn-secondary" data-group="control" data-note="了解如何用经典控制方法保持机器人运动稳定。" data-note-en="Explore classical methods for stabilizing robot motion." data-preview href="roadmap.html?id=roadmap-depth-classical-control" data-route-extra hidden="until-found">传统控制<span class="route-en">（Classical Control）</span></a>
               <a class="btn-secondary" data-group="control" data-note="了解人形机器人的硬件组成。" data-note-en="Explore the hardware that makes up a humanoid robot." href="roadmap.html?id=roadmap-depth-humanoid-hardware-design" data-route-extra hidden="until-found">整机硬件<span class="route-en">（Humanoid Hardware）</span></a>
               <a class="btn-secondary" data-group="sim" data-note="为机器人建模，构建对应的数字孪生系统。" data-note-en="Build robot models and their digital twins." href="roadmap.html?id=roadmap-depth-robot-modeling-digital-twin" data-route-extra hidden="until-found">机器人建模与数字孪生<span class="route-en">（Robot Modeling &amp; Digital Twin）</span></a>
+              <a class="btn-secondary" data-group="sim" data-note="检查控制时限、指令过期、保护接管与版本回退。" data-note-en="Test deadlines, stale commands, protective takeover and rollback." href="roadmap.html?id=roadmap-depth-realtime-systems" data-route-extra hidden="until-found">机器人实时系统与部署工程<span class="route-en">（Real-Time Systems and Deployment）</span></a>
               <a class="btn-secondary" data-group="control" data-note="了解控制器如何让机器人满足安全约束。" data-note-en="Learn how controllers enforce safety constraints." data-preview href="roadmap.html?id=roadmap-depth-safe-control" data-route-extra hidden="until-found">安全控制<span class="route-en">（Safe Control）</span></a>
               <a class="btn-secondary" data-group="model" data-note="研究学习系统如何通过反复自我改进提升能力。" data-note-en="Study recursive self-improvement in learning systems." href="roadmap.html?id=roadmap-depth-rsi" data-route-extra hidden="until-found">递归自我改进<span class="route-en">（RSI）</span></a>
               <a class="btn-secondary" data-group="task" data-note="在操作过程中控制机器人与物体之间的接触力。" data-note-en="Control contact forces during manipulation." data-preview href="roadmap.html?id=roadmap-depth-contact-manipulation" data-route-extra hidden="until-found">接触操作<span class="route-en">（Contact Manipulation）</span></a>
@@ -258,7 +261,7 @@
               <a class="btn-secondary" data-group="model" data-note="了解世界模型如何将预测与动作决策联系起来。" data-note-en="Explore how world models connect predictions and actions." data-preview href="roadmap.html?id=roadmap-depth-wam">世界-动作模型<span class="route-en">（WAM）</span></a>
             </div>
             <p class="home-card-search-empty" id="homeRouteSearchEmpty" hidden data-home-copy>未找到匹配的纵深路线</p>
-            <button type="button" id="homeRouteToggle" class="home-entry-link home-route-toggle" aria-expanded="false" aria-controls="homeRouteLinks" data-home-copy>展开全部 35 条纵深路线 ↓</button>
+            <button type="button" id="homeRouteToggle" class="home-entry-link home-route-toggle" aria-expanded="false" aria-controls="homeRouteLinks" data-home-copy>展开全部 38 条纵深路线 ↓</button>
           </div>
           <div class="card home-entry-card home-entry-card-more" id="home-org-routes">
             <div class="home-entry-card-head">

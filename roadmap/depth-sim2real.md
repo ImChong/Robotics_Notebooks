@@ -220,6 +220,8 @@ python3 examples/roadmap/run.py --replay runs/roadmap/failure.json
 
 **带回 [M08](motion-control.md#module-m08)。** 交一份能单独复跑的失败清单和三组对照，标明 [M03 观测](motion-control.md#module-m03)与 [M05 控制器](motion-control.md#module-m05)或 [M07 策略](motion-control.md#module-m07)各自的版本。这个 T3 练习只验证模拟的采样延迟。上表的断流、接管与重新授权仍需逐项测试，未接入的目标板、驱动和整机均标为待验证。
 
+**再验证版本回退。** 复跑[实时系统的故障实验](depth-realtime-systems.md#lab-n3)。筛选 `runs/roadmap/n3/events.csv` 的 `scenario=rollback`，按 `t_ms` 还原 v2 异常、保护接管、回退至 v1、显式授权和首个放行包。核查回退本身不会交还控制权，旧版本残包不得执行。对照 `timing.csv` 的 `response_ms` 和 `age_ms`，分开报告按时响应与观测过期。该记录来自虚拟时钟，仅覆盖软件逻辑，不能填写目标设备的时延栏。
+
 ### 推荐读什么
 - [Xbotics-Embodied-Guide](../wiki/entities/xbotics-embodied-guide.md) — 起步导航：从仿真学习与 LeRobot 示例定位 Sim2Real 方向；并非独立部署框架，逐项落地仍用下列工程检查单
 - [Query：Sim2Real Checklist](../wiki/queries/sim2real-checklist.md) — 完整工程清单（含 3 分钟快速版）
