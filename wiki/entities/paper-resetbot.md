@@ -41,6 +41,7 @@ related:
 | 机构 | 卡内基梅隆大学、多伦多大学、华盛顿大学 |
 | 作者 | Yifan Lin、Bowen Li、Ziyong Ma、Patrick Yin、Wenshan Wang、Sebastian Scherer |
 | 版本 | [arXiv:2612.31359v1](https://arxiv.org/abs/2612.31359v1) |
+| 作者补充材料 | [第一作者项目列表](https://www.yifanl.com/) · [直接视频预览](https://www.yifanl.com/res/videos/agentic-reset-synthesis.mp4)；预览未逐帧核验，不是代码发布。 |
 | 论文标注的项目入口 | [原始链接](https://www.yifanl.com/ResetBot/)，2026-12-22 复查为 HTTP 404，未取到正文 |
 
 ## 核心原理
