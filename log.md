@@ -613,6 +613,8 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-22] ingest | 复核 #4823 待办中的 43 页，按论文、厂商文档和固定源码补足原文依据与复现实验条件，区分撤回版本、项目页和软件发布。其余 76 项保留缺项，详见 docs/checklists/node-health-4823-2026-12-22.md。
+
 ## [2026-12-22] ingest | 当日机器人热榜：运行时、双目建图与人形重置
 
 - 建立 Native-RUA、SceneFields、AuroRUA、Continual RUA 与 ResetBot 的独立论文详情和原文归档。
