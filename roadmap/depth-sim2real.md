@@ -36,7 +36,7 @@ flowchart LR
 - 已有轨迹日志时，从 [Stage 4 的单次失败复跑](#lab-d23)开始，先确认能复现相同故障，再换模型或重训。
 
 **和主路线的关系：**
-- 本路线展开[主路线 L6](motion-control.md#l6-sim2real-chain)。掌握 L3 的反馈基础后，带上 L4 的模型控制器、L5.2 的行走策略或同等可运行的仿真基线即可切入。
+- 本路线展开[主路线 L6](motion-control.md#l6-sim2real-chain)。按 [M08 的先修表](motion-control.md#module-map)核对 M03 观测来源与时间戳、M04 关节反馈与限幅，再带上 L4 的模型控制器、L5.2 的行走策略或同等可运行的仿真基线。已有项目可直接用原日志核对这两项。
 - Stage 1 执行器对齐与 [力矩电机设计纵深](depth-torque-motor-design.md) 共享电机模型知识；Stage 3 与 [感知越障纵深](depth-perceptive-locomotion.md) 共享"感知进策略"的工程栈
 - 若目标是"部署后继续在真机上学"，走完 Stage 5 方向 A 后接 [真机安全 RL 微调](../wiki/concepts/safe-real-world-rl-fine-tuning.md) 的三条路径展开
 
