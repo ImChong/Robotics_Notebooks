@@ -144,6 +144,7 @@ flowchart LR
 - [ARDY](./ardy.md) — 交互式自回归扩散姊妹（实时流式文本 + 长时域约束）
 - [GenTrack](./paper-gentrack.md) — 附录把 KIMODO-G1 当 robot-native 源对照；执行成功高、TMR 偏低
 - [CoRe v0.1.0](paper-core.md) — 官方消费 Kimodo SOMA77 `.npz`，接触精炼到 11 台人形
+- [Kimodo Qwen Adapter](./kimodo-qwen-adapter.md) — 社区 Qwen3-0.6B 文本编码器适配、4 位权重量化与 SOMA77→GLB 烘焙；常驻显存不等于峰值
 - [kimodo.cpp](./kimodo-cpp.md) — LocalAI 的 C++/GGML 本地推理（SOMA/G1 GGUF；约束输入未移植）
 - [motion-bricks.cpp](./motion-bricks-cpp.md) — MotionBricks C++/GGML 运行时；Demo 可接 Kimodo 动画 + SONIC
 
