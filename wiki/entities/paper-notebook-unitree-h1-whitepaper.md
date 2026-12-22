@@ -1,13 +1,16 @@
 ---
 type: entity
-tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, unitree]
+project_id: notebook-unitree-h1-whitepaper
+project: https://www.unitree.com/h1/
+tags: [paper, humanoid-paper-notebooks, unitree]
 status: complete
-updated: 2026-12-10
-venue: "Unitree Robotics (whitepaper)"
+updated: 2026-12-22
+venue: "Unitree Robotics · H1 / H1-2 技术规格"
 code: "https://github.com/unitreerobotics/unitree_sdk2"
-summary: "Unitree H1 是全球首款能够完成原地后空翻的全尺寸电驱动人形机器人，凭借自研的高扭矩密度电机和强大的计算能力，成为了具身智能科研领域的\"国民级\"硬件平台。"
+summary: "宇树 H1 与 H1-2 的质量、腿臂自由度和踝关节接口不同。按原笔记所引厂商双栏规格与 SDK2 示例核查复现前提。"
 original: ../../sources/papers/humanoid_pnb_unitree-h1-whitepaper.md
 sources:
+  - ../../sources/repos/unitree_sdk2.md
   - ../../sources/papers/humanoid_pnb_unitree-h1-whitepaper.md
 related:
   - ../overview/paper-notebook-category-12-hardware-design.md
@@ -16,74 +19,93 @@ related:
 
 # Unitree H1 Humanoid Robot Whitepaper & Specifications
 
-**Unitree H1 Humanoid Robot Whitepaper & Specifications** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：12_Hardware_Design）。本页为 **清单索引实体**，链向深读笔记与原始论文；详细机制待从笔记消化后补充。
-
 ## 一句话定义
 
-Unitree H1 是全球首款能够完成原地后空翻的全尺寸电驱动人形机器人，凭借自研的高扭矩密度电机和强大的计算能力，成为了具身智能科研领域的"国民级"硬件平台。
+这份硬件笔记对照宇树 H1 和 H1-2 的厂商规格，说明换机型时为什么要重查动作维数、质量和关节映射。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
-| RL | Reinforcement Learning | 通过与环境交互最大化长期回报来学习策略 |
-| WBC | Whole-Body Control | 协调全身关节满足多任务/约束的控制基础设施 |
-| Sim2Real | Simulation to Real | 把仿真中学到的策略迁移落地真机的工程主线 |
+| DoF | Degree of Freedom | 机构可独立运动的维数 |
+| SDK | Software Development Kit | 机器人开发接口与示例 |
+| PR | Pitch and Roll | 脚踝俯仰与横滚的等效串联坐标 |
+| FSM | Finite State Machine | 机器人当前运行状态的表示 |
 
 ## 为什么重要
 
-- 列入 Paper Notebooks 策展清单，便于与全库 [机器人学习论文笔记总索引](../overview/humanoid-paper-notebooks-index.md) 及分类父节点交叉检索。
-- 深读笔记提供比摘要更贴近实现的阅读路径，适合作为后续 ingest 深化起点。
+同样标注 H1 系列，H1-2 每腿多一个踝部自由度、每臂多三个腕部自由度。仅凭相同的膝关节峰值扭矩，无法判断同一套控制策略是否适配。
 
 ## 核心机制
 
-Unitree H1 是全球首款能够完成原地后空翻的全尺寸电驱动人形机器人，凭借自研的高扭矩密度电机和强大的计算能力，成为了具身智能科研领域的"国民级"硬件平台。
+| 厂商参数 | H1 | H1-2 |
+|---|---:|---:|
+| 质量 | 约 47 kg | 约 70 kg |
+| 单腿 / 单臂自由度 | 5 / 4 | 6 / 7 |
+| 膝关节极限扭矩 | 约 360 N·m | 约 360 N·m |
+| 标示移动速度 | 3.3 m/s | 低于 2 m/s |
+| 电池能量 | 864 Wh | 864 Wh |
+
+以 H1-2 脚踝为例，模型使用俯仰和横滚坐标，电机实际驱动的是并联机构的 A、B 关节。SDK2 说明的 PR 模式由机端完成转换。
 
 ```mermaid
 flowchart LR
-    A["输入观测/条件信号"] --> B["核心建模与策略/估计模块"]
-    B --> C["输出控制动作/状态估计"]
+  P["俯仰与横滚目标、前馈力矩和增益"] --> I["H1-2 的 PR 接口"]
+  I --> K["机端运动学与动力学转换"]
+  K --> AB["A、B 两个驱动关节"]
+  AB --> J["并联踝运动"]
+  J --> Q["俯仰与横滚测量值"]
+  Q --> E["与期望轨迹对照"]
+  P --> E
 ```
 
 ## 工程实践
 
-### 源码运行时序图
+先核对机器人型号、关节名称和顺序，再核对仿真模型的关节坐标与机端工作模式。厂商列出的标准计算配置为 i5 与 i7，Orin NX 属选配，复现实验需注明实机配置。
 
-**不适用**：主参考资料受付费墙或访问限制无法获取完整全文/源码入口，暂未核实公开可运行代码。
+## 源码运行时序图
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 分类 | 12_Hardware_Design |
-| 深读笔记 | <https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/12_Hardware_Design/Unitree_H1_Whitepaper/Unitree_H1_Whitepaper.html> |
+下面单独追踪 **H1 高层状态查询**。它与上图的 H1-2 低层踝关节接口分属不同示例。官方 SDK2 的 `example/h1/CMakeLists.txt` 将 `h1_loco_client_example.cpp` 编译为 `h1_loco_client`。
 
 ```mermaid
-flowchart LR
-  HW["自研高扭矩密度电机 + 机载算力<br/>(12_Hardware_Design 清单入口)"] --> H1["Unitree H1 全尺寸电驱人形平台<br/>(可完成原地后空翻)"]
-  H1 --> SDK["unitree_sdk2 控制与状态接口"]
-  SDK --> TASK["人形运动控制与控制系统架构研究"]
+sequenceDiagram
+  participant M as h1_loco_client 的 main
+  participant C as ChannelFactory
+  participant L as h1::LocoClient
+  participant S as 运动服务
+  M->>C: Init(0, network_interface)
+  M->>L: Init() 注册接口，SetTimeout(10.f)
+  opt 参数中包含 get_fsm_id
+    M->>L: GetFsmId(fsm_id)
+    L->>S: Call(ROBOT_API_ID_LOCO_GET_FSM_ID)
+    S-->>L: 返回码与数据
+    L->>L: FromJsonString 解析整数
+    L-->>M: 写入 fsm_id，返回调用结果
+    M->>M: 打印 fsm_id
+  end
 ```
+
+示例直接打印编号。集成时还要核对调用返回码及数据有效性。本次只做源码核对，未连接真机。
 
 ## 实验与评测
 
-- 本页为 **策展清单索引** 摘要；量化 benchmark、消融与实机指标以 **深读笔记与论文 PDF** 为准（链接见 [参考来源](#参考来源)）。
+SDK2 的 H1-2 踝关节说明展示了悬挂状态下的正弦轨迹跟踪，比较左右踝的期望与实测角度。它没有报告负重行走的跟踪误差。上表移动速度也没有统一赛道和负载的对照协议。
 
 ## 结论
 
-**H1 的分量不在单项参数，而在于它把「能做原地后空翻的全尺寸电驱人形」变成了研究者买得到、跑得动的标准硬件底座——它是平台实体，不是算法贡献。**
+迁移 H1 系列策略前，应先把关节模型和接口与目标机型逐项对齐。
 
-- 起作用的是 **自研高扭矩密度电机 + 较强机载算力** 这一组合：前者支撑后空翻这类高爆发全身动作，后者让它能承载具身智能的在机实验，这也是它成为科研「国民级」平台的直接原因。
-- 引用边界：本页归入 12_Hardware_Design，合适的用法是作为实验本体与硬件前提（配套 SDK 入口见 frontmatter `code` 字段），而不是当成方法论工作来对比。
-- 本页仍是 **清单索引实体**：具体规格数字、量化指标与详细机制未展开，须以深读笔记与白皮书原文为准。
+- 以腿、臂和腰的关节名核查动作维数，另记末端选件。
+- 对并联踝先确认接口使用的坐标系，再比较跟踪误差。
+- 电池容量只给出能量，估算续航还需实测任务功耗。
 
 ## 与其他工作对比
 
-- 与 [paper-notebook-category-12-hardware-design](../overview/paper-notebook-category-12-hardware-design.md)、[humanoid-paper-notebooks-index](../overview/humanoid-paper-notebooks-index.md) 等相关工作形成互补，适用于对比算法假设、输入模态与工程落地条件。
+比较使用不同本体的运动论文时，分别记录是否使用外部定位、机载感知与附加计算设备。接口细节见 [Unitree SDK2](./unitree-sdk2.md)。
 
 ## 局限
 
-- **主要边界：** 一手全文因撤稿或访问受限暂未取得，部分实现细节待后续补全。
+“Whitepaper”是上游笔记标题的一部分。笔记注明依据厂商产品页整理，未查到另发的同题白皮书。此处按原笔记引用的规格表核对，保留原节点和标题。
 
 ## 关联页面
 
@@ -94,9 +116,10 @@ flowchart LR
 
 ## 参考来源
 
-- [humanoid_pnb_unitree-h1-whitepaper.md](../../sources/papers/humanoid_pnb_unitree-h1-whitepaper.md)
-- 深读笔记：<https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/12_Hardware_Design/Unitree_H1_Whitepaper/Unitree_H1_Whitepaper.html>
+- [规格与版本归档](../../sources/papers/humanoid_pnb_unitree-h1-whitepaper.md) · [宇树双机型参数表](https://www.unitree.com/h1/)（2026-12-22）
+- [原笔记存档](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/ecaea22b9df92b15818b2ad3a282c532100cb264/papers/_archived/12_Hardware_Design/Unitree_H1_Whitepaper/Unitree_H1_Whitepaper.md) · [SDK2 归档](../../sources/repos/unitree_sdk2.md)
+- [高层客户端入口](https://github.com/unitreerobotics/unitree_sdk2/blob/e4b2c08b3e03d89a43cd776f5bb0f5739c8d9b97/example/h1/high_level/h1_loco_client_example.cpp) · [GetFsmId 实现](https://github.com/unitreerobotics/unitree_sdk2/blob/e4b2c08b3e03d89a43cd776f5bb0f5739c8d9b97/include/unitree/robot/h1/loco/h1_loco_client.hpp#L42-L52)
 
 ## 推荐继续阅读
 
-- [机器人论文阅读笔记：Unitree H1 Humanoid Robot Whitepaper & Specifications](https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/12_Hardware_Design/Unitree_H1_Whitepaper/Unitree_H1_Whitepaper.html)
+- [H1-2 并联踝控制与跟踪试验](https://github.com/unitreerobotics/unitree_sdk2/blob/e4b2c08b3e03d89a43cd776f5bb0f5739c8d9b97/example/h1/README_zh.md)

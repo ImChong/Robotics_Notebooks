@@ -7,14 +7,16 @@ tags:
   - continual-learning
   - robotics
 status: complete
-updated: 2026-11-05
+updated: 2026-12-22
 project_id: self-evolving-wam-futuring
 project: https://m.futuringrobot.com/feasibility-report
-venue: "Futuring Robot Technical Report (web, undated)"
+venue: "Futuring Robot Technical Report (October 2026)"
 related:
   - ../concepts/world-action-models.md
   - ../tasks/manipulation.md
   - ../methods/vla.md
+original:
+  - ../../sources/sites/futuring-self-evolving-wam-report.md
 sources:
   - ../../sources/sites/futuring-self-evolving-wam-report.md
 summary: "Self-Evolving WAM：未来不远将视频与动作联合生成、Stored-K 交互记录和有限配置的训练反馈结合，用于家庭操作。"
@@ -36,6 +38,10 @@ summary: "Self-Evolving WAM：未来不远将视频与动作联合生成、Store
 | RSI | Recursive Self-Improvement | 通过训练反馈调整有限学习策略 |
 | MoE | Mixture of Experts | 按技能组织的专家混合结构 |
 | STOP | Self-Taught Optimizer | 递归自改进代码生成方法，报告引为 RSI 思路来源之一 |
+
+## 为什么重要
+
+机器人每次提出四条候选，却只执行其中一条的开头。要把这次交互用于下一轮训练，就要知道哪些预测真的接受了检验。Stored-K 同时记录选择过程和实际执行范围，便于把规划错误、执行偏差和缺失数据分开。
 
 ## 流程总览
 
@@ -63,6 +69,12 @@ flowchart TB
 - **Stored-K：** 保存各候选的预测、评分、选择及实际执行记录。真实监督只覆盖动作对应且观测有效的执行窗口；未执行候选不能直接继承选中动作的结果。
 - **有限自改进：** Evolution Judge 根据误差、覆盖、候选分歧及冗余选择有效经验；Training Agent 比较有限配置的采样与损失权重。各分支共用起始模型、冻结经验池、预算和每轮固定的独立评估器；配置选择与模型上线分别验收。报告中的 RSI 限于这个有限配置空间。
 
+## 工程实践
+
+1. 把候选编号、选中编号、动作提交时间、实际执行窗口和有效观测掩码放进同一条记录。抓取中途接管时，在接管点切断自主执行标签。
+2. 按图 3 核查技能条件的输入位置。冻结的 AVLA 直接给动作流提供特征，视频流通过共享注意力间接接收信息。
+3. 复盘时分别统计未通过约束、推理结果过期和执行后未完成。对比训练分支时固定起始模型、经验池、预算与评估器。
+
 ## 数据与评测
 
 报告称训练使用超过 **10,000 小时**自有第一人称视频和 **30,000 小时** F1/F2 交互数据。无动作标签的视频提供视觉监督；失败片段可用于世界预测及风险学习，但不作为正向动作示范。
@@ -75,6 +87,10 @@ flowchart TB
 | 辣椒炒肉 | 38.2% | 68.9% |
 
 口径为整次演示的自主完整成功率；接管后完成不计成功，超时与失败留在分母。报告固定 K=4，30 轮指外循环尝试次数，拒绝的更新也计入。
+
+## 局限
+
+表 3 按六类能力列出 21 个子任务。表 4 的分母是每项完整演示的有效尝试数。两张表不能合成 21 条独立成功率，也无法据此计算每个阶段的失败概率。训练数据为自有数据，未见可下载的逐次试验记录。
 
 ## 与其他工作对比
 
@@ -95,7 +111,7 @@ flowchart TB
 
 ## 源码运行时序图
 
-不适用：截至 2026-11-05，官方报告页未列出可运行实现或权重入口，无法核实实际调用关系。
+不适用：截至 2026-12-22，官方报告页未列出可运行实现或权重入口，无法核实实际调用关系。
 
 ## 关联页面
 
@@ -105,6 +121,7 @@ flowchart TB
 
 ## 参考来源
 
+- [Futuring Robot 英文原文](https://m.futuringrobot.com/feasibility-report)（2026 年 10 月，图 3、表 2–4）
 - [Self-Evolving WAM 官方技术报告归档](../../sources/sites/futuring-self-evolving-wam-report.md)
 
 ## 推荐继续阅读

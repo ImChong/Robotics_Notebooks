@@ -2,7 +2,7 @@
 type: overview
 tags: [humanoid, mimic, deepmimic, amp, motion-prior, imitation-learning, survey, locomotion]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-22
 related:
   - ../methods/deepmimic.md
   - ../methods/amp-reward.md
@@ -11,18 +11,33 @@ related:
   - ./humanoid-motion-cerebellum-technology-map.md
   - ./humanoid-rl-motion-control-body-system-stack.md
   - ../comparisons/amp-add-smp-motion-prior-variants.md
+original:
+  - ../../sources/papers/deepmimic_reading_arxiv_1804_02717_dm1.md
+  - ../../sources/papers/amp.md
+  - ../../sources/papers/ase_arxiv_2205_01906.md
+  - ../../sources/papers/bfm_awesome_calm_siggraph_2024.md
+  - ../../sources/papers/bfm_awesome_phc_arxiv_2305_06456.md
+  - ../../sources/papers/bfm_awesome_maskedmimic_tog_2024.md
+  - ../../sources/papers/beyondmimic_reading_arxiv_2508_08241.md
 sources:
+  - ../../sources/papers/deepmimic_reading_arxiv_1804_02717_dm1.md
+  - ../../sources/papers/amp.md
+  - ../../sources/papers/ase_arxiv_2205_01906.md
+  - ../../sources/papers/bfm_awesome_calm_siggraph_2024.md
+  - ../../sources/papers/bfm_awesome_phc_arxiv_2305_06456.md
+  - ../../sources/papers/bfm_awesome_maskedmimic_tog_2024.md
+  - ../../sources/papers/beyondmimic_reading_arxiv_2508_08241.md
   - ../../sources/blogs/wechat_pinkrobot_mimic_evolution_deepmimic_beyondmimic_2026-09-15.md
-summary: "依据 PinkRobot 万字综述，把 DeepMimic→BeyondMimic 整理为「能力演进图」：动作先验表达、示范数据→控制信号、技能组合三条轴；PHC 与 CALM 并行、BeyondMimic 重回高保真 tracking+扩散组合。"
+summary: "对照七项动作模仿研究，按逐帧跟踪、风格先验、技能指定、恢复与部分动作补全区分控制目标。"
 ---
 
 # Mimic 控制演进：DeepMimic → BeyondMimic
 
-> **本页定位**：为 [PinkRobot · Mimic 整体演进](https://mp.weixin.qq.com/s/SEBbND3AJiPU-8hrw2aiBw) 提供 **按问题线索组织的阅读坐标**；与 [AMP 运动先验专题](./humanoid-amp-motion-prior-survey.md)（19 篇横向展开）互补——本篇纵穿 **七代方法主线** 与 **并行分支** 关系。
+> **本页定位**：为 [PinkRobot · Mimic 整体演进](https://mp.weixin.qq.com/s/SEBbND3AJiPU-8hrw2aiBw) 提供 **按问题线索组织的阅读坐标**；与 [AMP 运动先验专题](./humanoid-amp-motion-prior-survey.md)（19 篇横向展开）互补——本篇纵穿 **七种方法** 与 **并行分支** 关系。
 
-## 一句话观点
+## 一句话定义
 
-物理角色与人形 mimic 的主线不是「把 PPO 换得更复杂」，而是不断改写 **动作先验如何表达**、**示范如何变成控制信号**、以及 **训练后如何组合技能**——从 DeepMimic 的显式 tracking，到 BeyondMimic 的高保真 tracking 教师 + 测试时扩散引导。
+动作模仿可以让控制器追踪指定轨迹、匹配动作分布，或补全只指定了少数关节和时刻的动作。区别在于执行时还要提供哪些参考信息。
 
 ## 英文缩写速查
 
@@ -36,6 +51,10 @@ summary: "依据 PinkRobot 万字综述，把 DeepMimic→BeyondMimic 整理为�
 | CVAE | Conditional Variational Autoencoder | MaskedMimic 的运动补全生成骨干 |
 | RL | Reinforcement Learning | 与先验/跟踪奖励联合优化的训练范式 |
 
+## 为什么重要
+
+只要求走得自然时，许多步态都可接受。若还要求右手在某一帧触及目标，仅靠风格相似度无法判定成功。
+
 ## 四个长期矛盾
 
 | 矛盾 | 典型症状 | 演进回应 |
@@ -45,7 +64,7 @@ summary: "依据 PinkRobot 万字综述，把 DeepMimic→BeyondMimic 整理为�
 | 多样性 vs 可控性 | 会动但指定不了「哪一种」 | CALM 条件 latent、BeyondMimic guidance |
 | 训练覆盖 vs 未见任务组合 | 训练见过走跑踢仍不会边移边避 | ASE 嵌入、MaskedMimic 补全、扩散组合 |
 
-## 能力演进总览
+## 流程总览
 
 > **读图注意：** 下图是 **能力演进图**，不是严格软件继承链。PHC（2023）与 CALM（2023）**并行**；MaskedMimic 沿「统一控制接口」；BeyondMimic 把 **高保真 tracking** 与 **生成式轨迹分布** 重新结合。
 
@@ -77,7 +96,7 @@ flowchart TB
 | 2024 | MaskedMimic | 多控制模态统一 | 掩码 inpainting + C-VAE | [paper-bfm-17-maskedmimic](../entities/paper-bfm-17-maskedmimic.md) |
 | 2026 | BeyondMimic | 真机 tracking + 未见组合 | RL tracking + 潜扩散 + guidance | [beyondmimic](../methods/beyondmimic.md) |
 
-## 各代机制要点（一页记忆）
+## 核心机制
 
 ### DeepMimic：范式奠基
 
@@ -109,7 +128,15 @@ flowchart TB
 - 阶段 ①：锚点相对跟踪 + 极简 reward + 失败率采样，批量学高动态技能。
 - 阶段 ②：蒸馏进潜空间扩散；测试时 **classifier guidance** 做航点、摇杆、关键帧与避障等零样本任务。
 
-## 与其他页面的关系
+## 工程实践
+
+用同一段示范做三组对照。保留完整轨迹时看逐帧关节误差，只给手腕关键帧时看指定时刻的到达误差，加入推扰时记录恢复时间和是否需要重置。三组分别对应跟踪、补全和恢复能力。
+
+## 局限
+
+PHC 的持续跟踪、AMP 的动作风格与 BeyondMimic 的实机任务使用不同的测试条件。比较方法时应同时标明参考信息、是否允许重置、仿真或真机，以及测试动作是否在训练中出现。
+
+## 关联页面
 
 - **横向展开 AMP 19 篇：** [humanoid-amp-motion-prior-survey](./humanoid-amp-motion-prior-survey.md)
 - **身体系统栈八层：** [humanoid-rl-motion-control-body-system-stack](./humanoid-rl-motion-control-body-system-stack.md)
@@ -123,6 +150,10 @@ flowchart TB
 - [HybridRobotics/whole_body_tracking](https://github.com/HybridRobotics/whole_body_tracking)
 
 ## 参考来源
+
+公众号提供选题线索。下列一手材料有独立通读记录，按各自版本核对机制和实验。
+
+[DeepMimic](../../sources/papers/deepmimic_reading_arxiv_1804_02717_dm1.md) · [AMP](../../sources/papers/amp.md) · [ASE](../../sources/papers/ase_arxiv_2205_01906.md) · [CALM](../../sources/papers/bfm_awesome_calm_siggraph_2024.md) · [PHC](../../sources/papers/bfm_awesome_phc_arxiv_2305_06456.md) · [MaskedMimic](../../sources/papers/bfm_awesome_maskedmimic_tog_2024.md) · [BeyondMimic](../../sources/papers/beyondmimic_reading_arxiv_2508_08241.md)
 
 - [PinkRobot · Mimic 整体演进](../../sources/blogs/wechat_pinkrobot_mimic_evolution_deepmimic_beyondmimic_2026-09-15.md)
 - [具身智能研究室 · AMP 专题](../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md)

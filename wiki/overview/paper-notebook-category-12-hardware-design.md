@@ -2,7 +2,7 @@
 type: overview
 tags: [humanoid-paper-notebooks, paper-index, overview]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-22
 related:
   - ./humanoid-paper-notebooks-index.md
 summary: "Paper Notebooks 分类 12：硬件设计（39 篇深读笔记索引）。"
@@ -102,7 +102,7 @@ flowchart TD
 - [The MIT Humanoid Robot](../entities/paper-notebook-the-mit-humanoid-robot-design-motion-planning-an.md) — 待深读
 - [ToddlerBot](../entities/paper-loco-manip-161-141-toddlerbot.md) — 见 wiki 实体页
 - [Toward Humanoid Brain-Body Co-design](../entities/paper-notebook-toward-humanoid-brain-body-co-design-joint-optim.md) — 待深读
-- [Unitree H1 Humanoid Robot Whitepaper & Specifications](../entities/paper-notebook-unitree-h1-whitepaper.md) — [深读笔记](https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/12_Hardware_Design/Unitree_H1_Whitepaper/Unitree_H1_Whitepaper.html)
+- [Unitree H1 Humanoid Robot Whitepaper & Specifications](../entities/paper-notebook-unitree-h1-whitepaper.md) — [归档笔记](https://github.com/ImChong/Robot_Learning_Paper_Notebooks/blob/ecaea22b9df92b15818b2ad3a282c532100cb264/papers/_archived/12_Hardware_Design/Unitree_H1_Whitepaper/Unitree_H1_Whitepaper.md) 对照[宇树 H1 与 H1-2 的公开规格](https://www.unitree.com/h1/)。Whitepaper 沿用笔记标题，未确认另有独立白皮书。
 - [X2-N](../tasks/hybrid-locomotion.md) — 见 wiki 实体页
 - [Zeroth Bot](../entities/paper-notebook-zeroth-bot-https-github-com-zeroth-robotics-zero.md) — 待深读
 - [iRonCub 3](../entities/paper-notebook-ironcub-3-the-jet-powered-flying-humanoid-robot.md) — 待深读

@@ -2,7 +2,7 @@
 type: overview
 tags: [vla, vision-language-action, survey, rt2, pi0, helix, gr00t, action-chunking, hierarchical-control, pinkrobot]
 status: complete
-updated: 2026-09-28
+updated: 2026-12-22
 related:
   - ../methods/vla.md
   - ../comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md
@@ -23,19 +23,35 @@ related:
   - ../entities/figure-ai.md
   - ../concepts/embodied-three-layer-control-architecture.md
   - ../concepts/foundation-policy.md
+original:
+  - ../../sources/papers/rt_1_arxiv_2212_06817.md
+  - ../../sources/papers/rt2_vla_reading_arxiv_2307_15818.md
+  - ../../sources/papers/openvla_reading_arxiv_2406_09246.md
+  - ../../sources/papers/pi0_arxiv_2410_24164.md
+  - ../../sources/papers/pi05_reading_arxiv_2504_16054.md
+  - ../../sources/papers/gr00t_n1_arxiv_2503_14734.md
+  - ../../sources/papers/fast_action_tokenization_arxiv_2501_09747.md
+  - ../../sources/blogs/figure_ai_helix_25_zero_shot_30_home_generalization.md
 sources:
+  - ../../sources/papers/rt_1_arxiv_2212_06817.md
+  - ../../sources/papers/rt2_vla_reading_arxiv_2307_15818.md
+  - ../../sources/papers/openvla_reading_arxiv_2406_09246.md
+  - ../../sources/papers/pi0_arxiv_2410_24164.md
+  - ../../sources/papers/pi05_reading_arxiv_2504_16054.md
+  - ../../sources/papers/gr00t_n1_arxiv_2503_14734.md
+  - ../../sources/papers/fast_action_tokenization_arxiv_2501_09747.md
   - ../../sources/blogs/wechat_pinkrobot_vla_evolution_hierarchical_2026-09-17.md
   - ../../sources/blogs/figure_ai_helix_25_zero_shot_30_home_generalization.md
-summary: "依据 PinkRobot 万字综述，把 VLA 主线整理为三次结构迁移（动作 token → 连续 Action Expert → 多时间尺度层级）与六代代表性工作；附动作表示机制对照与 System 2/1/0 频率分工。"
+summary: "从动作表示、语义更新与控制执行三个角度比较 RT-1、RT-2、OpenVLA、π 系列、GR00T N1 和 Helix。"
 ---
 
 # VLA 演进：从动作 Token 到分层具身智能体
 
 > **本页定位**：为 [PinkRobot · VLA 演进综述](https://mp.weixin.qq.com/s/w2QP2RXmpA5juqUjyd0tsQ) 提供 **按问题线索组织的阅读坐标**；算法与实体细节以 [VLA 方法页](../methods/vla.md)、[RT-2](../entities/paper-rt-2.md)、[π₀](../entities/paper-pi0.md) 等专页为准。与 [Mimic 控制演进](./mimic-control-evolution-lineage.md)、[深度 RL Off/On-policy 演进](./deep-rl-off-on-policy-evolution.md) 同属 PinkRobot 系列纵览。
 
-## 一句话观点
+## 一句话定义
 
-VLA 的真正演进不是「VLM 越来越大」，而是 **语义主干与动作生成逐步解耦**，并重新发现 **多时间尺度分层**（慢语义 → 快 chunk → 更快全身稳定）；2026 年前沿把 **记忆、经验后训练与 steering** 纳入完整具身智能体闭环。
+视觉语言动作模型（VLA）把图像和语言指令转换成机器人动作。模型可以逐项生成离散动作符号，也可以用独立动作模块一次生成一段连续轨迹。
 
 ## 英文缩写速查
 
@@ -49,30 +65,21 @@ VLA 的真正演进不是「VLM 越来越大」，而是 **语义主干与动作
 | RECAP | RL with Experience and Corrections via Advantage-conditioned Policies | π\*₀.₆ 经验驱动后训练框架 |
 | WBC | Whole-Body Control | 全身低层协调与平衡控制 |
 
-## 三次结构迁移
+## 为什么重要
+
+一次生成更多动作可以减少推理调用，但机器人执行这段动作期间，物体位置可能已经变化。比较动作表示时，要同时看动作何时开始执行、何时能采纳新观测。
+
+## 核心机制
 
 ```mermaid
 flowchart LR
-  subgraph p1 ["阶段① 动作语言化"]
-    RT1["RT-1"]
-    RT2["RT-2"]
-    OV["OpenVLA"]
-    RT1 --> RT2 --> OV
-  end
-  subgraph p2 ["阶段② 连续与专家"]
-    ACT["ACT / Diffusion Policy"]
-    PI0["π₀ Flow Expert"]
-    FAST["FAST / OFT"]
-    ACT --> PI0 --> FAST
-  end
-  subgraph p3 ["阶段③ 多时间尺度"]
-    HX["Helix / Helix 02"]
-    H25["Helix 2.5 · Index 零样本家庭"]
-    GR["GR00T N1.7"]
-    PI07["π₀.7 / MEM / RLT"]
-    HX --> H25 --> GR --> PI07
-  end
-  p1 --> p2 --> p3
+  IN["图像与任务指令"] --> V["语义与视觉特征"]
+  V --> D["离散动作符号，如 RT-2"]
+  D --> A["解码到机器人动作空间"]
+  V --> C["连续动作模块，如 π₀"]
+  C --> A
+  A --> L["按本体控制周期执行"]
+  L -->|接收新观测| IN
 ```
 
 | 迁移 | 核心问题 | 典型解法 |
@@ -87,7 +94,7 @@ flowchart LR
 |------|------|------|------|
 | 单体自回归 | 统一 Transformer | 离散 token 自回归 | RT-2、OpenVLA |
 | VLM + Action Expert | 冻结/部分冻结 VLM | Flow/Diffusion chunk | π₀、CogACT、GR00T N1 |
-| 分层双/三系统 | 7–9 Hz VLM | 200 Hz 视觉运动 + 1 kHz 全身 | Helix、Helix 02 |
+| 分层双/三系统 | 较慢的语义更新 | 较快的视觉运动与全身控制 | Helix、Helix 02 |
 | 轻量端侧 | 小 VLM、少视觉 token | 异步 flow chunk | SmolVLA、Gemini On-Device 2 |
 
 ## 主线时间线（分段检索）
@@ -102,8 +109,8 @@ flowchart LR
 | 开源 VLA | OpenVLA | 完整权重与微调路径 | [OpenVLA](../entities/paper-openvla.md) |
 | 连续 VLA | π₀ | VLM + Flow Action Expert | [π₀](../entities/paper-pi0.md) |
 | 动作 token 效率 | FAST、OFT | 频域 token / 并行 chunk | [action-chunking](../methods/action-chunking.md) |
-| 人形工业 VLA | GR00T N1.7 | Flow DiT + 部署导出 | [Isaac GR00T](../entities/isaac-gr00t.md) |
-| 三系统全身 | Helix 02 | 7–9 / 200 / 1000 Hz | [Gemini / Figure 对照](../entities/gemini-robotics.md) |
+| 人形工业 VLA | GR00T N1 | 视觉语言主干与动作生成模块 | [Isaac GR00T](../entities/isaac-gr00t.md) |
+| 三系统全身 | Helix 02 | 语义、视觉运动与低层稳定 | [Gemini / Figure 对照](../entities/gemini-robotics.md) |
 | Index 预训练 + 家庭零样本 | Helix 2.5 | 单基座 · 30 unseen homes · 56% vs 9% ablation | [Helix 2.5](../entities/helix-25.md) |
 | 经验与记忆 | π\*₀.₆、MEM、RLT、π₀.7 | RECAP、多尺度记忆、steering | [π₀.₇](../methods/pi07-policy.md) |
 
@@ -121,11 +128,11 @@ flowchart LR
 
 ## 多时间尺度：与学习栈的接口
 
-| 时间尺度 | 典型频率 | VLA 模块 | 类比经典栈 |
+| 时间尺度 | 触发依据（示例） | VLA 模块 | 类比经典栈 |
 |----------|----------|----------|------------|
-| 慢 | 1–10 Hz | VLM / System 2 | 任务规划、行为树 |
-| 中 | 10–200 Hz | Action Expert / System 1 | 视觉伺服、局部轨迹 |
-| 快 | 200 Hz–1 kHz+ | System 0 / 低层策略 | WBC、阻抗、关节伺服 |
+| 慢 | 任务与场景变化 | VLM / System 2 | 任务规划、行为树 |
+| 中 | 观测更新与轨迹重规划 | Action Expert / System 1 | 视觉伺服、局部轨迹 |
+| 快 | 本体控制周期 | System 0 / 低层策略 | WBC、阻抗、关节伺服 |
 
 关键不是「VLA 替代 MPC/WBC」，而是 **接口定义**：VLA 输出 chunk 或全身参考，低层保证动力学可行与高频稳定。概念对齐见 [具身三层控制架构](../concepts/embodied-three-layer-control-architecture.md)。
 
@@ -154,7 +161,7 @@ flowchart TB
 
 训练目标从单一 BC 扩展为多损失混合（语义、子任务、动作、记忆、价值/优势等——权重因系统而异）。部署后 **RECAP、RLT、LWD** 等路线把失败与干预变为后训练信号。
 
-## 开放问题（文内 §17 摘要）
+## 开放问题
 
 - **语义 vs 实时**：靠分层与语义特征缓存，而非无限放大 VLM 频率
 - **互联网知识 vs 物理经验**：重量、摩擦、接触需机器人/仿真/在线数据补全
@@ -163,7 +170,15 @@ flowchart TB
 - **长程任务**：显式具身记忆管理器，而非硬塞全历史进 context
 - **安全与失效恢复**：碰撞约束、置信度、fallback；与 MPC/CBF/WBC/行为树长期共存
 
-## 与其他页面的关系
+## 工程实践
+
+固定输入相机、本体、任务和计算设备，记录图像采集、推理结束、首个动作执行、新观测首次影响动作四个时刻。对照长短动作块时，同时报告中途截断次数和完整任务成功率。
+
+## 局限
+
+Figure 的 56% 与 9% 是 Helix 2.5 官方 30 户测试中有无 Index 预训练的对照。它不能用来排列不同机器人的动作表示方式。各家的系统编号也没有统一的频率定义。
+
+## 关联页面
 
 - **方法总览：** [VLA](../methods/vla.md)
 - **五类模型 taxonomy：** [VLM/VLN/VLA/VLX/WM](../comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md)
@@ -181,5 +196,8 @@ flowchart TB
 
 ## 参考来源
 
+公众号提供选题线索。下列一手材料有独立通读记录，按各自版本核对机制和实验。
+
+[RT-1](../../sources/papers/rt_1_arxiv_2212_06817.md) · [RT-2](../../sources/papers/rt2_vla_reading_arxiv_2307_15818.md) · [OpenVLA](../../sources/papers/openvla_reading_arxiv_2406_09246.md) · [π₀](../../sources/papers/pi0_arxiv_2410_24164.md) · [π₀.₅](../../sources/papers/pi05_reading_arxiv_2504_16054.md) · [GR00T N1](../../sources/papers/gr00t_n1_arxiv_2503_14734.md) · [FAST](../../sources/papers/fast_action_tokenization_arxiv_2501_09747.md) · [Figure 官方 Helix 2.5 评测](../../sources/blogs/figure_ai_helix_25_zero_shot_30_home_generalization.md)
+
 - [PinkRobot · VLA 演进：从动作 Token 到分层具身智能体](../../sources/blogs/wechat_pinkrobot_vla_evolution_hierarchical_2026-09-17.md)
-- [Figure · Helix 2.5 官方新闻归档](../../sources/blogs/figure_ai_helix_25_zero_shot_30_home_generalization.md)

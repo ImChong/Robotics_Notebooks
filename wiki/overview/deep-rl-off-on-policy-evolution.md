@@ -2,7 +2,7 @@
 type: overview
 tags: [reinforcement-learning, policy-optimization, ppo, sac, td3, dqn, on-policy, off-policy, survey, locomotion]
 status: complete
-updated: 2026-09-15
+updated: 2026-12-22
 related:
   - ../methods/reinforcement-learning.md
   - ../methods/policy-optimization.md
@@ -15,20 +15,31 @@ related:
   - ../formalizations/gae.md
   - ../overview/humanoid-rl-policy-training-five-modules.md
   - ../overview/robot-rl-motion-control-pipeline.md
+original:
+  - ../../sources/papers/gae_reading_arxiv_1506_02438.md
+  - ../../sources/papers/ppo_reading_arxiv_1707_06347.md
+  - ../../sources/papers/td3-v3-primary-audit.md
+  - ../../sources/papers/sac_reading_arxiv_1801_01290.md
+  - ../../sources/papers/learning_to_walk_in_minutes_reading_arxiv_2109_11978.md
 sources:
+  - ../../sources/papers/gae_reading_arxiv_1506_02438.md
+  - ../../sources/papers/ppo_reading_arxiv_1707_06347.md
+  - ../../sources/papers/td3-v3-primary-audit.md
+  - ../../sources/papers/sac_reading_arxiv_1801_01290.md
+  - ../../sources/papers/learning_to_walk_in_minutes_reading_arxiv_2109_11978.md
   - ../../sources/blogs/wechat_pinkrobot_off_on_policy_rl_evolution_2026-09-15.md
   - ../../sources/blogs/wechat_robotshub_ppo_locomotion_fundamentals.md
   - ../../sources/papers/policy_optimization.md
-summary: "依据 PinkRobot 万字教学文，以行为策略与目标策略是否一致划分 Off/On-policy 两条深度 RL 演进链；澄清 Replay Buffer、Actor-Critic、SAC 与 PPO 多 epoch 等常见误区，并给出机器人场景选型坐标。"
+summary: "按采样策略和更新目标区分 on-policy 与 off-policy，对照 PPO、SAC 的数据复用方式和并行仿真的采样成本。"
 ---
 
 # 深度 RL 两条主线：Off-policy 与 On-policy 演进
 
 > **本页定位**：为 [PinkRobot · Off/On-policy 完整演进](https://mp.weixin.qq.com/s/gfL23ksN1FeXNTp5kpUpsw) 提供 **按问题线索组织的阅读坐标**；算法细节以 [PPO](../methods/ppo.md)、[SAC](../methods/sac.md)、[PPO vs SAC](../comparisons/ppo-vs-sac.md) 等专页为准。姊妹篇运控 PPO 数学链见 [RobotsHub 万字解析](../../sources/blogs/wechat_robotshub_ppo_locomotion_fundamentals.md)。
 
-## 一句话观点
+## 一句话定义
 
-**Off-policy 与 On-policy 的严格分界是行为策略 $\pi_b$ 与目标策略 $\pi$ 是否相同**——Replay Buffer 只是 off-policy 的常见工程手段；机器人里 **真机交互贵** 时 off-policy 复用更有价值，**大规模并行仿真便宜** 时 PPO 类 on-policy 往往更顺手。
+区分两类方法，先问数据由哪个策略采集，再看更新要评估或改进哪个策略。PPO 对新采的一批轨迹做有限轮更新，SAC 可长期复用多个旧策略采集的转移。
 
 ## 英文缩写速查
 
@@ -43,7 +54,11 @@ summary: "依据 PinkRobot 万字教学文，以行为策略与目标策略是�
 | GAE | Generalized Advantage Estimation | PPO/TRPO 常用 Advantage 估计 |
 | TRPO | Trust Region Policy Optimization | KL 约束的策略更新，PPO 前身 |
 
-## 严格分界：不是「有没有 Replay Buffer」
+## 为什么重要
+
+仿真步数、真实采集时间和梯度更新次数代表不同成本。复用历史轨迹可以少采样，但每条数据要做多少次更新仍会影响总耗时。
+
+## 核心机制与数据来源
 
 | 通俗说法 | 问题 | 严格说法 |
 |----------|------|----------|
@@ -73,7 +88,10 @@ flowchart TB
     A3C["A3C / A2C"]
     TRPO["TRPO"]
     PPO["PPO-Clip"]
-    RF --> AC --> GAE --> A3C --> TRPO --> PPO
+    RF --> AC
+    AC --> A3C
+    AC --> TRPO --> PPO
+    GAE -. 优势估计 .-> PPO
   end
   AC -.->|"共享 AC 结构"| DDPG
 ```
@@ -88,28 +106,28 @@ flowchart TB
 | DQN | 深度网络 + 非平稳目标 | Target net + Replay | [RL 方法页](../methods/reinforcement-learning.md) |
 | DDPG | 连续动作无法 argmax | 确定性 Actor + Q | [policy-optimization](../methods/policy-optimization.md) |
 | TD3 | Critic 过估计被 Actor 利用 | Twin Q + delayed policy | 同上 |
-| SAC | 探索与 off-policy 稳定性 | 最大熵 + 随机 Actor + 自动温度 | [SAC](../methods/sac.md) |
+| SAC | 探索与 off-policy 稳定性 | 最大熵目标与随机策略，原版固定温度 | [SAC](../methods/sac.md) |
 | REINFORCE | 直接优化策略 | Monte Carlo PG | [policy-optimization](../methods/policy-optimization.md) |
 | GAE | Advantage 方差大 | $\lambda$ 权衡 bias–variance | [GAE](../formalizations/gae.md) |
 | TRPO | 一步更新过大 | KL trust region + 二阶 | [PPO](../methods/ppo.md) §与 TRPO 关系 |
 | PPO | TRPO 难并行 / 难实现 | Clip surrogate + 一阶 SGD | [PPO](../methods/ppo.md) |
 
-## 机器人场景选型（一页记忆）
+## 机器人场景选型
 
 | 条件 | 更常选 | 原因 |
 |------|--------|------|
 | 真机 / 低并行 / 高保真单次交互贵 | **SAC / TD3** 等 off-policy | 同一 transition 多轮复用 |
 | GPU 大规模并行仿真（数千 env） | **PPO** 等 on-policy | 采样便宜；结构简单；易与向量化仿真结合 |
-| 需要最大探索随机性（连续控制） | **SAC** | 熵正则 + 随机 Actor 内生探索 |
+| 需要显式调节熵与回报的权衡（连续控制） | **SAC** | 熵正则 + 随机 Actor 内生探索 |
 | 运控默认骨干 + AMP/跟踪奖励栈 | **PPO** | 社区默认；[humanoid-rl-policy-training-five-modules](./humanoid-rl-policy-training-five-modules.md) |
 
-典型数量感（文内）：4096 env × 24 steps ≈ **近 10 万 transition/rollout**——此时「样本利用率低」不再是首要矛盾。
+以《Learning to Walk in Minutes》§4.1 的配置为例，4096 个环境各采 24 步，一批有 98,304 条转移。
 
 ## 常见误区澄清
 
 ### PPO 多 epoch 仍是 on-policy
 
-流程：用 $\pi$ 采 rollout → **固定该批** 多轮 SGD → **丢弃** → 用新 $\pi$ 再采。不会像 SAC 那样长期从多代旧策略的 Buffer 抽样。
+采样时保存旧策略 $\pi_{old}$ 的动作对数概率。优化时固定这批样本，用新旧动作概率之比构造裁剪目标。第一步更新以后，两者已经可能不同。多轮更新结束后丢弃这批轨迹，用更新后的策略重新采样。
 
 ### SAC ≠ TD3 + entropy
 
@@ -119,7 +137,7 @@ SAC 根基是 **最大熵 RL + soft policy iteration + 随机 Actor**；现代�
 
 Function approximation + bootstrapping + off-policy data → 易出现 **deadly triad** 类不稳定；TD3/SAC 的 twin Q、target smoothing、熵正则等都是在回应这一问题。
 
-## 现代机器人 PPO 常见组合（文内 §54）
+## 机器人 PPO 的常见组合
 
 PPO 本身不解决动力学或约束，但作为 **稳定可并行的 policy optimization backbone**，常与以下技术叠加：
 
@@ -128,7 +146,15 @@ PPO 本身不解决动力学或约束，但作为 **稳定可并行的 policy op
 - Curriculum、AMP / Motion Tracking、[Sim2Real](../concepts/sim2real.md)
 - Teacher–Student 蒸馏、对称增广
 
-## 与其他页面的关系
+## 工程实践
+
+在同一任务上，分别记录达到目标回报所用的环境步数、更新次数和墙钟时间。PPO 留下采样时的对数概率，核对下一批是否重新采样。SAC 另外记录回放池中样本的年龄和每次交互对应的更新次数。
+
+## 局限
+
+并行数增加会缩短固定批量下每条轨迹的时间跨度。四足行走论文中的批量选择依赖具体任务和硬件，不能当成其他控制周期下的最优设置。
+
+## 关联页面
 
 - **算法专页：** [PPO](../methods/ppo.md)、[SAC](../methods/sac.md)、[Policy Optimization](../methods/policy-optimization.md)
 - **选型对比：** [PPO vs SAC](../comparisons/ppo-vs-sac.md)、[Query: ppo-vs-sac-for-robots](../queries/ppo-vs-sac-for-robots.md)
@@ -143,6 +169,10 @@ PPO 本身不解决动力学或约束，但作为 **稳定可并行的 policy op
 - [Isaac Lab RL 文档](https://isaac-sim.github.io/IsaacLab/main/source/overview/reinforcement-learning/rl_existing_scripts.html)
 
 ## 参考来源
+
+公众号提供选题线索。下列一手材料有独立通读记录，按各自版本核对机制和实验。
+
+[GAE](../../sources/papers/gae_reading_arxiv_1506_02438.md) · [PPO](../../sources/papers/ppo_reading_arxiv_1707_06347.md) · [TD3](../../sources/papers/td3-v3-primary-audit.md) · [SAC](../../sources/papers/sac_reading_arxiv_1801_01290.md) · [四足并行训练](../../sources/papers/learning_to_walk_in_minutes_reading_arxiv_2109_11978.md)
 
 - [PinkRobot Off/On-policy 完整演进](../../sources/blogs/wechat_pinkrobot_off_on_policy_rl_evolution_2026-09-15.md)
 - [RobotsHub PPO 运控万字解析](../../sources/blogs/wechat_robotshub_ppo_locomotion_fundamentals.md)

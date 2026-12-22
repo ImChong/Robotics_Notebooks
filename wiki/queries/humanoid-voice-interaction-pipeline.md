@@ -3,7 +3,7 @@ title: 人形语音交互流水线：唤醒→ASR→LLM→技能/VLN→TTS 可�
 type: query
 tags: [speech, hri, humanoid, asr, tts, llm, vln, interaction]
 status: complete
-updated: 2026-07-23
+updated: 2026-12-22
 related:
   - ../methods/humanoid-voice-interaction.md
   - ../tasks/vision-language-navigation.md
@@ -14,20 +14,27 @@ related:
   - ../entities/unitree-g1.md
   - ../entities/unitree-g1-software-stack.md
   - ../entities/voicestudio.md
+original:
+  - ../../sources/sites/ros2-actions-goal-states.md
+  - ../../sources/papers/moshi-arxiv-2410-00037.md
+  - ../../sources/papers/vln_survey_10_navid.md
+  - ../../sources/repos/unitree_ros2.md
 sources:
+  - ../../sources/sites/ros2-actions-goal-states.md
+  - ../../sources/papers/moshi-arxiv-2410-00037.md
+  - ../../sources/papers/vln_survey_10_navid.md
+  - ../../sources/repos/unitree_ros2.md
   - ../../sources/courses/shenlan_humanoid_system_theory_practice.md
 summary: "人形语音交互工程流水线：把唤醒/ASR→LLM 理解规划→技能或 VLN 执行→TTS 反馈串成可打断（barge-in）闭环，逐环给出选型、失败模式与首查项。"
 ---
 
 # 人形语音交互流水线：唤醒→ASR→LLM→技能/VLN→TTS 可打断闭环
 
-要把一台人形机器人做成「能听懂话、会动、还能被打断」的系统，不是接一个云端聊天窗口就完事——它必须把 **语音输入、语言理解与规划、机器人动作、语音反馈** 组成一条低延迟、可唤醒、可打断的闭环。本页把 [人形智能语音交互](../methods/humanoid-voice-interaction.md) 方法页里的原理拆成一条**逐环可落地的工程流水线**，给出每一环的选型分叉、典型失败模式，以及出问题时的「第一个该查什么」，方便按图索骥地搭最小可运行系统并排障。
-
-> **Query 产物**：本页由以下问题触发：「人形机器人的语音交互要做成可打断的闭环，工程上从唤醒/ASR、LLM 理解规划、技能或 VLN 执行到 TTS 反馈，每一环该怎么选型、会踩哪些坑、出问题先查什么？」
+> **Query 产物**　如何让机器人在播报或运动中响应用户纠正，并确认原任务已取消？课程目录提供应用背景，下面的设计依据语音和任务执行接口整理。
 
 ## 一句话定义
 
-**人形语音交互流水线** 是把 **唤醒/ASR → LLM 理解与规划 → 技能或 [VLN](../tasks/vision-language-navigation.md) 执行 → TTS 反馈** 四环串成的**可唤醒、可打断（barge-in）闭环**，让非专业用户用自然语言给人形派任务，对应课程第 8.2 节的实践主线。
+**人形语音交互流水线** 是把 **唤醒/ASR → LLM 理解与规划 → 技能或 [VLN](../tasks/vision-language-navigation.md) 执行 → TTS 反馈** 四环串成的**可唤醒、可打断（barge-in）闭环**，让非专业用户用自然语言给人形派任务。
 
 ## 英文缩写速查
 
@@ -43,9 +50,9 @@ summary: "人形语音交互工程流水线：把唤醒/ASR→LLM 理解规划�
 
 ## 四环闭环流水线
 
-流水线由四环首尾相接，并由一个**状态机**（idle → listening → acting → speaking）统筹：唤醒/ASR 把声音变成文本；[人形智能语音交互](../methods/humanoid-voice-interaction.md) 的核心在中间——LLM 做意图理解与**任务规划**，只允许调用**已注册、已限幅的技能白名单**（走、转、导航到点、挥手、对话）；执行环按指令类型分流到运控、对话，或当用户说「去门口」「向前走两米」这类空间指令时走 [VLN](../tasks/vision-language-navigation.md) / Nav2；最后 TTS 把结果或追问播回。
+流水线由四环首尾相接，并由一个**状态机**（idle → listening → acting → speaking）统筹：唤醒/ASR 把声音变成文本；[人形智能语音交互](../methods/humanoid-voice-interaction.md) 的核心在中间——LLM 做意图理解与**任务规划**，只允许调用**已注册、已限幅的技能白名单**（走、转、导航到点、挥手、对话）；执行环按指令类型分流到运控、对话，或当用户说「去门口」这类空间指令时走 [VLN](../tasks/vision-language-navigation.md) / Nav2；最后 TTS 把结果或追问播回。
 
-**可打断（barge-in）是这条闭环区别于「一问一答机器人」的关键**：TTS 正在播报或技能正在执行时，VAD 一旦检测到人声，就要立刻停话、（必要时）安全地中止或降速当前动作，并回到 listening 重新识别——否则用户纠正指令时机器人还在自顾自地说或走，体验与安全都不可接受。
+**打断播报与取消动作需要两次确认。** 发现插话时先暂停播报、继续听取输入。是否要取消导航由单独的任务逻辑判断。Moshi 的双流设计说明输入和输出可以并行处理，不能从音频停止推断底盘状态。
 
 ```mermaid
 flowchart LR
@@ -60,7 +67,7 @@ flowchart LR
   TTS --> SPK["扬声器"]
   SKILL -->|执行状态| LLM
   VLN -->|执行状态| LLM
-  WAKE -. "检测到人声：barge-in 停话/中止" .-> TTS
+  WAKE -. "检测到人声，暂停播报" .-> TTS
   WAKE -. "打断重听" .-> ASR
 ```
 
@@ -80,7 +87,15 @@ flowchart LR
 - **安全优先级**：硬件急停高于一切语音指令；移动中忽略未确认的「加速」类指令；保留文本+技能的审计日志便于追责与调试。底层动作接口见 [G1 软件服务栈](../entities/unitree-g1-software-stack.md) 与 [ROS 2 基础](../concepts/ros2-basics.md)，真机平台参考 [Unitree G1](../entities/unitree-g1.md)。
 - **导航契约**：「向前走两米」是相对位移技能（依赖里程计），「看着黄球走过去」应走视觉伺服/[VLN](../tasks/vision-language-navigation.md)（如 [NaVid](../entities/paper-vln-10-navid.md)）而非纯语音——别把需要视觉接地的指令硬塞进纯语音链路。
 
-## 常见误区
+## 工程实践：用目标编号核对打断结果
+
+以 ROS 2 Action 为例，发出导航任务时把会话轮次和目标 UUID 一同记录。用户说“换个地方”时，分三步排查。
+
+1. 确认旧播报已停，并保留新输入。检查是否把扬声器回声识别成了新指令。
+2. 对指定目标请求取消，核对服务返回列表。只有被接受的目标才会进入 `CANCELING`，此时服务端仍可执行清理。
+3. 按同一 UUID 查询最终结果。区分 `CANCELED`、已成功和异常终止，再结合底层状态决定能否下发新动作。拒绝或超时时报告当前状态，避免把旧回调当成新任务成功。
+
+## 局限与常见误区
 
 - **误区：接个云端聊天窗口就算「上大模型」。** 没有 ASR/TTS + 机器人动作 API 的闭环，不构成系统课交付，也不是可打断交互。
 - **误区：LLM 输出可以直接当动作执行。** 幻觉会生成不存在的技能，必须接地到已限幅的技能白名单，移动类指令还要二次确认或默认低速。
@@ -89,7 +104,9 @@ flowchart LR
 
 ## 参考来源
 
-- [深蓝学院人形系统课程大纲](../../sources/courses/shenlan_humanoid_system_theory_practice.md) — 第 8.2 节智能语音交互实践主线
+[ROS 2 目标状态与取消协议](../../sources/sites/ros2-actions-goal-states.md) · [Moshi 全双工音频](../../sources/papers/moshi-arxiv-2410-00037.md) · [NaVid](../../sources/papers/vln_survey_10_navid.md) · [宇树 ROS 2 接口](../../sources/repos/unitree_ros2.md)
+
+- [深蓝学院人形系统课程大纲](../../sources/courses/shenlan_humanoid_system_theory_practice.md)，仅作选题背景。第 8.2 节需要登录，未将私有讲义或代码作为验证依据。
 
 ## 关联页面
 

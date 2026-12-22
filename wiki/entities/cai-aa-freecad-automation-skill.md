@@ -7,53 +7,55 @@ tags:
   - caa-cfd
   - cad
 status: complete
-updated: 2026-10-07
-summary: "FreeCAD Automation Skill（Cai-aa）（Cai-aa/freecad-automation-skill）是FreeCAD 自动化技能，文章列出参数化建模、装配、TechDraw 工程图和 STEP/STL 导出等能力"
+updated: 2026-12-22
+summary: "Cai-aa 的 FreeCAD 自动化技能用 Python 串联参数化零件建模、重算、几何导出与文档保存，可从原提交核对调用关系。"
+original:
+  - ../../sources/repos/cai-aa-freecad-automation-skill.md
 sources:
   - ../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md
   - ../../sources/repos/cai-aa-freecad-automation-skill.md
 ---
 
-# FreeCAD Automation Skill（Cai-aa）（Cai-aa/freecad-automation-skill）
+# FreeCAD Automation Skill（Cai-aa）
 
 ## 一句话定义
 
-FreeCAD Automation Skill（Cai-aa）（Cai-aa/freecad-automation-skill）是FreeCAD 自动化技能，文章列出参数化建模、装配、TechDraw 工程图和 STEP/STL 导出等能力。
+这套技能指导调用者编写 FreeCAD Python 脚本，从带约束的草图生成零件，分别交付可编辑文档和下游可用的几何文件。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
 |------|----------|----------|
-| CAD | Computer-Aided Design | 计算机辅助设计与几何建模 |
-| MCP | Model Context Protocol | 代理调用 CAD/可视化工具的协议 |
-| FEM | Finite Element Method | 结构有限元分析方法 |
+| CAD | Computer-Aided Design | 计算机辅助设计 |
+| STEP | Standard for the Exchange of Product Model Data | 在设计工具间交换实体几何 |
+| STL | Stereolithography | 用三角网格描述表面 |
 
 ## 为什么重要
 
-对 CAE 自动化而言，代理能否稳定完成任务，取决于工程步骤是否清楚、工具边界是否明确、结果是否保留可审查证据。FreeCAD 自动化技能，文章列出参数化建模、装配、TechDraw 工程图和 STEP/STL 导出等能力。
+同一块机器人支架可能既要调整孔距，又要交给加工或打印环节。只保存网格会丢失草图与参数关系。把建模、导出和原文档保存分开，才能逐步核对交付物。
 
 ## 核心原理
 
-**项目自身范围：** FreeCAD CAD automation skill for parametric modeling and documentation.
-
-**工作流：** 代理通过 FreeCAD 技能说明生成/调整参数化模型，并导出工程图或交换格式文件供后续检查。
-
-
-**仓库映射说明：** 文章未给出该项目完整的 owner/repository URL；此处按文章中的项目名/描述与公开 GitHub 仓库匹配。引用时请以本页链接的仓库 README 为准。
+```mermaid
+flowchart LR
+  D["新建或打开文档"] --> B["Body 中创建草图"]
+  B --> P["闭合轮廓与 Pad 拉伸"]
+  P --> R["重算文档"]
+  R --> F["保存 FCStd 特征树"]
+  R --> S["提取 Shape"]
+  S --> E["STEP 几何"]
+  S --> M["STL 网格"]
+```
 
 ## 工程实践
 
-1. 从目标问题识别所需的 Skill、MCP、CLI 或软件接口，不把指导文件当成求解器。
-2. 依照仓库 README 检查安装前提、软件/许可证、输入文件和输出证据。
-3. 小规模运行并逐项核对几何、网格、边界、求解状态和物理量，再决定是否扩大任务。
-
-文章所述的项目特征：FreeCAD 自动化技能，文章列出参数化建模、装配、TechDraw 工程图和 STEP/STL 导出等能力。
+1. 记录 FreeCAD 版本和长度单位。该提交按毫米处理输入，`mm()` 只转换数值类型。
+2. 检查草图是否仍有自由度。`sk_rectangle` 只添加四角重合约束，后续改尺寸时还需核对边的方向与长度。
+3. 重算后检查形状有效性。重新导入 STEP 比较关键尺寸，并检查 `save_document` 的布尔返回值，避免漏存原文档。
 
 ## 局限与风险
 
-技能依赖本机 FreeCAD/Python API；STEP/STL 导出后须检查坐标系、单位、装配与几何有效性。
-
-源码状态核验：该 GitHub 仓库于 2026-10-07 可公开访问。仓库 API 未报告 SPDX 许可证，应检查仓库内 LICENSE 与依赖许可。 
+原仓库已返回 404。[保留的提交](https://github.com/qwer2479/freecad-automation-skill/blob/ca12e96fa07e61082809b5ed3c6565cf2d98e6f3/SKILL.md)能证明该版本包含这些调用，不能证明作者继续维护或授权再分发。文档还列出装配和 TechDraw，本页只分析零件导出，未执行 FreeCAD。
 
 ## 源码运行时序图
 
@@ -84,7 +86,7 @@ sequenceDiagram
     Cn->>FC: doc.saveAs(path) 保存 .FCStd
 ```
 
-图依据：Cai-aa/freecad-automation-skill@ca12e96，读过 SKILL.md、scripts/fc_connect.py（全文）、scripts/fc_part.py（create_body / create_sketch / pad 及函数清单）、scripts/fc_export.py（export_step / _get_shape 及函数清单）；fc_assembly.py、fc_drawing.py 仅读函数清单，references/*.md 未读，装配与工程图流程未画。
+入口和函数均按 [Cai-aa 原提交的源码归档](../../sources/repos/cai-aa-freecad-automation-skill.md)核对。`myscript.py` 是用户编写的调用脚本，仓库内没有同名程序。
 
 ## 关联页面
 
@@ -97,9 +99,9 @@ sequenceDiagram
 
 - [公众号文章原始资料归档](../../sources/blogs/wechat_cae_cfd_agent_skills_2026-10-07.md)
 - [GitHub 仓库资料归档](../../sources/repos/cai-aa-freecad-automation-skill.md)
-- [Cai-aa/freecad-automation-skill 官方仓库](<https://github.com/Cai-aa/freecad-automation-skill>)
-- 源码核对（2026-11-02）：Cai-aa/freecad-automation-skill@ca12e96，读过 SKILL.md、scripts/fc_connect.py、scripts/fc_part.py、scripts/fc_export.py（均为部分或全文，fc_assembly.py / fc_drawing.py 仅函数清单）；时序图依据以上文件，未运行代码。
+- [原仓库地址（2026-12-22 返回 404）](https://github.com/Cai-aa/freecad-automation-skill)
+- [固定版本技能说明](https://github.com/qwer2479/freecad-automation-skill/blob/ca12e96fa07e61082809b5ed3c6565cf2d98e6f3/SKILL.md) · [建模函数](https://github.com/qwer2479/freecad-automation-skill/blob/ca12e96fa07e61082809b5ed3c6565cf2d98e6f3/scripts/fc_part.py) · [导出函数](https://github.com/qwer2479/freecad-automation-skill/blob/ca12e96fa07e61082809b5ed3c6565cf2d98e6f3/scripts/fc_export.py)
 
 ## 推荐继续阅读
 
-- [项目 README](<https://github.com/Cai-aa/freecad-automation-skill/blob/main/README.md>)
+- [零件建模参考](https://github.com/qwer2479/freecad-automation-skill/blob/ca12e96fa07e61082809b5ed3c6565cf2d98e6f3/references/part-modeling.md) · [文件导出参考](https://github.com/qwer2479/freecad-automation-skill/blob/ca12e96fa07e61082809b5ed3c6565cf2d98e6f3/references/export.md)

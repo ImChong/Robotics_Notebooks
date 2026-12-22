@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, survey, embodied-ai, open-source, technology-map]
 status: complete
-updated: 2026-09-06
+updated: 2026-12-22
 related:
   - ../entities/paper-r2s-eval.md
   - ../entities/paper-robotok.md
@@ -15,6 +15,16 @@ related:
   - ../entities/paper-tapvid-mv.md
   - ../methods/vla.md
   - ../concepts/world-action-models.md
+original:
+  - ../../sources/papers/next500-20261212-rank-328.md
+  - ../../sources/papers/health-rank500-349-robotok.md
+  - ../../sources/papers/egr_arxiv_2609_03142.md
+  - ../../sources/papers/hint_robot_manipulation_arxiv_2609_02653.md
+  - ../../sources/papers/sa_wam_arxiv_2609_02531.md
+  - ../../sources/papers/physics_consistent_hrc_benchmark_arxiv_2609_02402.md
+  - ../../sources/papers/safe_stop_humanoid_arxiv_2609_02358.md
+  - ../../sources/papers/demomimic_stanford_2026.md
+  - ../../sources/papers/inbound-next200-053-paper-tapvid-mv.md
 sources:
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_2026-09-06.md
   - ../../sources/raw/wechat_embodied_station_9_papers_resources_2026-09-06.md
@@ -25,7 +35,7 @@ summary: "依据具身智能小站 2026-09-06 九篇资源汇总，把近期工�
 
 > **本页定位**：为 [具身智能小站 · 9篇具身智能新作资源汇总](https://mp.weixin.qq.com/s/LOvIa6vyWVntc8_UPzHAkg)（2026-09-06）提供 **按九类问题组织的阅读坐标**；不复述每篇方法细节。姊妹盘点见 [开源系统可靠性 8 篇](./open-source-system-reliability-8-papers-technology-map.md)、[开源可复现性 9 篇](./open-source-reproducibility-9-papers-technology-map.md)。
 
-## 一句话观点
+## 一句话定义
 
 **竞争点正从「更大的策略模型」扩展到数据检索、感知鲁棒、空间几何、接触安全、可信评测与开源资产栈——每篇论文应对应唯一 `paper-*` 详情节点。**
 
@@ -38,7 +48,9 @@ summary: "依据具身智能小站 2026-09-06 九篇资源汇总，把近期工�
 | WAM | World Action Model | 联合预测观测与动作 |
 | HRC | Human-Robot Collaboration | 人机协作 |
 
-## 为什么单独做这张地图
+## 为什么重要
+
+检索、仿真校准与实机执行处在不同环节。各自的分数只能解释相应环节的变化。
 
 - 公众号 9 篇覆盖 **评测 / 数据 / 鲁棒 / 长程 / 几何 / 安全 / 灵巧 / 感知** 全栈。
 - **9 篇各有一页**，可逐篇点开核对资源与可靠性口径。
@@ -71,27 +83,27 @@ flowchart TB
 
 ### 数据扩展与可信评测
 
-| # | 论文 | 开源（入库日） | 详情 |
-|---|------|---------------|------|
-| 01 | R2S-Eval | **待发布** | [paper-r2s-eval](../entities/paper-r2s-eval.md) |
-| 02 | RoboTok | **已开源** RoboTok-Code | [paper-robotok](../entities/paper-robotok.md) |
+| # | 论文 | 开源（入库日） | 详情 | 原文记录 |
+|---|------|---------------|------|---|
+| 01 | R2S-Eval | **待发布** | [paper-r2s-eval](../entities/paper-r2s-eval.md) | [2609.03276](../../sources/papers/next500-20261212-rank-328.md) |
+| 02 | RoboTok | **已开源** RoboTok-Code | [paper-robotok](../entities/paper-robotok.md) | [2609.03199](../../sources/papers/health-rank500-349-robotok.md) |
 
 ### VLA 鲁棒与长视野控制
 
-| # | 论文 | 开源（入库日） | 详情 |
-|---|------|---------------|------|
-| 03 | EGR | **待发布**（仓 Coming soon） | [paper-egr](../entities/paper-egr.md) |
-| 04 | HINT | **待发布** | [paper-hint-robot-manipulation](../entities/paper-hint-robot-manipulation.md) |
-| 05 | SA-WAM | **待发布** | [paper-sa-wam](../entities/paper-sa-wam.md) |
+| # | 论文 | 开源（入库日） | 详情 | 原文记录 |
+|---|------|---------------|------|---|
+| 03 | EGR | **待发布**（仓 Coming soon） | [paper-egr](../entities/paper-egr.md) | [2609.03142](../../sources/papers/egr_arxiv_2609_03142.md) |
+| 04 | HINT | **待发布** | [paper-hint-robot-manipulation](../entities/paper-hint-robot-manipulation.md) | [2609.02653](../../sources/papers/hint_robot_manipulation_arxiv_2609_02653.md) |
+| 05 | SA-WAM | **待发布** | [paper-sa-wam](../entities/paper-sa-wam.md) | [2609.02531](../../sources/papers/sa_wam_arxiv_2609_02531.md) |
 
 ### 接触安全、急停、灵巧与感知
 
-| # | 论文 | 开源（入库日） | 详情 |
-|---|------|---------------|------|
-| 06 | Physics HRC Benchmark | **部分/待发布** | [paper-physics-consistent-hrc-benchmark](../entities/paper-physics-consistent-hrc-benchmark.md) |
-| 07 | Safe-Stop | **待发布** | [paper-safe-stop-humanoid](../entities/paper-safe-stop-humanoid.md) |
-| 08 | DemoMimic | **待发布**（复用） | [paper-demomimic](../entities/paper-demomimic.md) |
-| 09 | TAPVid-MV | **部分开源** | [paper-tapvid-mv](../entities/paper-tapvid-mv.md) |
+| # | 论文 | 开源（入库日） | 详情 | 原文记录 |
+|---|------|---------------|------|---|
+| 06 | Physics HRC Benchmark | **部分/待发布** | [paper-physics-consistent-hrc-benchmark](../entities/paper-physics-consistent-hrc-benchmark.md) | [2609.02402](../../sources/papers/physics_consistent_hrc_benchmark_arxiv_2609_02402.md) |
+| 07 | Safe-Stop | **待发布** | [paper-safe-stop-humanoid](../entities/paper-safe-stop-humanoid.md) | [2609.02358](../../sources/papers/safe_stop_humanoid_arxiv_2609_02358.md) |
+| 08 | DemoMimic | **待发布**（复用） | [paper-demomimic](../entities/paper-demomimic.md) | [2609.01938](../../sources/papers/demomimic_stanford_2026.md) |
+| 09 | TAPVid-MV | **部分开源** | [paper-tapvid-mv](../entities/paper-tapvid-mv.md) | [2609.01899](../../sources/papers/inbound-next200-053-paper-tapvid-mv.md) |
 
 ## 读法建议
 
@@ -105,6 +117,14 @@ flowchart TB
 8. **做灵巧单示范** — [DemoMimic](../entities/paper-demomimic.md)。
 9. **做多视角 3D 跟踪** — [TAPVid-MV](../entities/paper-tapvid-mv.md)。
 
+## 工程实践
+
+用同一批真实轨迹查看 R2S-Eval 的时序帧与校准结果，再独立报告仿真和真机的完整回合数。对 RoboTok 先看检索出的运动是否相似，再将检索结果送进固定策略做任务测试。
+
+## 局限与边界
+
+视觉校准无法确认摩擦和接触一致。动态时间规整衡量轨迹相似性，不能直接证明检索到了正确意图。
+
 ## 关联页面
 
 - [开源系统可靠性 8 篇](./open-source-system-reliability-8-papers-technology-map.md)
@@ -112,6 +132,8 @@ flowchart TB
 - [Manipulation](../tasks/manipulation.md)
 
 ## 参考来源
+
+盘点文章用于确定选题和分组。索引中各篇的「原文记录」链接指向本库已通读的论文归档，版本、图表位置和适用条件见对应记录。
 
 - [具身智能小站 2026-09-06 九篇盘点](../../sources/blogs/wechat_embodied_station_9_papers_resources_2026-09-06.md)
 - [原始抓取](../../sources/raw/wechat_embodied_station_9_papers_resources_2026-09-06.md)

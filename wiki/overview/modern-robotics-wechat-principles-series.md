@@ -2,7 +2,7 @@
 type: overview
 tags: [modern-robotics, kinematics, motion-planning, twist, goodman-wechat, fundamentals]
 status: complete
-updated: 2026-10-01
+updated: 2026-12-22
 related:
   - ../concepts/configuration-space.md
   - ../formalizations/spatial-twist-wrench-poe.md
@@ -12,7 +12,10 @@ related:
   - ../formalizations/se3-representation.md
   - ../entities/modern-robotics-book.md
   - ../overview/shenlan-embodied-ai-fundamentals-series.md
+original:
+  - ../../sources/papers/modern_robotics_textbook.md
 sources:
+  - ../../sources/papers/modern_robotics_textbook.md
   - ../../sources/raw/wechat_modern_robotics_album_4521219024549937157.json
   - ../../sources/raw/wechat_modern_robotics_album_4521219024549937157.md
   - ../../sources/blogs/wechat_goodman_cspace_robot_motion_planning.md
@@ -25,20 +28,16 @@ sources:
   - ../../sources/blogs/wechat_goodman_exponential_coordinates_twist.md
   - ../../sources/blogs/wechat_goodman_spatial_wrench_why.md
   - ../../sources/blogs/wechat_goodman_forward_kinematics_poe.md
-summary: "写个 goodMan 公众号《Modern Robotics 原理精读》专辑 10/10：C-space → SE(2)/SO(3) → 齐次矩阵 → twist/wrench → PoE 正运动学；与教材 Lynch & Park 符号对齐，作深蓝几何专栏的 MR 侧姊妹链。"
+summary: "沿《Modern Robotics》第 2–4 章把专辑的十个主题串成从位形空间、刚体运动、旋量到指数积正运动学的阅读路线。"
 ---
 
 # 《Modern Robotics 原理精读》微信专辑地图
 
 > **本页定位**：为公众号 [**Modern Robotics 原理精读**](https://mp.weixin.qq.com/mp/appmsgalbum?__biz=Mzg2ODgxOTA1Mw==&action=getalbum&album_id=4521219024549937157) **已入库 10/10 篇** 提供阅读顺序与 wiki 挂接；不复述全书，只保留 **专栏顺序、子节点分工、与教材/深蓝专栏关系**。清单见 [`sources/raw/wechat_modern_robotics_album_4521219024549937157.json`](../../sources/raw/wechat_modern_robotics_album_4521219024549937157.json)。
 
-## 一句话观点
-
-运动规划与控制的共同语言是 **位形空间上的几何**：先在 C-space 里理解 dof 与约束，再用 SE(3) 齐次矩阵描述位姿，用 twist/wrench 描述速度与力，最后用 PoE 把关节角连乘成末端位姿——这条链与 [深蓝《具身智能基础》](shenlan-embodied-ai-fundamentals-series.md) 的 L0 几何链互补，符号更贴近 *Modern Robotics* 原书。
-
 ## 一句话定义
 
-**《Modern Robotics 原理精读》微信专辑地图**：写个 goodMan 公众号《Modern Robotics 原理精读》专辑 10/10：C-space → SE(2)/SO(3) → 齐次矩阵 → twist/wrench → PoE 正运动学；与教材 Lynch & Park 符号对齐，作深蓝几何专栏的 MR 侧姊妹链。
+这十个主题从关节变量描述的位形出发，用齐次矩阵表示位姿，用旋量表示运动，再把各关节运动的指数映射按顺序相乘，得到末端位姿。
 
 ## 英文缩写速查
 
@@ -52,8 +51,7 @@ summary: "写个 goodMan 公众号《Modern Robotics 原理精读》专辑 10/10
 
 ## 为什么重要
 
-- 为《Modern Robotics 原理精读》微信专辑地图研究与工程实践提供明确的方法基线、系统边界与可复现参考。
-- 与知识库中相关控制、表征及评测体系交叉印证，便于横向比较优劣与适用前提。
+同一个末端运动可以用基座坐标系或末端坐标系描述。参考系决定旋量的分量，也决定初始位姿矩阵在乘积中的位置。阅读时把前一节的符号带进下一节，能更早发现变换顺序错误。
 
 ## 流程总览
 
@@ -94,13 +92,13 @@ flowchart TB
 
 ## 工程实践
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+- **第 1 篇对应第 2 章摘要。** 先写关节变量和独立约束。平面二连杆的两个转角是位形变量，末端平面位置由两角共同决定。
+- **第 2–9 篇对应 §3.2–3.5。** 给变换写上坐标系下标，用 $T_{ab}T_{bc}=T_{ac}$ 检查相邻参考系。把速度旋量和力旋量表示在同一系下，检查两者内积给出的功率在换系前后是否一致。
+- **第 10 篇对应 §4.1。** 用空间螺旋轴写二关节的指数积 $T(\theta)=e^{[S_1]\theta_1}e^{[S_2]\theta_2}M$。零位应得到 $M$，再单独转动每个关节，检查轴向与转角符号。
 
 ## 局限与风险
 
-- 相关定量指标与泛化边界均取决于原始论文、官方文档或公开数据集设定。
-- 开源状态、许可协议或实验覆盖范围未标明处需在工程接入前进一步核验。
+专辑十条目录沿用现有归档，技术说明依据教材的指定章节。这里没有逐篇重读公众号，也未覆盖教材的完整运动规划章节。算出末端位姿还不能断定轨迹无碰撞。
 
 ## 关联页面
 
@@ -111,6 +109,8 @@ flowchart TB
 - [forward-kinematics](../formalizations/forward-kinematics.md)
 
 ## 参考来源
+
+教材依据见[Lynch 与 Park 2017 年预印本，章节核对记录](../../sources/papers/modern_robotics_textbook.md)
 
 - [专辑目录 raw](../../sources/raw/wechat_modern_robotics_album_4521219024549937157.md)
 - [抓取 JSON 清单](../../sources/raw/wechat_modern_robotics_album_4521219024549937157.json)

@@ -2,23 +2,26 @@
 type: overview
 tags: [microduck, ppo, mjlab, cloud-gpu, tutorial, wechat-curator, uv]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-22
 related:
   - ./zhixing-microduck-primer-part3b-ppo-logs-onnx-export.md
   - ./zhixing-microduck-primer-part2-play-without-code.md
   - ../entities/pollen-microduck-rl.md
   - ../methods/ppo.md
   - ../concepts/domain-randomization.md
+original:
+  - ../../sources/repos/microduck_rl.md
 sources:
+  - ../../sources/repos/microduck_rl.md
   - ../../sources/blogs/wechat_zhixing_microduck_primer_part3a_cloud_gpu_ppo_2026-10-02.md
-summary: "智践行专辑第③（上）：在魔搭等云 GPU 上 uv sync + smoke + 4096 env PPO 训练 Mjlab-Velocity-Flat-MicroDuck，无本地显卡可跟做。"
+summary: "用 64 个并行环境和 5 次迭代先验证 Microduck 行走任务，再按可用显存扩展 PPO 训练。"
 ---
 
 # 具身智能入门③（上）· 云 GPU 跑通 PPO 训练
 
 ## 一句话定义
 
-在 **云端 CUDA 实例**（含国内免费 GPU 实践）克隆 [microduck_rl](https://github.com/pollen-robotics/microduck_rl)，用 **smoke → 长跑** 两阶段跑通主行走任务 PPO。
+在 **云端 CUDA 实例**克隆 [microduck_rl](https://github.com/pollen-robotics/microduck_rl)，用 **smoke → 长跑** 两阶段跑通主行走任务 PPO。
 
 ## 英文缩写速查
 
@@ -33,9 +36,9 @@ summary: "智践行专辑第③（上）：在魔搭等云 GPU 上 uv sync + smo
 ## 为什么重要
 
 - 把 **环境错误** 压在 smoke（64 env × 5 iter）阶段，避免云端长跑空烧。
-- 与 [BAM](../entities/paper-bam-extended-friction-servo-actuators.md) + DR 绑定的任务_cfg 一并生效，勿在 smoke 通过前改奖励。
+- 与 [BAM](../entities/paper-bam-extended-friction-servo-actuators.md)与域随机化（DR）有关的配置先保持默认，便于定位错误。
 
-## 结构与流程图
+## 流程总览
 
 以下按本页已归纳的机制与资料绘制，表示模块或阅读路径关系。
 
@@ -68,18 +71,18 @@ flowchart TD
 
 ```bash
 git clone https://github.com/pollen-robotics/microduck_rl && cd microduck_rl
+git checkout 29fe1f1a50ba2f05f196c3979da8b42622413d21
 uv sync
 uv run train Mjlab-Velocity-Flat-MicroDuck --env.scene.num-envs 64 --agent.max_iterations 5
 uv run train Mjlab-Velocity-Flat-MicroDuck --env.scene.num-envs 4096
 ```
 
-- 魔搭等镜像若提供 `setup_env.sh`，先 `source` 再执行上述命令（④ 文内路径 `/mnt/workspace/setup_env.sh`）。
-- ARM 首次 sync：export `UV_HTTP_TIMEOUT=600`（见官方 AGENTS.md）。
+先单独执行 64 环境的命令，确认行走策略接收 61 维观测、环境可步进、更新没有出现 NaN。通过后再按显存调整最后一条命令中的环境数。保存任务名、提交号和检查点路径，供导出时复用。
 
 ## 局限与风险
 
-- 无 GPU 时必须 `--hf-jobs` 或换机器；CPU-only torch 无法 Warp 训练。
-- 云盘 checkpoint 需自行管理；export 与 Rust 篇在 **本机** 进行。
+- 五轮更新只能发现配置和数值问题，不能据此判定策略已学会行走。
+- 4096 是示例并行数。云实例释放前要另存模型和配置，训练仓也提供远程 GPU 作业入口。
 
 ## 关联页面
 
@@ -87,6 +90,8 @@ uv run train Mjlab-Velocity-Flat-MicroDuck --env.scene.num-envs 4096
 - [PPO 方法页](../methods/ppo.md)
 
 ## 参考来源
+
+以下以官方版本 `29fe1f1a` 为准，专辑用于定位主题。本页为静态核对，未运行训练或真机。见[Microduck 训练与机载仓、导出及推理源码核对记录](../../sources/repos/microduck_rl.md)
 
 - [wechat_zhixing_microduck_primer_part3a_cloud_gpu_ppo_2026-10-02.md](../../sources/blogs/wechat_zhixing_microduck_primer_part3a_cloud_gpu_ppo_2026-10-02.md)
 

@@ -2,22 +2,25 @@
 type: overview
 tags: [microduck, onnx, ppo, wandb, tutorial, wechat-curator, export]
 status: complete
-updated: 2026-10-03
+updated: 2026-12-22
 related:
   - ./zhixing-microduck-primer-part3a-cloud-gpu-ppo-training.md
   - ./zhixing-microduck-primer-part4-rust-runtime-onnx.md
   - ../entities/pollen-microduck-rl.md
   - ../concepts/reward-design.md
+original:
+  - ../../sources/repos/microduck_rl.md
 sources:
+  - ../../sources/repos/microduck_rl.md
   - ../../sources/blogs/wechat_zhixing_microduck_primer_part3b_ppo_logs_onnx_2026-10-02.md
-summary: "智践行专辑第③（下）：wandb 读懂 PPO 惩罚符号与课程边界，经 scripts/export.py 导出归一化 ONNX，infer_policy 无头验证仿真推理链。"
+summary: "核对 PPO 分项奖励和课程边界，导出带观测归一化的 ONNX，并正确解释 CSV 里的动作时间。"
 ---
 
 # 具身智能入门③（下）· 读懂 PPO 产出与 ONNX 导出
 
 ## 一句话定义
 
-训练结束后用 **wandb 日志** 判断策略是否在学主任务，再用 **`scripts/export.py` 唯一路径** 得到 Runtime 可吃的 `[1,61]→[1,14]` ONNX。
+训练结束后用 **wandb 日志** 判断策略是否在学主任务，再用 **`scripts/export.py`** 导出标准行走策略的 `[1,61]→[1,14]` ONNX。
 
 ## 英文缩写速查
 
@@ -31,10 +34,10 @@ summary: "智践行专辑第③（下）：wandb 读懂 PPO 惩罚符号与课�
 
 ## 为什么重要
 
-- 手写 ONNX 导出会 **漏观测归一化**，viewer 仍「能走」，真机/Rust 才暴雷。
-- 日志符号错误时策略会 **刷惩罚项**；见 AGENTS「Episode_Reward ≤ 0」铁律。
+- 只导出网络权重可能漏掉观测归一化，训练端回放无法发现这个差异。
+- 单看总回报可能掩盖主任务退化，应分别检查跟踪奖励和已加权的惩罚。
 
-## 结构与流程图
+## 流程总览
 
 以下按本页已归纳的机制与资料绘制，表示模块或阅读路径关系。
 
@@ -60,25 +63,26 @@ flowchart TD
 
 ## 核心原理
 
-导出图内 baked normalizer；feed-forward 策略无 LSTM 状态口。Recurrent 版需 `model_api: 2`（本系列默认 walk 为 feed-forward）。
+`scripts/export.py` 调用 `mjlab_microduck.export`。在 `run_export` 中，运行器读入检查点，调用 `export_policy_to_onnx`，把观测归一化层随前馈网络一起写入图中。
 
 ## 工程实践
 
 ```bash
-uv run scripts/export.py Mjlab-Velocity-Flat-MicroDuck --checkpoint 199
+# 将 model_199.pt 换成本次训练生成的实际路径
+uv run scripts/export.py Mjlab-Velocity-Flat-MicroDuck --checkpoint-file ./model_199.pt
 xvfb-run -a uv run scripts/infer_policy.py --walking output.onnx --new-cmd-obs --save-csv obs.csv
 ```
 
 ### 日志检查清单
 
 - 主任务 reward 项随迭代 **实质上升**（非仅正则项抬总 reward）。
-- 课程 stage 边界若指标 **断崖下跌** → 拉长 stage，勿提前加难度。
-- 惩罚项加权值 **不应为正**（农场 butt-hop 等）。
+- 若换阶段后指标骤降，先固定课程难度重测，隔离任务变化的影响。
+- 惩罚项加权值 **不应为正**。
 
 ## 局限与风险
 
-- `obs.csv` 中 obs[34:48] 记录的是 **本步 action**；与 Rust 对齐需 **上一步 action** 回填（④ 详述）。
-- Ctrl+C 才写 CSV；无头下 Q 退出无效。
+- `get_observations()` 在推理前读取上一步动作，推理后 `last_action` 已被覆盖。写 CSV 时又取了一次观测，所以该行的 `obs_34` 至 `obs_47` 已是本步动作。复核同一连续片段的输入时，用前一行的动作还原这 14 个数，遇到重置需单独处理。
+- 有记录时，退出循环后才写盘。脚本捕获 Ctrl+C，强制结束进程可能丢失尚在内存中的数据。
 
 ## 关联页面
 
@@ -86,6 +90,8 @@ xvfb-run -a uv run scripts/infer_policy.py --walking output.onnx --new-cmd-obs -
 - [Reward Design](../concepts/reward-design.md)
 
 ## 参考来源
+
+以下以官方版本 `29fe1f1a` 为准，专辑用于定位主题。本页为静态核对，未运行训练或真机。见[Microduck 训练与机载仓、导出及推理源码核对记录](../../sources/repos/microduck_rl.md)
 
 - [wechat_zhixing_microduck_primer_part3b_ppo_logs_onnx_2026-10-02.md](../../sources/blogs/wechat_zhixing_microduck_primer_part3b_ppo_logs_onnx_2026-10-02.md)
 

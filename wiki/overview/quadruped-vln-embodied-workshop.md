@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, course, quadruped, vln, objectnav, embodied-ai, habitat, openclaw, workshop]
 status: complete
-updated: 2026-08-04
+updated: 2026-12-22
 related:
   - ../entities/paper-travexplorer.md
   - ../entities/openclaw.md
@@ -26,11 +26,9 @@ original: ../../sources/courses/quadruped_vln_embodied_workshop_2day.md
 
 # 四足 × VLN × 具身智能实战营（技术地图）
 
-本页把「2 天线下实战 + 1 月线上答疑」课程日程中的 **技术点与项目** 映射到本知识库的 **独立详情节点**，作为覆盖验收表与学习入口。硬件基线：每组 **四足 + LiDAR + 相机 + Jetson Orin NX**，配对 **RTX 4070** 工作站。
-
 ## 一句话定义
 
-**一张课程 → wiki 对照表：日程上出现的导航、感知、框架与项目，都能点进独立页面深读。**
+这张地图按深蓝学院两天的公开日程，把四足语言控制、点到点避障、室内语义感知和零样本目标导航四项实践对应到可继续阅读的技术页。
 
 ## 英文缩写速查
 
@@ -53,22 +51,22 @@ original: ../../sources/courses/quadruped_vln_embodied_workshop_2day.md
 |------|------|----------|--------------|------|
 | D1 上午 | 技术点 | 四足导航任务与场景 | [四足机器人](../entities/quadruped-robot.md)、[Locomotion](../tasks/locomotion.md) | 已有 |
 | D1 上午 | 技术点 | 传统导航 → VLN | [视觉–语言导航](../tasks/vision-language-navigation.md) | 已有 |
-| D1 上午 | 技术点 | TravExplorer 框架导航 | [TravExplorer](../entities/paper-travexplorer.md) | **本批新建** |
-| D1 上午 | 项目 | OpenClaw 语音控四足 | [OpenClaw](../entities/openclaw.md) | **本批新建** |
-| D1 下午 | 技术点 | 建图与定位 | [状态估计](../concepts/state-estimation.md)、[LiDAR 传感](../concepts/lidar-sensing.md)、[LiDAR 里程计融合](../methods/lidar-odometry-fusion.md) | 已有 + **LiDAR 概念新建** |
+| D1 上午 | 技术点 | TravExplorer 框架导航 | [TravExplorer](../entities/paper-travexplorer.md) | 已有 |
+| D1 上午 | 项目 | OpenClaw 语言控四足 | [OpenClaw](../entities/openclaw.md) | 已有 |
+| D1 下午 | 技术点 | 建图与定位 | [状态估计](../concepts/state-estimation.md)、[LiDAR 传感](../concepts/lidar-sensing.md)、[LiDAR 里程计融合](../methods/lidar-odometry-fusion.md) | 已有 |
 | D1 下午 | 技术点 | 局部规划与避障 | [DWA](../methods/dwa.md)、[动态障碍过滤](../concepts/dynamic-obstacle-filtering.md) | 已有 |
 | D1 下午 | 技术点 | 高层导航 vs 底层控制接口 | [四足分层导航栈](../concepts/hierarchical-quadruped-navigation-stack.md) | 已有 |
 | D1 下午 | 实践 | 点到点 + 动态避障 | 同上分层栈 + DWA / 动态障碍页 | 已有 |
 | D2 上午 | 技术点 | 像素→实体语义理解 | [具身感知六表征](../concepts/embodied-perception-six-spatial-representations.md)、[2D→3D Gap](../concepts/2d-to-3d-semantic-lifting-gap.md) | 已有 |
-| D2 上午 | 技术点 | 视觉–语言特征融合 | [视觉–语言特征融合](../concepts/vision-language-feature-fusion.md) | **本批新建** |
-| D2 上午 | 技术点 | 语义认知地图 | [具身语义认知地图](../concepts/embodied-semantic-cognitive-map.md) | **本批新建** |
+| D2 上午 | 技术点 | 视觉–语言特征融合 | [视觉–语言特征融合](../concepts/vision-language-feature-fusion.md) | 已有 |
+| D2 上午 | 技术点 | 语义认知地图 | [具身语义认知地图](../concepts/embodied-semantic-cognitive-map.md) | 已有 |
 | D2 上午 | 技术点 | Habitat 仿真器 | [Habitat-Sim](../entities/habitat-sim.md) | 已有 |
 | D2 上午 | 项目 | 室内环境语义感知（Habitat） | Habitat + 语义认知地图 + 特征融合 | 组合入口本页 |
 | D2 下午 | 技术点 | 语言→动作映射 | [VLN](../tasks/vision-language-navigation.md)、[VLA](../methods/vla.md) | 已有 |
-| D2 下午 | 技术点 | SAM3 + BLIP-2 零样本 | [SAM 3](../entities/paper-sam3.md)、[BLIP-2](../entities/paper-blip2.md) | **本批新建** |
+| D2 下午 | 技术点 | SAM3 + BLIP-2 零样本 | [SAM 3](../entities/paper-sam3.md)、[BLIP-2](../entities/paper-blip2.md) | 已有 |
 | D2 下午 | 技术点 | 仿真→真机工作流 | [Sim2Real](../concepts/sim2real.md) | 已有 |
-| D2 下午 | 项目 | 零样本目标导航（仿真+真机） | [零样本目标导航](../tasks/zero-shot-object-navigation.md) | **本批新建** |
-| 硬件 | — | Orin NX / LiDAR / 四足 | [Jetson Orin NX](../entities/jetson-orin-nx.md)、[LiDAR 传感](../concepts/lidar-sensing.md)、[四足](../entities/quadruped-robot.md) | **Orin/LiDAR 新建** |
+| D2 下午 | 项目 | 零样本目标导航（仿真+真机） | [零样本目标导航](../tasks/zero-shot-object-navigation.md) | 已有 |
+| 硬件 | — | Orin Nano（官网）/ NX（旧截图） | [Jetson Orin NX](../entities/jetson-orin-nx.md)、[LiDAR 传感](../concepts/lidar-sensing.md)、[四足](../entities/quadruped-robot.md) | 版本有别 |
 
 ## 流程总览：两日主线
 
@@ -76,7 +74,7 @@ original: ../../sources/courses/quadruped_vln_embodied_workshop_2day.md
 flowchart TB
   subgraph d1 [Day1]
     VLN["VLN 概述"] --> TE["TravExplorer"]
-    OC["OpenClaw 语音"] --> STACK["分层导航栈"]
+    OC["OpenClaw 语言"] --> STACK["分层导航栈"]
     STACK --> LIO["建图定位 · LiDAR"]
     LIO --> LOCAL["局部规划 · 动态避障"]
   end
@@ -94,15 +92,16 @@ flowchart TB
 ## 推荐学习顺序
 
 1. [四足分层导航栈](../concepts/hierarchical-quadruped-navigation-stack.md) → 真机点到点  
-2. [OpenClaw](../entities/openclaw.md) → 语音到导航技能  
+2. [OpenClaw](../entities/openclaw.md) → 语言到导航技能
 3. [Habitat](../entities/habitat-sim.md) + [语义认知地图](../concepts/embodied-semantic-cognitive-map.md)  
 4. [SAM 3](../entities/paper-sam3.md) + [BLIP-2](../entities/paper-blip2.md) → [零样本 ObjectNav](../tasks/zero-shot-object-navigation.md)  
 5. [TravExplorer](../entities/paper-travexplorer.md) / [ZONDA](../entities/paper-zonda.md) 做跨楼层对照
 
 ## 工程实践
 
-- **集成与依赖：** 使用或复现时优先对照官方仓库 README / `sources/` 归档中的版本与硬件/仿真前提。
-- **适用边界：** 超出原文试验工况或传感器模态时需补充标定与安全保护机制。
+- **先锁定设备版本。** 2026 年 11 月班官网列 Go2 / Go2-W、Mid-360、RealSense、Orin Nano 和 RTX 4070 工作站。旧截图写的是 Orin NX，班次不明。部署前先从实机确认板卡与内存，再定推理配置。
+- **拆开验收。** 先用已知坐标测试到点与避障，再在 Habitat 核查目标识别，最后把目标类别交给真机导航。分别记录识别错误、路径不可达和到达后未停三种失败。
+- 大纲给出 Ubuntu 20.04 与 ROS 1，没有公开课程工程代码。表中 DWA 等是本库的延伸阅读，不能据此认定具体课堂实现。
 
 ## 常见误区与局限
 
@@ -119,6 +118,7 @@ flowchart TB
 
 ## 参考来源
 
+- [深蓝学院公开课表与设备清单](https://www.shenlanxueyuan.com/course/918)（2026 年 11 月班，核对于 2026-12-22）
 - [四足×VLN 实战营课程大纲](../../sources/courses/quadruped_vln_embodied_workshop_2day.md)
 
 ## 推荐继续阅读

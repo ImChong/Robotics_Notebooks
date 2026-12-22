@@ -34,10 +34,19 @@
 uv run train Mjlab-Velocity-Flat-MicroDuck --env.scene.num-envs 4096
 uv run play Mjlab-Velocity-Flat-MicroDuck --wandb-run-path <entity/project/run_id>
 uv run scripts/export.py Mjlab-Velocity-Flat-MicroDuck --wandb-run-path <...>
-uv run scripts/infer_policy.py --walking output.onnx
+uv run scripts/infer_policy.py --walking output.onnx --new-cmd-obs
 ```
 
 无本地 GPU：任意 `train` 加 `--hf-jobs`（见 `scripts/hf/README.md`）。长跑前先 `64 envs × 5 iter` smoke。
+
+### 训练、导出和回放核查（2026-12-22）
+
+沿用上述版本，静态核对以下调用，未训练或上机。
+
+- [训练说明](https://github.com/pollen-robotics/microduck_rl/blob/29fe1f1a50ba2f05f196c3979da8b42622413d21/AGENTS.md)建议先跑 64 个环境、5 轮更新。能正常步进和更新只验证了配置。
+- [导出入口](https://github.com/pollen-robotics/microduck_rl/blob/29fe1f1a50ba2f05f196c3979da8b42622413d21/scripts/export.py)转到 [run_export](https://github.com/pollen-robotics/microduck_rl/blob/29fe1f1a50ba2f05f196c3979da8b42622413d21/src/mjlab_microduck/export.py#L170-L262)。指定 `--checkpoint-file` 可直接解析本地权重。运行器载入权重后调用 `export_policy_to_onnx`，归一化层随策略导出。
+- [仿真推理](https://github.com/pollen-robotics/microduck_rl/blob/29fe1f1a50ba2f05f196c3979da8b42622413d21/scripts/infer_policy.py#L743-L772)按顺序拼接角速度、加速度或重力投影、相对关节位置、关节速度、上一步动作、命令。14 关节行走策略需用 `--new-cmd-obs` 切到 13 维命令才得到 61 维输入，旧路径只拼 3 维命令。含鸭嘴的变体另算。
+- [动作更新](https://github.com/pollen-robotics/microduck_rl/blob/29fe1f1a50ba2f05f196c3979da8b42622413d21/scripts/infer_policy.py#L949-L972)会先覆盖 `last_action`，[记录 CSV](https://github.com/pollen-robotics/microduck_rl/blob/29fe1f1a50ba2f05f196c3979da8b42622413d21/scripts/infer_policy.py#L1860-L1867)时再获取观测。[保存](https://github.com/pollen-robotics/microduck_rl/blob/29fe1f1a50ba2f05f196c3979da8b42622413d21/scripts/infer_policy.py#L1933-L1947)发生在退出循环之后。
 
 ## 任务族（`uv run list-envs` 为活注册表）
 

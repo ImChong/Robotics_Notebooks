@@ -2,7 +2,7 @@
 type: comparison
 tags: [robot-learning, reinforcement-learning, imitation-learning, vla, locomotion, manipulation, loco-manipulation, shenlan, taxonomy]
 status: complete
-updated: 2026-09-12
+updated: 2026-12-22
 related:
   - ./rl-vs-il.md
   - ./robot-learning-five-paradigms-taxonomy.md
@@ -15,7 +15,18 @@ related:
   - ../tasks/loco-manipulation.md
   - ../queries/embodied-fm-taxonomy-loop.md
   - ../overview/shenlan-embodied-ai-fundamentals-series.md
+original:
+  - ../../sources/papers/amp.md
+  - ../../sources/papers/beyondmimic_reading_arxiv_2508_08241.md
+  - ../../sources/papers/aloha_act_reading_arxiv_2304_13705_reading_teleop.md
+  - ../../sources/papers/diffusion_policy_reading_arxiv_2303_04137.md
+  - ../../sources/papers/openvla_reading_arxiv_2406_09246.md
 sources:
+  - ../../sources/papers/amp.md
+  - ../../sources/papers/beyondmimic_reading_arxiv_2508_08241.md
+  - ../../sources/papers/aloha_act_reading_arxiv_2304_13705_reading_teleop.md
+  - ../../sources/papers/diffusion_policy_reading_arxiv_2303_04137.md
+  - ../../sources/papers/openvla_reading_arxiv_2406_09246.md
   - ../../sources/blogs/wechat_shenlan_locomotion_rl_vs_manipulation_il_vla.md
 summary: "运控（locomotion）与操作（manipulation）虽都输出关节控制，但知识缺口不同：前者常缺接触动力学中的身体经验、适合仿真 RL 大规模试错；后者常缺场景语义与任务步骤、更常从示范、Diffusion 与 VLA 预训练出发；全身系统正通过分层接口汇合。"
 ---
@@ -24,7 +35,7 @@ summary: "运控（locomotion）与操作（manipulation）虽都输出关节控
 
 ## 一句话定义
 
-**运控与操作的学习栈分化**，不是因为「腿/hand 属于两个世界」，而是因为两类任务在 **训练数据已覆盖的知识**、**仍需外部注入的知识** 与 **获取该知识的成本** 上结构不同——运控目标常已明确、缺的是仿真里可大规模试错的动力学经验；操作还需视觉–语言–任务理解，从零 RL 探索往往不如人类示范与 VLA 预训练划算。
+运控常用仿真试错学习平衡与抗扰，操作常用示范学习任务步骤。选型时先判断哪种反馈能以更低成本解释一次失败。
 
 ## 英文缩写速查
 
@@ -124,7 +135,17 @@ flowchart TB
 | 移动底盘 + 手臂操作 | 分层：示范或 VLA 上层 + RL/WBC 下层 |
 | 既要动态技能又要任务组合 | RL 技能库 + 生成模型组织（BeyondMimic 路线） |
 
-## 常见误区
+## 工程实践
+
+以移动取杯为例，先记录指令、选中物体、末端目标轨迹和实际轨迹。保留相同的初始姿态与物体布局，分开做两次回放。
+
+1. **给定正确的末端轨迹**，比较静止与移动底盘下的跟踪误差和失衡次数。移动时才丢失目标，优先检查时延、坐标变换和全身跟踪。
+2. **固定执行器和控制参数**，改变杯子与语言指令，分别记录选错物体、抓偏和抓偏后的恢复率。前者检验语义条件，后两者检验动作分布和纠偏数据。
+
+## 常见误区与局限
+
+这两次回放只能定位问题。选型仍要同时报告示范采集、仿真建模、真机重置和训练耗时。例如深蓝专栏的 RLT 插接案例把约 15 分钟的真机交互与约两小时的在线训练总耗时分开计算。
+
 
 - **「运控=RL、操作=大模型」**：两者都可到关节层；差别在知识缺口与数据经济学。
 - **「示范够就不需要 RL」**：示范多覆盖成功分布；扰动与偏差仍要 RL 或在线校正。
@@ -133,9 +154,9 @@ flowchart TB
 ## 参考来源
 
 - [都是机器人控制，为什么「走路」用 RL，「干活」却用 Transformer？](../../sources/blogs/wechat_shenlan_locomotion_rl_vs_manipulation_il_vla.md) — 深蓝具身智能《具身智能基础》专栏第 12 篇（2026-09-12 入库）
-- Peng et al., *AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control* (2021)
-- Chi et al., *Diffusion Policy: Visuomotor Policy Learning via Action Diffusion* (2023)
-- Kim et al., *OpenVLA: An Open-Source Vision-Language-Action Model* (2024)
+- [官网版全文与图注](https://www.shenlanxueyuan.com/news/detail/134)（2026-09-16），用于核对分类、组合案例与计时口径。
+- 运控的参考动作与反馈信号见 [AMP](../../sources/papers/amp.md) 和 [BeyondMimic](../../sources/papers/beyondmimic_reading_arxiv_2508_08241.md)。
+- 操作的示范、生成和语言条件分别见 [ALOHA / ACT](../../sources/papers/aloha_act_reading_arxiv_2304_13705_reading_teleop.md)、[Diffusion Policy](../../sources/papers/diffusion_policy_reading_arxiv_2303_04137.md) 与 [OpenVLA](../../sources/papers/openvla_reading_arxiv_2406_09246.md)。
 - Ha et al., *UMI on Legs: Making Manipulation Policies Mobile with Manipulation-Centric Whole-body Controllers*
 
 ## 关联页面
