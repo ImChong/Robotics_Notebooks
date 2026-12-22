@@ -28,6 +28,8 @@ flowchart LR
 - **[主路线：运动控制 → 物理智能全栈成长路线](motion-control.md)**（Physical AI & Robot Learning）  
   含 L−1 序言 → L0–L6 主干 → L7 出口 → L8–L12 Physical AI 扩展的完整阶段。覆盖人形运动控制的传统控制主干（LIP/ZMP → Centroidal → MPC → TSID/WBC）、RL/IL 扩展与 sim2real 实战，再向上接 Transformer / 动作生成（Diffusion · Flow Matching · DiT）/ VLA（π0 · GR00T）/ 世界模型（Cosmos），向下接 ONNX / ROS2 / 实时总线的真机部署。
 
+第一次做项目，可从[90 天路径](motion-control.md#project-90-days)开始。已有基础时，按[模块与章节对照](motion-control.md#module-map)选入口。掌握关节反馈后，带一条能复跑的传统控制器或学习策略就能做 [L6 迁移验证](motion-control.md#l6-sim2real-chain)。按[五级验收](motion-control.md#practice-evidence)区分仿真、台架和整机证据。
+
 ## 纵深路线（按目标选其一深入）
 
 主路线偏"先打通主干"，下列三十五条纵深路线**各自独立**，从主路线某个阶段衔接出去，可单独阅读。
@@ -56,7 +58,7 @@ flowchart LR
 - [如果目标是人形群控展演（群舞同步 → 编队走位 → 群体特技）](depth-humanoid-swarm-performance.md) —— 想让一群人形同台跳舞、变队形、协同炫技（起点：央视春晚 540 台 Alpha 1S 群舞，2016）
 - [如果目标是 AI 竞速无人机（微分平坦极限 → 高速 VIO/事件视觉 → CPC/Hermite → 冠军 RL → 实飞 Sim2Real）](depth-drone-racing.md) —— 想让高推重比四旋翼纯靠机载感知与控制以人类冠军级极速穿过三维门框赛道（起点：首届 IROS 自主无人机竞速赛，2016）
 - [如果目标是跨本体迁移（本体差异画像 → 统一接口 → 形态感知架构 → 多本体混训 → 人→机迁移 → 新本体适配）](depth-cross-embodiment.md) —— 想让一个策略适配不同本体，换夹爪、换机型、换形态都不必从零重训（起点：Devin 等模块化多机器人策略迁移，ICRA 2017）
-- [如果目标是 Sim2Real（域差画像 → 执行器对齐 → 鲁棒训练 → 真机部署）](depth-sim2real.md) —— 想把仿真里训好的策略稳定搬上真机（起点：域随机化 DR，2017）
+- [如果目标是 Sim2Real（域差画像 → 执行器对齐 → 鲁棒训练 → 真机部署）](depth-sim2real.md) —— 想验证控制器或策略的仿真域差和部署条件（起点：域随机化 DR，2017）
 - [如果目标是人形拳击（动作跟踪 → 潜空间技能 → 对抗自博弈）](depth-humanoid-boxing.md) —— 想让两台人形在擂台上像人一样对打（起点：MuJoCo 人形对抗自博弈，2017）
 - [如果目标是 ICL（具身上下文学习）](depth-icl.md) —— 想让机器人读完一条示范就会做新任务、且不动权重（起点：One-Shot Imitation Learning，NeurIPS 2017）
 - [如果目标是 BFM（人形行为基础模型）](depth-bfm.md) —— 想用一个 checkpoint 控住人形全身（起点：DeepMimic 动作跟踪谱系，2018）

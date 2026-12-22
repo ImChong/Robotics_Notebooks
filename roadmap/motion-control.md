@@ -3,12 +3,12 @@
 **首屏导读**：
 
 - **为谁**：想做人形 / 双足运动控制，并想一路看懂 Physical AI（VLA、世界模型、部署）的算法工程师。
-- **一句话**：先学会让机器人**稳稳站住、走起来**（传统控制 + 强化学习），再学怎么让它**听懂指令、上真机**（大模型 + 部署）。
+- **一句话**：从传统控制或强化学习起步，让机器人**稳稳站住、走起来**，再验证部署、比较两种方法，接入指令与操作。
 - **每层怎么学**：都给「读什么 / 做什么 / 输出什么」。
 
 **摘要**：
 
-- **一条主线**：L−1 ~ L7 讲透人形 / 双足运动控制，L8 ~ L12 再接大模型与真机部署。
+- **一条主线**：L−1 到 L7 讲人形 / 双足运动控制，L8 到 L11 扩展到具身模型。跑通一个控制器就能开始 L6 与 L12 的部署验证。
 - **打底与传统控制**：L−1 ~ L3 打底（全景、数学、运动学、动力学、控制基础），L4 讲 LIP/ZMP、MPC、TSID/WBC。
 - **学习与落地**：L5 讲 RL / IL / 动作重定向，L6 ~ L7 讲 Sim2Real 与全栈出口。
 - **向上扩展**：L8 ~ L12 覆盖 Transformer、Diffusion / Flow Matching、VLA、世界模型、ONNX / ROS2 部署。
@@ -54,9 +54,9 @@
 
 ## 三句话先懂这条路线
 
-1. **先把传统控制主干打通**：LIP/ZMP → Centroidal → MPC → TSID/WBC。
-2. **再把学习方法接上去**：RL/IL 用来补能力，不是替代控制结构。
-3. **每一层都要有可运行输出**：代码、实验记录、失败复盘，缺一不可。
+1. **先做一个能复跑的项目。** 理解关节反馈后，传统控制和强化学习任选一路起步。
+2. **用相同的任务比较两条路线。** 保留模型、指令、观测和失败回放，找出哪一步开始偏离预期。
+3. **按设备条件验收。** 只有电脑也能做完仿真闭环。台架和整机的表现分别用实测记录说明。
 
 > **本路线要回答的终极问题**：一个 Physical AI 系统，从 camera image 到 robot motor torque，中间到底经过了哪些模块？答案见 [Physical AI 全栈视图](#physical-ai-full-stack-view)，逐层展开在 L0–L12。
 
@@ -66,8 +66,8 @@
 
 - 想 **先看一遍视频讲解**：播放页首的 [路线讲解视频](#roadmap-video)（1:39:40，24 章，逐级讲清每层要点与原理）。
 - 想 **30 秒先理解整个机器人技术栈**：跳到 [L−1 序言](#l1-序言机器人技术栈全景--怎么读这条路线)。
-- 想 **最短可执行路径**：跳到 [最小可执行学习路径（90 天版本）](#最小可执行学习路径90-天版本)。
-- 想 **完整路线**：按 L−1 → L0 → … → L7 依次阅读，再进入 L8–L12 的 Physical AI 扩展。
+- 想 **最短可执行路径**：跳到 [最小可执行学习路径（90 天版本）](#project-90-days)。
+- 想 **按项目选课**，看[模块与章节对照](#module-map)和[五级验收](#practice-evidence)。跟视频学习时仍可按 L−1 到 L12 查章节。
 - 想 **先看 Physical AI 全栈地图 / 时间有限只走核心路径**：跳到 [Physical AI 全栈视图](#physical-ai-full-stack-view) 与 [Physical AI Core Path](#physical-ai-core-path)。
 - 看到 **新模型 / 新论文不知道要不要学**：先用 [How to filter new Physical AI work](#physical-ai-signal-vs-noise) 过一遍。
 - 想 **直接走某个方向**：跳到 [可选纵深](#depth-optional-index)，三十五条独立路线页各自标了适合谁、从主线哪一层衔接。
@@ -78,7 +78,7 @@
 
 <a id="physical-ai-full-stack-view"></a>
 
-**这一节是整条路线的"地图页"。** 本路线以 **Robot Control + Robot Learning + Sim2Real** 为纵向主干（L0–L6），再向上扩展到 **Transformer → 动作生成 → VLA → World Model**（L8–L11），向下落到 **真机部署**（L12）。原有 L0–L7 的编号、标题与内容保持不变，L8–L12 是在其上追加的 Physical AI 扩展层。
+**这一节是整条路线的"地图页"。** 本路线以 **Robot Control + Robot Learning + Sim2Real** 为纵向主干（L0–L6），再向上扩展到 **Transformer → 动作生成 → VLA → World Model**（L8–L11），向下落到 **真机部署**（L12）。先做运控部署的读者可从 L6 直接进入 L12。
 
 ### 8 层 + 部署：与本路线章节的对应
 
@@ -99,36 +99,42 @@
 ```mermaid
 flowchart TB
   P["① Robot Physics<br/>FK / IK · Jacobian · Dynamics<br/>L0–L2"]
-  C["② Robot Control<br/>PD · Impedance · WBC · MPC<br/>L3–L4"]
+  C["② 反馈基础<br/>PD · Impedance · L3"]
+  MC["模型控制<br/>MPC · WBC · L4"]
   RL["③ RL<br/>MDP → Actor-Critic → PPO<br/>L5.1–L5.2"]
   IL["③ IL / Motion Imitation<br/>BC · DAgger · DeepMimic · AMP<br/>L5.3–L5.4"]
-  S2R["④ Sim2Real<br/>DR · SysID · Teacher-Student<br/>L6"]
+  S2R["④ 迁移验证<br/>观测 · 时序 · 执行器 · L6"]
   TF["⑤ Transformer / VLM<br/>token · QKV · ViT<br/>L8"]
   GEN["⑥ Action Generation<br/>Diffusion · Flow Matching · DiT<br/>→ Action Chunk · L9"]
   VLA["⑦ VLA / Foundation Policy<br/>π0 · GR00T<br/>L10"]
   WM["⑧ World Model<br/>Cosmos<br/>L11"]
   SIM["Simulation / Data<br/>Isaac Sim · Isaac Lab<br/>L11"]
-  DEP["Deployment<br/>ONNX · TensorRT · ROS2<br/>L12"]
+  DEP["部署验证<br/>控制器或策略 · L12"]
   HW["Real Robot<br/>CAN / EtherCAT · Motor<br/>L12"]
 
-  P --> C --> RL --> S2R
+  P --> C
+  C --> MC --> S2R
+  C --> RL --> S2R
   C --> IL --> S2R
-  RL --> IL
-  S2R --> TF --> GEN --> VLA --> WM --> SIM --> DEP --> HW
-  IL -. BC 是动作生成的起点 .-> GEN
+  S2R --> DEP
+  DEP -. "通过保护与接管验证后选做" .-> HW
+  IL --> TF --> GEN --> VLA
+  IL -. "BC 基线" .-> GEN
+  VLA -. "动作执行" .-> DEP
+  VLA -. "预测与规划" .-> WM --> SIM
 
   classDef trunk fill:#142a3a,stroke:#00d4ff,stroke-width:2px,color:#fff
   classDef ext fill:#0d4f5c,stroke:#00d4ff,stroke-width:2px,color:#fff
   classDef hw fill:#1a1a1a,stroke:#888,color:#ddd
-  class P,C,RL,IL,S2R trunk
+  class P,C,MC,RL,IL,S2R trunk
   class TF,GEN,VLA,WM,SIM ext
   class DEP,HW hw
 ```
 
-图中只画主干与最关键的一条分支；其余交叉依赖：
+实线表示可以沿着走的路径，汇合点可以从任一分支进入。虚线表示按任务选用的连接。
 
 - **Simulation → RL**：L11 的仿真平台同样是 L5 RL 训练的场地。
-- **Sim2Real → Deployment**：经典 RL 运动策略不经过 VLA，训练后直接走 L12 部署。
+- **Sim2Real → Deployment**　传统控制器与 RL 策略都可以从 L6 直接进入 L12。
 - **Control → Real Robot**：无论上层是 PPO 还是 VLA，低层 PD / WBC 始终在环（见 [L3](#policy-vs-low-level-controller)）。
 - **Real Robot → Sim2Real**：真机失败回到 [L6 失败来源表](#l6-sim2real-chain) 复盘。
 
@@ -166,22 +172,15 @@ flowchart TB
 
 ### Physical AI Core Path（时间有限时的最短路径）
 
-如果学习者时间有限，优先按以下顺序，**不要一次学完全部**：
+先学 [L1 运动学](#l1-机器人学骨架)、[L2 动力学与观测](#l2-动力学与刚体建模)和 [L3 关节反馈](#policy-vs-low-level-controller)，再按第一个项目选择入口。
 
-1. Robot Kinematics / Dynamics — [L1](#l1-机器人学骨架) · [L2](#l2-动力学与刚体建模)
-2. PD / Torque Control — [L3：Policy ≠ 底层控制器](#policy-vs-low-level-controller)
-3. MDP / Actor-Critic — [L5.1](#l5-1-rl-basics)
-4. PPO — [PPO](../wiki/methods/ppo.md)
-5. DeepMimic / AMP — [L5.3](#l5-3-imitation-learning)
-6. Sim2Real — [L6](#l6-综合实战)
-7. Transformer / Attention — [L8](#physical-ai-l8-transformer)
-8. Diffusion Policy — [L9](#physical-ai-l9-action-generation)
-9. Flow Matching / DiT — [L9](#physical-ai-l9-action-generation)
-10. π0 / GR00T — [L10](#physical-ai-l10-vla)
-11. World Model / Cosmos — [L11](#physical-ai-l11-world-model)
-12. Deployment — [L12](#physical-ai-l12-deployment)
+| 已有能力或目标 | 下一步 | 带到 [L6](#l6-综合实战) 的结果 |
+|---|---|---|
+| 用模型控制站立 | [L4](#l4-人形运动控制主干) 的 LIP/ZMP、质心规划与全身控制 | 可重复的站立或迈步轨迹、接触约束与跟踪误差 |
+| 用强化学习走路 | [L5.1](#l5-1-rl-basics) 的 MDP、Actor-Critic、[PPO](../wiki/methods/ppo.md) → [L5.2](#l5-2-rl-locomotion) | 可回放的速度指令、策略和观测定义。跟踪示范时再学 [DeepMimic / AMP](#l5-3-imitation-learning) |
+| 已有控制器或训练好的策略 | 先复跑原任务，核对模型、单位、控制周期和动作限制 | 基线配置、可用传感量和失败判据。标明复用了哪些实现 |
 
-建议节奏：**Control → Robot Learning → Sim2Real → Transformer → Action Generation → VLA → World Model**，部署（L12）可在任何一段做完仿真后穿插进行。
+完成 [L6 的仿真回归](#l6-sim2real-chain) 后就可以做 [L12 部署验证](#physical-ai-l12-deployment)。要让机器人理解指令，先确认掌握 [M06 深度学习基础](../wiki/concepts/deep-learning-foundations.md)，再学 [L8 注意力](#physical-ai-l8-transformer) → [L9 扩散与流匹配](#physical-ai-l9-action-generation) → [L10 VLA](#physical-ai-l10-vla)。需要比较动作后果时接 [L11 世界模型](#physical-ai-l11-world-model)。
 
 <a id="physical-ai-signal-vs-noise"></a>
 
@@ -205,7 +204,7 @@ flowchart TB
 
 ## L−1 序言：机器人技术栈全景 & 怎么读这条路线
 
-**这一节是给完全没看过机器人的读者准备的"软着陆台阶"。** 资深读者可以直接跳到 [L0 数学与编程基础](#l0-数学与编程基础) 或 [最小可执行学习路径](#最小可执行学习路径90-天版本)。
+**这一节是给完全没看过机器人的读者准备的"软着陆台阶"。** 资深读者可以直接跳到 [L0 数学与编程基础](#l0-数学与编程基础) 或 [最小可执行学习路径](#project-90-days)。
 
 <a id="30-秒看懂一台机器人在干嘛"></a>
 
@@ -234,7 +233,7 @@ flowchart LR
 - **控制**：把规划目标变成关节级指令 → 决定"每个关节这一毫秒该出多少力 / 转多少角度"。
 - **执行**：电机、减速器、关节、本体结构 → 把指令变成机械运动。
 
-> **本路线只钻第三个盒子：控制。** 其它三盒在 [L7 出口层](#l7-出口从运动控制看整个机器人技术栈) 集中扫盲，给你进入对应子方向的入口。
+> **本路线只钻第三个盒子：控制。** 其它三盒在 [L7 出口层](#l7-system-overview) 集中扫盲，给你进入对应子方向的入口。
 
 ### 为什么以"人形 / 双足"为主载体
 
@@ -246,7 +245,7 @@ flowchart LR
 | 你是谁 | 推荐读法 | 不需要做什么 |
 |--------|---------|------------|
 | **完全外行**（想搞懂术语，能和工程师对话）| 只读每一 L 的"场景隐喻 / 学完能做什么 / 推荐读什么"和各层「英文缩写速查」 | 不需要写一行代码、不需要做练习 |
-| **想入行**（程序员 / 在校生）| 跟 [最小可执行 90 天路径](#最小可执行学习路径90-天版本) → 再按 L0 → L7 全程走，每一层都做"推荐做什么" | 不需要先读完所有论文 |
+| **想入行**（程序员 / 在校生）| 跟 [最小可执行 90 天路径](#project-90-days) → 再按 L0 → L7 全程走，每一层都做"推荐做什么" | 不需要先读完所有论文 |
 | **资深从业者**（有相关经验、查漏补缺）| 直接跳 L4 / L5，重点看每层的"常见误区 / 自测题"；用 [可选纵深](#depth-optional-index) 切入研究方向 | 不需要重读 L0–L2 基础 |
 
 ### 怎么用每一层
@@ -275,13 +274,10 @@ flowchart LR
 <a class="btn-secondary" href="#l41-lip--zmp" style="flex-direction:column; padding:14px 18px; text-align:center; border-radius:14px; line-height:1.5;"><strong>熟 LQR / MPC，没系统学 LIP / Centroidal / WBC</strong><span style="opacity:0.7; font-size:0.85em;">→ L4.1 LIP / ZMP</span></a>
 <a class="btn-secondary" href="#l5-2-rl-locomotion" style="flex-direction:column; padding:14px 18px; text-align:center; border-radius:14px; line-height:1.5;"><strong>会 IsaacLab PPO，不知如何和传统控制结合</strong><span style="opacity:0.7; font-size:0.85em;">→ L5.2 RL 在人形运动控制里的应用</span></a>
 <a class="btn-secondary" href="#l6-综合实战" style="flex-direction:column; padding:14px 18px; text-align:center; border-radius:14px; line-height:1.5;"><strong>跑通仿真 RL，没做过 sim2real 部署</strong><span style="opacity:0.7; font-size:0.85em;">→ L6 综合实战</span></a>
-<a class="btn-secondary" href="#l7-出口从运动控制看整个机器人技术栈" style="flex-direction:column; padding:14px 18px; text-align:center; border-radius:14px; line-height:1.5;"><strong>做过运动控制，想看当下机器人 AI 全景</strong><span style="opacity:0.7; font-size:0.85em;">→ L7 出口与前沿地图</span></a>
+<a class="btn-secondary" href="#l7-system-overview" style="flex-direction:column; padding:14px 18px; text-align:center; border-radius:14px; line-height:1.5;"><strong>做过运动控制，想看当下机器人 AI 全景</strong><span style="opacity:0.7; font-size:0.85em;">→ L7 出口与前沿地图</span></a>
 </div>
 
-**两条主线不要混着学：**
-- **传统控制主线（L0–L4 + L6）：** OCP → LIP/ZMP → Centroidal → MPC → TSID/WBC → State Estimation → Sim2Real
-- **Learning-based 主线（L5）：** RL 基础 → locomotion RL → imitation learning / motion prior → motion retargeting → teacher-student
-- 优先把传统主线学通，再把 RL / IL 当作扩展层接上去；否则容易只会调超参数、不理解控制结构为什么这样设计。
+**决定先走哪条路时，先看你手上有什么。** 有动力学模型和接触约束，可以先做 L4。有可复跑的训练环境，可以先做 L5.1–5.2。两边共用 L3 的关节反馈和 L6 的部署检查。做混合控制时，再说明策略给 WBC 的是参考目标、残差还是控制参数。
 
 ### 英文缩写速查（L−1 全路线鸟瞰）
 
@@ -338,15 +334,53 @@ flowchart LR
 
 ## 最小可执行学习路径（90 天版本）
 
-如果你希望“少而精、尽快跑起来”，可以先只做这 5 件事：
+<a id="project-90-days"></a>
 
-1. 跑通一个 [Locomotion](../wiki/tasks/locomotion.md) 仿真环境（站立 + 前进）。  
-2. 实现一个倒立摆 [LQR](../wiki/formalizations/lqr.md) 或简单 [MPC](../wiki/methods/model-predictive-control.md)。  
-3. 跑通一个最小 [Whole-Body Control](../wiki/concepts/whole-body-control.md) / [TSID](../wiki/concepts/tsid.md) 示例。  
-4. 用 PPO 训练一个基础策略，并阅读 [WBC vs RL](../wiki/comparisons/wbc-vs-rl.md) 做方法取舍。  
-5. 按最小 [Sim2Real](../wiki/concepts/sim2real.md) checklist 做部署准备；只有仿真条件时完成 DR 对比或 sim2sim 回归，具备真机条件后再记录迁移结果。
+90 天的目标是交付**一个能重复运行、能解释失败的运控项目**。建议沿用现成的机器人模型，按基础和算力调整进度。
 
-> 完成这 5 件事后，再回到 L0-L6 补理论，会更快理解“为什么要学这些”。
+| 时间 | 动手任务 | 本段完成的标志 |
+|---|---|---|
+| 第 1–23 天 | 跑通一个 [Locomotion](../wiki/tasks/locomotion.md) 仿真，记录模型版本、关节顺序、单位和随机种子 | 用相同配置复跑站立，能从日志定位一次仅在仿真中注入的关节错序 |
+| 第 24–38 天 | 给倒立摆实现 [LQR](../wiki/formalizations/lqr.md) 或用关节 PD 跟踪目标，再做[观测对照](#observation-replay) | 能区分观测偏差与控制参数引起的误差 |
+| 第 39–60 天 | 从[两条运控分支](#physical-ai-core-path)选一条，做站立 WBC 或 PPO 速度跟踪 | 交一条可运行基线，说明哪些部分自己实现、哪些用了现成权重 |
+| 第 61–74 天 | 在共同支持的任务上对照另一种实现，例如静立抗扰。只有一个实现时先做单变量扰动测试 | 固定初态、指令和观测权限，比较跟踪误差、失稳次数，保留失败回合 |
+| 第 75–90 天 | 做 [L6 迁移回归](#l6-sim2real-chain)与 [L12 计时](#physical-ai-l12-deployment) | 在新环境按说明复跑，交结果表、一次失败的修复前后记录和未实测项 |
+
+<a id="module-map"></a>
+
+### 模块与章节对照
+
+M 编号按项目能力查找，L 编号对应正文和视频章节。完成第一条运控分支即可进入 M08。走完整路线时，再用相同任务比较 M05 和 M07，把感知、动作与核验接到 M12。
+
+| 模块 | 从哪里进入 | 动手结果 |
+|---|---|---|
+| M00 工程起步与安全 | [L−1](#l1-序言机器人技术栈全景--怎么读这条路线)、[90 天项目](#project-90-days) | 复跑命令、正常与异常日志、停止条件 |
+| M01 数学与数值计算 | [L0](#l0-数学与编程基础) | 坐标变换往返测试 |
+| M02 本体与动力学 | [L1](#l1-机器人学骨架)、[L2](#l2-动力学与刚体建模) | 核对关节顺序、雅可比和重力矩 |
+| M03 状态估计与标定 | [L2 观测对照](#observation-replay)、[状态估计](../wiki/concepts/state-estimation.md) | 估计误差和下游跟踪误差的对照表 |
+| M04 反馈、力控与实时基础 | [L3](#l3-控制基础与最优化) | 受扰恢复曲线和限幅记录 |
+| M05 规划与传统运控 | [L4](#l4-人形运动控制主干)、[传统控制](depth-classical-control.md) | 从足端参考到关节指令的闭环 |
+| M06 数据与机器学习 | [深度学习基础](../wiki/concepts/deep-learning-foundations.md)、[L5.3](#l5-3-imitation-learning) | 分开记录行为克隆的离线误差与闭环成功率 |
+| M07 强化学习与动作跟踪 | [L5.1](#l5-1-rl-basics)、[L5.2](#l5-2-rl-locomotion)、[L5.4](#l54-动作重定向) | 分别测量速度跟踪和参考动作跟踪 |
+| M08 迁移与部署 | [L6](#l6-综合实战)、[L12](#physical-ai-l12-deployment) | 跨引擎或扰动回归、时延与回退记录 |
+| M09 视觉与操作 | [L7](#l7-system-overview)、[接触操作](depth-contact-manipulation.md) | 从目标位姿到抓放的失败分析 |
+| M10 表征与指令动作 | [L8](#physical-ai-l8-transformer)、[L9](#physical-ai-l9-action-generation)、[L10](#physical-ai-l10-vla) | 指令到动作的闭环记录 |
+| M11 预测、决策与智能体 | [L11](#physical-ai-l11-world-model)、[智能体机器人](depth-agentic-robotics.md) | 在同一初态核对预测与执行结果 |
+| M12 全栈项目 | [移动操作](depth-loco-manipulation.md)、[具身测评](depth-embodied-eval.md) | 按指令走到桌边、抓取并放置物体，独立核验是否放入目标区，记录失败与恢复 |
+
+<a id="practice-evidence"></a>
+
+### 五级验收
+
+按实际完成的实验写明证据范围。研究可以基于仿真开展，例如标注 **T3＋T5（限仿真）**。硬件效果仍需单独实测。
+
+| 等级 | 至少交付什么 |
+|---|---|
+| T1 理论 | 说明输入输出、单位、假设和适用边界，能解释关键关系 |
+| T2 实现 | 提供可复跑的程序、配置和边界测试 |
+| T3 仿真 | 提供闭环基线、扰动条件、通过判据与失败回放 |
+| T4 实测 | 写清实际接入的设备、保护条件和工况。目标板、部件台架与整机分别报告，只对测过的对象下结论 |
+| T5 科研 | 复现代表方法，做同预算对照、消融和独立测试，报告不确定性、失败案例及可验证的改进假设 |
 
 ---
 
@@ -591,6 +625,16 @@ flowchart TD
 - 能理解 centroidal dynamics 为什么重要
 - 对"这个力矩能让机器人产生什么运动"有直觉
 - 能把"任务空间力 / 接触 wrench → 关节力矩"的关系写成 Jacobian transpose 形式
+
+<a id="observation-replay"></a>
+
+### 观测对照练习 · 站立为什么会晃
+
+1. 在仿真中固定初态、指令和控制器，保存带时间戳的基座姿态真值、IMU、编码器、估计姿态及关节指令。可先用现成站立控制器。
+2. 离线回放同一段传感记录，分别用原始输入和延迟一个采样周期的输入运行估计器。按同一控制时刻对齐真值，比较躯干俯仰角的均方根误差。
+3. 从同一初态分别闭环重跑两组，比较站立时长、姿态跟踪误差和力矩饱和次数。若估计误差先增大，再出现动作振荡，回查时间戳。若估计正常而指令长期饱和，回查 [L3 的关节反馈](#policy-vs-low-level-controller)。
+
+只有离线日志时，可以交估计误差表，注明尚未验证闭环稳定性。接触切换下的验证见[传统控制纵深](depth-classical-control.md)。
 
 ### 自测题（学完应能答出）
 - 写出固定基开链机器人动力学方程标准形式，分别解释 \(M(q)\)、\(C(q,\dot q)\dot q\)、\(g(q)\) 的物理意义。
@@ -1079,7 +1123,7 @@ flowchart TD
 
 ## L5 强化学习与模仿学习
 
-**学完 L4 后，你应该已经对 model-based control 有了完整理解。L5 是另一条路：learning-based。**
+**具备 L1–L3 的基础即可先做 L5.1–L5.2。** 需要把策略接到 MPC 或 WBC 时，再补 L4 的规划与约束。
 
 > **场景隐喻：** L4 是"我已经知道物理 + 知道目标"去算控制律；L5 反过来——让机器人**自己试出来**（RL）或**模仿人学出来**（IL）一个策略。
 
@@ -1317,9 +1361,11 @@ flowchart TD
 | ASE | Adversarial Skill Embeddings | 可组合技能嵌入的 IL / RL 框架之一。 |
 | Cov. Shift | Covariate Shift | 训练与部署状态分布不一致；BC 核心难点。 |
 
-**前置知识：** L5.1
+**按示范来源选择先修。**
+- 已有同一机器人的观测与动作配对数据，掌握[监督学习基础](../wiki/concepts/deep-learning-foundations.md)后即可训练 BC。使用 DAgger 时，还需要能给策略实际访问的状态重新标注的专家。
+- 若示范来自不同骨架，先做 [L5.4 的重定向](#l54-动作重定向)。用 RL 训练参考动作跟踪器时再接 [L5.1](#l5-1-rl-basics) 和 [L5.2](#l5-2-rl-locomotion)。
 
-**核心问题：** 用人类动作数据教机器人做动作
+**核心问题：** 如何把示范转成闭环可执行的机器人动作
 
 **推荐做什么：**
 - 用 MoCap 数据做 motion retargeting（展开见 [L5.4 动作重定向](#l54-动作重定向)）
@@ -1415,7 +1461,7 @@ flowchart TD
 | WBT | Whole-Body Tracking | 重定向产物的下游消费者：全身跟踪训练。 |
 | AMP | Adversarial Motion Prior | 用参考动作约束 RL 策略风格的判别式奖励。 |
 
-**前置知识：** L1（FK / IK、SE(3)）+ L2（浮动基与接触）+ L5.3
+**先修范围**　掌握 L1 的 FK / IK、SE(3) 和 L2 的浮动基与接触，就能做几何映射与轨迹检查。准备训练跟踪器时，再按 [L5.3](#l5-3-imitation-learning) 选择学习方法。
 
 **核心问题：** 怎么把"人怎么动"翻译成"机器人跟得住"的参考轨迹
 
@@ -1423,7 +1469,7 @@ flowchart TD
 - 先做反例实验：取一段 [AMASS](../wiki/entities/amass.md) / [LAFAN1](../wiki/entities/lafan1-dataset.md) 动作，把人体关节角直接拷到人形 URDF 上播放，量一下脚滑、足底穿透与限位越界——建立"为什么不能不做重定向"的第一手直觉
 - 跑通一条运动学基线：关键点 IK + QP（[GMR](../wiki/methods/motion-retargeting-gmr.md) 一类工具），把末端 / 脚接触当代价项、关节限位当硬约束
 - 给产物加质量门禁：脚滑速度、穿透深度、关节速度 / 加速度尖峰、根轨迹漂移，先过滤再进训练集
-- 把重定向产物接到一个跟踪策略上（[DeepMimic](../wiki/methods/deepmimic.md) / [AMP 奖励](../wiki/methods/amp-reward.md) 风格），用"策略跟不跟得住"反过来验证重定向质量
+- 用 [DeepMimic](../wiki/methods/deepmimic.md) 一类参考跟踪器验证单段轨迹，记录关节跟踪误差、足端滑移与失稳时刻。[AMP 奖励](../wiki/methods/amp-reward.md) 可用于学习动作风格，风格得分不能代替逐帧误差
 
 **推荐读什么：**
 - [Motion Retargeting](../wiki/concepts/motion-retargeting.md) — 概念主入口
@@ -1468,11 +1514,7 @@ flowchart TD
 
 ## L6 综合实战
 
-**到这里，你应该已经对运动控制和学习两条路都有理解了。最后一步是让它们真正串起来。**
-
-> **场景隐喻：** 仿真里走得再好看，真机上摔得最惨——L6 教你怎么填这个"仿真到现实"的鸿沟。
-
-> **上一层的局限：** L4 / L5 都在仿真里假设理想：传感器无噪声、执行器无延迟、动力学完全已知。真机里这三条全都不成立，需要 system identification + domain randomization + teacher-student 等专门桥接技术。
+**带一条能在仿真中复跑的控制链来做迁移验证。** 从同一个站立或迈步任务出发，先查观测、时序和执行器，再决定是否需要重新训练。只有仿真条件也能在这里交付一份完整的回归报告。
 
 ### 英文缩写速查（L6）
 
@@ -1486,18 +1528,24 @@ flowchart TD
 | Lat. | Actuator Latency | 执行器与通信延迟；RL 策略尤其敏感。 |
 
 ### 前置知识
-- L4 全流程
-- L5 RL 和 IL 的基本操作
+
+掌握 [L3 关节反馈](#policy-vs-low-level-controller)，能说清控制周期、观测来源、指令单位和限幅。再从下面两类基线中任选一项。
+
+- [L4](#l4-人形运动控制主干) 的模型控制器，例如能跟踪站立参考的 WBC。
+- [L5.2](#l5-2-rl-locomotion) 的行走策略，或其他能完成相同闭环任务的现成控制器或策略。
 
 ### 核心问题
-- 怎么从训练到部署形成闭环
-- 怎么把仿真训练结果迁移到真实机器人
-- 怎么设计一个完整的 RL + WBC pipeline
+
+- 把仿真真值换成部署时实际可用的估计量，表现会怎样变化？
+- 加入延迟、噪声或执行器限制后，哪个因素最先导致失败？
+- 指令过期或观测中断时，谁接管控制，何时允许恢复？
 
 ### 推荐做什么
-- 设计并训练一个完整的人形 RL + WBC pipeline
-- 做一次 sim2real 迁移
-- 调 domain randomization 参数观察效果
+
+1. **固定基线。** 保存模型版本、初态、指令序列、控制周期、随机种子和停止条件。预先约定跟踪误差、跌倒与超时的判据。
+2. **一次只改一项。** 先用[L2 的观测对照](#observation-replay)核查时间戳，再改变摩擦、延迟或执行器限幅。比较成功回合数与总回合数，保留首次异常前后的日志。
+3. **只在仿真中注入断流。** 检查过期指令是否被拒绝、系统是否按当前支撑条件进入预定的保护状态、未重新授权时是否保持保护。修复后用同一组输入复测。
+4. **按方法选做。** 模型控制器可检查求解超时和约束冲突。学习策略可对比域随机化前后表现。若要组合 RL 与 WBC，再分别验证两侧并标明交接信号。
 
 > **动手试一试 · [5.4 杯子更重和指令更晚，哪个影响更大？](https://modernrobotics.ru/en/lessons/5-4-perenos-iz-simulyatsii.html#probe)**
 >
@@ -1514,23 +1562,26 @@ flowchart TD
 
 ### Sim2Real 主链：从仿真到真机的 10 个关卡
 
-Sim2Real 不是 RL 的一个小节点，而是一条独立的工程链路：
+从仿真基线开始，先对齐观测、时序和执行器。有测量记录时可先做系统辨识，没有时注明假设的参数范围。实测前要单独通过保护与接管检查。
 
 ```mermaid
 flowchart TB
-  Sim["Simulation"] --> DR["Domain Randomization"]
-  DR --> ON["Observation Noise"]
-  ON --> Lat["Latency"]
-  Lat --> Act["Actuator Modeling"]
-  Act --> SID["System Identification"]
-  SID --> TS["Teacher-Student"]
-  TS --> Val["Policy Validation"]
-  Val --> S2S["Sim2Sim<br/>换一个物理引擎再验"]
-  S2S --> Real["Real Robot"]
-  Real -. 失败复盘 .-> SID
+  Sim["仿真基线"] --> Obs["观测对齐与噪声"]
+  Obs --> Lat["延迟与控制周期"]
+  Lat --> Act["执行器模型与限幅"]
+  Act -. "有实测日志" .-> SID["系统辨识与留出验证"]
+  Act --> Val["闭环验证与异常回退"]
+  SID --> Val
+  Val -. "需重新训练" .-> DR["域随机化"]
+  DR --> Val
+  DR -. "使用特权观测" .-> TS["教师策略蒸馏"]
+  TS --> Val
+  Val --> Reg["T3 仿真回归<br/>扰动对照或 Sim2Sim"]
+  Reg -. "具备设备并通过保护与接管检查" .-> Real["T4 分级实测"]
+  Real -. "失败复盘" .-> SID
 ```
 
-**真机 policy 失败的常见来源**（按排查顺序，越靠前越"低级"、越常见）：
+**从仿真迁移到真机时，按下表逐项排查。**
 
 | 来源 | 典型症状 | 排查入口 |
 |------|---------|---------|
@@ -1548,12 +1599,13 @@ flowchart TB
 - 系统化展开见 [Sim2Real 纵深路线](depth-sim2real.md)；部署侧的推理 / 通信 / 实时性见 [L12](#physical-ai-l12-deployment)。
 
 ### 学完输出什么
-- 一个能跑的人形 RL 策略（仿真内）
-- 一次 sim2real 迁移实验记录
-- 对整个 pipeline 的理解文档
+
+- **T3 仿真结业**　提交可复跑配置、基线与扰动或跨引擎对照、失败回放、修复复测结果和未实测项。只有软件环境时可在此结束。
+- **T4 按设备实测**　有条件时依照 [Sim2Real 纵深](depth-sim2real.md)分步验证。目标板计时、台架驱动响应与整机接管分别记录，附保护条件、停止原因和恢复授权。只对实际测试的范围下结论。
+- **完整路线的对照实验**　按[五级验收](#practice-evidence)标明证据，在两种控制器都支持的任务上统一观测、指令、限制和测试集。分别报告误差、失稳和时延，解释结果差异。
 
 ### 自测题（学完应能答出）
-- 给定一个仿真训好的 PPO 策略，列出真机部署前必须做的 5 件事。
+- 给定一个仿真训好的 PPO 策略，如何从以下五方面检查部署条件？
 - Domain Randomization 范围选过大 / 过小分别会出什么问题？你怎么定 DR 边界？
 - 执行器延迟在 sim2real 里为什么对 RL 策略的破坏性比对传统 MPC 更大？
 
@@ -1574,12 +1626,12 @@ flowchart TD
 ```
 
 <ol>
-<li><strong>真机部署前必做 5 件事：</strong>
+<li><strong>PPO 部署前的五项检查</strong>
 <ol>
 <li><strong>System Identification：</strong>辨识真实质量 / 惯量、关节摩擦、PD 增益、力矩-电流曲线。</li>
 <li><strong>执行器建模：</strong>加入力矩限幅、传动延迟 / 带宽、电机一阶滞后。</li>
 <li><strong>观测对齐：</strong>传感器噪声 / 偏置 / 延迟、坐标系与单位、滤波与训练时一致。</li>
-<li><strong>训练侧鲁棒化：</strong>在训练中注入延迟 / 噪声 / 外扰并做 Domain Randomization 提升鲁棒。</li>
+<li><strong>训练侧鲁棒化：</strong>先在仿真中验证扰动边界。若需要重训，再注入延迟、噪声或外扰并比较留出条件下的表现。</li>
 <li><strong>安全与渐进上机：</strong>限位限速、力矩饱和、急停、吊装 / 逐步放权并备好 fallback 控制器。</li>
 </ol>
 </li>
@@ -1593,6 +1645,8 @@ flowchart TD
 <a id="l7-出口从运动控制看整个机器人技术栈"></a>
 
 ## L7 出口：从运动控制看整个机器人技术栈
+
+<a id="l7-system-overview"></a>
 
 **这一层不教你写代码，它的目的是：在你已经看完 L0–L6 后，给你"机器人全栈"的最后一块拼图，让你能和这个领域任何方向的工程师对话。**
 
@@ -1734,7 +1788,7 @@ flowchart TD
 回到 L−1 的"三种读者"视角：
 
 - **外行**：能在饭桌上说出"人形机器人为什么走起来这么难"、"VLA 和 PPO 是不同层的东西"、"sim2real gap 主要来自哪里"。
-- **想入行**：手上至少有一个能在仿真里跑通 PPO + WBC 的项目，可以面试机器人控制 / 仿真岗位。
+- **想入行**　能展示一个可复跑的运控项目，说明观测与动作如何对齐、哪次扰动导致失败，以及如何验证修复。
 - **资深从业者**：把零散经验串成一条心智索引，知道每个新论文该挂在 L0–L12 的哪里、和你已知方法的对接点是哪里。
 
 ---
@@ -1761,7 +1815,7 @@ flowchart TD
 | MLP | Multi-Layer Perceptron | Transformer block 中注意力之后的逐 token 前馈层。 |
 
 ### 前置知识
-- L5 的神经网络训练直觉（MLP、损失函数、梯度下降）
+- [深度学习基础](../wiki/concepts/deep-learning-foundations.md)中的 MLP、损失函数与梯度下降，可用 L5 的行为克隆练习验证
 - 线性代数：矩阵乘法、softmax
 
 ### 核心结构
@@ -2090,7 +2144,7 @@ flowchart TB
 
 > **场景隐喻：** 模型训练完只是"菜谱写好了"；部署是要在固定节拍里准时把菜端上桌——晚一拍机器人就可能摔倒。
 
-> **上一层的局限：** L5–L11 的训练都在 GPU 服务器上；真机上算力、内存、功耗受限，而且推理必须和实时控制循环、总线、驱动器同步。路线必须走到真实机器人，而不是停在模型。
+> **从 L6 直接进入**　先核对同一批输入在开发环境与部署环境中的输出，再测端到端时延。传统控制器走编译与求解路径，学习策略走导出与推理路径。两者都要检查超时、限幅与接管。
 
 ### 英文缩写速查（L12）
 
@@ -2113,7 +2167,9 @@ flowchart TB
   O --> RT["TensorRT / ONNX Runtime<br/>Jetson 或 x86 GPU"]
   RT --> N["ROS2 node<br/>观测组装 · 推理 · 动作后处理"]
   N --> C["robot controller<br/>ros2_control / 自研实时循环<br/>Real-Time Linux（PREEMPT_RT）"]
-  C --> B["CAN / EtherCAT"]
+  K["模型控制器<br/>编译与求解"] --> C
+  C --> V["仿真回放与超时验证"]
+  C -. "通过保护检查后接入实物" .-> B["CAN / EtherCAT"]
   B --> D["Motor Driver<br/>PD / 电流环"]
   D --> M["Motor → Real Robot"]
 ```
@@ -2145,9 +2201,10 @@ flowchart TB
 - 场景指南：[RL 策略 sim2real 部署条件](../wiki/queries/rl-sim2real-deployment-conditions.md) · [VLA 部署指南](../wiki/queries/vla-deployment-guide.md)
 
 ### 学完输出什么
-- 把一个 Isaac Lab 训练的策略导出为 ONNX，先在 MuJoCo sim2sim 验证，再在 ROS2 节点中以固定频率推理
-- 测出端到端延迟分布（均值 + P99）与控制周期 jitter，并写进部署记录
-- 上真机后按 [L6 Sim2Real 主链](#l6-sim2real-chain) 的失败来源表逐项排查
+
+- **先选实现。** 对模型控制器，比较开发版本与目标构建的输出、求解状态和超时处理。对学习策略，可将 Isaac Lab 策略导出为 ONNX，在 MuJoCo 中验证动作，再测 ROS 2 节点的推理周期。
+- **再测时序。** 给出采样到执行的测量起止点、设备、样本数、均值、P99、最大延迟与超期比例。只测了进程内耗时就明确标注，不能据此推断整机时延。
+- **按条件交付。** 依据 [L6](#l6-sim2real-chain) 分开报告仿真与实测结果。若接入实物，记录保护触发、接管和恢复情况。
 
 ### 自测题（学完应能答出）
 - 推理频率低于控制频率时，动作怎么衔接？
@@ -2196,7 +2253,7 @@ flowchart TB
 | [如果目标是人形群控展演（群舞同步 → 编队走位 → 群体特技）](depth-humanoid-swarm-performance.md) | 想让一群人形同台跳舞、变队形、协同炫技 | L5.3 之后 |
 | [如果目标是 AI 竞速无人机（平坦极限 → 机载视觉 → CPC/Hermite → 冠军 RL → 飞控 Sim2Real）](depth-drone-racing.md) | 想让四旋翼凭机载视觉与策略挑战人类 FPV 竞速冠军 | L2 / L4.3 / L5.2（空中高敏捷闭环） |
 | [如果目标是跨本体迁移（本体差异画像 → 统一接口 → 形态感知架构 → 多本体混训 → 人→机迁移 → 新本体适配）](depth-cross-embodiment.md) | 想让一个策略适配不同本体，换夹爪、换机型、换形态都不必从零重训 | L5.4 之后（重定向的策略层延伸；操作侧与 L10 交汇）|
-| [如果目标是 Sim2Real（域差画像 → 执行器对齐 → 鲁棒训练 → 真机部署）](depth-sim2real.md) | 想把仿真里训好的策略稳定搬上真机 | L5.2 → L6（L6 的展开版）|
+| [如果目标是 Sim2Real（域差画像 → 执行器对齐 → 鲁棒训练 → 真机部署）](depth-sim2real.md) | 想验证控制器或策略的仿真域差和部署条件 | 掌握 L3 后，带 L4 控制器、L5.2 策略或同等基线进入 L6|
 | [如果目标是人形拳击（动作跟踪 → 潜空间技能 → 对抗自博弈）](depth-humanoid-boxing.md) | 想让两台人形在擂台上像人一样对打 | L5.3 之后 |
 | [如果目标是 ICL（具身上下文学习）](depth-icl.md) | 想让机器人读完一条示范就会做新任务、且不动权重 | L5.3 之后（示范数据侧与遥操作纵深串联）|
 | [如果目标是 BFM（人形行为基础模型）](depth-bfm.md) | 想用一个 checkpoint 控住人形全身 | L5.3 之后 |
@@ -2210,7 +2267,7 @@ flowchart TB
 | [如果目标是具身数据（金字塔分层 → 采集 → 清洗标注 → 格式聚合 → 扩增合成 → 配比飞轮）](depth-embodied-data.md) | 想为具身模型建一条可交付的数据供给管线 | L5 / L7（训练输入与数据基础设施的展开版）|
 | [如果目标是 WAM（世界–动作模型）](depth-wam.md) | 想让策略在出动作前显式预知世界会怎么变 | L5.3 之后 |
 
-每条纵深页都有自己的 Stage 0–N 划分，可以独立阅读；遇到理论卡点再回主路线对应章节补。
+每条纵深页都有自己的 Stage 划分，可以独立阅读；遇到理论卡点再回主路线对应章节补。
 
 
 ## 常见卡点

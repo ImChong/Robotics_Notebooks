@@ -3,7 +3,7 @@
 **首屏导读**：
 
 - **为谁**：想让高推重比四旋翼在仅依赖机载相机、IMU 与算力的条件下，高速穿过连续门框并挑战人类 FPV 世界冠军极限的研究者与工程师。
-- **路径**：Stage 0–6 · 动力学与微分平坦极限 → 高速视觉–惯性感知与事件相机 → 时间最优规划（平坦规划 vs 全状态 CPC）→ 几何/NMPC/RL 控制分界 → 冠军级端到端竞速（Swift / MonoRace / DiffDreamer）→ 仿真器、飞控与 Sim2Real → 多机集群竞速与安全护栏。
+- **路径**：Stage 0–3 完成动力学、感知、规划与跟踪。用跟踪控制器直接进入 Stage 5，或先做 Stage 4 的竞速 RL。两条分支共用飞控接口与接管检查，Stage 6 选学多机仿真。
 - **纵深路线**：衔接[运动控制主路线](motion-control.md)的 L2（动力学与状态估计）与 L4–L5（轨迹优化/RL），并与[火箭回收控制](depth-rocket-landing.md)、[传统控制](depth-classical-control.md)、[Sim2Real](depth-sim2real.md) 共用刚体最优控制与延迟辨识框架；起点里程碑为 **2016 年首届 IROS 自主无人机竞速赛**。
 
 ## 路线一览
@@ -14,11 +14,15 @@ flowchart LR
   S1["<b>Stage 1</b><br/>高速机载感知与估计<br/><em>VIO / 门角点 / 事件视觉</em>"]
   S2["<b>Stage 2</b><br/>时间最优轨迹规划<br/><em>Hermite vs MINCO vs CPC</em>"]
   S3["<b>Stage 3</b><br/>跟踪控制选型与分界<br/><em>DFBC / NMPC vs PPO</em>"]
-  S4["<b>Stage 4</b><br/>冠军级 RL 与端到端<br/><em>Swift / MonoRace / DiffDreamer</em>"]
-  S5["<b>Stage 5</b><br/>仿真、飞控与 Sim2Real<br/><em>Flightmare / Betaflight / PX4</em>"]
-  S6["<b>Stage 6</b><br/>多机竞速与安全边界<br/><em>SwarmNxt / 编队 / CBF</em>"]
+  S4["<b>Stage 4</b><br/>竞速 RL 仿真<br/><em>Swift / MonoRace / DiffDreamer</em>"]
+  S5["<b>Stage 5</b><br/>飞控接口与接管<br/><em>仿真回归 / Sim2Real</em>"]
+  S6["<b>Stage 6</b><br/>多机竞速仿真与安全边界<br/><em>SwarmNxt / 编队 / CBF</em>"]
 
-  S0 --> S1 --> S2 --> S3 --> S4 --> S5 --> S6
+  S0 --> S1 --> S2 --> S3
+  S3 -->|轨迹跟踪| S5
+  S3 -->|竞速 RL| S4 --> S5
+  S5 -->|选学| S6
+  S5 -->|选做| Bench["台架标定与接管测试"] -->|通过后选做| Flight["受控首飞"]
   S5 -.->|残差气动与延迟日志回流| S0
   S4 -.->|非凸极值策略启发轨迹| S2
   S6 -.->|多机冲突降速重规划| S2
@@ -30,7 +34,8 @@ flowchart LR
 ## 这条路径怎么用
 
 - **适用人群：** 做**敏捷无人机穿越、机载单目/双目竞速、高速轨迹优化或空中 RL Sim2Real** 的研究者，以及需要理解「什么时候解析几何控制足够、什么时候必须上采样优化或 RL」的控制工程师。
-- **前置要求：** 熟悉基础刚体运动学（四元数、旋转矩阵）、基础控制（PID / LQR）与 Python / PyTorch；微分平坦推导与非凸优化随 Stage 逐步展开。
+- **前置要求**　熟悉刚体运动学、状态估计、反馈控制与 Python。轨迹跟踪分支按需补轨迹优化，训练竞速策略再补 PyTorch 与 PPO。
+- 通过 Stage 5 的仿真接管测试即可完成 **[T3 仿真](motion-control.md#practice-evidence)**。台架和受控首飞均为选做，接管记录按测试环境分别带回[主线 L6](motion-control.md#l6-sim2real-chain)。
 - **全节点 100% 满健康度保障：** 本路线 Stage 0–6 全部挂载核心 wiki 节点均完成一手论文或源码入口核查，可直接作为研究设计与工程排障参考手册。
 
 **与相邻路线的分工：**
@@ -125,16 +130,17 @@ flowchart LR
 - [RL vs GC（论文实体）](../wiki/entities/paper-rl-vs-gc.md) · [RL vs 几何控制（选型对比）](../wiki/comparisons/rl-vs-geometric-control.md) · [MPC vs RL](../wiki/comparisons/mpc-vs-rl.md)
 
 ### 推荐做什么
+- 在七门仿真赛道上跑通一个轨迹跟踪控制器，固定初态和赛道，分别记录正常输入与加入视觉延迟后的过门率和指令超时次数。保留失败回放，供 Stage 4 或 Stage 5 复测。
 - 克隆并运行 `PratikKunapuli/rl-vs-gc`，对照打开/关闭未来前馈航点 `trajectory_horizon` 与一阶电机滞后（Table VII：`RL-Simple` vs `RL-Realistic`）对 Lissajous 高速跟踪回报的剧烈影响。
 
 ### 学完输出什么
-- 一份团队内部控制选型矩阵：针对不同速度等级（巡航、中等穿障、全推力竞速）给出 DFBC、acados-NMPC 与 PPO CTBR 的可量化切换阈值。
+- 可复现的跟踪基线与控制选型表。按速度等级列出仿真中的跟踪误差、约束违反次数和延迟，标明所用仿真器与控制器。
 
 ---
 
 ## Stage 4 深度 RL 与冠军级端到端竞速
 
-**真正打破人类 FPV 世界冠军统治的系统，并没有把 RL 拿去“当一个笨拙的轨迹跟踪器”——而是直接围绕“尽快安全通过下一扇门”端到端演化最佳切线与过弯姿态。**
+**竞速 RL 分支**　用 Stage 3 的轨迹跟踪基线检验直接奖励过门进度的效果。只做轨迹跟踪时可跳到 Stage 5。
 
 ### 核心问题
 - **[Swift（Nature 2023）](../wiki/entities/paper-swift-drone-racing.md)** 如何解决纯盲大范围域随机化跑不快的问题？（残差气动辨识 + 实测非参数 VIO/角点误差与延迟注入 + 100 Hz CTBR PPO 策略，正面 15/25 击败三位人类世界冠军，最快 17.47 s / >100 km/h / 5g）
@@ -149,16 +155,17 @@ flowchart LR
 - [DiffDreamer（RA-L）](../wiki/entities/paper-diffdreamer-quadrotor.md) — 世界模型预测动态门与可微物理联合训练
 
 ### 推荐做什么
-- 在仿真中实现一段 7 门 3D 赛道上的进度奖励（progress toward next gate center + gate pass bonus + smooth rate penalty）PPO 训练循环，对比“仅跟踪预先算好的多项式中心线”与“端到端过门进度驱动 + 注入 20 ms 视觉检测噪声”在扰动恢复和单圈圈速上的本质差异。
+- 在七门仿真赛道上用 PPO 训练策略，奖励接近下一扇门和成功过门，惩罚角速度突变。记录总推力与机体角速度指令（CTBR）的时间戳、单位和超时判据。
+- **研究对照**　给跟踪基线与进度奖励策略施加相同的视觉延迟（如 20 ms）和检测噪声，分别报告完赛率与完赛圈耗时，保留漏门和中途退出记录。
 
 ### 学完输出什么
-- 一套完整的“多门框进度驱动 PPO 训练脚本 + 延迟与视觉误差注入器 + 实飞 CTBR 接口验证日志”。
+- 训练与扰动配置、过门率、指令超时次数及 CTBR 接口日志。标明仿真或在环测试所用的软硬件，本阶段无需实飞。
 
 ---
 
 ## Stage 5 仿真器、飞控软件栈与真机 Sim2Real
 
-**仿真的渲染帧率不等于物理正确性，能起飞悬停也绝不意味着能扛住 5g 切弯：飞控固件延迟、低通滤波相位滞后与电调推力曲线标定决定了真机落地成败。**
+**先验证失联时谁接管。** 使用 Stage 3 的跟踪控制器或 Stage 4 的竞速策略，先做仿真回归。实飞前还须完成飞控标定和台架接管测试。
 
 ### 核心问题
 - **[Flightmare](../wiki/entities/flightmare.md)** 的 ZeroMQ 解耦双引擎（200,000 Hz Flightlib + 230 Hz Unity）与 **[gym-pybullet-drones](../wiki/entities/gym-pybullet-drones.md)** 各自该用在竞速项目哪个阶段？
@@ -172,10 +179,12 @@ flowchart LR
 - [Sim2Real](../wiki/concepts/sim2real.md) · [Sim2Real 检查清单](../wiki/queries/sim2real-checklist.md)
 
 ### 推荐做什么
-- 在真机（或 Blackbox / ULog 数据集）采集包含高速滚转和满推力俯冲的阶跃遥测，拟合出**推力–PWM/油门曲线、电压补偿斜率、内环一阶响应时间常数以及图像到指令的总端到端延迟**，写回 Flightmare 配置并按清单走完挂绳首飞检验。
+- **仿真回归**　用已有 Blackbox / ULog 数据或仿真参数设置内环滞后与指令延迟，注明来源。复测七门赛道，只在仿真中注入断流，检查超时指令是否被拒绝、备用控制是否按预设时限接管。
+- **台架与首飞（选做）**　仿真通过后，参照 [Sim2Real 检查单](../wiki/queries/sim2real-checklist.md)，先在拆桨台架上完成飞控标定、通道映射和人工接管复测。接管失败或状态异常即停止。通过后才考虑在获准的隔离场地按平台规程受控首飞。
 
 ### 学完输出什么
-- 一份**可复现竞速机仿真—真机对齐卡**：实测 TWR、电池衰减曲线、内环相位滞后以及闭环无损安全接管验证记录。
+- **T3 仿真**　提交基线、扰动及失败回放，列出过门率、指令超时次数与接管延迟。执行过期指令或接管超时均判失败。
+- **T4 实测（选做）**　写明机型、固件与保护配置。台架提交标定及接管复测记录，实飞另交带时间戳的飞控与接管日志。仅有台架数据时，结论限于台架。
 
 ---
 
@@ -194,7 +203,7 @@ flowchart LR
 - [控制障碍函数（CBF）](../wiki/concepts/control-barrier-function.md) · [安全强化学习（Safe RL）](../wiki/methods/safe-rl.md) — 约束保障与安全护栏机制
 
 ### 推荐做什么
-- 利用 `SwarmNxt` 或 `Quad-Swarm-RL` 复现两机/四机相对穿过有限宽高门框的避让实验，人为注入 10–30 ms 通信延时与 1% 丢包，对比“仅靠局部观察”与“显式轨迹广播 + 安全半径 CBF 滤波”的碰撞率曲线。
+- 完成 Stage 5 仿真接管测试后，用 `SwarmNxt` 或 `Quad-Swarm-RL` 在仿真中测试两机或四机过门避让。只在仿真中注入 10–30 ms 通信延时与 1% 丢包，对比仅靠局部观察和使用轨迹广播与 CBF 滤波时的碰撞率。
 
 ### 学完输出什么
 - 一套完整的多机竞速与场内围栏安全守护设计说明，涵盖通信超时回退策略、安全距离阈值与急停触发逻辑。
@@ -233,9 +242,9 @@ flowchart LR
 | Stage 1 | 机载高速视觉、IMU 同步与事件感知 | [状态估计](../wiki/concepts/state-estimation.md) · [SSLA-Det](../wiki/entities/paper-sa-2603-06228-low-latency-event-based-object-detection-with.md) |
 | Stage 2 | 平坦时空联合规划 vs 非凸时间最优 CPC | [MIGHTY](../wiki/entities/paper-mighty-hermite-spline-trajectory-planning.md) · [轨迹优化](../wiki/methods/trajectory-optimization.md) |
 | Stage 3 | 几何控制 / NMPC / RL 对称选型 | [RL vs 几何控制](../wiki/comparisons/rl-vs-geometric-control.md) · [acados](../wiki/entities/acados.md) |
-| Stage 4 | 冠军级深强化学习与世界模型耦合 | [Swift](../wiki/entities/paper-swift-drone-racing.md) · [MonoRace](../wiki/entities/paper-monorace-champion-level-drone-racing.md) · [DiffDreamer](../wiki/entities/paper-diffdreamer-quadrotor.md) |
-| Stage 5 | 仿真解耦、飞控内环与真机 Sim2Real | [Flightmare](../wiki/entities/flightmare.md) · [Betaflight](../wiki/entities/betaflight.md) · [Sim2Real](../wiki/concepts/sim2real.md) |
-| Stage 6 | 多机高速互避、分布式协调与安全护栏 | [SwarmNxt](../wiki/entities/paper-swarmnxt.md) · [控制障碍函数](../wiki/concepts/control-barrier-function.md) |
+| Stage 4 | 竞速 RL 仿真与跟踪基线对照（选学） | [Swift](../wiki/entities/paper-swift-drone-racing.md) · [MonoRace](../wiki/entities/paper-monorace-champion-level-drone-racing.md) · [DiffDreamer](../wiki/entities/paper-diffdreamer-quadrotor.md) |
+| Stage 5 | 飞控与接管验证，实测选做 | [Flightmare](../wiki/entities/flightmare.md) · [Betaflight](../wiki/entities/betaflight.md) · [Sim2Real](../wiki/concepts/sim2real.md) |
+| Stage 6 | 多机避碰仿真（选学） | [SwarmNxt](../wiki/entities/paper-swarmnxt.md) · [控制障碍函数](../wiki/concepts/control-barrier-function.md) |
 
 ## 和其他页面的关系
 

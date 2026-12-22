@@ -3,7 +3,7 @@
 **首屏导读**：
 
 - **为谁**：想让两台人形机器人在擂台上像人一样对打的人。
-- **路径**：Stage 0–5 · 全景与前置 → 拳击 MoCap 跟踪基座 → 技能潜空间 → 对抗自博弈 → 真机与安全 → 进阶方向。
+- **路径**：Stage 0 按控制来源分支。自主策略走 Stage 1–3，遥操作走动作映射与失联保护。两支在 Stage 4 汇合，完成仿真验收后可选 Stage 5。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支。
 
 ## 路线一览
@@ -14,23 +14,27 @@ flowchart LR
   S1["<b>Stage 1</b><br/>跟踪基座<br/><em>拳击 MoCap → 重定向 → 全身跟踪</em>"]
   S2["<b>Stage 2</b><br/>技能潜空间<br/><em>跟踪技能蒸馏成动作流形</em>"]
   S3["<b>Stage 3</b><br/>对抗自博弈<br/><em>零和博弈 / LS-NFSP</em>"]
-  S4["<b>Stage 4</b><br/>真机与安全<br/><em>高冲击接触 / 跌倒保护 / 耐久</em>"]
+  Tele["遥操作分支<br/><em>动作映射 / 失联保护</em>"]
+  S4["<b>Stage 4</b><br/>共同安全验收<br/><em>限幅 / 跌倒保护 / 停机</em>"]
   S5["<b>Stage 5</b><br/>进阶方向<br/><em>类人度评测 / 体育谱系 / 赛事产业</em>"]
 
-  S0 --> S1 --> S2 --> S3 --> S4 --> S5
+  S0 -->|自主| S1 --> S2 --> S3 --> S4
+  S0 -->|遥操作| Tele --> S4
+  S4 -->|选学| S5
+  S4 -.->|选做| Bench["无接触台架复测"]
 
   classDef stage fill:#3a1414,stroke:#c0392b,stroke-width:2px,color:#fff
-  class S0,S1,S2,S3,S4,S5 stage
+  class S0,S1,S2,S3,Tele,S4,S5 stage
 ```
 
 ## 这条路径怎么用
 
-- 目标读者是已经摸过全身动作跟踪或 RL locomotion、想进入**对抗性全身任务**（对手实时反制、接触不可避免、动作还要像人）的人
-- 核心心智模型：拳击不是"会出拳的 locomotion"——对手是**非平稳环境**，直接在关节空间做多智能体 RL 既不稳定也不像人；**先把类人技能压进潜空间、再在潜空间上博弈**才是当前主线
-- 每个阶段都有前置知识、核心问题、推荐做什么、推荐读什么、学完输出什么
+- 自主分支从全身跟踪出发，把技能蒸馏到潜空间，再训练双智能体自博弈。
+- 遥操作分支可以复用已有全身控制器，在仿真中回放操作员指令，检查映射、超时和恢复。无需训练自博弈策略。
+- 任一分支均可在 Stage 4 完成 **[T3 仿真](motion-control.md#practice-evidence)**。无接触台架实测选做，接管和停机记录带回[主线 L6](motion-control.md#l6-sim2real-chain)。
 
 **和主路线的关系：**
-- 本路线是主路线 L5.3（模仿学习）之后的对抗竞技方向：Stage 1 的跟踪基座与 [动作重定向纵深](depth-motion-retargeting.md)、[BFM 纵深](depth-bfm.md) 的 DeepMimic 谱系高度重叠
+- 自主分支衔接主路线 L5.3（模仿学习），Stage 1 的跟踪基座与 [动作重定向纵深](depth-motion-retargeting.md)、[BFM 纵深](depth-bfm.md) 的 DeepMimic 谱系高度重叠
 - 潜空间技能表示是 [BFM 纵深](depth-bfm.md) 的核心对象，本路线聚焦"在这个潜空间上打对抗博弈"
 - 对球而不是对人的竞技任务（追球、射门、多机配合）在 [人形足球纵深](depth-humanoid-soccer.md) 展开
 
@@ -41,8 +45,8 @@ flowchart LR
 **先钉死问题结构：拳击同时叠加了类人动作、实时对抗与全接触三重约束，且存在自主与遥操作两条完全不同的技术路线。**
 
 ### 前置知识
-- 主路线 [L5.1（RL 基础）](motion-control.md#l5-1-rl-basics)与 [L5.3（模仿学习）](motion-control.md#l5-3-imitation-learning)水平
-- [模仿学习纵深](depth-imitation-learning.md) Stage 0–2 与 Stage 4（重定向 + 技能嵌入/对抗式学习）：知道参考动作如何经重定向与技能学习变成可跟踪策略
+- **自主**　掌握主路线 [L5.1（RL 基础）](motion-control.md#l5-1-rl-basics)与 [L5.3（模仿学习）](motion-control.md#l5-3-imitation-learning)，能在仿真中训练跟踪策略。可参考[模仿学习纵深](depth-imitation-learning.md) Stage 0–2 与 Stage 4。
+- **遥操作**　理解反馈控制、采样周期和关节限幅，能按[遥操作纵深](depth-teleoperation.md) Stage 2 把输入映射为机器人指令。
 
 ### 核心问题
 - 拳击为什么难：对手构成非平稳环境、拳拳到肉的接触不可回避、观众还要求动作像人
@@ -52,6 +56,7 @@ flowchart LR
 ### 推荐做什么
 - 对照读 RoboStriker（自主）与 REK（遥操作）两页，列一张"策略来源 / 安全机制 / 评价指标"对照表
 - 看一场 REK 或 Unitree 拳击演示录像，标注哪些动作像预设脚本、哪些像实时反应
+- **遥操作分支练习**　在仿真中把一段带时间戳的动作映射到全身控制器。设定指令有效期、失联后的保护动作和恢复授权条件，保存正常回放供 Stage 4 对照。
 
 ### 推荐读什么
 - [RoboStriker](../wiki/entities/paper-notebook-robostriker.md) — 自主人形拳击的分层决策代表，本路线的锚点论文
@@ -63,6 +68,7 @@ flowchart LR
 ### 学完输出什么
 - 能说清自主拳击与遥操作格斗是两个不同的问题，各自卡在哪
 - 对"类人、对抗、接触"三重约束如何互相牵制有明确的问题地图
+- 自主分支进入 Stage 1。遥操作分支带着动作映射表、失联保护逻辑和正常回放进入 Stage 4。
 
 ---
 
@@ -159,11 +165,11 @@ flowchart LR
 
 ## Stage 4 真机与安全：高冲击接触、跌倒保护与硬件耐久
 
-**拳击是故意全接触的任务：被击中、失衡、摔倒是常态而非异常，安全与耐久设计决定能打几个回合。**
+**两条分支都要验证保护逻辑何时接管、多久停稳、何时允许恢复。** 碰撞、跌倒和通信故障只在仿真中注入，练习无需实机对打。
 
 ### 前置知识
-- Stage 3 内容
-- 主路线 L6（sim2real）水平
+- 自主分支用 Stage 3 的策略，遥操作分支用 Stage 0 的动作映射和失联保护逻辑，任选其一。
+- 选做台架验证前先核对[主线 L6](motion-control.md#l6-sim2real-chain)的接口与保护检查项。
 
 ### 核心问题
 - 高冲击 sim2real：拳套接触、被击穿扰动的动力学在仿真里怎么建模
@@ -172,8 +178,9 @@ flowchart LR
 - 耐久工程：数十 kg 级电驱人形承受反复打击的结构与维护成本（REK 的运营侧经验）
 
 ### 推荐做什么
-- 给 Stage 3 策略加被击扰动课程与跌倒保护切换，统计真机部署前的仿真损伤指标
-- 按 REK 页面的安全监控结构，为自己的系统画一张"限幅 / 保护 / 停机"三层安全架构图
+- **共同测试**　先约定力矩和速度上限、停稳判据与最长响应时间。在同一仿真初态下对照正常动作与失衡扰动，记录限幅、跌倒保护接管和停机时刻。
+- **分支测试**　自主分支复测不同接触扰动下的保护切换。遥操作分支在回放中中断指令流，恢复时先送入过期帧，再送入新帧，核查重新授权前是否出现误动作。
+- **研究对照**　遥操作分支在仿真中使用相同丢包序列，对比超时后立即制动与平滑停稳的关节峰值速度和失稳率。
 
 ### 推荐读什么
 - [SafeFall](../wiki/entities/paper-hrl-stack-41-safefall.md) — 人形跌倒保护控制
@@ -182,15 +189,15 @@ flowchart LR
 - [Query：奖励设计指南](../wiki/queries/reward-design-guide.md) — 安全项进 reward 的做法
 
 ### 学完输出什么
-- 一套含跌倒保护与限幅停机的部署方案
-- 能评估一个拳击演示的安全设计是否支撑真机长期对打
+- **T3 仿真**　提交正常与异常回放，报告限幅后的越界次数、接管延迟及从触发到停稳的时间。越界、保护漏触发或停稳超时均判失败。遥操作还须确认过期指令执行次数及未授权恢复次数均为零。
+- **T4 实测（选做）**　仿真通过后，在隔离的无接触台架上复测限幅、接管与停机，记录控制器版本、支撑保护和实测响应时间。台架结果只覆盖受测部件和工况。
 
 ---
 
 ## Stage 5 进阶方向
 
 ### 前置知识
-- Stage 4 内容
+- 任一分支通过 Stage 4 仿真验收即可
 
 **方向 A：动作类人度评测**
 - 拳击是类人度差距最大的动态行为之一：用统一评测协议量化"像不像人"，反哺技能流形与 reward 设计
@@ -210,11 +217,11 @@ flowchart LR
 
 | 阶段 | 核心问题 | 知识页入口 |
 |------|---------|-----------|
-| Stage 0 | 全景与两条路线 | [RoboStriker](../wiki/entities/paper-notebook-robostriker.md) |
-| Stage 1 | 跟踪基座 | [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md) |
-| Stage 2 | 技能潜空间 | [ASE](../wiki/methods/ase.md) |
-| Stage 3 | 对抗自博弈 | [SMPLOlympics](../wiki/entities/smplolympics.md) |
-| Stage 4 | 真机与安全 | [SafeFall](../wiki/entities/paper-hrl-stack-41-safefall.md) |
+| Stage 0 | 自主与遥操作分支 | [RoboStriker](../wiki/entities/paper-notebook-robostriker.md) · [遥操作映射](depth-teleoperation.md) |
+| Stage 1 | 自主 · 跟踪基座 | [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md) |
+| Stage 2 | 自主 · 技能潜空间 | [ASE](../wiki/methods/ase.md) |
+| Stage 3 | 自主 · 对抗自博弈 | [SMPLOlympics](../wiki/entities/smplolympics.md) |
+| Stage 4 | 两支共用的安全验收 | [SafeFall](../wiki/entities/paper-hrl-stack-41-safefall.md) |
 | Stage 5 | 进阶方向 | [Towards Motion Turing Test](../wiki/entities/paper-notebook-towards-motion-turing-test.md) |
 
 ## 和其他页面的关系
