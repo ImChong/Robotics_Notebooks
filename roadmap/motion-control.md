@@ -2231,12 +2231,12 @@ flowchart TB
 
 | 纵深路径 | 适合谁 | 主线衔接点 |
 |---------|------|-----------|
-| [如果目标是 PCB 设计（电路零基础 → 第一块板 → 原理图 → Layout → 调试 → 功率 / 高速 / EMC → 量产）](depth-pcb-design.md) | 想从没画过板一路学到能独立交付机器人驱动板、传感器板与主控载板 | 板级硬件底座：任意阶段可入，与力矩电机 / 整机硬件纵深并行 |
+| [如果目标是 PCB 设计（电路基础 → 首板上电检查 → 原理图与布局 → 调试与量产）](depth-pcb-design.md) | 从第一块板开始核对极性、供电与限流，排查故障时使用仿真或全程断电的教学板 | 任意阶段可入，先做 Stage 0 电路基础 |
 | [如果目标是遥操作（人形全身遥操作 + 手指遥操作 → 示范数据/实时接管）](depth-teleoperation.md) | 想让人实时操控人形并采集高质量示范数据 | 数据侧：L2 后可入，L5 前后串联 |
 | [如果目标是火箭回收控制（动力下降制导 → 无损凸化 → 6-DoF 序列凸化 → 姿态与推力矢量 → 导航与机载求解 → 全剖面回收）](depth-rocket-landing.md) | 想让火箭自主返回并在指定点竖直落稳 | L3 之后（L4.3 轨迹优化 / MPC 的航天版本）|
 | [如果目标是力矩控制电机设计（指标 → 电磁热 → FOC 力矩闭环 → 关节模组）](depth-torque-motor-design.md) | 想把关节电机从任务指标做到可验收的力矩闭环模组 | 硬件底座：任意阶段可入，建议 L2 前后 |
 | [如果目标是传统模型控制（LIP/ZMP → MPC → WBC）](depth-classical-control.md) | 想把 model-based 主干写成可运行的控制器 | L2 → L4 |
-| [如果目标是人形整机硬件设计（指标预算 → 机械 → 电气 → 通信 → 整机验收）](depth-humanoid-hardware-design.md) | 想把任务需求做成一台能上电、能跑控制、能交付的整机 | 整机硬件底座：任意阶段可入，建议 L2 前后 |
+| [如果目标是人形整机硬件设计（指标预算 → 机械与电气 → 通信 → 整机验收）](depth-humanoid-hardware-design.md) | 设计整机并分别验证安全回路响应与机构停稳 | 建议 L2 前后进入，区分仿真、支撑台架与整机证据 |
 | [如果目标是机器人建模与数字孪生（CAD 准备 → URDF/MJCF/USD → 物理与闭链 → 仿真三层 → 标定 V&V → SIL/HIL 数字孪生）](depth-robot-modeling-digital-twin.md) | 想把机器人从 CAD 装配体一路做成物理可信的仿真资产与可联调的数字孪生 | 建模与仿真底座：任意阶段可入，建议 L1/L2 前后，衔接整机硬件与 Sim2Real / Real2Sim |
 | [如果目标是安全控制（CLF / CBF / Safe RL）](depth-safe-control.md) | 想给 WBC / MPC / RL 加可证明的安全约束 | L4.4 / L5 任意 |
 | [如果目标是 RSI（递归自我改进）](depth-rsi.md) | 想让「改进机制本身」被自动改进，并把闭环落到真机策略上 | L7 之外的元层面（研发流程侧，L5/L6 有评测与真机基础后再入）|
@@ -2250,15 +2250,15 @@ flowchart TB
 | [如果目标是人形足球（全向行走 → 感知踢球 → 多机战术）](depth-humanoid-soccer.md) | 想让机器人追球、射门、打整场比赛 | L5 之后 |
 | [如果目标是动作重定向（人体动作 → 机器人参考轨迹）](depth-motion-retargeting.md) | 想搭"人体动作 → 机器人可执行参考"的数据管线 | L5.4 展开（L1 的 FK/IK 为前置） |
 | [如果目标是 AI 竞速赛车（轮胎摩擦圆 → 抓地 MPCC/LMPC → 漂移控制 → 超人 RL 博弈）](depth-car-racing.md) | 想同时系统掌握不漂移抓地最快圈速与大侧偏角极限漂移控制 | L2 → L5（横跨规划/MPC/采样/RL） |
-| [如果目标是人形群控展演（群舞同步 → 编队走位 → 群体特技）](depth-humanoid-swarm-performance.md) | 想让一群人形同台跳舞、变队形、协同炫技 | L5.3 之后 |
-| [如果目标是 AI 竞速无人机（平坦极限 → 机载视觉 → CPC/Hermite → 冠军 RL → 飞控 Sim2Real）](depth-drone-racing.md) | 想让四旋翼凭机载视觉与策略挑战人类 FPV 竞速冠军 | L2 / L4.3 / L5.2（空中高敏捷闭环） |
+| [如果目标是人形群控展演（群舞同步 → 编队走位 → 群体特技仿真）](depth-humanoid-swarm-performance.md) | 在多机仿真中验证失步保护和重新入列，低速实机排练选做 | 能在仿真中训练并跟踪单机参考动作，参见 L5.3 |
+| [如果目标是 AI 竞速无人机（动力学与感知 → 轨迹跟踪或竞速 RL → 飞控接管验证）](depth-drone-racing.md) | 在仿真中飞越连续门框，验证断流接管。通过拆桨台架标定与接管复测后可选做受控首飞 | L2 动力学与 L3 反馈，轨迹优化参考 L4.3，训练策略再补 PPO |
 | [如果目标是跨本体迁移（本体差异画像 → 统一接口 → 形态感知架构 → 多本体混训 → 人→机迁移 → 新本体适配）](depth-cross-embodiment.md) | 想让一个策略适配不同本体，换夹爪、换机型、换形态都不必从零重训 | L5.4 之后（重定向的策略层延伸；操作侧与 L10 交汇）|
-| [如果目标是 Sim2Real（域差画像 → 执行器对齐 → 鲁棒训练 → 真机部署）](depth-sim2real.md) | 想验证控制器或策略的仿真域差和部署条件 | 掌握 L3 后，带 L4 控制器、L5.2 策略或同等基线进入 L6|
-| [如果目标是人形拳击（动作跟踪 → 潜空间技能 → 对抗自博弈）](depth-humanoid-boxing.md) | 想让两台人形在擂台上像人一样对打 | L5.3 之后 |
+| [如果目标是 Sim2Real（域差分析 → 资产与执行器对齐 → 分级验证）](depth-sim2real.md) | 验证控制器或策略的仿真域差和部署条件，按需重训，实测选做 | 掌握 L3 后，带 L4 控制器、L5.2 策略或同等可复跑基线进入 L6 |
+| [如果目标是人形拳击（自主策略或遥操作 → 共同安全验收）](depth-humanoid-boxing.md) | 在仿真中验证限幅、保护接管与停机 | 自主需 L5.1、L5.3 和仿真跟踪基础，遥操作需反馈、限幅与动作映射 |
 | [如果目标是 ICL（具身上下文学习）](depth-icl.md) | 想让机器人读完一条示范就会做新任务、且不动权重 | L5.3 之后（示范数据侧与遥操作纵深串联）|
 | [如果目标是 BFM（人形行为基础模型）](depth-bfm.md) | 想用一个 checkpoint 控住人形全身 | L5.3 之后 |
 | [如果目标是具身模型测评（认知 → 世界模型 → 策略成功率 → 运控指标 → sim↔real 校准）](depth-embodied-eval.md) | 想证明/证伪一个具身模型（含运控模型）到底好不好 | L2–L5 的验收侧，L6 / L7 的出具结论环节 |
-| [如果目标是感知越障（Perceptive Locomotion）](depth-perceptive-locomotion.md) | 想让机器人看着地形上楼梯、跨障碍、跑酷 | L5 之后 |
+| [如果目标是感知越障（盲走基线 → 感知策略 → 失效回退）](depth-perceptive-locomotion.md) | 学会跨越障碍，感知失效时在不可盲走的地形上停稳并重规划 | 能在仿真中训练 L5.2 盲走策略 |
 | [如果目标是智能体机器人（Agentic Robotics：S2/Harness 契约 → 编程/编排/计算图 → 核验恢复 → 后训练与实时评测）](depth-agentic-robotics.md) | 想让机器人用基础模型 + 执行框架自主规划、编写/调用技能、核验物理结果并恢复 | L5 之后 / L8–L12 之上（与 VLA / WAM / RSI 并行）|
 | [如果目标是动作生成（文本/多模态 → 人形动作）](depth-motion-generation.md) | 想用生成模型造出人体/人形动作 | L5.3 之后 |
 | [如果目标是扩散与流匹配策略（Diffusion Policy → DiT → Flow Matching VLA）](depth-robotics-diffusion-dit-flow.md) | 想按动作去噪机制演进读 DP / DiT-Block / RDT / π₀ / GR00T / Dita | L5.3 之后（L9 动作生成的展开版）|
@@ -2273,7 +2273,7 @@ flowchart TB
 ## 常见卡点
 
 ### 1. 学了一堆理论，不知道怎么串起来
-解决思路：按上面 L0 → L6 的顺序走，每个阶段都有输出物，不要只看不练。
+用同一个站立任务串起建模、反馈和迁移。掌握 L3 后，从 [L4 模型控制或 L5.2 行走策略](#physical-ai-core-path)中选一条。已有可复跑基线时，带着配置和失败回放直接做 [L6 迁移验证](#l6-sim2real-chain)。
 
 ### 2. RL 训练不稳定，不知道怎么调
 解决思路：从 IL 初始化 RL 起步（先给一个好的 policy prior），比纯 RL 从零训稳得多。
@@ -2282,7 +2282,7 @@ flowchart TB
 解决思路：先用 WBC / MPC 这类 model-based 方法做 baseline，RL 结果要有对比才知道好不好。
 
 ### 4. Sim2Real 差距太大
-解决思路：先做好 System Identification，再用 Domain Randomization 扩大扰动范围，最后考虑在线自适应。
+先复跑同一段指令，逐项核对观测单位、时序和执行器限制。有实测数据时用留出轨迹验证辨识结果。若仍需重训，再根据剩余误差设置域随机化范围，按 [Sim2Real 纵深](depth-sim2real.md)复测。
 
 ### 5. Modern Robotics 看完了，但不知道和人形控制怎么接
 解决思路：参见 [L−1 的"Modern Robotics 在本路线扮演什么角色"](#一本贯穿全程的教材modern-robotics)。MR 是数学语言 + 固定基机器人基础；真正进入人形后还要补 [Floating Base Dynamics](../wiki/concepts/floating-base-dynamics.md)、[Centroidal Dynamics](../wiki/concepts/centroidal-dynamics.md)、[Contact Dynamics](../wiki/concepts/contact-dynamics.md) 和 [Whole-Body Control](../wiki/concepts/whole-body-control.md)。

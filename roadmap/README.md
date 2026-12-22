@@ -36,12 +36,12 @@ flowchart LR
 
 排序说明：按各方向**起点里程碑的历史顺序**排列（与首页按钮、README 一致）——越靠前的方向理论积淀越深，越靠后的方向越依赖学习方法与算力：
 
-- [如果目标是 PCB 设计（电路零基础 → 第一块板 → 原理图 → Layout → 调试 → 功率 / 高速 / EMC → 量产）](depth-pcb-design.md) —— 想从没画过板一路学到能独立交付机器人驱动板、传感器板与主控载板（起点：Eisler 印制电路专利，1936）
+- [如果目标是 PCB 设计（电路基础 → 首板上电检查 → 原理图与布局 → 调试与量产）](depth-pcb-design.md) —— 从第一块板开始核对极性、供电与限流，排查故障时使用仿真或全程断电的教学板（起点：Eisler 印制电路专利，1936）
 - [如果目标是遥操作（人形全身遥操作 + 手指遥操作 → 示范数据/实时接管）](depth-teleoperation.md) —— 想让人实时操控人形并采集高质量示范数据（起点：Goertz 主从机械手遥操作，1954）
 - [如果目标是火箭回收控制（动力下降制导 → 无损凸化 → 6-DoF 序列凸化 → 姿态与推力矢量 → 导航与机载求解 → 全剖面回收）](depth-rocket-landing.md) —— 想让火箭自主返回并在指定点竖直落稳（起点：Apollo 登月舱动力下降制导，1969）
 - [如果目标是力矩控制电机设计（指标 → 电磁热 → FOC 力矩闭环 → 关节模组）](depth-torque-motor-design.md) —— 想把关节电机从任务指标一路做到可验收的力矩闭环模组（起点：磁场定向控制 FOC，1971）
 - [如果目标是传统模型控制（LIP/ZMP → MPC → WBC）](depth-classical-control.md) —— 想系统掌握 model-based 人形控制主干（起点：ZMP 判据，1972）
-- [如果目标是人形整机硬件设计（指标预算 → 机械 → 电气 → 通信 → 整机验收）](depth-humanoid-hardware-design.md) —— 想把一张任务需求做成一台能上电、能跑控制、能交付的整机（起点：WABOT-1 全尺寸人形整机，1973）
+- [如果目标是人形整机硬件设计（指标预算 → 机械与电气 → 通信 → 整机验收）](depth-humanoid-hardware-design.md) —— 设计整机并分别验证安全回路响应与机构停稳（起点：WABOT-1 全尺寸人形整机，1973）
 - [如果目标是机器人建模与数字孪生（CAD 准备 → URDF/MJCF/USD → 物理与闭链 → 仿真三层 → 标定 V&V → SIL/HIL 数字孪生）](depth-robot-modeling-digital-twin.md) —— 想把机器人从 CAD 装配体一路做成物理可信的仿真资产与可联调的数字孪生（起点：Orlandea ADAMS 多体动力学仿真，1973）
 - [如果目标是安全控制（CLF / CBF / Safe RL）](depth-safe-control.md) —— 想加可证明的安全约束（起点：CLF，1983）
 - [如果目标是 RSI（递归自我改进）](depth-rsi.md) —— 想让「改进机制本身」被自动改进，并把这套闭环用到真机策略上（起点：EURISKO 自改启发式，1983）
@@ -55,15 +55,15 @@ flowchart LR
 - [如果目标是人形足球（全向行走 → 感知踢球 → 多机战术）](depth-humanoid-soccer.md) —— 想让机器人追球、射门、打整场比赛（起点：首届 RoboCup，1997）
 - [如果目标是动作重定向（人体动作 → 机器人参考轨迹）](depth-motion-retargeting.md) —— 想把人体/动物动捕、视频动作变成人形或四足可执行参考（起点：Gleicher 动作重定向，1998）
 - [如果目标是 AI 竞速赛车（轮胎摩擦圆 → 抓地 MPCC/LMPC → 漂移解耦/NMPC/MPPI/DRL → 超人博弈）](depth-car-racing.md) —— 想把地面自主赛车从不漂移最快抓地跑圈做到大侧偏角稳定漂移与多车博弈（起点：DARPA 无人车沙漠竞速挑战赛，2004）
-- [如果目标是人形群控展演（群舞同步 → 编队走位 → 群体特技）](depth-humanoid-swarm-performance.md) —— 想让一群人形同台跳舞、变队形、协同炫技（起点：央视春晚 540 台 Alpha 1S 群舞，2016）
-- [如果目标是 AI 竞速无人机（微分平坦极限 → 高速 VIO/事件视觉 → CPC/Hermite → 冠军 RL → 实飞 Sim2Real）](depth-drone-racing.md) —— 想让高推重比四旋翼纯靠机载感知与控制以人类冠军级极速穿过三维门框赛道（起点：首届 IROS 自主无人机竞速赛，2016）
+- [如果目标是人形群控展演（群舞同步 → 编队走位 → 群体特技仿真）](depth-humanoid-swarm-performance.md) —— 在多机仿真中验证失步保护和重新入列，低速实机排练选做（起点：央视春晚 540 台 Alpha 1S 群舞，2016）
+- [如果目标是 AI 竞速无人机（动力学与感知 → 轨迹跟踪或竞速 RL → 飞控接管验证）](depth-drone-racing.md) —— 在仿真中飞越连续门框，验证断流接管。通过拆桨台架标定与接管复测后可选做受控首飞（起点：首届 IROS 自主无人机竞速赛，2016）
 - [如果目标是跨本体迁移（本体差异画像 → 统一接口 → 形态感知架构 → 多本体混训 → 人→机迁移 → 新本体适配）](depth-cross-embodiment.md) —— 想让一个策略适配不同本体，换夹爪、换机型、换形态都不必从零重训（起点：Devin 等模块化多机器人策略迁移，ICRA 2017）
-- [如果目标是 Sim2Real（域差画像 → 执行器对齐 → 鲁棒训练 → 真机部署）](depth-sim2real.md) —— 想验证控制器或策略的仿真域差和部署条件（起点：域随机化 DR，2017）
-- [如果目标是人形拳击（动作跟踪 → 潜空间技能 → 对抗自博弈）](depth-humanoid-boxing.md) —— 想让两台人形在擂台上像人一样对打（起点：MuJoCo 人形对抗自博弈，2017）
+- [如果目标是 Sim2Real（域差分析 → 资产与执行器对齐 → 分级验证）](depth-sim2real.md) —— 验证控制器或策略的仿真域差和部署条件，按需重训，实测选做（起点：域随机化 DR，2017）
+- [如果目标是人形拳击（自主策略或遥操作 → 共同安全验收）](depth-humanoid-boxing.md) —— 在仿真中验证限幅、保护接管与停机（起点：MuJoCo 人形对抗自博弈，2017）
 - [如果目标是 ICL（具身上下文学习）](depth-icl.md) —— 想让机器人读完一条示范就会做新任务、且不动权重（起点：One-Shot Imitation Learning，NeurIPS 2017）
 - [如果目标是 BFM（人形行为基础模型）](depth-bfm.md) —— 想用一个 checkpoint 控住人形全身（起点：DeepMimic 动作跟踪谱系，2018）
 - [如果目标是具身模型测评（认知 → 世界模型 → 策略成功率 → 运控指标 → sim↔real 校准）](depth-embodied-eval.md) —— 想证明/证伪一个具身模型（含 locomotion / 全身跟踪等运控模型）到底好不好（起点：RLBench 标准化视觉操作评测套件，2019）
-- [如果目标是感知越障（Perceptive Locomotion）](depth-perceptive-locomotion.md) —— 想让机器人看着地形上楼梯、跨障碍、跑酷（起点：2020s 感知策略浪潮）
+- [如果目标是感知越障（盲走基线 → 感知策略 → 失效回退）](depth-perceptive-locomotion.md) —— 学会跨越障碍，感知失效时在不可盲走的地形上停稳并重规划（起点：2020s 感知策略浪潮）
 - [如果目标是智能体机器人（S2/Harness 契约 → 在线编程/技能编排/离线编译 → 物理核验与安全恢复 → 后训练进化 → 实时评测）](depth-agentic-robotics.md) —— 想让机器人用基础模型 + 执行框架自主规划、调用/编写技能、核验物理结果并从失败中恢复（起点：SayCan 与 Code as Policies，2022）
 - [如果目标是动作生成（文本/多模态 → 人形动作）](depth-motion-generation.md) —— 想用生成模型造出人体/人形动作（起点：MDM 扩散动作生成，2022）
 - [扩散与流匹配策略（Diffusion & Flow Matching）](depth-robotics-diffusion-dit-flow.md) —— 想按动作去噪机制演进读 DP / DiT-Block / RDT / π₀ / GR00T / Dita / PredActor（起点：Diffusion Policy，2023）
