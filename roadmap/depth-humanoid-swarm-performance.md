@@ -3,7 +3,7 @@
 **首屏导读**：
 
 - **为谁**：想让一群人形机器人同台整齐跳舞、变换队形、协同炫技的人。
-- **路径**：Stage 0–5 · 展演谱系与两大范式 → 单机动作基座 → 群舞同步 → 编队走位 → 群体特技 → 进阶方向。
+- **路径**：Stage 0–5 · 展演谱系与两大范式 → 单机动作基座 → 群舞同步 → 编队走位 → 群体特技仿真 → 进阶方向。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支；简写 HSP（Humanoid Swarm Performance）。
 
 ## 路线一览
@@ -14,10 +14,11 @@ flowchart LR
   S1["<b>Stage 1</b><br/>单机动作基座<br/><em>重定向 / 跟踪 RL / 音乐驱动生成</em>"]
   S2["<b>Stage 2</b><br/>群舞同步<br/><em>时间轴编排 · 时钟同步 · 失步容错</em>"]
   S3["<b>Stage 3</b><br/>编队走位<br/><em>队形变换 / 互避碰 / 场地定位</em>"]
-  S4["<b>Stage 4</b><br/>群体特技<br/><em>高动态技能 × 多机协同 × 安全</em>"]
+  S4["<b>Stage 4</b><br/>群体特技仿真<br/><em>失步传播 / 避碰 / 恢复</em>"]
   S5["<b>Stage 5</b><br/>进阶方向<br/><em>在线互动 / 学习式协调 / 异构群</em>"]
 
   S0 --> S1 --> S2 --> S3 --> S4 --> S5
+  S4 -.->|选做| Rig["单机保护与场地隔离验收后<br/>低速多机排练"]
 
   classDef stage fill:#2d1f3d,stroke:#9b59b6,stroke-width:2px,color:#fff
   class S0,S1,S2,S3,S4,S5 stage
@@ -27,7 +28,7 @@ flowchart LR
 
 - 目标读者是已经能让单台人形跟踪参考动作、想把"很多台人形在同一个舞台上协同展演"做成完整系统的人
 - 核心心智模型：群控展演不是"单机舞蹈 × N 份拷贝"——多机共享同一时间轴、同一块场地和同一份安全预算，**同步误差、队形冲突和单点失步都会被观众肉眼放大**；工程上要把"动作正确"升级为"群体正确"
-- 每个阶段都有前置知识、核心问题、推荐做什么、推荐读什么、学完输出什么
+- 通过 Stage 4 的失步与避碰测试即可完成 **[T3 仿真](motion-control.md#practice-evidence)**。实机排练选做，隔离与同步验证记录带回[主线 L6](motion-control.md#l6-sim2real-chain)。
 
 **和主路线的关系：**
 - 本路线是主路线 L5（RL / IL）之后偏"多机展演系统"的应用方向：单机动作基座依赖 [动作重定向纵深](depth-motion-retargeting.md) 与 [RL 纵深](depth-rl-locomotion.md)，编舞素材生产可衔接 [动作生成纵深](depth-motion-generation.md)
@@ -159,7 +160,7 @@ flowchart LR
 
 ## Stage 4 群体特技：高动态技能 × 多机协同 × 安全边界
 
-**本路线的巅峰：把空翻、武术这类单机极限技能编排成群体节目，同时把风险关进笼子。**
+**一台机器人慢了半拍，邻机还能保持安全间距吗？先在仿真中检查故障传播和恢复条件。**
 
 ### 前置知识
 - Stage 1–3 内容
@@ -169,11 +170,12 @@ flowchart LR
 - 高动态单机特技怎么练：[KungFuAthleteBot](../wiki/entities/paper-kungfuathlete-humanoid-martial-arts-tracking.md) 的高速武术数据集 + 抗扰跟踪、[KungfuBot](../wiki/entities/paper-notebook-kungfubot-physics-based-humanoid-whole-body-cont.md) 的物理可行化、[ASAP](../wiki/entities/paper-notebook-asap-aligning-simulation-and-real-world-physics.md) 的仿真-真机动力学对齐，各解决特技链路的哪一环
 - 特技的群体编排：接力式（依次空翻的波浪）、镜像式（对称武术阵）、协同式（多机搬举/对抛）三类编排对同步与安全的要求梯度
 - 多机物理协作的前沿：[TeamHOI](../wiki/entities/paper-amp-survey-17-teamhoi.md) 的去中心化多人协作搬运、[TeamPlay](../wiki/entities/paper-bfm-23-teamplay.md) 的协作行为基座——从"各跳各的"到"力学耦合"的跨越
-- 安全边界工程：特技失败半径、机间安全距离、观众隔离区怎么从仿真统计量变成现场执行规范；摔倒检测与 [跌倒恢复](../wiki/tasks/balance-recovery.md) 的自动接管
+- 结合[多机协作纵深](depth-multi-robot-collaboration.md) Stage 5–6，检查动作扫过的空间、制动距离和定位误差。触发[跌倒恢复](../wiki/tasks/balance-recovery.md)后，何时能重新入列？
 
 ### 推荐做什么
-- 在仿真里给 4 机编排一段"接力空翻"，统计失败传播（一台失误对相邻机的干扰半径）
-- 对一个高动态技能做消融：去掉动力学对齐（ASAP 类）后真机成功率掉多少，倒推特技上台的最低对齐要求
+- **四机仿真**　选一段含高动态动作的编舞，先约定最小安全间距和节拍容差。正常回放后，固定队形与初态，注入单机失步。间距不足时中止，位置和节拍均恢复后才允许入列。
+- **研究对照**　在相同的时钟漂移和丢包序列下，比较整队暂停与局部跳段重同步的恢复时间和最小机间距。另做动力学对齐消融时，只在仿真中关闭对齐，保持保护机制开启。
+- **实机选做**　仿真通过后，按 [Sim2Real 纵深](depth-sim2real.md) Stage 4 检查部署。先在隔离场地验证单机保护和急停，复核场地边界及多机互避后，仅用通过检查的配置做低速排练。定位丢失或人员进入隔离区时停止排练。复位后保持停机，确认隔离区清空、定位与时钟同步恢复、入列位置和间距合格，再由操作员授权重新入列。
 
 ### 推荐读什么
 - [KungFuAthleteBot](../wiki/entities/paper-kungfuathlete-humanoid-martial-arts-tracking.md) — 高动态武术跟踪 + 抗扰恢复
@@ -184,15 +186,15 @@ flowchart LR
 - [节庆视频到人形机器人长时舞台表演的 Sim2Real 阶梯](../wiki/entities/paper-festival-video-stage-dance.md) — 拆解仿真跟踪与真机长时演出的落差：ONNX 元数据、状态估计漂移与控制器增益切换
 
 ### 学完输出什么
-- 一段 4 机以上、含至少一个高动态技能的群体节目仿真 demo，附失败传播分析
-- 一份"特技上台前检查单"：动力学对齐、安全半径、容错预案三项齐备
+- **T3 仿真**　提交正常与失步回放，列出最小机间距、超出节拍容差的邻机数、恢复时间和中止原因。间距越界或提前入列均判失败。
+- **T4 实测（选做）**　按机型和控制器版本另存场地隔离、单机急停、低速多机同步及重新入列的实测与复测记录。记录复位、授权和重新动作的时刻，未经授权自行恢复即判失败。结论限于排练工况。
 
 ---
 
 ## Stage 5 进阶方向
 
 ### 前置知识
-- Stage 4 内容
+- Stage 4 的仿真验收，不要求实机排练
 
 **方向 A：在线互动展演**
 - 从固定时间轴走向观众/音乐实时驱动：现场音乐节拍提取 → 在线编舞生成 → 群体即兴，把 Stage 1 的生成模型搬到闭环里
@@ -220,7 +222,7 @@ flowchart LR
 | Stage 1 | 单机动作基座 | [BeyondMimic](../wiki/methods/beyondmimic.md) |
 | Stage 2 | 群舞同步 | [时钟同步算法](../wiki/concepts/clock-synchronization-algorithms.md) |
 | Stage 3 | 编队走位 | [Crazyswarm2](../wiki/entities/crazyswarm2.md) |
-| Stage 4 | 群体特技 | [KungFuAthleteBot](../wiki/entities/paper-kungfuathlete-humanoid-martial-arts-tracking.md) |
+| Stage 4 | 群体特技仿真与失步恢复 | [KungFuAthleteBot](../wiki/entities/paper-kungfuathlete-humanoid-martial-arts-tracking.md) · [多机协作](depth-multi-robot-collaboration.md) |
 | Stage 5 | 进阶方向 | [MARL](../wiki/methods/marl.md) |
 
 ## 和其他页面的关系

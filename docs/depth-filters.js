@@ -1203,7 +1203,7 @@
       icon: 'pcb',
       label: 'PCB 设计（PCB Design）',
       wikiPath: DEPTH_HUB_IDS['pcb-design'],
-      description: '电路零基础 → 第一块板 → 原理图 → Layout → 调试 → 功率 / 高速 / EMC → 量产。'
+      description: '从电路基础到驱动板设计，第一块板就要做断电检查和限流验证。'
     },
     'teleoperation': {
       icon: 'gamepad',
@@ -1233,7 +1233,7 @@
       icon: 'wrench',
       label: '整机硬件（Humanoid Hardware）',
       wikiPath: DEPTH_HUB_IDS['humanoid-hardware-design'],
-      description: '指标预算 → 机械 → 电气 → 通信 → 整机验收的硬件交付链。'
+      description: '从指标预算到整机验收，分别测量急停回路响应和机构停止距离。'
     },
     'robot-modeling-digital-twin': {
       icon: 'digital-twin',
@@ -1317,13 +1317,13 @@
       icon: 'swarm',
       label: '人形群控展演（Swarm Performance）',
       wikiPath: DEPTH_HUB_IDS['humanoid-swarm-performance'],
-      description: '群舞同步、编队走位与群体特技的多机协同展演。'
+      description: '在仿真中验证群舞同步、编队避碰与失步恢复，实机仅选做低速排练。'
     },
     'drone-racing': {
       icon: 'drone-racing',
       label: 'AI 竞速无人机（Autonomous Drone Racing）',
       wikiPath: DEPTH_HUB_IDS['drone-racing'],
-      description: '17 维动力学与微分平坦极限、高速 VIO/事件视觉、CPC/Hermite 规划到 Swift/MonoRace 冠军 RL。'
+      description: '用轨迹控制器或竞速策略完成过门仿真与接管测试，受控首飞选做。'
     },
     'cross-embodiment': {
       icon: 'arm-link',
@@ -1335,13 +1335,13 @@
       icon: 'sim2real',
       label: '仿真到真机迁移（Sim2Real）',
       wikiPath: DEPTH_HUB_IDS.sim2real,
-      description: '域差画像 → 执行器对齐 → 鲁棒训练 → 真机部署。'
+      description: '用已有控制器或策略做仿真回归，按需重训，具备保护与接管条件后选做实测。'
     },
     'humanoid-boxing': {
       icon: 'boxing',
       label: '人形拳击（Humanoid Boxing）',
       wikiPath: DEPTH_HUB_IDS['humanoid-boxing'],
-      description: '动作跟踪 → 潜空间技能 → 对抗自博弈的擂台对打。'
+      description: '自主策略与遥操作任选一条，在仿真中验证保护接管和停机。'
     },
     'icl': {
       icon: 'puzzle',
@@ -1365,7 +1365,7 @@
       icon: 'eye-step',
       label: '感知越障（Perceptive Locomotion）',
       wikiPath: DEPTH_HUB_IDS['perceptive-locomotion'],
-      description: '看着地形上楼梯、跨障碍、跑酷的感知式移动。'
+      description: '对照平地与台阶边缘的感知失效，验证何时能限速盲走、何时应停稳重规划。'
     },
     'agentic-robotics': {
       icon: 'agent-loop',
