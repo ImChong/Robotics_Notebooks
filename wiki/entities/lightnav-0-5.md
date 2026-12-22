@@ -4,7 +4,7 @@ project_id: lightnav-0-5
 project: https://www.lightorigins.com/en/blog/lightnav-0.5
 code: https://github.com/lightorigins/LightNav-0.5
 status: complete
-updated: 2026-12-03
+updated: 2026-12-22
 tags: [navigation, vla, real2sim, sim2real, light-origins]
 summary: "LightNav-0.5 用程序化场景扩展导航后训练环境，沿用相机闭环输出本体坐标系航点的部署接口。"
 original:
@@ -14,6 +14,7 @@ sources:
   - ../../sources/repos/lightnav-0-5.md
   - ../../sources/models/lightnav-0-5.md
 related:
+  - ./lightnav-0-5-flash.md
   - ./paper-lightnav-0.md
   - ./light-origins.md
   - ../tasks/vision-language-navigation.md
@@ -95,7 +96,7 @@ sequenceDiagram
 
 - 先按[机器人导航工程流程](../methods/robot-navigation-workflow.md)确认停机、控制仲裁、坐标系和控制周期，再换相机。公开配置中 `vlnce` 与 `trackvla` 都为 10 FPS、10 步输出；实际部署要另测采集到执行的延迟。
 - [零样本目标导航](../tasks/zero-shot-object-navigation.md)对比应固定传感器组合。全景、单针孔与多相机绕体输入拥有不同的视野和预处理。
-- 主模型权重和推理源码已发布；Flash 仍标为即将发布。许可为自定义 Light License，文件 §2 对商业使用规定 50 台物理设备及累计 10 万美元收入两道阈值；集成前核对原文，不使用前代 Apache-2.0 许可推定。
+- 主模型权重和推理源码已发布；2026-12-22 [Flash 端侧版](./lightnav-0-5-flash.md) 已有官方发布及演示，未查到 Flash 独立公开代码与权重。许可为自定义 Light License，文件 §2 对商业使用规定 50 台物理设备及累计 10 万美元收入两道阈值；集成前核对原文，不使用前代 Apache-2.0 许可推定。
 
 ## 评测与结论
 
@@ -117,6 +118,7 @@ sequenceDiagram
 
 ## 关联页面
 
+- [LightNav-0.5 Flash](./lightnav-0-5-flash.md) — 蒸馏后的 0.8B 端侧版本，与此 4B 版分开验收。
 - [LightNav-0](./paper-lightnav-0.md) · [Light Origins](./light-origins.md) · [导航纵深路线](../../roadmap/depth-navigation.md)
 
 ## 参考来源
