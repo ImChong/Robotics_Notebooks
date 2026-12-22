@@ -3914,6 +3914,13 @@
       summary.className = 'roadmap-major-section-summary';
       var body = document.createElement('div');
       body.className = 'roadmap-major-section-body';
+      // A legacy bookmark immediately before a chapter belongs to that chapter,
+      // otherwise opening its hash expands the previous, unrelated section.
+      var bookmark = h2.previousElementSibling;
+      while (bookmark && bookmark.matches('a[id]:not([href]):empty')) {
+        h2.prepend(bookmark);
+        bookmark = h2.previousElementSibling;
+      }
       h2.parentNode.insertBefore(details, h2);
       summary.appendChild(h2);
       details.appendChild(summary);
@@ -6016,7 +6023,7 @@
 
     /** Empty <a id="..."></a> bookmark lines (common in roadmap .md) must bypass paragraph escaping. */
     function parseStandaloneBookmarkAnchor(trimmed) {
-      const m = trimmed.match(/^<a\s+id="([a-zA-Z][a-zA-Z0-9_-]*)"\s*>\s*<\/a>$/i);
+      const m = trimmed.match(/^<a\s+id="([\p{L}\p{N}][\p{L}\p{N}_-]*)"\s*>\s*<\/a>$/iu);
       if (!m) return '';
       return '<a id="' + escapeHtml(m[1]) + '"></a>';
     }
