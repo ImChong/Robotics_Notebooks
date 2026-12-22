@@ -48,6 +48,16 @@ flowchart LR
 | 规划器绕过障碍后，什么时候可以抓取 | [N2 运动规划与轨迹生成](depth-motion-planning.md#lab-n2) | [接触操作](depth-contact-manipulation.md#lab-d10)查停稳，[移动操作](depth-loco-manipulation.md#lab-d16)查无路时的返回 |
 | 控制按时响应，为什么还是要拒收动作 | [N3 机器人实时系统与部署工程](depth-realtime-systems.md#lab-n3) | [遥操作](depth-teleoperation.md#lab-d02)查接管，[Sim2Real](depth-sim2real.md#lab-d23)查版本回退 |
 
+### 在已有路线里试做三个跨方向专题
+
+三个专题沿用下游任务的验收条件，均可从 [CPU 样例](../examples/roadmap/README.md#elective-labs)开始。N4–N6 不另占目录编号。
+
+| 问题 | 从哪里开始 | 结果带到哪里 |
+|---|---|---|
+| 同一台相机能否既找插孔又量台阶 | [N4 视觉与三维感知](depth-contact-manipulation.md#lab-n4) | 在[感知越障](depth-perceptive-locomotion.md#lab-d28)核验高差和边缘位置 |
+| 已经报警，为什么物体仍会滑落 | [N5 灵巧手与触觉](depth-contact-manipulation.md#lab-n5) | 在[遥操作](depth-teleoperation.md#finger-slip)标注干预，在[模仿学习](depth-imitation-learning.md#slip-demo)筛掉无效标签 |
+| 一组标定参数能适用哪些轨迹 | [N6 系统辨识与标定](depth-robot-modeling-digital-twin.md#lab-n6) | 给 [Sim2Real](depth-sim2real.md#sysid-replay)划定负载范围，在[单车实验](depth-car-racing.md#lab-d19)复用留出流程 |
+
 ## 纵深路线（按目标选其一深入）
 
 主路线偏"先打通主干"，下列三十八条纵深路线**各自独立**，从主路线某个阶段衔接出去，可单独阅读。
@@ -68,24 +78,24 @@ flowchart LR
 - [如果目标是 RSI（递归自我改进）](depth-rsi.md) —— 想让「改进机制本身」被自动改进，并把这套闭环用到真机策略上（起点：EURISKO 自改启发式，1983）
 - [如果目标是接触丰富的操作任务](depth-contact-manipulation.md) —— 想做装配、插拔、双臂协同等精细接触（起点：阻抗控制，1985）
 - [如果目标是导航（SLAM → Nav2 → VLN → 导航 VLA）](depth-navigation.md) —— 想让机器人知道自己在哪、该往哪走（起点：概率 SLAM，1986）
-- [如果目标是模型架构（骨干族谱 → 感知编码 → 动作头 → 多模态基座 → 规模部署）](depth-model-architecture.md) —— 想知道一条策略该用什么网络、多宽多深、动作怎么出（起点：反向传播，1986）
-- [如果目标是双/多机器人协作（协作谱系 → 协同搬运力学 → 多机系统 → MARL/WM → 通信/规划 → 车队安全部署）](depth-multi-robot-collaboration.md) —— 想让多台机器人物理耦合共载搬运或分布协作（起点：多机器人协同操作力学与闭链控制，ICRA 1987）
+- [如果目标是模型架构](depth-model-architecture.md) —— 从[表征、动作头或部署预算](depth-model-architecture.md#lab-d12)切入，按瓶颈反推网络选型（起点：反向传播，1986）
+- [如果目标是双/多机器人协作](depth-multi-robot-collaboration.md) —— 车队调度先做[双机会车](depth-multi-robot-collaboration.md#lab-d13)，共同搬运另学物理耦合与闭链控制（起点：多机器人协同操作力学与闭链控制，ICRA 1987）
 - [如果目标是模仿学习与技能迁移](depth-imitation-learning.md) —— 想从人类演示数据学习技能（起点：行为克隆，1988）
 - [如果目标是 RL 运动控制](depth-rl-locomotion.md) —— 想用强化学习驱动人形 locomotion（起点：Q-learning，1989）
 - [如果目标是 Loco-Manipulation（移动操作）](depth-loco-manipulation.md) —— 想让机器人边走边动手（起点：移动操作臂协调控制，1994）
 - [如果目标是人形足球（全向行走 → 感知踢球 → 多机战术）](depth-humanoid-soccer.md) —— 想让机器人追球、射门、打整场比赛（起点：首届 RoboCup，1997）
 - [如果目标是动作重定向（人体动作 → 机器人参考轨迹）](depth-motion-retargeting.md) —— 想把人体/动物动捕、视频动作变成人形或四足可执行参考（起点：Gleicher 动作重定向，1998）
-- [如果目标是 AI 竞速赛车（轮胎摩擦圆 → 抓地 MPCC/LMPC → 漂移解耦/NMPC/MPPI/DRL → 超人博弈）](depth-car-racing.md) —— 想把地面自主赛车从不漂移最快抓地跑圈做到大侧偏角稳定漂移与多车博弈（起点：DARPA 无人车沙漠竞速挑战赛，2004）
+- [如果目标是 AI 竞速赛车](depth-car-racing.md) —— 单车控制后可直接做[系统辨识与安全验证](depth-car-racing.md#lab-d19)。极限漂移、多车博弈按任务选读（起点：DARPA 无人车沙漠竞速挑战赛，2004）
 - [如果目标是人形群控展演（群舞同步 → 编队走位 → 群体特技仿真）](depth-humanoid-swarm-performance.md) —— 在多机仿真中验证失步保护和重新入列，低速实机排练选做（起点：央视春晚 540 台 Alpha 1S 群舞，2016）
 - [如果目标是 AI 竞速无人机（动力学与感知 → 轨迹跟踪或竞速 RL → 飞控接管验证）](depth-drone-racing.md) —— 在仿真中飞越连续门框，验证断流接管。通过拆桨台架标定与接管复测后可选做受控首飞（起点：首届 IROS 自主无人机竞速赛，2016）
-- [如果目标是跨本体迁移（本体差异画像 → 统一接口 → 形态感知架构 → 多本体混训 → 人→机迁移 → 新本体适配）](depth-cross-embodiment.md) —— 想让一个策略适配不同本体，换夹爪、换机型、换形态都不必从零重训（起点：Devin 等模块化多机器人策略迁移，ICRA 2017）
+- [如果目标是跨本体迁移](depth-cross-embodiment.md) —— 换机型先统一接口，再做[直接适配](depth-cross-embodiment.md#lab-d22)。使用人体轨迹时加做重定向（起点：Devin 等模块化多机器人策略迁移，ICRA 2017）
 - [如果目标是 Sim2Real（域差分析 → 资产与执行器对齐 → 分级验证）](depth-sim2real.md) —— 验证控制器或策略的仿真域差和部署条件，按需重训，实测选做（起点：域随机化 DR，2017）
 - [如果目标是人形拳击（自主策略或遥操作 → 共同安全验收）](depth-humanoid-boxing.md) —— 在仿真中验证限幅、保护接管与停机（起点：MuJoCo 人形对抗自博弈，2017）
 - [如果目标是 ICL（具身上下文学习）](depth-icl.md) —— 想让机器人读完一条示范就会做新任务、且不动权重（起点：One-Shot Imitation Learning，NeurIPS 2017）
 - [如果目标是 BFM（人形行为基础模型）](depth-bfm.md) —— 想用一个 checkpoint 控住人形全身（起点：DeepMimic 动作跟踪谱系，2018）
 - [如果目标是具身模型测评（认知 → 世界模型 → 策略成功率 → 运控指标 → sim↔real 校准）](depth-embodied-eval.md) —— 想证明/证伪一个具身模型（含 locomotion / 全身跟踪等运控模型）到底好不好（起点：RLBench 标准化视觉操作评测套件，2019）
 - [如果目标是感知越障（盲走基线 → 感知策略 → 失效回退）](depth-perceptive-locomotion.md) —— 学会跨越障碍，感知失效时在不可盲走的地形上停稳并重规划（起点：2020s 感知策略浪潮）
-- [如果目标是智能体机器人（S2/Harness 契约 → 在线编程/技能编排/离线编译 → 物理核验与安全恢复 → 后训练进化 → 实时评测）](depth-agentic-robotics.md) —— 想让机器人用基础模型 + 执行框架自主规划、调用/编写技能、核验物理结果并从失败中恢复（起点：SayCan 与 Code as Policies，2022）
+- [如果目标是智能体机器人](depth-agentic-robotics.md) —— 选定执行方式，核验物理结果与安全恢复。固定技能可[直接评测](depth-agentic-robotics.md#lab-d29)，需要更新策略时再学后训练（起点：SayCan 与 Code as Policies，2022）
 - [如果目标是动作生成（文本/多模态 → 人形动作）](depth-motion-generation.md) —— 想用生成模型造出人体/人形动作（起点：MDM 扩散动作生成，2022）
 - [扩散与流匹配策略（Diffusion & Flow Matching）](depth-robotics-diffusion-dit-flow.md) —— 想按动作去噪机制演进读 DP / DiT-Block / RDT / π₀ / GR00T / Dita / PredActor（起点：Diffusion Policy，2023）
 - [如果目标是 VLA（视觉-语言-动作模型）](depth-vla.md) —— 想让机器人听懂指令干活（起点：RT-2 确立 VLA，2023）

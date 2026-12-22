@@ -3,7 +3,7 @@
 **首屏导读**：
 
 - **为谁**：想系统掌握自主地面竞速全栈技术的研究者与控制/RL 工程师——不仅覆盖铺装路面的**不漂移抓地极限竞速（MPCC / LMPC / TOPP-RA）**，也深度覆盖大侧偏角**极限漂移控制（MARTY 解耦 / 平衡映射 NMPC / MPPI / DRL）**及其统一切换、超人级 RL 多车博弈（GT Sophy）与实车 Sim2Real 闭环。
-- **路径**：Stage 0–6 · 轮胎与摩擦圆第一性原理 → 高速定位感知 → 全局赛车线与 TOPP-RA 速度优化 → 抓地竞速控制（不漂移）→ 极限漂移控制与双域切换 → 超人级强化学习与多车对抗 → 仿真平台、实车测试床、安全边界与 Sim2Real。
+- **路径**　Stage 0–3 完成车辆建模、定位、赛车线规划和单车抓地控制，直接进入 Stage 6 系统辨识与安全验证。Stage 4 漂移和 Stage 5 强化学习与多车对抗可独立选修。
 - **纵深路线**：衔接[运动控制主路线](motion-control.md)的 L1–L5（动力学建模、状态估计、MPC 与强化学习），并与[安全控制](depth-safe-control.md)、[传统模型控制](depth-classical-control.md)、[导航](depth-navigation.md)和[AI 竞速无人机](depth-drone-racing.md)呼应；起点里程碑为 **2004 年 DARPA 无人车沙漠竞速挑战赛（Grand Challenge）**。
 
 ## 路线一览
@@ -18,9 +18,10 @@ flowchart LR
   S5["<b>Stage 5</b><br/>RL 与超人多车博弈<br/><em>QR-SAC / GT Sophy / 对抗超车</em>"]
   S6["<b>Stage 6</b><br/>仿真、实车、安全与落地<br/><em>F1TENTH / BARC / CBF / Sim2Real</em>"]
 
-  S0 --> S1 --> S2 --> S3 --> S5 --> S6
-  S1 --> S4 --> S5
-  S3 <-->|附着极限判别与平滑过渡| S4
+  S0 --> S1 --> S2 --> S3
+  S3 -->|单车基线| S6
+  S3 -->|选修漂移与切换| S4 --> S6
+  S3 -->|选修 RL 与多车| S5 --> S6
   S6 -.->|实测轮胎与摩擦系数校准| S0
 
   classDef stage fill:#142a3a,stroke:#d97706,stroke-width:2px,color:#fff
@@ -29,9 +30,8 @@ flowchart LR
 
 ## 这条路径怎么用
 
-- **兼顾两大核心操控域，不再非此即彼：** 自主赛车最核心的工程分工在于“什么时候严控侧偏角跑最快抓地线（不漂移），什么时候进入大侧偏角稳定不稳定平衡点（漂移）”。本路线 Stage 3 专注**不漂移抓地控制栈**，Stage 4 专攻**大角度漂移控制与两者协同切换**。
-- **全尺度梯度实验友好：** 你不必一上来就买全尺寸跑车——在笔记本上就能用 Python 跑通 `F1TENTH Gym` 与 `TOPP-RA`，用 CUDA 跑通 `xcar-rlgpu`，预算充足再通过 `F1TENTH` / `BARC`（1/10 RC）完成 0.6% 级实车 Sim2Real 验证。
-- **全节点 100% 满健康度保障：** 本路线挂载的全部核心概念、方法、对比与实体节点均已完成一手文献与开源仓核验，可直接当作科研检索与工程落地手册。
+- **单车起步**　熟悉反馈控制与离散时间模型后，用 CPU 跑通一条闭合赛道。已有控制器、状态估计和参考轨迹时，带一圈可复跑日志直达 [Stage 6 单车实验](#lab-d19)。只做单车无需训练策略。
+- **按问题选修**　研究大侧偏角与抓地切换走 Stage 4，研究博弈走 Stage 5。每次换控制器都回 Stage 6 重测，分别记录单车越界和多车碰撞。
 
 **与相邻路线的分工：**
 - **vs [导航（Navigation）](depth-navigation.md)：** 通用移动机器人导航注重在未知静态/行人环境中走通可行路径；本路线假设赛道边界可见或预先测绘，把控制推向轮胎 Kamm 摩擦圆 Saturation、高速横向载荷转移与 100–290 km/h 博弈超车。
@@ -110,11 +110,11 @@ flowchart LR
 
 ## Stage 3 抓地竞速（不漂移）控制栈：MPCC / NMPC / LMPC
 
-**在干燥高附着柏油赛道上，不漂移的纯净抓地竞速跑得一定比持续甩尾漂移更快——这一阶段聚焦如何把轮胎附着力逼榨到峰前最后一毫秒。**
+先用同一条赛车线比较完赛率、边界余量和圈速。判断漂移是否带来收益时，再用相同路面和车辆条件复测 Stage 4。
 
 ### 核心问题
 - 为什么仅跟参考时间的常规跟踪器一旦落后就会被拉大，而 **MPCC（[Liniger 等 2015](../sources/papers/liniger_2015_mpcc_autonomous_racing.md)）** 引入虚拟弧长进度 \(\theta_A\) 与正交误差分解 \((e_c, e_l)\) 后，能在 50 Hz（\(N=40\)）同时决定“加速冲过直道还是微微切弯外倾”？
-- 当赛道几何静态不变时，**LMPC（[Rosolia & Borrelli 2018](../sources/papers/rosolia_2018_lmpc_iterative_tasks.md)）** 如何用历史成功圈构筑样本安全集 \(SS^j\) 与凸包松弛终端值函数 \(Q^j(x)\)，实现数学可证明“一圈比一圈更快却依然保证递归不冲墙”？
+- 当赛道几何静态不变时，**LMPC（[Rosolia & Borrelli 2018](../sources/papers/rosolia_2018_lmpc_iterative_tasks.md)）** 如何用历史成功圈构筑样本安全集 \(SS^j\) 与终端值函数 \(Q^j(x)\)？递归可行与代价不增依赖哪些模型和约束假设？
 - 如何为 20–100 Hz 车载计算选取并调参实时优化器——**OSQP**、**FORCES / HPIPM** 与 **[acados](../wiki/entities/acados.md)** SQP，并配合线性/非线性 [MPC](../wiki/methods/nonlinear-model-predictive-control.md)？
 
 ### 推荐读什么
@@ -127,7 +127,7 @@ flowchart LR
 - 下载并跑通开源仓 `alexliniger/MPCC`，调节前瞻进给权重 \(q_\theta\) 与轮廓/滞后权重比 \((q_c, q_l)\)，体验小权重下稳重贴线、大进给权重下极限贴内弯路肩压边切过但逼近饱和边缘的变化。
 
 ### 学完输出什么
-- 一套能在闭环赛道跑出紧贴轮胎摩擦椭圆边缘的 MPCC / LMPC 抓地竞速控制器基线。
+- 一套能在闭合赛道跑圈的单车基线。先用 Pure Pursuit 跟踪参考线，再按需比较 MPCC 或 LMPC。将横向误差、转向指令、实际转角和计时日志交给 [Stage 6](#lab-d19)。
 
 ---
 
@@ -181,12 +181,12 @@ flowchart LR
 
 ## Stage 6 仿真器、实车测试床、安全边界与 Sim2Real
 
-**在屏幕上漂移很酷、跑赢冠军很爽，但决定工业与赛事能否零摔车稳定落地的，永远是轮胎/执行器系统辨识、硬件实时看门狗以及跨实体快速适配能力。**
+先验证模型在未参与辨识的弯道上能否预测转角，再检查控制器在延迟或低附着条件下能否守住赛道边界。
 
 ### 核心问题
-- 竞速研发该在 **[F1TENTH Gym](../wiki/entities/f1tenth-gym.md)**（0.61% Sim2Real 圈速差）、**[BARC](../wiki/entities/barc.md)**（1/10 ROS + Arduino 全栈实车）、**[CARLA](../wiki/entities/carla.md)**（三维城市视觉漂移与交通交互）之间如何选型组合？
+- 竞速研发该在 **[F1TENTH Gym](../wiki/entities/f1tenth-gym.md)**、**[BARC](../wiki/entities/barc.md)**（1/10 ROS + Arduino 全栈实车）、**[CARLA](../wiki/entities/carla.md)**（三维城市视觉漂移与交通交互）之间如何选型组合？复查 F1TENTH 的 0.61% 圈速差时，哪些车辆与赛道条件限制了这个数字的外推？
 - 轮足地面高速平台（如 Go2-W）高速过弯打滑时，**[RACER](../wiki/entities/paper-racer-residual-adaptive-wheeled-quadruped-racing.md)** 如何靠“独轮车名义 MPPI + LoRRA 低秩残差微调（约 400 条实机数据）”解决下层闭环失配？
-- 实车电调 PWM—轮速死区、舵机转向速率饱和与控制端到端时延如何通过系统辨识（TunerCar CMA-ES）、域随机化以及处理器在环测试彻底扫清？如何利用 [CBF](../wiki/concepts/control-barrier-function.md) 给高速赛道边界与两车包线加上不可突破的安全滤子？
+- 如何用辨识、域随机化和处理器在环测试评估电调死区、转向饱和与时延？[CBF](../wiki/concepts/control-barrier-function.md) 的边界条件在模型失配、执行器饱和或优化无解时还成立吗？
 
 ### 推荐读什么
 - [HighwayEnv](../wiki/entities/paper-as-131-highway-env-an-environment-for-autonomous-drivin.md) — 将战术换道的离散决策测试与高速极限动力学、实车安全验证分开，不用于替代后两者。
@@ -196,10 +196,24 @@ flowchart LR
 - [控制障碍函数（CBF）](../wiki/concepts/control-barrier-function.md) · [安全强化学习（Safe RL）](../wiki/methods/safe-rl.md)
 
 ### 推荐做什么
-- 结合真实或 `F1TENTH` / `BARC` 数据跑一次系统辨识（标定前后侧偏刚度 `C_Sf/C_Sr` 与有效摩擦系数 \(\mu\)），并针对赛道左右边界护栏与前车安全椭圆实现一套轻量 QP-CBF 安全动作修正过滤层（对激进 MPC/RL 指令做最小二次偏差投影修正）。
+
+把单车基线、漂移策略或多车策略分别送入同一组测试。先用单车排除转向和计时误差，再给有对手的回合加入碰撞与避让检查。
+
+<a id="lab-d19"></a>
+
+### 单车实验 · 用留出圈验证转向模型与保护接管
+
+1. **T2 辨识**　沿用 [N6 的留出方法](depth-robot-modeling-digital-twin.md#lab-n6)，用车辆数据重新建模。按 Stage 3 同一配置补采多圈日志，记录时间戳、目标转角 `u` 和实际前轮转角 `δ`（rad）。先按完整圈分出拟合、选延迟和最终测试三组。用等间隔采样、未饱和的左右转向段拟合 `δ[k+1] = a δ[k] + b u[k−d]`，其中 `d` 为非负整数延迟拍数。
+2. **留出检验**　冻结 `a、b、d`，在测试圈从初始转角与已知指令历史递推，中途不回填真值。与直接取 `δ[k+1] = u[k]` 的基线比较均方根误差和最大绝对误差。若模型只在拟合圈改善，检查输入激励、时钟和饱和区间。
+3. **T3 安全验证**　固定仿真车辆、路线、控制周期、初态与种子。用原控制器先跑正常圈，再分别降低附着、引入转向延迟、切断指令。若控制器支持替换内部转向模型，只换模型后复跑。预先规定车身轮廓到边界的最小余量与接管时限。超时应拒绝旧指令并切入已验证的模拟停车逻辑，记录触发到接管及停稳的时间。
+
+**没有转角日志时先自检 T2。** 用 Python 的 `random.Random(seed)` 分别取种子 0、1、2，每组连续调用 90 次 `uniform(-0.2, 0.2)` 生成指令。令初始转角和此前指令为零，取 `a = 0.8`、`b = 0.2`、`d = 1` 生成无噪声转角。在第 0 组对每个候选延迟 0–3 拍分别最小二乘拟合，用第 1 组的递推误差选延迟。应选中 1 拍，第 2 组均方根误差应小于 `1e-8 rad`。合成序列只用于检查代码。
+
+**闭环失败判据**　边界余量不足、接管超时或过期指令生效均判失败。正常圈未完赛也算失败。故障时按要求安全停车单列，保留中止回放。进阶再用 `F1TENTH` 或 `BARC` 数据估计侧偏刚度和有效摩擦系数，对照加入 QP-CBF 后的边界介入与不可行次数。
 
 ### 学完输出什么
-- 一份可上真车（1/10 F1TENTH/BARC 或实体平台）跑圈的高速安全交付报告，覆盖系统辨识误差、Sim2Real 单圈偏差百分比、CBF 边界介入次数以及硬件看门狗急停实测记录。
+- **T3 仿真**　向 [M08](motion-control.md#module-m08) 提交留出误差、分工况完赛数与总圈数、最小边界余量、接管记录和首次失败回放。只在两组都完赛的对应圈比较圈速。
+- **T4 实测（选做）**　先在受控台架核对转向限位、看门狗、独立急停与复位不自启。需要测车时，另在人员隔离的封闭场地按现场规程限速验证，分别报告台架和车辆结果。
 
 ---
 
@@ -237,7 +251,7 @@ flowchart LR
 | Stage 3 | **不漂移抓地控制栈**：MPCC / LMPC / acados | [非线性 MPC](../wiki/methods/nonlinear-model-predictive-control.md) · [acados](../wiki/entities/acados.md) · [MPC 求解器选型](../wiki/queries/mpc-solver-selection.md) |
 | Stage 4 | **漂移控制与双域切换**：解耦/NMPC/MPPI/DRL | [自主漂移控制](../wiki/concepts/autonomous-drifting-control.md) · [抓地 vs 漂移对比](../wiki/comparisons/grip-racing-vs-drifting-control.md) · [MPPI](../wiki/methods/mppi.md) |
 | Stage 5 | 超人级 RL（QR-SAC）与多车博弈超车 | [GT Sophy](../wiki/entities/paper-gt-sophy.md) · [SAC](../wiki/methods/sac.md) · [特权信息训练](../wiki/concepts/privileged-training.md) |
-| Stage 6 | 仿真测试床、实车系统辨识与安全边界 | [F1TENTH Gym](../wiki/entities/f1tenth-gym.md) · [BARC](../wiki/entities/barc.md) · [Sim2Real](../wiki/concepts/sim2real.md) · [CBF](../wiki/concepts/control-barrier-function.md) |
+| Stage 6 | [单车系统辨识与安全验证](#lab-d19)，选做实测 | [F1TENTH Gym](../wiki/entities/f1tenth-gym.md) · [BARC](../wiki/entities/barc.md) · [Sim2Real](../wiki/concepts/sim2real.md) · [CBF](../wiki/concepts/control-barrier-function.md) |
 
 ## 和其他页面的关系
 

@@ -2362,40 +2362,40 @@ flowchart TB
 | [如果目标是遥操作（人形全身遥操作 + 手指遥操作 → 示范数据/实时接管）](depth-teleoperation.md) | 想让人实时操控人形并采集高质量示范数据 | M02、M04 后可入，示范按控制权标注后交 M06 |
 | [如果目标是状态估计与多传感器融合](depth-state-estimation.md) | 用惯导与足接触估计速度，检验滑移对控制的影响 | M02 后从 M03 进入，给 M05 和 M07 交估计状态 |
 | [如果目标是运动规划与轨迹生成](depth-motion-planning.md) | 生成避障轨迹，检查时序、跟踪与重规划 | M01、M02 后可入，生成 M05 或 M09 的运动参考 |
-| [如果目标是火箭回收控制（动力下降制导 → 无损凸化 → 6-DoF 序列凸化 → 姿态与推力矢量 → 导航与机载求解 → 全剖面回收）](depth-rocket-landing.md) | 想让火箭自主返回并在指定点竖直落稳 | L3 之后（L4.3 轨迹优化 / MPC 的航天版本）|
-| [如果目标是力矩控制电机设计（指标 → 电磁热 → FOC 力矩闭环 → 关节模组）](depth-torque-motor-design.md) | 想把关节电机从任务指标做到可验收的力矩闭环模组 | 硬件底座：任意阶段可入，建议 L2 前后 |
+| [如果目标是火箭回收控制](depth-rocket-landing.md) | 在下降仿真中验证超时、不可行和迟到的解 | L3 反馈与 L4.3 轨迹优化，见[求解失败后的切换](depth-rocket-landing.md#lab-d03) |
+| [如果目标是力矩控制电机设计](depth-torque-motor-design.md) | 分开测电路性能与输出轴力矩闭环 | L2 动力学，复用 PCB 测量记录，见[两档验收](depth-torque-motor-design.md#lab-d04) |
 | [如果目标是传统模型控制（LIP/ZMP → MPC → WBC）](depth-classical-control.md) | 想把 model-based 主干写成可运行的控制器 | L2 → L4 |
 | [如果目标是人形整机硬件设计（指标预算 → 机械与电气 → 通信 → 整机验收）](depth-humanoid-hardware-design.md) | 设计整机并分别验证安全回路响应与机构停稳 | 建议 L2 前后进入，区分仿真、支撑台架与整机证据 |
 | [如果目标是机器人建模与数字孪生（CAD 准备 → URDF/MJCF/USD → 物理与闭链 → 仿真三层 → 标定 V&V → SIL/HIL 数字孪生）](depth-robot-modeling-digital-twin.md) | 想把机器人从 CAD 装配体一路做成物理可信的仿真资产与可联调的数字孪生 | 从 M02 进入，跨引擎回归交 M08，实机标定另验 |
 | [如果目标是机器人实时系统与部署工程](depth-realtime-systems.md) | 检查控制时限、指令过期、保护接管与版本回退 | M04 和一条控制基线，部署验收再按 M08 补 M03 |
 | [如果目标是安全控制（CLF / CBF / Safe RL）](depth-safe-control.md) | 想给 WBC / MPC / RL 加可证明的安全约束 | 从 M04 的单关节反馈进入，给 M05 和 M08 交保护回放 |
-| [如果目标是 RSI（递归自我改进）](depth-rsi.md) | 想让「改进机制本身」被自动改进，并把闭环落到真机策略上 | L7 之外的元层面（研发流程侧，L5/L6 有评测与真机基础后再入）|
+| [如果目标是RSI（递归自我改进）](depth-rsi.md) | 按改进对象选指标，隔离调试、候选筛选与盲测 | 有一条可复跑基线即可，见[评测协议](depth-rsi.md#lab-d09) |
 | [如果目标是接触丰富的操作任务](depth-contact-manipulation.md) | 想做装配、插拔、双臂协同等精细接触 | M04、M09 后可入，插装与接触记录交 M12 |
-| [如果目标是导航（SLAM → Nav2 → VLN → 导航 VLA）](depth-navigation.md) | 想让机器人知道自己在哪、该往哪走 | L7.1 / L7.2 展开 |
-| [如果目标是模型架构（骨干族谱 → 感知编码 → 动作头 → 多模态基座 → 规模部署）](depth-model-architecture.md) | 想给策略挑网络结构，而不是每次照抄论文 Method | 横切 L5–L7（L5 前用小 MLP 打通即可）|
-| [如果目标是双/多机器人协作（协同搬运 → 多机系统 → MARL/WM → 通信/规划 → 车队安全部署）](depth-multi-robot-collaboration.md) | 想让多台机器人物理协同搬运、双机互作用或车队规模部署 | L4 + L5 / L6 之后（跨机闭链、MARL 与分布式系统） |
+| [如果目标是导航](depth-navigation.md) | 从定位与导航到语言任务，先验证丢失定位后能否安全恢复 | L7.1 / L7.2，见[恢复与误恢复](depth-navigation.md#lab-d11) |
+| [如果目标是模型架构](depth-model-architecture.md) | 按表征、动作头或部署预算反推网络选择 | L5 小模型或 L8–L10 策略，见[双向入口](depth-model-architecture.md#lab-d12) |
+| [如果目标是双/多机器人协作](depth-multi-robot-collaboration.md) | 从双机会车到车队调度，共载搬运另学闭链力学 | 会画状态图即可做离散对照，见[死锁与到达率](depth-multi-robot-collaboration.md#lab-d13) |
 | [如果目标是模仿学习与技能迁移](depth-imitation-learning.md) | 想从人类演示数据驱动机器人技能 | M06 后按来源分流，人体跟踪接 M07，视觉操作接 M10 |
 | [如果目标是 RL 运动控制](depth-rl-locomotion.md) | 想用 RL 让人形走起来、不愿从头啃控制理论 | L3 → L5.2 |
 | [如果目标是 Loco-Manipulation（移动操作）](depth-loco-manipulation.md) | 想让机器人边走边动手（搬箱、开门、端托盘）| M05 或 M07 中任选一条行走基线，另需 M09 |
-| [如果目标是人形足球（全向行走 → 感知踢球 → 多机战术）](depth-humanoid-soccer.md) | 想让机器人追球、射门、打整场比赛 | L5 之后 |
+| [如果目标是人形足球](depth-humanoid-soccer.md) | 从全向行走到追球射门，按需接入多机战术 | L5 运控基线，见[遮挡与重捕获](depth-humanoid-soccer.md#lab-d17) |
 | [如果目标是动作重定向（人体动作 → 机器人参考轨迹）](depth-motion-retargeting.md) | 想搭"人体动作 → 机器人可执行参考"的数据管线 | M02 后可入，离线参考交 M07，实时映射接遥操作 |
-| [如果目标是 AI 竞速赛车（轮胎摩擦圆 → 抓地 MPCC/LMPC → 漂移控制 → 超人 RL 博弈）](depth-car-racing.md) | 想同时系统掌握不漂移抓地最快圈速与大侧偏角极限漂移控制 | L2 → L5（横跨规划/MPC/采样/RL） |
+| [如果目标是AI 竞速赛车](depth-car-racing.md) | 单车控制可直达系统辨识与安全验证，漂移和多车博弈选修 | L2 动力学与 L3 反馈，见[单车留出测试](depth-car-racing.md#lab-d19) |
 | [如果目标是人形群控展演（群舞同步 → 编队走位 → 群体特技仿真）](depth-humanoid-swarm-performance.md) | 在多机仿真中验证失步保护和重新入列，低速实机排练选做 | 能在仿真中训练并跟踪单机参考动作，参见 L5.3 |
 | [如果目标是 AI 竞速无人机（动力学与感知 → 轨迹跟踪或竞速 RL → 飞控接管验证）](depth-drone-racing.md) | 在仿真中飞越连续门框，验证断流接管。通过拆桨台架标定与接管复测后可选做受控首飞 | L2 动力学与 L3 反馈，轨迹优化参考 L4.3，训练策略再补 PPO |
-| [如果目标是跨本体迁移（本体差异画像 → 统一接口 → 形态感知架构 → 多本体混训 → 人→机迁移 → 新本体适配）](depth-cross-embodiment.md) | 想让一个策略适配不同本体，换夹爪、换机型、换形态都不必从零重训 | L5.4 之后（重定向的策略层延伸；操作侧与 L10 交汇）|
+| [如果目标是跨本体迁移](depth-cross-embodiment.md) | 换机型先统一接口，再做适配与验收 | 已有单机策略即可，使用人体轨迹时补 L5.4，见[夹爪适配](depth-cross-embodiment.md#lab-d22) |
 | [如果目标是 Sim2Real（域差分析 → 资产与执行器对齐 → 分级验证）](depth-sim2real.md) | 验证控制器或策略的仿真域差和部署条件，按需重训，实测选做 | 核对 M03 观测与 M04 反馈记录后，带 L4 控制器、L5.2 策略或同等可复跑基线进入 L6 |
 | [如果目标是人形拳击（自主策略或遥操作 → 共同安全验收）](depth-humanoid-boxing.md) | 在仿真中验证限幅、保护接管与停机 | 自主需 L5.1、L5.3 和仿真跟踪基础，遥操作需反馈、限幅与动作映射 |
-| [如果目标是 ICL（具身上下文学习）](depth-icl.md) | 想让机器人读完一条示范就会做新任务、且不动权重 | L5.3 之后（示范数据侧与遥操作纵深串联）|
+| [如果目标是ICL（具身上下文学习）](depth-icl.md) | 冻结权重，区分新摆位与未见任务 | M06 分组示范，见[分开测试两种泛化](depth-icl.md#lab-d25) |
 | [如果目标是 BFM（人形行为基础模型）](depth-bfm.md) | 想用一个 checkpoint 控住人形全身 | 从 M07 的参考跟踪进入，给 M12 交技能接口与故障回放 |
 | [如果目标是具身模型测评（认知 → 世界模型 → 策略成功率 → 运控指标 → sim↔real 校准）](depth-embodied-eval.md) | 想证明/证伪一个具身模型（含运控模型）到底好不好 | L2–L5 的验收侧，L6 / L7 的出具结论环节 |
 | [如果目标是感知越障（盲走基线 → 感知策略 → 失效回退）](depth-perceptive-locomotion.md) | 学会跨越障碍，感知失效时在不可盲走的地形上停稳并重规划 | 能在仿真中训练 L5.2 盲走策略 |
-| [如果目标是智能体机器人（Agentic Robotics：S2/Harness 契约 → 编程/编排/计算图 → 核验恢复 → 后训练与实时评测）](depth-agentic-robotics.md) | 想让机器人用基础模型 + 执行框架自主规划、编写/调用技能、核验物理结果并恢复 | L5 之后 / L8–L12 之上（与 VLA / WAM / RSI 并行）|
+| [如果目标是智能体机器人](depth-agentic-robotics.md) | 固定技能从物理核验与恢复直接进入评测，后训练选修 | 有可调用技能与任务判据即可，见[固定技能验收](depth-agentic-robotics.md#lab-d29) |
 | [如果目标是动作生成（文本/多模态 → 人形动作）](depth-motion-generation.md) | 想用生成模型造出人体/人形动作 | M02、M06 后可入，训练跟踪器时补 M07 |
-| [如果目标是扩散与流匹配策略（Diffusion Policy → DiT → Flow Matching VLA）](depth-robotics-diffusion-dit-flow.md) | 想按动作去噪机制演进读 DP / DiT-Block / RDT / π₀ / GR00T / Dita | L5.3 之后（L9 动作生成的展开版）|
+| [如果目标是扩散与流匹配策略](depth-robotics-diffusion-dit-flow.md) | 沿论文演进理解动作生成，再对比采样代价 | L5.3 与 L9，见[同任务同预算](depth-robotics-diffusion-dit-flow.md#lab-d31) |
 | [如果目标是 VLA（视觉-语言-动作模型）](depth-vla.md) | 想让机器人听懂指令干活 | M06、M09 与 M10 的表征部分，先核对动作接口 |
 | [如果目标是 Real2Sim（真实世界 → 可仿真资产/场景/孪生）](depth-real2sim.md) | 想把真实世界压成可训练/可评测的仿真资产 | 从 M02 和 M09 标定进入，留出视角结果交 M08 |
 | [如果目标是具身数据（金字塔分层 → 采集 → 清洗标注 → 格式聚合 → 扩增合成 → 配比飞轮）](depth-embodied-data.md) | 想为具身模型建一条可交付的数据供给管线 | M00 与 M06 的数据部分，检查分组后接 M06 训练与 M10 |
-| [如果目标是 WAM（世界–动作模型）](depth-wam.md) | 想让策略在出动作前显式预知世界会怎么变 | L5.3 之后 |
+| [如果目标是WAM（世界–动作模型）](depth-wam.md) | 在同一任务里核对预测质量与闭环执行 | M11 预测与重规划，见[预测和执行记录](depth-wam.md#lab-d35) |
 
 每条纵深页都有自己的 Stage 划分，可以独立阅读；遇到理论卡点再回主路线对应章节补。
 

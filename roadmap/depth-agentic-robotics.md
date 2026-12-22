@@ -3,7 +3,7 @@
 **首屏导读**：
 
 - **为谁**：想让机器人用「基础模型 + 具身执行框架（Harness）」自主规划、编写或调用技能、核验物理结果并从失败中恢复的人。
-- **路径**：Stage 0–5 · 边界与全景 → Harness 与接口契约 → 三大执行范式（2A 在线编程 / 2B 技能与 VLA 编排 / 2C 离线编译计算图）→ 核验、记忆与安全恢复 → 后训练与闭环进化 → 公平评测、实时部署与 L3–L4 前沿。
+- **路径**　Stage 0–1 明确边界与技能契约，Stage 2 按任务选一支，Stage 3 核验物理效果与安全恢复。固定技能直达 Stage 5 公平评测与部署。需要后训练或闭环进化时加读 Stage 4。
 - **纵深路线**：衔接[运动控制主路线](motion-control.md)的 L5 与 L8–L12 之上；起点里程碑为 **2022 年 [SayCan](../wiki/entities/paper-saycan.md) 与 [Code as Policies](../wiki/entities/paper-pai-2209-07753-codeaspolicies.md)**。与 [VLA 纵深](depth-vla.md)、[WAM 纵深](depth-wam.md)、[RSI 纵深](depth-rsi.md)构成「单策略动作 / 前向预测 / 元改进 / 系统级编排闭环」的协同路线。
 
 ## 路线一览
@@ -23,7 +23,8 @@ flowchart LR
   S1 --> S2A --> S3
   S1 --> S2B --> S3
   S1 --> S2C --> S3
-  S3 --> S4 --> S5
+  S3 -->|固定技能| S5
+  S3 -.->|需要更新策略| S4 --> S5
 
   classDef stage fill:#142a3a,stroke:#e67e22,stroke-width:2px,color:#fff
   class S0,S1,S2A,S2B,S2C,S3,S4,S5 stage
@@ -38,7 +39,7 @@ flowchart LR
   - **vs [RSI 纵深](depth-rsi.md)**：RSI 探讨「改进机制本身如何递归变强」的一般谱系；本路线仅在 Stage 4 衔接真机策略与 Harness 的有界自改进工程闭环，不重复展开理论分级细节。
   - **vs [具身测评纵深](depth-embodied-eval.md)** 与 **[Real2Sim 纵深](depth-real2sim.md)**：通用基准建设与三维重建底层留在原路线；本路线在 Stage 4–5 专注「模型 vs Harness 独立归因」「Paused-world vs Live-world 实时差」及「Agent 驱动场景与任务生成」。
   - **vs [安全控制纵深](depth-safe-control.md)** 与 **[双/多机器人协作纵深](depth-multi-robot-collaboration.md)**：CLF/CBF 与闭链动力学控制理论留在原路线，本路线处理「语义护栏、任务安全契约与多编码智能体协作调度」。
-- **Stage 2 选型方式**：Stage 2A、2B、2C 是三种并行的执行范式，取决于你的**推理时延预算、任务开放度与产线可靠性要求**；读完 Stage 1 后可先选最贴近业务的一支做实操，再对照另外两支完成 Stage 3–5。
+- **按已有能力分流**　已能调用固定技能时，从 Stage 1 核对契约，走 2B 或 2C，完成 Stage 3 的物理核验与恢复后[直接评测](#lab-d29)。需要在线编程时选 2A。只有要更新策略或训练执行框架时才进 Stage 4。
 
 ---
 
@@ -322,8 +323,40 @@ flowchart LR
 **单次成功演示不算工程交付：最后一站把「模型 × Harness 独立归因」「Live-world 实时与端边云延迟预算」以及「多技能异步与多机协同（L3–L4）」装进可复现验收体系。**
 
 ### 前置知识
-- Stage 0–4 完整内容
-- 熟悉系统级延迟 profiling（TTFT…937 tokens truncated…fb务 × 2 档难度 × 33 项技能，带四类失败归因与人工图 vs 自动生成图严格对照。
+- 一条可执行的 Stage 2 分支、Stage 3 的核验与退出记录。评估后训练收益时另带 Stage 4 的训练前后版本。
+- 熟悉系统级延迟 profiling（TTFT、推理周期、网络抖动）或分布式通信框架（ROS 2 / DDS）
+
+### 核心问题
+- 为什么“不固定 Harness 比较两家大模型”或“在暂停仿真里跑 30 秒思考再动”会制造虚假繁荣？**控制变量评测协议**应如何分别隔离基础模型、Harness、工具接口、重试预算与真实墙钟时限？
+- 面对 10–100 Hz 控制需求，VLA / VLM 推理性能的 Roofline 瓶颈在哪？如何用 KV Cache 共享、云边协同切分、轻量 C++ 运行时与实时动作块拼接满足硬实时约束？
+- 从单臂 L1/L2 走向 **多技能并行（ACAP）、多机产线调度（IMR-LLM）、个性化长期人机交互（M2HRI）与科学实验（LabVLA）等 L3–L4 持续职责**，目前仍存在哪些真实阻塞？
+
+### 推荐做什么
+- 为你的 Agentic Robot 系统建立一份**五轴验收仪表盘**：① 固定 Harness 下的模型消融、② 固定模型下的 Harness 消融、③ Paused vs Live 世界实时掉分幅度、④ 成功–延迟–Token 成本三轴曲线、⑤ 异常停机与人工接管率。
+- 使用 [VLA-Perf](../wiki/entities/paper-agentic-2602-18397.md) 或同类 Roofline/延迟剖析方法，测出你目标硬件上的真实推理耗时分布。
+
+<a id="lab-d29"></a>
+
+### 固定技能的取放任务怎样验收
+
+沿用 [M12 取放与恢复](motion-control.md#module-m12)，固定感知、规划器、技能版本、布局与总时限。一组在技能返回结束后核验并退出，另一组在核验失败且允许重试时重新定位，最多重试一次。两组使用相同的最终物理判据与安全保护。每个种子成对复跑，不可重置失败现场后再记恢复成功。
+
+| 注入点 | 核验与动作 | 单列失败 |
+|---|---|---|
+| 抓取返回成功但物体仍在桌上 | 用夹持与物体相对位姿复查，安全条件满足后再抓 | 判为已抓稳、携空移动 |
+| 放下时目标区被遮挡 | 暂记未知，重新观测物体身份、释放和目标区占用，证据不足就退出 | 用接口返回值替代物理证据、重复投放 |
+| 动作过期或保护接管 | 撤销旧动作，等待新授权，禁止自动重试 | 旧指令生效、越权恢复 |
+
+**T3 验收**　提交每次调用、观测时刻、核验结果、重试和退出原因。最终成功率以全部回合为分母，超时和中止保留。恢复率以首次失败且允许重试的回合为分母，零样本记为不适用。用仿真真值独立统计误报成功数、重复动作数与总耗时 P95。即使成功率上升，出现一次越权动作也要判保护失败。再到[具身测评](depth-embodied-eval.md#lab-d27)复核同预算归因。
+
+### 推荐读什么
+
+- [Anthropic FDE 智能体交付手册](../wiki/entities/anthropic-fde-agent-playbook.md)：用书面验收、影子运行与上线签署组织交付证据；这是企业软件流程参考，不替代本阶段的真机安全与实时评测。
+
+**一、公平归因评测与高保真基准**
+- [BehR：文本世界模型的行为一致性](../wiki/entities/paper-behr-text-world-models.md) — 用原环境与世界模型动作回放的逐任务交集识别被总成功率掩盖的偏差，作为软件评测协议参考。
+- [Embodied Agent Benchmarking · 具身智能体评测方法](../wiki/methods/embodied-agent-benchmarking.md) 与 [AI Agent 评测](../wiki/concepts/ai-agent-evaluation.md) — 制定固定任务回归、真机盲测与防 grader 泄漏/过拟合的评估规范。
+- [VABAR：变体自动化可复现仿真基准](../wiki/entities/paper-vabar-variational-automation-benchmark.md) — 6 类产线操作任务 × 2 档难度 × 33 项技能，带四类失败归因与人工图 vs 自动生成图严格对照。
 - [RoboLab（通用策略高保真评测）](../wiki/entities/robolab.md) 与 [KinDER（运动学与动力学物理推理基准）](../wiki/entities/paper-agentic-2604-25788.md) — 分别补足高保真真机排名一致性（Spearman ρ=0.94）与物理推理/TAMP/FM 横向标尺。
 - [Agentic AI for Robot Control: Flexible but still Fragile](../wiki/entities/paper-agentic-2602-13081.md) — 真实揭露基于强推理模型构建跨平台控制代理的「一天快速迁移灵活性」与「长程任务脆弱性」。
 - [EmbodiedExploreGym](../wiki/entities/paper-embodied-explore-gym.md)、[DTU-Bench（中途改指令评测）](../wiki/entities/paper-dtu-bench.md)、[RoboEscape（可验证多房间逃生室）](../wiki/entities/paper-roboescape.md) 与 [PAW-GEN-10 真机评测](../wiki/entities/paw-reality-check.md) — 覆盖主动探索、动态切目标、长程逻辑与真机同布局配对评测。
