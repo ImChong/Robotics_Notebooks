@@ -1,6 +1,6 @@
 # 停得很准，为什么没通过？
 
-[7 章项目导读](../../../roadmap/motion-control.md#project-video)从一条失败记录讲起。先查数据的采样时间，再用同一组条件复测。总长约 2 分 50 秒，画面含简体中文字幕，另有 [WebVTT 字幕](../../../docs/assets/video/roadmap-project-guide.vtt)。需要逐层推导时，可[回看原版 24 章](../../../roadmap/motion-control.md#roadmap-video)。
+这份 7 章项目导读暂不在主路线展示。它从一条失败记录讲起，先查数据的采样时间，再用同一组条件复测。总长约 2 分 50 秒，画面含简体中文字幕，另有 [WebVTT 字幕](../../../docs/assets/video/roadmap-project-guide.vtt)。主路线保留[原版逐级讲解](../../../roadmap/motion-control.md#roadmap-video)。
 
 ## 复查数据
 
@@ -24,4 +24,4 @@ python3 media/roadmap-motion-control-video/project/build.py --model /tmp/vits-me
 
 [构建脚本](build.py)以 25 帧每秒对齐音频、字幕和内嵌章节，输出到本目录的 `out/`。只试听可加 `--audio-only`。同一句会复用缓存的 WAV，换模型或语速时先移走 `out/`。
 
-重新配音可能改变时长。用 `ffprobe -v error -show_chapters out/roadmap-project-guide.mp4` 读取各章的 `start_time`，一并更新主路线的 `#t=` 秒数、显示时间和总时长。只把同名 MP4、JPG、VTT 放入 `docs/assets/video/`，在仓库根目录运行 `python3 -m pytest --no-cov tests/test_roadmap_video.py` 复核。
+重新配音可能改变时长。用 `ffprobe -v error -show_chapters out/roadmap-project-guide.mp4` 核对章节与字幕。维护归档文件时，在仓库根目录运行 `python3 -m pytest --no-cov tests/test_roadmap_video.py` 复核。

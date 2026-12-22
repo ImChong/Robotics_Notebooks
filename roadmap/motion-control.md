@@ -13,39 +13,16 @@
 - **学习与落地**：L5 讲 RL / IL / 动作重定向，L6 ~ L7 讲 Sim2Real 与全栈出口。
 - **向上扩展**：L8 ~ L12 覆盖 Transformer、Diffusion / Flow Matching、VLA、世界模型、ONNX / ROS2 部署。
 
-<a id="project-video"></a>
-
-<figure class="roadmap-video">
-<video controls preload="none" playsinline poster="assets/video/roadmap-project-guide.jpg" aria-label="项目导读，停得很准为什么没通过">
-<source src="assets/video/roadmap-project-guide.mp4" type="video/mp4">
-<a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.mp4">播放项目导读</a>
-</video>
-<figcaption><strong>项目导读</strong>（2:50 · 7 章 · 中文合成配音与字幕）　跟着一次失败选起点，再做同条件对照。<a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.mp4">打开视频</a> · <a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.vtt" download>中文字幕</a> · <a href="https://github.com/ImChong/Robotics_Notebooks/tree/main/media/roadmap-motion-control-video/project">讲稿与脚本</a></figcaption>
-<details class="roadmap-video-chapters">
-<summary>按项目问题跳转</summary>
-<ol>
-<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.mp4#t=0.00">00:00 看懂一次失败</a></li>
-<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.mp4#t=21.92">00:21 复跑旧观测</a></li>
-<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.mp4#t=45.48">00:45 按设备选起点</a></li>
-<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.mp4#t=70.08">01:10 从一条分支到两条</a></li>
-<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.mp4#t=93.80">01:33 把对照做公平</a></li>
-<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.mp4#t=117.32">01:57 让任务真正结束</a></li>
-<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.mp4#t=142.32">02:22 从纵深返回主线</a></li>
-</ol>
-</details>
-</figure>
-
-<details class="roadmap-video-archive">
-<summary>回看原版逐级讲解（1:39:40 · 24 章）</summary>
 <a id="roadmap-video"></a>
+
 <figure class="roadmap-video">
 <video controls preload="none" playsinline poster="assets/video/roadmap-motion-control-explained-poster.jpg" aria-label="原版逐级讲解，运动控制与物理智能">
 <source src="assets/video/roadmap-motion-control-explained.mp4" type="video/mp4">
 当前浏览器无法内嵌播放，可<a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4">直接打开视频文件</a>。
 </video>
-<figcaption><strong>原版逐级讲解</strong>（1:39:40 · 24 章 · 中文配音与字幕）　按 L−1 到 L12 回看原理与自测。选课与验收请以当前模块表为准。<a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4">新标签页打开 / 下载</a> · <a href="https://github.com/ImChong/Robotics_Notebooks/tree/main/media/roadmap-motion-control-video">讲解稿与生成脚本</a></figcaption>
-<div class="roadmap-video-chapters">
-<strong>原版章节时间点</strong>
+<figcaption><strong>原版逐级讲解</strong>（1:39:40 · 24 章 · 中文配音与字幕）　从 L−1 到 L12 逐级讲解核心原理和自测题。选课与验收请以当前模块表为准。<a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4">新标签页打开 / 下载</a> · <a href="https://github.com/ImChong/Robotics_Notebooks/tree/main/media/roadmap-motion-control-video">讲解稿与生成脚本</a></figcaption>
+<details class="roadmap-video-chapters">
+<summary>按章节跳转（24 章）</summary>
 <ol>
 <li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=0.00">00:00 开场：这条路线要回答什么</a></li>
 <li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=110.52">01:50 全景地图：从 camera image 到 motor torque</a></li>
@@ -72,9 +49,8 @@
 <li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=5501.76">1:31:41 L12 部署：从训练好的策略到真机电机</a></li>
 <li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=5748.92">1:35:48 收尾：过滤新工作 · 纵深方向 · 常见卡点 · 全路线回顾</a></li>
 </ol>
-</div>
-</figure>
 </details>
+</figure>
 
 ## 三句话先懂这条路线
 
@@ -88,7 +64,7 @@
 
 ## 先看哪里（导航）
 
-- 想 **先看视频**，用[项目导读](#project-video)跟一次失败回放，或看[原版逐级讲解](#roadmap-video)（1:39:40，24 章）。
+- 想 **先看视频**，直接看[原版逐级讲解](#roadmap-video)（1:39:40，24 章）。
 - 想 **30 秒先理解整个机器人技术栈**：跳到 [L−1 序言](#l1-序言机器人技术栈全景--怎么读这条路线)。
 - 想 **最短可执行路径**：跳到 [最小可执行学习路径（90 天版本）](#project-90-days)。
 - 想 **今天就做一次实验**，按[四种现有条件](#equipment-start)选起点。遇到瓶颈可以选一条纵深，读完后[带着结果回到主线](#return-work)。

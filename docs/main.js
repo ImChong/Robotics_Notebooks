@@ -8744,16 +8744,10 @@
 
   // Keep the links usable on GitHub. In the reader each list seeks its own local video.
   function bindRoadmapVideoChapters(root) {
-    var videos = root.querySelectorAll('figure.roadmap-video video');
-    videos.forEach(function (video) {
+    root.querySelectorAll('figure.roadmap-video video').forEach(function (video) {
       var figure = video.closest('figure');
       var source = video.querySelector('source[src]') || video;
       var filename = source.src.split('/').pop();
-      video.addEventListener('play', function () {
-        videos.forEach(function (other) {
-          if (other !== video && !other.paused) other.pause();
-        });
-      });
       figure.querySelectorAll('.roadmap-video-chapters a').forEach(function (link) {
         var match = /^#t=(\d+(?:\.\d+)?)$/.exec(link.hash);
         if (!match || !filename || link.pathname.split('/').pop() !== filename) return;
@@ -8765,11 +8759,6 @@
           video.scrollIntoView({ block: 'center' });
           video.play().catch(function () { /* Keep native controls available if playback is blocked. */ });
         });
-      });
-    });
-    root.querySelectorAll('details.roadmap-video-archive').forEach(function (archive) {
-      archive.addEventListener('toggle', function () {
-        if (!archive.open) archive.querySelectorAll('video').forEach(function (video) { video.pause(); });
       });
     });
   }
