@@ -14,6 +14,7 @@ related:
   - ../methods/robot-agent-harness.md
   - ../methods/coding-agent-verification-loops.md
   - ./paper-physical-intelligence-pi1.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # AI 10X in 2027 · Elad Gil 的 2027 AI 展望与机器人部署判断
@@ -68,6 +69,7 @@ flowchart LR
 - [机器人智能体执行框架](../methods/robot-agent-harness.md)：让模型能提议技能，同时保留权限、失败反馈、取消和有界恢复。
 - [Coding Agent 验证闭环](../methods/coding-agent-verification-loops.md)：以独立检验和真实系统证据区分生成速度和可靠交付。
 - [Physical Intelligence π₁](./paper-physical-intelligence-pi1.md)：另读机器人模型的原始技术报告与实机实验范围。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) 可用于选择固定任务的评测协议，判断哪些仿真结果需要真机校准。
 
 ## 参考来源
 
