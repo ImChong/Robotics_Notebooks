@@ -6,6 +6,15 @@
 - **路径**：Stage 0–6 · 评测目的与边界 → 按对象选支路（认知 / 世界模型 / 任务策略 / 运控）→ 按需 sim↔real 校准 → 工程化与榜单治理。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支；[BFM](depth-bfm.md) / [VLA](depth-vla.md) / [WAM](depth-wam.md) 三条建模路线的共用验收环节。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　取两版可配对的回合记录，先读[基准选型](../wiki/queries/embodied-eval-benchmark-selection-loop.md)。用同一初态对照才能分清版本差异与场景难度。
+- **任务选读**　在 CPU 上复算[配对报告](#lab-d27)（T2）。操作选 Stage 3，运控选 Stage 4。保留失败对，按布局或起点分组，检查把重复帧当独立样本会怎样影响区间估计。
+- **研究复现**　从最终成功率扩展到过程指标。参照[操作基准审计](../wiki/entities/paper-manipulation-benchmark-audit.md)，冻结布局、时限与重试预算，按任务保留相同的独立布局数，换一套未见指令表述，两个版本的排名还稳定吗？
+- **带回主线**　交给 [M12](motion-control.md#module-m12) 分任务的配对差、置信区间和误报清单，跨设备结论另做 Stage 5。
+
 ## 路线一览
 
 ```mermaid

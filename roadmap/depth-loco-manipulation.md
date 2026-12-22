@@ -6,6 +6,15 @@
 - **路径**　Stage 0–3 从行走与操作耦合到搬运技能。接触、导航和触觉任务可直接去 Stage 5。选用统一模型时加读 Stage 4。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　已有行走控制器与桌面抓放基线，先读[全身协调](../wiki/concepts/whole-body-coordination.md)。在固定脚位下改变箱体位置，查清哪一步先碰到手臂可达或支撑边界。
+- **任务选读**　按[搬运分段验收](#lab-d16)做 T3 仿真。无可行接近路径时停止下发抓取，换站位后重新观测。只做接触或导航，可从 Stage 3 直接到 Stage 5。
+- **研究复现**　对读 [HOMIE](../wiki/entities/paper-loco-manip-161-040-homie.md) 的上半身控制接口和 [PILOT](../wiki/entities/paper-pilot-perceptive-loco-manipulation.md) 的统一控制。固定箱体、起点和训练预算，两种控制方式在负载变化时各在哪一段失效？
+- **带回主线**　给 [M12](motion-control.md#module-m12) 交各段进入数、成功数、全程成功率和运输失衡的首帧。
+
 ## 路线一览
 
 ```mermaid

@@ -26,7 +26,7 @@
 
 想系统学人形机器人运动控制 / 强化学习 / 模仿学习，并一路看懂 Physical AI（VLA、世界模型、真机部署），有一定编程基础（Python / C++）与本科数学基础。
 
-不知道从哪开始？先走 [主路线：运动控制 → 物理智能全栈成长路线](roadmap/motion-control.md)（Physical AI & Robot Learning：控制 → 学习 → Sim2Real → Transformer / VLA / 世界模型 → 部署）；已有明确方向时，按目标选一条 [纵深路线](roadmap/README.md)。
+从[运动控制与物理智能主路线](roadmap/motion-control.md)开始。只有电脑、已有策略、已有控制器或能用实机，都可以按[现有条件](roadmap/motion-control.md#equipment-start)选第一项实验。遇到具体问题时，从 [38 条纵深路线](roadmap/README.md)里选一条，带着对照结果回到主线。
 
 ---
 
@@ -44,7 +44,10 @@
 |---------|------|
 | 可视化探索知识图谱 | [知识图谱](https://imchong.github.io/Robotics_Notebooks/graph.html) |
 | 有一条路线照着走 | [运动控制 → 物理智能全栈成长路线](roadmap/motion-control.md) |
-| 先看纵深总目录再选方向 | [路线总览](roadmap/README.md) |
+| 跟一次失败回放选课 | [项目导读 · 7 章](https://imchong.github.io/Robotics_Notebooks/roadmap.html?id=roadmap-motion-control#project-video) · [原版逐级讲解 · 24 章](roadmap/motion-control.md#roadmap-video) |
+| 在 CPU 上动手 | [步行、控制对照和取物](examples/roadmap/README.md) · [从标定、止滑或双机会车开始](examples/roadmap/README.md#elective-labs) |
+| 核对先修和结业条件 | [M00–M12 模块表](roadmap/motion-control.md#module-map) · [五级验收](roadmap/motion-control.md#practice-evidence) · [把纵深成果带回主线](roadmap/motion-control.md#return-work) |
+| 按问题选方向 | [38 条纵深，237 个阶段](roadmap/README.md) · [起步、任务选读与研究复现](roadmap/README.md#reading-levels) |
 | 从零学 PCB 设计，做机器人驱动板 / 传感器板 / 主控板 | [PCB 设计（PCB Design）](roadmap/depth-pcb-design.md) |
 | 用遥操作采集数据并实时操控人形（含全身 + 手指） | [遥操作（Teleoperation）](roadmap/depth-teleoperation.md) |
 | 用惯导与足接触估计速度，检验滑移对控制的影响 | [状态估计与多传感器融合（State Estimation）](roadmap/depth-state-estimation.md) |

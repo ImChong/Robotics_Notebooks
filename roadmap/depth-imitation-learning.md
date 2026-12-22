@@ -6,6 +6,15 @@
 - **路径**　Stage 0–1 练时序和行为克隆。视觉操作接 Stage 3。人体动作接 Stage 2 的重定向与单段跟踪，想组合多种技能再选 Stage 4。两条分支都能进入 Stage 5–6。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　会用 Python 按时间配对观测和动作后，读[行为克隆](../wiki/methods/behavior-cloning.md)。先沿原轨迹预测动作，再让策略自己走，定位误差从哪一步开始累积。
+- **任务选读**　人体示范先做[单段跟踪](#lab-d14)，失衡中止也计入总回合数。有机器人相机和动作日志时，从 Stage 1 直接做[视觉操作](#vision-d14)。两支均可在 T3 仿真验收。
+- **研究复现**　从单步预测走到[动作分块](../wiki/entities/paper-why-action-chunking-improves-bc.md)，固定示范、模型规模与重规划频率，只改变预测长度，留出布局上的成功率和响应延迟怎样变化？
+- **带回主线**　给 [M06](motion-control.md#module-m06) 交按源轨迹分组的清单、动作误差和首次闭环失败的回放。
+
 ## 路线一览
 
 ```mermaid
@@ -171,6 +180,8 @@ flowchart LR
 - 为什么 diffusion model 在高维动作空间表现更好
 - 怎么把视觉输入结合进 diffusion policy
 - diffusion 采样时间过长怎么解决
+
+<a id="vision-d14"></a>
 
 ### 推荐做什么
 - 用一个开源 Diffusion Policy 实现（如 RoboDiff、Diffusion Policy 官方）跑一个简单任务

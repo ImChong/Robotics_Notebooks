@@ -6,6 +6,15 @@
 - **路径**：Stage 0–5 · 全景与定位 → 输入接口与硬件 → 映射与延迟 → 分支选读（全身 / 手指与灵巧手）→ 下游闭环与进阶。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支；上接[动作重定向纵深](depth-motion-retargeting.md)，下供[模仿学习](depth-imitation-learning.md)与 [BFM](depth-bfm.md) 纵深的训练数据。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　具备 M02 关节映射和 M04 限幅记录时，先读[遥操作任务](../wiki/tasks/teleoperation.md)，把手柄增量映射到工具系，区分采样时刻与执行时刻。
+- **任务选读**　先用 T3 仿真做[追踪丢失与接管](#lab-d02)。重新授权前只要有一帧原操作者的指令生效，就判失败。全身跟随接 Stage 3，手指接触接 Stage 4。
+- **研究复现**　沿 [XRoboToolkit](../wiki/entities/paper-xrobotoolkit.md) 的输入链路，从直接跟随改到短时预测。同一段轨迹、同一组延迟和乱序下，跟随误差变小会不会增大发出停止指令后的末端位移？
+- **带回主线**　给 [M06](motion-control.md#module-m06) 交按控制来源切分的示范、接管区间和不可用标签清单。
+
 ## 路线一览
 
 ```mermaid

@@ -6,6 +6,15 @@
 - **路径**：Stage 0–6 · 指标与三大预算 → 构型与机械布局 → 结构详设 → 电气与配电 → EMC 与板级落地 → 通信与时序 → 整机集成验收。
 - **纵深路线**：[运动控制主路线](motion-control.md)的整机硬件底座分支；[力矩电机设计纵深](depth-torque-motor-design.md)交付"一个可信的关节"，本路线交付"一台可信的机器"。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　会算静力矩和功率时，先查[整机配电](../wiki/concepts/robot-power-distribution-architecture.md)，用同一条任务轨迹核对质量、峰值功率和控制延迟三项预算。
+- **任务选读**　配电与急停先看[分级保护测试](#lab-d06)。T3 分单足、双足记录制动后位移，超限即失败。T4 支撑台架和整机分列，分别核验驱动响应与机构停稳。
+- **研究复现**　按[下肢衍生式设计](../wiki/entities/paper-humanoid-leg-generative-design-dynamics.md)从静载选型走到动态复核。固定材料、边界和跳跃轨迹，减重前后峰值应力和第一阶固有频率能否同时达标？
+- **带回主线**　给 [M08](motion-control.md#module-m08) 交版本对应的预算表、保护时序、实测范围和未验证工况。
+
 ## 路线一览
 
 ```mermaid
@@ -156,6 +165,8 @@ flowchart LR
 - [机器人安全状态机](../wiki/concepts/robot-safety-state-machine.md) — 硬件安全回路与软件降级的分工
 - [安全控制纵深](depth-safe-control.md) Stage 4 — 对照不同支撑姿态下的失衡风险与分级验证流程
 - IEC 60204-1（停止类别）、ISO 13849-1（PL）、ISO 13482（服务机器人安全）— [IEC 检索](https://webstore.iec.ch/) · [ISO 检索](https://www.iso.org/search.html?q=13849)
+
+<a id="lab-d06"></a>
 
 ### 推荐做什么
 - 画一版整机配电原理图与保护选型表，标出每条分路的额定电流、保护阈值与监测点

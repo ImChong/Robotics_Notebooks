@@ -39,7 +39,7 @@
     '任务与应用': 'Applications', '其他': 'Other',
     '国内': 'China', '海外': 'International',
     '学习与研究路线': 'Learning and research paths',
-    '从机器人建模、运动控制学到真机部署': 'From robot modeling and motion control to deployment',
+    '按现有条件选起点，复跑步行与取物实验': 'Choose a starting point and replay walking and pick-and-place trials',
     '年份为机构成立或团队起步时间，部分为估计值。': 'Founding or team start year. Some dates are estimates.',
     '[00] 机器人技术栈地图': '[00] Robotics Knowledge Map',
     '从经典控制到强化学习，按研究方向查阅论文、开源代码和真机部署笔记，追踪公司与实验室的技术路线。': 'Explore papers, code and deployment notes from classical control to reinforcement learning. Follow the work of robotics companies and labs.',
@@ -175,13 +175,33 @@
     '主路线-运动控制与 Physical AI': '主路线-运动控制与物理智能',
     'PCB 设计': '印制电路板设计', 'AI 竞速赛车': '无人驾驶赛车', 'AI 竞速无人机': '自主竞速无人机'
   };
+  // Search-only variants of the roadmap headings and expanded acronyms. Keep the short UI labels.
+  var routeSearchTerms = {
+    '力矩电机设计': '力矩控制电机设计（Torque Motor Design）',
+    '传统控制': '传统模型控制（Classical Control）',
+    '整机硬件': '人形整机硬件设计（Humanoid Hardware Design）',
+    '递归自我改进': 'Recursive Self-Improvement',
+    '接触操作': '接触丰富的操作任务（Contact-Rich Manipulation）',
+    '模仿学习': '模仿学习与技能迁移（Imitation Learning & Skill Transfer）',
+    '强化学习运动控制': '人形强化学习运动控制（Humanoid RL Locomotion） Reinforcement Learning',
+    '人形群控展演': '人形群控展演（Humanoid Swarm Performance）',
+    '具身上下文学习': 'In-Context Learning',
+    '人形行为基础模型': 'Behavior Foundation Models',
+    '具身测评': '具身模型测评（Embodied Evaluation）',
+    '视觉-语言-动作模型': 'Vision-Language-Action Models',
+    '世界-动作模型': '世界–动作模型（WAM） World-Action Models World Action Models'
+  };
   // Keep both names searchable even when only one is displayed. Preserve the link and its year badge.
   document.querySelectorAll('.home-entry-route-links .route-en').forEach(function (term) {
     var link = term.parentElement;
     var zh = term.previousSibling.textContent.trim();
     var en = term.textContent.slice(1, -1);
     var aliases = Object.keys(routeAliases).filter(function (key) { return routeAliases[key] === zh; });
-    link.dataset.searchNames = [zh, en].concat(aliases).join(' ');
+    var names = [zh, en].concat(aliases);
+    if (link.closest('#homeRouteLinks')) {
+      names.push((aliases[0] || zh) + '（' + en + '）', routeSearchTerms[zh] || '');
+    }
+    link.dataset.searchNames = names.join(' ');
     link.setAttribute('data-home-copy', '');
     copy[zh] = en;
     term.remove();

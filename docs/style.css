@@ -3006,6 +3006,19 @@ svg[aria-roledescription="sequence"] :is(.messageText, .loopText, .loopText > ts
   margin: 0.4rem 0 0;
   columns: 2 18rem;
 }
+.detail-markdown-body .roadmap-video-chapters li {
+  break-inside: avoid;
+  font-variant-numeric: tabular-nums;
+}
+.detail-markdown-body .roadmap-video-chapters a {
+  display: inline-block;
+  padding-block: 0.35rem;
+}
+.detail-markdown-body .roadmap-video-archive > summary {
+  cursor: pointer;
+  padding-block: 0.65rem;
+  font-weight: 600;
+}
 .detail-markdown-body ul,
 .detail-markdown-body ol {
   padding-left: 1.4em;

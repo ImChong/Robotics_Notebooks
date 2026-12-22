@@ -6,6 +6,15 @@
 - **路径**：Stage 0–6 · 全景与前置 → 运动学优化工具箱 → 数据源与质量控制 → 方法谱系（GMR → 物理感知）→ 工具链与轨迹编辑器 → 下游闭环 → 进阶方向。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支；上接[动作生成纵深](depth-motion-generation.md)，下供 [BFM](depth-bfm.md) 与[模仿学习](depth-imitation-learning.md)纵深的训练数据。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　会算正逆运动学后，带一段动捕与目标关节表读[重定向目标](../wiki/formalizations/motion-retargeting-objective.md)。先对齐根朝向和单位，再检查手脚位置与关节限位能否同时满足。
+- **任务选读**　在[双分支练习](#lab-d18)中选一条做 T3 仿真。离线参考交给固定跟踪器，检查支撑脚滑和失稳。实时映射只能用已收到的帧，过期指令不得执行。
+- **研究复现**　从逐帧 [GMR](../wiki/methods/motion-retargeting-gmr.md) 逆解扩展到因果滑窗。固定输入帧率、设备与跟踪器，末端速度跳变减少了多少，端到端延迟的第 95 百分位升高了多少？
+- **带回主线**　把带足接触标记的留出参考和同一时钟下的执行误差交给 [M07](motion-control.md#module-m07)。
+
 ## 路线一览
 
 ```mermaid

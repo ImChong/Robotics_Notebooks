@@ -26,7 +26,7 @@ A robotics technology-stack knowledge base / robotics research and engineering w
 
 Readers who want to study humanoid robot motion control, reinforcement learning, and imitation learning systematically, then progress to Physical AI (VLA, world models, and real-robot deployment). Some programming experience (Python / C++) and undergraduate-level mathematics are recommended.
 
-Not sure where to begin? Follow the [main learning path: Motion Control → Full-Stack Physical AI](roadmap/motion-control.md) (Physical AI & Robot Learning: control → learning → Sim2Real → Transformers / VLA / world models → deployment). If you already have a specific goal, choose a [specialized learning path](roadmap/README.md).
+Start with the [Motion Control and Physical AI roadmap](roadmap/motion-control.md). [Choose a first experiment](roadmap/motion-control.md#equipment-start) based on what you have available, whether that is a CPU, a trained policy, a controller or access to hardware. Explore one of the [38 specialized paths](roadmap/README.md) when you have a specific question, then bring the results back to the main project.
 
 ---
 
@@ -44,7 +44,10 @@ Not sure where to begin? Follow the [main learning path: Motion Control → Full
 |-----------|------------|
 | Explore the knowledge graph visually | [Knowledge Graph](https://imchong.github.io/Robotics_Notebooks/graph.html) |
 | Follow a structured learning path | [Motion Control → Full-Stack Physical AI](roadmap/motion-control.md) |
-| Browse all specialized paths before choosing one | [Learning Paths Overview](roadmap/README.md) |
+| Follow a failed trial from detection to replay | [Project guide · 7 chapters](https://imchong.github.io/Robotics_Notebooks/roadmap.html?id=roadmap-motion-control#project-video) · [Original course · 24 chapters](roadmap/motion-control.md#roadmap-video) (Chinese narration and captions) |
+| Run an experiment on a CPU | [Walking, controller comparison and pick-and-place](examples/roadmap/README.md) · [Calibration, slip feedback and two-robot coordination](examples/roadmap/README.md#elective-labs) |
+| Check prerequisites and graduation criteria | [M00–M12 modules](roadmap/motion-control.md#module-map) · [Five levels of evidence](roadmap/motion-control.md#practice-evidence) · [Return to the main project](roadmap/motion-control.md#return-work) |
+| Choose a specialized path | [38 paths and 237 stages](roadmap/README.md) · [First reading, task-specific work and research replication](roadmap/README.md#reading-levels) |
 | Learn PCB design from scratch and build robot driver, sensor, or controller boards | [PCB Design](roadmap/depth-pcb-design.md) |
 | Collect data through teleoperation and control a humanoid in real time (whole body + fingers) | [Teleoperation](roadmap/depth-teleoperation.md) |
 | Fuse inertial and contact data and test the effect of slip on tracking | [State Estimation](roadmap/depth-state-estimation.md) |

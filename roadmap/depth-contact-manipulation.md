@@ -3,8 +3,17 @@
 **首屏导读**：
 
 - **为谁**：要做装配、拧螺丝、插拔等精细接触操作的人。
-- **路径**：Stage 0–3 · 操作基础 → 接触力建模与控制 → 模仿学习用于操作 → Contact-Rich 策略进阶。
+- **路径**　Stage 0–1 练操作基础与接触力控制，直接到 Stage 3 核验插装。需要从示范学习操作时，加读 Stage 2。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支。
+
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　带上 M04 关节反馈与 M09 位姿标定。从[触觉与力觉总览](../wiki/overview/hub-tactile.md)入手，画工具的受力方向，区分法向压紧与切向滑动。
+- **任务选读**　位置偏差查[标定](#lab-n4)，抓住后滑落查[止滑](#lab-n5)。已有位姿与力控回路时直接做[插装核验](#lab-d10)，T3 中峰值力超限即中止，保留未插入回合。
+- **研究复现**　从视觉动作块走到 [ImplicitRDP](../wiki/entities/paper-implicitrdp-visual-force-diffusion-policy.md) 的异步力反馈。固定示范、起点和时延预算，块内更新力观测能否同时改善成功率与峰值力？
+- **带回主线**　给 [M12](motion-control.md#module-m12) 交对时后的位姿与力、首次接触误差和超限退出记录。实测另附标定工况。
 
 ## 路线一览
 
@@ -15,7 +24,8 @@ flowchart LR
   S2["<b>Stage 2</b><br/>IL 用于操作<br/><em>ACT / Diffusion Policy</em>"]
   S3["<b>Stage 3</b><br/>Contact-Rich 策略进阶<br/><em>力觉核验 · 实机选做</em>"]
 
-  S0 --> S1 --> S2 --> S3
+  S0 --> S1 -->|力控插装| S3
+  S1 -->|从示范学习| S2 --> S3
 
   classDef stage fill:#142a3a,stroke:#27ae60,stroke-width:2px,color:#fff
   class S0,S1,S2,S3 stage
@@ -23,7 +33,7 @@ flowchart LR
 
 ## 这条路径怎么用
 
-- 目标读者是有 RL/IL 基础、想深入操作任务的工程师
+- 已有控制器时可以先做接触与力觉核验。研究学习策略时再补模仿学习或强化学习。
 - 需要了解基础动力学和控制，Python 编程熟练
 - **按故障选练习**　抓取前位置就偏了，先查 [N4 标定与时序](#lab-n4)。接触后物体开始滑，做 [N5 灵巧手与触觉](#lab-n5)。要做插装，再接[预接触轨迹与力觉核验](#lab-d10)。
 - 每个阶段有前置知识、核心问题、推荐做什么、学完输出什么

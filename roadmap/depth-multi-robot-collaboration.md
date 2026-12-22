@@ -3,8 +3,17 @@
 **首屏导读**：
 
 - **为谁**：想系统打通双机/多机物理闭链搬运、双足/移动操作臂协作用力与协调、MARL/多本体 VLA、协同感知与通信同步、任务分配规划，直至千机集群与真机车队安全部署的研究者与工程师。
-- **路径**：Stage 0（协作谱系与架构选型）→ Stage 1（协同搬运力学与全身控制底座）→ Stage 2（双/多机搬运与互作用代表系统）→ Stage 3（闭链可组合动力学、MARL 与多体世界模型）→ Stage 4（协同感知、共享信念与通信中间件）→ Stage 5（神经符号任务规划与编队轨迹优化）→ Stage 6（安全护栏、云边 VLA 调度与车队落地）。
+- **路径**　先用 Stage 0 选架构。物理共载走 Stage 1–3，车队通信与调度走 Stage 4–5，最后在 Stage 6 核验多机安全与部署。
 - **纵深路线**：衔接 [运动控制主路线](motion-control.md)，聚焦“**超过一台物理机器人如何共同完成紧/松耦合协作任务**”，并与 [移动操作 / Loco-Manipulation](depth-loco-manipulation.md)、[接触丰富操作](depth-contact-manipulation.md)、[人形集群表演](depth-humanoid-swarm-performance.md)、[人形足球](depth-humanoid-soccer.md) 与 [安全控制](depth-safe-control.md) 明确分工。
+
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　会读邻接表和广度优先搜索即可试双机调度。对照[协同架构](../wiki/comparisons/multi-robot-coordination-architectures.md)，分清共享通道的路径冲突与共同搬运的受力耦合。
+- **任务选读**　在 CPU 上做[双机会车](#lab-d13)。T3 检查同格占用与对穿，区分死锁、无路和超时。要联调车队补 Stage 4–6，共载搬运另读 Stage 1–3。
+- **研究复现**　从独立最短路到联合搜索，参照[多机计划的正确性边界](../wiki/entities/paper-typed-plans-fleet-control.md)，固定起终点、延迟与执行拍数。单机到达率提高时，整队完成率是否也提高？
+- **带回主线**　给 [M05](motion-control.md#module-m05) 交逐拍位置、冲突拒绝与首次分歧。离散避碰通过后，另验连续车体净距。
 
 ## 路线一览
 
@@ -18,8 +27,9 @@ flowchart LR
   S5["<b>Stage 5</b><br/>任务分工规划与编队优化<br/><em>神经符号 PDDL · 群组 MPC / MINCO</em>"]
   S6["<b>Stage 6</b><br/>多机安全与车队级部署<br/><em>CBF 护栏 · 云边 VLA 调度 · LWD 车队</em>"]
 
-  S0 --> S1 --> S2 --> S3 --> S4 --> S5 --> S6
-  S0 -. "机群通信与调度分支" .-> S4
+  S0 -->|物理共载| S1 --> S2 --> S3 --> S6
+  S0 -->|机群通信与调度| S4 --> S5 --> S6
+  S3 -. "分布式执行" .-> S4
   S3 -. "仿真交互数据与约束建模反馈" .-> S2
   S6 -. "通信降级 / 硬件故障回流" .-> S4
   S6 -. "重构角色分配与队形切换" .-> S0

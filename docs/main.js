@@ -681,6 +681,15 @@
     return parseHeroStatNumber(el, fallback);
   }
 
+  function orderedDepthKeys() {
+    var order = window.RNDepthFilters?.DEPTH_ORDER;
+    return Array.isArray(order) ? order.filter(function (key) { return key !== 'motion-control'; }) : [];
+  }
+
+  function homeDepthRouteCount(el) {
+    return document.querySelectorAll('#homeRouteLinks a').length || orderedDepthKeys().length || readHeroStatFallback(el, 0);
+  }
+
   function heroNumber(value) {
     return value.toLocaleString('en-US');
   }
@@ -764,14 +773,13 @@
     var labEl = document.getElementById('heroLabCount');
     if (!nodeEl && !edgeEl && !mainEl && !depthEl && !companyEl && !labEl) return;
 
-    var homeDepthLinks = document.querySelectorAll('#homeRouteLinks a');
     var homeCompanyLinks = document.querySelectorAll('#homeCompanyLinks a');
     var homeLabLinks = document.querySelectorAll('#homeLabLinks a');
     heroStatsCountUpFallbacks = {
       nodes: readHeroStatFallback(nodeEl, 0),
       edges: readHeroStatFallback(edgeEl, 0),
       main: readHeroStatFallback(mainEl, 1),
-      depth: homeDepthLinks.length || readHeroStatFallback(depthEl, 23),
+      depth: homeDepthRouteCount(depthEl),
       company: homeCompanyLinks.length || readHeroStatFallback(companyEl, 12),
       lab: homeLabLinks.length || readHeroStatFallback(labEl, 2)
     };
@@ -840,7 +848,7 @@
       if (play || fallbacks) applyStat(heroMainRouteCount, 'main', mainTarget);
     }
     if (heroDepthRouteCount) {
-      var depthTarget = fallbacks ? fallbacks.depth : parseHeroStatNumber(heroDepthRouteCount, 23);
+      var depthTarget = fallbacks ? fallbacks.depth : homeDepthRouteCount(heroDepthRouteCount);
       if (play || fallbacks) applyStat(heroDepthRouteCount, 'depth', depthTarget);
     }
     if (heroCompanyCount) {
@@ -4438,7 +4446,9 @@
   function collectDepthBranchRoadmaps(roadmapPage, detailPages) {
     var out = [];
     var seen = {};
-    var related = Array.isArray(roadmapPage.related_items) ? roadmapPage.related_items : [];
+    // 目录的 related_items 只保留前 12 个内链。主线按图谱顺序列出已导出的纵深页。
+    var related = orderedDepthKeys().map(function (key) { return 'roadmap-depth-' + key; });
+    if (!related.length && Array.isArray(roadmapPage.related_items)) related = roadmapPage.related_items;
     var i;
     for (i = 0; i < related.length; i++) {
       var rid = related[i];
@@ -8708,6 +8718,7 @@
     renderDetailMetaSource(detail, 'roadmapContentSourceLink');
     if (contentEl) {
       setSafeMarkdownHtml(contentEl, renderMarkdownContent(contentMarkdown, headings, roadmapMarkdownContext));
+      bindRoadmapVideoChapters(contentEl);
       removeLoadingState(contentEl);
       renderDetailMath(contentEl);
       enhanceDetailHeadings(contentEl);
@@ -8729,6 +8740,38 @@
       notifyTocSpyScrollSync();
     }
     syncRoadmapStagesMetaHref(roadmapPage);
+  }
+
+  // Keep the links usable on GitHub. In the reader each list seeks its own local video.
+  function bindRoadmapVideoChapters(root) {
+    var videos = root.querySelectorAll('figure.roadmap-video video');
+    videos.forEach(function (video) {
+      var figure = video.closest('figure');
+      var source = video.querySelector('source[src]') || video;
+      var filename = source.src.split('/').pop();
+      video.addEventListener('play', function () {
+        videos.forEach(function (other) {
+          if (other !== video && !other.paused) other.pause();
+        });
+      });
+      figure.querySelectorAll('.roadmap-video-chapters a').forEach(function (link) {
+        var match = /^#t=(\d+(?:\.\d+)?)$/.exec(link.hash);
+        if (!match || !filename || link.pathname.split('/').pop() !== filename) return;
+        link.addEventListener('click', function (event) {
+          if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+              event.shiftKey || event.altKey || video.error) return;
+          event.preventDefault();
+          video.currentTime = Number(match[1]);
+          video.scrollIntoView({ block: 'center' });
+          video.play().catch(function () { /* Keep native controls available if playback is blocked. */ });
+        });
+      });
+    });
+    root.querySelectorAll('details.roadmap-video-archive').forEach(function (archive) {
+      archive.addEventListener('toggle', function () {
+        if (!archive.open) archive.querySelectorAll('video').forEach(function (video) { video.pause(); });
+      });
+    });
   }
 
   // Catalog and body requests share successful results; rejected requests are retryable.

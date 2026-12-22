@@ -6,6 +6,15 @@
 - **路径**：Stage 0–5 · 数据口径与分层 → 采集范式 → 清洗与标注 → 格式与跨具身聚合 → 扩增与合成 → 配比、缩放律与数据飞轮。
 - **纵深路线**：[训练数据管线知识链](../wiki/overview/hub-data-pipeline.md)的路线化展开；[模仿学习](depth-imitation-learning.md) / [VLA](depth-vla.md) / [BFM](depth-bfm.md) 纵深共同的上游供给侧。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　先读[训练数据管线](../wiki/overview/hub-data-pipeline.md)，拿一条带时间戳的示范追到源轨迹。同一段的裁窗共享观测，不能分到训练和测试两边。
+- **任务选读**　在 CPU 上做[来源切分检查](#lab-d34)（T2），先过正常清单，再确认错分的增强样本会被拒绝。记录出错样本、源编号和所属集合。采集质量查 Stage 2，合成数据查 Stage 4。
+- **研究复现**　从轨迹计数转到[质量变量分析](../wiki/entities/paper-hidden-variables-real-robot-data-quality-2611-22388.md)。固定任务组成、源轨迹数和训练步数，只换清洗规则，未见场景的成功率仍会提高吗？
+- **带回主线**　把冻结的来源分组、派生链和首条泄漏样本交给 [M06](motion-control.md#module-m06)，附各组独立轨迹数。
+
 ## 路线一览
 
 ```mermaid
@@ -18,6 +27,7 @@ flowchart LR
   S5["<b>Stage 5</b><br/>配比、缩放律与数据飞轮<br/><em>混合配方 · scaling 读法 · 闭环回流</em>"]
 
   S0 --> S1 --> S2 --> S3 --> S4 --> S5
+  Manifest["CPU 单项练习<br/>示例清单"] -. "仅检验切分" .-> S3
 
   classDef stage fill:#142a3a,stroke:#e67e22,stroke-width:2px,color:#fff
   class S0,S1,S2,S3,S4,S5 stage
@@ -169,7 +179,7 @@ flowchart LR
 **格式决定复用半径。同一批轨迹，写成自定义 pickle 只有自己能训，写成通用 schema 就能进联合训练、进公开榜、进别人的消融。**
 
 ### 前置知识
-- Stage 2 内容
+- 整理自己的数据集时，带上 Stage 2 的质量与标注记录。只跑来源检查时，使用下方脚本生成的示例清单即可。
 - 了解一个开源训练框架的数据接口（如 LeRobot dataset）
 
 ### 核心问题

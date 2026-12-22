@@ -6,6 +6,15 @@
 - **路径**　Stage 0–5 · 判别边界 → 示范表征与动作 token → 遥操作或人类视频 → 机制选型与推理预算 → 规模涌现与评测。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支；与[模仿学习纵深](depth-imitation-learning.md)构成"训练期学 / 部署期学"的姊妹路线。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　熟悉行为克隆，准备一条能读入示范的冻结策略。读[机器人上下文学习](../wiki/concepts/robot-in-context-learning.md)，区分靠示范改变动作与更新模型权重。
+- **任务选读**　按[三色取放](#lab-d25)把整组释放顺序留出。先检查增强轨迹有无泄漏（T2），再在相同新布局的仿真中分测已见与未见顺序（T3），标出首个错步。
+- **研究复现**　从原始示范到 [StellaVLA](../wiki/entities/paper-stellavla-structured-icl-vla.md) 式结构化提示。固定示范来源、上下文预算与执行时限，分别替换成错序示范，哪组更常跟随错误顺序？
+- **带回主线**　把任务与布局清单、正确示范和空上下文的配对完成率交给 [M10](motion-control.md#module-m10)，注明预训练数据的可查范围。
+
 ## 路线一览
 
 ```mermaid
@@ -59,7 +68,7 @@ flowchart LR
 **先把"上下文在消解哪一类不确定性"钉成三行表，再读论文，否则 π0.7 的 metadata、MemoryVLA 的历史帧与 RoboTTT 的快权重会被一起标成 ICL。**
 
 ### 前置知识
-- Python + PyTorch 熟练，训过一个行为克隆或 VLA 策略
+- 会用 Python 和 PyTorch 回放策略，理解行为克隆或 VLA 的观测与动作接口。复跑现成模型时核对它如何接收示范。
 - [VLA 纵深](depth-vla.md) Stage 0–1 水平（知道 \(a_t=\pi(o_t,\ell)\) 与 action chunking）
 
 ### 核心问题

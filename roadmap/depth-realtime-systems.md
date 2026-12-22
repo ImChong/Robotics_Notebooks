@@ -6,6 +6,15 @@
 - **路径**：Stage 0–2 理清数据归属、通信与时钟，Stage 3–4 验证可执行版本与时限，Stage 5 用故障回放验证接管与回退。只有电脑时可从[第一个延迟案例](#lab-n3)开始。
 - **纵深路线**：[运动控制主路线](motion-control.md)的 N3。带着 [M04 关节反馈](motion-control.md#module-m04)和可运行基线进入，带着时间预算、接管记录和版本清单回到 [M08](motion-control.md#module-m08) 与 [M12](motion-control.md#module-m12)。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　从 M04 的反馈周期和限幅开始。读[时钟同步](../wiki/concepts/clock-synchronization-algorithms.md)，分别从任务释放、传感采样算到驱动收到动作。
+- **任务选读**　先用 CPU 做[虚拟时钟回放](#lab-n3)（T3），找出发送准时却已过期的动作。Stage 5 验证接管与版本回退，未授权或过期指令生效一次就算失败。
+- **研究复现**　从同步等待读到[多频率策略](../wiki/entities/paper-asynchronous-robot-policies.md)。用相同负载序列、传输时延和有效期，异步发送减少响应超时后，会增加多少观测过期和跟踪误差？
+- **带回主线**　补齐 M03 后将逐拍时序和接管日志交给 [M08](motion-control.md#module-m08)，T4 按目标板、台架或整机分开报告，虚拟时钟只验证逻辑。
+
 ## 路线一览
 
 ```mermaid

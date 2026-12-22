@@ -6,6 +6,15 @@
 - **路径**：Stage 0–4 · 盲走基线与适用地形 → 感知与地形表征 → 感知策略训练 → 越障进阶 → 导航整合与失效回退。可在仿真中完成，真机验证选做。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　备好相机内参与带尺度的深度点，读[地形表征](../wiki/concepts/terrain-latent-representation.md)。先算台阶两侧的高差，检查做差时抵消了哪些定位误差。别漏测台阶边缘的水平偏差。
+- **任务选读**　仅有 CPU 可先做[台阶几何核对](#lab-d28)（T2），边缘超差就标未知。完整仿真从 Stage 0 盲走分级开始，取得越障策略后再做 Stage 4 回退测试（T3）。
+- **研究复现**　从高程图直接编码走到 [AME 的注意力编码](../wiki/entities/paper-ame-attention-based-map-encoding.md)。固定训练步数、地形种子和相机延迟，遮挡边缘后失足率还能降低吗？
+- **带回主线**　把可通行范围、失足回放和回退次数交给 [M07](motion-control.md#module-m07)。只验过几何时标明步态未测。
+
 ## 路线一览
 
 ```mermaid
@@ -17,6 +26,7 @@ flowchart LR
   S4["<b>Stage 4</b><br/>导航与回退<br/><em>限速盲走 / 停稳重规划</em>"]
 
   S0 --> S1 --> S2 --> S3 --> S4
+  Geometry["CPU 单项练习<br/>两层标定板"] -. "仅验证几何" .-> S1
   S0 -. "复用地形分级表" .-> S4
 
   classDef stage fill:#142a3a,stroke:#e74c3c,stroke-width:2px,color:#fff
@@ -26,7 +36,7 @@ flowchart LR
 ## 这条路径怎么用
 
 - 目标读者是已经能在平地上训出 RL locomotion 策略、想让机器人"带眼睛"过复杂地形的人
-- 前置是 [RL 纵深路线](depth-rl-locomotion.md) Stage 0–2 的水平：能在仿真里训练一个盲走策略
+- 训练支路需要 [RL 纵深路线](depth-rl-locomotion.md) Stage 0–2 的水平，能在仿真里训练一个盲走策略。只做 Stage 1 的几何核对时，可用 N4 提供的标定点。
 - 每个阶段有前置知识、核心问题、推荐做什么、学完输出什么
 
 **和主路线的关系：**
@@ -69,7 +79,7 @@ flowchart LR
 ## Stage 1 感知与地形表征
 
 ### 前置知识
-- 有 Stage 0 的地形分级表，能用相机内参把深度像素反投影到三维空间，并用外参变换到机器人坐标系。
+- 做几何核对时，能用相机内参把深度像素反投影到三维空间，并用外参变换到机器人坐标系。继续训练和评估越障策略时，再带上 Stage 0 的地形分级表。
 
 <a id="lab-d28"></a>
 

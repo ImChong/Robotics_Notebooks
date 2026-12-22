@@ -6,6 +6,15 @@
 - **路径**：Stage 0–5 · 边界与族谱 → 世界模型基座 → Cascaded / Joint 分支 → 部署职责三分 → 数据与评测。
 - **纵深路线**：[运动控制主路线](motion-control.md)的一条分支；与 [VLA 纵深](depth-vla.md)构成"反应式语义策略 / 前向耦合策略"的姊妹路线。
 
+## 按目标选读
+
+<a id="study-guide"></a>
+
+- **起步**　能读取仿真物体位置和动作时刻即可开始。读[世界动作模型](../wiki/concepts/world-action-models.md)，画出预测结果在哪一步改变了动作选择。
+- **任务选读**　练评测先做[同回合取放对照](#lab-d35)（T3），排除未执行的动作段并记下原因，核查预测误差小但抓取失败的回合。复现模型再选 Stage 2 串联或 Stage 3 联合建模中的一支。
+- **研究复现**　沿 [V-JEPA 2](../wiki/entities/paper-vjepa2.md) 从视频表征读到动作条件预测。冻结候选动作、场景与计算预算，只改变预测是否参与筛选，目标移动时成功率会提高吗？
+- **带回主线**　将按动作段匹配的误差、按回合统计的成功率和重规划记录交给 [M11](motion-control.md#module-m11)。
+
 ## 路线一览
 
 ```mermaid
@@ -21,6 +30,7 @@ flowchart LR
   S1 --> S2 --> S4
   S1 --> S3 --> S4
   S4 --> S5
+  Replay["仿真取放记录"] -. "只练评测" .-> S5
 
   classDef stage fill:#142a3a,stroke:#e67e22,stroke-width:2px,color:#fff
   class S0,S1,S2,S3,S4,S5 stage

@@ -4,7 +4,7 @@
 
 - **为谁**：想做人形 / 双足运动控制，并想一路看懂 Physical AI（VLA、世界模型、部署）的算法工程师。
 - **一句话**：从传统控制或强化学习起步，让机器人**稳稳站住、走起来**，再验证部署、比较两种方法，接入指令与操作。
-- **每层怎么学**：都给「读什么 / 做什么 / 输出什么」。
+- **每层怎么学**　先按[四种条件](#equipment-start)选第一项实验，沿[模块表](#module-map)补先修，再去[纵深目录](#depth-optional-index)解决具体问题。
 
 **摘要**：
 
@@ -13,44 +13,68 @@
 - **学习与落地**：L5 讲 RL / IL / 动作重定向，L6 ~ L7 讲 Sim2Real 与全栈出口。
 - **向上扩展**：L8 ~ L12 覆盖 Transformer、Diffusion / Flow Matching、VLA、世界模型、ONNX / ROS2 部署。
 
-<a id="roadmap-video"></a>
+<a id="project-video"></a>
 
 <figure class="roadmap-video">
-<video controls preload="none" playsinline poster="assets/video/roadmap-motion-control-explained-poster.jpg">
-<source src="assets/video/roadmap-motion-control-explained.mp4" type="video/mp4">
-当前浏览器无法内嵌播放，可<a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4">直接打开视频文件</a>。
+<video controls preload="none" playsinline poster="assets/video/roadmap-project-guide.jpg" aria-label="项目导读，停得很准为什么没通过">
+<source src="assets/video/roadmap-project-guide.mp4" type="video/mp4">
+<a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.mp4">播放项目导读</a>
 </video>
-<figcaption><strong>视频讲解</strong>（1:39:40 · 24 章 · 中文配音 + 字幕）：按 L−1 → L0–L7 → L8–L12 逐级讲清每一层的核心要点与原理，自测题在讲解中直接给出答案。<a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4">新标签页打开 / 下载</a> · <a href="https://github.com/ImChong/Robotics_Notebooks/tree/main/media/roadmap-motion-control-video">讲解稿与生成脚本</a></figcaption>
+<figcaption><strong>项目导读</strong>（2:50 · 7 章 · 中文合成配音与字幕）　跟着一次失败选起点，再做同条件对照。<a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.mp4">打开视频</a> · <a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.vtt" download>中文字幕</a> · <a href="https://github.com/ImChong/Robotics_Notebooks/tree/main/media/roadmap-motion-control-video/project">讲稿与脚本</a></figcaption>
 <details class="roadmap-video-chapters">
-<summary>章节时间点</summary>
+<summary>按项目问题跳转</summary>
 <ol>
-<li>00:00 开场：这条路线要回答什么</li>
-<li>01:50 全景地图：从 camera image 到 motor torque</li>
-<li>05:50 L−1 序言：机器人技术栈全景</li>
-<li>09:05 L0 数学与编程基础</li>
-<li>12:54 L1 机器人学骨架：FK / IK / Jacobian</li>
-<li>17:33 L2 动力学与刚体建模</li>
-<li>22:03 L3 控制基础与最优化</li>
-<li>28:58 L4 人形运动控制主干：方法链总览</li>
-<li>32:32 L4.1 LIP / ZMP：会走路的倒立摆</li>
-<li>37:38 L4.2 质心动力学 Centroidal Dynamics</li>
-<li>40:31 L4.3 轨迹优化与 MPC</li>
-<li>44:01 L4.4 TSID / 全身控制 WBC</li>
-<li>47:15 L5 强化学习基础：MDP → PPO</li>
-<li>54:14 L5.2 RL 在人形运动控制里的应用</li>
-<li>58:19 L5.3 模仿学习：BC · DAgger · DeepMimic · AMP</li>
-<li>1:02:14 L5.4 动作重定向</li>
-<li>1:06:31 L6 综合实战：Sim2Real</li>
-<li>1:11:24 L7 出口：从运动控制看整个技术栈</li>
-<li>1:15:30 L8 Transformer 与表征：从 token 到 VLM</li>
-<li>1:19:08 L9 动作生成：Action Chunk · Diffusion · Flow Matching · DiT</li>
-<li>1:23:37 L10 VLA / 基础策略：π 系列与 GR00T</li>
-<li>1:28:04 L11 世界模型与 Physical AI 平台</li>
-<li>1:31:41 L12 部署：从训练好的策略到真机电机</li>
-<li>1:35:48 收尾：过滤新工作 · 纵深方向 · 常见卡点 · 全路线回顾</li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.mp4#t=0.00">00:00 看懂一次失败</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.mp4#t=21.92">00:21 复跑旧观测</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.mp4#t=45.48">00:45 按设备选起点</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.mp4#t=70.08">01:10 从一条分支到两条</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.mp4#t=93.80">01:33 把对照做公平</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.mp4#t=117.32">01:57 让任务真正结束</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-project-guide.mp4#t=142.32">02:22 从纵深返回主线</a></li>
 </ol>
 </details>
 </figure>
+
+<details class="roadmap-video-archive">
+<summary>回看原版逐级讲解（1:39:40 · 24 章）</summary>
+<a id="roadmap-video"></a>
+<figure class="roadmap-video">
+<video controls preload="none" playsinline poster="assets/video/roadmap-motion-control-explained-poster.jpg" aria-label="原版逐级讲解，运动控制与物理智能">
+<source src="assets/video/roadmap-motion-control-explained.mp4" type="video/mp4">
+当前浏览器无法内嵌播放，可<a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4">直接打开视频文件</a>。
+</video>
+<figcaption><strong>原版逐级讲解</strong>（1:39:40 · 24 章 · 中文配音与字幕）　按 L−1 到 L12 回看原理与自测。选课与验收请以当前模块表为准。<a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4">新标签页打开 / 下载</a> · <a href="https://github.com/ImChong/Robotics_Notebooks/tree/main/media/roadmap-motion-control-video">讲解稿与生成脚本</a></figcaption>
+<div class="roadmap-video-chapters">
+<strong>原版章节时间点</strong>
+<ol>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=0.00">00:00 开场：这条路线要回答什么</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=110.52">01:50 全景地图：从 camera image 到 motor torque</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=350.28">05:50 L−1 序言：机器人技术栈全景</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=545.00">09:05 L0 数学与编程基础</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=774.44">12:54 L1 机器人学骨架：FK / IK / Jacobian</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=1053.08">17:33 L2 动力学与刚体建模</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=1323.00">22:03 L3 控制基础与最优化</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=1738.72">28:58 L4 人形运动控制主干：方法链总览</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=1952.84">32:32 L4.1 LIP / ZMP：会走路的倒立摆</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=2258.08">37:38 L4.2 质心动力学 Centroidal Dynamics</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=2431.44">40:31 L4.3 轨迹优化与 MPC</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=2641.16">44:01 L4.4 TSID / 全身控制 WBC</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=2835.92">47:15 L5 强化学习基础：MDP → PPO</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=3254.12">54:14 L5.2 RL 在人形运动控制里的应用</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=3499.76">58:19 L5.3 模仿学习：BC · DAgger · DeepMimic · AMP</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=3734.56">1:02:14 L5.4 动作重定向</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=3991.16">1:06:31 L6 综合实战：Sim2Real</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=4284.00">1:11:24 L7 出口：从运动控制看整个技术栈</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=4530.00">1:15:30 L8 Transformer 与表征：从 token 到 VLM</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=4748.52">1:19:08 L9 动作生成：Action Chunk · Diffusion · Flow Matching · DiT</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=5017.00">1:23:37 L10 VLA / 基础策略：π 系列与 GR00T</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=5284.00">1:28:04 L11 世界模型与 Physical AI 平台</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=5501.76">1:31:41 L12 部署：从训练好的策略到真机电机</a></li>
+<li><a href="https://imchong.github.io/Robotics_Notebooks/assets/video/roadmap-motion-control-explained.mp4#t=5748.92">1:35:48 收尾：过滤新工作 · 纵深方向 · 常见卡点 · 全路线回顾</a></li>
+</ol>
+</div>
+</figure>
+</details>
 
 ## 三句话先懂这条路线
 
@@ -64,9 +88,10 @@
 
 ## 先看哪里（导航）
 
-- 想 **先看一遍视频讲解**：播放页首的 [路线讲解视频](#roadmap-video)（1:39:40，24 章，逐级讲清每层要点与原理）。
+- 想 **先看视频**，用[项目导读](#project-video)跟一次失败回放，或看[原版逐级讲解](#roadmap-video)（1:39:40，24 章）。
 - 想 **30 秒先理解整个机器人技术栈**：跳到 [L−1 序言](#l1-序言机器人技术栈全景--怎么读这条路线)。
 - 想 **最短可执行路径**：跳到 [最小可执行学习路径（90 天版本）](#project-90-days)。
+- 想 **今天就做一次实验**，按[四种现有条件](#equipment-start)选起点。遇到瓶颈可以选一条纵深，读完后[带着结果回到主线](#return-work)。
 - 想 **按项目选课**，先选[三种入口](#module-entry)，再查[模块与章节对照](#module-map)和[五级验收](#practice-evidence)。跟视频学习时仍可按 L−1 到 L12 查章节。
 - 想 **先看 Physical AI 全栈地图 / 时间有限只走核心路径**：跳到 [Physical AI 全栈视图](#physical-ai-full-stack-view) 与 [Physical AI Core Path](#physical-ai-core-path)。
 - 看到 **新模型 / 新论文不知道要不要学**：先用 [How to filter new Physical AI work](#physical-ai-signal-vs-noise) 过一遍。
@@ -348,6 +373,37 @@ flowchart LR
 | 第 75–85 天 | 做 [M08](#module-m08) 的 [L6 迁移回归](#l6-sim2real-chain)与 [L12 计时](#physical-ai-l12-deployment) | 正常、超时和观测异常分别记录，标明测量边界 |
 | 第 86–90 天 | 在新环境独立复跑，按[五级验收](#practice-evidence)写报告 | 提交命令、版本、结果表、一次失败的修复前后记录和未实测项 |
 
+<a id="equipment-start"></a>
+
+### 按现有条件选第一次实验
+
+先看手上有什么，做一次能验收的实验。再用[三种学习入口](#module-entry)判断还要补哪些模块。
+
+**只有 CPU**　从 [M00](#module-m00) 开始，用 Python 3.10+ 运行[平面步行样例](../examples/roadmap/README.md)。按下方命令重放种子 10 的旧观测。
+
+交付　T2 记录复跑命令与首个错误时刻。接着做 [M04](#module-m04) 与 [M05](#module-m05)，自己跑过闭环扰动和修复对照后，按 T3 报告模型内的结果。
+
+**已有策略**　先查动作顺序、单位、归一化与限幅。冻结权重，复跑 [M07](#module-m07) 的固定速度指令。没有自己的权重时可用 [PPO 样例](depth-rl-locomotion.md#lab-d15)。
+
+交付　T2 记录输入与输出往返测试。T3 另交仿真跟踪误差和中止记录。核对 [M03](#module-m03) 与 [M04](#module-m04) 后进 [M08](#module-m08)，独立训练能力另验。
+
+**已有控制器**　在 [M04](#module-m04) 记录请求值和实际执行值。从相同初态注入同一扰动，在仿真里对比启用限幅与关闭限幅的结果。
+
+交付　T3 记录恢复时间、峰值和未恢复回合。带上 [M03](#module-m03) 的观测记录直达 [M08](#module-m08)，不要求先训练策略。
+
+**可用实机**　先做 [M08](#module-m08) 的离线回放与仿真回归，再按[部署验证](depth-sim2real.md#lab-d23)核对隔离、急停、授权与接管。保护条件未经验证就停在仿真。
+
+交付　T4 分开交目标板时延、部件台架响应和整机任务表现。板上准时不能证明关节达标，台架通过也不能证明整机稳定。未测项留空，注明原因。
+
+**一次复跑**　在仓库根目录执行以下命令。输出写入单独的 `runs/roadmap/first` 目录，重复运行会覆盖同名结果。
+
+```bash
+python3 examples/roadmap/run.py --out runs/roadmap/first
+python3 examples/roadmap/run.py --replay runs/roadmap/first/failure.json --out runs/roadmap/first
+```
+
+打开 `replay.csv`，从控制时刻 1.00 s 往前找采样时刻 0.84 s。用 `replay.json` 核对全程误差和限幅比例。若只能重现终点位置，回到 [M03](#module-m03) 校时。若结果一致，尝试[独立实现一段反馈控制](#module-m04)。
+
 <a id="module-entry"></a>
 
 ### 三种入口与两种结业目标
@@ -407,6 +463,7 @@ flowchart LR
 - **准备**　CPU 即可。会读改 Python 就从[共用样例](../examples/roadmap/README.md)起步。记下代码提交、Python 与依赖版本、模型、控制周期、初态、种子和运行命令。
 - **动手**　先写明哪些量超限就停、谁能恢复。复跑相同配置两次，再在仿真中制造一次观测异常。对齐正常与异常日志，沿采样、估计、指令、执行逐帧找首个差异。
 - **验收**　T2 在干净环境中复跑，说明数值容差、首个错误和修复方法。T3 再验证保护和复测结果。若异常后仍沿用过期指令，回到[安全控制](depth-safe-control.md)检查保护条件。
+- **独立实现与对照**　参照[回放脚本](../examples/roadmap/run.py)写两种日志比较器。先逐行比较，再按种子、控制器、工况和控制时刻配对。在一份日志副本中删去中间一帧，另改后面一帧的速度。哪种方法能同时定位缺帧和首次数值超差，且不把后续正常帧误判为异常？
 
 ---
 
@@ -488,6 +545,7 @@ flowchart TD
 - **准备**　CPU 与 NumPy 即可。用 \(T_{AB}\) 表示把 B 系坐标变到 A 系的[刚体变换](../wiki/formalizations/se3-representation.md)，长度用米，角度用弧度。
 - **动手**　绕 z 轴正转 90° 再沿 A 系 x 轴平移 1 米。把 B 系点 (1, 0, 0) 变到 A 系，再逆变换。用不同步长做中心差分，和旋转后点坐标对角度的解析导数对照。再让最小二乘矩阵的两列接近平行，给观测加小扰动。
 - **验收**　T2 同时核对正向结果 (1, 1, 0) 和往返误差，防止正逆约定一起写反。画步长与误差曲线，解释舍入误差、条件数与解的波动。把坐标约定带到[建模与数字孪生](depth-robot-modeling-digital-twin.md)。
+- **独立实现与对照**　按[线性代数选读](../wiki/entities/linear-algebra-curriculum.md)从正规方程转到 QR 分解，自己写正交化和三角回代。构造两列线性无关的矩阵，用已知参数生成观测，在相同精度和扰动下逐步缩小列夹角。两种解的残差都很小时，参数误差还会相近吗？记录求解失败的夹角。
 
 ---
 
@@ -667,6 +725,7 @@ flowchart TD
 - **准备**　CPU 加刚体库，选一份 [URDF 或 MJCF](../wiki/methods/robot-model-description-workflow.md)。列出基座、轴向、关节名与索引、零位、限位、质量和惯量单位。
 - **动手**　给左右关节不同的小角度，只在仿真中对调输入次序。逐关节对足端位置做中心差分，与同一坐标系下[雅可比](../wiki/formalizations/robot-jacobian.md)的平移部分比较。固定基座，令速度和加速度为零，用重力势能对关节角的梯度核对保持姿态所需的力矩。
 - **验收**　T2 报告出错的关节名、最大差分误差和重力矩残差。另用不可达目标检查逆运动学能否明确返回失败。T3 再在双足静立仿真中对照总质量乘重力加速度与足底竖直支撑力之和，超差先查[模型与接触](depth-robot-modeling-digital-twin.md)。
+- **独立实现与对照**　用同一雅可比写出伪逆更新，再按 [Wampler 的阻尼最小二乘法](../wiki/entities/paper-wampler-damped-least-squares-ik.md)加入阻尼。让腿逐渐伸直，每个姿态都沿最小奇异值对应的任务方向给相同微小位移。阻尼能把关节增量压到限值内吗？用正运动学量出这一步损失的足端精度。
 
 <a id="observation-replay"></a>
 
@@ -717,6 +776,7 @@ flowchart TD
 - **准备**　用 CPU 读[共用样例](../examples/roadmap/README.md)的观测与控制记录。做完整[观测对照](#observation-replay)时另取带 IMU、关节编码器和足接触的仿真日志。区分采样时刻、接收时刻和控制时刻，校准传感器坐标与时钟偏移。[接触融合实验](depth-state-estimation.md#lab-n1)用相同传感器流对照三种速度估计，再看它们如何改变控制误差。
 - **动手**　按控制时刻只取当时已到达的样本。比较纯惯导与[接触辅助估计](../wiki/concepts/contact-estimation.md)，分别注入偏置、丢帧、支撑足滑移。滑移时检查“支撑足静止”假设，撤掉不可信的零速约束后再跑。真值仅供评分。
 - **验收**　T2 列出基座速度、姿态误差及置信度随时间的变化。用两条相差固定水平平移的轨迹说明，仅靠惯导和相对运动不能确定全局水平原点。T3 在同一反馈下复测，记录首次估计异常和首次指令饱和的先后。将误差表带到[传统控制](depth-classical-control.md)或 [M08](#module-m08)。
+- **独立实现与对照**　从[接触融合代码](../examples/roadmap/estimation.py)里的速度预测出发，自己写一维卡尔曼更新。先固定观测噪声方差，再在归一化新息过大时增大方差。重放同一段滑移和恢复日志，只用当时可得的观测。降权能否减小滑移段的峰值误差，又不延长恢复后的收敛时间？
 
 ---
 
@@ -842,6 +902,7 @@ flowchart TD
 - **准备**　CPU 即可。用单位惯量、无摩擦的单关节模型，令 \(u=-100q-10\dot q\)，周期 \(h\) 内保持输入。先看[采样周期](../wiki/concepts/digital-control-sampling-period.md)如何影响反馈。
 - **动手**　按 \(q_{k+1}=q_k+h\dot q_k+h^2u_k/2\)、\(\dot q_{k+1}=\dot q_k+hu_k\) 组装闭环矩阵。比较 0.01 秒与 0.30 秒的离散极点，再在稳定的一组分别加一拍延迟、抖动和力矩限幅。接触仿真中另改阻抗刚度，记录峰值接触力。
 - **验收**　T2 解释无饱和、无延迟时为何前一组极点都在单位圆内，后一组有极点在圆外。T3 交扰动后过冲、恢复时间、饱和比例与超期次数，超过预定边界即中止。把保护条件交给[安全控制](depth-safe-control.md)。
+- **独立实现与对照**　沿用 0.01 秒周期，给 PD 加积分项，写出普通 [PID](../wiki/methods/pid-control.md) 和条件积分两版。后一版仅在输出已饱和且积分会加剧饱和时暂停积分。仿真中给相同的位置阶跃，进入饱和后反向。固定增益和力矩上限，条件积分能否缩短反向后的饱和时间并减小过冲？
 
 ---
 
@@ -1184,6 +1245,7 @@ flowchart TD
 - **准备**　先在 CPU 上用[共用样例](../examples/roadmap/README.md)核对质心参考和支撑区。理想状态下可直接开始，带噪闭环接 [M03](#module-m03)。关节级验证另需带接触的双足模型。用[运动规划与轨迹生成](depth-motion-planning.md#lab-n2)分开验收路径无碰撞与轨迹可跟踪。
 - **动手**　按[落脚与触地练习](depth-classical-control.md#lab-d05)生成双支撑、单支撑、双支撑三段参考。把同一摆动足路径按两套时长执行，先给全身控制器固定参考，再接在线规划。检查足端净空、支撑足速度、摩擦约束、关节限位和力矩。
 - **验收**　T3 交落脚误差、触地时差、质心误差和约束残差。分别制造不可行约束和求解超时，记录求解器状态与回退。若用简化倒立摆，只报告模型能测的量。将通过的基线交给 [M08](#module-m08)。
+- **独立实现与对照**　在[平面步行模型](../examples/roadmap/walk.py)中用质心位置和速度算[发散分量](../wiki/concepts/capture-point-dcm.md)，自己写从发散分量误差到零力矩点的反馈，并把指令投影到支撑区。固定落脚点和支撑时序，对照只跟随预设零力矩点的版本。施加相同的前向推扰，增大扰动后反馈还能把换脚时的误差压回容差内吗？
 
 ---
 
@@ -1207,6 +1269,7 @@ flowchart TD
 - **准备**　CPU 上用现成的观测与专家动作配对轨迹练[行为克隆](../wiki/methods/behavior-cloning.md)。按原始轨迹或采集会话划分训练、验证和测试集，再切时间窗、做增强。归一化统计只用训练集。在扩增前冻结源编号，运行[切分泄漏检查](depth-embodied-data.md#lab-d34)。
 - **动手**　先训练线性回归，再用小型多层感知机对照。画训练与验证损失曲线，用验证集选模型。故意把同一轨迹的增强副本放到测试集，确认程序能按来源 ID 报错。清理后在留出初态上闭环执行，再加入小偏移。
 - **验收**　T2 提交切分清单、来源交集为空的检查和离线动作误差。T3 另报成功数、总回合数和首次偏离专家轨迹的时刻。低离线误差仍会伴随闭环漂移，回到[模仿学习](depth-imitation-learning.md)考虑补采失败附近的示范。
+- **独立实现与对照**　有可查询的仿真专家时，从同一份行为克隆模型出发，按 [DAgger 原论文](../wiki/entities/paper-ross-dagger.md)写采样、补标和合并训练集的循环。对照组只追加专家自己走过的轨迹。固定新增标注数、网络和更新次数，在同一批留出初态上施加偏移，哪组能在规定时间内回到专家轨迹附近的容差带，恢复率高多少？
 
 ### L5.0 桥梁：从「路牌」到可跑代码的最小闭环
 
@@ -1595,6 +1658,7 @@ flowchart TD
 - **准备**　CPU 可先用[共用样例](../examples/roadmap/README.md)核对同条件比较流程。样例在平面质心模型上用行为克隆初始化，再用 PPO-Clip 训练线性残差策略。关节级步态与参考动作跟踪另做，可按算力增加并行环境。使用部署观测时接 [M03](#module-m03)。
 - **动手**　平地步态用 PPO 训练速度跟踪，记录奖励项、终止条件和环境步数。动作跟踪另选一段参考，跨骨架时先重定向。输入相位或参考窗，定义逐帧关节与足端误差、跟踪奖励和终止条件，训练或微调后留出另一段测试。
 - **验收**　按 [RL 运控对照](depth-rl-locomotion.md#lab-d15)分别交两份 T3 报告。步态报速度误差、跌倒和停稳时间，动作报相位对齐后的姿态误差、滑移与完成率。风格奖励高不能证明逐帧跟踪准确。保留提前中止的回合，交 [M08](#module-m08)复测。
+- **独立实现与对照**　对照[平面模型的 PPO 实现](../examples/roadmap/walk.py)，自己写概率比和截断目标，用正负优势分别检查梯度方向。用投影前的采样动作计算概率比。固定采样策略和同一批数据，从相同参数做等轮更新，只切换是否截断。截断后，超出截断区间的样本占比一定更小吗？
 
 ---
 
@@ -1733,6 +1797,7 @@ flowchart TD
 - **准备**　在 CPU 上带一条可复跑基线做[共用样例](../examples/roadmap/README.md)的故障回归。另为待部署实现冻结观测与动作样本，记录顺序、单位、归一化、限幅与版本。使用仿真数据时写清模拟参数。用[实时系统实验](depth-realtime-systems.md#lab-n3)区分响应时间与观测年龄，再核对接管和版本回退。
 - **动手**　把激励轨迹按整段分为拟合与留出两组。做[系统辨识](../wiki/concepts/system-identification.md)时只用前者估计延迟或摩擦，在后者比较预测残差，标出激励不足以区分的参数。用固定输入逐项核对控制器编译前后或策略导出前后的输出，先查首个超差通道。
 - **验收**　T3 按 [L12](#physical-ai-l12-deployment) 报告端到端时延与超期率，在仿真中注入超时，验证旧指令失效、接管、版本回退与重新授权。按 [Sim2Real 记录](depth-sim2real.md#lab-d23)交失败和修复复测。T4 选做，目标板、台架、整机分报。
+- **独立实现与对照**　照[虚拟调度器](../examples/roadmap/realtime.py)写一个离线指令检查器，先只看本周期响应时间，再从采样时刻起算有效期，连两次发送之间保持的指令也检查。对同一串异步任务插入一次长计算，按毫秒统计。即使每次发送都赶上截止时间，执行端还可能沿用过期指令多久？
 
 ---
 
@@ -1823,6 +1888,7 @@ flowchart TD
 - **准备**　CPU 上用合成 [RGB-D 图像](../wiki/concepts/rgbd-camera-model.md)、标定板和固定基座机械臂。桌上放红蓝两件物体。用多视角标定相机内参与相机到基座的外参，留出未参与标定的视角。眼在手上时结合[手眼标定](../wiki/concepts/hand-eye-calibration.md)与曝光时刻的工具位姿。用[规划交接记录](depth-motion-planning.md#lab-n2)筛选接近点，再做[力觉与接触时序核验](depth-contact-manipulation.md#lab-d10)。
 - **动手**　用目标像素与深度反投影求三维点，结合多个已知对应点估计物体位姿。依次变换到基座与工具坐标系。比较两种抓姿的可达性、碰撞余量和夹持稳定性，完成接近、抓取、提起、放置。
 - **验收**　T3 报留出视角下的重投影误差、尺度和位姿误差。在仿真中分别引入深度单位错误、目标位置偏移与接触摩擦变化，用独立物体位姿核验是否真正提起和放入。将看错、够不到、抓不稳三类回放交给[接触操作](depth-contact-manipulation.md)。
+- **独立实现与对照**　按[俯视相机样例](../examples/roadmap/calibration.py)固定内参与朝向，先假定深度尺度为一，只拟合平移，再自己用两个板高拟合尺度与相机高度。两版共用标定点，在相同留出点上比较插孔横向误差与台阶高差误差。只看一个高度的竖直残差，能区分尺度错和相机高度错吗？
 
 <a id="l7-4-system-stack"></a>
 
@@ -2158,6 +2224,7 @@ flowchart TB
 - **准备**　用 M09 的红蓝物体场景，采集同一初态下目标不同的两组指令与示范。CPU 上可用小图像、颜色词编码与小型网络。按 M06 隔离场景，记录图像时刻、动作单位与有效期。首次微调前先做[动作编码与反归一化往返](depth-vla.md#lab-d32)。
 - **动手**　训练无语言输入的行为克隆基线与加入指令的条件策略。固定图像和本体观测，只替换目标词，检查选物是否改变。保持[动作块](../wiki/methods/action-chunking.md)预测长度不变，分别执行一步和多步后重规划。目标移动时丢弃过期的动作。
 - **验收**　T3 对照选物准确率、放置成功率、响应时间和过期动作比例。若换词后结果不变，先查指令编码与数据偏差。把失败片段交给 [VLA 纵深](depth-vla.md)，大模型推理按算力选做。
+- **独立实现与对照**　参考 [ACT 的时间集成](../wiki/entities/paper-act.md)，写一个按执行时刻索引的缓冲区。对同一时刻的有效关节位置预测，一版只取最新值，一版按预测年龄加权平均。两版使用同一策略、推理频率与过期规则，换指令时都清空缓存。集成能否减小相邻指令跳变且不增加跟踪移动目标的滞后？
 
 ---
 
@@ -2253,6 +2320,7 @@ flowchart TB
 - **准备**　CPU 上复用 M09 的取放场景，用简单的物体运动模型或 M06 训练的小型预测器。用固定目标标识即可比较决策，若调用语言策略，再接 [M10](#module-m10)。
 - **动手**　在同一初态下对同一候选动作记录预测与实际后果，再更换动作，检查预测是否随动作变化。固定观测、候选动作、决策周期与计算预算，比较按当前观测重规划和按预测结果重规划。两组都在途中移动目标。
 - **验收**　T3 分开报告位姿预测误差、闭环成功率、重规划次数和超时。在仿真中延迟一次执行，检查即使预测准确，动作是否也会过期。把预测与执行的差异带到[世界动作模型](depth-wam.md)和[智能体机器人](depth-agentic-robotics.md)。
+- **独立实现与对照**　从单步打分扩展到[模型预测控制](../wiki/methods/model-predictive-control.md)，自己写候选序列的多步推演和代价累计，每轮只执行选中序列的第一步。给预测器加入固定速度偏差，保持候选序列、代价权重和计算时限一致。延长预测时域后，抓取时与移动目标的距离是减小还是增大？单列超时回合。
 
 ---
 
@@ -2347,12 +2415,23 @@ flowchart TB
 - **动手**　给出“把红色物体放入目标区”的指令。先验证固定基座抓放，再在同一仿真回合连续执行识别、走到桌边、站稳、抓取与放置。用同一回合编号与时间戳串起目标位姿、支撑状态、动作、保护和核验信号。
 - **恢复**　同色目标不唯一就暂停并请求确认。用独立物体状态检查物体身份、是否释放、是否稳定留在目标区。模拟抓空或放偏，复核目标和安全条件后最多重试一次。再次失败则停机并请求接管，不得把技能自报成功当作完成。
 - **验收**　T3 交正常、恢复成功和重试耗尽三份回放，标出首次异常及负责模块。按[具身测评](depth-embodied-eval.md#lab-d27)报告成功率、误报率和不确定区间，让同伴复跑一个失败回合。进阶到[移动操作](depth-loco-manipulation.md)时，只改一个模块，提出可证伪的改进并做 T5 对照。
+- **独立实现与对照**　沿用[脚本取放](../examples/roadmap/manipulation.py)的物体编号，另写独立验收状态机。固定身份和释放检查，比较单帧入区与连续多帧稳定入区两种判据。仅在离线回放中用两版判据给同一批正常、放偏和入区后滑出的片段评分。延长观察窗能减少误报吗？用独立标注核对漏报和确认延迟。
 
 ---
 
 <a id="depth-optional-index"></a>
 
 ## 可选纵深（独立路线页）
+
+<a id="return-work"></a>
+
+### 纵深练习怎样带回主线
+
+先在下表选一个当前项目的问题。每页开头都有“按目标选读”。**起步**只读指定原理，能画出输入和输出就动手。**任务选读**只补阻碍当前实验的材料。**研究复现**先冻结基线和评测条件，再查代表论文与实现。后面的长清单用于查漏。
+
+把结果送回该页“带回主线”指向的模块。附上可独立运行的实现、版本与命令，列清输入、假设、判据和未覆盖的工况。交一份基线、一份只改一项的对照、一个失败回放和下一项可验证的问题。
+
+例如从 [M03](#module-m03) 带着脚滑时的速度漂移进入[状态估计](depth-state-estimation.md#study-guide)，在同一传感器记录上换估计器，再接回控制器看中止与限幅。只改善了估计误差时，不能据此认定行走更稳定。
 
 主路线偏向"先稳住一条主干"，但真正做研究或做项目时，总要往某个子方向深挖。下面三十八条纵深路径**各自是独立的路线页**，从主路线的某个阶段衔接出去（按各方向起点里程碑的时间先后排列）：
 
