@@ -613,6 +613,8 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-23] ingest | 补充核对斯坦福 CS329Z（2026 秋季）全部 19 讲 Stanford Online 视频与播放列表 PLPRcF5HR02_U（18 支，漏收第 16 场 SWE-bench 客座课 heiGKFgvJvk）、github.com/cs329z 全部 5 仓固定提交与许可证（MIT vs 无 LICENSE），并逐项核验 hw2-submissions 确为 104 道匿名 Harbor 评测题（tasks/manifests/v1 release 三重 1:1 匹配）
+
 ## [2026-12-23] ingest | sources/papers/movebench_arxiv_2610_26185.md — 收录 MoveBench 运动健康教练中文 LLM 评分细则基准（Keep × 首都体育学院，arXiv:2610.26185v4），部分开源 80 题 Release 1 子集与生成/校验工具，私有三评委判分未开源；已与 Wan-Move 同名视频基准区分
 
 ## [2026-12-23] ingest | sources/papers/johan_arxiv_2610_10512.md — 收录 JoHan（arXiv:2610.10512v1，HKU/UC Berkeley）联合 2D–3D 流匹配手部运动恢复；部分开源（ViT-H/512 step 145k RAW 推理与权重）；新增 wiki/entities/paper-johan.md 并挂入 roadmap/depth-motion-retargeting.md Stage 2 与 wiki/methods/wilor.md
