@@ -241,6 +241,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [Nav2Manip：轮式全身导航与抓取 VLA](../wiki/entities/paper-nav2manip.md) — 22D状态、50×11动作与异步重规划；用规则专家合成数据和 Galbot G1 实机验证，区别人形平衡控制。
 - [Σ₀（哈工大深圳）：双先验驱动人形移动操作](../wiki/entities/paper-sigma0-hitsz-loco-manipulation.md) — 对照分开的交互与运动预训练，以及 64 维 SONIC 身体潜变量和 14 维手目标的部署分工。
 
 - [HEX：人形跨本体的形态感知动作专家](../wiki/entities/paper-loco-manip-161-038-hex.md) — 对照 VLM 历史缓存、本体状态预测与全身动作生成的接口。

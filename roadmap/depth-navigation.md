@@ -299,6 +299,7 @@ flowchart LR
 - 长期具身问答：[Mind Palace Exploration](../wiki/entities/paper-mind-palace-laeqa.md) — 用跨月场景图与 VoI 把历史检索、主动寻视角和时序问答闭成一条链
 
 **方向 C：导航–操作联合（OVMM）**
+- [Nav2Manip：统一导航与抓取](../wiki/entities/paper-nav2manip.md) — 结合路线历史、当前视觉与跨坐标动作噪声，比较到达率、最终抓握与无违规成功率。
 - 导航终点姿态直接决定操作成败，分阶段流水线的错配怎么闭环
 - [MessyNav：把安全的障碍物挪开再导航](../wiki/entities/paper-messynav.md) — VLM 先判可供性，再交给 Nav2 与机械臂；论文真机 10/15，对照纯规划 6/15，夜间离线结果反而退步。
 - 关键词：[3D-IC](../wiki/entities/paper-3d-ic-joint-navigation-manipulation-planning.md)、[REALM](../wiki/entities/paper-realm-last-3-meter-vln-grounding.md)、[Loco-Manipulation 纵深路线](depth-loco-manipulation.md)
