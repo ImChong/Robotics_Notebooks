@@ -109,6 +109,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [LLScenes](../wiki/entities/paper-llscenes.md) — 显式可编辑 Blender 场景与相机轨迹；静态几何/外观验收不替代碰撞及物性。
 - [TTT-Drive](../wiki/entities/paper-ttt-drive.md) — 按同刻几何融合、跨时场景记忆组织街景重建，别把渲染评测当可交互孪生。
 
 - [HABI-12K](../wiki/entities/paper-habi-12k.md) — 在留出室内全景场景中按相机条件与视图预算对比视觉几何；不作为碰撞或接触标定。
@@ -262,6 +263,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [CoSiT](../wiki/entities/paper-cosit.md) — 物理代理与视频渲染解耦，冻结策略仅迁移试错上下文；真机每条件一次。
 - [Metamorphysics](../wiki/entities/paper-metamorphysics.md) — 并行策略预演、数字孪生和半速真机重放；训练吞吐另行度量。
 - [DISCOVERSE](../wiki/entities/paper-sa-2507-21981-discoverse-efficient-robot-simulation-in-complex.md) — 在同一真机评测中比较仿真采样、图像增强与动作策略。
 - [Real2SimLab](../wiki/entities/paper-real2simlab.md) — 以可执行仿真程序为共通交付物，连接数据重建、冻结重跑和原生评分。
