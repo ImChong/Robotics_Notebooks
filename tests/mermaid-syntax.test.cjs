@@ -31,7 +31,7 @@ test('valid flowcharts, quoted punctuation and runtime sequence diagrams parse',
 test('rejects the merged Graph-MambaNav reserved-word node regression', async () => {
   const invalid = await validateMarkdown('```mermaid\nflowchart TB\nA --> graph["Graph-Mamba"]\n```');
   assert.equal(invalid.errors.length, 1);
-  assert.match(invalid.errors[0].message, /Parse error/);
+  assert.match(invalid.errors[0].message, /Expected a node id.*`graph`|Parse error/);
   const fixed = readFileSync(resolve(__dirname, '../wiki/entities/paper-sa-2608-13723-graph-mambanav.md'), 'utf8');
   assert.equal((await validateMarkdown(fixed)).errors.length, 0);
 });
