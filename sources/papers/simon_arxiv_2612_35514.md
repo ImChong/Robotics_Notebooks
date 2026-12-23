@@ -1,7 +1,8 @@
 # Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots
 
-- **原文：** [arXiv:2612.35514v1](https://arxiv.org/abs/2612.35514) · [PDF](https://arxiv.org/pdf/2612.35514)
-- **作者：** Runpei Dong、Xialin He、Saurabh Gupta、C. Karen Liu（UIUC、Amazon FAR、Stanford University）
+- **原文：** [arXiv:2612.35514v1](https://arxiv.org/abs/2612.35514v1) · [v1 PDF](https://arxiv.org/pdf/2612.35514v1)
+- **作者：** Runpei Dong 与 Xialin He（UIUC、Amazon FAR）、Saurabh Gupta（UIUC）、C. Karen Liu（Stanford University、Amazon FAR），按 v1 首页署名
+- **配套资料：** [项目页归档](../sites/simon-agentic-humanoid-project.md) · [官方实现核查](../repos/simon-agent.md)
 - **核对日期：** 2026-12-23
 - **核对范围：** v1完整35页PDF主文、图表和附录A–K：A仿真与判据、B公开基准、C跟踪器模型与训练/消融、D结构化上下文与并行、E故障诊断、F数据引擎与规划器、G部署接续与编译、H真机协议及六个案例、I重定向消融、J同期工作比较、K命名。已按全文文本及图表内容复核。
 - **通读：** 已完成

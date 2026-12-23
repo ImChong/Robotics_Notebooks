@@ -363,7 +363,7 @@ flowchart LR
 
 ### 推荐读什么
 
-- [AsyncRUA](../wiki/entities/paper-async-rua.md) — 冻结 VLM 的异步预测、校正与 waypoint 衔接，区分逻辑时钟与实际物理时延。
+- [AsyncRUA](../wiki/entities/paper-async-rua.md) — 用同模型、同初态比较同步与异步调度，把首条命令等待、后续空闲和实际运动计入仿真逻辑时钟，再对照真机端到端计时所需的通信与控制数据。
 
 - [Anthropic FDE 智能体交付手册](../wiki/entities/anthropic-fde-agent-playbook.md)：用书面验收、影子运行与上线签署组织交付证据；这是企业软件流程参考，不替代本阶段的真机安全与实时评测。
 

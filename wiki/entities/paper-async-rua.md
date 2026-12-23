@@ -4,6 +4,7 @@ project_id: async-rua
 arxiv: "2612.35234"
 project: https://suhzhang.github.io/AsyncRUA/
 code: https://github.com/SuhZhang/AsyncRUA
+weights: https://huggingface.co/manyuan97/SPAR-9B-RL-LIBERO-Fast
 status: complete
 updated: 2026-12-23
 tags: [paper, robotics, robot-use-agent, asynchronous, nus]
@@ -23,8 +24,6 @@ related:
 ---
 
 # AsyncRUA：让机器人边执行边预测下一条指令 / Keep Moving, Robot
-
-[论文](https://arxiv.org/abs/2612.35234) · [项目页](https://suhzhang.github.io/AsyncRUA/) · [代码](https://github.com/SuhZhang/AsyncRUA)
 
 ## 一句话定义
 
@@ -47,80 +46,100 @@ related:
 | 项目 | 内容 |
 |---|---|
 | 机构 | 新加坡国立大学（National University of Singapore）xML Lab |
-| 作者 | Shihua Zhang、Zhenxiong Tan、Shizun Wang、Qiuhong Shen、Xinchao Wang |
+| 作者 | Shihua Zhang、Zhenxiong Tan（共同一作），Shizun Wang、Qiuhong Shen、Xinchao Wang（通讯作者） |
 | 版本 | arXiv:2612.35234v1（2026-12-21） |
 | 代码 | MIT |
 | 基座 | 冻结 SPAR-9B-RL-LIBERO-Fast |
-| 评测 | MuJoCo / robosuite，20 Hz 控制，H100 |
+| 评测 | MuJoCo / robosuite，20 Hz 控制；vLLM 每个推理引擎一张 NVIDIA H100 |
 
 ## 核心原理
 
-每轮输入固定相机与腕部相机图像、实测末端位姿和夹爪宽度、指令与历史。输出 JSON arm 的 x/y/z（cm），roll/pitch/yaw（rad）与 gripper width 符号；是相对动作请求，不是关节角或力矩。先执行当前动作，把预计目标状态和上一帧图像送同一模型预测下一条指令；预测不进入观察—更新历史。
+原生 RUA 每次接收固定相机与腕部相机画面、实测末端位姿和夹爪宽度、任务指令及交互历史，输出一条 JSON 相对末端命令。平移以 cm 为单位，旋转以 rad 为单位，夹爪宽度字段的符号表示开、合或保持。同步基线在每次动作停稳后采样，等 VLM 完成新指令才移动。
 
-真实观察到达后，校正通过 draft 的精确 greedy token 验证加速，重对齐后可再次提出 token。字段完整才判断容差：平移 1 cm，角度 0.05 rad，夹爪符号变化均触发制动信号；同控制边界已收到完整更新则直接应用。预测/制动过程中夹爪不变，更新后才执行夹爪命令。交接目标基于采样时测得状态而非当前临时位姿，避免重复位移。
-
-Motion Blending 对方向接近、夹爪无变化、姿态相容且有制动距离的动作提前切换目标，重新观测后保持同一预期物理终点。20 Hz 控制器每 50 ms 判断一次，不能理解为 VLM 输出 20 Hz。
+- **Speculative Forecasting（推测式预测）** 在执行当前已确认命令的同时，将其应用到本轮实测状态，估计下一轮起点。用同一冻结 VLM、最近一帧的两路图像和已确认历史生成下一条命令。预测的输入和输出均不写入历史。若已到下一次采样但预测尚未完成，先等剩余预测，再用保存的实测观测请求校正。
+- **Command Correction（指令校正）** 在新观测上推理，同一 VLM 把预测 token 作为草稿，按贪婪结果逐段精确验证。发生不匹配时生成自己的 token，重新对齐后可继续验证后续草稿。有效预测可在验证期间先驱动机械臂。完整字段的单轴平移偏差超过 1 cm、单轴旋转偏差超过 0.05 rad 或夹爪符号变化时发出制动信号。若下一控制边界已有完整更新，直接交接。夹爪在预测和制动期间保持，交接才执行更新的夹爪命令。更新目标锚定于本轮采样时的实测位姿，避免重复计算已经走过的位移。
+- **Motion Blending（运动衔接）** 在下一预测及时就绪，两个平移段各至少 2 cm、三维转角至多 60°、各旋转分量至多 0.10 rad 且均无夹爪变更时，再检查近点位姿、速度和制动余量。满足条件时提前切换位置目标，暂时保留当前姿态目标。下一轮在运动中采样，并重算预测增量以保持原预测终点。若预测来不及或条件不满足，按普通的到点流程执行。
 
 ### 流程总览
 
 ```mermaid
 flowchart LR
-    A["双相机、状态、历史、指令"] --> B["VLM 更新指令"]
-    B --> C["实际动作与预计终点"]
-    C --> D["同一 VLM 提前预测"]
-    D --> E["下一观察到达：校正"]
-    D --> F["相容时提前衔接"]
-    E --> G["字段偏差检查与制动"]
-    G --> H["更新交接，应用夹爪命令"]
-    F --> H
-    H --> A
+    A["采样双相机与实测状态"] --> B["用真实观测生成更新"]
+    D["上一轮的预测"] --> B
+    D --> P["有有效预测时先移动，保持夹爪"]
+    B -->|"流式完整字段"| G["超容差且更新未完成时制动"]
+    P --> G
+    B -->|"更新完成"| H["交接到确认目标，应用夹爪命令"]
+    G --> H
+    B -->|"确认命令、预计终点及最近图像"| F["同一 VLM 预测下一条命令"]
+    F -->|"预测及时且轨迹相容"| C["提前切换位置目标"]
+    H --> C
+    H -->|"普通到点"| A
+    C -->|"运动中采样"| A
+    F -->|"保留到下一轮"| D
 ```
 
 ## 源码运行时序图
 
 ```mermaid
 sequenceDiagram
+    participant M as evaluate.py
     participant S as schedules.AsyncRUA
-    participant P as NativeRUA adapter
-    participant E as execute_turn
-    participant C as Simulator controller
-    S->>C: 初始化 episode 并采样
-    C-->>S: state frames instruction
-    S->>P: correct_command 使用 draft
-    P-->>S: update 和字段时间戳
-    S->>P: forecast_command 预计目标
-    P-->>S: 下一预测及耗时
-    S->>E: update forecast next_prediction
-    E->>C: logical idle provisional blend
-    C-->>E: 步数和新观测
-    E-->>S: 下一预测等待与状态
+    participant P as adapters.fast_action
+    participant E as schedules.execute_turn
+    participant C as SimulatorCall / controller
+    M->>S: evaluate 调用 schedule.run
+    S->>C: 以 suite、task、trial 初始化并采样
+    C-->>S: 实测状态、图像和任务指令
+    loop 每一轮
+        S->>P: correct_command（首轮空草稿）
+        P-->>S: 更新、推理耗时及字段时间戳
+        opt 有后续轮次
+            S->>P: forecast_command（估计的目标状态）
+            P-->>S: 下一预测及耗时
+        end
+        S->>E: 传入更新、前一预测与下一预测
+        E->>C: 用推理事件时间推进等待、制动、衔接与执行
+        C-->>E: 步数、下一观测和终止状态
+        E-->>S: 下一观测、本轮等待、下一预测剩余等待
+    end
+    S-->>M: episode 指标
 ```
 
 源码 schedules.py 在取得推理事件时间后推进仿真逻辑时钟，非直接实机并发线程。具体版本见[仓库归档](../../sources/repos/asyncrua.md)。
 
 ## 评测与指标
 
-同起点配对、冻结模型、贪心解码（论文表1、6、9）：
+arXiv v1 表 1、6、9 共报告 **20,030 对**同初始状态试验。对照为逐条观测、等待、执行的同步 RUA。两组都用冻结的 SPAR-9B-RL-LIBERO-Fast，贪婪解码，在 vLLM 中每引擎使用一张 H100。BF16 由官方 README 标明，公开 Fast 适配器也显式设为 `bfloat16`。
 
-| 基准 | 对数 | 同步成功 | 异步成功 | 平均时间（同步→异步） |
-|---|---:|---:|---:|---|
-| LIBERO | 2000 | 99.45% | 99.30% | 11.47→7.92 s |
-| LIBERO-Plus | 10030 | 90.15% | 90.50% | 12.91→9.51 s |
-| LIBERO-PRO | 8000 | 77.85% | 79.40% | 14.86→11.59 s |
+| 基准 | 对数 | 同步成功 | 异步成功 | 平均回合耗时（同步→异步） | 加速比 |
+|---|---:|---:|---:|---:|---:|
+| LIBERO | 2,000 | 99.45% | 99.30% | 11.47 → 7.92 s | 1.45× |
+| LIBERO-Plus | 10,030 | 90.15% | 90.50% | 12.91 → 9.51 s | 1.36× |
+| LIBERO-PRO | 8,000 | 77.85% | 79.40% | 14.86 → 11.59 s | 1.28× |
 
-包含失败与首次等待，排除渲染通讯。后两个基准执行时间实际增加，节省主要来自空闲减少。LIBERO 首轮之后 83.72% 转移无等待；42,811 预测执行轮中约 28.86% 校正超容差。配对试验加速 1.45×，95% bootstrap 区间 1.43–1.46；成功率差区间跨零。
+加速比取两组**未四舍五入的全回合平均耗时**之比。逻辑时钟从首帧观测起算，纳入等待首条命令、失败回合及制动，排除渲染和通信耗时。每回合最多 100 轮，20 Hz 控制下 Spatial、Object、Goal、Long 分别限 330、420、450、780 步，含空闲步；达到成功条件或步数上限即停止计时。表 1 也列出双方均成功子集（Joint），三组仍更快。表 9 中 Plus 和 PRO 的执行时间增加，总时间下降来自更大的空闲节省。
 
-## 工程实践
-
-README 的 demo.py 和 evaluate.py 提供固定初态对照；每轮最多 100 次，控制预算按 suite。验收接口应分别记录采样、预测就绪、校正完成／制动、应用时刻、物理动作结果；尤其测试制动与完整更新同时就绪的情况。未运行 GPU/真机。
-
-## 局限与风险
-
-附录 A.2：推理请求超过 2 s 时耗时仍计入逻辑 episode clock，但仿真停止推进；更新超限还禁用该轮预测与 blending。故不可直接宣称真实环境等待时的连续性。高速运动的错误预测可能先发生接触再制动；论文未提供实机安全验证。不是提高 PD 回路频率，也非 VLA 多步动作块。
+LIBERO 首轮之后 83.72% 的动作衔接无等待。42,811 个已开始执行预测的轮次中，28.86% 的校正超容差。表 7 的 LIBERO 配对 bootstrap 给出加速比 95% 区间 1.43–1.46×，成功率差为 −0.15 个百分点，95% 区间为 −0.60 至 +0.30 个百分点。
 
 ## 结论
 
-**异步执行的主要收益来自减少空闲与不必要停稳，不是提升基础 VLM 能力。** 相同模型即可对比，必须同时报告真实执行和推理等待，区分模拟时钟与墙钟。
+在这三个配对仿真基准上，冻结同一 RUA 后改变执行调度，减少了全回合平均时间，三组总体成功率变化介于 −0.15 和 +1.55 个百分点。
+
+- 用同模型、同初态、同预算的同步执行做对照，同时报告全回合及双方均成功回合耗时。
+- 将等待首条命令、等待预测、等待校正和运动分开记录，以定位异步带来的收益。
+- 接入新模型时，测量预测就绪时间相对当前动作剩余时间的分布，并检查可用的流式字段时间戳。
+- 把仿真结果用于设计验证，独立测量真机通信、制动和意外接触风险。
+
+## 工程实践
+
+无需再训练适用于已有可用原生 RUA 的情况：模型能根据图像和状态快速输出一条可解析的相对末端命令，控制器能估计动作终点、接受中途更新及制动。兼容 SPAR Fast 提示和动作协议的检查点可以用 `--model` 替换；其他 RUA 需实现 `NativeRUA` 适配器，处理历史、解析和流式字段时间戳，并接入草稿验证才能复用全部机制。长推理前缀或经常晚于当前动作结束的预测会侵蚀收益（论文附录 D.3）。
+
+官方公开 MIT 评测与模拟控制代码、SPAR Fast 权重和三套上游基准的安装入口。项目页公开的是选定的仿真回放。原始 20,030 对逐回合日志未在核对的公开入口中找到，`episodes.jsonl` 需自行重跑生成。详见[源码与数据归档](../../sources/repos/asyncrua.md)。
+
+## 局限与风险
+
+附录 A.2 规定，请求超过 2 s 时相应等待仍计入逻辑时钟，等待期间不推进仿真；若超限的是更新请求，还禁用本轮的预测动作执行与 Motion Blending。论文的三组结果与项目演示均来自仿真，未提供真机定量评测或实机示范。高速下错误预测可能在制动生效前接触物体。
 
 ## 关联页面
 
