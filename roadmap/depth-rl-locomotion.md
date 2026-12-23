@@ -154,6 +154,7 @@ flowchart LR
 - [Reward Design](../wiki/concepts/reward-design.md)
 - [Query：locomotion reward 设计指南](../wiki/queries/locomotion-reward-design-guide.md)
 - [Query：Humanoid RL Cookbook](../wiki/queries/humanoid-rl-cookbook.md) — 观测/动作空间、超参与训练技巧速查
+- [Lagrange](../wiki/entities/paper-lagrange.md) — 用 G1 混合地形和推车实验核对每桶丢样率、显存峰值，以及达到同一学习阈值所需的时间。
 - [XSoma：可微世界模型的 G1 粗糙地形速度跟踪](../wiki/entities/paper-xmimic-xsoma-2611-20452.md) — 联合论文中的 locomotion 部分，四卡 H100 训练约 0.77 分钟达 Holosoma 指标；不包含启动/编译与真机部署。
 - [FDDC](../wiki/entities/paper-fddc.md) — 把 capture point 改写成支撑足相对、机载可重构的动态 CoM 观测直接进 actor，配人体科学奖励（MoS/TTB/踝→膝 rate）；单腿平衡基准 Perfect 95.6%，八个通用 SOTA（含 SONIC）均 0%，去掉动态 CoM 观测掉 40 pt；G1 无蒸馏部署，宣称开源但入库日无 URL
 - [SGS（Success-Guided Sampling）](../wiki/entities/paper-sgs-2610-12465.md) — PPO 外层按配置近期成功率自适应 reset 采样，聚焦策略能力前沿（四足多地形）
