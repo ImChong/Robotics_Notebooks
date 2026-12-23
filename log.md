@@ -613,6 +613,10 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-23] ingest | sources/blogs/deronin-robotics-engineering-roadmap.md — 核对 Ronin 原帖与公开实现，将 ROS 2 录放和 SO-101 示范学习接入既有路线
+
+## [2026-12-23] ingest | sources/papers/martel_arxiv_2612_35454.md — 收录 Martel 原生三维场景生成报告，记录地图编辑证据与源码、权重、数据开放边界
+
 ## [2026-12-23] ingest | 通读 Nav2Manip 原文与补充材料，收录 ATM 与 CANF、仿真真实执行协议和部署，挂载导航及移动操作路线
 
 ## [2026-12-23] ingest | 通读 DexGO 主文和补充材料，核对实际浏览器双手推理索引与权重，挂载接触操作路线
