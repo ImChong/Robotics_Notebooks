@@ -2,7 +2,7 @@
 type: concept
 tags: [optimal-control, trajectory-optimization, guidance, rocket-landing, aerospace]
 status: complete
-updated: 2026-11-08
+updated: 2026-12-23
 related:
   - ../methods/lossless-convexification.md
   - ../methods/successive-convexification.md
@@ -16,6 +16,8 @@ sources:
   - ../../sources/papers/szmuk_2018_scvx_6dof_free_final_time.md
   - ../../sources/papers/malyuta_2021_convex_trajectory_generation_tutorial.md
   - ../../sources/papers/gaudet_2018_drl_6dof_powered_descent.md
+  - ../../sources/papers/adversarial_landing_league_arxiv_2612_22440.md
+  - ../../sources/repos/adversarial-landing-league.md
   - ../../sources/sites/jpl_gfold_xombie_flight_tests.md
   - ../../sources/sites/spacex_reusable_booster_pages.md
   - ../../sources/sites/nasa_splice_new_shepard.md
@@ -71,7 +73,7 @@ Blackmore 等 2010 的写法（[原文归档](../../sources/papers/blackmore_201
 | 2007–2013 | 无损凸化 + G-FOLD | 引入松弛变量把非凸推力约束变成 SOCP，可证明松弛后最优解仍满足原约束；2013 年在 Masten Xombie 上实时改道飞行 | 只适用于 3-DoF 和特定约束结构（见 [无损凸化](../methods/lossless-convexification.md)） |
 | 2016 起 | 序列凸化 SCvx / PTR | 6-DoF 非线性动力学在上一轮轨迹附近线性化，迭代求解 SOCP，配虚拟控制与信赖域 | 一般无全局最优保证，需要缩放与调参（见 [序列凸化](../methods/successive-convexification.md)） |
 
-学习型方法（PPO 直接输出推力、或监督学习拟合最优轨迹）是并行的一支，推理快但缺少约束与稳定性保证（[Gaudet 等](../../sources/papers/gaudet_2018_drl_6dof_powered_descent.md)、[Sánchez-Sánchez & Izzo](../../sources/papers/sanchez_izzo_2016_dnn_optimal_landing.md)）。
+学习型方法（PPO 直接输出推力、或监督学习拟合最优轨迹）是并行的一支，推理快但缺少约束与稳定性保证（[Gaudet 等](../../sources/papers/gaudet_2018_drl_6dof_powered_descent.md)、[Sánchez-Sánchez & Izzo](../../sources/papers/sanchez_izzo_2016_dnn_optimal_landing.md)）；后续 [Adversarial Landing League](../entities/paper-adversarial-landing-league.md)（arXiv:2612.22440）通过非对称对抗联赛与精确 RCS 力矩权威度检查显著提升 6-DoF 神经策略抗协同扰动与故障的鲁棒性。
 
 ### 3. 助推器全剖面回收
 
@@ -112,6 +114,7 @@ flowchart TD
 - [轨迹优化（Trajectory Optimization）](../methods/trajectory-optimization.md)
 - [模型预测控制（MPC）](../methods/model-predictive-control.md)
 - [机器人凸松弛](../methods/convex-relaxation-robotics.md)
+- [Adversarial Landing League（种群对抗 RL 6-DoF 着陆）](../entities/paper-adversarial-landing-league.md)
 - [火箭回收控制纵深路线](../../roadmap/depth-rocket-landing.md)
 
 ## 参考来源
@@ -122,6 +125,8 @@ flowchart TD
 - [Szmuk & Açıkmeşe, 6-DoF SCvx（2018）](../../sources/papers/szmuk_2018_scvx_6dof_free_final_time.md)
 - [Malyuta 等, Convex Optimization for Trajectory Generation（2021/2022）](../../sources/papers/malyuta_2021_convex_trajectory_generation_tutorial.md)
 - [Gaudet 等, DRL 6-DoF Powered Descent（2018）](../../sources/papers/gaudet_2018_drl_6dof_powered_descent.md)
+- [Leiva-Vélez 等, Adversarial Landing League（arXiv:2612.22440, 2026）](../../sources/papers/adversarial_landing_league_arxiv_2612_22440.md)
+- [RocketNeurons/adversarial-landing-league 仓库](../../sources/repos/adversarial-landing-league.md)
 - [JPL G-FOLD × Masten Xombie 官方页面](../../sources/sites/jpl_gfold_xombie_flight_tests.md)
 - [SpaceX 官方页面：Falcon 9 / Starship 第五次试飞](../../sources/sites/spacex_reusable_booster_pages.md)
 - [NASA SPLICE × New Shepard](../../sources/sites/nasa_splice_new_shepard.md)

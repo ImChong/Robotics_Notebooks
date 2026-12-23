@@ -242,6 +242,7 @@ flowchart LR
 - [SpaceX 官方页面：Falcon 9 回收硬件与 Starship 第五次试飞](../sources/sites/spacex_reusable_booster_pages.md)
 - [Blackmore：Autonomous Precision Landing of Space Rockets](../sources/papers/blackmore_autonomous_precision_landing_space_rockets.md) — 全剖面误差收敛的思路
 - [Gaudet 等：DRL 6-DoF Powered Descent（2018）](../sources/papers/gaudet_2018_drl_6dof_powered_descent.md) 与 [Sánchez-Sánchez & Izzo（2016）](../sources/papers/sanchez_izzo_2016_dnn_optimal_landing.md)
+- [Adversarial Landing League（种群对抗 RL 6-DoF 着陆，arXiv:2612.22440）](../wiki/entities/paper-adversarial-landing-league.md) — 用不断增长的扰动对手种群与 PFSP 混合课程加固 6-DoF 神经着陆策略，在保持标称精度下显著超越域随机化（已 MIT 开源代码与 144 个权重）
 - [Gymnasium LunarLander](../sources/sites/gymnasium_lunar_lander.md) — 平面、无质量变化的入门环境
 - [PPO](../wiki/methods/ppo.md)、[域随机化](../wiki/concepts/domain-randomization.md)、[MPC vs RL](../wiki/comparisons/mpc-vs-rl.md)
 - [控制障碍函数（CBF）](../wiki/concepts/control-barrier-function.md) — 给学习策略加安全过滤层的一种做法
@@ -280,7 +281,7 @@ flowchart LR
   - [AI 竞速无人机](depth-drone-racing.md) — 同样面向有限时间/高推重比 6-DoF 敏捷飞行的 CPC 规划与 RL 端到端控制对照
 - 关联知识页：
   - [动力下降制导](../wiki/concepts/powered-descent-guidance.md) · [无损凸化](../wiki/methods/lossless-convexification.md) · [序列凸化](../wiki/methods/successive-convexification.md)
-  - [轨迹优化](../wiki/methods/trajectory-optimization.md) · [机器人凸松弛](../wiki/methods/convex-relaxation-robotics.md) · [控制建模与求解](../wiki/concepts/modeling-and-solving-for-control.md)
+  - [轨迹优化](../wiki/methods/trajectory-optimization.md) · [机器人凸松弛](../wiki/methods/convex-relaxation-robotics.md) · [控制建模与求解](../wiki/concepts/modeling-and-solving-for-control.md) · [Adversarial Landing League](../wiki/entities/paper-adversarial-landing-league.md)
 
 ## 参考来源
 
@@ -292,6 +293,7 @@ flowchart LR
 - [Malyuta 等, Convex Optimization for Trajectory Generation, 2021（arXiv）/ 2022（IEEE CSM）](../sources/papers/malyuta_2021_convex_trajectory_generation_tutorial.md)
 - [Greensite, NASA CR-820 Short Period Dynamics, 1967](../sources/papers/greensite_1967_nasa_cr820_short_period_dynamics.md)
 - [Gaudet, Linares, Furfaro, DRL for 6-DoF Planetary Powered Descent and Landing, 2018](../sources/papers/gaudet_2018_drl_6dof_powered_descent.md)
+- [Leiva-Vélez 等, Robustifying Neural Policies for Planetary Landing through Population-Based Adversarial RL, arXiv:2612.22440, 2026](../sources/papers/adversarial_landing_league_arxiv_2612_22440.md) · [官方仓库 RocketNeurons/adversarial-landing-league](../sources/repos/adversarial-landing-league.md)
 - [Sánchez-Sánchez & Izzo, Real-Time Optimal Control via DNN: Landing Problems, 2016](../sources/papers/sanchez_izzo_2016_dnn_optimal_landing.md)
 - [JPL G-FOLD × Masten Xombie 官方页面](../sources/sites/jpl_gfold_xombie_flight_tests.md) · [NASA SPLICE × New Shepard](../sources/sites/nasa_splice_new_shepard.md) · [SpaceX 官方页面](../sources/sites/spacex_reusable_booster_pages.md) · [Gymnasium LunarLander](../sources/sites/gymnasium_lunar_lander.md)
 - 开源代码：[SCPToolbox.jl](../sources/repos/scptoolbox_jl.md) · [EmbersArc/SCvx](../sources/repos/scvx_embersarc.md) · [PythonRobotics](../sources/repos/python_robotics.md)
