@@ -12,6 +12,7 @@ sources:
   - ../../sources/repos/autokernel-deepseek-v41-flash-4p4d.md
 related:
   - ../methods/ai-model-serving-inference.md
+  - ../methods/ai-model-compression.md
 ---
 
 # AutoKernel DeepSeek-V4.1-Flash-4P4D｜单机异构平台预填充与解码分离
@@ -124,6 +125,7 @@ sequenceDiagram
 ## 关联页面
 
 - [AI 模型推理与服务部署](../methods/ai-model-serving-inference.md)：从 kernel、通信、排队到服务 SLO 分段测量。
+- [AI 模型压缩与推理优化](../methods/ai-model-compression.md)：区分共享缓存、紧凑边界传输及模型量化；通过固定输入分布和配对质量测试验收推理优化，而不是将 4P4D 调度收益误当作模型压缩。
 
 ## 参考来源
 
