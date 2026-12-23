@@ -2,7 +2,7 @@
 type: method
 tags: [hand-pose, 3d-vision, manipulation, perception, video-to-control]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-23
 original:
   - ../../sources/papers/wilor_cvpr_2025.md
 related:
@@ -147,6 +147,7 @@ sequenceDiagram
 ## 与其他页面的关系
 
 - [HandRSI（arXiv:2611.22164）](../entities/paper-handrsi-recursive-self-improvement-hand-pose.md)：以 ACE-Ego-Hand 视频估计为底座，经可验证 Harness 与网络选择性蒸馏联合提升手部检测、3D 姿态与时序一致性；部分 Harness 模块调用 WiLoR 图像证据，兼有速度和许可边界。
+- [JoHan（arXiv:2610.10512）](../entities/paper-johan.md)：以全帧 DINOv3 视频特征和 WiLoR YOLO 检测框掩码为条件，联合生成 2D–3D 局部手部运动序列并经 PnP 恢复相机系位姿；HO3Dv2/v3 PA-MPJPE 均优于逐帧 WiLoR（7.4/7.0 vs 7.5/7.2 mm），开源推理 CLI 复用 WiLoR 检测器（`0=left, 1=right`）。
 
 - [FAH：快速准确的手部估计](../entities/paper-fah.md)：使用直接 2D/3D 关节及稠密点预测，再独立拟合 MANO/MHR-Hand；另提供部位、接触和因果视频/世界系能力。HOT3D FAH-L 关节 PA-MPJPE 4.31 mm，RTX 4070 Ti SUPER 上含拟合 65 FPS（不含部位与接触）。
 
