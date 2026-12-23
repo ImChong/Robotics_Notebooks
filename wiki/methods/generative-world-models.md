@@ -2,7 +2,7 @@
 type: method
 tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
-updated: 2026-12-20
+updated: 2026-12-23
 related:
   - ../entities/paper-film-world-model.md
   - ../entities/paper-vld-wam.md
@@ -539,6 +539,8 @@ sequenceDiagram
 [GaussianGPT](../entities/paper-sa-2603-26661-gaussiangpt.md)（ECCV 2026 Oral，arXiv:2603.26661）走 **VQ 离散化 + GPT 式 next-token 预测** 的 **显式 3DGS 生成** 路线：稀疏 3D CNN VQ-VAE 将 per-voxel Gaussian 压成 token 网格，固定 xyz 序列化后由带 **3D RoPE** 的因果 transformer 建模；**无条件生成、completion 与 outpainting** 共用同一 AR 采样（温度 / top-k 可控）。相对 diffusion 的 holistic refine，强调 **逐步组合** 与 **上下文编辑**；相对 [GaussianDream](../entities/paper-sa-2605-20752-gaussiandream-a-feed-forward-3d-gaussian-world-m.md) 等 **操纵 feed-forward WM**，更贴近 **Sim2Real / 仿真 splat 资产** 的内容先验。**已开源**（[`nicolasvonluetzow/GaussianGPT`](https://github.com/nicolasvonluetzow/GaussianGPT) + TUM 托管 checkpoint）。
 
 ### 三维世界生成与流式 3DGS（产业样本）
+
+[Martel](../entities/paper-martel.md) 直接生成公制体素布局，再生成高斯外观或可重光照网格。同一三维状态支持视角重访，报告评价的是生成场景和视觉编辑。
 
 部分团队将「世界模型」叙事延伸到 **持久 3D 世界** 的生成与编辑，并以 **3D Gaussian Splatting** 在 Web 或工具链中交付可漫游场景；这与上文以 **像素视频 rollout** 为中心的讨论共享「生成式环境」动机，但 **评测对象与训练目标** 往往更接近内容管线而非机器人控制回路。产业侧公开样本见 [World Labs](../entities/world-labs.md)：**[Marble](../entities/marble-world-model.md)**（2025-11 GA：文/图/视频/Chisel → 可导出 splat/mesh，模型闭源 + World API；[文档](https://docs.worldlabs.ai/)）+ **[Atlas](../entities/atlas-world-model.md)**（2026-09 omni 底座：相机可控长视频、稀疏重建、Real-to-Sim 传感器 rollout；早期访问未开源）+ [Spark](../entities/spark-3dgs-renderer.md)；同类 Web 渲染可对照 [Aholo Viewer](../entities/aholo-viewer.md)（见 [Spark vs Aholo](../comparisons/spark-vs-aholo-web-3dgs-renderers.md)）。**卫星 → 城市 3DGS** 的学术对照见 [Skyfall-GS](../entities/paper-skyfall-gs.md)（ECCV 2026：无 3D 扫描标注，IDU + 扩散精炼街区 splat）。驾驶侧的对照是 [Instant NuRec](../entities/paper-instant-nurec.md)：它 **不发明像素**，而是一次前向给出可重姿态的分层 3DGS，再交给 [NuRec](../entities/nvidia-nurec.md) / AlpaSim——论文把它放在「重建骨干」，与生成修复 / 联合世界模型互补。
 

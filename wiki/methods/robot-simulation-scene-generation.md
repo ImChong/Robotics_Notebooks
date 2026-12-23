@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, simulation, data]
 status: complete
-updated: 2026-12-14
+updated: 2026-12-23
 summary: "将布局、资产、语义和任务约束编译为可重置、可执行、可复核的仿真场景。"
 sources:
   - ../../sources/papers/robocasa_scene_generation_reading_arxiv_2406_02523.md
@@ -62,6 +62,8 @@ flowchart LR
 静态场景通过导入和复位测试后，可按 [3D Coding 综述](../entities/paper-3d-coding-survey.md) 的反事实思路再验一次。例如搬动柜体后，通过已声明的关节接口开关柜门，检查转轴、限位与碰撞体是否仍正确跟随。原状态的画面相似不代表编辑后的交互正确。这是可选验收步骤，不是该综述已经发布的仿真基准。
 
 ## 关联页面
+
+- [Martel：持久三维世界生成](../entities/paper-martel.md)：公制场景与可重光照网格可作为视觉资产候选，接触、物性和策略回放需另行验收。
 
 - [GrimoDex：跨本体灵巧操作的机器人使用代理](../entities/paper-grimodex.md)：区分 Bench2Dex 模拟接触与真机抓握证据。
 - [RAC-Nav：拥挤环境中的社交导航评测](../entities/paper-rac-nav.md)：验证场景时钟在代理推理等待期间是否继续。
