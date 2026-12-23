@@ -272,6 +272,7 @@ flowchart LR
 - [Real2Worlds2Real](../wiki/entities/paper-real2worlds2real.md) — 对照数字表亲多样性、有限真实示范与孪生内残差精炼，区分未见仿真场景与真机结果。
 - [Narcissus](../wiki/entities/paper-narcissus.md) — 分离快速物理和离线光学，用同一 YAM 工位的真机日志校准，再冻结控制器验收未见拼板布局。
 - [WMsysID](../wiki/entities/paper-wmsysid.md) — 用独立的 MK1 真机日志拟合动力学参数，按辨识不确定度筛选需要调整的 DR 范围，再回仿真微调策略。
+- [ShadowMimic](../wiki/entities/paper-shadowmimic.md) — 复用冻结 44 维本体预测器 $F_0$，从 50 Hz 机载日志无 rollout 盲辨识 147 参数等效执行器映射，并用 1-bit 组别位混合名义域做离线 R2S 重训（`PoirotJin/ShadowMimic` MIT 源码已开源）。
 - [General Instinct UMI2Sim2Real](../wiki/entities/general-instinct-umi2sim2real.md) — 用 UMI 留出示范的终态匹配验收物理工位，再训练特权教师并蒸馏。
 - [TensorOrbit](../wiki/entities/tensororbit.md) — 不先重建显式孪生；用动作条件预测迭代控制程序，并把真机成功率与建场、学习和执行耗时分开核对。
 - [仿真评测基础设施](../wiki/concepts/simulation-evaluation-infrastructure.md) · [Sim vs Real 评测 gap](../wiki/concepts/sim-vs-real-eval-gap.md) — real-to-sim 评测的方法与口径

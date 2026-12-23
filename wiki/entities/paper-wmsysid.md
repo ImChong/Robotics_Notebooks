@@ -123,6 +123,7 @@ sequenceDiagram
 
 - [系统辨识](../concepts/system-identification.md)：区分参数拟合、可辨识性及观测噪声。
 - [关节系统辨识实验设计](../methods/sim2real-joint-sysid-experiment-design.md)：设计能区分参数影响的激励。
+- [ShadowMimic](paper-shadowmimic.md)：同样复用冻结世界模型做日志辨识，但拆分为 50 Hz 在线延迟补偿与离线等效执行器 R2S 重训，且不改动部署期 actor 输入。
 - [Sim2Real 纵深路线](../../roadmap/depth-sim2real.md)：Stage 5 的真机适应。
 - [Real2Sim 纵深路线](../../roadmap/depth-real2sim.md)：Stage 4 的日志校准与回训。
 
