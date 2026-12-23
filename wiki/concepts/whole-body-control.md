@@ -2,7 +2,7 @@
 type: concept
 tags: [control, wbc, humanoid, optimization]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-23
 related:
   - ../entities/cartwheel-control.md
   - ../entities/paper-throwing-tight-spiral-football.md
@@ -228,6 +228,8 @@ print("joint acceleration command:", qdd_star)
 
 - [刚-软混合链路人形机器人建模与控制（arXiv:2610.15073）](../entities/paper-rigid-soft-hybrid-link-humanoid.md) — PCS 柔性体建模、逆运动学与主动柔顺优化。
 ## 关联页面
+
+- [Floating-Base Distillation：训练期无腿模型加速上层技能](../entities/paper-floating-base-distillation.md) — 保留冻结 WBC 的接口与负载响应，训练时以浮动基仿真替换完整本体，评测再换回原 WBC。
 
 - [具身三层控制架构](./embodied-three-layer-control-architecture.md) — WBC 在「小脑层」与 VLA 大脑、反射安全链的分工
 - [具身智能高频面试题库](../entities/embodied-interview-qa.md) — 卷六腿足 / WBC / 遥操作面试速查
