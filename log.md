@@ -613,6 +613,12 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-23] ingest | 通读 Nav2Manip 原文与补充材料，收录 ATM 与 CANF、仿真真实执行协议和部署，挂载导航及移动操作路线
+
+## [2026-12-23] ingest | 通读 DexGO 主文和补充材料，核对实际浏览器双手推理索引与权重，挂载接触操作路线
+
+## [2026-12-23] ingest | sources/papers/lagrange.md — 收录异构 GPU 仿真的拓扑编译、接触池隔离与容量评测，核对公开源码及外部资产依赖
+
 ## [2026-12-23] ingest | sources/papers/ura-humanoid-arxiv-2612-29055.md — 复核 URA v2 的真机舞蹈误差、采集与更新预算，归档仅供展示的公开仓库并串联系统辨识与适配路线
 
 ## [2026-12-23] ingest | sources/blogs/darkchem.md — 收录 DarkChem 与上海交大 OCSR 服务，提炼文献结构化提取与分层评测，核查邀请码与公开制品范围
