@@ -225,6 +225,9 @@ sequenceDiagram
 
 ## 关联
 
+- [CoLM](./paper-colm-humanoid.md) — 接触引导重定向、交互场与生成/跟踪监督的后续比较。
+- [SIMON](./paper-simon-agentic-humanoid.md) — 编码代理借助物理验证修订参考，并考察重定向后的实际执行。
+
 - 同族工程与数据：[holosoma](./holosoma.md)、[OmniRetarget 数据集](./omniretarget-dataset.md)
 - 下游与对照：[PHP](./paper-hrl-stack-22-perceptive-humanoid-parkour.md)、[HOI-Retarget](./paper-hoi-retarget.md)、[UMR](./paper-umr-unified-motion-retargeting.md)
 - 问题域：[Motion Retargeting](../concepts/motion-retargeting.md)、[Loco-Manipulation](../tasks/loco-manipulation.md)

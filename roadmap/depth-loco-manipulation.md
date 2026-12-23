@@ -185,6 +185,9 @@ flowchart LR
 - 逐项消融：去掉预训练先验、去掉残差、去掉物体观测，记录哪个环节掉点最狠
 
 ### 推荐读什么
+
+- [SIMON](../wiki/entities/paper-simon-agentic-humanoid.md) — 以冻结全身跟踪器为物理验证器的代码式全身运动合成；原文与附录A–K已经通读。
+- [CoLM](../wiki/entities/paper-colm-humanoid.md) — 对物体姿态施加条件并以共享交互场跟踪参考；逐条训练策略，不是单一通用控制器。
 - [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md)
 - [ResMimic](../wiki/entities/paper-resmimic.md) 与 [VisualMimic](../wiki/entities/paper-notebook-visualmimic.md)
 - [FACET](../wiki/entities/facet-impedance.md) — 用虚拟阻抗目标训练柔顺移动，区分四足实机和移动操作仿真设置。
