@@ -249,26 +249,201 @@ flowchart LR
 - [CoVer-VLA](../wiki/entities/paper-agentic-2602-12281.md) 与 [VERITAS：视觉验证器驱动 Best-of-N 引导](../wiki/entities/paper-agentic-2606-18247.md) — 用对齐验证器与静态像素路径点在推理期筛选并回收成功轨迹。
 - [Reflective Test-Time Planning](../wiki/entities/paper-agentic-2602-21198.md) — 行动前多候选内部反思打分 + 行动后里程碑事后回溯的双环测试时纠错。
 - [Physical Agentic Loop：看门狗监控抓取状态](../wiki/entities/paper-agentic-2604-07395.md) — 用 Watchdog 将夹爪遥测抽象为离散执行状态并驱动有界恢复与澄清。
-- [Dream2Fix：反事实…14971 tokens truncated…on.md) |
-| Stage 2 | 经典导航栈 | [Navigation2（Nav2）](../wiki/entities/navigation2.md) |
-| Stage 3 | 学习型导航 | [分层四足导航栈](../wiki/concepts/hierarchical-quadruped-navigation-stack.md) |
-| Stage 4 | VLN 主线 | [视觉–语言导航（VLN）](../wiki/tasks/vision-language-navigation.md) |
-| Stage 5 | 进阶方向 | [3D-IC](../wiki/entities/paper-3d-ic-joint-navigation-manipulation-planning.md) |
+- [Dream2Fix：反事实失败视频合成恢复策略](../wiki/entities/paper-agentic-2603-13528.md) — 用动作条件世界模型对成功演示注入扰动生成失败恢复样本与四维筛选。
+- [EviPilot](../wiki/entities/paper-evipilot.md) 与 [Innata-0](../wiki/entities/paper-innata-0.md) — 分别示范证据驱动工具取证执行与世界预测三塔协同任务监控恢复。
+
+**二、具身持久记忆与时空状态追踪**
+- [Agent 记忆与 Dreaming](../wiki/concepts/agent-memory-and-dreaming.md) — 拆解「当场写笔记」与「后台 dreaming 整理（纠错、结构化提升、补缺口）」的记忆设计原则。
+- [PhysMem：三层科学记忆测试时推理](../wiki/entities/paper-agentic-2602-20323.md) — 共鸣门控筛选意外经验、符号聚类生成假设、动作级归因验证后升格，防止过时经验污染长期记忆。
+- [RoboLiveMem：持续运行世界中的机器人记忆评测](../wiki/entities/paper-robolivemem.md) 与 [RoboMemArena：部分可观测长程记忆基准](../wiki/entities/paper-agentic-2605-10921.md) — 严格区分推理延迟、观测过时与隐状态遗忘三类记忆失效。
+- [EmbodiedBrain（三维俯视记忆）](../wiki/entities/paper-embodiedbrain-3d-visual-harness.md)、[EventVLA（事件关键帧证据记忆）](../wiki/entities/paper-eventvla-visual-evidence-memory.md)、[RoboStream（4D 因果时空图）](../wiki/entities/paper-agentic-2603-12939.md) 与 [EmbodiedLGR（轻量语义空间记忆图）](../wiki/entities/paper-agentic-2604-18271.md) — 解决非马尔可夫遮挡、身份持久追踪与低延迟边缘检索。
+- [SnowBall（Robots Should Not Start Over）](../wiki/entities/paper-snowball-robots-should-not-start-over.md) — 蚂蚁灵波：冻结执行 VLM，由独立记忆智能体把操作历史整理成带适用条件、反例与出处的经验库（`robbyant-research/Agentic-SnowBall` 已开源）。
+- [VLX-Decide：数字与物理多模态智能体的系统一决策与核验模型](../wiki/entities/paper-vlx-decide.md) — 将选项、二元验证与序数判断统一为候选决策问题，为执行期快速校验提供轻量化决策模块（`om-ai-lab/VLX-Decide` 已开源）。
+
+**三、不确定性求助与物理安全护栏**
+- [Lean 4 语言与定理证明器](../wiki/entities/lean4.md)及 [LEAP](../wiki/entities/paper-leap-lean-as-policy.md) — 区分手写动作契约、数值候选、形式证据和硬件侧监护；先从最小离散不变量练习。
+- [UPS（When to Act, Ask, or Learn）](../wiki/entities/paper-agentic-2602-22474.md) — 结合世界模型推演与共形预测校准，区分「指令语义歧义（Ask）」与「底层策略能力不足（Learn）」。
+- [CORE：开放世界在线上下文安全推理与概率 CBF](../wiki/entities/paper-agentic-2602-19983.md) — 无需先验地图即可从视觉观测实时构造安全集合并约束执行。
+- [SafeGate：执行前安全门控与 Z3 任务安全契约](../wiki/entities/paper-agentic-2604-05427.md) — 融合 ISO 标准前向门控与静态 SMT 验证 + 运行时监控守卫。
+- [VASO：模型检测反例驱动可形式化验证技能](../wiki/entities/paper-agentic-2606-05395.md) 与 [AgentRob：MCP 联网机器人劫持与安全边界](../wiki/entities/paper-agentic-2602-13591.md) — 覆盖时序逻辑合规验证与联网外部指令防越狱风险。
+
+### 学完输出什么
+- 带「独立物理 Verifier + 限额异常恢复 + 并发安全看门狗」的鲁棒执行框架。
+- 一份《实时记忆与安全故障演练记录》：验证过时观测拦截、取消停机与未知风险拒止均按契约触发。
+
+---
+
+## Stage 4 后训练、环境自举与真机闭环进化
+
+**冻结通用模型终有上限：下一跃迁是让模型在仿真里通过海量交互学会“原生使用机器人”，让智能体自己搭建带物理校准的训练环境与奖励，并建立带 held-out 验证锚的真机经验回流闭环。**
+
+### 前置知识
+- Stage 3 内容
+- 了解 PPO / GRPO / SFT 等微调流程及基本仿真运行经验（如 MuJoCo / Isaac Lab）
+
+### 核心问题
+- 什么是 **Robot-Use RL**（如 PEAR、HARBOR）？如何不靠海量人类遥操作示范，仅凭仿真中的可验证二值/进度奖励，训练推理模型原生调用末端位姿与感知工具？
+- 大模型微调与小模型蒸馏怎么配合（如 GPT-5.4 在 Harness 采轨迹蒸馏 Qwen-4B 的 Guava、或 27B→4B 的 Neso）？
+- 如何用编码智能体自动完成 **Real2Sim 建场 → 物理沉降与碰撞校验 → 写奖励函数（Eureka/RDA）→ 全生命周期数据治理（RoboLineage）**？
+- 当引入真机自改进（**ENPIRE / RoboEvo² / π\*₀.₆**）时，如何严格区分 **单次适应（Adaptation） / 跨轮经验留存（Continual Improvement） / 递归自我改进（RSI）**，并用物理自动复位与 held-out 回归门防止过拟合与性能退化？
+
+### 推荐做什么
+- 选一条开源训练入口深入源码与实验配置：如 [PEAR](../wiki/entities/paper-pear-robot-use-rl.md)（原生机器人使用 RL）、[HARBOR](../wiki/entities/paper-harbor.md)（RL 自动化 harness）或 [ENPIRE](../wiki/methods/enpire.md)（真机策略自改进）。
+- 在仿真中跑通一次「Agent 自动生成或修改环境/奖励代码 → 训练或筛选策略 → 独立 held-out 种子对比」闭环，确认增益可留存且旧任务不退化。
+
+### 推荐读什么
+
+**一、原生机器人使用 RL 与蒸馏**
+- [PEAR（Post-training Engine for Agentic Robotics）](../wiki/entities/paper-pear-robot-use-rl.md) — 用纯仿真二值成功奖励训练推理模型多轮看图并决策末端位姿（无机器人示范轨迹），官方训练/部署代码与权重已公开。
+- [RoboHarness-RL](../wiki/entities/paper-roboharness-rl.md) 与 [Neso](../wiki/entities/paper-neso.md) — 分别优化 LiteHarness 工具调用策略与将 27B 闭环操作 RL 成果蒸馏到 4B 边缘模型。
+- [AgentGarten：可执行世界与文本经验传承](../wiki/entities/paper-agentgarten.md) — 引擎维护规则，神经渲染给出视觉观察，预训练智能体每轮撰写经验；这是不更新智能体权重的对照路径，完整交互环境待发布。
+- [HARBOR：智能体机器人强化学习自动化框架](../wiki/entities/paper-harbor.md) — 把环境搭建、奖励设计、域随机化与 RL 调参组织成带关卡和持久工件的 Harness 工程。
+- [Guava：经共享语义 Harness 将前沿 VLM 蒸馏到 4B 模型](../wiki/entities/paper-guava-harness.md) — 采成功及扰动恢复轨迹 SFT 蒸馏，在保持语义鲁棒的同时把推理降到端侧可运行规模。
+- [RoMA：批量构造可验证仿真环境后训练 VLM 策略](../wiki/entities/paper-roma-vlm-policy.md) 与 [VLAs-as-Tools（TAPT 工具对齐后训练）](../wiki/entities/paper-agentic-2605-13119.md) — 打通「环境供给」与「VLA 带进度反馈工具化」的协同微调。
+- [Phycoder：高效强化学习训练原生机器人使用模型](../wiki/entities/paper-phycoder.md) — 清华/Manifold AI 等：用高效 RL 后训练原生机器人物理编程模型（arXiv:2612.15470）。
+- [PAT：在本地编排闭环中自举动作策略](../wiki/entities/paper-pat-local-physical-agent.md) — 让 VLA 在编排器实际产生的子目标与状态分布下持续自举训练，消除编排与底层策略分布错配。
+
+**二、智能体驱动的仿真场景、奖励与数据自举**
+- [Eureka：编程大模型进化式奖励函数设计](../wiki/entities/paper-eureka-llm-reward-design.md) 与 [RDA：VLM 轨迹诊断双层奖励反思](../wiki/entities/paper-agentic-2606-01672.md) — 自动化代码奖励设计与视觉失败轨迹反思闭环。
+- [RoboSimStudio](../wiki/entities/robosimstudio.md)、[SceneSmith](../wiki/entities/paper-agentic-2602-09153.md)、[SAGE](../wiki/entities/paper-agentic-2602-10116.md) 与 [SimWorld Studio](../wiki/entities/paper-agentic-2605-09423.md) — 多智能体从视频或文本自动合成带关节属性、碰撞分解与物理沉降的仿真环境与训练数据。
+- [Cléo：Robot-Dev Agent 仿真构建与蒸馏](../wiki/entities/cleo-robot-dev-agent.md) — 让编程智能体在开发阶段建仿真、生成教师示范并迭代蒸馏，让快策略而非开发智能体留在真机控制回路。
+- [Agentic Data Curation](../wiki/entities/paper-agentic-data-curation.md) — 编码智能体追踪学生 rollout 失败并反查仿真 GaP 教师节点，迭代修正演示程序、配比与训练设置（`XinyueZhuXY/agentic-data-curation` 已开源）。
+- [RoboLineage：跨策略迭代的数据生命周期治理](../wiki/entities/paper-robolineage.md) — 用 schema 验证轨迹、审阅、数据锁与复采工件治理多轮策略迭代中的数据漂移。
+- [PhysHow：把文字操作教程编译成可验证物理练习环境](../wiki/entities/paper-physhow.md) — 编码智能体将过程知识编成带物理规则与目标断言的仿真环境，经静止失败与专家成功筛查后产出训练轨迹。
+
+**三、真机经验回流与有界自改进**
+- [ENPIRE（论文实体）](../wiki/entities/paper-enpire.md)、[ENPIRE（方法页）](../wiki/methods/enpire.md) 与 [真机策略 Autoresearch Harness 搭建指南](../wiki/queries/real-robot-policy-autoresearch-harness.md) — 自动 reset/verify 环境 + 编码智能体自主迭代 BC/RL/启发式代码 + 多机并行演化闭环。
+- [RoboEvo²：Harness 与底层策略协同演化](../wiki/entities/paper-roboevo2-2611-34675.md) — 策略失败驱动代码修复，再把纠错轨迹与偏好对回流训练策略，突破单侧演化瓶颈。
+- [AdaRSI：按需递归自我改进](../wiki/entities/paper-adarsi.md) — 先修执行框架，再以小规模探针决定是否为特定子步骤新增示范和微调专用策略。
+- [SEEK（执行知识持久化改进）](../wiki/entities/paper-seek.md)、[WB-RSI（人形全身经验与世界模型规划）](../wiki/entities/paper-wb-rsi.md) 与 [EVA（虚拟到真机自改进路线框架）](../wiki/entities/paper-eva-self-improving-embodied-agents.md) — 对比改外部记忆/程序与改模型权重的演进路线。
+- [π\*₀.₆：用经验（RECAP）改进的 VLA](../wiki/entities/paper-rcl-2511-14759-0-6-a-vla-that-learns-from-experience.md) — 将自主真机经验与人工纠正转化为优势条件，实现困难任务吞吐翻倍与失败率减半。
+- [CoEvoDAgger：自改进智能体 DAgger 框架](../wiki/entities/paper-coevodagger.md) — 以可还原探索树并行试验局部修复，将失败回合闭环转化为策略迭代。
+- [GigaEvo-Robotics：从失败回合演化可复用长程技能](../wiki/entities/paper-gigaevo-robotics.md) — 编码智能体修改可执行闭环控制器并按成对比较、多样性与复用证据筛选保留。
+- [RALLY：对抗与协作改进机器人执行框架](../wiki/entities/paper-rally.md) — 第二智能体读取控制程序与轨迹主动构造易失败场景，驱动原 Harness 修订代码。
+
+### 学完输出什么
+- 一套带独立验证锚与版本回退规则的「仿真 RL / 蒸馏」或「真机经验回流」迭代脚本。
+- 一张《改动归属审计单》：清楚记录每次迭代改的是**记忆、代码程序、Harness 还是模型权重**，以及 held-out 回归结果。
+
+---
+
+## Stage 5 公平归因评测、实时边缘部署与 L3–L4 多机前沿
+
+**单次成功演示不算工程交付：最后一站把「模型 × Harness 独立归因」「Live-world 实时与端边云延迟预算」以及「多技能异步与多机协同（L3–L4）」装进可复现验收体系。**
+
+### 前置知识
+- 一条可执行的 Stage 2 分支、Stage 3 的核验与退出记录。评估后训练收益时另带 Stage 4 的训练前后版本。
+- 熟悉系统级延迟 profiling（TTFT、推理周期、网络抖动）或分布式通信框架（ROS 2 / DDS）
+
+### 核心问题
+- 为什么“不固定 Harness 比较两家大模型”或“在暂停仿真里跑 30 秒思考再动”会制造虚假繁荣？**控制变量评测协议**应如何分别隔离基础模型、Harness、工具接口、重试预算与真实墙钟时限？
+- 面对 10–100 Hz 控制需求，VLA / VLM 推理性能的 Roofline 瓶颈在哪？如何用 KV Cache 共享、云边协同切分、轻量 C++ 运行时与实时动作块拼接满足硬实时约束？
+- 从单臂 L1/L2 走向 **多技能并行（ACAP）、多机产线调度（IMR-LLM）、个性化长期人机交互（M2HRI）与科学实验（LabVLA）等 L3–L4 持续职责**，目前仍存在哪些真实阻塞？
+
+### 推荐做什么
+- 为你的 Agentic Robot 系统建立一份**五轴验收仪表盘**：① 固定 Harness 下的模型消融、② 固定模型下的 Harness 消融、③ Paused vs Live 世界实时掉分幅度、④ 成功–延迟–Token 成本三轴曲线、⑤ 异常停机与人工接管率。
+- 使用 [VLA-Perf](../wiki/entities/paper-agentic-2602-18397.md) 或同类 Roofline/延迟剖析方法，测出你目标硬件上的真实推理耗时分布。
+
+<a id="lab-d29"></a>
+
+### 固定技能的取放任务怎样验收
+
+沿用 [M12 取放与恢复](motion-control.md#module-m12)，固定感知、规划器、技能版本、布局与总时限。一组在技能返回结束后核验并退出，另一组在核验失败且允许重试时重新定位，最多重试一次。两组使用相同的最终物理判据与安全保护。每个种子成对复跑，不可重置失败现场后再记恢复成功。
+
+| 注入点 | 核验与动作 | 单列失败 |
+|---|---|---|
+| 抓取返回成功但物体仍在桌上 | 用夹持与物体相对位姿复查，安全条件满足后再抓 | 判为已抓稳、携空移动 |
+| 放下时目标区被遮挡 | 暂记未知，重新观测物体身份、释放和目标区占用，证据不足就退出 | 用接口返回值替代物理证据、重复投放 |
+| 动作过期或保护接管 | 撤销旧动作，等待新授权，禁止自动重试 | 旧指令生效、越权恢复 |
+
+**T3 验收**　提交每次调用、观测时刻、核验结果、重试和退出原因。最终成功率以全部回合为分母，超时和中止保留。恢复率以首次失败且允许重试的回合为分母，零样本记为不适用。用仿真真值独立统计误报成功数、重复动作数与总耗时 P95。即使成功率上升，出现一次越权动作也要判保护失败。再到[具身测评](depth-embodied-eval.md#lab-d27)复核同预算归因。
+
+### 推荐读什么
+
+- [Anthropic FDE 智能体交付手册](../wiki/entities/anthropic-fde-agent-playbook.md)：用书面验收、影子运行与上线签署组织交付证据；这是企业软件流程参考，不替代本阶段的真机安全与实时评测。
+
+**一、公平归因评测与高保真基准**
+- [BehR：文本世界模型的行为一致性](../wiki/entities/paper-behr-text-world-models.md) — 用原环境与世界模型动作回放的逐任务交集识别被总成功率掩盖的偏差，作为软件评测协议参考。
+- [Embodied Agent Benchmarking · 具身智能体评测方法](../wiki/methods/embodied-agent-benchmarking.md) 与 [AI Agent 评测](../wiki/concepts/ai-agent-evaluation.md) — 制定固定任务回归、真机盲测与防 grader 泄漏/过拟合的评估规范。
+- [Embodied Studio](../wiki/entities/paper-embodied-studio.md) — 以独立 Critic 生成、验收和冻结可编辑任务包，RoboCha-40 测试动态、精度和协同；推理期间暂停物理。
+- [VABAR：变体自动化可复现仿真基准](../wiki/entities/paper-vabar-variational-automation-benchmark.md) — 6 类产线操作任务 × 2 档难度 × 33 项技能，带四类失败归因与人工图 vs 自动生成图严格对照。
+- [RoboLab（通用策略高保真评测）](../wiki/entities/robolab.md) 与 [KinDER（运动学与动力学物理推理基准）](../wiki/entities/paper-agentic-2604-25788.md) — 分别补足高保真真机排名一致性（Spearman ρ=0.94）与物理推理/TAMP/FM 横向标尺。
+- [Agentic AI for Robot Control: Flexible but still Fragile](../wiki/entities/paper-agentic-2602-13081.md) — 真实揭露基于强推理模型构建跨平台控制代理的「一天快速迁移灵活性」与「长程任务脆弱性」。
+- [EmbodiedExploreGym](../wiki/entities/paper-embodied-explore-gym.md)、[DTU-Bench（中途改指令评测）](../wiki/entities/paper-dtu-bench.md)、[RoboEscape（可验证多房间逃生室）](../wiki/entities/paper-roboescape.md) 与 [PAW-GEN-10 真机评测](../wiki/entities/paw-reality-check.md) — 覆盖主动探索、动态切目标、长程逻辑与真机同布局配对评测。
+- [Robot Daily Exam：机器人连续工作与自我改进评测](../wiki/entities/paper-robot-daily-exam.md) — 在持续变化的仿真工作场所连续十天评测记忆、反馈学习与技能复用。
+
+**二、实时约束与端边云推理基础设施**
+- [VLA-Perf：基于 Roofline 模型的 VLA 推理性能分析](../wiki/entities/paper-agentic-2602-18397.md) — 量化模型规模、长上下文、动作块与云边网速对 10–100 Hz 实时闭环的影响。
+- [OxyGen（多任务并行 KV Cache 管理）](../wiki/entities/paper-agentic-2603-14371.md)、[RoboECC（云边协同切分部署）](../wiki/entities/paper-agentic-2603-20711.md) 与 [vla.cpp（零 PyTorch 统一 C++ 运行时）](../wiki/entities/paper-agentic-2606-08094.md) — 打通边缘 Jetson/Orin 部署与多任务吞吐优化。
+- [Real-Time Execution of Action Chunking Flow Policies（RTC）](../wiki/entities/paper-real-time-chunking.md) — 解决异步推理窗口下的动作块无缝衔接，避免低层执行卡顿。
+- [PAI-Router：面向通用物理 AI 的模型即服务路由平台](../wiki/entities/paper-pai-router.md) — 上海人工智能实验室提出传感器观测与动作接口协商及第三方模型路由服务架构。
+
+**三、并行控制组、多机协作与 L3–L4 应用前沿**
+- [ACAP：单机多编码智能体异步并行调度](../wiki/entities/paper-acap.md) — 按物理空间与任务依赖协调同一机器人上的多个并行技能并安全回收控制权。
+- [分层 LLM 多机器人任务规划（TextGrad + PDDL）](../wiki/entities/paper-agentic-2602-21670.md) 与 [IMR-LLM：工业多机器人无冲突调度与程序生成](../wiki/entities/paper-agentic-2603-02669.md) — 从单机走向多臂产线协同规划与代码生成。
+- [M2HRI：带人格与长期记忆的多模态人机交互](../wiki/entities/paper-agentic-2604-11975.md) 与 [LabVLA：科学实验室自动化操作](../wiki/entities/paper-agentic-2606-13578.md) — 探索向长期社会协作与专业实验自动化角色（L3–L4）延伸的系统实践。
+
+### 学完输出什么
+- 一份可交给工程与评审团队的《Agentic Robot 系统上线验收单》，涵盖模型/Harness 消融归因、Live-world 实时成功率、安全中止实测与延迟/成本预算边界。
+
+---
+
+## 领域里程碑编年史
+
+| 年份 | 代表事件 / 论文 | 核心技术突破 |
+|---|---|---|
+| **2022** | **[SayCan](../wiki/entities/paper-saycan.md)**（04 月） & **[Code as Policies](../wiki/entities/paper-pai-2209-07753-codeaspolicies.md)**（09 月） | 分别确立「LLM 语义打分 × 物理可行性筛选固定技能」与「LLM 递归编译可调用感知/控制 API 的 Python 策略程序」两条源头范式 |
+| **2023–2024** | **REFLECT / Safety Chip / VoxPoser / ReKep** | 引入执行失败总结与修正、LTL 安全护栏、3D 可组合值图与时空关键点约束，补全早期开环生成的空间几何与安全缺失 |
+| **2025** | **[Hi Robot](../wiki/entities/paper-hi-robot.md) / π₀.₅ / [RTC](../wiki/entities/paper-real-time-chunking.md) / RoboSafe** | 形成「高层 VLM 理解纠正 + 低层流匹配 VLA 连续控制 + 异步动作块衔接」双系统雏形，并推进可执行安全逻辑门控 |
+| **2026** | **[Towards](../wiki/entities/paper-towards-agentic-robots-survey.md) & [Envisioning Agentic Robotics](../wiki/entities/paper-envisioning-agentic-robotics.md)、[GaP](../wiki/entities/paper-gap-graph-as-policy.md)、[AMP1](../wiki/entities/paper-apple-amp1.md)、[Harness VLA](../wiki/entities/paper-harness-vla.md)、[PEAR](../wiki/entities/paper-pear-robot-use-rl.md)、[ENPIRE](../wiki/methods/enpire.md)、[VABAR](../wiki/entities/paper-vabar-variational-automation-benchmark.md)** | Embodied S2 / Harness 正式从隐性工程胶水独立成研究一等公民：分化出在线编程、冻结 VLA 编排、离线计算图三分支，并落地纯仿真 Robot-Use RL、真机自改进与 VA 可复现基准 |
+
+---
+
+## 常见高频翻车点排障清单
+
+| 故障症状 | 最可能根因 | 对症排查入口 |
+|---|---|---|
+| API 返回成功但桌面上东西没抓到，系统却继续下一步 | 把「工具调用返回」当成「物理效果达成」，缺少独立状态核验 | 对照 [Envisioning 四层核查](../wiki/entities/paper-envisioning-agentic-robotics.md) 与 [Robot Agent Harness](../wiki/methods/robot-agent-harness.md) 补齐独立 Verifier |
+| 仿真里成功率很高，一上真实连续世界就撞停或抓空 | 在 **Paused-world** 下忽略了数秒至数分钟的 LLM 推理时延与观测过期 | 核对 [RoboLiveMem](../wiki/entities/paper-robolivemem.md)、[VoLo](../wiki/entities/paper-agentic-2606-07723.md) 异步监控与 [VLA-Perf](../wiki/entities/paper-agentic-2602-18397.md) 时延预算 |
+| 换了基座模型或换了团队就宣称模型强很多，但复现对不上 | 未固定 Harness、技能库、视觉视角、重试配额与墙钟预算做单变量消融 | 按 [Towards §8.1 评测协议](../wiki/entities/paper-towards-agentic-robots-survey.md) 与 [Embodied Agent Benchmarking](../wiki/methods/embodied-agent-benchmarking.md) 锁死控制变量 |
+| 打断当前任务改新目标时，机械臂残留上一条轨迹发生碰撞 | 发出 `cancel` 后未等待底层确认停机与状态稳定就下发下一条规划 | 参考 [Envisioning 取消停机原则](../wiki/entities/paper-envisioning-agentic-robotics.md) 与 [SafeGate](../wiki/entities/paper-agentic-2604-05427.md) 并发事件守卫 |
+| 写了一圈执行日志并加了记忆库，却发现复杂失败怎么都修不好 | 只有逐帧数值日志，缺少**技能语义边界反馈与物体相对几何关系** | 参考 [631 配置对照研究](../wiki/entities/paper-agentic-robotics-controlled-study.md) 改按技能节点汇报相对位姿与因果失败位置 |
+| 把“写入几条反思笔记 / 调通几个 prompt”当成实现了通用自进化 | 混淆记忆留存、有界程序修复与可迁移的策略/元改进 | 用 [LoEI](../wiki/entities/paper-levels-of-embodied-intelligence.md) 与 [RSI 纵深 Stage 0](depth-rsi.md) 的四层门禁与 held-out 集重新验收 |
+
+---
+
+## 快速入口汇总
+
+| 阶段 | 核心问题 | 知识页入口 |
+|---|---|---|
+| Stage 0 | Embodied S2、四域十七类与 VA 边界 | [Envisioning Agentic Robotics](../wiki/entities/paper-envisioning-agentic-robotics.md) · [Towards Agentic Robots](../wiki/entities/paper-towards-agentic-robots-survey.md) · [变体自动化](../wiki/concepts/variational-automation.md) |
+| Stage 1 | 技能契约、SayCan/CaP 基因与接口选择 | [Robot Agent Harness](../wiki/methods/robot-agent-harness.md) · [SayCan](../wiki/entities/paper-saycan.md) · [Code as Policies](../wiki/entities/paper-pai-2209-07753-codeaspolicies.md) |
+| Stage 2 | 2A 在线编程 / 2B VLA 编排 / 2C 离线计算图 | [AMP1](../wiki/entities/paper-apple-amp1.md) · [Harness VLA](../wiki/entities/paper-harness-vla.md) · [GaP](../wiki/entities/paper-gap-graph-as-policy.md) · [ASPIRE](../wiki/methods/aspire.md) |
+| Stage 3 | 因果归因、持久记忆、求援与安全护栏 | [对照研究 (631 配置)](../wiki/entities/paper-agentic-robotics-controlled-study.md) · [PhysMem](../wiki/entities/paper-agentic-2602-20323.md) · [SafeGate](../wiki/entities/paper-agentic-2604-05427.md) |
+| Stage 4 | 原生 Robot-Use RL、造环境与真机自改进 | [PEAR](../wiki/entities/paper-pear-robot-use-rl.md) · [HARBOR](../wiki/entities/paper-harbor.md) · [ENPIRE](../wiki/methods/enpire.md) · [RoboSimStudio](../wiki/entities/robosimstudio.md) |
+| Stage 5 | 公平归因评测、实时推理与 L3–L4 多机前沿 | [VABAR](../wiki/entities/paper-vabar-variational-automation-benchmark.md) · [VLA-Perf](../wiki/entities/paper-agentic-2602-18397.md) · [ACAP](../wiki/entities/paper-acap.md) |
+
+---
 
 ## 和其他页面的关系
 
 - 完整成长路线参考：[主路线：运动控制 → 物理智能全栈成长路线](motion-control.md)
-- 相关纵深路线（按主题邻近，完整目录见 [路线总览](motion-control.md#depth-optional-index)）：
-  - [感知越障](depth-perceptive-locomotion.md) — 腿式平台上「往哪迈」与「往哪走」的交界
-  - [VLA](depth-vla.md) — 导航 VLA / VLN 的模型侧展开
-  - [Loco-Manipulation](depth-loco-manipulation.md) — 到点之后还要动手
-  - [WAM](depth-wam.md) — 出动作前预知场景如何变
-  - [AI 竞速赛车](depth-car-racing.md) — 赛道化极端抓地/漂移控制与轮胎摩擦极限展开
-  - [AI 竞速无人机](depth-drone-racing.md) — 高速机载视觉门框估计与 5g 级三维时间最优穿障展开
+- 相关纵深路线（完整目录见[路线总览](motion-control.md#depth-optional-index)）：
+  - [视觉-语言-动作模型（VLA）](depth-vla.md) — 负责作为 S1 核心执行器的端到端语义动作策略（本路线负责上层调度与恢复）
+  - [世界-动作模型（WAM）](depth-wam.md) — 负责动作与世界演化的前向联合预测（可为智能体提供反事实推演与校验）
+  - [递归自我改进（RSI）](depth-rsi.md) — 与 Stage 4 真机/Harness 自改进闭环衔接的元改进方法谱系
+  - [具身测评（Embodied Evaluation）](depth-embodied-eval.md) — 通用仿真/真机评测基础设施与防作弊协议底座
+  - [真实到仿真（Real2Sim）](depth-real2sim.md) — 为 Stage 4 智能体造环境与离线排练提供三维重建与物性孪生支撑
+  - [安全控制（Safe Control）](depth-safe-control.md) — CLF / CBF / Safe RL 为 Stage 3 并发安全守卫提供可证明底层约束
+  - [双/多机器人协作（Multi-Robot Collaboration）](depth-multi-robot-collaboration.md) — 与 Stage 5 多智能体产线协同规划及车队安全部署汇合
+
+---
 
 ## 参考来源
 
-- [导航·SLAM·自动驾驶开源栈总览](../wiki/overview/navigation-slam-autonomy-stack.md) 与 [VLN 10 篇论文技术地图](../wiki/overview/vln-10-papers-technology-map.md)
-- "On the Representation and Estimation of Spatial Uncertainty" (Smith & Cheeseman, 1986) — 概率 SLAM 起点
-- "Vision-and-Language Navigation: Interpreting Visually-Grounded Navigation Instructions in Real Environments" (Anderson et al., 2018) — R2R 任务确立
-- "NaVILA: Legged Robot Vision-Language-Action Model for Navigation" (2024) — 腿式导航 VLA 代表
+- [Envisioning Agentic Robotics 论文全文归档](../sources/papers/envisioning_agentic_robotics_arxiv_2611_18359.md) · [项目页归档](../sources/sites/envisioning-agentic-robotics-roadmap.md) — Grid Robotics, arXiv:2611.18359
+- [Towards Agentic Robots 综述全文归档](../sources/papers/towards_agentic_robots_arxiv_2610_20442.md) · [Awesome Agentic Robots 330 条索引](../sources/repos/awesome-agentic-robots-survey-index.md) — Qin et al., arXiv:2610.20442
+- [SayCan 全文归档](../sources/papers/saycan_arxiv_2204_01691.md) — Ahn et al., arXiv:2204.01691
+- [Code as Policies 全文与源码核对归档](../sources/papers/code_as_policies_arxiv_2209_07753.md) — Liang et al., arXiv:2209.07753
+- [GaP 原文通读与实现复核](../sources/papers/gap_arxiv_2607_05369_full_reading_2026_11_15.md) · [VABAR 全文归档](../sources/papers/vabar_arxiv_2611_06881.md)
+- [Apple AMP1 全文归档](../sources/papers/apple_amp1_arxiv_2611_09892.md) · [Harness VLA 全文归档](../sources/papers/harness_vla_arxiv_2607_08448_full_reading_2026_11_15.md) · [PEAR 全文归档](../sources/papers/pear_robot_use_rl_mit_2026.md)
