@@ -108,6 +108,7 @@ flowchart LR
 - [DualWM](../wiki/entities/paper-dualwm.md) — 同一网络先出特征供规划，按需继续生成视频；区分它与直接输出动作的 WAM。
 - [Pelican-Sim 2.0](../wiki/entities/paper-pelican-sim-2-0.md) — 区分可组合视觉条件的视频仿真与直接输出控制的策略。
 - [Generative World Models](../wiki/methods/generative-world-models.md) · [Model-Based RL](../wiki/methods/model-based-rl.md)
+- [Learning to Drive from a World Model](../wiki/entities/paper-sa-2504-19077-learning-to-drive-from-a-world-model.md) · [openpilot 1.0](../wiki/entities/commaai-openpilot.md) — 离线训练世界模型与在线因果策略分离；开环预测、闭环仿真、真实 L2 使用分别评价。
 - [机器人世界模型训练闭环 taxonomy](../wiki/overview/robot-world-models-training-loop-taxonomy.md)
 - [2026 开源世界模型 11 项技术对照](../wiki/comparisons/open-source-world-models-11-2026.md) — Stage 1 的横向选型入口；区分可玩视频、可执行引擎、3D 世界资产与 latent 想象模型，避免把视觉生成当作物理控制。
 - [V-JEPA 2 / 2-AC](../wiki/entities/paper-vjepa2.md) — 视频表征预训练、机器人动作条件后训练与图像目标 CEM 规划的分阶段基座；不是仅凭视频预训练即可直接控制机器人。
