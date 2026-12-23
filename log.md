@@ -613,6 +613,8 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-23] ingest | sources/papers/graphlora_arxiv_2606_07526.md — 收录 GraphLoRA（ACL 2026 Findings，LLMRec 结构感知低秩适配），消歧 arXiv:2409.16670，核对官方源码并记录 README 层号写反、硬编码路径与 MyLinear 漏乘 scaling 等差异；无匹配机器人纵深路线未挂载
+
 ## [2026-12-23] ingest | INTACT-Zero
 - 通读官方项目页与展示站点核心源码，新增独立详情、原始归档与 INTACT 回链、Sim2Real 纵深路线。区分三任务联合实录和单独的 Luna V3 演示，不将网站仓库写成已开源策略实现。
 
