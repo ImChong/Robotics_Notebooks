@@ -106,7 +106,6 @@ flowchart LR
 - [Webots 的 ROS 2 闭环接入](../wiki/entities/webots.md) — 用差速小车逐层核对马达单位、消息类型、TF 与仿真时钟；连接口不等于对齐物理。
 - [System Identification](../wiki/concepts/system-identification.md)
 - [MuJoCo SysID（官方系统辨识工具箱）](../wiki/entities/mujoco-sysid.md) — Stage 1 动力学对齐实操入口：真机日志 + MjSpec + 有界最小二乘，检查惯量/阻尼/摩擦拟合与可辨识性
-- [URA 真机适配](../wiki/entities/paper-ura-humanoid.md) — 用目标机日志校准预训练世界模型，再在模型内更新动作跟踪器；与重调物理仿真器的方案对照。
 - [Implicit / Explicit 执行器建模](../wiki/concepts/implicit-explicit-actuator-modeling.md) · [Armature 建模](../wiki/concepts/armature-modeling.md)
 - [Actuator Network](../wiki/methods/actuator-network.md) — 数据驱动执行器模型
 - [MotorFit：BAM 数据采集、辨识与验证工具](../wiki/entities/motorfit.md) — Stage 1 实机记录 → 留出集评估 → MuJoCo/Newton/mjlab 单摆回放（仅 M1 torque-MIT 单摆，不等于整机模型）
@@ -266,6 +265,7 @@ python3 examples/roadmap/run.py --replay runs/roadmap/failure.json
 - 关键词：[真机安全 RL 微调](../wiki/concepts/safe-real-world-rl-fine-tuning.md)、[ASRC（有限真机异步仿真—实机同策略训练）](../wiki/entities/paper-asrc-sim-real-cotraining.md)（清华/华为，arXiv:2612.16584）、[SLowRL](../wiki/entities/paper-slowrl-safe-lora-locomotion-sim2real.md)、[FADA](../wiki/entities/paper-fada-humanoid.md)、[LIFT](../wiki/entities/lift-humanoid.md)、[SplitAdapter](../wiki/entities/paper-splitadapter-load-aware-loco-manipulation.md)
 
 - [ShadowMimic：冻结本体响应模型做真机维护](../wiki/entities/paper-shadowmimic.md) — 短时延迟在线补偿，持续的执行器或惯量偏差走日志辨识、离线重训与回归；低地面摩擦另做诊断。
+- [URA / WAV](../wiki/entities/paper-ura-humanoid.md) — 读懂真机日志校准动力学、机外更新已有跟踪器与留出动作复测的闭环。分别核算采集时长与 GPU 更新时长。
 - [WMsysID](../wiki/entities/paper-wmsysid.md) — 从真机短窗异步估计摩擦与左右手负载，把估计值和不确定度送给条件策略，并用固定中点作对照。
 
 **方向 B：Real2Sim 与数字孪生**

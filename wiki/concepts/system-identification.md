@@ -2,7 +2,7 @@
 type: concept
 status: complete
 summary: "System Identification 通过估计动力学和执行器参数缩小模型误差，是高性能控制和 sim2real 的关键支撑。"
-updated: 2026-11-22
+updated: 2026-12-23
 related:
   - ./robot-link-and-rotor-inertia.md
   - ./humanoid-closed-loop-inertia-calibration.md
@@ -14,6 +14,7 @@ related:
   - ../entities/paper-notebook-sampling-based-system-identification-with-active.md
   - ../entities/prime-system-id.md
   - ../entities/mujoco-sysid.md
+  - ../entities/paper-ura-humanoid.md
   - ../queries/sim2real-closed-loop-engineering.md
   - ./sim2real.md
   - ./gravity-compensation.md
@@ -24,6 +25,7 @@ sources:
   - ../../sources/papers/robot_link_rotor_inertia_primary_refs.md
   - ../../sources/papers/urdf_link_inertia_real_robot_check.md
   - ../../sources/papers/system_identification.md
+  - ../../sources/papers/ura-humanoid-arxiv-2612-29055.md
   - ../../sources/blogs/wechat_freedof_sim2real_dynamics_identification.md
   - ../../sources/blogs/wechat_shenlan_sim2real_sysid_to_adaptation.md
   - ../../sources/blogs/wechat_humanoid_zhiyan_inertia_closedloop_calib_2026-08-26.md
@@ -234,6 +236,8 @@ $$
 - 可解释性差
 - 泛化和安全性要小心
 
+人形跟踪的例子是 [URA](../entities/paper-ura-humanoid.md)。WAV 用标称机体规格和本体历史预测关节命令引起的状态变化，以目标机日志校准预测，再将模型用于离线策略更新。这里交付的是可预测的动力学映射。若下游需要回填可解释的惯量、摩擦或增益，则需另做带物理参数的辨识。
+
 ### 5. Residual / Hybrid Modeling
 工程上很实用的一种折中：
 - 主体用 physics-based model
@@ -364,6 +368,8 @@ MPC 的预测质量高度依赖模型质量。模型错得离谱，预测再漂�
 - [Sim2Real 闭环误差分层工程](../queries/sim2real-closed-loop-engineering.md) — SysID → 训练 → 前馈/适应 → 安全的持续校准闭环
 
 ## 参考来源
+
+- [URA 论文归档](../../sources/papers/ura-humanoid-arxiv-2612-29055.md) — 用本体历史和真机日志校准动力学预测器。
 
 - [sources/papers/hwangbo_actuator_net_reading_arxiv_1901_08652_sysid1.md](../../sources/papers/hwangbo_actuator_net_reading_arxiv_1901_08652_sysid1.md) — Hwangbo 2019 执行器网络通读归档（arXiv:1901.08652）
 

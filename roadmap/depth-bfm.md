@@ -230,6 +230,7 @@ flowchart LR
 - [ReactiveBFM](../wiki/entities/paper-reactivebfm.md)
 - [让全身执行误差训练人形 VLA](../wiki/entities/paper-diffgroot.md)：用可微的动作条件世界模型替代训练期不可微仿真，将真实执行意图对应的身体误差反传给高层 VLA。
 - [SuperGPC](../wiki/entities/supergpc.md) — 同一 G1 先验上的摇杆与躺倒适配器；用此案例区分 tracker、先验和单任务的训练时间。
+- [URA / WAV](../wiki/entities/paper-ura-humanoid.md) — 用实机日志校准可微世界模型，经统一关节目标接口更新既有 GEAR-SONIC 与 ScaleBFM 跟踪器，再用留出动作复测。
 - [instantACP](../wiki/entities/instantacp.md) — 地形扫描 → 接触规划 → 条件全身跟踪；用参考与预测接触的独立评估理解分层接口。
 - [S-BFM（arXiv:2611.27552）](../wiki/entities/paper-s-bfm.md) — Stage 4 稀疏时空目标接口：指定姿态、世界位置、朝向和到达时间，由低层生成过渡；高层 VLA/WAM 集成尚待验证。
 - [ILA：接口级柔顺适配器](../wiki/entities/paper-ila-interface-level-adapter.md) — 在已有冻结 WBT 策略前修正上肢参考运动；与微调/内部特征适配形成接口层对照（MT、MimicLite、Sonic 三种 tracker 验证）。
