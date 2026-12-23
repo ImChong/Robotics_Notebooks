@@ -613,6 +613,8 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-23] ingest | sources/repos/shadowmimic.md — 核查 ShadowMimic 官方 MIT 代码库（PoirotJin/ShadowMimic）并升级 paper-shadowmimic.md，补齐源码运行时序图、21-DoF 关节映射、开源边界及 Real2Sim/BFM 纵深路线挂载
+
 ## [2026-12-23] ingest | 收录 AutoKernel DeepSeek-V4.1-Flash 4P4D，核验单机双平台调度及严格 SLO，CPU 规划测试通过
 
 ## [2026-12-23] ingest | 收录 Floating-Base Distillation 浮动基蒸馏、技能接口与仿真采样成本
