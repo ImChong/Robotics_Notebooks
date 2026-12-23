@@ -2,7 +2,7 @@
 type: method
 tags: [evaluation, benchmark, ai]
 status: complete
-updated: 2026-12-14
+updated: 2026-12-23
 summary: "使用明确的数据、任务协议和指标比较模型或智能体的行为。"
 sources:
   - ../../sources/blogs/wechat-deepblue-ai-iclr-2027-review-2026-12-13.md
@@ -15,6 +15,7 @@ related:
   - ./embodied-agent-benchmarking.md
   - ../overview/hub-embodied-eval-benchmark.md
   - ../concepts/ai-agent-evaluation.md
+  - ../entities/paper-movebench.md
 ---
 
 # AI Model and Agent Benchmark Evaluation · AI 模型与智能体基准评测
@@ -71,6 +72,7 @@ flowchart LR
 ## 关联页面
 
 - [Game Autoresearch Bench](../entities/game-autoresearch-bench.md)：将研究算力、训练配方和留出评分分开评测。
+- [MoveBench](../entities/paper-movebench.md)：运动健康教练中文 LLM 基准（arXiv:2610.26185），以细粒度 rubric、三评委加权与安全红线多数票清零评估开放式干预方案（与 Wan-Move 同名视频基准无关）。
 
 - [可编辑上下文的语言模型](../entities/paper-context-language-models.md)
 - [混合注意力层序与多语言](../entities/paper-multilinguality-hybrid-attention.md)
