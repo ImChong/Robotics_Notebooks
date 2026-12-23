@@ -613,6 +613,10 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-23] ingest | sources/papers/ura-humanoid-arxiv-2612-29055.md — 复核 URA v2 的真机舞蹈误差、采集与更新预算，归档仅供展示的公开仓库并串联系统辨识与适配路线
+
+## [2026-12-23] ingest | sources/blogs/darkchem.md — 收录 DarkChem 与上海交大 OCSR 服务，提炼文献结构化提取与分层评测，核查邀请码与公开制品范围
+
 ## [2026-12-23] ingest | sources/papers/ttt-drive-arxiv-2612-04347.md — 复核 TTT-Drive 全文、场景记忆与评测协议，官方实现和权重仍待发布
 
 ## [2026-12-23] ingest | sources/papers/movens-live-arxiv-2612-33213.md — 收录人形全双工语音与全身运动，核对真机证据和部分开放的复现边界
