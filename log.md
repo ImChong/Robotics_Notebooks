@@ -613,6 +613,12 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-23] ingest | sources/papers/ttt-drive-arxiv-2612-04347.md — 复核 TTT-Drive 全文、场景记忆与评测协议，官方实现和权重仍待发布
+
+## [2026-12-23] ingest | sources/papers/movens-live-arxiv-2612-33213.md — 收录人形全双工语音与全身运动，核对真机证据和部分开放的复现边界
+
+## [2026-12-23] ingest | sources/papers/nablapo-2611-39503.md — 收录 NablaPO，核对 v1 评测口径与当前配方，归档公开代码、受限数据和待发权重
+
 ## [2026-12-23] ingest | sources/repos/stereo-vo-twin-vo.md — 复核 MIT 开源的双目里程计与课程，补记 KITTI 01 修复、BA 对照和测试边界
 
 ## [2026-12-23] ingest | sources/papers/asyncrua-arxiv-2612-35234.md — 补核 AsyncRUA 配对仿真时钟、冻结模型适配与公开评测资源
