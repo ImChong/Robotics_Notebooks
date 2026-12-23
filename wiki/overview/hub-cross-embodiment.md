@@ -19,6 +19,8 @@ related:
   - ../entities/paper-zero-shot-compositional-generalization-manipulation.md
   - ../entities/paper-crosstracer.md
   - ../entities/reward-ai-om1.md
+  - ../entities/paper-cores-scaling-embodiments.md
+updated: 2026-12-23
 summary: "跨具身迁移知识链汇总：不同机器人形态、仿真与真机之间的策略/动作迁移，重定向、域随机与 Any2Any 类方法的选型与失败模式；含同形态跨配置遗留数据三相迁移（Emergent Transfer）、末端/工具接口多样性（如 GEN-1 千手）、physical prompting 人→机/sim→真机（GEN-1.5）、仅人类可穿戴示范直驱策略跨工业臂/人形（Reward AI OM-1）、人体→非人形腿式行为先验（X-Morph）与闭源 On-Device 快速适配（Gemini Robotics 2）轴。"
 ---
 
@@ -65,6 +67,7 @@ summary: "跨具身迁移知识链汇总：不同机器人形态、仿真与真�
 | 实体 | FK 几何监督的零样本机器人–技能组合 | [Zero-Shot Compositional Generalization](../entities/paper-zero-shot-compositional-generalization-manipulation.md) — 共享 TCP 目标 + IK 可达性筛选 + 本体原生 decoder；目标是已知本体/技能的未见配对 |
 | 实体 | CrossTracer 导航像素残差 | [CrossTracer](../entities/paper-crosstracer.md) — 同一语义轨迹按轮式/腿式改可通行路径；**不是** WBT 换骨架 |
 | 实体 | Reward AI OM-1（Any Body） | [OM-1](../entities/reward-ai-om1.md) — 闭源；仅人类可穿戴示范、无遥操作/机上数据；统一策略接口 + 高频控制跨工业臂/人形 |
+| 实体 | CORES（规模化仿真本体操作） | [CORES](../entities/paper-cores-scaling-embodiments.md) — arXiv:2612.31577v1；50 臂统计拟合 + 物理派生 86K 仿真本体 + 显式物理/控制 token，三台未见真机零样本平均 71%（`Code soon`） |
 | 概念 | 角色动画 vs 机器人 | [Character Animation vs Robotics](../concepts/character-animation-vs-robotics.md) |
 | 数据 | 跨具身数据集 | [Open X-Embodiment](../concepts/open-x-embodiment.md) |
 
@@ -86,7 +89,7 @@ flowchart TD
     R1 --> R1a["Emergent Transfer (跨配置共训) · GEN-1 千手 (跨末端)"]
     R2 --> R2a["UCAG-P (相机锚点) · Zero-Shot Compositional Gen (共享 TCP+IK) · CrossTracer (导航残差)"]
     R3 --> R3a["LaST-HD · HOST · GEN-1.5 · Reward AI OM-1 · X-Morph · Motion Retargeting"]
-    R4 --> R4a["Any2Any WBT · Gemini Robotics 2 On-Device · Open X-Embodiment"]
+    R4 --> R4a["Any2Any WBT · Gemini Robotics 2 On-Device · Open X-Embodiment · CORES (86K 本体)"]
 ```
 
 ## 与其他知识链的关系
@@ -124,6 +127,7 @@ flowchart TD
 - [Zero-Shot Compositional Generalization](../entities/paper-zero-shot-compositional-generalization-manipulation.md) — 利用标定 FK 和可达性 witness 对齐不同机械臂的原生动作；仅验证已知本体与技能的缺失配对
 - [CrossTracer](../entities/paper-crosstracer.md) — 导航：像素轨迹残差适配轮式/腿式（NaviTrace；待核实开源）
 - [OM-1（Reward AI）](../entities/reward-ai-om1.md) — 人类可穿戴数据直驱；工业臂↔人形同一策略（闭源）
+- [CORES（Scaling Embodiments for Robot Manipulation）](../entities/paper-cores-scaling-embodiments.md) — 统计拟合 + 物理派生 86K 仿真本体与显式物理/控制条件化，验证视觉操作零样本跨本体迁移（`Code soon`）
 - [具身大模型与本体协同设计](../concepts/embodied-foundation-model-hardware-codesign.md) — 模型通用 vs 硬件形态通用
 
 ## 参考来源
@@ -136,6 +140,7 @@ flowchart TD
 - [Towards Machines with a Thousand Hands（来源归档）](../../sources/blogs/generalist_thousand_hands.md) — 跨末端「千手」产业样本
 - [Gemini Robotics 2 全身智能（来源归档）](../../sources/blogs/gemini_robotics_2_whole_body.md) — On-Device 跨本体适配声明
 - [OM-1: Frontier Robot Intelligence…（来源归档）](../../sources/blogs/rewardai_om1.md) — 人类示范直驱跨本体（Reward AI）
+- [CORES 论文归档（arXiv:2612.31577）](../../sources/papers/cores-scaling-embodiments-arxiv-2612-31577.md) — 86K 仿真本体 + 显式本体条件化零样本跨本体操作
 - 知识链定义：[docs/depth-filters.js](../../docs/depth-filters.js)（`cross-embodiment` 命中规则）
 
 ## 推荐继续阅读

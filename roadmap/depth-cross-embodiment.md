@@ -68,6 +68,7 @@ flowchart LR
 | 2024 | RoVi-Aug | [arXiv:2409.03403](https://arxiv.org/abs/2409.03403)（CoRL 2024） | 生成模型合成不同机器人与视角的训练图像，零样本部署到未见机器人，成功率最高 +30% |
 | 2024 | LAPA | [arXiv:2410.11758](https://arxiv.org/abs/2410.11758)（ICLR 2025） | VQ-VAE 学帧间潜在动作，在无动作标签视频上预训练 VLA；仅用人类视频也出现正迁移 |
 | 2025 | Embodiment Scaling Laws | [arXiv:2505.05753](https://arxiv.org/abs/2505.05753)（CoRL 2025） | 程序生成约 1000 种本体；增加训练本体数比在固定本体上加数据泛化更广，零样本上 Go2 与 H1 |
+| 2026 | [CORES](../wiki/entities/paper-cores-scaling-embodiments.md) | [arXiv:2612.31577](https://arxiv.org/abs/2612.31577) | 操作侧本体数量缩放：50 臂统计拟合 + 物理派生 86K 仿真本体与 1.4M 示范，显式物理/控制 token 条件化 $\pi_{0.5}$，零样本迁至 Kinova / xArm7 / YAM |
 ---
 
 ## Stage 0 本体差异画像：先说清差在哪几层
@@ -192,7 +193,7 @@ flowchart LR
 
 ### 核心问题
 - **谱系**：RoboNet（CoRL 2019）把 7 个平台、1500 万帧视觉经验汇成共享数据集，在留出的 Franka / Kuka 上微调即超过使用 4–20 倍数据的单机方法，但"相关子集"可以胜过更大的混合池 → OXE / RT-X（2023）在 22 种机器人上检验跨本体混训何时正迁移
-- **本体数也是缩放轴**：Embodiment Scaling Laws（CoRL 2025）程序生成约 1000 种本体，报告增加训练本体数比在固定本体上加数据泛化更广，最佳策略零样本上 Go2 与 H1——腿足运动场景下的结论，操作侧仍待验证
+- **本体数也是缩放轴**：Embodiment Scaling Laws（CoRL 2025）程序生成约 1000 种本体，报告增加训练本体数比在固定本体上加数据泛化更广，最佳策略零样本上 Go2 与 H1——腿足运动场景下的结论；操作侧后续由 [CORES](../wiki/entities/paper-cores-scaling-embodiments.md)（arXiv:2612.31577）在 86K 仿真本体上验证零样本真机迁移（截至 2026-12-23 代码标注 `Code soon`）
 - **阈值现象**：Emergent Transfer 报告新配置必须先靠自身数据越过任务依赖阈值 τ(T)，跨代共训才会涌现大幅收益——过早硬混遗留数据常零收益
 - **扩形态分布**：XHugWBC 用同步调整几何、质量、惯量的物理一致随机形态；LocoFormer 用程序生成机器人——训练时见过的形态分布决定了零样本能走多远
 - **通才 ↔ 专才循环**：EAGLE-WBC 用 generalist → specialist 微调 → DAgger 回蒸迭代，让单一策略跨 H1/G1/T1 等人形
@@ -214,6 +215,7 @@ flowchart LR
 - [具身数据纵深](depth-embodied-data.md) — 跨本体数据怎么聚合、清洗、配比
 - 一手原文：[RoboNet（arXiv:1910.11215）](https://arxiv.org/abs/1910.11215) · [Open X-Embodiment（arXiv:2310.08864）](https://arxiv.org/abs/2310.08864) · [Towards Embodiment Scaling Laws in Robot Locomotion（arXiv:2505.05753）](https://arxiv.org/abs/2505.05753) · [Pushing the Limits of Cross-Embodiment Learning（arXiv:2402.19432）](https://arxiv.org/abs/2402.19432)（臂、四旋翼、四足、移动底座共训一个目标条件策略）
 - [ReEmbody：零样本数据迁移实现跨本体学习](../wiki/entities/paper-reembody.md) — 保留源示范任务关系并重解目标机器人动作，经物理验收后同步渲染目标观测用于策略微调
+- [CORES：规模化仿真本体实现跨本体操作](../wiki/entities/paper-cores-scaling-embodiments.md) — 从 50 款真机臂统计拟合（KDE + 高斯 copula）并物理派生 86K 仿真本体、1.4M 示范，显式物理/控制 token 条件化 $\pi_{0.5}$ 与全局归一化联合训练；补齐操作侧本体缩放实证（三台未见真机零样本平均 71%，`Code soon`）
 
 ### 学完输出什么
 - 一张分本体的混训消融表（单训 / 混训 / 重加权），能直接回答"混进来的数据到底帮没帮忙"
