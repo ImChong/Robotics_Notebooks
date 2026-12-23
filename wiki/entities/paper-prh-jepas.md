@@ -19,6 +19,7 @@ original:
   - ../../sources/papers/platonic_representation_jepas_arxiv_2610_39302.md
 related:
   - ./paper-lejepa.md
+  - ./paper-platonic-reasoning.md
   - ./paper-h-jepa-visual-planning.md
   - ./paper-sensorimotor-alignment.md
 sources:
@@ -159,6 +160,8 @@ sequenceDiagram
 - **与机器人控制边界**：本文没有 action-conditioned 控制器、机器人硬件闭环或操作任务成功率实证；对机器人主要是视图采样/表征对齐的研究启示。
 
 ## 关联页面
+
+- [Platonic Reasoning](./paper-platonic-reasoning.md)：在跨模态表征可对齐的理论基础上，用冻结模态编码器、文本 JEPA 和少量配对对齐映射来构建语言推理接口。
 
 - [LeJEPA：自监督目标与 SIGReg](./paper-lejepa.md)
 - [H-JEPA：动作条件分层世界模型](./paper-h-jepa-visual-planning.md)

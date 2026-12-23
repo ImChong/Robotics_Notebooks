@@ -175,6 +175,7 @@ flowchart LR
 - [OV-SAM3D](../wiki/entities/ov-sam3d.md) · [OVO](../wiki/entities/ovo-semantic-mapping.md) · [2D→3D 语义提升 Gap](../wiki/concepts/2d-to-3d-semantic-lifting-gap.md) — 对照离线多视角提升与在线语义地图，检查位姿、身份关联和异步更新如何改变策略输入。
 - [地形潜表征](../wiki/concepts/terrain-latent-representation.md) — 编码器输出不必可读，只需支撑正确落脚
 - [生成式视觉预训练](../wiki/concepts/generative-vision-pretraining.md) · [视觉基础模型趋势](../wiki/concepts/visual-foundation-model-trends.md)
+- [Platonic Reasoning](../wiki/entities/paper-platonic-reasoning.md) — 比较少量配对拟合的线性跨模态对齐与端到端 VLM 训练；拆开无配对编码器训练、对齐校准与下游语言推理评测。
 - [多模态基础](../wiki/concepts/multimodality-basics.md) · [视觉–语言特征融合](../wiki/concepts/vision-language-feature-fusion.md) · [视触融合](../wiki/concepts/visuo-tactile-fusion.md)
 - [具身感知六种空间表征](../wiki/concepts/embodied-perception-six-spatial-representations.md) — 2D / 深度 / 点云 / 占据 / 语义 / 隐式各自回答什么问题
 - [视觉骨干知识链枢纽](../wiki/overview/hub-vision-backbone.md) — 骨干 → 检测分割头 → 策略输入的完整链路
