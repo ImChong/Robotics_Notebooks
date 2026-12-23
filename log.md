@@ -613,6 +613,12 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-23] ingest | sources/papers/asyncrua-arxiv-2612-35234.md — 补核 AsyncRUA 配对仿真时钟、冻结模型适配与公开评测资源
+
+## [2026-12-23] ingest | sources/papers/simon_arxiv_2612_35514.md — 复核 SIMON 的首试迁移、公开基准与真机实验，记录官方源码及权重入口的访问结果
+
+## [2026-12-23] ingest | sources/papers/paper-swiftwam.md — 补齐 SwiftWAM 滚动计划、评测协议与公开复现边界，挂载 WAM 和 VLA 纵深路线
+
 ## [2026-12-23] ingest | sources/repos/zdtaichu-5-1-4b.md — 复核已有模型节点的评测口径、运行流程与发布许可
 
 ## [2026-12-23] ingest | openpilot 1.0：通读官方模型卡与2025世界模型论文，升级既有节点，核对20 Hz模型及100 Hz控制，区分仿真与L2实车使用。
