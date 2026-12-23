@@ -2,7 +2,7 @@
 type: comparison
 tags: [pmi, engineering-drawings, ocr, vlm, gdt, manufacturing, inspection, document-ai]
 status: complete
-updated: 2026-11-19
+updated: 2026-12-23
 related:
   - ../entities/paper-multistage-engineering-drawing-vlm-pmi.md
   - ../concepts/structure-tolerance-simulation-toolchain.md
@@ -123,6 +123,8 @@ flowchart TD
 - **现场制约：** PDF 渲染清晰度、扫描噪声、标题栏版式、图纸标准（ISO/ASME）、企业图号体系及保密要求都可能影响部署，需要现场复验。
 
 ## 关联页面
+
+- [文献图像结构化提取与分层评测](../methods/document-image-structure-extraction.md) 用分子结构图与文献记录作跨领域案例，分别评估区域定位、对象关系与整条记录。
 
 - [具身大模型分类学选型闭环](../queries/embodied-fm-taxonomy-loop.md)：区分本文用于静态工程图纸字段提取的 VLM 与机器人 VLA/VLN/世界模型；文档识别指标不能替代具身动作闭环的评测。
 
