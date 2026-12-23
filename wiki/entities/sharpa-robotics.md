@@ -3,7 +3,7 @@ type: entity
 tags: [company, dexterous-hand, tactile-sensing, data-flywheel, humanoid, sharpa-robotics]
 title: 夏帕机器人（Sharpa Robotics）
 status: complete
-updated: 2026-11-21
+updated: 2026-12-23
 original:
   - ../../sources/sites/sharpa-com.md
 related:
@@ -130,6 +130,11 @@ flowchart LR
 - **型号命名不一**：第三方页面出现 “Wave W01”、“North” 等名称，与文章中的 W02、D01 不一致；本页以文章为准。
 - **论断性质**：文中关于 3–6 个月与约两年的时间判断，是学术负责人的个人判断，不是公开数据。
 - **复现边界**：多篇论文依赖 Sharpa 硬件，复现需同类手或定制平台；各论文的开源状态以其节点为准。
+
+## 2026-12-23 技术报告补充
+
+- [DexWLA](./paper-dexwla.md) 将语义规划与视觉触觉反应式动作解耦，评测包含 Sharpa North 零样本任务与接触丰富微调。
+- [MoMaInf](./paper-momainf.md) 定义隔离沙箱与受信评分器；Kitchen10 固定底座模拟 Sharpa D01。
 
 ## 关联页面
 
