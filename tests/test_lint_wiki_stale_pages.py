@@ -136,6 +136,36 @@ def test_genuine_stale_when_source_committed_later(
     assert "wiki/methods/foo.md" in results["stale_pages"][0].replace("\\", "/")
 
 
+def test_source_added_during_merge_uses_git_mtime(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = _init_repo(tmp_path, monkeypatch)
+    committed_at = int(time.time()) - 7 * 86400
+    wiki = repo / "wiki" / "methods" / "foo.md"
+    wiki.write_text("# foo\n", encoding="utf-8")
+    _commit_at(repo, [wiki], committed_at, "wiki")
+
+    _git(repo, "switch", "-c", "incoming")
+    inherited = repo / "sources" / "papers" / "inherited.md"
+    inherited.write_text("# inherited source\n", encoding="utf-8")
+    _commit_at(repo, [inherited], committed_at, "incoming source")
+    _git(repo, "switch", "main")
+    _git(repo, "merge", "--no-ff", "--no-commit", "incoming")
+
+    source = repo / "sources" / "papers" / "foo.md"
+    source.write_text("see [foo](../../wiki/methods/foo.md)\n", encoding="utf-8")
+    inherited.write_text("# source with merge edits\n", encoding="utf-8")
+    merged_at = committed_at + 3600
+    _commit_at(repo, [source, inherited], merged_at, "merge with new source")
+
+    results = lw._empty_results()
+    lw._check_sources_health(results)
+    assert results["stale_pages"] == []
+    mtimes = lw._build_git_mtime_map()
+    assert mtimes[source] == merged_at
+    assert mtimes[inherited] == committed_at
+
+
 def test_catalog_index_source_does_not_mark_pages_stale(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

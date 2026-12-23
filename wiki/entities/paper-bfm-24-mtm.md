@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-06-25
+updated: 2026-12-10
 arxiv: "2305.02968"
 venue: "2023 · ICML"
 code: https://github.com/facebookresearch/mtm
