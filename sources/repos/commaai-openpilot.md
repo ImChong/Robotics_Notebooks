@@ -10,6 +10,13 @@
 - **通读：** 已完成
 - **对应节点：** [wiki/entities/commaai-openpilot.md](../../wiki/entities/commaai-openpilot.md)
 
+## 2026-12-23 v1.0 固定版本核查
+
+- [v1.0 release](https://github.com/commaai/openpilot/releases/tag/v1.0)，固定提交 [8773a6b3](https://github.com/commaai/openpilot/commit/8773a6b3f7a92479638e2e97829a10d067f61e27)。
+- 新核对范围：v1.0 README、docs/SAFETY.md、openpilot/selfdrive/modeld/{modeld,constants,parse_model_outputs}.py、openpilot/selfdrive/controls/{plannerd,controlsd}.py、openpilot/selfdrive/controls/lib/longitudinal_planner.py、openpilot/selfdrive/car/card.py、openpilot/common/realtime.py、openpilot/cereal/services.py。
+- modeld 动作输出经 get_action_from_model 转成曲率、加速度目标，modelV2 发布；plannerd 纵向目标综合模型、独立前车 MPC 和巡航；controlsd 输出 carControl，card 通过车型接口发送 CAN，panda 独立约束。20 Hz 模型与 100 Hz 车控/CAN 服务声明不等于执行器内部控制频率。
+- 官方设备软件提供部署策略与独立安全层，MIT 源码不等于完整训练数据/生产训练流水线全部公开。世界模型卡链接的公开示例是 DAgger-style，不是生产 TD3；未运行实车或训练。
+
 ## 来源所支持的结论
 
 openpilot 是 comma.ai 面向受支持汽车的开源驾驶辅助系统，以独立进程组合感知、驾驶模型、状态判定、控制及车辆接口。

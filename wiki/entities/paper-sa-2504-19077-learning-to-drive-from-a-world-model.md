@@ -2,10 +2,10 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-23
 arxiv: "2504.19077"
-venue: "arXiv 2025"
-summary: "Learning to drive from a world model."
+venue: "CVPR 2025 Workshop (DDADS)"
+summary: "comma.ai 训练未来锚定世界模型，策略在自采闭环模拟轨迹上学习恢复行为。"
 related:
   - ../entities/awesome-world-models.md
   - ../overview/sun-awesome-wm-technology-map.md
@@ -13,6 +13,7 @@ related:
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+  - ./commaai-openpilot.md
 original:
   - ../../sources/papers/sun_awesome_wm_2504_19077_learning-to-drive-from-a-world-model.md
 sources:
@@ -23,11 +24,13 @@ sources:
 
 # Learning to Drive from a World Model
 
-**Learning to Drive from a World Model** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 454/571** 篇，分组 **82 Autonomous Driving**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**Learning to Drive from a World Model** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 454/571** 篇，分组 **82 Autonomous Driving**。保留清单坐标，并升级为独立论文深读页。
+
+**一手资料：** [arXiv](https://arxiv.org/abs/2504.19077) · [全文](https://arxiv.org/html/2504.19077v1) · [CVPR Workshop PDF](https://openaccess.thecvf.com/content/CVPR2025W/DDADS/papers/Goff_Learning_to_Drive_from_a_World_Model_CVPRW_2025_paper.pdf) · [作者博客](https://blog.comma.ai/mlsim/) · [下游 openpilot](https://github.com/commaai/openpilot)
 
 ## 一句话定义
 
-Learning to drive from a world model.
+用真实驾驶片段训练视频模拟器和参考轨迹头，策略闭环交互产生自己的训练状态，并学习恢复至合理驾驶轨迹。
 
 ## 英文缩写速查
 
@@ -40,7 +43,7 @@ Learning to drive from a world model.
 
 ## 为什么重要
 
-- Learning to drive from a world model.
+- 处理行为克隆偏离专家分布后误差积累：训练时让当前策略在自己产生的状态重新接受监督。
 - 想横向对照同一分组的其他工作，可以从 [Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World Models](../entities/awesome-world-models.md) 与下方关联的方法 / 任务页，可以接回对应的学习主线。
 
@@ -72,50 +75,54 @@ flowchart TD
 |------|------|
 | 编号 | 454/571 |
 | 分组 | 82 Autonomous Driving |
-| 出处 | arXiv 2025 |
+| 出处 | CVPR 2025 Workshop / arXiv 2025 |
 | 论文 | <https://arxiv.org/abs/2504.19077> |
 
 ## 核心机制（归纳）
 
-### 策展导读要点
+机构 comma.ai；作者 Mitchell Goff、Greg Hogan、George Hotz、Armand du Parc Locmaria、Kacper Raczy、Harald Schäfer、Adeeb Shihadeh、Weixing Zhang、Yassine Yousfi；arXiv v1 2025-04-27。
 
-Learning to drive from a world model.
+策略输出曲率和纵向加速度；车辆动力学将动作变成自车位姿，再由模拟器生成观测。论文提出未来锚定 Plan Model，以记录中的未来观测和位姿为条件给当前模拟状态预测恢复参考，再由车辆模型逆映射求得监督动作。与仅依据图像重投影的模拟器相比，学习视频模型可表达场景变化，但仍有反事实误差和生成漂移。
 
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+世界模型使用预训练 Stable Diffusion VAE（128×256 图像、8×8 压缩、4 latent channels），5Hz 数据、过去 2 s 加固定 1 s 的未来锚点，预测 10 s 轨迹。DiT 帧内全注意力、按帧因果掩码；由于真实未来锚点被放在序列前部，仅计算顺序因果，不是可在线获取未来。训练使用 rectified flow 与五假设 Laplace 计划损失，默认 500M DiT / 400k 分钟片段（对照 250M/1B 和 100k/200k）、15 步 Euler 采样。约 30% 样本给历史加噪以减轻逐帧漂移。±0.5m 扰动测试中世界模型未完全模拟指定偏移。
+
+驾驶策略使用冻结 FastViT 特征提取器与近 2 s 历史时序模型，通过约 700 bit 信息瓶颈压制重投影瑕疵捷径。并行 actor 采轨迹，由 learner 使用世界模型参考动作监督更新。论文中的 on-policy learning 是自采状态上的监督学习，区别于 1.0 的 TD3 RL 后训练。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2504.19077) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 同分组条目。
+| 表 2（MetaDrive / 保留集 1,500 片段） | Off-policy | 重投影模拟 On-policy | 世界模型 On-policy |
+|---|---:|---:|---:|
+| 车道中心收敛 | 5/24 | 24/24 | 24/24 |
+| 换道完成 | 8/20 | 20/20 | 19/20 |
+| 开环轨迹 MAE | 0.361 | 0.369 | 0.394 |
+
+表 3：约 500 用户、约两个月，重投影与世界模型分别 47,047/40,026 次行程；辅助开启时间比例 27.63%/29.92%，距离比例 48.10%/52.49%。是 L2 使用指标，不是碰撞率。真实车当时横向为端到端策略、纵向仍是经典 ACC，不是 1.0 双向学习。
 
 ## 与其他工作对比
 
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 的 **82 Autonomous Driving** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+- [openpilot 1.0](./commaai-openpilot.md) 扩大模型、采用 TD3 变体并引入蒸馏，学习横纵向目标；仍保留控制器和独立安全机制。
+- 重投影受静态场景、遮挡、光照及有限平移范围约束；未来锚定视频模型有模拟恢复能力但仍非道路安全证明。仿真、水平方向误差、真实 L2 使用各有不同口径。
 
 ## 结论
 
-**这一页能给你的是「Learning to Drive from a World Model」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-- 可确证的只有清单坐标：分组 **82 Autonomous Driving**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+**这篇论文把生成式世界模型作为离线训练环境与参考动作来源；真实驾驶策略不访问未来锚点。** 更低开环预测 MAE 不代表更高闭环完成率；L2 辅助使用比例也不是无人驾驶安全证明。
 
 ## 工程实践
 
-- **复现边界：** 本页作为策展清单索引节点，未独立公开可运行官方源码入口（见下方核查说明）；若官方后续发布可运行代码仓再补充入口分析。
+- **复现边界：** 未发现原始 2025 论文完整独立训练实现；后续 1.0 官方公开世界模型包、作者训练示例见 openpilot 节点，不能用后续示例冒充原论文实现。
 
 ### 源码运行时序图
 
 **不适用**：已核对 arXiv:2504.19077 全文与清单记录，原文未提供可运行官方开源代码仓库与执行入口。
 
 ## 常见误区与局限
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+1. 离线模拟未来锚点不能当成实车输入。
+2. 世界模型视觉质量、位姿一致性与策略执行各自评价。
+3. MetaDrive 仿真与 L2 使用比例的分母不可混合。
 
 ## 关联页面
+
+- [openpilot 1.0](./commaai-openpilot.md) · [世界模型纵深路线](../../roadmap/depth-wam.md)
 
 - 列表实体：[Awesome World Models](../entities/awesome-world-models.md)
 - 技术地图：[Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md)
@@ -127,7 +134,7 @@ Learning to drive from a world model.
 - [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
 - [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)
 - 论文：<https://arxiv.org/abs/2504.19077>
-- [arXiv PDF](https://arxiv.org/pdf/2504.19077)：已通读方法部分（实验与附录以略读为准）：§1 引言、§2 形式化（驾驶策略、模拟器、车辆模型、世界模型、未来锚定、真值）、§3 重投影模拟、§4 世界模型模拟、§5 策略训练与评测；附录无
+- [arXiv PDF](https://arxiv.org/pdf/2504.19077)：2026-12-23 通读 v1 正文 §1–6、图表与参考文献；无独立附录章节。补查 [作者技术博客](https://blog.comma.ai/mlsim/) 全文
 
 ## 推荐继续阅读
 
