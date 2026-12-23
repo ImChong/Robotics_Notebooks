@@ -349,6 +349,17 @@ flowchart LR
 | 第 75–85 天 | 做 [M08](#module-m08) 的 [L6 迁移回归](#l6-sim2real-chain)与 [L12 计时](#physical-ai-l12-deployment) | 正常、超时和观测异常分别记录，标明测量边界 |
 | 第 86–90 天 | 在新环境独立复跑，按[五级验收](#practice-evidence)写报告 | 提交命令、版本、结果表、一次失败的修复前后记录和未实测项 |
 
+<a id="beginner-project-supplement"></a>
+
+### 从一个小项目开始
+
+Ronin 的[机器人工程入门长文](../sources/blogs/deronin-robotics-engineering-roadmap.md)从电路、嵌入式和机械装配讲到仿真与策略学习。按现有条件选一个练习，做到能复跑，再回到主线补缺项。
+
+| 手上有什么 | 先做什么 | 交付证据 |
+| --- | --- | --- |
+| 只有电脑 | 用 ROS 2 Jazzy 发布并录制一条传感器话题。停掉原发布端，确认回放能驱动同一处理节点，再接 Gazebo Harmonic。 | 保存 bag、话题和消息类型、启动命令，以及一次断流或消息不匹配的排查记录。下一步做[导航前置练习](depth-navigation.md#navigation-ros2-foundations)。 |
+| 有 SO-101 主从臂和相机 | 按官方指南校准两臂，用 LeRobot 录制和回放单一抓放任务。确认图像与动作可用后，再训练 ACT 基线并运行实机评测。 | 保存一段可回放示范和配置。固定成功条件与评测初态范围，记录独立评测中成功、失败和中止的回合数。下一步做[行为克隆练习](depth-imitation-learning.md#imitation-learning-foundations)。 |
+
 <a id="equipment-start"></a>
 
 ### 按现有条件选第一次实验

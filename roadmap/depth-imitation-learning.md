@@ -83,6 +83,8 @@ flowchart LR
 
 ---
 
+<a id="imitation-learning-foundations"></a>
+
 ## Stage 1 模仿学习核心概念
 
 <a id="slip-demo"></a>
@@ -102,6 +104,7 @@ flowchart LR
 
 ### 推荐做什么
 - 用 BC 训练一个简单机械臂跟随演示轨迹
+- 有 SO-101 时，先做[主从臂示范录制与评测练习](motion-control.md#beginner-project-supplement)，用固定抓放任务检验 ACT 基线的闭环表现。
 - 对比 BC 和 DAgger 在长时程任务上的效果差异
 
 ### 推荐读什么

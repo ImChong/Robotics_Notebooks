@@ -46,6 +46,8 @@ flowchart LR
 
 ---
 
+<a id="navigation-ros2-foundations"></a>
+
 ## Stage 0 全景与前置：导航栈分层与 ROS 2
 
 **先建立分层直觉：语义目标、全局路径、局部运动、底层执行各在哪一层，谁给谁下命令。**
@@ -61,6 +63,7 @@ flowchart LR
 
 ### 推荐做什么
 - 用 PythonRobotics 跑通 EKF 定位、A* / RRT* 规划、DWA 局部避障的教学示例，建立算法直觉
+- 初次接触 ROS 2 时，先做[话题录放练习](motion-control.md#beginner-project-supplement)。确认处理节点能消费录制数据，再接仿真传感器。
 - 装一个 ROS 2 工作空间，用 turtlebot 仿真跑通"建图 → 定位 → 点到点导航"闭环
 
 ### 推荐读什么
