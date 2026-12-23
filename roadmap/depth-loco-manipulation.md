@@ -186,7 +186,7 @@ flowchart LR
 
 ### 推荐读什么
 
-- [SIMON](../wiki/entities/paper-simon-agentic-humanoid.md) — 以冻结全身跟踪器为物理验证器的代码式全身运动合成；原文与附录A–K已经通读。
+- [SIMON](../wiki/entities/paper-simon-agentic-humanoid.md) — 用冻结全身跟踪器执行搬箱参考，按参考与执行的偏差区分站位、接触和运输失败，再修订动作程序。
 - [CoLM](../wiki/entities/paper-colm-humanoid.md) — 对物体姿态施加条件并以共享交互场跟踪参考；逐条训练策略，不是单一通用控制器。
 - [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md)
 - [ResMimic](../wiki/entities/paper-resmimic.md) 与 [VisualMimic](../wiki/entities/paper-notebook-visualmimic.md)

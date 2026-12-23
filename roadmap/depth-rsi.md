@@ -128,6 +128,7 @@ flowchart LR
 
 ### 推荐读什么
 - [ASPIRE](../wiki/methods/aspire.md) — 逐原语多模态 trace + 进化搜索 + 技能库蒸馏；LIBERO-Pro / Robosuite / BEHAVIOR-1K 上超 CaP-Agent0 与 VLA 基线
+- [SIMON](../wiki/entities/paper-simon-agentic-humanoid.md) — 将人形全身参考的物理执行失败写成经验证的经验与参数化技能，在新会话清空场景记录后测首试迁移。
 - [RSI 四层标准与五次边界推进](../wiki/queries/rsi-four-tier-five-pushes.md) 第一次推进— Reflexion 谱系与"参数不变"的边界
 - [karpathy/autoresearch](../wiki/entities/karpathy-autoresearch.md) — 三文件最小闭环：固定预算 + 固定 metric 的 keep/discard，人类迭代 program.md 作为可读技能层
 - [数据飞轮](../wiki/concepts/data-flywheel.md) — 经验留存的数据侧同构机制
