@@ -306,6 +306,7 @@ flowchart LR
 - gap 在仿真侧还是真机侧消化：[Real2Sim 真机回放 vs 残差适配 vs 直接微调](../wiki/comparisons/sim2real-vs-real2sim-fine-tuning.md)
 
 **方向 C：成熟度与开源边界**
+- [Martel：持久三维世界生成](../wiki/entities/paper-martel.md) — 用显式几何和可重光照网格对照视图生成路线。报告展示了场景生成与编辑，接触和策略回放仍需单独验收。
 - **Agentic Real2Sim 已开源转换管线**（[官方源码](https://github.com/agentic-real2sim/agentic_real2sim)），但仍依赖独立权重、GPU 与多个环境；[SimFoundry](../wiki/entities/paper-simfoundry-real2sim-scene-generation.md) 已 **部分开源**（[NVlabs/SimFoundry](https://github.com/NVlabs/SimFoundry)：A/B 重建与 cousins 可跑，论文级训练/评测未随仓）。[CRISP](../wiki/methods/crisp-real2sim.md) / [Articraft](../wiki/entities/articraft.md) / [PhysX-Omni](../wiki/entities/physx-omni.md) 有公开代码或数据——选型前务必先核查开源状态与可复现边界
 
 **方向 D：与整机栈汇合**
