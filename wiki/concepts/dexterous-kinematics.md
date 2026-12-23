@@ -2,7 +2,7 @@
 type: concept
 tags: [dexterity, kinematics, robot-hand, math, manipulation]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-23
 related:
   - ../queries/contact-wrench-closed-loop.md
   - ./humanoid-parallel-joint-kinematics.md
@@ -105,6 +105,8 @@ flowchart LR
 - 本页的 $G$、$J$ 推导取自教材 Murray–Li–Sastry，该书未在本次通读范围内；综述通读只支撑上述工程与局限部分。
 
 ## 关联页面
+
+- [DexGO：换握与物体重定位](../entities/paper-dexgo.md) — 将手物相对配置与世界位姿同时作为目标，通过强化学习组合手内运动和腕运动。
 - [Query：接触力旋量闭环知识链](../queries/contact-wrench-closed-loop.md) — 灵巧手接触点雅可比是把 6D 力旋量映回关节的运动学前提
 - [Allegro Hand 实体](../entities/allegro-hand.md)
 - [Tactile Sensing (触觉感知)](./tactile-sensing.md)
