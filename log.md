@@ -613,6 +613,8 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-23] ingest | 收录 AutoKernel DeepSeek-V4.1-Flash 4P4D，核验单机双平台调度及严格 SLO，CPU 规划测试通过
+
 ## [2026-12-23] ingest | 收录 Floating-Base Distillation 浮动基蒸馏、技能接口与仿真采样成本
 
 ## [2026-12-23] ingest | sources/blogs/deronin-robotics-engineering-roadmap.md — 核对 Ronin 原帖与公开实现，将 ROS 2 录放和 SO-101 示范学习接入既有路线
