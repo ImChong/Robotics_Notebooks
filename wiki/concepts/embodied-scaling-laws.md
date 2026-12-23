@@ -2,10 +2,11 @@
 type: concept
 tags: [scaling-laws, data-engine, foundation-policy, machine-learning]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-23
 related:
   - ./bitter-lesson.md
   - ./open-x-embodiment.md
+  - ../entities/paper-cores-scaling-embodiments.md
   - ../entities/paper-from-agi-to-asi.md
   - ../entities/paper-rynnbrain-1-1.md
   - ../entities/generalist-gen15-one-shot.md
@@ -81,6 +82,7 @@ summary: "具身规模法则（Embodied Scaling Laws）探讨了具身智能模�
 9. **ICL vs 语言 prompt（产业案例）**：[S1](../entities/skild-s1.md) 在同一数据/架构/算力下把预训练从 1k 推到 **100k 小时**：已见任务小数据语言 VLA 更好，未见任务上 ICL **66%** vs 语言 **9%**（约 7×）。读法是 **任务指定通道** 改变 scaling 斜率，不是另一条参数幂律；**闭源自报**。
 10. **人类动作 pretraining → 跨本体适配（案例）**：[Light-O1](../entities/light-o1.md) 将 **internet human video** 预训练 token 预算 D 扩至 **120B（≈10 万动作小时）**，在 [Nymeria](../entities/paper-nymeria.md) / HIW-500 / LightBot 上报告 held-out **next-action loss** 与 **开环 MPJPE** 呈 **$L(D)=L_0+\alpha D^{-\eta}$** 幂律——协议对齐 [Kaplan LM scaling](../entities/paper-scaling-laws-neural-language-models.md)；**Preview 已开源**，完整 loco-manip 权重未公开。
 11. **百万小时人类经验 + 灵巧手后训练（闭源预览）**：[Natura-1](../entities/naturewill-natura-1.md) 报告 50B MoE 在 1M 小时第一人称经验上预训练，并用有限真机数据适配 20-DoF 手；从约 44k 到 1M 小时的 teacher-forced 预测误差下降，**不应等同于任务成功率 scaling**。项目页未公开代码、权重或数据；跨硬件基线也非严格同构。
+12. **仿真本体数量轴缩放（操作侧案例）**：[CORES](../entities/paper-cores-scaling-embodiments.md)（arXiv:2612.31577v1）把缩放变量从“数据小时/参数量”扩展到“**训练本体数量**”：从 50 款真机机械臂拟合分布并物理派生 8.6 万个仿真本体、140 万条示范，显式注入物理与控制参数条件化 $\pi_{0.5}$。仿真开门任务从 49 扩到 1,581 个本体时，未见本体成功率从 10% 单调升至 61%（未见饱和），并在三台未见真机上实现 71% 平均零样本成功率（`Code soon`，未发布代码与数据）。
 
 ## 宏观算力背景（与具身 scaling 的层级差）
 
@@ -142,6 +144,7 @@ flowchart LR
 - [GEN-1.5 一次示范学习](../entities/generalist-gen15-one-shot.md) — 预训练规模与 one-shot / 极少步适应
 - [S1（Skild）](../entities/skild-s1.md) — ICL vs 语言条件 VLA 的未见任务 scaling 分叉
 - [GEN-1 千手（跨末端多样性）](../entities/generalist-gen1-thousand-hands.md) — 闭源产业多样性轴对照
+- [CORES（仿真本体数量缩放）](../entities/paper-cores-scaling-embodiments.md) — 操作侧训练本体数量缩放（49→1,581→86K）与显式物理/控制条件化
 - [自动化标注流水线](../methods/auto-labeling-pipelines.md)
 - [基础策略对齐](../formalizations/foundation-policy-alignment.md)
 
@@ -159,6 +162,7 @@ flowchart LR
 - [Isaac 0.5 博客归档](../../sources/blogs/perceptron_isaac_05.md) — 无动作视频小时置换 teleop 的开源对照
 - [Natura-1 官方项目页归档](../../sources/sites/naturewill-natura-1.md) — 百万小时人类经验与灵巧手后训练的厂商研究预览
 - [HumanNet 论文摘录（arXiv:2605.06747）](../../sources/papers/humannet.md) — 人视频 vs 真机小时的受控预训练对照
+- [CORES 论文归档（arXiv:2612.31577）](../../sources/papers/cores-scaling-embodiments-arxiv-2612-31577.md) — 操作侧仿真本体数量缩放与显式本体条件化
 
 ## 推荐继续阅读
 
