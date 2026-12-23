@@ -613,6 +613,12 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-23] ingest | sources/papers/movebench_arxiv_2610_26185.md — 收录 MoveBench 运动健康教练中文 LLM 评分细则基准（Keep × 首都体育学院，arXiv:2610.26185v4），部分开源 80 题 Release 1 子集与生成/校验工具，私有三评委判分未开源；已与 Wan-Move 同名视频基准区分
+
+## [2026-12-23] ingest | sources/papers/johan_arxiv_2610_10512.md — 收录 JoHan（arXiv:2610.10512v1，HKU/UC Berkeley）联合 2D–3D 流匹配手部运动恢复；部分开源（ViT-H/512 step 145k RAW 推理与权重）；新增 wiki/entities/paper-johan.md 并挂入 roadmap/depth-motion-retargeting.md Stage 2 与 wiki/methods/wilor.md
+
+## [2026-12-23] ingest | sources/papers/cores-scaling-embodiments-arxiv-2612-31577.md — 收录 CORES（arXiv:2612.31577v1，Stanford/Princeton），归档论文与官方项目页（Code soon 未开源），新建 paper-cores-scaling-embodiments 实体并挂载至 hub-cross-embodiment、embodied-scaling-laws 与 depth-cross-embodiment Stage 3
+
 ## [2026-12-23] ingest | sources/repos/shadowmimic.md — 核查 ShadowMimic 官方 MIT 代码库（PoirotJin/ShadowMimic）并升级 paper-shadowmimic.md，补齐源码运行时序图、21-DoF 关节映射、开源边界及 Real2Sim/BFM 纵深路线挂载
 
 ## [2026-12-23] ingest | 收录 AutoKernel DeepSeek-V4.1-Flash 4P4D，核验单机双平台调度及严格 SLO，CPU 规划测试通过
