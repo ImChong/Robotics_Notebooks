@@ -2,7 +2,7 @@
 type: concept
 tags: [fine-tuning, parameter-efficient, adaptation, peft]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-23
 code: https://github.com/microsoft/LoRA
 related:
   - ../methods/vla.md
@@ -16,6 +16,7 @@ related:
   - ../entities/paper-wam-ttt-human-video-test-time-steering.md
   - ../entities/rldx-1.md
   - ../entities/paper-morphact.md
+  - ../entities/paper-graphlora-llmrec.md
 sources:
   - ../../sources/notes/lora.md
 original:
@@ -128,6 +129,7 @@ flowchart LR
 - [WAM-TTT](../entities/paper-wam-ttt-human-video-test-time-steering.md)
 - [RLDX-1](../entities/rldx-1.md)
 - [MorphAct](../entities/paper-morphact.md)
+- [GraphLoRA（LLMRec 结构感知低秩适配，非机器人扩展）](../entities/paper-graphlora-llmrec.md)
 
 ## 参考来源
 
