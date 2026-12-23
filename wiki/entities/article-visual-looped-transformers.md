@@ -18,6 +18,7 @@ related:
 sources:
   - ../../sources/blogs/visual_looped_transformers_2026-12-22.md
   - ../../sources/blogs/thinkingmachines-inkling-2-mini-20261120.md
+  - ../../sources/models/inkling-2-mini-model-card.md
   - ../../sources/sites/zai-glm-5-4-loop-transformer.md
 original:
   - ../../sources/blogs/visual_looped_transformers_2026-12-22.md
@@ -38,7 +39,7 @@ summary: "Maarten Grootendorst 的循环 Transformer 图解长文：以 Inkling 
 | CoT | Chain-of-Thought | 通过生成更多显式推理 token 扩展计算 |
 | VRAM | Video Random Access Memory | GPU 显存；循环主要缓解静态权重占用而非原始算力 |
 | FLOPs | Floating-Point Operations | 浮点运算量；循环 $R$ 遍核心层仍需约 $R$ 倍该层算力 |
-| MoE | Mixture of Experts | 稀疏专家层；Inkling 2 Mini 为每层独立配置门控避免专家坍缩 |
+| MoE | Mixture of Experts | 稀疏专家层；图解用独立门控解释跨轮专家选择的变化 |
 | AttnRes | Attention Residuals | 沿深度轴用 softmax 加权聚合前层/块输出，替代等权残差相加 |
 | MLA | Multi-head Latent Attention | GLM-5.4 用于压缩全局 KV 缓存的注意力结构 |
 | DSA | DeepSeek Sparse Attention | GLM-5.4 结合稀疏索引复用以减少第二轮重索引开销 |
@@ -57,19 +58,19 @@ summary: "Maarten Grootendorst 的循环 Transformer 图解长文：以 Inkling 
 
 ## 流程总览
 
-下图概括文章讲解的循环 Transformer 通用数据流与三大工程分支（概念汇总，并非单一可运行仓库代码）：
+下图概括文章讲解的循环 Transformer 数据流。跨轮状态的传递方式依模型而定，早退只适用于支持自适应深度的架构。
 
 ```mermaid
 flowchart TB
   In["输入 token 嵌入"] --> Pre["Prelude：前置非循环层（执行 1 次）"]
-  Pre --> Core["Core：共享权重核心层（循环 R 次）"]
-  Pre -. "Prelude 锚定 / Block AttnRes 消息" .-> Stab["跨循环稳定：锚定或门控混合"]
-  Stab --> Core
-  Core --> Gate{"达到固定轮数 R 或早退条件？"}
-  Gate -->|"否"| Core
+  Pre --> Core["Core：执行一轮共享权重核心层"]
+  Core --> Gate{"达到轮数上限或满足早退条件？"}
+  Gate -->|"否：传递本轮状态或块消息"| Stab["跨轮更新：锚定或门控混合"]
+  Pre -. "仅用于注入 Prelude 的方案" .-> Stab
+  Stab -->|"供下一轮使用"| Core
   Gate -->|"是"| Coda["Coda：末尾非循环层（执行 1 次）"]
   Coda --> Out["下一 token 预测"]
-  Core --> KV["KV 缓存策略：5:1 滑窗 / 全局复用+滑窗 / 按需 / 仅末轮"]
+  Core <-->|"按策略读写"| KV["KV 缓存：混合注意力 / 全局共享加滑窗 / 按需 / 仅末轮"]
 ```
 
 ## 核心原理
@@ -84,7 +85,7 @@ flowchart TB
 | 原始计算量（FLOPs） | 单遍层数 | Core 部分乘以 $R$（不省计算量） |
 | 文章概括的适用边界 | 固定 FLOPs 下通常拥有更多独立参数而占优 | 固定 VRAM 受限时通过多次复用已存权重获益 |
 
-> **核验说明**：Thinking Machines Lab 官方博客在未剪枝 scaling ladder 上报告，非循环基线训练算力少 7.5%，但循环版相对更省算力（非循环需超过 1.5× 计算匹配 held-out loss）；而 `arXiv:2610.40325` 区分了**固定参数预算**（整栈循环最强）与**固定训练 FLOPs**（中段循环回报更高）。因此「固定 FLOPs 时常规模型必然更优」只能作为文章的教学概括，具体结论取决于稠密/MoE 结构与预算区间。
+> **核验说明**：Thinking Machines Lab 在未剪枝训练实验中报告，非循环基线的实际训练算力少 7.5%；按该基线的缩放曲线外推，匹配循环版的验证损失需要超过循环版 1.5 倍的训练算力。Ekbote 等在 `arXiv:2610.40325v1` 的稠密模型消融中区分了两种预算：固定参数量时整栈循环通常更强，固定训练 FLOPs 时中段循环回报更高。比较结果时需同时说明架构、预算与指标。
 
 ### 2. 三种推理缩放路径
 
@@ -114,8 +115,8 @@ flowchart TB
 | --- | --- | --- |
 | Inkling 2 Mini | 12 层 × 3（有效 48 层 / 静态 24 层） | 混合注意力：每轮 2 层全局 + 10 层 1,024-token 局部滑窗（5:1），降低每轮 KV 开销 |
 | GLM-5.4 | 28 层 × 2（有效 106 层 / 静态 78 层） | MLA + DSA；Loop 2 复用 Loop 1 压缩全局 KV 与 DSA 索引，仅额外写入 Loop 2 局部滑窗 KV |
-| Mixture-of-Recursions（MoR） | 轻量路由器动态分配深度 | 仅给被路由到更深循环的 token 分配额外 KV 缓存槽位 |
-| Dory1.0-4B（`arXiv:2611.03998`） | 4B nGPT，弹性深度（1/2/4 轮） | 仅保留最后一轮循环的 KV 缓存，使 KV 显存跨循环次数保持平坦 |
+| Mixture-of-Recursions（MoR） | 轻量路由器动态分配深度 | 逐轮缓存仅保存当轮被选中的 token；论文另评估了后续轮复用首轮全量 KV 的变体 |
+| Dory1.0-4B（`arXiv:2611.03998`） | 4B nGPT，弹性深度（1/2/4 轮） | 当前轮查询读取历史 token 的末轮 KV；新 token 的 KV 逐轮覆盖，使注意力 KV 缓存保持单轮的大小 |
 
 ### 5. 两种训练路线
 
@@ -138,8 +139,8 @@ flowchart TB
 - **局部表述与一手源的口径差异**（本次核验发现）：
   - **外层是否循环**：文章在 “Keeping those outer layers unlooped tends to result in a better balance between speed and performance” 后引用 `arXiv:2610.40325`，但该论文摘要实际指出：**固定参数预算**下循环全栈通常质量最强，**固定训练 FLOPs** 下循环中间块回报更高。
   - **固定 FLOPs 结论**：文章概括固定 FLOPs 下常规模型通常更好，而 Thinking Machines Lab 官方 scaling ladder 在未剪枝 MoE 变体上报告循环版反而更省训练计算；该权衡高度依赖架构与预算设置。
-  - **细节来源区分**：Inkling 2 Mini 的 `num_hidden_layers=24`、`core_start=6`、`core_end=18`、`num_passes=3`、`gate_rank=64`、`sliding_window_size=1024` 与 5:1 局部/全局比例已在官方 HF `config.json` 核实；但 `(1 - f)x + gm` 显式公式、Q/K/V/MoE 四路独立门控以及 Inkling 2 Small 约 600B 参数量见于本文，未在所抓官方博客摘要段落中直接出现。
-  - **GLM-5.4 链接差异**：原文链接 `https://www.z.ai/blog/glm-5-4`（本次探测无响应），仓库已有核验归档使用 `https://z.ai/blog/glm-5.4`（HTTP 200）；原文发布日（2026-12-22）称其尚未开放权重。
+  - **细节来源区分**：Inkling 2 Mini 的 24 层结构、滑窗大小与层比例可查官方 HF `config.json` 的 `text_config`；Core 范围、固定三轮和 rank-64 可查其中的 `loop_config`。官方技术博客确认跨轮消息门控及初始关闭。显式公式 `(1 - f)x + gm`、Q/K/V/MoE 四路独立门控以及 Inkling 2 Small 约 600B 参数量在此按图解作者的描述引用。
+  - **GLM-5.4 发布范围**：以 [智谱官方博客归档](../../sources/sites/zai-glm-5-4-loop-transformer.md) 所列地址为准。该发布页列出 Chat、Coding Plan 与 ZCode 入口，权重列为计划发布，未提供对应模型实现。逐 token 门控调节的是每轮更新幅度，发布页把按难度动态分配轮数列为后续研究。
 - **版权限制**：文章为公开免费阅读但带 `©` 版权标识，未声明开放许可，本页不搬运原图与原文段落。
 
 ## 源码运行时序图
@@ -162,6 +163,7 @@ flowchart TB
 
 - [原文归档与 14 条脚注核验备注](../../sources/blogs/visual_looped_transformers_2026-12-22.md)
 - [Inkling 2 Mini 官方技术博客归档](../../sources/blogs/thinkingmachines-inkling-2-mini-20261120.md)
+- [Inkling 2 Mini 官方模型卡及配置归档](../../sources/models/inkling-2-mini-model-card.md)
 - [GLM-5.4 官方研究博客归档](../../sources/sites/zai-glm-5-4-loop-transformer.md)
 
 ## 推荐继续阅读

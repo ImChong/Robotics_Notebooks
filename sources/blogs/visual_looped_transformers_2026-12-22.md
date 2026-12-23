@@ -7,7 +7,7 @@
 - **发布日期：** 2026-12-22（JSON-LD `datePublished`: `2026-12-22T15:42:55+00:00`；页面 `article:modified_time`: `2026-12-22T15:44:24.053Z`）
 - **原文：** <https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-looped-transformers>
 - **访问与许可：** 网页公开免费阅读（`isAccessibleForFree: true`），页面含 `©` 版权标识，未声明 Creative Commons 等开放许可；本文仅提炼结构与观点，不复制全文或原图。
-- **核对范围：** 2026-12-23 通读文章正文全部章节（What Is a Looped Transformer? / Latent Reasoning / The Loop / KV Cache / Training / Conclusion）、全部 14 条脚注及文中关键外链；交叉核对了 Inkling 2 Mini 官方博客与 Hugging Face `config.json`、仓库已有 GLM-5.4 归档，以及 arXiv:2610.40325、arXiv:2611.03998、arXiv:2507.10524 摘要/部分 HTML。网页未标明版本号。
+- **核对范围：** 2026-12-23 通读文章正文全部章节（What Is a Looped Transformer? / Latent Reasoning / The Loop / KV Cache / Training / Conclusion）、全部 14 条脚注及文中关键外链；交叉核对 Inkling 2 Mini 官方博客与 Hugging Face `config.json`、GLM-5.4 官方博客、arXiv:2610.40325v1 的预算对照、arXiv:2611.03998v1 §6.1 与 arXiv:2507.10524v1 §2.2.2 的缓存策略。网页未标明版本号。
 - **通读：** 已完成
 - **代码范围：** 文末推广作者书籍 *An Illustrated Guide to AI Agents* 及其 GitHub 仓库（`HandsOnLLM/An-Illustrated-Guide-To-AI-Agents`）；本文本身是图解综述，未提供对应的统一可运行循环 Transformer 实现代码。
 
@@ -37,7 +37,7 @@
 | # | 原文引用 | 本库已有归档 / 核验状态 |
 | --- | --- | --- |
 | 1 | Thinking Machines Lab, *Inkling 2 Mini* (2026) | 已归档：[博客](../blogs/thinkingmachines-inkling-2-mini-20261120.md)、[模型卡](../models/inkling-2-mini-model-card.md)；`config.json` 已核实 24 层、`core_start=6`、`core_end=18`、`num_passes=3`、`gate_rank=64`、`sliding_window_size=1024`、`model_max_length=1048576`、128 专家/选 8、20 局部 + 4 全局（Core 内 10 局部 + 2 全局）。**注意**：`(1 - f)x + gm` 显式公式、Q/K/V/MoE 四路独立门控及 Inkling 2 Small “almost 600B” 参数量见于本文，未在所抓官方博客摘要段落中直接出现。 |
-| 2 | Z.ai, *GLM-5.4: Toward Generalized Coding with Our First Loop Transformer* (2026) | 已归档：[sites/zai-glm-5-4-loop-transformer.md](../sites/zai-glm-5-4-loop-transformer.md)。**URL 差异**：本文链接 `https://www.z.ai/blog/glm-5-4`（本次 HEAD 请求无响应），本库已核实可用地址为 `https://z.ai/blog/glm-5.4`（HTTP 200）。 |
+| 2 | Z.ai, *GLM-5.4: Toward Generalized Coding with Our First Loop Transformer* (2026) | 在浏览器复核了[官方博客归档](../sites/zai-glm-5-4-loop-transformer.md)所列的 `https://z.ai/blog/glm-5.4`；图解原文脚注指向 `https://www.z.ai/blog/glm-5-4`。官方说明确认中间 28 层执行两轮、逐 token 更新门控、稀疏 KV 和索引复用、独立局部滑窗；发布页提供服务入口，权重列为计划发布。 |
 | 3 | Ekbote et al., *How to Loop Your Transformer* (`arXiv:2610.40325`, 2026) | 已核查摘要与 HTML v1（HTTP 200）。**口径差异**：本文在 “outer layers unlooped” 后引用 `[3]`，但论文摘要明确区分——**固定参数预算**下循环整个 Transformer 通常质量最强，**固定训练 FLOPs** 下循环中间块回报更高；同时 HTML v1 证实 G-SWA 将 Loop 1 全局 KV 复用与每轮小滑窗缓存配对可逼近独立缓存质量。 |
 | 4 | Hao et al., *Coconut* (`arXiv:2412.06769`, 2024) | 本库已引用（见 [general-looped-models.md](../../wiki/concepts/general-looped-models.md)） |
 | 5 | Giannou et al., *Looped Transformers as Programmable Computers* (`arXiv:2301.13196`, 2023) | 未单列论文实体 |
@@ -45,11 +45,11 @@
 | 7 | Fan et al., *Looped Transformers for Length Generalization* (`arXiv:2409.15647`, 2024) | 未单列论文实体 |
 | 8 | Graves, *Adaptive Computation Time for RNNs* (`arXiv:1603.08983`, 2016) | 本库已引用（见 [general-looped-models.md](../../wiki/concepts/general-looped-models.md)） |
 | 9 | Zhu et al., *Ouro: Scaling Latent Reasoning via Looped Language Models* (`arXiv:2510.25741`, 2025) | 已核查摘要；本库已引用 |
-| 10 | Bae et al., *Mixture-of-Recursions* (`arXiv:2507.10524`, 2025) | 已核查摘要（HTTP 200）：确认共享层栈 + 轻量路由器做 token 级动态递归深度，及复用首轮 KV 的 KV sharing 变体 |
+| 10 | Bae et al., *Mixture-of-Recursions* (`arXiv:2507.10524`, 2025) | [HTML v1 §2.2.2](https://arxiv.org/html/2507.10524v1)：逐轮缓存只保存本轮被路由选中的 token；首轮全量 KV 缓存可供后续轮共享，这是另一种策略。 |
 | 11 | Geiping et al., *Recurrent Depth Approach* (`arXiv:2502.05171`, 2025) | 已核查摘要；本库已引用 |
 | 12 | Kimi Team et al., *Attention Residuals* (`arXiv:2603.15031`, 2026) | 已归档：[paper](../papers/transformer_attention_residuals_arxiv_2603_15031.md) |
 | 13 | Bai, Kolter & Koltun, *Deep Equilibrium Models* (`arXiv:1909.01377`, 2019) | 本库已引用（见 [general-looped-models.md](../../wiki/concepts/general-looped-models.md)） |
-| 14 | Fishman et al., *Dory1.0-4B: A Looped Normalized-GPT* (`arXiv:2611.03998`, 2026) | 已核查摘要（HTTP 200）：4B 参数、nGPT 骨干、交错滑窗与全注意力、6T token（4.5T NVFP4）、256K 上下文、仅缓存最后一轮 KV |
+| 14 | Fishman et al., *Dory1.0-4B: A Looped Normalized-GPT* (`arXiv:2611.03998`, 2026) | 摘要确认 4B 参数、nGPT 骨干、滑窗与全注意力交错、6T token（4.5T NVFP4）、256K 上下文。[HTML v1 §6.1](https://arxiv.org/html/2611.03998v1) 说明仅保存历史 token 的末轮 KV，新 token 的 KV 逐轮覆盖。表 6 在四轮设置下报告相对逐轮缓存的分差为 −2.12 至 +0.42 个百分点。 |
 
 ## 对 wiki 的映射
 
