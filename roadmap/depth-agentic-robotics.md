@@ -370,6 +370,7 @@ flowchart LR
 **一、公平归因评测与高保真基准**
 - [BehR：文本世界模型的行为一致性](../wiki/entities/paper-behr-text-world-models.md) — 用原环境与世界模型动作回放的逐任务交集识别被总成功率掩盖的偏差，作为软件评测协议参考。
 - [Embodied Agent Benchmarking · 具身智能体评测方法](../wiki/methods/embodied-agent-benchmarking.md) 与 [AI Agent 评测](../wiki/concepts/ai-agent-evaluation.md) — 制定固定任务回归、真机盲测与防 grader 泄漏/过拟合的评估规范。
+- [Embodied Studio](../wiki/entities/paper-embodied-studio.md) — 以独立 Critic 生成、验收和冻结可编辑任务包，RoboCha-40 测试动态、精度和协同；推理期间暂停物理。
 - [VABAR：变体自动化可复现仿真基准](../wiki/entities/paper-vabar-variational-automation-benchmark.md) — 6 类产线操作任务 × 2 档难度 × 33 项技能，带四类失败归因与人工图 vs 自动生成图严格对照。
 - [RoboLab（通用策略高保真评测）](../wiki/entities/robolab.md) 与 [KinDER（运动学与动力学物理推理基准）](../wiki/entities/paper-agentic-2604-25788.md) — 分别补足高保真真机排名一致性（Spearman ρ=0.94）与物理推理/TAMP/FM 横向标尺。
 - [Agentic AI for Robot Control: Flexible but still Fragile](../wiki/entities/paper-agentic-2602-13081.md) — 真实揭露基于强推理模型构建跨平台控制代理的「一天快速迁移灵活性」与「长程任务脆弱性」。
