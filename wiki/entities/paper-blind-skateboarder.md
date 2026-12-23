@@ -19,6 +19,7 @@ related:
   - ../methods/deepmimic.md
   - ../methods/beyondmimic.md
   - ../methods/ppo.md
+  - ../queries/robot-perception-stack-selection-loop.md
 summary: "The Blind Skateboarder（arXiv:2612.11084）：八个独立本体策略以足位漏斗课程完成滑板技巧；公开浏览器部署包可核对 850 维 Mount 输入和 29 维动作。"
 ---
 
@@ -146,6 +147,10 @@ sequenceDiagram
 - 论文图 3：加长 1 m 的板，pop shove-it 在 6 s idle 约 3.3 s 找尾；新版官网另展示 0.79→4.29 m 的 Walk the Dog 仿真，尾部寻找 0.26→10.56 s（分别给予 4/14 s 准备）；不可混作同一个试验。
 - 真机八技能定性展示；manual 184 s 单次含一次短暂前轮触地；Kickflip 接板后失衡，不能写成稳定继续滑行。公开街头演示不是受控 100 次成功率。
 
+## 与前作对比
+
+[Blind Dexterity](./paper-blind-dexterity.md) 在四类任务中验证纯本体感知，滑板任务考察登板。The Blind Skateboarder 为八种滑板技巧分别训练策略，并用随机起点课程训练每种技巧在触发前寻找自身足位。两篇论文的成功率应按各自的任务和试验协议解读。
+
 ## 结论
 
 **最值得移植的是足位收敛的训练机制，而非只模仿一条成功动作。**
@@ -169,6 +174,7 @@ sequenceDiagram
 - [DeepMimic](../methods/deepmimic.md) — 参考动作模仿
 - [BeyondMimic](../methods/beyondmimic.md) — 动作跟踪基础
 - [PPO](../methods/ppo.md) — 强化学习方法
+- [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 以纯本体输入作为对照，了解需要外部视觉时的传感输入与控制接口。
 - [Loco-Manipulation 纵深路线](../../roadmap/depth-loco-manipulation.md)
 
 ## 参考来源

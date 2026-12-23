@@ -1778,12 +1778,12 @@ def _check_missing_concept_pages(pages: list[Path], results: dict[str, Any]) -> 
 
 
 def _build_git_mtime_map() -> dict[Path, float]:
-    """Return {absolute Path → unix ts of most recent commit touching it}.
+    """Return Git timestamps for the stale-source comparison.
 
-    Uses a single `git log --name-only` pass over the entire history so it
-    runs in <1s on typical repos. The filesystem `mtime` is unreliable in
-    fresh clones (e.g. cloud Agent containers) where every checked-out file
-    has the same `mtime` regardless of when its content actually changed.
+    Use the most recent ordinary commit for each path. Combined merge diffs
+    also cover paths that only appear in a merge, such as a source added
+    while resolving it. A fresh checkout can give such files a recent
+    filesystem `mtime` even when their Git history is old.
     Returns an empty map if the repo isn't a git checkout or git fails.
     """
     try:
@@ -1793,7 +1793,8 @@ def _build_git_mtime_map() -> dict[Path, float]:
                 "-C",
                 str(REPO_ROOT),
                 "log",
-                "--format=__COMMIT__:%ct",
+                "--diff-merges=combined",
+                "--format=__COMMIT__:%ct:%p",
                 "--name-only",
             ],
             capture_output=True,
@@ -1807,19 +1808,22 @@ def _build_git_mtime_map() -> dict[Path, float]:
         return {}
 
     mtime_map: dict[Path, float] = {}
+    merge_mtime_map: dict[Path, float] = {}
+    commit_paths = mtime_map
     current_ts: float | None = None
     for line in result.stdout.splitlines():
         if line.startswith("__COMMIT__:"):
             try:
-                current_ts = float(line.removeprefix("__COMMIT__:"))
+                timestamp, parents = line.removeprefix("__COMMIT__:").split(":", 1)
+                current_ts = float(timestamp)
+                commit_paths = merge_mtime_map if len(parents.split()) > 1 else mtime_map
             except ValueError:
                 current_ts = None
         elif line and current_ts is not None:
             p = (REPO_ROOT / line).resolve()
             # git log is reverse-chronological → first occurrence wins
-            if p not in mtime_map:
-                mtime_map[p] = current_ts
-    return mtime_map
+            commit_paths.setdefault(p, current_ts)
+    return merge_mtime_map | mtime_map
 
 
 def _git_dirty_paths() -> set[Path] | None:

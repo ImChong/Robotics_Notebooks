@@ -94,7 +94,11 @@ sequenceDiagram
 
 ## 评测与证据
 
-RTX 5090、TensorRT、GPU 驻留输入的联合网络中位 4.12 ms；同为 5 mm 的 TSDF/ESDF，合成序列深度到 ESDF 中位 6.31 ms 对 nvblox 22.87 ms。5 mm TSDF/30 mm ESDF 为 0.35 ms，但距离 MAE 27.77 mm，且有效点集合变化。YAM 真机用 RTX 6000 Ada，已有图像至 ESDF 均值 9.73 ms，不含曝光及等帧。53 次已完成转移平均 5.93 秒，排除了此前失败与回原位，不是 53 次总尝试或持续吞吐。
+RTX 5090、TensorRT、GPU 驻留输入的联合网络中位 4.12 ms。YAM 真机用 RTX 6000 Ada，已有图像至 ESDF 均值 9.73 ms，不含曝光及等帧。53 次已完成转移平均 5.93 秒，排除了此前失败与回原位，不是 53 次总尝试或持续吞吐。
+
+## 与 nvblox 对比
+
+在合成序列上，TSDF 与 ESDF 均用 5 mm 网格时，SceneFields 的深度到 ESDF 延迟中位数为 6.31 ms，nvblox 为 22.87 ms。将 SceneFields 的 ESDF 网格改为 30 mm 后，延迟为 0.35 ms，距离 MAE 为 27.77 mm，有效点集合也发生变化。选型时应分别看同分辨率耗时与粗化网格的精度代价。
 
 ## 结论
 
