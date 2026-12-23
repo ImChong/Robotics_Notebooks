@@ -81,6 +81,8 @@ LIBERO 有域内训练，单步不等于回合；README 的公开子集不等于
 
 ## 关联页面
 
+- [AsyncRUA](./paper-async-rua.md) — 复用冻结 SPAR Fast，通过异步预测与校正减少等待。
+
 - [RUA 概念](../concepts/robot-use-agent.md)
 - [机器人智能体外壳](../methods/robot-agent-harness.md)
 - [智能体技能打包](../methods/agent-skill-packaging.md)
