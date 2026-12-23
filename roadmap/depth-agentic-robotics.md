@@ -295,6 +295,7 @@ flowchart LR
 
 **一、原生机器人使用 RL 与蒸馏**
 - [PEAR（Post-training Engine for Agentic Robotics）](../wiki/entities/paper-pear-robot-use-rl.md) — 用纯仿真二值成功奖励训练推理模型多轮看图并决策末端位姿（无机器人示范轨迹），官方训练/部署代码与权重已公开。
+- [Datum](../wiki/entities/paper-datum.md) — 特权状态脚本产生示范与恢复标签，SFT 冷启动后用在线 RL 巩固技能。
 - [RoboHarness-RL](../wiki/entities/paper-roboharness-rl.md) 与 [Neso](../wiki/entities/paper-neso.md) — 分别优化 LiteHarness 工具调用策略与将 27B 闭环操作 RL 成果蒸馏到 4B 边缘模型。
 - [AgentGarten：可执行世界与文本经验传承](../wiki/entities/paper-agentgarten.md) — 引擎维护规则，神经渲染给出视觉观察，预训练智能体每轮撰写经验；这是不更新智能体权重的对照路径，完整交互环境待发布。
 - [HARBOR：智能体机器人强化学习自动化框架](../wiki/entities/paper-harbor.md) — 把环境搭建、奖励设计、域随机化与 RL 调参组织成带关卡和持久工件的 Harness 工程。
@@ -359,6 +360,8 @@ flowchart LR
 **T3 验收**　提交每次调用、观测时刻、核验结果、重试和退出原因。最终成功率以全部回合为分母，超时和中止保留。恢复率以首次失败且允许重试的回合为分母，零样本记为不适用。用仿真真值独立统计误报成功数、重复动作数与总耗时 P95。即使成功率上升，出现一次越权动作也要判保护失败。再到[具身测评](depth-embodied-eval.md#lab-d27)复核同预算归因。
 
 ### 推荐读什么
+
+- [AsyncRUA](../wiki/entities/paper-async-rua.md) — 冻结 VLM 的异步预测、校正与 waypoint 衔接，区分逻辑时钟与实际物理时延。
 
 - [Anthropic FDE 智能体交付手册](../wiki/entities/anthropic-fde-agent-playbook.md)：用书面验收、影子运行与上线签署组织交付证据；这是企业软件流程参考，不替代本阶段的真机安全与实时评测。
 
