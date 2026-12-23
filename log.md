@@ -613,6 +613,8 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-23] ingest | sources/repos/stereo-vo-twin-vo.md — 复核 MIT 开源的双目里程计与课程，补记 KITTI 01 修复、BA 对照和测试边界
+
 ## [2026-12-23] ingest | sources/papers/asyncrua-arxiv-2612-35234.md — 补核 AsyncRUA 配对仿真时钟、冻结模型适配与公开评测资源
 
 ## [2026-12-23] ingest | sources/papers/simon_arxiv_2612_35514.md — 复核 SIMON 的首试迁移、公开基准与真机实验，记录官方源码及权重入口的访问结果
