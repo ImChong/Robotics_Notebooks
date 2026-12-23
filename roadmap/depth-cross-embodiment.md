@@ -297,6 +297,7 @@ flowchart LR
 
 ### 推荐读什么
 - [Any2Any](../wiki/entities/paper-any2any-cross-embodiment-wbt.md) — 运动学对齐 + 动力学 LoRA，约 1% 成本迁新人形
+- [URA-HO](../wiki/entities/paper-ura-humanoid.md) — 在留出商用人形的仿真中，只用单一动作校准，再测其余动作。对照冻结或更新形态与历史上下文的效果。
 - [SONIC-Transfer](../wiki/entities/paper-sonic-transfer.md) · [TRACE](../wiki/entities/paper-trace-humanoid-transfer.md) — 近亲骨架冻结迁移与 G1→H2 两阶段课程
 - [MorphAct](../wiki/entities/paper-morphact.md) — 按情境生成低秩参数更新的共享 VLA
 - [ReSOP](../wiki/entities/paper-resop-sharing-corrections.md) — 跨任务共享冻结策略的残差动作编辑器，成对记录救回与破坏回合以量化正负迁移
