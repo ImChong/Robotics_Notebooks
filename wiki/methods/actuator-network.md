@@ -123,6 +123,7 @@ flowchart LR
 - [BAM 论文实体](../entities/paper-bam-extended-friction-servo-actuators.md)、[BAM 仓库](../entities/paper-bam-extended-friction-servo-actuators.md)
 - [NeuralActuator（可微仿真 + 力感知）](../entities/paper-neuralactuator-neural-actuation-modeling.md) — 低成本操作臂多任务执行器建模
 - [PACE（足式系统化 Sim2Real）](../entities/paper-pace-sim2real-legged-robots.md) — 论文对比基线；可解释参数辨识路线
+- [ShadowMimic（冻结本体预测器 + 结构化等效执行器）](../entities/paper-shadowmimic.md) — 同日志对照显示一步误差更低的残差 MLP 反而闭环完成率更低，低维结构化执行器代理更稳健
 - [NVIDIA Getting Started With Isaac Lab](../entities/nvidia-getting-started-isaac-lab.md) — 课内把 Actuator Network 写成 Real2Sim：冻结网络替换仿真 PID
 
 ## 参考来源
