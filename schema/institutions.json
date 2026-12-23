@@ -4695,6 +4695,22 @@
     "lean-fro": {
       "label": "专注研究组织·Lean（Lean Focused Research Organization）",
       "aliases": ["lean-fro", "lean focused research organization"]
+    },
+    "upm": {
+      "label": "马德里理工大学（Universidad Politécnica de Madrid）",
+      "aliases": ["upm", "universidad-politecnica-de-madrid"]
+    },
+    "university-of-arizona": {
+      "label": "亚利桑那大学（University of Arizona）",
+      "aliases": ["university-of-arizona", "uarizona", "uofa"]
+    },
+    "indra-sistemas": {
+      "label": "英德拉系统公司（Indra Sistemas）",
+      "aliases": ["indra-sistemas", "indra"]
+    },
+    "urjc": {
+      "label": "胡安·卡洛斯国王大学（Universidad Rey Juan Carlos）",
+      "aliases": ["urjc", "universidad-rey-juan-carlos"]
     }
   }
 }
