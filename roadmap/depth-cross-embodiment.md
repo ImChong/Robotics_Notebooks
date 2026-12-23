@@ -209,6 +209,7 @@ flowchart LR
 - [Emergent Transfer](../wiki/entities/paper-emergent-transfer-cross-config.md) — τ(T) 阈值与 phase-aware 采集规则
 - [EAGLE-WBC](../wiki/entities/paper-notebook-embodiment-aware-generalist-specialist-distillat.md) — generalist→specialist→DAgger；仿真 5 机、真机 4 机
 - [Xiaomi-Robotics-1](../wiki/entities/xiaomi-robotics-1.md) — 无本体 UMI 预训练 + 跨本体后训练
+- [Lagrange](../wiki/entities/paper-lagrange.md) — Go1 与两种 G1 联训的仿真工程示例，按本体人工分桶、独立归一化并共用策略。
 - [具身缩放律](../wiki/concepts/embodied-scaling-laws.md) — 数据规模、参数量与跨本体泛化的幂律讨论
 - [具身数据纵深](depth-embodied-data.md) — 跨本体数据怎么聚合、清洗、配比
 - 一手原文：[RoboNet（arXiv:1910.11215）](https://arxiv.org/abs/1910.11215) · [Open X-Embodiment（arXiv:2310.08864）](https://arxiv.org/abs/2310.08864) · [Towards Embodiment Scaling Laws in Robot Locomotion（arXiv:2505.05753）](https://arxiv.org/abs/2505.05753) · [Pushing the Limits of Cross-Embodiment Learning（arXiv:2402.19432）](https://arxiv.org/abs/2402.19432)（臂、四旋翼、四足、移动底座共训一个目标条件策略）

@@ -188,6 +188,7 @@ flowchart LR
 
 - [WISP](../wiki/entities/paper-wisp-weight-space-programming.md) — 对照直接写小网络权重与逐拍查询 VLM：触觉闭环保留在本地。
 - [Fan Shi：仿真回归（IEEE RAS TCOptRob）](../wiki/entities/talk-fan-shi-simulation-is-back-tcoptrob-2026.md) — 分开看衣物接触保真、部署时 MPPI 修正，以及置信度门控进度奖励。
+- [Lagrange](../wiki/entities/paper-lagrange.md) — 用 Franka 的杂物堆消融检查密集接触场景是否因容量不足被选择性丢样。
 - [FBI](../wiki/entities/paper-sa-2508-14441-fbi-learning-dexterous-in-hand-manipulation-with.md) — 用点云场景流估计密集接触，和实测触觉输入做对照。
 - [VLA-Touch](../wiki/entities/paper-sa-2507-17294-vla-touch-enhancing-vision-language-action-model.md) — 分别用触觉描述修正高层计划、用插值控制修正低层动作。
 - [Reactive Diffusion Policy (RDP)](../wiki/entities/paper-sa-2503-02881-reactive-diffusion-policy-slow-fast-visual-tacti.md) — 慢频潜空间视觉扩散策略 + 快频触觉/力矩反馈闭合控制（`xiaoxiaoxh/reactive_diffusion_policy` 已开源完整采集、训练与真机推理链）。

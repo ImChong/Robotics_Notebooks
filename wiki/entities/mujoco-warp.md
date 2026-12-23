@@ -2,8 +2,9 @@
 type: entity
 tags: [software, simulation, physics-engine, gpu, mujoco, mujoco-warp, warp, deepmind, nvidia]
 status: complete
-updated: 2026-12-19
+updated: 2026-12-23
 related:
+  - ./paper-lagrange.md
   - ./nvidia-warp.md
   - ./newton-physics.md
   - ./mujoco.md
@@ -154,6 +155,8 @@ sequenceDiagram
 - **不是 RL 框架**：没有 observation / reward manager。缺 API 时选 [mjlab](./mjlab.md) 或 Playground，而不是在本库上自搭训练循环。
 
 ## 关联页面
+
+- [Lagrange](./paper-lagrange.md) — 在 MuJoCo Warp 上编译多拓扑场景，为各桶分配独立接触池，并在采样边界按需扩容。
 
 - [混合解析可微物理仿真](./paper-hybrid-analytic-differentiability.md)：在同一世界的正向解处重建 Hessian 做约束伴随，再结合核自动微分和解析 VJP；入口及限制按公开提交静态核对。
 
