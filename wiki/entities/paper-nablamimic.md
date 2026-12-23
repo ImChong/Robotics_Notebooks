@@ -152,6 +152,7 @@ SuperMimic 的 1.2 小时数字来自其论文、使用 H100；原实现未公�
 §8 当前 NablaEngine 仅支持平地 Unitree G1，不是通用任意接触或机型的可微仿真。
 
 ## 关联页面
+- [NablaPO](paper-nablapo.md) · 后续论文将跟踪配方扩展为通用可微策略优化，并补充同引擎基线与 DMC/Brax 评测。
 
 - [运动控制](../tasks/locomotion.md)
 - [动作重定向](../concepts/motion-retargeting.md)

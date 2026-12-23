@@ -2,7 +2,7 @@
 
 > 来源归档（草稿）
 
-- **代码：** https://github.com/OamIcs/NablaEngine
+- **代码：** https://github.com/sailab-ai/NablaEngine（早期入口：https://github.com/OamIcs/NablaEngine）
 - **论文：** [∇Mimic，arXiv:2610.41654v1](../papers/nablamimic-2610-41654.md)
 - **项目页：** [∇Mimic](../sites/nablamimic.md)
 - **入库日期：** 2026-11-03
@@ -16,3 +16,7 @@ README 限定支持范围：球体、胶囊与地面接触、关节限位、PD �
 - **通读：** 未完成
 
 **2026-11-04 补核：** 训练仓库 `sim.make_engine` 创建 `nablaengine.jax_ffi.EnginePhysics`，批量 step 输入状态和关节目标；实际训练链路见 [∇Mimic 节点](../../wiki/entities/paper-nablamimic.md)。本次未运行 CUDA 数值验证。
+
+## NablaPO 依赖复核（2026-12-23）
+
+[NablaPO](nablapo.md) 使用当前官方仓库 [sailab-ai/NablaEngine](https://github.com/sailab-ai/NablaEngine) 的 [1.0.5](https://github.com/sailab-ai/NablaEngine/releases/tag/v1.0.5)（`8050a65`），独立安装，Apache-2.0。上文是早期 G1 版的边界。NablaPO v1 附录 C 区分 G1 专用单树实现与通用 forest 实现，后者支持论文的 DMC/Brax、G1 加箱子和更多已支持的关节、几何与接触配置；NablaPO 当前 LAFAN1 demo 也选 forest。实际支持由引擎模型/求解器约束决定。已核对 README、JAX 入口和训练库的适配路径，未执行 CUDA 数值或性能验证。
