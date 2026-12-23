@@ -104,6 +104,7 @@ flowchart LR
 - 在纸上画出一条 Cascaded 管线的信息流：观测 → 未来表征 → IDM / 动作头 → 控制
 
 ### 推荐读什么
+- [DexWLA](../wiki/entities/paper-dexwla.md) — 训练期引入语言、视觉、触觉与三维世界监督，部署移除辅助预测头；关注动作推理与控制节拍。
 - [DualWM](../wiki/entities/paper-dualwm.md) — 同一网络先出特征供规划，按需继续生成视频；区分它与直接输出动作的 WAM。
 - [Pelican-Sim 2.0](../wiki/entities/paper-pelican-sim-2-0.md) — 区分可组合视觉条件的视频仿真与直接输出控制的策略。
 - [Generative World Models](../wiki/methods/generative-world-models.md) · [Model-Based RL](../wiki/methods/model-based-rl.md)
@@ -119,25 +120,7 @@ flowchart LR
 - [反事实世界模型](../wiki/entities/paper-counterfactual-wm-2611-24778.md) — 从已观测的后继搬运同一事件的扰动残差，区分事后反事实与未来滚动规划。
 - [PixVid：逐帧像素视频生成](../wiki/entities/paper-pixvid-back-to-pixels.md) — 作为视频世界模型的**逐帧渲染架构对照**：像素 patch + 因果 detailer 消除时空 VAE 的块级动作等待；测的是相机控制到屏幕延迟，不是机器人动作头或物理一致性。
 - [X-World 1.6](../wiki/entities/paper-xworld-1-6.md) — 驾驶策略在七相机生成环境中做闭环失败复现；世界模型接收动作、输出观测，不是 Joint WAM。
-- [T2-z：测试时环境潜变量](../wiki/entities/paper-t2-z-environment-latents.md) — 冻结视频世界模型，用独立交互拟合 32 维 z，再评价候选动作；区分仿真与真机结果，以及适配与视频生成开销。
-- [SADL：JEPA 表征坍塌的供需几何](../wiki/entities/paper-sadl-2611-21596.md) — Stage 1 训练稳定性：以 H 的激励和传输供给匹配 Z 的需求，补足 BN projector 的上游坍塌盲区；并非独立 WAM 动作头。
-- [LpWM](../wiki/entities/paper-lpwm.md) · [INTACT](../wiki/entities/paper-intact.md) — 分别审计稀疏潜码与意图到动作读出，比较表示、搜索预算与因果历史协议，避免将所有 latent 世界模型视为同一种控制接口。
-- [LeWM](../wiki/entities/paper-lewm.md) 与 [LG-DKGP](../wiki/entities/paper-lg-dkgp.md) — 动作条件潜空间世界模型 + CEM 规划的对照支路；后者学习连续动作提议先验，不能因使用世界模型便自动归为 Cascaded/Joint WAM
-- [SLIM-0.5B](../wiki/entities/paper-slim-05b.md) — 边界对照：Stage-1 IDM/FDM 塑形预测槽，Stage-2 与推理不显式预测未来观测；按本文 Stage 0 的判据，不作为 `future plan → action` 的直接示例。受控 H100 模型推理为 60.6 ms / 增量峰值 4.26 GiB，不能与网页端到端部署数字混用
-- [τ₀-World Model（τ0-WM）](../wiki/entities/tau0-world-model.md) — 联合预测 + 测试时修订的对照实例
-- [PhysisForcing](../wiki/entities/paper-physisforcing.md) — 训练期分层物理对齐（像素级轨迹 + 语义级 token 关系），推理零额外开销："视频保真 ≠ 物理可信"的正面解法
-- [PhysMani](../wiki/entities/paper-physmani-dynamic-manipulation-world-model.md) — 在线学习的无散度 3D Gaussian 速度场世界模型与 future-aware 策略并行耦合，面向快速动态目标操作（ECCV 2026）
-- [Xiaomi-Robotics-U0](../wiki/entities/xiaomi-robotics-u0.md) — 38B 统一自回归世界基础模型：T2I/X2I 与多视角具身场景生成/迁移/操纵视频共训，不内置策略头，作为下游 VLA 的合成数据引擎——「视觉逼真≠动作可推断」的直接例证
-- [Xiaomi-Robotics-U1](../wiki/entities/paper-xiaomi-robotics-u1.md) — 世界侧数据增强：同步生成或编辑头部和双腕画面，离线后训练 XR-1；U1 不输出动作，也不参与部署时控制。
-- [Looped World Models（循环世界模型）](../wiki/entities/paper-sa-2606-18208-looped-world-models.md) — **Stage 1 世界侧架构对照**：同一动作步内共享 Transformer 迭代细化潜状态、延迟解码末态；原文主要验证文本世界预测，非已部署机器人 Joint WAM。
-- [Loop4D：4D VAE + 循环扩散 Transformer](../wiki/entities/paper-loop4d.md) — **Stage 1 几何视频预测对照**：接收首帧 RGB-D 与语言指令联合预测未来 RGB 与相机系 XYZ 点图，循环发生在单步去噪内部，不包含机器人动作头
-- [ODEWorld](../wiki/entities/paper-odeworld.md) — PT-Flow 在物理时间上学 latent ODE 速度场，JVP 一阶监督 + 动力学解耦缓解 JEPA 坍塌；LIBERO 长程视频 PSNR 19.46，AgileX+X-VLA 55%→80%；推理与权重已开源
-- [Hydra-0](../wiki/entities/paper-hydra-0.md) — 用图像平面稀疏 action flow 作跨具身 WM 条件，robot EPE −90.4%、RoboLab 开环 r=0.96；2,202 h 训练；确认未开源
-- [CausalWM](../wiki/entities/paper-causalwm.md) — Aether AI 具身世界模型：按「光流 → XYZ 点图 → 未来 RGB」显式因果链生成
-- [TC-WM（任务中心世界模型）](../wiki/entities/paper-task-centric-world-models.md) — 冻结 DINOv2 嵌入线性压成紧凑潜变量，面向任务相关而非像素重建
-- [CD-LAM](../wiki/entities/paper-cd-lam.md) · [SCAR](../wiki/entities/paper-scar-continuous-action.md) — 潜动作模型去混杂 / 把动作作为视觉变化的独立因子，缓解世界模型「逼真但不听动作」
-- [H-JEPA 视觉规划](../wiki/entities/paper-h-jepa-visual-planning.md) — 多时间尺度 action-conditioned JEPA 潜空间 + 由高层子目标到低层动作的分层规划
-- [DreamTrue](../wiki/entities/paper-dreamtrue-action-faithful-world-model.md) — 离线几何校准对齐图像空间动作条件，反事实后训练扩大交互覆盖，具身视频奖励模型做 RL 后训练
+- [T2-z：测试时环…1046 tokens truncated…ies/paper-dreamtrue-action-faithful-world-model.md) — 离线几何校准对齐图像空间动作条件，反事实后训练扩大交互覆盖，具身视频奖励模型做 RL 后训练
 - [AD-E2E-JEPA](../wiki/entities/paper-ad-e2e-jepa.md) — 动作条件 JEPA 世界模型（冻结 DINOv3 + SIGReg 投影器），无策略训练的目标条件规划（端到端自动驾驶，对照人形/操作 WM）
 - [D-JEPA](../wiki/entities/paper-d-jepa-decision-aligned-latent-world-model.md) — 用实际执行结果学习候选未来之间的关系，修正潜在距离与任务成败不一致的问题，让世界模型选对能成功的动作。
 - [DR-WM](../wiki/entities/paper-dr-wm.md) — 以真实机器人动作—响应校准空间地形物理，在 Genesis 中预测动作造成的运动与相机轨迹，再生成未来观测并迭代更新地形；用于导航候选动作比较与 VLM 选路。

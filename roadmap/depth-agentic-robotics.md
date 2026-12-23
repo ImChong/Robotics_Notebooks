@@ -172,6 +172,8 @@ flowchart LR
 - 参考 [Harness VLA](../wiki/entities/paper-harness-vla.md)（开源 `RLinf/RPent`）或 [Hi-VLA 系统研究](../wiki/entities/paper-agentic-2606-10267.md)，把一个冻结操作策略封装成带起止前提与成功判据的技能原语，对比「纯端到端 VLA」与「解析过渡 + 冻结 VLA 接触段」在长程扰动下的成功率。
 
 #### 推荐读什么
+- [MoMaInf](../wiki/entities/paper-momainf.md) — 标准化沙箱接口、受信物理事件验收与同步/异步时间口径；外循环课程进化仍是研究提议。
+- [DexWLA](../wiki/entities/paper-dexwla.md) — VLM 与快速视觉触觉策略共享提示接口，critic 恢复不更新策略权重。
 - [Harness VLA：记忆引导的冻结 VLA 原语编排](../wiki/entities/paper-harness-vla.md) — 冻结 VLA 作 `vla_act` 接触原语，蒸馏 Task/Global Memory 并在扰动场景下语义/空间重绑定，已开源 `RLinf/RPent`。
 - [RoboHarness：异构策略边界感知路由与交接](../wiki/entities/paper-robo-harness.md) — 将 VLA/RL/TAMP 封装为技能，通过辅助技能与 Memory Bridge 稳定交接，在 LIBERO-LoHo 大幅领先单策略基线。
 - [MobileRUA](../wiki/entities/paper-mobilerua.md) — 同一多模态模型用在线空间提示和两级原语做家庭移动操作；对照公开仿真轨迹，分开量模型等待与控制频率。
