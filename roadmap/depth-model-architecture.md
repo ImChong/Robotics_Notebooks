@@ -123,6 +123,7 @@ flowchart LR
 - [Transformer](../wiki/concepts/transformer.md) · [多头注意力](../wiki/concepts/multi-head-attention.md) — 现代骨干的通用底座与核心交互算子
 - [注意力架构到机器人策略：20 篇论文对照](../wiki/comparisons/attention-architectures-robotics-20-papers.md) — 稀疏/线性注意力、交叉注意与具身控制频率预算的架构对照谱系
 - [通用循环模型：循环深度与历史](../wiki/concepts/general-looped-models.md) — 分清 RNN 时间递推、权重共享的深度循环及跨位置潜状态反馈，比较固定深度、早停和固定点求解。
+- [A Visual Guide to Looped Transformers](../wiki/entities/article-visual-looped-transformers.md) — Maarten Grootendorst 的入门图解综述，以 Inkling 2 Mini 与 GLM-5.4 对照 Prelude/Core/Coda、跨循环门控、KV 缓存复用与两种训练路径，并附一手论文口径核验。
 - [位置编码：绝对、RoPE、NoPE 与相对偏置](../wiki/concepts/positional-encoding.md) — 对照 GPT-2、正弦编码、RoPE 旋转与现代混合层，理解长序列顺序建模、实现细节及外推边界
 - [卷积神经网络](../wiki/concepts/convolutional-neural-network.md) · [通道与空间注意力](../wiki/methods/channel-spatial-attention.md) — 卷积路线与 Transformer 之前的注意力增强
 - [状态空间模型（SSM）](../wiki/concepts/state-space-model-ssm.md) — 选择性 SSM 如何在近线性复杂度下拿到长程能力

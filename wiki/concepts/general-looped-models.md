@@ -2,7 +2,7 @@
 type: concept
 tags: [transformer, recurrent-depth, world-model, inference]
 status: complete
-updated: 2026-11-29
+updated: 2026-12-23
 summary: "区分沿时间、网络深度、生成 token 和潜状态的循环，比较固定轮数、可学习停机与固定点，并对照 LoopWM、GLM-5.4 和 Loop Behind 的证据边界。"
 related:
   - ./recurrent-neural-network.md
@@ -106,6 +106,8 @@ flowchart LR
 - 共享参数并不自动节省推理 FLOPs；少输出一些 token 也不保证更低端到端延迟。门控控制更新幅度，与早退减少循环次数是两件事。
 
 ## 关联页面
+
+- [Fixed-Point Reasoners](../entities/paper-fixed-point-reasoners.md) · [A Visual Guide to Looped Transformers](../entities/article-visual-looped-transformers.md)：后者为 Maarten Grootendorst 的图解综述，串联 Inkling 2 Mini 与 GLM-5.4 的 Prelude/Core/Coda、跨循环门控、KV 缓存复用与训练路线。
 
 - [LoopTitan](../entities/paper-looptitan.md)：在循环 MoE 上以同计算深度的独立层为对照，分开检验权重共享、形状改变、优化器和额外计算的贡献。
 

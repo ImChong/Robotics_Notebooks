@@ -2,7 +2,7 @@
 type: entity
 tags: [blog, multimodal, diffusion, audio, video, architecture]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-23
 project_id: visual-guide-multimodal-generation
 project: https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-multimodal-generation
 related:
@@ -91,6 +91,7 @@ flowchart TB
 
 - [视觉表征学习](../methods/visual-representation-learning.md)：对照图像特征与下游视觉任务。
 - [视频生成与编辑](../methods/video-generation-workflow.md)：对照生成条件与时间一致性。
+- [A Visual Guide to Looped Transformers](./article-visual-looped-transformers.md)：同作者关于循环 Transformer 深度缩放、门控稳定与 KV 缓存的图解综述。
 
 ## 参考来源
 
