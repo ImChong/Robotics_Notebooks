@@ -9,6 +9,7 @@ arxiv: "2607.26056"
 code: https://github.com/zju3dv/INTACT-JEPA
 related:
   - ./paper-sadl-2611-21596.md
+  - ./intact-zero.md
   - ./paper-lejepa.md
   - ./paper-lewm.md
   - ./paper-lpwm.md
@@ -205,6 +206,8 @@ sequenceDiagram
 - **评测域：** 官方 LeWM 四任务；迁到真机双臂/人形需另证。
 
 ## 关联页面
+
+- [INTACT-Zero](./intact-zero.md)：2026-12-23 官方演示扩展，展示纯仿真训练的约 18M 策略在真机接触丰富任务中的零样本迁移；尚无该版本的训练/部署代码、权重或完整统计协议。
 
 - [SADL：表征坍塌的供需几何](./paper-sadl-2611-21596.md) — 对 INTACT 的 JEPA 编码器 H 施加按需单侧正则，不改变 Direct 动作头；见 arXiv:2611.21596。
 

@@ -174,6 +174,7 @@ flowchart LR
 ### 推荐读什么
 - [SO-101 持拍平衡](../wiki/entities/so101-pingpong-balance.md) — 腕部视觉估计、差分速度和随机化延迟；区分无图像状态、完整相机仿真与真机演示。
 - [Asimov 1 持拍平衡](../wiki/entities/asimov-pingpong-balance.md) — 对照头部相机与旧观测回放；用公开真机日志区分累计时间、连续时间和仿真成功率。
+- [INTACT-Zero](../wiki/entities/intact-zero.md) — 约 18M 纯仿真训练策略的双臂真机接触丰富任务演示；明确区分零样本迁移、连续多次录制和有分母的定量成功率。
 - [MolmoB0T（大规模合成轨迹与视觉先验的零样本迁移）](../wiki/entities/paper-molmobot.md) — Stage 3 视觉 Sim2Real 案例：机器人策略纯仿真轨迹训练，但 Molmo2-4B 骨干已有真实图像/视频预训练，须分清训练数据边界。
 - [GR00T-VisualSim2Real](../wiki/entities/gr00t-visual-sim2real.md) — PPO Teacher + DAgger RGB Student，G1 零样本
 - [Know Your Camera（视角与 Plücker 射线几何条件）](../wiki/entities/paper-know-your-camera.md) — 将相机内外参与每像素 Plücker 射线显式编码进策略，减弱对特定训练机位与背景的过拟合
