@@ -2,7 +2,7 @@
 type: method
 tags: [vision, robotics, perception]
 status: complete
-updated: 2026-12-05
+updated: 2026-12-23
 summary: "把视觉观测转换为机器人可使用的对象、空间或场景信息。"
 sources:
   - ../../sources/sites/methods-primary-robot-visual-perception-2026-11-26.md
@@ -60,6 +60,8 @@ flowchart LR
 单帧高置信检测不构成距离、法向或姿态可靠性。对运动物体，使用当前 TF 配准旧图像会引入随速度增加的误差。
 
 ## 关联页面
+
+- [Stereo_VO](../entities/stereo-vo-twin-vo.md) — 标定双目、PnP 与固定滞后优化。
 
 - [MAGE](../entities/paper-mage.md)：用图中标尺给相对点图定标，并将尺度先验学入单图模型；仍需校准坐标和验证工位尺度。
 
