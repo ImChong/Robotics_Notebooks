@@ -613,6 +613,8 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-23] ingest | 收录 Floating-Base Distillation 浮动基蒸馏、技能接口与仿真采样成本
+
 ## [2026-12-23] ingest | sources/blogs/deronin-robotics-engineering-roadmap.md — 核对 Ronin 原帖与公开实现，将 ROS 2 录放和 SO-101 示范学习接入既有路线
 
 ## [2026-12-23] ingest | sources/papers/martel_arxiv_2612_35454.md — 收录 Martel 原生三维场景生成报告，记录地图编辑证据与源码、权重、数据开放边界
