@@ -2,7 +2,7 @@
 type: method
 tags: [speech, hri, humanoid, asr, tts, llm, vln, interaction]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-23
 related:
   - ../entities/moss-live.md
   - ../overview/large-model-empowered-humanoids.md
@@ -146,6 +146,8 @@ flowchart LR
 - 隐私：云 ASR 上传音频需合规。
 
 ## 关联页面
+
+- [Movens-Live](../entities/paper-movens-live.md) — 语音和全身动作共享实时音视频输入，由各自的分支判断何时发声或切换动作。
 
 - [NemotronLabs VoiceChat](../entities/paper-nemotronlabs-voicechat.md)：原生流式听说另设函数输出；工具执行中的打断与任务成功需单独验收。
 

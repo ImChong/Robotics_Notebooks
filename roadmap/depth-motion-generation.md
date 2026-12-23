@@ -207,6 +207,7 @@ flowchart LR
 - [Diffusion-based Motion Generation](../wiki/methods/diffusion-motion-generation.md) — 控制环内生成器总览
 - [Learning Whole-Body Humanoid Locomotion](../wiki/entities/paper-hrl-stack-27-learning-whole-body-humanoid-locomot.md) 与 [Heracles](../wiki/entities/paper-heracles-humanoid-diffusion.md) — 扩散规划与恢复中间件
 - [OMG](../wiki/entities/paper-omg-omni-modal-humanoid-control.md) 与 [MotionBricks](../wiki/methods/motionbricks.md) — 多模态接口与实时基元
+- [Movens-Live](../wiki/entities/paper-movens-live.md) — 用正在执行的参考轨迹承接实时语音改令，分别验证交互时机、动作接缝与全身跟踪。
 - [GPC](../wiki/entities/paper-gpc-generative-pretrained-controllers.md) — token 化生成控制器
 - [Kimodo-Policy](../wiki/entities/paper-kimodo-policy.md) — 冻结 Kimodo-G1，用视觉 ControlNet、HandNet 与实测运动历史分段重规划，再由 SONIC 跟踪；与仅输出运动学参考的 Kimodo 分开阅读
 - [从生成全身动作到人形闭环](../wiki/comparisons/generative-motion-to-humanoid-closed-loop.md) — 对齐生成、跟踪、视觉适配与闭环执行的接口和证据，避免把生成帧率当整机控制频率

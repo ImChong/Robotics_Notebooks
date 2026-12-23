@@ -307,6 +307,7 @@ print([means[ceil(p * len(means)) - 1] for p in (0.025, 0.975)])
 - [HumanTracker](../wiki/entities/paper-humantracker.md) — 153 h / 25K 四族光学基准 + 偏好对齐指标 HumanScore；把 GMT / TWIST2 / SONIC / Humanoid-GPT 的参考表示、rollout 记账、终止准则与指标实现钉死后再对照；族均衡对齐率 90.83%，评测代码与 HumanScore 权重已开、数据集待发布
 - [Motion Difficulty Score / MD-AMASS](../wiki/entities/paper-notebook-benchmarking-humanoid-imitation-learning-with-mo.md) — 用刚体动力学给出与策略无关的动作难度分，配 MID（最大可模仿难度）与 DSJE（按难度分层的关节误差），把"比 SOTA"变成"每个难度档分别比"
 - [HumanoidBench](../wiki/entities/humanoid-bench.md) — 统一 MuJoCo 下 15 项全身操作 + 12 项运动任务，附 Dreamer / SAC / PPO / TD-MPC2 基线，用于检验算法能否同时扛住高维身体控制与任务交互
+- [Movens-Live](../wiki/entities/paper-movens-live.md) — 在动作中途插入改令，结合 jerk、跌倒率和最终指令命中率评测转场，并将真机演示与基准分开读。
 - [OlympicBench：G1 体育任务运控基准](../wiki/entities/olympicbench.md) — 按种子、有效尝试和控制表现评测编码智能体提交的 MuJoCo 控制器；v1.3.0 实现有 19 项，公开榜单为初版 13 项，不混用成绩或外推真机。
 - [TrackerLab](../wiki/entities/trackerlab.md) — 多本体 / 多动作数据 / 多跟踪配置共享实验接口，把参考表示、奖励与机器人模型的影响**分开**比较；换本体后突然退化时先用它排除环境差异
 - [Barkour](../wiki/entities/paper-barkour-quadruped-agility-benchmark.md) — 四足敏捷课把多障碍序列 + 计时扣分压成 0–1 敏捷分，便于对比"专长切换 vs Transformer 通才"与 sim2real 管线
