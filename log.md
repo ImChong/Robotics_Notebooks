@@ -613,6 +613,9 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-23] ingest | Platonic Reasoning
+- 通读 arXiv v1 61 页及附录 A–L，固定官方源码与模型卡，补独立详情、PRH 回链和模型架构纵深路线。区分十对映射实验、独立验证配对和 100 对公开权重。
+
 ## [2026-12-23] ingest | sources/blogs/visual_looped_transformers_2026-12-22.md — 收录 Maarten Grootendorst 的 A Visual Guide to Looped Transformers（33 张配图、14 条脚注逐条核验），新建 wiki/entities/article-visual-looped-transformers.md（无统一可运行实现），并交叉链接 general-looped-models.md、article-visual-multimodal-generation.md 与模型架构纵深 Stage 1
 
 ## [2026-12-23] ingest | sources/papers/adversarial_landing_league_arxiv_2612_22440.md — 收录 6-DoF 种群对抗 RL 行星着陆论文（arXiv:2612.22440），核实 UPM/Arizona/Indra/URJC 四机构与 MIT 开源仓库 RocketNeurons/adversarial-landing-league，新建 paper-adversarial-landing-league 实体页并挂载火箭回收控制纵深路线 Stage 6
