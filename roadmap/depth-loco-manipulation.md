@@ -108,6 +108,7 @@ flowchart LR
 - [Agility WBC Foundation Model（Motor Cortex）](../wiki/entities/agility-wbc-foundation-model.md) — 面向物流搬运的闭源 WBC 接口样本：用自由空间 SE(3) 手/躯干目标 + 根位置跟踪（而非关节角或纯速度）驱动 `<1M` LSTM，配合全工作空间均匀采样支撑 23 kg 级重物抗扰与迈步复原
 - [FORGE：力感知多粒度移动操作](../wiki/entities/paper-forge-force-aware-loco-manipulation.md) — 速度/足端/双腕/载荷命令与冻结 locomotion 先验的残差协调。
 - [PolyMorphWBC：跨臂形态四足移动操作](../wiki/entities/paper-polymorphwbc-quadruped.md) — 用末端轨迹预览自动协调底座与机械臂 IK。
+- [Floating-Base Distillation：低层仿真替身加速上层技能](../wiki/entities/paper-floating-base-distillation.md) — 用同一冻结 WBC 接口训练高层技能，比较 Direct 与轨迹对齐 Mimic FBC，重点核对站立任务失败率和摊销采样时间（仅仿真）。
 - [Humanoid Hanoi：共享 WBC 的长程技能组合](../wiki/entities/paper-notebook-humanoid-hanoi-investigating-shared-whole-body-c.md) — Stage 1 的统一低层控制接口与技能交接故障诊断；七次搬箱 DR 仿真 Extended 47%、Digit V3 真机 6/15，官方只开源基准环境。
 - [ACAP｜单机异步控制组调度](../wiki/entities/paper-acap.md) — 区分同一机器人内的多控制组异步并行调度与多机器人协作；用真机耗时对照并核对任务失败口径。
 
