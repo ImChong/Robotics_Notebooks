@@ -5,8 +5,8 @@ project: https://cs329z.stanford.edu/
 code: https://github.com/cs329z/lecture5-frameworks
 tags: [course, stanford, ai-agent, agent-harness, evaluation]
 status: complete
-updated: 2026-12-22
-summary: "斯坦福 CS 329Z（2026 秋季）从检索、工具与决策循环出发，比较工作流和智能体，并通过两份作业及期末项目练习构建、评估与限定系统行为。"
+updated: 2026-12-23
+summary: "斯坦福 CS 329Z（2026 秋季）系统讲授 AI 智能体工程，已公开全部 19 讲 Stanford Online 视频（播放列表含 18 支）、17 份课件、3 个 MIT 教学/作业仓库及 104 道学生提交的匿名 Harbor 评测题。"
 original:
   - ../../sources/courses/cs329z-engineering-ai-agents.md
   - ../../sources/repos/cs329z-course-code.md
@@ -47,17 +47,21 @@ related:
 | 项 | 内容 |
 |---|---|
 | 机构 | 斯坦福大学（Stanford University） |
-| 学期与教师 | 2026 年秋季；Diyi Yang、Michael Ryan、John Yang |
-| 课程主页 | [课表、课件与已公开视频](https://cs329z.stanford.edu/) |
-| 第 1 讲 | [Stanford Online：What Are AI Agents?](https://www.youtube.com/watch?v=DGI4vucR71w) |
-| 代码入口 | [课程组织](https://github.com/cs329z)、[Lecture 5](https://github.com/cs329z/lecture5-frameworks)、[HW1](https://github.com/cs329z/assignment1-harness)、[HW2](https://github.com/cs329z/assignment2-evals) |
+| 学期与教师 | 2026 年秋季（3 学分，课号 27855）；主讲 Diyi Yang、Michael Ryan、John Yang；助教 Owen Queen、Anusheh Chaudry、Shreyas Sharma、Houjun Liu |
+| 课程主页 | [课表、课件与项目说明](https://cs329z.stanford.edu/)（[站点仓库](https://github.com/cs329z/cs329z.github.io)） |
+| 视频合集 | [Stanford Online 播放列表](https://www.youtube.com/playlist?list=PLPRcF5HR02_U)（**18** 支，23:02:41，最后更新 2026-12-04）；另加未入列表的公开第 16 场 [SWE-bench 客座课](https://youtu.be/heiGKFgvJvk)（82:20），官网合计 **19/19** 场公开视频 |
+| 代码与作业 | [课程组织（5 仓）](https://github.com/cs329z)：MIT 许可的 [Lecture 5](https://github.com/cs329z/lecture5-frameworks)、[HW1](https://github.com/cs329z/assignment1-harness)、[HW2 起步仓](https://github.com/cs329z/assignment2-evals)；无 LICENSE 的 [站点源码](https://github.com/cs329z/cs329z.github.io) 与 [HW2 提交集（104 题）](https://github.com/cs329z/hw2-submissions) |
+| 评测题画廊 | [HW2 Submissions](https://cs329z.stanford.edu/hw2-submissions/)（104 道匿名 Harbor 任务，含 oracle + 5 次 Gemini 3.8 Flash 轨迹；`v1` Release 附 104 个 zip） |
+| 学生短讲 | [Paper Videos](https://cs329z.stanford.edu/paper-videos.html)（14 支自愿公开的 10–15 分钟论文讲解，非作者原文） |
 
 ## 课表怎么读
+
+课程共 **19 场授课/客座/对谈**（另有第 10 周感恩节停课与 12 月 9 日 Demo Day），**17/19** 场有公开 PDF 课件（Andrew Ng 对谈与 SWE-bench 客座课无课件），**19/19** 场均有公开 Stanford Online 视频（合计约 24 小时 25 分）。注意 YouTube 标题编号跳过客座课与对谈（例如官网第 19 场 Proactive Agents 在 YouTube 标为 Lecture 16），完整逐讲链接与时长见 [课程归档](../../sources/courses/cs329z-engineering-ai-agents.md)。
 
 | 周次 | 官方课表主题 | 自学时重点检查什么 |
 |---|---|---|
 | 1–3 | 智能体基础、给应用开发者的 LLM、检索、工具调用、框架编排 | 同一个任务先做固定流程，然后对照自己手写的工具循环和框架版本。 |
-| 4–5 | 设计模式与上下文、记忆、多智能体、优化 | 先验证失败来自状态、工具还是评分，再决定改提示、模型或编排。 |
+| 4–5 | 设计模式与上下文、记忆、多智能体、优化（GEPA、GRPO） | 先验证失败来自状态、工具还是评分，再决定改提示、模型或编排。 |
 | 6–7 | Terminal-Bench 客座课、智能体数据、数据质量、基准设计 | 把优化用轨迹与保留评测分开；定义任务请求、初始环境、停止条件、评分器。 |
 | 8–9 | Andrew Ng 对谈、评估器与基础设施、SWE-bench 客座课、安全边界 | 用可测终态验证能验证的部分，再校准模型评分；权限和隐私约束另测。 |
 | 10–期末 | 第 10 周停课；第 11 周讲编程与主动式智能体，之后展示期末项目 | 用可复现的试验和对照评价项目，不把单次 demo 当作成功率。 |
@@ -138,11 +142,22 @@ sequenceDiagram
 
 每个请求保留工具输入、执行回执和终态；在不同种子和留出任务复测后，再比较方案。这个例子是本站对课程四元组的迁移建议，不是课程原有机器人实验。
 
+### 开源评测题参考：`hw2-submissions`（104 道 Harbor 任务）
+
+`cs329z/hw2-submissions` 收录了 **104** 道匿名化学生作业（经 `tasks/`、`manifests/` 与 `v1` Release zip 附件三重核验为精确 104 个，仓库体积约 454 MiB）。每题包含 `instruction.md`、`task.toml`、`environment/`、`tests/`、`solution/`、`report.pdf` 及 `artifacts/`（oracle + 5 次 `mini-SWE-agent` + Gemini 3.8 Flash 试验轨迹）。其中与机器人/控制/CAD/评测邻近的代表任务包括：
+
+- `chefbot-breakfast`（`robot-programming`）：陈旧地图与人员扰动下的厨房机器人闭环控制。
+- `resilient-autonomous-control`（`autonomous-control`）：命令静默失败与相机丢帧/延迟下的导航与操作控制。
+- `robust-landing-controller`（`control-engineering`）：最小推力 50%、单次点火的二维火箭抗扰动着陆制导。
+- `scan-to-cad-bracket`（`cad`）：从带噪 STL 扫描重建参数化 FreeCAD 电机支架模型。
+- 另有 `gnss-higher-order-iono`、`flash-kv`、`memscore`（记忆打分器黑盒逆向）、`predict-own-success`（成功率自我校准）、`torchtrt-lowering-latency` 等；详见 [代码与评测题核对](../../sources/repos/cs329z-course-code.md)。
+
 ## 局限与风险
 
-- 学期课表为动态页面。公开第一讲与课表上已有的播放链接可以使用，不等于全部录像均公开。
-- 两个作业仓库是起步材料。HW1 的 adapter 留空是作业设计，不能把它当可直接部署的成品；HW2 的示例也不代表评测已完成。
-- Lecture 5 的完整演示涉及外部模型和额外依赖。上一轮实测未调用 provider、未运行 Temporal 或 Harbor；本次只复核课程原文，没有重跑示例；不以 TinyCal 的通过结果证明整个系统可靠。
+- **播放列表与编号差异**：课程官网共链接 **19/19** 场公开视频，但 Stanford Online 播放列表 `PLPRcF5HR02_U` 只收录 **18** 支，漏收第 16 场 SWE-bench 客座课（[`heiGKFgvJvk`](https://youtu.be/heiGKFgvJvk)，本身仍为公开）；此外 YouTube 标题「Lecture N」与官网序号差 1–3 位（跳过客座课与对谈）。Andrew Ng 对谈与 SWE-bench 客座课无公开 PDF 课件。
+- **许可证边界不一致**：`assignment1-harness`、`lecture5-frameworks`、`assignment2-evals` 均为 **MIT** 许可（GitHub 对 `assignment2-evals` 误标 `NOASSERTION`），但 `cs329z.github.io` 与 `hw2-submissions` **没有 `LICENSE` 文件**。后者定位为同行评审共享的学生提交集，二次分发或并入公开基准前需自行核实授权。
+- **作业与学生题库质量参差**：HW1 的 adapter 留空是作业设计；HW2 起步仓示例也不代表评测已完成（官网 `deadlines.json` 的旧链 `assignment2-harness` 现 301 重定向至 `assignment2-evals`）。`hw2-submissions` 中 `difficulty` 为自由文本（含 8 条缺失、3 条 `unknown`），且抽样轨迹常见 `AgentTimeoutError`，复用前须逐题审查测试脚本与终止条件。
+- **未重跑重型依赖**：Lecture 5 完整演示涉及外部模型与额外依赖。上一轮实测（2026-11-27）未调用 provider、未运行 Temporal 或 Harbor；本次（2026-12-23）仅复核元数据与 `task.toml`/manifest，未克隆 ~454 MiB 提交仓或运行 Docker 评测，不以 TinyCal 的通过结果证明整个系统可靠。
 
 ## 关联页面
 
@@ -160,6 +175,7 @@ sequenceDiagram
 
 ## 推荐继续阅读
 
+- [Stanford CS 329Z 课程与播放列表（19 讲全表）](https://cs329z.stanford.edu/) · [YouTube 合集（18 支）](https://www.youtube.com/playlist?list=PLPRcF5HR02_U)
+- [HW2 104 道评测题浏览器](https://cs329z.stanford.edu/hw2-submissions/) · [GitHub 仓库](https://github.com/cs329z/hw2-submissions)
 - [Stanford CS 329Z 项目成功条件与可复现性要求](https://cs329z.stanford.edu/project.html)
-- [课程首页与各课次材料](https://cs329z.stanford.edu/)
-- [学生论文短讲](https://cs329z.stanford.edu/paper-videos.html)：选看记忆、Harness 和评测专题。这是学生讲解，不是作者原文。
+- [学生论文短讲](https://cs329z.stanford.edu/paper-videos.html)：14 支选看记忆、Harness 和评测专题。这是学生讲解，不是作者原文。
