@@ -613,6 +613,10 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-22] ingest | AsyncRUA 与 Datum 原生 RUA：调度与脚本监督两条路线；核对论文附录及官方源码
+
+## [2026-12-22] ingest | 通读 LLScenes 与 CoSiT，收录可编辑场景与物理代理/渲染解耦的真实仿真迁移对比
+
 ## [2026-12-22] ingest | sources/papers/kodii-rover-navigation.md — 收录视觉路标导航、实车验收及多仓实现的复现边界
 
 ## [2026-12-22] ingest | sources/papers/360-jepa.md — 收录全景跨朝向表征学习，核对代码、权重与恢复数据的公开范围
