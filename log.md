@@ -613,6 +613,25 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-24] ingest | 4DTac
+
+- 新增独立实体及论文、仓库、站点、模型卡归档；通读论文25页及附录。
+- 源码核读区分26维传输/18维实际条件，真实参考服务器仅当前触觉条件化；记录作者报告的显著性、训练先验、许可及部署边界。
+- 关联 Flex-π 和 WAM/接触丰富操作路线，保留配对试验的有效分母和真机限制。
+
+## [2026-12-24] ingest | RoLT 已有节点复核：补充本体输入输出、仿真频率计算、PWE消融及CPU动作编解码测试
+
+## [2026-12-24] ingest | WAMology 已有节点的一手资料深入复核
+
+- 保留既有 WAMology 独立详情，补齐 61 页 v1、六轴设计对照和官方互动实验资料。
+- 记录 DROID 数据边界、15Hz 动作序列/同步推理、真实 128/160、最佳 checkpoint 与三种子平均，明确网页展示不是开放训练代码。
+
+## [2026-12-24] ingest | sources/papers/confluxnav_arxiv_2612_34907.md — 通读 LightNav-0.5 后训练技术报告，更新公开代码与模型版本及许可
+
+## [2026-12-23] ingest | 复核既有 USB-LiDAR-VL53L9 节点：固定新版仓库，补充公开 PCB、协议、ST 器件范围、第三方验证及开源边界；不重复建节点。
+
+## [2026-12-23] ingest | 复核 AuroRUA 12月22日公开源码与27B权重，更新既有论文节点与RSI路线
+
 ## [2026-12-24] ingest | sources/blogs/boris_cherny_software_singularity_2026-12-21.md — 收录 Boris Cherny《We are entering the software singularity》博客全文、配图数据与 X 原帖（status/2135160262756123032），沉淀概念页 software-singularity 并互链软件工程基础/软件工厂/RSI 与 depth-rsi Stage 5（论述文，无配套开源代码）
 
 ## [2026-12-24] ingest | sources/models/glm-5-4-model-card.md — 收录 GLM-5.4 循环 MoE、权重许可及 RadixArk 量化边界，核对官方配置及部署技术文档
