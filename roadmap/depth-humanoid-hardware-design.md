@@ -130,6 +130,7 @@ flowchart LR
 - [动力学仿真驱动的人形下肢衍生式设计](../wiki/entities/paper-humanoid-leg-generative-design-dynamics.md) — 跳跃工况 → 衍生式连杆 → FEA/疲劳/模态/重仿真闭环
 - [机器人结构模态分析](../wiki/concepts/robot-structural-modal-analysis.md) — 固有频率 / 振型 / 阻尼比三件套：串联悬臂构型的低阶模态常落在 10 Hz 量级且随姿态漂移，比静强度更早卡死轨迹精度与力控带宽；试验 FRF 与仿真 MAC 怎么对账、激励–模态频率如何在设计期分离
 - [机器人结构静刚度与末端变形预算](../wiki/concepts/robot-structural-static-stiffness-deformation-check.md) — 从 TCP 精度反推零件/关节/结合面静变形预算，手算 + FEA + 实测对账；含悬臂梁案例的数量级勘误。
+- [机器人动刚度](../wiki/concepts/robot-dynamic-stiffness.md) — 在频域 `K_d(ω)` 上打通关节传动、连杆结构、阻尼、位姿雅可比、伺服闭环与地基六环归因链，衔接锤击试验与颤振边界（含伺服刚度公式勘误）。
 - [Query：机器人结构 FEM/FEA 仿真何时该上、如何做收敛与可信度验证](../wiki/queries/engineering-fem-fea-simulation-selection.md) — 区分手算足够与必须上 FEA 的工程临界线、网格收敛与试验对账步骤
 - [机器人关节轴承选型](../wiki/concepts/robot-joint-bearing-selection.md) 与 [机器人关节模组轻量化设计](../wiki/concepts/robot-joint-module-lightweight-design.md) — 关节交变冲击下的交叉滚子/角接触轴承选型与模组结构–热减重权衡
 - [Actuator 102 · 06：工业执行器陷阱](../wiki/overview/humanoid-actuator-102-industrial-actuator-trap.md) — 货架件按平方律失效的机械原因
