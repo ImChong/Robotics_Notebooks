@@ -19,6 +19,7 @@ related:
   - ../concepts/bptt.md
   - ../concepts/whole-body-tracking-pipeline.md
   - ../methods/model-based-rl.md
+  - ../methods/beyondmimic.md
 sources:
   - ../../sources/papers/mimicnow-2026.md
   - ../../sources/sites/mimicnow-project.md
@@ -139,7 +140,7 @@ sequenceDiagram
 
 依据固定提交 [07f72f3](https://github.com/wangyenjen/MimicNow/tree/07f72f375320cd3a3b7ab6db8d93742403cd8150) 的入口、`train.py`、`collector.py`、`world_learner.py`、`actor_graph.py`、`wm_screen.py`、`masked_reset.py` 和 `evaluate.py`。实际 CUDA 采集和学习流可重叠，图表示模块数据依赖而非 GPU 严格串行调度。
 
-## 实验与评价口径
+## 实验与评价口径及方法对比
 
 **零失败定义**：在含自碰撞的固定物理评价条件下，从每条参考第一帧（按 P_init 处理）开始执行直至末尾或终止；骨盆高度绝对误差 > 0.25 m 或 R_zz 竖直分量差 > 0.8（不是 0.8 rad）为失败。无训练 episode 1000 步上限，评估每条一次，不加随机化、动作噪声或观测噪声，摩擦系数为 1。
 
@@ -183,7 +184,7 @@ sequenceDiagram
 - [BONES-SEED](./bones-seed.md)：数据许可证与训练参考动作。
 - [BlinkMimic](./blinkmimic.md)、[XMimic](./paper-xmimic-jax.md)、[NablaPO](./paper-nablapo.md)：分钟级跟踪的同预算比较。
 - [Trust What Repeats](./paper-trust-what-repeats.md)：诊断想象梯度与尾部误差。
-- [BPTT](../concepts/bptt.md)、[Model-Based RL](../methods/model-based-rl.md)、[全身跟踪管线](../concepts/whole-body-tracking-pipeline.md)：算法与运动控制基础。
+- [BPTT](../concepts/bptt.md)、[Model-Based RL](../methods/model-based-rl.md)、[BeyondMimic](../methods/beyondmimic.md)、[全身跟踪管线](../concepts/whole-body-tracking-pipeline.md)：算法与运动控制基础；BeyondMimic 提供身体跟踪奖励、锚定和参考动作跟踪背景。
 - [行为基础模型纵深路线](../../roadmap/depth-bfm.md)、[RL Locomotion 纵深路线](../../roadmap/depth-rl-locomotion.md)：跟踪策略与仿真复现。
 
 ## 参考来源
