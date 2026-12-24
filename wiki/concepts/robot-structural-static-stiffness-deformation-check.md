@@ -2,10 +2,11 @@
 type: concept
 tags: [robotics, hardware, mechanical-design, structural-stiffness, compliance, fea, precision, iso-9283]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-24
 related:
   - ./humanoid-mechanical-layout-design.md
   - ./robot-structural-modal-analysis.md
+  - ./robot-dynamic-stiffness.md
   - ./structure-tolerance-simulation-toolchain.md
   - ./robot-joint-module-lightweight-design.md
   - ./robot-joint-bearing-selection.md
@@ -150,6 +151,7 @@ flowchart TB
 
 - [人形整机机械布局设计](./humanoid-mechanical-layout-design.md)：L4 阶段的强度、刚度与公差三条独立判据。
 - [机器人结构模态分析](./robot-structural-modal-analysis.md)：静刚度后续必须做的动态振动与控制带宽验证。
+- [机器人动刚度](./robot-dynamic-stiffness.md)：在频域 $K_d(\omega)$ 上衔接静刚度、阻尼、位姿雅可比与伺服闭环刚度。
 - [结构公差仿真工具链](./structure-tolerance-simulation-toolchain.md)：把制造/装配偏差与静弹性变形分别预算。
 - [机器人关节模组轻量化设计](./robot-joint-module-lightweight-design.md)：减重时同步核对截面二次矩、模态与扭转刚度。
 - [机器人关节轴承选型](./robot-joint-bearing-selection.md)：预紧、游隙与轴系/结合面柔度。

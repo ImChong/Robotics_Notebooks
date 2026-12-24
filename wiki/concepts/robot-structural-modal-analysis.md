@@ -2,9 +2,10 @@
 type: concept
 tags: [robotics, hardware, structural-dynamics, modal-analysis, fea, vibration, humanoid, manipulation]
 status: complete
-updated: 2026-09-26
+updated: 2026-12-24
 related:
   - ./humanoid-mechanical-layout-design.md
+  - ./robot-dynamic-stiffness.md
   - ./contact-force-loop-bandwidth.md
   - ./system-identification.md
   - ./humanoid-knee-harmonic-drive-limits.md
@@ -165,6 +166,7 @@ $$\text{MAC}=\frac{|\phi_a^T\phi_b|^2}{(\phi_a^T\phi_a)(\phi_b^T\phi_b)}$$
 ## 关联页面
 
 - [人形整机机械布局设计](./humanoid-mechanical-layout-design.md) — L4 模态刚度与公差链
+- [机器人动刚度](./robot-dynamic-stiffness.md) — 将模态三要素串入六环动刚度归因链、伺服刚度与颤振边界
 - [接触力环带宽](./contact-force-loop-bandwidth.md) — 感知–控制层带宽短板
 - [系统辨识](./system-identification.md) — 试验数据修正仿真模型
 - [膝/腿主承力链为何通常避开谐波](./humanoid-knee-harmonic-drive-limits.md) — 关节侧柔性来源
