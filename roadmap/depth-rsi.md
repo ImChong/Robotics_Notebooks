@@ -309,6 +309,7 @@ flowchart LR
 - [Motubrain 2.0 官方公开动态](../wiki/entities/motubrain-2-live.md) — 11-13 失败后调试**代码**再测、11-14 RSI highlights；仅展示过程，不能当权重级持久改进的外部验证
 - [Datawhale RSI 科普综述（2026-09-19）](https://mp.weixin.qq.com/s/rlfTKyWhALsNONhAwGih1A) — 五次推进叙事与 2026 夏信号
 - [When AI builds itself（Anthropic Institute）](https://www.anthropic.com/institute/recursive-self-improvement) — 宏观论述原文
+- [软件奇点（Software Singularity）](../wiki/concepts/software-singularity.md) — Boris Cherny（2026-12）从“摩擦下降”阐述产品构建快于规划与路线图坍缩；**注意原文明确区分产品开发加速与模型研究加速**，不能当作完全 RSI 或 ignition 证据
 
 ### 学完输出什么
 - 一份带证据等级标注的 RSI 现状简报，能直接用于团队决策

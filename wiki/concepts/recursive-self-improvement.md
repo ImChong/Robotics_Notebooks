@@ -2,8 +2,9 @@
 type: concept
 tags: [recursive-self-improvement, ai-auto-research, llm-agents, governance, anthropic, scaling]
 status: complete
-updated: 2026-12-14
+updated: 2026-12-24
 related:
+  - ./software-singularity.md
   - ../entities/paper-rsi-compass.md
   - ../entities/paper-terminal-rsi.md
   - ../entities/openai-research-acceleration-jagged-frontier.md
@@ -213,6 +214,7 @@ flowchart LR
 - [ResearchBoost-Agent：冻结判官驱动的训练代码优化](../entities/researchboost-agent.md) — 真实可运行的有界 AI4AI/Infra 性能改进实例；与自主设计、训练完整后继模型的完全 RSI 不同。
 
 - [RSI 纵深路线](../../roadmap/depth-rsi.md) — Stage 0–5 学习路径（判别边界 → 持久改进 → 权重级有界闭环 → 打分器与验证锚 → harness 进化 → ignition 与治理）
+- [软件奇点（Software Singularity）](./software-singularity.md) — Boris Cherny 的窄义概念（构建软件快于规划软件）；原文显式区分**产品开发加速**与**模型研究 RSI**，不宜混同为 ignition 证据
 - [RSI 四层标准与五次边界推进](../queries/rsi-four-tier-five-pushes.md) — 记忆→权重→打分→harness→研究过程的技术史与 2026 信号
 - [AI Auto-Research](./ai-auto-research.md) — 学术全生命周期自动化；人机共治与 RSI 的当前距离
 - [真机策略 autoresearch 闭环](../queries/real-robot-policy-autoresearch-harness.md) — 物理世界能自动化的前提

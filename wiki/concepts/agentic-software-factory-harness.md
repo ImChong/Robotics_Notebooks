@@ -3,7 +3,7 @@ type: concept
 tags: [software-engineering, coding-agents, llm-agents, ai-engineering, agent-harness, ci-cd, reliability]
 status: complete
 date: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-24
 summary: "以 Runway 自动化软件交付各工位、OpenAI Harness Engineering 和 Felix 的目标抽象为证据，梳理 agent-first 软件工厂的任务→CI→评审→风险审批→预览 QA→主干监测/回滚闭环，以及可迁移到机器人栈的可验证条件。"
 original:
   - ../../sources/blogs/runway_building_a_software_factory_2026-11-20.md
@@ -14,6 +14,7 @@ sources:
   - ../../sources/blogs/openai_harness_engineering_2026-02-11.md
   - ../../sources/blogs/felix_rieseberg_how_to_be_more_ambitious_2026-10-13.md
 related:
+  - ./software-singularity.md
   - ./agentic-coding-software-fundamentals.md
   - ./coding-agent-orchestration-and-cognitive-oversight.md
   - ../comparisons/coding-agent-verification-vs-code-review.md
@@ -125,6 +126,7 @@ flowchart TD
 - [Uber 的 Agent 技能分发与评测](../entities/uber-agent-skills-platform.md)：用调用遥测、隔离评测和故障回流治理共享技能。
 
 - [Agentic Coding 时代的软件工程基础](./agentic-coding-software-fundamentals.md) — 工程师必须保留的系统设计与可靠性取舍
+- [软件奇点（Software Singularity）](./software-singularity.md) — 阐述“构建快于规划”的双重杠杆与长期路线图坍缩，是软件工厂的顶层背景与边界
 - [多 Agent 编码管理与认知把关](./coding-agent-orchestration-and-cognitive-oversight.md) — 工作分解、认知风险与角色划分
 - [Coding Agent 验证与代码评审分工](../comparisons/coding-agent-verification-vs-code-review.md) — 测试证据与审批职责不混淆
 - [LLM Wiki（Karpathy 模式）](./llm-wiki-karpathy.md) — 仓库知识作为持久、可导航上下文

@@ -4,7 +4,7 @@ project_id: anthropic-rattle
 code: https://github.com/anthropics/rattle
 tags: [formal-verification, programming-language, rust, compilers, software-engineering]
 status: complete
-updated: 2026-12-19
+updated: 2026-12-24
 original:
   - ../../sources/repos/anthropic-rattle.md
 sources:
