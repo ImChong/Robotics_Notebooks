@@ -62,6 +62,8 @@ flowchart LR
 
 ## 关联页面
 
+- [MCR²](../entities/paper-mcr2.md) 与 [CRATE](../entities/paper-crate.md)：从编码率差约束到共享子空间注意力与稀疏字典展开；图像分类与几何/机器人评测须分开。
+
 - [TokenGeo](../entities/paper-tokengeo.md)：冻结视觉骨干的局部差分特征与跨视角图像排序；排序正确不代表连续位姿正确。
 
 - [JEPA Dots 2](../entities/paper-jepa-dots-2.md)：跨视图物体/目标查询与视觉子空间防坍塌的区别；预测精度不必然等于控制相关性。
