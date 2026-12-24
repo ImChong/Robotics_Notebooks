@@ -148,6 +148,7 @@ flowchart LR
 - [SimSure](../wiki/entities/paper-simsure.md) — 通过接触物理和行为门槛检验并修复刚体与铰接 3D 资产（`sjauhri/simsure` 已开源）
 - [NVIDIA Learn OpenUSD](../wiki/entities/nvidia-learn-openusd.md) — OpenUSD Stage / LIVERPS / Asset Structure / Validation 官方自学路径
 - [机器人描述目录选型](../wiki/comparisons/robot-description-catalogs.md) · [URDD（Beyond URDF）](../wiki/entities/paper-urdd-universal-robot-description-directory.md) — 开源模型目录与标准化预处理目录
+- [Open Robots GLB](../wiki/entities/open-robots-glb.md) — 浏览器端铰接资产与分级压缩参考；关节节点显示不等于动力学验收。
 
 ### 推荐做什么
 - 拿 Stage 1 的装配体（或一台轮式双臂/双足开源结构），走通“STEP → Xacro/URDF → `check_urdf` → MJCF / OpenUSD 导出”完整流水线，并编写自动校验脚本核对总质量、关节轴向、限位单位与左右镜像一致性
