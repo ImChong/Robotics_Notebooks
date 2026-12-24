@@ -2,7 +2,7 @@
 type: method
 tags: [robot, urdf, simulation]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-24
 summary: "用结构、关节和物理属性描述机器人，并把模型接入软件与仿真工具。"
 sources:
   - ../../sources/blogs/wechat_realxiaoze_robot_simulation_stack_2026-09-20.md
@@ -56,6 +56,8 @@ flowchart LR
 URDF、MJCF 与 USD 的执行器、约束和接触语义并不一一对应。导入成功仅校验了部分格式，不代表动力学正确或资产可重新分发。
 
 ## 关联页面
+
+- [Open Robots GLB](../entities/open-robots-glb.md)：面向浏览器的铰接 GLB 衍生资产库，区分视觉/关节交互与完整物理仿真。
 
 - [URDF 机器人描述](../concepts/urdf-robot-description.md)
 - [机器人仿真环境集成](robot-simulation-integration.md)
