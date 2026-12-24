@@ -196,6 +196,7 @@ flowchart LR
 - [FACET](../wiki/entities/facet-impedance.md) — 用虚拟阻抗目标训练柔顺移动，区分四足实机和移动操作仿真设置。
 - [MotionRelay](../wiki/entities/paper-motionrelay.md) — 生成式参考与全身跟踪并行，评估动作续接、命令切换和执行缓冲。
 - [Beyond Hitting：多技能羽毛球与定向回球](../wiki/entities/paper-beyond-hitting-2612-03794.md) — 对照多 AMP 先验和任务条件化选招；实机命中不等于落入目标区。
+- [FreeStrike](../wiki/entities/paper-freestrike.md) — 以一次最近接触和事件门控兼容平衡、触球、出球，区分仿真落区与真机出球方向速度；源码与论文配置需分别验收。
 - [RoboMo](../wiki/entities/paper-robomo.md) — 用运动跟踪器引导可微世界模型，连接动作生成与全身控制。
 - [ADLIB](../wiki/entities/paper-adlib.md)：以运动库、快速感知适配和按需重规划为三层，对照持续调用上层与局部纠偏的代价。
 - [Holosoma-Tracker：G1 局部与世界系全身跟踪](../wiki/entities/paper-holosoma-tracker.md) — 用同一评测协议对照局部参考与根位姿反馈；先做仿真，再分别验收真机漂移、腕姿和完成率。
