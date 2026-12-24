@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, whole-body-control, motion-tracking, world-model, reinforcement-learning, sim2real, unitree-g1, berkeley]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-24
 project_id: supermimic-humanoid-wbc-2026
 arxiv: "2610.28480"
 venue: "CoRL 2026 (Oral)"
@@ -240,6 +240,7 @@ sequenceDiagram
 
 ## 关联页面
 
+- [MimicNow](./paper-mimicnow.md) — 同一 129,514 条训练库上的分钟级尾部清除；对比世界模型筛查、可靠区屏障、P_init 和缓存/计时边界。
 - [SuperMimic Speedrun](./metacircle-supermimic-speedrun.md) — MetaCircle AI 基于独立复现和 BONES-SEED 固定任务的单 H100 竞速；计时、动作库和失败计数不沿用原论文口径。
 - [Trust What Repeats](./paper-trust-what-repeats.md) — 基于同代码重实现诊断并抑制极端动作梯度；29-DoF G1 在 BONES-SEED 留出动作上报告更好的尾部回报。
 
