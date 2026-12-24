@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, navigation, visual-tracking, vla, evt-bench]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-24
 arxiv: "2505.23189"
 summary: "TrackVLA：提出 EVT-Bench 野外具身视觉跟踪基准；LightNav-0 第三阶段 GRPO 在线 RL 在该基准干扰跟踪上继续提升。"
 original: ../../sources/papers/trackvla_arxiv_2505_23189.md
@@ -10,6 +10,7 @@ sources:
   - ../../sources/papers/trackvla_arxiv_2505_23189.md
   - ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
 related:
+  - ./paper-trackwam.md
   - ./light-origins.md
   - ../overview/lightorigins-3blogs-technology-map.md
   - ./paper-lightnav-0.md
@@ -109,6 +110,8 @@ flowchart LR
 - **主要边界：** 方法在极端未见分布、算力/传感硬件约束及跨本体迁移场景下仍存在性能退化风险，实际部署前需进行充分验证。
 
 ## 关联页面
+
+- [TrackWAM](./paper-trackwam.md) — 同一 EVT-Bench 的预测条件跟随对照，并新增 ForkTrack-Bench 分支评测；公开 Starter v1 与完整论文模型成绩须分别记录。
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [强化学习](../methods/reinforcement-learning.md) — 延伸阅读，了解基于奖励的策略训练。
