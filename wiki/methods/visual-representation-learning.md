@@ -2,7 +2,7 @@
 type: method
 tags: [vision, learning, representation]
 status: complete
-updated: 2026-12-22
+updated: 2026-12-24
 summary: "从图像或视频中学习可用于识别、定位或下游任务的特征表示。"
 sources:
   - ../../sources/sites/methods-primary-visual-representation-learning-2026-11-26.md
@@ -61,6 +61,8 @@ flowchart LR
 公开基准上的冻结特征表现不保证在腕部相机、强反光、热成像或遮挡下可迁移；视觉相似度也不包含单位、尺度和坐标保证。
 
 ## 关联页面
+
+- [JEPA Dots 2](../entities/paper-jepa-dots-2.md)：跨视图物体/目标查询与视觉子空间防坍塌的区别；预测精度不必然等于控制相关性。
 
 - [360°-JEPA](../entities/paper-360-jepa.md) — 用同一球面射线的跨朝向预测适配平面骨干，借助冻结读出比较常态与倾斜输入。
 
