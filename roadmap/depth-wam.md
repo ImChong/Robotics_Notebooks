@@ -262,6 +262,7 @@ flowchart LR
 - [RynnWorld-Latent](../wiki/entities/paper-rynnworld-latent.md) — 达摩院以冻结 RynnLAM 提取 608D 3D 连续潜动作经双塔分离与逐潜帧 FiLM/Gate 注入 Cosmos3-Edge（3.37B），在 23 个数据源（6,190 h）无文本预训练后驱动数字遥操作与 RynnWorld-Latent-80M 数据引擎（Apache-2.0 已公开）
 - [RynnVLA-002](../wiki/entities/paper-rcl-2511-17502-rynnvla-002-a-unified-vision-language-action-and.md) · [RynnUnify](../wiki/entities/paper-rynnunify.md) — 达摩院两条统一架构：`RynnVLA-002` 以 Chameleon 统一未来图像生成与并行连续动作（LIBERO 97.4%），`RynnUnify` 以 Cosmos3 16B MoT + BCPO 选择性路由 + 三阶段 WAM 后训练接通真机执行
 - [A Simple World Action Model（FAR）](../wiki/entities/paper-a-simple-world-action-model.md) — Adobe Research 对照基线：冻结预训练视觉编码器并一次前向直接回归动作块，检验已知任务下生成未来视频的真实净增益（`adobe-research/ASimpleWAM` 已开源）
+- [Roll-JEPA](../wiki/entities/paper-roll-jepa.md) — **Stage 3 极简端到端 JEPA 对照**：共享编码器 + 双端动作监督 + 4×4 动作块递推潜预测（无 EMA / stop-gradient / 防坍缩正则），23–28M 参数单 RTX 5090 训练，推理期移除预测器（19.88M / 4 ms）；部分开源（LIBERO base 代码 + 数据包已公开，其余基准计划发布）
 - [DexWAM：第一视角人类数据驱动的灵巧世界动作模型](../wiki/entities/paper-dexwam.md) — 分离手腕相对运动与手指动作并以相机外参条件化，目标机器人后训练配 RTC 平滑换块（`zhaorw02/DexWAM` MIT 已开源）
 - [Kairos 3.2：以指令可转向性扩展世界–动作预训练](../wiki/entities/paper-kairos-32.md) — 让同一执行模型支持整任务、子任务与原子动作指令并在运行中转向切换（`kairos-agi/kairos32` Apache-2.0 已开源）
 
