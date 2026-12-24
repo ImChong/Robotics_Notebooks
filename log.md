@@ -613,6 +613,11 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-24] ingest | AstraBrain-Agent 与移动操作 PAC 综述
+
+- 两篇原文全文核对，新建两个论文独立实体；AstraBrain 论文区分已测的并发架构与计划中的三轴对照，论文运行框架未公开。
+- PAC 综述区分规划、动作生成、实时控制功能，附录 A–D，项目仓是综述网站而非统一机器人训练代码。分别挂载 RSI 验证与移动操作纵深路线。
+
 ## [2026-12-24] ingest | sources/papers/roll_jepa_arxiv_2612_37438.md — 收录 Roll-JEPA（arXiv:2612.37438v1，天津大学/HKUST/SUAT）：将旧节点 project-roll-jepa 升级合并至 paper-roll-jepa 并登记 page-aliases；核对主页、源码 e8c281c 与 ModelScope，判定部分开源（仅 LIBERO base 代码+数据，无权重/增强配方/其他基准/LICENSE）；挂载至 roadmap/depth-wam.md Stage 3
 
 ## [2026-12-23] ingest | sources/papers/graphlora_arxiv_2606_07526.md — 收录 GraphLoRA（ACL 2026 Findings，LLMRec 结构感知低秩适配），消歧 arXiv:2409.16670，核对官方源码并记录 README 层号写反、硬编码路径与 MyLinear 漏乘 scaling 等差异；无匹配机器人纵深路线未挂载
