@@ -2,10 +2,11 @@
 type: entity
 tags: [physical-ai, foundation-model, humanoid, china-embodied, light-origins, company]
 status: complete
-updated: 2026-12-03
+updated: 2026-12-24
 original: ../../sources/sites/lightorigins-about.md
 related:
   - ./light-o1.md
+  - ./lightmanip-0.md
   - ./light-react.md
   - ./paper-lightnav-0.md
   - ./lightnav-0-5.md
@@ -17,6 +18,7 @@ related:
 sources:
   - ../overview/lightorigins-3blogs-technology-map.md
   - ../../sources/sites/lightorigins-about.md
+  - ../../sources/sites/lightmanip-0.md
 summary: "亮源新创（Light Origins，2024）：Physical AI 基础模型公司；Intelligence-first 路线覆盖预训练/对齐/部署三段范式；已公开 Light-O1、LightNav-0、Light REACT 等成果与 lightorigins GitHub 部分开源项目。"
 ---
 
@@ -73,6 +75,7 @@ summary: "亮源新创（Light Origins，2024）：Physical AI 基础模型公�
 | 规模化预训练 | Light-O1 | [light-o1](./light-o1.md) | Preview 推理 + HF 权重 **已开源** |
 | 规模化对齐 | LightNav-0 + LightNav-ER + INSIGHT-Bench | [paper-lightnav-0](./paper-lightnav-0.md) · [lightnav-er](./lightnav-er.md) · [insight-bench](./insight-bench.md) | LightNav-0 代码+权重、INSIGHT-Bench **已开源** |
 | 规模化对齐（2026-12-03） | LightNav-0.5 | [lightnav-0-5](./lightnav-0-5.md) | 主模型权重与推理代码已公开，采用 Light License；Flash 尚未发布 |
+| 规模化预训练与对齐（2026-12-24） | LightManip-0 | [lightmanip-0](./lightmanip-0.md) | 显式计划与离散动作的通用操作，公开 API 文档及授权调用；权重、训练/服务端实现未核实公开 |
 | 规模化部署 | Light REACT | [light-react](./light-react.md) | 截至入库日 **未开源** |
 | 全身跑酷 / 平台 | Light-Loco-Parkour + Lightbot 0 | [paper-light-loco-parkour](./paper-light-loco-parkour.md) · [lightbot-0](./lightbot-0.md) | **未开源** |
 
@@ -124,6 +127,7 @@ flowchart LR
 
 - [Light Origins About 页归档](../../sources/sites/lightorigins-about.md)
 - [Light-O1 项目页归档](../../sources/sites/light-o1.md)
+- [LightManip-0 2026-12-24 官方技术报告归档](../../sources/sites/lightmanip-0.md)
 - [LightNav-0 项目页归档](../../sources/sites/lightnav-0.md)
 - [LightNav-0.5 官方发布全文归档](../../sources/blogs/lightorigins_lightnav_0_5_2026-12-03.md)
 - [Light REACT 发布归档](../../sources/sites/light-react.md)
