@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, motion, retargeting]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-24
 summary: "将人体或其他机器人参考动作映射到目标机器人，并检查运动可行性。"
 sources:
   - ../../sources/blogs/wechat_realxiaoze_robot_simulation_stack_2026-09-20.md
@@ -78,6 +78,8 @@ sequenceDiagram
 运动学适配不是动力学可行性证明；接触力、力矩饱和、冲击和稳定性需要独立验证。镜像、坐标约定和输出四元数顺序错配可能被单帧回放掩盖。
 
 ## 关联页面
+
+- [KIT](../entities/paper-kit-keep-in-touch.md)：用物体相对接触记录跨人体重建、重定向和残差训练，并以接触几何/负荷与交付联合验收。
 
 - [Persim Labs Human2Sim](../entities/persim-labs-human2sim.md)：人类视频重建与重定向之后，在仿真中模仿、强化学习，再用真机观测校准。
 
