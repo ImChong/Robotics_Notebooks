@@ -247,6 +247,7 @@ flowchart LR
 - [StreamVLN：流式视觉与语言导航](../wiki/entities/paper-rcl-2507-05240-streamvln-streaming-vision-and-language-navigati.md) — 对照上下文保留与每步推理时延，复查 Habitat 验证输入。
 - [LightNav-0.5](../wiki/entities/lightnav-0-5.md) — 对照程序化场景扩展、全景与针孔输入，以及公开航点服务和不可复现的自建评测边界。
 - [LightNav-0.5 Flash](../wiki/entities/lightnav-0-5-flash.md) — Stage 4 端侧导航蒸馏：0.8B 模型在 Orin Nano 稳态客户端 4.99 Hz，八项公开图表 SR 均值 65.60%；注意未见目标能力损失和未公开权重边界。
+- [TrackWAM](../wiki/entities/paper-trackwam.md) — 从首帧目标模板和视觉历史生成 SE(2) 航点；对比论文未来状态条件与公开四帧 v1、BFT 共享历史评测。
 - [视觉–语言导航（VLN）任务页](../wiki/tasks/vision-language-navigation.md) — 主线索引页
 - [Dual-Anchoring](../wiki/entities/paper-dual-anchoring.md) 与 [JOP-VLN](../wiki/entities/paper-joint-on-off-vln.md) — 对照两种偏航处理方法，前者监督指令进度与地标记忆，后者为走偏后的状态补充专家动作并训练纠错。
 - [零样本目标导航（Zero-Shot Object Navigation）](../wiki/tasks/zero-shot-object-navigation.md) — VLM 语义推理、Frontier 探索与无需任务训练的开放词汇导航主线
