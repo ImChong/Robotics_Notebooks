@@ -613,6 +613,10 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-24] ingest | Katelyn Lesse 多 Agent 系统工程问题
+
+- 作者网站完整文章、相关安全架构原文及 X 官方短帖归因核查；个人观点，非官方产品报告。新节点把运行资源、授权、隔离、监控停止映射到机器人 SDK 验收，并挂载 RSI 治理路线。
+
 ## [2026-12-24] ingest | BAAI Thor 谱系批量核对与收录（Thor v4 / Thor2 v1 / Motion2Force v1 / WBI-Arena v2）：升级 3 个既有实体页并新建 WBI-Arena（原 ThorArena）实体页，完成 4 篇全文与项目页核查（均无已发布可运行代码/权重/数据），补齐机构标签、Mermaid 流程图、源码运行时序图不适用说明、交叉引用与纵深路线挂载。
 
 ## [2026-12-24] ingest | sources/papers/ma-vla-survey-arxiv-2405-14093v8.md — 查重确认 arXiv:2405.14093 已由 wiki/entities/paper-vla-survey-embodied.md（HMI P071）收录，不重复建页；按 v8 原文（54 页/786 refs/表 I–VIII）、Crossref TNNLS 卷期（vol.37 no.7 pp.3031–3051）与 Awesome-VLA 仓库核查升级元数据、机构标签、流程图、结论与局限，并挂载至 roadmap/depth-vla.md Stage 0；开源结论：综述，Awesome-VLA 仅含文献索引与 JSON（无运行代码、根目录无独立 LICENSE 文件）
