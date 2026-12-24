@@ -27,6 +27,14 @@
 | RoboTwin 2.0 | [StarVLA/RoboTwin-Randomized](https://huggingface.co/datasets/StarVLA/RoboTwin-Randomized)，`Clean/*` 和 `Randomized/*`，经 `prepare_robotwin.py` 打包 |
 | RoboCasa-GR1 | [NVIDIA PhysicalAI-Robotics-GR00T-X-Embodiment-Sim](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-GR00T-X-Embodiment-Sim)，`gr1_unified.*` 任务目录，经 `prepare_gr1.py` 打包 |
 
+## 2026-12-24 固定提交复核与最小测试
+
+- 当前固定提交：[2b9abdaadc6c97acf938318ba8d22c8f689bf9b4](https://github.com/facebookresearch/RoLT/tree/2b9abdaadc6c97acf938318ba8d22c8f689bf9b4)。核对 README、LICENSE、全部 YAML 及依赖清单、数据读取/训练 collator 与模型保存入口、动作 codec、真实推理服务和仿真执行/指标源代码。模型仍标记 Coming soon，无公开 RoLT 任务权重。
+- [LIBERO codec](https://github.com/facebookresearch/RoLT/blob/2b9abdaadc6c97acf938318ba8d22c8f689bf9b4/rolt/libero/plan_codec.py) 按归一化时刻插值误差保留关键点，夹爪变化强制保留；[关节 codec](https://github.com/facebookresearch/RoLT/blob/2b9abdaadc6c97acf938318ba8d22c8f689bf9b4/rolt/robots/plan.py) 的关节误差是各分量最大绝对差，离散开合/手等级另行处理。
+- [本体定义](https://github.com/facebookresearch/RoLT/blob/2b9abdaadc6c97acf938318ba8d22c8f689bf9b4/rolt/robots/embodiments.py) 与 LIBERO YAML：分别 4、6、2 张输入图；计划段 8、50、16 步；名义控制 20、15、20 Hz。GR-1 输出两臂和腰绝对关节目标，手等级通过 [policy.py](https://github.com/facebookresearch/RoLT/blob/2b9abdaadc6c97acf938318ba8d22c8f689bf9b4/rolt/robots/policy.py) 展开为真实仿真协议的 29D 行。
+- [推理服务](https://github.com/facebookresearch/RoLT/blob/2b9abdaadc6c97acf938318ba8d22c8f689bf9b4/scripts/serve_robots.py) 返回完整文本及生成时间戳，客户端同步接收。仿真评测根据时间戳重建等待步，按名义频率乘以 motion/(motion+hold) 统计，启动等待单列、hold 不扣任务步数预算，不是验证真实硬件严格并行与 wall-clock 频率。
+- **本次最小测试：** NumPy/SciPy 合成直线轨迹的 LIBERO/RoboTwin 双 codec 编解码、夹爪切换和 hold 计算均通过；28 个 Python 源码 AST 解析及所有 shell 脚本语法检查通过。缺 PyTorch 和已训练的 RoLT 权重；未运行 SFT、DFlash、vLLM、完整仿真或真机。
+
 ## 对 wiki 的映射
 
 - [RoLT 详情](../../wiki/entities/paper-rolt.md)
