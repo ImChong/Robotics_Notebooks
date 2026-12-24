@@ -5,9 +5,10 @@ arxiv: "2612.03794"
 tags: [paper, humanoid, badminton, reinforcement-learning, motion-prior, whole-body-control, phybot]
 institutions: [phybot]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-24
 summary: "Beyond Hitting 用三类对抗运动先验学习互补挥拍，用任务条件化选择器与落区指令协同决定怎么打、打到哪里。"
 related:
+  - ./paper-freestrike.md
   - ../methods/amp-reward.md
   - ../tasks/loco-manipulation.md
   - ./paper-notebook-humanoid-whole-body-badminton-via-multi-stage-re.md
@@ -91,6 +92,8 @@ flowchart TD
 - 官方项目页标记代码待发布，未确认权重与数据开放。本页 Mermaid 是依据原文的机制图，不是源码运行时序；未复跑。论文也未展示脱离动捕或含扣杀的竞技能力。
 
 ## 关联页面
+
+- [FreeStrike](./paper-freestrike.md)：以容许多解和前置条件门控协调平衡、触球与出球效果；不同的仿真和真机评测协议不能直接比较。
 
 - [AMP 风格奖励](../methods/amp-reward.md)：本文按技能拆分判别器，不使用一条逐帧参考强制追踪。
 - [移动操作任务](../tasks/loco-manipulation.md)：这里的动态接触需要同时协调下肢赶位、躯干平衡和持拍末端。
