@@ -5,7 +5,9 @@
 - **范围：** v1 全文 §I–V、图 1–8、表 I 与参考文献；2026-12-08 提交。
 - **作者：** Dixuan Jiang、Weitao Zhang、Gangyang Li、Xueyang Feng、Yunsong Zhang、Yuanyuan Li、Yu Wang、Zhongyuan Wang、Shiwu Zhang、Wei Gao、Shaqi Luo。
 - **机构：** 中国科学技术大学、北京智源人工智能研究院、中国人民大学。
-- **官方补充：** [团队项目页与实验视频](https://baai-aether.github.io/motion2force/) · [通讯作者索引](https://luoshaqi.github.io/#publications)。项目页采用匿名送审标题，正式书目信息以 arXiv v1 为准，未见录用依据。
+- **官方补充：** [团队项目页与实验视频](https://baai-aether.github.io/motion2force/)（核对归档：[motion2force-project.md](../sites/motion2force-project.md)） · [通讯作者索引](https://luoshaqi.github.io/#publications)。项目页采用匿名送审标题（*Motion-Conditioned Interaction-Force Augmentation for Whole-Body Interaction*，标注 under review at IEEE RA-L），正式书目信息以 arXiv v1 为准，未见录用依据。
+- **核对范围：** 全文 §I–V、图 1–8、表 I 与参考文献；2026-12-08 提交；2026-12-24 复核项目页与 `BAAI-AETHER/motion2force` 仓库顶层内容。
+- **对应知识页：** [Motion2Force](../../wiki/entities/paper-motion2force.md)
 
 ## 核对记录
 

@@ -213,7 +213,10 @@ flowchart LR
 - [PoolBot](../wiki/entities/paper-poolbot.md) — 站位与击球联合规划 + 行走策略到位复检 + 残差击球，仿真 G1 连续清台（`Alice-in-oven/PoolBot` 已开源）
 - [RAPID](../wiki/entities/paper-rapid-humanoid-post-training.md) — 与教师架构无关的后训练：黑箱教师 BC → 学生访问状态蒸馏 → 人工纠正引导的块级 IQL 精炼全身操作策略
 - [CURRY：敏捷全身移动操作的视觉条件残差学习](../wiki/entities/paper-curry.md) — 在本体感知基础策略的关节位置动作上叠加视觉残差，避免从深度图从零重学 29-DoF 全身控制
+- [Thor：力自适应全身强接触控制](../wiki/entities/paper-hrl-stack-42-thor.md) — FAT2 准静态质心偏移目标 + 上/腰/下三分体共享观测 RL，在无外部力传感条件下提升 G1 持续强接触推拉能力（arXiv:2510.26280v4）
+- [Thor2：对齐运动—力先验的人形全身控制](../wiki/entities/paper-thor2.md) — 同步采集 VR 姿态与双手三维力并经动力学可行缩放、有界特征残差训练，兼顾带载补偿与无载跟踪精度（arXiv:2612.05666v1）
 - [Motion2Force：运动条件交互力增强](../wiki/entities/paper-motion2force.md) — 为同一重定向动作配上与姿态、足底支撑和关节力矩预算相容的双手力轨迹，以物理一致外载荷增强全身动作模仿训练
+- [WBI-Arena：面向物理交互的人形全身智能基准](../wiki/entities/paper-wbi-arena.md) — 配对 600 条实测同步力回放与 10,080 回合分级物理难度闭环评测，暴露跨模式排名反转与接触→运动瓶颈（原 ThorArena，arXiv:2607.06052v2）
 - [UpMimic：异构人—物交互的统一物理落地](../wiki/entities/paper-upmimic.md) — 面向异构人体运动与多样物体形状的统一物理落地全身控制框架
 
 ### 学完输出什么
