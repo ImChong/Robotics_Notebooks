@@ -298,6 +298,7 @@ flowchart LR
 - 若做机器人：把 [真机 autoresearch harness 指南](../wiki/queries/real-robot-policy-autoresearch-harness.md) 的选型表填完，确认自己缺的是环境、评估还是改进范式
 
 ### 推荐读什么
+- [Katelyn Lesse：多 Agent 系统的四类工程挑战](../wiki/entities/article-katelyn-lesse-agent-engineering-challenges.md) — 从持久任务、身份、权限、隔离与外部停机审查治理条件；个人工程观点而非 RSI 实验。
 - [递归自改进（宏观）](../wiki/concepts/recursive-self-improvement.md) — 三情景、Amdahl 瓶颈与"怎么读内部数字"对照表
 - [AI Auto-Research](../wiki/concepts/ai-auto-research.md) — 人机共治、分层验证与跨阶段溯源
 - [From AGI to ASI](../wiki/entities/paper-from-agi-to-asi.md) — DeepMind 的四条能力路径与六类瓶颈；与 RSI 机制勿混读
