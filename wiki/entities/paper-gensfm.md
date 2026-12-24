@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, 3d-generation, multi-view, reconstruction, diffusion]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-24
 project_id: gensfm
 arxiv: "2610.35522"
 project: https://dotb1ue.github.io/GenSfm/
@@ -10,6 +10,7 @@ code: https://github.com/dotb1ue/GenSfm
 original:
   - ../../sources/papers/gensfm_arxiv_2610_35522.md
 related:
+  - ./paper-cupid-3d.md
   - ./paper-axolotl3d.md
   - ./paper-glob3r.md
   - ./paper-pi4-4d-scene-geometry-motion.md
@@ -145,7 +146,7 @@ sequenceDiagram
 | 论文 | 与 GenSfM 的关系 |
 |---|---|
 | [TRELLIS：Structured 3D Latents（2412.01506）](https://arxiv.org/abs/2412.01506) | SS/SLat 原生 3D 生成骨干；论文以 TRELLIS-M 作对照 |
-| [CUPID（2510.20776）](https://arxiv.org/abs/2510.20776) | 单视图 UV-volume 位姿编码；GenSfM 扩展为多视图联合去噪 |
+| [CUPID（2510.20776）](./paper-cupid-3d.md) | 单视图 UV-volume 位姿编码；GenSfM 扩展为多视图联合去噪 |
 | [SAM 3D（2511.16624）](https://arxiv.org/abs/2511.16624) | 原生 3D 生成对照（Table 3）；不同于 SAM 3D Body |
 | [ReconViaGen（2510.23306）](https://arxiv.org/abs/2510.23306) | 前馈几何结合 3D 生成细化的级联方案，对照见 Tables 2–4 |
 | [FreeSplatter（2412.09573）](https://arxiv.org/abs/2412.09573) | 无已知相机的前馈 Gaussian Splatting 重建基线，见 Tables 2、4 |
