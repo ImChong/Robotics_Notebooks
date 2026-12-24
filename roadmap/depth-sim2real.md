@@ -115,6 +115,7 @@ flowchart LR
 - [人形机器人并联关节解算](../wiki/concepts/humanoid-parallel-joint-kinematics.md)
 - [Closing the Loop：G1 推杆踝闭链 MuJoCo 建模](../wiki/entities/g1-pushrod-ankle-closed-loop-modeling.md) — 真机联合限位、空间腱/实体杆闭链、姿态相关传动与 PD/积分器验证（原文模型 ZIP 待复现）
 - [Agility WBC Foundation Model（Isaac Lab 闭链与脚尖撞击 Sim2Real 闭源工业案例）](../wiki/entities/agility-wbc-foundation-model.md) — 拒用「胶带奖励」压制滑步，花 6 个月修正 28-DoF 脚尖碰撞几何（4 接触点）、传动能量传播与闭链约束求解，并严格区分个体出厂标定 vs 外部扰动随机化
+- [Equipment-Aware Whole-Body Learning：轮—地接触与载荷比例滚阻消融](../wiki/entities/paper-equipment-aware-wheeled-maneuvering.md) — 证明圆柱轮双轮缘接触产生的偏航反向偶力矩与速度比例关节阻尼会系统扭曲学到的转向策略，改为薄椭球单点接触 + 载荷比例库仑滚阻后，G1 真机轮椅/零样本推车转向误差 $E_r$ 降约 75%（arXiv:2612.30814）
 
 ### 学完输出什么
 - 一份 URDF / 执行器验收清单，附模型版本、标定前后误差和待实测参数。仅使用合成日志时，实际执行器偏差仍待验证。

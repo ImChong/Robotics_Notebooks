@@ -621,6 +621,7 @@ flowchart TD
 
 - [Humanoid Rickshaw Pulling](../entities/paper-humanoid-rickshaw-pulling.md) — Unitree G1 以单一全身策略牵引空车及 loaded rickshaw mass 最高 115 kg 的人力车（arXiv:2610.04238）。
 - [HULK](../entities/paper-hulk-forceful-loco-manipulation.md) — 载荷感知 MPC + 双 teacher 蒸馏；G1 推 / 拉手推车最高 300 kg，并评测负重行走及躯干抱持（arXiv:2610.08970；官方仓库尚未核实）。
+- [Equipment-Aware Whole-Body Learning](../entities/paper-equipment-aware-wheeled-maneuvering.md) — 面向轮椅与工业平板推车等非完整约束轮式设备，以单点椭球轮接触 + 载荷比例库仑滚阻与设备速度奖励训练非对称 PPO，G1 无设备运动反馈下直行漂移较 FALCON+FF 降 91.9%，转向收益零样本迁移至工业推车（arXiv:2612.30814；未开源）。
 
 
 ## 低延迟生成式控制
