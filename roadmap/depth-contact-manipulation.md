@@ -224,6 +224,7 @@ flowchart LR
 - [TipDex-VTLA](../wiki/entities/paper-tipdex-vtla.md) — 以光照敏感性估计视觉可靠性，联合时间与命令一致的触觉核验，修正尚未执行动作。
 - [TouchWorld](../wiki/entities/paper-touchworld-tactile-foundation-dexterous-manipulation.md) — 预测–反应式触觉基础模型：触觉世界模型预测接触子目标 + TRT 高频残差，人形长程六任务真机成功率 65.0%（干净）/ 53.7%（人为扰动）
 - [VTAM v2](../wiki/entities/paper-sa-2603-23481-vtam-video-tactile-action-models-for-complex-phy.md) — 单触觉流融入预训练视频世界模型，以 flow-force proxy 强化接触敏感性；xArm6/GelSight 与 Flexiv/Xense 实机对照。
+- [4DTac](../wiki/entities/paper-4dtac.md) — 仿真特权几何监督训练伪触觉 renderer，接入 Flex-π 多流 WAM；区分本体无触觉硬件、预训练触觉先验与真机显著性。
 - [DexTacWAM](../wiki/entities/paper-dextacwam.md) — 十指触觉压缩与预测式接触建模，对比「只有当前触觉输入」与「预测未来接触」的受控消融。
 - [REGRIND](../wiki/methods/regrind-retargeting-guided-rl.md) — 单次人手–物体动捕重定向 + 残差 RL 跟踪物体关键点，零样本部署 LEAP/WUJI 完成剪刀、螺丝刀等 contact-rich 工具操作
 - [ADEPT](../wiki/entities/paper-adept-dexterity.md)（NVIDIA/密歇根）— 16 primitive reposing RL 预训练 + BC/critic-warmup/conservative PPO 后训练 + 两阶段 vision distill；Kuka–Allegro 与 Flexiv–Sharpa zero-shot 真机，触觉 8/10 vs 纯视觉 3/10；代码 Coming soon
