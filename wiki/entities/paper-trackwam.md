@@ -21,6 +21,8 @@ related:
   - ./repo-wsakobe-trackvla.md
   - ./paper-lightnav-0.md
   - ../concepts/world-action-models.md
+  - ../methods/robot-navigation-workflow.md
+  - ../methods/generative-world-models.md
 ---
 
 # TrackWAM：具身视觉跟踪的预测动力学 / Learning Predictive Dynamics for Embodied Visual Tracking
@@ -55,7 +57,7 @@ related:
 | 开源 | 推理基线、模型权重、两个闭环评估器、数据清单/训练归档；代码与 HF 卡标注 Apache-2.0，完整训练与论文 checkpoint 待发布 |
 | 机器人 | 论文真机 Unitree Go2，Jetson AGX Thor T5000；数据支持 Go2、Dingo、G1，不等于 G1 真机验证 |
 
-## 流程总览
+## 方法与流程总览
 
 论文 §3–4 与附录 A：DINOv2 ViT-B/14 register 冻结编码，取 2/5/8/11 层，经 DINO-Foresight PCA 得 1152D 特征，适配至384D；32 帧因果历史、首帧目标框裁剪和执行命令历史。3 个 Track Perceiver Blocks 以64个 query 双向读写场景特征。冻结未来特征预测器读最近4帧预测下一帧 latent，World Expert 联合读出当前/未来可见性、48×48 像素分布（另有不可见类）以及本体坐标系3D目标点及不确定度。Action Expert 条件于这些空间读出、差值与隐特征，16层/1024宽/32头，4步 Euler flow matching 输出8×3归一化平面位姿增量，每步0.1秒；反归一化累加得到0.8秒轨迹，下一观测再规划。训练冻结视觉和预测骨干，第一阶段空间监督（TPT-Bench、ForkTrack、EVT），第二阶段专家动作监督及在线 DAgger；8张 H100 训练，4张 RTX4090 进行 Isaac Sim 滚动评测。
 
@@ -121,7 +123,7 @@ sequenceDiagram
 - `python benchmark/eval_evt_bench.py --evt-root /path/to/EVT-Bench --task stt --split-num 30 --split-id 0`：47集轻量闭环入口；需 EVT-Bench/Habitat/MP3D/HM3D/avatar。
 - `python benchmark/eval_forktrack_bench.py --suite stt --sage3d-dir /path/to/SAGE-3D_Official --assets-dir /path/to/sage3d_assets`。另备 InteriorGS USDZ、碰撞网格、机器人/人形 USD，HF 只提供约188MB评测配方，不重托管全部3DGS场景；训练3.80TiB。不能仅凭下载模型就直接重现论文指标。
 
-## 实验与评测
+## 实验与评测对比
 
 作者论文主模型（RGB-only）与公开基线必须分开。SR 成功判据包括终态朝向、可见性及1–3m距离；TR、CR依EVT协议。仿真首帧框来自真值掩码，真机由 Qwen3-VL-4B 一次定位。
 
@@ -166,6 +168,8 @@ TrackWAM 的核心是将预测目标空间状态用于闭环运动，不是让�
 - [TrackVLA](./paper-trackvla.md) 与 [EVT-Bench 代码](./repo-wsakobe-trackvla.md)：原评测入口。
 - [LightNav-0](./paper-lightnav-0.md)：以大规模数据做导航的对照。
 - [世界动作模型](../concepts/world-action-models.md)：未来预测条件与动作专家的设计轴。
+- [机器人导航工作流](../methods/robot-navigation-workflow.md)：由目标感知和局部SE(2)规划到本体执行的接口分工。
+- [生成式世界模型](../methods/generative-world-models.md)：比较预测 latent 条件与视频生成式前向预测；公开 v1 不含论文的独立预测器。
 - [导航纵深路线](../../roadmap/depth-navigation.md)：Stage 4 具身跟随。
 
 ## 参考来源
