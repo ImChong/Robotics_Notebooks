@@ -138,6 +138,7 @@ flowchart LR
 - [Atlas Viewfinder：单图空间外扩与 3DGS](../wiki/entities/atlas-world-model.md) — 报告区分已知和估计位姿的深度结果，以及 3DGS 留出视图误差；补全盲区不是实测几何，SPZ 外观不等于网格碰撞。
 - [WorldBridge：从离散参考生成可漫游场景](../wiki/entities/paper-worldbridge-scattered-views.md) — 有位姿的参考可来自目标路径外；输出 RGB 与点图，用作视觉补全对照，不作碰撞几何真值。
 - [DecomVoxel：三维原生先验引导的原位去噪重建](../wiki/entities/paper-decomvoxel.md) — 遮挡条件下用显式占据/空域锚点补全物体几何及纹理，输出对象与背景网格；物性、碰撞及关节仍属 Stage 2。
+- [StructParts](../wiki/entities/paper-structparts.md) — 复用整体先验的部件内/跨部件交替生成；分件可编辑不等于测得真实关节与物性。
 - [FIRE3D](../wiki/entities/paper-fire3d.md) — 用单图或视频前馈生成独立带纹理对象与背景；接触稳定性和关节需要后续验收。
 - [DepthGS：深度引导高质量表面重建](../wiki/entities/paper-depthgs.md) — 在 PGSR 基础上通过深度差自适应法线约束与跨视角双深度一致性改进静态 mesh 几何；DTU CD 0.51 mm，**不包含**物性 / 碰撞建模，归 Stage 1 而非 Stage 2。
 - [COLMAP：SfM / MVS 图像重建](../wiki/entities/colmap.md) — 用注册率与稀疏重投影先检查照片采集质量；相机位姿、点云或网格进入仿真前仍须做米制对齐与碰撞建模。
