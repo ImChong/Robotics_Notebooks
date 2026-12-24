@@ -108,6 +108,7 @@ flowchart LR
 - 复现一条端到端"扫描 → 数字孪生 → 仿真训练"的公开管线，记录重建质量对下游策略的影响
 
 ### 推荐读什么
+- [Alchemy3D](../wiki/entities/paper-alchemy3d.md) — 编辑现有资产几何与 PBR 外观形成候选变体；不能用可视网格替代后续物性及碰撞检查。
 
 - [LLScenes](../wiki/entities/paper-llscenes.md) — 显式可编辑 Blender 场景与相机轨迹；静态几何/外观验收不替代碰撞及物性。
 - [TTT-Drive](../wiki/entities/paper-ttt-drive.md) — 按同刻几何融合、跨时场景记忆组织街景重建，别把渲染评测当可交互孪生。

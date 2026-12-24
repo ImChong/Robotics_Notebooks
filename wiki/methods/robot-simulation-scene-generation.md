@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, simulation, data]
 status: complete
-updated: 2026-12-23
+updated: 2026-12-24
 summary: "将布局、资产、语义和任务约束编译为可重置、可执行、可复核的仿真场景。"
 sources:
   - ../../sources/papers/robocasa_scene_generation_reading_arxiv_2406_02523.md
@@ -46,6 +46,8 @@ flowchart LR
     D --> E["稳定性、可达性和重置检查"]
     E --> F["轨迹采集／评测快照"]
 ```
+
+- [Alchemy3D](../entities/paper-alchemy3d.md)：源资产图文条件编辑生成几何和外观变体；不是关节化、质量、惯量或摩擦物理验证。
 
 ## 工程实践
 
