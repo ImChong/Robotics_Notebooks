@@ -8,9 +8,10 @@ tags:
   - vibe-coding
   - production
 status: complete
-updated: 2026-12-12
+updated: 2026-12-24
 summary: "Agentic coding 改变的是写代码的方式，不是软件工程基础是否还值钱：人要用取舍语言转向 agent，而不是把 vibe coding 当成能力本身；当代码吞吐扩张后，源码控制、检出、CI 与评审也会成为基础设施瓶颈。"
 related:
+  - ./software-singularity.md
   - ./agentic-software-factory-harness.md
   - ./coding-agent-orchestration-and-cognitive-oversight.md
   - ../entities/mattpocock-skills.md
@@ -53,6 +54,7 @@ sources:
   - ../../sources/blogs/openai_harness_engineering_2026-02-11.md
   - ../../sources/blogs/andrew_ng_ai_engineering_skills_se_fundamentals.md
   - ../../sources/blogs/anthropic_redesigning_source_control_2026-10-13.md
+  - ../../sources/blogs/boris_cherny_software_singularity_2026-12-21.md
   - ../../sources/blogs/anthropic_claude_code_review_2026-10-15.md
   - ../../sources/blogs/openai_gpt6_software_maintenance_2026-10-14.md
   - ../../sources/papers/agent_friendly_by_design_moonbit_rust_2026.md
@@ -208,6 +210,7 @@ Felix Rieseberg 则把目标分成速度、高度、深度和广度：除了加�
 - [AI Auto-Research](./ai-auto-research.md) — 研究全生命周期自动化；SWE 能力与科研能力不等价
 - [Data Flywheel](./data-flywheel.md) — 数据生命周期与回流；对应本页「Managing data」
 - [Agent-first 软件工厂与 Harness Engineering](./agentic-software-factory-harness.md) — 风险审批、CI/QA、主干监控与反馈闭环
+- [软件奇点（Software Singularity）](./software-singularity.md) — Boris Cherny 从摩擦下降视角解释为何实现变快后，瓶颈转向问题表述、高层设计与验证流程
 - [LLM Wiki（Karpathy 模式）](../concepts/llm-wiki-karpathy.md) — 把判断编译进持久 wiki，而不是每次让 agent 从零 vibe
 
 ## 多 Agent 管理与认知把关
@@ -238,6 +241,7 @@ Felix Rieseberg 则把目标分成速度、高度、深度和广度：除了加�
 - [Andrew Ng，AI Engineering Skills Map: Software engineering fundamentals（本站归档）](../../sources/blogs/andrew_ng_ai_engineering_skills_se_fundamentals.md)
 - [Anthropic，Redesigning source control at Anthropic（本站归档）](../../sources/blogs/anthropic_redesigning_source_control_2026-10-13.md)
 - [Anthropic，How the Claude Code team does code review（本站归档）](../../sources/blogs/anthropic_claude_code_review_2026-10-15.md)
+- [Boris Cherny，We are entering the software singularity（本站归档）](../../sources/blogs/boris_cherny_software_singularity_2026-12-21.md)
 - [OpenAI，Maintaining software with the GPT-6 family（本站归档）](../../sources/blogs/openai_gpt6_software_maintenance_2026-10-14.md)
 - 触发推文：<https://x.com/andrewyng/status/2093388974194872781>
 - X Article：<https://x.com/i/article/2093384274372419585>
