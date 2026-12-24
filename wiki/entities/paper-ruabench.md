@@ -104,6 +104,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [RUA-Arena](./paper-rua-arena.md) — 用练习后冻结的 harness 验证六轴迁移和墙钟效率，区别于动态时钟推进。
+
 - [具身评测基准纵深](../overview/hub-embodied-eval-benchmark.md)
 - [Robot-Use Agent](../concepts/robot-use-agent.md)
 
