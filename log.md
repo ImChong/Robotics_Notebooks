@@ -613,6 +613,8 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-24] ingest | sources/papers/mimicnow-2026.md — 通读 MimicNow，核对分钟级 WM 课程、几何屏障、精确数据与真机验证边界，新增独立论文节点
+
 ## [2026-12-24] ingest | TokenGeo：收录跨视角稠密视觉检索论文与源码，区分图像排序和度量位姿
 
 ## [2026-12-23] ingest | PipeKV 与 ForceSteer：逐层 KV 流水、力觉噪声引导与柔顺控制；原文已读、官方实现未核实
