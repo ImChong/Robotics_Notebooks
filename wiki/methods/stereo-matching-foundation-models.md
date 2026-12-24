@@ -2,7 +2,7 @@
 type: method
 tags: [stereo-matching, depth-estimation, computer-vision, foundation-model, robotics-perception, benchmark]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-24
 original:
   - ../../sources/papers/nbs_arxiv_2608_28933.md
   - ../../sources/repos/nvlabs_foundation_stereo.md
@@ -199,6 +199,8 @@ sequenceDiagram
 - **Sim2Real：** 深度噪声对 manipulation 比 loco 更敏感（参见 [REGRIND](../methods/regrind-retargeting-guided-rl.md) 等线的 sim2real 讨论）。
 
 ## 关联页面
+
+- [FoundationFlow](../entities/paper-foundationflow.md)：使用双目估计的深度及相邻 RGB 帧共同估计三维场景流，非单帧视差模型。
 
 - [StereoViT](../entities/paper-stereovit.md)：用单次前向估计视差，并将可复用的双目特征接入操作策略。
 

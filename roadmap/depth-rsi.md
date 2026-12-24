@@ -203,6 +203,7 @@ flowchart LR
 - 真机侧：挑一个任务把 reset 与 verify 完全自动化，统计一次 eval 的墙钟与人工介入次数
 
 ### 推荐读什么
+- [AstraBrain-Agent](../wiki/entities/paper-astrabrain-agent.md) — 在线交互环境的时间戳和输出租约、显式终态回执及角色回归；递归改进与三轴盲测尚为计划，不能据此声称已完成 RSI。
 - [RESET](../wiki/entities/paper-reset-2611-31894.md) — 将单次示范用于可重置环境、只读终态条件与场景核查；对照几何检查漏报和 G1 真机差距。
 - [BennuFork](../wiki/entities/paper-bennufork.md) — 用预注册、交错的成对评测筛选分支，区分公开布局自测与隐藏榜单。
 - [Skeptic](../wiki/entities/paper-skeptic.md) — 以执行日志验证故障原因与候选技能，区别诊断得分和实际任务通过。
@@ -298,6 +299,7 @@ flowchart LR
 - 若做机器人：把 [真机 autoresearch harness 指南](../wiki/queries/real-robot-policy-autoresearch-harness.md) 的选型表填完，确认自己缺的是环境、评估还是改进范式
 
 ### 推荐读什么
+- [Katelyn Lesse：多 Agent 系统的四类工程挑战](../wiki/entities/article-katelyn-lesse-agent-engineering-challenges.md) — 从持久任务、身份、权限、隔离与外部停机审查治理条件；个人工程观点而非 RSI 实验。
 - [递归自改进（宏观）](../wiki/concepts/recursive-self-improvement.md) — 三情景、Amdahl 瓶颈与"怎么读内部数字"对照表
 - [AI Auto-Research](../wiki/concepts/ai-auto-research.md) — 人机共治、分层验证与跨阶段溯源
 - [From AGI to ASI](../wiki/entities/paper-from-agi-to-asi.md) — DeepMind 的四条能力路径与六类瓶颈；与 RSI 机制勿混读

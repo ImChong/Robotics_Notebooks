@@ -64,6 +64,8 @@ flowchart LR
 
 - [TokenGeo](../entities/paper-tokengeo.md)：冻结视觉骨干的局部差分特征与跨视角图像排序；排序正确不代表连续位姿正确。
 
+- [JEPA Dots 2](../entities/paper-jepa-dots-2.md)：跨视图物体/目标查询与视觉子空间防坍塌的区别；预测精度不必然等于控制相关性。
+
 - [360°-JEPA](../entities/paper-360-jepa.md) — 用同一球面射线的跨朝向预测适配平面骨干，借助冻结读出比较常态与倾斜输入。
 
 - [MSA：表征的内在几何相似度](../entities/paper-metric-similarity-analysis.md) · 在相同输入切片比较局部度量，补充激活点云相似度。

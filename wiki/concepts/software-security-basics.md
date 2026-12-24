@@ -2,8 +2,9 @@
 type: concept
 tags: [systems-engineering, security, authn, authz, secrets, supply-chain]
 status: complete
-updated: 2026-10-13
+updated: 2026-12-24
 related:
+  - ../entities/article-katelyn-lesse-agent-engineering-challenges.md
   - ./model-versioning-ota.md
   - ./container-orchestration-cicd.md
   - ./edge-cloud-robotics.md
@@ -16,6 +17,7 @@ original:
   - ../../sources/sites/systems_engineering_deploy_obs_security_primary_refs.md
   - ../../sources/sites/owasp-mas.md
 sources:
+  - ../../sources/blogs/katelyn-lesse-new-problems-for-engineers-to-solve.md
   - ../../sources/sites/systems_engineering_deploy_obs_security_primary_refs.md
   - ../../sources/repos/codex-security.md
   - ../../sources/sites/openai-codex-security-docs.md
@@ -81,6 +83,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Katelyn Lesse 多 Agent 系统工程挑战](../entities/article-katelyn-lesse-agent-engineering-challenges.md) — 关注长期授权、跨 Agent 信任、隔离及独立停止。
+
 - [模型版本管理与 OTA](./model-versioning-ota.md)
 - [容器编排与 CI/CD](./container-orchestration-cicd.md)
 - [边缘–云端协同](./edge-cloud-robotics.md)
@@ -90,6 +94,8 @@ flowchart LR
 - [PentAGI（自托管多智能体渗透测试）](../entities/pentagi.md)
 
 ## 参考来源
+
+- [作者两篇原文核对](../../sources/blogs/katelyn-lesse-new-problems-for-engineers-to-solve.md)
 
 - [部署可观测安全一手资料](../../sources/sites/systems_engineering_deploy_obs_security_primary_refs.md)
 - [Codex Security 仓库归档](../../sources/repos/codex-security.md)

@@ -66,6 +66,7 @@ flowchart LR
 - 读任务页把 2024–2026 技术路线（分层 / 生成式 / VLA / 残差 / 触觉增强）过一遍，画一张自己的分类表
 
 ### 推荐读什么
+- [移动操作中的全身协同 PAC 综述](../wiki/entities/paper-whole-body-coordination-mobile-manipulation.md) — 从站位、动作生成与实时反馈责任划分切入，附录 B/C 核对动作宽度与评测条件。
 - [HSI 与 HOI 六条全身接触路线](../wiki/overview/humanoid-hsi-hoi-six-contact-routes.md) — 按目标来源、技能接口与反馈/预测区分方法，适合先建立任务分类坐标。
 - [Loco-Manipulation 任务页](../wiki/tasks/loco-manipulation.md) — 本路线的任务地图与技术路线总入口
 - [Whole-Body Control](../wiki/concepts/whole-body-control.md) 与 [Whole-Body Coordination](../wiki/concepts/whole-body-coordination.md)
@@ -191,6 +192,7 @@ flowchart LR
 - [CoLM](../wiki/entities/paper-colm-humanoid.md) — 对物体姿态施加条件并以共享交互场跟踪参考；逐条训练策略，不是单一通用控制器。
 - [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md)
 - [ResMimic](../wiki/entities/paper-resmimic.md) 与 [VisualMimic](../wiki/entities/paper-notebook-visualmimic.md)
+- [KIT](../wiki/entities/paper-kit-keep-in-touch.md) — 生成视频接触记录贯通重定向和可微残差学习；分别验收交付、负荷及抓握几何。
 - [FACET](../wiki/entities/facet-impedance.md) — 用虚拟阻抗目标训练柔顺移动，区分四足实机和移动操作仿真设置。
 - [MotionRelay](../wiki/entities/paper-motionrelay.md) — 生成式参考与全身跟踪并行，评估动作续接、命令切换和执行缓冲。
 - [Beyond Hitting：多技能羽毛球与定向回球](../wiki/entities/paper-beyond-hitting-2612-03794.md) — 对照多 AMP 先验和任务条件化选招；实机命中不等于落入目标区。
@@ -213,8 +215,12 @@ flowchart LR
 - [PoolBot](../wiki/entities/paper-poolbot.md) — 站位与击球联合规划 + 行走策略到位复检 + 残差击球，仿真 G1 连续清台（`Alice-in-oven/PoolBot` 已开源）
 - [RAPID](../wiki/entities/paper-rapid-humanoid-post-training.md) — 与教师架构无关的后训练：黑箱教师 BC → 学生访问状态蒸馏 → 人工纠正引导的块级 IQL 精炼全身操作策略
 - [CURRY：敏捷全身移动操作的视觉条件残差学习](../wiki/entities/paper-curry.md) — 在本体感知基础策略的关节位置动作上叠加视觉残差，避免从深度图从零重学 29-DoF 全身控制
+- [Thor：力自适应全身强接触控制](../wiki/entities/paper-hrl-stack-42-thor.md) — FAT2 准静态质心偏移目标 + 上/腰/下三分体共享观测 RL，在无外部力传感条件下提升 G1 持续强接触推拉能力（arXiv:2510.26280v4）
+- [Thor2：对齐运动—力先验的人形全身控制](../wiki/entities/paper-thor2.md) — 同步采集 VR 姿态与双手三维力并经动力学可行缩放、有界特征残差训练，兼顾带载补偿与无载跟踪精度（arXiv:2612.05666v1）
 - [Motion2Force：运动条件交互力增强](../wiki/entities/paper-motion2force.md) — 为同一重定向动作配上与姿态、足底支撑和关节力矩预算相容的双手力轨迹，以物理一致外载荷增强全身动作模仿训练
+- [WBI-Arena：面向物理交互的人形全身智能基准](../wiki/entities/paper-wbi-arena.md) — 配对 600 条实测同步力回放与 10,080 回合分级物理难度闭环评测，暴露跨模式排名反转与接触→运动瓶颈（原 ThorArena，arXiv:2607.06052v2）
 - [UpMimic：异构人—物交互的统一物理落地](../wiki/entities/paper-upmimic.md) — 面向异构人体运动与多样物体形状的统一物理落地全身控制框架
+- [Equipment-Aware Whole-Body Learning：非完整轮式设备操控](../wiki/entities/paper-equipment-aware-wheeled-maneuvering.md) — 在 MuJoCo Warp 以单点椭球轮接触 + 载荷比例库仑滚阻与设备速度奖励训练非对称 PPO，G1 无需设备运动反馈即可控制轮椅并零样本迁移工业推车（arXiv:2612.30814；未开源）
 
 ### 学完输出什么
 - 一个能在仿真里完成"走近 + 全身接触搬运"的技能策略
