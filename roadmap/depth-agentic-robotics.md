@@ -296,6 +296,7 @@ flowchart LR
 ### 推荐读什么
 
 **一、原生机器人使用 RL 与蒸馏**
+- [Body-of-Thought](../wiki/entities/paper-body-of-thought.md) — 在训练工具沙箱中改变控制抽象，通过 ROS bag 的真机反馈修订程序及仿真，核验控制器、程序与物理迁移能力。
 - [PEAR（Post-training Engine for Agentic Robotics）](../wiki/entities/paper-pear-robot-use-rl.md) — 用纯仿真二值成功奖励训练推理模型多轮看图并决策末端位姿（无机器人示范轨迹），官方训练/部署代码与权重已公开。
 - [Datum](../wiki/entities/paper-datum.md) — 特权状态脚本产生示范与恢复标签，SFT 冷启动后用在线 RL 巩固技能。
 - [RoboHarness-RL](../wiki/entities/paper-roboharness-rl.md) 与 [Neso](../wiki/entities/paper-neso.md) — 分别优化 LiteHarness 工具调用策略与将 27B 闭环操作 RL 成果蒸馏到 4B 边缘模型。

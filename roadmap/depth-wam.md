@@ -218,6 +218,7 @@ flowchart LR
 - [ImageWAM：图像编辑与动作联合](../wiki/entities/paper-rcl-2606-19531-imagewam-do-world-action-models-really-need-vide.md) — 与视频预测目标对照，测量单帧未来表示能支持哪些动作。
 - [ζ0](../wiki/entities/paper-zeta0.md)：视觉与实测关节轨迹联合学习，双响应传递让前瞻隐变量服务于动作块生成。
 - [DiT4DiT（双 DiT 联合 VAM）](../wiki/entities/paper-dit4dit-video-action-model.md)
+- [JEPA Dots 2](../wiki/entities/paper-jepa-dots-2.md) — 分离动力学历史和任务查询，共享预测与动作骨干；部署直接动作生成，勿与在线预测筛选混同。
 - [地平线 HWM-0](../wiki/entities/hwm-0.md) — VLM 条件连接双专家；动作单向读取视频 K/V，不等待 RGB 解码。项目页评测与旧版 Preview 权重分开阅读。
 - [MotionWAM（人形 loco-manip · 实时 WAM）](../wiki/entities/paper-motionwam-humanoid-loco-manipulation-wam.md)
 - [ABot-M0.5（移动操作 · latent action + Dream Forcing）](../wiki/entities/paper-abot-m05-mobile-manipulation-wam.md)
