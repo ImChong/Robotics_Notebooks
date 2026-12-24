@@ -121,6 +121,7 @@ flowchart TD
 | [FALCON](../entities/paper-loco-manip-161-109-falcon.md) | 论文称用力课程训上下身双智能体，目标是指令力 / 抗扰（第 2.2 节） |
 | [HULK](../entities/paper-hulk-forceful-loco-manipulation.md) | 论文引用其 150 kg 推拉车（第 2.1 节），ForPC 强调精确车速而非极限载重 |
 | [ResMimic](../entities/paper-resmimic.md) | 同为残差，但论文称其依赖逐任务参考动作与物体状态，推车无参考动作且车速不可测（第 2.3 节） |
+| [Equipment-Aware Whole-Body Learning](../entities/paper-equipment-aware-wheeled-maneuvering.md) | 直接以设备速度跟踪奖励端到端训非对称 PPO（无 AprilTag 外部视觉与冻结先验），重点消融单点椭球轮接触与载荷比例滚阻，在 G1 轮椅与零样本推车上量化直行漂移与转向误差 |
 
 ## 互补关系：与 DKWBC / STEP
 
@@ -148,6 +149,7 @@ flowchart TD
 - [FALCON](../entities/paper-loco-manip-161-109-falcon.md)
 - [HULK](../entities/paper-hulk-forceful-loco-manipulation.md)
 - [ResMimic](../entities/paper-resmimic.md)
+- [Equipment-Aware Whole-Body Learning](../entities/paper-equipment-aware-wheeled-maneuvering.md)
 
 ## 参考来源
 

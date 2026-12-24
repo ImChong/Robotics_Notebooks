@@ -215,6 +215,7 @@ flowchart LR
 - [CURRY：敏捷全身移动操作的视觉条件残差学习](../wiki/entities/paper-curry.md) — 在本体感知基础策略的关节位置动作上叠加视觉残差，避免从深度图从零重学 29-DoF 全身控制
 - [Motion2Force：运动条件交互力增强](../wiki/entities/paper-motion2force.md) — 为同一重定向动作配上与姿态、足底支撑和关节力矩预算相容的双手力轨迹，以物理一致外载荷增强全身动作模仿训练
 - [UpMimic：异构人—物交互的统一物理落地](../wiki/entities/paper-upmimic.md) — 面向异构人体运动与多样物体形状的统一物理落地全身控制框架
+- [Equipment-Aware Whole-Body Learning：非完整轮式设备操控](../wiki/entities/paper-equipment-aware-wheeled-maneuvering.md) — 在 MuJoCo Warp 以单点椭球轮接触 + 载荷比例库仑滚阻与设备速度奖励训练非对称 PPO，G1 无需设备运动反馈即可控制轮椅并零样本迁移工业推车（arXiv:2612.30814；未开源）
 
 ### 学完输出什么
 - 一个能在仿真里完成"走近 + 全身接触搬运"的技能策略

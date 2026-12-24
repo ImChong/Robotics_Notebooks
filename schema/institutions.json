@@ -4711,6 +4711,10 @@
     "urjc": {
       "label": "胡安·卡洛斯国王大学（Universidad Rey Juan Carlos）",
       "aliases": ["urjc", "universidad-rey-juan-carlos"]
+    },
+    "sutd": {
+      "label": "新加坡科技设计大学（Singapore University of Technology and Design）",
+      "aliases": ["sutd", "singapore-university-of-technology-and-design"]
     }
   }
 }
