@@ -164,6 +164,7 @@ flowchart LR
 - 在筛选集的旧任务上检查第 N 轮是否出现自评分上涨、独立评分下降。按[三份清单](#lab-d09)保留最终盲测。
 
 ### 推荐读什么
+- [AuroRUA](../wiki/entities/paper-aurorua.md) — 从失败根因回滚仿真快照，审核引导采样后去提示监督微调；权重级有界改进，仿真评测源码公开，完整训练与真机资源仍待发布。
 - [WISER-RL](../wiki/entities/paper-wiser-rl.md) — 单条人工示范启动，借助冻结外部模型补采，再把经验写入可独立执行的策略；注意人工复位和外部模型预算。
 - [LWD](../wiki/methods/lwd.md) — 车队级 offline-to-online：异构部署经验 → 单一通用策略持续改进
 - [RSI 四层标准与五次边界推进](../wiki/queries/rsi-four-tier-five-pushes.md) 第二次推进— STaR / SPIN 与"目标分布仍人类"的边界
