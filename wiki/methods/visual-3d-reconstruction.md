@@ -72,6 +72,8 @@ flowchart LR
 
 - [VIStream（MBZUAI）](../entities/paper-vistream-mbzuai.md)：用惯性约束和稀疏地标联合估计度量位姿与逐帧深度尺度，再累积流式点云。
 
+- [SPOON](../entities/paper-spoon-scene-generation.md)：共享场景几何引导、择优及联合修正物体/相机位姿；评测中使用全局尺度对齐，不能等同米制重建。
+
 - [双旋转相对位姿](../entities/paper-birotation-relative-pose.md)：从已标定两视图的点对应细化相对旋转与平移方向。
 
 - [Ani4D](../entities/paper-ani4d.md)：把单目视频重建成同一绑定资产上的骨骼动画，区别于逐帧生成网格。
