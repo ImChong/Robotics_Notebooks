@@ -4,16 +4,18 @@ project_id: lightnav-0-5
 project: https://www.lightorigins.com/en/blog/lightnav-0.5
 code: https://github.com/lightorigins/LightNav-0.5
 status: complete
-updated: 2026-12-22
+updated: 2026-12-24
 tags: [navigation, vla, real2sim, sim2real, light-origins]
 summary: "LightNav-0.5 用程序化场景扩展导航后训练环境，沿用相机闭环输出本体坐标系航点的部署接口。"
 original:
   - ../../sources/blogs/lightorigins_lightnav_0_5_2026-12-03.md
 sources:
+  - ../../sources/papers/confluxnav_arxiv_2612_34907.md
   - ../../sources/blogs/lightorigins_lightnav_0_5_2026-12-03.md
   - ../../sources/repos/lightnav-0-5.md
   - ../../sources/models/lightnav-0-5.md
 related:
+  - ./paper-confluxnav.md
   - ./lightnav-0-5-flash.md
   - ./paper-lightnav-0.md
   - ./light-origins.md
@@ -23,6 +25,8 @@ related:
 ---
 
 # LightNav-0.5：用程序生成仿真，扩展开放环境导航 | LightNav-0.5: Scaling Real2Sim2Real with Code as World, Toward General Navigation in the Wild
+
+[官方技术发布](https://www.lightorigins.com/en/blog/lightnav-0.5) · [代码](https://github.com/lightorigins/LightNav-0.5) · [模型权重](https://huggingface.co/LightOriginsHQ/LightNav-0.5) · [后训练技术报告 ConfluxNav](https://arxiv.org/abs/2612.34907)
 
 ## 一句话定义
 
@@ -92,11 +96,15 @@ sequenceDiagram
 
 这是固定提交的服务路径，客户端本体控制不由 WebSocket 服务代办。完整 GPU/真机闭环未运行。
 
+## 后训练技术报告：ConfluxNav
+
+[ConfluxNav 作者项目页](https://luoac.github.io/ConfluxNav-web/)明确写明是 LightNav-0.5 的后训练技术报告，代码指向本仓库。其方法为单独训练 VLN、ObjectNav、EVT 三类 RL 专家，再利用学生自行访问的状态进行 MOPD；参见[独立论文节点](./paper-confluxnav.md)。论文 4B 全景三项代表任务均值 75.8%，三专家 76.0%，联合 RL 74.2%。博客与论文某些结果存在口径差异，例如全景 DT 82.8%（模型卡）与 82.1%（论文表 V）；保留各自报告数字，不强行视为同一运行。论文 0.8B 实验不可直接认定为 Flash 权重。
+
 ## 工程实践
 
 - 先按[机器人导航工程流程](../methods/robot-navigation-workflow.md)确认停机、控制仲裁、坐标系和控制周期，再换相机。公开配置中 `vlnce` 与 `trackvla` 都为 10 FPS、10 步输出；实际部署要另测采集到执行的延迟。
 - [零样本目标导航](../tasks/zero-shot-object-navigation.md)对比应固定传感器组合。全景、单针孔与多相机绕体输入拥有不同的视野和预处理。
-- 主模型权重和推理源码已发布；2026-12-22 [Flash 端侧版](./lightnav-0-5-flash.md) 已有官方发布及演示，未查到 Flash 独立公开代码与权重。许可为自定义 Light License，文件 §2 对商业使用规定 50 台物理设备及累计 10 万美元收入两道阈值；集成前核对原文，不使用前代 Apache-2.0 许可推定。
+- 主模型 BF16 权重单文件约 9.10 GB（8.47 GiB），4,549,853,696 参数；实际运行还需要额外内存，8 GiB GPU 不能直接据此承诺运行。权重和推理源码已发布；2026-12-22 [Flash 端侧版](./lightnav-0-5-flash.md) 已有官方发布及演示，未查到 Flash 独立公开代码与权重。许可为自定义 Light License；任一商业阈值（关联方合计超过 50 台物理设备或累计 10 万美元收入）前须获得另行书面商业许可，内部非商业研究等有条件豁免；分发须保留版权及许可，大规模产品另有署名条件。集成前核对原文，不使用前代 Apache-2.0 许可推定。
 
 ## 评测与结论
 
@@ -122,6 +130,8 @@ sequenceDiagram
 - [LightNav-0](./paper-lightnav-0.md) · [Light Origins](./light-origins.md) · [导航纵深路线](../../roadmap/depth-navigation.md)
 
 ## 参考来源
+
+- [ConfluxNav 后训练技术报告](../../sources/papers/confluxnav_arxiv_2612_34907.md)
 
 - [官方技术发布全文归档](../../sources/blogs/lightorigins_lightnav_0_5_2026-12-03.md)
 - [固定源码](../../sources/repos/lightnav-0-5.md) · [固定模型](../../sources/models/lightnav-0-5.md)
