@@ -577,7 +577,7 @@ sequenceDiagram
 
 - [SAGE-DEXMAN：用三维点流和手部运动学约束灵巧手 WAM](../entities/paper-sage-dexman.md)
 
-- [ROLL-JEPA：分段潜空间预测训练操作策略](../entities/project-roll-jepa.md)
+- [Roll-JEPA：无目标网络的端到端潜预测压缩操作策略](../entities/paper-roll-jepa.md) — 双端动作监督 + 时间分解潜空间滚动预测，23–28M 参数单卡训练。
 
 - [JAM](../entities/paper-jam.md)：在共享潜在状态上同时学习动作生成与状态转移。
 

@@ -380,6 +380,7 @@
     "entity-nexus-humanoid": "entity-paper-nexus-terrain-adaptive-teleoperation",
     "entity-painode-176-attentionbasedmapencodingforgen": "entity-paper-ame-attention-based-map-encoding",
     "entity-paper-loco-manip-161-126-n126": "entity-paper-notebook-hand-eye-autonomous-delivery-learning-humanoid-n",
-    "entity-painode-332-eurekanvidia": "entity-paper-eureka-llm-reward-design"
+    "entity-painode-332-eurekanvidia": "entity-paper-eureka-llm-reward-design",
+    "entity-project-roll-jepa": "entity-paper-roll-jepa"
   }
 }
