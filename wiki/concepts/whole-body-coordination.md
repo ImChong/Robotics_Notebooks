@@ -4,13 +4,15 @@ tags: [whole-body, coordination, humanoid, locomotion, manipulation, loco-manipu
 status: complete
 summary: "全身协调控制（Whole-Body Coordination）关注多肢体、多链接系统在运动和操作中的时空同步问题，是 WBC 的上层概念，在 loco-manipulation 中尤为关键。"
 sources:
+  - ../../sources/papers/whole_body_coordination_mobile_manipulation_arxiv_2612_37522.md
   - ../../sources/papers/whole_body_control.md
   - ../../sources/papers/exoactor.md
-updated: 2026-09-15
+updated: 2026-12-24
 original:
   - ../../sources/papers/exoactor.md
   - ../../sources/papers/whole_body_control.md
 related:
+  - ../entities/paper-whole-body-coordination-mobile-manipulation.md
   - ../queries/contact-wrench-closed-loop.md
   - ./whole-body-control.md
   - ../methods/exoactor.md
@@ -183,6 +185,8 @@ Loco-Manipulation（边走边操作）是全身协调最复杂的场景：
 
 ## 参考来源
 
+- [新原文归档](../../sources/papers/whole_body_coordination_mobile_manipulation_arxiv_2612_37522.md)
+
 - Sentis & Khatib, *Synthesis of Whole-Body Behaviors Through Hierarchical Control of Behavioral Primitives* — 全身协调层级控制奠基工作
 - Cheng et al., *Expressive Whole-Body Control for Humanoid Robots* (2024) — 学习方法实现全身协调
 - [sources/papers/whole_body_control.md](../../sources/papers/whole_body_control.md) — WBC / TSID / HQP 技术实现背景
@@ -194,6 +198,8 @@ Loco-Manipulation（边走边操作）是全身协调最复杂的场景：
 - **协调接口解耦检查：** 若使用端到端双策略或 RL+WBC 分层，需验证移动产生的底座扰动能否及时前馈给手臂动作头。
 
 ## 关联页面
+
+- [移动操作全身协同 PAC 综述](../entities/paper-whole-body-coordination-mobile-manipulation.md) — 移动操作中规划、动作与控制的职责分配是功能分类，不必固定对应三模块。
 
 - [Query：接触力旋量闭环知识链](../queries/contact-wrench-closed-loop.md) — 全身协调把力旋量闭环推广到多接触点的全身力分配
 - [Whole-Body Control (WBC)](./whole-body-control.md) — 全身协调的核心实现工具

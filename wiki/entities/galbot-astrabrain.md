@@ -2,8 +2,9 @@
 type: entity
 tags: [galbot, world-action-model, whole-body-control, humanoid]
 status: complete
-updated: 2026-10-05
+updated: 2026-12-24
 related:
+  - ./paper-astrabrain-agent.md
   - ./paper-humanoid-gpt.md
   - ./cn-os-graspvla.md
   - ../concepts/world-action-models.md
@@ -13,6 +14,7 @@ original:
   - ../../sources/sites/galbot-astrabrain.md
   - ../../sources/repos/humanoid_gpt_galaxy_general_robotics.md
 sources:
+  - ../../sources/papers/astrabrain_agent_arxiv_2612_30173.md
   - ../../sources/sites/galbot-astrabrain.md
   - ../../sources/repos/humanoid_gpt_galaxy_general_robotics.md
 summary: "AstraBrain 是银河通用的具身模型系列；WAM 侧聚焦异构数据与世界–动作学习，WBC 0.5 对应已部分开源的 Humanoid-GPT 全身运动跟踪实现，开放边界须分模块核对。"
@@ -113,6 +115,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [AstraBrain-Agent：并发交互与持续职责](./paper-astrabrain-agent.md) — 独立的 runtime harness 论文；不能直接用 WBC 0.5 的开放状态代替 Agent 实现。
+
 - [Humanoid-GPT / AstraBrain-WBC 0.5](paper-humanoid-gpt.md)
 - [GraspVLA](cn-os-graspvla.md)
 - [WAM 概念与分类](../concepts/world-action-models.md)
@@ -122,6 +126,8 @@ sequenceDiagram
 - [人形全身动作跟踪](../methods/whole-body-motion-tracking.md)：对照参考动作、控制与稳定性。
 
 ## 参考来源
+
+- [新原文归档](../../sources/papers/astrabrain_agent_arxiv_2612_30173.md)
 
 - [银河通用官网与开源核查](../../sources/sites/galbot-astrabrain.md)
 - [Humanoid-GPT 官方仓库归档](../../sources/repos/humanoid_gpt_galaxy_general_robotics.md)
