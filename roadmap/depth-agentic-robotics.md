@@ -320,6 +320,7 @@ flowchart LR
 - [RoboEvo²：Harness 与底层策略协同演化](../wiki/entities/paper-roboevo2-2611-34675.md) — 策略失败驱动代码修复，再把纠错轨迹与偏好对回流训练策略，突破单侧演化瓶颈。
 - [AdaRSI：按需递归自我改进](../wiki/entities/paper-adarsi.md) — 先修执行框架，再以小规模探针决定是否为特定子步骤新增示范和微调专用策略。
 - [SEEK（执行知识持久化改进）](../wiki/entities/paper-seek.md)、[WB-RSI（人形全身经验与世界模型规划）](../wiki/entities/paper-wb-rsi.md) 与 [EVA（虚拟到真机自改进路线框架）](../wiki/entities/paper-eva-self-improving-embodied-agents.md) — 对比改外部记忆/程序与改模型权重的演进路线。
+- [WBC-Agent](../wiki/entities/paper-wbc-agent.md) — 让可执行技能、场景与判据共同演进；回归门保护库，感知接地迁移到实时 G1 全身控制。
 - [π\*₀.₆：用经验（RECAP）改进的 VLA](../wiki/entities/paper-rcl-2511-14759-0-6-a-vla-that-learns-from-experience.md) — 将自主真机经验与人工纠正转化为优势条件，实现困难任务吞吐翻倍与失败率减半。
 - [CoEvoDAgger：自改进智能体 DAgger 框架](../wiki/entities/paper-coevodagger.md) — 以可还原探索树并行试验局部修复，将失败回合闭环转化为策略迭代。
 - [GigaEvo-Robotics：从失败回合演化可复用长程技能](../wiki/entities/paper-gigaevo-robotics.md) — 编码智能体修改可执行闭环控制器并按成对比较、多样性与复用证据筛选保留。
