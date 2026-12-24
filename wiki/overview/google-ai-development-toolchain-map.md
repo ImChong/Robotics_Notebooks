@@ -7,6 +7,7 @@ updated: 2026-12-17
 original: [../../sources/repos/google-ai-development-toolchain-list.md]
 sources: [../../sources/repos/google-ai-development-toolchain-list.md]
 related:
+  - ../entities/google-ai-tips-2026.md
   - ../methods/agent-tool-use-interface.md
   - ../methods/coding-agent-verification-loops.md
 summary: "按设计、开发、编排、部署、终端和数据工具分类，区分个人项目、官方项目与历史归档。"
@@ -33,6 +34,8 @@ summary: "按设计、开发、编排、部署、终端和数据工具分类，�
 截图标题把多个仓库的星标相加。星标不是活跃用户、适配性或生产验收。Addy Osmani 的 Agent Skills 是个人仓库，Agent Starter Pack 已归档，不应与当前维护的 Google 组织仓库混为一谈。
 
 ## 核心机制
+
+[Google 年度 AI 使用指南](../entities/google-ai-tips-2026.md) 从用户工作流补充动态文档、任务技能、云端隔离执行、文件切片与本地模型的使用线索；不替代本图独立仓库的安装与验证。
 
 ```mermaid
 flowchart LR
