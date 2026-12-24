@@ -6,7 +6,7 @@ tags:
   - sim2real
   - adversarial-training
 status: complete
-updated: 2026-10-06
+updated: 2026-12-23
 arxiv: "1703.02702"
 related:
   - ../comparisons/sim2real-four-routes-identifiability.md
@@ -109,6 +109,7 @@ flowchart TD
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [强化学习](../methods/reinforcement-learning.md) — 延伸阅读，了解基于奖励的策略训练。
+- [Adversarial Landing League](./paper-adversarial-landing-league.md) — 从单对手训练扩展到种群联赛的仿真案例。
 - [Sim2Real 四条路线（可辨识性）](../comparisons/sim2real-four-routes-identifiability.md)
 - [44 篇技术地图](../overview/freedof-sim2real-44-papers-technology-map.md)
 - [Sim2Real](../concepts/sim2real.md)

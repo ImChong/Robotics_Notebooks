@@ -184,7 +184,7 @@ SKR 的核心思想是“少缩放，保几何”：
 - 高层 Diffusion Policy 预测的是 **47-D（七关键点 65-D）关键点动作块** 而非 29 个 G1 关节，形态耦合被推给 SKR + WBC；因此低层控制器不支持的姿态/接触就是硬边界。
 - 消融给出三条依赖：latency matching 之于 动态投球、膝关键点之于 under-table / walking delivery、SKR 之于桌面操作，任一缺失对应任务即退化。
 - 采集效率是它相对 robot-in-the-loop 遥操作的主要论据（10 分钟有效示范数高于 TWIST2，novice walking coffee delivery **61 vs 1**），但仍需 PICO trackers + 双 gripper 及时间同步、相机/夹爪延迟标定。
-- 定位上与 [WT-UMI](./paper-loco-manip-07-wt-umi.md)（偏触觉/力监督的全身遥操作）互补。引用最新结果请查 [BifrostUMI](./paper-bifrost-umi.md)。
+- 定位上与 [WT-UMI](./paper-loco-manip-07-wt-umi.md)（偏触觉/力监督的全身遥操作）互补。更名后的项目资料与评测见 [BifrostUMI](./paper-bifrost-umi.md)。
 
 ## 局限与风险
 

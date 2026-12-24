@@ -17,6 +17,7 @@ related:
   - ../concepts/robot-use-agent.md
   - ../methods/embodied-agent-benchmarking.md
   - ../tasks/manipulation.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # Embodied Studio：智能体构建机器人任务并闭环测评
@@ -114,6 +115,7 @@ RoboDojo 与 RoboTwin 面向既有可用资产与组件，RoboCha-40 用 Agent �
 
 - [RUA](../concepts/robot-use-agent.md)
 - [具身智能体 Benchmarking](../methods/embodied-agent-benchmarking.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 对照从任务定义、成功判据到仿真评测复现的选型问题。
 - [机器人操作](../tasks/manipulation.md)
 - [Agentic Robotics 纵深 Stage 5](../../roadmap/depth-agentic-robotics.md)
 

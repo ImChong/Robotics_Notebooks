@@ -2,7 +2,7 @@
 type: entity
 tags: [dataset, hand-object, pose, real-world, rgb-d]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-23
 arxiv: "1907.01481"
 code: https://github.com/shreyashampali/ho3d
 project: https://www.tugraz.at/index.php?id=40231
@@ -120,6 +120,7 @@ sequenceDiagram
 
 - [双臂操作](../tasks/bimanual-manipulation.md) — 延伸阅读，对照双臂协调任务。
 - [具身数据集全景对比（2026-10）](../overview/embodied-dataset-panorama-2026-10.md)
+- [JoHan](./paper-johan.md) — 在 HO3Dv2 和 HO3Dv3 上分别评估二维关节定位和三维手部恢复。
 - [DexYCB](./dataset-dexycb.md)
 - [H2O](./dataset-h2o.md)
 - [HOI4D](./dataset-hoi4d.md)

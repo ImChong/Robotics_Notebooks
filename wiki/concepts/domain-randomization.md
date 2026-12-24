@@ -4,7 +4,7 @@ status: complete
 original:
   - ../../sources/papers/domain_randomization_tobin_reading_arxiv_1703_06907.md
 summary: "Domain Randomization 通过在仿真中随机化参数扩大训练分布，是 sim2real 的主流鲁棒化手段。"
-updated: 2026-12-12
+updated: 2026-12-23
 ---
 
 # Domain Randomization
@@ -182,6 +182,7 @@ flowchart LR
 - [RL 运动控制完整管线](../overview/robot-rl-motion-control-pipeline.md) — DR 作为腿式 Sim2Real 积木之一
 - [AWARE（轮足高动态反射避障）](../entities/paper-aware-wheeled-legged-reflexive-evasion.md)
 - [RL vs GC](../entities/paper-rl-vs-gc.md) — 同一 DR 预算下 PPO 比几何控制更稳
+- [Adversarial Landing League](../entities/paper-adversarial-landing-league.md) — 比较结构化随机扰动与对手种群训练在仿真中的鲁棒性。
 - [RL vs 几何控制](../comparisons/rl-vs-geometric-control.md)
 - [NVIDIA Getting Started With Isaac Lab](../entities/nvidia-getting-started-isaac-lab.md) — 官方课把视觉/深度/点云 DR 放进「仿真增强」一类，并警告 DR 过宽会变成弱通才
 - [tita_rl](../entities/tita-rl.md) / [wheel_legged_genesis](../entities/wheel-legged-genesis.md) — 双轮足训练里的摩擦/质量/滞后随机化实例

@@ -5,7 +5,7 @@ tags:
   - paper
   - benchmark
   - evaluation
-  - llm
+  - language-model
   - rubric-evaluation
   - sports-health-coaching
   - chinese-benchmark

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, egocentric-vision, hand-reconstruction, video-diffusion, manipulation-data, sjtu]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-23
 arxiv: "2608.20308"
 related:
   - ../methods/macrodata-egocentric-hand-action.md
@@ -134,3 +134,4 @@ flowchart LR
 - [关联条目](../methods/macrodata-egocentric-hand-action.md)
 - [关联条目](../tasks/manipulation.md)
 - [关联条目](./paper-hand-visibility-detector.md)
+- [JoHan](./paper-johan.md) — 对照视频扩散预测与联合二维、三维流匹配两种手部恢复路线。
