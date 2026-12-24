@@ -208,6 +208,7 @@ flowchart LR
 - [ForceHarness｜冻结多模态模型的力觉物理接口](../wiki/entities/paper-forceharness-2611-21099.md) — ForceHarness 为不更新权重的多模态模型提供自终止力控制原语和带不确定性的力觉物理量摘要，让接触阶段由快速局部控制闭环完成，再由慢速模型进行任务规划。（原文 arXiv:2611.21099；详见开放和实测边界）。
 - [Contact Harness｜VLM 智能体的局部柔顺力控闭环](../wiki/entities/paper-contact-harness.md) — 冻结 VLM 秒级决策阶段并由本地柔顺控制用实时力反馈修正位姿，附 Contact-4 仿真基准
 - [M²AdaptVLA](../wiki/entities/paper-m2adaptvla.md) — 联合视觉与力觉记忆，并用力矩预测误差适应接触变化。
+- [ForceSteer](../wiki/entities/paper-forcesteer.md) — 冻结 VLA、力历史分块噪声引导和自适应导纳阻尼联合真机强化学习，比较接触力与任务成功率。
 - [AVAIL｜用视觉里程碑引导真机灵巧操作](../wiki/entities/paper-avail-dexterous-manipulation-from-images.md) — 在四指手上把抓取、掉落后重抓与接触操作分成可反复练习的子技能，对照固定顺序与观测驱动切换。
 - [PyRUA-Dex](../wiki/entities/paper-pyrua-dex.md) — 把编码 Agent 的任务探索转为可独立执行的双手程序策略；当前 dex 分支仅提供介绍与示意图。
 - [LEAP](../wiki/entities/paper-leap-lean-as-policy.md) — 用 Lean 规范明确接触和任务条件，比较执行前证书、概率估计与真实任务成功率。

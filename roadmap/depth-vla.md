@@ -319,6 +319,7 @@ flowchart LR
 - [Legato](../wiki/entities/paper-legato.md)（RSS 2026 · 上交/千寻/清华等）— 训练期以动作–噪声混合与重塑速度场目标学会三段调度动作延续，异步部署时无需推理期 VJP 反向传播、真机 $\pi_{0.5}$ / GR00T N1.6 抑制块间模态切换并缩短执行时间（MIT 仅开源 `Legato-kinetix` 2D 仿真实现）
 - [SequenceLink](../wiki/entities/sequencelink.md) — 面向广域网的机器人策略推理数据面，公开端侧观测上传、远端推理与按剩余动作时间约束的多机批处理
 - [DuoRT](../wiki/entities/duort.md) — 快慢双系统 VLA 推理引擎：异步视觉语言上下文缓存 + CUDA Graph 动作块与 RTC 拼接，兼容 OpenPI WebSocket 及 π₀.₅/GR00T/SmolVLA/LingBot-VLA2（`duort-project/duort` 已开源）
+- [PipeKV](../wiki/entities/paper-pipekv.md) — 在编码和完整流匹配去噪之间做逐层 KV 流水并适配新旧混合条件；注意卡数、模型调用与端到端执行延迟的区别，相机扰动下性能退化。
 - [LongContextVLA](../wiki/entities/paper-longcontextvla.md) — 桌面策略中缓存带时间戳俯视图历史，配合并行推理监督与分组动作解码处理记忆依赖任务
 - [PACE](../wiki/entities/paper-pace-progress-conditioned-execution.md) — NeurIPS 2026：预测任务终态与推进量作为动作条件并在执行后监测实际推进差（`Fei-Ni/PACE` 已开源）
 - [Relate2Act](../wiki/entities/paper-relate2act.md) — 显式预测当前指令与源/目标物体并以其几何历史驱动扩散动作解码（`relate2act/robocasa_relations` 已开源基准）

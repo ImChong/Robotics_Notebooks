@@ -7,7 +7,7 @@ tags:
   - compliance
   - collaborative-robot
 status: complete
-updated: 2026-12-10
+updated: 2026-12-24
 summary: "力输入、运动输出的柔顺控制，适合协作臂与人机交互。"
 related:
   - ../concepts/impedance-control.md
@@ -73,6 +73,8 @@ flowchart LR
 依赖力传感与内环带宽；纯位置内环不佳时导纳失效。
 
 ## 关联页面
+
+- [ForceSteer](../entities/paper-forcesteer.md) — 冻结 VLA 并用力历史学习六轴虚拟阻尼，块内逐控制步柔顺修正；作者实测需区分装配与持续施力。
 
 - [Impedance Control](../concepts/impedance-control.md)
 - [Hybrid Force-Position](../concepts/hybrid-force-position-control.md)

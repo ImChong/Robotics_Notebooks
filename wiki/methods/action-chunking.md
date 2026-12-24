@@ -2,7 +2,7 @@
 type: method
 tags: [imitation-learning, vla, action-chunking, latency, transformers, deployment]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-24
 summary: "Action Chunking 让策略一次输出未来多步动作序列，以降低长时序误差并缓解高延迟模型与高频控制器之间的时域错配；机制上可拆为延迟观测条件化与隐式集成，部署不必等于播放整段 chunk；长 open-loop 执行多因短上下文模仿非马尔可夫专家。"
 sources:
   - ../../sources/papers/discrete_forcing_arxiv_2609_39526.md
@@ -286,6 +286,8 @@ ACT 评测中开启 temporal_agg 时每步查询策略并重叠融合。同时�
 覆盖核对见 [HMI 开源项目主表覆盖索引](../queries/hmi-opensource-projects-coverage.md)。
 
 ## 关联页面
+
+- [PipeKV](../entities/paper-pipekv.md) — 利用上一轮逐层 KV 与当前观测编码并行实现完整十步流匹配加速；不是执行端动作插值。
 
 - [Diagnose Before You Distill](../entities/paper-diagnose-before-you-distill.md)：在改模型权重前先排查减去噪步导致的条件错配、引导强度和噪声端点问题。
 
