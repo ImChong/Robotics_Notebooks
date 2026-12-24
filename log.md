@@ -613,6 +613,22 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-24] ingest | BAAI Thor 谱系批量核对与收录（Thor v4 / Thor2 v1 / Motion2Force v1 / WBI-Arena v2）：升级 3 个既有实体页并新建 WBI-Arena（原 ThorArena）实体页，完成 4 篇全文与项目页核查（均无已发布可运行代码/权重/数据），补齐机构标签、Mermaid 流程图、源码运行时序图不适用说明、交叉引用与纵深路线挂载。
+
+## [2026-12-24] ingest | sources/papers/ma-vla-survey-arxiv-2405-14093v8.md — 查重确认 arXiv:2405.14093 已由 wiki/entities/paper-vla-survey-embodied.md（HMI P071）收录，不重复建页；按 v8 原文（54 页/786 refs/表 I–VIII）、Crossref TNNLS 卷期（vol.37 no.7 pp.3031–3051）与 Awesome-VLA 仓库核查升级元数据、机构标签、流程图、结论与局限，并挂载至 roadmap/depth-vla.md Stage 0；开源结论：综述，Awesome-VLA 仅含文献索引与 JSON（无运行代码、根目录无独立 LICENSE 文件）
+
+## [2026-12-24] ingest | sources/papers/equipment_aware_wheeled_maneuvering_arxiv_2612_30814.md — 收录 SUTD 非完整轮式设备操控论文（arXiv:2612.30814v1），新建实体页与 SUTD 机构注册，并挂载至移动操作与 Sim2Real 纵深路线；核验无官方项目页或开源仓库
+
+## [2026-12-24] ingest | sources/blogs/google-ai-tips-2026.md — 通读 70 条年度技巧，补充独立工作流节点与工程工具链关联
+
+## [2026-12-24] ingest | sources/papers/foundationflow_arxiv_2612_02196.md — 收录双帧 RGB-D 场景流，核对代码及门控资源
+
+## [2026-12-24] ingest | sources/papers/kit_arxiv_2612_37691.md — 收录接触保持视频重定向与可微残差学习，项目待开源
+
+## [2026-12-24] ingest | Mira-Action 与 RUA-Arena — 通读两篇原文，核对官网源码权重和资产；记录实际接口与评测边界
+
+## [2026-12-23] ingest | sources/papers/body_of_thought_arxiv_2612_37604.md — 全身智能体物理推理评测；sources/papers/jepa_dots2_arxiv_2612_36972.md — 物理历史与任务查询分离，均已通读，完整实现未核实
+
 ## [2026-12-24] ingest | AstraBrain-Agent 与移动操作 PAC 综述
 
 - 两篇原文全文核对，新建两个论文独立实体；AstraBrain 论文区分已测的并发架构与计划中的三轴对照，论文运行框架未公开。
