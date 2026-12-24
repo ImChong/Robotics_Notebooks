@@ -3,13 +3,14 @@ type: entity
 project_id: decomvoxel
 tags: [paper, real2sim, 3d-reconstruction, voxel, flow-matching, tsinghua, pku, bigai]
 status: complete
-updated: 2026-11-24
+updated: 2026-12-24
 arxiv: "2610.01914"
 project: https://decomvoxel.github.io/DecomVoxel-Webpage/
 code: https://github.com/DecomVoxel/DecomVoxel
 original:
   - ../../sources/papers/decomvoxel_arxiv_2610_01914.md
 related:
+  - ./paper-structparts.md
   - ../methods/crisp-real2sim.md
   - ../methods/lingbot-map.md
   - ./paper-gensfm.md
@@ -177,6 +178,8 @@ Table 2 的 44 位专家采用匿名随机呈现、五级评分；本方法几�
 Appendix D 明确指出差掩码、低质量初始几何、严重遮挡及先验分布外对象可能失效；主要评估可分实例的室内场景。天空、草地等非对象区域不在当前方法适用范围内。逐对象优化比单次前向推理慢。可分解带纹理 mesh 尚需物性赋值、碰撞近似和物理 rollout 验收。源码公开但外部权重、条件图服务及许可仍需核查，未独立复现。
 
 ## 关联页面
+
+- [StructParts](./paper-structparts.md)：对象内部局部与全局坐标交替生成可分件几何，和场景级原位分解有不同输入与验收。
 
 - [CRISP（Contact-guided Real2Sim）](../methods/crisp-real2sim.md)：同样处理遮挡几何，但借助人–场景接触约束物理可行性；与 DecomVoxel 的视觉几何补全形成对照。
 - [LingBot-Map](../methods/lingbot-map.md)：面向流式视觉的前馈三维重建方法，与 DecomVoxel 的逐场景、逐对象优化在输入组织和计算代价上不同。
