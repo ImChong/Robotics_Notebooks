@@ -3,11 +3,11 @@ type: entity
 project_id: mosu2-navigation
 arxiv: "2611.11148"
 project: https://jinggm.github.io/mosu2/
-venue: "arXiv preprint, 2026-11-08 (v1)"
+venue: "arXiv preprint, 2026-11-08 (v1); 2026-11-18 (v3)"
 tags: [paper, navigation, outdoor-navigation, social-navigation, scene-understanding, vlm, lidar, traversability, stanford, george-mason, umd]
 status: complete
-updated: 2026-11-17
-summary: "MOSU2（arXiv:2611.11148v1）继承 GPS+CVAE+SAM3 可通行导航，用可检索局部几何/动态地图和 VLM 按需两阶段推理处理礼让、信号与施工；五组真机场景平均导航成功率 61.8%→94.2%，延迟 1.72s→3.83s。项目展示仓未提供可运行导航代码。"
+updated: 2026-12-24
+summary: "MOSU2（arXiv:2611.11148v3）继承 GPS+CVAE+SAM3 可通行导航，用可检索局部几何/动态地图和 VLM 按需两阶段推理处理礼让、信号与施工；五组真机场景平均导航成功率 61.8%→94.2%，延迟 1.72s→3.83s。项目展示仓未提供可运行导航代码。"
 related:
   - ../tasks/vision-language-navigation.md
   - ../methods/fcn-semantic-segmentation.md
@@ -25,7 +25,9 @@ original:
 
 # MOSU2：基于多模态场景理解的长距离导航系统（Long-range Navigation System with Multi-modal Scene Understanding）
 
-**MOSU2**（Jing Liang、Zhenyu Hou 等，2026，arXiv:2611.11148v1）将**公共道路 GPS 路由、几何/语义可通行筛选**和**按需索取道路参与者位置/速度的视觉语言推理**连接成户外长距离导航系统。实验覆盖轮式 Husky、四足 Unitree Go2 与轮腿 Diablo；不是无需感知约束的端到端 VLA，也不是按自然语言指令找目标的经典 VLN。
+**MOSU2**（Jing Liang、Zhenyu Hou 等，2026，arXiv:2611.11148v3）将**公共道路 GPS 路由、几何/语义可通行筛选**和**按需索取道路参与者位置/速度的视觉语言推理**连接成户外长距离导航系统。实验覆盖轮式 Husky、四足 Unitree Go2 与轮腿 Diablo；不是无需感知约束的端到端 VLA，也不是按自然语言指令找目标的经典 VLN。
+
+[最新论文 v3](https://arxiv.org/abs/2611.11148v3) · [PDF](https://arxiv.org/pdf/2611.11148v3) · [官方项目页](https://jinggm.github.io/mosu2/) · [GitHub 展示仓](https://github.com/jingGM/mosu2)（非导航源码）
 
 ## 一句话定义
 
@@ -55,14 +57,18 @@ original:
 
 | 字段 | 原文核验值 |
 |---|---|
-| 论文 | [arXiv:2611.11148v1](https://arxiv.org/abs/2611.11148)（2026-11-08） |
-| 作者 | Jing Liang、Zhenyu Hou、Senthurbavan Kirubaharan、Md Safwan Mondal、Ashok Gudivada、Xuesu Xiao、Dinesh Manocha（以 v1 为准） |
+| 论文 | [arXiv:2611.11148v3](https://arxiv.org/abs/2611.11148v3)（2026-11-18）；v1 2026-11-08，v2 2026-11-15。 |
+| 作者 | Jing Liang、Zhenyu Hou、Senthurbavan Kirubaharan、Md Safwan Mondal、Ashok Gudivada、Xuesu Xiao、Dinesh Manocha（v1、v3 一致；Liang 与 Hou 共同一作） |
 | 机构 | 斯坦福大学（Stanford University）、乔治梅森大学（George Mason University）、马里兰大学学院公园分校（University of Maryland, College Park） |
 | 项目 | [官方项目主页](https://jinggm.github.io/mosu2/) |
-| 代码 | [jingGM/mosu2](https://github.com/jingGM/mosu2) **仅展示站点**；截至 2026-11-17 未找到可运行导航实现 |
+| 代码 | [jingGM/mosu2](https://github.com/jingGM/mosu2) **仅展示站点**；截至 2026-12-24 复核未找到可运行导航实现 |
 | 机器人 | Husky（轮式）、Unitree Go2（腿式）、Diablo（轮腿） |
 | 输入 | GPS 目标/当前位姿、历史 LiDAR 与速度、连续 RGB、语义分割与局部地图 |
 | 输出 | 选中的可通行轨迹 + stop / slow / normal 速度档 → 运动规划器的线速度和角速度 |
+
+### 版本与作者核对
+
+2026-12-24 复核全部可读 arXiv 版本、项目页和展示仓。v1–v3 的 HTML 正文段落、表格及图注规范化文本一致；v2/v3 的完整 article 提取文本一致，v1 的参考文献排版不同。项目页仍列额外两位署名与不同数字，网页的 Paper 按钮现在直接指向最新版 arXiv PDF。以论文 v3 为引用口径，不混用两组实验。
 
 ## 核心原理
 
@@ -111,9 +117,9 @@ flowchart TD
   SELECT --> MOTION
 ```
 
-## 实验与评测（arXiv v1 §4）
+## 实验与评测（arXiv v3 §4，与 v1 表格一致）
 
-平台为 Husky、Go2、Diablo，机载 RGB、3D LiDAR、GPS；本地 i9 / RTX 3060，云端 VLM API。多轨迹生成 **20 Hz**、运动规划 **50 Hz**、局部地图 **2 Hz**；第二阶段在论文实验设置中使用连续 **5 帧**，间隔 **0.2 s**，覆盖约 **1.0 s**。
+平台为 Husky、Go2、Diablo，机载 RGB、3D LiDAR、GPS；本地 i9 / RTX 3060，云端 VLM API。多轨迹生成 **20 Hz**、运动规划 **50 Hz**、局部地图 **2 Hz**；第二阶段在论文实验设置中使用连续 **5 帧**，间隔 **0.2 s**，作者称覆盖约 **1.0 s**（若按五个采样时刻的首尾间隔计算是 0.8 s；1.0 s 为原文描述的窗口）。
 
 | 测试场景 | MOSU 成功率 | MOSU2 成功率 | MOSU2 检测准确率 | MOSU2 决策延迟 |
 |---|---:|---:|---:|---:|
@@ -127,6 +133,12 @@ flowchart TD
 - MOSU2 条件检测准确率由 **72.2% → 91.4%**；平均决策延迟由 **1.72 s → 3.83 s**（约 **2.2 倍**）。
 - 平均输入/输出 token 由约 **820/60** → **3560/310**；这些均为作者报告数据，未由本次复测。
 - 真机试验数量有限，论文明确提醒 **不能据此声称统计显著性**；导航成功率定义还包含遵守场景规则，允许通行时一直停住算失败。
+
+### 检测并不等于行动成功
+
+论文 Table 2 的检测准确率按**决策步**计算，导航成功率按**真机 trial**计算。施工场景两者检测均 100%，但成功率 50%→100%；人行道检测 100%→86%，两者导航成功仍 100%。不能把检测准确率直接当作成功率，也不能据五组等权均值反推所有试验的总体成功率。时延含云端网络往返，MOSU2 token 由提示与输出重建。
+
+Table 1 是作者保留的前代 MOSU 在 GND 数据集上的轨迹评估：可通行率 77%、距离目标评分 73%、推理 2.30 s；PIVOT 70%/69%/2.30 s、MTG 61%/64%/0.01 s。这不是 MOSU2 的两阶段真机成功率。
 
 ## 与其他工作对比
 
@@ -148,7 +160,7 @@ flowchart TD
 
 ## 源码运行时序图
 
-**不适用（截至 2026-11-17）。** 项目主页所链 [GitHub 仓](https://github.com/jingGM/mosu2) 只有 HTML、图片、视频、论文等展示资产和极简 README，未包含可辨认的算法训练、推理、ROS 启动或真机运行入口；以上为**论文系统数据流**，不是经源码验证的运行时序。未来公开导航实现后再补可核对的 sequenceDiagram。
+**不适用（截至 2026-12-24）。** 项目主页所链 [GitHub 仓](https://github.com/jingGM/mosu2) 只有 HTML、图片、视频等展示资产和极简 README，根许可证 Apache-2.0 针对展示仓，不证明导航实现开放；当前站点 Paper 链接到 arXiv，未包含可辨认的算法训练、推理、ROS 启动或真机运行入口；以上为**论文系统数据流**，不是经源码验证的运行时序。未来公开导航实现后再补可核对的 sequenceDiagram。
 
 ## 工程实践
 
@@ -166,7 +178,7 @@ flowchart TD
 - 最近邻同类语义目标关联可能错配，遮挡、稀疏 LiDAR、SAM3 分割和标定误差会传递到速度判断；地图并非精确目标跟踪器。
 - Stage 1 漏检会错过进一步检索；冗余升级则损耗网络与 token，条件触发并**不**保证比 MOSU 更快。
 - 4.72–5.16 s 的复杂情形推理延迟，使动态车流中的信息时效性和独立安全措施尤其重要。
-- **版本差异必须标注：** [项目页](../../sources/sites/mosu2-project.md)展示 **9 位作者**、不同实验表（如 stop 0%→67%）与 5 帧/2.5 s 表述；本页所有定量值统一采用 **arXiv v1（7 位作者）**。两者不能拼成同一实验。
+- **版本差异必须标注：** [项目页](../../sources/sites/mosu2-project.md)展示 **9 位作者**、不同实验表（如 stop 0%→67%）与 5 帧/2.5 s 表述；本页所有论文定量值采用 **arXiv v3（7 位作者；与 v1 表格一致）**。两者不能拼成同一实验。
 - 作者报告覆盖若干真实场景，不代表公共道路普适安全或经认证的商用部署。
 
 ## 关联页面
@@ -180,11 +192,11 @@ flowchart TD
 
 ## 参考来源
 
-- [MOSU2 arXiv v1 全文核对归档](../../sources/papers/mosu2_arxiv_2611_11148.md)
+- [MOSU2 arXiv v1–v3 全文核对归档](../../sources/papers/mosu2_arxiv_2611_11148.md)
 - [MOSU2 官方项目页与 GitHub 开放状态归档](../../sources/sites/mosu2-project.md)
-- [arXiv 论文 HTML 全文](https://arxiv.org/html/2611.11148v1)
+- [arXiv v3 论文 HTML 全文](https://arxiv.org/html/2611.11148v3)
 
 ## 推荐继续阅读
 
-- [MOSU2 原文 PDF](https://arxiv.org/pdf/2611.11148v1)
+- [MOSU2 原文 PDF](https://arxiv.org/pdf/2611.11148v3)
 - [MOSU 前作](https://arxiv.org/abs/2507.04686) — 对照哪些导航组件是 MOSU2 的真正新增项
