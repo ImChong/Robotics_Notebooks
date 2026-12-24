@@ -209,6 +209,8 @@ OpenWAM提供可控制WAM设计变量的开放基座，Alpha在多项操作基�
 
 ## 关联页面
 
+- [Mira-Action](./paper-mira-action.md) — 规范表面坐标图与 RGB 联合生成，几何或神经解码；OpenWAM Foundation 为其预训练基座。
+
 - [World Action Models](../concepts/world-action-models.md) — Joint WAM 文献坐标
 - [Generative World Models](../methods/generative-world-models.md) — 视频 DiT 骨干与联合去噪
 - [VLA](../methods/vla.md) — π 系与 WAM 基线对照轴

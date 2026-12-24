@@ -215,6 +215,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [Mira-Action](../wiki/entities/paper-mira-action.md) — CCM 与 RGB 共用视频骨干；注意规范表面坐标、几何反解和发布 ALOHA 14维绝对目标的边界。
+
 - [ImageWAM：图像编辑与动作联合](../wiki/entities/paper-rcl-2606-19531-imagewam-do-world-action-models-really-need-vide.md) — 与视频预测目标对照，测量单帧未来表示能支持哪些动作。
 - [ζ0](../wiki/entities/paper-zeta0.md)：视觉与实测关节轨迹联合学习，双响应传递让前瞻隐变量服务于动作块生成。
 - [DiT4DiT（双 DiT 联合 VAM）](../wiki/entities/paper-dit4dit-video-action-model.md)

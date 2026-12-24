@@ -214,6 +214,8 @@ print([means[ceil(p * len(means)) - 1] for p in (0.025, 0.975)])
 - 把失败 rollout 按模式聚类（抓取失败 / 子任务切换失败 / 超时 / 过压），而不是只报一个均值
 
 ### 推荐读什么
+
+- [RUA-Arena](../wiki/entities/paper-rua-arena.md) — 固定基座与预算、冻结 harness 后配对比较六轴 OOD；分开终态成功、过程有效性与墙钟效率。
 - [EmbodiGrade](../wiki/entities/paper-embodigrade.md) — 固定预算对照 10 个泛化维度；分看零样本工作场景仿真、少样本真机和成功但扣安全分的情况。
 - [RoLT](../wiki/entities/paper-rolt.md) — 用同骨干、训练数据与双时刻输入的 OFT 对照评估动作表示，分别报告仿真成功率和块间等待；RoboTwin 的 clean 与 random 分列。
 - [RoboDojo](../wiki/entities/robodojo.md) — 统一 sim-and-real 评测：42 仿真五维任务 + 18 真机任务，Isaac 异构并行 + RealEval 云真机；verified 上榜须开源训推与权重
