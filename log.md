@@ -613,6 +613,8 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-24] ingest | sources/blogs/boris_cherny_software_singularity_2026-12-21.md — 收录 Boris Cherny《We are entering the software singularity》博客全文、配图数据与 X 原帖（status/2135160262756123032），沉淀概念页 software-singularity 并互链软件工程基础/软件工厂/RSI 与 depth-rsi Stage 5（论述文，无配套开源代码）
+
 ## [2026-12-24] ingest | sources/models/glm-5-4-model-card.md — 收录 GLM-5.4 循环 MoE、权重许可及 RadixArk 量化边界，核对官方配置及部署技术文档
 
 ## [2026-12-24] ingest | sources/papers/mimicnow-2026.md — 通读 MimicNow，核对分钟级 WM 课程、几何屏障、精确数据与真机验证边界，新增独立论文节点
