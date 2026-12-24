@@ -312,6 +312,7 @@ print([means[ceil(p * len(means)) - 1] for p in (0.025, 0.975)])
 - [Movens-Live](../wiki/entities/paper-movens-live.md) — 在动作中途插入改令，结合 jerk、跌倒率和最终指令命中率评测转场，并将真机演示与基准分开读。
 - [OlympicBench：G1 体育任务运控基准](../wiki/entities/olympicbench.md) — 按种子、有效尝试和控制表现评测编码智能体提交的 MuJoCo 控制器；v1.3.0 实现有 19 项，公开榜单为初版 13 项，不混用成绩或外推真机。
 - [TrackerLab](../wiki/entities/trackerlab.md) — 多本体 / 多动作数据 / 多跟踪配置共享实验接口，把参考表示、奖励与机器人模型的影响**分开**比较；换本体后突然退化时先用它排除环境差异
+- [WBI-Arena（原 ThorArena）](../wiki/entities/paper-wbi-arena.md) — 双模物理交互基准：600 条同步人类运动—力回放（mjlab，FATS）+ 10,080 回合分级物理难度闭环评测（Isaac Lab，7 策略 × 2 WBC），揭示打乱力时序虚高 FATS、回放排名不保证外推至闭环（如 0.25/1 kg 摆箱全 7 策略均在 SONIC 上更高）与接触→运动瓶颈；套件待公开、纯仿真（arXiv:2607.06052v2）
 - [Barkour](../wiki/entities/paper-barkour-quadruped-agility-benchmark.md) — 四足敏捷课把多障碍序列 + 计时扣分压成 0–1 敏捷分，便于对比"专长切换 vs Transformer 通才"与 sim2real 管线
 - [Mimicking-Bench](../wiki/entities/paper-notebook-mimicking-bench-a-benchmark-for-generalizable-hu.md) — 人形模仿的泛化性评测套件
 - [Locomotion 任务页 · 评价指标与工程落地检查](../wiki/tasks/locomotion.md) · [全身跟踪管线](../wiki/concepts/whole-body-tracking-pipeline.md)
