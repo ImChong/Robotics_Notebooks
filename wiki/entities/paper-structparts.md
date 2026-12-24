@@ -16,6 +16,7 @@ sources:
   - ../../sources/sites/structparts.md
 related:
   - ../methods/visual-3d-reconstruction.md
+  - ../methods/robot-simulation-scene-generation.md
   - ./paper-decomvoxel.md
   - ./paper-gensfm.md
 ---
@@ -75,7 +76,7 @@ flowchart TB
 - 每部件独立归一 bbox，表面采样量化到128³；反变换同一 voxel center 至整个物体512³。交替 local（只同 part）与 global（同物体多 part）注意力，避免小部件在全局网格只有少数 token。
 - 21层 DiT，2048 hidden、16 heads、尾6层 MoE 8 experts/top2，global RoPE theta 40000。Flow matching 由噪声到真实 latent 预测速度，训练每 part512 tokens；VAE 解码隐式表面场并恢复 part scale/translation。论文演示改标签 merge/split 并只重采样编辑区，但公开 CLI 未实现该选择性编辑入口。
 
-## 实验与评测
+## 实验与评测及方法对比
 
 PartObjaverse-Tiny 的训练 UID 全排除。GT layout part-level 为 per-part [-1,1] 归一；shape-level 预测布局则整物体归一，分母与几何协议不同。
 
@@ -137,6 +138,7 @@ sequenceDiagram
 ## 关联页面
 
 - [视觉三维重建](../methods/visual-3d-reconstruction.md)：区分视觉几何、可编辑分件与可仿真资产。
+- [机器人仿真场景生成](../methods/robot-simulation-scene-generation.md)：将分件几何视为资产候选，须另行挂接碰撞与关节、验证重置和任务可执行性。
 - [DecomVoxel](./paper-decomvoxel.md)：场景级原位分解，非对象内部部件生成。
 - [GenSfM](./paper-gensfm.md)：稀疏视角与相机联合恢复，与本文部件生成任务互补。
 - [Real2Sim 纵深路线](../../roadmap/depth-real2sim.md)：需要进一步验证碰撞、物性与关节。
