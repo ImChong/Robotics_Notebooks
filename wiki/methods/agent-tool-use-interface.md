@@ -2,7 +2,7 @@
 type: method
 tags: [agent, tools, interfaces]
 status: complete
-updated: 2026-12-20
+updated: 2026-12-24
 summary: "为智能体访问外部程序、数据或服务定义可调用接口和结果反馈。"
 sources:
   - ../../sources/sites/method-agent-tool-use-interface-primary-20261126.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/method-agent-tool-use-interface-primary-20261126.md
 related:
+  - ../entities/nvidia-auto-ontology.md
   - ../entities/humanoit.md
   - ../entities/talos-engine.md
   - ../entities/kawaii-physics.md
@@ -63,6 +64,8 @@ flowchart LR
 工具注解不是可靠的授权证明；外部返回是数据而非指令。客户端应限制细粒度超时和副作用，写入结果不确定时先查询状态，不盲目重试。
 
 ## 关联页面
+
+- [NVIDIA Auto Ontology](../entities/nvidia-auto-ontology.md)：将经过审核的业务概念映射到表列与 SQL，通过只读 MCP 白名单返回答案、SQL 和行；数据语义不等于机器人动作授权。
 - [Freefall：语音桌面智能体](../entities/freefall.md)：对照模型发出逐行动作、客户端检查并执行，再从新画面获得反馈的桌面闭环。
 
 - [PdfCraft](../entities/pdfcraft.md)：本地 PDF 操作封装为结构化 CLI 工具和可选 MCP，而非让智能体直接操控界面。
