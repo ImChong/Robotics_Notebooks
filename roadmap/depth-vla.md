@@ -296,6 +296,7 @@ flowchart LR
 - [STVLA](../wiki/entities/paper-stvla-spatial-temporal-memory.md) — 用空间几何与有界历史记忆改善长任务中遮挡与状态歧义
 - [HeLM](../wiki/entities/paper-helm-2611-02660.md) — 事件触发的语言状态更新与跨指令记忆，适合对照视觉记忆和分层执行的任务边界。
 - [Xiaomi-Robotics-0](../wiki/entities/xiaomi-robotics-0.md) — 异步 action chunk 部署
+- [LightManip-0](../wiki/entities/lightmanip-0.md) — 显式具身计划与离散动作共享自回归流；公开 API 16×10/20 相对 TCP 动作 @30Hz 执行，按8行动作提前采集新观测；用文档区分本地 IK/WBC、授权云推理、数字孪生和真机演示。
 - [ARP：异步机器人策略](../wiki/entities/paper-asynchronous-robot-policies.md) — 将 VLM 低频语义缓存与自带实时视觉的高频动作专家分进程运行，训练显式建模缓存陈旧和执行延迟；动态扰动更稳，但通用 RoboLab 仍落后 π0.5（官方源码/权重待发布）
 - [2026 年 VLA 开源生态三转变](../wiki/comparisons/vla-open-source-ecosystem-2026-three-shifts.md) — 按策略模型、实验框架、统一评测与后训练系统选择复现入口；从同协议基线再到部署/后训练，不把工具框架当成新的 VLA 模型
 - [具身模型延迟–泛化权衡](../wiki/concepts/embodied-fm-latency-generalization-tradeoff.md)
