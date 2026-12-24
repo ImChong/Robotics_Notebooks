@@ -35,7 +35,7 @@ TokenGeo 使用冻结的三维几何和视觉骨干，把俯视与倾斜视角�
 | VGGT | Visual Geometry Grounded Transformer | 冻结的视觉几何基础模型 |
 | DTF | Differential Token Field | 局部 patch 特征差分场 |
 | RCV | Reciprocal Correspondence Verification | 双向对应有效性核查 |
-| NDC | Neighborhood Displacement Consistency | 邻域位移一致性 |
+| NDC | Neighborhood Displacement Consensus | 邻域位移一致性 |
 | R@1 | Recall at Rank 1 | 第一名是否为正确参考图像 |
 | AP | Average Precision | 反映完整排序的精度指标 |
 
