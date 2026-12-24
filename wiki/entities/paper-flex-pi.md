@@ -11,7 +11,7 @@ tags:
   - uw
   - ai2
 status: complete
-updated: 2026-12-12
+updated: 2026-12-24
 arxiv: "2608.10860"
 code: "https://github.com/geyan21/flex-pi"
 related:
@@ -28,6 +28,7 @@ related:
   - ./paper-rift-wam.md
   - ./libero-benchmark.md
   - ./paper-pointdit.md
+  - ./paper-4dtac.md
 original:
   - ../../sources/papers/flex_pi_arxiv_2608_10860.md
 sources:
@@ -224,3 +225,7 @@ RoboTwin 五任务消融（50 demo）：RGB-only 加 DINO **+6.8 pt**，再加�
 - 项目页真机表、56 流组合与速度–精度前沿：<https://flex-pi.github.io/>
 - 论文 HTML（方法、附录架构与完整表）：<https://arxiv.org/html/2608.10860>
 - 官方实现与发布说明：<https://github.com/geyan21/flex-pi>
+
+## 后续扩展：4DTac
+
+- [4DTac](paper-4dtac.md) 在 Flex-π 多流架构上引入几何伪触觉流及 N0-TWAM 初始化专家，基于统一配方验证接触丰富任务；传感器免部署不等于真实触觉测量。
