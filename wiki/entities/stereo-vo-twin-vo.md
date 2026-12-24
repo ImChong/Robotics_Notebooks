@@ -18,6 +18,7 @@ original:
 related:
   - ../methods/robot-visual-perception.md
   - ../methods/visual-3d-reconstruction.md
+  - ../queries/robot-perception-stack-selection-loop.md
 ---
 
 # Stereo_VO：双目视觉里程计与滑窗优化 / Stereo Visual Odometry
@@ -137,6 +138,7 @@ KITTI 01 能跑完后仍显著漂移，验证部署条件时可同时记录 PnP 
 
 - [机器人视觉感知](../methods/robot-visual-perception.md)
 - [视觉三维重建](../methods/visual-3d-reconstruction.md)
+- [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 对照双目标定与位姿输出在导航感知链路中的作用。
 - [导航纵深 Stage 1](../../roadmap/depth-navigation.md)
 
 ## 参考来源

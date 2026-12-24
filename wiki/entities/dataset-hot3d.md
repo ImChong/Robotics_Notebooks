@@ -6,7 +6,7 @@ tags:
   - egocentric
   - tracking
 status: complete
-updated: 2026-10-20
+updated: 2026-12-23
 summary: "头戴设备采集的手-物三维追踪数据：833 分钟、370 万张以上图像、33 种刚体物体。"
 related:
   - ../overview/embodied-dataset-panorama-2026-10.md
@@ -92,6 +92,7 @@ sequenceDiagram
 ## 关联页面
 
 - [具身数据集全景（85 项去重映射）](../overview/embodied-dataset-panorama-2026-10.md)
+- [JoHan](./paper-johan.md) — 区分用于训练的 HOT3D 样本与用于世界系手部运动评测的 HOT3D-Clips 留出集。
 - [manipulation](../tasks/manipulation.md)
 - [diffusion-policy](../methods/diffusion-policy.md)
 - [vla](../methods/vla.md)

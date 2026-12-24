@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-list, world-models, wam, vla, model-based-rl, embodied-ai, autonomous-driving]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-23
 related:
   - ../overview/vla-wm-reading-roadmap-14-papers-technology-map.md
   - ./paper-sa-2607-07534-infinite-worlds-with-versatile-interactions-ling.md
@@ -114,6 +114,7 @@ flowchart TD
 
 - [VLA / 世界模型 14 篇阅读路线](../overview/vla-wm-reading-roadmap-14-papers-technology-map.md) — LaDi-WM / RISE / PointWorld 已从清单索引升级为独立深读页
 - [Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md) — 清单论文逐条可点开
+- [Learning to Drive from a World Model](./paper-sa-2504-19077-learning-to-drive-from-a-world-model.md) — 自动驾驶分组中，用学习式仿真器闭环生成策略训练状态的案例。
 - [World Action Models（WAM）](../concepts/world-action-models.md) — 联合世界–动作范式
 - [Generative World Models](../methods/generative-world-models.md) — 生成式 / 视频世界模型方法页
 - [Model-Based RL](../methods/model-based-rl.md) — 清单 §7 经典与连续控制对照

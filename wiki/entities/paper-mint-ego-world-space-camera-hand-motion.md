@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, wuji, shanghaitech, tsinghua, hku, zju, egocentric, hand-pose, perception, manipulation, embodied-ai, camera-trajectory]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-23
 arxiv: "2609.04958"
 code: https://github.com/wuji-technology/wuji-ego-mint
 venue: "arXiv 2026 (under review)"
@@ -229,6 +229,7 @@ sequenceDiagram
 - [Auto-Labeling Pipelines](../methods/auto-labeling-pipelines.md) — 自动标注管线总览
 - [WiLoR](../methods/wilor.md) — 强 per-frame 双手基线
 - [ViDiHand](./paper-vidihand.md) — video diffusion 双手 4D 重建（相机系）
+- [JoHan](./paper-johan.md) — 联合恢复二维关节和局部三维手姿，世界系评测使用外部相机运动估计。
 - [EgoMimic](./paper-ego-03-egomimic.md) — 世界系手轨迹对机器人模仿的意义
 - [Manipulation](../tasks/manipulation.md) / [Teleoperation](../tasks/teleoperation.md) — 下游任务语境
 - [舞肌科技](./wuji-robotics.md) — 机构与 Wuji Hand 生态

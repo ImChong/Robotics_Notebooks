@@ -20,6 +20,7 @@ related:
   - ../concepts/robot-use-agent.md
   - ../methods/reinforcement-learning.md
   - ../tasks/manipulation.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
 ---
 
 # Project MoMaInf：面向具身智能体的标准化仿真沙箱
@@ -78,9 +79,12 @@ flowchart LR
 ## 评测与指标
 
 - 固定响应策略隔离仿真/渲染开销，单 RTX4090D、每世界 CPU physics 600Hz、控制 60Hz、三相机 30Hz；64 世界聚合模拟时间吞吐是单世界 10.16 倍，峰值显存 3.14 倍。64→96 世界的另一实验渲染 FPS 增高但单回合中位耗时增加；非策略推理吞吐。
-- Kitchen10 v4：固定基座 Sharpa D01，控制和评分 60Hz，头/双腕图像 30Hz、动作 66 维；完整 D01 移动底座日志 74 维动作、77 维 state，附录 B.9 的记录例为 20Hz 1224 帧，不等于控制频率。训练 30k 步，每任务 100 个固定 held-out 起点，11 个基线的总体成功率 SageVLA-A2 54.9%、OpenWAM 44.1%、GR00T N1.7 32.3%、π0.5 delta 23.2%；另 DexWLA 报告比较是 12 策略，595/1000。
 - 评分器：手物接触法向 ≥0.50N 注册 grasp、所有手物接触 <0.05N release；通常最终 hold 1s 且速度 ≤0.05 m/s，任务 05 例外 0.5s/0.10 m/s。失败含落地、超时、非有限状态、仿真警告及执行错误。微波炉任务开门与抬碗并行前置，闭门且释放静置为最终条件；按钮解锁事实与评分器是否独立验收按钮不同。
 - Qwen3.8-27B warm-up 的 Kitchen10 Relaxed v1 成功率 9.0%、平均 LSCR 31.2%；单任务 01 做 20 次 GRPO 更新，每组八次尝试，256 训练起点，验证保留相同 16 个起点。不能把单任务学习解释成跨任务通用或真实机器人结果。
+
+## Kitchen10 基线对比
+
+- Kitchen10 v4：固定基座 Sharpa D01，控制和评分 60Hz，头/双腕图像 30Hz、动作 66 维；完整 D01 移动底座日志 74 维动作、77 维 state，附录 B.9 的记录例为 20Hz 1224 帧，不等于控制频率。训练 30k 步，每任务 100 个固定 held-out 起点，11 个基线的总体成功率 SageVLA-A2 54.9%、OpenWAM 44.1%、GR00T N1.7 32.3%、π0.5 delta 23.2%；另 DexWLA 报告比较是 12 策略，595/1000。
 
 ## 工程实践
 
@@ -105,6 +109,7 @@ MoMaInf 最有价值的是统一、可追溯、评测者可信的接口契约；
 - [Robot-Use Agent](../concepts/robot-use-agent.md)
 - [强化学习](../methods/reinforcement-learning.md)
 - [操作任务](../tasks/manipulation.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 对照仿真策略评测的任务判据、固定起点与真机验证。
 - [Agentic Robotics 纵深路线](../../roadmap/depth-agentic-robotics.md)
 
 ## 参考来源
