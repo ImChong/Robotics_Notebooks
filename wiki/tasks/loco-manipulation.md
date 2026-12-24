@@ -3,7 +3,7 @@ type: task
 tags: [loco-manipulation, humanoid, whole-body, manipulation, locomotion]
 status: complete
 summary: "Loco-Manipulation 关注机器人边移动边操作的全身协调问题。2025-2026 年的趋势正从分层控制扩展到生成模型、VLA 与触觉增强的统一全身感知控制。"
-updated: 2026-12-22
+updated: 2026-12-24
 original:
   - ../../sources/papers/humanoid_loco_manipulation_survey_reading_arxiv_2501_02116.md
 sources:
@@ -181,6 +181,8 @@ flowchart TD
 - **LLC (底层控制)**：WBC + MPC 负责全身执行。
 - **代表作**：Humanoid Hanoi (2026), HiWET (2026)。
 - **双策略协作全身控制（RoboDuet，2025）**：四足平台挂载 ARX5 机械臂，以独立的 locomotion policy 与 arm policy 协作；先训练稳健盲行走，再联合训练移动操作。loco policy 会根据 arm policy 的指令调整动作。论文报告 Go1+ARX5 训练策略零样本迁移到 Go2+ARX5，并在较难移动操作任务上比 AFB+ID 基线高 23% 成功率。详见 [RoboDuet 项目实体](../entities/paper-roboduet-loco-manipulation.md)。
+
+- **ALORE（2026，T-RO）**：B2 + Z1 固定低层 WBC，在多物体已抓持训练环境学平面物体速度；上层 TAMP 与运动规划串联，32 次连续椅子重排使用动捕，单椅约 40 m 才是机载感知（仍含 AprilTag）。公开代码默认规划器与论文有差异，详见 [ALORE](../entities/paper-alore.md)。
 
 #### 反向层级架构 (MPC-over-RL)
 - **核心**：底层使用通用的 RL WBC 策略（如 Relic）提供稳定的运动基座；高层使用基于采样的 MPC（如 CEM）在底层策略的命令空间内进行在线规划。
