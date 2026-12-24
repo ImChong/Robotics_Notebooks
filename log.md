@@ -613,6 +613,8 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-24] ingest | sources/datasets/open-robots-glb.md — 收录 30 机器人铰接资产，核对元数据、Viewer 运行时及物理仿真边界
+
 ## [2026-12-24] ingest | sources/blogs/wechat_zanehub_robot_dynamic_stiffness_2026-12-24.md — 收录 Zane Hub #428《机器人动刚度有哪些影响因素？》：新增 robot-dynamic-stiffness 概念页（六环归因链/复动刚度/锤击试验/五条改善路径），核对 Pan et al. 2006、Altintas、Harmonic Drive 与 Nabtesco 一手资料并勘误伺服刚度式；交叉静刚度与模态分析页，挂载人形硬件设计纵深 Stage 2
 
 ## [2026-12-24] ingest | sources/papers/mosu2_arxiv_2611_11148.md — 复核最新 v3 与项目页，更新既有 MOSU2 节点、版本差异和实验口径
