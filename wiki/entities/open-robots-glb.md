@@ -2,7 +2,7 @@
 type: entity
 project_id: open-robots-glb
 title: "Open Robots GLB：30 款开源机器人铰接三维资产与浏览器查看器"
-tags: [robotics, urdf, gltf, glb, dataset, simulation, tooling, visualization]
+tags: [robotics, urdf, gltf, glb, dataset, simulation, tooling, visualization, codepawl]
 status: complete
 updated: 2026-12-24
 project: https://huggingface.co/spaces/codepawl/open-robots-glb-viewer
@@ -45,11 +45,12 @@ CodePawl 整理公开 URDF 机器人模型，以 glTF 2.0 二进制 GLB 封装�
 
 | 字段 | 内容 |
 |---|---|
-| 发布者 | CodePawl（An Xuan），基于各机器人描述作者资料 |
+| 发布者 / 机构 | 开源三维资产开发者（CodePawl / An Xuan），基于各机器人描述作者资料 |
 | 初始发布 | 2026-11-27，非 12 月 24 日新作 |
 | 在线入口 | [官方 Viewer](https://huggingface.co/spaces/codepawl/open-robots-glb-viewer) / [数据集](https://huggingface.co/datasets/codepawl/open-robots-glb) / [上游描述索引](https://github.com/robot-descriptions/robot_descriptions.py) |
 | 资产种类 | 9 人形、7 四足、6 机械臂、5 双足、2 移动操作、1 双臂，共 30 |
 | 许可 | 每个资产保留各自许可证（17 Apache-2.0、10 BSD-3-Clause、3 MIT）；重制材质作者标为 CC0；查看器代码无独立许可证文件，商用及再分发应逐项核对 |
+| 重定向就绪度 | 已有连杆树、活动节点、轴向与限位，可作为运动重定向的可视化参考；没有跨本体关节映射、轨迹或动力学验证，不能直接用于控制策略训练。 |
 | 开放范围 | 已发布 GLB、关节 JSON、许可证、Parquet、查看器源文件；未见离线转换器源码或任意 URDF 的在线转换入口 |
 
 ## 为什么重要
