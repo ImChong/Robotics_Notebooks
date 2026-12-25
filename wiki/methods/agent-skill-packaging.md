@@ -2,7 +2,7 @@
 type: method
 tags: [agent, skills, workflow]
 status: complete
-updated: 2026-12-19
+updated: 2026-12-25
 summary: "把可复用任务指引、工具约束与可选脚本组织成可按需加载的技能。"
 sources:
   - ../../sources/sites/method-agent-skill-packaging-primary-20261126.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/method-agent-skill-packaging-primary-20261126.md
 related:
+  - ../entities/claude-code-best-practice.md
   - ../entities/pixelcore.md
   - ./agent-tool-use-interface.md
   - ./agent-planning-feedback.md
@@ -60,6 +61,7 @@ flowchart LR
 规范验证关注名称、目录与前置字段，不验证事实准确性、可移植性或脚本安全。产品可能使用不同的发现及权限模型，跨客户端迁移前要重测。
 
 ## 关联页面
+- [Claude Code Best Practice](../entities/claude-code-best-practice.md)：通过天气示例区分技能预加载、显式调用及实际工具授权，避免将 Skill 说明当成权限沙箱。
 - [Jane Street Socratic Tutor](../entities/janestreet-socratic-tutor.md)：仅用 Markdown 规定按掌握证据推进的教学流程，不需要独立运行脚本。
 
 - [TeamAI CLI](../entities/tencent-teamai-cli.md)：以 Git 管理团队技能与工具配置，分发前仍需审查执行权限。
