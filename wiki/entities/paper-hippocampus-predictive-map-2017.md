@@ -12,6 +12,7 @@ related:
   - ../concepts/embodied-semantic-cognitive-map.md
   - ../methods/value-based-reinforcement-learning.md
   - ./paper-prefrontal-cortex-guided-activation-2001.md
+  - ../methods/robot-navigation-workflow.md
 sources:
   - ../../sources/papers/hippocampus-predictive-map-2017.md
 original:
@@ -99,6 +100,8 @@ Online Methods 声明 MATLAB 代码 https://github.com/kstach01/predictive-hc；
 - [具身语义认知地图](../concepts/embodied-semantic-cognitive-map.md)
 - [值函数强化学习](../methods/value-based-reinforcement-learning.md)
 - [前额叶引导激活](./paper-prefrontal-cortex-guided-activation-2001.md)
+
+- [机器人导航流程：对照可达图和策略状态转移](../methods/robot-navigation-workflow.md)
 
 ## 参考来源
 

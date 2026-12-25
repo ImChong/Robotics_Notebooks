@@ -11,6 +11,7 @@ related:
   - ../methods/visual-representation-learning.md
   - ../concepts/agent-memory-and-dreaming.md
   - ./paper-complementary-learning-systems-1995.md
+  - ../methods/robot-visual-perception.md
 sources:
   - ../../sources/papers/rao-ballard-predictive-coding-1999.md
 original:
@@ -96,6 +97,8 @@ flowchart LR
 - [视觉表征学习](../methods/visual-representation-learning.md)
 - [Agent 记忆与巩固](../concepts/agent-memory-and-dreaming.md)
 - [互补学习系统](./paper-complementary-learning-systems-1995.md)
+
+- [机器人视觉感知：视觉误差信号的工程边界](../methods/robot-visual-perception.md)
 
 ## 参考来源
 

@@ -11,6 +11,8 @@ related:
   - ../concepts/agent-memory-and-dreaming.md
   - ./paper-prefrontal-cortex-guided-activation-2001.md
   - ./paper-ttt-rnn-2024.md
+  - ../methods/robot-learning-data-pipelines.md
+  - ../methods/robot-policy-learning.md
 sources:
   - ../../sources/papers/complementary-learning-systems-1995.md
 original:
@@ -94,6 +96,9 @@ flowchart LR
 - [Agent 记忆与巩固](../concepts/agent-memory-and-dreaming.md)
 - [前额叶引导激活](./paper-prefrontal-cortex-guided-activation-2001.md)
 - [TTT RNN](./paper-ttt-rnn-2024.md)
+
+- [机器人学习数据管线：历史与新数据混合采样](../methods/robot-learning-data-pipelines.md)
+- [机器人策略学习：比较新技能和旧技能退化](../methods/robot-policy-learning.md)
 
 ## 参考来源
 

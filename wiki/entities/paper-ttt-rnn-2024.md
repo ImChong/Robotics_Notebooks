@@ -13,6 +13,8 @@ related:
   - ../concepts/robot-in-context-learning.md
   - ./paper-complementary-learning-systems-1995.md
   - ./paper-vgg-ttt.md
+  - ../methods/robot-policy-learning.md
+  - ../methods/generative-world-models.md
 sources:
   - ../../sources/papers/ttt-rnn-2024.md
   - ../../sources/repos/ttt-rnn.md
@@ -137,6 +139,9 @@ sequenceDiagram
 - [机器人上下文学习](../concepts/robot-in-context-learning.md)
 - [互补学习系统](./paper-complementary-learning-systems-1995.md)
 - [VGG-T³ 几何 TTT](./paper-vgg-ttt.md)
+
+- [机器人策略学习：测试时更新与闭环验收](../methods/robot-policy-learning.md)
+- [生成式世界模型：比较序列预测与状态更新，不混同目标函数](../methods/generative-world-models.md)
 
 ## 参考来源
 

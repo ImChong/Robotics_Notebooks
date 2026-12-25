@@ -11,6 +11,8 @@ related:
   - ../concepts/agent-memory-and-dreaming.md
   - ./paper-complementary-learning-systems-1995.md
   - ./paper-hippocampus-predictive-map-2017.md
+  - ../methods/robot-agent-harness.md
+  - ../methods/hierarchical-reinforcement-learning.md
 sources:
   - ../../sources/papers/prefrontal-cortex-guided-activation-2001.md
 original:
@@ -96,6 +98,9 @@ flowchart LR
 - [Agent 记忆与巩固](../concepts/agent-memory-and-dreaming.md)
 - [互补学习系统](./paper-complementary-learning-systems-1995.md)
 - [海马预测地图](./paper-hippocampus-predictive-map-2017.md)
+
+- [机器人 Agent Harness：任务目标与执行工具的工程分层](../methods/robot-agent-harness.md)
+- [分层强化学习：高层任务与下层技能，不能等同神经机制](../methods/hierarchical-reinforcement-learning.md)
 
 ## 参考来源
 
