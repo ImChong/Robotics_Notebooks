@@ -140,6 +140,16 @@ flowchart LR
 
 - [MAPE：通过程序进化发现有效的智能体记忆设计（arXiv:2611.17068）](../entities/paper-mape-agent-memory-program-evolution.md)：与本文的在线写笔记 / dreaming 事后校验不同，MAPE 将 Build、Retrieve、Compose 组成可执行程序，在离线进化循环里同时评价答案准确率与 token 服务成本。论文消融显示保留原始轮次有助于弥补笔记抽取遗漏，RQS 对检索到的证据执行日期、计数与偏好相关编排；结论仅来自 LoCoMo / LongMemEval 文本问答，不能外推为机器人真机记忆收益。详见[论文原文归档](../../sources/papers/mape_agent_memory_program_evolution_arxiv_2611_17068.md)。
 
+## 类脑机制与测试时可塑性的原始文献对照
+
+下列原始工作分别研究视觉残差、记忆整合、目标偏置、预测占用与快权重更新，并非一条已证实的单一技术传承链。现代 Agent 的应用仍须独立验证。
+
+- [视觉皮层预测编码](../entities/paper-rao-ballard-predictive-coding-1999.md)：反馈预测和前馈残差；非未来视频预测。
+- [CLS](../entities/paper-complementary-learning-systems-1995.md)：快速事件存储、慢速结构学习及交错回放。
+- [引导激活理论](../entities/paper-prefrontal-cortex-guided-activation-2001.md)：任务目标活动偏置通路竞争。
+- [海马预测地图](../entities/paper-hippocampus-predictive-map-2017.md)：奖励变化条件下的后继占用与价值重估。
+- [TTT RNN](../entities/paper-ttt-rnn-2024.md)：固定快权重作为序列状态，测试时自监督更新。
+
 ## 关联页面
 
 - [HanaAgent（OpenHanako）](../entities/openhanako.md)：桌面智能体实例，区分同步会话、摘要与事实存储，以及后台记忆处理。
