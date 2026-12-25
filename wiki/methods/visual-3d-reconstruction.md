@@ -121,6 +121,8 @@ flowchart LR
 - [视觉表征学习](visual-representation-learning.md)
 - [机器人视觉感知](robot-visual-perception.md)
 
+- [LatentSurflo](../entities/paper-latentsurflo.md)：生成共享场景假设后采样表面点与网格，区分遮挡补全、可见几何和米制碰撞真值。
+
 ## 参考来源
 
 - [方法一手资料与核对范围](../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md)
