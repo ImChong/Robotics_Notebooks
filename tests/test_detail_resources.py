@@ -116,7 +116,7 @@ def test_only_an_identified_fully_read_original_can_supply_a_method_paper(tmp_pa
     ("page", "labels"),
     [
         ("entities/paper-openvla", ["项目主页", "arXiv", "GitHub", "模型权重"]),
-        ("entities/mujoco", ["项目主页", "GitHub", "官方文档"]),
+        ("entities/mujoco", ["项目主页", "DOI", "GitHub", "官方文档"]),
         ("entities/dataset-galaxea-open-world", ["项目主页", "arXiv", "数据集"]),
         ("entities/aloha", ["项目主页", "arXiv", "GitHub", "搭建教程"]),
         ("methods/gae", ["arXiv"]),
@@ -128,6 +128,8 @@ def test_representative_exports_preserve_sources(page, labels):
     first, _, rest = item["content_markdown"].partition("\n\n")
     assert first.startswith(PREFIX)
     assert [part.split("](")[0] for part in first.split("[")[1:]] == labels
+    if page == "entities/mujoco":
+        assert "[DOI](https://doi.org/10.1109/IROS.2012.6386109)" in first
     assert "参考来源" in rest
     assert item["source_links"] == collect_reference_sources(
         strip_frontmatter(path.read_text()), path
