@@ -185,6 +185,8 @@ $$
 
 ## 关联页面
 
+- [PrintTac：可复刻磁触觉指尖与无线UMI采集](../entities/paper-printtac.md)：PETG双弹簧柔顺机构与5组三轴磁力计，单指低于35美元；跨实例力估计和无线手机示范支持四组接触任务。
+
 - [EXTRA：从关节反馈学习接触残差](../entities/paper-extra.md)
 
 - [TouchMeter](../entities/paper-touchmeter.md)：用触觉变化和夹爪事件给进度模型补中间监督，减少把机械臂空移动当作任务进展。
