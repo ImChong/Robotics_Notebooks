@@ -138,6 +138,7 @@ sequenceDiagram
 ## 关联页面
 
 - [视觉三维重建](../methods/visual-3d-reconstruction.md)：区分视觉几何、可编辑分件与可仿真资产。
+- [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 梳理前景掩码、三维分件输入与下游资产的接口。
 - [机器人仿真场景生成](../methods/robot-simulation-scene-generation.md)：将分件几何视为资产候选，须另行挂接碰撞与关节、验证重置和任务可执行性。
 - [DecomVoxel](./paper-decomvoxel.md)：场景级原位分解，非对象内部部件生成。
 - [GenSfM](./paper-gensfm.md)：稀疏视角与相机联合恢复，与本文部件生成任务互补。

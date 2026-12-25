@@ -107,7 +107,7 @@ flowchart LR
 ## 常见误区或局限
 
 - **不是真机调试 GUI**：W&B 记录的是 **训练/离线评估** 指标；真机 obs/action 时序对比仍用 [PlotJuggler](./plotjuggler.md) 或 rerun（见 [调试 Playbook](../queries/robot-policy-debug-playbook.md)）。
-- **需要账号与网络（默认 SaaS）**：离线集群可用 **本地 TensorBoard](./tensorboard.md) 或企业 **customer-managed** 部署；不要把「必须联网」当作所有环境的唯一方案。
+- **需要账号与网络（默认 SaaS）**：离线集群可用 **[本地 TensorBoard](./tensorboard.md)** 或企业 **customer-managed** 部署；不要把「必须联网」当作所有环境的唯一方案。
 - **与 TensorBoard 二选一？** 多数框架可 **同时写 TB event 与 wandb**；详见 [W&B vs TensorBoard](../comparisons/wandb-vs-tensorboard.md)。
 - **日志成本**：高频 scalar + 大视频会占存储配额；rollout 视频宜设 `video_interval`。
 

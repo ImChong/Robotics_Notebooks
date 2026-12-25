@@ -3,15 +3,17 @@ type: entity
 project_id: lightnav-0-5-flash
 project: https://x.com/LightOrigins_/status/2135211906105557236
 status: complete
-updated: 2026-12-22
+updated: 2026-12-25
 tags: [navigation, vla, vln, edge-inference, knowledge-distillation, light-origins]
 summary: "LightNav-0.5 Flash：4B 导航模型蒸馏为 0.8B；作者视频报告 Orin Nano 稳态客户端 4.99 Hz，八项可见评测均值 65.60%。"
 original:
   - ../../sources/videos/lightnav-0-5-flash-release.md
 sources:
   - ../../sources/videos/lightnav-0-5-flash-release.md
+  - ../../sources/papers/confluxnav_arxiv_2612_34907.md
 related:
   - ./lightnav-0-5.md
+  - ./paper-confluxnav.md
   - ./light-origins.md
   - ../tasks/vision-language-navigation.md
   - ../tasks/zero-shot-object-navigation.md
@@ -82,6 +84,8 @@ flowchart LR
 
 两均值之比 91.668%，与发布的 **91.7% 保留率** 一致。OVON Unseen 下降 13.5 个百分点，不能用整体保留率掩盖。转述材料的“九项 65.24%”未取得相应的第九项官方表，不能用上述八项直接确认；视频也未明确全部评测的相机视野、样本数及测试协议。
 
+同系列后训练技术报告 [ConfluxNav](./paper-confluxnav.md) 另列 0.8B 实验，采用与 Flash 发布视频不同的评测集合。两者的权重对应关系仍待官方确认。
+
 ## 工程实践：端侧速度与接口
 
 官方约 38–39 秒处折线图明确标题为稳态客户端频率（Steady-state client rate），非电机控制、相机采样率或单次网络前向的独立延迟。
@@ -110,12 +114,14 @@ flowchart LR
 ## 关联页面
 
 - [LightNav-0.5](./lightnav-0-5.md) · [亮源新创](./light-origins.md)
+- [ConfluxNav](./paper-confluxnav.md) — 同系列后训练报告中的 0.8B 实验。
 - [视觉语言导航](../tasks/vision-language-navigation.md) · [零样本目标导航](../tasks/zero-shot-object-navigation.md) · [导航工程流程](../methods/robot-navigation-workflow.md)
 - [导航纵深路线](../../roadmap/depth-navigation.md)
 
 ## 参考来源
 
 - [官方 Flash 发布帖与完整演示视频核验](../../sources/videos/lightnav-0-5-flash-release.md)
+- [ConfluxNav 论文归档](../../sources/papers/confluxnav_arxiv_2612_34907.md) — 论文评测与 Flash 发布视频的对应边界。
 - [4B 底座技术发布](../../sources/blogs/lightorigins_lightnav_0_5_2026-12-03.md)
 
 ## 推荐继续阅读

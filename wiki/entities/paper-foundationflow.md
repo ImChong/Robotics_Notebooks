@@ -150,7 +150,11 @@ sequenceDiagram
 | Panoptic 1,590 对 | MegaSaM 按视频尺度对齐 | 可见稀疏轨迹 | EPE3D 24.36 mm |
 | DROID-Flow 355 对 | FoundationStereo | 移动≥2px 且有效的机器人像素 | EPE3D 3.26 mm；EPE2D 2.611px |
 
-DROID-Flow 真值来自 61 条真实轨迹的关节、相机标定及 FR3/Robotiq 2F-85 网格投影（9 实验室）；仅有效移动机器人区域评分，并不验证物体抓放。KITTI、Spring 用公开训练帧/场景，未使用官方测试服务器。Spring 训练数据专用 MS-RAFT-3D 达 12.94%，Panoptic EPE3D 23.92mm 也低于本文 24.36mm。论文图 6 与 MS-RAFT-3D 同用新相关核，RTX 6000 Ada 0.55s/KITTI pair、4.11s/Spring pair；发布 README BF16 + compile 则约 0.175s、0.903s，后者排除编译与深度估计，不是端到端感知频率。短预算消融 FFSD 使 DROID EPE2D 4.279→3.129 px，但 Panoptic 非全指标获益；去刚体先验 KITTI SF 6.43%→9.68%。
+DROID-Flow 真值来自 61 条真实轨迹的关节、相机标定及 FR3/Robotiq 2F-85 网格投影（9 实验室）；仅有效移动机器人区域评分，并不验证物体抓放。KITTI、Spring 用公开训练帧/场景，未使用官方测试服务器。
+
+## 跨域评测对比与消融
+
+Spring 训练数据专用 MS-RAFT-3D 达 12.94%，Panoptic EPE3D 23.92mm 也低于本文 24.36mm。论文图 6 与 MS-RAFT-3D 同用新相关核，RTX 6000 Ada 0.55s/KITTI pair、4.11s/Spring pair；发布 README BF16 + compile 则约 0.175s、0.903s，后者排除编译与深度估计，不是端到端感知频率。短预算消融 FFSD 使 DROID EPE2D 4.279→3.129 px，但 Panoptic 非全指标获益；去刚体先验 KITTI SF 6.43%→9.68%。
 
 ## 结论
 
@@ -174,6 +178,7 @@ DROID-Flow 真值来自 61 条真实轨迹的关节、相机标定及 FR3/Roboti
 
 - [立体匹配基础模型](../methods/stereo-matching-foundation-models.md)：可为该模型提供两帧深度，不与时序场景流混用。
 - [机器人视觉感知](../methods/robot-visual-perception.md)：前端标定与坐标系约束。
+- [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 将 RGB-D 输入、三维运动估计与下游感知延迟放在同一条链路上阅读。
 - [视觉三维重建](../methods/visual-3d-reconstruction.md)：动态几何上游。
 - [FoundationGeo](paper-foundationgeo.md)：单图米制点图与双帧运动预测分工。
 - [Real2Sim 纵深路线](../../roadmap/depth-real2sim.md)：从感知几何到可用物理资产仍需后续建模验收。
