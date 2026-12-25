@@ -248,6 +248,7 @@ flowchart LR
 - 机器人侧：把"改控制程序"当 harness 搜索做一遍，对照 ASPIRE 的进化搜索设定
 
 ### 推荐读什么
+- [Litchi World](../wiki/entities/paper-litchi-world.md) — 将物理机制、测量、独立验收器和版本记录纳入可扩展仿真 harness；作者当前仅早期硬件试验，非权重级 RSI。
 - [Agent-first 软件工厂与 Harness Engineering](../wiki/concepts/agentic-software-factory-harness.md) — 梳理任务→CI→评审→预览 QA→回滚闭环及其向机器人栈迁移的可验证条件
 - [MetaRSI-v1 / RSI-Harness](../wiki/entities/paper-metarsi-v1.md) — Data / Harness / Model 三算子与两轴优化器，无外部 teacher 验证；Harness-RSI 官方实现为 RSI-Harness（Genome 配置层 + GEE）
 - [HarnessBank](../wiki/entities/paper-harnessbank.md) — 冻结模型下的语义归档与门控式 harness 自进化

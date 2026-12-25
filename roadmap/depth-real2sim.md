@@ -268,6 +268,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [Litchi World](../wiki/entities/paper-litchi-world.md) — 跨尺度任务契约、人反馈扩展物理模型族、实测残差校准；75任务复用和三项冻结策略真机测试，核心源码尚未开放。
+
 - [CoSiT](../wiki/entities/paper-cosit.md) — 物理代理与视频渲染解耦，冻结策略仅迁移试错上下文；真机每条件一次。
 - [Metamorphysics](../wiki/entities/paper-metamorphysics.md) — 并行策略预演、数字孪生和半速真机重放；训练吞吐另行度量。
 - [DISCOVERSE](../wiki/entities/paper-sa-2507-21981-discoverse-efficient-robot-simulation-in-complex.md) — 在同一真机评测中比较仿真采样、图像增强与动作策略。
