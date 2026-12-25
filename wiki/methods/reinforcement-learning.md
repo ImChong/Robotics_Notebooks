@@ -2,7 +2,7 @@
 type: method
 tags: [rl, locomotion, policy-optimization, model-free]
 status: complete
-updated: 2026-12-16
+updated: 2026-12-25
 related:
   - ../entities/paper-cl1-biological-neural-platform-kagan-2025.md
   - ../entities/paper-kamino.md
@@ -95,6 +95,8 @@ summary: "Reinforcement Learning（强化学习）通过与环境交互优化长
 
 - 机器人控制中许多行为（步态、恢复、竞速）难以手写奖励之外的显式规则；RL 只需"做得好不好"的信号即可在仿真中大规模试错，这是人形 / 足式 locomotion 的主流训练范式（见下文"在机器人控制中的典型应用"）。
 - 算法层面的实用性来自稳定的策略更新：PPO 论文指出 vanilla policy gradient 数据效率与鲁棒性差、TRPO 实现复杂，PPO 以裁剪目标 + 多 epoch 小批量更新在两者间取得折中（原文 §1、§7；归档见 [PPO 通读](../../sources/papers/ppo_reading_arxiv_1707_06347.md)）。
+
+**高动态悬挂动作案例：** [双臂机器人大回环](../entities/paper-giant-swing-dual-arm-robot.md) 先用速度/高度奖励发现动作，再用躯干机械能参考细化运动；仅后一阶段不能探索出旋转，未细化的策略在 MuJoCo 0/10。说明物理奖励塑形与行为发现应分别验证。
 
 ## 核心原理
 

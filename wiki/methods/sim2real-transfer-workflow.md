@@ -2,7 +2,7 @@
 type: method
 tags: [sim2real, simulation, robotics]
 status: complete
-updated: 2026-11-30
+updated: 2026-12-25
 summary: "将仿真中的感知模型或控制策略接入真实系统，逐项测量、缩小并验证实际迁移误差。"
 sources:
   - ../../sources/papers/tan_quadruped_sim2real_reading_arxiv_1804_10332.md
@@ -35,6 +35,8 @@ related:
 仿真回报高不代表能通过真机验收。执行器、控制周期或观测时延如果错配，策略甚至无法取得它训练时预期的反馈。
 
 [JoyAI-Sim](../entities/paper-joyai-sim.md) 提供了用真机配对任务校准数字孪生的例子：把同一动作的复播一致性与闭环策略检查点的排序一致性分开核验。
+
+[Giant Swing](../entities/paper-giant-swing-dual-arm-robot.md) 显示悬挂任务的接触凸包几何、并联机构奇异、动作延迟和支撑结构振动均会影响迁移；MuJoCo 9/10、真机2/2，唯一仿真失败来自切换命令传输，说明闭环验收应覆盖系统通信而非只看策略。
 
 ## 主要技术路线（核心机制）
 
