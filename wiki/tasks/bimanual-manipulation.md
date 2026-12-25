@@ -2,7 +2,7 @@
 type: task
 tags: [manipulation, bimanual, humanoid, dual-arm, whole-body, imitation-learning, teleoperation]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-25
 summary: "双臂协调操作（Bimanual Manipulation）要求两只手臂在力学和时序上协同完成单臂无法完成的任务，是人形机器人操作能力的核心挑战之一。"
 sources:
   - ../../sources/papers/flash_aloha_icra2026.md
@@ -14,6 +14,7 @@ sources:
 original:
   - ../../sources/papers/aloha_act_reading_arxiv_2304_13705_reading_teleop.md
 related:
+  - ../entities/paper-raiden-bimanual-toolkit.md
   - ../entities/paper-flash-aloha.md
   - ../entities/paper-flowdpg.md
   - ./manipulation.md
@@ -269,3 +270,5 @@ flowchart LR
 ## 一句话记忆
 
 > 双臂操作的核心不是"两个手各做各的"，而是建模两臂之间的物理耦合和时序协调约束，用统一框架让两只手真正"合作"而非"各自为政"。
+
+- [Raiden 2.0](../entities/paper-raiden-bimanual-toolkit.md)：双 YAM 采集与配对初始条件评测。
