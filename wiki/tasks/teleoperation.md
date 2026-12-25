@@ -3,7 +3,7 @@ type: task
 tags: [teleoperation, manipulation, loco-manipulation, data-collection, humanoid]
 status: complete
 summary: "Teleoperation 让人类通过远程接口直接操作机器人，是数据采集和复杂任务执行的重要桥梁。"
-updated: 2026-12-14
+updated: 2026-12-26
 original:
   - ../../sources/papers/aloha_act_reading_arxiv_2304_13705_reading_teleop.md
 sources:
@@ -59,6 +59,8 @@ sources:
   - ../../sources/sites/aus-bot-nestdex.md
   - ../../sources/papers/spd_corl_2026.md
   - ../../sources/sites/spd-bot.md
+related:
+  - ../entities/paper-raiden-bimanual-toolkit.md
 ---
 
 # Teleoperation（遥操作）
@@ -336,6 +338,8 @@ NVIDIA **SONIC** 项目页（[GEAR-SONIC](https://nvlabs.github.io/GEAR-SONIC/)�
 - [机器人论文阅读笔记：OmniH2O](https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/03_High_Impact_Selection/OmniH2O_Universal_Whole-Body_Teleoperation/OmniH2O_Universal_Whole-Body_Teleoperation.html)
 
 ## 关联页面
+
+- [Raiden 2.0](../entities/paper-raiden-bimanual-toolkit.md)：双 YAM 的统一采集、标定、LeRobot 转换与配对 IC 数字孪生评测。相关性采用 rubric progress，而非逐轨迹成功。
 
 - [PATH-Net](../entities/paper-path-net.md)：按操作者风险偏好给越野路径与速度建议。
 
