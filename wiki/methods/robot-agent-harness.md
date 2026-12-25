@@ -88,6 +88,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 
 ## 关联页面
 
+- [Cognition on Graph（CoG）](../entities/paper-cognition-on-graph.md)：把开放域检索的 Notebook、候选池和历史分开；用于研究知识检索而非实时机器人控制。
+
 - [Versal](../entities/paper-versal.md)：高频策略与异步Astra路由/监视/精细TCP回退协作；区分模型动作块吞吐与真实机器人控制。
 
 - [ZDTaichu5.1-4B](../entities/zdtaichu-5-1-4b.md)：同一任务运行器可选 VLA/Direct EEF，并分开记录环境成功、超时、缺失与基础设施失败。

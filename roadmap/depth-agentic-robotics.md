@@ -72,6 +72,8 @@ flowchart LR
 - 用 [六条研究路线对照](../wiki/comparisons/agentic-robotics-six-paths-2026.md) 梳理清楚「系统编排 / 机器人使用后训练 / 超大 VLA / 全身跟踪 / 触觉 / Real2Sim」六类工作的接口边界。
 
 ### 推荐读什么
+
+- [Cognition on Graph](../wiki/entities/paper-cognition-on-graph.md) — 在知识问答中对照图文双向检索、证据记忆和策略恢复；不把问答基准当作机器人任务结果。
 - [机器人使用智能体（RUA）](../wiki/concepts/robot-use-agent.md) — 从 JustRUA、X-Harness 与后训练论文区分决策主体、执行框架和动作模型。
 - [Envisioning Agentic Robotics：展望智能体机器人](../wiki/entities/paper-envisioning-agentic-robotics.md) — 确立 Embodied S2（FM + 具身 harness）、S2/S1/S0 分层、四层完成核验、9 维评测与 L1–L4 职责阶梯（核心立场与路线框架）。
 - [Towards Agentic Robots：模型、数据、环境与编排综述](../wiki/entities/paper-towards-agentic-robots-survey.md) — 按 Model / Data / Environment / Harness 四域十七个非互斥类别绘制全领域功能地图。
