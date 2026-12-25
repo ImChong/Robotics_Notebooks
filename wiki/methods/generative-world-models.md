@@ -2,7 +2,7 @@
 type: method
 tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
-updated: 2026-12-23
+updated: 2026-12-25
 related:
   - ../entities/paper-film-world-model.md
   - ../entities/paper-vld-wam.md
@@ -477,6 +477,10 @@ sequenceDiagram
 ### 几何原生潜空间（示例：GAE）
 
 [GAE（Geometry-Native Autoencoder）](../entities/paper-gae-geometry-native-autoencoder.md)（arXiv:2609.24981，Tencent ARC × HKUST 等）把 **Depth Anything 3** 四级特征经可学习 codec 压成 **64/128 通道** latent，**冻结 DPT 几何头 + 可学 RGB 头** 从 **同一生成态** 联合解码外观与 depth/相机/点云；Stage2 在标准化 latent 上做 **conditional flow**（文本 + metric Plücker rays + clean reference tokens）。**Matched DiT 协议**下仅换 latent 即 RealEstate10K / DL3DV **FVD −12.7% / −23.1%** 且 **相机轨迹误差约减半**（相对最强对照 VAE/RAE/raw DA3）。**代码 + GAE-D64-1B 权重已开源**（Tencent **学术许可**）。与 GLD / OneWorld 等 **直接 flow 高维几何特征** 的路线对照，GAE 强调 **单一 compact 欧氏态**；与 [TADreamer](../entities/paper-tadreamer.md) 等 **「生成视频 → DA3 重建」** 流水线正交——GAE 把几何放进 **evolving latent** 而非事后重建。
+
+### 单视点全景图像先验（示例：Panova 1.0）
+
+[Panova 1.0](../entities/paper-panova.md) 将 FLUX.2 9B 适配到 2:1 ERP：循环 RoPE/VAE、球面 detail LoRA 与分步分区 OPD 在 4K 提升画质、语义和风格；8 步蒸馏输出单个完整球面 RGB。它不产生机器人动作、度量深度或相机平移后的新视角，适合作为后续重建/仿真外观的候选，不是轨迹条件闭环世界模型。
 
 ### 轨迹可控全景 ERP 世界模型（示例：PanoWorld）
 
