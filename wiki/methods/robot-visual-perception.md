@@ -61,6 +61,8 @@ flowchart LR
 
 ## 关联页面
 
+- [BRC](../entities/paper-brc.md)：同一JEPA初始化下视觉适配、接触与完成分层验证；防塌缩指标不能直接预测闭环控制。
+
 - [Stereo_VO](../entities/stereo-vo-twin-vo.md) — 标定双目、PnP 与固定滞后优化。
 
 - [MAGE](../entities/paper-mage.md)：用图中标尺给相对点图定标，并将尺度先验学入单图模型；仍需校准坐标和验证工位尺度。
