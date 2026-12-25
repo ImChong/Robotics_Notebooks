@@ -105,7 +105,7 @@ flowchart TD
 |---|---|---|---|
 | **π₀（原版连续流匹配）** | 独立 Action Expert + 10 步条件流匹配 ODE（$H=50$） | 预训练与下游微调默认与动作专家联合更新 | 灵巧连续轨迹、高频率[双手操作](../tasks/bimanual-manipulation.md)与精细接触任务 |
 | **π₀-FAST（自回归离散化路线）** | 频域 DCT + BPE 压缩为离散动作词元，由 VLM 直接自回归解码 | 单一离散语言模型自回归交叉熵训练 | 训练吞吐极快、显存开销紧凑；但推理步长随词元数增加 |
-| **π₀.₅ + [Knowledge Insulation](../entities/paper-knowledge-insulation.md)** | VLM 同时预测高阶语义/FAST 动作，Action Expert 连续出动作 | `stop_gradient` 阻断流匹配损失反传进 VLM 权重 | 兼顾多任务开放世界泛化、保留 VLM 高级语义与连续低层精度 |
+| **π₀.₅ + [Knowledge Insulation](../entities/paper-knowledge-insulation.md)** | VLM 同时预测高阶语义/FAST 动作，Action Expert 连续出动作 | [`stop_gradient`](../concepts/stop-gradient.md) 阻断流匹配损失反传进 VLM 权重 | 兼顾多任务开放世界泛化、保留 VLM 高级语义与连续低层精度 |
 | **工程强化后继（[χ₀ / Kai0](../entities/paper-kai0.md)、[π₀.₇](pi07-policy.md) 等）** | 复用 π₀/π₀.₅ 流匹配主干，叠加阶段优势加权、Model Arithmetic 与 RTC | 面向真机稳健性的微调调度、DAgger 纠错与时间平滑控制 | 把基础策略从“能演示成功”推进到长程高鲁棒真机闭环 |
 | **纯视觉 [Diffusion Policy](diffusion-policy.md)** | UNet / Transformer DDIM 去噪（无大型 VLM 骨干） | 从零训练轻量视觉编码器 | 单一固定工作台、小样本从零起步（无多模态语言泛化需求） |
 

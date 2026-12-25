@@ -98,6 +98,7 @@ BP **只负责算梯度**；[SGD](../methods/sgd.md)、[Adam](../methods/adam.md
 
 ## 关联页面
 
+- [Stop-gradient（停止梯度）](./stop-gradient.md) — 保留前向数值并规定计算图中的梯度边界。
 - [深度学习基础](./deep-learning-foundations.md)
 - [MLP](./mlp.md)
 - [AI 架构地图](../overview/ai-architecture-map.md)

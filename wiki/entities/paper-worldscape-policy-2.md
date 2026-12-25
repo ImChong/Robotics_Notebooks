@@ -80,7 +80,7 @@ summary: "WorldScape Policy 2.0（arXiv:2607.18840，Manifold AI + 清华 + 上�
 | **持久视觉上下文** | 目标图 / 演示视频 latent 作 **rollout 全程不滑动** 的前缀，可随时 ON/OFF |
 | **长短期事件记忆（LTM）** | 历史 chunk 感知 token 压成 gist、规划 token 全留 → 紧凑 bank \(H_t\)；再造三视图（下表）；默认留 **8 个历史 chunk** |
 | **检索与门控** | \(B_t=\mathrm{cat}(m^{gh},m^{la},m^{eb},H_t)\)，\(q_t\) 作 Query 做 cross-attention 得 \(\tilde m_t\)；逐 token 门控 \(\hat q_t=q_t+\alpha\,\sigma(W_g[q_t;\tilde m_t]+b_g)\odot\tilde m_t\) |
-| **Semantic Forcing（SF）** | \(\mathcal{L}_{sem}=1-\tilde s_t^\top\tilde q_t\)，T5 靶 **stop-gradient**（防塌缩），以固定T5目标监督推理/记忆分支与投影器；\(\lambda_s=0.001\) |
+| **Semantic Forcing（SF）** | \(\mathcal{L}_{sem}=1-\tilde s_t^\top\tilde q_t\)，T5 靶 **[stop-gradient](../concepts/stop-gradient.md)**（防塌缩），以固定T5目标监督推理/记忆分支与投影器；\(\lambda_s=0.001\) |
 | **总损失** | \(\mathcal{L}=\mathcal{L}_{act}+\lambda_w\mathcal{L}_{world}+\lambda_s\mathcal{L}_{sem}\)（两个流匹配 + 语义对齐），端到端，无需额外提示/记忆标签 |
 
 ### 事件记忆三视图
