@@ -155,6 +155,8 @@ flowchart TB
 
 ## 关联页面
 
+- [Ego2Dex](../entities/paper-ego2dex.md)：以人手关键点和四类机器人手关节姿态共享32D潜空间，预训练世界动作策略后仍需适配目标手型和示范。
+
 - [从第一视角人类数据学习通用灵巧世界动作模型](../entities/paper-dexwam.md)
 
 - [State Estimation](../concepts/state-estimation.md) — 手/相机分轨估计与世界系融合的感知语境
