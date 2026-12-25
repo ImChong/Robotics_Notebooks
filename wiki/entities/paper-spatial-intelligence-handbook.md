@@ -3,11 +3,11 @@ type: entity
 project_id: spatial-intelligence-handbook
 title: "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges"
 tags: [paper, survey, spatial-intelligence, perception, world-models, embodied-ai, robotics, oxford, nus, ntu, rochester, cuhk, umac, stanford, imperial, monash, cambridge, ucla, harvard, microsoft, unitn, mit, uiuc, columbia, uw-madison]
-status: draft
+status: complete
 updated: 2026-12-25
 arxiv: "2612.31362"
 project: https://spatial-agi.github.io/
-summary: "39 位作者的 662 页空间智能 handbook；以持续更新的世界中心表征衔接感知、推理、预测、行动，从几何认知史、表示与模型深入到具身、孪生等应用及评测开放问题。当前仅核读重点章节，非单一已复现模型。"
+summary: "39 位作者的 662 页空间智能 handbook；以持续更新的世界中心表征衔接感知、推理、预测、行动，从几何认知史、表示与模型深入到具身、孪生等应用及评测开放问题。已核读 17 章 HTML 正文，非单一已复现模型。"
 related:
   - ../methods/robot-visual-perception.md
   - ../methods/visual-3d-reconstruction.md
@@ -47,7 +47,7 @@ original:
 | 机构 | 牛津大学、新加坡国立大学、南洋理工大学、罗切斯特大学、香港中文大学、澳门大学、斯坦福大学、帝国理工学院、蒙纳士大学、剑桥大学、加州大学洛杉矶分校、哈佛大学、微软研究院、特伦托大学、麻省理工学院、伊利诺伊大学厄巴纳-香槟分校、哥伦比亚大学、威斯康星大学麦迪逊分校、加州大学默塞德分校 |
 | 原文 | [arXiv v1](https://arxiv.org/abs/2612.31362v1)，2026-12-18，662 页、163 图、78 表 |
 | 官网 | [Read](https://spatial-agi.github.io/read/) · [Explore](https://spatial-agi.github.io/explore/) · [配套文献清单](https://github.com/spatial-agi/awesome-spatial-intelligence) |
-| 核对范围 | 全文已经取得；实读 Preface、Ch1–11、Ch15–17 及全书目录结构。因 662 页尚未读完，保持草稿。 |
+| 核对范围 | 已分九轮读完 arXiv v1 HTML：Preface、Part I–V 导言、Ch1–17 正文、表格/公式/图注、作者贡献。原图未逐幅查看、引用原文未逐篇复验。 |
 
 ## 为什么重要
 
@@ -87,7 +87,7 @@ flowchart LR
 | IV Applications | 9 具身系统；10 XR 等虚拟现实；11 地理空间系统与数字孪生；12 生物医疗与自然科学；13 智能辅助；14 建筑、体育、文化遗产、海洋、零售等 |
 | V Futures | 15 可观测、充分、持久、真实预测、互动；16 研究与评测缺口、部署瓶颈与未来；17 总结 |
 
-已核读 Preface、Part I–II、Ch6–11 和 Part V 的主要章节正文，Part III–IV 其余正文正在分节读。详细[分章阅读进度](../../sources/papers/spatial-intelligence-handbook-arxiv-2612-31362.md)列出余项。目录级导航不代表每章已经通读或表中每篇引用均为可靠独立结果。官网标称覆盖 3,031 文献、574 数据集与 benchmark、124 工具、104 里程碑；[策展目录固定版本](https://github.com/spatial-agi/awesome-spatial-intelligence/tree/c71e6e26bf7e1b0d8d4c6700785452384dd1f6b9) 的 README 解析所得是 1,466 条特定格式列表行，含跨章重复且表格条目另计，不能互换统计。
+已核读 Preface、Part I–V 导言、全书 Ch1–17 正文与作者贡献；详见[分章阅读记录](../../sources/papers/spatial-intelligence-handbook-arxiv-2612-31362.md)。全文阅读不代表每篇引用均已独立复验、每幅原图都视觉检查过。官网标称覆盖 3,031 文献、574 数据集与 benchmark、124 工具、104 里程碑；[策展目录固定版本](https://github.com/spatial-agi/awesome-spatial-intelligence/tree/c71e6e26bf7e1b0d8d4c6700785452384dd1f6b9) 的 README 解析所得是 1,466 条特定格式列表行，含跨章重复且表格条目另计，不能互换统计。
 
 ## 工程实践
 
@@ -144,6 +144,12 @@ flowchart LR
 - GeoAI 在农田、城市、环境等任务中需要核验时空标定、传感模态、数据分辨率和重访频率；不同地域、季节与设备上的结果不可直接互换。不要把关联特征或弱监督输出自动当作真实公制、因果或政策结果，也不能将灾害风险图视为准确事件预测。
 - 民用空间探索：相对姿态与结构语义、任务决策和表面移动需要不同指标；训练/实验室实拍、轨道观测与真实任务条件不可混。任务目标由地面监督与本地避障/运动协作，长期部署受可靠性、姿态歧义、时延、能耗和传感器退化限制。
 
+### 跨领域度量与长期人机协作（Ch12–14）
+
+- 临床空间模型需保持图像/患者/仪器坐标一致，软组织变形后重新验证配准，Dice、边界误差、候选检测与注册误差不能互换。在基础科学体系中，物理一致性来自模型内约束或显式验证，软残差、数据拟合和预测结构不保证守恒、正确功能或真实干预效果。该章综述非临床使用建议。
+- 家居等人类共享空间的代理需从当前场景与历史记忆分别获得证据，学习居民偏好并修订过时记录；当用户意图或指代不明确时可询问/等待，不能把模型推断当实际观测。空间、语义、用户偏好、权限与隐私分层管理；无障碍辅助与物理共享控制应以人类确认、风险约束和可审计恢复为先。
+- 行业长期状态的具体例子包括建筑现场与BIM的对齐、体育场平面校准与身份关联、文物重建中的证据和补全、复杂水下光学介质与声学/惯性定位。多摄像头零售场景的物品关联和匿名流量统计具有不同权限边界；不能把某一个分项 benchmark 当作跨领域认证。
+
 ### 依据 §15–16 设计评估
 
 | 维度 | 可执行的验收问题（工程推导） |
@@ -170,7 +176,7 @@ Handbook 的实际价值是把分散的空间研究归入可检验的世界状�
 
 ## 局限与风险
 
-- 662 页全书其他正文未逐段核读，不能声明全书通读。草稿不是作者资源不存在。
+- 662 页为 PDF 页数，核读基于对应 arXiv v1 HTML 全文，含公式、表及图注；未逐幅检查独立原图、未逐篇通读引用论文，也没有复现实验。
 - 综述归纳异构基准、不同平台与指标，不是统一训练预算下排序；不把引文中作者报告当独立复现。
 - 文献清单不是可运行基础模型。资源代码、数据、权重需分别查许可证与版本。
 - 正确的地图不必然是可交互的世界状态；反馈滞后、动态遮挡、未知材质、传感噪声和动力学缺失都会限制安全部署。
@@ -183,7 +189,7 @@ Handbook 的实际价值是把分散的空间研究归入可检验的世界状�
 
 ## 参考来源
 
-- [ArXiv 原文选读核验记录](../../sources/papers/spatial-intelligence-handbook-arxiv-2612-31362.md)
+- [ArXiv 原文分章核验记录](../../sources/papers/spatial-intelligence-handbook-arxiv-2612-31362.md)
 - [官网导航](../../sources/sites/spatial-intelligence-handbook.md)
 - [固定配套文献清单](../../sources/repos/awesome-spatial-intelligence.md)
 

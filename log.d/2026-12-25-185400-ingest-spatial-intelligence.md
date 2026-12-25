@@ -1,1 +1,1 @@
-- 18:54 ingest：新增 Spatial Intelligence Handbook 草稿，核读核心与工程章节、验收边界和配套策展；662 页全书尚未通读。
+- 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
