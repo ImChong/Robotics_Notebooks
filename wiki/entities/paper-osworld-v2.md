@@ -10,6 +10,7 @@ updated: 2026-12-25
 related:
   - ../concepts/ai-agent-evaluation.md
   - ../methods/ai-benchmark-evaluation.md
+  - ../methods/coding-agent-verification-loops.md
   - ./nvidia-noca.md
   - ./aether-rsiagent.md
   - ./paper-agent-s3.md
@@ -156,6 +157,7 @@ sequenceDiagram
 
 - [AI Agent 评测](../concepts/ai-agent-evaluation.md)
 - [AI Benchmark Evaluation](../methods/ai-benchmark-evaluation.md)
+- [编码智能体验证闭环](../methods/coding-agent-verification-loops.md) — 独立终态与产物验证，避免把文件存在或提交成功当作完整验收。
 - [NVIDIA NOCA](./nvidia-noca.md)
 - [RSIAgent](./aether-rsiagent.md)
 - [Agent S3](./paper-agent-s3.md)
