@@ -17,6 +17,7 @@ sources:
   - ../../sources/papers/hmi_p068_gr00t-dreams-synthetic-trajectories.md
   - ../../sources/repos/humanoid-motion-intelligence.md
 related:
+  - ./gr00t-mimic-blueprint.md
   - ./paper-gr00t-n1-6.md
   - ./paper-hrl-stack-34-gr00t-n1.md
   - ./paper-notebook-dreamgen-unlocking-generalization-in-robot-learn.md
@@ -65,7 +66,7 @@ flowchart LR
   V --> H["另行验证真机任务"]
 ```
 
-**与早期 N1 和 Mimic 的区别：** N1 白皮书使用 WAN2.1-I2V-14B 生成神经轨迹与 DexMimicGen 生成仿真轨迹；Mimic 蓝图利用 Omniverse/Cosmos Transfer-1 扩展已有技能的仿真与视觉变化；Dreams 蓝图用 Cosmos Predict-2 扩展新行为和场景，再补 IDM 动作标签。N1.6 公开卡确认使用真实与蓝图合成数据，却未给出完整版本专属混合比例，不能把 36 小时复述为 N1.6 训练时间。参见 [公开数据与官方博客归档](../../sources/sites/gr00t-sim-dataset-card.md)。
+**与早期 N1 和 Mimic 的区别：** N1 白皮书使用 WAN2.1-I2V-14B 生成神经轨迹与 DexMimicGen 生成仿真轨迹；[Mimic 蓝图](./gr00t-mimic-blueprint.md)利用 Omniverse/Cosmos Transfer-1 扩展已有技能的仿真与视觉变化；Dreams 蓝图用 Cosmos Predict-2 扩展新行为和场景，再补 IDM 动作标签。N1.6 公开卡确认使用真实与蓝图合成数据，却未给出完整版本专属混合比例，不能把 36 小时复述为 N1.6 训练时间。参见 [公开数据与官方博客归档](../../sources/sites/gr00t-sim-dataset-card.md)。
 
 ## 工程实践
 

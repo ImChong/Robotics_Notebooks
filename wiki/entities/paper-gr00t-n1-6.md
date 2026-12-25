@@ -11,6 +11,7 @@ project_distinction: "N1.6 为 2025-12-15 官方技术发布，未找到独立 a
 venue: "NVIDIA GEAR 技术发布 · 2025-12"
 summary: "GR00T N1.6 将原生宽高比视觉骨干、32 层流匹配动作头、相对动作块和新增双臂/全身机器人数据结合；独立版本的工程接口与真机结果以官方技术页、模型卡、固定代码为准。"
 related:
+  - ./gr00t-mimic-blueprint.md
   - ./paper-hrl-stack-34-gr00t-n1.md
   - ./paper-gr00t-n1-5.md
   - ./paper-gr00t-n1-7.md
@@ -147,6 +148,7 @@ N1.6 把跨本体动作表示、数据扩充与更大的网络结合；官方 15
 
 - [N1 原始白皮书](./paper-hrl-stack-34-gr00t-n1.md)、[N1.5](./paper-gr00t-n1-5.md)、[N1.7](./paper-gr00t-n1-7.md)
 - [Isaac-GR00T 工程平台](./isaac-gr00t.md)、[GR00T-WholeBodyControl](./gr00t-wholebodycontrol.md)
+- [GR00T-Mimic 模拟轨迹与视觉增强](./gr00t-mimic-blueprint.md)
 - [GR00T-Dreams 合成数据蓝图](./paper-gr00t-dreams-synthetic-trajectories.md)
 - [VLA](../methods/vla.md)、[移动操作](../tasks/loco-manipulation.md)
 

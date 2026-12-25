@@ -12,6 +12,7 @@ code_scope: "Isaac-GR00T N1 初代发布基线（GR00T-N1-2B，Eagle-2 VLM + DiT
 project_distinction: "GR00T N1 论文 canonical 实体（arXiv:2503.14734）；与同仓后续演进的 GR00T N1.5（paper-gr00t-n1-5，无独立 arXiv）、GR00T N1.6（paper-gr00t-n1-6，官方技术发布，无独立 arXiv）及 GR00T N1.7（paper-gr00t-n1-7，main GA 版本）为不同模型版本。"
 summary: "GR00T N1（arXiv:2503.14734）是 NVIDIA 开源的人形通才 VLA：Eagle-2 VLM（System 2）+ DiT flow-matching 动作头（System 1），以数据金字塔联合真机/仿真/人类视频预训练；GR00T-N1-2B 在 GR-1 真机双臂操作达 76.8% 平均成功率且 10% 数据仍 42.6%。"
 related:
+  - ./gr00t-mimic-blueprint.md
   - ./paper-gr00t-dreams-synthetic-trajectories.md
   - ./paper-gr00t-n1-6.md
   - ../overview/humanoid-rl-motion-control-body-system-stack.md
@@ -143,9 +144,9 @@ flowchart TB
 
 ### 4）流匹配目标与推理（论文式 (1) 与源代码符号核对）
 
-加噪动作块 $A_t^\tau=\tau A_t+(1-\tau)\epsilon$，模型 $V_\theta(\varphi_t,A_t^\tau,q_t)$ 拟合去噪向量场 $\epsilon-A_t$：$\mathcal L_{fm}=\mathbb E_\tau\|V_\theta-(\epsilon-A_t)\|^2$，$\tau$ 采样自 $\mathrm{Beta}((s-\tau)/s;1.5,1)$，$s=0.999$；推理从 $A_t^0\sim\mathcal N(0,I)$ 出发做前向 Euler：$A_t^{\tau+1/K}=A_t^\tau+\frac1K V_\theta(\cdot)$，$K=4$。**符号核对：** 论文 Eq.(1) 的目标写作噪声减动作，然而该插值轨迹对时间的导数应为动作减噪声。初代固定源码 [flow_matching_action_head.py](https://github.com/NVIDIA/Isaac-GR00T/blob/755876a9afdb41ca6eb6383b36f4a0adb085c73f/gr00t/model/action_head/flow_matching_action_head.py) 实际使用 `velocity = actions - noise`、`actions += dt * pred_velocity`；上式为原文记法，不应照搬其符号组合。DiT 以 adaLN 注入去噪步，自注意力处理加噪动作 token + 状态 token，交叉注意力读取 VLM 特征；与 π₀ 的 mixture-of-experts 桥接不同，GR00T 只用简单交叉注意力，便于替换 VLM 或动作模块。
+加噪动作块 $A_t^\tau=\tau A_t+(1-\tau)\epsilon$，模型 $V_\theta(\varphi_t,A_t^\tau,q_t)$ 拟合去噪向量场 $\epsilon-A_t$：$\mathcal L_{fm}=\mathbb E_\tau\|V_\theta-(\epsilon-A_t)\|^2$，$\tau$ 采样自 $\mathrm{Beta}((s-\tau)/s;1.5,1)$，$s=0.999$；推理从 $A_t^0\sim\mathcal N(0,I)$ 出发做前向 Euler：$A_t^{\tau+1/K}=A_t^\tau+\frac1K V_\theta(\cdot)$，$K=4$。**符号核对：** 论文 Eq.(1) 的目标写作噪声减动作，然而该插值轨迹对时间的导数应为动作减噪声。初代固定源码 [flow_matching_action_head.py](https://github.com/NVIDIA/Isaac-GR00T/blob/755876a9afdb41ca6eb6383b36f4a0adb085c73f/gr00t/model/action_head/flow_matching_action_head.py) 实际使用 `velocity = actions - noise`、`actions = actions + dt * pred_velocity`；上式为原文记法，不应照搬其符号组合。DiT 以 adaLN 注入去噪步，自注意力处理加噪动作 token + 状态 token，交叉注意力读取 VLM 特征；与 π₀ 的 mixture-of-experts 桥接不同，GR00T 只用简单交叉注意力，便于替换 VLM 或动作模块。
 
-**合成数据口径补充：** [公开模拟数据卡](../../sources/sites/gr00t-sim-dataset-card.md)是后训练子集，并非完整预训练语料。78 万条/11 小时是物理仿真生成与回放，非 WAN 神经视频生成耗时；神经轨迹生成约 10.5 万 L40 GPU 小时。后来的 [GR00T-Dreams](./paper-gr00t-dreams-synthetic-trajectories.md) 用 Cosmos Predict-2/Reason/IDM，不等于论文 WAN2.1 配方；官方博客 75 万条和论文 78 万条为不同口径。
+**合成数据口径补充：** [公开模拟数据卡](../../sources/sites/gr00t-sim-dataset-card.md)是后训练子集，并非完整预训练语料。78 万条/11 小时是物理仿真生成与回放，非 WAN 神经视频生成耗时；神经轨迹生成约 10.5 万 L40 GPU 小时。[GR00T-Mimic 蓝图](./gr00t-mimic-blueprint.md)公开模拟生成及视觉增强 notebook；后来的 [GR00T-Dreams](./paper-gr00t-dreams-synthetic-trajectories.md) 用 Cosmos Predict-2/Reason/IDM，不等于论文 WAN2.1 配方；官方 GR00T-Mimic 专文与论文均报告 78 万条；另篇 N1 发布博客写 75 万条，保留原始口径。
 
 ## 实验与评测
 
