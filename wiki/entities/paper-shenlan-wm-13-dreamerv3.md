@@ -11,7 +11,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-12-12
+updated: 2026-12-25
 arxiv: '2301.04104'
 venue: Nature
 related:
@@ -37,6 +37,7 @@ related:
 - ../tasks/manipulation.md
 - ../tasks/locomotion.md
 sources:
+- ../../sources/papers/dreamerv3_arxiv_2301_04104_v2.md
 - ../../sources/papers/shenlan_wm_survey_13_dreamerv3.md
 - ../../sources/papers/shenlan_world_models_15_reference_catalog.md
 - ../../sources/blogs/wechat_shenlan_world_models_15_open_source_2026.md
@@ -51,7 +52,7 @@ sources:
 summary: DreamerV3（Hafner et al.，arXiv:2301.04104，Nature）：RSSM 世界模型 + 潜空间想象中的 actor-critic；单一超参掌握 150+ 任务；公开 JAX 复现 danijar/dreamerv3，后继见 Open Dreamer（Dreamer 4）。
 code: https://github.com/danijar/dreamerv3
 project_id: shenlan-wm-13-dreamerv3
-original: ../../sources/papers/online_mbrl_robot_control_arxiv_2510_18518.md
+original: ../../sources/papers/dreamerv3_arxiv_2301_04104_v2.md
 ---
 
 # DreamerV3（Mastering Diverse Domains through World Models）
@@ -242,6 +243,11 @@ sequenceDiagram
 - [awesome-world-action-models-rcl](paper-rcl-wam-robot-learning-control-survey.md)
 - [vla](../methods/vla.md)
 - [locomotion](../tasks/locomotion.md)
+
+
+## 2026-12-25 原文版本纠正
+
+原先 original 误链到其他 online MBRL 论文，现以本篇 arXiv v2 40页为一手归档。作者页指向 Nature 正式发表；作者公开实现为 JAX 复现，与论文内部实现不能视为逐位一致。表4 H=15、λ=.95、critic replay loss=.3、entropy 3e-4；表2 各 domain 的 replay ratio 与模型大小不同。Minecraft 10 seeds 均在 100M 环境步内至少一次获钻，作者单 A100 每 seed 8.9 GPU-days，不能解释为真机效果。V3 与 [V4](./paper-sa-2509-24527-dreamerv4-training-agents-inside-of-scalable-wor.md) 不是同一实现或协议。 [全文核对](../../sources/papers/dreamerv3_arxiv_2301_04104_v2.md)。
 
 ## 参考来源
 

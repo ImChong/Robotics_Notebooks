@@ -1,8 +1,9 @@
 ---
 type: entity
+project_id: dreamer-v2-2010-02193
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-25
 arxiv: "2010.02193"
 venue: "ICLR 2021"
 code: https://github.com/danijar/dreamerv2
@@ -126,6 +127,10 @@ sequenceDiagram
 - 列表实体：[Awesome World Models](../entities/awesome-world-models.md)
 - 技术地图：[Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md)
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
+
+## 2026-12-25 基础文献复核
+
+2020 arXiv 预印本、ICLR 2021；V2 将 V1 连续潜变量换作 categorical stochastic RSSM，KL balancing 与 straight-through 离散采样，不等同于 V3 的 symlog/twohot/return normalization，也不是 [V4 离线数据训练](./paper-sa-2509-24527-dreamerv4-training-agents-inside-of-scalable-wor.md)。本次取得 v4 26页 PDF，前次完整附录核读档案仍为依据。
 
 ## 参考来源
 

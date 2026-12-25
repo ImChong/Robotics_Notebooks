@@ -1,12 +1,17 @@
 ---
 type: entity
+project_id: dreamer-v4-2509-24527
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2026-12-25
 arxiv: "2509.24527"
+project: https://danijar.com/dreamer4
 venue: "arXiv 2025"
-summary: "Trains agents inside of scalable world models."
+summary: "Dreamer4 在基于 shortcut forcing 的可扩展动作条件视频模型中离线训练策略，Minecraft 钻石任务为7/1000；世界模型真人交互结果14/16，机器人部分仅反事实生成。"
 related:
+  - ./paper-shenlan-wm-13-dreamerv3.md
+  - ./paper-dreamer-latent-imagination.md
+  - ./paper-sa-2010-02193-dreamerv2-mastering-atari-with-discrete-world-mo.md
   - ../entities/awesome-world-models.md
   - ../overview/sun-awesome-wm-technology-map.md
   - ../methods/generative-world-models.md
@@ -14,34 +19,33 @@ related:
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/papers/dreamerv4_arxiv_2509_24527_v1.md
   - ../../sources/papers/sun_awesome_wm_2509_24527_dreamerv4-training-agents-inside-of-scal.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
-original: ../../sources/papers/sun_awesome_wm_2509_24527_dreamerv4-training-agents-inside-of-scal.md
+original: ../../sources/papers/dreamerv4_arxiv_2509_24527_v1.md
 ---
 
-# DreamerV4
-
-**DreamerV4: Training Agents Inside of Scalable World Models** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 236/571** 篇，分组 **71 Classic Series**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+# Dreamer 4 · Training Agents Inside of Scalable World Models
 
 ## 一句话定义
 
-Trains agents inside of scalable world models.
+把高容量、快速动作条件视频世界模型当作离线训练环境：在固定数据集上训练模型与任务头，再在想象中优化行为，不要求训练中的真实环境交互。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| WM | World Model | 环境前向预测模型 |
-| WAM | World Action Model | 世界预测与动作联合建模 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| MBRL | Model-Based RL | 基于模型的强化学习 |
+|---|---|---|
+| WM | World Model | 预测动作后果 |
+| MBRL | Model-Based Reinforcement Learning | 模型内学习策略 |
+| MTP | Multi-Token Prediction | 多步预测任务动作和奖励 |
+| PMPO | Preference Matching Policy Optimization | 用优势符号区分反馈的策略目标 |
+| GQA | Grouped Query Attention | 降低 KV cache 开销 |
+| FVD | Fréchet Video Distance | 视频分布质量指标 |
 
 ## 为什么重要
 
-- Trains agents inside of scalable world models.
-- 想横向对照同一分组的其他工作，可以从 [Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md) 逐条展开。
-- 顺着列表实体 [Awesome World Models](../entities/awesome-world-models.md) 与下方关联的方法 / 任务页，可以接回对应的学习主线。
+相比过去 RSSM 低维状态，作者用交互式视频模型表达复杂对象交互，以贴合训练时不能频繁真实交互的应用。机器人方面目前只是视频生成示例，不能称已掌握真实接触力学或闭环控制。
 
 ## 流程总览
 
@@ -67,72 +71,67 @@ flowchart TD
 
 图依据：论文 §3 与 Algorithm 1（三阶段）、§3.1 Causal Tokenizer、§3.2 Interactive Dynamics、§3.3 Imagination Training、Fig.2。
 
+
 ## 核心信息
 
 | 字段 | 内容 |
-|------|------|
-| 编号 | 236/571 |
-| 分组 | 71 Classic Series |
-| 出处 | arXiv 2025 |
-| 论文 | <https://arxiv.org/abs/2509.24527> |
-| 项目页 | <https://danijar.com/project/dreamer4/> |
+|---|---|
+| 作者 | Danijar Hafner、Wilson Yan、Timothy Lillicrap |
+| 机构 | 谷歌 DeepMind（Google DeepMind） |
+| 论文 | [arXiv:2509.24527v1](https://arxiv.org/abs/2509.24527v1)，2025 |
+| 项目页 | [官方项目](https://danijar.com/dreamer4) |
+| 策展 | 兼容 Awesome World Models 第236项，实际内容以作者原文为准 |
 
-## 核心机制（归纳）
+## 核心原理
 
-### 策展导读要点
-
-Trains agents inside of scalable world models.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
+1. 冻结 tokenizer 的连续表征，动作、signal level、step size 与图像 token 交错；shortcut forcing 将两个较小去噪步蒸馏进大步，预测 x-space clean latent（训练式7、ramp weight式8）缓解误差积累，推理每帧4步。
+2. 空间和时间注意力分离，每4层一次时间注意力，GQA 减少 KV cache；2B 参数中 400M tokenizer+1.6B dynamics。
+3. 训练时新增 task token，其他模态不反向注意 task token，以避免未来预测由任务泄漏；策略和奖励头用 MTP；最后冻结 transformer，以行为先验 KL 与 PMPO 优势符号训练 actor、lambda return 训练 value。
+4. Minecraft 训练基于2541小时 contractor VPT 动作视频，23个键盘二元分量和121种鼠标类别；没有额外线上环境训练。评测通过人工规定的任务提示顺序执行多阶段复杂任务。
 
 ## 评测与指标
 
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2509.24527) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 同分组条目。
+| 设定 | 作者结果及条件 |
+|---|---|
+| Minecraft 离线钻石 | 1000次、每次60分钟随机世界、空库存；钻石0.7%（7/1000）、铁镐29.0%；VLA Gemma3 铁镐11.2%、WM+BC 16.9%，均未获钻 |
+| 人在模型内交互 | Dreamer4 14/16，Oasis large 5/16，Lucid 0/16；区别于上面的策略评测 |
+| H100 视频推理 | 21 FPS，640×360，9.6秒上下文；完整训练使用256–1024 TPU-v5p |
+| 动作数据 | 2541小时视频，仅100小时实际配对动作得到归一化PSNR 85%、SSIM100%；这里归一化以无动作和全动作版本为端点 |
+| 真机相关数据 | SOAR 180小时，7D相对末端动作、256×256、5FPS；作者展示动作反事实预测，无新真机策略成功率 |
 
-## 与其他工作对比
-
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 的 **71 Classic Series** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
-
-## 结论
-
-**这一页能给你的是「DreamerV4」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-- 可确证的只有清单坐标：分组 **71 Classic Series**，以及 Highlights 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+完整模型表2 FVD57，朴素 diffusion forcing baseline 306、0.8 FPS；推理速率不是机器人闭环 Hz，也不能把 16 倍采样步缩减直接理解成端到端提速。
 
 ## 工程实践
 
-- **交互式想象训练与实时块注意力**：依据 `arXiv:2509.24527`，Dreamer 4 采用因果分词器与快捷方式强迫（shortcut forcing）扩散动态模型实现高吞吐精准视频想象 rollout，使智能体得以在无外部真实模拟器交互的离线纯想象空间中习得长视界复杂任务（清单未附带公开源码）。
+对于机器人任务，必须验证动作空间、接触预测、实际状态反馈和世界模型偏差；从固定数据训练的想象策略可能利用模型缺陷。作者页面未出现可运行 Dreamer4 官方源码/检查点链接；Open Dreamer 是另一个项目，不等于作者原版。本次未运行模型。
 
 ## 源码运行时序图
 
-> 不适用：本条目为基于 `arXiv:2509.24527` 的论文实体节点，清单元数据未绑定可运行官方源码仓库，无源码入口可供绘制运行时序图。
+**不适用**：截至 2026-12-25 作者项目页未列可执行训练/推理仓库或检查点；上方流程为论文结构，不是已验证代码调用链。
 
-## 局限与风险：常见误区
+## 局限与风险
 
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+钻石成功率只有0.7%，游戏的长时序是实际 60min 测试，不表示模型连续保持60min真实一致；上下文9.6s，库存偶有视觉漂移。真实机器人仅数据集生成，不能外推到任意本体动作与真机技能。大规模 TPU 训练条件不应与单 H100推理混淆。
+
+## 结论
+
+与 DreamerV1–V3 在线环境交互的模型内学习不同，V4 用固定离线数据与快捷去噪 Transformer，主要证明复杂游戏动作预测和离线想象训练的可能性。读者应优先比较真实策略成功率、动作条件准确性与模型滚动误差，而非只看生成 FPS。
 
 ## 关联页面
 
-- 列表实体：[Awesome World Models](../entities/awesome-world-models.md)
-- 技术地图：[Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md)
-- 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
+- [Dreamer V1](./paper-dreamer-latent-imagination.md) · [V2](./paper-sa-2010-02193-dreamerv2-mastering-atari-with-discrete-world-mo.md) · [V3](./paper-shenlan-wm-13-dreamerv3.md)
+- [Generative World Models](../methods/generative-world-models.md)
+- [Model-Based RL](../methods/model-based-rl.md)
+- [Manipulation](../tasks/manipulation.md) · [Locomotion](../tasks/locomotion.md)
+- [Awesome World Models](./awesome-world-models.md) · [技术地图](../overview/sun-awesome-wm-technology-map.md)
 
 ## 参考来源
 
-- [`sources/papers/sun_awesome_wm_2509_24527_dreamerv4-training-agents-inside-of-scal.md`](../../sources/papers/sun_awesome_wm_2509_24527_dreamerv4-training-agents-inside-of-scal.md) — 本条目策展摘录
-- [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
-- [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)
-- 论文：<https://arxiv.org/abs/2509.24527>
-- [arXiv PDF](https://arxiv.org/pdf/2509.24527)：已通读方法部分（实验与附录以略读为准）：§3.1–§3.4 方法与 Algorithm 1
+- [论文及全部附录核对](../../sources/papers/dreamerv4_arxiv_2509_24527_v1.md)
+- [原策展条目](../../sources/papers/sun_awesome_wm_2509_24527_dreamerv4-training-agents-inside-of-scal.md)
+- [作者项目页](https://danijar.com/dreamer4)
 
 ## 推荐继续阅读
 
-- [Awesome World Models 仓库](https://github.com/sun254667/awesome-world-models)
-- [原文](https://arxiv.org/abs/2509.24527)
+- [原始论文](https://arxiv.org/abs/2509.24527)
+- [作者发布视频与说明](https://danijar.com/dreamer4)

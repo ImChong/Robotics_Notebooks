@@ -22,3 +22,5 @@ cbfinn/gps 是相关GPS算法重实现，不能代表原论文全部实验源码
 
 - [论文实体](../../wiki/entities/paper-deep-visuomotor-policies.md)
 - [11 篇阅读路线](../../wiki/overview/robot-learning-foundations-11-papers.md)
+
+- **2026-12-25 正式版复核：** [JMLR 17(39):1–40, 2016](https://www.jmlr.org/papers/v17/15-522.html) 40页 PDF SHA-256 `2e9b02ee656451b98be9401bf2e63695c7fa9d7c3540bfea47e94587c922768e`；沿用已完成 arXiv v5 正文附录核读，未重新逐页通读正式版与所有附表。

@@ -34,3 +34,9 @@
 ## 参考来源
 
 - 教材 PDF：<http://incompleteideas.net/book/RLbook2020.pdf>
+
+## 2026-12-25 增补核读
+
+MIT Press 2018 第2版（ISBN 9780262039246），[作者 2020 PDF](https://www.incompleteideas.net/book/RLbook2020.pdf) 本次通过 www 主机成功取得 548 PDF 页，SHA-256 `2dd0d71d9ee883fbeb99f9b888c65ac3255fae2512203d11b18e838befffe9a6`。先前的 1.1、第3章和17.3 章节记录继续有效，本次增补 §8.1（分布模型/采样模型、真实与模型经验的统一备份）、§8.2 开头 Dyna-Q 的直接/间接学习职责、§13.1–13.2（策略参数化与定理及证明、短走廊最优随机策略示例）及 §13.5（one-step actor-critic 与资格迹）、§13.8（总结）。第13章的策略梯度定理对未知状态分布的导数免显式求取；actor-critic 允许用 next-state value 对动作估值，引入偏差但减小方差。第8章由模型生成经验进行 planning，不等于 Dreamer 的具体网络实现。
+
+本次没有逐章读完全书，也未证明教材中每个算法或题目；这是选读章节归档。PPO/SAC 的具体目标与实验仍以各原论文为依据。

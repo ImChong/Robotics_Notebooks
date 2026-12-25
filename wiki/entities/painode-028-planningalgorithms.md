@@ -1,29 +1,31 @@
 ---
 type: entity
+project_id: lavalle-planning-algorithms-2006
 tags: [curated-index, physical-ai, awesome-physical-ai, book]
 status: complete
-updated: 2026-12-10
-summary: "LaValle. Comprehensive coverage of motion planning, free online."
+updated: 2026-12-25
+summary: "LaValle 的经典规划教材，将离散搜索、配置空间、采样与组合规划、不确定性、反馈和微分约束运动规划统一到决策框架。"
 related:
   - ../entities/awesome-physical-ai-natnew.md
   - ../overview/awesome-physical-ai-technology-map.md
   - ../methods/vla.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/books/lavalle-planning-algorithms-2006.md
   - ../../sources/repos/pai_awesome_book_028_planning-algorithms.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
   - ../../sources/repos/awesome-physical-ai-aichr.md
-original: ../../sources/repos/pai_awesome_book_028_planning-algorithms.md
+original: ../../sources/books/lavalle-planning-algorithms-2006.md
 ---
 
 # Planning Algorithms
 
-**Planning Algorithms** 收录于 awesome-physical-ai（natnew）**第 028/384** 条，分组 **Books**。本页是 **清单索引**：给出它在清单中的位置与官方入口，细节以官方文档 / 原文为准。
+**Planning Algorithms** 收录于 awesome-physical-ai（natnew）**第 028/384** 条，分组 **Books**。保留策展入口；本页增加作者 2006 教材指定章节的一手核读。
 
 ## 一句话定义
 
-LaValle. Comprehensive coverage of motion planning, free online.
+Steven M. LaValle 以统一框架讨论离散搜索、运动规划、决策理论与微分约束规划；2006 年 Cambridge University Press 出版，作者提供在线原文。
 
 ## 英文缩写速查
 
@@ -35,7 +37,7 @@ LaValle. Comprehensive coverage of motion planning, free online.
 
 ## 为什么重要
 
-- LaValle. Comprehensive coverage of motion planning, free online.
+- Steven M. LaValle 以统一框架讨论离散搜索、运动规划、决策理论与微分约束规划；2006 年 Cambridge University Press 出版，作者提供在线原文。
 - 想横向对照同一分组的其他工作，可以从 [Physical AI 技术地图](../overview/awesome-physical-ai-technology-map.md) 逐条展开。
 - 两份清单合并去重：同一条目只有这一页，出处见下方「参考来源」。
 
@@ -50,9 +52,9 @@ LaValle. Comprehensive coverage of motion planning, free online.
 
 ## 核心原理
 
-LaValle. Comprehensive coverage of motion planning, free online.
+Steven M. LaValle 以统一框架讨论离散搜索、运动规划、决策理论与微分约束规划；2006 年 Cambridge University Press 出版，作者提供在线原文。
 
-该条目在 Physical AI 清单中的角色是 **book**，分组 **Books**。本页只给出清单里的问题设定与入口链接，不转载外部营销页或课程大纲。
+教材四部分分别是离散规划、运动规划、不确定决策与微分约束。C-space 将机器人几何和障碍转成配置可行性；§5.5 用稠密采样树扩展、RRT 是随机序列特例；§5.6 PRM 先建图后处理多个起终点查询；§14.1 用状态、受限动作及微分方程计算可行控制轨迹。
 
 这一页的用处是从清单跳到可核对的官方入口；机制细节、API 与版本以官方文档为准。
 
@@ -93,6 +95,10 @@ flowchart LR
 - [Physical AI 策展清单对比](../comparisons/awesome-physical-ai-curated-lists.md)
 - [RRT（Rapidly-exploring Random Tree）](../methods/rrt.md)：LaValle 提出的经典随机采样规划算法，是该教材连续配置空间运动规划章节的核心基础方法。
 - [Trajectory Optimization（轨迹优化）](../methods/trajectory-optimization.md)：面向动力学约束与最优控制轨迹求解，与该教材中微分约束规划及最优运动规划内容紧密关联。
+
+## 2026-12-25 基础文献复核
+
+已取得 [作者公开原书](https://lavalle.pl/planning/bookbig.pdf)（PDF 1023页），核对前言、目录与 §5.5 初段、§5.6.1 基本方法、§14.1 的规划定义。选读而非通读全书。机器人项目中先定义构型与碰撞边界，再按动态约束选择几何规划、反馈或轨迹规划；完整实机验证应独立执行。[原书章节归档](../../sources/books/lavalle-planning-algorithms-2006.md)。
 
 ## 参考来源
 

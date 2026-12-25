@@ -75,7 +75,7 @@ flowchart LR
 - Spinning Up (OpenAI) — Part 1: Key Concepts
 - [Reinforcement Learning](../wiki/methods/reinforcement-learning.md)
 - [强化学习史（试错学习 / 最优控制 / 时序差分三脉汇合）](../wiki/concepts/reinforcement-learning-history.md) — Sutton & Barto §1.6；读懂谱系有助于区分 RL 与监督学习及 model-based 控制
-- [PPO](../wiki/methods/ppo.md) · [SAC](../wiki/methods/sac.md)
+- [PPO](../wiki/methods/ppo.md) · [SAC](../wiki/methods/sac.md)；原论文逐项对照：[PPO 2017](../wiki/entities/paper-proximal-policy-optimization.md) · [SAC ICML 2018](../wiki/entities/paper-soft-actor-critic.md)
 - [Query：机器人任务里 PPO 与 SAC 怎么选](../wiki/queries/ppo-vs-sac-for-robots.md)
 
 ### 学完输出什么
