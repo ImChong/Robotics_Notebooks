@@ -621,6 +621,10 @@ op: ingest
 
 - 17:45 ingest：复核 GR00T N1 白皮书、固定代码与模拟数据卡，独立收录 N1.6 官方技术发布、模型卡和源码，区分后续合成数据蓝图及 N1.7 主线。 补充 GR00T-Mimic 官方蓝图、固定 notebook 源码及 CPU 帧索引验证。
 
+- 17:37 ingest：升级 BridgeData V2 与 DROID 原索引，核读正式论文及附录、核对官方训练源码与数据子集口径，补充具身数据路线。
+
+- 17:38 ingest：收录 AlphaChip 物理宏布局、OpenAI RTL 优化和 Jalapeño 推理系统三项官方报告，复核公开原图、Vega-Lite 图表数据、代码与许可；保留 Nature Addendum PDF 未能完整取得的限制，区分 PPA、推理服务与机器人控制指标。
+
 ## [2026-12-25] ingest | 核读 ROS/ROS2、MuJoCo、Habitat、RLBench 及 LeRobot / Isaac 官方文档
 
 - 新增 ROS 2009 与 ROS2 2022 独立论文，升级 Habitat 2019 现有清单页、补全 MuJoCo 与 RLBench 原始论文证据。
