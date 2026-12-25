@@ -94,6 +94,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [Cognition on Graph（CoG）](../entities/paper-cognition-on-graph.md)：将图文检索结果按充分、有用不足、无用分类，分别重规划或回退。
+
 - [PAT](../entities/paper-pat-local-physical-agent.md)：利用层级系统自己成功的执行数据改进底层 VLA，再用本地编排器调度。
 
 - [ReHarness](../entities/paper-reharness.md)：把当前执行反馈回传给被检索的旧记忆，限制修订只能使用原轨迹证据。
