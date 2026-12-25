@@ -107,7 +107,9 @@ console.log('ok');
         """Depth roadmap overview used **Stage N**; htmlLabels need <b>, not literal asterisks."""
         content = MAIN_JS.read_text(encoding="utf-8")
         self.assertIn("function normalizeMermaidMarkdownEmphasis(source)", content)
-        self.assertIn("return normalizeMermaidSource(node.getAttribute('data-mermaid-source'));", content)
+        self.assertIn(
+            "return normalizeMermaidSource(node.getAttribute('data-mermaid-source'));", content
+        )
         node = r"""
 const fs = require('fs');
 const content = fs.readFileSync(process.argv[2], 'utf8');
