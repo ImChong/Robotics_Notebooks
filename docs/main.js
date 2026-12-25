@@ -2916,7 +2916,6 @@
         clusterBorder: 'rgba(17, 18, 20, 0.24)',
         edgeLabelBackground: '#f5f4f0',
         titleColor: '#111214',
-        fontFamily: 'inherit',
         fontSize: fontSize
       };
       var techDarkThemeVars = {
@@ -2932,7 +2931,6 @@
         clusterBorder: 'rgba(239, 239, 241, 0.24)',
         edgeLabelBackground: '#0a0b0d',
         titleColor: '#efeff1',
-        fontFamily: 'inherit',
         fontSize: fontSize
       };
       return isDark ? techDarkThemeVars : techLightThemeVars;
@@ -2950,7 +2948,6 @@
       clusterBorder: '#7ea9e8',
       edgeLabelBackground: '#ffffff',
       titleColor: '#37352f',
-      fontFamily: 'inherit',
       fontSize: fontSize
     };
     var darkThemeVars = {
@@ -2966,7 +2963,6 @@
       clusterBorder: '#e8e8e4',
       edgeLabelBackground: '#191919',
       titleColor: '#e8e8e4',
-      fontFamily: 'inherit',
       fontSize: fontSize
     };
     return isDark ? darkThemeVars : lightThemeVars;
@@ -3001,10 +2997,14 @@
   function initializeMermaidRenderer(fontSizePx) {
     var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     var colors = getMermaidThemeVariables(isDark, fontSizePx);
+    var inlineSize = getMermaidFontSizePx();
+    var inlineWrap = inlineSize === MERMAID_FONT_SIZE_MOBILE_PX ? 180 : 220;
+    // Mermaid 13 measures labels with Canvas. A shorthand like "400 25px inherit"
+    // is invalid, so Canvas silently keeps its previous font (often 10px).
+    colors.fontFamily = window.getComputedStyle(document.body).fontFamily || 'sans-serif';
     window.mermaid.initialize({
       startOnLoad: false,
       theme: 'base',
-      // Use the same font in Mermaid's measurement container and the final SVG.
       fontFamily: colors.fontFamily,
       themeVariables: Object.assign(colors, {
         sequenceNumberColor: colors.primaryColor,
@@ -3022,7 +3022,8 @@
         padding: 22,
         nodeSpacing: 42,
         rankSpacing: 48,
-        wrappingWidth: fontSizePx === MERMAID_FONT_SIZE_MOBILE_PX ? 180 : 220
+        // Keep the same number of characters per line in the enlarged diagram.
+        wrappingWidth: Math.round(inlineWrap * fontSizePx / inlineSize)
       }
     });
   }
@@ -3162,7 +3163,7 @@
     node.appendChild(probe);
     try {
       await window.mermaid.run({ nodes: [probe] });
-      var vertical = probe.querySelector('svg.flowchart');
+      var vertical = probe.querySelector('svg.mermaid-flowchart, svg.flowchart');
       var box = vertical && vertical.viewBox.baseVal;
       if (box && box.height > 0 && box.width > 0 && box.width < original.viewBox.baseVal.width) {
         vertical.setAttribute('data-mermaid-vertical', '');
@@ -3214,6 +3215,7 @@
       return normalizeMermaidSource(node.getAttribute('data-mermaid-source'));
     });
     async function run() {
+      if (document.fonts) await document.fonts.ready;
       var root = document.documentElement;
       var theme = root.getAttribute('data-theme');
       var ui = root.getAttribute('data-ui');
@@ -3378,9 +3380,10 @@
   var MERMAID_LIGHTBOX_ZOOM_MIN = 0.35;
   var MERMAID_LIGHTBOX_ZOOM_MAX = 5;
   var MERMAID_LIGHTBOX_ZOOM_FACTOR = 1.12;
+  var mermaidLightboxMinZoom = MERMAID_LIGHTBOX_ZOOM_MIN;
 
   function clampMermaidLightboxZoom(scale) {
-    return Math.min(MERMAID_LIGHTBOX_ZOOM_MAX, Math.max(MERMAID_LIGHTBOX_ZOOM_MIN, scale));
+    return Math.min(MERMAID_LIGHTBOX_ZOOM_MAX, Math.max(mermaidLightboxMinZoom, scale));
   }
 
   function applyMermaidLightboxTransform(stage) {
@@ -3460,13 +3463,18 @@
     if (!stage || !body) return;
     var svg = stage.querySelector('svg');
     if (!svg) return;
-    var svgW = svg.getBoundingClientRect().width;
-    var svgH = svg.getBoundingClientRect().height;
+    // Screen bounds include the dialog's opening transition and any prior zoom.
+    var layout = getMermaidSvgLayoutSize(svg);
+    var svgW = layout.w;
+    var svgH = layout.h;
     if (!(svgW > 0 && svgH > 0)) return;
     var bodyW = body.clientWidth;
     var bodyH = body.clientHeight;
     var pad = 12;
+    if (bodyW <= pad * 2 || bodyH <= pad * 2) return;
     var scale = Math.min(1, (bodyW - pad * 2) / svgW, (bodyH - pad * 2) / svgH);
+    // A wide diagram may start below 35%. Don't jump on the first pinch or wheel.
+    mermaidLightboxMinZoom = Math.min(MERMAID_LIGHTBOX_ZOOM_MIN, scale);
     mermaidLightboxZoom = scale;
     mermaidLightboxPanX = Math.max(pad, (bodyW - svgW * scale) / 2);
     mermaidLightboxPanY = Math.max(pad, (bodyH - svgH * scale) / 2);
@@ -3655,6 +3663,11 @@
     var body = mermaidLightboxEl.querySelector('.mermaid-lightbox-body');
     bindMermaidLightboxWheel(body);
     bindMermaidLightboxGestures(body);
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(function () {
+        if (mermaidLightboxEl.open) fitMermaidLightboxToView(body.querySelector('.mermaid-lightbox-stage'), body);
+      }).observe(body);
+    }
     return mermaidLightboxEl;
   }
 
@@ -3780,6 +3793,7 @@
       var stage = body.querySelector('.mermaid-lightbox-stage');
       if (stage) {
         stage.replaceChildren(svgClone);
+        fitMermaidLightboxToView(stage, body);
       } else {
         mountMermaidLightboxSvg(document.createElement('div'), body, svgClone);
       }

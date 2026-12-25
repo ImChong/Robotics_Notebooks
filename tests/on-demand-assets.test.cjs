@@ -49,7 +49,10 @@ function harness(options = {}) {
   };
   const context = vm.createContext({
     Promise, Array, console: { warn() {} },
-    window: options.legacyMath ? {} : { MathMLElement: function MathMLElement() {} },
+    window: {
+      MathMLElement: options.legacyMath ? undefined : function MathMLElement() {},
+      getComputedStyle: () => ({ fontFamily: 'Geist, "Noto Sans SC", sans-serif' }),
+    },
     document: {
       documentElement: { getAttribute: () => 'dark' },
       createElement: () => ({ onload: null, onerror: null, parentNode: null }),
@@ -107,10 +110,30 @@ test('diagram content loads mermaid once and then renders the nodes', async () =
   assert.deepEqual(h.appended, [MERMAID_JS]);
   assert.equal(h.runs.length, 1);
   assert.equal(h.runs[0].nodes[0], node, 'the existing .mermaid nodes are handed to the renderer');
-  assert.equal(h.configs[0].fontFamily, h.configs[0].themeVariables.fontFamily, 'label measurement and painting share a font');
   await h.context.renderDetailMermaid(withDiagram(node));
   assert.equal(h.appended.length, 1);
   assert.equal(h.runs.length, 2, 'rendering continues with the loaded component');
+});
+
+test('Mermaid measures with the resolved page font and scales the wrap width with preview text', async () => {
+  const { context, configs } = harness();
+  let ready;
+  context.document.fonts = { ready: new Promise(resolve => { ready = resolve; }) };
+  const render = context.renderDetailMermaid(withDiagram(mermaidNode()));
+  await flush();
+  assert.equal(configs.length, 0, 'wait for the page font before measuring labels');
+  ready();
+  await render;
+  await context.runThemedMermaid([mermaidNode()], 25);
+  context.window.matchMedia = () => ({ matches: true });
+  await context.renderDetailMermaid(withDiagram(mermaidNode()));
+  await context.runThemedMermaid([mermaidNode()], 21);
+  assert.deepEqual(configs.map(c => [c.themeVariables.fontSize, c.flowchart.wrappingWidth]),
+    [['14px', 220], ['25px', 393], ['12px', 180], ['21px', 315]]);
+  for (const config of configs) {
+    assert.equal(config.fontFamily, 'Geist, "Noto Sans SC", sans-serif', 'Canvas rejects a size followed by inherit');
+    assert.equal(config.fontFamily, config.themeVariables.fontFamily);
+  }
 });
 
 test('Mermaid normalizes formula labels before layout and preserves the source for previews', async () => {
@@ -169,7 +192,7 @@ test('a wide horizontal flow uses the narrower layout in the article and preview
     async run({ nodes: [node] }) {
       calls.push(node.textContent);
       const vertical = node.textContent.includes('flowchart TB');
-      node.innerHTML = '<svg class="flowchart" viewBox="0 0 ' + (vertical ? '600 720' : '1600 250') + '">' +
+      node.innerHTML = '<svg class="mermaid mermaid-flowchart" viewBox="0 0 ' + (vertical ? '600 720' : '1600 250') + '">' +
         '<g class="node"><rect class="basic" width="120" height="48"/>' +
         '<foreignObject width="88" height="24"><div>LR</div></foreignObject></g></svg>';
     },
@@ -188,6 +211,29 @@ test('a wide horizontal flow uses the narrower layout in the article and preview
   assert.deepEqual(calls, [original, topDown, topDown]);
   assert.equal(preview.getAttribute('width'), '600');
   assert.equal(host.getAttribute('data-mermaid-source'), original);
+});
+
+test('lightbox fits the untransformed SVG and lets wide diagrams zoom back to fit', (t) => {
+  const { context } = harness();
+  vm.runInContext(source.slice(loaderEnd, source.indexOf('  function bindMermaidLightboxWheel(')), context);
+  vm.runInContext(source.slice(source.indexOf('  function getMermaidSvgLayoutSize('),
+    source.indexOf('  function cloneMermaidSvgForLightbox(')), context);
+  const { window } = new JSDOM('<div><svg viewBox="0 0 2500 500"></svg></div>');
+  t.after(() => window.close());
+  const stage = window.document.querySelector('div');
+  stage.querySelector('svg').getBoundingClientRect = () => ({ width: 2462.5, height: 492.5 });
+  const body = { clientWidth: 324, clientHeight: 660 };
+  context.fitMermaidLightboxToView(stage, body);
+  assert.equal(context.mermaidLightboxZoom, 0.12);
+  assert.equal(context.mermaidLightboxPanX, 12);
+  assert.equal(context.mermaidLightboxPanY, 300);
+  context.zoomMermaidLightboxAt(stage, body, 1.12);
+  assert.equal(context.mermaidLightboxZoom, 0.12 * 1.12);
+  context.zoomMermaidLightboxAt(stage, body, 0.5);
+  assert.equal(context.mermaidLightboxZoom, 0.12);
+  context.fitMermaidLightboxToView(stage, { clientWidth: 1274, clientHeight: 600 });
+  assert.equal(context.mermaidLightboxZoom, 0.5);
+  assert.equal(context.clampMermaidLightboxZoom(0.1), 0.35);
 });
 
 test('fitting diagrams keep their direction and wide diagrams retain readable dimensions on fallback', async (t) => {
