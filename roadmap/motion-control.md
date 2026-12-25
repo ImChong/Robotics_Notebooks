@@ -205,6 +205,8 @@ flowchart TB
 
 ## L−1 序言：机器人技术栈全景 & 怎么读这条路线
 
+基础中间件原始文献：[ROS 2009](../wiki/entities/paper-ros-quigley-2009.md) 与 [ROS2 2022](../wiki/entities/paper-ros2-macenski-2022.md)，分别理解点对点消息/中心名字服务和DDS/RMW/QoS。
+
 **这一节是给完全没看过机器人的读者准备的"软着陆台阶"。** 资深读者可以直接跳到 [L0 数学与编程基础](#l0-数学与编程基础) 或 [最小可执行学习路径](#project-90-days)。
 
 <a id="30-秒看懂一台机器人在干嘛"></a>

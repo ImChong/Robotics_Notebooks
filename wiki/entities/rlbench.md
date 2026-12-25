@@ -11,7 +11,7 @@ tags:
 - awesome-sim2real
 - longchao-sim2real
 status: complete
-updated: 2026-11-21
+updated: 2026-12-25
 summary: RLBench：在CoppeliaSim中封装多类视觉操作任务、动作模式和示范生成接口，可用于强化学习、模仿学习与少样本研究；任务构建API便于新增对象流程，并保持统一观测与成功判据。
 related:
 - ../concepts/sim2real.md
@@ -70,7 +70,7 @@ venue: IEEE Robotics and Automation Letters (RA-L) 2020
 | **仿真栈** | CoppeliaSim v4.1.0 + PyRep |
 | **默认本体与任务** | 7-DoF Franka Panda（支持换臂）；**100** 独特任务（从简单 Reach 到倒水、插拔等） |
 | **多模态观测** | 肩部立体 + 腕部单目（RGB、深度、分割掩码）+ 本体关节/力矩/夹爪；`ObservationConfig` 开关 |
-| **少样本挑战** | `FS10/25/50/95_V1` 等任务集切分；测试集固定占未见 **10%**（原论文 10 任务）+ K=1/5/20-shot |
+| **少样本挑战** | 原论文 §V 的100任务中10%（10任务）用于 meta-test；现代仓 `FS10/25/50/95_V1` 等各含5个测试任务。K 必须按评测协议固定，不混合新旧 split。 |
 
 ```mermaid
 flowchart LR
@@ -109,6 +109,8 @@ sequenceDiagram
 ```
 
 ## 工程实践
+
+2026-12-25 复读论文 Fig.7（75任务各五条首变体示范，约100–1000步长）并静态核查当前 master：`TaskEnvironment.step` 返回 observation、reward、terminate，默认成功稀疏奖励；shaped rewards 仅在任务实现 reward() 时有效。`get_demos(live_demos=True)` 经场景重置/规划/有限重试，失效会报错，不是任意状态保证无限成功示范。官方 imitation_learning.py 的预测是随机7维、loss 固定1，不能称训练完成。
 
 1. **严格对齐 CoppeliaSim 版本与 headless 配置**：官方 README 钉定 CoppeliaSim **v4.1.0** 与 `PyRep`；无显示器的云容器需配置 `COPPELIASIM_ROOT`、`QT_QPA_PLATFORM_PLUGIN_PATH` 与虚拟 X Server（`X :99`）。
 2. **用 `ObservationConfig` 裁掉不需要的渲染**：默认全开 RGB/Depth/Mask 会显著拖慢仿真吞吐，实验只开所需相机与模态。

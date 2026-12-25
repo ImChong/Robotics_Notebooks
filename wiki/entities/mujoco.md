@@ -13,7 +13,7 @@ tags:
 - awesome-sim2real
 - longchao-sim2real
 status: complete
-updated: 2026-12-08
+updated: 2026-12-25
 related:
 - ../concepts/mjcf.md
 - ../concepts/solref.md
@@ -60,9 +60,11 @@ sources:
 - ../../sources/papers/lc_awesome_sim2real_catalog.md
 - ../../sources/repos/awesome-sim2real.md
 original:
+- ../../sources/papers/lc_awesome_sim2real_noarxiv_097_mujoco-a-physics-engine-for-model-based.md
 - ../../sources/papers/mujoco_reading_official_docs_computation_overview.md
 summary: MuJoCo 是专为生物力学、机器人学开发的高精度物理引擎。开源后成为机器人强化学习的基石，以极佳的接触稳定性和解析优化支持著称。
 project_id: mujoco
+doi: "10.1109/IROS.2012.6386109"
 venue: IEEE/RSJ International Conference on Intelligent Robots and Systems
 ---
 
@@ -105,6 +107,23 @@ MuJoCo 是在广义（关节）坐标下做刚体动力学、并把摩擦接触�
 4. **积分器**：Euler、implicit、implicitfast（官方推荐）、RK4；时间步长是影响稳定性与速度的首要参数。
 5. **可重配置管线**：`mj_step` 由约 26 个阶段组成，可用 flag 与回调裁剪；逆动力学可解析求得，导数靠有限差分（`mjd_transitionFD`）。
 6. **碰撞**：广相 sweep-and-prune、中相 BVH、窄相仅凸几何（GJK/EPA）；非凸物体需分解为多个凸 geom。
+
+## 2012 年论文：设计与性能口径
+
+Todorov、Erez、Tassa（华盛顿大学）在 IROS 2012 原文设计强调模型控制优化的评估量：广义坐标建立运动学、惯性与偏置力，再投影等式约束、求接触冲量、积分更新；不同于显式弹簧阻尼接触。原文提出隐式互补、凸优化与对角近似三种求解方法，不能将其直接等同于现代 Newton/CG/PGS。四元数使 nq 与 nv 不等；正逆动力学服务轨迹优化而不仅仅是逐步仿真。
+
+```mermaid
+flowchart LR
+  A["MJCF 或 API"] --> B["编译模型"]
+  B --> C["运动学与接触检测"]
+  C --> D["CRB 惯性与 RNE 偏置"]
+  D --> E["等式约束投影"]
+  E --> F["接触冲量求解"]
+  F --> G["速度与位置积分"]
+  G --> C
+```
+
+原论文 Table1 单线程无接触 29DoF humanoid 123k evaluations/s（SD/FAST 130k）；18DoF humanoid 的逆动力学有限差分在 6 接触点、24线程时约390k evaluations/s（单线程42k）。这是双6核 Xeon X5860 PC 上特定轨迹成本/梯度/Hessian 的状态评估量，不能用于推算真机控制或学习性能。接触准确度当时未获系统验证（§V）。论文原档见 [IROS 2012](../../sources/papers/lc_awesome_sim2real_noarxiv_097_mujoco-a-physics-engine-for-model-based.md)；当前公开示例 `sample/basic.cc` 加载模型、分配 mjData、按模拟时间循环 mj_step、渲染至 60FPS 目标，渲染节拍与积分步长分开，未本地运行。
 
 ## 工程实践
 

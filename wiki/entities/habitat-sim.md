@@ -2,8 +2,9 @@
 type: entity
 tags: [entity, simulator, embodied-ai, navigation, meta, habitat, gpu-rendering, habitat-lab, bullet]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-25
 related:
+  - ./paper-rcl-ref-b06d4e2caeb9c57607b9-habitat-a-platform-for-embodied-ai-research.md
   - ./matterport3d-simulator.md
   - ./igibson.md
   - ./ai2-thor.md
@@ -174,6 +175,8 @@ sequenceDiagram
 - **历史纠错：** 旧页曾误链 arXiv `1904.11121`（无关数据库论文）；Habitat 1.0 正确为 [1904.01201](https://arxiv.org/abs/1904.01201)。
 
 ## 关联页面
+
+- [Habitat 2019 原始论文](./paper-rcl-ref-b06d4e2caeb9c57607b9-habitat-a-platform-for-embodied-ai-research.md)：独立核查 PointGoal 75M/800M 步与表1–5，不将现行物理后端回填到2019实验。
 
 - [Matterport3D Simulator](./matterport3d-simulator.md) — VLN 真实感场景前驱 / 资产源
 - [AI2-THOR](./ai2-thor.md) — 状态交互室内对照线

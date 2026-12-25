@@ -1,7 +1,7 @@
 ---
 type: entity
 code: https://github.com/isaac-sim/IsaacLab
-docs: https://isaac-sim.github.io/IsaacLab/v2.1.0/
+docs: https://isaac-sim.github.io/IsaacLab/main/
 tags:
 - entity
 - simulator
@@ -15,7 +15,7 @@ tags:
 - awesome-world-models
 - sun254667-wm
 status: complete
-updated: 2026-12-12
+updated: 2026-12-25
 related:
 - ./nvidia-isaac-lab-spot-locomotion-sim2real.md
 - ./nvidia-isaac-lab-ur10e-industrial-assembly-sim2real.md
@@ -65,8 +65,10 @@ related:
 - ../tasks/manipulation.md
 - ../overview/quadruped-open-source-projects-technology-map.md
 original:
+- ../../sources/sites/isaac-sim-lab-official-docs-20261225.md
 - ../../sources/papers/isaac_lab_reading_arxiv_2511_04831.md
 sources:
+- ../../sources/sites/isaac-sim-lab-official-docs-20261225.md
 - ../../sources/sites/company-roadmap-date-audit-2026-10-08.md
 - ../../sources/papers/isaac_lab_reading_arxiv_2511_04831.md
 - ../../sources/repos/isaac_lab.md
@@ -91,7 +93,7 @@ sources:
 - ../../sources/papers/sun_awesome_wm_catalog.md
 - ../../sources/repos/awesome-world-models.md
 - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
-summary: NVIDIA 当前官方主推的 robot learning 框架，建立在 Isaac Sim 之上，承接 IsaacGymEnvs/Orbit 用户；locomotion、manipulation 与 sim2real 新实验的首选仿真栈。
+summary: NVIDIA robot learning 框架，承接 IsaacGymEnvs/Orbit；3.x 主线支持 Isaac Sim PhysX、独立 Newton 与 OvPhysX 后端，覆盖 locomotion、manipulation 与 sim2real。
 project_id: isaac-lab
 arxiv: '2511.04831'
 venue: arXiv 2025
@@ -142,7 +144,7 @@ venue: arXiv 2025
 Isaac Lab 之所以是当前主线：
 
 - 它接住了 [Isaac Gym](./isaac-gym.md) 这条 GPU 并行 RL 的能力路线
-- 建立在更完整的 [Isaac Sim](./isaac-sim.md) 生态之上（渲染、传感器、USD 资产）
+- 与 [Isaac Sim](./isaac-sim.md) 生态集成（渲染、传感器、USD 资产）；3.x 支持独立后端，不要求所有运行都启动 Kit
 - 官方持续维护、文档更系统、迁移路径更明确
 - 对 robot learning / manipulation / locomotion 的支持更现代
 - **算法兼容性**：新一代算法如 **BRRL / BPO (2026)** 优先在 Isaac Lab 环境下完成了人形机器人行走等任务的验证，显示了它对现代 RL 研究的良好支撑
@@ -386,6 +388,24 @@ Isaac Lab 是 RL 训练的现代「基础设施层」，把环境、观测、奖
 - **学习库**：内置 RSL-RL、RL-Games、SKRL、SB3、Ray，遵循 Gymnasium API；IL 走 RoboMimic（HDF5）并可转 LeRobot；少量演示可用 Isaac Lab Mimic / SkillGen 扩增。
 - **多 GPU**：论文基准显示扩展近似线性，但单核 CPU 性能也会成为瓶颈（5090 工作站的例子）。
 
+## 3.x 物理后端：版本与任务决定支持表
+
+官方 main Physics Backends（2026-12-23 更新）：Isaac Sim PhysX 经 Kit 提供 TGS/PGS；Newton 基于 Warp，含 MJWarp/Kamino/VBD/MPM，无需 Isaac Sim；OvPhysX 以 USD 配置 PhysX，同样无需 Kit，且不应同进程混用。各任务 preset 的 physics 可选项并不相同，使用任务帮助信息确认；迁移策略还需验证关节/刚体顺序和轨迹结果。
+
+实际 `scripts/tutorials/03_envs/run_cartpole_rl_env.py` 先 `parse_env_cfg` 读取任务与 Hydra overrides，再 `launch_simulation` 选择后端、`instantiate` 构建 env，循环随机 effort→env.step→obs/reward/terminated/truncated/info，每300步重置，最终 close。该示例不是训练算法，未执行。
+
+```mermaid
+flowchart LR
+  A["任务与 Hydra 配置"] --> B["launch_simulation"]
+  B --> C["任务指定 PhysX 或 Newton 或 OvPhysX"]
+  C --> D["instantiate env"]
+  D --> E["step / reset"]
+  E --> F["观测 奖励 终止信号"]
+  F --> E
+```
+
+版本配对：Isaac Sim 6.1 与 Lab v3.0.0-EA、6.2 与 v3.0.0-GA，6.3 未列配对；以上来源为动态官网表，并非本地复现。
+
 ## 局限
 
 - **参数写入走 CPU**：仿真参数（质量、摩擦、关节属性）与视觉随机化当前不在 GPU 路径上（论文 §2.2、§5.3）。
@@ -408,6 +428,8 @@ Isaac Lab 是 RL 训练的现代「基础设施层」，把环境、观测、奖
 2024-06-26 首个正式版本 v1.0.0；不使用继承的 Orbit 提交或 2025 年论文日期。 [日期证据](https://github.com/isaac-sim/IsaacLab/releases/tag/v1.0.0)。详见[本轮日期核查](../../sources/sites/company-roadmap-date-audit-2026-10-08.md)；版本事件与原始产品首发分别记录。
 
 ## 参考来源
+
+- [2026-12-25 Sim/Lab 官方兼容矩阵及后端](../../sources/sites/isaac-sim-lab-official-docs-20261225.md)
 
 - [公司路线日期核查](../../sources/sites/company-roadmap-date-audit-2026-10-08.md)
 
