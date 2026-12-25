@@ -217,6 +217,8 @@ python3 examples/roadmap/splits.py runs/roadmap/splits/leak.csv
 - 挑 3 个公开数据集（如 [AMASS](../wiki/entities/amass.md)、[AgiBot World 2026](../wiki/entities/agibot-world-2026.md)、[Humanoid Everyday](../wiki/entities/humanoid-everyday-dataset.md)），逐条核对模态、许可与本体元数据是否齐备
 
 ### 推荐读什么
+
+- [BridgeData V2](../wiki/entities/painode-085-bridgedatav2.md) 和 [DROID](../wiki/entities/paper-rcl-ref-aa9c28fbf4242ea03696-droid-a-large-scale-in-the-wild-robot-manipulati.md) — 对比低成本同构数据的技能多样性与分布式采集的场景多样性，分别核对5Hz、15Hz及RLDS格式。
 - [Open X-Embodiment](../wiki/concepts/open-x-embodiment.md) 与 [OXE / RT-X 详情页](../wiki/entities/paper-open-x-embodiment.md) — 跨具身聚合的边界与正迁移证据链
 - [Open X-Simulation](../wiki/entities/oxs-trajectory-collaboration.md) — 跨实验室仿真轨迹的统一规范仍在共建；与 OXE 的已发布真机数据分开看。
 - [LeRobot（Hugging Face）](../wiki/entities/lerobot.md) — 采集–训练–评测–部署同框的数据抽象

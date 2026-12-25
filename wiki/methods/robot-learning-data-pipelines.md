@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, data, learning]
 status: complete
-updated: 2026-12-14
+updated: 2026-12-25
 summary: "把原始机器人记录转换为语义一致、时间对齐、可复现的 episode 和训练窗口，并隔离评测分布。"
 sources:
   - ../../sources/sites/robot-learning-data-pipelines-primary.md
@@ -10,6 +10,8 @@ sources:
 original:
   - ../../sources/sites/robot-learning-data-pipelines-primary.md
 related:
+  - ../entities/painode-085-bridgedatav2.md
+  - ../entities/paper-rcl-ref-aa9c28fbf4242ea03696-droid-a-large-scale-in-the-wild-robot-manipulati.md
   - ../entities/leejy2006-plumb.md
   - ../entities/webdataset.md
   - ../entities/nvidia-dali.md
@@ -86,6 +88,8 @@ flowchart LR
 
 ## 关联页面
 
+- [BridgeData V2](../entities/painode-085-bridgedatav2.md) 与 [DROID](../entities/paper-rcl-ref-aa9c28fbf4242ea03696-droid-a-large-scale-in-the-wild-robot-manipulati.md)：对照同构机器人采集的技能/场景多样性、动作时间尺度、语言覆盖与失败标注。
+
 - [Plumb](../entities/leejy2006-plumb.md)：面向采集交付包的结构、时间戳和标定检查。
 
 - [Open X-Simulation](../entities/oxs-trajectory-collaboration.md)：跨模拟器操作轨迹征集；重点看动作语义、成功标签和来源能否互通。
@@ -112,6 +116,14 @@ flowchart LR
 - [JEPA 操作策略的非官方复现](../entities/open-solved-jepa.md)
 
 ## 近期研究与实现
+
+围绕人类视频迁移、数字孪生、触觉监督与分布式数据采集，可在已有原始论文详情中分层核对（并非同一实验的横向排名）。
+
+- [Ego2Dex](../entities/paper-ego2dex.md)：人类第一视角手部与机器人灵巧手映射的共享潜动作空间，仍需要目标机器人后训练。
+- [Raiden 2.0](../entities/paper-raiden-bimanual-toolkit.md)：双臂遥操作数据与数字孪生评测，先核相同初始条件、任务评分与真机相关性。
+- [Touch-AoE](../entities/paper-touch-aoe.md) 与 [4DTac](../entities/paper-4dtac.md)：区分真实同步触觉监督、视觉推断的相对触觉与仿真接触监督，勿混为直接力测量。
+- [DROID](../entities/paper-rcl-ref-aa9c28fbf4242ea03696-droid-a-large-scale-in-the-wild-robot-manipulati.md)：同构移动采集站、每场景任务随机化、版本化数据与标定作为分布式采集参照。
+
 
 - [FOCUS：按动作可观测性筛选机器人示范](../entities/paper-focus-observability.md)：判断示范里决定动作的线索是否真的出现在部署策略能看到的输入中。
 - [DexLoop：边缘执行与云端异步真机后训练](../entities/paper-dexloop.md)：让机器人侧继续实时执行和收集纠错样本，云端独立更新策略并回传版本。

@@ -1,11 +1,18 @@
 ---
 type: entity
+project_id: droid-dataset
+arxiv: "2403.12945"
+project: https://droid-dataset.github.io/
+code: https://github.com/droid-dataset/droid
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-25
 venue: "RSS 2024"
-summary: "RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。"
+summary: "DROID（RSS 2024）在标准化Franka硬件、18平台、13机构上采集76k成功轨迹，在564个物理场景进行分散采集；目标任务共训而非零样本通用部署。"
 related:
+  - ../methods/robot-learning-data-pipelines.md
+  - ./painode-085-bridgedatav2.md
+  - ./droid-policy-learning.md
   - paper-rcl-wam-robot-learning-control-survey.md
   - ../overview/rcl-awesome-wam-technology-map.md
   - ../methods/generative-world-models.md
@@ -13,21 +20,22 @@ related:
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
 sources:
+  - ../../sources/papers/droid-arxiv-2403-12945.md
   - ../../sources/papers/rcl_awesome_wam_ref_aa9c28fbf4242ea03696_droid-a-large-scale-in-the-wild-robot-ma.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
   - ../../sources/repos/droid-dataset-droid.md
 original:
-  - ../../sources/papers/rcl_awesome_wam_ref_aa9c28fbf4242ea03696_droid-a-large-scale-in-the-wild-robot-ma.md
+  - ../../sources/papers/droid-arxiv-2403-12945.md
 ---
 
 # DROID
 
-**DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 103/564** 篇，分组 **Datasets**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+**DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 103/564** 篇，分组 **Datasets**。沿用既有索引ID，升级为原文与代码独立详解。
 
 ## 一句话定义
 
-RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。
+统一Franka硬件和遥操作协议，在跨机构真实场景采集多视角轨迹，并验证场景多样性及数据混合对目标任务扩散策略的影响。
 
 ## 英文缩写速查
 
@@ -40,7 +48,7 @@ RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为�
 
 ## 为什么重要
 
-- RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。
+- 统一Franka硬件和遥操作协议，在跨机构真实场景采集多视角轨迹，并验证场景多样性及数据混合对目标任务扩散策略的影响。
 - 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
 - 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
 
@@ -70,7 +78,7 @@ RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为�
    - 采集完成后记录成功/失败标签，并通过 `tasq.ai` 众包平台为每条轨迹独立标注最多 **3 条**自然语言指令；分析阶段用 spaCy 语义解析 + GPT-4 去重动词、GPT-4V 标注 10 类场景。
 3. **50/50 共训扩散策略与推理（§V-A）**：
    - 基于 Robomimic 实现 **Diffusion Policy**：两路外部相机 RGB 下采样至 **128 × 128**，经 ImageNet 预训练 **ResNet-50** 编码后，与冻结 **DistilBERT** 语言嵌入及本体感知拼接，经 MLP 输入 U-Net 扩散头；输出 **16 步**绝对末端位姿（平移+旋转）与夹爪动作，开环执行 **8 步**后重新推理。
-   - 训练时剔除标注为 `"not successful"` 的轨迹，将目标任务小样本域内示教（50–150 条）与全量 DROID 成功轨迹按 **50/50 批比例**混合共训。
+   - 训练时剔除标注为 `"not successful"` 的轨迹，将目标任务小样本域内示教（50–150 条）与 DROID 当时已有语言标注的首40k成功轨迹按 **50/50 批比例**混合共训（附录F-B）。
 
 ### 方法流程图
 
@@ -94,7 +102,7 @@ flowchart LR
   - 在 **4 个地点**（实验室、办公室、真实家庭厨房）的 **6 项任务**（Closing Waffle Maker 70 demos、Place Chips on Plate 50 demos、Put Apple in Pot 60 demos、Toasting 150 demos、Clean up Desk 50 demos、Cook Lentils 50 demos，每项设定评测 **10 次 rollout**）上对比 `No Co-training`、`OXE`（50/50 共训，采用 Octo 策划子集并剔除 Language Table）与 `DROID (Ours)`：
     - 全任务平均相对基于已有大型数据集（OXE）的策略提升约 **20%**；具体在 Fig. 8 汇总中，**DROID 相比次优方法在 In-Distribution 设定绝对成功率高 +22%，在 OOD（干扰物、未见物体、相机偏移）设定绝对成功率高 +17%**。
 - **场景多样性受控消融（§V-C, Fig. 10）**：
-  - 固定共训规模为 **7,362** 条成功轨迹，对比仅选取轨迹最多的 20 个场景（`DROID 7k, 20 Scenes`）与全库均匀采样（`DROID 7k, Diverse Scenes`），高场景多样性子集在 OOD 任务上明显胜出，且全量 DROID 在全部评测任务上匹配或进一步超过 7k 多样化子集。
+  - 固定共训规模为 **7,362** 条成功轨迹，对比仅选取轨迹最多的 20 个场景（`DROID 7k, 20 Scenes`）与全库均匀采样（`DROID 7k, Diverse Scenes`），高场景多样性子集在 OOD 任务上明显胜出，且原共训数据在该3项消融任务上匹配或进一步超过 7k 多样化子集。
 
 ## 与其他工作对比
 
@@ -106,7 +114,7 @@ flowchart LR
 
 **DROID 以标准化可移动 Franka 硬件栈和分布式“20 分钟一换场景”采集协议，在 564 个真实场景中积累了 76k 条带多视角标定与语言标注的操作轨迹，并将下游策略的分布内与 OOD 成功率分别推高了 22% 和 17%。**
 
-- **场景多样性是泛化核心杠杆**：受控 7,362 条样本消融证明，564 场景均匀采样在 OOD 鲁棒性上显著优于 20 场景集中采样，工程采数应优先打散物理场景而非单点堆量。
+- **场景多样性是泛化核心杠杆**：受控 7,362 条样本消融证明，从已标注成功轨迹随机采样的高多样性子集，在这些 OOD 任务上优于20场景集中采样，工程采数应优先打散物理场景而非单点堆量。
 - **失败轨迹一并开源可供筛选**：除 76k 成功轨迹外，约 16k 条失败轨迹也随 CC-BY 4.0 发布（共训实验中默认剔除失败样本，但可用于失败恢复或离线 RL / 奖励学习研究）。
 - **低门槛硬件与控制栈复现**：基于 Franka Panda + Robotiq 2F-85 + 3×Zed + Quest 2 + Polymetis（15 Hz）的完整软硬件指南已开源，便于跨实验室扩展同一分布数据。
 - **使用边界**：单机器人本体（Franka 7-DoF）及 128×128 下采样策略验证仍依赖 50–150 条目标任务域内示教共训，尚非纯零样本无微调通用策略。
@@ -133,6 +141,26 @@ sequenceDiagram
 
 > 核对依据（2026-12-07）：[`droid-dataset/droid@33ae6a67`](https://github.com/droid-dataset/droid/tree/33ae6a67274f36d2e29525b86f23a56616ef43a7) 的 [`scripts/main.py`](https://github.com/droid-dataset/droid/blob/33ae6a67274f36d2e29525b86f23a56616ef43a7/scripts/main.py)、[`scripts/server/run_server.py`](https://github.com/droid-dataset/droid/blob/33ae6a67274f36d2e29525b86f23a56616ef43a7/scripts/server/run_server.py)。
 
+### 训练仓 RLDS 时序（固定源码）
+
+```mermaid
+sequenceDiagram
+  participant T as train.py
+  participant O as Octo RLDS loader
+  participant R as robomimic_transform
+  participant D as DataLoader
+  participant M as algo_factory
+  T->>O: 配置任务数据、filter_success与采样权重
+  O->>O: 合并统计并构建 interleaved dataset
+  O-->>R: 轨迹窗口与图像变换
+  R-->>D: TorchRLDSDataset
+  D-->>T: batch 和 shape metadata
+  T->>M: 创建扩散策略
+  T->>M: TrainUtils.run_epoch
+```
+
+固定学习仓提交 9a29c832，实际两外部视角，动作 shape 由配置和 batch 确定，过滤无语言轨迹并保留绝对动作 mask；并非可直接接任意本体。训练README提供约2GB/100轨迹 RLDS 小样例，完整RLDS标称1.7TB。标定和学习仓具备官方发布入口，本次只静态源码校验。
+
 ## 常见误区或局限
 
 1. **50/50 共训仍需少量域内示教**：文中实验验证的是“50–150 条目标任务域内示教 + DROID 共训”，论文在讨论中也明确将“无域内数据的纯零样本新场景部署”列为待解开放问题。
@@ -151,11 +179,18 @@ sequenceDiagram
 
 ## 关联页面
 
+- [BridgeData V2](painode-085-bridgedatav2.md)
+- [DROID Policy Learning](droid-policy-learning.md)
+- [数据工程管线](../methods/robot-learning-data-pipelines.md)
+- [具身数据纵深路线](../../roadmap/depth-embodied-data.md)
+
 - 列表实体：[Awesome World-Action Models（RCL）](paper-rcl-wam-robot-learning-control-survey.md)
 - 技术地图：[RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md)
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
 
 ## 参考来源
+
+- [RSS 正式论文、扩展 arXiv 附录和固定源码核读](../../sources/papers/droid-arxiv-2403-12945.md)
 
 - [可核查的官方代码归档](../../sources/repos/droid-dataset-droid.md)
 
