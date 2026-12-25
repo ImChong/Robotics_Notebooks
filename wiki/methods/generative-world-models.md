@@ -458,6 +458,10 @@ sequenceDiagram
 
 针对「画面好看但物理不成立」的直接补救：或在训练期加物理对齐损失，或把中间表示换成显式几何（ODE 速度场、3D 高斯、点轨迹、射线场）。
 
+### 训练期显式 3D 力学联合监督（示例：PhySpark）
+
+[PhySpark](../entities/paper-physpark.md) 用11.29小时独立刚体仿真事件，以共享 DiT 和方向注意力联合预测未来视频/3D点状态，约束轨迹、刚性、机械能与线动量真值，基础版推理移除3D支路；Nano 16B 的 Physics-IQ Solid Mechanics 58.24，预训练Super64B 57.74，非完整物理领域全面领先。7项 RoboTwin clean 单任务另行适配，平均81.6%→89.9%；作者尚未发布专用代码/权重。
+
 ### 训练期分层物理对齐（示例：PhysisForcing）
 
 [PhysisForcing](../entities/paper-physisforcing.md)（arXiv:2606.28128，PKU × NVIDIA）针对「**重建损失对接触区与背景一视同仁**」的痛点，在 **DiT 微调** 时用 **深度感知运动掩码** 聚焦操纵/接触区域，并联合 **像素级 CoTracker3 轨迹对齐** 与 **语义级 token 关系对齐**（冻结视频理解编码器）。相对 **preference 后训练** 与 **纯几何单点约束**，它把物理合理拆成 **可局部化、可分层、训练期可微** 的两项损失，且 **推理零额外开销**。**PF-Cosmos** 在 **R-Bench** 报告整体最佳 **63.8**；**WorldArena IDM** 闭环 **16.0%→24.0%**；作 **Fast-WAM** 骨干时 **RoboTwin 2.0** 平均 **+4.6%**——说明物理对齐不只服务开环视频榜，也强化下游 WAM 表征。
