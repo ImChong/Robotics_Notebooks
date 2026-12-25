@@ -122,6 +122,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [JevBot](./paper-jevbot.md)：在 RLBench-18 中离散关键帧、回放过滤示范与组相对强化学习；推进仿真与策略前向耗时分别核对。
+
 - [sim2real](../concepts/sim2real.md)
 - [isaac-lab](../entities/isaac-lab.md)
 - [Humanoid Motion Intelligence](./humanoid-motion-intelligence.md)
