@@ -194,6 +194,7 @@ flowchart LR
 - [CoLM](../wiki/entities/paper-colm-humanoid.md) — 对物体姿态施加条件并以共享交互场跟踪参考；逐条训练策略，不是单一通用控制器。
 - [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md)
 - [ResMimic](../wiki/entities/paper-resmimic.md) 与 [VisualMimic](../wiki/entities/paper-notebook-visualmimic.md)
+- [DAPR](../wiki/entities/paper-dapr.md) — 固定几何改变密度，用交互历史估计动力学与反事实区域依赖指导残差；区分执行失败和参考失配（补充材料待核验）。
 - [KIT](../wiki/entities/paper-kit-keep-in-touch.md) — 生成视频接触记录贯通重定向和可微残差学习；分别验收交付、负荷及抓握几何。
 - [FACET](../wiki/entities/facet-impedance.md) — 用虚拟阻抗目标训练柔顺移动，区分四足实机和移动操作仿真设置。
 - [MotionRelay](../wiki/entities/paper-motionrelay.md) — 生成式参考与全身跟踪并行，评估动作续接、命令切换和执行缓冲。
