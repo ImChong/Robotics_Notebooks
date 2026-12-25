@@ -5,7 +5,7 @@ arxiv: "2508.17198"
 project: https://www.nature.com/articles/s41467-026-74358-5
 code: https://github.com/Heathcliff-saku/BSC-Nav
 tags: ["tsinghua", "buaa", "navigation", "spatial-memory", "embodied-ai"]
-status: draft
+status: complete
 updated: 2026-12-25
 summary: "BSC-Nav 从 RGB-D 和位姿构建可跨任务复用的地标记忆与体素认知地图，由工作记忆检索候选坐标再交低层导航；类脑启发不是 JEPA 或端到端运动策略。"
 original:
@@ -66,9 +66,9 @@ flowchart LR
 
 ## 关键实验与评测
 
-正式文：8,195 episodes、62 场景、Habitat OGN/OVON/TIN/IIN；OGN HM3D/MP3D SR 78.5%/56.5%；实例导航 SPL 17.6%→44.9%（摘要）。VLN-CE R2R 零样本 1000 指令，作者正文 SR 38.5%、SPL 53.1%，但标准同样本 SPL≤SR，因此这里只保留原始报道并标注指标口径待查，不作直接对比。
+正式文：8,195 episodes、62 场景、Habitat OGN/OVON/TIN/IIN；OGN HM3D/MP3D SR 78.5%/56.5%；补充表3 IIN SR/SPL=71.4%/57.2%，TIN=44.9%/32.5%；正式摘要将实例导航 SPL 写为 17.6%→44.9%，与表3 TIN 的 SR 数字相同，尚不能确认这一 SPL 口径。VLN-CE R2R 零样本 1000 指令，正文、补充表4及 Source Data 的 Figure 4a 工作表均写 SR 38.5%、SPL 53.1%，而标准同样本 SPL≤SR；不是只靠猜测调换两个数字，也不作为标准 SPL 排名。补充表1 的 MP3D landmark-only 49.4/54.7 与部分分项表也有同类问题。
 
-真机 2 层约200m²，75 episodes（3 类×5 目标×5 起点），路径平均23.4m；每目标至少3/5成功，IIN 4/5 目标全成功，成功判定靠近1m；平均速度0.76m/s。正式 Methods 称主机低中频更新约10Hz、底盘定位控制 >30Hz；高层云端多模态模型低频异步调用，并非 10Hz 大模型推理。
+真机 2 层约200m²，75 episodes（3 类×5 目标×5 起点），主文写平均路径23.4m，但补充表7逐回合实际执行距离复算35.04m（两口径未解释）；补充表6和 Source Data Figure 5e 按严格 <1.0m 成功：OGN 19/25、TIN 19/25、IIN 23/25，合计61/75=81.33%，IIN 4/5 目标全成功。补充表9 landmark-only TIN 13/25，相比完整19/25。表7/8逐回合距离除以时间再均值得0.7614m/s，与正文0.76m/s一致。补充表13列配置速度0.2m/s 与统计执行速度口径不同，未独立核实电机实际速度。正式 Methods 称主机低中频更新约10Hz、底盘定位控制 >30Hz；高层云端多模态模型低频异步调用，并非 10Hz 大模型推理。
 
 上述实验均为作者报告，未独立复现。
 
@@ -116,7 +116,7 @@ sim 分支 create_memory_for_dataset.py 调用 VoxelTokenMemory 建立布局，o
 
 ## 局限与风险
 
-不具备无需探索的零样本定位保证；地图需要 RGB-D、位姿、初次扫描时间与可靠坐标。phy README 明确记忆构建为人工遥控预扫场景，在线导航阶段复用记忆；模拟 shortest-path 使用 mesh 几何，真机对照不同低层机制，不宜把高层检索效率当成无地图在线控制。正式文章主文与预印本附录已看，正式版单独补充信息未取得（Springer CDN 503，PMC URL HTML，Europe PMC supplementaryFiles 下载超时）且真实逐回合原始数据未核；保留 draft、待补读。
+不具备无需探索的零样本定位保证；地图需要 RGB-D、位姿、初次扫描时间与可靠坐标。phy README 明确记忆构建为人工遥控预扫场景，在线导航阶段复用记忆；模拟 shortest-path 使用 mesh 几何，真机对照不同低层机制，不宜把高层检索效率当成无地图在线控制。正式版正文、正式 Supplementary Information 19页（表1–13、图1–5、提示模板）及 Source Data 九个工作表已获取核对，数值矛盾在上文保留。补充视频1–10 的正式说明已读，视频文件未逐个下载观看。
 
 ## 结论
 
