@@ -641,6 +641,8 @@ op: ingest
 
 - 19:01 ingest：收录第三拇指感觉表征 Nature Communications 正式论文与补充材料，复算图6配对相关并明确 OSF 开放边界。
 
+- 19:09 ingest：收录 Cognition on Graph，核读正式/预印本及附录，核查官方串行检索、评测输入和 EM 子串口径。
+
 ## [2026-12-25] ingest | 补充预测编码、互补记忆、前额叶认知控制、后继表示与TTT原始论文
 
 独立 DOI/arXiv 节点，明确理论与具身系统的概念比较边界。五篇可获取一手原文已读；SR 的原作者 MATLAB 仓当前不可取，TTT 正式 PMLR PDF 下载受限；源码及复现边界逐项说明。
