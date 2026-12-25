@@ -129,6 +129,7 @@ flowchart LR
 - [MoGe-4D：双坐标点图的稠密四维重建](../wiki/entities/paper-moge-4d.md) — 从 RGB 恢复相机和物体运动，补充动态感知选型；米制尺度须另验，输出不等于碰撞、惯量和关节资产。
 - [FoundationGeo](../wiki/entities/paper-foundationgeo.md) — 单目米制点图先验；按目标镜头验证尺度和边缘，不能把点图当碰撞资产。
 - [FoundationFlow](../wiki/entities/paper-foundationflow.md) — 两帧 RGB-D 的米制运动对应，用于动态场景感知；先分别校准深度、相机运动和匹配误差，场景流不是物性资产。
+- [C4RT](../wiki/entities/paper-c4rt.md) — RGB 视频的多层光线交点与完整表面时间对应；单视角遮挡补全仅作候选，留出 RGB-D/多视图测量验证后才可制作碰撞资产。
 - [World Tracing：单视图多层点图](../wiki/entities/paper-world-tracing.md) — Stage 1 的像素对齐几何先验；遮挡生成不等于实测表面，尺度、碰撞与物性另验。
 - [WorldLatent：共享 4D 潜空间](../wiki/entities/paper-worldlatent.md) — 同一模型估几何、合成短片和按深度重渲染；适合读视觉外观/几何对齐的取舍，不替代碰撞与物性建模。
 - [Tripo Studio](../wiki/entities/tripo-studio.md) — 将照片变成视觉道具原型，用来对照生成外观与测量几何的差别；实物尺寸、接触及关节仍须另核验。

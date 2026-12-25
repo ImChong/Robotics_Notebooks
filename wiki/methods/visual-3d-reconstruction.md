@@ -2,7 +2,7 @@
 type: method
 tags: [3d, vision, reconstruction]
 status: complete
-updated: 2026-12-22
+updated: 2026-12-25
 summary: "从图像、视频或深度观测恢复可用于测量、渲染或仿真的三维场景表示。"
 sources:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
@@ -11,6 +11,7 @@ original:
 related:
   - ../entities/paper-omnifabric.md
   - ../entities/paper-grog3d.md
+  - ../entities/paper-c4rt.md
   - ../entities/paper-4danything.md
   - ../entities/paper-entity3r.md
   - ../entities/paper-4k4world.md
@@ -85,6 +86,7 @@ flowchart LR
 - [Grog3D](../entities/paper-grog3d.md)：用稀疏视图估计点云后补全场景网格，需区分可见几何与生成区域。
 
 - [4DAnything](../entities/paper-4danything.md)：从单目视频分离动态物体的逐帧形变与相机空间放置。
+- [C4RT](../entities/paper-c4rt.md)：从 RGB 视频生成每条光线的多层交点并跟踪完整表面；遮挡面是推断而非测量，视频评测需真值对齐且多采样择优。
 - [Entity3R](../entities/paper-entity3r.md)：联合恢复无已知位姿输入的几何与跨视图实体 ID，分块仅作用于实体解码。
 
 - [Proteus：穿衣人体模板对齐](../entities/paper-proteus-clothed-humans.md)：将合成三维网格配准到共同人体拓扑，并在真实扫描上验证下游模型。
