@@ -272,6 +272,8 @@ flowchart LR
 - [CORE：开放世界在线上下文安全推理与概率 CBF](../wiki/entities/paper-agentic-2602-19983.md) — 无需先验地图即可从视觉观测实时构造安全集合并约束执行。
 - [SafeGate：执行前安全门控与 Z3 任务安全契约](../wiki/entities/paper-agentic-2604-05427.md) — 融合 ISO 标准前向门控与静态 SMT 验证 + 运行时监控守卫。
 - [VASO：模型检测反例驱动可形式化验证技能](../wiki/entities/paper-agentic-2606-05395.md) 与 [AgentRob：MCP 联网机器人劫持与安全边界](../wiki/entities/paper-agentic-2602-13591.md) — 覆盖时序逻辑合规验证与联网外部指令防越狱风险。
+- [Cog-WM LHMM](../wiki/entities/paper-ebkernel-cog-wm-lhmm.md) — 冻结经验、当前观察和可失效的假设分开，比较首次尝试、挑选有效结果与官方观测约束。
+
 
 ### 学完输出什么
 - 带「独立物理 Verifier + 限额异常恢复 + 并发安全看门狗」的鲁棒执行框架。

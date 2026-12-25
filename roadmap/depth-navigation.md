@@ -215,6 +215,9 @@ flowchart LR
 - [Paper Notebooks · Navigation 分类](../wiki/overview/paper-notebook-category-08-navigation.md) — 深读论文全景入口
 - [DejaVenu：变化环境中的无度量空间记忆](../wiki/entities/paper-dejavenu.md) — 将多次巡访 RGB 积累成语义地点图并按地点/时间查询物体状态，为局部导航挑选视觉子目标
 - [InJePA：耦合 JEPA 世界模型的意图优先视觉导航规划](../wiki/entities/paper-injepa.md) — 每步先预测目标局部视觉状态再选动作与推演结果，在潜空间展开多步意图规划
+- [GLaM / Cog-WM Nav 1.0](../wiki/entities/paper-ebkernel-glam.md) — 地图与航点 latent 联合预测，实际观测才写入地图；区分 SR 与 SPL。
+- [Cog-WM Nav 1.1 / 官方路线](../wiki/entities/ebkernel-cog-wm.md) — Text-Topo 实例关系查找与无预建图探索。
+
 
 ### 学完输出什么
 - 一个"经典全局 + 学习局部"的混合导航 demo
