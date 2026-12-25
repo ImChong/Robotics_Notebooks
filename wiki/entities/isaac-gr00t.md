@@ -2,9 +2,10 @@
 type: entity
 tags: [repo, vla, humanoid, nvidia, foundation-policy, lerobot, isaac-lab, deployment]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-25
 summary: "Isaac GR00T 是 NVIDIA 开源的人形 VLA 开发平台：GR00T N1.7 GA 参考代码、LeRobot 数据管线、后训练/评测/TensorRT 部署，并与 Isaac Lab-Arena、Teleop、Isaac ROS 组成端到端策略流水线。"
 related:
+  - ./paper-gr00t-n1-6.md
   - ./nvidia-gr00t-e2e-g1-workflow.md
   - ../entities/paper-hrl-stack-34-gr00t-n1.md
   - ../entities/paper-gr00t-n1-5.md
@@ -25,6 +26,7 @@ related:
 original:
   - ../../sources/repos/isaac_gr00t.md
 sources:
+  - ../../sources/repos/isaac-gr00t-n1-6-release.md
   - ../../sources/courses/nvidia_gr00t_e2e_g1_workflow.md
   - ../../sources/repos/isaac_gr00t.md
   - ../../sources/blogs/nvidia_develop_humanoid_robot_policies_isaac_gr00t.md
@@ -123,7 +125,7 @@ NVIDIA 与 [具身智能研究室](https://mp.weixin.qq.com/s/Y2mlKtd-dGGdA33Sx_
 | 动作头 | flow-matching **DiT**；`action_horizon` 40；state/action 维 132 |
 | 动作空间 | **相对 EEF delta**（跨人/机 embodiment 共享，利于 EgoScale 人类视频预训练） |
 | 许可 | 代码 Apache 2.0；权重 NVIDIA Open Model License |
-| 历史分支 | [N1.6](https://github.com/NVIDIA/Isaac-GR00T/tree/n1d6) · [N1.5](https://github.com/NVIDIA/Isaac-GR00T/tree/n1d5) |
+| 历史分支 | [N1.6 固定版本](./paper-gr00t-n1-6.md) · [N1.5](https://github.com/NVIDIA/Isaac-GR00T/tree/n1d5) |
 
 相对 N1.6，N1.7 还强化：**多数据集 mixture 微调**、更广 benchmark 文档（RoboCasa、LIBERO、SimplerEnv、真机 G1）、**ONNX/TensorRT** 全链路导出，以及 server-client 推理硬化。
 
@@ -193,7 +195,7 @@ sequenceDiagram
 
 ## 局限与风险
 
-- **版本漂移：** 仓库 `main` 已是 N1.7，N1/N1.5 的行为只能从 `n1d5`、`n1d6` 分支或论文核对；本页的 N1.7 数值来自 README 与默认配置，**不等于**已复现的评测结论（README 也提示 5–6% 运行间方差）。
+- **版本漂移：** 仓库 `main` 已是 N1.7，N1/N1.5/N1.6 行为须分别从固定发布版本或原始技术资料核对；本页的 N1.7 数值来自 README 与默认配置，**不等于**已复现的评测结论（README 也提示 5–6% 运行间方差）。
 - **门控依赖：** Cosmos-Reason2-2B 为 gated 模型，离线/受限网络环境需提前准备权重。
 - **平台环境脆弱：** README 记录了 FFmpeg 8 与 `torchcodec` 不兼容、CUDA 13 需要 Triton 补丁、GB300 (sm_103) 上 `torch.compile` 不可用等已知问题。
 - **N1.7 的 20K 小时 EgoScale 人类视频与博客「32K/8K 小时」口径来自官方描述，我们未获取其数据集做核验。**（推测：具体混合比例未在 README 披露）
@@ -206,6 +208,8 @@ sequenceDiagram
 4. **WBC 与 VLA 仍分层验证** — 桌面短视界任务可能只需 AGILE WBC；loco-manip 需 SONIC 栈与 latent 解码联调。
 
 ## 关联页面
+
+- [N1.6 版本技术页](./paper-gr00t-n1-6.md) — 区分内部 50×128 padding、具体 checkpoint 的有效 horizon 及非商业许可。
 
 - [移动操作](../tasks/loco-manipulation.md) — 从全身移动与物体操作的协调任务理解人形策略开发。
 - 论文 canonical：[paper-hrl-stack-34-gr00t-n1.md](../entities/paper-hrl-stack-34-gr00t-n1.md)  
