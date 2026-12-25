@@ -189,6 +189,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [SteerWBC](../wiki/entities/paper-steerwbc.md) — 核对六关键点 mask、世界系误差与 50Hz 执行；先验证浏览器模型接口，再区分仿真追踪与真机操作。
 - [SIMON](../wiki/entities/paper-simon-agentic-humanoid.md) — 用冻结全身跟踪器执行搬箱参考，按参考与执行的偏差区分站位、接触和运输失败，再修订动作程序。
 - [CoLM](../wiki/entities/paper-colm-humanoid.md) — 对物体姿态施加条件并以共享交互场跟踪参考；逐条训练策略，不是单一通用控制器。
 - [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md)

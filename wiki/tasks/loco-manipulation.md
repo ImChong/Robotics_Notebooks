@@ -390,6 +390,8 @@ flowchart TD
 
 ## 关联页面
 
+- [SteerWBC](../entities/paper-steerwbc.md)：可变稀疏关键点的全身控制执行层；同一仿真上层策略的控制器对照，以及依赖外部动捕的真实 G1 三任务。
+
 - [Emelia](../entities/paper-emelia.md)：以过程筛选、闭环跟踪与 DAgger 扩展目标条件移动操作。
 
 - [WholeDex](../entities/paper-wholedex.md)：以抓取几何组合人体视频动作与目标物体，生成离线参考后另训跟踪策略。
