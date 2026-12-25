@@ -10,7 +10,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-12-11
+updated: 2026-12-25
 arxiv: '2410.24164'
 code: https://github.com/Physical-Intelligence/openpi
 code_scope: "openpi 中的 π₀ 模型族与推理/微调配置（如 pi0_base、pi0_aloha_sim、Pi0.sample_actions）"
@@ -88,7 +88,7 @@ venue: RSS 2025
 | **机构** | 物理智能（Physical Intelligence） |
 | **骨干** | 预训练 VLM（PaliGemma 类） |
 | **动作** | Flow Matching Action Expert |
-| **频率** | 约 50 Hz 控制 |
+| **频率** | 动作执行 20 Hz（UR5e/Franka）或 50 Hz（其他）；模型重规划分别每 0.8 s / 0.5 s，非 50Hz 推理 |
 | **开源** | **已开源** [Physical-Intelligence/openpi](https://github.com/Physical-Intelligence/openpi) |
 
 ## 流程总览
@@ -237,6 +237,10 @@ sequenceDiagram
     P-->>I: popleft 一个动作
     I->>I: postprocessor（反归一化，相对动作则转回绝对）
 ```
+
+### 官方源码版本补充（2026-12-25）
+
+复核 commit `215abfb217dbac7d5f1273282331b9b1866c0479` 的 `src/openpi/models/pi0.py`、`pi0_config.py` 与 `src/openpi/training/config.py`。默认 Pi0Config 为 action_dim=32（源码默认的补齐维度，不等于实际机器人自由度；论文 V-A 的最大统一动作/状态维度是 18）、action_horizon=50、max_token_len=48（π₀ 分支）；`compute_loss` 取 Beta(1.5,1) 时间，噪声插值 tε+(1−t)A，目标 ε−A；`sample_actions` 每次先编码 prefix 缓存 K/V，再由 suffix 执行欧拉迭代，dt 为 −1/num_steps、从 t=1 回到 0。时间是论文反向约定，符号和积分方向必须一起变换。配置已包含 π₀ 的 LIBERO、ALOHA 仿真微调入口，不能将后续 π₀.₅ 的特定收益归到原论文。论文附录 D/Table I 的 RTX 4090 三相机延迟为图像编码 14 ms + 观测前向 32 ms + 十步动作前向 27 ms = 板载 73 ms；异机网络 +13 ms = 86 ms。原论文机器人每 16 个（20 Hz）或 25 个（50 Hz）动作重新生成 chunk，未采用 temporal ensembling；动作输出频率不等于重规划频率。未运行训练或模型推理。
 
 ## 工程实践
 

@@ -63,3 +63,9 @@ SayCan 将大语言模型的任务语义评分 $p(\ell_\pi \mid i, \text{history
 - 项目官网（本地归档源）：`saycan.html`（<https://say-can.github.io/>）
 - 开源桌面版仓库：<https://github.com/google-research/google-research/tree/master/saycan>
 - 数据集 v0：<https://github.com/say-can/say-can.github.io/tree/main/data>
+
+## 2026-12-25 再收录复核
+
+- 已有正文及 Appendix A–E.6 全文阅读档案，不新建论文实体；本次重新取得 34 页 arXiv PDF 并以原有完整阅读档案校对开源边界。
+- 官方 `saycan/README.md`（blob `92eaf6001ac0226aa180c46aa7348f1db64f25ea`）明确为 tabletop self-contained 实现；读取 `SayCan-Robot-Pick-Place.ipynb`（blob `738afce79b1d941a29abea41164438ea11cba82c`）关键代码单元 37、41、44、45、51、55。Runner 单元 51 在循环前调用 `vild`、`affordance_scoring`，选候选技能用 exp(logprob) × affordance 后按最大项追加 prompt，最多五步；done=0.2、物体存在性规则 0/1，规划完成后才用 `run_cliport` 执行。单元 55 为自由生成对照，不是同一加权流程。
+- 这不是论文真机逐步更新价值估计的原始全栈；不能以 Notebook 是否可运行替代论文结果验证。本次未执行 Colab。

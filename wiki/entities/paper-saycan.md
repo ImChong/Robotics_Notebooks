@@ -3,7 +3,7 @@ type: entity
 project_id: google-saycan
 tags: [paper, llm, planning, manipulation, google, robotics, affordance, language]
 status: complete
-updated: 2026-11-16
+updated: 2026-12-25
 arxiv: "2204.01691"
 code: https://github.com/google-research/google-research/tree/master/saycan
 project: https://say-can.github.io/
@@ -136,7 +136,37 @@ $$
 
 ## 源码运行时序图
 
-**不适用（无独立可运行真机全栈官方仓库；`google-research/tree/master/saycan` 仅为基于 CLIPort + ViLD + GPT-3 的桌面仿真 Colab 示例，真机移动操作栈依赖内部技能库与未公开权重）。**
+真机全栈未开放。公开的 [桌面仿真 Notebook](https://github.com/google-research/google-research/blob/master/saycan/SayCan-Robot-Pick-Place.ipynb) 可独立说明实际调用链（文件 blob SHA `738afce79b1d941a29abea41164438ea11cba82c`，2026-12-25 静态复核）。
+
+```mermaid
+sequenceDiagram
+  participant N as Notebook Runner
+  participant V as ViLD
+  participant A as affordance_scoring
+  participant L as gpt3_scoring
+  participant C as run_cliport
+  participant E as PyBullet Env
+  N->>V: vild(image_path, categories)
+  V-->>N: found_objects
+  N->>A: make_options 与 found_objects
+  A-->>N: 固定 0/1 与 done=0.2
+  loop 最多五项，或选择 done
+    N->>L: 对候选技能求 token logprob
+    L-->>N: llm_scores
+    N->>N: exp(logprob) 乘 affordance 并选最大项
+    N->>N: 追加 prompt 历史
+  end
+  opt only_plan 为 false
+    loop 已规划的各技能
+      N->>C: run_cliport(obs, nlp_step)
+      C->>E: env.step(act)
+      E-->>C: obs
+      C-->>N: 更新观测
+    end
+  end
+```
+
+**重要区别：** Notebook 的 Runner 仅在规划前检测物体、计算一次 affordance，再固定这些分数逐项规划，最后执行；并非论文 Algorithm 1 的每技能执行后评价新状态。Notebook 的终止分数 0.2 也不同于真机论文的 0.1。未重新运行 Colab、未验证旧版 API 或依赖能否安装。
 
 ## 关联页面
 
