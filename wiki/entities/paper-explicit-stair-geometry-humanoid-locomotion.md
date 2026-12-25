@@ -25,6 +25,7 @@ related:
   - ./isaac-gym-isaac-lab.md
   - ./unitree-g1.md
   - ./paper-faststair-humanoid-stair-ascent.md
+  - ./paper-aimp.md
   - ./paper-e-sds-environment-aware-humanoid-locomotion-rl.md
   - ./paper-amp-survey-08-more.md
 sources:
@@ -158,6 +159,8 @@ flowchart TB
 6. **选型边界** — 聚焦楼梯类结构化地形；与 FastStair（规划落点 + 高速）正交，暂无官方代码仓。
 
 ## 关联页面
+
+- [AI-MP](./paper-aimp.md) — 直接利用局部高程图和可调循环基元上/下楼，在 G1 七种风格 41/42 跨越成功。
 
 - [楼梯与障碍感知运动](../tasks/stair-obstacle-perceptive-locomotion.md) — 将显式踢面高度、踏面深度与楼梯航向条件化放到楼梯策略中比较。
 - [Locomotion（运动任务）](../tasks/locomotion.md) — 楼梯与地形适应任务总览

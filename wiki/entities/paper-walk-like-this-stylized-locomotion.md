@@ -11,6 +11,7 @@ related:
   - ../methods/diffusion-motion-generation.md
   - ../methods/reinforcement-learning.md
   - ./paper-humble-human-motion-driven-behavior.md
+  - ./paper-aimp.md
 original:
   - ../../sources/papers/walk_like_this_corl2026.md
 sources:
@@ -103,6 +104,8 @@ flowchart LR
 实验的机载 Thor 扩散推理约 11 ms，命令到运动输出约 17 ms，两口径不同。强方向相关风格必须与摇杆速度匹配；若参考根轨迹和人工命令冲突，作者优先满足命令。
 
 ## 关联页面
+
+- [AI-MP](./paper-aimp.md) — 12个固定循环基元，通过可变播放速率和关节残差控制多风格及楼梯地形，无扩散生成器。
 
 - [类人机器人运动](../tasks/humanoid-locomotion.md) — 任务与控制路线
 - [扩散式运动生成](../methods/diffusion-motion-generation.md) — 生成运动模型的机制与应用

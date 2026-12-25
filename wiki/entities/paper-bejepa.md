@@ -9,6 +9,7 @@ project: https://ylyem9x.github.io/BeJEPA-project/
 summary: "BeJEPA 用 Dynamic 一步物理预测与 Successor 长期行为摘要共同训练世界锚定的人形控制表征，在 G1 上实现姿态、位置和朝向联合控制。"
 related:
   - ./paper-bfm-zero.md
+  - ./paper-latentbfm.md
   - ./paper-behavior-foundation-model-humanoid.md
   - ../concepts/behavior-foundation-model.md
   - ../concepts/whole-body-control.md
@@ -138,6 +139,8 @@ sequenceDiagram
 - 项目页本次无法读取，代码开放状态留待核验；归档记录见[项目页来源](../../sources/sites/bejepa-project-page.md)。
 
 ## 关联页面
+
+- [LatentBFM](./paper-latentbfm.md) — 双路跨编码折扣特征预测，区别于 BeJEPA 的一步动态预测和 successor 预测分工。
 
 - [BFM-Zero](./paper-bfm-zero.md) — 无监督强化学习的人形行为基础模型对照。
 - [Behavior Foundation Model](../concepts/behavior-foundation-model.md) — 行为基础模型的概念与方法谱系。
