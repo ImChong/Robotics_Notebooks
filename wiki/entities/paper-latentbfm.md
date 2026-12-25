@@ -10,6 +10,8 @@ original:
 related:
   - ./paper-bfm-zero.md
   - ./paper-bejepa.md
+  - ../methods/whole-body-motion-tracking.md
+  - ../tasks/humanoid-locomotion.md
 summary: "LatentBFM 用本体感知与特权全身状态的双路 TD-JEPA、共享参考二阶矩与平滑奖励读出统一冻结人形控制器的姿态、跟踪、奖励提示。"
 ---
 
@@ -89,7 +91,18 @@ flowchart TD
 - 42 技能平均奖励是归一化标量而非百分比成功率；官方 WR10 不等同 UFO 的 FB-OLS。没有证明跨机器人通用或训练耗时。
 - 截至 2026-12-25 未发现本项目公开代码、权重、训练数据或官方项目页；论文参考的 UFO 仓库及检查点属基线。未独立复现。
 
+## 与其他方法对比
+
+与 BFM-Zero 的强正交 FB-CPR 不同，LatentBFM 学习各向异性的潜预测表征并保留同一参考矩阵读出；对比 BeJEPA 的 Dynamic/Successor 分支，LatentBFM 两个分支各预测另一编码器的未来折扣特征。
+
+## 结论
+
+在相同约 1.92 亿环境步、不同训练动作数量的条件下，双路 TD-JEPA 和对齐读出改善多项控制指标；真机结果支持冻结控制器部署，但并不证明跨本体或感知地形泛化。
+
 ## 关联页面
+
+- [人形全身动作跟踪](../methods/whole-body-motion-tracking.md)：8 帧前瞻的提示与本体历史构成跟踪闭环。
+- [人形机器人移动](../tasks/humanoid-locomotion.md)：奖励提示支持速度追踪和姿态组合；无视觉地形感知。
 
 - [BFM-Zero](./paper-bfm-zero.md)：FB-CPR 与提示式行为基座。
 - [BeJEPA](./paper-bejepa.md)：一步动态预测结合 successor 预测，强调世界锚定目标，而 LatentBFM 两路跨编码未来折扣特征与参考度量。

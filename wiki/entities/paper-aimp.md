@@ -12,6 +12,8 @@ original:
 related:
   - ./paper-walk-like-this-stylized-locomotion.md
   - ./paper-explicit-stair-geometry-humanoid-locomotion.md
+  - ../tasks/humanoid-locomotion.md
+  - ../tasks/stair-obstacle-perceptive-locomotion.md
 summary: "AI-MP 从12段共43秒的平地单速度循环动作学习可变播放率和关节残差，适应速度与地形；G1真机七风格楼梯41/42跨越成功。"
 ---
 
@@ -89,7 +91,18 @@ G1 使用机载 LiDAR、DLIO 位姿与在线高程地图。户外五级 0.15m �
 - 真机依赖 odometry/高程图；地形边缘模糊、夸张摆腿弧、跳阶及速度折损仍是问题。不得把仿真 99.8% 当真机成功率。
 - 截至 2026-12-25 官网只列论文、演示与视频，无训练/部署代码、模型权重或原始 12 片段下载链接；未独立复现。
 
+## 与其他方法对比
+
+相比固定时序 DeepMimic，AI-MP 通过播放速率拓展速度范围；对比逐风格判别器或生成式动作先验，其风格库固定、不能直接接纳新风格，但只需单速度示例而不需额外生成网络。
+
+## 结论
+
+可变节奏和残差将循环示范从固定回放扩展到速度与地形控制；真实楼梯 41/42 跨越并不消除感知失败、跳阶和安全边界。
+
 ## 关联页面
+
+- [人形机器人移动](../tasks/humanoid-locomotion.md)：在速度、航向、周期风格控制任务中评估步频与步幅。
+- [楼梯与障碍感知移动](../tasks/stair-obstacle-perceptive-locomotion.md)：以局部高程图调整步态，仿真与真实楼梯的几何和速度命令不同。
 
 - [Walk Like This](./paper-walk-like-this-stylized-locomotion.md)：示例风格编码+自回归扩散+跟踪器，与 AI-MP 固定循环基元和单阶段残差控制对照。
 - [显式楼梯几何条件化](./paper-explicit-stair-geometry-humanoid-locomotion.md)：从点云预测楼梯几何参数，区别于 AI-MP 使用局部高程采样。
