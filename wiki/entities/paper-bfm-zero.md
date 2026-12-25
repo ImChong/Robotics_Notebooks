@@ -26,6 +26,7 @@ related:
   - ../comparisons/fb-bfm-zero-intact-mimic-vla-task-space.md
   - ./paper-p-bfm.md
   - ./paper-bejepa.md
+  - ./paper-latentbfm.md
 sources:
   - ../../sources/papers/humanoid_rl_stack_19_bfm_zero_a_promptable_behavioral_foundation_mode.md
   - ../../sources/papers/humanoid_rl_stack_42_catalog.md
@@ -170,6 +171,8 @@ sequenceDiagram
 5. **量化读原文** — 本页评测节未抄表；benchmark / 消融 / 真机数字以 PDF 与项目页为准，勿把参考分布内泛化外推到任意接触条件。
 
 ## 关联页面
+
+- [LatentBFM](./paper-latentbfm.md) — 在 FB-CPR 类在线预训练中改用双路 TD-JEPA 与共享参考度量，统一姿态、跟踪、奖励提示。
 
 - [策略优化](../methods/policy-optimization.md) — 延伸阅读，了解策略学习的优化目标。
 - [强化学习](../methods/reinforcement-learning.md) — 延伸阅读，了解基于奖励的策略训练。
