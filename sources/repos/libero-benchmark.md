@@ -38,3 +38,7 @@
 - [robosuite 仿真环境实体](../../wiki/entities/robosuite.md)
 - [robosuite 论文实体](../../wiki/entities/robosuite.md)
 - [论文原始来源归档](../papers/rcl_awesome_wam_2306_03310_libero-benchmarking-knowledge-transfer-f.md)
+
+## 2026-12-25 源码复核
+
+静态读取官方 commit `8f1084e3132a39270c3a13ebe37270a43ece2a01` 的 README、`libero/libero/benchmark/__init__.py`、`libero/lifelong/main.py` 与 `metric.py`。任务序列/初态由 benchmark 注册类及 task_order 控制；训练入口依次加载演示，设置任务语言嵌入，顺序学习并评测已见任务；并行评测载入固定初始状态并以累计 done 计成功。仓库 README 的代码许可 MIT、数据 CC BY 4.0；未运行训练或评测。

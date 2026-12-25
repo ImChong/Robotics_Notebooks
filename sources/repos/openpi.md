@@ -63,3 +63,7 @@
 - **时间方向：** `compute_loss` 使用 `x_t=t*noise+(1-t)*actions`、`u_t=noise-actions`；`sample_actions` 从 t=1 以负 dt 积分至 0。图像语言 prefix 的 KV 缓存一次，state 位于 suffix。
 - **权重：** README 列出 `gs://openpi-assets/checkpoints/pi0_base` 及 ALOHA/DROID 专家；完整自采预训练数据未全部公开。
 - **显存估计：** README 为推理 >8 GB、LoRA >22.5 GB、全参 >70 GB；不等于本次实测。
+
+## 2026-12-25 π₀ 代码核对
+
+当前 Git HEAD `215abfb217dbac7d5f1273282331b9b1866c0479`。读取 README、`src/openpi/models/pi0.py`（compute_loss/sample_actions）、`pi0_config.py`、`src/openpi/training/config.py`。π₀ 默认动作维 32、horizon 50、token 长 48，`compute_loss` 用 tε+(1−t)A 与 ε−A，`sample_actions` 用 prefix KV 缓存与负 dt 从 t=1 积分到 0。实际维度须依据数据/机器人适配 transform。训练配置含 `pi0_libero`、`pi0_libero_low_mem_finetune`、`pi0_aloha_sim`。未执行训练或推理。
