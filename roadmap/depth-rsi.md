@@ -256,6 +256,7 @@ flowchart LR
 - [RoboEvo²](../wiki/entities/paper-roboevo2-2611-34675.md) — 一起演化上层训练与执行 harness 和下层策略，作为只改提示或仅写入记忆的对照。
 - [Agnes Harness 系统与 RSI 技术报告](../wiki/entities/paper-agnes-harness-rsi-technical-report.md) — 账本主权、双系统及仅配置级 Playbook RSI；sealed twin-simulation 和人工门控，不可当真机证据。
 - [Agnes Sys1 1.0 决策模型技术报告](../wiki/entities/paper-agnes-sys1-decision-model-technical-report.md) — 区分结构化决策概率与待验证的 TTT 计划，不把它当权重级 RSI 的已测成果。
+- [Boris Cherny 年初 13 条实践](../wiki/entities/article-boris-cherny-claude-code-workflow-2026-01.md) → [年末 12 条实践](../wiki/entities/article-boris-cherny-claude-code-workflow-2026-12.md) — 人工多会话协调到云端项目编排、例行维护与端到端验收的个人经验对照；不是递归改进模型的实验。
 - [Claude Code 动态多 Agent 工作流](../wiki/methods/claude-code-dynamic-workflows.md) — `agent()`、`parallel()`、`pipeline()` 组成面向特定任务的 harness；注意它是**按任务动态构建工作流**，并非自证可持续改进。
 - [Darwin Gödel Machine（DGM）](../wiki/entities/paper-darwin-godel-machine.md) — 冻结基础模型外层的自修改编码 Agent；开放式档案保留过渡分支，区分 50 题和全量 Polyglot 成绩
 - [Huxley-Gödel Machine（HGM）](../wiki/entities/paper-huxley-godel-machine.md) — 区分当前任务分与产生更强后代的谱系潜力，按单节点证据分配评测（连接 DGM 与 MGM 的谱系中间环）
