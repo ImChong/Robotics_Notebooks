@@ -108,5 +108,5 @@ sequenceDiagram
 
 ## 推荐继续阅读
 
-- [作者 2009 原文缓存入口](https://ai.stanford.edu/~mquigley/papers/icra2009-ros.pdf#page=1)（直连 404）
+- [Stanford 作者 2009 原文 PDF](https://ai.stanford.edu/~ang/papers/icraoss09-ROS.pdf)（已下载与通读）
 - [ROS Noetic 教程代码](https://github.com/ros/ros_tutorials/tree/noetic-devel)

@@ -3,11 +3,11 @@
 - **类型：** 论文（ICRA Workshop on Open Source Software，2009）
 - **作者：** Morgan Quigley、Brian Gerkey、Ken Conley、Josh Faust、Tully Foote、Jeremy Leibs、Eric Berger、Rob Wheeler、Andrew Ng
 - **机构：** Stanford University、Willow Garage、University of Southern California
-- **作者原文：** <https://ai.stanford.edu/~mquigley/papers/icra2009-ros.pdf#page=1>
+- **作者原文：** <https://ai.stanford.edu/~ang/papers/icraoss09-ROS.pdf>
 - **历史代码：** 论文 §IV-D 记录 SourceForge 当时的 ROS 与 Personal Robots 两库；现存 [ros/ros_comm](https://github.com/ros/ros_comm) 与 [ros/ros_tutorials](https://github.com/ros/ros_tutorials) 是后时代码快照，不能当作 2009 年 commit。
 - **核对日期：** 2026-12-25
 - **通读：** 已完成
-- **核对范围：** Stanford 作者原始 PDF 直连 404，搜索缓存以 application/pdf 返回同一 URL 的 175 行全文，读到标题、§I–V、图示、致谢及引用 [1–10]；Willow Garage PDF 镜像 503。核读官方 noetic-devel 的 `roscpp_tutorials/talker/talker.cpp`（blob f0899ac0dffd16eac09d2961de436b22d14d5468）、ROS1 ros_comm 的公开只读归档状态；未执行 ROS 现成程序。
+- **核对范围：** Andrew Ng 的 Stanford 作者主页 PDF 下载成功，5 页（标题、§I–V、全部图示、致谢及引用 [1–10]）；Quigley 作者旧路径直连 404 但搜索缓存全文175行与可下载作者副本吻合，Willow Garage 镜像 503。核读官方 noetic-devel 的 `roscpp_tutorials/talker/talker.cpp`（blob f0899ac0dffd16eac09d2961de436b22d14d5468）、ROS1 ros_comm 的公开只读归档状态；未执行 ROS 现成程序。
 
 ## 核心内容
 
