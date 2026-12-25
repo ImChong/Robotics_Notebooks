@@ -20,3 +20,7 @@ JAX [models/rt1_inference_example.py](https://github.com/google-deepmind/open_x_
 - **policy.action：** 复制观测、删除不支持的文本键（若存在）、`tf.image.resize` 为 300×300 并归一化、拆分 JAX RNG、JIT 调用 `_run_action_inference`；后者创建零动作 token、添加 batch 维度，`rt1.RT1.apply` 得 logits，softmax/argmax 后 `rt1.detokenize_action`；设备取回并修正不合法的终止标记后返回动作字典。
 - **注意：** 示例明确是**合成观测的离线推理**。不能据此断言全量训练代码、RT-2-X 55B 权重或真机闭环驱动已公开。不同源数据的原始许可和引用条件仍需单独核验。
 - 对照论文：[v9 一手归档](../papers/open-x-embodiment-arxiv-2310-08864-v9.md)。
+
+## 2026-12-25 追加源码审计
+
+- **2026-12-25 补充复核：** 官方仓库 [4189cffa](https://github.com/google-deepmind/open_x_embodiment/tree/4189cffa9e837eb183fb0f6ab08d94d8430ec3fe) README、`models/rt1_inference_example.py`、`models/rt1.py`；示例构造 11 tokens/512 vocab，含底盘槽位；论文 8×256 是独立描述口径。未加载 checkpoint。

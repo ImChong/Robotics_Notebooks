@@ -6,7 +6,7 @@ arxiv: "2310.08864"
 code: https://github.com/google-deepmind/open_x_embodiment
 tags: ["paper", "dataset", "cross-embodiment", "vla", "rt-x", "hmi-papers", "google-deepmind", "stanford"]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-25
 venue: "ICRA 2024 · arXiv v9（2025-05-14）· HMI P055"
 summary: "Open X-Embodiment 整合 60 个数据集、22 种机器人本体与 100 万+ 轨迹；RT-1-X / RT-2-X 用 9 种机械臂的训练混合数据验证跨本体正迁移，但不等于解决跨机器人动作/动力学对齐。"
 original:
@@ -115,6 +115,11 @@ flowchart TD
 2. 下载官方 **RT-1-X JAX checkpoint**（仓库 README 给出 `gsutil` 命令）；使用 `models/rt1_inference_example.py --checkpoint_path=...` 运行离线推理示例，具体依赖按官方代码环境安装。
 3. 对比观测键（`image`、`natural_language_embedding`）、图像历史长度（15）、尺寸（300×300）、行动离散码/反归一化范围（示例 `world_vector_range=(-2.0, 2.0)`）。
 4. 真机使用前必须独立验证各本体动作坐标系、单位、绝对/相对语义、频率及保护逻辑；**官方示例没有提供电机/机械臂驱动接口**。
+
+### 公开 checkpoint 的动作接口与论文口径区别（2026-12-25 复核）
+在 [JAX 示例固定版本](https://github.com/google-deepmind/open_x_embodiment/blob/4189cffa9e837eb183fb0f6ab08d94d8430ec3fe/models/rt1_inference_example.py) 中，输入是 15 帧 300×300 RGB 与对应的 15×512 预计算语言向量；实例化参数实际是 `num_action_tokens=11`、`vocab_size=512`、`layer_size=256`、`num_image_tokens=81`，与论文 §IV-B 描述的 8×256 概念接口不能混用。
+
+[解码器](https://github.com/google-deepmind/open_x_embodiment/blob/4189cffa9e837eb183fb0f6ab08d94d8430ec3fe/models/rt1.py) 的 token 切片（零基、左闭右开）为：0 终止类别（解码为三维 one-hot），1:4 平移、4:7 旋转增量、7:8 夹爪、8:9 底盘竖轴旋转、9:11 底盘平移。此配置允许保留底盘动作槽位，不代表论文验证过所有底盘或开放了完整真机驱动。映射、单位、限幅、命令周期仍须按部署 embodiment 校验。
 
 ## 源码运行时序图
 

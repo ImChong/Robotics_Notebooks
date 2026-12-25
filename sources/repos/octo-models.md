@@ -29,3 +29,7 @@
 
 - [Octo 论文实体](../../wiki/entities/paper-octo.md)
 - [Octo 方法页](../../wiki/entities/paper-octo.md)
+
+## 2026-12-25 追加源码审计
+
+- **2026-12-25 补充复核：** 同一提交 241fb351，重新核查 README、`octo_model.py`、`action_heads.py`、`02_finetune_new_observation_action.py`。`sample_actions` 的输出形状为 `(*sample_shape,B,H,A)`；可选 NORMAL/BOUNDS 反归一化由数据统计量及 mask 决定。未加载 checkpoint。

@@ -10,9 +10,11 @@ tags:
 status: complete
 original:
   - ../../sources/papers/act_arxiv_2304_13705.md
-updated: 2026-11-05
+  - ../../sources/repos/act-aloha.md
+updated: 2026-12-25
 arxiv: "2304.13705"
 code: https://github.com/tonyzhaozh/act
+project: https://tonyzhaozh.github.io/aloha/
 related:
   - ../methods/action-chunking.md
   - ../concepts/receding-horizon-policy-execution.md
@@ -32,7 +34,7 @@ summary: "ACT（arXiv:2304.13705，Stanford）：CVAE + Transformer 预测动作
 
 # ACT：低成本硬件上的动作块 Transformer
 
-**ACT**（*Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware*，[arXiv:2304.13705](https://arxiv.org/abs/2304.13705)，[代码](https://github.com/tonyzhaozh/act)）由 **斯坦福大学** 提出：用 **CVAE + Transformer** 一次预测未来 **K** 步动作，在整套成本 **低于 $20k** 的 ALOHA 双臂上做精细操作。机制页见 [action-chunking](../methods/action-chunking.md)。
+**ACT**（*Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware*，[arXiv:2304.13705](https://arxiv.org/abs/2304.13705)，[代码](https://github.com/tonyzhaozh/act)）由 **Stanford、UC Berkeley、Meta** 作者共同提出：用 **CVAE + Transformer** 一次预测未来 **K** 步动作，在整套成本 **低于 $20k** 的 ALOHA 双臂上做精细操作。机制页见 [action-chunking](../methods/action-chunking.md)。
 
 ## 一句话定义
 
@@ -58,7 +60,7 @@ summary: "ACT（arXiv:2304.13705，Stanford）：CVAE + Transformer 预测动作
 
 | 项 | 内容 |
 |----|------|
-| **机构** | 斯坦福大学 |
+| **机构** | Stanford、UC Berkeley、Meta |
 | **硬件** | ALOHA 低成本双臂 |
 | **结构** | 多视角视觉编码 + CVAE + Transformer 解码 |
 | **控制** | chunk 预测 + 时间集成 |
@@ -85,9 +87,15 @@ flowchart LR
 
 原论文的 ALOHA 使用四个相机和两条随动臂，训练时记录 50 Hz 遥操作数据；ACT 学习未来动作块，推理用 z=0 并在同一控制时刻重叠多个 chunk 做指数加权平均。不要把 temporal ensembling 简化为固定 5 Hz 推理，也不要将图 1 的整套硬件成本误写为 $2k。
 
+### 原版训练和真机部署接口
+论文附录 B/C：四路 RGB 图像为 480×640、30 fps，相机时间采样和 50 Hz 动作时钟不可等同；14 维关节位置和 14 维动作均为两臂各六关节加夹爪。附录 D Table III 配方：学习率 1e-5、batch 8、编码层 4、配置解码层 7、hidden 512、FF 3200、8 heads、K=100、KL 权重 10（源码取 Transformer 返回值的第一个输出，须按实际版本核对）。输入专家动作带 padding mask，L1 按有效位置掩码（论文 Algorithm 1 伪代码写 MSE，但 §IV-C 及公开代码明确为 L1）；推理使用先验均值零向量而非随机采样。50 Hz 下 K=100 对应 2 秒预测窗口，并不意味着必需开环执行 2 秒。
+独立 ALOHA 硬件仓库有 `aloha_scripts/real_env.py`、`record_episodes.py`、`constants.py`，`DT=0.02`，四路相机名 high/low/left_wrist/right_wrist；原版环境依赖 ROS1，不能默认假设 ROS2 Humble。真机首次运行前检查驱动、标定、关节/夹爪尺度及保护逻辑。
+
+论文 §V-B 的真机数据为绝大多数任务 50 条、Thread Velcro 100 条，每条 8–14 s；10–20 min 是累计有效示范，不含复位与失败采集，实际人工采集约 30–60 min。§IV-C 报告每任务约 80M 参数、RTX 2080 Ti 约 5 小时训练、约 10 ms 单次推理，均非当前硬件实测。
+
 ## 评测
 
-- 原论文包含两项模拟任务、六项 ALOHA 真机任务；真实 Slide Ziploc / Slot Battery 的成功率分别为 88% / 96%，其他真机任务的局部成功率应按 Table II 分步阅读。
+- 原论文包含两项模拟任务、六项 ALOHA 真机任务；Table I 模拟最终成功率：scripted / human 数据 Transfer Cube 86% / 50%、Insertion 32% / 20%；真机 Slide Ziploc、Slot Battery 最终成功率分别 88%、96%。Table II 还给出 Open Cup 84%、Thread Velcro 20%、Prep Tape 64%、Put On Shoe 92%（每个真机任务 25 次、一个训练 seed；为末列阶段指标）；各子阶段分数不可混为最终成功率。
 - 精细双臂任务上相对逐步 BC 更稳。
 - chunk 长度与时间集成是主超参。
 - 表以 [原文](https://arxiv.org/abs/2304.13705) 为准。
@@ -96,7 +104,7 @@ flowchart LR
 
 **入门模仿学习优先 ACT + ALOHA 路线：先跑通 chunk，再换扩散或 VLA 头。**
 
-- 推理频率可以从控制频率里解耦
+- 不采用 TE 时策略查询频率可与控制频率解耦；原版 TE 每个控制步查询策略
 - 双手必须联合建模，不要两只胳膊各训一个策略
 - 时间集成减抖，但 **TE ≠ Diffusion Policy 式 receding horizon**（见 [滚动预测执行](../concepts/receding-horizon-policy-execution.md)）
 - 后续 VLA 的 chunk 多从此处工程化
@@ -104,22 +112,29 @@ flowchart LR
 
 ## 源码运行时序图
 
-> 下图是官方仓库 `tonyzhaozh/act` 的**粗粒度示意**（未逐函数对照官方源码，仅表示使用顺序）；LeRobot 版的函数级时序图见下一小节。
+原版函数级链对照 [imitate_episodes.py](https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/imitate_episodes.py)、[policy.py](https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/policy.py)、[detr_vae.py](https://github.com/tonyzhaozh/act/blob/742c753c0d4a5d87076c8f69e5628c79a8cc5488/detr/models/detr_vae.py) 及独立 [ALOHA ROS1 真机仓库](https://github.com/tonyzhaozh/aloha/tree/06369f03cd8e0a47e16d3a90167853fd33af7557)。未进行硬件运行。
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Dev as 开发者
-    participant Repo as tonyzhaozh/act
-    participant Demo as ALOHA 示范
-    participant ACT as CVAE-Transformer
-    participant Robot as 双臂
-    Dev->>Repo: clone + 依赖
-    Dev->>Demo: 加载遥操作数据
-    Dev->>ACT: 训练或加载策略
-    ACT->>Robot: chunk + 时间集成
-    Robot-->>Dev: 任务完成情况
+    actor CLI as imitate_episodes
+    participant ACT as ACTPolicy / DETRVAE
+    participant Env as ALOHA RealEnv
+    CLI->>ACT: train_bc 传入 qpos、图像、动作块和 padding
+    ACT->>ACT: CVAE posterior 采样 + masked L1 + beta KL
+    CLI->>ACT: eval_bc 加载 checkpoint 及 dataset_stats
+    loop 每控制步（DT=0.02）
+        Env-->>CLI: qpos + 四路相机观测
+        opt 到达 query_frequency 或 temporal_agg
+            CLI->>ACT: 标准化 qpos + 图像，不传目标动作
+            ACT-->>CLI: z=0 的预测动作块
+        end
+        CLI->>CLI: 选取同刻预测或指数加权，反标准化
+        CLI->>Env: step(action)
+    end
 ```
+
+默认 query_frequency 等于 chunk 长度；启用 temporal_agg 后为 1，即每控制步推理一个重叠 chunk，再对同一时刻预测加权。原代码用全动作分量非零判断 prediction slot 已填充，这有可能误丢含合法归一化零值的预测；候选按旧到新排列，权重为 `exp(-0.01*i)`，因此不是最新预测权重最大。部署复现应核对具体实现而不是通用化改写。
 
 ### LeRobot 版（固定提交 9e5ee98）函数级时序图
 

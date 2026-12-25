@@ -10,7 +10,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-11-22
+updated: 2026-12-25
 project_id: diffusion-policy
 project: https://diffusion-policy.cs.columbia.edu/
 arxiv: '2303.04137'
@@ -122,11 +122,16 @@ flowchart LR
 
 基于 `arXiv:2303.04137v5` 全文核对结果，核心实证结论如下（完整实验表见原文与[论文来源归档](../../sources/papers/diffusion_policy_arxiv_2303_04137.md)）：
 
-- **跨基准综合提升：** 在涵盖 Robomimic、Push-T、Block-Push 与 Franka Kitchen 的 **15 项仿真与真机任务**对比中，Diffusion Policy 相比此前最强行为克隆基线（LSTM-GMM、IBC、BET）取得了平均 **46.9%** 的相对成功率提升（论文跨任务汇总口径，并非每个任务均提升 46.9 个百分点）。
+- **跨基准综合提升：** 在涵盖 Robomimic、Push-T、Block-Push 与 Franka Kitchen 的 **15 项仿真任务**对比中，Diffusion Policy 相比此前最强行为克隆基线（LSTM-GMM、IBC、BET）取得了平均 **46.9%** 的相对成功率提升（论文跨任务汇总口径，并非每个任务均提升 46.9 个百分点）。
 - **位置控制与多峰优势：** 实验表明扩散模型在**绝对位置控制**（而非仅速度控制）上表现尤为稳健，且在 Push-T 与 Block-Push 等具有明显左右分支对称性的任务上能够保持模式覆盖而不会坍缩到障碍物碰撞均值。
 - **方法论与复核审计标注：**
   - **Robomimic 初始状态数量差异（正文 `§5.2` 脚注）：** 论文基准测试原计划采用 50 个随机初始状态，但因评测代码 bug 实际仅使用了 **22 个初始状态**；横比后续论文时必须注意这一初始化口径差异。
   - **DDIM 加速口径区分（`§3.4` vs `Appendix A.4`）：** `§3.4` 以 **100 训练步 / 10 DDIM 推理步**在 NVIDIA RTX 3080 上测得约 **0.1 s** 单次块推理耗时作为算力示例；而 `Appendix A.4` 及官方真机代码 `eval_real_robot.py` 实际配置为 **100 训练步 / 16 DDIM 推理步**，在 Push-T 真机（IoU 与成功率双判据）、杯具翻转（mug flipping）、酱料倾倒与涂抹（sauce pouring/spreading）等真机任务上验证闭环可用。
+
+### 实际执行窗口与延迟调度（2026-12-25 复核）
+[官方 CNN 图像策略](https://github.com/real-stanford/diffusion_policy/blob/5ba07ac6661db573af695b419a7947ecb704690f/diffusion_policy/policy/diffusion_unet_hybrid_image_policy.py) 的 `predict_action(obs_dict)` 归一化观测后调用采样，反归一化完整预测，再取 `start=To-1, end=start+n_action_steps`。返回字典的 `action_pred` 与 `action` 分别是完整预测和对齐后可执行动作，不能把前者直接全下发。论文附录 A 的常用配置 To=2、Ta=8、Tp=16，但 Block Push 与 Real Push-T 等存在专门设定；姿态速度控制用 3D axis-angle，位置控制用 6D 旋转表示。
+
+[真机脚本](https://github.com/real-stanford/diffusion_policy/blob/5ba07ac6661db573af695b419a7947ecb704690f/eval_real_robot.py) 的 CLI 默认 `--frequency=10` Hz、`--steps_per_inference=6`，设 16 DDIM 推理步。它根据最近观测时间戳生成动作时间戳，丢弃不足 0.01 s 预留的过期动作；若全部过期，则保留末动作并安排到下一个可执行时刻，随后进行工作空间 XY 限幅并调用 `env.exec_actions`。因此策略重规划频率、动作时钟、内部控制频率是不同概念；默认 10 Hz 动作时钟不能直接解释为每秒恰好 10 次去噪推理。
 
 ## 与其他工作对比
 
@@ -177,7 +182,7 @@ sequenceDiagram
     Dev->>Eval: eval.py 加载 ckpt 或 eval_real_robot.py 启动真机
     Eval->>Pol: predict_action(obs_dict) (真机固定 DDIM 16 步)
     Pol->>Pol: conditional_sample 从高斯噪声循环去噪 T_p 步
-    Pol-->>Eval: 返回 action_pred 截取前 T_a 步
+    Pol-->>Eval: action_pred 为整段预测，action 为可执行子段
     Eval->>Env: AsyncVectorEnv / SharedMemoryQueue 发送轨迹指令
 ```
 

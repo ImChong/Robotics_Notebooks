@@ -16,7 +16,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-11-26
+updated: 2026-12-25
 arxiv: '2405.12213'
 code: https://github.com/octo-models/octo
 project: https://octo-models.github.io/
@@ -146,6 +146,11 @@ sequenceDiagram
   - 论文 §III-C 的主配方是复用预训练初始化、更新整个策略（扩散目标）；仓库另提供冻结选项。官方 **ALOHA 仿真示例**改用 14 维动作、`H=50` 的 `L1ActionHead` 与低维本体 tokenizer，通过 `merge_weights` 复用可匹配参数。它不是论文双臂拆笔帽实验的 `H=64 / 执行 12 步` 配方。
   - 原文 6 个真实场景微调默认只需约 **100 条演示**、**50k 步**微调，在单张 **NVIDIA A5000（24GB）上耗时不足 5 小时**；Berkeley Bimanual 真机实验额外报告预测动作块长 64、执行前 12 步后再规划。
 - **推理延迟与条件选择：** 官方 README 在 RTX 4090 上报告的模型推理吞吐 `Octo-Base` 约 **13 it/s**、`Octo-Small` 约 **17 it/s**；扩散采样的 20 步仅作用于轻量 3 层 MLP 动作头（Transformer 仅前向 1 次），所报吞吐不含实际相机、通信和底层控制延迟，不能当作真机闭环频率。若任务对物体空间终点敏感且容易用图像示教，优先采用目标图像条件（论文 §IV-A 对所测 WidowX 任务报告目标图像优于语言条件）。
+
+### 当前官方 API 与数据配比（2026-12-25 复核）
+[OctoModel.sample_actions](https://github.com/octo-models/octo/blob/241fb3514b7c40957a86d869fecb7c7fc353f540/octo/model/octo_model.py) 接收 observation 字典、tasks、随机键，`timestep_pad_mask=False` 表示填充的历史步，返回形状 `(*sample_shape, batch_size, action_horizon, action_dim)`。主干执行一次，再调用绑定的动作 head。不给 `unnormalization_statistics` 时返回归一化动作；提供统计量则按 NORMAL（均值/标准差）或 BOUNDS（p01/p99 映射）反归一化，`mask` 决定哪些通道反归一化，并按有效动作维数截断。不能把不同本体的数据统计量交叉复用。
+
+论文附录 C Table III 的 Fractal、Kuka、Bridge 各占 17%，合计 51%，不是 25 个数据集均匀采样。附录 E 报告训练帧 shuffle buffer 从 20k 扩至 500k，并每条轨迹至多抽 100 步；在所测任务中 temporal ensembling 未优于滚动执行。附录 F 的 Berkeley Peg Insertion 为 5 Hz 末端 twist 策略、1000 Hz 底层阻抗跟踪，1.5 mm 配合公差；其频率不适用于所有 Octo 部署。
 
 ## 实验与评测
 
