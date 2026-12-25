@@ -163,6 +163,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [FastWhirl](../entities/paper-fastwhirl.md)：以电机相电流和编码器联合拟合手部系统，区分摩擦、驱动力及耦合拇指。
+
 - [ShadowMimic：冻结本体预测器做等效执行器辨识](../entities/paper-shadowmimic.md) — 用机载命令与本体日志拟合，不需要辨识时滚动模拟器；用留出闭环而不是一步拟合误差选模型。
 
 - [PINN 原论文](../entities/paper-raissi-pinn-2019.md) — 物理残差联合拟合连续场与未知参数；用作方法对照，不能代替机器人台架可辨识性验证。
