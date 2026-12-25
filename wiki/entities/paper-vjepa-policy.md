@@ -16,6 +16,7 @@ sources:
   - ../../sources/sites/vjepa-policy.md
 related:
   - ../methods/generative-world-models.md
+  - ../methods/vla.md
   - ../concepts/world-action-models.md
   - ./paper-vjepa2.md
 ---
@@ -113,6 +114,7 @@ release 分支含 scripts/train_vjepa_policy_fresh_packed48.sh、train_vjepa_pol
 
 ## 关联页面
 
+- [VLA：图像、语言、本体状态与动作生成接口](../methods/vla.md)
 - [generative-world-models](../methods/generative-world-models.md)
 - [world-action-models](../concepts/world-action-models.md)
 - [vjepa2](./paper-vjepa2.md)

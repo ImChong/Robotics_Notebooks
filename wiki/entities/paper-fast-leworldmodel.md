@@ -17,6 +17,7 @@ sources:
   - ../../sources/sites/fast-leworldmodel.md
 related:
   - ../methods/generative-world-models.md
+  - ../methods/model-based-rl.md
   - ../concepts/world-action-models.md
   - ./paper-lewm.md
 ---
@@ -113,6 +114,7 @@ Fast-LeWM 用因果动作前缀编码和共享锚点潜状态并行预测多个�
 
 ## 关联页面
 
+- [基于模型的强化学习（与本文无奖励 CEM 潜空间规划区分）](../methods/model-based-rl.md)
 - [generative-world-models](../methods/generative-world-models.md)
 - [world-action-models](../concepts/world-action-models.md)
 - [lewm](./paper-lewm.md)

@@ -16,6 +16,7 @@ sources:
   - ../../sources/sites/robojepa.md
 related:
   - ../methods/generative-world-models.md
+  - ../methods/model-based-rl.md
   - ../concepts/world-action-models.md
   - ./paper-vjepa2.md
 ---
@@ -112,6 +113,7 @@ RoboJEPA 在固定 V-JEPA 2.1 编码器上训练 22M–8B 动作条件预测器�
 
 ## 关联页面
 
+- [基于模型的强化学习（与本文无奖励 CEM 潜空间规划区分）](../methods/model-based-rl.md)
 - [generative-world-models](../methods/generative-world-models.md)
 - [world-action-models](../concepts/world-action-models.md)
 - [vjepa2](./paper-vjepa2.md)
