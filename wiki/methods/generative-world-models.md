@@ -4,6 +4,7 @@ tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
 updated: 2026-12-25
 related:
+  - ../entities/paper-decode-long-video.md
   - ../entities/paper-film-world-model.md
   - ../entities/paper-vld-wam.md
   - ../entities/paper-worldtrace-addressable-memory-video-world-models.md
@@ -167,6 +168,8 @@ summary: "生成式世界模型（Generative World Models）利用扩散模型�
 | RL | Reinforcement Learning | 可在想象 rollout 中试错的训练范式 |
 | MBRL | Model-Based Reinforcement Learning | 显式或学习式环境模型的 RL |
 | VLA | Vision-Language-Action | 可与世界模型级联或联合训练 |
+
+- [DECODE](../entities/paper-decode-long-video.md)：长视频后训练通过模型固有漂移嫁接、EMA低频差量监督及首块锚定缓解画面累积误差，未验证动作条件物理rollout。
 
 ## 为什么重要
 
