@@ -71,6 +71,7 @@ flowchart LR
 ### 推荐读什么
 - [Manipulation](../wiki/tasks/manipulation.md)
 - [Contact-Rich Manipulation](../wiki/concepts/contact-rich-manipulation.md)
+- [Stanford：接触与机器人灵巧性讲座](../wiki/entities/talk-xianyi-cheng-contact-robotic-dexterity.md) — 理解接触模式为何改变动力学，以及向 Stage 1 的方向柔顺、力控和接触鲁棒性过渡。
 - [Affordance（功能可供性 / 可交互性）](../wiki/concepts/affordance.md) — 把场景里的物体与部位映射为可施动的交互机会与约束
 - Mason, *Mechanics of Robotic Manipulation* — Chapter 1-2
 

@@ -2,9 +2,10 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, compliance]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-25
 arxiv: "2609.38709"
 related:
+  - ../entities/talk-xianyi-cheng-contact-robotic-dexterity.md
   - ../tasks/loco-manipulation.md
   - ../overview/humanoid-motion-intelligence-day3-motion-tracking-wbc.md
 sources:
@@ -88,6 +89,8 @@ flowchart TB
 - 方向柔顺在书写、协作搬运等任务中有实际收益；定量证据主要来自仿真，真机以定性任务演示为主。
 
 ## 关联页面
+
+- [Xianyi Cheng Stanford 接触与灵巧性讲座](../entities/talk-xianyi-cheng-contact-robotic-dexterity.md) — 从接触模式、方向柔顺、环境辅助与不确定性收敛理解操作鲁棒性。
 
 - [Hierarchical Reinforcement Learning（分层强化学习，HRL）](../methods/hierarchical-reinforcement-learning.md) — 冻结低层跟踪策略后，高层调节 EE/root 命令，方向柔顺与根部模式承担不同控制职责。
 
