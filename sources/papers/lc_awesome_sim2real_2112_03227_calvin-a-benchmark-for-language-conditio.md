@@ -28,3 +28,7 @@
 
 - 实体页：[`wiki/entities/calvin-benchmark.md`](../../wiki/entities/calvin-benchmark.md)
 - 列表实体：[`wiki/entities/awesome-sim2real.md`](../../wiki/entities/awesome-sim2real.md)
+
+## 2026-12-25 原文复核
+
+重新阅读 arXiv v4 10 页正文 I–VI 与附录 A–B，Fig.2、8、9 和附录 B 是本次修改直接依据。Fig.2 明确区分 7 维笛卡尔与 8 维关节动作，30 Hz，MCIL 使用世界坐标绝对动作；静态/腕部 RGB-D 为 200×200/84×84，触觉 120×160×2，本体 15 维。Fig.8 中 MTLC 单任务率与 LH-MTLC 链首率不同，D→D 为 53.9% vs 48.9%；ABC→D 为 38.6% vs 20.2%（静态 RGB）。附录 A 判据依赖两时刻环境状态变化；附录 B 采用 64 帧窗口、前半窗无任务成功、后半窗首次成功才标注，记录 389 条不同语言指令。保持既有独立 canonical 节点。

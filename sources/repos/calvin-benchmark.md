@@ -22,3 +22,8 @@
 
 - [CALVIN](../../wiki/entities/calvin-benchmark.md)
 - [Humanoid Motion Intelligence](../../wiki/entities/humanoid-motion-intelligence.md)
+
+## 2026-12-25 源码复核
+
+- 仓库当前浅克隆 commit `fa03f01f19c65920e18cf37398a9ce859274af76`；README MIT，读取 `calvin_models/calvin_agent/evaluation/evaluate_policy.py` 与 `datasets/base_dataset.py`。
+- `evaluate_policy` 取 1000 链；`evaluate_sequence` 每链一次环境 reset，子任务 `rollout` 每次 model.reset、最多 360 步，用任务 oracle 判成功；失败停止链。相对动作 padding 将非末维设零、夹爪末维重复，绝对动作重复末帧。未运行。

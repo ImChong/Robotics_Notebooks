@@ -11,7 +11,7 @@ tags:
 - awesome-sim2real
 - longchao-sim2real
 status: complete
-updated: 2026-11-21
+updated: 2026-12-25
 summary: CALVIN：把语言指令、视觉观测和连续控制组织成长时序任务链，评测策略在无需每步重置时连续完成多个目标的能力；其数据与协议重点暴露错误累积和子任务切换，而非单步抓取成功率。
 related:
 - ../concepts/sim2real.md
@@ -71,9 +71,9 @@ venue: IEEE Robotics and Automation Letters (RA-L) 2022
 | 维度 | 规格（arXiv:2112.03227v4） |
 |------|----------------------------|
 | **仿真与本体** | PyBullet 四套桌面环境（A、B、C、D），7-DoF Franka Panda 机械臂 |
-| **观测与动作** | 静态第三人称 RGB-D + 腕部 RGB-D + 本体状态 + 触觉；7-DoF 末端增量控制 + 夹爪 |
+| **观测与动作** | 静态第三人称 RGB-D + 腕部 RGB-D + 本体状态 + 触觉；Franka 7-DoF 本体；笛卡尔动作 7 维（位置 3、姿态 3、夹爪 1），支持绝对/相对坐标；关节动作 8 维（7+1），30 Hz |
 | **任务与数据** | **34** 个操作任务；~24h Play Data（~2.4M 步）；仅 1% 带人类自由语言标注 |
-| **LH-MTLC 基线** | MCIL（静态 RGB）在 **D→D** 单子任务成功率 **53.9%** / 5 连贯 **0.08%**；在 **ABC→D** 下 **38.6%**（RGB+D 为 **43.7%**、5 连贯 **0%**） |
+| **MTLC / LH-MTLC 基线** | Fig.8：MCIL（静态 RGB）D→D 单任务 MTLC **53.9%**；独立 LH-MTLC 评估中链首 **48.9%**、5 连贯 **0.08%**。ABC→D 的 MTLC **38.6%**，链首 **20.2%**、5 连贯 **0%**。静态 RGB-D+腕部 RGB-D 的 ABC→D MTLC **43.7%**、链首 **17.3%**，5 连贯 **0%**。 |
 
 ### 评测与长程链流程
 
@@ -83,6 +83,8 @@ flowchart LR
   Train --> Eval["未见环境 D<br/>1000 条 5 步长程链 (LH-MTLC)"]
   Eval --> Metric["平均连续完成长度 Avg. Len. (0-5)<br/>及第 1..5 步成功率"]
 ```
+
+**Fig.2 与 Appendix B 补充：** 静态相机 RGB-D 为 200×200，腕部相机 84×84，触觉图 120×160×2；本体状态 15 维（末端位置/姿态各 3、夹爪宽度 1、关节位置 7、夹爪动作 1）。基线实际用世界坐标绝对笛卡尔动作，不是相对增量。语言自动标注抽取 64 帧窗口，任务须在后半段首次完成；Appendix B 报告 389 条独特同义指令覆盖 34 任务，相较正文“大于 400 条”是不同统计表述。
 
 ## 工程实践
 
@@ -149,6 +151,41 @@ sequenceDiagram
 ```
 
 图依据：mees/calvin@fa03f01，实际读过的文件：`README.md`（训练命令与 Hydra 覆盖说明）、`calvin_models/calvin_agent/training.py`（全文）、`calvin_models/conf/config.yaml`（defaults 与 hydra 配置）、`calvin_models/conf/datamodule/default.yaml`（`_target_`）、`calvin_models/calvin_agent/datasets/calvin_data_module.py`（`prepare_data`、`setup`、`train_dataloader` 片段）、`calvin_models/calvin_agent/models/mcil.py`（`training_step`、`lmp_train` 片段）。未运行代码。`calvin_env` 为未拉取的子模块，评测与仿真环境路径未纳入本图；`trainer.fit` 内部对 batch 的循环由 Lightning 框架决定，图中以概括形式表示。
+
+### 长程评测实际入口补充（2026-12-25）
+
+`evaluation/evaluate_policy.py` 的 `evaluate_policy` 调用 `get_sequences(1000)`；`evaluate_sequence` 每条链只重置一次环境（初始 robot_obs / scene_obs），依次执行子任务；`rollout` 每个子任务调用 `model.reset()`（不是环境重置），上限 `EP_LEN=360` 步，`model.step(obs, lang_annotation)` 后 `env.step(action)`，通过 oracle 的 `get_task_info_for_set(start_info, current_info, {subtask})` 判成功，失败即终止该链。策略内部 reset 与机器人/场景 reset 必须区分。
+
+```mermaid
+sequenceDiagram
+  participant P as evaluate_policy
+  participant S as evaluate_sequence
+  participant R as rollout
+  participant M as Policy
+  participant E as Env
+  participant O as Task oracle
+  P->>P: get_sequences(1000)
+  loop 每条链
+    P->>S: initial_state, eval_sequence
+    S->>E: reset(robot_obs, scene_obs)
+    loop 至多五个子任务，失败即退出
+      S->>R: 当前子任务与语言标注
+      R->>M: reset()
+      loop 至多 360 步
+        R->>M: step(obs, lang_annotation)
+        M-->>R: action
+        R->>E: step(action)
+        E-->>R: obs, info
+        R->>O: get_task_info_for_set
+        O-->>R: 任务是否达成
+      end
+      R-->>S: 结果
+    end
+    S-->>P: 连续完成数量
+  end
+```
+
+静态复核版本 `fa03f01f19c65920e18cf37398a9ce859274af76`，读取上述评测入口与 `datasets/base_dataset.py`；未运行仿真或训练，环境子模块内部未重新复核。
 
 ## 关联页面
 
