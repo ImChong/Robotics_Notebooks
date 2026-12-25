@@ -381,6 +381,7 @@ flowchart LR
 - [Anthropic FDE 智能体交付手册](../wiki/entities/anthropic-fde-agent-playbook.md)：用书面验收、影子运行与上线签署组织交付证据；这是企业软件流程参考，不替代本阶段的真机安全与实时评测。
 
 **一、公平归因评测与高保真基准**
+- [OSWorld 2.0 / 2.1](../wiki/entities/paper-osworld-v2.md) — 软件 Agent 长时程工作流的版本、终态及安全分离评测参考；不替代机器人真机控制验收。
 - [BehR：文本世界模型的行为一致性](../wiki/entities/paper-behr-text-world-models.md) — 用原环境与世界模型动作回放的逐任务交集识别被总成功率掩盖的偏差，作为软件评测协议参考。
 - [Embodied Agent Benchmarking · 具身智能体评测方法](../wiki/methods/embodied-agent-benchmarking.md) 与 [AI Agent 评测](../wiki/concepts/ai-agent-evaluation.md) — 制定固定任务回归、真机盲测与防 grader 泄漏/过拟合的评估规范。
 - [Embodied Studio](../wiki/entities/paper-embodied-studio.md) — 以独立 Critic 生成、验收和冻结可编辑任务包，RoboCha-40 测试动态、精度和协同；推理期间暂停物理。
