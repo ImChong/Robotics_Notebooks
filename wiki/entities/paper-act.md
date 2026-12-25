@@ -14,7 +14,6 @@ original:
 updated: 2026-12-25
 arxiv: "2304.13705"
 code: https://github.com/tonyzhaozh/act
-project: https://tonyzhaozh.github.io/aloha/
 related:
   - ../methods/action-chunking.md
   - ../concepts/receding-horizon-policy-execution.md
@@ -89,7 +88,7 @@ flowchart LR
 
 ### 原版训练和真机部署接口
 论文附录 B/C：四路 RGB 图像为 480×640、30 fps，相机时间采样和 50 Hz 动作时钟不可等同；14 维关节位置和 14 维动作均为两臂各六关节加夹爪。附录 D Table III 配方：学习率 1e-5、batch 8、编码层 4、配置解码层 7、hidden 512、FF 3200、8 heads、K=100、KL 权重 10（源码取 Transformer 返回值的第一个输出，须按实际版本核对）。输入专家动作带 padding mask，L1 按有效位置掩码（论文 Algorithm 1 伪代码写 MSE，但 §IV-C 及公开代码明确为 L1）；推理使用先验均值零向量而非随机采样。50 Hz 下 K=100 对应 2 秒预测窗口，并不意味着必需开环执行 2 秒。
-独立 ALOHA 硬件仓库有 `aloha_scripts/real_env.py`、`record_episodes.py`、`constants.py`，`DT=0.02`，四路相机名 high/low/left_wrist/right_wrist；原版环境依赖 ROS1，不能默认假设 ROS2 Humble。真机首次运行前检查驱动、标定、关节/夹爪尺度及保护逻辑。
+[ALOHA 官方项目页](https://tonyzhaozh.github.io/aloha/) 保留于独立硬件实体；其硬件仓库有 `aloha_scripts/real_env.py`、`record_episodes.py`、`constants.py`，`DT=0.02`，四路相机名 high/low/left_wrist/right_wrist；原版环境依赖 ROS1，不能默认假设 ROS2 Humble。真机首次运行前检查驱动、标定、关节/夹爪尺度及保护逻辑。
 
 论文 §V-B 的真机数据为绝大多数任务 50 条、Thread Velcro 100 条，每条 8–14 s；10–20 min 是累计有效示范，不含复位与失败采集，实际人工采集约 30–60 min。§IV-C 报告每任务约 80M 参数、RTX 2080 Ti 约 5 小时训练、约 10 ms 单次推理，均非当前硬件实测。
 
