@@ -625,6 +625,20 @@ op: ingest
 
 - 17:38 ingest：收录 AlphaChip 物理宏布局、OpenAI RTL 优化和 Jalapeño 推理系统三项官方报告，复核公开原图、Vega-Lite 图表数据、代码与许可；保留 Nature Addendum PDF 未能完整取得的限制，区分 PPA、推理服务与机器人控制指标。
 
+- 2026-12-25：收录 LeCun 2022 JEPA 自主智能立场论文与 V-JEPA 2024；更新 I-JEPA、V-JEPA 2 / 2.1、LeWorldModel 既有节点并接入 WAM Stage 1，复核原文、官方源码、许可及评测边界。
+
+## [2026-12-25] ingest | 补充预测编码、互补记忆、前额叶认知控制、后继表示与TTT原始论文
+
+独立 DOI/arXiv 节点，明确理论与具身系统的概念比较边界。五篇可获取一手原文已读；SR 的原作者 MATLAB 仓当前不可取，TTT 正式 PMLR PDF 下载受限；源码及复现边界逐项说明。
+
+## [2026-12-25] ingest | EBKernel Cog-WM | 四篇论文及官方技术报告系列
+
+- 查重后独立收录 PAVE、GLaM、LHMM、Foresight-JEPA 与 Cog-WM 技术路线；统一核对四份官方报告和基准原始提交，区分仿真、真机、公开源码与训练/部署证据。
+
+## [2026-12-25] ingest | 收录 BSC-Nav 类脑空间记忆导航，正式补充 PDF 与数据重新核对。
+
+## [2026-12-25] ingest | 收录 Fast LeWorldModel、V-JEPA Policy、RoboJEPA 三项独立一手资料，接入 WAM 纵深路线。
+
 ## [2026-12-25] ingest | 核读 ROS/ROS2、MuJoCo、Habitat、RLBench 及 LeRobot / Isaac 官方文档
 
 - 新增 ROS 2009 与 ROS2 2022 独立论文，升级 Habitat 2019 现有清单页、补全 MuJoCo 与 RLBench 原始论文证据。

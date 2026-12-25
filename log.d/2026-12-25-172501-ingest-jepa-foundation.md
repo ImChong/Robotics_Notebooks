@@ -1,1 +1,0 @@
-- 2026-12-25：收录 LeCun 2022 JEPA 自主智能立场论文与 V-JEPA 2024；更新 I-JEPA、V-JEPA 2 / 2.1、LeWorldModel 既有节点并接入 WAM Stage 1，复核原文、官方源码、许可及评测边界。
