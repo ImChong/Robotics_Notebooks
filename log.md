@@ -613,6 +613,10 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-25] ingest | WorldRUA 零样本几何世界模型预演与场景记忆
+
+通读 18 页原文与附录，核对公开源码及平台范围、仿真/真机结果与许可；独立实体与来源归档，关联 HERON-WorldRUA 但明确非同一项目。
+
 ## [2026-12-24] ingest | 收录 NVIDIA Auto Ontology 官方语义编译与 Text-to-SQL 工具；核对版本、MCP/REST、评测边界及机器人运维数据接口。
 
 ## [2026-12-24] ingest | sources/papers/trackwam_arxiv_2611_39292.md — 收录 TrackWAM 论文、Starter v1 推理代码、权重与 ForkTrack 基准，区分完整模型与公开基线及真机控制边界
