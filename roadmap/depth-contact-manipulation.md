@@ -108,6 +108,8 @@ flowchart LR
 - 阻抗控制 vs. 导纳控制 vs. 力控有什么区别
 
 ### 推荐读什么
+
+- [人工第三拇指的感觉表征](../wiki/entities/paper-artificial-body-part-sensory-representation.md) — 作为人机触觉扩展，区分天然机械耦合、用户感知与主动触觉反馈，不直接等同机器人策略。
 - [机器人皮肤四条路线与整手验收](../wiki/entities/article-robotics-forward-robot-skin-2026.md) — 在实际装手工况比较触觉信号、误触发、温升和长期维护。
 - [Contact Dynamics](../wiki/concepts/contact-dynamics.md)
 - [抓取形封闭](../wiki/concepts/form-closure.md) · [抓取力封闭](../wiki/concepts/force-closure.md) — 先用无摩擦接触判断物体运动是否受限，再用带摩擦的接触扳手判断能抵抗哪些外扰。

@@ -159,6 +159,8 @@ flowchart LR
 ```
 
 ## 关联页面
+
+- [人工第三拇指的感觉表征研究](../entities/paper-artificial-body-part-sensory-representation.md)：人体佩戴结构自然传递的间接反馈也能支持感觉辨别；不能等同自主机器人读取触觉信号。
 - [蜘蛛网启发的抗损柔性触觉传感](../entities/paper-spider-web-soft-sensors.md)：少量边缘电极读出连续导电网，比较定位和断丝后的性能。
 
 - [TipSim（MuJoCo 触觉仿真）](../entities/tipsim.md) — Loong/Universa 阵列触点力读取、参数化传感器误差与 UR5e 分指受力阈值抓取演示；核心插件为闭源二进制。
