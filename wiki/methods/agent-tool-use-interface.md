@@ -65,6 +65,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Brainμ-MCP](../entities/brainmu-mcp.md)：跨领域工具接口实例，对照本地权限、只读过滤与事件对齐验证。
+
 - [NVIDIA Auto Ontology](../entities/nvidia-auto-ontology.md)：将经过审核的业务概念映射到表列与 SQL，通过只读 MCP 白名单返回答案、SQL 和行；数据语义不等于机器人动作授权。
 - [Freefall：语音桌面智能体](../entities/freefall.md)：对照模型发出逐行动作、客户端检查并执行，再从新画面获得反馈的桌面闭环。
 

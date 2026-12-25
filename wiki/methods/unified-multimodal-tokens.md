@@ -77,6 +77,8 @@ flowchart LR
 
 ## 关联页面
 
+- [BrainRosetta](../entities/brainrosetta.md)：跨领域神经词元数据目录；统一编码仍须保留来源、时钟、物种、模态和访问条件。
+
 - [UniPath](../entities/paper-unipath-multimodal-reasoning.md)：同一个理解与生成模型怎样按输入选择推理路径。
 
 - [动作分词](../formalizations/vla-tokenization.md)
