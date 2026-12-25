@@ -6,7 +6,7 @@ tags:
   - hierarchical
   - long-horizon
 status: complete
-updated: 2026-12-12
+updated: 2026-12-25
 summary: "移动-抓取-放置等长流程任务的层次化 RL。"
 related:
   - ../overview/robot-control-paradigm-rl-intelligent-control.md
@@ -59,6 +59,8 @@ flowchart TD
 人形 loco-manip 分「行走/操作」层；分层 PPO；子目标奖励塑形。
 
 **轮足高动态避障实例：** [AWARE](../entities/paper-aware-wheeled-legged-reflexive-evasion.md) 用高层输出 \(v_{\mathrm{cmd}}\) + Gumbel-Softmax 模态，再 **硬路由** 到低速全向 / 高动态敏捷两个预训练专家（非 MoE 软混合），适合「导航避让 ↔ 反射逃逸」两套动力学并存的场景。
+
+**按物理阶段分解的专家切换：** [Giant Swing](../entities/paper-giant-swing-dual-arm-robot.md) 先以 AS 获得动量，再由 CR 维持周期旋转；单策略迁移 0/10 仿真、0/2 真机，双策略 9/10、2/2。不过仿真按时间切换，真机由人触发，属于阶段专家控制而非已训练的上层管理器。
 
 ## 主要技术路线
 
