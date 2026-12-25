@@ -4,14 +4,16 @@ type: entity
 project_id: gr00t-n1
 tags: [paper, humanoid, rl, motion-control, body-system-stack, loco-manipulation, loco-manip-161-survey, nvidia, vla]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-25
 arxiv: "2503.14734"
 venue: "2025 · arXiv"
 code: https://github.com/NVIDIA/Isaac-GR00T
 code_scope: "Isaac-GR00T N1 初代发布基线（GR00T-N1-2B，Eagle-2 VLM + DiT flow-matching 双系统，对应白皮书 arXiv:2503.14734）"
-project_distinction: "GR00T N1 论文 canonical 实体（arXiv:2503.14734）；与同仓后续演进的 GR00T N1.5（paper-gr00t-n1-5，无独立 arXiv）及 GR00T N1.7（paper-gr00t-n1-7，main GA 版本）为不同模型版本。"
+project_distinction: "GR00T N1 论文 canonical 实体（arXiv:2503.14734）；与同仓后续演进的 GR00T N1.5（paper-gr00t-n1-5，无独立 arXiv）、GR00T N1.6（paper-gr00t-n1-6，官方技术发布，无独立 arXiv）及 GR00T N1.7（paper-gr00t-n1-7，main GA 版本）为不同模型版本。"
 summary: "GR00T N1（arXiv:2503.14734）是 NVIDIA 开源的人形通才 VLA：Eagle-2 VLM（System 2）+ DiT flow-matching 动作头（System 1），以数据金字塔联合真机/仿真/人类视频预训练；GR00T-N1-2B 在 GR-1 真机双臂操作达 76.8% 平均成功率且 10% 数据仍 42.6%。"
 related:
+  - ./paper-gr00t-dreams-synthetic-trajectories.md
+  - ./paper-gr00t-n1-6.md
   - ../overview/humanoid-rl-motion-control-body-system-stack.md
   - ../overview/humanoid-amp-motion-prior-survey.md
   - ../overview/humanoid-loco-manip-161-papers-technology-map.md
@@ -30,6 +32,7 @@ related:
 original:
   - ../../sources/papers/gr00t_n1_arxiv_2503_14734.md
 sources:
+  - ../../sources/sites/gr00t-sim-dataset-card.md
   - ../../sources/papers/gr00t_n1_arxiv_2503_14734.md
   - ../../sources/papers/data_pyramid_embodied_manipulation_arxiv_2607_24744.md
   - ../../sources/repos/isaac_gr00t.md
@@ -50,7 +53,7 @@ sources:
 
 ## 一句话定义
 
-GR00T N1 是双系统 **Vision-Language-Action（VLA）** 模型：**System 2** 用 Eagle-2 VLM 理解图像与语言指令，**System 1** 用 DiT flow-matching 以 120Hz 生成 action chunk；在 **数据金字塔**（人类视频 → 仿真/神经合成 → 真机遥操作）上端到端联合预训练，公开 **GR00T-N1-2B** checkpoint 并在 Fourier GR-1 真机验证高数据效率。
+GR00T N1 是双系统 **Vision-Language-Action（VLA）** 模型：**System 2** 用 Eagle-2 VLM 理解图像与语言指令，**System 1** 用 DiT flow-matching 生成 action chunk（论文称动作执行 120 Hz，非动作块前向频率）；在 **数据金字塔**（人类视频 → 仿真/神经合成 → 真机遥操作）上端到端联合预训练，公开 **GR00T-N1-2B** checkpoint 并在 Fourier GR-1 真机验证高数据效率。
 
 ## 英文缩写速查
 
@@ -110,7 +113,7 @@ GR00T N1 是双系统 **Vision-Language-Action（VLA）** 模型：**System 2** 
 | 模块 | 角色 | 关键规格（论文） |
 |------|------|------------------|
 | **System 2** | Eagle-2 VLM：理解任务语言与视觉场景 | SmolLM2 + SigLIP-2；224×224 图像 → 每帧 64 token；取 **第 12 层** LLM 隐状态（较末层更快且下游成功率更高）；L40 上约 **10Hz** |
-| **System 1** | DiT flow-matching：生成闭环电机命令 | cross-attend VLM token；**action chunk** $H=16$；推理 **$K=4$** 步去噪；L40 bf16 采样 16 步动作约 **63.9ms**（≈**120Hz** 闭环） |
+| **System 1** | DiT flow-matching：生成闭环电机命令 | cross-attend VLM token；**action chunk** $H=16$；推理 **$K=4$** 步去噪；L40 bf16 采样 16 步动作约 **63.9ms**（约 15.65 次块前向/秒；论文 120 Hz 指动作执行口径，非块前向） |
 
 每个 robot embodiment 有独立的 **State Encoder / Action Encoder / Action Decoder** MLP，把不同维度的本体状态与动作投影到共享 DiT 隐空间。
 
@@ -138,9 +141,11 @@ flowchart TB
 - **预训练：** 跨真机、仿真、人类视频与神经轨迹混合采样；人类视频只用 latent action，真机数据同时用真值动作与 latent action，神经轨迹用 latent + IDM 预测动作作目标；最多 **1024×H100**，GR00T-N1-2B 预训练约 **5 万 H100 GPU 小时**（OSMO 编排 + Ray 容错）。损失除式(1)的 flow-matching 外，还加辅助**目标检测损失**：OWL-v2 标注指令目标的框中心，在 VLM 末层 token 后接线性层回归归一化中心坐标，$L=L_{fm}+L_{det}$。
 - **后训练：** 按单一具身微调；默认冻结 VLM **语言** 部分；低数据场景可仅调 adapter（state/action 编解码 + DiT）或连同视觉编码器（A6000 上 batch 最高 200 vs 16）。
 
-### 4）流匹配目标与推理（论文式 (1)）
+### 4）流匹配目标与推理（论文式 (1) 与源代码符号核对）
 
-加噪动作块 $A_t^\tau=\tau A_t+(1-\tau)\epsilon$，模型 $V_\theta(\varphi_t,A_t^\tau,q_t)$ 拟合去噪向量场 $\epsilon-A_t$：$\mathcal L_{fm}=\mathbb E_\tau\|V_\theta-(\epsilon-A_t)\|^2$，$\tau$ 采样自 $\mathrm{Beta}((s-\tau)/s;1.5,1)$，$s=0.999$；推理从 $A_t^0\sim\mathcal N(0,I)$ 出发做前向 Euler：$A_t^{\tau+1/K}=A_t^\tau+\frac1K V_\theta(\cdot)$，$K=4$。DiT 以 adaLN 注入去噪步，自注意力处理加噪动作 token + 状态 token，交叉注意力读取 VLM 特征；与 π₀ 的 mixture-of-experts 桥接不同，GR00T 只用简单交叉注意力，便于替换 VLM 或动作模块。
+加噪动作块 $A_t^\tau=\tau A_t+(1-\tau)\epsilon$，模型 $V_\theta(\varphi_t,A_t^\tau,q_t)$ 拟合去噪向量场 $\epsilon-A_t$：$\mathcal L_{fm}=\mathbb E_\tau\|V_\theta-(\epsilon-A_t)\|^2$，$\tau$ 采样自 $\mathrm{Beta}((s-\tau)/s;1.5,1)$，$s=0.999$；推理从 $A_t^0\sim\mathcal N(0,I)$ 出发做前向 Euler：$A_t^{\tau+1/K}=A_t^\tau+\frac1K V_\theta(\cdot)$，$K=4$。**符号核对：** 论文 Eq.(1) 的目标写作噪声减动作，然而该插值轨迹对时间的导数应为动作减噪声。初代固定源码 [flow_matching_action_head.py](https://github.com/NVIDIA/Isaac-GR00T/blob/755876a9afdb41ca6eb6383b36f4a0adb085c73f/gr00t/model/action_head/flow_matching_action_head.py) 实际使用 `velocity = actions - noise`、`actions += dt * pred_velocity`；上式为原文记法，不应照搬其符号组合。DiT 以 adaLN 注入去噪步，自注意力处理加噪动作 token + 状态 token，交叉注意力读取 VLM 特征；与 π₀ 的 mixture-of-experts 桥接不同，GR00T 只用简单交叉注意力，便于替换 VLM 或动作模块。
+
+**合成数据口径补充：** [公开模拟数据卡](../../sources/sites/gr00t-sim-dataset-card.md)是后训练子集，并非完整预训练语料。78 万条/11 小时是物理仿真生成与回放，非 WAN 神经视频生成耗时；神经轨迹生成约 10.5 万 L40 GPU 小时。后来的 [GR00T-Dreams](./paper-gr00t-dreams-synthetic-trajectories.md) 用 Cosmos Predict-2/Reason/IDM，不等于论文 WAN2.1 配方；官方博客 75 万条和论文 78 万条为不同口径。
 
 ## 实验与评测
 
@@ -158,6 +163,8 @@ flowchart TB
 | BC-Transformer | 26.3% | 53.9% | 16.1% | 26.4% |
 | Diffusion Policy | 25.6% | 56.1% | 32.7% | 33.4% |
 | **GR00T-N1-2B** | **32.1%** | **66.5%** | **50.0%** | **45.0%** |
+
+注意原文 Table 2 DexMG 为 66.5%（DP 56.1%），附录 Table 4/Fig.10 同为 100 demo 时却为 58.5%（DP 46.9%）；原文未解释差异，本页分别保留，不跨表混算。
 
 ### 真机后训练（GR-1，四类桌面任务平均）
 
@@ -189,43 +196,42 @@ flowchart TB
 | 预训练超参 | AdamW，lr 1e-4，cosine，warmup 0.05，weight decay 1e-5；batch 16,384、20 万步（Table 6） |
 | 后训练超参 | batch 128 或 1024、2 万–6 万步；冻结 VLM 语言部分（文本 tokenizer），其余可训（Table 6 / §2.3） |
 | 低算力微调 | 单张 A6000：仅调适配层（状态/动作编解码 + DiT）batch 可到 200；连视觉编码器一起调最高 16（§2.3） |
-| 推理 | L40 + bf16 采样 16 步动作块 63.9 ms；VLM 约 10 Hz、动作头闭环约 120 Hz |
+| 推理 | L40 + bf16 采样 16 步动作块 63.9 ms；论文 VLM 约 10 Hz、动作执行约 120 Hz；63.9 ms 对应约 15.65 次块前向/秒 |
 | 真机数据采集 | VIVE Ultimate Tracker 采腕部位姿 + Manus/Xsens 手套采手指，也试过 Apple Vision Pro、Leap Motion；IK 重定向，20 Hz；每任务后训练数据 15 分钟–3 小时并过滤低质量轨迹 |
 
-官方代码侧的运行入口（Isaac-GR00T 仓库当前版本）见下节时序图；论文与代码在模型版本上并不等同（仓库已演进到 N1.5/N1.6/N1.7），复现 N1 论文数字应以论文 checkpoint 与协议为准（推测：具体复现命令以仓库对应 tag 的 README 为准，未在本次通读论文时核实）。
+本次核对初代 [n1-release 固定提交](https://github.com/NVIDIA/Isaac-GR00T/tree/755876a9afdb41ca6eb6383b36f4a0adb085c73f) README、训练与推理入口。初代使用 `scripts/gr00t_finetune.py`、`scripts/inference_service.py` 和 `gr00t/model/policy.py`，与后代 API 不同。初代代码根 Apache-2.0，HF 权重另附非商用 NVIDIA License。
 
 ## 源码运行时序图
 
-官方参考实现 [NVIDIA/Isaac-GR00T](https://github.com/NVIDIA/Isaac-GR00T)：微调 `gr00t/experiment/launch_finetune.py`；推理 `scripts/deployment/standalone_inference_script.py` 或 `gr00t/eval/run_gr00t_server.py`；开环评估 `gr00t/eval/open_loop_eval.py`。数据为 GR00T LeRobot 格式 + `modality.json`。一次完整运行如下：
+初代固定提交的实际入口及调用链；开环评估另用 `scripts/eval_policy.py`。
 
 ```mermaid
 sequenceDiagram
-    autonumber
     actor U as 用户
-    participant DS as LeRobot 演示<br/>modality.json
-    participant FT as launch_finetune.py
-    participant VLA as GR00T VLA<br/>+ diffusion action head
-    participant SRV as run_gr00t_server.py
-    participant CLI as 机器人 / 仿真客户端
-    U->>DS: 准备 embodiment 标签与模态配置
-    U->>FT: --base-model-path nvidia/GR00T-…
-    FT->>VLA: 微调
-    U->>SRV: 启动 PolicyServer
-    loop 闭环
-        CLI->>SRV: 图像 / 状态 / 语言
-        SRV->>VLA: 前向
-        SRV-->>CLI: 动作 chunk
-        CLI->>CLI: 执行并反馈
-    end
-    U->>FT: （可选）open_loop_eval.py 评测
+    participant DS as LeRobot 数据
+    participant FT as gr00t_finetune.py
+    participant P as Gr00tPolicy
+    participant M as GR00T N1
+    participant SRV as inference_service.py
+    participant CLI as 机器人客户端
+    U->>DS: 准备 modality.json
+    U->>FT: 微调指定本体
+    FT->>M: 训练
+    U->>SRV: 启动已训练策略
+    CLI->>SRV: 图像、状态和语言
+    SRV->>P: get_action
+    P->>P: modality transform
+    P->>M: get_action
+    M-->>P: 四步积分的归一化动作
+    P-->>SRV: 反变换动作块
+    SRV-->>CLI: action chunk
 ```
 
-- **N1 论文机制 vs N1.5+ 工程**：本时序对应当前 Isaac-GR00T 发布栈；版本号以模型卡为准。
 - **全身低层**常再接 [SONIC / GR00T-WholeBodyControl](./nvidia-sonic.md)。
 
 ## 结论
 
-**通才人形 VLA 的工程杠杆是数据金字塔共训练 + 跨具身动作接口；System 2 理解与 System 1 的 ~120 Hz action chunk 解耦，不自动替代底层 WBC。**
+**通才人形 VLA 的工程杠杆是数据金字塔共训练 + 跨具身动作接口；System 2 理解与 System 1 动作块生成与执行解耦，不自动替代底层 WBC。**
 
 1. **真机数据效率** — GR-1 四类桌面任务：全量 **76.8%**；仅 **10%** 数据仍 **42.6%**，接近 Diffusion Policy 全量 **46.4%**（DP 10% 仅 10.2%）。
 2. **仿真后训练** — 每任务 100 demo 平均成功率 **45.0%**（RoboCasa/DexMG/GR-1 Tabletop），高于 DP **33.4%** 与 BC-Transformer **26.4%**。
@@ -254,6 +260,9 @@ sequenceDiagram
 3. **161 篇策展坐标 ≠ 论文全部指标** — 仿真/真机数字以 arXiv / 白皮书为准；策展公众号提供地图定位，不替代原文 benchmark。
 
 ## 关联页面
+
+- [GR00T N1.6 技术发布](./paper-gr00t-n1-6.md) — N1.6 具体检查点与版本独立接口。
+- [GR00T-Dreams 蓝图](./paper-gr00t-dreams-synthetic-trajectories.md) — 后续神经生成数据工程路径。
 
 - 概念层：[foundation-policy.md](../concepts/foundation-policy.md)、[vla.md](../methods/vla.md)
 - 方法对照：[diffusion-policy.md](../methods/diffusion-policy.md)

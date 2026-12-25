@@ -30,8 +30,8 @@
 |------|------|--------------|
 | VLM 骨干 | `nvidia/Cosmos-Reason2-2B`（Qwen3-VL） | Eagle-Block2A-2B-v2 |
 | 模型包 | `gr00t_n1d7` | `gr00t_n1d6` |
-| 状态/动作维 | 132 / action horizon 40 | 29 / horizon 16 |
-| 动作空间 | **相对 EEF（delta pose）**，跨人/机 embodiment 共享 | 绝对/混合（版本差异） |
+| 状态/动作维 | 132 / action horizon 40 | 最大 padding 128 / horizon 50；有效步数 GR1 16、G1 专用 30、R1 Pro 32 |
+| 动作空间 | **相对 EEF（delta pose）**，跨人/机 embodiment 共享 | 多数本体相对动作，具体动作组混合 |
 | 预训练数据 | 约 20K 小时 EgoScale 人类视频 + 多样机器人演示（博客称 ~32K 小时真人演示 + ~8K 小时仿真） | 以机器人数据为主 |
 | 部署 | 全链路 ONNX + TensorRT | 部分路径 |
 
@@ -92,3 +92,5 @@
   booktitle  = {ArXiv Preprint},
 }
 ```
+
+2026-12-25 补充：[N1.6 固定源码与配置归档](isaac-gr00t-n1-6-release.md)。N1.6 根 LICENSE 与 README 许可声明存在差异；不可沿用 N1.7 GA 的商用友好许可判断。

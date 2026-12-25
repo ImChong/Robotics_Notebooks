@@ -4,18 +4,20 @@ project_id: nvidia-isaac-gr00t-dreams-blueprint
 project: https://developer.nvidia.com/blog/enhance-robot-learning-with-synthetic-trajectory-data-generated-by-world-foundation-models/
 tags: [synthetic-data, world-model, gr00t, nvidia, hmi-papers, manipulation]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-25
 venue: "NVIDIA Technical Blog · 2025"
 summary: "NVIDIA Isaac GR00T-Dreams 蓝图将目标本体的少量遥操作、Cosmos 视频生成、质量过滤与 IDM 动作标注串成训练数据流程；与 DreamGen 研究论文区分。"
 original:
   - ../../sources/blogs/nvidia-gr00t-dreams-blueprint.md
   - ../../sources/repos/nvidia-gr00t-dreams.md
 sources:
+  - ../../sources/sites/gr00t-sim-dataset-card.md
   - ../../sources/blogs/nvidia-gr00t-dreams-blueprint.md
   - ../../sources/repos/nvidia-gr00t-dreams.md
   - ../../sources/papers/hmi_p068_gr00t-dreams-synthetic-trajectories.md
   - ../../sources/repos/humanoid-motion-intelligence.md
 related:
+  - ./paper-gr00t-n1-6.md
   - ./paper-hrl-stack-34-gr00t-n1.md
   - ./paper-notebook-dreamgen-unlocking-generalization-in-robot-learn.md
   - ./paper-hrl-stack-35-dreamdojo.md
@@ -62,6 +64,8 @@ flowchart LR
   R --> V
   V --> H["另行验证真机任务"]
 ```
+
+**与早期 N1 和 Mimic 的区别：** N1 白皮书使用 WAN2.1-I2V-14B 生成神经轨迹与 DexMimicGen 生成仿真轨迹；Mimic 蓝图利用 Omniverse/Cosmos Transfer-1 扩展已有技能的仿真与视觉变化；Dreams 蓝图用 Cosmos Predict-2 扩展新行为和场景，再补 IDM 动作标签。N1.6 公开卡确认使用真实与蓝图合成数据，却未给出完整版本专属混合比例，不能把 36 小时复述为 N1.6 训练时间。参见 [公开数据与官方博客归档](../../sources/sites/gr00t-sim-dataset-card.md)。
 
 ## 工程实践
 
