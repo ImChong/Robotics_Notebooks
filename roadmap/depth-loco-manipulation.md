@@ -302,6 +302,7 @@ flowchart LR
 - 完成 [Stage 3 的分段验收](#lab-d16)即可做接触、导航或触觉增强。只有研究统一模型与技能执行的联动时才需要 Stage 4。
 
 **方向 A：接触丰富的全身交互**
+- [足式机器人未来十年：使命就绪综述](../wiki/entities/paper-legged-robots-mission-readiness.md) — 移动/操作相互支援、接触模式与可行力边界，以及通过验证环境改造扩展后续可达性。
 - 从"搬规则箱子"到倚靠、翻越、多点接触交互
 - [The Blind Skateboarder](../wiki/entities/paper-blind-skateboarder.md) — 无视觉的动态板面接触与足位收敛，独立模仿技能通过前置/结束 idle 接续。
 - 关键词：[Loco-Manip 接触五段链路技术地图](../wiki/overview/loco-manip-contact-technology-map.md)、[接触操作纵深路线](depth-contact-manipulation.md)

@@ -23,11 +23,12 @@ tags:
   - monash
   - rai-institute
 status: complete
-updated: 2026-10-22
+updated: 2026-12-25
 arxiv: "2607.28952"
 doi: "10.1126/scirobotics.aee0787"
 venue: "Science Robotics 2026"
 related:
+  - ./paper-legged-robots-mission-readiness.md
   - ../tasks/locomotion.md
   - ./quadruped-robot.md
   - ../concepts/sim2real.md
@@ -242,6 +243,8 @@ flowchart TB
 - **社会层预测窗口宽：** 10–15 年「会社交」与价格带是展望性表述，不是保证交付时间表。
 
 ## 关联页面
+
+- [2026 年 12 月同刊足式机器人未来十年综述](paper-legged-robots-mission-readiness.md)：从技能、任务与使命的资源约束和可行性反馈补足五柱全景；是独立论文，不是本篇的版本更新。
 
 - [Locomotion](../tasks/locomotion.md) — 腿式运动任务中心
 - [四足机器人](./quadruped-robot.md) — 四足平台总览

@@ -65,6 +65,7 @@ flowchart LR
 - 三大预算之间怎么互相换：减 2 个自由度换到多少质量与多少成本
 
 ### 推荐读什么
+- [足式机器人未来十年：使命就绪综述](../wiki/entities/paper-legged-robots-mission-readiness.md) — 结构/热/电源协同设计以及持续物理能力与使命资源预算的重要性。
 - [Humanoid Hardware 101：七类子系统技术地图](../wiki/overview/humanoid-hardware-101-technology-map.md) — 先建立部件与成本全景
 - [Actuator 102 · 01：负载与质量螺旋](../wiki/overview/humanoid-actuator-102-load-and-mass-spiral.md) — 质量预算为什么是第一约束
 - [轮式与双足人形机器人部署选型](../wiki/comparisons/wheeled-vs-biped-humanoid-deployment.md) — 先用现场通行约束、操作包络、能源热负载与每合格件成本筛轮式 vs 双足构型，再定整机自由度与三大预算
