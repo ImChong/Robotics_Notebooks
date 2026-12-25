@@ -14,7 +14,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 summary: RoboTwin 2.0 是专为双臂机器人设计的自动数据生成与仿真平台，基于 SAPIEN 引擎，支持大规模高质量专家数据合成。
-updated: 2026-12-11
+updated: 2026-12-25
 project_id: robotwin
 sources:
 - ../../sources/repos/robotwin-2.md
@@ -141,6 +141,8 @@ sequenceDiagram
 - **预训练建议：** 论文中用域随机化数据预训练（32 任务 × 300 条）使 RDT/Pi0 对未见任务相对提升约 31.9%/29.3%，而干净数据预训练几乎无增益。
 - **Sim2Real 配方：** 10 条真机 + 1000 条随机化合成，平均成功率提升 24.4 个点；纯合成零样本在未见背景上也有约 +20 个点；仿真相机位姿加 ≤1 cm 扰动以抗标定误差。
 - **自建任务：** 用生成管线写新任务代码，VLM 观察器可选（失败时触发，约 6.9k token/次，可关闭以省成本）。
+
+- **物理表征评测例：** [PhySpark](paper-physpark.md) 使用 Aloha-AgileX clean 七任务每任务50演示/100固定场景，视频与动作联合预测的单任务策略平均81.6→89.9%；属于固定仿真协议，不是全50任务或real/Hard表现。
 
 ## 局限
 

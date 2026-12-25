@@ -2,7 +2,7 @@
 type: method
 tags: [vla, vision-language-action, foundation-policy, manipulation, rt2, pi0, pi07, vam]
 status: complete
-updated: 2026-12-24
+updated: 2026-12-25
 summary: "VLA（Vision-Language-Action）把语言、视觉和动作统一进一个多模态策略模型，是 manipulation、loco-manipulation 与端到端驾驶等任务上最具代表性的 foundation policy 实例化路径，使机器人能够直接从自然语言与图像条件生成控制动作；真机部署受推理延迟约束，常以 action chunk 异步执行衔接低层控制器。"
 related:
   - ../entities/paper-web-vla.md
@@ -497,6 +497,8 @@ VLA 通常不是高频底层控制器，真机上常见 50ms 以上推理延迟�
 更早的具身 VLA 总览见 *Ma et al., A Survey on Vision-Language-Action Models for Embodied AI*（arXiv:2405.14093v8 / *IEEE TNNLS* 2026），把研究拆为组件、低层控制策略与高层任务规划器三线并汇编表 I–VIII 资源，详见 [VLA Survey](../entities/paper-vla-survey-embodied.md)。
 
 [TOVS](../entities/paper-training-only-video-supervision.md) 是训练与部署解耦的例子：微调时让未来视频损失更新共享表征，部署移除视频专家，仅执行原有动作路径。分析此类策略时应分别记录训练目标和上线计算图。
+
+[PhySpark](../entities/paper-physpark.md) 先对视频骨干做物理监督，再用50条示范/任务适配联合视频动作模型；RoboTwin 7任务单任务平均81.6→89.9%，另一个完全冻结视频骨干的动作模块对照42.4→51.0%。两协议设置不同，均为仿真，不代表真实机器人可直接部署。
 
 ## 部署经验后训练（post-training from experience）
 

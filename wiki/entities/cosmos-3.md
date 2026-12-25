@@ -10,7 +10,7 @@ tags:
   - wam
   - open-source
 status: complete
-updated: 2026-12-11
+updated: 2026-12-25
 arxiv: "2606.02800"
 related:
   - ./nvidia-cosmos.md
@@ -219,6 +219,8 @@ Cosmos 3以统一多模态接口提供广泛可迁移的先验，控制能力的
 4. 官方policy服务可核实，但每chunk去噪与15Hz动作执行是不同时间尺度。
 5. AA T2I榜含GPT5.5重写/Gemini critic与多次生成；不要当单模型单次能力。
 6. 合成数据、BoN、不同提示器/评审器均改变协议；榜位是时间快照，重建PSNR不替代闭环可靠性。
+
+**物理后训练扩展：** [PhySpark](paper-physpark.md) 将 Cosmos 3 Nano 16B 与3D分支共享DiT进行模拟物理监督；后续独立适配双臂RoboTwin七任务；基础Cosmos 3权重不等于该研究权重，目前后者未公开。
 
 ## LeRobot 实现
 
