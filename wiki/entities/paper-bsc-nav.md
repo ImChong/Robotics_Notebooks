@@ -21,6 +21,8 @@ related:
 ---
 # BSC-Nav（类脑结构化空间记忆导航）
 
+正式出版标题为 *Brain-inspired spatial intelligence for embodied agents*，Nature Communications 17:8061；arXiv 题名 *From reactive to cognitive* 对应同一工作。
+
 ## 一句话定义
 
 BSC-Nav 从 RGB-D 和位姿构建可跨任务复用的地标记忆与体素认知地图，由工作记忆检索候选坐标再交低层导航；类脑启发不是 JEPA 或端到端运动策略。
@@ -89,13 +91,32 @@ sequenceDiagram
 
 该图根据公开运行入口与关键实现路径绘制，未实际执行完整 benchmark。
 
+### 真实部署入口（phy 分支）
+
+```mermaid
+sequenceDiagram
+  participant U as Agent_client.py
+  participant N as NavAgent
+  participant M as Memory
+  participant C as RobotNavigationController
+  participant H as Robot HTTP API
+  U->>N: 文字或图像目标
+  N->>M: 读取预建记忆并检索候选
+  M-->>N: 三维候选
+  N->>C: 地图坐标目标
+  C->>H: run_realtime_task
+  H-->>C: 导航状态与定位反馈
+  C-->>N: 到达或超时
+  N-->>U: 目标验证结果
+```
+
 ## 工程实践
 
-sim 分支 create_memory_for_dataset.py 调用 VoxelTokenMemory 建立布局，objnav_benchmark.py/BSCAgent.py 的 GESObjectNavRobot.working_memory_retrival、long_term_memory_retrival、execute_path、handle_succeed_check 对应候选检索、路径执行和目标核验。真实分支 phy（467466ef685d9b31f5a4f95f20fe9d69baf8f400）可见，README 仍标注物理环境导航和移动操作复现说明 TODO；外部模型、场景数据、云 API 密钥需要自行配置，未实际运行。
+sim 分支 create_memory_for_dataset.py 调用 VoxelTokenMemory 建立布局，objnav_benchmark.py/BSCAgent.py 的 GESObjectNavRobot.working_memory_retrival、long_term_memory_retrival、execute_path、handle_succeed_check 对应候选检索、路径执行和目标核验。真实分支 phy（467466ef685d9b31f5a4f95f20fe9d69baf8f400）已有独立完整 README、Agent_client.py、Agent.py、lowlevel.py、memory_creater.py；sim README 的物理复现 TODO 滞后。phy README 指定 AgileX Ranger-mini 3.0、D435i、RTX4090、预先人工遥控建 LiDAR occupancy map 和 RGB-D/pose 记忆；在线 CLI 复用离线内存，用户需自行确认真实机器人坐标、外参、网络、模型与 API 密钥。lowlevel.RobotNavigationController.nav_to_point 调 HTTP API 发送目标、按反馈检查距离/稳定时间；不是自行实现 A*/TEB 求解器。未实际运行真机。
 
 ## 局限与风险
 
-不具备无需探索的零样本定位保证；地图需要 RGB-D、位姿、初次扫描时间与可靠坐标。模拟 shortest-path 使用 mesh 几何，真机对照不同低层机制，不宜把高层检索效率当成无地图在线控制。正式文章主文与预印本附录已看，正式版单独补充信息未取得且真实逐回合原始数据未核；保留 draft、待补读。
+不具备无需探索的零样本定位保证；地图需要 RGB-D、位姿、初次扫描时间与可靠坐标。phy README 明确记忆构建为人工遥控预扫场景，在线导航阶段复用记忆；模拟 shortest-path 使用 mesh 几何，真机对照不同低层机制，不宜把高层检索效率当成无地图在线控制。正式文章主文与预印本附录已看，正式版单独补充信息未取得（Springer CDN 503，PMC URL HTML，Europe PMC supplementaryFiles 下载超时）且真实逐回合原始数据未核；保留 draft、待补读。
 
 ## 结论
 

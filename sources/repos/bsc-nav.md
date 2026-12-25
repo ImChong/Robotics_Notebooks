@@ -12,7 +12,7 @@
 
 ## 复现入口与边界
 
-sim 分支 create_memory_for_dataset.py 调用 VoxelTokenMemory 建立布局，objnav_benchmark.py/BSCAgent.py 的 GESObjectNavRobot.working_memory_retrival、long_term_memory_retrival、execute_path、handle_succeed_check 对应候选检索、路径执行和目标核验。真实分支 phy（467466ef685d9b31f5a4f95f20fe9d69baf8f400）可见，README 仍标注物理环境导航和移动操作复现说明 TODO；外部模型、场景数据、云 API 密钥需要自行配置，未实际运行。
+sim 分支 create_memory_for_dataset.py 调用 VoxelTokenMemory 建立布局，objnav_benchmark.py/BSCAgent.py 的 GESObjectNavRobot.working_memory_retrival、long_term_memory_retrival、execute_path、handle_succeed_check 对应候选检索、路径执行和目标核验。phy 分支 467466ef685d9b31f5a4f95f20fe9d69baf8f400 README 已公开完整部署说明：AgileX Ranger-mini 3.0、D435i、RTX4090；先遥控建地图与采集 RGB-D/pose，再用 memory_creater.PhysicalCognitiveMapBuilder 构建并保存、Agent_client.py 加载 NavAgent 在线执行。核对 Agent.py、Agent_client.py、lowlevel.py、memory_creater.py；底层导航通过 RobotNavigationController.nav_to_point 调用 HTTP run_realtime_task，非仓库实现求解器。sim README 的 TODO 滞后。没有实际硬件运行。
 
 ## 关联资料
 

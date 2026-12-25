@@ -8,7 +8,7 @@
 - **项目页：** <https://www.nature.com/articles/s41467-026-74358-5>
 - **代码：** <https://github.com/Heathcliff-saku/BSC-Nav>
 - **核对日期：** 2026-12-25
-- **核对范围：** 正式文章 Europe PMC JATS XML 全文正文、表图说明、方法、数据及代码可用声明；arXiv PDF 40 页 §1–4 与附录 A–B 可读，核对提示模板与补充图。正式版独立 Supplemental Information 的 Springer CDN HTTP503，未取得原始 trial tables/source xlsx 与补充视频；未声称读完这些独立附件。官方 sim 分支 README、create_memory_for_dataset.py、objnav_benchmark.py、BSCAgent.py、memory_2.py；phy 分支 467466ef685d9b31f5a4f95f20fe9d69baf8f400 可见 Agent.py、Agent_client.py、camera.py、lowlevel.py 等文件。
+- **核对范围：** 正式文章 Europe PMC JATS XML 全文正文、表图说明、方法、数据及代码可用声明；arXiv PDF 40 页 §1–4 与附录 A–B 可读，核对提示模板与补充图。正式版独立 Supplemental Information 的 Springer CDN HTTP503，PMC PDF URL 返回 HTML，Europe PMC supplementaryFiles 45s 超时，未取得原始 trial tables/source xlsx 与补充视频；未声称读完这些独立附件。官方 sim 分支 README、create_memory_for_dataset.py、objnav_benchmark.py、BSCAgent.py、memory_2.py；phy 分支 467466ef685d9b31f5a4f95f20fe9d69baf8f400 README 和 Agent.py、Agent_client.py、lowlevel.py、memory_creater.py 核对。正式 JATS XML：<https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13454140/fullTextXML>。
 - **通读：** 未完成
 
 ## 核心摘录（释义）
