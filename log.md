@@ -619,6 +619,15 @@ op: ingest
 
 - 17:37 ingest：复核机器人学习基础文献，升级 Sutton/Barto、LaValle 等现有教材与 Khatib、Levine、DAgger、Dreamer V1–V4 节点；独立收录 PPO/SAC 原论文并对齐历史实现和评测条件。
 
+- 17:45 ingest：复核 GR00T N1 白皮书、固定代码与模拟数据卡，独立收录 N1.6 官方技术发布、模型卡和源码，区分后续合成数据蓝图及 N1.7 主线。 补充 GR00T-Mimic 官方蓝图、固定 notebook 源码及 CPU 帧索引验证。
+
+## [2026-12-25] ingest | 更新 OXE/RT-X、Octo、ACT/ALOHA、Diffusion Policy 四个经典节点
+
+- 来源：用户 2026-12-25 17:31 清单（Sentinel_624e582a99d4819187ad7219e8a38de3）。
+- 按 arXiv ID 与原有 project/code 查重，复用四个 canonical 节点，不新建重复实体；原有深度路线已包含相应节点。
+- 复用四篇原文正式归档，结合当前官方仓库源码补充 RT-1-X 实际动作接口、Octo 统计量及输出 shape、ACT 原版真实环境和 temporal aggregation、Diffusion Policy 实际动作窗口及真机时间戳调度。修正论文实验口径。未下载模型权重或实机复现。
+- 相关页原有 CamX/CamUVA 仍为 2/3，OpenReview 原文遭访问限制；不是此次入库独立条目，未改变其原有核对状态。
+
 ## [2026-12-25] ingest | 复核 SayCan、CALVIN、LIBERO 与 π₀ 四篇经典机器人学习论文
 
 - 查重：保留四个既有独立 canonical 实体页，不新增重复论文、方法或基准实体；原文完整阅读档案继续保留。
