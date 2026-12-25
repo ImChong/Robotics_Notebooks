@@ -2,7 +2,7 @@
 type: entity
 tags: [entity, simulator, isaac, isaac-sim, omniverse, gpu-simulation, usd, sensors, nvidia, sim2real]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-25
 related:
   - ./isaac-lab.md
   - ./isaac-gym.md
@@ -23,6 +23,7 @@ related:
   - ./fiveages-sim-robot-descriptions.md
   - ../comparisons/robot-description-catalogs.md
 sources:
+  - ../../sources/sites/isaac-sim-lab-official-docs-20261225.md
   - ../../sources/repos/isaac_sim.md
   - ../../sources/repos/isaac_gym_isaac_lab.md
   - ../../sources/papers/simulation_tools.md
@@ -36,6 +37,7 @@ sources:
   - ../../sources/repos/isaac_sim_ws.md
   - ../../sources/sites/nvidia-isaac-sim-agent-skills.md
 original:
+  - ../../sources/sites/isaac-sim-lab-official-docs-20261225.md
   - ../../sources/repos/isaac_sim_reading_docs_readme_is01.md
 summary: "NVIDIA Isaac Sim 是基于 Omniverse / OpenUSD 的机器人仿真应用：资产导入、PhysX/Newton 物理、RTX 传感器、合成数据与 ROS 2 SIL；是 Isaac Lab 的仿真底座，与已弃用的 Isaac Gym 不是同一代产品。"
 ---
@@ -229,6 +231,10 @@ Isaac Sim 将一组可复用工作流指南随产品发布，让 AI 编码 Agent
 - **硬件**：官方给出的本地最低 GPU 为 RTX 4080，数据中心最低 A40（以官方 GPU 要求页为准）。
 - **学习路径**：UI 基础 → Python 脚本 → URDF 导入 → ROS 2 TurtleBot → Replicator SDG → 为 Isaac Lab 准备机器人。
 
+## 6.x 兼容性核查
+
+2026-12-18 官方 Cross-product compatibility 页面列出的配对：Sim 6.1.0 ↔ Isaac Lab v3.0.0-EA / Newton 1.5.0；6.2.0 ↔ v3.0.0-GA / Newton1.6.1；6.3.0 ↔ Newton1.9.0，未列已验证 ROS workspace 与 Isaac Lab 配对。对应 ROS workspace 应选匹配 release，不以 main 分支替代；Isaac ROS 另按其兼容表。配对不能保证跨物理后端策略一致，也不能据此宣称已进行软件安装或真机验证。
+
 ## 局限
 
 - 不是 RL 算法库：并行训练、任务管理应交给 [Isaac Lab](./isaac-lab.md)。
@@ -258,6 +264,8 @@ Isaac Sim 将一组可复用工作流指南随产品发布，让 AI 编码 Agent
 - 中文社区入门（Lumina）：[Isaac Sim 一百讲（1）安装](https://lumina-embodied.ai/blog/isaac101-1)
 
 ## 参考来源
+
+- [2026-12-25 Sim/Lab 官方兼容矩阵](../../sources/sites/isaac-sim-lab-official-docs-20261225.md)
 
 - [isaac_sim_ws 源码归档](../../sources/repos/isaac_sim_ws.md)（<https://github.com/flexivrobotics/isaac_sim_ws>）
 - **Agent Skills 官方文档归档：** [nvidia-isaac-sim-agent-skills.md](../../sources/sites/nvidia-isaac-sim-agent-skills.md)

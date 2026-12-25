@@ -5,15 +5,15 @@
 - **标题：** Habitat: A Platform for Embodied AI Research
 - **缩写 / 系统：** **Habitat**（Habitat-Sim + Habitat-API / Habitat-Lab）
 - **类型：** paper / simulator / embodied-ai / navigation
-- **arXiv：** <https://arxiv.org/abs/1904.01201>（v1 2019-04-02）
+- **arXiv：** <https://arxiv.org/abs/1904.01201>（v1 2019-04-02，v2 2019-11-25）
 - **出处：** ICCV 2019（[CVF OpenAccess PDF](https://openaccess.thecvf.com/content_ICCV_2019/papers/Savva_Habitat_A_Platform_for_Embodied_AI_Research_ICCV_2019_paper.pdf)）
 - **作者：** Manolis Savva, Abhishek Kadian, Oleksandr Maksymets, Yili Zhao, Erik Wijmans, Bhavana Jain, Julian Straub, Jia Liu, Vladlen Koltun, Jitendra Malik, Devi Parikh, Dhruv Batra
 - **机构：** Facebook AI Research（FAIR）、Simon Fraser University、Georgia Tech、Intel Labs、UC Berkeley
 - **代码仓：** <https://github.com/facebookresearch/habitat-sim>（归档见 [`sources/repos/habitat-sim.md`](../repos/habitat-sim.md)）
 - **入库日期：** 2026-11-21
-- **原文下载/核对日：** 2026-11-21
+- **原文下载/核对日：** 2026-12-25 复核
 - **通读：** 已完成
-- **核对范围：** 全文 1548 行（Abstract、§1–§6 架构与性能基准、Table 1 FPS、PointGoal 跨数据集泛化、Gibson 资产过滤细节与局限）
+- **核对范围：** arXiv v2 全文 §1–7、附录 A–F、Table1–5、Fig.1–12、参考文献；同时核对历史实验代码 habitat-lab（原 habitat-api）@ec9557a 的 habitat_baselines/train_ppo.py（blob a991c17467a60e4402626262a2f04990c1560fbf）及当前示例 examples/example.py（blob 1a1765d626e8bb43e0564fde6af4cd6c3b76b58e），未运行。
 
 ---
 
@@ -36,9 +36,16 @@
 
 - **渲染吞吐：** 在 Matterport3D 示例场景（`17DRP5sb8fy`）下，Habitat-Sim 单线程可达 **数千 FPS**，单 GPU 多进程可达 **> 10,000 FPS**（对比 AI2-THOR/CHALET 约数十 FPS，MINOS/Gibson 约百余 FPS）。
 - **PointGoal 跨数据集泛化：** 在 `{train, test} × {Matterport3D, Gibson}` 交叉矩阵下评估盲测 / RGB / RGB-D / Depth 传感器与经典 SLAM/规划基线 vs RL（PPO）。报告显示充分步数训练后的学习策略（RGB-D / Depth）在 SPL 指标上可超过当时经典 ORB-SLAM2 + 映射/规划基线，但纯盲测或纯 RGB 泛化较弱。
-- **资产质量控制：** 作者专门对 Gibson 原始网格进行了手动检查与过滤（排除破洞/空洞或不可达碎片约 10% 场景），避免未过滤资产导致 SPL 等评测虚高。
+- **资产质量控制：** 作者专门对 Gibson 原始网格进行了手动检查与过滤（572 场景中精选 106 个高质量网格；附表4实际 train/val/test 为72/16/10。10% 是拒绝采样后近直线 episode 比例，不是排除场景比例），避免未过滤资产导致 SPL 等评测虚高。
 
 ---
+
+## v2 补充证据
+
+- Table3 同一个 Matterport3D 场景的128×128图像、五进程 GPU→CPU RGB 11,598fps；RGB+depth 5,522fps；加 semantics 466fps。不是完整策略训练/物理接触吞吐。
+- Table4 验证/测试平均测地距离 Gibson 6.5/7.0m，MP3D 11.1/13.2m。附录 C 800M 步仍保持 Depth>RGBD>RGB>Blind，但 RGB 相对 Blind 的增益随训练量变化。
+- 附录 C.2 记载逆深度高斯噪声 sigma=0.4、随后写增至0.1，数字顺序不自洽；保留原文歧义，不据此推荐噪声标定。
+- 附录 E 固定 Habitat-API ec9557a、Habitat-Sim d383c20；现代 main 与论文原 API 不同。历史 train_ppo.py 实码构造 VectorEnv、调用 actor_critic.act、env.step、rollout.insert、计算更新并写检查点。
 
 ## 开源状态（步骤 2.5）
 

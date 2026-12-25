@@ -2,8 +2,10 @@
 type: concept
 tags: [middleware, software, ros2, architecture, deployment, open-robotics]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-25
 related:
+  - ../entities/paper-ros-quigley-2009.md
+  - ../entities/paper-ros2-macenski-2022.md
   - ../entities/navigation2.md
   - ../overview/navigation-slam-autonomy-stack.md
   - ../comparisons/ros2-vs-lcm.md
@@ -133,6 +135,9 @@ flowchart TB
 - **版本碎片**：发行版、RMW vendor、第三方包 ABI 需对齐。
 
 ## 关联页面
+
+- [ROS 原始论文（2009）](../entities/paper-ros-quigley-2009.md)：点对点消息与中心名称服务、工具化模块复用的原初设计。
+- [ROS2 设计综述（2022）](../entities/paper-ros2-macenski-2022.md)：RCL/RMW、DDS QoS 与进程部署通信开销的量化背景。
 
 - [RMW 接口](./rmw-interface.md)
 - [DDS 通信机制](./dds-communication.md)

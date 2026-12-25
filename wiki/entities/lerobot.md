@@ -6,7 +6,7 @@ status: complete
 title: LeRobot (Hugging Face)
 tags: [framework, robot-learning, open-source, dataset, huggingface]
 summary: "LeRobot 是 Hugging Face 的开源机器人学习框架（PyTorch，Apache 2.0）：GitHub 仓提供采集、训练、评测、部署的库与 CLI，Hugging Face Hub 分发策略权重、演示数据集和仿真环境；原生支持 SO-100/101 等低成本机械臂。"
-updated: 2026-12-12
+updated: 2026-12-25
 related:
   - ./stringman.md
   - ./flux-3-action.md
@@ -38,6 +38,7 @@ related:
   - ./xbotics-embodied-ai-handbook.md
   - ./fluxvla-engine.md
 sources:
+  - ../../sources/sites/lerobot-official-docs-20261225.md
   - ../../sources/repos/lerobot.md
   - ../../sources/sites/lerobot-envhub-docs.md
   - ../../sources/sites/lerobot-dataset-v3-docs.md
@@ -45,6 +46,7 @@ sources:
   - ../../sources/courses/robot_learning_tutorial_arxiv_2510_12403.md
   - ../../sources/papers/fluxvla_arxiv_2609_17210.md
 original:
+  - ../../sources/sites/lerobot-official-docs-20261225.md
   - ../../sources/repos/lerobot_reading_readme_c7.md
 ---
 
@@ -300,6 +302,20 @@ README 的 SOTA 模型表（固定提交 `9e5ee98`）逐项对应独立详情节
 - 训练前查官方 Compute Hardware Guide 的 GPU / 内存需求与预期训练时间；真机部署用 `lerobot-rollout`。
 - 自有机器人：实现 `Robot` 接口，或安装社区 `lerobot_robot_*` 插件；浏览器端可用 LeLab 免 CLI 操作 SO 臂。
 
+## 现行 rollout 策略与控制节拍
+
+官方动态 main 文档（2026-12-25 查看）将遥操作、记录、训练、部署统一为工具链；v3 数据集可流式训练。新版 `lerobot-rollout` 在 CLI 入口构建 context，再创建 strategy、setup、run 或交互式 session，finally teardown；失败标记转为非零退出，不等于硬件已达工艺验收。
+
+| 运行策略 | 记录/操作边界 |
+|---|---|
+| Base | 自主执行，不录制 |
+| Sentry | 连续记录并可定期上传；episode 分割不代表机器人重置 |
+| Highlight | 环形缓冲按事件保存；阻塞保存前暂停并使异步动作失效 |
+| DAgger | 人工纠正窗口记录，或同时记录自主段，带 intervention 标签 |
+| Episodic | 每段记录及可选人工复位 |
+
+官方 `fps` 默认30，`interpolation_multiplier` 是每个策略动作对应的机器人命令数，命令目标频率= fps × N；这是参数目标，不是模型稳定推理或电机反馈频率。实际 cadence 日志检查 loop Hz、over-budget、starved、infer latency；异步策略应遵循 dispatch/hold 约束，软件 hold 不保证静止或抓持。未运行或上传。
+
 ## 局限
 
 - 策略清单增长快，README 表中的模型成熟度不一（如 QC-FQL 仍为 coming soon），LeRobot 实现与原论文可能有差异。
@@ -315,6 +331,8 @@ README 的 SOTA 模型表（固定提交 `9e5ee98`）逐项对应独立详情节
 - **混用数据格式版本：** 生态里 v2.1 与 v3 并存（如 Evo-1、RoboFlywheel 用 v2.1，LeTools、HandUMI 用 v3），字段与 shard 布局不同；应用官方 `convert_dataset_v21_to_v30` 或阅读 [v3 格式页](../concepts/lerobot-dataset-v3.md)；上传前 **`finalize()`** 否则 Parquet 损坏。
 
 ## 参考来源
+
+- [2026-12-25 官方文档与 rollout 源码复核](../../sources/sites/lerobot-official-docs-20261225.md)
 
 - [LeRobot 仓库归档](../../sources/repos/lerobot.md) — GitHub 主仓、`lerobot-eval`、策略族与硬件
 - [LeRobot Hugging Face 组织页归档](../../sources/sites/lerobot-huggingface-org.md) — Hub 资产规模、代表性模型与 Spaces
