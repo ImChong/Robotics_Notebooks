@@ -12,6 +12,8 @@ original: ../../sources/papers/ros_quigley_icra_2009.md
 sources:
   - ../../sources/papers/ros_quigley_icra_2009.md
 related:
+  - ../methods/robot-software-integration.md
+  - ../methods/robot-control-architecture.md
   - ./paper-ros2-macenski-2022.md
   - ../concepts/ros2-basics.md
 ---
@@ -98,6 +100,9 @@ sequenceDiagram
 - 对现代产品，进一步核对 ROS2 的发现、QoS、生命周期与安全边界。
 
 ## 关联页面
+
+- [机器人软件系统集成](../methods/robot-software-integration.md)：对照消息契约、可用性、时间戳与联调排障。
+- [机器人控制系统架构](../methods/robot-control-architecture.md)：把中间件消息路径与实际控制/执行器循环分开。
 
 - [ROS2 2022 论文](./paper-ros2-macenski-2022.md)
 - [ROS2 基础](../concepts/ros2-basics.md)

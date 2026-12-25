@@ -14,6 +14,8 @@ original: ../../sources/papers/ros2_macenski_arxiv_2211_07752.md
 sources:
   - ../../sources/papers/ros2_macenski_arxiv_2211_07752.md
 related:
+  - ../methods/robot-software-integration.md
+  - ../methods/robot-control-architecture.md
   - ./paper-ros-quigley-2009.md
   - ../concepts/ros2-basics.md
 ---
@@ -109,6 +111,9 @@ sequenceDiagram
 - 实际应用案例表明复用与协作价值，但不证明普遍的速度或成本收益。
 
 ## 关联页面
+
+- [机器人软件系统集成](../methods/robot-software-integration.md)：对照消息契约、可用性、时间戳与联调排障。
+- [机器人控制系统架构](../methods/robot-control-architecture.md)：把中间件消息路径与实际控制/执行器循环分开。
 
 - [ROS1 2009 论文](./paper-ros-quigley-2009.md)
 - [ROS2 基础](../concepts/ros2-basics.md)
