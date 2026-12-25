@@ -2,7 +2,7 @@
 type: entity
 tags: [reinforcement-learning, education, textbook, theory, curated-index, awesome-physical-ai, awesome-world-action-models-rcl]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-25
 related:
   - ./richard-sutton.md
   - ../concepts/reinforcement-learning-history.md
@@ -24,8 +24,10 @@ related:
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
 original:
+  - ../../sources/books/sutton_barto_rl_intro_2nd_ed.md
   - ../../sources/courses/sutton_barto_rl_book_ch01_sec06_history.md
 sources:
+  - ../../sources/books/sutton_barto_rl_intro_2nd_ed.md
   - ../../sources/sites/incompleteideas-net-rich-sutton.md
   - ../../sources/courses/sutton_barto_rl_book_ch01_sec06_history.md
   - ../../sources/repos/pai_awesome_book_030_reinforcement-learning-an-introducti.md
@@ -121,6 +123,10 @@ flowchart TD
 - [动手学强化学习（蘑菇书）](./hands-on-rl-book.md)
 - [Cartpole 问题](../concepts/cartpole.md) — 1983 ASE+ACE 实验与 `pole.c` 对应的最小任务
 - [RL Locomotion 纵深路线](../../roadmap/depth-rl-locomotion.md)
+
+## 2026-12-25 基础文献复核
+
+MIT Press 第2版 2018，ISBN 9780262039246。作者 2020 PDF 548页，本次复核目录、§8.1、§8.2 开头、§13.1/13.2/13.5/13.8；已有 §1.1、第3章、§17.3 原文档案继续有效。Dyna 将真实与模型经验用于同一价值更新，策略梯度定理使梯度不显式要求状态分布导数，actor-critic 则通过下一状态 value 评价动作。只声称指定章节选读，不声称通读整本教材。[分章核读档案](../../sources/books/sutton_barto_rl_intro_2nd_ed.md)。
 
 ## 参考来源
 

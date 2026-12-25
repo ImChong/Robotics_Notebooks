@@ -1,8 +1,10 @@
 ---
 type: entity
+project_id: ross-dagger-aistats-2011
 tags: [paper, imitation-learning, dagger, online-learning, covariate-shift, cmu]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-25
+arxiv: "1011.0686"
 venue: "AISTATS 2011"
 related:
   - ../methods/dagger.md
@@ -157,6 +159,10 @@ flowchart TD
 - [Behavior Cloning](../methods/behavior-cloning.md) — covariate shift 与 compounding error 形式化
 - [Imitation Learning](../methods/imitation-learning.md) — IL 总览
 - [Behavior Cloning Loss](../formalizations/behavior-cloning-loss.md) — DAgger 聚合后仍优化的目标
+
+## 2026-12-25 基础文献复核
+
+[PMLR 15:627–635](https://proceedings.mlr.press/v15/ross11a.html) AISTATS 2011 正式版 9 页已取，与此前 arXiv:1011.0686 核读档案统一。核心界限：原定理在 no-regret 在线学习、有限 horizon T 和学习者状态分布上给出损失/性能上界；不意味着从任意真机轨迹可轻易取得专家、安全访问所有状态。未获得作者实验完整软件与原始轨迹。
 
 ## 参考来源
 

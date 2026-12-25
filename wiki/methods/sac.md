@@ -2,9 +2,10 @@
 type: method
 tags: [rl, policy-optimization, sac, off-policy, maximum-entropy, manipulation]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-25
 summary: "SAC 是连续控制中最主流的 off-policy 最大熵算法：用 Replay Buffer 反复利用经验、双 Q 抑制高估、自动调温度平衡探索与利用，样本效率远高于 PPO，是真机 RL 与精细操作的首选。"
 related:
+  - ../entities/paper-soft-actor-critic.md
   - ./td3.md
   - ./mbpo.md
   - ../concepts/rl-runner.md
@@ -145,6 +146,9 @@ $$
 - **Replay Buffer 非平稳漂移：** 硬件老化或安全重置频发时，旧经验可能误导当前 Critic，需要滑窗容量控制或重启热身。
 
 ## 关联页面
+
+- [SAC ICML 2018 原始论文](../entities/paper-soft-actor-critic.md)：独立 V、固定 reward scale 与后来自动熵版本的界限。
+
 - [Policy Optimization（算法族总览）](./policy-optimization.md)
 - [Reinforcement Learning（强化学习基础）](./reinforcement-learning.md)
 - [RL Runner（训练循环编排）](../concepts/rl-runner.md) — SAC 默认的 Off-policy 循环：Replay Buffer 反复抽历史
