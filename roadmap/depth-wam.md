@@ -125,6 +125,7 @@ flowchart LR
 - [SADL：JEPA 表征坍塌的供需几何](../wiki/entities/paper-sadl-2611-21596.md) — Stage 1 训练稳定性：以 H 的激励和传输供给匹配 Z 的需求，补足 BN projector 的上游坍塌盲区；并非独立 WAM 动作头。
 - [LpWM](../wiki/entities/paper-lpwm.md) · [INTACT](../wiki/entities/paper-intact.md) — 分别审计稀疏潜码与意图到动作读出，比较表示、搜索预算与因果历史协议，避免将所有 latent 世界模型视为同一种控制接口。
 - [LeWM](../wiki/entities/paper-lewm.md) 与 [LG-DKGP](../wiki/entities/paper-lg-dkgp.md) — 动作条件潜空间世界模型 + CEM 规划的对照支路；后者学习连续动作提议先验，不能因使用世界模型便自动归为 Cascaded/Joint WAM
+- [Fast LeWorldModel](../wiki/entities/paper-fast-leworldmodel.md) — 动作前缀并行预测和 CEM 耗时拆解；[RoboJEPA](../wiki/entities/paper-robojepa.md) — 固定 V-JEPA 2.1 表征、规模律和图像目标多 GPU 规划的对照支路。
 - [SLIM-0.5B](../wiki/entities/paper-slim-05b.md) — 边界对照：Stage-1 IDM/FDM 塑形预测槽，Stage-2 与推理不显式预测未来观测；按本文 Stage 0 的判据，不作为 `future plan → action` 的直接示例。受控 H100 模型推理为 60.6 ms / 增量峰值 4.26 GiB，不能与网页端到端部署数字混用
 - [τ₀-World Model（τ0-WM）](../wiki/entities/tau0-world-model.md) — 联合预测 + 测试时修订的对照实例
 - [PhysisForcing](../wiki/entities/paper-physisforcing.md) — 训练期分层物理对齐（像素级轨迹 + 语义级 token 关系），推理零额外开销："视频保真 ≠ 物理可信"的正面解法
@@ -214,6 +215,7 @@ flowchart LR
 - 对照 ABot-M0.5 的 Dream Forcing：解释自生成视频 latent 上训逆动力学在对齐什么
 
 ### 推荐读什么
+- [V-JEPA Policy](../wiki/entities/paper-vjepa-policy.md) — 冻结 V-JEPA 2.1 表征、预测器 KV 与流匹配动作专家联合训练，注意无动作标签预测预训练与下游示范的边界。
 
 - [Mira-Action](../wiki/entities/paper-mira-action.md) — CCM 与 RGB 共用视频骨干；注意规范表面坐标、几何反解和发布 ALOHA 14维绝对目标的边界。
 
