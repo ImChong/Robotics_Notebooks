@@ -2,8 +2,10 @@
 type: entity
 tags: [paper, benchmark, embodied-ai, manipulation, generalization, robot-use-agent]
 status: complete
-updated: 2026-12-21
+updated: 2026-12-25
 project_id: embodigrade
+arxiv: "2612.34004"
+dataset: https://huggingface.co/datasets/meituan-longcat/EmbodiGrade
 code: https://github.com/meituan-longcat/EmbodiGrade
 project: https://meituan-longcat.github.io/EmbodiGrade/
 institutions:
@@ -16,6 +18,7 @@ original:
 sources:
   - ../../sources/papers/embodigrade-official-report.md
   - ../../sources/repos/meituan-longcat-embodigrade.md
+  - ../../sources/datasets/embodigrade.md
 related:
   - ../methods/embodied-agent-benchmarking.md
   - ../methods/agent-tool-use-interface.md
@@ -38,6 +41,19 @@ related:
 | SR / PS | Success Rate / Progress Score | 完整成功率 / 任务图部分进度 |
 | IWDE | Inertia-Weighted Displacement Error | 更重视专家动作发生变化时的开环位移误差 |
 | ICL | In-Context Learning | 测试时看示范、不更新权重；本次未发布 |
+
+## 版本与公开范围（2026-12-25 复核）
+
+新增正式 [arXiv:2612.34004v1](https://arxiv.org/abs/2612.34004)，与此前已通读的41页作者 PDF 去除 arXiv 页边标和空白后全文提取文本一致。两条公开代码分支在12月24日仅 README/CITATION.cff 链接元数据更新，实际训练、评测运行代码未改；保留旧提交和最新固定版本的关系，而非视作新算法发布。HF 数据仍为同一 revision `2b61a2ce`：实际目录可查60个技能与50个桌面任务，另50个移动操作任务和 ICL 尚未发布。当前公开 README 明确安全评分代码仍待发布，不能把论文的 Qwen 复核评分当成可直接运行模块。
+
+| HF 公开录制数据（逐 split metadata 核验） | Episode 数 |
+| --- | ---: |
+| Dual-YAM sim/train、sim/eval | 950 / 740 |
+| ARX X5 real/train | 210 |
+| ARX X5 real/eval：position、object、action_direction、action_leftright | 210 / 120 / 80 / 210 |
+| 合计 | 2,520 |
+
+真机公开回放录制用于开环评分，并不等于17个闭环任务均有公开部署评测入口。数据包、资产和模型权重按不同许可处理，详见[数据归档](../../sources/datasets/embodigrade.md)。
 
 ## 为什么重要
 
@@ -138,8 +154,9 @@ sequenceDiagram
 
 - [作者报告与证据索引](../../sources/papers/embodigrade-official-report.md)
 - [两分支代码、数据和运行入口](../../sources/repos/meituan-longcat-embodigrade.md)
+- [固定数据版本、目录和元数据](../../sources/datasets/embodigrade.md)
 
 ## 推荐继续阅读
 
 - [项目页](https://meituan-longcat.github.io/EmbodiGrade/)：对照榜单、事件判断与公开状态。
-- [原文 §4.2 和附录 B.4](https://github.com/meituan-longcat/EmbodiGrade/blob/f1f3e6e42b5c0063a9f69abb9dd43494dfea1e44/assets/EmbodiGrade.pdf)：对照实际对照组、均值名次与任务 bootstrap。
+- [原文 §4.2 和附录 B.4](https://arxiv.org/pdf/2612.34004v1)：对照实际对照组、均值名次与任务 bootstrap。
