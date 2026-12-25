@@ -2,8 +2,9 @@
 type: task
 tags: [manipulation, il, diffusion-policy, humanoid]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-25
 related:
+  - ../entities/talk-xianyi-cheng-contact-robotic-dexterity.md
   - ../entities/paper-behavior-spatial.md
   - ../entities/paper-recova.md
   - ../entities/paper-goaldex.md
@@ -593,6 +594,8 @@ Manipulation 不是单个「抓取策略」，而是感知 → 抓取 → 接触
 - [DreamTrue：动作保真的机器人世界模型](../entities/paper-dreamtrue-action-faithful-world-model.md) — 研究机器人操作视频的动作保真预测及反事实交互后训练。
 
 ## 关联页面
+
+- [Xianyi Cheng Stanford 接触与灵巧性讲座](../entities/talk-xianyi-cheng-contact-robotic-dexterity.md) — 从接触模式、方向柔顺、环境辅助与不确定性收敛理解操作鲁棒性。
 
 - [从冻结视觉语言动作模型提取面向控制的强化学习表征](../entities/paper-sight-rlt.md)
 
