@@ -193,6 +193,7 @@ flowchart LR
 - 把学习型局部策略接到 Stage 2 的全局规划下，跑长距离混合任务
 
 ### 推荐读什么
+- [海马预测地图（后继表示）](../wiki/entities/paper-hippocampus-predictive-map-2017.md) — 从策略条件折扣未来访问估计出发比较奖励重估与地图变化；理论背景，非完整导航栈。
 
 - [MatNWM](../wiki/entities/paper-matnwm.md) — 对比密采样生成与少步候选打分，先在离线轨迹上看排序稳定性；不当成闭环导航成绩。
 

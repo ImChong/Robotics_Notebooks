@@ -127,6 +127,7 @@ flowchart LR
 - [A Visual Guide to Looped Transformers](../wiki/entities/article-visual-looped-transformers.md) — Maarten Grootendorst 的入门图解综述，以 Inkling 2 Mini 与 GLM-5.4 对照 Prelude/Core/Coda、跨循环门控、KV 缓存复用与两种训练路径，并附一手论文口径核验。
 - [位置编码：绝对、RoPE、NoPE 与相对偏置](../wiki/concepts/positional-encoding.md) — 对照 GPT-2、正弦编码、RoPE 旋转与现代混合层，理解长序列顺序建模、实现细节及外推边界
 - [卷积神经网络](../wiki/concepts/convolutional-neural-network.md) · [通道与空间注意力](../wiki/methods/channel-spatial-attention.md) — 卷积路线与 Transformer 之前的注意力增强
+- [TTT RNN](../wiki/entities/paper-ttt-rnn-2024.md) — 固定模型权重作为隐状态，比较内循环、缓存重置与实际 prefill/decode 开销。
 - [状态空间模型（SSM）](../wiki/concepts/state-space-model-ssm.md) — 选择性 SSM 如何在近线性复杂度下拿到长程能力
 - [SegMamba](../wiki/entities/paper-segmamba.md) — 三维密集感知的多尺度状态空间建模案例，比较论文与公开代码；不是机器人闭环验证。
 - [U-Net](../wiki/methods/unet.md) — 编码器–解码器 + 跳跃连接，后来成为扩散策略的常用去噪骨干
