@@ -116,6 +116,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Touch-AoE：从第一视角联合预测手部几何与相对触觉](../entities/paper-touch-aoe.md)：以共享MANO网格输出手姿、表面交互向量、接触和相对响应；独立GT两轨24小时，2,000小时伪标注实验但首批仅100小时公开。
+
 - 与 [VLA](./vla.md)：属于 **同一 VLA 家族接口**（图像 + 语言 → 动作），但强调 **人侧小时数** 与 **腕–手显式监督** 的预训练位置，以及 **mid-training** 在跨本体中的角色。
 - 与 [EgoSteer](../entities/paper-egosteer.md)：同族人视频 → 灵巧 VLA；对照 **mid-training 对齐** vs **策展全栈 + DAgger**。
 - 与 [mimic-video](./mimic-video.md)：mimic-video 把瓶颈叙事放在 **视频骨干潜质量**；EgoScale 把瓶颈叙事放在 **人操纵轨迹规模 + 对齐阶段**，二者可对照阅读而非互斥。
