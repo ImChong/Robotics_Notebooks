@@ -2,7 +2,7 @@
 type: entity
 project_id: spatial-intelligence-handbook
 title: "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges"
-tags: [paper, survey, spatial-intelligence, perception, world-models, embodied-ai, robotics, oxford, nus, ntu, rochester, cuhk, umac, stanford, imperial, monash, cambridge, ucla, harvard, microsoft, university-of-trento, mit, uiuc, columbia, uw-madison]
+tags: [paper, survey, spatial-intelligence, perception, world-models, embodied-ai, robotics, oxford, nus, ntu, rochester, cuhk, umac, stanford, imperial, monash, cambridge, ucla, harvard, microsoft, unitn, mit, uiuc, columbia, uw-madison]
 status: draft
 updated: 2026-12-25
 arxiv: "2612.31362"
