@@ -1,12 +1,16 @@
 ---
 type: entity
+project_id: le-world-model
 tags: [paper, jepa, world-models, latent-dynamics, planning, mila, nyu, brown, samsung, ami-labs]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-25
 arxiv: "2603.19312"
 venue: "arXiv 2026"
 code: https://github.com/lucas-maes/le-wm
+project: https://le-wm.github.io/
 related:
+  - ./paper-lecun-autonomous-machine-intelligence.md
+  - ./paper-sa-2603-14482-v-jepa-2-1-unlocking-dense-features-in-video-sel.md
   - ./paper-traj-lewm.md
   - ./paper-state-readout-decoupling.md
   - ./paper-causalvae-world-models.md
@@ -181,6 +185,9 @@ sequenceDiagram
 4. 要更浅的预测器或可读 support，换 LpWM。
 
 ## 关联页面
+
+- [LeCun 2022](./paper-lecun-autonomous-machine-intelligence.md)：JEPA/H-JEPA 提案，不是 LeWM 的实现。
+- [V-JEPA 2.1](./paper-sa-2603-14482-v-jepa-2-1-unlocking-dense-features-in-video-sel.md)：大规模密集表征；LeWM 则直接从动作标注轨迹联合训练小型 encoder 与 predictor，采用 SIGReg 而非 EMA 教师。
 
 - [AD-E2E-JEPA](./paper-ad-e2e-jepa.md) — 自动驾驶目标条件规划：冻结 DINOv3 并以 SIGReg projector 压缩 patch 表征，与 LeWM 像素端到端路线互补。
 - [MotionJEPA](./paper-motionjepa.md) — DISReg 防时间坍塌与 distractor 规划

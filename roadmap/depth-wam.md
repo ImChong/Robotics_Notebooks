@@ -111,12 +111,17 @@ flowchart LR
 - [Learning to Drive from a World Model](../wiki/entities/paper-sa-2504-19077-learning-to-drive-from-a-world-model.md) · [openpilot 1.0](../wiki/entities/commaai-openpilot.md) — 离线训练世界模型与在线因果策略分离；开环预测、闭环仿真、真实 L2 使用分别评价。
 - [机器人世界模型训练闭环 taxonomy](../wiki/overview/robot-world-models-training-loop-taxonomy.md)
 - [2026 开源世界模型 11 项技术对照](../wiki/comparisons/open-source-world-models-11-2026.md) — Stage 1 的横向选型入口；区分可玩视频、可执行引擎、3D 世界资产与 latent 想象模型，避免把视觉生成当作物理控制。
+- [LeCun 2022 自主智能架构提案](../wiki/entities/paper-lecun-autonomous-machine-intelligence.md) — JEPA/H-JEPA 的原始概念及 Mode-1/Mode-2 的 MPC 与策略关系；这是理论提案，不是真机实验。
+- [I-JEPA](../wiki/entities/paper-sa-2301-08243-i-jepa-self-supervised-learning-from-images-with.md) — 同一静态图像可见 context→目标 latent；区分教师完整编码、EMA 和公开 Smooth L1。
+- [V-JEPA 2024](../wiki/entities/paper-vjepa.md) — 时空块遮挡与冻结视觉探针，先建立视频表征与动作条件预测之间的边界。
 - [V-JEPA 2 / 2-AC](../wiki/entities/paper-vjepa2.md) — 视频表征预训练、机器人动作条件后训练与图像目标 CEM 规划的分阶段基座；不是仅凭视频预训练即可直接控制机器人。
 - [Xbotics 第20讲：世界模型与数据飞轮](../wiki/entities/xbotics-handbook-lecture-20.md) — 区分观测预测、动作条件模型和 WAM，走读 checkpoint 评测。
 - [Beyond Pose Control](../wiki/entities/paper-beyond-pose-control-ultrasound.md) — 超声世界侧对照：用探头平面几何与显式解剖先验生成观察，不输出控制；区分重访此前内容和复现真实解剖。
 - [WorldReforge](../wiki/entities/paper-worldreforge.md) — 用仿真失败轨迹校准动作条件未来预测，区分视频观感、可见点运动与动作响应。
 - [WorldFlow：联合视频与 3D 运动预测](../wiki/entities/paper-worldflow.md) — **Stage 1 世界侧/几何预测对照**：MoT 联合生成视频和查询点 3D 位移，轨迹可作为下游操作规划参考，但不直接输出 robot action，故不是 Joint WAM；官方训练/推理代码待发布。
 - [Doppel：渲染机器人再预测未来](../wiki/entities/paper-doppel.md) — Stage 1 世界侧对照：输入相机对齐渲染与配置轨迹，输出视频而非动作；先核对外参方向，再分开读整帧、运动物体区和策略闭环指标。
+- [V-JEPA 2.1](../wiki/entities/paper-sa-2603-14482-v-jepa-2-1-unlocking-dense-features-in-video-sel.md) — dense context loss、深层监督和图像/视频 tokenizer；固定 CEM 预算考察几何感知对控制的净贡献。
+- [LeWorldModel](../wiki/entities/paper-lewm.md) — 小型动作条件端到端潜动力学，SIGReg 防坍塌与大规模 EMA 预训练的对照；仿真规划速度有条件。
 - [JEPA4R：单深度点云 4D 潜空间规划](../wiki/entities/paper-jepa4r-2611-19771.md) — 以公制点云和 action-conditioned JEPA 预测构建空间世界模型；训练/规划使用几何潜状态，不等于视频生成式 Joint WAM。
 - [反事实世界模型](../wiki/entities/paper-counterfactual-wm-2611-24778.md) — 从已观测的后继搬运同一事件的扰动残差，区分事后反事实与未来滚动规划。
 - [PixVid：逐帧像素视频生成](../wiki/entities/paper-pixvid-back-to-pixels.md) — 作为视频世界模型的**逐帧渲染架构对照**：像素 patch + 因果 detailer 消除时空 VAE 的块级动作等待；测的是相机控制到屏幕延迟，不是机器人动作头或物理一致性。

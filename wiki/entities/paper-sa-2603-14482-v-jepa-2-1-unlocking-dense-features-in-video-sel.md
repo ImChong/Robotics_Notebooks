@@ -1,162 +1,159 @@
 ---
 type: entity
-tags: [paper, curated-index, awesome-world-models, sun254667-wm]
-status: complete
-updated: 2026-12-07
+project_id: v-jepa-2-1
 arxiv: "2603.14482"
 venue: "arXiv 2026"
 code: https://github.com/facebookresearch/vjepa2
-summary: "Unlocks dense features in video self-supervised learning."
+code_scope: "app/vjepa_2_1, configs/train_2_1"
+project_distinction: "V-JEPA 2.1 为独立 2603.14482 论文；共享 vjepa2 仓而非原版 2506.09985 预训练配方。"
+tags: [paper, jepa, world-models, visual-representation, meta, awesome-world-models]
+status: complete
+updated: 2026-12-25
+summary: "V-JEPA 2.1 以 visible 与 masked 的 dense loss、多层监督、模态独立 tokenizer 强化稠密视觉特征；相同 Franka CEM 抓取60→70%，导航专用 CDiT 开环10.6秒。"
 related:
-  - ../entities/awesome-world-models.md
-  - ../overview/sun-awesome-wm-technology-map.md
+  - ./paper-vjepa.md
+  - ./paper-vjepa2.md
+  - ./paper-lewm.md
   - ../methods/generative-world-models.md
+  - ../concepts/visual-representation-for-policy.md
   - ../methods/model-based-rl.md
   - ../tasks/manipulation.md
-  - ../tasks/locomotion.md
+  - ../entities/awesome-world-models.md
+  - ../overview/sun-awesome-wm-technology-map.md
+original:
+  - ../../sources/papers/vjepa21_arxiv_2603_14482_full_reading_20261225.md
 sources:
+  - ../../sources/papers/vjepa21_arxiv_2603_14482_full_reading_20261225.md
+  - ../../sources/repos/vjepa2.md
   - ../../sources/papers/sun_awesome_wm_2603_14482_v-jepa-2-1-unlocking-dense-features-in-v.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
-original:
-  - ../../sources/papers/sun_awesome_wm_2603_14482_v-jepa-2-1-unlocking-dense-features-in-v.md
 ---
 
-# V-JEPA 2.1
-
-**V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 121/571** 篇，分组 **44 Latent Space World Models**。下文补充作者原文的机制、实验和复现边界。
+# V-JEPA 2.1：Unlocking Dense Features in Video Self-Supervised Learning
 
 ## 一句话定义
 
-Unlocks dense features in video self-supervised learning.
+在原版 V-JEPA 2 的掩码表示预测之上，同时监督可见 patch，并把监督下沉到编码器多层中间表征，解决稠密空间几何与时间一致性不足的问题。
 
 ## 英文缩写速查
 
 | 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| WM | World Model | 环境前向预测模型 |
-| WAM | World Action Model | 世界预测与动作联合建模 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| MBRL | Model-Based RL | 基于模型的强化学习 |
+|---|---|---|
+| JEPA | Joint-Embedding Predictive Architecture | 潜表示预测 |
+| EMA | Exponential Moving Average | 动量教师 |
+| CEM | Cross-Entropy Method | 候选动作规划优化 |
+| CDiT | Conditional Diffusion Transformer | 导航专用潜空间预测器 |
+| ATE | Absolute Trajectory Error | 轨迹误差 |
 
 ## 为什么重要
 
-- Unlocks dense features in video self-supervised learning.
-- 想横向对照同一分组的其他工作，可以从 [Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md) 逐条展开。
-- 顺着列表实体 [Awesome World Models](../entities/awesome-world-models.md) 与下方关联的方法 / 任务页，可以接回对应的学习主线。
+机器人操作和导航要求保留局部几何，不能只看视频动作分类。2.1 的核心是增强表征密集质量，和 [V-JEPA 2/2-AC](./paper-vjepa2.md) 的原版分阶段机器人规划是不同研究问题。
 
-## 流程总览
+## 核心原理
+
+| 项 | 内容 |
+|---|---|
+| 作者 | Lorenzo Mur-Labadia 等 |
+| 机构 | 元宇宙人工智能研究院（Meta FAIR）；萨拉戈萨大学 |
+| 论文 | arXiv:2603.14482v3 |
+| 数据 | VisionMix163M（LVD142M 图像与大规模视频） |
+| 预训练模型 | ViT-g 1B，ViT-G 2B；蒸馏 ViT-B 80M / L 300M |
+| 开放 | 共享官方仓 MIT，2.1 特定模块 app/vjepa_2_1 |
+
+- dense loss：masked 与 visible token 同时预测；context loss 权重依据距最近 mask 的时空距离逆平方根，并逐步 warm-up，降低复制可见 token 的捷径。
+- 深层监督：编码器3个中间层与最后层特征经轻量融合送入 predictor，输出4个层级的预测并分别监督。
+- 图像与视频 tokenizer 分开，对图像不再重复为静态视频；数据规模和高分辨率 cooldown 增强密集特征。
+- 蒸馏与预训练分开：冻结 ViT-G teacher，学生为 B/L，损失只在最终层；学生 EMA 不用于该损失本身。
 
 ```mermaid
-flowchart TD
-    IN["图像 / 视频<br/>2D 或 3D 卷积 patch 嵌入 + 3D RoPE + 可学习 modality 嵌入"] --> X["x 视图：随机遮挡 patch"]
-    IN --> Y["y 视图：完整输入"]
-    X --> XE["x-encoder 处理可见 token<br/>拼接中间块归一化输出，得多层嵌入"]
-    XE --> FUSE["MLP 融合多层表征并降维<br/>得到 context tokens"]
-    FUSE --> CAT["与带时空位置信息的可学习 mask tokens 拼接"]
-    CAT --> PRED["Predictor<br/>对 masked token 输出多层预测"]
-    Y --> YE["y-encoder（EMA，stop-gradient）<br/>输出多层目标"]
-    PRED --> L1["L1 损失：masked token 预测（原 V-JEPA 目标）"]
-    PRED --> L2["距离加权 L1 损失：附近 context token（Dense Predictive Loss）"]
-    YE --> L1
-    YE --> L2
+flowchart LR
+  Input["图像或视频"] --> Token["各模态 tokenizer"]
+  Token --> Mask["目标 / context 分区"]
+  Token --> Target["EMA 教师多层特征"]
+  Mask --> Enc["在线 encoder 多层融合"]
+  Enc --> Pred["predictor 双输出"]
+  Pred --> MP["masked latent loss"]
+  Pred --> CP["visible context loss"]
+  Target --> MP
+  Target --> CP
+  Mask --> CP
+  MP --> Opt["在线参数优化"]
+  CP --> Opt
+  Opt --> Target
 ```
-
-图依据：论文 §2.1-2.3 / Fig.4（V-JEPA 2.1 Detailed Architecture）、公式 (1)(2)。
-
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 121/571 |
-| 分组 | 44 Latent Space World Models |
-| 出处 | arXiv 2026 |
-| 论文 | <https://arxiv.org/abs/2603.14482> |
-| 代码/项目 | <https://github.com/facebookresearch/vjepa2> |
-
-## 核心机制（归纳）
-
-### 策展导读要点
-
-Unlocks dense features in video self-supervised learning.
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内相关方法页（见关联页面）。
-
-## 评测与指标
-
-- 关键实验和局限见下文「原文复核」。
-- 评测口径与具体数值以 [原文 / 项目页](https://arxiv.org/abs/2603.14482) 为准。
-- 横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 同分组条目。
-
-## 与其他工作对比
-
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/sun-awesome-wm-technology-map.md) 的 **44 Latent Space World Models** 分组逐条展开。
-- 与清单内相邻条目孰优孰劣，本页不下结论：Awesome Highlights 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
-
-## 结论
-
-下文「原文复核」保留 V-JEPA 2.1 的关键结果及其测试口径；完整实验表与补充材料以论文为准。
-
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
 
 ## 源码运行时序图
 
 ```mermaid
 sequenceDiagram
   autonumber
-  participant A as app.main
-  participant B as vjepa_2_1.train
-  participant C as encoder 和 predictor
-  participant D as target_encoder
-  participant E as 优化器
-  A->>B: 读取配置并分派 2.1 训练
-  B->>C: 从被遮挡的上下文计算表示与预测
-  B->>D: 用目标编码器提取监督特征
-  B->>E: 对预测目标计算损失并更新
-  B->>D: 更新目标编码器参数
+  actor U as 研究者
+  participant Entry as app.main
+  participant Train as app/vjepa_2_1/train.py
+  participant Teacher as target_encoder
+  participant Encoder as encoder
+  participant P as predictor
+  U->>Entry: configs/train_2_1 下 YAML
+  Entry->>Train: app vjepa_2_1
+  loop 训练 batch
+    Train->>Teacher: no_grad 多层目标 feature
+    Teacher-->>Train: 分层 LayerNorm
+    Train->>Encoder: 可见 token 与 modality
+    Encoder->>P: 多层 feature + masks
+    P-->>Train: z_pred 和 z_context
+    Train->>Train: masked loss / context distance 权重
+    Train->>Train: optimizer.step
+    Train->>Teacher: EMA update
+  end
 ```
 
-以 V-JEPA 2.1 的视频表征预训练为例。
+实际配置 `configs/train_2_1/vitb16/pretrain-256px-16f.yaml` 的 app 字段为 vjepa_2_1；以上仅覆盖源码预训练交互，不是全部论文机器人或导航代码。公开 B/L 权重为蒸馏产物，不宜把预训练 YAML 当作对应 checkpoint 的精确历史训练复现。
 
-> 核对依据（2026-12-07）：[`facebookresearch/vjepa2@204698b4`](https://github.com/facebookresearch/vjepa2/tree/204698b45b3712590f06245fbfba32d3be539812) 的 [`README.md`](https://github.com/facebookresearch/vjepa2/blob/204698b45b3712590f06245fbfba32d3be539812/README.md)、[`app/main.py`](https://github.com/facebookresearch/vjepa2/blob/204698b45b3712590f06245fbfba32d3be539812/app/main.py)、[`app/vjepa_2_1/train.py`](https://github.com/facebookresearch/vjepa2/blob/204698b45b3712590f06245fbfba32d3be539812/app/vjepa_2_1/train.py)。
+## 实验与评测
 
-## 常见误区
+单独加 context loss 会改善 ADE20K mIoU（22.2→33.9），同时损害 SSv2（72.8→62.5）；多层监督回补全局识别。Table6 相同 A100、CEM 800候选×10轮、H=1、3秒的 Franka 抓杯为60%→70%，到达/拿放相同100/80%。改变 H=8、300候选×15轮后抓取80%，但时间14秒。每技能10任务，差值为百分点，不是大规模真实任务泛化结论。
 
-1. 不要把 Awesome 条目的 Highlights 当成完整方法证明——它只是策展导读。
-2. 不要将指定评测设置下的结论外推至未验证场景。
+Table7 导航是在专门训练的 CDiT above latent 上，以3DoF、480候选、2秒4FPS轨迹、8步 DDIM 选择目标相似的路径：NWM103.2秒 vs ViT-g 10.6秒；平均归一化 ATE 3.032→2.975、RTE0.696→0.690。为开环规划时间和轨迹误差，不能解释成真机导航成功率或电机频率。
+
+## 与其他工作对比
+
+V-JEPA 2 主要对 masked tokens 预测；2.1 同时监督 context 并施加多层监督，通过模态 tokenizer 与数据规模提升局部空间特征。在导航任务中它与像素/SD-VAE-based NWM 的差异还包括使用8步 DDIM，因此应按实际规划预算对比。
+
+## 结论
+
+- 2.1 既监督 masked 目标也监督 visible token；平衡两种目标才有密集与全局视觉表现。
+- 真实抓取增益需区分相同搜索设置与改变规划时域后的结果。
+- 视觉 checkpoint 不包含通用机器人控制器，专门 action-conditioned / navigation predictor 与规划器必须另外准备。
 
 ## 工程实践
 
-区分预训练和冻结特征评估脚本。比较密集视觉任务时固定视频采样及输入分辨率。
+官方 repo 给出4种2.1 checkpoints 与 PyTorch Hub/配置；可先比较 B/L 蒸馏版特征的分辨率与显存需求，测深度、遮挡时间一致性或动作条件任务。原版 AC 入口位于 `app/vjepa_droid`，本次未确认2.1专属导航 CDiT、机器人驱动及全量数据均公开；未做 GPU 或真机运行。
 
-## 局限
+## 局限与风险
 
-表征评估反映论文覆盖的检测、跟踪和预测协议。部署中的控制表现需在对应任务验证。
+密集监督的额外开销、局部与全局表征取舍、低层 gripper 计划错误仍存在。导航指标源自开环轨迹，不是闭环避障。共享官方仓主体 MIT；其他依赖及数据另核。
 
 ## 关联页面
 
-- 列表实体：[Awesome World Models](../entities/awesome-world-models.md)
-- 技术地图：[Awesome World Models 技术地图](../overview/sun-awesome-wm-technology-map.md)
-- 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
-- [LeVJEPA](./paper-levjepa.md) — 只监督 `[cls]` 时声称可涌现 dense patch 结构，对照本页的显式 dense loss
-
-## 原文复核
-
-- §2：上下文 token 同时有预测目标，并在编码器多个深度层级施加自监督；附录 A–B 分开记录预训练与蒸馏，蒸馏用冻结教师且仅以最后层监督，不是原样重复深层损失。
-- §3.3 表 6：Franka 杯子任务一阶规划在相同 CEM 配置下，V-JEPA 2→2.1 抓取 60%→70%，到达和拿放仍为 100%／80%；改为 8 步规划后 2.1 抓取为 80%，但报告时间从 3 秒增至 14 秒，不能归因于模型更换本身。
-
-详见[作者原文归档](../../sources/papers/sun_awesome_wm_2603_14482_v-jepa-2-1-unlocking-dense-features-in-v.md)。
+- [V-JEPA 原版](./paper-vjepa.md)
+- [V-JEPA 2 / 2-AC](./paper-vjepa2.md)
+- [LeWorldModel](./paper-lewm.md)
+- [生成式世界模型](../methods/generative-world-models.md)
+- [视觉表征](../concepts/visual-representation-for-policy.md)
+- [基于模型的强化学习](../methods/model-based-rl.md)
+- [机器人操作任务](../tasks/manipulation.md)
+- [Awesome World Models 索引](../entities/awesome-world-models.md)
+- [索引技术地图](../overview/sun-awesome-wm-technology-map.md)
+- [WAM 纵深路线](../../roadmap/depth-wam.md)
 
 ## 参考来源
 
-- [`sources/papers/sun_awesome_wm_2603_14482_v-jepa-2-1-unlocking-dense-features-in-v.md`](../../sources/papers/sun_awesome_wm_2603_14482_v-jepa-2-1-unlocking-dense-features-in-v.md) — 本条目策展摘录
-- [`sources/papers/sun_awesome_wm_catalog.md`](../../sources/papers/sun_awesome_wm_catalog.md) — 列表总表
-- [`sources/repos/awesome-world-models.md`](../../sources/repos/awesome-world-models.md)
-- 论文：<https://arxiv.org/abs/2603.14482>
-- [arXiv PDF](https://arxiv.org/pdf/2603.14482)：已通读方法部分（实验与附录以略读为准）：§2.1 Preliminaries、§2.2 Analysis、§2.3 开头及 Fig.4 图注（§2.3.1-2.3.5 细节仅略读）
+- [37页作者原文及代码核对](../../sources/papers/vjepa21_arxiv_2603_14482_full_reading_20261225.md)
+- [官方共享 VJEPA2 仓](../../sources/repos/vjepa2.md)
+- [历史原文归档与策展映射](../../sources/papers/sun_awesome_wm_2603_14482_v-jepa-2-1-unlocking-dense-features-in-v.md)
 
 ## 推荐继续阅读
 
-- [Awesome World Models 仓库](https://github.com/sun254667/awesome-world-models)
-- [原文](https://arxiv.org/abs/2603.14482)
+- [论文](https://arxiv.org/abs/2603.14482)
+- [源码及2.1权重](https://github.com/facebookresearch/vjepa2)

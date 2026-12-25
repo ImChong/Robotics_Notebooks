@@ -40,3 +40,8 @@
 ## 对 wiki 的映射
 
 - [V-JEPA 2 详情](../../wiki/entities/paper-vjepa2.md)
+
+
+## 2026-12-25 系列归档复核
+
+当前 arXiv PDF 仍为 v1（48页，2025-06-11），既有主文与 Appendix A–E 全文阅读记录适用。官方仓 HEAD 仍为 `204698b45b3712590f06245fbfba32d3be539812`；复核 README 和 `app/vjepa_droid/train.py`。2.1 的 dense loss、四层监督与 navigation CDiT 属于另文 [arXiv:2603.14482v3](https://arxiv.org/abs/2603.14482)，不要合并两篇结果。[I-JEPA](../../wiki/entities/paper-sa-2301-08243-i-jepa-self-supervised-learning-from-images-with.md) / [V-JEPA 2024](../../wiki/entities/paper-vjepa.md) / [V-JEPA 2.1](../../wiki/entities/paper-sa-2603-14482-v-jepa-2-1-unlocking-dense-features-in-video-sel.md) 已建立主线关联。没有重新训练或执行真机。
