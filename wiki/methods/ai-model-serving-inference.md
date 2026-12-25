@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/method-ai-model-serving-inference-primary-20261126.md
 related:
+  - ../entities/openai-jalapeno.md
   - ../entities/embodiedrt.md
   - ../entities/huggingface-transformers.md
   - ./ai-model-compression.md
@@ -75,6 +76,8 @@ flowchart LR
 最大吞吐配置未必符合尾延迟目标。网络抖动、批形状不匹配和显存峰值均需单独评估；无法接受超时的实时环应本地独立运行，不能用服务 p50 宣称闭环时序保障。
 
 ## 关联页面
+
+- [Jalapeño 首批推理硅结果](../entities/openai-jalapeno.md)：峰值吞吐、匹配 TBT 的操作点与标称 package TDP 归一化示例；区分实测电表功耗、每用户 token 速度和 aggregate throughput。
 
 - [EmbodiedRT](../entities/embodiedrt.md)：Rust 静态队列、watchdog 和数值门控，Jetson Thor 模型 benchmark 不等于真机硬实时。
 - [AutoKernel DeepSeek-V4.1-Flash 4P4D](../entities/autokernel-deepseek-v41-flash-4p4d.md)：单机八卡的预填充/解码分离，严格流式 SLO goodput 与每卡聚合吞吐的计量边界。

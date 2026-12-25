@@ -1,0 +1,1 @@
+- 17:38 ingest：收录 AlphaChip 物理宏布局、OpenAI RTL 优化和 Jalapeño 推理系统三项官方报告，复核公开原图、Vega-Lite 图表数据、代码与许可；保留 Nature Addendum PDF 未能完整取得的限制，区分 PPA、推理服务与机器人控制指标。
