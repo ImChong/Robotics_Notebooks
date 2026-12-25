@@ -613,6 +613,23 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-25] ingest | sources/papers/litchi_world_arxiv_2612_38163.md — 收录 Litchi World 多尺度智能体仿真白皮书
+
+## [2026-12-25] ingest | sources/blogs/boris-cherny-claude-code-workflow-2026-01-02.md、boris-cherny-claude-code-workflow-2026-12-23.md — 收录两次工作流原帖与验证闭环演进
+
+## [2026-12-25] ingest | EmbodiGrade 正式 arXiv 身份与发布版本复核
+
+- 更新既有独立节点（不重复），两份41页PDF完整提取文本等同；代码分支仅引用链接元数据变化；HF revision未变，补实际split元数据和开放边界。
+
+## [2026-12-25] ingest | 收录 CSG-Nav 置信度感知零样本目标导航
+
+- 新增独立论文节点、三类原始资料归档与零样本导航、深度路线导航入口。
+- 区分预印本35页、期刊公开预览、研究源码、真机50次实验；记录量化证据和复现缺口，不宣称实际导航运行。
+
+## [2026-12-25] ingest | Harmonic-Reasoning 独立 OpenPI 阶梯流匹配实现
+
+核对官方仓库核心代码与 GEN-0 原博客；明确异步 cache、动作队列及 ROS2 目标重发频率，CPU scheduler 抽取检查通过，未运行模型或真机。
+
 ## [2026-12-25] ingest | 收录 JevBot 一次前向关键帧决策
 
 - 新增独立论文实体、原文、项目、源码和模型归档；挂载 RLBench 和 Agentic Robotics Stage 4。
