@@ -2712,7 +2712,13 @@ button.home-wiki-heatmap-cell.is-active {
   margin: 1.5rem 0;
   overflow-x: auto;
 }
-:is(.detail-markdown-body, .kb-chat-md-body) .mermaid > svg {
+/* Source remains readable while the library/viewport is pending, or offline. */
+:is(.detail-markdown-body, .kb-chat-md-body) div.mermaid:not(:has(> svg)) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+:is(.detail-markdown-body, .kb-chat-md-body) div.mermaid > svg {
   display: block;
   margin-inline: auto;
   max-width: 100%;

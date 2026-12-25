@@ -80,7 +80,7 @@ function mermaidNode(textContent = 'graph TD; A-->B') {
 }
 const withDiagram = (node) => ({
   textContent: '流程图',
-  querySelectorAll: (selector) => (selector === '.mermaid' ? [node] : []),
+  querySelectorAll: (selector) => (selector === 'div.mermaid' ? [node] : []),
 });
 
 test('a page with neither formulas nor diagrams downloads neither component', async () => {
@@ -348,7 +348,7 @@ function lazyHarness(positions) {
     getBoundingClientRect: () => ({ top, bottom: top + 200, width: 600, height: 200 }),
   }));
   const container = withDiagram(null);
-  container.querySelectorAll = (selector) => (selector === '.mermaid' ? nodes : []);
+  container.querySelectorAll = (selector) => (selector === 'div.mermaid' ? nodes : []);
   const fire = (targets) => callback(targets.map((target) => ({ target, isIntersecting: true })));
   return { h, nodes, container, observed, fire };
 }
@@ -366,6 +366,43 @@ test('diagrams far below the viewport wait until they scroll near', async () => 
   assert.equal(h.runs.length, 2);
   assert.deepEqual([...h.runs[1].nodes], [nodes[2]]);
   assert.deepEqual(observed, [nodes[3]], 'a rendered diagram is no longer observed');
+});
+
+test('initial auto-run cannot consume the source of a deferred mission-readiness diagram', async () => {
+  const { h, nodes, container, observed, fire } = lazyHarness([100, 5000]);
+  const paper = readFileSync(resolve(__dirname, '../wiki/entities/paper-legged-robots-mission-readiness.md'), 'utf8');
+  const original = paper.match(/\x60\x60\x60mermaid\s*\n([\s\S]*?)\x60\x60\x60/)[1].trim();
+  nodes[1].textContent = original;
+  const pending = h.context.renderDetailMermaid(container);
+  // The CDN bundle may scan all .mermaid elements before its onload promise.
+  // This deliberately models it replacing each unguarded host with SVG labels.
+  for (const node of nodes) {
+    if (node.getAttribute('data-processed') === null) node.textContent = '使命目标场景任务规划';
+  }
+  await pending;
+  assert.equal(nodes[1].getAttribute('data-mermaid-source'), original);
+  assert.equal(nodes[1].textContent, original);
+  assert.ok(observed.includes(nodes[1]));
+  fire([nodes[1]]);
+  await flush();
+  assert.equal(nodes[1].textContent, original, 'scroll renders valid source, not concatenated SVG labels');
+  // A subsequent theme change uses the source even after the rendered labels replace it.
+  nodes[1].textContent = '使命目标场景任务规划';
+  nodes[1].getBoundingClientRect = () => ({ top: 100, bottom: 300, width: 600, height: 200 });
+  await h.context.renderDetailMermaid(container);
+  assert.equal(nodes[1].textContent, original);
+});
+
+test('an SVG with class mermaid is not a source host and a rendered host with no source is not overwritten', async (t) => {
+  const { context, runs } = harness();
+  const { window } = new JSDOM('<article><div class="mermaid"><svg class="mermaid"><text>rendered labels</text></svg></div></article>');
+  t.after(() => window.close());
+  const article = window.document.querySelector('article');
+  const host = article.querySelector('div.mermaid');
+  await context.renderDetailMermaid(article);
+  assert.equal(runs.length, 0, 'no source means no reparsing of rendered labels');
+  assert.equal(host.getAttribute('data-mermaid-source'), null);
+  assert.ok(host.querySelector('svg'));
 });
 
 test('a collapsed (display:none) diagram is deferred, not rendered blind', async () => {
@@ -396,7 +433,7 @@ test('without IntersectionObserver every diagram still renders immediately', asy
     getBoundingClientRect: () => ({ top, bottom: top + 200, width: 600, height: 200 }),
   }));
   const container = withDiagram(null);
-  container.querySelectorAll = (selector) => (selector === '.mermaid' ? nodes : []);
+  container.querySelectorAll = (selector) => (selector === 'div.mermaid' ? nodes : []);
   await h.context.renderDetailMermaid(container);
   assert.equal(h.runs.length, 1);
   assert.deepEqual([...h.runs[0].nodes], nodes);

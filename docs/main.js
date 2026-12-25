@@ -2661,7 +2661,7 @@
   function applyMathBlocksInHtmlFragment(html) {
     var mermaidTokens = [];
     var mermaidPrefix = '@@MDMERMAIDFRAG';
-    var withMermaidTokens = String(html || '').replace(/<div class="mermaid">[\s\S]*?<\/div>/gi, function (match) {
+    var withMermaidTokens = String(html || '').replace(/<div class="mermaid"(?: data-processed="true")?>[\s\S]*?<\/div>/gi, function (match) {
       var token = mermaidPrefix + mermaidTokens.length + '@@';
       mermaidTokens.push(match);
       return token;
@@ -2857,14 +2857,14 @@
   /** 将 HTML 片段内的 ```mermaid 围栏转为可渲染的 .mermaid 节点（路线自测块等）。 */
   function convertMermaidFencesInHtmlFragment(html) {
     return String(html || '').replace(/```mermaid\s*\n([\s\S]*?)```/gi, function (_, code) {
-      return '<div class="mermaid">' + escapeMermaidForInnerHtml(String(code || '').trim()) + '</div>';
+      return '<div class="mermaid" data-processed="true">' + escapeMermaidForInnerHtml(String(code || '').trim()) + '</div>';
     });
   }
 
   function renderCodeBlock(code, lang) {
     const normalizedLang = normalizeCodeLang(lang);
     if (normalizedLang === 'mermaid') {
-      return '<div class="mermaid">' + escapeMermaidForInnerHtml(String(code || '').trim()) + '</div>';
+      return '<div class="mermaid" data-processed="true">' + escapeMermaidForInnerHtml(String(code || '').trim()) + '</div>';
     }
     const rawCode = String(code || '').endsWith('\n') ? String(code || '').slice(0, -1) : String(code || '');
     const lines = rawCode.split('\n');
@@ -3040,6 +3040,30 @@
     });
   }
 
+  // Mermaid's CDN bundle can auto-run before the script load promise resolves.
+  // Keep every raw host (including deferred and collapsed diagrams) out of
+  // that scan; only the controlled renderer removes the guard.
+  function prepareMermaidNode(node) {
+    var source = node.getAttribute('data-mermaid-source');
+    if (source !== null) return true;
+    // Never turn labels from an already-rendered SVG into Mermaid input.
+    if (node.querySelector('svg')) return false;
+    node.setAttribute('data-mermaid-source', node.textContent || '');
+    node.setAttribute('data-processed', 'true');
+    return true;
+  }
+
+  function getMermaidNodes(container) {
+    return Array.from(container.querySelectorAll('div.mermaid'));
+  }
+
+  function getMermaidDiagramSvg(node) {
+    var svg = node.querySelector('svg');
+    if (!svg || svg.getAttribute('aria-roledescription') === 'error' ||
+        svg.classList.contains('mermaid-error')) return null;
+    return svg;
+  }
+
   // 图谱节点浮窗（graph-tooltip.js / mini-graph.js / graph.html）复用正文同一套公式渲染：
   // 按内容懒加载 KaTeX，无公式的浮窗不会请求组件。
   window.RNMath = {
@@ -3050,7 +3074,7 @@
   window.RNMermaid = {
     render: function (container) {
       if (!container) return Promise.resolve();
-      var nodes = Array.from(container.querySelectorAll('.mermaid'));
+      var nodes = getMermaidNodes(container).filter(prepareMermaidNode);
       if (!nodes.length) return Promise.resolve();
       return renderMermaidNodes(container, nodes);
     }
@@ -3154,7 +3178,7 @@
   }
 
   async function fitMermaidDiagram(node, source) {
-    var svg = node.querySelector('svg');
+    var svg = getMermaidDiagramSvg(node);
     if (!svg || !svg.viewBox.baseVal.width) return;
     var box = svg.viewBox.baseVal;
     var available = node.clientWidth;
@@ -3184,23 +3208,20 @@
   // lazy diagrams and enlarged previews cannot change one another's settings.
   var mermaidRenderQueue = Promise.resolve();
   function runThemedMermaid(nodes, fontSizePx) {
+    nodes = nodes.filter(prepareMermaidNode);
+    if (!nodes.length) return Promise.resolve();
     var sources = nodes.map(function (node) {
-      var source = node.getAttribute('data-mermaid-source');
-      if (source === null) {
-        source = node.textContent || '';
-        node.setAttribute('data-mermaid-source', source);
-      }
-      return normalizeMermaidSource(source);
+      return normalizeMermaidSource(node.getAttribute('data-mermaid-source'));
     });
     async function run() {
       var root = document.documentElement;
       var theme = root.getAttribute('data-theme');
       var ui = root.getAttribute('data-ui');
-      nodes.forEach(function (node, index) {
-        node.removeAttribute('data-processed');
-        node.textContent = sources[index];
-      });
       initializeMermaidRenderer(fontSizePx);
+      nodes.forEach(function (node, index) {
+        node.textContent = sources[index];
+        node.removeAttribute('data-processed');
+      });
       await window.mermaid.run({ nodes: nodes }).catch(function () {});
       for (var i = 0; i < nodes.length; i++) {
         await fitMermaidDiagram(nodes[i], sources[i]);
@@ -3297,7 +3318,7 @@
 
   function renderDetailMermaid(container) {
     if (!container) return Promise.resolve();
-    var nodes = Array.from(container.querySelectorAll('.mermaid'));
+    var nodes = getMermaidNodes(container).filter(prepareMermaidNode);
     if (!nodes.length) return Promise.resolve();
     if (!mermaidLazySupported()) return renderMermaidNodesInBatches(container, nodes);
     var observer = mermaidLazyObserver();
@@ -3320,7 +3341,9 @@
 
   /** 实际渲染：加载组件、恢复源码、按容器宽度排版，再绑定放大预览。 */
   function renderMermaidNodes(container, nodes) {
-    nodes = nodes.filter(function (node) { return !mermaidNodeRendering(node); });
+    nodes = nodes.filter(function (node) {
+      return !mermaidNodeRendering(node) && prepareMermaidNode(node);
+    });
     if (!nodes.length) return Promise.resolve();
     for (var ui = 0; ui < nodes.length; ui++) {
       if (_mermaidLazyObserver) _mermaidLazyObserver.unobserve(nodes[ui]);
@@ -3676,7 +3699,7 @@
   function renderMermaidSvgForLightbox(host) {
     if (!host || typeof window.mermaid === 'undefined') return Promise.resolve(null);
     var source = host.getAttribute('data-mermaid-source');
-    var inlineSvg = host.querySelector('svg');
+    var inlineSvg = getMermaidDiagramSvg(host);
     if (!source || !String(source).trim()) {
       return Promise.resolve(inlineSvg ? cloneMermaidSvgForLightbox(inlineSvg) : null);
     }
@@ -3689,11 +3712,12 @@
     var node = document.createElement('div');
     node.className = 'mermaid';
     node.setAttribute('data-mermaid-source', source);
+    node.setAttribute('data-processed', 'true');
     sandbox.appendChild(node);
     document.body.appendChild(sandbox);
     var hiFontPx = Math.round(getMermaidFontSizePx() * MERMAID_LIGHTBOX_FONT_SCALE);
     return runThemedMermaid([node], hiFontPx).catch(function () {}).then(function () {
-      var hiSvg = node.querySelector('svg');
+      var hiSvg = getMermaidDiagramSvg(node);
       if (sandbox.parentNode) document.body.removeChild(sandbox);
       if (hiSvg) return cloneMermaidSvgForLightbox(hiSvg);
       return inlineSvg ? cloneMermaidSvgForLightbox(inlineSvg) : null;
@@ -3774,8 +3798,16 @@
 
   function enhanceMermaidZoomTargets(container) {
     if (!container) return;
-    Array.from(container.querySelectorAll('.mermaid')).forEach(function (node) {
-      if (!node.querySelector('svg')) return;
+    getMermaidNodes(container).forEach(function (node) {
+      if (!getMermaidDiagramSvg(node)) {
+        if (node.classList.contains('mermaid-zoomable')) {
+          node.classList.remove('mermaid-zoomable');
+          node.removeAttribute('tabindex');
+          node.removeAttribute('role');
+          node.removeAttribute('aria-label');
+        }
+        return;
+      }
       node.classList.add('mermaid-zoomable');
       if (!node.hasAttribute('tabindex')) node.setAttribute('tabindex', '0');
       node.setAttribute('role', 'button');
@@ -4015,7 +4047,7 @@
       if (!details.open) return;
       var body = details.querySelector('.roadmap-major-section-body');
       if (!body) return;
-      var pending = Array.from(body.querySelectorAll('.mermaid')).filter(function (node) {
+      var pending = getMermaidNodes(body).filter(function (node) {
         return !node.querySelector('svg');
       });
       if (!pending.length) return;
@@ -4032,7 +4064,7 @@
       if (!details || details.tagName !== 'DETAILS') return;
       if (!details.classList || !details.classList.contains('selftest-answers')) return;
       if (!details.open) return;
-      var pending = Array.from(details.querySelectorAll('.mermaid')).filter(function (node) {
+      var pending = getMermaidNodes(details).filter(function (node) {
         return !node.querySelector('svg');
       });
       if (!pending.length) return;
