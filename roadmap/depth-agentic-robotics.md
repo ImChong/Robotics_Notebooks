@@ -109,6 +109,7 @@ flowchart LR
 - 对比同一模型经由「行为树节点 / MCP 工具契约 / Python SDK」暴露同一组抓取与导航原语时的延迟与可审计性差异。
 
 ### 推荐读什么
+- [足式机器人未来十年：使命就绪综述](../wiki/entities/paper-legged-robots-mission-readiness.md) — 任务技能接口、预算与约束下传以及可行性/证据上报，明确使命级恢复与技能级成功的区别。
 - [Robot Agent Harness · 机器人智能体执行框架](../wiki/methods/robot-agent-harness.md) — 用技能契约、前置校验、执行状态与限额恢复连接高层提议和底层控制的核心方法页。
 - [Genie Master-Harness：具身执行协议](../wiki/entities/paper-genie-master-harness.md) — 把策略引导、物理反馈和可续接的工作进度放进同一接口，结合真机插单与仿真回归案例阅读。
 - [SayCan（Do As I Can）](../wiki/entities/paper-saycan.md) — **2022 起点之一**：LLM 语义评分（Say）× RL 价值 affordance（Can），奠定可行性门控技能编排范式。
