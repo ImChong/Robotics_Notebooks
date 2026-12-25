@@ -2707,7 +2707,7 @@ button.home-wiki-heatmap-cell.is-active {
   .related-resources a { line-height: 2.25; }
   .detail-markdown-body .related-resources { padding-bottom: .65em; }
 }
-.detail-markdown-body .mermaid {
+.detail-markdown-body div.mermaid {
   text-align: center;
   margin: 1.5rem 0;
   overflow-x: auto;
@@ -2922,6 +2922,10 @@ svg[aria-roledescription="sequence"] :is(.messageText, .loopText, .loopText > ts
   cursor: grab;
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--text-muted) 48%, transparent) transparent;
+}
+/* Zoom and pan use the stage transform. Its unscaled box must not create scrollbars. */
+.mermaid-lightbox-body:has(> .mermaid-lightbox-stage) {
+  overflow: clip;
 }
 .mermaid-lightbox-loading .mermaid-lightbox-body {
   display: flex;
@@ -5156,7 +5160,7 @@ svg[aria-roledescription="sequence"] :is(.messageText, .loopText, .loopText > ts
 .selftest-answers li::marker {
   color: var(--text-muted);
 }
-.selftest-answers .mermaid {
+.selftest-answers div.mermaid {
   margin: 0.5rem 0 0.85rem;
   max-width: 100%;
 }
@@ -6664,7 +6668,7 @@ a.card:active { transform: translateY(-1px); }
   line-height: 1.45;
   white-space: pre;
 }
-.kb-chat-md-body .mermaid {
+.kb-chat-md-body div.mermaid {
   margin: 4px 0;
   padding: 8px;
   border-radius: 10px;
