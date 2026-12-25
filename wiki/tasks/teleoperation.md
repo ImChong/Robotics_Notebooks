@@ -339,6 +339,8 @@ NVIDIA **SONIC** 项目页（[GEAR-SONIC](https://nvlabs.github.io/GEAR-SONIC/)�
 
 ## 关联页面
 
+- [人工第三拇指的感觉表征研究](../entities/paper-artificial-body-part-sensory-representation.md)：人机感觉闭环中的自然机械耦合与七天训练效应；不是远程操作策略的直接性能实验。
+
 - [Raiden 2.0](../entities/paper-raiden-bimanual-toolkit.md)：双 YAM 的统一采集、标定、LeRobot 转换与配对 IC 数字孪生评测。相关性采用 rubric progress，而非逐轨迹成功。
 
 - [PATH-Net](../entities/paper-path-net.md)：按操作者风险偏好给越野路径与速度建议。
