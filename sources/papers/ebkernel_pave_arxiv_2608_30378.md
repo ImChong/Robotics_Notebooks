@@ -4,7 +4,7 @@
 - **原文：** <https://arxiv.org/abs/2608.30378v3>；[PDF](https://arxiv.org/pdf/2608.30378v3)
 - **作者：** Botong Zhao、Fang Yu、Tim Yu、Senhua Zhu、Xinyuan Chen、Yue Lu
 - **机构：** 华东师范大学、具脑磐石（EBKernel Technologies）、上海人工智能实验室
-- **版本：** v3，2026-09-18（用户提供的题名为早期版本名；最新题名如上）
+- **版本：** v3，2026-09-18（arXiv v1/v3 页面元数据题名均为 PAVE: Predictive Alignment and Value-Guided Evolution for World-Action Policies；v3 PDF 首页题名为本页标题；同一 arXiv ID）
 - **核验日期：** 2026-12-25
 - **核对范围：** v3 PDF 26 页，§1–6、图1–5、表1–28、伦理/可复现性声明、附录 A.1–A.5、B.1–B.13、C.1–C.20；关联官方 Cog-WM 1.0 报告也核对。未获得项目训练、部署代码和完整评估记录，未运行。
 - **通读：** 已完成

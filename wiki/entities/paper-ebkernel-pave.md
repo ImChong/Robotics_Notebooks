@@ -41,7 +41,7 @@ related:
 | 条目 | 内容 |
 | --- | --- |
 | 机构 | 华东师范大学（ECNU）、具脑磐石（EBKernel Technologies）、上海人工智能实验室（Shanghai AI Lab） |
-| 论文 | [arXiv v3](https://arxiv.org/abs/2608.30378v3)，2026-09-18；最新题名 PAVE: Separates Prediction from Preference in World-Action Policies |
+| 论文 | [arXiv v3](https://arxiv.org/abs/2608.30378v3)，2026-09-18；PDF 首页 PAVE: Separates Prediction from Preference in World-Action Policies；arXiv v1/v3 落地页题名仍为 Predictive Alignment and Value-Guided Evolution for World-Action Policies |
 | 证据 | LIBERO 系列、RoboTwin 20任务、S1 两任务真机 |
 | 开源 | 论文及官方报告已公开；未找到本策略可获取的实现和权重 |
 
