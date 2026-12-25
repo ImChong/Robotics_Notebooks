@@ -1,1 +1,0 @@
-- 17:37 ingest：复核机器人学习基础文献，升级 Sutton/Barto、LaValle 等现有教材与 Khatib、Levine、DAgger、Dreamer V1–V4 节点；独立收录 PPO/SAC 原论文并对齐历史实现和评测条件。

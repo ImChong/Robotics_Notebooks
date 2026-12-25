@@ -617,6 +617,15 @@ op: ingest
 
 - 17:47 ingest：收录 OpenXNav，通读 arXiv v1，核对官方项目页与预告仓；区分像素源帧锚定、低层实时定位规划、真机人工协助边界。
 
+- 17:37 ingest：复核机器人学习基础文献，升级 Sutton/Barto、LaValle 等现有教材与 Khatib、Levine、DAgger、Dreamer V1–V4 节点；独立收录 PPO/SAC 原论文并对齐历史实现和评测条件。
+
+## [2026-12-25] ingest | 复核 SayCan、CALVIN、LIBERO 与 π₀ 四篇经典机器人学习论文
+
+- 查重：保留四个既有独立 canonical 实体页，不新增重复论文、方法或基准实体；原文完整阅读档案继续保留。
+- SayCan：官方桌面 Notebook 的静态检测 affordance 与真机论文逐技能条件评分不同，补源码时序；CALVIN：核准 7D/8D 动作与 30Hz、MTLC 与 LH-MTLC 指标并补评测源码调用。
+- LIBERO：补齐 E.4 Fig.21–26 显著图复核与代码版本；π₀：核对 OpenPI 逆时间约定、模型默认维度与配置。
+- 皆为原文与公开代码静态核对，不宣称独立训练、评测或真机复现。
+
 ## [2026-12-25] ingest | Versal — 官方25页报告、公开4B/9B/16B权重与双相机50×38动作、20D本体接口；9B HF F32文件与BF16描述差异、API权限及非商用许可
 
 ## [2026-12-25] ingest | Gamma-Brain — 归档团队 Bench2Dex 原始提交与5200回合聚合结果；技术报告、模型与20Hz真机口径待核实
