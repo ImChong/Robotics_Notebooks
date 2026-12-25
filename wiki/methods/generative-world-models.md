@@ -571,6 +571,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [Spatial Intelligence Handbook](../entities/paper-spatial-intelligence-handbook.md)：§15.4 区分生成外观、几何、动力学与真实决策，§16.2 讨论重访与干预评测；全书尚在选读。
+
 - [GAF-WAM](../entities/paper-gaf-wam.md)：让动作专家直接读取几何。
 - [Graph2Act-VLA](../entities/paper-graph2act-vla.md)：用物体关系图描述阶段目标。
 - [CoWM](../entities/paper-cowm.md)：按算力预算做动作一致的潜空间规划。
