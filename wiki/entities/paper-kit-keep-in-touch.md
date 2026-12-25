@@ -111,6 +111,8 @@ flowchart TD
 - Grip fidelity：每个 hold 首尾裁各 0.5s，指定区域内 1N 压缩负荷至少 80%；几何按 25Hz 检查，至少 80% 帧掌心距指定表面≤5mm，把手附加一个手指垫距≤5mm及接触法向夹角≥90°。这不是一般六维 force closure 的证明。
 - Success：所有交付、负荷与几何检查均通过。Contact coverage 是跨 hold 的几何覆盖率，交付失败计零，定义不同于成功率。
 
+## 与 OmniRetarget 和 PPO 对比
+
 作者表 II（%）：
 
 | 方法 | Truck delivery / success | Suitcase delivery / success | Cart delivery / success |

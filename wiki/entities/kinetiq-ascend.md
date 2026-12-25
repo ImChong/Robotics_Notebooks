@@ -22,7 +22,7 @@ original: ../../sources/blogs/thehumanoid_kinetiq_ascend.md
 
 # KinetIQ Ascend（Humanoid · 真机 VLA 强化学习后训练）
 
-**KinetIQ Ascend** 是 **Humanoid**（[thehumanoid.ai](https://thehumanoid.ai/)）在 **KinetIQ** AI 框架上发布的 **操作层（System 1）真机强化学习** 扩展：在 **条件流匹配（CFM）** 预训练的 **端到端视觉 VLA** 之上，用 **PPO** 在 **产线真实任务** 上 24/7 练习，把策略从「模仿示教」推进到 **99.9% 级工业可靠性** 与 **超人类速度** 的可预测缩放曲线。
+**KinetIQ Ascend** 是 **Humanoid**（[thehumanoid.ai](https://thehumanoid.ai/)）在 **KinetIQ** AI 框架上发布的 **操作层（System 1）真机强化学习** 扩展。它在 **条件流匹配（CFM）** 预训练的 **端到端视觉 VLA** 之上，用 **PPO** 在 **产线真实任务** 上 24/7 练习。官方将 **99.9% 任务成功率** 和 **达到或超过人类的作业速度** 列为产线目标。
 
 ## 一句话定义
 

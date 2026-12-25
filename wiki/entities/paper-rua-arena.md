@@ -129,6 +129,9 @@ sequenceDiagram
 | GPT-6-Luna | EmbodiedEvo 2.2% | 1.7% | 练习未见明显收益 |
 
 - SR 是二值成功；OOD macro 为六轴平均。Gap=Dev SR−OOD SR；ΔRSI=OOD−无练习无状态基线 SR，既含 scaffold 也含练习收益，需 K=0 消融区分。AT-SR(T)=100×s×max(0,1−t/T)；Time-SPL 用单/双臂 120/180s 参考时长，SR@t 是截止时间内的二值成功率，TTS 为总耗时/成功数。
+
+## Harness 耗时对比与轨迹有效性
+
 - Astra 全 210 回合时间比较：RPent 67.1% 在300秒内完成，EmbodiedEvo 60.0%；AT-SR(600) 47.7 vs 43.1。主表只使用180 OOD 回合，AT-SR(600) 46.5 vs 42.3，切勿混用。附录 C.6 时间差配对 p=0.095，不能断言所有工作负载都优于另一 harness。
 - 两较强基座 2,940 回合中，1,271 个满足终态谓词，96 个被轨迹监控拒绝（7.6% 是终态初过的分母，不是全部回合）；GPT-6-Luna 另行事后核查。
 - 六任务族消融仅36个 OOD：EmbodiedEvo K=0 44.4%，K=6 61.1%，撤冻结 77.8%，三次尝试 80.6%；K=10 52.8%。宽 Wilson 区间约±15pp，不能夸大小差距。非真机安全认证。
@@ -151,6 +154,7 @@ sequenceDiagram
 - [RUABench](./paper-ruabench.md) — 另测动态仿真随墙钟推进，而本篇评估冻结 harness 迁移
 - [EmbodiedEvo](./paper-embodied-evo-coding-agent.md) — 被测的代码自改进机制
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 对照闭环任务成功率、轨迹有效性和墙钟预算。
 - [机器人智能体 Harness](../methods/robot-agent-harness.md)
 - [智能体操作策略](../methods/agentic-manipulation-policies.md)
 - [具身测评纵深路线](../../roadmap/depth-embodied-eval.md)

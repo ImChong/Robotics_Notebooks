@@ -110,6 +110,8 @@ S 是可靠性代理，不是预测姿态误差的 calibrated probability。例�
 
 两套数据集都提供物体及场景真值，实例 mask 来自基准。CD 与 F-Score（距离阈值 0.1）保留预测对象姿态，IoU 比较三维包围盒体积。为去掉未知 global gauge，多视图方法评估时都将预测相机中心对齐到真值相机中心，得到同一全局 Sim(3) 作用整个场景；本方法使用细化的 camera poses，基线 MV-SAM3D 使用初始 camera poses。无额外逐对象 GT 对齐。
 
+## 与 MV-SAM3D 对比及消融
+
 Table1 同视图对照（斜线依次为场景 CD、对象 CD、3D IoU）：
 
 | 数据集 / 视图 | MV-SAM3D | SPOON |

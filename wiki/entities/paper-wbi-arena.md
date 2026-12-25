@@ -167,6 +167,7 @@ flowchart TB
 - [Thor2](./paper-thor2.md) — 在本基准 6 项回放任务均排名第一，并呈现轻重任务闭环分化
 - [Thor（v4）](./paper-hrl-stack-42-thor.md) · [Motion2Force](./paper-motion2force.md) — 同一物理交互研究谱系的控制与数据增强工作
 - [全身动作跟踪](../methods/whole-body-motion-tracking.md) · [强化学习](../methods/reinforcement-learning.md) · [Loco-Manipulation](../tasks/loco-manipulation.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 对照离线回放、闭环任务成功率与接触过程指标。
 - [具身模型测评纵深路线](../../roadmap/depth-embodied-eval.md) · [Loco-Manipulation 纵深路线](../../roadmap/depth-loco-manipulation.md)
 
 ## 参考来源

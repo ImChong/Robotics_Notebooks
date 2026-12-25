@@ -92,6 +92,9 @@ flowchart TD
 
 - §V-A：8 张 H200 的节点，48 小时墙钟/$20 token 预算；20 领域仅 8 项实际评测，冻结方案在每环境 10 个未见配置测试。仿真当前使用特权低维状态。
 - Fig.4：例如 Claude Fable 5.2 在白盒 A1 的 Easy 为 90%，Medium 为 0%，Hard 为 0%；白盒 A3 的 Medium 为 67%。这些是按难度聚合的实验图，不是完整 20 项任务率；困难类总体表现弱。
+
+## 仿真引擎与控制抽象对比
+
 - Fig.5：选定的 GPT 6.1 Sol A1 与 Claude Fable 5.2 A4 Climbing 策略各自在 IsaacLab 能成功，从相同场景及机器人状态转到 MuJoCo 后均完全失效。跨物理引擎评测不等于真机实测成功。
 - Fig.6：特定 BoxOnTable 例子中 A2 未举起箱子，引入 A4 训练专用技能后完成该示例；不是所有任务都因此获益。
 - Fig.7：Unitree G1 + OptiTrack，重箱 Obstructions 单个任务；每 agent 每轮 5 次，从初始阶段逐轮修改，迭代 4 的两 agent 同为 4/5。GPT 6.2 Astra 与 Claude Fable 5.2 为该图标注；仿真模型名单中写的是 GPT 6.2 Sol、GPT 6.1 Sol 与 Claude Fable 5.2，不合并不同名称统计。中期回退与条件过度保守有关。
@@ -117,6 +120,7 @@ flowchart TD
 ## 关联页面
 
 - [Embodied Agent Benchmarking](../methods/embodied-agent-benchmarking.md)：固定工具与预算、跨场景回归。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 分层阅读 BoTBench 的仿真任务结果与 BoTSys 的真机反馈。
 - [Coding Agent Verification Loops](../methods/coding-agent-verification-loops.md)：用执行证据驱动程序迭代。
 - [Loco-manipulation](../tasks/loco-manipulation.md)：全身站姿、接触和操作协调。
 - [SONIC](./nvidia-sonic.md)：作为可供智能体使用的控制抽象。

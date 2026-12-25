@@ -84,6 +84,8 @@ flowchart TB
 
 arXiv v2 §5：Toys4k 约 3k 合成、GSO 约 1k 实物；表 1 是 scale–shift 对齐后的可见点云指标（VGGT 使用真值 mask），并非绝对世界坐标误差。
 
+## 与重建基线对比
+
 | 方法 | Toys4k CD mean / med | GSO CD mean / med | Toys4k / GSO 输入 PSNR (dB) |
 |---|---|---|---|
 | VGGT（仅可见） | 1.144 / .498 | 1.396 / .388 | — |
