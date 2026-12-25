@@ -1,5 +1,6 @@
 ---
 type: entity
+project_id: v-jepa-2
 tags:
   - paper
   - world-models
@@ -12,10 +13,16 @@ tags:
 status: complete
 original:
   - ../../sources/papers/vjepa2_arxiv_2506_09985_full_reading_2026_11_15.md
-updated: 2026-12-12
+updated: 2026-12-25
 arxiv: "2506.09985"
 code: https://github.com/facebookresearch/vjepa2
+code_scope: "app/vjepa, app/vjepa_droid, configs/train"
+project_distinction: "独立论文 2506.09985，原版视频预训练和动作后训练；不同于 2603.14482 V-JEPA 2.1。"
 related:
+  - ./paper-lecun-autonomous-machine-intelligence.md
+  - ./paper-sa-2301-08243-i-jepa-self-supervised-learning-from-images-with.md
+  - ./paper-vjepa.md
+  - ./paper-sa-2603-14482-v-jepa-2-1-unlocking-dense-features-in-video-sel.md
   - ../overview/world-model-physics-fidelity-outputs.md
   - ./paper-masked-visual-actions.md
   - ./paper-rynnworld-4d-rgb-depth-flow.md
@@ -230,6 +237,9 @@ SSv2 77.3 使用训练后的 attentive probe、ViT-g 384 与多 crop 评测；EK
 | **开源** | **MIT 完整** | Apache 完整 | **未开源** | **占位 coming soon** | 推理+权重；无训练/LICENSE |
 
 ## 关联页面
+
+- [LeCun 2022 认知架构提案](./paper-lecun-autonomous-machine-intelligence.md)、[I-JEPA](./paper-sa-2301-08243-i-jepa-self-supervised-learning-from-images-with.md)、[V-JEPA 2024](./paper-vjepa.md)：从理论到图像与视频表征，本篇首次在这条系列中接入机器人动作后训练。
+- [V-JEPA 2.1](./paper-sa-2603-14482-v-jepa-2-1-unlocking-dense-features-in-video-sel.md)：共享源码但独立论文、dense context loss 和深层监督；不可混用模型与实验设置。
 
 - [WAM 纵深路线](../../roadmap/depth-wam.md)
 

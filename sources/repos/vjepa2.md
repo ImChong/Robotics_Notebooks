@@ -59,3 +59,8 @@
 - 2.1 配方与原版是不同论文和权重系列。本节点只核对原版 arXiv:2506.09985；主体 MIT，README 指定的少量增强/worker 文件为 Apache 2.0。
 
 全部论文结果、子目标条件、相机与时延边界见[主论文通读记录](../papers/vjepa2_arxiv_2506_09985_full_reading_2026_11_15.md)。
+
+
+## 2026-12-25：V-JEPA 2.1 独立论文模块复核
+
+共享仓当前 HEAD `204698b45b3712590f06245fbfba32d3be539812`。README 2.1 模型表提供 B/L（从 ViT-G 蒸馏，80M/300M）及 g/G（1B/2B）四种384分辨率 checkpoint；PyTorch Hub 名称以 `vjepa2_1_...` 区分。源码 `app/vjepa_2_1/train.py` 不同于 `app/vjepa/train.py`，分别计算 masked/context 预测误差、按 mask 距离加权 context loss，并对多层教师输出 LayerNorm；实际入口 `python -m app.main --fname configs/train_2_1/vitb16/pretrain-256px-16f.yaml --devices cuda:0` 由配置 app: vjepa_2_1 分派。此示例是预训练配置，不等同 B checkpoint 的最终蒸馏产物。README 公布共享原版 AC 训练 config 与模型；未核实2.1专用导航预测器和真机部署可完整运行。[2.1 独立实体](../../wiki/entities/paper-sa-2603-14482-v-jepa-2-1-unlocking-dense-features-in-video-sel.md) 与[原版2/2-AC](../../wiki/entities/paper-vjepa2.md) 分别维护。
