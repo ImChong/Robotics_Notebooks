@@ -613,6 +613,8 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-25] ingest | sources/papers/legged_robots_mission_readiness_scirobotics_2026.md — 收录足式机器人未来十年使命就绪综述，高低层接口及五条工程方向
+
 ## [2026-12-25] ingest | sources/papers/litchi_world_arxiv_2612_38163.md — 收录 Litchi World 多尺度智能体仿真白皮书
 
 ## [2026-12-25] ingest | sources/blogs/boris-cherny-claude-code-workflow-2026-01-02.md、boris-cherny-claude-code-workflow-2026-12-23.md — 收录两次工作流原帖与验证闭环演进
