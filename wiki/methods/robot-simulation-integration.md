@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, simulation, integration]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-25
 summary: "将机器人模型、控制接口、场景和仿真器组合为可运行的验证环境。"
 sources:
   - ../../sources/blogs/wechat_realxiaoze_robot_simulation_stack_2026-09-20.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/platform-method-robot-simulation-integration.md
 related:
+  - ../entities/paper-litchi-world.md
   - ../concepts/robot-simulation-three-layers.md
   - robot-model-description-workflow.md
   - sim2real-transfer-workflow.md
@@ -57,6 +58,8 @@ flowchart LR
 插件与 ROS 发行版有版本边界。仿真的驱动、延迟和接触可能过于理想；SIL 验证不等于通过硬件验收。
 
 ## 关联页面
+
+- [Litchi World](../entities/paper-litchi-world.md)：跨尺度共享任务契约、物理机制复用和真机留出验证；公开核心源码尚未发布。
 
 - [RoboSandbox_API：跨仿真器的策略评测接口](../entities/project-robosandbox-api.md)
 
