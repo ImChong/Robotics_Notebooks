@@ -268,6 +268,7 @@ flowchart LR
 - [AgentVLN](../wiki/entities/paper-agentvln.md) — 将可行的 3D 路点投影成像素候选交给 3B VLM，连接阶段化技能、遮挡纠偏和 R2R-CE/RxR-CE 的评测。
 - [LeadVLA](../wiki/entities/paper-leadvla.md) — 固定路线上的指定同伴领路：分辨仿真 LSR 与真机简化 SR，以及路径和节奏的职责。
 - [NavMCP](../wiki/entities/paper-navmcp-long-horizon-navigation.md) — 视觉语言推理 agent + 导航基础模型执行器 + 跨调用证据记忆，支持长时程具身探索与问答
+- [BSC-Nav](../wiki/entities/paper-bsc-nav.md) — 地标/路线/认知地图记忆支持多模态目标查询与长程指令；独立验证正式版补充数据。
 - [NavProbe](../wiki/entities/paper-agentic-2609-27526.md) — Stage 4 的任务进度核验：动态子目标 + 图结构情景记忆 + 按需视觉/几何取证，允许重开误判已完成的目标；MIT 仿真代码已开放。
 - [CoRelNav](../wiki/entities/paper-agentic-2609-27720.md) — 从单机类别目标到并发多机关系导航：语义前沿联合分配、同实例跨视角补证、到达已验证目标；对照团队 SPL 和双轮式机器人部署边界。
 - [MCP 空间与语义推理导航](../wiki/entities/paper-mcp-spatial-semantic-navigation.md) — Stage 4 模块化 LLM 目标推理：米制栅格图像 + YAML 语义路点，复用 Cartographer/Nav2；仿真建图覆盖率 97.83%/99.78%，专用源码未发现公开入口。
