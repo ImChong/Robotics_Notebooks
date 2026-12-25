@@ -615,6 +615,8 @@ op: ingest
 
 - 17:16 ingest：收录 Claude Code Best Practice 社区实践，核对固定仓库版本、天气示例、RPI 与跨模型配方及权限边界；补充 Skill 封装、验证闭环与 agentic robotics 路线。
 
+- 17:47 ingest：收录 OpenXNav，通读 arXiv v1，核对官方项目页与预告仓；区分像素源帧锚定、低层实时定位规划、真机人工协助边界。
+
 ## [2026-12-25] ingest | Versal — 官方25页报告、公开4B/9B/16B权重与双相机50×38动作、20D本体接口；9B HF F32文件与BF16描述差异、API权限及非商用许可
 
 ## [2026-12-25] ingest | Gamma-Brain — 归档团队 Bench2Dex 原始提交与5200回合聚合结果；技术报告、模型与20Hz真机口径待核实
