@@ -108,6 +108,7 @@ flowchart LR
 - [DualWM](../wiki/entities/paper-dualwm.md) — 同一网络先出特征供规划，按需继续生成视频；区分它与直接输出动作的 WAM。
 - [Pelican-Sim 2.0](../wiki/entities/paper-pelican-sim-2-0.md) — 区分可组合视觉条件的视频仿真与直接输出控制的策略。
 - [Generative World Models](../wiki/methods/generative-world-models.md) · [Model-Based RL](../wiki/methods/model-based-rl.md)
+- [DECODE](../wiki/entities/paper-decode-long-video.md) — 以视频自蒸馏缓解长期视觉漂移，注意合理运动变化与误差区分，不视作动作条件物理预测。
 - [Learning to Drive from a World Model](../wiki/entities/paper-sa-2504-19077-learning-to-drive-from-a-world-model.md) · [openpilot 1.0](../wiki/entities/commaai-openpilot.md) — 离线训练世界模型与在线因果策略分离；开环预测、闭环仿真、真实 L2 使用分别评价。
 - [Spatial Intelligence Handbook](../wiki/entities/paper-spatial-intelligence-handbook.md) — 选读 §2.2、§8.6.4、Ch15–16；从统一空间状态到动态干预评测，662 页原文全书尚未通读。
 - [机器人世界模型训练闭环 taxonomy](../wiki/overview/robot-world-models-training-loop-taxonomy.md)
