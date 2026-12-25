@@ -111,7 +111,31 @@ Future-all 原始实现及完整 checkpoint/seed manifest 缺失，不能将增�
 
 ## 源码运行时序图
 
-**不适用**：论文 Appendix D 记录 Harness revision 3344208a... 与 memory_eval.py、MCP bridge/SSH/HTTP 路由，未获得可以运行的公开源码。上图是论文信息流，非源码追踪。
+**LHMM 自身不适用**：论文 Appendix D 记录 Harness revision 3344208a... 与 memory_eval.py、MCP bridge/SSH/HTTP 路由，未获得可以运行的公开源码。上图是论文信息流，非源码追踪。
+
+以下仅为论文引用的 **上游 XR1 官方 evaluator**（固定 revision 0dd7aef8...）及 RoboCasa adapter（e1e53558...）代码调用关系；这些代码公开不意味着 Cog-WM LHMM 本身开源。
+
+```mermaid
+sequenceDiagram
+ participant E as XR1 eval entry
+ participant R as RoboCasa 环境
+ participant C as EvalClient
+ participant S as 原生模型服务
+ E->>R: reset(seed), 收集14D状态和3路图像
+ loop 物理步
+  opt 动作队列空
+   E->>C: infer(4帧历史, instruction)
+   C->>C: padding 60, processor
+   C->>S: Client TCP request
+   S-->>C: actions
+   C-->>E: decode_action + 12D切片
+  end
+  E->>R: step(convert_action)
+  R-->>E: 新观测和终止计分
+ end
+```
+
+四个固定版本上游文件语法编译通过；CPU 合成数据测试14D状态构建、四帧stride2与12D动作划分三项通过，未加载模型/运行仿真。原始路径及匹配范围见[源归档](../../sources/papers/ebkernel_cog_wm_lhmm_arxiv_2612_04008.md)。
 
 ## 局限与风险
 
