@@ -2520,11 +2520,15 @@
 
   function renderMessageMermaid(container) {
     if (!container || typeof container.querySelectorAll !== 'function') return;
-    var nodes = Array.prototype.slice.call(container.querySelectorAll('.mermaid'));
+    var nodes = Array.prototype.slice.call(container.querySelectorAll('div.mermaid'));
     if (!nodes.length) return;
     for (var k = 0; k < nodes.length; k += 1) {
-      if (!nodes[k].getAttribute('data-raw-mermaid')) {
+      if (!nodes[k].getAttribute('data-raw-mermaid') && !nodes[k].querySelector('svg')) {
         nodes[k].setAttribute('data-raw-mermaid', nodes[k].textContent || '');
+      }
+      if (nodes[k].getAttribute('data-raw-mermaid')) {
+        nodes[k].setAttribute('data-mermaid-source', nodes[k].getAttribute('data-raw-mermaid'));
+        nodes[k].setAttribute('data-processed', 'true');
       }
     }
 
@@ -2543,7 +2547,14 @@
           theme: isDark ? 'dark' : 'default',
           securityLevel: 'strict',
         });
-        return Promise.resolve(window.mermaid.run({ nodes: nodes })).then(function () {
+        var pending = nodes.filter(function (node) {
+          var source = node.getAttribute('data-mermaid-source');
+          if (source === null) return false;
+          node.textContent = source;
+          node.removeAttribute('data-processed');
+          return true;
+        });
+        return Promise.resolve(window.mermaid.run({ nodes: pending })).then(function () {
           for (var i = 0; i < nodes.length; i += 1) {
             (function (host) {
               var svg = host.querySelector('svg');
@@ -2810,6 +2821,9 @@
           var mermaidHost = document.createElement('div');
           mermaidHost.className = 'mermaid';
           mermaidHost.textContent = mermaidSource;
+          mermaidHost.setAttribute('data-raw-mermaid', mermaidSource);
+          mermaidHost.setAttribute('data-mermaid-source', mermaidSource);
+          mermaidHost.setAttribute('data-processed', 'true');
           body.appendChild(mermaidHost);
           continue;
         }
