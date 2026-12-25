@@ -613,6 +613,11 @@ op: ingest
 
 [2026-12-21] ingest | 补录 Hindsight 原论文、后续评测与运行边界
 
+## [2026-12-25] ingest | 收录 Panova 1.0 全景图像生成
+
+- 新增论文、项目页及代码归档与独立实体；通读 arXiv v2 50 页，核对推理、门控与 8K 发布边界。
+- 关联生成式世界模型与机器人仿真场景生成，区分静态 ERP 视觉与可交互度量世界。
+
 ## [2026-12-25] ingest | sources/papers/legged_robots_mission_readiness_scirobotics_2026.md — 收录足式机器人未来十年使命就绪综述，高低层接口及五条工程方向
 
 ## [2026-12-25] ingest | sources/papers/litchi_world_arxiv_2612_38163.md — 收录 Litchi World 多尺度智能体仿真白皮书
