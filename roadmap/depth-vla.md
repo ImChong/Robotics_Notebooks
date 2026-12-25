@@ -258,6 +258,7 @@ flowchart LR
 - 用行为树把 2–3 个 VLA 技能串成一个长时程任务，观察失败恢复逻辑
 
 ### 推荐读什么
+- [DexLoop](../wiki/entities/paper-dexloop.md) — 云端训练与真机采集异步重叠、按版本仲裁动作；用公开汇总表拆分周转时间、真机成功率与端到端延迟。
 - [Versal](../wiki/entities/paper-versal.md) — 跨本体固定双相机TCP动作、标定、38/20接口及异步Agent控制；核对 HF 文件dtype、托管API与授权边界。
 
 - [PyRUA-Coder 1.0](../wiki/entities/paper-pyrua-coder.md) — 可执行代码承载动作，注释保留任务上下文；区分单轮生成与闭环耗时。

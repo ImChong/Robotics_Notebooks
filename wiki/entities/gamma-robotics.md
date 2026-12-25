@@ -171,6 +171,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [Gamma-Brain](gamma-brain.md)：2026-12-20团队提交完整 Bench2Dex 视觉多任务 WAM 评测；模型技术报告和权重待发布。
+
 - [机器人基础模型公司路线对照](../comparisons/robot-foundation-model-company-paths-2026.md) — 伽马智能在三视角矩阵中的位置
 - [NEXUS](./paper-nexus-terrain-adaptive-teleoperation.md) · [TTCO](./paper-ttco-test-time-compute-humanoid-bfm.md) · [GR-BC](./paper-gr-bc.md) · [KODA](./paper-koda-egocentric-vla.md) · [LocoManiLab](./paper-locomanilab.md) — 署名公司的五篇开源工作
 - [TextOp](./paper-loco-manip-161-022-textop.md) · [HUSKY](./paper-amp-survey-14-husky.md) · [WNM-3D](./paper-wnm-3d-vln.md) · [NEXUS 研究预告](./paper-nexus-terrain-adaptive-teleoperation.md) — 官网 Research 页列出的 TeleAI 团队工作
