@@ -140,6 +140,7 @@ sequenceDiagram
 
 ## 工程实践
 
+- 源码默认参数不是论文配置：policy.py 默认 k=1.0、手臂误差 1.5mm、PEN=1.5mm、距离百分位10、query_sigma=combined；论文 k=2、手臂误差0.1mm。SETTINGS.md 提供比较选项，启动后 result.json 记录实际参数，不能把公开默认值当成论文原样复现。
 - [官方源码](https://github.com/WURO-AI/WorldRUA) 已包含可识别的 runner、CLI、几何模型、规划及预演执行路径；Python 3.10/3.11、PyTorch 2.9.1 CUDA 12.8、cuRobo **v0.7.8**、独立基准资产。模型使用需配置 Claude Code 或 Codex CLI，费用和许可另计。
 - 用替身 agent 的 smoke 先核对返回结构与模拟器，而非直接控制机器人。预演/执行日志、实体误差、模型版本、拒绝原因与实测任务结果分别保存。
 - 本项目可作为 [机器人智能体执行框架](../methods/robot-agent-harness.md) 的前置校验案例；任务成功应交给 [具身评测](../methods/embodied-agent-benchmarking.md) 的独立判据。
