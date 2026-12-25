@@ -2,9 +2,10 @@
 type: method
 tags: [rl, policy-optimization, ppo, on-policy, locomotion]
 status: complete
-updated: 2026-12-23
+updated: 2026-12-25
 summary: "PPO 用 clip 代理目标约束策略更新幅度，兼顾稳定性与实现简单，是人形/足式机器人大规模并行 RL 训练的事实标准算法。"
 related:
+  - ../entities/paper-proximal-policy-optimization.md
   - ./flashsac.md
   - ./policy-optimization.md
   - ./reinforcement-learning.md
@@ -187,6 +188,9 @@ $\gamma$ 的有效视野约 $1/(1-\gamma)$ **步**。50 Hz 下 $\gamma=0.99$ 大
 - **Critic 是训练脚手架。** 部署只跑 actor；把特权信息喂进 actor 会在真机上立刻对不齐观测。
 
 ## 关联页面
+
+- [PPO 2017 原始论文](../entities/paper-proximal-policy-optimization.md)：原文代理目标、表1–6 与历史 PPO2 runtime。
+
 
 - [KartSim](../entities/kbl13350-kartsim.md)：用游戏物理环境采样训练驾驶策略，不能外推到实车。
 - [Adversarial Landing League](../entities/paper-adversarial-landing-league.md) — 在仿真联赛中以 PPO 分别更新着陆策略与扰动对手。

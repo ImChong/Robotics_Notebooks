@@ -15,7 +15,7 @@ tags:
 - dataset
 - simulation
 status: complete
-updated: 2026-12-11
+updated: 2026-12-25
 summary: LIBERO：用一百三十个机械臂任务控制对象、布局、目标和语言变化，专门评估终身学习与迁移中的分布偏移；固定任务套件和数据接口便于比较策略是记住训练场景还是获得可迁移能力。
 related:
 - ../concepts/sim2real.md
@@ -36,6 +36,7 @@ related:
 - ../concepts/llm-robotics-control-interfaces.md
 - ./anthropic-embody.md
 - ../tasks/manipulation.md
+- ../methods/robotic-manipulation-systems.md
 sources:
 - ../../sources/repos/libero-benchmark.md
 - ../../sources/repos/humanoid-motion-intelligence.md
@@ -246,6 +247,12 @@ LIBERO-100 在基准设置中进一步划分为 **LIBERO-90**（用于预训练�
 - **协议细节：** 每任务 50 条 SpaceMouse 遥操作演示；训练 50 epoch，每 5 epoch 以 20 条 rollout（最长 600 步）评测，3 个种子；指标为 FWT、NBT、AUC（均基于成功率）。
 - **代表数值（ResNet-T，表 2，LIBERO-Long）：** SeqL 的 FWT 0.54 / NBT 0.63 / AUC 0.15；ER 为 0.48 / 0.32 / 0.32；PackNet 为 0.22 / 0.08 / 0.25；EWC 的 AUC 仅 0.02。可见防遗忘（NBT 降低）常以前向迁移为代价。
 - **任务顺序：** 同一算法在不同任务顺序下差异明显，对 PackNet 统计显著，评测时应固定并报告顺序。
+
+### 附录 E.4 视觉诊断（2026-12-25 逐图复核）
+
+E.4 不是 Transformer 内部注意力权重，而是对输入局部模糊后计算视觉编码器潜在表示变化并归一化的扰动显著性图（Eq.4）。Fig.21–26 显示：ER/ResNet-T 可偏向机械臂和放置区域，甚至空白桌面；ER 的 ResNet 图随任务学习扩散，ViT 与 PackNet 在部分案例更稳定；PackNet 显著区域更集中，ER/EWC 图相近但表现仍相差很大；ViT 遗忘可能突然转向别处，ResNet 则更渐进；任务顺序及监督预训练也改变显著区域。作者特别指出显著性图更合理并不保证策略更强，因此不能把漂亮热图当成功率代理。
+
+代码当前 commit `8f1084e3132a39270c3a13ebe37270a43ece2a01`：`get_benchmark` 实际注册 `libero_90` 和 `libero_10`；`lifelong/main.py` 加载演示、生成任务语言嵌入、依顺序训练并评测已见任务；`lifelong/metric.py:evaluate_one_task_success` 载入固定初始状态、空动作稳定环境后闭环 rollout，累积各环境 done，再除以 `cfg.eval.n_eval`。README 分别列代码 MIT 与数据 CC BY 4.0；未实际运行评测。
 
 ### 适用范围与限制
 

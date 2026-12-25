@@ -9,6 +9,7 @@ sources:
 original:
   - ../../sources/sites/methods-primary-robot-navigation-workflow-2026-11-26.md
 related:
+  - ../entities/paper-openxnav.md
   - ../entities/robocon-legged-map.md
   - ../concepts/hierarchical-quadruped-navigation-stack.md
   - robot-state-estimation-workflow.md
@@ -65,6 +66,8 @@ flowchart LR
 二维占用与膨胀半径不能刻画台阶、坡面和可跨越体积，不应视为复杂地形上的可通行性证明。规划器输出也不能替代硬件急停与安全层。
 
 ## 关联页面
+
+- [OpenXNav](../entities/paper-openxnav.md)：以源帧位姿、像素反投影和LiDAR占据求交连接慢推理与即时局部规划；物理交互仍需人工辅助。
 
 - [HoloAgent-1：导航、操作与异构多机器人编排](../entities/paper-holoagent-1.md)
 

@@ -1,8 +1,9 @@
 ---
 type: entity
+project_id: dreamer-v1-1912-01603
 tags: ["paper", "world-model", "model-based-rl", "dreamer", "hmi-papers"]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-25
 arxiv: "1912.01603"
 code: https://github.com/danijar/dreamer
 venue: "ICLR 2020"
@@ -135,6 +136,10 @@ sequenceDiagram
 - [paper-shenlan-wm-13-dreamerv3](./paper-shenlan-wm-13-dreamerv3.md)
 - [paper-planet-latent-dynamics](./paper-planet-latent-dynamics.md)
 - [generative-world-models](../methods/generative-world-models.md)
+
+## 2026-12-25 基础文献复核
+
+原版 Dreamer 2019 预印本、ICLR 2020，arXiv v3 20页；其连续潜变量 RSSM 与想象中的可微 actor 梯度，需和 V2 的离散潜变量、V3 的跨域稳健化、[V4 的离线 Transformer 世界模型](./paper-sa-2509-24527-dreamerv4-training-agents-inside-of-scalable-wor.md) 分开理解。本次重新下载 v3 并复核已有正文与附录档案，未重新训练。
 
 ## 参考来源
 

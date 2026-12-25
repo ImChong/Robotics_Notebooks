@@ -11,6 +11,7 @@ status: complete
 updated: 2026-12-25
 summary: "Coding Agent 验证闭环将 E2E、属性测试、差分测试和独立评审组成有证据的交付门禁；强调在真实系统运行、按 diff 触发可靠性检查、隔离审查规则，并用事故反例持续校准验证器。"
 related:
+  - ../entities/claude-code-best-practice.md
   - ../entities/article-boris-cherny-claude-code-workflow-2026-01.md
   - ../entities/article-boris-cherny-claude-code-workflow-2026-12.md
   - ../entities/rust-anything.md
@@ -159,6 +160,8 @@ flowchart TD
 [ManimCode](../entities/paper-manimcode.md) 把执行报错与渲染后的视觉审阅分开：编译通过后，还要看图文是否重叠、内容是否正确；反复修订时保留评分最好的可渲染版本。
 
 ## 关联页面
+
+- [Claude Code Best Practice](../entities/claude-code-best-practice.md)：从 RPI 阶段门禁和 Claude/Codex 的跨会话独立评审核对计划与实作；社区配方不等于已测收益。
 
 - [Boris Cherny 年初 13 条实践](../entities/article-boris-cherny-claude-code-workflow-2026-01.md) / [年末 12 条实践](../entities/article-boris-cherny-claude-code-workflow-2026-12.md)：从人工多会话管理到云端项目编排，端到端可复验反馈始终是共同核心。
 

@@ -1,8 +1,9 @@
 ---
 type: entity
+project_id: khatib-operational-space-formulation-1987
 tags: ["paper", "wbc", "operational-space", "force-control", "classic", "hmi-papers"]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-25
 venue: "IEEE Journal of Robotics and Automation RA-3(1), 43–53"
 original:
   - ../../sources/papers/khatib-1987-ieee-operational-space-formulation.md
@@ -112,6 +113,10 @@ OSF 是任务空间控制的源头。把它与相邻页面对照，能看清它�
 - [paper-hmi-stack-of-tasks](./paper-hmi-stack-of-tasks.md)
 - [Computed Torque Control（计算力矩控制，CTC）](../methods/computed-torque-control.md)：操作空间公式（OSF）将关节空间动力学前馈线性化思路推广到末端任务空间惯量与力矩映射。
 - [Robotic Manipulation Systems · 机器人操作系统与末端执行器](../methods/robotic-manipulation-systems.md)：OSF 为机器人操作系统提供了在末端任务空间统一表达运动跟踪与接触力控制的基础方法。
+
+## 2026-12-25 基础文献复核
+
+本次重新取得 [Stanford 作者公开扫描件](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf) 11页，SHA-256 与既有逐页 OCR 核对档案完全一致（65d6640de72f2e177c1fd780b3aa81fa142be867304adc74bfdd4cf3535a8547）；沿用该版本核读结果。原论文发表于 IEEE JRA RA-3(1),43–53，DOI 10.1109/JRA.1987.1087068。没有获得当年 COSMOS 或 NYMPH 原实验源代码，现代 OSC 框架不是原实验复现。
 
 ## 参考来源
 

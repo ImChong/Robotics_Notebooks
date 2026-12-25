@@ -3,7 +3,7 @@ type: entity
 project_id: end-to-end-deep-visuomotor-policies
 tags: [paper, guided-policy-search, manipulation, reinforcement-learning, berkeley]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-25
 arxiv: '1504.00702'
 code: https://github.com/cbfinn/gps
 original:
@@ -121,6 +121,10 @@ JMLR 论文在 PR2 上测试挂衣架、形状分类、玩具锤子、拧瓶盖�
 - [11 篇历史阅读路线](../overview/robot-learning-foundations-11-papers.md)
 - [Trajectory Optimization（轨迹优化）](../methods/trajectory-optimization.md) — 局部控制器利用训练时完整状态与动力学拟合生成策略监督。
 - [Manipulation](../tasks/manipulation.md) — PR2 的挂衣架、拧瓶盖等实验属于视觉操作任务，执行接口须按论文附录解释。
+
+## 2026-12-25 基础文献复核
+
+正式版 [JMLR 17(39), 1–40](https://www.jmlr.org/papers/v17/15-522.html)（2016）已取得，和既有 arXiv:1504.00702v5 档案统一在本页。训练时用局部轨迹优化器与完整状态的特权信息指导视觉策略；部署 CNN 不运行该局部优化器。JMLR 原版真实 PR2 任务不能泛化成现代关节控制频率或任意机器人的成功率。
 
 ## 参考来源
 
