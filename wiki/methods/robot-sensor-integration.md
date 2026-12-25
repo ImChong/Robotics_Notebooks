@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, sensors, integration]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-25
 summary: "将相机、激光雷达、触觉等传感器数据接入机器人系统并核对时间与坐标。"
 sources:
   - ../../sources/blogs/wechat_realxiaoze_robot_simulation_stack_2026-09-20.md
@@ -57,6 +57,8 @@ flowchart LR
 不能将相机 optical frame 套到全部传感器。同步与标定无法消除硬件噪声、非固定安装或不可观测偏置，应按实际环境检验。
 
 ## 关联页面
+
+- [RevoHuman](../entities/brainco-revohuman.md) 与 [CoMaR](../entities/paper-comar.md)：带独立触觉采样时间、动态追踪延迟和名义 taxel 坐标的多模态校验案例。
 - [NVIDIA Aerial ISAC SDK](../entities/nvidia-aerial-isac-sdk.md)：把蜂窝参考信号转成辅助环境观测，分开核对仿真、离线数据和基站实时实验。
 
 - [World Monitor](../entities/world-monitor.md)：以公开地震图层为例，比较观测时间、快照新鲜度和界面刷新时间。

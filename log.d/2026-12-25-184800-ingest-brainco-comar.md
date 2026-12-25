@@ -1,0 +1,1 @@
+- 18:48 ingest：核读强脑科技 CoMaR arXiv v2、扩展技术报告及 RevoHuman 产品与 SDK，新增论文和设备独立节点，区分名义触觉标定与跨具身验证。
