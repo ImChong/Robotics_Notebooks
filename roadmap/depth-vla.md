@@ -317,6 +317,7 @@ flowchart LR
 - [FlashRobo](../wiki/entities/paper-flashrobo.md) — 单位姿 VLM 策略的短推理后训练、草稿解码和双卡融合；把回放计时、仿真成功率和真机控制频率分开核对。
 - [ReflexVLA](../wiki/entities/paper-reflexvla.md) — ReflexBench 六任务延迟感知评测 + 1B VLA（冻结 DINOv3 未来预测 + 时序融合骨干 + CUDA Graph）；均值 50.4%、LIBERO 97.2%；`LxRoboticsLab/ReflexBench` 基准与数据已开源（BSD-3），策略代码录用后开放
 - [FlashVLA](../wiki/entities/paper-flashvla.md)（UCSD/MIT）— 给流匹配 VLA 接上交错噪声缓冲 + chunk 级因果注意力，稳态每步吐一块动作，同时压低逐步延迟与异步观测错配；LIBERO 异步 2.43×（96.9%→97.8%）；`z-lab/flashvla` 算法/仿真评测与 HF `π₀.₅` 权重已开源（不含 Franka 实机驱动与 Gello 数据）
+- [Harmonic-Reasoning](../wiki/entities/harmonic-reasoning.md) — 独立 GEN-0 概念启发的 OpenPI PyTorch 训练与滚动去噪实现，多个 VLM worker + latest-ready KV cache + DiT 单步，未见实机成功率或独立训练权重公开。
 - [Legato](../wiki/entities/paper-legato.md)（RSS 2026 · 上交/千寻/清华等）— 训练期以动作–噪声混合与重塑速度场目标学会三段调度动作延续，异步部署时无需推理期 VJP 反向传播、真机 $\pi_{0.5}$ / GR00T N1.6 抑制块间模态切换并缩短执行时间（MIT 仅开源 `Legato-kinetix` 2D 仿真实现）
 - [SequenceLink](../wiki/entities/sequencelink.md) — 面向广域网的机器人策略推理数据面，公开端侧观测上传、远端推理与按剩余动作时间约束的多机批处理
 - [DuoRT](../wiki/entities/duort.md) — 快慢双系统 VLA 推理引擎：异步视觉语言上下文缓存 + CUDA Graph 动作块与 RTC 拼接，兼容 OpenPI WebSocket 及 π₀.₅/GR00T/SmolVLA/LingBot-VLA2（`duort-project/duort` 已开源）

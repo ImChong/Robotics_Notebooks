@@ -3,7 +3,7 @@ type: entity
 tags: [company, embodied-foundation-model, manipulation, scaling, scaling-laws, pretraining, cross-embodiment, foundation-policy, data-flywheel, generalist-ai]
 status: complete
 title: GEN-0：随物理交互规模化的具身基础模型
-updated: 2026-11-21
+updated: 2026-12-25
 original: ../../sources/blogs/generalist_gen0.md
 institutions: [generalist-ai]
 related:
@@ -19,6 +19,7 @@ related:
   - ../tasks/manipulation.md
   - ../methods/action-chunking.md
   - ./figure-ai.md
+  - ./harmonic-reasoning.md
 sources:
   - ../../sources/blogs/generalist_gen0.md
   - ../../sources/blogs/generalist_gtc_demo_2026.md
@@ -172,6 +173,8 @@ $$
 - **概念借用需谨慎：** ossification 在 LLM 文献中的原定义与本文观察场景不同（作者已脚注说明）。
 
 ## 关联页面
+
+- [Harmonic-Reasoning](./harmonic-reasoning.md)：第三方 OpenPI 阶梯流匹配实现，独立于 GEN-0 官方模型与实验。
 
 - [Generalist AI（公司入口）](./generalist-ai-robotics.md)
 - [GEN-1（后续代际）](./generalist-gen1.md)
