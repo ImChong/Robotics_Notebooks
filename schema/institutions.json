@@ -400,6 +400,10 @@
         "pku"
       ]
     },
+    "zhuoyu-technology": {
+      "label": "卓驭科技（Zhuoyu Technology）",
+      "aliases": ["zhuoyu-technology", "zhuoyu"]
+    },
     "sjtu": {
       "label": "上海交通大学（SJTU）",
       "aliases": [
