@@ -94,7 +94,7 @@ flowchart TB
 ### Future-conditioned proposal scoring
 
 - 轨迹 embedding 与 **历史 MM-Tokens** 交互后，再 **块对角** 只看 **自己的 \( \hat{X}^+_m \)**，预测 PDMS 分量 logits。
-- 训练用官方 pseudo-simulator 标签；**stop-gradient** 在 proposal 与 future token 上，避免 generator 为「好打分」而扭曲 rollout。
+- 训练用官方 pseudo-simulator 标签；**[stop-gradient](../concepts/stop-gradient.md)** 在 proposal 与 future token 上，避免 generator 为「好打分」而扭曲 rollout。
 
 ## 源码运行时序图
 

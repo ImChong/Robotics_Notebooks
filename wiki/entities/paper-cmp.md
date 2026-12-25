@@ -77,7 +77,7 @@ q_\phi(x\mid c)=w_\phi(c,x)\,p_E(x),\qquad
 w_\phi(c,x)\propto\exp(\alpha R_\phi(c,x)).
 \]
 
-实践中用 minibatch softmax + clip 得 \(\bar{w}_\phi\)，以 `stop-gradient` 权重训练上下文残差适配器 \(\psi\)；\(\phi\) 与基座 \(\theta\) 不吃适配器梯度。
+实践中用 minibatch softmax + clip 得 \(\bar{w}_\phi\)，以 [stop-gradient](../concepts/stop-gradient.md) 权重训练上下文残差适配器 \(\psi\)；\(\phi\) 与基座 \(\theta\) 不吃适配器梯度。
 
 ### 任务上下文 \(c\)（附录 K，局部 heading 系）
 

@@ -124,7 +124,7 @@ Renderer 吃动作吐观测；Planner 吃观测吐动作。中间缺 **状态**�
 
 功能分类不回答「内部状态存在哪种底物上」。[定义与路线图](../entities/paper-sa-2607-06401-a-definition-and-roadmap-for-world-models.md) 加了表征轴（论文 §2.4–2.5；其 Definition 2.1 把世界模型定义为"有限算力下对物理世界状态转移过程的压缩建模"，并列出 omnimodal、多维异步、局部性三条性质；还把三类功能与 POMDP 对应——Simulator≈转移模型、Renderer≈观测模型、Planner 评估信念条件下的未来；用 $x_t(s_t)\propto O(o_t|s_t)\sum_{s_{t-1}}T(s_t|s_{t-1},a_{t-1})x_{t-1}(s_{t-1})$ 写贝叶斯滤波）：observation-level / latent-space / 3D-structured。同一产品可占多个格子——[Cosmos 3](../entities/cosmos-3.md) 是共享骨干上的多种 I/O 配置；WAM 是横跨 Planner+Simulator 的功能范式，**不是第四实现列**。
 
-驾驶侧样本：[ForeDrive](../entities/paper-foredrive.md) 落在 **latent-space × Planner** 格子——JEPA 式预测器只在表征空间预测多时域未来（不吐像素，故不是 Renderer），预测结果经 stop-gradient 喂给 DiT 轨迹规划器；规划梯度只塑造共享编码器、不改写预测器。它说明「预测得准」与「对规划有用」是两个合同，功能标签要按下游消费者判。
+驾驶侧样本：[ForeDrive](../entities/paper-foredrive.md) 落在 **latent-space × Planner** 格子——JEPA 式预测器只在表征空间预测多时域未来（不吐像素，故不是 Renderer），预测结果经 [stop-gradient](./stop-gradient.md) 喂给 DiT 轨迹规划器；规划梯度只塑造共享编码器、不改写预测器。它说明「预测得准」与「对规划有用」是两个合同，功能标签要按下游消费者判。
 
 [WorldLine](../entities/paper-worldline-action-driven-visual-simulation.md) 可作 observation-level、动作条件的 Simulator 样本：它生成视频 rollout 供外部 VLM / 策略评估，但不会直接输出动作，因此不等同 WAM / Planner。
 

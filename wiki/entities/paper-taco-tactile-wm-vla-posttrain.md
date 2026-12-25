@@ -65,7 +65,7 @@ original: ../../sources/papers/taco_arxiv_2607_02840.md
 | **Recognize** | UPA 用 RGB + 12-D force 估计 **进度 $\hat{p}_t$**；定位 **failure-adjacent** 状态（进度停滞/回退邻域） |
 | **Imagine** | 视触觉生成模型：视频 latent + force token 拼接 DiT self-attention；**joint CFM** $\mathcal{L}_{\mathrm{joint}}$；首帧 force anchor $F_0$ 稳定接触歧义 |
 | **Label** | 同一 UPA 对想象片段标注 **纠错动作 + 进度**；供 post-training |
-| **Knowledge-insulated adaptation** | VLM backbone **stop-gradient**；触觉学习路由至 **action expert** |
+| **Knowledge-insulated adaptation** | VLM 前缀表示经 [stop-gradient](../concepts/stop-gradient.md) 进入动作专家（v1 附录 B.6）。触觉条件进入 **action expert**。 |
 | **Advantage-conditioned training** | 二元 advantage 分离 **纠错段 vs 失败段**；避免过拟合成功轨迹流形 |
 | **迭代** | 多轮 Recognize–Imagine–Label → 扩充 imagined correction 数据（Insert Flower：**1:8 想象比 → 97% SR**） |
 
