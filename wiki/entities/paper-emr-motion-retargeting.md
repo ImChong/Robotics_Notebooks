@@ -5,7 +5,7 @@ arxiv: "2612.03948"
 project: https://rcl-robotics.github.io/emr-project/
 code: https://github.com/Beat-in-our-hearts/EMR
 status: complete
-updated: 2026-12-08
+updated: 2026-12-25
 tags: [paper, humanoid, dexterous-hand, motion-retargeting, seu, mbzuai]
 summary: "用预计算几何代理和固定预算的约束筛选，在 CPU 上统一处理人形行走、灵巧手与全身人-物重定向。"
 original:
@@ -13,6 +13,7 @@ original:
 sources:
   - ../../sources/papers/emr_motion_retargeting_arxiv_2612_03948.md
   - ../../sources/repos/emr-v0191.md
+  - ../../sources/repos/emr-v0210.md
 related:
   - ../methods/robot-motion-retargeting-workflow.md
   - ../tasks/loco-manipulation.md
@@ -58,7 +59,23 @@ flowchart LR
     D["迭代求解机器人运动学"] --> E["导出轨迹和接触指标"]
 ```
 
-## v0.1.9.1：RP1 与 RP Hand 的支持范围
+## v0.2.10：最新官方版本（2026-12-23）
+
+[固定提交](https://github.com/Beat-in-our-hearts/EMR/tree/0fe882a498618c096c76ed56aa8296e94be064af) 的 README、CHANGELOG、ASSETS、TELEOP 和配置／核心源码已复核。原论文 v1 仍是 66 页，以下为后续软件更新，不能并入论文原始实验结果。
+
+| 版本 | 重要变化与边界 |
+|---|---|
+| v0.2.1 | RP Hand 的多项式耦合加入流式求解器，支持单手和双手；旧 v0.1.x 离线限制已解除。 |
+| v0.2.3–0.2.8 | G1/RP1 parkour 直接全局轨迹求解与局部 polish，分片/断点续跑、50Hz SuperVisualMimic 导出、HumanML3D Y-up 到 Z-up 转换；速度为作者报告的版本对照。 |
+| v0.2.6 | Anchor 1 50Hz 五点 ZMQ v5、L1/L2/L3标定、G1+Revo2异步手线程、CPU MuJoCo Sim-Deploy（200Hz物理）；作者 LAFAN1 8段无摔倒，约0.3ms EMR 与5.0ms ONNX，不是硬件通信延迟。 |
+| v0.2.9 | 实验性 MANO 手物去穿透，整段51参数求解（作者266–679 FPS单核）；手物网格布尔交集体积是几何指标，不是接触力。 |
+| v0.2.10 | BrainCo Revo3 21独立DoF 离线及单手/双手流式重定向；非零/非法 locomotion local_offset 现在被拒绝，避免误以为追踪连杆偏置点。 |
+
+Revo3 拇指5关节、其余四指各4关节，导入厂商 URDF 和实际碰撞、触觉几何；输入21关键点或 MANO，并不意味着触觉闭环或使用 RevoHuman 数据训练。Anchor 1 Sim-Deploy 没有 Unitree SDK2/CycloneDDS 或手部串口/CAN，Revo2 权重/接口不能推断为 Revo3 真机支持。
+
+实际本地 AST 10 文件、核对21关节注册与 RP Hand/Revo3 流式列表；CPU 原子NPZ写读、缺字段及损坏识别三项通过。未执行 JAX 求解器、真机或完整仿真。详见[新版源码核对归档](../../sources/repos/emr-v0210.md)。
+
+## v0.1.9.1：RP1 与 RP Hand 的历史支持范围
 
 以下按 [官方发布与变更记录](https://github.com/Beat-in-our-hearts/EMR/blob/2c987d378629b8e8b468e947ad3af513d7ff2ee9/CHANGELOG.md) 核对，是软件支持矩阵，不是论文实验矩阵。
 
@@ -93,7 +110,7 @@ sequenceDiagram
 
 ## 实验与评测
 
-作者在六个数据集、G1/H2 和两种灵巧手上报告，单 CPU 线程较接触感知基线快 8–600 倍；论文的行走主表关闭自碰撞约束控制对照，而当前 CLI 默认启用，复现须对齐开关。下游闭环学习验证针对全身行走，不是灵巧抓取或全身 HOI 的真机成功率。
+作者在六个数据集、G1/H2 和两种灵巧手上报告，单 CPU 线程较接触感知基线快 8–600 倍；论文表4/5主表默认启用 capsule 自碰撞约束及地面支撑点；无自碰撞属于单独速度/消融设置。复现须对齐开关。G1 LAFAN1 SOMA 1,823 FPS、Foot@2=0%（GMR BVH 703 FPS、8.98%，输入不同）；脚底穿透阈值2mm并非动力学稳定性。12行中11行 Self@10=0%，H2 100STYLE SMPL-X <0.01%。SHARPA/Dex5-1 灵巧手 HM 68–373 FPS、KP 448–1,342 FPS；四个全身HOI配置 32条GRAB 回放的 C@5/P2=41.4–48.7%、120–141 FPS。下游闭环学习验证针对全身行走，不是灵巧抓取或全身 HOI 的真机成功率。
 
 ## 方法对比
 
@@ -111,6 +128,10 @@ EMR 在接触精度与速度上与接触感知基线比较。OmniRetarget 的交
 
 几何代理加约束筛选适合大批量生成参考动作；动态可执行性要在下游闭环评测中验证。
 
+- 复现原论文以 v1 原始设置和输入模态为准；新版本流水线不等于论文新增真机结果。
+- 若需要最新手部支持，RP Hand 流式使用0.2.1以后，Revo3使用0.2.10；先核对关节、模型版本和许可。
+- 离线穿透、接触、脚滑、真实任务成功与时间成本分别评估；数据/资产未明确许可者不再分发。
+
 ## 关联页面
 
 - [机器人动作重定向工作流](../methods/robot-motion-retargeting-workflow.md)
@@ -120,6 +141,7 @@ EMR 在接触精度与速度上与接触感知基线比较。OmniRetarget 的交
 
 ## 参考来源
 
+- [v0.2.10 最新源码核对](../../sources/repos/emr-v0210.md)
 - [v0.1.9.1 源码、资产与验证归档](../../sources/repos/emr-v0191.md)
 - [原文与官方资源归档](../../sources/papers/emr_motion_retargeting_arxiv_2612_03948.md)
 
