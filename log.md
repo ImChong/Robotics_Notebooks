@@ -627,6 +627,14 @@ op: ingest
 
 - 2026-12-25：收录 LeCun 2022 JEPA 自主智能立场论文与 V-JEPA 2024；更新 I-JEPA、V-JEPA 2 / 2.1、LeWorldModel 既有节点并接入 WAM Stage 1，复核原文、官方源码、许可及评测边界。
 
+- 18:48 ingest：核验 BrainCo 两份独立数据集的固定 HF 版本、Parquet/CSV 和实际公开范围，关联具身数据工程路线。
+
+- 18:51 ingest：收录 SteerWBC 论文、官网与浏览器实际 ONNX 推理接口，区分八种论文模式与十种网站配置。
+
+- 18:48 ingest：核读强脑科技 CoMaR arXiv v2、扩展技术报告及 RevoHuman 产品与 SDK，新增论文和设备独立节点，区分名义触觉标定与跨具身验证。
+
+- 18:56 ingest：EMR 查重，复核仍为 arXiv v1；深化 v0.2.10 Revo3、RP Hand 流式、Anchor 1 仿真与 MANO 去穿透，更新表4/5口径。
+
 ## [2026-12-25] ingest | 补充预测编码、互补记忆、前额叶认知控制、后继表示与TTT原始论文
 
 独立 DOI/arXiv 节点，明确理论与具身系统的概念比较边界。五篇可获取一手原文已读；SR 的原作者 MATLAB 仓当前不可取，TTT 正式 PMLR PDF 下载受限；源码及复现边界逐项说明。
