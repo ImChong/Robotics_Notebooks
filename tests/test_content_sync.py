@@ -43,7 +43,7 @@ class DetailContentSyncTests(unittest.TestCase):
             "blocks.push('<hr>');",
             "function renderCodeBlock(code, lang)",
             "function escapeMermaidForInnerHtml(text)",
-            "return '<div class=\"mermaid\">' + escapeMermaidForInnerHtml(String(code || '').trim()) + '</div>';",
+            "return '<div class=\"mermaid\" data-processed=\"true\">' + escapeMermaidForInnerHtml(String(code || '').trim()) + '</div>';",
             "let quoteHtml = '<blockquote>';",
             "function splitListLine(line)",
             "function renderListSlice(start, end, indent)",
@@ -58,7 +58,9 @@ class DetailContentSyncTests(unittest.TestCase):
 const fs = require('fs');
 const content = fs.readFileSync(process.argv[2], 'utf8');
 const start = content.indexOf('function escapeMermaidForInnerHtml(text)');
-const end = content.indexOf('function convertMermaidFencesInHtmlFragment', start);
+const end = content.indexOf('function getMermaidFontSizePx()', start);
+if (start < 0 || end <= start) throw new Error('Could not locate Mermaid markdown rendering');
+function normalizeCodeLang(lang) { return lang; }
 eval(content.slice(start, end));
 function decodeHtmlEntities(value) {
   return String(value || '')
@@ -72,7 +74,17 @@ if (escaped.includes('<br/>')) throw new Error('raw <br/> must not appear in inn
 if (!escaped.includes('&lt;br/')) throw new Error('expected entity-encoded br');
 const recovered = decodeHtmlEntities(escaped);
 if (!recovered.includes('<br/>')) throw new Error('missing literal <br/> after entity decode');
-if (recovered.includes('Identity gate$$')) throw new Error('line breaks collapsed: ' + recovered);
+if (recovered.includes('Identity gate$')) throw new Error('line breaks collapsed: ' + recovered);
+// Both Markdown entry points must reserve the source host before Mermaid can auto-scan it.
+// The guard is removed only by the controlled renderer, not by the CDN startup scan.
+const multiline = 'flowchart TD\n  ' + sample + '\n  gate --> B';
+const expected = '<div class="mermaid" data-processed="true">' +
+  escapeMermaidForInnerHtml(multiline) + '</div>';
+const fence = String.fromCharCode(96).repeat(3);
+if (renderCodeBlock(multiline, 'mermaid') !== expected) throw new Error('unguarded Markdown Mermaid host');
+if (convertMermaidFencesInHtmlFragment(fence + 'mermaid\n' + multiline + '\n' + fence) !== expected) {
+  throw new Error('unguarded embedded Mermaid host');
+}
 console.log('ok');
 """
         import subprocess
@@ -95,7 +107,7 @@ console.log('ok');
         """Depth roadmap overview used **Stage N**; htmlLabels need <b>, not literal asterisks."""
         content = MAIN_JS.read_text(encoding="utf-8")
         self.assertIn("function normalizeMermaidMarkdownEmphasis(source)", content)
-        self.assertIn("return normalizeMermaidSource(source);", content)
+        self.assertIn("return normalizeMermaidSource(node.getAttribute('data-mermaid-source'));", content)
         node = r"""
 const fs = require('fs');
 const content = fs.readFileSync(process.argv[2], 'utf8');
