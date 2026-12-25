@@ -29,3 +29,7 @@ RSS 2023 Diffusion Policy 官方 Hydra + PyTorch 实现，覆盖 CNN（1D U-Net 
 
 - [Diffusion Policy 论文实体](../../wiki/entities/paper-diffusion-policy.md)
 - [Diffusion Policy 方法页](../../wiki/methods/diffusion-policy.md)
+
+## 2026-12-25 追加源码审计
+
+- **2026-12-25 补充复核：** 官方仓库 [5ba07ac6](https://github.com/real-stanford/diffusion_policy/tree/5ba07ac6661db573af695b419a7947ecb704690f) README、CNN/Transformer 图像策略、CNN 图像训练 workspace、`eval_real_robot.py`。CNN 策略返回反归一化整段 `action_pred` 和 `To-1` 对齐的 `action`；真机 CLI 默认 10 Hz、每轮 6 步、16 DDIM，时间戳过期过滤和 XY 限幅后异步发轨迹。未连真机。

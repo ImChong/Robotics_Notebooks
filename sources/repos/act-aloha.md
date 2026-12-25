@@ -21,3 +21,10 @@
 - [ACT 论文实体](../../wiki/entities/paper-act.md) — arXiv:2304.13705 canonical 节点
 - [action-chunking](../../wiki/methods/action-chunking.md) — HMI 开源主表入口 tonyzhaozh/act；官方双臂 ACT 实现仓
 - [Humanoid Motion Intelligence](../../wiki/entities/humanoid-motion-intelligence.md)
+
+## 2026-12-25 一手代码复核
+
+- **核对快照：** ACT [742c753c](https://github.com/tonyzhaozh/act/tree/742c753c0d4a5d87076c8f69e5628c79a8cc5488)，ALOHA [06369f03](https://github.com/tonyzhaozh/aloha/tree/06369f03cd8e0a47e16d3a90167853fd33af7557)。
+- **核对范围：** 两个官方 README、ACT 的 `imitate_episodes.py`、`policy.py`、`detr/models/detr_vae.py`，ALOHA 的 `aloha_scripts/real_env.py`、`record_episodes.py`、`constants.py`。核对训练、统计量、时间集成、动作掩码与真实机器人接口；未运行硬件。
+- **通读：** 已完成
+- ACT 原版评测入口 `eval_bc` 从 ALOHA 的真实环境创建接口获取状态，读取 `dataset_stats.pkl` 做关节位置标准化及动作反标准化，TE 时每步预测并按旧到新候选加权。ALOHA 独立仓库含 ROS1 真实环境与遥操记录；并非只发布仿真代码。
