@@ -64,6 +64,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Spatial Intelligence Handbook](../entities/paper-spatial-intelligence-handbook.md)：从 §2.2/§15.1 区分感知、不可辨识与持续状态；全书尚在选读。
+
 - [BRC](../entities/paper-brc.md)：同一JEPA初始化下视觉适配、接触与完成分层验证；防塌缩指标不能直接预测闭环控制。
 
 - [Stereo_VO](../entities/stereo-vo-twin-vo.md) — 标定双目、PnP 与固定滞后优化。
