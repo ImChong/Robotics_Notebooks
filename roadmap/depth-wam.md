@@ -328,6 +328,9 @@ flowchart LR
 - [Diagnose Before You Distill：免训练诊断 WAM 少步推理](../wiki/entities/paper-diagnose-before-you-distill.md) — 哈佛：在蒸馏之前先诊断扩散/流匹配 WAM 的少步推理瓶颈（arXiv:2612.17052）
 - [WM4VLA：用世界模型前视补偿执行时延](../wiki/entities/paper-wm4vla.md) — 用待执行的旧动作块预测新块起始时刻画面，再让 VLA 基于前视画面生成下一动作块
 - [接触操作纵深](depth-contact-manipulation.md) — 力 / 触觉工程侧展开
+- [PAVE（EBKernel）](../wiki/entities/paper-ebkernel-pave.md) — 训练期未来表征及价值标注离线，在线执行仍四次流匹配，区分匹配数据增益与额外算力。
+- [Foresight-JEPA](../wiki/entities/paper-ebkernel-foresight-jepa.md) — 训练时监督因果前瞻查询，部署无目标图；核对目标 token 归一化与重规划时延。
+
 
 ### 学完输出什么
 - 一张"我的栈该用执行 / 修正 / 筛选哪一类"的选型表

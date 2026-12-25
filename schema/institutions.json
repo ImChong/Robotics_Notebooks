@@ -4728,6 +4728,14 @@
       "label": "胡安·卡洛斯国王大学（Universidad Rey Juan Carlos）",
       "aliases": ["urjc", "universidad-rey-juan-carlos"]
     },
+    "ebkernel": {
+      "label": "具脑磐石（EBKernel Technologies）",
+      "aliases": ["ebkernel"]
+    },
+    "ecnu": {
+      "label": "华东师范大学（East China Normal University）",
+      "aliases": ["ecnu"]
+    },
     "sutd": {
       "label": "新加坡科技设计大学（Singapore University of Technology and Design）",
       "aliases": ["sutd", "singapore-university-of-technology-and-design"]

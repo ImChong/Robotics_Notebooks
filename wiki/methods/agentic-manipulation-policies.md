@@ -178,6 +178,9 @@ Apple 的 RoboLab-120 实验同时变更了模型与 harness，报告 AMP1 + Gem
 - [机器人操作任务](../tasks/manipulation.md)
 - [行为树 × VLA 编排（概念）](../concepts/behavior-tree-vla-orchestration.md)
 
+- [Cog-WM LHMM](../entities/paper-ebkernel-cog-wm-lhmm.md)：显式记忆边界、增强观测归档与真实可部署接口的仿真榜单区别。
+- [EBKernel Cog-WM 路线](../entities/ebkernel-cog-wm.md)：导航、操作训练时预测以及长程 Agent 的实测边界。
+
 ## 参考来源
 
 - [Apple 原始论文精读与实验记录](../../sources/papers/apple_amp1_arxiv_2611_09892.md)
