@@ -574,6 +574,10 @@ sequenceDiagram
 - [GAF-WAM](../entities/paper-gaf-wam.md)：让动作专家直接读取几何。
 - [Graph2Act-VLA](../entities/paper-graph2act-vla.md)：用物体关系图描述阶段目标。
 - [CoWM](../entities/paper-cowm.md)：按算力预算做动作一致的潜空间规划。
+
+- [Fast LeWorldModel](../entities/paper-fast-leworldmodel.md)：用动作前缀并行预测比较 CEM 完整规划耗时与模块耗时。
+- [RoboJEPA](../entities/paper-robojepa.md)：固定编码器、扩展动作条件预测器，图像目标 CEM 并非直接动作头。
+- [V-JEPA Policy](../entities/paper-vjepa-policy.md)：冻结预测视觉 latent，联合未来和 flow-matching 动作。
 - [SpikeWAM](../entities/paper-spikewam-closed-loop.md)：用脉冲世界动作模型高效做闭环规划。
 
 
