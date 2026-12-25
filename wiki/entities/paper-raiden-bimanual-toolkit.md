@@ -3,7 +3,7 @@ type: entity
 project_id: raiden-bimanual-toolkit
 tags: [paper, toyota-research, bimanual, manipulation, teleoperation, data-collection, simulation, real2sim, benchmark]
 status: complete
-updated: 2026-12-26
+updated: 2026-12-25
 arxiv: "2612.36361"
 project: https://raiden.tri.global/
 code: https://github.com/TRI-ML/raiden
