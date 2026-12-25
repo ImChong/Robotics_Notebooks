@@ -117,6 +117,8 @@ flowchart LR
 
 ## 近期研究与实现
 
+- [BrainCo CoMaR RevoHuman](../entities/dataset-brainco-comar-revohuman.md) 与 [BrainCo Teleop RevoTron](../entities/dataset-brainco-teleop-revotron.md)：分别检查人类逐指实测触觉和机器实测/命令流、多频采样时间戳、轨迹级索引和不同商用许可。
+
 围绕人类视频迁移、数字孪生、触觉监督与分布式数据采集，可在已有原始论文详情中分层核对（并非同一实验的横向排名）。
 
 - [Ego2Dex](../entities/paper-ego2dex.md)：人类第一视角手部与机器人灵巧手映射的共享潜动作空间，仍需要目标机器人后训练。

@@ -233,6 +233,8 @@ python3 examples/roadmap/splits.py runs/roadmap/splits/leak.csv
 - [HABIT：双臂操作人机交互示范数据集](../wiki/entities/paper-habit-human-aware-manipulation.md) — 同场合作、并行作业与手势指引的双臂人机协调示范数据集
 - [WebDataset](../wiki/entities/webdataset.md) · [NVIDIA DALI](../wiki/entities/nvidia-dali.md) — 大规模具身多模态训练数据的 TAR 分片流式读取与 CPU/GPU 异步解码预处理底座
 
+- [BrainCo CoMaR RevoHuman](../wiki/entities/dataset-brainco-comar-revohuman.md) · [BrainCo Teleop RevoTron](../wiki/entities/dataset-brainco-teleop-revotron.md) — MCAP 人手实测触觉与双臂机器人动作分层，核对多频时钟、索引快照及不同许可。
+
 - [LeRobot 官方文档与 rollout](../wiki/entities/lerobot.md)：明确 v3 episode metadata、记录模式与策略/电机周期的区别，固定数据生产和训练接口版本。
 
 ### 学完输出什么
