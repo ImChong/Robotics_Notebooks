@@ -2,13 +2,14 @@
 type: method
 tags: [vision, robotics, perception]
 status: complete
-updated: 2026-12-23
+updated: 2026-12-25
 summary: "把视觉观测转换为机器人可使用的对象、空间或场景信息。"
 sources:
   - ../../sources/sites/methods-primary-robot-visual-perception-2026-11-26.md
 original:
   - ../../sources/sites/methods-primary-robot-visual-perception-2026-11-26.md
 related:
+  - ../entities/paper-c4rt.md
   - ../concepts/perception-coordinate-postprocessing.md
   - visual-representation-learning.md
   - ../queries/robot-perception-stack-selection-loop.md
@@ -31,6 +32,8 @@ related:
 ## 为什么重要
 
 检测框、分割掩码或置信分数本身不能直接成为机器人目标。闭环需要把感知结果变成带参考坐标系、采样时间和有效性信息的几何量。
+
+例如 [C4RT](../entities/paper-c4rt.md) 能生成并跟踪物体隐藏表面，但不可把模型补全当作测量值；需另行验证尺度、碰撞与执行时延。
 
 ## 主要技术路线（核心机制）
 
