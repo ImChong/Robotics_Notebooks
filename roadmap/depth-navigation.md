@@ -251,6 +251,7 @@ flowchart LR
 - [视觉–语言导航（VLN）任务页](../wiki/tasks/vision-language-navigation.md) — 主线索引页
 - [Dual-Anchoring](../wiki/entities/paper-dual-anchoring.md) 与 [JOP-VLN](../wiki/entities/paper-joint-on-off-vln.md) — 对照两种偏航处理方法，前者监督指令进度与地标记忆，后者为走偏后的状态补充专家动作并训练纠错。
 - [零样本目标导航（Zero-Shot Object Navigation）](../wiki/tasks/zero-shot-object-navigation.md) — VLM 语义推理、Frontier 探索与无需任务训练的开放词汇导航主线
+- [CSG-Nav](../wiki/entities/paper-csg-nav.md) — 对照语义证据融合、置信度地图和到达几何门；重点区分仿真成功率、真机25/50与公开代码的实现差异。
 - [七类 VLN 基准、开源框架及评测方法](../wiki/comparisons/vln-seven-benchmarks-frameworks-evaluation.md) — R2R / R4R / VLN-CE / CVDN / HANNA / SOON / REVERIE 的官方入口和可比性边界。
 - [VLN 10 篇论文技术地图](../wiki/overview/vln-10-papers-technology-map.md) 与 [VLN 开源复现四范式](../wiki/overview/vln-open-source-repro-paradigms.md)
 - [Matterport3D Simulator](../wiki/entities/matterport3d-simulator.md) 与 [Habitat-Sim](../wiki/entities/habitat-sim.md)
