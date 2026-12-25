@@ -7,8 +7,9 @@ tags:
   - software-engineering
   - anthropic
 status: complete
-updated: 2026-12-11
+updated: 2026-12-25
 related:
+  - ../entities/paper-osworld-v2.md
   - ../entities/anthropic-fde-agent-playbook.md
   - ../entities/paper-so-arena.md
   - ../entities/paper-science-prediction-universe.md
@@ -65,6 +66,8 @@ Agent 因 **多轮、改状态、路径多样** 而比单轮 LLM 更难评；可
 - **设计交付专家偏好测评：** [Frontier Design Benchmark](../entities/frontier-design-benchmark.md) 以真实客户任务与专业设计师两两盲评建立 Elo 排名；[Gestalt (stealth)](../entities/gestalt-stealth-design-model.md) 是匿名参评模型。该榜不是机器人动作成功率基准。
 
 - **真实科学实验结果预测：** [SPU：Science Prediction Universe](../entities/paper-science-prediction-universe.md) 将 outcome 定义为隐藏的湿实验测量排序，隔离 grader 和科学判断同时受检；不是机器人控制或 Sim2Real 基准。
+
+- [OSWorld 2.0 / 2.1](../entities/paper-osworld-v2.md) — 108 项长时程桌面工作流以完整终态、细分得分及独立安全检查评判，按 release、任务子集与预算区分榜单；可借鉴于机器人研发 Agent，但不等同实体机器人控制评测。
 
 ## 核心结构
 
