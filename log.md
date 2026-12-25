@@ -621,6 +621,11 @@ op: ingest
 
 - 17:45 ingest：复核 GR00T N1 白皮书、固定代码与模拟数据卡，独立收录 N1.6 官方技术发布、模型卡和源码，区分后续合成数据蓝图及 N1.7 主线。 补充 GR00T-Mimic 官方蓝图、固定 notebook 源码及 CPU 帧索引验证。
 
+## [2026-12-25] ingest | 核读 ROS/ROS2、MuJoCo、Habitat、RLBench 及 LeRobot / Isaac 官方文档
+
+- 新增 ROS 2009 与 ROS2 2022 独立论文，升级 Habitat 2019 现有清单页、补全 MuJoCo 与 RLBench 原始论文证据。
+- 校正后端兼容、仿真吞吐与真机频率区别；LeRobot rollout 与 Isaac Sim/Lab 官方文档版本复核。
+
 ## [2026-12-25] ingest | 更新 OXE/RT-X、Octo、ACT/ALOHA、Diffusion Policy 四个经典节点
 
 - 来源：用户 2026-12-25 17:31 清单（Sentinel_624e582a99d4819187ad7219e8a38de3）。
