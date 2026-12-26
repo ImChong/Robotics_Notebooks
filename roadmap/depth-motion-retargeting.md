@@ -183,6 +183,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [PPATO](../wiki/entities/paper-ppato.md)：离线轨迹优化中的冻结 body tracker 与接触残差，注意必要 PD gains/timestep 附录尚缺。
+
 - [DDR](../wiki/entities/ddr-direct-dynamics-retargeting.md) — 保持求解器一致，比较任务空间跟踪与关节空间跟踪。
 - [GMR](../wiki/methods/motion-retargeting-gmr.md)、[NMR](../wiki/methods/neural-motion-retargeting-nmr.md)、[ReActor](../wiki/methods/reactor-physics-aware-motion-retargeting.md) — 三条代表路线
 - [GMR vs NMR vs ReActor 选型对比](../wiki/comparisons/gmr-vs-nmr-vs-reactor.md) — 谱系主入口
