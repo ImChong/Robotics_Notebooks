@@ -15,6 +15,7 @@ original: ../../sources/papers/physx_omni_arxiv_2605_21572.md
 updated: 2026-12-12
 arxiv: "2605.21572"
 related:
+  - ./paper-from-parts-to-sim.md
   - ./paper-physforge-physics-grounded-3d-assets.md
   - ./articraft.md
   - ./paper-video2door-traversal.md
@@ -136,6 +137,8 @@ sequenceDiagram
 - **重定向就绪度：** 生成资产带绝对尺度、材料与运动学，可经官方管线导出 **URDF/XML**，sim-ready 直接导入仿真（可部署到仿真环境）。
 
 ## 关联页面
+
+- [From Parts to Sim](./paper-from-parts-to-sim.md)：关节资产内部复杂性与可编辑中间行为参数，不是全类型物理资产。
 
 - [PhysForge（论文实体）](./paper-physforge-physics-grounded-3d-assets.md) — **VLM 蓝图 + 扩散 KVI** 的物理 3D 生成对照。
 - [SCULPT](./paper-sculpt-subtractive-3d-part-generation.md) — **TRELLIS.2 减法式部件 latent 分解**；共享 TRELLIS 生态但不含关节/物理字段。
