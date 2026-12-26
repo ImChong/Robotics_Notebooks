@@ -645,6 +645,8 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-26] ingest | sources/repos/gbrain.md — 跨智能体共享记忆及混合检索，区分原型、正式版和评测限制
+
 ## [2026-12-26] ingest | sources/repos/itwalks.md — 收录 Issue #5151，CMA-ES 步态、舵机仿真、硬件未验证
 
 ## [2026-12-26] ingest | sources/blogs/openai-skydive-2026-12-26.md — 核对 Skydive 九项入口，独立论文与仓库，补 SuperSONIC 已有节点；区别官方与社区、仿真与真机
