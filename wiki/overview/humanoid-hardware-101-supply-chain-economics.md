@@ -2,7 +2,7 @@
 type: overview
 tags: [humanoid, hardware, bom, supply-chain, china, usa, category-hub]
 status: complete
-updated: 2026-08-19
+updated: 2026-12-26
 summary: "Humanoid Hardware 101 · 07 产业与成本地缘 — 执行器难 10× 降本；传感器 3–5× 路径；中国靠 EV/无人机/消费电子供应链+产业密度，美国资本偏软件等待操作智能成熟。"
 related:
   - ./humanoid-hardware-101-technology-map.md
@@ -11,6 +11,7 @@ related:
   - ../queries/humanoid-hardware-selection.md
   - ../entities/open-source-humanoid-hardware.md
   - ../concepts/humanoid-mass-production-engineering.md
+  - ../concepts/embodied-ai-commercial-moat-engineering-metrics.md
 original:
   - ../../sources/raw/wechat_humanoid_hardware_101_2026-06-01.md
 sources:
@@ -105,6 +106,7 @@ Humanoid Hardware 101 · 07 产业与成本地缘 — 执行器难 10× 降本�
 - [集成执行器](./humanoid-hardware-101-integrated-actuators.md)
 - [传感与末端](./humanoid-hardware-101-sensing-end-effectors.md)
 - [人形量产工程能力](../concepts/humanoid-mass-production-engineering.md) — DFM、良率爬坡、CPK 与可靠性放行（2026 量产叙事补充）
+- [具身智能商业护城河与工程验收口径](../concepts/embodied-ai-commercial-moat-engineering-metrics.md) — 将单机 BOM 延伸至 LCC/TCO、带分母可用率、数据有效小时成本与合规证据链
 
 ## 参考来源
 
