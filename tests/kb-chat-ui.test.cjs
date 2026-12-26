@@ -8,9 +8,10 @@ const mainSource = readFileSync(resolve(__dirname, '../docs/main.js'), 'utf8');
 const chatSource = readFileSync(resolve(__dirname, '../docs/kb-chat.js'), 'utf8');
 
 const fabStart = mainSource.indexOf('/* ── 全站「回到顶部」按钮（带阅读进度环）与右下角 AI 知识库问答入口 ──');
-const fabEnd = mainSource.indexOf('/* ── 首页章节跳转按钮 ──', fabStart);
+const fabClose = '\n})();';
+const fabEnd = mainSource.indexOf(fabClose, fabStart);
 assert.ok(fabStart >= 0 && fabEnd > fabStart, 'right fab stack slice markers present in docs/main.js');
-const fabBlock = mainSource.slice(fabStart, fabEnd);
+const fabBlock = mainSource.slice(fabStart, fabEnd + fabClose.length);
 
 const HASH_WBC = 'c'.repeat(64);
 const HASH_ROADMAP = 'd'.repeat(64);

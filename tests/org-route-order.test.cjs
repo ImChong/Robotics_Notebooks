@@ -34,7 +34,7 @@ test('founding takes precedence, missing years use the earliest dated node, and 
 });
 
 for (const kind of ['company', 'lab']) {
-  test(`${kind} homepage preview sorts by the same founding / node fallback before choosing visible links`, () => {
+  test(`${kind} homepage preview sorts a region by founding year and node date before selecting mobile links`, () => {
     const dom = new JSDOM(read('docs/index.html'), { runScripts: 'outside-only' });
     const w = dom.window;
     const links = w.document.getElementById(kind === 'company' ? 'homeCompanyLinks' : 'homeLabLinks');
@@ -42,6 +42,7 @@ for (const kind of ['company', 'lab']) {
       const link = w.document.createElement('a');
       link.href = `${kind}.html?id=${org.key}`;
       link.textContent = org.name;
+      link.dataset.group = 'domestic';
       if (org.founded_year) link.dataset.foundedYear = org.founded_year;
       link.dataset.firstNodeDate = org.nodes.map(n => n.date).filter(Boolean).sort()[0] || '';
       return link;
@@ -50,8 +51,11 @@ for (const kind of ['company', 'lab']) {
     const source = read('docs/main.js');
     w.eval(helper);
     w.eval(source.slice(source.indexOf('  // ── 首页路线预览'), source.indexOf('  // ── 首页入口卡指针光斑')));
-    assert.deepEqual([...links.children].map(link => link.textContent), expected);
-    assert.deepEqual([...links.children].filter(link => !link.hidden).map(link => link.textContent), expected.slice(0, 4));
+    const keys = selector => [...links.querySelectorAll(selector)].map(link =>
+      new URL(link.getAttribute('href'), 'https://example.test/').searchParams.get('id'),
+    );
+    assert.deepEqual(keys('.directory-items a'), expected);
+    assert.deepEqual(keys('.directory-items a:not([hidden])'), expected.slice(0, 3));
     dom.window.close();
   });
 
