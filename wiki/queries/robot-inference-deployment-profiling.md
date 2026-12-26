@@ -3,7 +3,7 @@ type: query
 title: "Robot Inference Deployment and GPU Profiling · 机器人低延迟推理与 GPU 排障速查"
 tags: [deployment, inference, cuda, gpu, profiling, latency, nvidia]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-26
 summary: "从 PyTorch Eager、torch.compile 到 ONNX/TensorRT 的部署选型，区分 DRIVE 与 Tesla 公开证据，按 Batch=1、Roofline 和 Nsight 工作流诊断机器人推理。"
 original:
   - ../../sources/sites/nvidia-gpu-performance-background.md
@@ -11,6 +11,7 @@ sources:
   - ../../sources/sites/nvidia-gpu-performance-background.md
   - ../../sources/sites/robot-inference-deployment-primary-references.md
 related:
+  - ../entities/paper-embodiedperf.md
   - ../entities/pytorch.md
   - ../entities/onnx.md
   - ../entities/tensorrt.md
@@ -34,6 +35,10 @@ related:
 | EP | Execution Provider | ONNX Runtime 分配子图的执行后端 |
 | DLA / NNA | Deep Learning Accelerator / Neural Network Accelerator | 不同平台上的神经网络加速硬件 |
 | NVTX | NVIDIA Tools Extension | 标注前处理、推理及动作下发等业务区间 |
+
+## 0. 多频率机器人系统的测量合同
+
+[EmbodiedPerf](../entities/paper-embodiedperf.md) 的约束是分开测请求 latency 与 release-to-output response，并将 skipped 计入 scheduled 分母；50 Hz 时不能仅凭完成请求 P99 <20ms 判定整环按时。固定模型及动作周期后，对比 standalone 与共享 GPU，同时报告高层/低层完成率、迟到和任务结果。
 
 ## 1. PyTorch Eager 与图编译
 
