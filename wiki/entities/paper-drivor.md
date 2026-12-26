@@ -21,6 +21,7 @@ related:
   - ./paper-dave2-end-to-end-driving.md
   - ./paper-rcl-ref-e25271fa6f028e5611cf-navsim-data-driven-non-reactive-autonomous-vehic.md
   - ../methods/trajectory-optimization.md
+  - ../methods/robot-simulation-integration.md
 ---
 
 # DrivoR：Driving on Registers（基于紧凑视觉 token 的端到端驾驶规划）
@@ -149,6 +150,7 @@ A100 batch1 预热3次、10次均值，41M参数、351GFLOPs、0.5GB peak，110m
 - [DiffusionDrive](paper-diffusiondrive.md) — 多模态规划对照。
 - [DAVE-2](paper-dave2-end-to-end-driving.md) — 直接视觉控制与规划层区别。
 - [NAVSIM](paper-rcl-ref-e25271fa6f028e5611cf-navsim-data-driven-non-reactive-autonomous-vehic.md) — 驾驶评测协议。
+- [Robot Simulation Integration](../methods/robot-simulation-integration.md) — 非反应式评测和闭环驾驶仿真均需要显式仿真接口。
 - [Trajectory Optimization](../methods/trajectory-optimization.md) — 轨迹生成和评价。
 
 ## 参考来源
