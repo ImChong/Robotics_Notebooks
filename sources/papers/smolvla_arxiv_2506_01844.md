@@ -5,12 +5,12 @@
 - **类型：** paper
 - **arXiv：** <https://arxiv.org/abs/2506.01844>
 - **PDF：** <https://arxiv.org/pdf/2506.01844>
-- **作者：** Shukor, Aubakirova, Capuano, Kooijmans, Palma, Zouitine 等（arXiv 摘要页前 6 位）
+- **作者：** Mustafa Shukor、Dana Aubakirova、Francesco Capuano、Pepijn Kooijmans、Steven Palma、Adil Zouitine、Michel Aractingi、Caroline Pascal、Martino Russi、Andres Marafioti、Simon Alibert、Matthieu Cord、Thomas Wolf、Remi Cadene（Hugging Face、Sorbonne University、valeo.ai、ENS Paris-Saclay）
 - **提交：** 2025-06-02
 - **代码：** <https://github.com/huggingface/lerobot>（git ls-remote 可达）
 - **入库日期：** 2026-11-07（首次入库 2026-11-02）
 - **版本：** arXiv:2506.01844（2025-06-02 提交；本次核对的 PDF 为 2026-11-07 下载版）
-- **核对范围：** 2026-11-07 下载 PDF（24 页）并读完摘要、§1 引言、§2 相关工作、§3 方法（架构、社区数据预训练、异步推理）、§4 实验（设置、实现细节、基线、主结果、异步推理、全部消融 Table 6–13）、§5 讨论与局限；附录 A 的 481 个社区数据集清单与任务标注提示词只浏览，未逐项核对；未运行 LeRobot 代码。
+- **核对范围：** 2026-11-07 下载 PDF（24 页）并读完摘要、§1 引言、§2 相关工作、§3 方法（架构、社区数据预训练、异步推理）、§4 实验（设置、实现细节、基线、主结果、异步推理、全部消融 Table 6–13）、§5 讨论与局限；2026-12-26 复核同一 v1 PDF 24 页，读完附录 A.1 标注提示词和连续清单（20–24 页），抽取 532 个唯一 owner/repo 字符串，与正文 481 不一致；未逐库下载核对实际参与训练的集合。复核官方模型卡与配置、固定 commit 策略代码；未运行完整模型。
 - **通读：** 已完成
 - **线索来源：** [x_starlitmatcha_vla_history_rt1_to_molmoact2_2026-11-01.md](../blogs/x_starlitmatcha_vla_history_rt1_to_molmoact2_2026-11-01.md)
 
@@ -31,3 +31,10 @@
 - **结果：** LIBERO 平均：SmolVLA 0.45B 为 87.3，π0（3.3B，机器人预训练）86.0，π0（PaliGemma 初始化）71.8；Meta-World 平均 57.3（0.45B）。真机 SO100（多任务）：SmolVLA 78.3，π0 61.7，ACT 48.3；预训练带来 51.7 → 78.3。异步推理：成功率相近，单次 pick-place 平均 9.7 s（同步 13.75 s），60 s 内完成 19 次（同步 9 次）。
 - **异步推理（§3.3）：** 队列剩余比例低于阈值 g 时触发新推理；$g\ge E[\ell_S]/(n\Delta t)$ 可避免队列耗尽；用关节空间相似度过滤近重复观测；新旧队列在重叠段聚合（论文未给聚合细节，不同于 RTC 的 inpainting）。
 - **原文自述局限：** 预训练只用单一机器人（SO100）数据、约 23K 轨迹，远少于 OpenVLA 的约 100 万条；VLM 骨干偏文档/OCR；任务较简单、短视界；主要为模仿学习。
+
+## 2026-12-26 一手复核补充
+
+- PDF SHA256 6fc9d43050582e90520fe22cbe51b1250e769b356cbc48db363b844f1626ff5b；作者署名以 PDF 与 arXiv 为准，不是 Black 等。Table 1 的 481 个数据集、22.9K episodes、10.6M frames 与附录清单 532 个唯一 owner/repo 字符串区分；表注还误写 10M episodes，不能作为训练量。具体过滤后的集合未公证。§4.3 预训练用 4 GPU、200k step、batch 256；约 30k GPU 小时为项目总消耗，不是单卡训练时间。
+- [官方基座模型归档](../models/smolvla-base.md)：非 gated、Apache-2.0、6维 state/action 与三相机，内部 pad 32，50×6 chunk，10 次去噪。
+- 固定 LeRobot 9f4476652dc4371618fcbe1607620e2e3b9e46a2 的 common/flow_matching.py 与 modeling_smolvla.py：NOISE_AT_ONE 约定 x(t)=t·noise+(1−t)·action，目标 noise−action，欧拉 dt=−1/N；与论文插值写法的时间方向差异已经核实，不复制混符号。
+- [Flow Matching 原论文](lipman_flow_matching_arxiv_2210_02747.md) 与 [SigLIP 原论文](siglip_arxiv_2303_15343.md) 分别是生成动作与视觉表征基础；[ACT](act_arxiv_2304_13705.md) 是实验对照并非 SmolVLA 骨干。
