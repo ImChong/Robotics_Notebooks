@@ -9,6 +9,7 @@ original:
   - ../../sources/sites/minimax-h3-blog.md
   - ../../sources/repos/minimax-h3.md
 related:
+  - ./mora-world.md
   - ./comfyui.md
   - ./paper-harnesseval-w.md
   - ../concepts/video-as-simulation.md
@@ -157,6 +158,8 @@ MiniMax-H3 生态中已有两种独立的第三方环绕适配器，条件路径
 - **机器人闭环：** 生成视频用于 **数据增广 / 预览** 时，须另做 **物理一致性、动作标签、标定** 管线。
 
 ## 关联页面
+
+- [MoRA-World](./mora-world.md)：基于H3冻结33B骨干适配混合神经机器人仿真。
 
 - [MiniMax H3-Image](./minimax-h3-image.md) — 同源单流 DiT 设计的静态图像生成与编辑分支，使用不同检查点及许可证
 - [ComfyUI](./comfyui.md) — 节点图运行时；H3 为 Partner 卡片之一

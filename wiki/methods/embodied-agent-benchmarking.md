@@ -9,6 +9,7 @@ sources:
 original:
   - ../../sources/papers/roboarena_arxiv_2506_18123.md
 related:
+  - ../entities/paper-egoprobe.md
   - ../entities/xvinavbench.md
   - ../entities/paper-embodigrade.md
   - ../entities/paper-amind.md
@@ -93,6 +94,8 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 
 ## 关联页面
 
+- [WEDex](../entities/paper-wedex.md) — 4305真实试验、重复成功率和配对消融统计。
+
 - [Embodied Studio](../entities/paper-embodied-studio.md) — 固定版本任务包与独立评分；仿真暂停期间不测真实动态延迟。
 
 - [MOSAIC：后给指令的机器人操作评测](../entities/paper-mosaic-late-bound-manipulation.md)：检索错和执行错常被同一个成功率掩盖，这个协议让两者能被分别度量。
@@ -164,4 +167,5 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 - [ARC-AGI-3D：抽象目标下的三维具身执行评测](../entities/paper-arc-agi-3d.md)：用同一个场景起点和验收谓词对照具体指令与抽象指令，再将高层动作和原生控制单独评估。
 - [COOK-E：长时程厨房中的人机协作评测](../entities/paper-cook-e.md)：在厨房里同时检验机器人有没有完成任务，以及它有没有让人更忙、等得更久。
 
+- [EgoProbe](../entities/paper-egoprobe.md)：固定提问时刻、对比真实相关事件干扰，分离长程保留与精确事件细节回忆；严格流式和离线前缀分别报告。
 - [XVINavBench](../entities/xvinavbench.md)：固定人形底层运控与RGB观测的真实扫描仿真导航，分离高层策略、区域到达、有效STOP与部分进度评分。

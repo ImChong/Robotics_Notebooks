@@ -2,8 +2,9 @@
 type: concept
 tags: [generative-model, diffusion, machine-learning]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-26
 related:
+  - ../entities/paper-score-smoothing-diffusion-generalization.md
   - ../formalizations/generative-foundations.md
   - ../overview/ai-architecture-map.md
   - ./diffusion-transformer.md
@@ -151,6 +152,8 @@ flowchart LR
 数学概率视角与 ELBO 对照见 [生成式模型基础](../formalizations/generative-foundations.md)。
 
 ## 关联页面
+
+- [Score Smoothing：扩散模型泛化](../entities/paper-score-smoothing-diffusion-generalization.md) — 低噪声权重支配、平滑和生成质量的权衡；图像证据不是机器人物理策略评测。
 
 - [AI 架构地图](../overview/ai-architecture-map.md)
 - [DiT](./diffusion-transformer.md)

@@ -10,8 +10,8 @@
 - **全文 HTML：** <https://arxiv.org/html/2611.26420v1>
 - **PDF：** <https://arxiv.org/pdf/2611.26420>
 - **项目：** <https://engineai-robotics.github.io/Awaken-HI/>
-- **官方仓库：** <https://github.com/engineai-robotics/Awaken-HI>（当前仅资料与演示；非运行代码）
-- **数据入口：** <https://huggingface.co/datasets/EngineAI-Embodied/Awaken-Human>（仅公开一条样例，不是 50K h 全量）
+- **官方仓库：** <https://github.com/engineai-robotics/Awaken-HI>（原始归档时仅资料与演示；2026-12-26 后训练及推理已发布，详见仓库归档）
+- **数据入口：** <https://huggingface.co/datasets/EngineAI-Embodied/Awaken-Human>（原始归档时一条样例；2026-12-26 已开放200h子集，非50K h全量）
 - **入库日期：** 2026-11-21
 - **核对范围：** 通读 arXiv v1 HTML 全文：§1–2 动机及相关工作、§3 数据采集/标注/重定向、§4 Qwen3-VL 与共享 DiT、多监督目标与两阶段训练、§5 全部 Scaling/真机/泛化/消融、§6–7 结论与贡献者，表 1–4；对照官方项目页、README 和 HF 数据卡的发布状态；未对未发布代码做虚构的运行复现
 - **通读：** 已完成

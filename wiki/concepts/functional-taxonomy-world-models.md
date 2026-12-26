@@ -11,6 +11,7 @@ status: complete
 updated: 2026-12-11
 summary: "Fei-Fei / World Labs 把过载的「世界模型」按 POMDP 闭环拆成 Renderer（输出观测）、Simulator（输出状态）、Planner（输出动作）；仿真是枢纽。上海人工智能实验室补上表征轴，并指出功能分类只描述解码、不定义内部压缩。"
 related:
+  - ../entities/mora-world.md
   - ../entities/deepmind-genie-4.md
   - ../entities/paper-sa-2607-06401-a-definition-and-roadmap-for-world-models.md
   - ../methods/generative-world-models.md
@@ -149,6 +150,8 @@ Renderer 吃动作吐观测；Planner 吃观测吐动作。中间缺 **状态**�
 - **不要把本页当成第五套「具身模型缩写」。** 它不替代 VLM/VLA，也不替代训练闭环三线。
 
 ## 关联页面
+
+- [MoRA-World](../entities/mora-world.md)：物理状态更新与学习的多视图观测渲染分层。
 
 - [只换架构，世界模型还能强多少？](../entities/metacircle-better-world-models.md) — 控制、视频表征与生成的三类架构案例；属于按实验角色组织的案例，不替代功能分类。
 

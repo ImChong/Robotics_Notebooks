@@ -297,6 +297,7 @@ flowchart LR
 - [LightningMoBA](../wiki/entities/paper-lightningmoba.md) — 用 Hopper 长上下文实例区分动态稀疏选块、GPU 工作划分和端到端生成成本；不是机载推理实测。
 - [Nestor](../wiki/entities/paper-nestor-nested-sparsity.md) — 注意力列与前馈专家的嵌套路由；区分等 FLOPs 的预训练结果和实际设备吞吐。
 - [DIAMOND：实际测量扩散步数与闭环回报](../wiki/entities/paper-sa-2405-12399-diamond-diffusion-for-world-modeling-visual-deta.md) — 以 Atari 受限样本实验区分视觉细节、推演开销和原环境策略得分。
+- [DreamTamer](../wiki/entities/paper-dreamtamer.md) — 比较相同 history/action 的多 seed 预测一致性、worst-of-four、运动奖励，不能把生成结果判定当成真实策略成功率。
 - [只换架构，世界模型还能强多少？](../wiki/entities/metacircle-better-world-models.md) — 按控制、表征与生成分别设计信息交互，区分消融、达到回报门槛与实机时延。
 - [具身规模法则](../wiki/concepts/embodied-scaling-laws.md) — 数据 / 参数 / 泛化的幂律关系与边界
 - [实时性与泛化取舍](../wiki/concepts/embodied-fm-latency-generalization-tradeoff.md) — 规模与推演步长如何压住控制带宽

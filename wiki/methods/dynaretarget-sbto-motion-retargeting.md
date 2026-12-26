@@ -3,8 +3,9 @@ type: method
 tags: [robotics, motion-retargeting, humanoid, loco-manipulation, trajectory-optimization, sampling-based-optimization, imitation-learning, contact-rich-manipulation]
 status: complete
 date: 2026-06-17
-updated: 2026-12-07
+updated: 2026-12-26
 related:
+  - ../entities/paper-ppato.md
   - ../concepts/motion-retargeting.md
   - ../concepts/motion-retargeting-pipeline.md
   - ./spider-physics-informed-dexterous-retargeting.md
@@ -179,3 +180,5 @@ sequenceDiagram
 - [dynaretarget_arxiv_2602_06827.md](../../sources/papers/dynaretarget_arxiv_2602_06827.md) — 论文全文消化（主归档）
 - [dynaretarget-github-io.md](../../sources/sites/dynaretarget-github-io.md) — 项目页
 - [sbto.md](../../sources/repos/sbto.md) — SBTO 官方实现
+
+- [PPATO](../entities/paper-ppato.md)：将冻结跟踪策略放进每个 CEM rollout，只优化接触相关 residual，作用于离线物理精修；论文关键参数附录尚缺。
