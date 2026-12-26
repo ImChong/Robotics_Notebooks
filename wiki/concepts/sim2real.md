@@ -356,6 +356,8 @@ Sim2Real 应对 domain gap 的路线可按 **仿真端随机化（DR）**、**�
 
 ## 关联页面
 
+- [Certified SysId](../entities/paper-certified-sysid-humanoid.md) — 真机控制模型辨识与Domain Randomization分组验证。
+
 - [SMART / Gamma-Art：百万级铰接操作合成数据与真机零样本迁移](../entities/paper-gamma-art-smart.md) — 以 Isaac Lab 结构约束合成、域随机化和 SMART-VLA 训练覆盖多类铰接操作；含真机验证与开源边界。
 
   - [AWS Physical AI Toolchain](../entities/aws-physical-ai-toolchain.md) — 云端仿真、合成数据、训练与 HIL/Sim2Real 部署参考架构

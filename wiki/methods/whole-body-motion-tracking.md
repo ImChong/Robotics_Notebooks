@@ -63,6 +63,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Certified SysId](../entities/paper-certified-sysid-humanoid.md) — 相同动作策略训练的CAD/SysId×DR真机比较。
+
 - [SteerWBC](../entities/paper-steerwbc.md)：低速操作稀疏关键点的精确跟踪；显式全局定位反馈、可变掩码和 50Hz 浏览器 ONNX 接口。
 
 - [SuperMimic 后续八项研究](../overview/supermimic-differentiable-control-part-2.md)
