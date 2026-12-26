@@ -10,6 +10,7 @@ original:
   - ../../sources/papers/roboarena_arxiv_2506_18123.md
 related:
   - ../entities/paper-egoprobe.md
+  - ../entities/xvinavbench.md
   - ../entities/paper-embodigrade.md
   - ../entities/paper-amind.md
   - ../entities/paper-slap-semantic-latents.md
@@ -167,3 +168,4 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 - [COOK-E：长时程厨房中的人机协作评测](../entities/paper-cook-e.md)：在厨房里同时检验机器人有没有完成任务，以及它有没有让人更忙、等得更久。
 
 - [EgoProbe](../entities/paper-egoprobe.md)：固定提问时刻、对比真实相关事件干扰，分离长程保留与精确事件细节回忆；严格流式和离线前缀分别报告。
+- [XVINavBench](../entities/xvinavbench.md)：固定人形底层运控与RGB观测的真实扫描仿真导航，分离高层策略、区域到达、有效STOP与部分进度评分。
