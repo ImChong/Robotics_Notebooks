@@ -148,6 +148,7 @@ flowchart LR
 - [SimSure](../wiki/entities/paper-simsure.md) — 通过接触物理和行为门槛检验并修复刚体与铰接 3D 资产（`sjauhri/simsure` 已开源）
 - [NVIDIA Learn OpenUSD](../wiki/entities/nvidia-learn-openusd.md) — OpenUSD Stage / LIVERPS / Asset Structure / Validation 官方自学路径
 - [机器人描述目录选型](../wiki/comparisons/robot-description-catalogs.md) · [URDD（Beyond URDF）](../wiki/entities/paper-urdd-universal-robot-description-directory.md) — 开源模型目录与标准化预处理目录
+- [itwalks](../wiki/entities/itwalks.md) — 从小型舵机机器人描述到仿真步态、留出扰动测试与输出控制板程序；不等于真机或可制造性认证。
 - [Open Robots GLB](../wiki/entities/open-robots-glb.md) — 浏览器端铰接资产与分级压缩参考；关节节点显示不等于动力学验收。
 
 ### 推荐做什么
