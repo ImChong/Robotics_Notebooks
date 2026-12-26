@@ -4,6 +4,7 @@ tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
 updated: 2026-12-25
 related:
+  - ../entities/paper-worldverse.md
   - ../entities/paper-decode-long-video.md
   - ../entities/paper-film-world-model.md
   - ../entities/paper-vld-wam.md
@@ -573,6 +574,8 @@ sequenceDiagram
 [World-T³](../entities/paper-world-t3.md) 以位姿索引的测试时训练记忆保存历史视觉特征，在有界上下文之外改善场景重访一致性；作者在 B200 上报告实时生成。
 
 ## 关联页面
+
+- [WorldVerse](../entities/paper-worldverse.md)：以位姿排名组织离散视图、连续路线和重访，4步流式AR仍非实时或接触动力学。
 
 - [Spatial Intelligence Handbook](../entities/paper-spatial-intelligence-handbook.md)：§15.4 区分生成外观、几何、动力学与真实决策，§16.2 讨论重访与干预评测；全书尚在选读。
 
