@@ -129,6 +129,8 @@ flowchart TB
 
 ## 关联页面
 
+- [Unity Codex Astra Games](./unity-codex-astra-games.md) — 社区工具包通过第三方 MCP 接入编辑器，提供编译门禁、实际输入与构建验证；并非官方 Unity AI 功能。
+
 - [Redot Engine](./redot-engine.md) — 从 Godot 分叉的 MIT 许可 2D/3D 开源引擎，可对照跨平台编辑器与导出能力
 - [Unreal Engine 5](./unreal-engine-5.md) — 另一主流实时 3D 宿主
 - [Flightmare](./flightmare.md) — Unity 渲染四旋翼研究仿真
