@@ -645,6 +645,8 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-25] ingest | sources/papers/wam_vs_vla_arxiv_2612_41454.md — 收录 WAM 与 VLA 受控比较
+
 ## [2026-12-26] ingest | sources/courses/cmu-11768-ai-agents.md — 收录 CMU AI Agents 21 份课件、三份独立作业并补技术流程与纵深导航
 
 ## [2026-12-26] ingest | sources/papers/from_parts_to_sim_arxiv_2612_39800.md — 收录自下而上关节资产与物理先验生成
