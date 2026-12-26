@@ -645,6 +645,8 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-26] ingest | sources/papers/mora_world_arxiv_2612_40964.md — 更新 MoRA-World 正式技术报告与开源实现
+
 ## [2026-12-26] ingest | sources/papers/wedex_arxiv_2612_40532.md — 收录 WEDex 双灵巧手真实智能体评测与工具消融
 
 ## [2026-12-26] ingest | sources/papers/certified_sysid_arxiv_2612_33252.md — 收录 H1-2 激励轨迹精度与解耦双证书、辨识和模仿验证
