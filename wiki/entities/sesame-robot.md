@@ -117,6 +117,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [itwalks](./itwalks.md)：可为小型舵机腿足机器人搜索与验证仿真步态；不等同于 Sesame Robot 的实物固件或已验证 hardware。
+
 - [quadruped-robot](../entities/quadruped-robot.md)
 - [open-quadruped](../entities/open-quadruped.md)
 - [quadruped-open-source-projects-technology-map](../overview/quadruped-open-source-projects-technology-map.md)

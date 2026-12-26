@@ -107,6 +107,8 @@ flowchart LR
 
 ## 关联页面
 
+- [itwalks](../entities/itwalks.md)：CMA-ES 用于小型舵机机器人的低维周期步态搜索，联合扰动训练及留出仿真考试，未验证实机。
+
 - [PSO（粒子群优化）](./particle-swarm-optimization.md) — 同为无梯度黑箱搜索，但 PSO 更新个体记忆与位移，CMA-ES 更新高斯分布 / 协方差；按相同评价预算比较
 - [Sim2Real](../concepts/sim2real.md) — CMA-ES 标定是缩小 sim2real 差距的一条主线
 - [系统辨识](../concepts/system-identification.md) — CMA-ES 是其黑箱参数辨识的常用优化器

@@ -125,6 +125,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [itwalks](./itwalks.md)：同为编码智能体技能，但面向舵机腿足形态、步态搜索和扰动考试，而非通用仿真场景生成。
+
 - [MuJoCo](./mujoco.md) — 底层引擎与 MJCF 文化
 - [MuJoCo Playground](./mujoco-playground.md) — 现成 RL 任务入口（对比「从零 NL 造场景」）
 - [MuJoCo Menagerie（GitHub）](https://github.com/google-deepmind/mujoco_menagerie) — 官方机器人 MJCF 资产
