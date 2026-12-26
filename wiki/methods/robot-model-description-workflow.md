@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/platform-method-robot-model-description-workflow.md
 related:
+  - ../entities/paper-from-parts-to-sim.md
   - ../concepts/urdf-robot-description.md
   - robot-simulation-integration.md
 ---
@@ -56,6 +57,8 @@ flowchart LR
 URDF、MJCF 与 USD 的执行器、约束和接触语义并不一一对应。导入成功仅校验了部分格式，不代表动力学正确或资产可重新分发。
 
 ## 关联页面
+
+- [From Parts to Sim](../entities/paper-from-parts-to-sim.md)：区分component、link、joint及USD drive；URDF基础规范不完整表示刚度。
 
 - [Open Robots GLB](../entities/open-robots-glb.md)：面向浏览器的铰接 GLB 衍生资产库，区分视觉/关节交互与完整物理仿真。
 

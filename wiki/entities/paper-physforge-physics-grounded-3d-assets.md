@@ -9,6 +9,7 @@ original: ../../sources/papers/physforge_arxiv_2605_05163.md
 sources:
   - ../../sources/papers/physforge_arxiv_2605_05163.md
 related:
+  - ./paper-from-parts-to-sim.md
   - ../concepts/sim2real.md
   - ./articraft.md
   - ./physx-omni.md
@@ -106,6 +107,8 @@ flowchart LR
 - **局限：** 管线依赖 **VLM 微调、多数据源与扩散训练栈**，复现与算力门槛高；与 **纯程序化资产生成**相比，**可解释编辑**（逐字段人工改蓝图）的工具体验需结合官方代码评估（以仓库为准）。
 
 ## 关联页面
+
+- [From Parts to Sim](./paper-from-parts-to-sim.md)：区分物理行为先验与真实系统辨识，自下而上生成关节资产。
 
 - [Articraft](./articraft.md) — **Agent + SDK** 式可关节资产生成对照。
 - [PhysX-Omni](./physx-omni.md) — **Qwen2.5-VL + 模板 RLE + TRELLIS**，统一刚体/可变形/关节体 sim-ready 生成与 PhysXVerse / PhysX-Bench。
