@@ -645,6 +645,8 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-26] ingest | sources/papers/certified_sysid_arxiv_2612_33252.md — 收录 H1-2 激励轨迹精度与解耦双证书、辨识和模仿验证
+
 ## [2026-12-26] ingest | sources/papers/drivor_arxiv_2601_05083.md — 收录 Valeo.ai 四相机紧凑视觉轨迹规划与独立评分
 
 ## [2026-12-26] ingest | sources/papers/awkn_mark_arxiv_2612_41209.md — 阶段级T800移动操作基准及真仿校准、同步评测接口、Awaken-HI开放状态
