@@ -9,10 +9,14 @@ tags:
   - lerobot
   - open-source
 status: complete
-updated: 2026-12-10
+updated: 2026-12-26
 arxiv: "2506.01844"
 code: https://github.com/huggingface/lerobot
+weights: https://huggingface.co/lerobot/smolvla_base
 related:
+  - ./paper-flow-matching-generative-modeling.md
+  - ./paper-rcl-2303-15343-sigmoid-loss-for-language-image-pre-training.md
+  - ./paper-act.md
   - ../methods/vla.md
   - ../methods/action-chunking.md
   - ../concepts/flow-matching-embodied-policy.md
@@ -25,6 +29,7 @@ related:
   - ../overview/vla-history-rt1-to-molmoact-technology-map.md
   - ../overview/embodied-algorithm-stack-2026-vla-diffusion-rl-world-model.md
 sources:
+  - ../../sources/models/smolvla-base.md
   - ../../sources/papers/smolvla_arxiv_2506_01844.md
   - ../../sources/blogs/x_starlitmatcha_vla_history_rt1_to_molmoact2_2026-11-01.md
   - ../../sources/repos/lerobot.md
@@ -35,7 +40,7 @@ original: ../../sources/papers/smolvla_arxiv_2506_01844.md
 
 # SmolVLA
 
-**SmolVLA**（[arXiv:2506.01844](https://arxiv.org/abs/2506.01844)，[GitHub](https://github.com/huggingface/lerobot)）是 [Khushi 的 VLA 演进长文](https://x.com/starlitmatcha/status/2116918927913804223) 中单独成节介绍的模型之一。本页依据 arXiv 摘要页与该长文；技术细节以论文正文为准。
+**SmolVLA**（[arXiv:2506.01844](https://arxiv.org/abs/2506.01844)，[GitHub](https://github.com/huggingface/lerobot)）是 [Khushi 的 VLA 演进长文](https://x.com/starlitmatcha/status/2116918927913804223) 中单独成节介绍的模型之一。现以 24 页 v1 全文、官方模型卡与固定提交源码为准；长文仅为发现线索。原始作者为 Mustafa Shukor 等 14 人（Hugging Face、Sorbonne University、valeo.ai、ENS Paris-Saclay），非 Black 等。
 
 ## 一句话定义
 
@@ -186,6 +191,22 @@ sequenceDiagram
 - **限制：** 默认冻结视觉编码器、只训动作专家，微调时相机键需用 `--rename_map` 对齐 `camera1/2/3`（见 `docs/source/smolvla.mdx`）；RTC 路径下不支持 `select_action`（代码里 `assert not self._rtc_enabled()`），须走 `predict_action_chunk`。
 - **LeRobot 侧未复现论文数字：** 本页评测表全部来自论文；LeRobot 仓库未提供与之对应的复现表（SmolVLA 的 docs 未列 LIBERO 成功率）。
 
+## 2026-12-26 官方基座输入输出与约定复核
+
+| 接口 | 固定权重 config.json |
+|---|---|
+| 观测 | 一帧 6 维 state，camera1/2/3 均为三通道 256×256，内部 resize-with-pad 512×512；语言 task 最长48 tokens |
+| 输出 | 外部 action 6 维，每次生成 50×6，默认执行 50 步；内部 state/action padding 至32维，不代表32个关节 |
+| 推理 | 10 步 Euler；16 VLM 层、专家宽度 0.75 |
+| 处理 | state/action mean/std、视觉 IDENTITY、动作反归一化；camera 名称与实际 schema 必须对齐 |
+| 权重 | [lerobot/smolvla_base](https://huggingface.co/lerobot/smolvla_base/tree/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6) 非 gated，Apache-2.0，模型主体 906,712,520 bytes；非显存实测 |
+
+当前代码固定 9f4476652dc4371618fcbe1607620e2e3b9e46a2；`common/flow_matching.py` 的 NOISE_AT_ONE 明确 x(t)=t·noise+(1−t)·action，目标速度 noise−action，积分从1到0（dt=-1/N）。这与原文插值式时间方向不一致，已用源码判定部署约定。模型卡先计算 batch=preprocess(frame) 又将 frame 而非 batch 送进 select_action；照抄可能缺 token 等字段，实际应对照处理器调用。当前普通 select_action 仅在队列耗尽时生成新 chunk；RTC 使用 predict_action_chunk，不等同论文 §3.3 异步服务。
+
+原文 §3.2/Table 1 声称 481 数据集、22.9K episodes、10.6M frames；表注误写 10M episodes；附录 A.1 文本抽取 532 个唯一 owner/repo 字符串，未证明全部参与预训练，需按训练 manifest 进一步核对。§4.3 原实验预训练 4 GPU，约30k GPU 小时为项目总消耗；单卡可训练不等于单卡复现全部预训练。官方文档以 50 条示范及 A100 单卡约4小时20k step 微调作为起点，不是任意本体性能承诺。
+
+[基座模型归档](../../sources/models/smolvla-base.md) 包含配置、处理器与公开权重边界。
+
 ## 结论
 
 **SmolVLA 把「flow-matching VLA」压到 0.45B、单本体社区数据也能训出可用策略，是低成本硬件上可复现的 VLA 基线，而不是大模型的替代品。**
@@ -207,6 +228,10 @@ sequenceDiagram
 
 ## 关联页面
 
+- [Flow Matching 原始论文](./paper-flow-matching-generative-modeling.md)（动作专家基础）
+- [SigLIP](./paper-rcl-2303-15343-sigmoid-loss-for-language-image-pre-training.md)（SmolVLM2 视觉编码基础）
+- [ACT](./paper-act.md)（独立的双臂基线）
+
 - [vla](../methods/vla.md)
 - [action-chunking](../methods/action-chunking.md)
 - [flow-matching-embodied-policy](../concepts/flow-matching-embodied-policy.md)
@@ -220,11 +245,13 @@ sequenceDiagram
 
 ## 参考来源
 
+- [官方基座权重与接口归档](../../sources/models/smolvla-base.md) / [官方 SmolVLA 文档](https://huggingface.co/docs/lerobot/smolvla)
+
 - [smolvla_arxiv_2506_01844.md](../../sources/papers/smolvla_arxiv_2506_01844.md)
 - [x_starlitmatcha_vla_history_rt1_to_molmoact2_2026-11-01.md](../../sources/blogs/x_starlitmatcha_vla_history_rt1_to_molmoact2_2026-11-01.md)
 - [lerobot 仓库归档](../../sources/repos/lerobot.md)：固定提交 `9e5ee98…` 的 `policies/smolvla/` 源码与 `docs/source/smolvla.mdx`、`remote_inference.mdx`
 - [arXiv:2506.01844](https://arxiv.org/abs/2506.01844)
-- [arXiv PDF](https://arxiv.org/pdf/2506.01844)（24 页）：2026-11-07 读完摘要、§1 引言、§2 相关工作、§3 方法（模型结构、社区数据预训练、异步推理）、§4 实验（Table 2–13、Fig.5）、§5 讨论与局限；附录 A 的 481 个社区数据集清单与任务标注提示词只浏览
+- [arXiv PDF](https://arxiv.org/pdf/2506.01844)（24 页）：2026-11-07 读完摘要、§1 引言、§2 相关工作、§3 方法（模型结构、社区数据预训练、异步推理）、§4 实验（Table 2–13、Fig.5）、§5 讨论与局限；附录 A.1 现已补读提示词和完整清单，未逐库下载核对
 
 ## 推荐继续阅读
 

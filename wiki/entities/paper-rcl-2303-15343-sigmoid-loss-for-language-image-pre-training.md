@@ -1,14 +1,16 @@
 ---
 type: entity
-tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
+project_id: siglip
+tags: [paper, vision-language, contrastive-learning, siglip, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-26
 arxiv: "2303.15343"
 venue: "ICCV 2023"
-code: "https://github.com/google-research/big_vision"
-summary: "RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项目页为准。"
-original: ../../sources/papers/rcl_awesome_wam_2303_15343_sigmoid-loss-for-language-image-pre-trai.md
+code: https://github.com/google-research/big_vision
+summary: "SigLIP 将图文对齐改成独立配对 sigmoid 二分类，省去 softmax 全局归一化，以较小 batch 获得强图文表示；SmolVLA 通过 SmolVLM2 继承其视觉编码器。"
+original: ../../sources/papers/siglip_arxiv_2303_15343.md
 sources:
+  - ../../sources/papers/siglip_arxiv_2303_15343.md
   - ../../sources/papers/rcl_awesome_wam_2303_15343_sigmoid-loss-for-language-image-pre-trai.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
@@ -19,129 +21,110 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+  - ./paper-smolvla.md
 ---
 
-# Sigmoid Loss for Language Image Pre-Training
+# Sigmoid Loss for Language Image Pre-Training（SigLIP）
 
-**Sigmoid Loss for Language Image Pre-Training** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 088/564** 篇，分组 **Components of WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+Xiaohua Zhai、Basil Mustafa、Alexander Kolesnikov、Lucas Beyer（Google DeepMind Zürich），ICCV 2023 Oral。[arXiv v4](https://arxiv.org/abs/2303.15343v4) / [Big Vision](https://github.com/google-research/big_vision)。原站内该页为 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) 第 088/564 篇、Components of WAMs 策展入口；本次在同一节点用原文与官方代码更新，而非重复建页。
 
 ## 一句话定义
 
-RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项目页为准。
+SigLIP 让每一组图文嵌入独立判断是否匹配，不需要像 CLIP 那样在整个 batch 上归一化相似度。
 
 ## 英文缩写速查
 
-| 缩写 | 英文全称 | 简要说明 |
-|------|----------|----------|
-| WAM | World Action Model | 世界预测与动作生成耦合 |
-| VLA | Vision-Language-Action | 视觉–语言–动作策略 |
-| IDM | Inverse Dynamics Model | 先预测未来再反推动作 |
-| WM | World Model | 环境前向预测模型 |
+| 缩写 | 英文全称 | 含义 |
+|---|---|---|
+| SigLIP | Sigmoid Loss for Language Image Pre-training | 成对 sigmoid 图文预训练 |
+| LiT | Locked-image Text Tuning | 冻结图像塔、训练文本塔 |
+| ViT | Vision Transformer | 图像编码器 |
+| VLA | Vision-Language-Action | 视觉语言动作策略 |
+| R@1 | Recall at 1 | 检索首位召回率 |
 
 ## 为什么重要
 
-- RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项目页为准。
-- 想横向对照同一分组的其他工作，可以从 [RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md) 逐条展开。
-- 顺着列表实体 [Awesome World-Action Models](paper-rcl-wam-robot-learning-control-survey.md) 与站内 WAM / VLA 方法页，可以接回对应的学习主线。
+视觉语言对齐可以在比大规模 softmax 对比预训练更小的 batch 条件下训练。SmolVLA 通过 SmolVLM2 使用 SigLIP 图像编码器；图文表征对应感知输入，不直接预测机器人关节。
+
+## 核心原理
+
+给 B 对图像和文本，各自编码并 L2 归一化为 xᵢ、yⱼ。匹配的 (i=j) 标签 zᵢⱼ=+1，其他为 −1。Algorithm 1 的 logit 是 sᵢⱼ=exp(t')·xᵢ·yⱼ+b，损失为 −Σ log sigmoid(zᵢⱼ sᵢⱼ)/B。与 softmax 分别沿图像、文本轴归一化不同，每项可独立累积。默认 exp(t')=10，b=-10 用于缓解大量负对导致的初始化偏置。假负样本仍可能存在。
+
+设备内 batch b=B/D 时，论文 Fig.1 的分块算法在设备间轮流交换文本嵌入并累积对比项，瞬时矩阵可从 B² 降至 b²，仍需遍历所有有效配对，不能声称总计算量线性。
 
 ## 流程总览
 
 ```mermaid
 flowchart TD
-  B["mini-batch 图文对 (Ii, Ti)"] --> IM["图像模型 f(·)\n→ img_emb，L2 归一化"]
-  B --> TM["文本模型 g(·)\n→ txt_emb，L2 归一化"]
-  IM --> LG["成对 logits = zimg·ztxt^T × t + b\n（t 为可学习温度，b 为可学习偏置）"]
-  TM --> LG
-  LG --> LB["标签 z：匹配对 +1，其余 -1"]
-  LB --> LS["Sigmoid 损失\n每个图文对独立二分类\n无需全局归一化"]
-  subgraph CH["分块实现（数据并行 D 个设备）"]
-    A["各设备先算本地正样本\n+ 本地负样本损失"] --> SW["在设备间交换（置换）文本表示\n计算来自其他设备的负样本损失"]
-    SW --> SUM["各设备损失求和\n不实例化 |B|×|B| 相似度矩阵"]
-  end
-  LS -.-> CH
+    A["配对图像和文本"] --> X["ViT 图像塔与 L2 归一化"]
+    A --> Y["Transformer 文本塔与 L2 归一化"]
+    X --> L["点积乘温度并加偏置"]
+    Y --> L
+    L --> S["对角正例，其余负例"]
+    S --> M["逐对 log-sigmoid，按 B 归一化"]
+    M --> U["更新双塔参数"]
 ```
 
-图依据：论文 §3.2 Sigmoid 损失、§3.3 分块实现 / Algorithm 1、Fig.1
+## 评测与指标
 
-## 核心机制（归纳）
+原文 arXiv v4 表格，均为作者报告视觉任务而非机器人成功率。
 
-### 策展导读要点
+| 实验条件 | 指标 |
+|---|---|
+| SigLiT g/14 冻结预训练图像塔，L 文本塔，4 TPU-v4 两天，20k batch | ImageNet zero-shot 84.5% |
+| SigLIP B/16 从零，32 TPU-v4 五天 | ImageNet zero-shot 73.4% |
+| SigLIP B/16，9B 已见样本，4k batch | sigmoid 68.4% / softmax 66.6% |
+| 同一 9B 设置，32k batch | 73.4% / 72.9% |
+| 同一 9B 设置，307k batch | 71.6% / 72.6% |
+| 扩展训练的 mSigLIP B，36 语言 XM3600 | T→I R@1 42.6% / I→T 54.1% |
 
-RCL Awesome WAM 清单收录（Components of WAMs）；细节以原文 PDF / 项目页为准。
-
-本页不复述论文公式与完整实验表；若需工程落地，请回到原文并对照站内 [World Action Models（WAM）](../concepts/world-action-models.md) 等概念页。
+SigLiT 18B 样本下 32k batch 达 84.6%，1024k 为 84.7%（Table 8）；不是越大越好。Table 1 首行表中 79.8%、正文及表注 79.7%，不要混用。四芯片结果不是从零训练同等模型。
 
 ## 工程实践
 
 ### 源码运行时序图
 
-官方仓库 `google-research/big_vision` 提供基准运行与评测脚本 `big_vision/trainers/proj/paligemma/run.py`、`big_vision/configs/proj/clippo/train_clippo.py` 与 `big_vision/train.py`（检出入口符号 `Evaluator, load_model, get_config`）。
+固定 Big Vision 提交 7f662cea36eedf97ec34719202edfe3f1953de5b，训练入口为 `big_vision/trainers/proj/image_text/siglip.py`（JAX/Flax），不是机器人评测入口。其文件头明确分块 shard_map 仍为 TODO；当前代码通过 jnp.dot 得 logits，逐行累加负 log-likelihood，再全局平均。
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    participant RUN as big_vision/trainers/proj/paligemma/run.py
-    participant HARN as big_vision/configs/proj/clippo/train_clippo.py
-    participant AGT as big_vision/train.py
-    participant MET as absl
-    RUN->>HARN: Load benchmark manifest and task suite via load_model
-    HARN->>AGT: Dispatch task observation and query Evaluator
-    AGT-->>HARN: Output predicted action / trajectory trace
-    HARN->>MET: Compute task metrics and export evaluation report
+    participant T as siglip.py update_fn
+    participant E as two_towers.Model
+    participant J as loss_fn
+    participant O as Optax
+    T->>E: model.apply 双塔编码
+    E-->>J: zimg ztxt 与温度偏置
+    J->>J: dot 和正负标签 log_sigmoid
+    J-->>T: loss 与 value_and_grad
+    T->>O: tx.update 和 apply_updates
 ```
 
-## 核心信息
-
-| 字段 | 内容 |
-|------|------|
-| 编号 | 088/564 |
-| 分组 | Components of WAMs |
-| 出处 | ICCV 2023 |
-| 论文 | <https://openaccess.thecvf.com/content/ICCV2023/html/Zhai_Sigmoid_Loss_for_Language_Image_Pre-Training_ICCV_2023_paper.html> |
-| 代码/项目 | <https://github.com/google-research/big_vision> |
-| 子类 / 象限 | 视觉编码器与表征 · 语言与VLM Backbone · 不适用 |
-
-## 评测与指标
-
-- 本页 **没有搬运** 原文的量化 benchmark 与实机指标。
-- 评测口径与具体数值以 [原文 / 项目页](https://openaccess.thecvf.com/content/ICCV2023/html/Zhai_Sigmoid_Loss_for_Language_Image_Pre-Training_ICCV_2023_paper.html) 为准。
-- 横向对照请回到 [技术地图](../overview/rcl-awesome-wam-technology-map.md) 同分组条目。
-
-## 与其他工作对比
-
-- 本页 **不做** 与具体基线的逐项数值对比；同分组的横向对照请回到 [技术地图](../overview/rcl-awesome-wam-technology-map.md) 的 **Components of WAMs** 分组逐条展开。
-- 如果站内已经有这篇的深读页（含机构、实验表与源码运行时序图），请以那一页为准；本页只保留清单要点。
-- 与清单内相邻条目孰优孰劣，本页不下结论：清单 Contribution 可能滞后于论文最新版本，差异应以各自原文的问题设定与评测口径为准。
+代码及权重映射公开、Apache-2.0；WebLI 训练数据不是完整可复现的公开资产，当前未实际运行 TPU 训练。核验时使用自己的图文对测试检索而不是直接对动作评分。
 
 ## 结论
 
-**这一页能给你的是「Sigmoid Loss for Language Image Pre-Training」在策展清单里的坐标与要点：够你判断要不要去读原文，但不能替代原文。**
-
-- 可确证的只有清单坐标：分组 **Components of WAMs**，以及 Contribution 点出的问题设定；本页不自行推导新结论。
-- 适用边界：本页不能替代原文 PDF；开源状态以项目页实际链接为准（清单可能滞后）。
-- 要深读这篇，建议直接从原文入手，再回到下方关联的方法 / 任务页对照。
+独立 sigmoid 配对的收益与分块内存节省、训练资源及负例组合有关。SmolVLA 视觉塔采用其表征，动作生成另由 flow matching 完成。
 
 ## 常见误区与局限
 
-1. 不要把 Awesome 条目的 Contribution 当成完整方法证明——它只是策展导读。
-2. 若站内已有这篇的深读页，以那一页为准——本页只是清单入口，不含实验数据。
+- 不要把图文匹配 loss 当成 VLA 的动作生成 loss。
+- 小 batch 优势不等于任意负例过滤或任意数据噪声均鲁棒；所有负对仍带来二次计算。
+- 论文 §4.10 的人工噪声试验不证明任意真实机器人环境泛化；预训练权重不保证真实操作能力。
 
 ## 关联页面
 
-- 列表实体：[Awesome World-Action Models（RCL）](paper-rcl-wam-robot-learning-control-survey.md)
-- 技术地图：[RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md)
-- 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)
+- [世界动作模型索引](paper-rcl-wam-robot-learning-control-survey.md) / [技术地图](../overview/rcl-awesome-wam-technology-map.md)
+- [SmolVLA](./paper-smolvla.md) / [VLA](../methods/vla.md)
+- [生成式世界模型](../methods/generative-world-models.md) / [操作](../tasks/manipulation.md) / [移动](../tasks/locomotion.md)
 
 ## 参考来源
 
-- [`sources/papers/rcl_awesome_wam_2303_15343_sigmoid-loss-for-language-image-pre-trai.md`](../../sources/papers/rcl_awesome_wam_2303_15343_sigmoid-loss-for-language-image-pre-trai.md) — 本条目策展摘录
-- [`sources/papers/rcl_awesome_wam_catalog.md`](../../sources/papers/rcl_awesome_wam_catalog.md) — 列表总表
-- [`sources/repos/awesome-world-action-models-rcl.md`](../../sources/repos/awesome-world-action-models-rcl.md)
-- [`docs/PAPERS.md`](https://github.com/RCL-Robotics/Awesome-World-Action-Models/blob/main/docs/PAPERS.md) — 上游论文目录
-- 论文：<https://openaccess.thecvf.com/content/ICCV2023/html/Zhai_Sigmoid_Loss_for_Language_Image_Pre-Training_ICCV_2023_paper.html>
-- [arXiv PDF](https://arxiv.org/pdf/2303.15343)：已通读方法部分（实验与附录以略读为准）：§1 引言、§3 方法（3.1–3.3）、§4.1–4.2 实验设定
+- [SigLIP 原文归档](../../sources/papers/siglip_arxiv_2303_15343.md)（17 页 v4，附录 A–F）
+- [ICCV 2023](https://openaccess.thecvf.com/content/ICCV2023/papers/Zhai_Sigmoid_Loss_for_Language_Image_Pre-Training_ICCV_2023_paper.pdf)
+- [官方训练器](https://github.com/google-research/big_vision/blob/7f662cea36eedf97ec34719202edfe3f1953de5b/big_vision/trainers/proj/image_text/siglip.py)
+- [既有 RCL 策展来源](../../sources/papers/rcl_awesome_wam_2303_15343_sigmoid-loss-for-language-image-pre-trai.md)
 
 ## 推荐继续阅读
 
-- [Awesome World-Action Models (RCL) 仓库](https://github.com/rcl-robotics/Awesome-World-Action-Models)
-- [原文](https://openaccess.thecvf.com/content/ICCV2023/html/Zhai_Sigmoid_Loss_for_Language_Image_Pre-Training_ICCV_2023_paper.html)
+- [SmolVLA](./paper-smolvla.md)
+- [VLA](../methods/vla.md)

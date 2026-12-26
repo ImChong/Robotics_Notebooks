@@ -2,8 +2,9 @@
 type: concept
 tags: [concept, flow-matching, diffusion, vla, action-generation, generative-ai]
 status: complete
-updated: 2026-11-15
+updated: 2026-12-26
 related:
+  - ../entities/paper-flow-matching-generative-modeling.md
   - ../formalizations/probability-flow.md
   - ../overview/mit-flow-matching-diffusion-2026.md
   - ../methods/pi0-policy.md
@@ -141,6 +142,8 @@ flowchart LR
 - 忽略 **条件流匹配**（语言/子任务/控制模态）与 π₀.7 **steering** 的关系（见 [π₀.7 方法页](../methods/pi07-policy.md)）。
 
 ## 关联页面
+
+- [Flow Matching for Generative Modeling（ICLR 2023）](../entities/paper-flow-matching-generative-modeling.md)：原始 CNF 速度回归论文独立节点。
 
 - [iMFPO](../entities/paper-imfpo.md) — 以漂移感知的速度对齐优化一步 Mean Flow 策略；区分动作生成时延与整机控制频率。
 
