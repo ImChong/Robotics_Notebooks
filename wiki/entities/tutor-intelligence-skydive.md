@@ -4,7 +4,7 @@ project_id: tutor-intelligence-skydive
 project: https://tutorintelligence.com/
 status: complete
 updated: 2026-12-26
-tags: [agentic-robotics, manipulation]
+tags: [tutor-intelligence, agentic-robotics, manipulation]
 summary: "Tutor Intelligence 的联合创始人报告，用临时网页控制界面让 Skydive 根据口头指令在机器人上首次完成简单操作。"
 original: ../../sources/blogs/tutor-intelligence-skydive-2026-12-26.md
 sources:
@@ -28,6 +28,12 @@ Tutor Intelligence 的联合创始人报告，用临时网页控制界面让 Sky
 | GUI | Graphical User Interface | 网页操作面板 |
 | CUA | Computer Use Agent | 桌面动作模型 |
 | EEF | End Effector | 末端执行器 |
+
+## 核心信息
+
+| 字段 | 内容 |
+|---|---|
+| 机构 | 工业机器人公司（Tutor Intelligence） |
 
 ## 为什么重要
 

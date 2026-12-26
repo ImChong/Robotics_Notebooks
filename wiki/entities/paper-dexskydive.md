@@ -13,6 +13,7 @@ sources:
   - ../../sources/papers/paper-dexskydive-2026-12-26.md
   - ../../sources/repos/paper-dexskydive-2026-12-26.md
 related:
+  - ../tasks/manipulation.md
   - ./openai-skydive.md
   - ../methods/robot-agent-harness.md
   - ./cn-os-wuji-mjlab.md
@@ -89,6 +90,8 @@ sequenceDiagram
 
 ## 工程实践
 
+### 评测与对比
+
 | 指标 | 作者报告（仿真） |
 |---|---:|
 | 直接画 vs CDM 转笔 | 0/20 vs 20/20 |
@@ -111,6 +114,8 @@ sequenceDiagram
 仅仿真，实体 Wuji 2026-12-26 未验证。影子仿真不能直接替代硬件真实接触；风险头 AUC 0.868，提前掉笔样本仅0.7%。未运行浏览器或模型。
 
 ## 关联页面
+
+- [机器人操作](../tasks/manipulation.md)
 
 - [OpenAI Skydive](./openai-skydive.md)
 - [机器人智能体 Harness](../methods/robot-agent-harness.md)

@@ -11,6 +11,7 @@ original: ../../sources/repos/skydive-humanoid-2026-12-26.md
 sources:
   - ../../sources/repos/skydive-humanoid-2026-12-26.md
 related:
+  - ../methods/whole-body-motion-tracking.md
   - ./openai-skydive.md
   - ../methods/robot-agent-harness.md
   - ./paper-anchor-1.md
@@ -86,6 +87,8 @@ G1 有 mock dry-run 与 MuJoCo 模式；优先对齐观测/关节顺序与接口
 未独立运行真机或模拟；视频属于作者演示，没有重复成功率。Safe Mode 的权限保护不构成防摔证明；官方动作服务与不同控制后端的抢占逻辑需分别验证。项目与 NUS DexSkydive 并非同一成果。
 
 ## 关联页面
+
+- [全身运动跟踪](../methods/whole-body-motion-tracking.md)
 
 - [OpenAI Skydive](./openai-skydive.md)
 - [机器人智能体 Harness](../methods/robot-agent-harness.md)

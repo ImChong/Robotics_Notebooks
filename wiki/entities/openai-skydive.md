@@ -10,6 +10,7 @@ original: ../../sources/blogs/openai-skydive-2026-12-26.md
 sources:
   - ../../sources/blogs/openai-skydive-2026-12-26.md
 related:
+  - ../methods/embodied-agent-benchmarking.md
   - ../concepts/robot-use-agent.md
   - ../methods/robot-agent-harness.md
   - ../concepts/control-inference-frequency-decoupling.md
@@ -75,6 +76,8 @@ flowchart TD
 桌面 benchmark 不是机器人成功率；官方产品不等于开源模型。独立策展目录数量动态变化，不能把 topic 总数或视频热度当成验证结果。未运行 Skydive。
 
 ## 关联页面
+
+- [具身智能体评测](../methods/embodied-agent-benchmarking.md)
 
 - [Robot-Use Agent](../concepts/robot-use-agent.md)
 - [机器人智能体 Harness](../methods/robot-agent-harness.md)

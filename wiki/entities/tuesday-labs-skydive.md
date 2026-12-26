@@ -4,7 +4,7 @@ project_id: tuesday-labs-skydive
 project: https://tuesdaylabs.com/
 status: complete
 updated: 2026-12-26
-tags: [agentic-robotics, mobile-manipulation]
+tags: [tuesday-labs, agentic-robotics, mobile-manipulation]
 summary: "Tuesday Labs 创始人报告用办公室安防摄像头和陌生的控制面板，让 Skydive 尝试 Voxel 垃圾分类。"
 original: ../../sources/blogs/tuesday-labs-skydive-2026-12-26.md
 sources:
@@ -28,6 +28,12 @@ Tuesday Labs 创始人报告用办公室安防摄像头和陌生的控制面板�
 | GUI | Graphical User Interface | 机器人操作面板 |
 | RUA | Robot-Use Agent | 使用机器人能力的智能体 |
 | RGB | Red Green Blue | 普通彩色视频 |
+
+## 核心信息
+
+| 字段 | 内容 |
+|---|---|
+| 机构 | 家居机器人公司（Tuesday Labs） |
 
 ## 为什么重要
 
