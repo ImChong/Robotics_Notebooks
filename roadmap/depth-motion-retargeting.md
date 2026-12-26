@@ -413,3 +413,5 @@ flowchart LR
 - "Spatio-Temporal Motion Retargeting for Quadruped Robots" (STMR, IEEE T-RO 2025, arXiv:2404.11557) — 四足空间/时间重定向的显式拆解
 - "Learning Agile Robotic Locomotion Skills by Imitating Animals" (Peng et al., RSS 2020) — 动物 MoCap → 四足参考的历史锚点
 - "Pose-aware Attention Network for Flexible Motion Retargeting by Body Part" (PAN, TVCG 2023, arXiv:2306.08006) — 双足↔四足跨结构映射
+
+- [YanLing](../wiki/entities/paper-yanling.md) — 接触事件锚点、走步前缀扩增、独立电机回放与对象状态反馈，注意权重及私有校准缺失。

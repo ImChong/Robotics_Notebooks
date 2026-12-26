@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/repos/platform-method-robot-motion-retargeting-workflow.md
 related:
+  - ../entities/paper-yanling.md
   - ../concepts/motion-retargeting-pipeline.md
   - motion-retargeting-gmr.md
   - robot-model-description-workflow.md
@@ -106,3 +107,5 @@ sequenceDiagram
 ### 近期工作（2026-12-16）
 
 - [用接触压力重定向 VR 示范](../entities/paper-impress-pressure-retargeting.md)
+
+- [YanLing](../entities/paper-yanling.md)：以移动表面局部锚点与接触时间窗协调G1+O6重定向、布局变体与物体反馈；区分参考、独立电机回放、真实任务。
