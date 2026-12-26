@@ -645,6 +645,8 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-25] ingest | sources/papers/mimicnow-2026.md — 更新正式 arXiv、129514 索引及10种子权重
+
 ## [2026-12-25] ingest | sources/papers/ma-bptt-arxiv-2612-29267.md — 复核 MA-BPTT 一手资料与现有节点导航
 
 ## [2026-12-25] ingest | sources/papers/egoprobe_arxiv_2610_17128.md — 收录第一视角流式长程与精确事件记忆评测
