@@ -4,6 +4,7 @@ tags: [rl, model-based, planning, locomotion, sample-efficiency, horizon-robotic
 status: complete
 updated: 2026-12-12
 related:
+  - ../entities/paper-yanling.md
   - ./mbpo.md
   - ../concepts/bptt.md
   - ./td3.md
@@ -415,3 +416,5 @@ sequenceDiagram
 ## 世界模型是否值得在线咨询？
 
 [World Model Consultation Study](../entities/paper-world-model-consultation-study.md) 在模拟导航与 Push-T 中直接比较未来状态预测和同候选动作评分：部分导航条件受益，但 Push-T 未显示预测器稳定胜过评分器。它强调把收益、任务条件与推理代价一起评测，结论目前限于模拟。
+
+- [YanLing](../entities/paper-yanling.md)：以移动表面局部锚点与接触时间窗协调G1+O6重定向、布局变体与物体反馈；区分参考、独立电机回放、真实任务。
