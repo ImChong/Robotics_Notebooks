@@ -645,6 +645,8 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-26] ingest | sources/papers/siglip_arxiv_2303_15343.md — 补齐 SigLIP 原文、Flow Matching 独立实体与 SmolVLA 基座权重接口；ACT/LeRobot 沿用近期已核对节点
+
 ## [2026-12-26] ingest | sources/repos/mirrorlife.md — 收录虚拟住宅、独立物理与刚体动作回放
 
 ## [2026-12-26] ingest | sources/papers/spatial_coding_first_exam_arxiv_2612_39846.md — 收录 Spatial Coding First Exam 米制原生空间编码评测
