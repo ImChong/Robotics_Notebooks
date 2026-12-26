@@ -103,7 +103,7 @@ flowchart LR
 - 用 SAGE 式重放核对执行器响应，记录日志来源及时间对齐误差。需要自行采集时先核对 Stage 4 的台架保护条件。
 
 ### 推荐读什么
-- [MuJoCo 原始论文及现行仿真](../wiki/entities/mujoco.md)、[Isaac Sim](../wiki/entities/isaac-sim.md)、[Isaac Lab](../wiki/entities/isaac-lab.md)：从单步动力学与接触、共享 USD 场景到并行学习环境，固定软件版本/后端；另以 [RLBench](../wiki/entities/rlbench.md) 和 [Habitat 2019](../wiki/entities/paper-rcl-ref-b06d4e2caeb9c57607b9-habitat-a-platform-for-embodied-ai-research.md) 区分评测任务与仿真吞吐。
+- [MuJoCo 原始论文及现行仿真](../wiki/entities/mujoco.md)、[Isaac Sim](../wiki/entities/isaac-sim.md)、[Isaac Lab](../wiki/entities/isaac-lab.md)：从单步动力学与接触、共享 USD 场景到并行学习环境，固定软件版本/后端；Lab 3.1.0 新增 NeRD，应先记录数值动力学、留出验证并在数值 solver 验收策略，不以学习模型吞吐代替 Sim2Real；另以 [RLBench](../wiki/entities/rlbench.md) 和 [Habitat 2019](../wiki/entities/paper-rcl-ref-b06d4e2caeb9c57607b9-habitat-a-platform-for-embodied-ai-research.md) 区分评测任务与仿真吞吐。
 - [Webots 的 ROS 2 闭环接入](../wiki/entities/webots.md) — 用差速小车逐层核对马达单位、消息类型、TF 与仿真时钟；连接口不等于对齐物理。
 - [System Identification](../wiki/concepts/system-identification.md)
 - [MuJoCo SysID（官方系统辨识工具箱）](../wiki/entities/mujoco-sysid.md) — Stage 1 动力学对齐实操入口：真机日志 + MjSpec + 有界最小二乘，检查惯量/阻尼/摩擦拟合与可辨识性

@@ -1,7 +1,7 @@
 ---
 type: entity
 code: https://github.com/isaac-sim/IsaacLab
-docs: https://isaac-sim.github.io/IsaacLab/main/
+docs: https://isaac-sim.github.io/IsaacLab/v3.1.0/
 tags:
 - entity
 - simulator
@@ -15,7 +15,7 @@ tags:
 - awesome-world-models
 - sun254667-wm
 status: complete
-updated: 2026-12-25
+updated: 2026-12-26
 related:
 - ./nvidia-isaac-lab-spot-locomotion-sim2real.md
 - ./nvidia-isaac-lab-ur10e-industrial-assembly-sim2real.md
@@ -65,9 +65,11 @@ related:
 - ../tasks/manipulation.md
 - ../overview/quadruped-open-source-projects-technology-map.md
 original:
+- ../../sources/sites/isaac-lab-v310-release-renderers-nerd.md
 - ../../sources/sites/isaac-sim-lab-official-docs-20261225.md
 - ../../sources/papers/isaac_lab_reading_arxiv_2511_04831.md
 sources:
+- ../../sources/sites/isaac-lab-v310-release-renderers-nerd.md
 - ../../sources/sites/isaac-sim-lab-official-docs-20261225.md
 - ../../sources/sites/company-roadmap-date-audit-2026-10-08.md
 - ../../sources/papers/isaac_lab_reading_arxiv_2511_04831.md
@@ -101,7 +103,7 @@ venue: arXiv 2025
 
 # Isaac Lab
 
-**Isaac Lab** 是 NVIDIA 当前官方主推的机器人学习框架，建立在 **Isaac Sim** 之上，用于 robot learning、locomotion、manipulation 和 sim2real 研究。
+**Isaac Lab** 是 NVIDIA 当前官方主推的机器人学习框架，2.x 建立在 **Isaac Sim** 之上，3.x 支持独立后端，用于 robot learning、locomotion、manipulation 和 sim2real 研究。
 
 > **名称消歧：** 本页是 NVIDIA **仿真训练框架**。Perceptron 的开源通才模型也叫 Isaac，见 [Perceptron Isaac 0.5](./perceptron-isaac-05.md)。
 
@@ -404,9 +406,91 @@ flowchart LR
   F --> E
 ```
 
-版本配对：Isaac Sim 6.1 与 Lab v3.0.0-EA、6.2 与 v3.0.0-GA，6.3 未列配对；以上来源为动态官网表，并非本地复现。
+历史兼容矩阵列 Sim 6.1 / Lab 3.0.0-EA、6.2 / 3.0.0-GA；新版 release 明确 3.1.0 对应 Sim 6.3（下文），不再以旧矩阵缺项为结论。
+
+## Isaac Lab 3.1.0（2026-12-19）：从 Kit 到独立后端、编译 MDP 与神经动力学
+
+[官方发布说明](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.1.0) · [渲染器](https://isaac-sim.github.io/IsaacLab/v3.1.0/source/concepts/renderers.html) · [NeRD](https://isaac-sim.github.io/IsaacLab/v3.1.0/source/how-to/neural_robot_dynamics.html) · [固定代码](https://github.com/isaac-sim/IsaacLab/tree/v3.1.0)
+
+| 新能力 | 工程价值和评测边界 |
+|---|---|
+| MDP2（实验） | Warp 融合执行/支持 CUDA graph 的完整步；G1 locomotion MDP 子计算 10×，完整步 1.3×；ANYmal-D 13×/1.3×；Cartpole 9×/3.3× |
+| Newton Steel（实验） | 相对 MJWarp 训练吞吐 Franka 开抽屉 2.5×、ANYmal-D 平地 1.7×；非普适速度 |
+| Newton OptiX | 64×64 RGB 渲染相比 Warp 7.3×（Franka cabinet）、7.9×（G1 terrain）、10×（Kuka–Allegro）；发布汇总最高 14×，不是端到端训练速度 |
+| 多任务/学习 | reset 可更换网格、Franka pick/place 采样 2–8 件物体；原生 RSL-RL SAC、SuperMimic、视觉蒸馏、LEAPP |
+| 传感器 | foveated（中心密外围稀）、standalone OVRTX lidar、实验 hydroelastic tactile；Kit-less XR Linux x86 单环境 |
+
+**运行环境**：Sim 6.3、Python 3.12、PyTorch 2.11/CUDA 13.0、Warp 1.20.1、Newton 1.9.0；Newton Neural 0.1.0rc1（可选）。3.2 计划移除 Sim/Kit 执行、Kit/Rerun viewer 与遗留 RTX 选择器；新 RTX 用 OVRTX。升级时 actuator model limit 与 joint solver limit 分开，ONNX actuator 用 Warp-NN、TorchScript 用 Torch，不再自动 fallback；policy export 用 runner 方法。旧 Mimic 采数迁 AutoData。
+
+### 渲染器与观测时间戳
+
+| 渲染器 | 适用情况 |
+|---|---|
+| newton_warp | 轻量直接光照；无 motion vectors |
+| newton_optix | 同 Warp 输出、RTX 硬件加速；刚体，不支持粒子/形变/Gaussian splats |
+| ovrtx | 无 Kit 的 RTX Minimal 或 path tracing，含运动向量；异步模式可重叠计算 |
+| isaacsim_rtx | 仅需遗留 Kit 工作流时 |
+
+OptiX 文档顶部与详细节对 ARM64/DGX Spark 支持表述冲突，详细节称 OptiX 9.1 需 590 系以上驱动；实际平台兼容性需核查，不外推到任意 GPU。RTX 分区上限 15625；OVRTX 同配置共享 engine 可能缺 lidar 更新或错误运动向量，独立 log_file_path 可规避但增加显存。
+
+异步 OVRTX 一次返回上一 capture、同时渲染当前帧，首帧/重置需等待新图；本体状态是当前的。深度反投影应使用 capture metadata 的 pose、intrinsics、frame；延迟一个采样，不必然是一个物理步。图像与本体时间戳对齐比仅看吞吐更重要。
+
+### NeRD（Neural Robot Dynamics）
+
+先采数值仿真中的探索轨迹，再拟合特定机器人的动力学，最后用该模型训练 RL policy。不同于通用视觉 world model，不预测视频。
+
+- `newton_nerd`：网络替代机器人一步动力学，Newton 计算碰撞输入；保持 control period，sim.dt 等于该周期、decimation=1、num_substeps=1。Franka reach、ANYmal C flat。
+- `newton_mjwarp_nerd`：学自由运动加速度，MJWarp 数值求解接触、物体及子步；Allegro 示例。两者均保留 Newton 的 scene/state 与 Lab 的观测/奖励/reset/render。
+- 模型仅在录制的机器人、drive gains、步长与状态/控制/接触分布内有依据；mass/inertia/COM/armature 等契约不匹配须重采重训。独立模型不计算反力/加速度、外力无效，接触估计不等于标定力值，拒绝相关 IMU/PVA/wrench sensor。用数值 solver 验收 policy，不等于真实机器人验证。
+- 先用 `uv sync --extra newton-neural` 配置环境，按官方 `scripts/neural/record.py` → `scripts/neural/train.py` → `isaaclab train ... physics=newton_nerd` → `isaaclab play --evaluate ... physics=newton_mjwarp`。完整示例及 checkpoint/clip 参数见官方文档；没有本地实际训练或 GPU 测速。
+
+```mermaid
+flowchart LR
+    A["数值 solver 与探索动作"] --> B["按环境记录 state/control/contact"]
+    B --> C["独立环境留出验证"]
+    B --> D["训练 NeRD 动力学"]
+    D --> C
+    D --> E["Standalone NeRD 或 MJWarp 混合 solver"]
+    E --> F["RL policy 训练"]
+    F --> G["数值 MJWarp 闭环评估"]
+```
+
+## 源码运行时序图
+
+以下为 v3.1.0 静态代码的 NeRD 入口，而非传统 MDP 的通用假设。
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant R as scripts/neural/record.py
+    participant E as ManagerBasedRLEnv
+    participant C as NeRDDynamicsRecorder
+    participant W as TrajectoryWriter
+    participant D as Recorded dataset
+    participant T as scripts/neural/train.py
+    participant S as NeRD solver adapter
+    R->>E: resolve_task_config, launch, reset
+    loop num_frames
+        R->>E: env.step
+        E->>C: record_pre_step state and contact
+        E->>C: record_post_step consumed controls and validity
+        C->>W: flush shard every shard_frames
+        W->>D: write native shard
+    end
+    R->>C: close and dump env YAML
+    T->>D: read recorded dataset and split windows
+    T->>T: fit normalization, LossOneStep optimize
+    T->>T: save checkpoint then held-out report
+    S->>S: load_nerd, bind articulation, check_model
+    E->>S: step on declared control or physics timestep
+    S-->>E: updated state
+```
+
+代码获取范围与各 blob、运行接口限制见[版本归档](../../sources/sites/isaac-lab-v310-release-renderers-nerd.md)。关注 [Sim2Real 纵深](../../roadmap/depth-sim2real.md) 的数值动力学验收；不把训练速度当作 sim2real 或硬件安全保证。
 
 ## 局限
+
+> 以下主要依据 2025 论文，须与上文 3.1.0 的新能力和适用范围分开阅读。
 
 - **参数写入走 CPU**：仿真参数（质量、摩擦、关节属性）与视觉随机化当前不在 GPU 路径上（论文 §2.2、§5.3）。
 - **管理器开销**：Manager-Based 有 CPU 编排与 kernel 启动开销，作者以 CUDA Graph 为后续方向，尚未交付。
@@ -428,6 +512,8 @@ flowchart LR
 2024-06-26 首个正式版本 v1.0.0；不使用继承的 Orbit 提交或 2025 年论文日期。 [日期证据](https://github.com/isaac-sim/IsaacLab/releases/tag/v1.0.0)。详见[本轮日期核查](../../sources/sites/company-roadmap-date-audit-2026-10-08.md)；版本事件与原始产品首发分别记录。
 
 ## 参考来源
+
+- [Isaac Lab 3.1.0 发布说明、渲染与 NeRD 原文核查](../../sources/sites/isaac-lab-v310-release-renderers-nerd.md)
 
 - [2026-12-25 Sim/Lab 官方兼容矩阵及后端](../../sources/sites/isaac-sim-lab-official-docs-20261225.md)
 
