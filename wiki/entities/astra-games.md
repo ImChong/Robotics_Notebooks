@@ -148,6 +148,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [Unity Codex Astra Games](./unity-codex-astra-games.md) — 独立 Unity 6 技能及辅助工具，示例游戏源码未公开；与作品目录区分。
+
 - [Easy-Vibe](easy-vibe.md)：AI 原生产品构建教程，搭配作品案例学习。
 - [Agentic Coding 时代的软件工程基础](../concepts/agentic-coding-software-fundamentals.md)：实现前的取舍与交付验收。
 - [Robot Viewer](robot-viewer.md)：浏览器机器人模型查看和物理仿真的用途对照。

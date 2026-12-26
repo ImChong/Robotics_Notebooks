@@ -5,13 +5,15 @@ project_id: awaken-hi
 arxiv: "2611.26420"
 project: https://engineai-robotics.github.io/Awaken-HI/
 code: https://github.com/engineai-robotics/Awaken-HI
+weights: https://huggingface.co/EngineAI-Embodied/Awaken-HI
 tags: [paper, humanoid, locomotion, manipulation, vla, imitation-learning, egocentric]
 status: complete
-updated: 2026-11-22
-summary: "Awaken-HI（EngineAI，arXiv:2611.26420v1）以约5万小时同步全身人类第一视角经验预训练共享动作专家，联合监督原人体运动和T800重定向动作；真机八任务均值93.75%，代码/权重未发布，HF仅开放样例。"
+updated: 2026-12-26
+summary: "Awaken-HI（EngineAI，arXiv:2611.26420v1）以约5万小时同步全身人类第一视角经验预训练共享动作专家，联合监督原人体运动和T800重定向动作；真机八任务均值93.75%，截至12月26日后训练与推理代码、两权重已发布，完整50K h数据和正式模拟器仍未公开。"
 original:
   - ../../sources/papers/awaken_hi_arxiv_2611_26420.md
 related:
+  - ./paper-awkn-mark.md
   - ./paper-open-humanwam.md
   - ./paper-lambda0-egocentric-human-pretraining.md
   - ../tasks/loco-manipulation.md
@@ -21,6 +23,7 @@ sources:
   - ../../sources/sites/awaken-hi.md
   - ../../sources/repos/awaken-hi.md
   - ../../sources/datasets/awaken-human-sample.md
+  - ../../sources/datasets/awaken-human-sim.md
 ---
 
 # Awaken-HI：以全身人类经验扩展人形智能 / Scaling Humanoid Intelligence with Whole-Body Human Experience
@@ -97,8 +100,21 @@ flowchart TD
 
 ## 源码运行时序图
 
-**不适用（截至 2026-11-21）**：官方 [Awaken-HI 仓库](https://github.com/engineai-robotics/Awaken-HI) README 的 TODO 仍将「Code including inference code」「Model weights」「Simulation platform」列为未发布；当前仅文档、GIF/图片等，没有可辨识训练、推理或部署脚本。**不以通用 sequenceDiagram 冒充已经读过源码**；发布后再核对入口并补图。
+**2026-12-26 更新：** 原始 11 月发布时仓库仅媒体与说明；现官方 [Awaken-HI](https://github.com/engineai-robotics/Awaken-HI/tree/8829bff040f42eac303a5f887e7af1262abcc95f) 已公开后训练、推理、同步/RTC接口和模型权重。专用于 [AWKN-Mark](paper-awkn-mark.md) 的同步评测接口与源码核验见新节点；正式模拟器仍未开放。以下是已核验的专用接口，不冒充真实机器人部署。
 
+```mermaid
+sequenceDiagram
+    participant C as AWKN client
+    participant S as examples.awaken_mark.serve
+    participant P as HumanoidPolicy
+    C->>S: infer with left image, state38, lang
+    S->>P: predict_action
+    P-->>S: 50 by 38 absolute world poses
+    S->>S: validate dimensions, finite values, unit quaternion, binary hands
+    S-->>C: JSON actions and request id
+```
+
+外部38D pose 与内部37D state、40D action 不同；50步30Hz，以 yaw 对齐局部根运动为模型表示。官方 HF 预训练及仿真模型各约5.41GB（Apache-2.0；另需 Qwen3-VL-2B-Instruct）。真实机器人后训练专用权重未见独立发布。人体数据已发布约200小时子集（实际193.211h、12,380录制），另有需申请的800h 数据；与50K h全集不同。仿真数据为独立1,795条 LeRobot v2.1，许可限制更严。
 ## 工程实践
 
 1. **先核实数据可用性：** 作者报告 50K h 数据用于论文；[当前 HF 数据卡](https://huggingface.co/datasets/EngineAI-Embodied/Awaken-Human) 只开放一条 33.8 s、1,014 帧、8 段动作标注的记录，含去畸变左眼视频、姿态追踪、相机参数与语义 JSON；并不等于全量可训练语料。
@@ -139,19 +155,20 @@ flowchart TD
 |---|---|---|---|---|
 | 预训练数据与形态信号 | Awaken-Human ~50k h（PICO 双目 + 5 身体追踪器），联合监督 161D 原始人体运动 + 40D 重定向动作 + 18D 腕姿 | 未含 Awaken-Human 50k h 全身人类预训练，仅共享相同 ~150 h T800 遥操作后训练 | 同量级（~50k h）人机经验规模化与世界-动作建模开放配方 | 聚焦人类第一视角全身经验向人形机器人的迁移预训练 |
 | T800 八任务 / 长程均值 | **93.75%**（工业/家务长程 **90% / 80%**，新组合 **90%**） | $\pi_{0.5}$：**57.5%**（长程 10%/20%，新组合 10%）；GR00T N1.7：**58.75%**（30%/10%，17.5%） | 不同平台与评测协议 | 不同平台与评测协议 |
-| 开放与可复现边界 | 代码、权重、仿真平台未发布；HF 仅开放 1 条 33.8 s 样例（学术非商用） | 依各自公开/后训练基线版本 | 对照开放配方程度 | 依其公开实现口径 |
+| 开放与可复现边界 | 2026-12-26 后训练/推理代码与预训练/仿真权重已开放；正式模拟器、50K h全量及专用真机权重未公开 | 依各自公开/后训练基线版本 | 对照开放配方程度 | 依其公开实现口径 |
 
-> **核对边界**：论文 §5 的 $\pi_{0.5}$ 与 GR00T N1.7 对比均在 T800 上使用同份 ~150 h 遥操作数据后训练（每任务 10 次独立试验），且 Awaken-HI 未开放权重/推理代码与全量 50k h 人类数据集，无法独立复现验证。
+> **核对边界**：论文 §5 的 $\pi_{0.5}$ 与 GR00T N1.7 对比均在 T800 上使用同份 ~150 h 遥操作数据后训练（每任务 10 次独立试验），目前已有公开预训练/仿真权重及推理代码，但尚未公开完整50K h人类数据和真实后训练专用权重，不能独立复现完整真机结果。
 
 ## 局限与风险
 
 - 主评测仅 T800 和论文定义的八个任务，每任务 10 次；任务选择、场景、低层控制器、动作接口不同不能直接比较外部 SOTA。
-- 原数据中人体 50K h 规模是论文报告；HF 当前**只有一条样例记录**，不足以完整重现预训练/Scaling；未提供全部训练与推理代码/权重。
+- 原数据中人体 50K h 规模是论文报告；开放200h子集（实际193.211h）和另需申请的800h数据，未开放整库；后训练与推理代码、预训练/仿真权重已发布，不能完整重现50K h Scaling。
 - 论文的幂律拟合是 5k–50k h 的经验关系，不能推断训练到无限小时也持续增益。消融仅 5k h，效果与最终 50k h 模型区分。
 - 单臂/双臂任务成功率不能取代碰撞、接触力、鲁棒性、失败恢复与安全验证；部署仍需具体系统检验。
 
 ## 关联页面
 
+- [AWKN-Mark](paper-awkn-mark.md) — 同 43-DoF T800 Pro 分阶段仿真评测、官方57D数据和30Hz同步接口。
 - [Open-HumanWAM：人机经验规模化与 WAM 开放配方](paper-open-humanwam.md) — 对照相同 50K h 量级但不同采集协议、动作/视频建模与开放程度。
 - [λ₀：人类第一视角全身经验预训练](paper-lambda0-egocentric-human-pretraining.md) — 对照人—人形转移与全身监督。
 - [Loco-Manipulation 任务页](../tasks/loco-manipulation.md) 与 [VLA 方法](../methods/vla.md)
@@ -169,4 +186,4 @@ flowchart TD
 - [论文 arXiv v1 全文 HTML](https://arxiv.org/html/2611.26420v1)
 - [论文 PDF](https://arxiv.org/pdf/2611.26420)
 - [Awaken-HI 项目与真机演示](https://engineai-robotics.github.io/Awaken-HI/)
-- [HF 数据卡（仅样例）](https://huggingface.co/datasets/EngineAI-Embodied/Awaken-Human)
+- [HF 人体数据卡（200h 子集与样例）](https://huggingface.co/datasets/EngineAI-Embodied/Awaken-Human)

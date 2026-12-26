@@ -163,6 +163,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [Certified SysId](../entities/paper-certified-sysid-humanoid.md) — H1-2固定底座参数与effort校准、独立轨迹验证。
+
 - [FastWhirl](../entities/paper-fastwhirl.md)：以电机相电流和编码器联合拟合手部系统，区分摩擦、驱动力及耦合拇指。
 
 - [ShadowMimic：冻结本体预测器做等效执行器辨识](../entities/paper-shadowmimic.md) — 用机载命令与本体日志拟合，不需要辨识时滚动模拟器；用留出闭环而不是一步拟合误差选模型。

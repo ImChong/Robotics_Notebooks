@@ -5,8 +5,9 @@ status: complete
 original:
   - ../../sources/papers/diffusion_policy_reading_arxiv_2303_04137.md
 summary: "Diffusion Policy 用多步去噪生成动作序列，擅长处理多模态和长时序的机器人操作行为。"
-updated: 2026-12-12
+updated: 2026-12-26
 related:
+  - ../entities/paper-score-smoothing-diffusion-generalization.md
   - ../entities/paper-flow-grpo.md
   - ../overview/ai-architecture-map.md
   - ../concepts/diffusion-transformer.md
@@ -189,6 +190,8 @@ Diffusion Policy 通常预测一段动作序列（Action Chunk），而不是单
 - **ingest 档案：** [sources/papers/spd_corl_2026.md](../../sources/papers/spd_corl_2026.md) — SPD：历史条件 DiT + 仿真预训练（CoRL 2026）
 
 ## 关联页面
+
+- [Score Smoothing：扩散模型泛化](../entities/paper-score-smoothing-diffusion-generalization.md) — 低噪声权重支配、平滑和生成质量的权衡；图像证据不是机器人物理策略评测。
 
 - [L1FT：世界动作模型的单步动作预测](../entities/paper-l1ft.md)：把动作侧去噪步数作为独立变量，避免把更快出图误报成更快出动作。
 - [Cardea：按状态调节对未来画面的依赖](../entities/paper-cardea.md)：任务不同、同一任务状态也不同，是否需要未来想象可以作为单独的可测选择。

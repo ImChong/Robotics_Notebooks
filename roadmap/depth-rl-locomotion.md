@@ -272,6 +272,7 @@ flowchart LR
 
 ### 推荐读什么
 - [SuperMimic Speedrun：单卡 H100 全身跟踪竞速](../wiki/entities/metacircle-supermimic-speedrun.md) — 固定 BONES-SEED、任务与全库回报门槛，分开比较固定预算训练时间和失败动作。
+- [MA-BPTT](../wiki/entities/paper-ma-bptt.md) — 将单人形预测动力学复制到团队，跨智能体反传团队回报；对比 MAPPO 与同模型对照，区分协作与底层控制。
 - [ReLoco：统一行走、跌倒起身与继续任务](../wiki/entities/paper-reloco-unified-locomotion-fall-recovery.md) — Stage 5 恢复闭环：仿真精炼人体动作 + 姿态条件双头 AMP，以单策略在天工 3.0 恢复行走；明确区分硬件保护事件与有效恢复。
 - [BlinkMimic：可微世界模型 + CUDA Graph 的分钟级训练](../wiki/entities/blinkmimic.md) — 对照 SuperMimic/InstantTrack 的仿真训练时间与失败片段清除机制。
 - [MimicNow](../wiki/entities/paper-mimicnow.md) — 900 秒已预热训练与单独物理评价；比较尾部失败、初始腿分离及全库与真机口径。
