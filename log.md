@@ -645,6 +645,12 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-26] ingest | sources/papers/neurocrispr_arxiv_2612_29914.md — 通读 NeuroCRISPR v2 并核对 G-Schur、21项实验与 ProgVLA 子实验资产
+
+## [2026-12-26] ingest | sources/papers/sparsedrivev2_arxiv_2603_29163.md — 新增 SparseDriveV2 因子化词表评分、NAVSIM/B2D 与权重核验
+
+## [2026-12-26] ingest | sources/blogs/wechat_guyueju_smolvla_principles_practice_2026-12-26.md — 归档古月居《SmolVLA视觉-语言-动作模型的原理与实践》并核对 6 项一手来源（纠错作者误写、1:1 交错注意力与 warmup 差异；避开开放 PR #5178 冲突），同时将 SmolVLA 挂载至 VLA 纵深路线 Stage 2
+
 ## [2026-12-26] ingest | sources/papers/siglip_arxiv_2303_15343.md — 补齐 SigLIP 原文、Flow Matching 独立实体与 SmolVLA 基座权重接口；ACT/LeRobot 沿用近期已核对节点
 
 ## [2026-12-26] ingest | sources/repos/mirrorlife.md — 收录虚拟住宅、独立物理与刚体动作回放
