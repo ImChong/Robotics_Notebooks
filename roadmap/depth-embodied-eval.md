@@ -144,6 +144,7 @@ print([means[ceil(p * len(means)) - 1] for p in (0.025, 0.975)])
 - [Daily-Omni](../wiki/entities/paper-daily-omni.md) — 日常音视频跨模态时序对齐（684 视频 / 1197 MCQA），补"环境声与画面是否对齐理解"这一维
 - [OVBench / VideoChat-Online](../wiki/entities/paper-ovbench-videochat-online.md) — 在线视频的历史、当前、未来时空理解及 PMB 多尺度记忆评测，非机器人执行成功率
 - [S-EMBER](../wiki/entities/paper-s-ember.md) — 流式第一视角记忆问答：因果截断加证据时间定位，区分回答正确性与记忆溯源
+- [EgoProbe](../wiki/entities/paper-egoprobe.md) — 第一视角流式长期记忆与相关事件干扰，分离粗粒度识别和指定事件细节。
 - [MMHU](../wiki/entities/paper-mmhu.md) — 驾驶场景人本 Behavior VQA，相邻域对照
 
 ### 学完输出什么
