@@ -15,6 +15,7 @@ sources:
   - ../../sources/papers/score_smoothing_arxiv_2601_19285.md
   - ../../sources/repos/smoothing-the-score.md
 related:
+  - ../methods/diffusion-motion-generation.md
   - ../concepts/diffusion-model.md
   - ../methods/diffusion-policy.md
   - ../formalizations/probability-flow.md
@@ -143,6 +144,8 @@ sequenceDiagram
 - 去除噪声条件不同于去除任务/观测条件；全文没有报告机器人 Diffusion Policy 的性能或真机数据。
 
 ## 关联页面
+
+- [扩散动作生成](../methods/diffusion-motion-generation.md) — 对照连续轨迹生成的局部平滑与物理可行性，不把图像泛化直接等同于动作质量。
 
 - [Diffusion Model](../concepts/diffusion-model.md)
 - [Diffusion Policy](../methods/diffusion-policy.md)
