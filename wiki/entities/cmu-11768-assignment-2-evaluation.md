@@ -11,6 +11,7 @@ original:
 sources:
   - ../../sources/repos/cmu-11768-assignment-2.md
 related:
+  - ../methods/robot-agent-harness.md
   - ./cmu-11768-ai-agents.md
   - ../methods/ai-benchmark-evaluation.md
 ---
@@ -101,6 +102,8 @@ Harbor 官方示例使用虚构 20 行运货账目。正确数据是 558、420�
 不将 4 个错误族宏平均 MCC 当作整体可靠性；原文示例报告的奖励未独立复跑。VLM baseline 的长输入处理与缩图可能丢掉可读性信息。共享 verifier 容器不是严格安全隔离证明；无明确 LICENSE，尚无完成的 student validator。
 
 ## 关联页面
+
+- [机器人智能体 Harness](../methods/robot-agent-harness.md)
 
 - [CMU 11-768: AI Agents · 卡内基梅隆大学 AI 智能体](./cmu-11768-ai-agents.md)
 - [智能体基准评测](../methods/ai-benchmark-evaluation.md)

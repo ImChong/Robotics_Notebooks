@@ -11,6 +11,7 @@ original:
 sources:
   - ../../sources/courses/cmu-11768-ai-agents.md
 related:
+  - ../methods/ai-benchmark-evaluation.md
   - ./cmu-11768-assignment-1-harness.md
   - ./cmu-11768-assignment-2-evaluation.md
   - ./cmu-11768-assignment-3-scottyrl.md
@@ -97,6 +98,8 @@ flowchart LR
 - 三个作业均保留学生 TODO；仓库未见 LICENSE，不得声称明确开源授权。未运行外部模型、付费 GPU 或 Docker 全量实验。
 
 ## 关联页面
+
+- [智能体基准评测](../methods/ai-benchmark-evaluation.md)
 
 - [CMU 11-768 Assignment 1 · 构建 Agent Harness](./cmu-11768-assignment-1-harness.md)
 - [CMU 11-768 Assignment 2 · 数据可视化智能体评测](./cmu-11768-assignment-2-evaluation.md)

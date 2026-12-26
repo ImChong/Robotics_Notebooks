@@ -11,6 +11,7 @@ original:
 sources:
   - ../../sources/repos/cmu-11768-assignment-3.md
 related:
+  - ../methods/ai-benchmark-evaluation.md
   - ./cmu-11768-ai-agents.md
   - ../methods/reinforcement-learning.md
 ---
@@ -113,6 +114,8 @@ sequenceDiagram
 这是教学骨架，六份核心文件有学生 TODO，不含完整训练结果或现成的最终策略。文档 ~$10/40min 和 ~$100/6–8h 是教学估算，不是实测或现价；未调用付费训练，没有发布权重，也未将 token 任务结论迁移到机器人真机。三个仓库均未发现明确 LICENSE。
 
 ## 关联页面
+
+- [留出任务与智能体基准评测](../methods/ai-benchmark-evaluation.md)
 
 - [CMU 11-768: AI Agents · 卡内基梅隆大学 AI 智能体](./cmu-11768-ai-agents.md)
 - [强化学习](../methods/reinforcement-learning.md)
