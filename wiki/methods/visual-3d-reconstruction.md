@@ -9,6 +9,7 @@ sources:
 original:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 related:
+  - ../entities/paper-spatial-coding-first-exam.md
   - ../entities/paper-mda-depth-ambiguity.md
   - ../entities/paper-omnifabric.md
   - ../entities/paper-grog3d.md
@@ -73,6 +74,8 @@ flowchart LR
 镜面、透明、弱纹理和运动物体挑战同视角一致性；可注册相机、低重投影误差和视觉清晰不是几何完整性保证。仿真还需要材质、质量和接触属性。
 
 ## 关联页面
+
+- [Spatial Coding First Exam](../entities/paper-spatial-coding-first-exam.md)：原生VLM代码生成可渲染米制场景，严格禁止GT尺度对齐。
 
 - [VIStream（MBZUAI）](../entities/paper-vistream-mbzuai.md)：用惯性约束和稀疏地标联合估计度量位姿与逐帧深度尺度，再累积流式点云。
 

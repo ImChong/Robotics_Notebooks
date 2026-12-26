@@ -9,6 +9,7 @@ sources:
 original:
   - ../../sources/papers/roboarena_arxiv_2506_18123.md
 related:
+  - ../entities/paper-spatial-coding-first-exam.md
   - ../entities/paper-embodigrade.md
   - ../entities/paper-amind.md
   - ../entities/paper-slap-semantic-latents.md
@@ -91,6 +92,8 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 - [RoboChallenge Zero](../entities/paper-robochallenge-zero.md)：报告版本、真机成功、部分进度与执行代价。
 
 ## 关联页面
+
+- [Spatial Coding First Exam](../entities/paper-spatial-coding-first-exam.md)：120真实场景几何/语义/外观盲评与单独动作执行指标。
 
 - [Embodied Studio](../entities/paper-embodied-studio.md) — 固定版本任务包与独立评分；仿真暂停期间不测真实动态延迟。
 
