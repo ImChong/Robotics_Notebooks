@@ -126,6 +126,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [DrivoR](paper-drivor.md) — DINOv2 ViT-S四相机学习register压缩，注意下游token数与全网络算力不同。
+
 - [VLA（Vision-Language-Action）](../methods/vla.md) — OpenVLA 等模型消费几何视觉特征时，还需与语言和动作接口联合训练及评测。
 
 - [CLIP](./paper-clip.md)
