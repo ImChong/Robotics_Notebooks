@@ -173,7 +173,7 @@ P99 取升序第 `ceil(0.99 × n)` 项。响应计全部拍，年龄仅排除异
 
 ### 推荐读什么
 
-[ONNX](../wiki/entities/onnx.md) 用于查策略导出接口。[机器人推理部署与性能剖析](../wiki/queries/robot-inference-deployment-profiling.md)用于区分构建、预热、传输与稳定运行时间。
+[ONNX](../wiki/entities/onnx.md) 用于查策略导出接口。[机器人推理部署与性能剖析](../wiki/queries/robot-inference-deployment-profiling.md)用于区分构建、预热、传输与稳定运行时间；[EmbodiedPerf](../wiki/entities/paper-embodiedperf.md) 用于核对周期 release、completed-only P99、跳拍和共享 GPU 干扰，先跑 CPU stand-in 例程再验收真实策略。
 
 ### 学完输出什么
 
