@@ -10,7 +10,7 @@ const readDoc = (file) => readFileSync(resolve(DOCS_DIR, file), 'utf8');
 const EXPECTED_EN_NAV = ['Gateways', 'Search', 'Latest', 'Hubs', 'Graph', 'Trends', 'Discovery'];
 
 function extractSetupMobileNavSheet(mainJs) {
-  const start = mainJs.indexOf('  // ── 移动端全屏导航抽屉（首页 tech 模式） ──');
+  const start = mainJs.indexOf('  // ── 移动端全屏导航抽屉 ──');
   const end = mainJs.indexOf('\n  const subnavLinks = document.querySelectorAll(', start);
   assert.ok(start >= 0 && end > start, 'setupMobileNavSheet slice located in docs/main.js');
   return mainJs.slice(start, end);
@@ -21,35 +21,35 @@ test('style.css defines English compact tier, title ellipsis, and intrinsic coll
 
   assert.match(
     styleCss,
-    /@media\s*\(max-width:\s*1420px\)\s*\{[\s\S]*?:root\[lang="en"\]:not\(\[data-ui="classic"\]\)\s+\.kbd-hint\s*\{\s*display:\s*none;\s*\}[\s\S]*?:root\[lang="en"\]:not\(\[data-ui="classic"\]\)\s+\.main-nav\s+a\s*\{[\s\S]*?padding:\s*0\s+7px;/,
+    /@media\s*\(max-width:\s*1420px\)\s*\{[\s\S]*?:root\[lang="en"\]\[data-ui="tech"\]\s+\.kbd-hint\s*\{\s*display:\s*none;\s*\}[\s\S]*?:root\[lang="en"\]\[data-ui="tech"\]\s+\.main-nav\s+a\s*\{[\s\S]*?padding:\s*0\s+7px;/,
   );
   assert.match(
     styleCss,
-    /@media\s*\(max-width:\s*1320px\)\s*\{[\s\S]*?:root\[lang="en"\]:not\(\[data-ui="classic"\]\)\s+\.site-title\s*\{[\s\S]*?text-overflow:\s*ellipsis;/,
+    /@media\s*\(max-width:\s*1320px\)\s*\{[\s\S]*?:root\[lang="en"\]\[data-ui="tech"\]\s+\.site-title\s*\{[\s\S]*?text-overflow:\s*ellipsis;/,
   );
   assert.match(
     styleCss,
-    /@media\s*\(min-width:\s*1321px\)\s*\{[\s\S]*?:root\[lang="en"\]:not\(\[data-ui="classic"\]\)\s+\.site-header:not\(\.is-nav-collapsed\)\s*~\s*\.mobile-nav-sheet/,
+    /@media\s*\(min-width:\s*1321px\)\s*\{[\s\S]*?:root\[lang="en"\]\[data-ui="tech"\]\s+\.site-header:not\(\.is-nav-collapsed\)\s*~\s*\.mobile-nav-sheet/,
   );
   assert.match(
     styleCss,
-    /@media\s*\(min-width:\s*1121px\)\s*\{[\s\S]*?:root:not\(\[lang="en"\]\):not\(\[data-ui="classic"\]\)\s+\.site-header:not\(\.is-nav-collapsed\)\s*~\s*\.mobile-nav-sheet/,
+    /@media\s*\(min-width:\s*1121px\)\s*\{[\s\S]*?:root:not\(\[lang="en"\]\)\[data-ui="tech"\]\s+\.site-header:not\(\.is-nav-collapsed\)\s*~\s*\.mobile-nav-sheet/,
   );
   assert.match(
     styleCss,
-    /:root:not\(\[data-ui="classic"\]\)\s+\.site-header\.is-nav-measuring\s*\*\s*\{\s*transition:\s*none\s*!important;\s*\}/,
+    /:root\[data-ui="tech"\]\s+\.site-header\.is-nav-measuring\s*\*\s*\{\s*transition:\s*none\s*!important;\s*\}/,
   );
   assert.match(
     styleCss,
-    /:root:not\(\[data-ui="classic"\]\)\s+\.site-header\.is-nav-collapsed\s+\.main-nav\s*\{\s*display:\s*none;\s*\}/,
+    /:root\[data-ui="tech"\]\s+\.site-header\.is-nav-collapsed\s+\.main-nav\s*\{\s*display:\s*none;\s*\}/,
   );
   assert.match(
     styleCss,
-    /:root:not\(\[data-ui="classic"\]\)\s+\.site-header\.is-nav-collapsed\s+\.mobile-menu-toggle\s*\{\s*display:\s*inline-flex;\s*\}/,
+    /:root\[data-ui="tech"\]\s+\.site-header\.is-nav-collapsed\s+\.mobile-menu-toggle\s*\{\s*display:\s*inline-flex;\s*\}/,
   );
   assert.match(
     styleCss,
-    /:root:not\(\[data-ui="classic"\]\)\s+\.site-header\.is-nav-collapsed\s+\.site-title\s*\{[\s\S]*?text-overflow:\s*ellipsis;/,
+    /:root\[data-ui="tech"\]\s+\.site-header\.is-nav-collapsed\s+\.site-title\s*\{[\s\S]*?text-overflow:\s*ellipsis;/,
   );
 });
 
@@ -95,7 +95,7 @@ test('homepage and discovery render 7 single-word English nav links', async () =
   discoveryDom.window.close();
 });
 
-test('setupMobileNavSheet collapses on nav overflow/collision, closes drawer on expand, and reacts to UI/lang/DOM changes', async () => {
+test('mobile navigation reacts to overflow, language and DOM changes and moves the language control', async () => {
   const html = readDoc('index.html');
   const mainJs = readDoc('main.js');
   const slice = extractSetupMobileNavSheet(mainJs);
@@ -179,7 +179,10 @@ test('setupMobileNavSheet collapses on nav overflow/collision, closes drawer on 
   // Scenario 1: overflowing scrollWidth triggers collapse immediately on init
   metrics.navClientW = 400;
   metrics.navScrollW = 480;
-  w.eval(slice);
+  const phone = new w.EventTarget();
+  phone.matches = false;
+  w.matchMedia = () => phone;
+  w.eval(`const themeToggle = document.getElementById('themeToggle');\n${slice}`);
   assert.equal(resizeObservers.length, 1);
   assert.deepEqual(resizeObservers[0].targets, [headerInner], 'ResizeObserver observes only .header-inner');
   assert.equal(header.classList.contains('is-nav-collapsed'), true);
@@ -217,20 +220,6 @@ test('setupMobileNavSheet collapses on nav overflow/collision, closes drawer on 
   await new Promise((r) => setTimeout(r, 10));
   assert.equal(header.classList.contains('is-nav-collapsed'), true);
 
-  // Scenario 4: switching to classic UI clears collapse state
-  doc.documentElement.setAttribute('data-ui', 'classic');
-  w.dispatchEvent(new w.CustomEvent('rn:uichange', { detail: { ui: 'classic' } }));
-  await new Promise((r) => setTimeout(r, 10));
-  assert.equal(header.classList.contains('is-nav-collapsed'), false);
-
-  // Restore tech UI and fitting geometry, then simulate lang change & async sponsorToggle mount
-  doc.documentElement.setAttribute('data-ui', 'tech');
-  metrics.lastNavRight = 800;
-  metrics.rightLeft = 840;
-  w.dispatchEvent(new w.CustomEvent('rn:uichange', { detail: { ui: 'tech' } }));
-  await new Promise((r) => setTimeout(r, 10));
-  assert.equal(header.classList.contains('is-nav-collapsed'), false);
-
   // Appending #sponsorToggle shifts .header-right left edge within 12px of Discovery
   metrics.lastNavRight = 832;
   const sponsorBtn = doc.createElement('button');
@@ -241,9 +230,18 @@ test('setupMobileNavSheet collapses on nav overflow/collision, closes drawer on 
 
   // Changing html[lang] re-evaluates collapse state
   metrics.lastNavRight = 760;
-  doc.documentElement.setAttribute('lang', 'zh-CN');
+  doc.documentElement.setAttribute('lang', 'en');
   await new Promise((r) => setTimeout(r, 10));
   assert.equal(header.classList.contains('is-nav-collapsed'), false);
+
+  const language = doc.getElementById('homeLanguageToggle');
+  assert.equal(language.parentElement, headerRight);
+  phone.matches = true;
+  phone.dispatchEvent(new w.Event('change'));
+  assert.equal(language.parentElement, doc.getElementById('homeMobileTools'));
+  phone.matches = false;
+  phone.dispatchEvent(new w.Event('change'));
+  assert.equal(language.parentElement, headerRight);
 
   dom.window.close();
 });

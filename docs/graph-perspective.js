@@ -3154,10 +3154,7 @@
       lastForceSettle = forceSettle;
       lastMorph = morphT;
       var isDarkTheme = !!renderOpts.isDark;
-      var isClassicUi = typeof document !== 'undefined' && document.documentElement.getAttribute('data-ui') === 'classic';
-      var fallbackBg = isClassicUi
-        ? (isDarkTheme ? '#191919' : '#f7f6f3')
-        : (isDarkTheme ? '#0a0b0d' : '#f5f4f0');
+      var fallbackBg = isDarkTheme ? '#0a0b0d' : '#f5f4f0';
       var bgArr = parseCssColorFast(renderOpts.bgColor || fallbackBg, [0.039, 0.043, 0.051, 1]);
 
       var pxW = Math.max(1, Math.round(width * dpr));
@@ -3618,8 +3615,6 @@
       return typeof document === 'undefined' || document.documentElement.getAttribute('data-theme') !== 'light';
     };
     var getBgColor = opts.getBgColor || function () {
-      var isClassicUi = typeof document !== 'undefined' && document.documentElement.getAttribute('data-ui') === 'classic';
-      if (isClassicUi) return isDark() ? '#191919' : '#f7f6f3';
       return isDark() ? '#0a0b0d' : '#f5f4f0';
     };
     var getLabelText = opts.getLabelText || function (d) { return (d && (d._info && d._info.title || d.label)) || ''; };

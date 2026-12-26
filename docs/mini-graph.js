@@ -2,7 +2,6 @@
   var miniWrap = document.getElementById('mini-graph-wrap');
   var miniSvg  = document.getElementById('mini-graph-svg');
   var statsEl  = document.getElementById('mini-graph-stats');
-  var expandEl = document.getElementById('mini-graph-expand');
   var openBtnEl = document.getElementById('mini-graph-open-btn');
   var tooltip  = document.getElementById('mini-graph-tooltip');
   if (!miniWrap || !miniSvg) return;
@@ -42,24 +41,11 @@
 
   function miniGraphTheme() {
     var dark = document.documentElement.getAttribute('data-theme') !== 'light';
-    var classic = document.documentElement.getAttribute('data-ui') === 'classic';
-    if (classic) {
-      return {
-        background: dark ? '#191919' : '#f7f6f3',
-        edge: dark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.10)',
-        label: dark ? 'rgba(255,255,255,0.75)' : 'rgba(0,0,0,0.70)',
-        stats: dark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.62)',
-        link: dark ? '#5b9cf6' : '#2d74da',
-        linkBorder: dark ? 'rgba(91,156,246,0.30)' : 'rgba(45,116,218,0.30)'
-      };
-    }
     return {
       background: dark ? '#111317' : '#ffffff',
       edge: dark ? 'rgba(239,239,241,0.09)' : 'rgba(17,18,20,0.11)',
       label: dark ? 'rgba(239,239,241,0.78)' : 'rgba(17,18,20,0.74)',
-      stats: dark ? '#8f949e' : '#595b61',
-      link: dark ? '#5ca4ff' : '#1947c2',
-      linkBorder: dark ? 'rgba(92,164,255,0.35)' : 'rgba(25,71,194,0.35)'
+      stats: dark ? '#8f949e' : '#595b61'
     };
   }
 
@@ -426,10 +412,6 @@
       var theme = miniGraphTheme();
       miniWrap.style.background = previewMode === '3d' ? '' : theme.background;
       if (statsEl) statsEl.style.color = theme.stats;
-      if (expandEl) {
-        expandEl.style.color = theme.link;
-        expandEl.style.borderBottom = '1px solid ' + theme.linkBorder;
-      }
       if (line) line.attr('stroke', theme.edge);
       if (label) label.attr('fill', theme.label);
       if (previewMode === '2d' && (hoveredNode2d || pinnedNode)) {
@@ -441,9 +423,8 @@
     var renderLabels;
     function placeLabels() {
       if (!renderLabels || !layoutDone || previewMode !== '2d') return;
-      var classic = document.documentElement.dataset.ui === 'classic';
       var view = d3.zoomTransform(miniSvg);
-      renderLabels(view, W, H - (classic ? 54 : 0), initialScale);
+      renderLabels(view, W, H, initialScale);
       miniSvg.classList.toggle('is-zoomed', view.k > initialScale * 1.05);
     }
 
@@ -461,16 +442,13 @@
       .on('end', function(){ svg.style('cursor', 'grab'); });
     svg.style('cursor', 'grab').call(zoom).on('dblclick.zoom',null);
 
-    function verticalStrength() {
-      return document.documentElement.dataset.ui === 'tech' ? 0.22 : 0.06;
-    }
     var sim = d3.forceSimulation(nodes)
       .force('link', d3.forceLink(edges).id(function(d){ return d.id; }).distance(60).strength(0.32))
       .force('charge', d3.forceManyBody().strength(-200).distanceMax(300))
       .force('center', d3.forceCenter(W/2, H/2).strength(0.08))
       .force('collision', d3.forceCollide().radius(function(d){ return nodeRadius(d) + 5; }).strength(0.65).iterations(1))
       .force('x', d3.forceX(W/2).strength(0.06))
-      .force('y', d3.forceY(H/2).strength(verticalStrength()))
+      .force('y', d3.forceY(H/2).strength(0.22))
       .velocityDecay(0.52)
       .alphaDecay(0.04)
       .alphaMin(0.006)
@@ -608,10 +586,9 @@
     label = nodeG.append('text').text(function (d) { return d.label; });
     if (window.RNPreviewLabels) {
       renderLabels = window.RNPreviewLabels.createSvg(label, function (d) {
-        var tech = document.documentElement.dataset.ui === 'tech';
         var active = pinnedNode || hoveredNode2d;
-        var factor = tech ? 0.55 : 1;
-        if (active === d) factor = 1.3 * (tech ? 0.8 : 1);
+        var factor = 0.55;
+        if (active === d) factor = 1.04;
         else if (active && previewAdj[active.id]?.has(d.id)) factor *= 1.08;
         return nodeRadius(d) * factor;
       }, function (d) {
@@ -694,7 +671,7 @@
     });
     observer.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['data-theme', 'data-ui']
+      attributeFilter: ['data-theme']
     });
 
     function renderPositions(forceContours) {
@@ -755,14 +732,12 @@
       var spanX = Math.max(1, maxX - minX);
       var spanY = Math.max(1, maxY - minY);
       var padX = 96;
-      var tech = document.documentElement.dataset.ui === 'tech';
-      var topPad = tech ? 26 : 48;
-      var botPad = tech ? 26 : 56;
+      var padY = 26;
       var availW = Math.max(120, W - padX);
-      var availH = Math.max(120, H - topPad - botPad);
+      var availH = Math.max(120, H - 2 * padY);
       var scale = Math.min(2.2, Math.max(0.3, Math.min(availW / spanX, availH / spanY)));
       initialScale = scale;
-      var targetCy = topPad + availH / 2;
+      var targetCy = padY + availH / 2;
       svg.call(zoom.transform, d3.zoomIdentity.translate(W / 2 - scale * cx, targetCy - scale * cy).scale(scale));
       return { cx: cx, cy: cy };
     }
@@ -777,7 +752,7 @@
         miniSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
         sim.force('center', d3.forceCenter(W / 2, H / 2).strength(0.08));
         sim.force('x', d3.forceX(W / 2).strength(0.06));
-        sim.force('y', d3.forceY(H / 2).strength(verticalStrength()));
+        sim.force('y', d3.forceY(H / 2).strength(0.22));
         if (layoutDone) fit2dViewport();
       }
       if (perspCtrl) perspCtrl.syncViewport();
@@ -893,9 +868,6 @@
         btn3d.setAttribute('aria-pressed', in3d ? 'true' : 'false');
       }
       var targetHref = in3d ? 'graph.html?view=perspective' : 'graph.html';
-      if (expandEl) {
-        expandEl.setAttribute('href', targetHref);
-      }
       if (openBtnEl) {
         openBtnEl.setAttribute('href', targetHref);
       }
@@ -1053,15 +1025,11 @@
       btn2d.addEventListener('click', show2d);
     }
 
-    // 视口尺寸变化（手机横竖屏 / 窗口缩放 / 新旧版切换）时同步 2D SVG 与 3D 舞台
+    // 视口尺寸变化（手机横竖屏 / 窗口缩放）时同步 2D SVG 与 3D 舞台
     if (typeof ResizeObserver !== 'undefined') {
       new ResizeObserver(syncViewportSize).observe(miniWrap);
     }
     window.addEventListener('resize', syncViewportSize);
-    window.addEventListener('rn:uichange', function () {
-      applyMiniGraphTheme();
-      window.requestAnimationFrame(syncViewportSize);
-    });
 
     // 只报告当前预览子图，整站规模由首页六项统计提供。
     var previewSize = document.getElementById('miniGraphSize');

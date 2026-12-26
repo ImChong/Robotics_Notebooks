@@ -1092,7 +1092,7 @@
     b.addEventListener('click', function () { render(v); });
     tabs.appendChild(b);
   });
-  // 主题或样式切换后按新配色重绘；main.js 加载时会重设同值属性，需跳过
+  // 明暗主题切换后按新配色重绘；跳过 main.js 初始化时写入的相同值。
   new MutationObserver(function (records) {
     var rootEl = document.documentElement;
     if (!current) return;
@@ -1100,7 +1100,7 @@
       return r.oldValue !== rootEl.getAttribute(r.attributeName);
     });
     if (changed) render(current);
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-ui'], attributeOldValue: true });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'], attributeOldValue: true });
   // 跨过窄屏断点时切换长 / 短标签（甘特图切换机构名位置）
   narrowMq.addEventListener('change', function () {
     if (current && (current.kind === 'category' || current.kind === 'gantt')) render(current);

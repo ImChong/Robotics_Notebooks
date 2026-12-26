@@ -9,11 +9,17 @@ const read = path => readFileSync(resolve(root, path), 'utf8');
 const data = JSON.parse(read('docs/lab-roadmaps.json'));
 const sorted = [...data.labs].sort((a, b) => a.founded_year - b.founded_year);
 
-test('homepage sorts shuffled labs before choosing up to eight visible entries', () => {
+test('homepage sorts shuffled labs within each region before choosing up to five visible entries per region', () => {
   const dom = new JSDOM(read('docs/index.html'), { runScripts: 'outside-only' });
   const w = dom.window;
   const links = w.document.getElementById('homeLabLinks');
-  [...links.children].reverse().forEach((link, index) => {
+  const keyOf = link => new URL(link.getAttribute('href'), 'https://example.test/').searchParams.get('id');
+  const labLinks = [...links.children];
+  const regions = new Map(labLinks.map(link => [keyOf(link), link.dataset.group]));
+  const expectedGroups = ['domestic', 'overseas'].map(region =>
+    sorted.filter(lab => regions.get(lab.key) === region).map(lab => lab.key),
+  );
+  labLinks.reverse().forEach((link, index) => {
     link.hidden = index >= 4;
     link.toggleAttribute('data-lab-extra', index >= 4);
     links.appendChild(link);
@@ -24,19 +30,22 @@ test('homepage sorts shuffled labs before choosing up to eight visible entries',
   assert.ok(start >= 0 && end > start, 'home preview slice markers missing');
   w.eval(read('docs/org-route-order.js'));
   w.eval(source.slice(start, end));
-  const keys = () => [...links.children].map(link => link.getAttribute('href').split('=')[1]);
-  const visible = () => [...links.children].filter(link => !link.hidden);
-  assert.deepEqual(keys(), sorted.map(lab => lab.key));
-  assert.deepEqual(visible().map(link => link.getAttribute('href').split('=')[1]), sorted.slice(0, 8).map(lab => lab.key));
+  const groupedKeys = () => [...links.querySelectorAll('.directory-items')].map(list =>
+    [...list.querySelectorAll('a')].map(keyOf),
+  );
+  const visibleKeys = () => [...links.querySelectorAll('a:not([hidden])')].map(keyOf);
+  const expectedPreview = expectedGroups.flatMap(group => group.slice(0, 5));
+  assert.deepEqual(groupedKeys(), expectedGroups);
+  assert.deepEqual(visibleKeys(), expectedPreview);
   const toggle = w.document.getElementById('homeLabToggle');
-  assert.equal(toggle.hidden, sorted.length <= 8);
+  assert.equal(toggle.hidden, expectedPreview.length === sorted.length);
   if (!toggle.hidden) {
     toggle.click();
-    assert.equal(visible().length, sorted.length);
+    assert.deepEqual(visibleKeys(), expectedGroups.flat());
     toggle.click();
-    assert.equal(visible().length, 8);
+    assert.deepEqual(visibleKeys(), expectedPreview);
   }
-  assert.deepEqual(keys(), sorted.map(lab => lab.key));
+  assert.deepEqual(groupedKeys(), expectedGroups);
   dom.window.close();
 });
 

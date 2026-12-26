@@ -54,12 +54,6 @@
     '趋势': 'Trends',
     '研究发现': 'Discovery',
     '发现': 'Discovery',
-    '旧版': 'Classic',
-    '新版': 'Modern',
-    '旧版样式': 'Classic UI',
-    '新版样式': 'Modern UI',
-    '切换到旧版样式': 'Switch to classic UI',
-    '切换到新版样式': 'Switch to modern UI',
     '[00] 机器人研究与工程知识库 · RL / IL · SIM2REAL': '[00] ROBOTICS RESEARCH & ENGINEERING KB · RL / IL · SIM2REAL',
     '进入主路线': 'Start Main Roadmap',
     '探索入口': 'Explore Gateways',
@@ -81,7 +75,6 @@
     '03 / 最新更新': '03 / LATEST',
     '03 / 近期变更': '03 / LATEST',
     '04 / 核心枢纽': '04 / HUBS',
-    '持续更新的机器人技术栈地图': 'An evolving robotics knowledge map',
     '面向人形机器人': 'Humanoid Robotics', '运动控制的知识入口': 'humanoid motion control',
     '从运动控制到': 'From Motion Control to ', '物理智能': 'Physical AI',
     '先选一个入口，沿': 'Choose a starting point and explore',
@@ -102,11 +95,8 @@
     '进入主路线 →': 'Follow the main roadmap →', '项目查询': 'Find a project',
     '查找框架、论文与机器人平台': 'Find frameworks, papers and robot platforms',
     '搜索知识库 →': 'Search the knowledge base →', '知识图谱': 'Knowledge graph',
-    '俯瞰节点与连接全貌': 'Explore the nodes and their connections',
-    '查看图谱预览 →': 'Preview the graph →', '更多路线': 'More roadmaps',
+    '更多路线': 'More roadmaps',
     '按研究方向进入纵深路线': 'Explore roadmaps by research area',
-    '按公司查看具身基础模型与人形技术演进': 'Explore embodied AI by company',
-    '按实验室查看具身智能研究演进': 'Explore embodied AI research by lab',
     '收起纵深路线 ↑': 'Collapse roadmaps ↑', '收起公司列表 ↑': 'Collapse companies ↑',
     '收起实验室列表 ↑': 'Collapse labs ↑',
     '搜索纵深路线…': 'Search deep-dive roadmaps…', '搜索纵深路线': 'Search deep-dive roadmaps',
@@ -122,13 +112,11 @@
     '最新知识节点': 'Latest knowledge nodes', '加载中…': 'Loading…',
     '知识图谱预览': 'Graph preview',
     '二维': '2D', '三维': '3D', '切换二维与三维预览': 'Switch preview between 2D and 3D',
-    '打开完整图谱 →': 'Open the full graph →',
     '互链枢纽 · 前 10 名': 'Most connected · Top 10',
     '切换全站 / 论文 / 社区互链枢纽': 'Switch between all pages, papers and communities',
     '社区': 'Communities', '选择社区': 'Choose a community',
     '该社区暂无互链统计。': 'No connection statistics for this community yet.',
     '全站': 'All pages', '论文': 'Papers',
-    '按站内互链总数（无向度数）排序，从与其他条目连接最多的核心页开始探索。': 'Ranked by total connections. Start with the pages that connect to the most other entries.',
     '正在加载互链统计…': 'Loading connection statistics…',
     '查看完整榜单': 'View full rankings',
     '暂无互链统计数据。': 'No connection statistics available.',
@@ -158,7 +146,6 @@
     '知识问答': 'Knowledge Q&A',
     '收起对话': 'Close Q&A',
     '回到顶部 / 知识问答': 'Back to top / Knowledge Q&A',
-    '章节导航': 'Section navigation', '打开或关闭章节导航': 'Toggle section navigation',
     '刘冲': 'Chong Liu', '2026 · 机器人技术栈地图': '2026 · Robotics Notebooks'
   };
   var description = '面向人形机器人与物理智能的技术栈导航，系统梳理运动控制、强化学习、模仿学习、仿真到真机迁移、视觉-语言-动作模型、世界模型与真机部署。';
@@ -220,13 +207,13 @@
 
   // Only interface elements are eligible. Never translate an entire result card or tooltip.
   var selector = [
-    '[data-home-copy]', '#uiStyleToggle', '#mobileUiStyleToggle', '#homeNavToggle', '#homeNavMenu', '#backToTop', '#kbChatToggle', '#fabMainToggle',
+    '[data-home-copy]', '#backToTop', '#kbChatToggle', '#fabMainToggle',
     '#miniGraphTelemetryLinkage',
     '#homeRouteToggle', '#homeCompanyToggle', '#homeLabToggle', '#wikiCommunityFilter option',
     '#homeHubCommunitySelect option', '#wikiHotTopics button', '.updates-item-cat', '.updates-item-opensource',
     '.node-health[data-health-tip]', '.detail-community-badge', '.detail-community-badge > span',
     '.tt-health-label', '.tt-routes a > span', '.tt-community > span', '.tt-link', '.tt-type',
-    '#homeLatestWikiModule > .data-meta', '#homeLatestWikiModule .home-latest-more a',
+    '#homeLatestWikiModule > .data-meta',
     '#homeLatestWikiModule .updates-badge', '.home-latest-row-type',
     '#homeHubPanelAll > .data-meta', '#homeHubPanelPaper > .data-meta', '#homeHubPanelCommunity > .data-meta',
     '.home-hub-row-degree', '.home-hub-row-type', '#wikiSearchResults > p',
@@ -315,19 +302,12 @@
     if (root.nodeType === 1 && root.matches(selector)) applyElement(root);
     if (root.querySelectorAll) root.querySelectorAll(selector).forEach(applyElement);
   }
-  function syncNavigation() {
-    document.querySelectorAll('#homeNavMenu a').forEach(function (link) {
-      var section = document.getElementById(link.getAttribute('href').slice(1));
-      var title = section && section.querySelector('.section-title');
-      link.textContent = title ? title.textContent : (language === 'en' ? 'Top' : '顶部');
-    });
-  }
   function applyLanguage() {
     document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN';
     button.textContent = language === 'en' ? '中文' : 'English';
     button.setAttribute('aria-label', language === 'en' ? '切换首页为中文' : 'Switch homepage to English');
     button.setAttribute('lang', language === 'en' ? 'zh-CN' : 'en');
-    apply(document); syncNavigation();
+    apply(document);
   }
   button.hidden = false;
   button.addEventListener('click', function () {
@@ -349,7 +329,7 @@
   function observeMounts() {
     var theme = document.getElementById('themeToggle');
     if (theme) observer.observe(theme, { attributeFilter: ['title', 'aria-label'] });
-    ['uiStyleToggle', 'mobileUiStyleToggle', 'miniGraphTelemetryLinkage', 'miniGraphSize',
+    ['miniGraphTelemetryLinkage', 'miniGraphSize',
       'homeRouteToggle', 'homeCompanyToggle', 'homeLabToggle', 'wikiCommunityFilter', 'wikiSearchResults',
       'wikiHotTopics', 'homeHubCommunitySelect', 'detail-inline-link-tooltip',
       'homeLatestWikiModule', 'homeHubPanelAll', 'homeHubPanelPaper', 'homeHubPanelCommunity',
@@ -358,7 +338,7 @@
       var el = document.getElementById(id);
       if (el) observer.observe(el, { childList: true, subtree: true, characterData: true });
     });
-    apply(document); syncNavigation();
+    apply(document);
   }
   observeMounts();
   document.addEventListener('rn:i18n-refresh', function (event) {

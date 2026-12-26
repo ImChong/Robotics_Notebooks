@@ -5529,7 +5529,7 @@
   // 尽早写入当前可视高度
   syncGraphShellToViewport();
 
-  /* ── 主题/UI 切换监听：同步更新 D3 SVG 元素与 3D 背景颜色 ── */
+  /* ── 明暗主题切换：同步更新 D3 SVG 元素与 3D 背景颜色 ── */
   new MutationObserver(() => {
     scheduleEdgeDraw();   // 边色随主题变，重绘整层即可
     if (created2DLabels.length) {
@@ -5542,7 +5542,7 @@
     if (perspectiveController && isPerspectiveView()) perspectiveController.refreshTheme();
   }).observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ['data-theme', 'data-ui'],
+    attributeFilter: ['data-theme'],
   });
 
   /* ════════════════════════════════════════════
@@ -5727,11 +5727,7 @@
         getNodeAlpha: getPerspectiveNodeAlpha,
       }),
       isDark,
-      getBgColor: () => {
-        const isClassic = document.documentElement.getAttribute('data-ui') === 'classic';
-        if (isClassic) return isDark() ? '#191919' : '#f7f6f3';
-        return isDark() ? '#0a0b0d' : '#f5f4f0';
-      },
+      getBgColor: () => isDark() ? '#0a0b0d' : '#f5f4f0',
       getLabelText: (d) => d._info?.title || d.label || d.id,
       getActiveCommunityId: () => focusedCommunityId,
       getSearchMatchIds: () => (searchQuery ? visibleNodeIds : null),

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="dark" data-ui="tech">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -53,9 +53,7 @@
       </div>
       <div class="header-spacer"></div>
       <div class="header-right">
-        <a href="discovery.html" class="github-link classic-only" data-home-copy>发现</a>
         <a href="https://github.com/ImChong/Robotics_Notebooks" class="github-link" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        <button type="button" id="uiStyleToggle" class="version-toggle" aria-pressed="false" aria-label="切换到旧版样式" title="切换到旧版样式" data-home-copy>旧版</button>
         <button type="button" id="homeLanguageToggle" class="home-language-toggle" aria-label="Switch homepage to English" hidden>English</button>
         <button id="themeToggle" class="theme-toggle" aria-label="切换白天黑夜模式" title="切换白天黑夜模式" data-home-copy>
           <span class="icon-sun"><svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.6"/><path d="M8 2v1.6M8 12.4V14M2 8h1.6M12.4 8H14M3.8 3.8l1.1 1.1M11.1 11.1l1.1 1.1M12.2 3.8l-1.1 1.1M4.9 11.1l-1.1 1.1"/></svg></span>
@@ -89,19 +87,17 @@
 
   <main id="main-content">
     <section id="hero" class="hero">
-      <div class="hero-backdrop dot-glow-host classic-only" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-frame">
           <div class="hero-primary">
             <div class="hero-primary-top">
-              <p class="hero-kicker tech-only" data-home-copy>[00] 机器人技术栈地图</p>
-              <span class="hero-badge classic-only" data-home-copy><i class="hero-badge-dot" aria-hidden="true"></i>持续更新的机器人技术栈地图</span>
+              <p class="hero-kicker" data-home-copy>[00] 机器人技术栈地图</p>
               <h1 class="hero-title" data-home-copy>面向人形机器人<br />从运动控制到<span style="white-space:nowrap" data-home-copy>物理智能</span></h1>
               <p class="hero-subtitle" data-home-copy>从经典控制到强化学习，按研究方向查阅论文、开源代码和真机部署笔记，追踪公司与实验室的技术路线。</p>
             </div>
 
             <div class="hero-primary-bottom">
-              <div class="hero-actions tech-only">
+              <div class="hero-actions">
                 <a class="btn-primary hero-cta" href="#home-start"><span data-home-copy>探索入口</span><span class="btn-arrow" aria-hidden="true">→</span></a>
                 <a class="hero-search-link" href="#wiki-search" data-focus-search data-trace-target="wiki-search-panel" data-home-copy><svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.4 10.4 3.4 3.4"/></svg>知识检索</a>
               </div>
@@ -142,7 +138,7 @@
           <section class="section section-alt hero-viewport" id="mini-graph-section" aria-labelledby="miniGraphTitle">
             <div class="container">
               <div class="kin-header">
-                <h2 class="section-title" id="miniGraphTitle"><span data-home-copy>知识图谱预览</span><span class="tech-only" data-home-copy> · 前 50 名</span></h2>
+                <h2 class="section-title" id="miniGraphTitle"><span data-home-copy>知识图谱预览</span><span data-home-copy> · 前 50 名</span></h2>
                 <div class="mini-graph-mode" role="group" aria-label="切换二维与三维预览" data-home-copy>
                   <button type="button" id="miniGraphMode2d" class="mini-graph-mode-btn is-active" aria-pressed="true" data-home-copy>二维</button>
                   <button type="button" id="miniGraphMode3d" class="mini-graph-mode-btn" aria-pressed="false" data-home-copy>三维</button>
@@ -152,9 +148,8 @@
                 <svg id="mini-graph-svg"></svg>
                 <div id="mini-graph-perspective-stage" class="graph-perspective-stage" hidden data-home-copy aria-label="三维地形预览"></div>
                 <div id="mini-graph-stats"></div>
-                <a href="graph.html" id="mini-graph-expand" data-home-copy>打开完整图谱 →</a>
               </div>
-              <div class="graph-readout tech-only">
+              <div class="graph-readout">
                 <span id="miniGraphSize" data-home-copy></span>
                 <span id="miniGraphTelemetryLinkage" aria-live="polite" hidden></span>
                 <a class="kin-icon-btn" id="mini-graph-open-btn" href="graph.html" aria-label="打开完整图谱" data-home-copy>完整图谱 <span aria-hidden="true">↗</span></a>
@@ -168,7 +163,7 @@
 
     <section class="section" id="home-start" aria-label="入口" data-home-copy>
       <div class="container">
-        <div class="band-head tech-only">
+        <div class="band-head">
           <div>
             <p class="band-kicker" data-home-copy>01 / 探索入口</p>
             <h2 class="section-title" data-home-copy>学习与研究路线</h2>
@@ -181,21 +176,16 @@
         </div>
         <div class="card-grid home-entry-grid">
           <a class="card home-entry-card" id="home-start-main-route" href="roadmap.html?id=roadmap-motion-control">
-            <svg class="entry-icon tech-only" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 24h12a4 4 0 0 0 0-8H11a4 4 0 0 1 0-8h14m-4-4 4 4-4 4"/><circle cx="6" cy="24" r="3"/></svg>
+            <svg class="entry-icon" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 24h12a4 4 0 0 0 0-8H11a4 4 0 0 1 0-8h14m-4-4 4 4-4 4"/><circle cx="6" cy="24" r="3"/></svg>
             <h3 data-home-copy>从零开始</h3>
             <span class="entry-description" data-home-copy>按现有条件选起点，复跑步行与取物实验</span>
             <span class="home-entry-link" data-home-copy>进入主路线 →</span>
           </a>
           <a class="card home-entry-card" href="#wiki-search" data-focus-search data-trace-target="wiki-search-panel">
-            <svg class="entry-icon tech-only" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 24H5V6h22v7M5 11h22m-18-2.5h1m13 15 5 5"/><circle cx="20" cy="20" r="5.5"/></svg>
+            <svg class="entry-icon" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 24H5V6h22v7M5 11h22m-18-2.5h1m13 15 5 5"/><circle cx="20" cy="20" r="5.5"/></svg>
             <h3 data-home-copy>项目查询</h3>
             <span class="entry-description" data-home-copy>查找框架、论文与机器人平台</span>
             <span class="home-entry-link" data-home-copy>搜索知识库 →</span>
-          </a>
-          <a class="card home-entry-card classic-only" href="#mini-graph-section" data-trace-target="mini-graph-wrap" data-pulse-hint="mini-graph-expand mini-graph-open-btn">
-            <span class="home-entry-label" data-home-copy>知识图谱</span>
-            <h3 data-home-copy>俯瞰节点与连接全貌</h3>
-            <span class="home-entry-link" data-home-copy>查看图谱预览 →</span>
           </a>
           <div class="card home-entry-card home-entry-card-more" id="home-more-routes">
             <div class="home-entry-card-head">
@@ -270,12 +260,11 @@
                 data-home-copy
                 enterkeyhint="search" />
             </div>
-            <p class="year-note tech-only" data-home-copy>年份为机构成立或团队起步时间，部分为估计值。</p>
+            <p class="year-note" data-home-copy>年份为机构成立或团队起步时间，部分为估计值。</p>
           <div class="home-org-panel" id="home-company-routes" role="tabpanel" aria-labelledby="homeOrgTabCompany">
-            <h3 class="classic-only" data-home-copy>按公司查看具身基础模型与人形技术演进</h3>
             <!-- 按成立年份从早到晚排序；同年顺序不代表已确认的精确先后。
                  按成立年份排序，缺失时按最早知识节点日期；元数据与 docs/company-roadmaps.json 一致（tests/test_company_roadmaps.py 校验）；
-                 新版界面按 data-group 在各地区内排序，旧版按全局年份预览 -->
+                 界面按 data-group 分区，组内按年份排序。 -->
             <div class="home-entry-route-links" id="homeCompanyLinks">
               <a class="btn-secondary" data-group="overseas" data-founded-year="1993" data-first-node-date="2020-10" href="company.html?id=nvidia">英伟达<span class="route-en">（NVIDIA）</span></a>
               <a class="btn-secondary" data-group="domestic" data-founded-year="1999" data-first-node-date="2019-05" href="company.html?id=alibaba">阿里巴巴<span class="route-en">（Alibaba）</span></a>
@@ -324,8 +313,7 @@
             <button type="button" id="homeCompanyToggle" class="home-entry-link home-route-toggle" aria-expanded="false" aria-controls="homeCompanyLinks" data-home-copy>展开全部 42 家公司 ↓</button>
           </div>
           <div class="home-org-panel" id="home-lab-routes" role="tabpanel" aria-labelledby="homeOrgTabLab" hidden="until-found">
-            <h3 class="classic-only" data-home-copy>按实验室查看具身智能研究演进</h3>
-            <!-- 按成立年份排序，缺失时按最早知识节点日期；元数据与 lab-roadmaps.json 一致；桌面预览前 8 个、窄屏前 4 个，不足时全部展示。 -->
+            <!-- 按成立年份排序，缺失时按最早知识节点日期；元数据与 lab-roadmaps.json 一致；每组桌面预览前 5 个、窄屏前 3 个，不足时全部展示。 -->
             <div class="home-entry-route-links" id="homeLabLinks">
               <a class="btn-secondary" data-group="overseas" data-founded-year="2015" data-first-node-date="2016-10" href="lab.html?id=eth-rsl">ETH RSL</a>
               <a class="btn-secondary" data-group="domestic" data-founded-year="2019" data-first-node-date="2025-06" href="lab.html?id=hku-mmlab">香港大学 MMLab<span class="route-en">（HKU MMLab）</span></a>
@@ -347,12 +335,12 @@
       <div class="container">
         <div class="band-head">
           <div>
-            <p class="band-kicker tech-only" data-home-copy>02 / 知识检索</p>
+            <p class="band-kicker" data-home-copy>02 / 知识检索</p>
             <h2 class="section-title" data-home-copy>搜索知识库</h2>
           </div>
         </div>
         <div class="search-bar-wrap" id="wiki-search-panel">
-          <svg class="search-icon tech-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
           <input
             id="wikiSearchInput"
             type="search"
@@ -382,10 +370,10 @@
       <div class="container">
         <div class="band-head">
           <div>
-            <p class="band-kicker tech-only" data-home-copy>03 / 最新更新</p>
+            <p class="band-kicker" data-home-copy>03 / 最新更新</p>
             <h2 class="section-title" id="home-latest-wiki-heading" data-home-copy>最新知识节点</h2>
           </div>
-          <div class="band-aside tech-only">
+          <div class="band-aside">
             <a class="ledger-link" href="change-log.html" data-home-copy>查看全部更新 →</a>
           </div>
         </div>
@@ -399,7 +387,7 @@
       <div class="container">
         <div class="home-hub-head">
           <div>
-            <p class="band-kicker tech-only" data-home-copy>04 / 核心枢纽</p>
+            <p class="band-kicker" data-home-copy>04 / 核心枢纽</p>
             <h2 class="section-title" id="home-hub-heading" data-home-copy>互链枢纽 · 前 10 名</h2>
           </div>
           <div class="home-hub-tabs" role="group" aria-label="切换全站 / 论文 / 社区互链枢纽" data-home-copy>
@@ -408,7 +396,6 @@
             <button type="button" id="homeHubTabCommunity" class="home-hub-tab" aria-pressed="false" hidden data-home-copy>社区</button>
           </div>
         </div>
-        <p class="section-subtitle classic-only" data-home-copy>按站内互链总数（无向度数）排序，从与其他条目连接最多的核心页开始探索。</p>
         <div id="homeHubPanelAll" class="home-hub-panel data-loading" aria-live="polite">
           <p class="data-meta" data-home-copy>正在加载互链统计…</p>
         </div>
@@ -430,7 +417,7 @@
   <footer class="footer">
     <div class="container">
       <p data-home-copy>© <a href="https://imchong.github.io/index.html" target="_blank" rel="noopener noreferrer" data-home-copy>刘冲</a> 2026 · 机器人技术栈地图</p>
-      <nav class="series-links tech-only" aria-label="刘冲的其他项目" data-home-copy>
+      <nav class="series-links" aria-label="刘冲的其他项目" data-home-copy>
         <a href="https://imchong.github.io/index.html" data-home-copy>个人主页 <span aria-hidden="true">↗</span></a>
         <a href="https://imchong.github.io/Robot_Learning_Paper_Notebooks/" data-home-copy>论文笔记 <span aria-hidden="true">↗</span></a>
         <a href="https://imchong.github.io/Robot_Learning_Sim2Sim_Online/" data-home-copy>Sim2Sim <span aria-hidden="true">↗</span></a>
