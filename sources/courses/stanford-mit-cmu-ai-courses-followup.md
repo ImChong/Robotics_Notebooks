@@ -30,7 +30,7 @@
 - 课程主页：https://www.cmu-agents.com/
 - CMU LTI 课程介绍：https://lti.cmu.edu/misc-pages/intranet-course-info.html
 - 教师：Daniel Fried、Graham Neubig。课程面向基于 LLM 的智能体。
-- 待完成：课程主页正文在当前抓取方式下未完整读取；需获取并核读课程大纲、课件、作业及源码后再总结。
+- 2026-12-26 后续核对：已阅读官网、21 份课件共 1220 页的可提取文本及三份作业指导和核心源码；见 [课程归档](./cmu-11768-ai-agents.md) 与 [独立课程节点](../../wiki/entities/cmu-11768-ai-agents.md)。未观看完整视频或逐篇读全部引用。
 
 ## 相关已有条目
 

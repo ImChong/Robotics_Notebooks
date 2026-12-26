@@ -2,7 +2,7 @@
 type: method
 tags: [agentic, robotics, planning]
 status: complete
-updated: 2026-12-22
+updated: 2026-12-26
 summary: "以技能契约、执行状态和限额恢复连接任务规划与机器人控制；模型提议技能，调度器和控制层分别守住执行边界。"
 sources:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
@@ -10,6 +10,8 @@ sources:
 original:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
 related:
+  - ../entities/cmu-11768-ai-agents.md
+  - ../entities/cmu-11768-assignment-1-harness.md
   - ../entities/paper-explicit-intelligence.md
   - ../entities/article-elad-gil-ai-10x-2027.md
   - ../entities/paper-opensauce.md
@@ -87,6 +89,9 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 可行性分数不是安全证明，规划器或调度器也不能替代实时控制与独立保护。SayCan 官方公开的是桌面仿真示例，不能当成论文中的移动操作真机栈原样复现；Nav2 文档的恢复示例也不等同于任意机器人都可安全执行的策略。本页是跨例子的编排方法，不是独立发布的软件。
 
 ## 关联页面
+
+- [CMU 11-768 AI Agents 课程](../entities/cmu-11768-ai-agents.md)
+- [CMU 11-768 作业 1：Harness](../entities/cmu-11768-assignment-1-harness.md)
 
 - [Cognition on Graph（CoG）](../entities/paper-cognition-on-graph.md)：把开放域检索的 Notebook、候选池和历史分开；用于研究知识检索而非实时机器人控制。
 
