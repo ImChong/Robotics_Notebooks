@@ -13,6 +13,7 @@ venue: "arXiv 2024"
 arxiv: "2405.19620"
 code: https://github.com/swc-17/SparseDrive
 related:
+  - ./paper-sparsedrivev2.md
   - ../overview/e2e-autonomous-driving-top10-algorithms.md
   - ../overview/autonomous-driving-core-algorithms-series.md
   - ../methods/generative-world-models.md
@@ -152,6 +153,8 @@ sequenceDiagram
 nuScenes 验证集表 2 的 SparseDrive-B 平均计划 L2 为 0.58 m，碰撞代理指标 0.06%；双方采用相同报告协议时才有可比性，数字来自离线数据。
 
 ## 关联页面
+
+- [SparseDriveV2](./paper-sparsedrivev2.md)：几何路径与速度词表因子化的后续独立论文。
 
 - [e2e-autonomous-driving-top10-algorithms](../overview/e2e-autonomous-driving-top10-algorithms.md) — 十大盘点父节点
 - [自动驾驶核心算法盘点专辑](../overview/autonomous-driving-core-algorithms-series.md) — 模块化栈姊妹篇
