@@ -2,7 +2,7 @@
 type: overview
 tags: [paper, robot-learning, imitation-learning, vla, roadmap]
 status: complete
-updated: 2026-11-09
+updated: 2026-12-26
 original:
   - ../../sources/courses/robot_learning_tutorial_arxiv_2510_12403.md
   - ../../sources/papers/dave2_end_to_end_driving_arxiv_1604_07316.md
@@ -67,7 +67,7 @@ flowchart LR
 | 1 | [Robot Learning: A Tutorial](../../sources/courses/robot_learning_tutorial_arxiv_2510_12403.md) · [arXiv](https://arxiv.org/abs/2510.12403) | 综述：经典机器人学 → RL → IL → 通用 VLA，LeRobot 示例 |
 | 2 | [DAVE-2: End to End Learning for Self-Driving Cars](../entities/paper-dave2-end-to-end-driving.md) · [arXiv](https://arxiv.org/abs/1604.07316) | 驾驶示教：前视图像回归转向 |
 | 3 | [PilotNet Saliency](../entities/paper-pilotnet-saliency.md) · [arXiv](https://arxiv.org/abs/1704.07911) | 解释：逐层激活与区域干预 |
-| 4 | [Deep Visuomotor Policies](../entities/paper-deep-visuomotor-policies.md) · [arXiv](https://arxiv.org/abs/1504.00702) | 机器人视觉力矩：Guided Policy Search |
+| 4 | [Deep Visuomotor Policies](../entities/paper-deep-visuomotor-policies.md) · [arXiv](https://arxiv.org/abs/1504.00702) · [JMLR 正式版](https://www.jmlr.org/papers/v17/15-522.html) | 机器人视觉力矩：Guided Policy Search |
 | 5 | [ACT / ALOHA](../entities/paper-act.md) · [arXiv](https://arxiv.org/abs/2304.13705) | 双臂动作块与时间集成 |
 | 6 | [Diffusion Policy](../entities/paper-diffusion-policy.md) · [arXiv](https://arxiv.org/abs/2303.04137) | 条件扩散动作序列 |
 | 7 | [RT-1](../entities/paper-rt-1.md) · [arXiv](https://arxiv.org/abs/2212.06817) | 语言条件下的离散动作 token |

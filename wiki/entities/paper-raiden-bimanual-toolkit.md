@@ -29,12 +29,12 @@ TRI 用一个站点接口贯通 YAM 双臂标定、RGB-D/触觉采集、遥操�
 
 ## 英文缩写速查
 
-|缩写|含义|
-|---|---|
-|IC|Initial Condition 初始条件|
-|ID/OOD|In-/Out-of-Distribution|
-|MMRV|Mean Maximum Rank Violation|
-|HG-DAgger|Human-Gated Dataset Aggregation|
+| 缩写 | 英文全称 | 简要说明 |
+|---|---|---|
+| IC | Initial Condition | 用于复位与配对评测的初始条件 |
+| ID / OOD | In-Distribution / Out-of-Distribution | 分布内和分布外的初始条件 |
+| MMRV | Mean Maximum Rank Violation | 衡量模拟与真实策略排序差异，越低越好 |
+| HG-DAgger | Human-Gated Dataset Aggregation | 由人接管并采集纠正示范 |
 
 ## 为什么重要
 
@@ -88,6 +88,8 @@ sequenceDiagram
 
 9任务×200成功演示（1800、22.4h），三站31物体；9×5×35×2=3150真机和3150对应模拟。Pearson 是每任务5个策略平均 rubric progress 的相关，再平均9任务（不是 success 或逐轨迹）。MMRV 越低越好。
 
+## 配对初始条件下的仿真与真机对比
+
 |指标|ID|OOD|
 |---|---:|---:|
 |Mean per-task r|0.82|0.86|
@@ -97,6 +99,14 @@ sequenceDiagram
 
 按 mean progress 排序双方均 Flex-π > π0.5 > Cosmos3 > ASPIRE > Foundry；Flex-π ID real/sim success 为43/14%、progress75/60%。留出 ID（未调参 IC）r0.83、OOD从未参与调参；但只有 ASPIRE 未用于环境闭环调参。
 SortUtensils 单任务，用 ASPIRE 成功模拟轨迹补充真实数据，40 OOD IC每组、控制相同更新步数：π0.5 5/40→12/40 真机 success，progress43→68%；成功回合中位32秒 vs teacher288秒（非模型推理速度）。报告不代表普遍蒸馏收益。
+
+## 结论
+
+Raiden 的数字孪生可在同一任务内预筛双臂策略，候选策略的真实成功率需在留出的硬件试验中验证。
+
+- 配对仿真和真机的初始条件，使用同一分阶段判据，分别记录阶段进度和整项成功。
+- 在任务内比较策略排序，并用独立于环境拟合的初始条件验收候选。
+- 比较仿真轨迹对后训练的收益时固定更新步数。本文对应的真机证据来自 SortUtensils 单项任务。
 
 ## 工程实践
 
@@ -110,6 +120,7 @@ Raiden 和 Raiden-Sim 均 CC BY-NC 4.0；公开 1800 示范、四模型及资产
 
 - [双臂操作](../tasks/bimanual-manipulation.md)：双臂采集与任务阶段评测。
 - [遥操作](../tasks/teleoperation.md)：标定、同步、录制、人工接管。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：用配对初始条件校准仿真排序与真机结果的关系。
 
 ## 参考来源
 

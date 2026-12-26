@@ -76,7 +76,7 @@ flowchart TD
  B --> F["结束分析与fallback"]
 ```
 
-## 实验与量化结果
+## 问答评测与检索基线对比
 
 全局 Wikidata/Wikipedia，Qwen3-32B non-thinking、最多4轮；表1总图规模115M/1.7B，附录C实际预处理89.3M实体、823.7M关系边与562M属性边；Wikipedia实时约710万篇/50亿词。
 

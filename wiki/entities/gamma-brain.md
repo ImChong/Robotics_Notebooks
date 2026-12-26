@@ -91,6 +91,7 @@ LSCR80.87%，Efficiency0.9684，Score74.84（0.45×SR+0.45×LSCR+10×Efficiency�
 
 - [伽马智能](gamma-robotics.md)
 - [Bench2Dex](paper-bench2dex.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：解读同一共享策略在各仿真通道的任务成功率，并为真机单设验收。
 - [生成式世界模型](../methods/generative-world-models.md)、[双臂操作](../tasks/bimanual-manipulation.md)
 
 ## 推荐继续阅读

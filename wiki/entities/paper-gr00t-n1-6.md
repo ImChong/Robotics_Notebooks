@@ -114,7 +114,7 @@ sequenceDiagram
 
 运行入口：`uv run python gr00t/eval/run_gr00t_server.py --embodiment-tag GR1 --model-path nvidia/GR00T-N1.6-3B`；微调 `gr00t/experiment/launch_finetune.py`。本次核对固定源码与公开配置，未运行 GPU 训练或真机。
 
-## 评测结果（官方项目页嵌入图表）
+## 官方项目页的 N1.5 与 N1.6 评测对比
 
 | 本体/任务 | N1.5 | N1.6 |
 |---|---:|---:|

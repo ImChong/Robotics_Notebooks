@@ -2,7 +2,7 @@
 type: comparison
 tags: [ppo, sac, rl, policy-optimization, locomotion, manipulation, on-policy, off-policy]
 status: complete
-updated: 2026-12-08
+updated: 2026-12-26
 summary: "PPO 与 SAC 在机器人 RL 任务中的系统性对比：on-policy vs off-policy 权衡、样本效率、稳定性、超参数敏感度与适用场景；含 BRRL/BPO 与 FlashSAC 高维 scaling 选型；PPO/SAC 的超参数与结论已对照原论文核实。"
 original:
   - ../../sources/papers/ppo_reading_arxiv_1707_06347.md
@@ -110,6 +110,8 @@ $$J(\pi) = \sum_t \mathbb{E}_{(s_t, a_t) \sim \rho_\pi} \left[ r(s_t, a_t) + \al
 
 关键思路：**用 Replay Buffer 存储历史转移数据，off-policy 反复利用每条经验**——大幅提升样本效率。两个 Q 网络取最小值抑制过估计（沿用 TD3 的做法），策略用重参数化技巧最小化 $\mathbb{E}[\log\pi - Q]$，评估时取策略均值动作。论文的消融显示：同样的 SAC 去掉熵、改确定性策略后，不同随机种子之间的方差明显变大，说明随机策略加熵有助于稳定。
 
+复现时先选论文版本。ICML 2018 版用双 Q 和独立的状态价值网络。续作使用两个目标 Q 的较小值和熵项构造 Q 学习目标，并加入自动温度调节。[SAC 论文通读归档](../../sources/papers/sac_reading_arxiv_1801_01290.md)
+
 ### 核心维度对比
 
 | 维度 | PPO | SAC | BRRL / BPO |
@@ -118,7 +120,7 @@ $$J(\pi) = \sum_t \mathbb{E}_{(s_t, a_t) \sim \rho_\pi} \left[ r(s_t, a_t) + \al
 | **样本效率（每环境步）** | 低：论文称 SAC 学得更快，因 PPO 需大 batch 才稳 | 高 | 论文未宣称优于 PPO；样本效率提升被列为未来工作 |
 | **挂钟效率（大规模并行）** | 极好：Rudin 20 分钟 | 取决于实现；FlashSAC 在高维任务上追平甚至反超 | 同 PPO |
 | **训练稳定性** | 高（clip 约束步长） | 论文报告跨种子一致性好（对比 DDPG） | 论文报告 Isaac Lab 四项任务训练更平滑 |
-| **超参数敏感度** | 低（社区默认值通用） | 中：奖励尺度/温度敏感；v2 自动温度缓解 | 中：新增 $\lambda$ 与损失权重；论文称对熵系数更敏感 |
+| **超参数敏感度** | 低（社区默认值通用） | 中：奖励尺度和温度敏感，续作用自动调节温度缓解 | 中：新增 $\lambda$ 与损失权重；论文称对熵系数更敏感 |
 | **并行仿真适配** | 极好 | 一般 | 极好 |
 | **真机 fine-tune** | 差 | 好（Minitaur 真机从零学会行走） | 未见真机验证 |
 | **典型应用场景** | Locomotion（仿真大规模） | Manipulation、真机 RL | Locomotion、追求平滑收敛 |

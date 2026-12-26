@@ -112,7 +112,7 @@ sequenceDiagram
 
 依据固定提交的 runtime/program.py、motion/judge.py 与 ARCHITECTURE 文档；不是独立验证的真机运行日志。
 
-## 实验与评测
+## 仿真与实机评测的基线对比
 
 | 对照 | 条件 | 成功率 / 耗时 |
 |---|---|---|
@@ -153,6 +153,7 @@ sequenceDiagram
 
 - [Robot Agent Harness](../methods/robot-agent-harness.md)
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：将预演指标、仿真任务成功率和真机完整任务完成率逐层对齐。
 - [ORA](./ora-open-robot-use-agents.md)：论文主要对照。
 - [HERON-WorldRUA](./heron-worldrua.md)：Noetix 的 RoboDojo 名称，非同一项目。
 - [RoboTwin](./robotwin.md) · [LIBERO](./libero-benchmark.md)

@@ -2,7 +2,7 @@
 type: concept
 status: complete
 tags: [foundation-policy, vla, rt1, rt2, pi0, pi07, octo, generalist, pretraining, manipulation]
-updated: 2026-12-11
+updated: 2026-12-26
 related:
   - ./universal-post-training-robotics.md
   - ./embodied-foundation-model-hardware-codesign.md
@@ -116,8 +116,8 @@ summary: "Foundation Policy 指在大规模多任务机器人数据上预训练�
 - **意义**：证明强 VLM 能力足以支撑高性能控制，打破了对复杂生成式动作头的依赖，成功率在 LIBERO 基准达到 98.8%
 
 ### GR00T（NVIDIA, 2024-2026）
-- **架构**：VLA 基础策略 + [MotionBricks](../methods/motionbricks.md) 生成式 WBC；公开演示亦将 VLA（如 **GR00T N1.5**）与规模化 **motion tracking** 执行器 [SONIC](../entities/nvidia-sonic.md) 经 **统一控制 / token 接口** 串联，形成「高层推理 + 低层全身跟踪」栈（以 NVIDIA 项目页与论文为准）。工程入口与训练/部署文档集中在 [GR00T-WholeBodyControl](../entities/gr00t-wholebodycontrol.md) 官方仓库。
-- **意义**：实现人形机器人的通用技能习得与高动态执行，打通了从语言指令到物理关节力矩的完整闭环
+- **初代 N1** 以 Eagle-2 视觉语言表征为条件，用流匹配动作头产生分块动作，在 GR-1 上评测了语言条件双臂桌面操作。[GR00T N1](../entities/paper-hrl-stack-34-gr00t-n1.md)
+- **全身执行**按版本选接口。N1.5 和 N1.6 的配套工程包含解耦 WBC，N1.7 的公开工作流可经 [SONIC](../entities/nvidia-sonic.md) 部署。[MotionBricks](../methods/motionbricks.md) 是同仓的生成式运动控制子项目。[GR00T-WholeBodyControl](../entities/gr00t-wholebodycontrol.md)
 
 ### Octo（2023）
 - **数据**：Open X-Embodiment 800k 演示，跨 22 种机器人形态
@@ -263,6 +263,7 @@ flowchart TD
 - [sources/papers/pi07.md](../../sources/papers/pi07.md) — π₀.₇ 论文与博客归档（2026）
 - [imitation_learning.md](../../sources/papers/imitation_learning.md)
 - [sources/papers/star_vla.md](../../sources/papers/star_vla.md)
+- [初代 GR00T N1 论文与源码归档](../../sources/papers/gr00t_n1_arxiv_2503_14734.md)
 - [sources/repos/gr00t_wholebodycontrol.md](../../sources/repos/gr00t_wholebodycontrol.md) — GR00T WBC 官方单仓（解耦 WBC、GEAR-SONIC、MotionBricks 与 VLA 教程文档）
 - [wechat_embodied_heart_robot_icl_gen15_survey_2026-08-25.md](../../sources/blogs/wechat_embodied_heart_robot_icl_gen15_survey_2026-08-25.md) — 机器人 ICL taxonomy 综述
 - [skild_s1_in_context_learning.md](../../sources/blogs/skild_s1_in_context_learning.md) — S1 视频 ICL 产业样本

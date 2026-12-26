@@ -64,7 +64,7 @@ flowchart LR
   n4["终点目标代价与 CEM"] --> n5["选取动作并重规划"]
 ```
 
-## 关键实验与评测
+## 规划评测与 LeWorldModel 基线对比
 
 | 实验 | LeWM | Fast-LeWM | Fast + 一致性 |
 |---|---:|---:|---:|

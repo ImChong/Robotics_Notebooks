@@ -28,12 +28,12 @@ summary: "OneFlow 将免训练 flow 策略的串行去噪摊销到连续重规�
 
 ## 英文缩写速查
 
-|缩写|含义|
-|---|---|
-|NFE|Number of Function Evaluations，网络前向次数|
-|VLA|Vision-Language-Action|
-|WAM|World Action Model|
-|H/E/N|预测长度 / 已执行步数 / 去噪层数|
+| 缩写 | 英文全称 | 简要说明 |
+|---|---|---|
+| NFE | Number of Function Evaluations | 网络前向次数 |
+| VLA | Vision-Language-Action | 以视觉和语言为条件生成动作的模型 |
+| WAM | World Action Model | 结合世界模型与动作生成的模型 |
+| H / E / N | Prediction Horizon / Executed Steps / Denoising Steps | 预测块长度、已执行步数和去噪层数 |
 
 ## 为什么重要
 
@@ -82,7 +82,7 @@ sequenceDiagram
   U->>U: 执行前 E 步
 ```
 
-## 实验
+## 动作生成与多步 Native 的评测对比
 
 |模型/任务|多步 Native|OneFlow|OneFlow+|
 |---|---:|---:|---:|
@@ -94,6 +94,14 @@ sequenceDiagram
 |OpenWAM RoboTwin|82.1%|88.3%|87.5%|
 
 A100 warm CPU-to-CPU action generation latency OneFlow+ GR00T 9.77ms、Fast-WAM 16.62ms；与已优化 Native 对比仅 1.4–3.5×。Franka 四任务分别微调100演示，50回合/方法；RTX4090模型推理46.99→11.97ms；冰球返回率6→66%、滚瓶18→72%、六碗堆叠0→30%、跟车可见时长12→54%。非同口径指标不能简单平均。
+
+## 结论
+
+OneFlow 利用相邻动作窗的重叠，在保留现有策略权重的条件下降低热态动作生成时延。
+
+- 使用 `H > E` 的动作窗，每个回合重置采样器并检查批内状态隔离。
+- 分别计量冷启动、热态与混合请求。以同一 GPU 和推理引擎上的多步 Native 为对照。
+- 在真机上同时记录动作块生成时延和任务表现，按各任务的指标定义报告结果。
 
 ## 工程实践与局限
 

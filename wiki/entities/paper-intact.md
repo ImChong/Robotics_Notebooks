@@ -4,7 +4,7 @@ tags: [paper, world-models, jepa, latent-dynamics, model-based-planning, cem, se
 status: complete
 original:
   - ../../sources/papers/intact_arxiv_2607_26056_full_reading_2026_11_15.md
-updated: 2026-12-15
+updated: 2026-12-26
 arxiv: "2607.26056"
 code: https://github.com/zju3dv/INTACT-JEPA
 related:

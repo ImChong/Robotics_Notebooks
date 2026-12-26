@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-list, sim2real, reinforcement-learning, domain-randomization, foundation-models, survey, arizona-state]
 status: complete
-updated: 2026-12-16
+updated: 2026-12-26
 related:
   - ../overview/lc-awesome-sim2real-technology-map.md
   - ../overview/hub-sim2real.md
@@ -82,6 +82,7 @@ summary: "LongchaoDa 维护的 AwesomeSim2Real：按 MDP 四要素与领域分�
 
 - **按症状选组（推断）：** 视觉输入不一致先看 Observation/DR 与 DA；真机有通信或执行延迟看 Action/Delay；动力学参数偏差看 Transition/DR 与 GAT。
 - **选仿真器/基准：** 从 Environments and Benchmarks 分域表挑（如 MuJoCo、PyBullet、robosuite、CARLA、SUMO、RecSim）。
+- **视觉操作基准示例：** 选用 [RLBench](./rlbench.md) 时先固定小样本协议。原论文预留 10 个未见任务做元测试，归档核对的仓库 `FS*_V1` 协议每组用 5 个测试任务。[RLBench 论文与源码归档](../../sources/papers/lc_awesome_sim2real_1909_12271_rlbench-the-robot-learning-benchmark-lea.md)
 - **归类需自行判断：** README 归类较宽松（同一论文可多处出现，个别条目与 Sim2Real 关系较远），引用前核对原文。
 
 ## 机制与架构图

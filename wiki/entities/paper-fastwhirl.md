@@ -137,6 +137,7 @@ SuperMimic-style 对照在接触突变出现梯度峰值10748；完整 FastWhirl
 - [SuperMimic](paper-supermimic.md)
 - [基于模型的强化学习](../methods/model-based-rl.md)
 - [关节执行器参数辨识](../methods/joint-actuator-parameter-identification.md)
+- [执行器驱动链选型闭环](../queries/actuator-drive-chain-selection-loop.md)：将电流与编码器回放数据用于执行器辨识，再分别检查跟踪误差与操作任务表现。
 
 ## 参考来源
 

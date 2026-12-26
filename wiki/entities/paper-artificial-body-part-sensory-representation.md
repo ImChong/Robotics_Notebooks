@@ -3,6 +3,7 @@ type: entity
 project_id: artificial-body-part-sensory-representation
 title: "Developing a sensory representation of an artificial body part"
 doi: "10.1038/s41467-026-79436-2"
+venue: "Nature Communications 2026"
 tags: [paper, neuroscience, tactile, wearable-robotics, human-robot-interaction, cambridge, ucl, epfl]
 status: complete
 updated: 2026-12-25
@@ -71,7 +72,7 @@ flowchart TD
  H --> I["具身问卷与运动学比较"]
 ```
 
-## 实验与关键数据
+## 实验与对照组比较
 
 | 项目 | 观察与条件 |
 |---|---|
