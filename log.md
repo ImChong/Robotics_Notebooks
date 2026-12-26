@@ -645,6 +645,8 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-25] ingest | sources/papers/yanling_arxiv_2612_41243.md — 收录接触中心人形技能学习
+
 ## [2026-12-26] ingest | sources/repos/grape-devops.md — 收录组织级多 Agent DevOps、事件持久化、技能与质量门禁
 
 ## [2026-12-26] ingest | sources/papers/score_smoothing_arxiv_2601_19285.md — 收录 Score Smoothing 原理、记忆评测与源码复现边界
