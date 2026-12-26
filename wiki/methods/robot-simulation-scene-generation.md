@@ -9,6 +9,8 @@ sources:
 original:
   - ../../sources/papers/robocasa_scene_generation_reading_arxiv_2406_02523.md
 related:
+  - ../entities/mora-world.md
+  - ../entities/paper-from-parts-to-sim.md
   - ../entities/paper-spatial-coding-first-exam.md
   - ../entities/paper-3d-coding-survey.md
   - ../concepts/robot-simulation-three-layers.md
@@ -67,6 +69,8 @@ flowchart LR
 
 ## 关联页面
 
+- [MoRA-World](../entities/mora-world.md)：OMP单示范生成多布局，48pp平均真机增益仅在作者五任务中。
+- [From Parts to Sim](../entities/paper-from-parts-to-sim.md)：生成细网格、刚体link、关节、行为物理先验；USD验证不等于实例精度。
 - [Spatial Coding First Exam](../entities/paper-spatial-coding-first-exam.md)：独立Sim2Sim2Sim回放实验，重建误差低不保证规划或任务成功。
 
 - [Martel：持久三维世界生成](../entities/paper-martel.md)：公制场景与可重光照网格可作为视觉资产候选，接触、物性和策略回放需另行验收。

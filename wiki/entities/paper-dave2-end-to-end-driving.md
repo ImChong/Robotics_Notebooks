@@ -91,6 +91,8 @@ flowchart LR
 
 ## 关联页面
 
+- [DrivoR](paper-drivor.md) — 当前图像和本体到轨迹的规划层，非直接方向盘控制。
+
 - [PilotNet 显著性解释](./paper-pilotnet-saliency.md)
 - [DAgger 论文](./paper-ross-dagger.md)
 - [11 篇历史阅读路线](../overview/robot-learning-foundations-11-papers.md)

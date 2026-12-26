@@ -390,6 +390,8 @@ flowchart TD
 
 ## 关联页面
 
+- [AWKN-Mark](../entities/paper-awkn-mark.md) — 18个T800 Pro任务/62阶段和真仿同权重比较。
+
 - [DAPR](../entities/paper-dapr.md)：在线估计密度，同时用反事实监督预测需放松的身体区域；七任务结果为固定几何的仿真，补充材料待核验。
 
 - [SteerWBC](../entities/paper-steerwbc.md)：可变稀疏关键点的全身控制执行层；同一仿真上层策略的控制器对照，以及依赖外部动捕的真实 G1 三任务。
@@ -681,3 +683,5 @@ flowchart TD
 ## 带预载中间状态与目标条件强化学习
 
 - [ResetBot](../entities/paper-resetbot.md)：恢复带预载与控制器历史的支撑状态，使用冻结全身跟踪器做 RL 探索。
+
+- [YanLing](../entities/paper-yanling.md)：以移动表面局部锚点与接触时间窗协调G1+O6重定向、布局变体与物体反馈；区分参考、独立电机回放、真实任务。

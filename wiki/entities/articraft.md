@@ -6,6 +6,7 @@ original: ../../sources/sites/articraft3d-github-io.md
 date: 2026-05-16
 updated: 2026-12-12
 related:
+  - ./paper-from-parts-to-sim.md
   - ../concepts/text-to-cad.md
   - ../concepts/sim2real.md
   - ./paper-physforge-physics-grounded-3d-assets.md
@@ -132,6 +133,8 @@ sequenceDiagram
 图依据：articraft@959f145，读过 `cli/main.py`（`_run_generate`、解析器与 `generate` 子命令）、`agent/single_run.py`（`run_from_input_impl`、`execute_single_run` 主流程段）、`agent/harness.py`（`run` 循环与工具分发段）、`agent/compiler.py`（`compile_urdf_report_maybe_timeout`、`_compile_worker`、`load_model_globals` 段）、`agent/tools/compile_model.py`、`pyproject.toml` 入口点；`agent/runner.py` 仅检索了函数定义；provider 内部与 `ToolRegistry` 细节未读。未运行代码（生成需要模型 API 密钥与 Python 3.12 环境）。
 
 ## 关联页面
+
+- [From Parts to Sim](./paper-from-parts-to-sim.md)：将细组件和刚体links分离、预测并解析关节行为属性。
 
 - [文字生成 CAD（Text-to-CAD）](../concepts/text-to-cad.md) — 自然语言到 **可制造/可编辑几何** 的另一条主流路线，与「程序化可关节网格资产」互补对照。
 - [URDF-Studio](./urdf-studio.md) — Web 端机器人描述与导出工作流，可与「仿真就绪关节资产」下游衔接对照。

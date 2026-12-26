@@ -9,6 +9,7 @@ sources:
 original:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 related:
+  - ../entities/paper-worldverse.md
   - ../entities/paper-spatial-coding-first-exam.md
   - ../entities/paper-mda-depth-ambiguity.md
   - ../entities/paper-omnifabric.md
@@ -75,6 +76,7 @@ flowchart LR
 
 ## 关联页面
 
+- [WorldVerse](../entities/paper-worldverse.md)：统一点云/3DGS渲染和相机条件的生成式补全，未知几何不是实测。
 - [Spatial Coding First Exam](../entities/paper-spatial-coding-first-exam.md)：原生VLM代码生成可渲染米制场景，严格禁止GT尺度对齐。
 
 - [VIStream（MBZUAI）](../entities/paper-vistream-mbzuai.md)：用惯性约束和稀疏地标联合估计度量位姿与逐帧深度尺度，再累积流式点云。

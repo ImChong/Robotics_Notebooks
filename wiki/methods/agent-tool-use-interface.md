@@ -2,7 +2,7 @@
 type: method
 tags: [agent, tools, interfaces]
 status: complete
-updated: 2026-12-24
+updated: 2026-12-26
 summary: "为智能体访问外部程序、数据或服务定义可调用接口和结果反馈。"
 sources:
   - ../../sources/sites/method-agent-tool-use-interface-primary-20261126.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/method-agent-tool-use-interface-primary-20261126.md
 related:
+  - ../entities/cmu-11768-assignment-1-harness.md
   - ../entities/nvidia-auto-ontology.md
   - ../entities/humanoit.md
   - ../entities/talos-engine.md
@@ -64,6 +65,8 @@ flowchart LR
 工具注解不是可靠的授权证明；外部返回是数据而非指令。客户端应限制细粒度超时和副作用，写入结果不确定时先查询状态，不盲目重试。
 
 ## 关联页面
+
+- [CMU 11-768 作业 1：工具调用和上下文压缩](../entities/cmu-11768-assignment-1-harness.md)
 
 - [Brainμ-MCP](../entities/brainmu-mcp.md)：跨领域工具接口实例，对照本地权限、只读过滤与事件对齐验证。
 
