@@ -9,6 +9,7 @@ sources:
 original:
   - ../../sources/sites/methods-primary-robot-visual-perception-2026-11-26.md
 related:
+  - ../entities/paper-egoprobe.md
   - ../entities/paper-c4rt.md
   - ../concepts/perception-coordinate-postprocessing.md
   - visual-representation-learning.md
@@ -99,3 +100,5 @@ flowchart LR
 ## 机器人原生多模态底座
 
 - [Amazon FAR-1](../entities/paper-amazon-far-1.md)：快速路径输出分割及几何信息，复杂任务走离散自回归主干；底座评测不代表闭环策略性能。
+
+- [EgoProbe](../entities/paper-egoprobe.md)：固定提问时刻、对比真实相关事件干扰，分离长程保留与精确事件细节回忆；严格流式和离线前缀分别报告。
