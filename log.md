@@ -645,6 +645,8 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-25] ingest | sources/papers/mda_arxiv_2606_02552.md — 收录混合密度深度估计与飞点边界
+
 ## [2026-12-25] ingest | sources/papers/embodiedperf_arxiv_2612_40954.md — 收录具身推理与实时控制系统测量
 
 ## [2026-12-25] ingest | sources/sites/isaac-lab-v310-release-renderers-nerd.md — 更新 Isaac Lab 3.1.0 独立渲染与 NeRD 训练核查
