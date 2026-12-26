@@ -1,14 +1,15 @@
 ---
 type: entity
 project_id: mimicnow
+arxiv: "2612.39768"
 title: "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula"
 tags: [paper, humanoid, motion-tracking, whole-body-control, world-model, reinforcement-learning, sim2real, unitree-g1, berkeley, uchicago]
 status: complete
-updated: 2026-12-24
+updated: 2026-12-26
 project: https://mimicnow.github.io/
 code: https://github.com/wangyenjen/MimicNow
-weights: https://github.com/wangyenjen/MimicNow/blob/07f72f375320cd3a3b7ab6db8d93742403cd8150/checkpoints/mimicnow_seed0.pt
-summary: "MimicNow 用可微世界模型全库筛查、物理仿真 Thompson sampling、续接重置及几何可靠区软屏障，在单 RTX 5090 的 900 秒训练预算内清除 BONES-SEED 训练库 129,514 片段的仿真尾部失败；精确子集清单未发布，真机仅示范部分动作。"
+weights: https://github.com/wangyenjen/MimicNow/tree/5b88138e0ceebb16f29b692da0d216090c216c86/checkpoints
+summary: "MimicNow 用可微世界模型全库筛查、物理仿真 Thompson sampling、续接重置及几何可靠区软屏障，在单 RTX 5090 的 900 秒训练预算内清除 BONES-SEED 训练库 129,514 片段的仿真尾部失败；精确子集数字索引及10种子EMA权重现已公开；真机仅示范部分动作。"
 related:
   - ./paper-supermimic.md
   - ./bones-seed.md
@@ -29,6 +30,8 @@ original:
 ---
 
 # MimicNow：世界模型课程驱动的分钟级全覆盖人形动作跟踪 / Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula
+
+[论文 arXiv v1](https://arxiv.org/abs/2612.39768) · [项目主页](https://mimicnow.github.io/) · [代码](https://github.com/wangyenjen/MimicNow) · [10种子权重](https://github.com/wangyenjen/MimicNow/tree/5b88138e0ceebb16f29b692da0d216090c216c86/checkpoints) · [129,514 索引](https://github.com/wangyenjen/MimicNow/blob/5b88138e0ceebb16f29b692da0d216090c216c86/configs/bones_seed_paper_129514_indices.txt)
 
 ## 一句话定义
 
@@ -51,10 +54,10 @@ original:
 |---|---|
 | 作者 | Yen-Jen Wang、Shuying Deng、Haozhe Jiang、S. Shankar Sastry、Haozhi Qi、Pieter Abbeel |
 | 机构 | 加州大学伯克利分校、芝加哥大学 |
-| 原文 | [作者发布的 19 页 PDF](https://mimicnow.github.io/mimicnow-paper.pdf)，2026-12-23；本次未核实独立 arXiv 号或会议录用 |
-| 开放资料 | [项目](https://mimicnow.github.io/) · [浏览器演示](https://mimicnow.github.io/#demo) · [官方仓库](https://github.com/wangyenjen/MimicNow)（Apache-2.0，含 checkpoint） |
+| 原文 | [arXiv:2612.39768v1](https://arxiv.org/abs/2612.39768)，原19页作者PDF 2026-12-23；未核实会议录用 |
+| 开放资料 | [项目](https://mimicnow.github.io/) · [浏览器演示](https://mimicnow.github.io/#demo) · [官方仓库](https://github.com/wangyenjen/MimicNow)（Apache-2.0，含10个种子EMA checkpoint） |
 | 本体与训练预算 | Unitree G1 29-DoF；1×RTX 5090、900 s，MuJoCo Warp（Newton backend）；10 个训练种子 |
-| 数据 | BONES-SEED 重定向训练库中含镜像的 129,514 条，项目页列约 263 小时；论文用的精确片段名单未公开 |
+| 数据 | BONES-SEED 重定向训练库中含镜像的 129,514 条，项目页列约 263 小时；论文精确片段数字索引已公开（基于固定metadata中 sorted move_g1_path） |
 
 ## 为什么重要
 
@@ -138,7 +141,7 @@ sequenceDiagram
   Eval-->>Entry: 逐片段失败与误差 JSON
 ```
 
-依据固定提交 [07f72f3](https://github.com/wangyenjen/MimicNow/tree/07f72f375320cd3a3b7ab6db8d93742403cd8150) 的入口、`train.py`、`collector.py`、`world_learner.py`、`actor_graph.py`、`wm_screen.py`、`masked_reset.py` 和 `evaluate.py`。实际 CUDA 采集和学习流可重叠，图表示模块数据依赖而非 GPU 严格串行调度。
+依据原固定提交 [07f72f3](https://github.com/wangyenjen/MimicNow/tree/07f72f375320cd3a3b7ab6db8d93742403cd8150)（复查最新 [5b88138](https://github.com/wangyenjen/MimicNow/tree/5b88138e0ceebb16f29b692da0d216090c216c86) 的5个后续commits仅增加索引、权重及README、数据准备实现，核心训练/评估入口未变） 的入口、`train.py`、`collector.py`、`world_learner.py`、`actor_graph.py`、`wm_screen.py`、`masked_reset.py` 和 `evaluate.py`。实际 CUDA 采集和学习流可重叠，图表示模块数据依赖而非 GPU 严格串行调度。
 
 ## 实验与评价口径及方法对比
 
@@ -173,7 +176,7 @@ sequenceDiagram
 ## 工程实践与局限
 
 - 开源训练/评估与权重入口见 [仓库归档](../../sources/repos/mimicnow.md)。要求 Python 3.12、CUDA 13、编译器和 Isaac Lab Newton，代码可辨识但本次仅语法、CLI 与 taxonomy 合成输入检查，未安装 GPU 全套依赖。
-- 数据为门控 BONES-SEED，G1 压缩包约 23.5 GB；默认制备 142,220 条，论文所选 129,514 条清单没有公开。跑官方 code 不保证复现同一分母；seed0 checkpoint 由作者报告回报 0.9546，并非本次实测。
+- 数据为门控 BONES-SEED，G1 压缩包约 23.5 GB；默认制备 142,220 条。12月24日更新发布 129,514 精确索引和 10 个 EMA checkpoint，实际逐行核验索引共129,514个互不重复、严格递增且范围0–142219，catalog hash header 为 a507daa44611020df8e4e6e13ffdf4c93ca6ee41ecc714a48d471cda450c4ef1。使用 `tools/prepare_bones_seed.py --workers 8 --clip-indices configs/bones_seed_paper_129514_indices.txt`，再执行 `tools/prepare_curricula.py`；摘要校验绑定metadata路径排序。由于门控数据并未下载，未独立重算真实metadata路径hash或运行全库，10个checkpoint由作者报告全0失败，平均0.9535±0.0009。
 - README 说明 900 s 报告使用已热缓存；`warm_cache.py` 默认 420 s 丢弃式训练、一次约 8 min，之后的 900 s 仍包含该轮启动及编译；全库仿真评测约 5 分钟另跑；预拟合距离网络不计入。不要将 5090 速度直接外推至其他显卡。
 - 自接触几何针对本体且软惩罚会轻微牺牲局部精度，特意要求身体互相接触、未知物体或非结构地形需重设计。没有证据保证新动作/地形/本体/接触的零失败，也未见独立 G1 真机部署脚本。
 - [官方浏览器演示](https://mimicnow.github.io/#demo) 为 MuJoCo 互动，不能作为真机闭环验证，也非完整训练集评测。
@@ -195,6 +198,6 @@ sequenceDiagram
 
 ## 推荐继续阅读
 
-- [MimicNow 论文](https://mimicnow.github.io/mimicnow-paper.pdf)
+- [MimicNow 论文](https://arxiv.org/abs/2612.39768)
 - [SuperMimic 论文](https://arxiv.org/abs/2610.28480)
-- [MimicNow 代码和可复现说明](https://github.com/wangyenjen/MimicNow/tree/07f72f375320cd3a3b7ab6db8d93742403cd8150)
+- [MimicNow 代码和可复现说明](https://github.com/wangyenjen/MimicNow/tree/5b88138e0ceebb16f29b692da0d216090c216c86)

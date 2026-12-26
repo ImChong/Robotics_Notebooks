@@ -156,6 +156,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [DrivoR](paper-drivor.md) — 单次Transformer多候选与独立评分，对比扩散候选生成。
+
 - [e2e-autonomous-driving-top10-algorithms](../overview/e2e-autonomous-driving-top10-algorithms.md) — 十大盘点父节点
 - [自动驾驶核心算法盘点专辑](../overview/autonomous-driving-core-algorithms-series.md) — 模块化栈姊妹篇
 - [生成式世界模型](../methods/generative-world-models.md)

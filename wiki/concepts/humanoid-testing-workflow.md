@@ -2,10 +2,11 @@
 type: concept
 tags: [humanoid, hardware, testing, reliability, manufacturing, standards, sim2real]
 status: complete
-updated: 2026-11-19
+updated: 2026-12-26
 related:
   - ./joint-module-self-development-workflow.md
   - ./humanoid-mass-production-engineering.md
+  - ./embodied-ai-commercial-moat-engineering-metrics.md
   - ./motor-dynamometer.md
   - ./humanoid-knee-harmonic-drive-limits.md
   - ./planetary-roller-screw-humanoid-leg-actuation.md
@@ -159,6 +160,7 @@ flowchart LR
 - [膝/腿主承力链为何通常避开谐波](./humanoid-knee-harmonic-drive-limits.md) — L1 冲击工况与谐波寿命
 - [人形整机硬件设计路线](../../roadmap/depth-humanoid-hardware-design.md) — 整机集成与验收
 - [Locomotion 任务页](../tasks/locomotion.md) — L4 动态性能试验对象
+- [具身智能商业护城河与工程验收口径](./embodied-ai-commercial-moat-engineering-metrics.md) — 带分母现场验收指标（成功率/接管/干预/可用率）与 2025–2027 国内外安全标准时间线
 
 ## 参考来源
 

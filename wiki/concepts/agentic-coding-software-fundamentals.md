@@ -191,6 +191,8 @@ Felix Rieseberg 则把目标分成速度、高度、深度和广度：除了加�
 
 ## 关联页面
 
+- [Unity Codex Astra Games](../entities/unity-codex-astra-games.md) — 以编辑器场景、运行时日志、正负输入和构建验收建立可回滚工程闭环。
+
 - [华为 HarmonyOS 开发者文档中心](../entities/huawei-harmonyos-developer-doc-center.md) — 官方知识 MCP 与 llms.txt 提供可检索、可溯源的开发文档；AI 代码生成仍须核实 API 版本并做实际构建验证。
 
 - [Astra Games / Awesome GPT-6 Astra](../entities/astra-games.md) — 从可演示作品观察参数交互、暂停和测试边界；目录归因不构成模型基准。

@@ -139,6 +139,8 @@ flowchart TB
 
 ## 关联页面
 
+- [AWKN-Mark](../entities/paper-awkn-mark.md) — 基于物理标定、相同策略权重、阶段积分与排名一致性，避免仅拟合成功率。
+
 - [Robots’ Last Exam](../entities/robots-last-exam.md) — 对同一职业任务分别验收独立子任务和完整流程，并对照浮动夹爪与具身仿真约束。
 
 - [Open-Embodied](../entities/open-embodied.md) — 将已公开的 DeepHunch 仿真代码与上层统一接口规划分开看待，不能把目录视为已贯通的真机栈。
