@@ -273,6 +273,7 @@ flowchart LR
 
 **二、具身持久记忆与时空状态追踪**
 - [WorldRUA](../wiki/entities/paper-worldrua.md) — 先预演后执行，主动观察缩小几何不确定性，跨任务验证并复用场景记忆；注意规划判定与真机安全的区别。
+- [GBrain](../wiki/entities/gbrain.md) — 共享 Markdown 记忆与证据检索，用于慢速研发经验和失败复盘；不能替代实时位姿、观测或物理安全核验。
 - [Agent 记忆与 Dreaming](../wiki/concepts/agent-memory-and-dreaming.md) — 拆解「当场写笔记」与「后台 dreaming 整理（纠错、结构化提升、补缺口）」的记忆设计原则。
 - [PhysMem：三层科学记忆测试时推理](../wiki/entities/paper-agentic-2602-20323.md) — 共鸣门控筛选意外经验、符号聚类生成假设、动作级归因验证后升格，防止过时经验污染长期记忆。
 - [RoboLiveMem：持续运行世界中的机器人记忆评测](../wiki/entities/paper-robolivemem.md) 与 [RoboMemArena：部分可观测长程记忆基准](../wiki/entities/paper-agentic-2605-10921.md) — 严格区分推理延迟、观测过时与隐状态遗忘三类记忆失效。
