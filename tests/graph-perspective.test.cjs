@@ -730,7 +730,7 @@ test('homepage mini-graph preview renders WebGL 3D terrain on 3D toggle with sea
   const svg = w.document.getElementById('mini-graph-svg');
   const btn2d = w.document.getElementById('miniGraphMode2d');
   const btn3d = w.document.getElementById('miniGraphMode3d');
-  const expand = w.document.getElementById('mini-graph-expand');
+  const openGraph = w.document.getElementById('mini-graph-open-btn');
 
   for (let attempt = 0; attempt < 40 && !svg.querySelector('.graph-2d-contour[d]'); attempt++) {
     await new Promise(resolve => setTimeout(resolve, 25));
@@ -743,7 +743,7 @@ test('homepage mini-graph preview renders WebGL 3D terrain on 3D toggle with sea
   assert.equal(wrap.classList.contains('is-perspective-mode'), false);
   assert.equal(btn2d.getAttribute('aria-pressed'), 'true');
   assert.equal(btn3d.getAttribute('aria-pressed'), 'false');
-  assert.equal(expand.getAttribute('href'), 'graph.html');
+  assert.equal(openGraph.getAttribute('href'), 'graph.html');
 
   // 2D hover highlights connected edges + neighbor nodes and dims unrelated ones, then restores cleanly
   const nodeGs = Array.from(w.document.querySelectorAll('#mini-graph-svg .mini-graph-node'));
@@ -779,7 +779,7 @@ test('homepage mini-graph preview renders WebGL 3D terrain on 3D toggle with sea
   assert.ok(stage.querySelector('.graph-terrain-labels'));
   assert.equal(btn2d.getAttribute('aria-pressed'), 'false');
   assert.equal(btn3d.getAttribute('aria-pressed'), 'true');
-  assert.equal(expand.getAttribute('href'), 'graph.html?view=perspective');
+  assert.equal(openGraph.getAttribute('href'), 'graph.html?view=perspective');
   assert.equal(w.document.getElementById('mini-graph-open-btn').getAttribute('href'), 'graph.html?view=perspective');
 
   // 3D hover picks node, highlights connected 3D arcs, and clears cleanly on pointerleave
@@ -895,7 +895,7 @@ test('homepage mini-graph preview renders WebGL 3D terrain on 3D toggle with sea
   assert.equal(stage.hidden, true);
   assert.equal(btn2d.getAttribute('aria-pressed'), 'true');
   assert.equal(btn3d.getAttribute('aria-pressed'), 'false');
-  assert.equal(expand.getAttribute('href'), 'graph.html');
+  assert.equal(openGraph.getAttribute('href'), 'graph.html');
   mpcNodeG.dispatchEvent(new w.MouseEvent('click', { bubbles: true, clientX: 210, clientY: 210 }));
   assert.equal(tooltipEl.classList.contains('hidden'), false, 'clicking 2D preview node shows floating card first');
   assert.equal(tooltipEl.classList.contains('tt-pinned'), true, '2D preview node floating card is pinned');

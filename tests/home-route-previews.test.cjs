@@ -31,6 +31,7 @@ function home(extraLabs = 0, width = 1280) {
     link.href = 'lab.html?id=future-' + i;
     link.textContent = 'Future lab ' + i;
     link.className = 'btn-secondary';
+    link.dataset.group = 'domestic';
     link.setAttribute('data-founded-year', String(2030 + i));
     labs.prepend(link);
   }
@@ -39,7 +40,9 @@ function home(extraLabs = 0, width = 1280) {
   return dom;
 }
 
-const visible = links => [...links.children].filter(link => !link.hidden);
+const allLinks = list => [...list.querySelectorAll('a')];
+const visible = list => allLinks(list).filter(link => !link.hidden);
+const groupPreview = (list, limit) => [...list.children].flatMap(group => allLinks(group).slice(0, limit));
 
 test('navigation distinguishes adjacent cards and selects hubs at the end of a tall viewport', () => {
   const dom = home();
@@ -73,15 +76,14 @@ test('navigation distinguishes adjacent cards and selects hubs at the end of a t
 
 for (const width of [1280, 860, 390, 320]) test(`route and company previews respect ${width}px and restore their order and scroll`, () => {
   const dom = home(0, width);
-  const count = width <= 860 ? 4 : 8;
   for (const kind of ['Route', 'Company']) {
     const d = dom.window.document;
     const links = d.getElementById('home' + kind + 'Links');
     const toggle = d.getElementById('home' + kind + 'Toggle');
-    const all = [...links.children];
+    const all = allLinks(links);
+    const count = kind === 'Route' ? (width <= 860 ? 2 : 3) : (width <= 860 ? 3 : 5);
     const preview = visible(links);
-    assert.equal(preview.length, count);
-    assert.deepEqual(preview, kind === 'Route' ? all.slice(-count) : all.slice(0, count));
+    assert.deepEqual(preview, groupPreview(links, count));
     assert.equal(toggle.hidden, false);
     toggle.click();
     assert.equal(visible(links).length, all.length);
@@ -90,20 +92,21 @@ for (const width of [1280, 860, 390, 320]) test(`route and company previews resp
     links.scrollTop = 200;
     toggle.click();
     assert.deepEqual(visible(links), preview);
-    assert.deepEqual([...links.children], all);
+    assert.deepEqual(allLinks(links), all);
     assert.equal(links.scrollTop, 0);
     assert.equal(toggle.getAttribute('aria-expanded'), 'false');
   }
   dom.window.close();
 });
 
-test('mobile labs preview four and can expand and collapse in English', async () => {
+test('mobile labs preview up to three per region and can expand and collapse in English', async () => {
   const dom = home(0, 390);
   const d = dom.window.document;
   const labs = d.getElementById('homeLabLinks');
   const toggle = d.getElementById('homeLabToggle');
-  const totalLabs = labs.children.length;
-  assert.equal(visible(labs).length, 4);
+  const totalLabs = allLinks(labs).length;
+  const preview = groupPreview(labs, 3);
+  assert.deepEqual(visible(labs), preview);
   assert.equal(toggle.hidden, false);
   dom.window.eval(read('docs/home-i18n.js'));
   d.getElementById('homeOrgTabLab').click();
@@ -115,7 +118,7 @@ test('mobile labs preview four and can expand and collapse in English', async ()
   assert.equal(toggle.textContent, 'Collapse labs ↑');
   toggle.click();
   await new Promise(setImmediate);
-  assert.equal(visible(labs).length, 4);
+  assert.deepEqual(visible(labs), preview);
   assert.equal(toggle.textContent, `Show all ${totalLabs} labs ↓`);
   dom.window.close();
 });
@@ -129,28 +132,29 @@ test('crossing the mobile breakpoint updates previews while preserving expanded 
   const labToggle = d.getElementById('homeLabToggle');
   const routePreview = visible(routes);
   const companyPreview = visible(companies);
+  const labPreview = visible(labs);
   dom.resizePreview(860);
-  assert.deepEqual(visible(routes), routePreview.slice(-4));
-  assert.deepEqual(visible(companies), companyPreview.slice(0, 4));
-  assert.equal(visible(labs).length, 4);
+  assert.deepEqual(visible(routes), groupPreview(routes, 2));
+  assert.deepEqual(visible(companies), groupPreview(companies, 3));
+  assert.deepEqual(visible(labs), groupPreview(labs, 3));
   assert.equal(labToggle.hidden, false);
   for (const kind of ['Route', 'Company', 'Lab']) d.getElementById('home' + kind + 'Toggle').click();
   for (const width of [861, 390]) {
     dom.resizePreview(width);
     for (const links of [routes, companies, labs]) {
-      assert.equal(visible(links).length, links.children.length);
+      assert.deepEqual(visible(links), allLinks(links));
     }
     assert.equal(labToggle.hidden, width > 860);
   }
   for (const kind of ['Route', 'Company', 'Lab']) d.getElementById('home' + kind + 'Toggle').click();
-  assert.equal(visible(routes).length, 4);
-  assert.equal(visible(companies).length, 4);
-  assert.equal(visible(labs).length, 4);
+  assert.deepEqual(visible(routes), groupPreview(routes, 2));
+  assert.deepEqual(visible(companies), groupPreview(companies, 3));
+  assert.deepEqual(visible(labs), groupPreview(labs, 3));
   dom.resizePreview(861);
   assert.deepEqual(visible(routes), routePreview);
   assert.deepEqual(visible(companies), companyPreview);
-  assert.equal(visible(labs).length, Math.min(labs.children.length, 8));
-  assert.equal(labToggle.hidden, labs.children.length <= 8);
+  assert.deepEqual(visible(labs), labPreview);
+  assert.equal(labToggle.hidden, labPreview.length === allLinks(labs).length);
   dom.window.close();
 });
 
@@ -158,7 +162,7 @@ test('short lab lists are fully visible and tab changes retain the company expan
   const dom = home();
   const d = dom.window.document;
   const labs = d.getElementById('homeLabLinks');
-  assert.equal(visible(labs).length, labs.children.length);
+  assert.deepEqual(visible(labs), allLinks(labs));
   assert.equal(d.getElementById('homeLabToggle').hidden, true);
   d.getElementById('homeCompanyToggle').click();
   const companyTab = d.getElementById('homeOrgTabCompany');
@@ -172,21 +176,23 @@ test('short lab lists are fully visible and tab changes retain the company expan
   assert.equal(d.activeElement, companyTab);
   assert.equal(d.getElementById('home-lab-routes').hidden, true);
   assert.equal(d.getElementById('homeCompanyToggle').getAttribute('aria-expanded'), 'true');
-  assert.equal(visible(d.getElementById('homeCompanyLinks')).length,
-    d.getElementById('homeCompanyLinks').children.length);
+  const companies = d.getElementById('homeCompanyLinks');
+  assert.deepEqual(visible(companies), allLinks(companies));
   dom.window.close();
 });
 
-test('labs beyond eight remain expandable and English controls update after toggling', async () => {
+test('labs in a region with more than five entries remain expandable on desktop', async () => {
   const dom = home(3);
   const w = dom.window;
   const d = w.document;
   const labs = d.getElementById('homeLabLinks');
   const toggle = d.getElementById('homeLabToggle');
-  const totalLabs = labs.children.length;
-  assert.ok(totalLabs > 8);
-  assert.equal(visible(labs).length, 8);
-  assert.equal(labs.lastElementChild.textContent, 'Future lab 2');
+  const totalLabs = allLinks(labs).length;
+  const preview = groupPreview(labs, 5);
+  const domesticLabs = allLinks(labs).filter(link => link.dataset.group === 'domestic');
+  assert.ok(domesticLabs.length > 5);
+  assert.deepEqual(visible(labs), preview);
+  assert.equal(domesticLabs.at(-1).firstChild.textContent, 'Future lab 2');
   assert.equal(toggle.hidden, false);
   w.eval(read('docs/home-i18n.js'));
   d.getElementById('homeOrgTabLab').click();
@@ -198,14 +204,14 @@ test('labs beyond eight remain expandable and English controls update after togg
   assert.equal(toggle.textContent, 'Collapse labs ↑');
   toggle.click();
   await new Promise(setImmediate);
-  assert.equal(visible(labs).length, 8);
+  assert.deepEqual(visible(labs), preview);
   assert.equal(toggle.textContent, `Show all ${totalLabs} labs ↓`);
   d.getElementById('homeLanguageToggle').click();
   assert.equal(toggle.textContent, `展开全部 ${totalLabs} 个实验室 ↓`);
   dom.window.close();
 });
 
-for (const width of [1440, 390]) test(`grouped homepage at ${width}px keeps filters, regions and legacy ordering`, () => {
+for (const width of [1440, 390]) test(`grouped homepage at ${width}px keeps filters, regions and year ordering`, () => {
   const dom = home(0, width);
   const w = dom.window;
   const d = w.document;
@@ -213,26 +219,20 @@ for (const width of [1440, 390]) test(`grouped homepage at ${width}px keeps filt
   const routes = byId('homeRouteLinks');
   const companies = byId('homeCompanyLinks');
   const labs = byId('homeLabLinks');
-  const sourceOrder = [...routes.children];
-  const switchStyle = ui => {
-    d.documentElement.dataset.ui = ui;
-    w.dispatchEvent(new w.Event('rn:uichange'));
-  };
+  const sourceOrder = allLinks(routes);
   const filter = (name, value) => {
     const input = byId('home' + name + 'Search');
     input.value = value;
     input.dispatchEvent(new w.Event('input'));
   };
-  switchStyle('tech');
-  const shown = list => [...list.querySelectorAll('a:not([hidden])')];
   assert.equal(routes.children.length, 5);
-  for (const group of routes.children) assert.equal(shown(group).length, width > 860 ? 3 : 2);
+  for (const group of routes.children) assert.equal(visible(group).length, width > 860 ? 3 : 2);
   assert.ok(sourceOrder.every(a => a.dataset.note && a.dataset.group && routes.contains(a)));
   byId('homeRouteToggle').click();
-  assert.equal(shown(routes).length, sourceOrder.length);
+  assert.deepEqual(visible(routes), sourceOrder);
   filter('Route', 'VLA');
   assert.equal(routes.querySelectorAll('.directory-group:not([hidden])').length, 1);
-  const [vla] = shown(routes);
+  const [vla] = visible(routes);
   assert.equal(vla.getAttribute('href'), 'roadmap.html?id=roadmap-depth-vla');
   vla.focus();
   assert.equal(byId('homeRouteNote').textContent, '视觉-语言-动作模型 — ' + vla.dataset.note);
@@ -241,9 +241,9 @@ for (const width of [1440, 390]) test(`grouped homepage at ${width}px keeps filt
   filter('Route', 'no-match-123');
   assert.equal(byId('homeRouteSearchEmpty').hidden, false);
   filter('Route', '');
-  assert.equal(shown(routes).length, sourceOrder.length);
+  assert.deepEqual(visible(routes), sourceOrder);
   byId('homeRouteToggle').click();
-  assert.equal(shown(routes).length, width > 860 ? 15 : 10);
+  assert.equal(visible(routes).length, width > 860 ? 15 : 10);
   for (const list of [companies, labs]) {
     assert.equal(list.children.length, 2);
     for (const group of list.children) {
@@ -255,16 +255,14 @@ for (const width of [1440, 390]) test(`grouped homepage at ${width}px keeps filt
     }
   }
   filter('Org', 'nvidia');
-  assert.equal(shown(companies)[0].dataset.group, 'overseas');
+  assert.equal(visible(companies)[0].dataset.group, 'overseas');
   byId('homeOrgTabLab').click();
   assert.equal(byId('homeOrgSearch').value, '');
   filter('Org', 'OpenDriveLab');
-  assert.equal(shown(labs)[0].dataset.group, 'domestic');
+  assert.equal(visible(labs)[0].dataset.group, 'domestic');
   filter('Org', '');
   assert.equal(labs.querySelectorAll('.directory-group:not([hidden])').length, 2);
-  switchStyle('classic');
-  assert.deepEqual([...routes.children], sourceOrder);
-  assert.equal(d.querySelector('.org-year'), null);
+  assert.deepEqual(allLinks(routes), sourceOrder);
   dom.window.close();
 });
 
@@ -280,8 +278,6 @@ test('every route has localized pointer and keyboard previews, including after a
   const hrefs = routes.map(a => a.href);
   w.localStorage.setItem('robotics-home-language', 'en');
   w.eval(read('docs/home-i18n.js'));
-  d.documentElement.dataset.ui = 'tech';
-  w.dispatchEvent(new w.Event('rn:uichange'));
   byId('homeRouteToggle').click();
   for (const en of [true, false, true]) {
     assert.equal(d.documentElement.lang, en ? 'en' : 'zh-CN');
@@ -322,8 +318,6 @@ test('organization labels switch without losing aliases, years, filters or disti
   const d = w.document;
   const byId = id => d.getElementById(id);
   w.eval(read('docs/home-i18n.js'));
-  d.documentElement.dataset.ui = 'tech';
-  w.dispatchEvent(new w.Event('rn:uichange'));
   const filter = byId('homeOrgSearch');
   filter.value = '英伟达';
   filter.dispatchEvent(new w.Event('input'));
@@ -337,11 +331,9 @@ test('organization labels switch without losing aliases, years, filters or disti
   assert.equal(filter.placeholder, 'Search lab roadmaps…');
   const labs = [...d.querySelectorAll('#homeLabLinks a')];
   assert.equal(new Set(labs.map(a => a.firstChild.data)).size, labs.length);
-  d.documentElement.dataset.ui = 'classic';
-  w.dispatchEvent(new w.Event('rn:uichange'));
-  assert.equal(nvidia.textContent, 'NVIDIA');
   byId('homeLanguageToggle').click();
-  assert.equal(nvidia.textContent, '英伟达');
+  assert.equal(nvidia.firstChild.data, '英伟达');
+  assert.equal(nvidia.querySelector('.org-year').textContent, '1993');
   assert.equal(filter.placeholder, '搜索实验室路线…');
   assert.equal(new Set(labs.map(a => a.firstChild.data)).size, labs.length);
   dom.window.close();
@@ -382,13 +374,10 @@ test('async homepage UI and accessibility hints follow language, leaving node co
   dom.window.close();
 });
 
-for (const ui of ['tech', 'classic']) test(`desktop ${ui} toggles all lists from either side without changing labels`, async () => {
-  // Six extra labs exceed the grouped desktop limit of five in a single region.
+test('desktop toggles all lists from either side without changing labels', async () => {
   const dom = home(6, 1440);
   const w = dom.window;
   const d = w.document;
-  d.documentElement.dataset.ui = ui;
-  w.dispatchEvent(new w.Event('rn:uichange'));
   w.eval(read('docs/home-i18n.js'));
   const byId = id => d.getElementById(id);
   const toggles = ['Route', 'Company', 'Lab'].map(kind => byId('home' + kind + 'Toggle'));
@@ -449,7 +438,7 @@ test('linked toggles preserve independent filters, including inactive organizati
   assert.equal(byId('homeRouteToggle').hidden, true);
   assert.equal(visible(byId('homeRouteLinks')).length, 1);
   filter('Route', '');
-  assert.equal(visible(byId('homeRouteLinks')).length, byId('homeRouteLinks').children.length);
+  assert.deepEqual(visible(byId('homeRouteLinks')), allLinks(byId('homeRouteLinks')));
   filter('Org', 'nvidia');
   byId('homeOrgTabLab').click();
   filter('Org', 'OpenDriveLab');
@@ -459,7 +448,7 @@ test('linked toggles preserve independent filters, including inactive organizati
   byId('homeOrgTabCompany').click();
   assert.equal(byId('homeOrgSearch').value, 'nvidia');
   filter('Org', '');
-  assert.equal(visible(byId('homeCompanyLinks')).length, 8);
+  assert.deepEqual(visible(byId('homeCompanyLinks')), groupPreview(byId('homeCompanyLinks'), 5));
   assert.equal(byId('homeCompanyToggle').getAttribute('aria-expanded'), 'false');
   dom.window.close();
 });

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="dark" data-ui="tech">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -67,37 +67,37 @@
     }
     /* 时间线的公司 / 实验室名是 Plotly 文本链接；.main-svg 默认 pointer-events:none，需单独放开才能点击 */
     #trend-chart .main-svg a { pointer-events: all; cursor: pointer; }
-    :root:not([data-ui="classic"]) #trend-tabs {
+    :root[data-ui="tech"] #trend-tabs {
       border: 0;
       background: transparent;
       gap: 6px;
     }
-    :root:not([data-ui="classic"]) #trend-tabs .home-hub-tab,
-    :root:not([data-ui="classic"]) .trend-range .home-hub-tab {
+    :root[data-ui="tech"] #trend-tabs .home-hub-tab,
+    :root[data-ui="tech"] .trend-range .home-hub-tab {
       min-height: 32px;
       padding: 0 12px;
       border: 1px solid var(--line);
       border-radius: var(--r-btn);
       background: var(--surface);
     }
-    :root:not([data-ui="classic"]) #trend-tabs .home-hub-tab:hover,
-    :root:not([data-ui="classic"]) .trend-range .home-hub-tab:hover {
+    :root[data-ui="tech"] #trend-tabs .home-hub-tab:hover,
+    :root[data-ui="tech"] .trend-range .home-hub-tab:hover {
       border-color: var(--line-strong);
       background: var(--surface-hover);
       color: var(--ink);
     }
-    :root:not([data-ui="classic"]) #trend-tabs .home-hub-tab.is-active,
-    :root:not([data-ui="classic"]) .trend-range .home-hub-tab.is-active {
+    :root[data-ui="tech"] #trend-tabs .home-hub-tab.is-active,
+    :root[data-ui="tech"] .trend-range .home-hub-tab.is-active {
       border-color: var(--accent);
       background: var(--accent-soft);
       color: var(--accent);
     }
-    :root:not([data-ui="classic"]) .trend-legend--interactive button {
+    :root[data-ui="tech"] .trend-legend--interactive button {
       border-radius: 2px;
       border-color: var(--line);
       font-family: var(--font-sans);
     }
-    :root:not([data-ui="classic"]) .trend-range-hint {
+    :root[data-ui="tech"] .trend-range-hint {
       font-family: var(--font-mono);
     }
   </style>
@@ -110,7 +110,6 @@
       <div class="header-spacer"></div>
       <div class="header-right">
         <a href="https://github.com/ImChong/Robotics_Notebooks" class="github-link" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <button type="button" id="uiStyleToggle" class="version-toggle" aria-pressed="false" aria-label="切换到旧版样式" title="切换到旧版样式">旧版</button>
         <button id="themeToggle" class="theme-toggle" aria-label="切换白天黑夜模式" title="切换白天黑夜模式">
           <span class="icon-sun"><svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.6"/><path d="M8 2v1.6M8 12.4V14M2 8h1.6M12.4 8H14M3.8 3.8l1.1 1.1M11.1 11.1l1.1 1.1M12.2 3.8l-1.1 1.1M4.9 11.1l-1.1 1.1"/></svg></span>
           <span class="icon-moon"><svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.8 9.8A5.3 5.3 0 1 1 6.2 3.2a4.3 4.3 0 0 0 6.6 6.6Z"/></svg></span>

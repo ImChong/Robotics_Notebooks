@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="dark" data-ui="tech">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual" />
@@ -2454,454 +2454,454 @@
     .graph-notice:empty { padding: 0; border: 0; }
     .graph-notice.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
-    /* ── Taste Skill 瑞士工程风（默认 tech，classic 回退原样式）── */
-    :root:not([data-ui="classic"]) body,
-    :root:not([data-ui="classic"]) #graph-wrap,
-    :root:not([data-ui="classic"]) #graph-canvas-3d,
-    :root:not([data-ui="classic"]) #graph-loading {
+    /* ── 瑞士工程风配色与控件── */
+    :root[data-ui="tech"] body,
+    :root[data-ui="tech"] #graph-wrap,
+    :root[data-ui="tech"] #graph-canvas-3d,
+    :root[data-ui="tech"] #graph-loading {
       background: var(--bg);
     }
-    :root:not([data-ui="classic"]) #graph-wrap::before {
+    :root[data-ui="tech"] #graph-wrap::before {
       display: none;
     }
-    :root:not([data-ui="classic"]) #graph-wrap.is-perspective-mode,
-    :root:not([data-ui="classic"])[data-theme="light"] #graph-wrap.is-perspective-mode {
+    :root[data-ui="tech"] #graph-wrap.is-perspective-mode,
+    :root[data-ui="tech"][data-theme="light"] #graph-wrap.is-perspective-mode {
       background: var(--persp-stage-bg);
     }
-    :root:not([data-ui="classic"]) #graph-toolbar {
+    :root[data-ui="tech"] #graph-toolbar {
       background: var(--bg);
       border-bottom: 1px solid var(--line);
     }
-    :root:not([data-ui="classic"]) #graph-search,
-    :root:not([data-ui="classic"]) .chip,
-    :root:not([data-ui="classic"]) #graph-back,
-    :root:not([data-ui="classic"]) .filter-depth-chip,
-    :root:not([data-ui="classic"]) .mode-chip,
-    :root:not([data-ui="classic"]) .filter-mode-chip,
-    :root:not([data-ui="classic"]) .view-mode-btn {
+    :root[data-ui="tech"] #graph-search,
+    :root[data-ui="tech"] .chip,
+    :root[data-ui="tech"] #graph-back,
+    :root[data-ui="tech"] .filter-depth-chip,
+    :root[data-ui="tech"] .mode-chip,
+    :root[data-ui="tech"] .filter-mode-chip,
+    :root[data-ui="tech"] .view-mode-btn {
       border-radius: 2px;
       border-color: var(--line);
       background: var(--surface);
       color: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) #graph-search {
+    :root[data-ui="tech"] #graph-search {
       color: var(--ink);
     }
-    :root:not([data-ui="classic"]) #graph-search::placeholder {
+    :root[data-ui="tech"] #graph-search::placeholder {
       color: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) #graph-search:focus,
-    :root:not([data-ui="classic"]) .chip:hover,
-    :root:not([data-ui="classic"]) #graph-back:hover,
-    :root:not([data-ui="classic"]) .filter-depth-chip:hover,
-    :root:not([data-ui="classic"]) .view-mode-btn:hover:not(:disabled) {
+    :root[data-ui="tech"] #graph-search:focus,
+    :root[data-ui="tech"] .chip:hover,
+    :root[data-ui="tech"] #graph-back:hover,
+    :root[data-ui="tech"] .filter-depth-chip:hover,
+    :root[data-ui="tech"] .view-mode-btn:hover:not(:disabled) {
       border-color: var(--line-strong);
       color: var(--ink);
       background: var(--surface-hover);
     }
-    :root:not([data-ui="classic"]) .chip.active,
-    :root:not([data-ui="classic"]) .chip.is-running,
-    :root:not([data-ui="classic"]) .filter-depth-chip.is-active,
-    :root:not([data-ui="classic"]) .view-mode-btn.is-active,
-    :root:not([data-ui="classic"]) .filter-mode-chip.is-active {
+    :root[data-ui="tech"] .chip.active,
+    :root[data-ui="tech"] .chip.is-running,
+    :root[data-ui="tech"] .filter-depth-chip.is-active,
+    :root[data-ui="tech"] .view-mode-btn.is-active,
+    :root[data-ui="tech"] .filter-mode-chip.is-active {
       background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent);
       font-weight: 600;
     }
-    :root:not([data-ui="classic"]) .filter-count {
+    :root[data-ui="tech"] .filter-count {
       border-radius: 2px;
       background: var(--accent);
       color: var(--on-accent);
       font-family: var(--font-mono);
     }
-    :root:not([data-ui="classic"]) #graph-node-count,
-    :root:not([data-ui="classic"]) #graph-back,
-    :root:not([data-ui="classic"]) .legend-count,
-    :root:not([data-ui="classic"]) .filter-count-badge,
-    :root:not([data-ui="classic"]) .graph-loading-pct {
+    :root[data-ui="tech"] #graph-node-count,
+    :root[data-ui="tech"] #graph-back,
+    :root[data-ui="tech"] .legend-count,
+    :root[data-ui="tech"] .filter-count-badge,
+    :root[data-ui="tech"] .graph-loading-pct {
       font-family: var(--font-mono);
       color: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) .filter-panel,
-    :root:not([data-ui="classic"]) .physics-panel,
-    :root:not([data-ui="classic"]) #graph-tooltip,
-    :root:not([data-ui="classic"]) #graph-legend,
-    :root:not([data-ui="classic"]) #graph-legend-fab,
-    :root:not([data-ui="classic"]) .depth-intro-banner,
-    :root:not([data-ui="classic"]) .graph-notice,
-    :root:not([data-ui="classic"]) .graph-hint {
+    :root[data-ui="tech"] .filter-panel,
+    :root[data-ui="tech"] .physics-panel,
+    :root[data-ui="tech"] #graph-tooltip,
+    :root[data-ui="tech"] #graph-legend,
+    :root[data-ui="tech"] #graph-legend-fab,
+    :root[data-ui="tech"] .depth-intro-banner,
+    :root[data-ui="tech"] .graph-notice,
+    :root[data-ui="tech"] .graph-hint {
       border-radius: 2px;
       border-color: var(--line);
       background: var(--surface);
       color: var(--ink);
       box-shadow: none;
     }
-    :root:not([data-ui="classic"]) .graph-hint {
+    :root[data-ui="tech"] .graph-hint {
       color: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) #graph-legend-fab:hover,
-    :root:not([data-ui="classic"]) #graph-legend-fab:focus-visible {
+    :root[data-ui="tech"] #graph-legend-fab:hover,
+    :root[data-ui="tech"] #graph-legend-fab:focus-visible {
       border-color: var(--accent);
       background: var(--surface-hover);
       color: var(--ink);
       box-shadow: none;
     }
-    :root:not([data-ui="classic"]) #graph-legend-fab[aria-expanded="true"] {
+    :root[data-ui="tech"] #graph-legend-fab[aria-expanded="true"] {
       border-color: var(--accent);
       background: var(--accent-soft);
       color: var(--accent);
     }
-    :root:not([data-ui="classic"]) .physics-header,
-    :root:not([data-ui="classic"]) .filter-header {
+    :root[data-ui="tech"] .physics-header,
+    :root[data-ui="tech"] .filter-header {
       border-bottom-color: var(--line);
       color: var(--ink-muted);
       font-family: var(--font-mono);
     }
-    :root:not([data-ui="classic"]) .physics-close,
-    :root:not([data-ui="classic"]) .filter-close,
-    :root:not([data-ui="classic"]) .sb-close {
+    :root[data-ui="tech"] .physics-close,
+    :root[data-ui="tech"] .filter-close,
+    :root[data-ui="tech"] .sb-close {
       border-radius: 2px;
       color: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) .physics-close:hover,
-    :root:not([data-ui="classic"]) .filter-close:hover,
-    :root:not([data-ui="classic"]) .sb-close:hover {
+    :root[data-ui="tech"] .physics-close:hover,
+    :root[data-ui="tech"] .filter-close:hover,
+    :root[data-ui="tech"] .sb-close:hover {
       color: var(--ink);
       background: var(--surface-hover);
     }
-    :root:not([data-ui="classic"]) .slider-divider {
+    :root[data-ui="tech"] .slider-divider {
       background: var(--line);
     }
-    :root:not([data-ui="classic"]) .physics-section-title,
-    :root:not([data-ui="classic"]) .filter-section-title,
-    :root:not([data-ui="classic"]) .legend-title,
-    :root:not([data-ui="classic"]) .sb-section-title {
+    :root[data-ui="tech"] .physics-section-title,
+    :root[data-ui="tech"] .filter-section-title,
+    :root[data-ui="tech"] .legend-title,
+    :root[data-ui="tech"] .sb-section-title {
       color: var(--ink-muted);
       font-family: var(--font-mono);
     }
-    :root:not([data-ui="classic"]) .slider-label,
-    :root:not([data-ui="classic"]) .physics-toggle,
-    :root:not([data-ui="classic"]) .timeline-scrub-label {
+    :root[data-ui="tech"] .slider-label,
+    :root[data-ui="tech"] .physics-toggle,
+    :root[data-ui="tech"] .timeline-scrub-label {
       color: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) .slider-val {
+    :root[data-ui="tech"] .slider-val {
       color: var(--accent);
       font-family: var(--font-mono);
     }
-    :root:not([data-ui="classic"]) .timeline-scrub-label {
+    :root[data-ui="tech"] .timeline-scrub-label {
       font-family: var(--font-mono);
     }
-    :root:not([data-ui="classic"]) .physics-toggle input[type=checkbox],
-    :root:not([data-ui="classic"]) .filter-item input[type=checkbox] {
+    :root[data-ui="tech"] .physics-toggle input[type=checkbox],
+    :root[data-ui="tech"] .filter-item input[type=checkbox] {
       accent-color: var(--accent);
     }
-    :root:not([data-ui="classic"]) input[type=range] {
+    :root[data-ui="tech"] input[type=range] {
       border-radius: 0;
       background: var(--line);
     }
-    :root:not([data-ui="classic"]) .timeline-progress {
+    :root[data-ui="tech"] .timeline-progress {
       background: linear-gradient(to right,
         var(--accent) 0%, var(--accent) var(--tl-pct, 0%),
         var(--line) var(--tl-pct, 0%), var(--line) 100%);
     }
-    :root:not([data-ui="classic"]) input[type=range]::-webkit-slider-thumb {
+    :root[data-ui="tech"] input[type=range]::-webkit-slider-thumb {
       border-radius: 2px;
       background: var(--accent);
       box-shadow: none;
     }
-    :root:not([data-ui="classic"]) input[type=range]::-webkit-slider-thumb:hover {
+    :root[data-ui="tech"] input[type=range]::-webkit-slider-thumb:hover {
       box-shadow: none;
     }
-    :root:not([data-ui="classic"]) input[type=range]::-moz-range-thumb {
+    :root[data-ui="tech"] input[type=range]::-moz-range-thumb {
       border-radius: 2px;
       background: var(--accent);
       box-shadow: none;
     }
-    :root:not([data-ui="classic"]) .perspective-tier-badge {
+    :root[data-ui="tech"] .perspective-tier-badge {
       border-radius: 2px;
       border-color: var(--accent-line);
       background: var(--accent-soft);
       color: var(--accent);
       font-family: var(--font-mono);
     }
-    :root:not([data-ui="classic"]) .physics-action-btn {
+    :root[data-ui="tech"] .physics-action-btn {
       border-radius: 2px;
       border-color: var(--line);
       background: var(--bg);
       color: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) .physics-action-btn:hover:not(:disabled) {
+    :root[data-ui="tech"] .physics-action-btn:hover:not(:disabled) {
       border-color: var(--line-strong);
       background: var(--surface-hover);
       color: var(--ink);
     }
-    :root:not([data-ui="classic"]) .physics-action-btn.is-running,
-    :root:not([data-ui="classic"]) .physics-action-btn.is-timeline-active {
+    :root[data-ui="tech"] .physics-action-btn.is-running,
+    :root[data-ui="tech"] .physics-action-btn.is-timeline-active {
       border-color: var(--accent);
       background: var(--accent-soft);
       color: var(--accent);
     }
-    :root:not([data-ui="classic"]) .physics-action-btn:disabled {
+    :root[data-ui="tech"] .physics-action-btn:disabled {
       opacity: 0.4;
       border-color: var(--line);
       background: var(--bg);
       color: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) .timeline-ctrl-btn {
+    :root[data-ui="tech"] .timeline-ctrl-btn {
       color: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) .timeline-ctrl-btn:hover:not(:disabled) {
+    :root[data-ui="tech"] .timeline-ctrl-btn:hover:not(:disabled) {
       color: var(--accent);
     }
-    :root:not([data-ui="classic"]) .filter-mode-tabs,
-    :root:not([data-ui="classic"]) .filter-degree-section {
+    :root[data-ui="tech"] .filter-mode-tabs,
+    :root[data-ui="tech"] .filter-degree-section {
       border-bottom-color: var(--line);
     }
-    :root:not([data-ui="classic"]) .filter-subtitle,
-    :root:not([data-ui="classic"]) .filter-degree-hint,
-    :root:not([data-ui="classic"]) .filter-empty {
+    :root[data-ui="tech"] .filter-subtitle,
+    :root[data-ui="tech"] .filter-degree-hint,
+    :root[data-ui="tech"] .filter-empty {
       color: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) .filter-depth-summary:hover {
+    :root[data-ui="tech"] .filter-depth-summary:hover {
       background: var(--surface-hover);
     }
-    :root:not([data-ui="classic"]) .filter-depth-summary::after,
-    :root:not([data-ui="classic"]) .filter-depth-summary-label {
+    :root[data-ui="tech"] .filter-depth-summary::after,
+    :root[data-ui="tech"] .filter-depth-summary-label {
       color: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) .filter-depth-summary-current {
+    :root[data-ui="tech"] .filter-depth-summary-current {
       color: var(--ink);
     }
-    :root:not([data-ui="classic"]) .filter-recency-mode-btn {
+    :root[data-ui="tech"] .filter-recency-mode-btn {
       border-radius: 2px;
       border-color: var(--line);
       background: var(--bg);
       color: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) .filter-recency-mode-btn:hover {
+    :root[data-ui="tech"] .filter-recency-mode-btn:hover {
       border-color: var(--line-strong);
       background: var(--surface-hover);
       color: var(--ink);
     }
-    :root:not([data-ui="classic"]) .filter-recency-mode-btn.is-active {
+    :root[data-ui="tech"] .filter-recency-mode-btn.is-active {
       background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent);
     }
-    :root:not([data-ui="classic"]) .filter-item {
+    :root[data-ui="tech"] .filter-item {
       color: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) .filter-item:hover {
+    :root[data-ui="tech"] .filter-item:hover {
       background: var(--surface-hover);
       color: var(--ink);
     }
-    :root:not([data-ui="classic"]) .filter-footer {
+    :root[data-ui="tech"] .filter-footer {
       border-top-color: var(--line);
       background: var(--surface);
     }
-    :root:not([data-ui="classic"]) .filter-clear {
+    :root[data-ui="tech"] .filter-clear {
       border-radius: 2px;
       border-color: var(--line);
       background: var(--bg);
       color: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) .filter-clear:hover {
+    :root[data-ui="tech"] .filter-clear:hover {
       border-color: var(--line-strong);
       background: var(--surface-hover);
       color: var(--ink);
     }
-    :root:not([data-ui="classic"]) .filter-scroll-chrome {
+    :root[data-ui="tech"] .filter-scroll-chrome {
       border-radius: 0;
       background: var(--line);
     }
-    :root:not([data-ui="classic"]) .filter-scroll-thumb {
+    :root[data-ui="tech"] .filter-scroll-thumb {
       border-radius: 0;
       background: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) .filter-resize-e:hover,
-    :root:not([data-ui="classic"]) .filter-resize-e:active,
-    :root:not([data-ui="classic"]) .filter-resize-s:hover,
-    :root:not([data-ui="classic"]) .filter-resize-s:active {
+    :root[data-ui="tech"] .filter-resize-e:hover,
+    :root[data-ui="tech"] .filter-resize-e:active,
+    :root[data-ui="tech"] .filter-resize-s:hover,
+    :root[data-ui="tech"] .filter-resize-s:active {
       background-color: var(--accent-soft);
     }
-    :root:not([data-ui="classic"]) .filter-resize-se::before {
+    :root[data-ui="tech"] .filter-resize-se::before {
       border-bottom-right-radius: 0;
       border-color: var(--accent-line);
     }
-    :root:not([data-ui="classic"]) .filter-resize-se:hover::before,
-    :root:not([data-ui="classic"]) .filter-resize-se:active::before {
+    :root[data-ui="tech"] .filter-resize-se:hover::before,
+    :root[data-ui="tech"] .filter-resize-se:active::before {
       border-color: var(--accent);
     }
-    :root:not([data-ui="classic"]) .depth-intro-hub-tag {
+    :root[data-ui="tech"] .depth-intro-hub-tag {
       border-radius: 2px;
       border: 1px solid var(--accent-line);
       background: var(--accent-soft);
       color: var(--accent);
       font-family: var(--font-mono);
     }
-    :root:not([data-ui="classic"]) .depth-intro-text,
-    :root:not([data-ui="classic"]) .depth-intro-steps {
+    :root[data-ui="tech"] .depth-intro-text,
+    :root[data-ui="tech"] .depth-intro-steps {
       color: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) .depth-intro-step-label b {
+    :root[data-ui="tech"] .depth-intro-step-label b {
       color: var(--accent);
     }
-    :root:not([data-ui="classic"]) .depth-intro-step-btn {
+    :root[data-ui="tech"] .depth-intro-step-btn {
       border-radius: 2px;
       border-color: var(--accent-line);
       background: var(--accent-soft);
       color: var(--accent);
     }
-    :root:not([data-ui="classic"]) .depth-intro-step-btn:hover:not(:disabled) {
+    :root[data-ui="tech"] .depth-intro-step-btn:hover:not(:disabled) {
       border-color: var(--accent);
       background: var(--accent);
       color: var(--on-accent);
     }
-    :root:not([data-ui="classic"]) .tt-type,
-    :root:not([data-ui="classic"]) #graph-sidebar .tt-type,
-    :root:not([data-ui="classic"]) .tt-community {
+    :root[data-ui="tech"] .tt-type,
+    :root[data-ui="tech"] #graph-sidebar .tt-type,
+    :root[data-ui="tech"] .tt-community {
       border-radius: 2px;
       font-family: var(--font-mono);
     }
-    :root:not([data-ui="classic"]) .tt-community {
+    :root[data-ui="tech"] .tt-community {
       color: var(--ink);
     }
-    :root:not([data-ui="classic"]) #graph-tooltip.tt-pinned {
+    :root[data-ui="tech"] #graph-tooltip.tt-pinned {
       border-color: var(--accent-line);
       box-shadow: none;
     }
-    :root:not([data-ui="classic"]) .legend-row {
+    :root[data-ui="tech"] .legend-row {
       border-radius: 2px;
       color: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) .legend-row:hover {
+    :root[data-ui="tech"] .legend-row:hover {
       background: var(--surface-hover);
       color: var(--ink);
     }
-    :root:not([data-ui="classic"]) .legend-row.active {
+    :root[data-ui="tech"] .legend-row.active {
       background: var(--accent-soft);
       color: var(--accent);
     }
-    :root:not([data-ui="classic"]) #graph-legend::-webkit-scrollbar-thumb {
+    :root[data-ui="tech"] #graph-legend::-webkit-scrollbar-thumb {
       border-radius: 0;
       background: var(--line-strong);
     }
-    :root:not([data-ui="classic"]) #graph-sidebar {
+    :root[data-ui="tech"] #graph-sidebar {
       background: var(--bg);
       border-left: 1px solid var(--line);
     }
-    :root:not([data-ui="classic"]) #graph-sidebar .sb-header {
+    :root[data-ui="tech"] #graph-sidebar .sb-header {
       border-bottom-color: var(--line);
     }
-    :root:not([data-ui="classic"]) .sb-title,
-    :root:not([data-ui="classic"]) .tt-title,
-    :root:not([data-ui="classic"]) .graph-loading-title {
+    :root[data-ui="tech"] .sb-title,
+    :root[data-ui="tech"] .tt-title,
+    :root[data-ui="tech"] .graph-loading-title {
       color: var(--ink);
     }
-    :root:not([data-ui="classic"]) .sb-summary,
-    :root:not([data-ui="classic"]) .tt-summary {
+    :root[data-ui="tech"] .sb-summary,
+    :root[data-ui="tech"] .tt-summary {
       color: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) .sb-related-list li a,
-    :root:not([data-ui="classic"]) .sb-open-link,
-    :root:not([data-ui="classic"]) .tt-link,
-    :root:not([data-ui="classic"]) .depth-intro-badge,
-    :root:not([data-ui="classic"]) .depth-intro-link {
+    :root[data-ui="tech"] .sb-related-list li a,
+    :root[data-ui="tech"] .sb-open-link,
+    :root[data-ui="tech"] .tt-link,
+    :root[data-ui="tech"] .depth-intro-badge,
+    :root[data-ui="tech"] .depth-intro-link {
       color: var(--accent);
     }
-    :root:not([data-ui="classic"]) .sb-related-list li a {
+    :root[data-ui="tech"] .sb-related-list li a {
       border-radius: 2px;
     }
-    :root:not([data-ui="classic"]) .sb-related-list li a:hover {
+    :root[data-ui="tech"] .sb-related-list li a:hover {
       background: var(--accent-soft);
       color: var(--accent);
     }
-    :root:not([data-ui="classic"]) .sb-open-link {
+    :root[data-ui="tech"] .sb-open-link {
       border-color: var(--accent-line);
     }
-    :root:not([data-ui="classic"]) .sb-open-link:hover {
+    :root[data-ui="tech"] .sb-open-link:hover {
       background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent);
     }
-    :root:not([data-ui="classic"]) .sb-open-link,
-    :root:not([data-ui="classic"]) .tt-link,
-    :root:not([data-ui="classic"]) .sb-tag {
+    :root[data-ui="tech"] .sb-open-link,
+    :root[data-ui="tech"] .tt-link,
+    :root[data-ui="tech"] .sb-tag {
       border-radius: 2px;
     }
-    :root:not([data-ui="classic"]) .sb-tag {
+    :root[data-ui="tech"] .sb-tag {
       border: 1px solid var(--line);
       background: var(--bg-alt);
       color: var(--ink-muted);
       font-family: var(--font-mono);
     }
-    :root:not([data-ui="classic"]) .graph-loading-bar {
+    :root[data-ui="tech"] .graph-loading-bar {
       border-radius: 0;
       background: var(--line);
     }
-    :root:not([data-ui="classic"]) .graph-loading-bar-fill {
+    :root[data-ui="tech"] .graph-loading-bar-fill {
       border-radius: 0;
       background: var(--accent);
     }
-    :root:not([data-ui="classic"]) .graph-loading-spinner {
+    :root[data-ui="tech"] .graph-loading-spinner {
       border-color: var(--line);
       border-top-color: var(--accent);
     }
-    :root:not([data-ui="classic"]) .fab-stack-right .kb-chat-toggle {
+    :root[data-ui="tech"] .fab-stack-right .kb-chat-toggle {
       border-radius: 2px;
       background: var(--surface);
       border: 1px solid var(--line);
       color: var(--ink-muted);
       box-shadow: none;
     }
-    :root:not([data-ui="classic"]) .fab-stack-right .kb-chat-toggle:hover,
-    :root:not([data-ui="classic"]) .fab-stack-right .kb-chat-toggle:focus-visible {
+    :root[data-ui="tech"] .fab-stack-right .kb-chat-toggle:hover,
+    :root[data-ui="tech"] .fab-stack-right .kb-chat-toggle:focus-visible {
       background: var(--surface-hover);
       border-color: var(--accent);
       color: var(--ink);
       box-shadow: none;
     }
-    :root:not([data-ui="classic"]) .fab-stack-right .kb-chat-toggle[aria-expanded="true"],
-    :root:not([data-ui="classic"]) .fab-stack-right .kb-chat-toggle[aria-expanded="true"]:hover {
+    :root[data-ui="tech"] .fab-stack-right .kb-chat-toggle[aria-expanded="true"],
+    :root[data-ui="tech"] .fab-stack-right .kb-chat-toggle[aria-expanded="true"]:hover {
       background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent);
       box-shadow: none;
     }
-    :root:not([data-ui="classic"]) .toolbar-view-mode {
+    :root[data-ui="tech"] .toolbar-view-mode {
       border-radius: 2px;
       border-color: var(--line);
       background: var(--surface);
     }
-    :root:not([data-ui="classic"]) .toolbar-view-btn {
+    :root[data-ui="tech"] .toolbar-view-btn {
       border-radius: 2px;
       color: var(--ink-muted);
     }
-    :root:not([data-ui="classic"]) .toolbar-view-btn:hover {
+    :root[data-ui="tech"] .toolbar-view-btn:hover {
       color: var(--ink);
       background: var(--surface-hover);
     }
-    :root:not([data-ui="classic"]) .toolbar-view-btn.is-active {
+    :root[data-ui="tech"] .toolbar-view-btn.is-active {
       background: var(--accent-soft);
       color: var(--accent);
     }
-    :root:not([data-ui="classic"]) .graph-terrain-legend {
+    :root[data-ui="tech"] .graph-terrain-legend {
       border-radius: 2px;
       border-color: var(--line);
       background: var(--surface);
       color: var(--ink-muted);
       font-family: var(--font-mono);
     }
-    :root:not([data-ui="classic"]) .sb-metrics {
+    :root[data-ui="tech"] .sb-metrics {
       color: var(--ink-muted);
       font-family: var(--font-mono);
     }
-    :root:not([data-ui="classic"]) .sb-metric-bar {
+    :root[data-ui="tech"] .sb-metric-bar {
       border-radius: 0;
       background: var(--line);
     }
-    :root:not([data-ui="classic"]) .sb-metric-bar > i {
+    :root[data-ui="tech"] .sb-metric-bar > i {
       border-radius: 0;
       background: var(--accent);
     }
@@ -2986,7 +2986,6 @@
       <div class="header-spacer"></div>
       <div class="header-right">
         <a href="https://github.com/ImChong/Robotics_Notebooks" class="github-link" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <button type="button" id="uiStyleToggle" class="version-toggle" aria-pressed="false" aria-label="切换到旧版样式" title="切换到旧版样式">旧版</button>
         <button id="themeToggle" class="theme-toggle" aria-label="切换白天黑夜模式">
           <span class="icon-sun"><svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.6"/><path d="M8 2v1.6M8 12.4V14M2 8h1.6M12.4 8H14M3.8 3.8l1.1 1.1M11.1 11.1l1.1 1.1M12.2 3.8l-1.1 1.1M4.9 11.1l-1.1 1.1"/></svg></span>
           <span class="icon-moon"><svg class="ui-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.8 9.8A5.3 5.3 0 1 1 6.2 3.2a4.3 4.3 0 0 0 6.6 6.6Z"/></svg></span>

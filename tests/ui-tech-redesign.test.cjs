@@ -1,9 +1,8 @@
-// Regression checks for Taste Skill Swiss Engineering default UI + Classic fallback switcher.
+// Regression checks for the site's Swiss engineering design.
 const assert = require('node:assert/strict');
 const { existsSync, readFileSync } = require('node:fs');
 const { resolve } = require('node:path');
 const { test } = require('node:test');
-const vm = require('node:vm');
 const { JSDOM } = require('jsdom');
 
 const DOCS_DIR = resolve(__dirname, '../docs');
@@ -23,10 +22,12 @@ const HEADER_PAGES = [
   '404.html',
 ];
 
-test('all 11 header pages expose #uiStyleToggle, Geist font preloads, and ^⇧L keyboard hint', () => {
+test('all 11 header pages render the current design and expose the theme control', () => {
   for (const page of HEADER_PAGES) {
     const html = readDoc(page);
-    assert.ok(html.includes('id="uiStyleToggle"'), `${page} includes #uiStyleToggle`);
+    assert.match(html, /<html[^>]*\bdata-ui="tech"/, `${page} uses the current design`);
+    assert.doesNotMatch(html, /uiStyleToggle|mobileUiStyleToggle|version-toggle/i, page);
+    assert.ok(html.includes('id="themeToggle"'), `${page} includes #themeToggle`);
     assert.ok(
       html.includes('href="fonts/geist-latin-wght-normal.woff2"'),
       `${page} preloads Geist sans woff2`,
@@ -39,62 +40,40 @@ test('all 11 header pages expose #uiStyleToggle, Geist font preloads, and ^⇧L 
   }
 });
 
-test('theme-init.js defaults to data-ui="tech" and restores classic/light theme-color accurately', () => {
-  const initSrc = readDoc('theme-init.js');
+test('a saved classic preference is ignored while the light/dark theme still persists', () => {
+  const dom = new JSDOM(readDoc('404.html'), {
+    url: 'https://imchong.github.io/Robotics_Notebooks/404.html',
+    runScripts: 'outside-only',
+  });
+  const { window } = dom;
+  const { document, localStorage } = window;
+  const root = document.documentElement;
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  window.matchMedia = () => ({ matches: false });
 
-  function runInit({ theme = null, ui = null } = {}) {
-    const attrs = {};
-    const meta = {
-      content: '',
-      setAttribute(k, v) {
-        if (k === 'content') this.content = String(v);
-      },
-    };
-    const storage = new Map();
-    if (theme) storage.set('robotics-notebooks-theme', theme);
-    if (ui) storage.set('robotics-notebooks-ui', ui);
-    const ctx = vm.createContext({
-      document: {
-        documentElement: {
-          setAttribute(k, v) { attrs[k] = String(v); },
-          getAttribute(k) { return attrs[k] || null; },
-        },
-        querySelector(sel) {
-          return sel === 'meta[name="theme-color"]' ? meta : null;
-        },
-      },
-      localStorage: {
-        getItem(k) { return storage.has(k) ? storage.get(k) : null; },
-      },
-    });
-    vm.runInContext(initSrc, ctx);
-    return { attrs, metaContent: meta.content };
+  function check(theme, color) {
+    assert.equal(root.dataset.ui, 'tech');
+    assert.equal(root.dataset.theme, theme);
+    assert.equal(themeColor.content, color);
   }
 
-  const defaultDark = runInit();
-  assert.equal(defaultDark.attrs['data-theme'], 'dark');
-  assert.equal(defaultDark.attrs['data-ui'], 'tech');
-  assert.equal(defaultDark.metaContent, '#0a0b0d');
-
-  const techLight = runInit({ theme: 'light', ui: 'tech' });
-  assert.equal(techLight.attrs['data-theme'], 'light');
-  assert.equal(techLight.attrs['data-ui'], 'tech');
-  assert.equal(techLight.metaContent, '#f5f4f0');
-
-  const classicDark = runInit({ theme: 'dark', ui: 'classic' });
-  assert.equal(classicDark.attrs['data-theme'], 'dark');
-  assert.equal(classicDark.attrs['data-ui'], 'classic');
-  assert.equal(classicDark.metaContent, '#191919');
-
-  const classicLight = runInit({ theme: 'light', ui: 'classic' });
-  assert.equal(classicLight.attrs['data-theme'], 'light');
-  assert.equal(classicLight.attrs['data-ui'], 'classic');
-  assert.equal(classicLight.metaContent, '#ffffff');
+  const init = readDoc('theme-init.js');
+  window.eval(init);
+  check('dark', '#0a0b0d');
+  localStorage.setItem('robotics-notebooks-ui', 'classic');
+  localStorage.setItem('robotics-notebooks-theme', 'light');
+  window.eval(init);
+  check('light', '#f5f4f0');
+  window.eval(readDoc('main.js'));
+  check('light', '#f5f4f0');
+  document.getElementById('themeToggle').click();
+  check('dark', '#0a0b0d');
+  assert.equal(localStorage.getItem('robotics-notebooks-theme'), 'dark');
+  dom.window.close();
 });
 
-test('index.html embeds #mini-graph-section in the Hero frame and classic mode relocates it above hubs', () => {
+test('index.html embeds #mini-graph-section in the Hero frame', () => {
   const indexHtml = readDoc('index.html');
-  const mainJs = readDoc('main.js');
   const dom = new JSDOM(indexHtml, {
     url: 'https://imchong.github.io/Robotics_Notebooks/index.html',
     runScripts: 'outside-only',
@@ -103,27 +82,10 @@ test('index.html embeds #mini-graph-section in the Hero frame and classic mode r
   const heroFrame = doc.querySelector('#hero .hero-frame');
   const heroPrimary = doc.querySelector('#hero .hero-primary');
   const miniSection = doc.getElementById('mini-graph-section');
-  const hubSection = doc.getElementById('home-hub-section');
-
-  assert.ok(heroFrame && heroPrimary && miniSection && hubSection, 'required hero and hub sections exist');
+  assert.ok(heroFrame && heroPrimary && miniSection, 'required Hero sections exist');
   assert.ok(heroFrame.contains(heroPrimary), 'heroFrame contains heroPrimary');
-  assert.ok(heroFrame.contains(miniSection), 'heroFrame embeds #mini-graph-section in tech mode');
+  assert.ok(heroFrame.contains(miniSection), 'heroFrame embeds #mini-graph-section');
   assert.ok(miniSection.classList.contains('hero-viewport'), '#mini-graph-section carries .hero-viewport');
-
-  const startFn = mainJs.indexOf('  function syncHomeUiLayout(ui)');
-  const endFn = mainJs.indexOf('\n  updateThemeToggle();', startFn);
-  assert.ok(startFn >= 0 && endFn > startFn, 'syncHomeUiLayout function found in docs/main.js');
-  const ctx = vm.createContext({ document: doc });
-  vm.runInContext(`${mainJs.slice(startFn, endFn)}\nglobalThis.syncHomeUiLayout = syncHomeUiLayout;`, ctx);
-
-  ctx.syncHomeUiLayout('classic');
-  assert.equal(heroFrame.contains(miniSection), false, 'classic mode removes #mini-graph-section from Hero');
-  assert.equal(miniSection.nextElementSibling, hubSection, 'classic mode places #mini-graph-section before #home-hub-section');
-  assert.equal(miniSection.classList.contains('hero-viewport'), false);
-
-  ctx.syncHomeUiLayout('tech');
-  assert.equal(heroFrame.contains(miniSection), true, 'switching back to tech restores #mini-graph-section into Hero');
-  assert.equal(miniSection.classList.contains('hero-viewport'), true);
   dom.window.close();
 });
 
@@ -155,15 +117,14 @@ test('latest and hub rows keep .node-health inline-flex on mobile and reset nega
   );
   assert.match(
     bandCss,
-    /:root:not\(\[data-ui="classic"\]\)\s+\.home-latest-row\s*>\s*\.node-health[\s\S]*?:root:not\(\[data-ui="classic"\]\)\s+\.home-hub-row\s*>\s*\.node-health[\s\S]*?margin:\s*0\s*;/,
+    /:root\[data-ui="tech"\]\s+\.home-latest-row\s*>\s*\.node-health[\s\S]*?:root\[data-ui="tech"\]\s+\.home-hub-row\s*>\s*\.node-health[\s\S]*?margin:\s*0\s*;/,
     'Desktop .home-latest-row/.home-hub-row > .node-health resets negative margin to 0',
   );
 });
 
-test('homepage shows five latest nodes and one visible "查看全部更新 →" link in both styles', () => {
+test('homepage shows five latest nodes and one "查看全部更新 →" link', () => {
   const indexHtml = readDoc('index.html');
   const mainJs = readDoc('main.js');
-  const styleCss = readDoc('style.css');
 
   const dom = new JSDOM(indexHtml, {
     url: 'https://imchong.github.io/Robotics_Notebooks/index.html',
@@ -189,36 +150,26 @@ test('homepage shows five latest nodes and one visible "查看全部更新 →" 
 
   const section = window.document.getElementById('home-latest-wiki-section');
   assert.equal(section.querySelectorAll('.home-latest-row').length, 5);
-  assert.equal(section.querySelectorAll('.home-latest-row:not(.classic-only)').length, 5);
   assert.deepEqual(
-    Array.from(section.querySelectorAll('.home-latest-row-summary.tech-only'), (el) => el.textContent),
+    Array.from(section.querySelectorAll('.home-latest-row-summary'), (el) => el.textContent),
     nodes.slice(0, 5).map((node) => node.summary),
   );
   const latestLink = section.querySelector('.home-latest-row-main a');
-  assert.equal(latestLink.querySelector('.tech-only').textContent, '控制方法');
-  assert.equal(latestLink.querySelector('.classic-only').textContent, nodes[0].label);
+  assert.equal(latestLink.textContent, '控制方法');
   assert.equal(latestLink.title, nodes[0].label);
-  const headerLink = section.querySelector('.band-aside.tech-only > a.ledger-link[href="change-log.html"]');
-  const compactMore = section.querySelector('#homeLatestWikiModule .home-latest-more');
-  assert.ok(headerLink, 'tech mode header exposes .ledger-link inside .band-aside.tech-only');
-  assert.ok(compactMore, 'compact module renders .home-latest-more');
-  assert.ok(compactMore.classList.contains('classic-only'), 'compact .home-latest-more carries .classic-only');
-  assert.equal(section.querySelectorAll('a[href="change-log.html"]').length, 2, 'only one tech-only header link and one classic-only footer link exist');
-
-  assert.match(styleCss, /:root:not\(\[data-ui="classic"\]\)\s+\.classic-only\s*\{\s*display:\s*none\s*!important;\s*\}/);
-  assert.match(styleCss, /\[data-ui="classic"\]\s+\.tech-only\s*\{\s*display:\s*none\s*!important;\s*\}/);
-  assert.match(styleCss, /:root:not\(\[data-ui="classic"\]\)\s+\.home-latest-more\s*\{\s*display:\s*none;\s*\}/);
+  const headerLink = section.querySelector('.band-aside > a.ledger-link[href="change-log.html"]');
+  assert.ok(headerLink, 'latest section header exposes the link');
+  assert.equal(section.querySelectorAll('a[href="change-log.html"]').length, 1);
   dom.window.close();
 });
 
-test('clicking mini-graph entry card highlights full-graph buttons twice after border trace and keeps 3D href synced', () => {
+test('opening the mini-graph anchor highlights the full-graph link after the border trace', () => {
   const indexHtml = readDoc('index.html');
   const mainJs = readDoc('main.js');
-  const miniGraphJs = readDoc('mini-graph.js');
   const styleCss = readDoc('style.css');
 
   const dom = new JSDOM(indexHtml, {
-    url: 'https://imchong.github.io/Robotics_Notebooks/index.html',
+    url: 'https://imchong.github.io/Robotics_Notebooks/index.html#mini-graph-section',
     runScripts: 'outside-only',
   });
   const { window } = dom;
@@ -227,8 +178,8 @@ test('clicking mini-graph entry card highlights full-graph buttons twice after b
   const traceVarsEnd = mainJs.indexOf('  function syncHomeLinksScrollbar(', traceVarsStart);
   const traceFnStart = mainJs.indexOf('  function playCardBorderTrace(');
   const traceFnEnd = mainJs.indexOf('  /** 展开 / 收起路线按钮组', traceFnStart);
-  const triggerStart = mainJs.indexOf('  // 入口卡「项目查询 / 知识图谱」');
-  const triggerEnd = mainJs.indexOf('  if (window.location.hash ===', triggerStart);
+  const triggerStart = mainJs.indexOf("  if (window.location.hash === '#home-start-main-route'");
+  const triggerEnd = mainJs.indexOf('  // ── Wiki 全文搜索', triggerStart);
   assert.ok(traceVarsStart >= 0 && traceVarsEnd > traceVarsStart);
   assert.ok(traceFnStart >= 0 && traceFnEnd > traceFnStart);
   assert.ok(triggerStart >= 0 && triggerEnd > triggerStart);
@@ -249,25 +200,13 @@ test('clicking mini-graph entry card highlights full-graph buttons twice after b
   };
 
   window.eval(`
-    var routeToggle = null;
-    var prefersReducedMotion = false;
-    var prefetchWikiSearchIndex = function () {};
-    var focusSearchFromJump = function () {};
     ${mainJs.slice(traceVarsStart, traceVarsEnd)}
     ${mainJs.slice(traceFnStart, traceFnEnd)}
     ${mainJs.slice(triggerStart, triggerEnd)}
-    globalThis.__pulseMiniGraphExpandHint = pulseMiniGraphExpandHint;
   `);
 
   const wrap = window.document.getElementById('mini-graph-wrap');
-  const expandBtn = window.document.getElementById('mini-graph-expand');
   const openBtn = window.document.getElementById('mini-graph-open-btn');
-  const entryCard = window.document.querySelector('a.home-entry-card[data-trace-target="mini-graph-wrap"]');
-  assert.ok(wrap && expandBtn && openBtn && entryCard);
-
-  wrap.scrollIntoView = () => {};
-  window.document.getElementById('mini-graph-section').scrollIntoView = () => {};
-  entryCard.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
 
   const traceSvg = wrap.querySelector('.home-border-trace-svg');
   assert.ok(traceSvg, 'border trace SVG mounts on #mini-graph-wrap');
@@ -276,28 +215,23 @@ test('clicking mini-graph entry card highlights full-graph buttons twice after b
   animEvent.animationName = 'home-border-trace-dash';
   traceRect.dispatchEvent(animEvent);
 
-  assert.equal(expandBtn.classList.contains('is-pulse-hint'), true, 'classic #mini-graph-expand gets .is-pulse-hint');
-  assert.equal(openBtn.classList.contains('is-pulse-hint'), true, 'tech #mini-graph-open-btn gets .is-pulse-hint');
+  assert.equal(openBtn.classList.contains('is-pulse-hint'), true);
 
   const clearTimers = timers.filter((t) => !t.cleared && t.ms === 1800);
-  assert.equal(clearTimers.length, 2, 'both pulse targets schedule 1800ms cleanup');
-  clearTimers.forEach((t) => t.cb());
+  assert.equal(clearTimers.length, 1);
+  clearTimers[0].cb();
   assert.equal(openBtn.classList.contains('is-pulse-hint'), false, '.is-pulse-hint clears after TOGGLE_HINT_MS');
 
-  window.__pulseMiniGraphExpandHint();
-  assert.equal(openBtn.classList.contains('is-pulse-hint'), true, 'hash arrival helper also highlights tech buttons');
-
-  assert.match(styleCss, /:root:not\(\[data-ui="classic"\]\)\s+\.kin-icon-btn\.is-pulse-hint\s*\{[^}]*animation:\s*home-route-toggle-hint\s+0\.85s\s+ease\s+2/);
-  assert.ok(miniGraphJs.includes("document.getElementById('mini-graph-open-btn')"));
+  assert.match(styleCss, /:root\[data-ui="tech"\]\s+\.kin-icon-btn\.is-pulse-hint\s*\{[^}]*animation:\s*home-route-toggle-hint\s+0\.85s\s+ease\s+2/);
 
   dom.window.close();
 });
 
-test('graph view floating panels and controls use unified 2px/0px Swiss radius under tech mode', () => {
+test('graph view floating panels and controls use unified 2px/0px Swiss radius', () => {
   const graphHtml = readDoc('graph.html');
   const styleCss = readDoc('style.css');
 
-  const graphTechStart = graphHtml.indexOf('/* ── Taste Skill 瑞士工程风（默认 tech，classic 回退原样式）── */');
+  const graphTechStart = graphHtml.indexOf('/* ── 瑞士工程风配色与控件── */');
   const graphTechEnd = graphHtml.indexOf('</style>', graphTechStart);
   assert.ok(graphTechStart >= 0 && graphTechEnd > graphTechStart, 'graph.html Swiss tech CSS block exists');
   const graphTechCss = graphHtml.slice(graphTechStart, graphTechEnd);
@@ -381,7 +315,7 @@ test('homepage Hero tech actions follow ordered anchors and translate in English
   assert.equal(title.childNodes[0].nodeValue, '面向人形机器人');
   assert.equal(title.querySelector('br').nextSibling.nodeValue, '从运动控制到');
   assert.equal(title.querySelector('span').textContent, '物理智能');
-  const links = Array.from(doc.querySelectorAll('#hero .hero-actions.tech-only a'));
+  const links = Array.from(doc.querySelectorAll('#hero .hero-actions a'));
 
   assert.equal(links.length, 2, 'Hero keeps two primary actions');
   const nav = [...doc.querySelectorAll('.main-nav a')];

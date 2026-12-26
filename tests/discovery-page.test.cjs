@@ -123,9 +123,9 @@ test('homepage anchors and discovery links preserve mobile navigation, i18n, SW,
 
   for (const [label, doc] of [['index.html', indexDoc], ['discovery.html', discoveryDoc]]) {
     const sheet = doc.getElementById('mobileNavSheet');
+    assert.equal(doc.getElementById('uiStyleToggle'), null, `${label} removes #uiStyleToggle`);
     assert.equal(doc.getElementById('mobileUiStyleToggle'), null, `${label} removes #mobileUiStyleToggle`);
     assert.equal(sheet.textContent.includes('旧版样式'), false, `${label} mobile drawer omits 旧版样式`);
-    assert.equal(doc.querySelector('.header-right .github-link.classic-only')?.textContent.trim(), '发现');
   }
 
   assert.equal(
@@ -151,15 +151,8 @@ test('homepage anchors and discovery links preserve mobile navigation, i18n, SW,
   }
 
   const styleCss = readDoc('style.css');
-  assert.match(styleCss, /:root:not\(\[data-ui="classic"\]\)\s+\.header-start\s*\+\s*\.header-spacer\s*\{\s*display:\s*none;\s*\}/);
-  assert.match(styleCss, /\[data-ui="classic"\]\s+\.header-start\s*\{[\s\S]*?min-width:\s*0;/);
-  assert.match(styleCss, /\[data-ui="classic"\]\s+\.header-start\s*\+\s*\.header-spacer\s*\{\s*display:\s*none;\s*\}/);
+  assert.match(styleCss, /:root\[data-ui="tech"\]\s+\.header-start\s*\+\s*\.header-spacer\s*\{\s*display:\s*none;\s*\}/);
   assert.match(styleCss, /\.discovery-row-anchor\s*\{[\s\S]*?grid-template-columns:\s*34px\s+minmax\(0,\s*1fr\)\s+\d+px\s+\d+px\s+18px;/);
-  assert.equal(
-    /body\.page-home\s+\.header-right\s+\.version-toggle[\s\S]{0,120}display:\s*none/.test(styleCss),
-    false,
-    'style.css keeps #uiStyleToggle visible at <= 480px',
-  );
 });
 
 test('sources load failure displays graceful fallback banner', async () => {
@@ -245,7 +238,7 @@ test('ledger rows, hover/focus detail popover, inline drawer, category filters, 
   assert.equal(storage.get('robotics-home-language'), 'en');
   assert.equal(w.document.documentElement.lang, 'en');
   assert.equal(w.document.getElementById('discovery-sources-heading').textContent, 'Recommended Websites');
-  assert.equal(w.document.getElementById('uiStyleToggle').textContent, 'Classic');
+  assert.equal(w.document.getElementById('themeToggle').getAttribute('aria-label'), 'Toggle light / dark mode');
   assert.deepEqual(
     Array.from(w.document.querySelectorAll('.site-header .main-nav a')).map((a) => a.textContent.trim()),
     ['Gateways', 'Search', 'Latest', 'Hubs', 'Graph', 'Trends', 'Discovery'],

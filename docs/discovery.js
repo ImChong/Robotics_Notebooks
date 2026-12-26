@@ -22,13 +22,8 @@
       nav_graph: '图谱',
       nav_trends: '趋势',
       nav_discovery: '发现',
-      ui_classic: '旧版',
-      ui_modern: '新版',
-      ui_to_classic: '切换到旧版样式',
-      ui_to_modern: '切换到新版样式',
       theme_aria: '切换白天黑夜模式',
       menu_aria: '打开或关闭导航菜单',
-      back_home: '← 返回首页',
       hero_kicker: '[00] ROBOTICS DISCOVERY · 研究发现与推荐网站',
       hero_title: '研究发现',
       hero_subtitle:
@@ -78,13 +73,8 @@
       nav_graph: 'Graph',
       nav_trends: 'Trends',
       nav_discovery: 'Discovery',
-      ui_classic: 'Classic',
-      ui_modern: 'Modern',
-      ui_to_classic: 'Switch to classic UI',
-      ui_to_modern: 'Switch to modern UI',
       theme_aria: 'Toggle light / dark mode',
       menu_aria: 'Open or close navigation menu',
-      back_home: '← Back to Home',
       hero_kicker: '[00] ROBOTICS DISCOVERY · RESOURCE DIRECTORY',
       hero_title: 'Robotics Discovery',
       hero_subtitle:
@@ -173,7 +163,6 @@
 
     var els = {
       langBtn: doc.getElementById('discoveryLanguageToggle'),
-      uiBtn: doc.getElementById('uiStyleToggle'),
       themeBtn: doc.getElementById('themeToggle'),
       menuBtn: doc.getElementById('mobileMenuToggle'),
       telemetry: doc.querySelector('.discovery-telemetry'),
@@ -196,7 +185,6 @@
 
     function applyStaticI18n() {
       var dict = I18N[state.lang] || I18N.zh;
-      var isClassic = doc.documentElement.getAttribute('data-ui') === 'classic';
       doc.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
       doc.title = dict.page_title;
       var descMeta = doc.querySelector('meta[name="description"]');
@@ -211,12 +199,6 @@
       if (els.telemetry) els.telemetry.setAttribute('aria-label', dict.telemetry_aria);
       if (els.categoryTabs) els.categoryTabs.setAttribute('aria-label', dict.filter_aria);
 
-      if (els.uiBtn) {
-        els.uiBtn.textContent = isClassic ? dict.ui_modern : dict.ui_classic;
-        var uiLabel = isClassic ? dict.ui_to_modern : dict.ui_to_classic;
-        els.uiBtn.setAttribute('aria-label', uiLabel);
-        els.uiBtn.setAttribute('title', uiLabel);
-      }
       if (els.themeBtn) {
         els.themeBtn.setAttribute('aria-label', dict.theme_aria);
         els.themeBtn.setAttribute('title', dict.theme_aria);
@@ -457,10 +439,6 @@
         renderAll();
       });
     }
-
-    win.addEventListener('rn:uichange', function () {
-      applyStaticI18n();
-    });
 
     if (els.categoryTabs) {
       els.categoryTabs.addEventListener('click', function (ev) {

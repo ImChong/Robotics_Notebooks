@@ -1,25 +1,13 @@
 (function () {
   const root = document.documentElement;
   const themeToggle = document.getElementById('themeToggle');
-  const uiStyleToggle = document.getElementById('uiStyleToggle');
-  const mobileUiStyleToggle = document.getElementById('mobileUiStyleToggle');
   const key = 'robotics-notebooks-theme';
-  const uiKey = 'robotics-notebooks-ui';
-  const THEME_COLOR_MAP = {
-    tech: { dark: '#0a0b0d', light: '#f5f4f0' },
-    classic: { dark: '#191919', light: '#ffffff' }
-  };
-
-  function currentUiMode() {
-    return root.getAttribute('data-ui') === 'classic' ? 'classic' : 'tech';
-  }
 
   function syncThemeMeta() {
-    const theme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-    const ui = currentUiMode();
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
-      themeMeta.setAttribute('content', THEME_COLOR_MAP[ui][theme]);
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      themeMeta.setAttribute('content', isDark ? '#0a0b0d' : '#f5f4f0');
     }
   }
 
@@ -27,8 +15,6 @@
   const dark = saved ? saved === 'dark' : true;
   root.setAttribute('data-theme', dark ? 'dark' : 'light');
 
-  const savedUi = localStorage.getItem(uiKey);
-  root.setAttribute('data-ui', savedUi === 'classic' ? 'classic' : 'tech');
   syncThemeMeta();
 
   function nowMs() {
@@ -64,42 +50,7 @@
     themeToggle.setAttribute('aria-label', isDark ? '切换到白天模式' : '切换到黑夜模式');
   }
 
-  function updateUiStyleToggles() {
-    const isClassic = currentUiMode() === 'classic';
-    if (uiStyleToggle) {
-      uiStyleToggle.textContent = isClassic ? '新版' : '旧版';
-      uiStyleToggle.setAttribute('aria-pressed', isClassic ? 'true' : 'false');
-      uiStyleToggle.setAttribute('title', isClassic ? '切换到新版样式' : '切换到旧版样式');
-      uiStyleToggle.setAttribute('aria-label', isClassic ? '切换到新版样式' : '切换到旧版样式');
-    }
-    if (mobileUiStyleToggle) {
-      const labelEl = mobileUiStyleToggle.querySelector('[data-nav-label]') || mobileUiStyleToggle;
-      labelEl.textContent = isClassic ? '新版样式' : '旧版样式';
-      mobileUiStyleToggle.setAttribute('aria-pressed', isClassic ? 'true' : 'false');
-    }
-  }
-
-  function syncHomeUiLayout(ui) {
-    const miniSection = document.getElementById('mini-graph-section');
-    const heroFrame = document.querySelector('#hero .hero-frame');
-    const homeHubSection = document.getElementById('home-hub-section');
-    if (!miniSection || !heroFrame || !homeHubSection) return;
-    if (ui === 'classic') {
-      miniSection.classList.remove('hero-viewport');
-      if (miniSection.parentNode !== homeHubSection.parentNode || miniSection.nextElementSibling !== homeHubSection) {
-        homeHubSection.parentNode.insertBefore(miniSection, homeHubSection);
-      }
-    } else {
-      miniSection.classList.add('hero-viewport');
-      if (miniSection.parentNode !== heroFrame) {
-        heroFrame.appendChild(miniSection);
-      }
-    }
-  }
-
   updateThemeToggle();
-  updateUiStyleToggles();
-  syncHomeUiLayout(currentUiMode());
 
   function runWithViewTransition(anchorEl, mutator) {
     let reduceMotion = false;
@@ -147,36 +98,9 @@
     rerenderActiveMermaid();
   }
 
-  function toggleUiStyle() {
-    const nextUi = currentUiMode() === 'classic' ? 'tech' : 'classic';
-    root.setAttribute('data-ui', nextUi);
-    localStorage.setItem(uiKey, nextUi);
-    syncThemeMeta();
-    updateUiStyleToggles();
-    syncHomeUiLayout(nextUi);
-    rerenderActiveMermaid();
-    if (typeof window.__rnRefreshHomeNavFab === 'function') {
-      window.__rnRefreshHomeNavFab();
-    }
-    window.dispatchEvent(new CustomEvent('rn:uichange', { detail: { ui: nextUi } }));
-    window.dispatchEvent(new Event('resize'));
-  }
-
   if (themeToggle) {
     themeToggle.addEventListener('click', function () {
       runWithViewTransition(themeToggle, toggleTheme);
-    });
-  }
-
-  if (uiStyleToggle) {
-    uiStyleToggle.addEventListener('click', function () {
-      runWithViewTransition(uiStyleToggle, toggleUiStyle);
-    });
-  }
-
-  if (mobileUiStyleToggle) {
-    mobileUiStyleToggle.addEventListener('click', function () {
-      toggleUiStyle();
     });
   }
 
@@ -187,7 +111,7 @@
     }
   });
 
-  // ── 移动端全屏导航抽屉（首页 tech 模式） ──
+  // ── 移动端全屏导航抽屉 ──
   (function setupMobileNavSheet() {
     const toggle = document.getElementById('mobileMenuToggle');
     const sheet = document.getElementById('mobileNavSheet');
@@ -204,18 +128,17 @@
     let measuringRaf = 0;
     let measuringUsesTimeout = false;
 
-    // 窄屏将样式与语言按钮移入抽屉，保留原控件的状态和监听器。
+    // 窄屏将语言按钮移入抽屉，保留原控件的状态和监听器。
     const tools = document.getElementById('homeMobileTools');
-    if (tools && headerRight && window.matchMedia) {
+    const language = document.getElementById('homeLanguageToggle');
+    if (tools && language && themeToggle && window.matchMedia) {
       const phone = window.matchMedia('(max-width: 639px)');
-      const language = document.getElementById('homeLanguageToggle');
-      const moveTools = function () {
-        if (phone.matches && root.dataset.ui !== 'classic') tools.append(uiStyleToggle, language);
-        else if (tools.childElementCount) themeToggle.before(uiStyleToggle, language);
+      const moveLanguage = function () {
+        if (phone.matches) tools.append(language);
+        else if (language.parentElement === tools) themeToggle.before(language);
       };
-      moveTools();
-      phone.addEventListener?.('change', moveTools);
-      window.addEventListener('rn:uichange', moveTools);
+      moveLanguage();
+      phone.addEventListener?.('change', moveLanguage);
     }
 
     function syncMenuIcon(isOpen) {
@@ -262,11 +185,6 @@
 
     function syncNavOverflow(forceMeasure) {
       if (!header || !headerInner || !headerStart || !mainNav || !headerRight) return;
-      if (document.documentElement.getAttribute('data-ui') === 'classic') {
-        header.classList.remove('is-nav-collapsed', 'is-nav-measuring');
-        lastCollapsedWidth = 0;
-        return;
-      }
       if (!forceMeasure && header.classList.contains('is-nav-collapsed') && headerInner.clientWidth <= lastCollapsedWidth) {
         return;
       }
@@ -332,7 +250,7 @@
       const attrObserver = new window.MutationObserver(function () {
         syncNavOverflow(true);
       });
-      attrObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-ui'] });
+      attrObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
       if (headerRight) {
         const rightObserver = new window.MutationObserver(function () {
@@ -348,11 +266,6 @@
         navObserver.observe(mainNav, { childList: true, subtree: true, characterData: true });
       }
     }
-
-    window.addEventListener('rn:uichange', function (ev) {
-      if (ev && ev.detail && ev.detail.ui === 'classic') closeSheet();
-      syncNavOverflow(true);
-    });
 
     if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
       document.fonts.ready.then(function () {
@@ -1765,7 +1678,7 @@
     );
   }
 
-  // 双语长标题只提取已有中文标题，保留原文供悬停和旧版使用。
+  // 双语长标题只提取已有中文标题，保留原文供悬停查看。
   function homeLatestTitle(label) {
     var parts = label.split(' | ');
     if (parts.length === 2 && /[\u4e00-\u9fff]/.test(parts[0]) && !/[\u4e00-\u9fff]/.test(parts[1])) {
@@ -1781,7 +1694,7 @@
     mount.classList.remove('data-loading');
     var items = homeLatestItemsOf(homeStats);
 
-    // 首页两种样式共用最近五条新增，新版额外展示首句摘要。
+    // 首页展示最近五条新增及首句摘要。
     // 完整时间线与活跃度热力图迁至 change-log.html（可点「显示维护节点」）
     if (mount.hasAttribute('data-compact')) {
       var compactItems = collectHomeCompactAddedNodes(items, wikiActivity, 5);
@@ -1809,17 +1722,13 @@
           '<span class="home-latest-row-main"><a href="' +
           escapeHtml(latestNodeHref(rowMeta)) +
           '" title="' + escapeHtml(fullTitle) + '">' +
-          (title === fullTitle ? escapeHtml(title) :
-            '<span class="tech-only">' + escapeHtml(title) + '</span>' +
-            '<span class="classic-only">' + escapeHtml(fullTitle) + '</span>') +
+          escapeHtml(title) +
           renderUpdatesItemRepoStar(rowMeta) + '</a>' +
           renderUpdatesItemCommunityCat(rowMeta) +
-          (summary ? '<span class="home-latest-row-summary tech-only">' + escapeHtml(summary) + '</span>' : '') +
+          (summary ? '<span class="home-latest-row-summary">' + escapeHtml(summary) + '</span>' : '') +
           '</span></li>';
       }
-      mount.innerHTML =
-        '<ul class="home-latest-list">' + compactRows + '</ul>' +
-        '<p class="home-latest-more classic-only"><a href="change-log.html">查看全部更新 →</a></p>';
+      mount.innerHTML = '<ul class="home-latest-list">' + compactRows + '</ul>';
       return;
     }
 
@@ -2901,68 +2810,34 @@
   function getMermaidThemeVariables(isDark, fontSizePx) {
     var size = Math.max(11, Math.round(fontSizePx || getMermaidFontSizePx()));
     var fontSize = String(size) + 'px';
-    var isClassic = document.documentElement.getAttribute('data-ui') === 'classic';
-    if (!isClassic) {
-      var techLightThemeVars = {
-        primaryColor: '#ffffff',
-        primaryTextColor: '#111214',
-        primaryBorderColor: '#1947c2',
-        lineColor: '#595b61',
-        secondaryColor: '#eceae4',
-        tertiaryColor: '#f5f4f0',
-        mainBkg: '#ffffff',
-        nodeBorder: '#1947c2',
-        clusterBkg: '#eceae4',
-        clusterBorder: 'rgba(17, 18, 20, 0.24)',
-        edgeLabelBackground: '#f5f4f0',
-        titleColor: '#111214',
-        fontSize: fontSize
-      };
-      var techDarkThemeVars = {
-        primaryColor: '#111317',
-        primaryTextColor: '#efeff1',
-        primaryBorderColor: '#5ca4ff',
-        lineColor: '#8f949e',
-        secondaryColor: '#0f1115',
-        tertiaryColor: '#0a0b0d',
-        mainBkg: '#111317',
-        nodeBorder: '#5ca4ff',
-        clusterBkg: '#0f1115',
-        clusterBorder: 'rgba(239, 239, 241, 0.24)',
-        edgeLabelBackground: '#0a0b0d',
-        titleColor: '#efeff1',
-        fontSize: fontSize
-      };
-      return isDark ? techDarkThemeVars : techLightThemeVars;
-    }
     var lightThemeVars = {
-      primaryColor: '#eaf1fb',
-      primaryTextColor: '#37352f',
-      primaryBorderColor: '#7ea9e8',
-      lineColor: '#787774',
-      secondaryColor: '#f4f8fd',
-      tertiaryColor: '#ffffff',
-      mainBkg: '#eaf1fb',
-      nodeBorder: '#7ea9e8',
-      clusterBkg: '#f4f8fd',
-      clusterBorder: '#7ea9e8',
-      edgeLabelBackground: '#ffffff',
-      titleColor: '#37352f',
+      primaryColor: '#ffffff',
+      primaryTextColor: '#111214',
+      primaryBorderColor: '#1947c2',
+      lineColor: '#595b61',
+      secondaryColor: '#eceae4',
+      tertiaryColor: '#f5f4f0',
+      mainBkg: '#ffffff',
+      nodeBorder: '#1947c2',
+      clusterBkg: '#eceae4',
+      clusterBorder: 'rgba(17, 18, 20, 0.24)',
+      edgeLabelBackground: '#f5f4f0',
+      titleColor: '#111214',
       fontSize: fontSize
     };
     var darkThemeVars = {
-      primaryColor: '#191919',
-      primaryTextColor: '#e8e8e4',
-      primaryBorderColor: '#e8e8e4',
-      lineColor: '#9b9a97',
-      secondaryColor: '#222222',
-      tertiaryColor: '#191919',
-      mainBkg: '#191919',
-      nodeBorder: '#e8e8e4',
-      clusterBkg: '#222222',
-      clusterBorder: '#e8e8e4',
-      edgeLabelBackground: '#191919',
-      titleColor: '#e8e8e4',
+      primaryColor: '#111317',
+      primaryTextColor: '#efeff1',
+      primaryBorderColor: '#5ca4ff',
+      lineColor: '#8f949e',
+      secondaryColor: '#0f1115',
+      tertiaryColor: '#0a0b0d',
+      mainBkg: '#111317',
+      nodeBorder: '#5ca4ff',
+      clusterBkg: '#0f1115',
+      clusterBorder: 'rgba(239, 239, 241, 0.24)',
+      edgeLabelBackground: '#0a0b0d',
+      titleColor: '#efeff1',
       fontSize: fontSize
     };
     return isDark ? darkThemeVars : lightThemeVars;
@@ -3218,7 +3093,6 @@
       if (document.fonts) await document.fonts.ready;
       var root = document.documentElement;
       var theme = root.getAttribute('data-theme');
-      var ui = root.getAttribute('data-ui');
       initializeMermaidRenderer(fontSizePx);
       nodes.forEach(function (node, index) {
         node.textContent = sources[index];
@@ -3228,7 +3102,7 @@
       for (var i = 0; i < nodes.length; i++) {
         await fitMermaidDiagram(nodes[i], sources[i]);
       }
-      if (theme !== root.getAttribute('data-theme') || ui !== root.getAttribute('data-ui')) return run();
+      if (theme !== root.getAttribute('data-theme')) return run();
     }
     var needsKatexStyles = typeof window.MathMLElement === 'undefined' && sources.some(function (source) {
       return /\$\$.+?\$\$/.test(source);
@@ -9056,7 +8930,7 @@
       });
   }
 
-  // ── 首页路线预览：新版按技术领域和地区，旧版按时间 ──────
+  // ── 首页路线预览：按技术领域和地区分组 ──────
   function setUntilFoundHidden(el, hide) {
     if (!el) return;
     if (hide) {
@@ -9189,7 +9063,6 @@
     links._sbRaf = window.requestAnimationFrame(flushScrollbar);
   }
 
-  // 每条路线只有一个真实链接。切换旧版时恢复原有的年代顺序和全局预览。
   var researchGroups = [
     ['control', '硬件与控制', 'motor'],
     ['learning', '策略学习', 'graduation'],
@@ -9203,14 +9076,13 @@
     if (!links) return;
     var items = Array.from(links.querySelectorAll('a'));
     var research = links === routeLinks;
-    var years = new Map();
     var buckets = new Map(groups.map(function (group) { return [group[0], []]; }));
     items.forEach(function (link) {
       if (link.dataset.foundedYear) {
         var year = document.createElement('span');
         year.className = 'org-year';
         year.textContent = link.dataset.foundedYear;
-        years.set(link, year);
+        link.appendChild(year);
       }
       var key = link.dataset.group;
       if (!buckets.has(key)) {
@@ -9245,21 +9117,10 @@
       section.append(heading, list);
       sections.push({ section: section, list: list, size: size, items: children });
     });
-    function regroup() {
-      var grouped = document.documentElement.dataset.ui === 'tech';
-      links.classList.toggle('is-grouped', grouped);
-      if (grouped) {
-        years.forEach(function (year, link) { link.appendChild(year); });
-        sections.forEach(function (group) { group.list.append(...group.items); });
-        links.replaceChildren(...sections.map(function (group) { return group.section; }));
-        document.dispatchEvent(new CustomEvent('rn:i18n-refresh', { detail: links }));
-      } else {
-        years.forEach(function (year) { year.remove(); });
-        links.replaceChildren(...items);
-      }
-    }
-    regroup();
-    window.addEventListener('rn:uichange', regroup);
+    links.classList.add('is-grouped');
+    sections.forEach(function (group) { group.list.append(...group.items); });
+    links.replaceChildren(...sections.map(function (group) { return group.section; }));
+    document.dispatchEvent(new CustomEvent('rn:i18n-refresh', { detail: links }));
     return function (expanded, attribute, filter) {
       var mobile = homePreviewMedia && homePreviewMedia.matches;
       var count = research ? (mobile ? 2 : 3) : (mobile ? 3 : 5);
@@ -9315,7 +9176,6 @@
       note.style.top = (above > 72 ? above : rect.bottom + 8) + 'px';
     }
     document.addEventListener('rn:home-language-change', closeRouteNote);
-    window.addEventListener('rn:uichange', closeRouteNote);
     routeLinks.addEventListener('pointerover', openRouteNote);
     routeLinks.addEventListener('pointerout', function (event) {
       if (activeRoute && !activeRoute.contains(event.relatedTarget)) closeRouteNote();
@@ -9357,24 +9217,14 @@
     }
     links.hidden = matched === 0;
     if (toggle) toggle.hidden = true;
-    if (links.classList.contains('is-grouped')) groupPreviews.get(links)(false, null, true);
+    groupPreviews.get(links)(false, null, true);
     if (emptyEl) emptyEl.hidden = matched > 0;
     syncHomeLinksScrollbar(links);
     return true;
   }
 
-  function syncHomePreviewItems(links, attribute, expanded, latest) {
-    var items = links.querySelectorAll('a');
-    if (links.classList.contains('is-grouped')) {
-      groupPreviews.get(links)(expanded, attribute, false);
-      return links.querySelectorAll('[' + attribute + ']');
-    }
-    var count = homePreviewMedia && homePreviewMedia.matches ? 4 : 8;
-    for (var pi = 0; pi < items.length; pi++) {
-      var extra = latest ? pi < items.length - count : pi >= count;
-      items[pi].toggleAttribute(attribute, extra);
-      setUntilFoundHidden(items[pi], extra && !expanded);
-    }
+  function syncHomePreviewItems(links, attribute, expanded) {
+    groupPreviews.get(links)(expanded, attribute, false);
     return links.querySelectorAll('[' + attribute + ']');
   }
 
@@ -9382,7 +9232,7 @@
     if (!routeToggle || !routeLinks) return;
     routeToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     if (applyHomeLinksFilter(routeLinks, routeToggle, routeSearchEmpty, routeSearch && routeSearch.value)) return;
-    var extras = syncHomePreviewItems(routeLinks, 'data-route-extra', expanded, true);
+    var extras = syncHomePreviewItems(routeLinks, 'data-route-extra', expanded);
     routeToggle.hidden = extras.length === 0;
     routeToggle.textContent = expanded ? '收起纵深路线 ↑' : '展开全部 ' + routeLinks.querySelectorAll('a').length + ' 条纵深路线 ↓';
     if (routeLinks) {
@@ -9525,8 +9375,7 @@
     pulseHintElement(document.getElementById('homeCompanyToggle'));
   }
 
-  function pulseMiniGraphExpandHint() {
-    pulseHintElement(document.getElementById('mini-graph-expand'));
+  function pulseFullGraphLink() {
     pulseHintElement(document.getElementById('mini-graph-open-btn'));
   }
 
@@ -9671,7 +9520,7 @@
     if (!companyToggle || !companyLinks) return;
     companyToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     if (applyHomeLinksFilter(companyLinks, companyToggle, companySearchEmpty, orgSearchValue('company'))) return;
-    var extras = syncHomePreviewItems(companyLinks, 'data-company-extra', expanded, false);
+    var extras = syncHomePreviewItems(companyLinks, 'data-company-extra', expanded);
     companyToggle.hidden = extras.length === 0;
     companyLinks.classList.toggle('is-expanded', expanded);
     syncHomeLinksScrollbar(companyLinks);
@@ -9687,7 +9536,7 @@
     if (!labToggle || !labLinks) return;
     labToggle.setAttribute('aria-expanded', String(expanded));
     if (applyHomeLinksFilter(labLinks, labToggle, labSearchEmpty, orgSearchValue('lab'))) return;
-    var extras = syncHomePreviewItems(labLinks, 'data-lab-extra', expanded, false);
+    var extras = syncHomePreviewItems(labLinks, 'data-lab-extra', expanded);
     labToggle.hidden = extras.length === 0;
     labLinks.classList.toggle('is-expanded', expanded);
     syncHomeLinksScrollbar(labLinks);
@@ -9779,7 +9628,6 @@
       list.set(linked ? expanded : isHomeListExpanded(list));
     });
   }
-  if (routeLinks) window.addEventListener('rn:uichange', refreshHomeRoutePreviews);
   if (homePreviewMedia && (routeLinks || companyLinks || labLinks)) {
     if (typeof homePreviewMedia.addEventListener === 'function') {
       homePreviewMedia.addEventListener('change', refreshHomeRoutePreviews);
@@ -9813,68 +9661,6 @@
         spotCard.style.setProperty('--spot-y', (spotY - rect.top) + 'px');
       });
     });
-  }
-
-  // ── 点阵随指针点亮（全站，样式见 style.css「点阵随指针点亮」）：
-  //    body 底纹由固定小层 .dot-glow 跟随指针；自带点阵的 .dot-glow-host 容器写入指针相对容器的坐标。
-  //    图谱页（#graph-wrap）不启用：指针在画布上探索节点，点亮会干扰 ──
-  if (finePointer && !prefersReducedMotion && !document.getElementById('graph-wrap')) {
-    var DOT_GLOW_RADIUS = 170; // 与 .dot-glow 宽高的一半、遮罩半径一致
-    var dotGlow = document.createElement('div');
-    dotGlow.className = 'dot-glow';
-    dotGlow.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(dotGlow);
-    var dotGlowHosts = document.querySelectorAll('.dot-glow-host');
-    var glowX = 0;
-    var glowY = 0;
-    var glowActive = false;
-    var glowRaf = 0;
-    var renderDotGlow = function () {
-      glowRaf = 0;
-      var isClassicUi = document.documentElement.getAttribute('data-ui') === 'classic';
-      var activeNow = glowActive && isClassicUi;
-      dotGlow.classList.toggle('is-active', activeNow);
-      if (activeNow) {
-        var left = glowX - DOT_GLOW_RADIUS;
-        var top = glowY - DOT_GLOW_RADIUS;
-        dotGlow.style.transform = 'translate(' + left + 'px, ' + top + 'px)';
-        // body 底纹从文档原点平铺：换算成相对本层左上角的偏移，滚动后点位仍重合
-        dotGlow.style.backgroundPosition = (-left - window.scrollX) + 'px ' + (-top - window.scrollY) + 'px';
-      }
-      for (var hi = 0; hi < dotGlowHosts.length; hi++) {
-        var host = dotGlowHosts[hi];
-        var rect = host.getBoundingClientRect();
-        // 指针在容器外但光圈仍会覆盖容器边缘时也点亮，避免贴边处光圈被截断
-        var near = activeNow &&
-          glowX > rect.left - DOT_GLOW_RADIUS && glowX < rect.right + DOT_GLOW_RADIUS &&
-          glowY > rect.top - DOT_GLOW_RADIUS && glowY < rect.bottom + DOT_GLOW_RADIUS;
-        host.classList.toggle('is-dot-glow', near);
-        if (near) {
-          host.style.setProperty('--glow-x', (glowX - rect.left) + 'px');
-          host.style.setProperty('--glow-y', (glowY - rect.top) + 'px');
-        }
-      }
-    };
-    var scheduleDotGlow = function () {
-      if (!glowRaf) glowRaf = window.requestAnimationFrame(renderDotGlow);
-    };
-    document.addEventListener('pointermove', function (event) {
-      if (event.pointerType === 'touch') return;
-      glowX = event.clientX;
-      glowY = event.clientY;
-      // 顶栏是毛玻璃，底纹点阵在其下不可见
-      glowActive = !(event.target.closest && event.target.closest('.site-header'));
-      scheduleDotGlow();
-    }, { passive: true });
-    // 指针移出窗口
-    document.addEventListener('pointerout', function (event) {
-      if (event.relatedTarget) return;
-      glowActive = false;
-      scheduleDotGlow();
-    });
-    window.addEventListener('scroll', function () {
-      if (glowActive) scheduleDotGlow();
-    }, { passive: true });
   }
 
   // ── 滚动入场（全站，图谱页除外）：首屏以下的区块 / 列表行进入视口时淡入上移，同一批依次错开 ──────────
@@ -10028,7 +9814,7 @@
     });
   }
 
-  // 入口卡「项目查询 / 知识图谱」：区块顶对齐（同旧锚点），模块描边特效保持；项目查询额外聚焦搜索框
+  // 「知识检索」和「项目查询」跳到搜索区块，并聚焦搜索框、描边提示。
   var searchInput = document.getElementById('wikiSearchInput');
   var homeTraceTriggers = document.querySelectorAll('[data-trace-target]');
   for (var htti = 0; htti < homeTraceTriggers.length; htti++) {
@@ -10041,7 +9827,6 @@
       // 滚动锚到 href 区块（顶对齐）；描边仍画在 data-trace-target 模块上
       var scrollTarget = (hashId && document.getElementById(hashId)) || target;
       var shouldFocusSearch = trigger.hasAttribute('data-focus-search');
-      var pulseHintId = trigger.getAttribute('data-pulse-hint');
       // 悬停/按下时预取搜索索引，避免 focus 时才开始拉大 JSON 造成卡顿
       if (shouldFocusSearch) {
         var prefetchOnce = function () { prefetchWikiSearchIndex(); };
@@ -10056,23 +9841,7 @@
           focusSearchFromJump(searchInput);
         }
         scrollEntryCardIntoView(scrollTarget, hashId ? hash : null, function () {
-          var onTraceDone = null;
-          if (pulseHintId) {
-            var hintIds = pulseHintId.trim().split(/[\s,]+/).filter(Boolean);
-            var hintEls = [];
-            for (var hi = 0; hi < hintIds.length; hi++) {
-              var hintEl = document.getElementById(hintIds[hi]);
-              if (hintEl) hintEls.push(hintEl);
-            }
-            if (hintEls.length) {
-              onTraceDone = function () {
-                for (var pi = 0; pi < hintEls.length; pi++) {
-                  pulseHintElement(hintEls[pi]);
-                }
-              };
-            }
-          }
-          playCardBorderTrace(target, onTraceDone);
+          playCardBorderTrace(target);
         }, 'start');
       });
     })(homeTraceTriggers[htti]);
@@ -10110,7 +9879,7 @@
     var miniGraphPanel = document.getElementById('mini-graph-wrap');
     if (miniGraphSection || miniGraphPanel) {
       scrollEntryCardIntoView(miniGraphSection || miniGraphPanel, null, function () {
-        if (miniGraphPanel) playCardBorderTrace(miniGraphPanel, pulseMiniGraphExpandHint);
+        if (miniGraphPanel) playCardBorderTrace(miniGraphPanel, pulseFullGraphLink);
       }, 'start');
     }
   }
@@ -10930,9 +10699,9 @@
 })();
 
 /* ── 底部浮动按钮避让页脚 ──
-   .sidebar-toggle / .back-to-top / .home-nav-fab 都是 fixed 贴视口底部的浮层，滚到
+   .sidebar-toggle / .back-to-top 都是 fixed 贴视口底部的浮层，滚到
    页面末尾时会压住 .footer。这里按页脚探进视口的高度写 :root 上的 --fab-lift，
-   style.css 里三者的 bottom: calc(24px + var(--fab-lift, 0px)) 据此顶到页脚上沿之上。
+   style.css 中这两个按钮的 bottom: calc(24px + var(--fab-lift, 0px)) 据此顶到页脚上沿之上。
    无站内 footer 的页面（graph.html / references.html）直接跳过，变量保持缺省 0px。 */
 (function () {
   'use strict';
@@ -11299,174 +11068,6 @@
 
     syncVisibility();
     update();
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-})();
-
-/* ── 首页章节跳转按钮 ──
-   参考 https://imchong.github.io/ 的 .home-nav-fab：左下角浮动按钮 + 上弹章节菜单。
-   与参考站的差异：那边只在 ≤720px 显示（PC 交给 .site-header 里的 .main-nav），本站
-   不改动 .site-header，所以不设断点，PC 端同样用这个按钮跳转。
-   只在首页注入：#hero 是 index.html 独有的锚点。 */
-(function () {
-  'use strict';
-
-  function fabIcon(kind) {
-    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('class', 'home-nav-fab__icon home-nav-fab__icon--' + kind);
-    var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    // open 复用站内 .sidebar-toggle 的同一条汉堡路径，两个浮动按钮观感一致
-    path.setAttribute('d', kind === 'close'
-      ? 'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'
-      : 'M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z');
-    svg.appendChild(path);
-    return svg;
-  }
-
-  function collectHomeNavItems() {
-    var items = [{ id: 'hero', label: '顶部' }];
-    var sections = document.querySelectorAll('main > section[id]');
-    for (var i = 0; i < sections.length; i++) {
-      var sec = sections[i];
-      if (sec.id === 'hero') continue;
-      var titleEl = sec.querySelector('.section-title');
-      var label = titleEl ? titleEl.textContent.trim() : '';
-      if (label) items.push({ id: sec.id, label: label });
-    }
-    return items;
-  }
-
-  function init() {
-    if (!document.getElementById('hero')) return;
-    if (document.querySelector('.home-nav-fab')) return;
-
-    // 章节按 DOM 顺序收集，只收有 .section-title 的板块：没有可见标题的过渡区
-    // （如首页入口卡片区 #home-start）不进菜单
-    var items = collectHomeNavItems();
-    if (items.length < 2) return;
-
-    var overlay = document.createElement('div');
-    overlay.className = 'home-nav-overlay';
-    overlay.setAttribute('aria-hidden', 'true');
-
-    var fab = document.createElement('div');
-    fab.className = 'home-nav-fab';
-
-    var toggle = document.createElement('button');
-    toggle.type = 'button';
-    toggle.id = 'homeNavToggle';
-    toggle.className = 'home-nav-fab__toggle';
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-controls', 'homeNavMenu');
-    toggle.setAttribute('aria-label', '打开或关闭章节导航');
-    toggle.setAttribute('title', '章节导航');
-    toggle.appendChild(fabIcon('open'));
-    toggle.appendChild(fabIcon('close'));
-
-    var menu = document.createElement('nav');
-    menu.id = 'homeNavMenu';
-    menu.className = 'home-nav-menu';
-    menu.setAttribute('aria-label', '章节导航');
-
-    var list = document.createElement('ul');
-    menu.appendChild(list);
-
-    var links = [];
-    var sectionTargets = [];
-    var lastActive = -1;
-
-    function rebuildMenuItems() {
-      items = collectHomeNavItems();
-      list.textContent = '';
-      for (var j = 0; j < items.length; j++) {
-        var li = document.createElement('li');
-        var link = document.createElement('a');
-        link.href = '#' + items[j].id;
-        link.textContent = items[j].label;
-        li.appendChild(link);
-        list.appendChild(li);
-      }
-      links = menu.querySelectorAll('a');
-      sectionTargets = items.map(function (it) { return document.getElementById(it.id); });
-      lastActive = -1;
-    }
-
-    rebuildMenuItems();
-    window.__rnRefreshHomeNavFab = function () {
-      rebuildMenuItems();
-      updateActive();
-    };
-
-    // 按钮先入 DOM，保证 Tab 顺序是「按钮 → 菜单项」
-    fab.appendChild(toggle);
-    fab.appendChild(menu);
-    document.body.appendChild(overlay);
-    document.body.appendChild(fab);
-
-    function closeMenu() {
-      if (!fab.classList.contains('is-open')) return;
-      fab.classList.remove('is-open');
-      overlay.classList.remove('is-open');
-      toggle.setAttribute('aria-expanded', 'false');
-      if (menu.contains(document.activeElement)) toggle.focus();
-    }
-
-    function openMenu() {
-      fab.classList.add('is-open');
-      overlay.classList.add('is-open');
-      toggle.setAttribute('aria-expanded', 'true');
-    }
-
-    toggle.addEventListener('click', function (event) {
-      event.stopPropagation();
-      if (fab.classList.contains('is-open')) closeMenu();
-      else openMenu();
-    });
-    overlay.addEventListener('click', closeMenu);
-    menu.addEventListener('click', function (event) {
-      // 立刻关闭，别挡住 hash 跳转
-      if (event.target.closest('a')) closeMenu();
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') closeMenu();
-    });
-
-    // 滚动高亮当前章节：判定线取吸顶 header 下沿，与 html 的 scroll-padding-top 同口径
-    var navHeader = document.querySelector('.site-header');
-    function updateActive() {
-      var line = (navHeader ? navHeader.getBoundingClientRect().height : 0) + 24;
-      var current = 0;
-      for (var k = 0; k < sectionTargets.length; k++) {
-        var target = sectionTargets[k];
-        if (!target) continue;
-        if (target.getBoundingClientRect().top <= line) current = k;
-        else if (k > 0) break;
-      }
-      if (current === lastActive) return;
-      lastActive = current;
-      for (var m = 0; m < links.length; m++) {
-        links[m].classList.toggle('active', m === current);
-      }
-    }
-
-    // 与页面其他滚动监听一致：rAF 节流
-    var ticking = false;
-    window.addEventListener('scroll', function () {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(function () {
-        updateActive();
-        ticking = false;
-      });
-    }, { passive: true });
-    updateActive();
   }
 
   if (document.readyState === 'loading') {
