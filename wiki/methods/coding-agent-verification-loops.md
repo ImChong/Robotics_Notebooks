@@ -161,6 +161,8 @@ flowchart TD
 
 ## 关联页面
 
+- [Unity Codex Astra Games](../entities/unity-codex-astra-games.md) — 同起点成功、故意失败及恢复；Probe 仅收集帧时、日志和截图，不等同于自动玩家。
+
 - [Claude Code Best Practice](../entities/claude-code-best-practice.md)：从 RPI 阶段门禁和 Claude/Codex 的跨会话独立评审核对计划与实作；社区配方不等于已测收益。
 
 - [Boris Cherny 年初 13 条实践](../entities/article-boris-cherny-claude-code-workflow-2026-01.md) / [年末 12 条实践](../entities/article-boris-cherny-claude-code-workflow-2026-12.md)：从人工多会话管理到云端项目编排，端到端可复验反馈始终是共同核心。
