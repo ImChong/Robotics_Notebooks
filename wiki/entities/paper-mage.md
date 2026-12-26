@@ -12,6 +12,7 @@ original: ../../sources/papers/mage-arxiv-2612-17342.md
 sources:
   - ../../sources/papers/mage-arxiv-2612-17342.md
 related:
+  - ./paper-spatial-coding-first-exam.md
   - ../methods/robot-visual-perception.md
   - ../methods/robot-simulation-scene-generation.md
   - paper-archeone-3d.md
@@ -82,6 +83,8 @@ flowchart LR
 真正可迁移的设计是把慢而能拒答的尺寸检索当作数据生产，而不是机器人在线每帧都去搜索；快速模型输出仍须按目标工位做独立尺度验收。
 
 ## 关联页面
+
+- [Spatial Coding First Exam](./paper-spatial-coding-first-exam.md)：原生VLM米制代码重建与显式尺度先验比较，不依赖额外感知模型。
 
 - [机器人视觉感知流程](../methods/robot-visual-perception.md)：相机点图进入控制前仍须变换到任务坐标。
 - [机器人仿真场景生成](../methods/robot-simulation-scene-generation.md)：米制资产大小只是物理场景构建的一项输入。

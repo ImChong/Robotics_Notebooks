@@ -9,6 +9,7 @@ status: complete
 updated: 2026-12-12
 summary: "3DCodeVerse 将可执行三维代码数据集与多智能体生成和几何验证闭环结合，用于生成可编辑场景和资产。"
 related:
+  - ./paper-spatial-coding-first-exam.md
   - ../methods/robot-simulation-scene-generation.md
   - ../methods/coding-agent-verification-loops.md
   - ./3d-model-anything.md
@@ -88,6 +89,8 @@ sequenceDiagram
 - **对 [Agentic Real2Sim](./paper-agentic-real2sim.md)：** Agentic Real2Sim 把真机交互 episode 转为可回放的 MuJoCo 孪生；3DCodeVerse 虽展示 MuJoCo 应用，但未证明生成资产具备准确物理参数，选型时应区分「可回放孪生」与「可编辑资产」两种目标。
 
 ## 关联页面
+
+- [Spatial Coding First Exam](./paper-spatial-coding-first-exam.md)：120真实目标、六数据集、度量尺度原生代码重建协议。
 
 - [3D Model Anything](./3d-model-anything.md) — 用实景扫描证据重建可编辑室内场景。
 - [Gitingest](./gitingest.md) — 代码上下文准备工具，可作为代码阅读的辅助。

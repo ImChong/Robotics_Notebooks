@@ -12,6 +12,7 @@ related:
   - ../entities/paper-egoprobe.md
   - ../entities/xvinavbench.md
   - ../entities/paper-wam-vs-vla-controlled.md
+  - ../entities/paper-spatial-coding-first-exam.md
   - ../entities/paper-embodigrade.md
   - ../entities/paper-amind.md
   - ../entities/paper-slap-semantic-latents.md
@@ -96,6 +97,7 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 ## 关联页面
 
 - [WEDex](../entities/paper-wedex.md) — 4305真实试验、重复成功率和配对消融统计。
+- [Spatial Coding First Exam](../entities/paper-spatial-coding-first-exam.md)：120真实场景几何/语义/外观盲评与单独动作执行指标。
 
 - [Embodied Studio](../entities/paper-embodied-studio.md) — 固定版本任务包与独立评分；仿真暂停期间不测真实动态延迟。
 

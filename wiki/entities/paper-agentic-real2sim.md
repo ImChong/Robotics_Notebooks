@@ -23,6 +23,7 @@ original: ../../sources/papers/agentic_real2sim_arxiv_2607_19190.md
 updated: 2026-12-12
 arxiv: "2607.19190"
 related:
+  - ./paper-spatial-coding-first-exam.md
   - ../concepts/sim2real.md
   - ../methods/crisp-real2sim.md
   - ./paper-simfoundry-real2sim-scene-generation.md
@@ -212,6 +213,8 @@ README 的主要产物在 `sysid_inputs/manifest.yaml`、`objects/`、`physical_
 - **勿与像素视频世界模型混谈：** 本工作产物是 **物理引擎 episode**，不是 [Video-as-Simulation](../concepts/video-as-simulation.md) 式像素 rollout。
 
 ## 关联页面
+
+- [Spatial Coding First Exam](./paper-spatial-coding-first-exam.md)：原生VLM Blender场景与规划回放，区分视觉质量与物理任务验收。
 
 - [Real2Sim 纵深路线](../../roadmap/depth-real2sim.md) — 本论文已挂载 Stage 3
 - [Sim2Real](../concepts/sim2real.md) — Real2Sim 资产与迁移总图
