@@ -21,6 +21,7 @@ related:
   - ./paper-humanoiddojo.md
   - ./paper-locoman-humanoid-benchmark.md
   - ../tasks/loco-manipulation.md
+  - ../methods/vla.md
   - ../concepts/simulation-evaluation-infrastructure.md
 ---
 
@@ -152,6 +153,7 @@ sequenceDiagram
 - [Humanoid World](paper-humanoid-world.md) — 真仿基准与校准、评测排名。
 - [HumanoidDojo](paper-humanoiddojo.md) — 长程操作及阶段积分。
 - [LocoMan](paper-locoman-humanoid-benchmark.md) — 全身移动操作数据与基准。
+- [VLA](../methods/vla.md) — 分阶段语言条件模型输入、动作块与下层控制器接口。
 - [移动操作](../tasks/loco-manipulation.md) — 全身和手操作。
 - [仿真评测基础设施](../concepts/simulation-evaluation-infrastructure.md) — 对照评测条件与经校准的排名。
 
