@@ -93,6 +93,8 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 
 ## 关联页面
 
+- [WEDex](../entities/paper-wedex.md) — 4305真实试验、重复成功率和配对消融统计。
+
 - [Embodied Studio](../entities/paper-embodied-studio.md) — 固定版本任务包与独立评分；仿真暂停期间不测真实动态延迟。
 
 - [MOSAIC：后给指令的机器人操作评测](../entities/paper-mosaic-late-bound-manipulation.md)：检索错和执行错常被同一个成功率掩盖，这个协议让两者能被分别度量。
