@@ -262,6 +262,7 @@ flowchart LR
 - [机器人系统工程纵深](../wiki/overview/hub-systems-engineering.md) — 部署、可观测性与 OTA 的整机侧接口
 - GB/T 43200（机器人一体化关节性能与试验方法）— 一手资料索引
 - [人形机器人量产工程能力](../wiki/concepts/humanoid-mass-production-engineering.md) — 验收之后的那一步：三大核心件（谐波 / PRS / 无框力矩电机）工艺定型、良率 S 曲线与 CPK 门槛、供应链一致性与 ISO/IEC 可靠性体系，以及汽车 PPAP、3C MES 的跨行业迁移——样机与资本不等于量产
+- [具身智能商业护城河与工程验收口径](../wiki/concepts/embodied-ai-commercial-moat-engineering-metrics.md) — 验收与商业尽调的六层标尺：LCC/TCO、Weibull/$L_{10}$ 与带分母现场可用率/接管记录、硬件绑定数据闭环、末端快换、FPY/RTY 直通率及 ISO 10218:2025 / EU 2023/1230 合规时间线
 
 ### 推荐做什么
 - 汇总 [PCB 设计](depth-pcb-design.md)的板级上电记录和 Stage 3 的整机保护测试表，按[人形测试流程](../wiki/concepts/humanoid-testing-workflow.md)编写分级上电检查单
