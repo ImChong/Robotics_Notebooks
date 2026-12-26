@@ -147,6 +147,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [WEDex](paper-wedex.md) — 真实Wuji Hand 2双手与双臂的33项人审 benchmark。
+
 - [人形机器人](./humanoid-robot.md)
 - [Manipulation 任务](../tasks/manipulation.md)
 - [灵巧手运动学](../concepts/dexterous-kinematics.md)

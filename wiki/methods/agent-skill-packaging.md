@@ -61,6 +61,8 @@ flowchart LR
 规范验证关注名称、目录与前置字段，不验证事实准确性、可移植性或脚本安全。产品可能使用不同的发现及权限模型，跨客户端迁移前要重测。
 
 ## 关联页面
+
+- [Unity Codex Astra Games](../entities/unity-codex-astra-games.md) — 12 份技能与本地 MCP 桥接及四个 C# 工具，工作流提示与真正运行时接口分离。
 - [Claude Code Best Practice](../entities/claude-code-best-practice.md)：通过天气示例区分技能预加载、显式调用及实际工具授权，避免将 Skill 说明当成权限沙箱。
 - [Jane Street Socratic Tutor](../entities/janestreet-socratic-tutor.md)：仅用 Markdown 规定按掌握证据推进的教学流程，不需要独立运行脚本。
 

@@ -131,6 +131,8 @@ $$ x(0) = x_0, \quad x(T) \in \mathcal{X}_f $$
 
 ## 关联页面
 
+- [DrivoR](../entities/paper-drivor.md) — 学习型候选生成与独立评分的规划实例。
+
 - [采样式运动动力学规划观点](../entities/paper-kinodynamic-planning-viewpoint.md)：区分动态可行的局部连接、约束验证与上层采样搜索。
 - [cuRobo（NVIDIA GPU 运动生成）](../entities/curobo.md) — 多 seed 并行 TO + GPU 碰撞/IK 的工业级开源栈，与经典 CPU NLP 路线互补对照
 - [ScheduleStream（多臂 TAMP 与调度）](../entities/schedulestream.md) — stream 中的 **motion** 段常对接轨迹/几何规划；上层负责 **时间表** 而非单次 TO

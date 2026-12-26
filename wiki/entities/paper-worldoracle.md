@@ -9,6 +9,7 @@ project: "https://worldoracle-benchmark.github.io/"
 code: "https://github.com/AgibotTech/WorldOracle"
 updated: 2026-10-16
 related:
+  - ./mora-world.md
   - ../methods/generative-world-models.md
   - ./ewmbench.md
   - ./paper-worldscore.md
@@ -140,6 +141,8 @@ sequenceDiagram
 5. 模型进入规划或控制系统前，另行验证长程稳定性、重复性与控制安全。
 
 ## 关联页面
+
+- [MoRA-World](./mora-world.md)：本地20验证集与官方80测试集结果不可直接排名。
 
 - [Generative World Models（生成式世界模型）](../methods/generative-world-models.md)
 - [EWMBench（具身世界模型生成评测）](./ewmbench.md)

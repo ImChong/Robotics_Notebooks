@@ -109,6 +109,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [AWKN-Mark](./paper-awkn-mark.md) — T800 Pro 阶段级诊断和实际半开源评测接口。
+
 - [人形参考运动与操作数据集选型](../comparisons/humanoid-reference-motion-datasets.md)
 - [LocoManiLab](./paper-locomanilab.md)：不同团队、不同基准，不能混用任务和实现。
 - [LocoMan 四足平台（2024）](https://arxiv.org/abs/2403.18197)：同名但不是本论文的数据集。

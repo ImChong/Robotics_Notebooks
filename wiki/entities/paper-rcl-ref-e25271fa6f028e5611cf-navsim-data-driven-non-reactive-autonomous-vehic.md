@@ -161,6 +161,8 @@ navtest 中 TransFuser 与 PARA-Drive 均为 84.0 PDMS，LTF 为 83.8，人工�
 
 ## 关联页面
 
+- [DrivoR](paper-drivor.md) — PDMS与EPDMS的评测版本、合成数据扩展及HUGSIM验证。
+
 - 列表实体：[Awesome World-Action Models（RCL）](paper-rcl-wam-robot-learning-control-survey.md)
 - 技术地图：[RCL Awesome WAM 技术地图](../overview/rcl-awesome-wam-technology-map.md)
 - 方法/任务：[generative-world-models.md](../methods/generative-world-models.md)、[manipulation.md](../tasks/manipulation.md)

@@ -2,8 +2,9 @@
 type: method
 tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-26
 related:
+  - ../entities/paper-dreamtamer.md
   - ../entities/paper-worldverse.md
   - ../entities/paper-decode-long-video.md
   - ../entities/paper-film-world-model.md
@@ -845,3 +846,5 @@ sequenceDiagram
 - [RoboForcing：跨本体流式动作条件视频世界模型](../entities/paper-roboforcing.md)：用像素平面的关键点轨迹将人手和机械夹爪的动作统一成视频预测条件。
 - [WAMology：世界动作模型的受控设计对照](../entities/paper-wamology.md)：在统一训练与评测协议下拆分视频预训练、视频监督、未来条件、动作耦合与感知表征的作用。
 - [SwiftWAM：从零训练的滚动多跨度潜状态世界动作模型](../entities/paper-swiftwam.md)：用冻结视觉特征学习紧凑的多跨度未来，动作端只读取最接近执行时刻的计划。
+
+- [DreamTamer](../entities/paper-dreamtamer.md)：在固定动作条件下减少生成交互结果的种子不一致，单步分支式RL、前景位移和下尾惩罚；预测结果与真实执行成功率分开。

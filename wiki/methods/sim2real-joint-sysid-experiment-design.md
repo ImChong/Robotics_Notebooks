@@ -209,6 +209,8 @@ flowchart TB
 5. **后续案例未发布。** 原文预告从原始日志走到仿真填值的案例；入库时只有方法，没有真机数字可引用。
 
 ## 关联页面
+
+- [Certified SysId](../entities/paper-certified-sysid-humanoid.md) — 归一化Fisher精度与VIF双门槛、固定底座、相关误差的实际证据。
 - [WMsysID](../entities/paper-wmsysid.md)：用冻结世界模型的多步误差和曲率分别估计参数与不确定性，区分离线 DR 精炼和在线负载适配。
 
 - [关节执行器参数辨识](./joint-actuator-parameter-identification.md) — 算法选型：Fourier+OLS vs CMA-ES；本页是其「实验能不能分开」前置

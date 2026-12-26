@@ -101,6 +101,8 @@ flowchart LR
 
 ## 关联页面
 
+- [AWKN-Mark](./paper-awkn-mark.md) — 43-DoF T800阶段子指令及物理评分；两策略四任务真仿对照。
+
 - [Newton 物理引擎](./newton-physics.md)
 - [人形移动操作](../tasks/loco-manipulation.md)
 - [仿真到真机迁移流程](../methods/sim2real-transfer-workflow.md)
