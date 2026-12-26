@@ -645,6 +645,8 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-25] ingest | sources/papers/ppato_arxiv_2612_41247.md — 收录策略先验轨迹优化，缺参数附录保留草稿
+
 ## [2026-12-25] ingest | sources/papers/mda_arxiv_2606_02552.md — 收录混合密度深度估计与飞点边界
 
 ## [2026-12-25] ingest | sources/papers/embodiedperf_arxiv_2612_40954.md — 收录具身推理与实时控制系统测量
