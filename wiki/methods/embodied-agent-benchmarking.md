@@ -11,6 +11,7 @@ original:
 related:
   - ../entities/paper-egoprobe.md
   - ../entities/xvinavbench.md
+  - ../entities/paper-wam-vs-vla-controlled.md
   - ../entities/paper-embodigrade.md
   - ../entities/paper-amind.md
   - ../entities/paper-slap-semantic-latents.md
@@ -169,3 +170,4 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 
 - [EgoProbe](../entities/paper-egoprobe.md)：固定提问时刻、对比真实相关事件干扰，分离长程保留与精确事件细节回忆；严格流式和离线前缀分别报告。
 - [XVINavBench](../entities/xvinavbench.md)：固定人形底层运控与RGB观测的真实扫描仿真导航，分离高层策略、区域到达、有效STOP与部分进度评分。
+- [WAM Beats VLA](../entities/paper-wam-vs-vla-controlled.md)：匹配专家设计和数据下消融视频监督，比较推理是否显式生成未来、视觉扰动与延迟。

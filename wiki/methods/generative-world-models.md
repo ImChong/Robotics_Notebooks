@@ -6,6 +6,7 @@ updated: 2026-12-26
 related:
   - ../entities/paper-dreamtamer.md
   - ../entities/paper-worldverse.md
+  - ../entities/paper-wam-vs-vla-controlled.md
   - ../entities/paper-decode-long-video.md
   - ../entities/paper-film-world-model.md
   - ../entities/paper-vld-wam.md
@@ -848,3 +849,4 @@ sequenceDiagram
 - [SwiftWAM：从零训练的滚动多跨度潜状态世界动作模型](../entities/paper-swiftwam.md)：用冻结视觉特征学习紧凑的多跨度未来，动作端只读取最接近执行时刻的计划。
 
 - [DreamTamer](../entities/paper-dreamtamer.md)：在固定动作条件下减少生成交互结果的种子不一致，单步分支式RL、前景位移和下尾惩罚；预测结果与真实执行成功率分开。
+- [WAM Beats VLA](../entities/paper-wam-vs-vla-controlled.md)：匹配专家设计和数据下消融视频监督，比较推理是否显式生成未来、视觉扰动与延迟。
