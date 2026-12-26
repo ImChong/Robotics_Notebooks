@@ -2,12 +2,12 @@
 
 - **类型：** repo
 - **链接：** <https://github.com/wangyenjen/MimicNow>
-- **版本：** [07f72f375320cd3a3b7ab6db8d93742403cd8150](https://github.com/wangyenjen/MimicNow/tree/07f72f375320cd3a3b7ab6db8d93742403cd8150)
-- **论文：** <https://mimicnow.github.io/mimicnow-paper.pdf>
+- **版本：** [5b88138e0ceebb16f29b692da0d216090c216c86](https://github.com/wangyenjen/MimicNow/tree/5b88138e0ceebb16f29b692da0d216090c216c86)（历史核心核对 07f72f375320cd3a3b7ab6db8d93742403cd8150）
+- **论文：** <https://arxiv.org/abs/2612.39768>
 - **项目：** <https://mimicnow.github.io/>
-- **权重：** <https://github.com/wangyenjen/MimicNow/blob/07f72f375320cd3a3b7ab6db8d93742403cd8150/checkpoints/mimicnow_seed0.pt>
+- **权重：** <https://github.com/wangyenjen/MimicNow/tree/5b88138e0ceebb16f29b692da0d216090c216c86/checkpoints>
 - **许可证：** Apache-2.0（代码）；G1 机器人描述 BSD-3-Clause；BONES-SEED 数据独立协议、需授权访问。
-- **核对日期：** 2026-12-24
+- **核对日期：** 2026-12-26
 - **核对范围：** 固定提交树、README、tools/README、配置 YAML、scripts/train.py/warm_cache.py/evaluate.py、tools 数据制备入口、核心训练/世界模型/策略更新/回放/物理 reset/镜像/接触间隙/筛查与评测代码；checkpoint 与模型资产文件存在性核对，未加载二进制参数或下载门控数据。
 - **通读：** 已完成
 
@@ -25,8 +25,15 @@
 
 ## 可复现范围
 
-- 已发布训练/评测脚本、YAML、G1 USD/MJCF 资产、预拟合 gap 网络、seed 0 checkpoint；`tools/fit_leg_gap.py` / `fit_body_gaps.py` 可重拟合几何网络，MJCF→USD 转换过程未打包，未见独立 G1 真机部署脚本。
-- 默认准备 **142,220** 条（镜像包含），论文 **129,514** 条精确清单未提供。可用 `--clip-list` / `--limit` 生成自有子集，重建 taxonomy；不能将默认整库数视为原论文分母。
+- 已发布训练/评测脚本、YAML、G1 USD/MJCF 资产、预拟合 gap 网络、seed 0–9 EMA checkpoints；`tools/fit_leg_gap.py` / `fit_body_gaps.py` 可重拟合几何网络，MJCF→USD 转换过程未打包，未见独立 G1 真机部署脚本。
+- 默认准备 **142,220** 条（镜像包含），论文 **129,514** 条精确数字索引已提供，用 `--clip-indices configs/bones_seed_paper_129514_indices.txt`；与 `--clip-list` 互斥，之后重建taxonomy。默认整库数不等于论文分母。
 - 900 s 指已预热 cache 的进程启动到保存策略，包含本轮初始化及编译；评估单独 ~5 min；一次性几何拟合与数据下载/准备不在 900 s 内。RTX 5090 数值不能外推 RTX 3070。
 - 代码核查时 50 个 Python 文件通过 AST 解析、setup shell 通过 `bash -n`；train、warm_cache、download、prepare CLI 的 `--help` 正常；合成两镜像片段测试确认 taxonomy family 同组。当前未安装 torch / Isaac Lab，未训练、未运行真实仿真评测或真机闭环。
 - 论文口径：[全文归档](../papers/mimicnow-2026.md)；[项目页归档](../sites/mimicnow-project.md)。
+
+## 2026-12-26 发布更新核验
+
+- 比较历史固定提交与最新5b88138，ahead 5；新增 seed1–9九个 checkpoint blob，seed0保留；修改README、tools/README、prepare_bones_seed.py，新增129516行索引（2注释+129514数字）。索引blob SHA 79b202a3a3164dfd208b04d585cb8031fbd39123，实际分批读取全文件129514个数字全unique、严格升序、min0/max142219，header `# catalog-sha256 a507daa44611020df8e4e6e13ffdf4c93ca6ee41ecc714a48d471cda450c4ef1`。此hash针对固定 seed_metadata_v004.parquet 中sorted move_g1_path，每行以换行终止，不是索引文件SHA。原材料门控未加载，未重算真实metadata hash。
+- 7/7实际 `catalog_sha256` / `select_by_number` 原函数CPU合成合同测试通过：指定顺序、匹配hash、错误hash/重复/越界/负数/非法字符拒绝、无header的自定义列表通过。官方列表有header；这不是强制所有自定义列表hash检查。
+- README报告10种子0失败；回报分别0.9546/0.9540/0.9522/0.9544/0.9525/0.9532/0.9524/0.9542/0.9538/0.9535，计算均值0.95348，样本SD0.0008715。仅公开文件存在性、数值报告核对，未下载权重或跑全库。
+- 训练入口/世界模型/评估未变，无新增真机部署脚本。作者900s仍需预热缓存、另约5分钟全库评价，GPU不确定性/墙钟训练调度影响结果。
