@@ -10,3 +10,5 @@
 以论文为准判断训练输入、评价与实机演示证据，不根据 Coming soon 推断任何可用代码或开源时间。上游 SONIC 与 SuperMimic 的仓库不等于 KIT 多物体接触训练实现。
 
 [论文归档](../papers/kit_arxiv_2612_37691.md) · [站内详情](../../wiki/entities/paper-kit-keep-in-touch.md)
+
+2026-12-27 复核：项目页完整公开 HTML 再次读取，仍只有标题、作者与 Coming soon，无链接；没有发现官方 KIT 源码、权重、数据发布。

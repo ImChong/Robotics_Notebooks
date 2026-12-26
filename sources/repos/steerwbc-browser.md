@@ -7,3 +7,7 @@
 - **核验日期：** 2026-12-25
 
 官网浏览器：worker 读取 MuJoCo、构造参考和状态 → controller.inputs → 3 tensors → ONNX Runtime WASM → accept → 四次 substep → mj_step。此入库实测 CPU 的 ten mask 单步输出有限值以及输入包装，不实测任务成功率。实际调用和向量索引见 [知识节点](../../wiki/entities/paper-steerwbc.md)；[官网归档](../sites/steerwbc.md)；[论文](../papers/steerwbc-arxiv-2612-40660.md)。
+
+## 2026-12-27 更新检查
+
+网页仓 HEAD `23bca441ec3575d9cfc752db73c3d1ed71c812d7`，模型、controller、config、scenarios 与已核验固定版本的 Git blob SHA 相同；改变资源 pack、worker、playground 和加载侧。新 worker/playground Node 语法检查通过，仍有四子步；未做更新版闭环重测。主研究仓 [zhangjingze21/SteerWBC](https://github.com/zhangjingze21/SteerWBC) 当前仅 README，明确待接受后提供训练与真机部署。

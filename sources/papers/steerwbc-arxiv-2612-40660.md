@@ -16,3 +16,5 @@
 - 表 VIII 不输入 heading-frame error 时腕均误差 7.06→11.36mm；同参数量 masked MLP 7.69mm，不能把全部提升归于 Transformer。论文注明拟投 IEEE，不是已录用证明。
 
 对应 [SteerWBC 节点](../../wiki/entities/paper-steerwbc.md) 与 [官网和浏览器推理](../sites/steerwbc.md)。
+
+2026-12-27 复核：最新仍为 v1，重新下载 8 页 PDF SHA256 与 12-25 核读记录完全相同。官网新增主研究仓链接，完整训练/部署尚未开放；推理包的模型与核心控制器未变，见[官网复核](../sites/steerwbc.md)。

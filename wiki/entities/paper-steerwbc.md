@@ -4,7 +4,7 @@ project_id: steerwbc
 title: "SteerWBC: Precise and Steerable Whole-Body Control for Humanoids"
 tags: [paper, humanoid, whole-body-control, loco-manipulation, reinforcement-learning, sim2real, unitree-g1, pku, bigai, sdu, bit, ustc, buaa, tsinghua]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-27
 arxiv: "2612.40660"
 project: https://steerwbc.github.io/
 code: https://github.com/SteerWBC/steerwbc.github.io
@@ -13,6 +13,7 @@ summary: "SteerWBC 用命令依赖奖励、航向坐标系位姿误差和掩码�
 related:
   - ../methods/whole-body-motion-tracking.md
   - ../tasks/loco-manipulation.md
+  - ./paper-kit-keep-in-touch.md
   - ./paper-anchor-1.md
   - ./paper-scaling-bfm-humanoid.md
   - ./paper-mimicnow.md
@@ -42,7 +43,7 @@ original:
 | 机构 | 北京大学（PKU）、北京通用人工智能研究院（BIGAI）通用人工智能国家重点实验室、山东大学（SDU）、北京理工大学（BIT）、中国科学技术大学（USTC）、北京航空航天大学（BUAA）、清华大学（Tsinghua） |
 | 论文 | [arXiv:2612.40660v1](https://arxiv.org/abs/2612.40660v1)，2026-12-24 提交，IEEE 拟投，未核实录用 |
 | 本体 | Unitree G1，29-DoF 身体控制，夹爪独立通道 |
-| 公开资料 | [项目与交互演示](https://steerwbc.github.io/)；[浏览器代码](https://github.com/SteerWBC/steerwbc.github.io)；[ONNX](https://steerwbc.github.io/live/policy.onnx)；完整研究代码 Coming Soon |
+| 公开资料 | [项目与交互演示](https://steerwbc.github.io/)；[浏览器代码](https://github.com/SteerWBC/steerwbc.github.io)；[ONNX](https://steerwbc.github.io/live/policy.onnx)；[主研究仓（仅 README）](https://github.com/zhangjingze21/SteerWBC)；完整训练与部署待论文接受后发布 |
 
 ## 英文缩写速查
 
@@ -151,6 +152,9 @@ SteerWBC 的主要价值是把任务相关空间精度与可变稀疏接口组�
 - 在目标硬件上重新评估可达、载荷和接触，不能直接照搬浏览器配置。
 
 ## 与已有全身控制器对比及局限
+
+- [KIT](paper-kit-keep-in-touch.md) 以冻结 SONIC 加逐任务接触残差解决多物体抓握维持，SteerWBC 则用单个通用控制器执行稀疏位姿；前者验收负荷和抓握几何，后者主要验收位置/姿态与操作结果。两者不曾做同条件比较，7mm 仿真腕误差不能推得 KIT 式接触保持成功。
+- 2026-12-27 复核：浏览器仓新提交 [23bca441](https://github.com/SteerWBC/steerwbc.github.io/tree/23bca441ec3575d9cfc752db73c3d1ed71c812d7) 更新资源缓存与加载；config、controller、ONNX、scenarios blob 均未变化，修改后的 worker/playground 语法通过，未以新网页重跑闭环。主研究仓仍仅 README。
 
 - [MimicNow](paper-mimicnow.md) 面向高覆盖参考动作跟踪和极快训练；SteerWBC 专注可变稀疏目标、全球定位反馈和低速操作精度，未报告相同训练时长或全套动作库零失败。
 - [Anchor 1](paper-anchor-1.md) 采用固定五点、全局反馈及 token 接口；[ScaleBFM](paper-scaling-bfm-humanoid.md) 同样是掩码模型但仍对全身参考施加奖励。不同参考接口的指标须分开。
