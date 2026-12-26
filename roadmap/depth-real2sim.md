@@ -229,6 +229,7 @@ flowchart LR
 - [Scene-Designer：室内场景编辑与比较](../wiki/entities/paper-scene-designer.md) — 布局生成对照：以候选场景的相对质量训练编辑器；这不是从实景重建，动力学与闭环任务仍需另验。
 
 - [Proxy2Policy](../wiki/entities/paper-proxy2policy.md) — 把交互物理与渲染外观拆给两份代理场景，合成训练数据。
+- [MirrorLife](../wiki/entities/mirrorlife.md) — 人工制作家庭 UE 交互原型与独立资产/动作回放；区分静态网格、局部物理回归及未发布的训练闭环。
 - [Query：机器人仿真场景生成有哪些路线？如何验收物理可用性与防泄漏切分](../wiki/queries/robot-simulation-scene-generation-routes.md) — 从单景重建到多场景生成的物理可碰撞验收与切分边界
 - [Agentic Real2Sim（VLM Agent 编排的物理 Real2Sim）](../wiki/entities/paper-agentic-real2sim.md) — episode 孪生 + 可换 VLM 后端 + 确定性工具解耦
 - [SimFoundry](../wiki/entities/paper-simfoundry-real2sim-scene-generation.md) — 场景孪生 + 三类数字表亲的完整增扩管线

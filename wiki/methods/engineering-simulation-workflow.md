@@ -2,7 +2,7 @@
 type: method
 tags: [simulation, engineering, validation]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-26
 summary: "从几何、材料和边界条件建立可复查的工程仿真，并评估结果可信度。"
 sources:
   - ../../sources/blogs/wechat_zane_hub_structure_tolerance_simulation_toolchain_2026-10-17.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/platform-method-engineering-simulation-workflow.md
 related:
+  - ../entities/mirrorlife.md
   - parametric-cad-workflow.md
   - ../concepts/structure-tolerance-simulation-toolchain.md
 ---
@@ -55,6 +56,8 @@ flowchart LR
 尖角和理想点载荷附近的局部最大应力可能不随网格加密稳定。线弹性计算不能直接判断塑性、接触滑移、疲劳寿命或屈曲。
 
 ## 关联页面
+
+- [MirrorLife](../entities/mirrorlife.md)：家庭 UE 场景与离线 C++ 物理回归的开放示例，区分刚体位姿回放、游戏交互及训练闭环。
 
 - [Modo 混合仿真与策略排序保真度评测](../entities/modo-sim.md)
 
