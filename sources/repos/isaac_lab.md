@@ -40,3 +40,7 @@
 - 联合索引：[`isaac_gym_isaac_lab.md`](./isaac_gym_isaac_lab.md)
 - Isaac Sim：[`isaac_sim.md`](./isaac_sim.md)
 - 前代 Gym：见联合归档与 [`wiki/entities/isaac-gym.md`](../../wiki/entities/isaac-gym.md)
+
+## v3.1.0（2026-12-19）
+
+[版本化发布说明、渲染与 NeRD 归档](../sites/isaac-lab-v310-release-renderers-nerd.md)：独立后端、MDP2、OptiX、NeRD 及实际 record/train/solver 源码调用；Sim 6.3 配对。
