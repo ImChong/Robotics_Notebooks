@@ -11,6 +11,7 @@ project: https://research.nvidia.com/labs/sil/projects/lyra2/
 code: https://github.com/nv-tlabs/lyra
 summary: "单图与相机轨迹先生成空间连贯视频，再用 VIPE + Depth Anything 3 重建可导出的 3D Gaussian 场景。"
 related:
+  - ./paper-worldverse.md
   - ../comparisons/open-source-world-models-11-2026.md
   - ../methods/generative-world-models.md
   - ../tasks/autonomous-exploration.md
@@ -136,6 +137,8 @@ README 在 1×H100 80GB 上报告生成 80 帧约 9 分钟，使用 DMD 可约 3
 此外，视频视觉一致性与物理动力学准确性不是同一个指标，机器人控制仍需独立验证闭环执行和接触动力学。
 
 ## 关联页面
+
+- [WorldVerse](./paper-worldverse.md)：可任意组织目标相机的RankRoPE模型，AR锚点重访与生成资产流程不同。
 
 - [自主探索任务](../tasks/autonomous-exploration.md) — 本项目提供可探索环境或观测生成；对照真实导航闭环时仍需独立策略、定位与物理校验。
 - [2026 年 11 项开源世界模型技术对照](../comparisons/open-source-world-models-11-2026.md)
