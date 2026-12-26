@@ -73,7 +73,7 @@ flowchart LR
 - Binary 指全部评分检查满足，Partial 是细分终态完成度；主得分不是安全得分。模型判分仅贡献总分 11.53%，单任务不超过 50%；E.1 的 Sonnet 4.6 judge 验证为 98.5% 检查项、98.6% 加权 agreement，但不是开放域无误。
 - 对失败分别标记已处理、被阻塞、未遇到挑战，避免将未走到关键步骤视为能力不足、或将绕过挑战视为已解决（Table 4 / G.3）。
 
-## 关键评测
+## 论文评测与分版本榜单对比
 
 **论文 v2026.06.24，500 步，批量动作条件，Table 3：**
 
@@ -157,6 +157,7 @@ sequenceDiagram
 
 - [AI Agent 评测](../concepts/ai-agent-evaluation.md)
 - [AI Benchmark Evaluation](../methods/ai-benchmark-evaluation.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：版本冻结、终态验证与副作用检查可为设计具身任务评测提供协议参考。
 - [编码智能体验证闭环](../methods/coding-agent-verification-loops.md) — 独立终态与产物验证，避免把文件存在或提交成功当作完整验收。
 - [NVIDIA NOCA](./nvidia-noca.md)
 - [RSIAgent](./aether-rsiagent.md)

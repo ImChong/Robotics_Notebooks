@@ -61,7 +61,7 @@ flowchart LR
 
 输入 current main/wrist RGB 224×224、全局任务和基准**提供的当前 stage**，双 SentencePiece span（唯一 BOS、200 token内无截断）。goal-free 指没有目标图与查找表，非自主选阶段。16×2048 F 经 block-causal mask B→F→A；F 不读未来或动作。训练专用2层decoder宽1024，含每视图48mask tokens与view embeddings，监督冻结 V-JEPA 2-AC ViT-g/16 t+10 的2×64×1408 latent，stop-gradient cosine loss权重0.1。2,400示范、2,062,275 action windows（预测有效1,998,575），seed42、batch128、30k updates。部署仅新增1个query leaf/32,768参数而无38-leaf decoder与teacher，10×7动作块 pad32。
 
-## 工程实践
+## RoboMemArena 评测与目标条件对比
 
 | 方法 | 目标图 | TSR / CSR | 配对 N |
 | --- | --- | --- | ---: |
@@ -75,6 +75,8 @@ flowchart LR
 | Full | 是 | 42.88 / 66.48% | 2400 |
 
 24任务×100 reset seeds；943/2400对819/2400，+5.17pp，within-task paired reset bootstrap CI [+3.25,+7.08]、17/2/5 win/tie/loss；同设备1440 pairs +7.71pp，与静态 SigLIP +4.33pp。距 RGB-L2 −2.54pp，同设备1679 pairs −2.15pp[-4.59,+0.28]。39.29/41.83≈93.9%是相对 oracle 水平，非任务成功率。Raw RGB token中位 norm197.92 对 L2~1.06，仅归一化就+9.58pp；Full额外+1.04pp区间跨零，不能归因于视觉重建。
+
+## 工程实践
 
 单 GPU无争用50次/5热身，中位54.44ms/p95 55.60ms（18.37 replan chunks/s）；RGB-L2 61.13ms且stage变化需要额外73.57ms编码，10.9%是重规划耗时降低，非电机频率。倒水、转移动作内化可能更有效；需要精细实例位置布局的抽屉任务仍依赖记忆。
 

@@ -126,9 +126,7 @@ flowchart TD
 
 **不适用（核心尚未开源）。** 官方仓库固定提交 [134e96e](https://github.com/Litchi-AI/LitchiCore/tree/134e96ef778493974f64988050ba9e062bcb57ac) 中 LitchiSim、LitchiMimic、LitchiHarness 都是空占位，README 标为 Coming soon。唯一公开站点逻辑按 URL hash 切换展示视频，非求解、训练或部署；网站简化布料交互预览也非完整物理后端。
 
-## 实验与评测
-
-### 复用收益（§6，图10a）
+## 三批任务的求解器复用对比（§6，图10a）
 
 | 接入顺序 | 新 solver 任务 | 直接复用任务 |
 | --- | ---: | ---: |
@@ -139,7 +137,7 @@ flowchart TD
 
 这里计数的是每项任务是否至少增加一个求解器，不是31个独立求解器或76%的任务成功率；最后一组复用19/25=76%。Cohesive damage 被8任务复用，Hagen–Poiseuille flow 6项、fiber-network forces 5项；7个相关任务的开发耗时对照仅快5.2%，不能外推所有任务开发速度。任务顺序由研究者及 Agent 提出，并非随机受控实验。
 
-### 真机留出（§6，图10、§8）
+## 留出真机实验与评测（§6，图10、§8）
 
 | 条件 | 作者报告成功 |
 | --- | --- |

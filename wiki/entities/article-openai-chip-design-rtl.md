@@ -101,6 +101,7 @@ AlphaChip 是物理宏布局策略，不同输入/输出阶段；Jalapeño 运�
 - [工具契约](../methods/agent-tool-use-interface.md)
 - [推理服务评估](../methods/ai-model-serving-inference.md)
 - [AlphaChip](./paper-alphachip.md)
+- [执行器驱动链选型闭环](../queries/actuator-drive-chain-selection-loop.md)：板级设计的对应验收项是驱动板原理图、布线与负载下的实测。
 - [Jalapeño](./openai-jalapeno.md)
 
 ## 参考来源

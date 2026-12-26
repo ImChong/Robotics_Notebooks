@@ -117,7 +117,7 @@ sequenceDiagram
 - [VersalScope](https://github.com/LatentVerseTech/VersalScope) README说明IsaacSim/Lab/cuRobo与RoboDojo场景资产、WebSocket 25Hz/E16；未运行仿真。
 - 部署需独立标定与安全验证，模型查询Hz并非控制环Hz。详细入口、版本见[代码档案](../../sources/repos/versal.md)。
 
-## 实验与评测
+## 跨本体与少样本评测对比
 
 | 实验 | 结果及条件 |
 |---|---|

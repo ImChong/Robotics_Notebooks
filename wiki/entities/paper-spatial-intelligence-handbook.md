@@ -150,7 +150,7 @@ flowchart LR
 - 家居等人类共享空间的代理需从当前场景与历史记忆分别获得证据，学习居民偏好并修订过时记录；当用户意图或指代不明确时可询问/等待，不能把模型推断当实际观测。空间、语义、用户偏好、权限与隐私分层管理；无障碍辅助与物理共享控制应以人类确认、风险约束和可审计恢复为先。
 - 行业长期状态的具体例子包括建筑现场与BIM的对齐、体育场平面校准与身份关联、文物重建中的证据和补全、复杂水下光学介质与声学/惯性定位。多摄像头零售场景的物品关联和匿名流量统计具有不同权限边界；不能把某一个分项 benchmark 当作跨领域认证。
 
-### 依据 §15–16 设计评估
+## 空间系统评测设计与指标对比（§15–16）
 
 | 维度 | 可执行的验收问题（工程推导） |
 |---|---|
@@ -161,7 +161,7 @@ flowchart LR
 | 决策与安全 | 闭环成功率、恢复率、耗时及干预，必要时报告任务完成的分项分母 |
 | 资源约束 | 以交互预算、设备能耗与状态滞后对照准确率，不以统一感知 fps 推导机器人控制频率 |
 
-### 源码运行时序图
+## 源码运行时序图
 
 不适用：Handbook 是综述与文献策展，[仓库树](https://github.com/spatial-agi/awesome-spatial-intelligence/tree/c71e6e26bf7e1b0d8d4c6700785452384dd1f6b9) 以 README、章节文献和图片为主，未发现该综述自己的训练、推理、部署路径或权重，也未见独立 LICENSE；各引用软件应单独核验。
 
@@ -184,6 +184,7 @@ Handbook 的实际价值是把分散的空间研究归入可检验的世界状�
 ## 关联页面
 
 - [机器人视觉感知](../methods/robot-visual-perception.md) · [视觉三维重建](../methods/visual-3d-reconstruction.md) · [具身感知六种空间表示](../concepts/embodied-perception-six-spatial-representations.md)
+- [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)：把标定、检测和建图指标对应到导航与操作消费的感知输出。
 - [语义认知地图](../concepts/embodied-semantic-cognitive-map.md) · [生成式世界模型](../methods/generative-world-models.md) · [机器人操作](../tasks/manipulation.md)
 - [WAM 纵深](../../roadmap/depth-wam.md)
 

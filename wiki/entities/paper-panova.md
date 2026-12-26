@@ -107,7 +107,7 @@ sequenceDiagram
 
 50-step 切换 `scripts/infer_panova.sh` / `skip_distill=true`；编辑走 `infer/edit_panorama.py` 的独立 `sample_edit()`，4K→8K 走 `infer/panorama_t2i_8k.py` 三个子进程。主流程与源码对齐，未执行门控模型下载或 GPU 推理。
 
-## 实验与评估
+## 全景生成与蒸馏评测对比
 
 Panobench 区分 8 项目标、11 指标：2,261 条 prompt（6 组）、185 条细粒度生成提示对应 543 个 QA；非所有指标使用同一组样例/种子。Full ERP 用语义与接缝，Random20 用画质/多样性，Horizon8 用美学/FID，Horizon4 用 style（四视图最大值，认可一方向不等于全周）。多样性先聚合 viewport 再算距离，避免只转 yaw 即被统计为新内容。§5.2 还验证纹理抹平可同时让两种 seam score 变好，因此不能只优化接缝分数。
 

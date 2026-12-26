@@ -142,6 +142,7 @@ Nature Table1 五个 TPU block：同一 clustered netlist 与商用 EDA 流程�
 - [策略优化](../methods/policy-optimization.md)
 - [Coding Agent 验证闭环](../methods/coding-agent-verification-loops.md)
 - [OpenAI RTL 设计与评测](./article-openai-chip-design-rtl.md)
+- [执行器驱动链选型闭环](../queries/actuator-drive-chain-selection-loop.md)：查阅板级布局和驱动板的验收方法。
 - [Jalapeño 推理芯片](./openai-jalapeno.md)
 
 ## 参考来源

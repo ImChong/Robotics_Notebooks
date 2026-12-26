@@ -65,7 +65,7 @@ flowchart LR
   E --> A
 ```
 
-## 评测与指标
+## 连续控制评测与算法对比
 
 原文 Fig1 对比 Hopper、Walker2d、HalfCheetah、Ant、Humanoid Gym 和 Humanoid rllab；每算法 5 随机种子，每 1000 环境步测一次 rollout，曲线为平均值、阴影 min/max。原版 SAC 在较难 humanoid 等任务样本效率和最终回报更好，但属于仿真，不是统一真机结论。附录D：replay 1e6、256×2 隐层、minibatch256、lr3e-4、discount .99、tau .005；环境 reward scale 5 或 10/20（人形），并非自动温度。
 

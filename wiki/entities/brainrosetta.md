@@ -41,6 +41,7 @@ related:
 | 数据入口 | [Dataset](https://brainrosetta.baai.ac.cn/dataset)，公开目录逐步发布数据包 |
 | 数据工具 | [Brainμ-MCP](https://github.com/BAAI-Brain-Inspired-Group/brainmu-mcp) · [官方下载器](https://pypi.org/project/brainrosetta-downloader/) |
 | 许可 | 按具体原始数据与平台条款判断；MCP 代码 Apache-2.0，不可套用至平台数据 |
+| 机器人动作重定向 | 不适用。公开目录按物种和模态检索神经科学记录，BrainToken 用于神经信号的词元建模。 |
 
 ## 为什么重要
 

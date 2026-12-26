@@ -89,7 +89,7 @@ flowchart TD
 3. 训练时新增 task token，其他模态不反向注意 task token，以避免未来预测由任务泄漏；策略和奖励头用 MTP；最后冻结 transformer，以行为先验 KL 与 PMPO 优势符号训练 actor、lambda return 训练 value。
 4. Minecraft 训练基于2541小时 contractor VPT 动作视频，23个键盘二元分量和121种鼠标类别；没有额外线上环境训练。评测通过人工规定的任务提示顺序执行多阶段复杂任务。
 
-## 评测与指标
+## 评测指标与实验基线对比
 
 | 设定 | 作者结果及条件 |
 |---|---|

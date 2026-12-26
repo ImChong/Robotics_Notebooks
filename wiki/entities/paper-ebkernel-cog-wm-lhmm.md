@@ -88,7 +88,7 @@ flowchart TD
 
 Future-all 在已有视觉 token 上预测 t+20帧（1s）；3视图×2时间组×64=384 token，宽2560；两层 GELU 预测头中间宽度未知，冻结视觉 teacher 对齐视图/空间位置，0.1 MSE/d+0.9 cosine loss，辅助权重从434更新后爬升至2000时0.02。执行时无新增query和teacher/预测头/未来帧。官方报告图6的稀疏事件查询、自适应跨层 KV 融合不是论文 v1 测量的 Future-all。
 
-## 工程实践
+## Harness 评测与配置对比
 
 | 独立配置 | SR | 条件 |
 | --- | ---: | --- |
@@ -100,6 +100,8 @@ Future-all 在已有视觉 token 上预测 t+20帧（1s）；3视图×2时间组
 
 2,500历史配对格子312救回、172退化，差140/2500=+5.60pp，任务聚类 bootstrap 95%区间[3.28,8.08]pp，不消除额外观察和计算混淆。first-attempt 1755/2500=70.20%，额外26次尝试不能全叫基础设施异常。旧归档908,484,144输入tokens（缓存849,467,264是子集）、planner loop 480,958.6s为并行 episode累计，单次中位152.75s，不是GPU推理或 campaign总耗时。
 
+## Future-all 的同数据评测对比
+
 | Future-all（独立 policy-only） | SFT | Future-all |
 | --- | ---: | ---: |
 | 5K demos / pretrain | 50.40% | 51.52% |
@@ -107,7 +109,11 @@ Future-all 在已有视觉 token 上预测 t+20帧（1s）；3视图×2时间组
 | Human300 / pretrain | 63.72% | 63.92% |
 | Human300 / target | 59.96% | 58.92% |
 
-Future-all 原始实现及完整 checkpoint/seed manifest 缺失，不能将增益与65→70.6%叠加。历史XR1一轮56,849 updates 用48 A800/约30.97h，推理八L20副本和16步动作块，不是在线推理Hz。
+Future-all 原始实现及完整 checkpoint/seed manifest 缺失，不能将增益与65→70.6%叠加。
+
+## 工程实践
+
+历史XR1一轮56,849 updates 用48 A800/约30.97h，推理八L20副本和16步动作块，不是在线推理Hz。
 
 ## 源码运行时序图
 

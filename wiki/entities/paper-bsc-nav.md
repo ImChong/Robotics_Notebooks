@@ -64,7 +64,7 @@ flowchart LR
   n4["低层路径规划与执行"] --> n5["目标验证及记忆更新"]
 ```
 
-## 关键实验与评测
+## 导航评测与地标记忆消融对比
 
 正式文：8,195 episodes、62 场景、Habitat OGN/OVON/TIN/IIN；OGN HM3D/MP3D SR 78.5%/56.5%；补充表3 IIN SR/SPL=71.4%/57.2%，TIN=44.9%/32.5%；正式摘要将实例导航 SPL 写为 17.6%→44.9%，与表3 TIN 的 SR 数字相同，尚不能确认这一 SPL 口径。VLN-CE R2R 零样本 1000 指令，正文、补充表4及 Source Data 的 Figure 4a 工作表均写 SR 38.5%、SPL 53.1%，而标准同样本 SPL≤SR；不是只靠猜测调换两个数字，也不作为标准 SPL 排名。补充表1 的 MP3D landmark-only 49.4/54.7 与部分分项表也有同类问题。
 

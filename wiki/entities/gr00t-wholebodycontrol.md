@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, whole-body-control, humanoid, nvidia, sonic, motionbricks, isaac-lab, vla]
 status: complete
-updated: 2026-11-11
+updated: 2026-12-26
 related:
   - ./paper-hrl-stack-34-gr00t-n1.md
   - ./paper-gr00t-2.md
@@ -73,6 +73,7 @@ summary: "GR00T-WholeBodyControl 是 NVlabs 的人形全身控制单仓：托管
 - **训练**：数据为 BONES-SEED（142,220 条 / 约 288 小时 / 522 名演员，含 G1 轨迹；过滤家具 / 载具 / 杂技 / 高处交互后约 8.7% 被去除，剩约 130K）；官方建议 **64+ GPU** 多机训练（单机 8 卡可行但慢）；可从发布的检查点微调。监控指标：`anchor_pos_err < 0.15 m`、`body_pos_err < 0.10 m`、吞吐约 4000+ FPS；收敛后评测 `success_rate > 0.97`、`mpjpe_l < 30 mm`、`mpjpe_g < 200 mm`。
 - **部署**：`gear_sonic_deploy/deploy.sh --input-type zmq_manager real`（C++ + TensorRT）；v1.1 的已测试调参是左右踝俯仰电机（索引 4、10）Kp / Kd 缩放 1.5，官方称可改善全身稳定性与腕部跟踪；务必先仿真再上真机。
 - **遥操作与 VLA**：PICO VR 全身遥操作用于采集；端到端 VLA 工作流 = 遥操作采集 → 微调 Isaac-GR00T N1.7 → SONIC 部署（README News 2026-05-07）。
+- **计时口径**：初代 N1 在 L40 上的 63.9 ms 是一个 16 步动作块的生成时间。复核部署时分别记录高层出块速率与 SONIC 的低层跟踪频率。
 
 ## 源码运行时序图
 
@@ -145,6 +146,7 @@ sequenceDiagram
 
 - [sources/repos/gr00t_wholebodycontrol.md](../../sources/repos/gr00t_wholebodycontrol.md)
 - [sources/sites/gr00t-wholebodycontrol-docs.md](../../sources/sites/gr00t-wholebodycontrol-docs.md)
+- [初代 GR00T N1 的动作块计时](../../sources/papers/gr00t_n1_arxiv_2503_14734.md)
 
 ## 推荐继续阅读
 
