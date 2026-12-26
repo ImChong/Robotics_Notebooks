@@ -60,6 +60,8 @@ flowchart LR
 - Privileged training（特权学习）如何让策略从仿真真值学到可部署的估计
 
 ### 推荐读什么
+
+- [MDA](../wiki/entities/paper-mda-depth-ambiguity.md)：候选多峰分离降低边界飞点；先测目标传感器的绝对尺度、薄结构与域外天空失败，不把论文点云质量当作越障成功。
 - [Terrain Adaptation](../wiki/concepts/terrain-adaptation.md)
 - [Privileged Training](../wiki/concepts/privileged-training.md)
 - [Curriculum Learning](../wiki/concepts/curriculum-learning.md)

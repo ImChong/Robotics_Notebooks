@@ -2,13 +2,14 @@
 type: method
 tags: [3d, vision, reconstruction]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-26
 summary: "从图像、视频或深度观测恢复可用于测量、渲染或仿真的三维场景表示。"
 sources:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 original:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 related:
+  - ../entities/paper-mda-depth-ambiguity.md
   - ../entities/paper-omnifabric.md
   - ../entities/paper-grog3d.md
   - ../entities/paper-c4rt.md
@@ -37,6 +38,8 @@ related:
 | SfM | Structure from Motion | 多视图匹配和几何估计得到相机及稀疏结构 |
 | MVS | Multi-View Stereo | 从已注册视图估计稠密深度并融合 |
 | 3DGS | 3D Gaussian Splatting | 以三维高斯为基元进行视图渲染 |
+
+[MDA](../entities/paper-mda-depth-ambiguity.md) 将边缘单峰深度回归改为多峰候选密度，降低重建飞点；注意与遮挡、玻璃折射和绝对尺度误差分开验收。
 
 ## 为什么重要
 
