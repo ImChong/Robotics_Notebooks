@@ -206,6 +206,11 @@ flowchart LR
 
 ---
 
+- [Skydive 与机器人界面](../wiki/entities/openai-skydive.md)：用连续桌面反馈调用已有执行接口；区分社区目录与一手实验。
+- [SuperServo](../wiki/entities/paper-superservo.md)：低频路点规划结合高频跟踪，真实 R1 Lite 与仿真控制器证据有别。
+- [DexSkydive](../wiki/entities/paper-dexskydive.md)：低频语义指令驱动 50 Hz 局部灵巧手执行。
+- [Skydive-Humanoid](../wiki/entities/skydive-humanoid.md) 与 [VBOT VPP Studio](../wiki/entities/vbot-vpp-studio.md)：人形与四足机器人界面工程。
+
 ### 分支 2C：离线编译计算图与可复用技能库（真机零在线 LLM 延迟，主攻 VA）
 
 #### 核心问题
