@@ -3,7 +3,7 @@ type: entity
 project_id: kit-keep-in-touch-arxiv-2612-37691
 tags: [paper, stanford, loco-manipulation, motion-retargeting, contact, differentiable-world-model, humanoid, unitree-g1]
 status: complete
-updated: 2026-12-24
+updated: 2026-12-27
 arxiv: "2612.37691"
 project: https://hojjunekim.github.io/kit/
 original:
@@ -15,6 +15,7 @@ related:
   - ../tasks/loco-manipulation.md
   - ../methods/whole-body-motion-tracking.md
   - ../methods/robot-motion-retargeting-workflow.md
+  - ./paper-steerwbc.md
   - ./paper-supermimic.md
   - ./nvidia-sonic.md
   - ./paper-hrl-stack-03-omniretarget.md
@@ -52,7 +53,7 @@ summary: "KIT 用物体相对接触记录贯通生成视频重建、接触感知
 | 作者 | Hojune Kim、Vishal Subbiah、Kota Kondo、Evonne Johnson、Timothy Chen、Mac Schwager |
 | 论文 | 2026-12-22 arXiv v1 |
 | 本体 | Unitree G1 + Dex3-1 |
-| 公开状态 | 2026-12-24 项目页仅 Coming soon；没有核实 KIT 专属源码、模型或数据 |
+| 公开状态 | 2026-12-27 复核项目页仍仅 Coming soon；没有核实 KIT 专属源码、模型或数据 |
 
 ## 核心原理
 
@@ -145,6 +146,8 @@ flowchart TD
 - 单视频加参考布局变体、固定每任务 policy，不等于未经训练的新任务能力。实机只展示六技能，未报告重复统计。
 
 ## 关联页面
+
+- [SteerWBC](paper-steerwbc.md)：稀疏关键点通用全身执行器，以位置和姿态误差为主；KIT 以逐任务残差维持指定接触、负荷和握法。追踪精度与物体交付/接触成功不同，KIT 未使用 SteerWBC，不可假设二者直接互换。
 
 - [移动操作](../tasks/loco-manipulation.md)
 - [全身动作跟踪](../methods/whole-body-motion-tracking.md)

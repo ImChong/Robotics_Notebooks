@@ -15,3 +15,8 @@
 `config.json` 给出 556 维 policy（本体历史）、630 维 command、6 维 link_mask（float32）→ 29 维 action，归一化已内置。调用现场的 WebAssembly runtime，在 Node v24 CPU 以同一构造状态与静止目标分别对十种 mask 推理，10/10 输出 [1,29] 有限值；包装器同时检查 inactive slots 全零、四次子步输出有限。此为模型和接口单步 smoke，不是 MuJoCo 任务成功率、时延基准或真机部署。源码按名称映射关节而非硬件 ID，仿真从 29 组 servo 获取目标，勿直接照搬到 G1 的电机通信。
 
 核对原文：[论文归档](../papers/steerwbc-arxiv-2612-40660.md)；[知识页](../../wiki/entities/paper-steerwbc.md)。
+
+## 2026-12-27 复核
+
+- 官方项目页现已链接 [作者的主研究仓](https://github.com/zhangjingze21/SteerWBC)，固定 `67de0e487eabb2e0cb54785dd2ee2d79905cf174` 的 README 明确完整训练及部署代码拟于论文接受后发布；仓库只有 README。不要将该占位仓填为已开放训练代码。
+- 浏览器仓已更新至 [23bca441](https://github.com/SteerWBC/steerwbc.github.io/tree/23bca441ec3575d9cfc752db73c3d1ed71c812d7)。Git tree 对比确认 `live/config.json`、`controller.js`、`policy.onnx`、`scenarios.js` 的 blob SHA 与已实测的 fd8d09f8 完全相同；新增 12 个资源 pack，变更 worker/playground、页面与第三方通知。当前 worker 加载和缓存仿真资源时核对大小及（可用 Web Crypto 时）SHA-256；推理仍接收 actor 结果并执行四次 mj_step。对两份更新 JS 做 Node 语法检查通过，但未重新执行浏览器完整闭环或测量缓存加速；此前 CPU 模型十种 mask 单步结果仍以原固定提交标注。
