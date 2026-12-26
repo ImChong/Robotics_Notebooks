@@ -8,6 +8,7 @@ arxiv: "2611.08264"
 project: https://zju3dv.github.io/SplatAnything/
 code: https://github.com/zju3dv/SplatAnything
 related:
+  - ./paper-worldverse.md
   - ./paper-instant-nurec.md
   - ./paper-foundation4d.md
   - ./gs-playground.md
@@ -169,6 +170,8 @@ sequenceDiagram
 - **机器人侧：** 3DGS 外观质量与机器人碰撞几何/动态仿真/导航成功率不是同一指标；与 [Sim2Real](../concepts/sim2real.md) 管线结合仍需尺度锚定、动态体分离和几何验证。
 
 ## 关联页面
+
+- [WorldVerse](./paper-worldverse.md)：将SplatAnything作为单图3DGS先验，生成式补视图，并非重新验证几何。
 
 - [Instant NuRec：驾驶场景前向 3DGS](./paper-instant-nurec.md)
 - [Foundation4D：多相机感知与 Gaussian 重建](./paper-foundation4d.md)

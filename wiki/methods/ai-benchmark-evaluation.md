@@ -2,7 +2,7 @@
 type: method
 tags: [evaluation, benchmark, ai]
 status: complete
-updated: 2026-12-23
+updated: 2026-12-26
 summary: "使用明确的数据、任务协议和指标比较模型或智能体的行为。"
 sources:
   - ../../sources/blogs/wechat-deepblue-ai-iclr-2027-review-2026-12-13.md
@@ -11,6 +11,7 @@ sources:
 original:
   - ../../sources/sites/method-ai-benchmark-evaluation-primary-20261126.md
 related:
+  - ../entities/cmu-11768-assignment-2-evaluation.md
   - ../entities/paper-acorn-targeted-review.md
   - ./embodied-agent-benchmarking.md
   - ../overview/hub-embodied-eval-benchmark.md
@@ -70,6 +71,8 @@ flowchart LR
 训练集污染、任务覆盖偏窄和评分规则错位都可抬高分数。榜单值不是机器人部署验收；具身任务还需要控制相机、本体、动作接口和场景。
 
 ## 关联页面
+
+- [CMU 11-768 作业 2：MCC 与 Harbor 评测](../entities/cmu-11768-assignment-2-evaluation.md)
 
 - [Game Autoresearch Bench](../entities/game-autoresearch-bench.md)：将研究算力、训练配方和留出评分分开评测。
 - [MoveBench](../entities/paper-movebench.md)：运动健康教练中文 LLM 基准（arXiv:2610.26185），以细粒度 rubric、三评委加权与安全红线多数票清零评估开放式干预方案（与 Wan-Move 同名视频基准无关）。

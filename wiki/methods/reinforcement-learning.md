@@ -2,8 +2,10 @@
 type: method
 tags: [rl, locomotion, policy-optimization, model-free]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-26
 related:
+  - ../entities/paper-ma-bptt.md
+  - ../entities/cmu-11768-assignment-3-scottyrl.md
   - ../entities/paper-cl1-biological-neural-platform-kagan-2025.md
   - ../entities/paper-kamino.md
   - ../entities/paper-monorace-champion-level-drone-racing.md
@@ -347,6 +349,8 @@ flowchart LR
 
 ## 关联页面
 
+- [CMU 11-768 作业 3：ScottyRL 同步、异步 RL](../entities/cmu-11768-assignment-3-scottyrl.md)
+
 - [Nemotron-Cascade](../entities/paper-nemotron-cascade.md) 是语言模型按领域接续强化学习的案例，适合对照奖励验证条件和跨阶段回归，不是机器人控制基准。
 - [RL Runner（训练循环编排）](../concepts/rl-runner.md) — On-policy / Off-policy / 蒸馏 / 评测等十类循环，算法接到环境上的那一层
 - [具身智能高频面试题库](../entities/embodied-interview-qa.md) — 卷二 RL 算法面试速查；腿足落地对照卷六与本库 locomotion 页
@@ -454,3 +458,5 @@ flowchart LR
 
 
 - [Effect-Driven Skill Abstractions](../entities/paper-effect-driven-skill-abstractions.md)：比较按可达状态效果量化的离散技能与基于重建的技能，用于长时目标条件离线 RL。
+
+- [MA-BPTT](../entities/paper-ma-bptt.md)：复制共享可微单体动力学、对团队回报沿时间及智能体交互路径反传，区分模型吞吐与跨智能体梯度贡献；全为仿真评测。

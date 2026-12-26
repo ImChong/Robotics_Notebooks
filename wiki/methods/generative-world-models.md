@@ -2,8 +2,10 @@
 type: method
 tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-26
 related:
+  - ../entities/paper-dreamtamer.md
+  - ../entities/paper-worldverse.md
   - ../entities/paper-wam-vs-vla-controlled.md
   - ../entities/paper-decode-long-video.md
   - ../entities/paper-film-world-model.md
@@ -575,6 +577,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [WorldVerse](../entities/paper-worldverse.md)：以位姿排名组织离散视图、连续路线和重访，4步流式AR仍非实时或接触动力学。
+
 - [Spatial Intelligence Handbook](../entities/paper-spatial-intelligence-handbook.md)：§15.4 区分生成外观、几何、动力学与真实决策，§16.2 讨论重访与干预评测；全书尚在选读。
 
 - [GAF-WAM](../entities/paper-gaf-wam.md)：让动作专家直接读取几何。
@@ -844,4 +848,5 @@ sequenceDiagram
 - [WAMology：世界动作模型的受控设计对照](../entities/paper-wamology.md)：在统一训练与评测协议下拆分视频预训练、视频监督、未来条件、动作耦合与感知表征的作用。
 - [SwiftWAM：从零训练的滚动多跨度潜状态世界动作模型](../entities/paper-swiftwam.md)：用冻结视觉特征学习紧凑的多跨度未来，动作端只读取最接近执行时刻的计划。
 
+- [DreamTamer](../entities/paper-dreamtamer.md)：在固定动作条件下减少生成交互结果的种子不一致，单步分支式RL、前景位移和下尾惩罚；预测结果与真实执行成功率分开。
 - [WAM Beats VLA](../entities/paper-wam-vs-vla-controlled.md)：匹配专家设计和数据下消融视频监督，比较推理是否显式生成未来、视觉扰动与延迟。

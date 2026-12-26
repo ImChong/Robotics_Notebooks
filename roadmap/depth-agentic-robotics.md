@@ -112,6 +112,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [CMU 11-768 AI Agents](../wiki/entities/cmu-11768-ai-agents.md) 与 [Assignment 1](../wiki/entities/cmu-11768-assignment-1-harness.md) — 数字 Agent 的 ReAct、工具契约、上下文压缩教学；迁移到物理技能时补独立实时保护。
+
 - [Brainμ-MCP](../wiki/entities/brainmu-mcp.md) — 跨领域结构化工具接口实例，核对工具过滤、文件权限、试次对齐和实际验证；不属于机器人控制策略。
 - [足式机器人未来十年：使命就绪综述](../wiki/entities/paper-legged-robots-mission-readiness.md) — 任务技能接口、预算与约束下传以及可行性/证据上报，明确使命级恢复与技能级成功的区别。
 - [Robot Agent Harness · 机器人智能体执行框架](../wiki/methods/robot-agent-harness.md) — 用技能契约、前置校验、执行状态与限额恢复连接高层提议和底层控制的核心方法页。
@@ -123,6 +125,7 @@ flowchart LR
 - [智能体规划反馈循环 vs 确定性工作流 vs 机器人执行框架](../wiki/comparisons/agent-planning-feedback-vs-deterministic-workflow.md) — 划清静态工作流、受限 FSM 重规划与独立机器人执行框架的选型边界。
 - [Agent Skill 封装 vs MCP 工具契约 vs CLI/SDK 调用接口](../wiki/comparisons/agent-skill-packaging-vs-mcp-cli-tool-interfaces.md) — 对比三类主流扩展接口在上下文开销、跨客户端契约与同机执行中的取舍。
 - [Claude Code Best Practice](../wiki/entities/claude-code-best-practice.md) — 数字侧 Command/Subagent/Skill 编排案例；用独立评审、结构化产物和最小授权理解 Harness 设计，不承担物理实时控制。
+- [Grape：AI Native DevOps](../wiki/entities/grape-devops.md) — 数字侧对照：需求、A2A 角色交接、持久化事件、QA 和人工发布门槛，不承担机器人控制。
 - [Agent Tool-use Interface · 智能体工具调用接口](../wiki/methods/agent-tool-use-interface.md) — 外部工具调用契约与结果回传的通用抽象基础。
 - [NVIDIA Auto Ontology](../wiki/entities/nvidia-auto-ontology.md) — 可选的数字侧数据语义接口案例：把已审阅业务定义转换为可检索的 SQL 契约；适合借鉴机器人运维数据查询与证据验证，不负责实时控制或物理动作。
 - [ROSClaw：基于 OpenClaw 与 ROS 2 的智能体控制框架](../wiki/entities/paper-agentic-2603-26997.md) — 面向 ROS 2 的形式化四元组契约、动态能力发现、观测归一化、执行前安全包络与审计日志。
@@ -247,6 +250,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [CMU 11-768 Assignment 2](../wiki/entities/cmu-11768-assignment-2-evaluation.md) — 用独立标签、oracle/NOP/反例和输入扰动定位验证器盲区，迁移至仿真终态与过程核验。
+
 **一、独立验证与因果故障归因**
 - [Elad Gil 的 2027 AI 展望](../wiki/entities/article-elad-gil-ai-10x-2027.md) — 观点补读：将能力进步与现场部署分开，用同任务对照检查多代理协作的净收益。
 - [ARISE](../wiki/entities/paper-arise-stage-structured-skill-tree.md) — 在执行前用分阶段技能树审阅并改写冻结策略提议的末端轨迹。
@@ -304,6 +309,8 @@ flowchart LR
 - 在仿真中跑通一次「Agent 自动生成或修改环境/奖励代码 → 训练或筛选策略 → 独立 held-out 种子对比」闭环，确认增益可留存且旧任务不退化。
 
 ### 推荐读什么
+
+- [CMU 11-768 Assignment 3（ScottyRL）](../wiki/entities/cmu-11768-assignment-3-scottyrl.md) — token 轨迹的同步/异步强化学习教学，优先核对版本差、组退化与实际反馈，不能直接替代连续动作策略。
 
 **一、原生机器人使用 RL 与蒸馏**
 - [Body-of-Thought](../wiki/entities/paper-body-of-thought.md) — 在训练工具沙箱中改变控制抽象，通过 ROS bag 的真机反馈修订程序及仿真，核验控制器、程序与物理迁移能力。

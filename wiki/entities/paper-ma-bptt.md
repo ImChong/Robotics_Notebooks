@@ -4,7 +4,7 @@ project_id: paper-ma-bptt
 arxiv: "2612.29267"
 project: https://mabptt.github.io/
 status: complete
-updated: 2026-12-19
+updated: 2026-12-26
 tags: [multi-agent, reinforcement-learning, differentiable-model, world-model, humanoid]
 summary: "MA-BPTT 复制共享的单体可微世界模型，相互读取预测状态，沿时间及跨智能体反传团队回报；在仿真 G1 编队、对向过门和美式橄榄球防守中评测。"
 original: ../../sources/papers/ma-bptt-arxiv-2612-29267.md
@@ -19,6 +19,8 @@ related:
 ---
 
 # MA-BPTT：用可微世界模型扩展多智能体强化学习 / MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models
+
+[论文 v1](https://arxiv.org/abs/2612.29267v1) · [项目主页](https://mabptt.github.io/) · 代码待发布（2026-12-26 核对）
 
 ## 一句话定义
 
@@ -77,7 +79,7 @@ flowchart TD
 
 ## 局限
 
-这里消除的是似然比估计中的队友探索噪声项，不是所有噪声，更不是无偏地得到真机梯度：模型误差、接触分布漂移和短窗价值估计仍影响更新。编队的 2,000 台规模不能外推到同规模高密接触。高层协作从团队奖励学习，底层技能则是预先训练的；没有真机团队验证，作者页的代码仍待发布。
+这里消除的是似然比估计中的队友探索噪声项，不是所有噪声，更不是无偏地得到真机梯度：模型误差、接触分布漂移和短窗价值估计仍影响更新。编队的 2,000 台规模不能外推到同规模高密接触。高层协作从团队奖励学习，底层技能则是预先训练的；没有真机团队验证，2026-12-26 再核对：arXiv 仍仅 v1（12-17），项目页仍标注 Code coming soon，无官方代码或权重下载链接。
 
 ## 关联
 

@@ -645,6 +645,32 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-26] ingest | sources/repos/grape-devops.md — 收录组织级多 Agent DevOps、事件持久化、技能与质量门禁
+
+## [2026-12-26] ingest | sources/papers/score_smoothing_arxiv_2601_19285.md — 收录 Score Smoothing 原理、记忆评测与源码复现边界
+
+## [2026-12-26] ingest | sources/papers/mora_world_arxiv_2612_40964.md — 更新 MoRA-World 正式技术报告与开源实现
+
+## [2026-12-26] ingest | sources/papers/wedex_arxiv_2612_40532.md — 收录 WEDex 双灵巧手真实智能体评测与工具消融
+
+## [2026-12-26] ingest | sources/papers/certified_sysid_arxiv_2612_33252.md — 收录 H1-2 激励轨迹精度与解耦双证书、辨识和模仿验证
+
+## [2026-12-26] ingest | sources/papers/drivor_arxiv_2601_05083.md — 收录 Valeo.ai 四相机紧凑视觉轨迹规划与独立评分
+
+## [2026-12-26] ingest | sources/papers/awkn_mark_arxiv_2612_41209.md — 阶段级T800移动操作基准及真仿校准、同步评测接口、Awaken-HI开放状态
+
+## [2026-12-26] ingest | sources/blogs/wechat_zanehub_embodied_ai_moat_2027_2026-12-26.md — 收录 Zane Hub #430《2027 年，具身智能公司的护城河在哪里？》：新增 embodied-ai-commercial-moat-engineering-metrics 概念页（六层护城河/LCC与热余量/Weibull与ISO 281 L10/带分母验收指标/有效小时成本/RTY/2025-2027法规时间线），核对 ISO 10218-1:2025、EU 2023/1230、ISO/CD 25785-1、工信部联科〔2026〕285号、Figure BMW 试点、Agility AGLT 与宇树招股书公开口径，纠偏 IEC 62443-3-3 SL2 强制认证与 IDC/SAG 出货归属两处问题；交叉量产工程、测试流程与产业成本页并挂载人形硬件设计纵深 Stage 6
+
+## [2026-12-26] ingest | sources/repos/unity-codex-astra-games.md — 收录 Unity 6 Codex 技能、编辑器工具与独立验证闭环
+
+## [2026-12-25] ingest | sources/papers/mimicnow-2026.md — 更新正式 arXiv、129514 索引及10种子权重
+
+## [2026-12-25] ingest | sources/papers/ma-bptt-arxiv-2612-29267.md — 复核 MA-BPTT 一手资料与现有节点导航
+
+## [2026-12-25] ingest | sources/papers/egoprobe_arxiv_2610_17128.md — 收录第一视角流式长程与精确事件记忆评测
+
+## [2026-12-25] ingest | sources/papers/dreamtamer_arxiv_2612_39173.md — 收录动作条件世界模型可靠性后训练
+
 ## [2026-12-25] ingest | sources/papers/ppato_arxiv_2612_41247.md — 收录策略先验轨迹优化，缺参数附录保留草稿
 
 ## [2026-12-25] ingest | sources/papers/mda_arxiv_2606_02552.md — 收录混合密度深度估计与飞点边界

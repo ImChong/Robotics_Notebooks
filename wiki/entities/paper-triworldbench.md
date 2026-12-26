@@ -11,6 +11,7 @@ updated: 2026-09-23
 arxiv: "2609.26314"
 code: https://github.com/TriWorldBench/TriWorldBench
 related:
+  - ./mora-world.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ../methods/generative-world-models.md
   - ../tasks/bimanual-manipulation.md
@@ -104,6 +105,8 @@ sequenceDiagram
 基准不要求三机位的像素外观相同；遮挡、视差和腕部运动应由符合几何和事件状态的证据判分。
 
 ## 关联页面
+
+- [MoRA-World](./mora-world.md)：作者在val100报告56.92，不是所有子指标领先。
 
 - [generative-world-models](../methods/generative-world-models.md)
 - [bimanual-manipulation](../tasks/bimanual-manipulation.md)

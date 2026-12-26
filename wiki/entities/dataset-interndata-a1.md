@@ -9,6 +9,7 @@ status: complete
 updated: 2026-10-20
 summary: "高保真合成预训练数据：超 63 万条轨迹、7,433 小时，覆盖 4 种本体与 70 项任务。"
 related:
+  - ./paper-from-parts-to-sim.md
   - ../overview/embodied-dataset-panorama-2026-10.md
   - ../concepts/embodied-scaling-laws.md
   - ../methods/vla.md
@@ -79,6 +80,8 @@ flowchart LR
 - 本页事实主要转述自 2026-10-19 公众号综述，尚未逐条对照官方页；使用前以官方说明为准。
 
 ## 关联页面
+
+- [From Parts to Sim](./paper-from-parts-to-sim.md)：论文借鉴其组合式专家轨迹采集，生成资产数据训π0.5。
 
 - [具身数据集全景（85 项去重映射）](../overview/embodied-dataset-panorama-2026-10.md)
 - [embodied-scaling-laws](../concepts/embodied-scaling-laws.md)
