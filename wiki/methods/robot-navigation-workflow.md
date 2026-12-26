@@ -9,6 +9,7 @@ sources:
 original:
   - ../../sources/sites/methods-primary-robot-navigation-workflow-2026-11-26.md
 related:
+  - ../entities/xvinavbench.md
   - ../entities/paper-openxnav.md
   - ../entities/robocon-legged-map.md
   - ../concepts/hierarchical-quadruped-navigation-stack.md
@@ -100,3 +101,5 @@ flowchart LR
 - [Nav2 Navigation Concepts](https://docs.nav2.org/rolling/getting_started/navigation_concepts/)
 - [Nav2 Environmental Representation](https://docs.nav2.org/rolling/getting_started/navigation_concepts/environmental_representation/)
 - [ROS REP-105](https://www.ros.org/reps/rep-0105.html)
+
+- [XVINavBench](../entities/xvinavbench.md)：固定人形底层运控与RGB观测的真实扫描仿真导航，分离高层策略、区域到达、有效STOP与部分进度评分。

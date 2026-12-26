@@ -9,6 +9,7 @@ sources:
 original:
   - ../../sources/papers/roboarena_arxiv_2506_18123.md
 related:
+  - ../entities/xvinavbench.md
   - ../entities/paper-embodigrade.md
   - ../entities/paper-amind.md
   - ../entities/paper-slap-semantic-latents.md
@@ -162,3 +163,5 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 
 - [ARC-AGI-3D：抽象目标下的三维具身执行评测](../entities/paper-arc-agi-3d.md)：用同一个场景起点和验收谓词对照具体指令与抽象指令，再将高层动作和原生控制单独评估。
 - [COOK-E：长时程厨房中的人机协作评测](../entities/paper-cook-e.md)：在厨房里同时检验机器人有没有完成任务，以及它有没有让人更忙、等得更久。
+
+- [XVINavBench](../entities/xvinavbench.md)：固定人形底层运控与RGB观测的真实扫描仿真导航，分离高层策略、区域到达、有效STOP与部分进度评分。

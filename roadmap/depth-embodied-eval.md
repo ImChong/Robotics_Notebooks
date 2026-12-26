@@ -438,3 +438,5 @@ print([means[ceil(p * len(means)) - 1] for p in (0.025, 0.975)])
 - [Locomotion](../wiki/tasks/locomotion.md) 的「评价指标」与「工程落地检查」小节
 - [BEHAVIOR 2026 官方评测规则](https://behavior.stanford.edu/challenge/evaluation.html) — 部分完成度主分、机载观测约束与固定实例协议
 - [有了Isaac Lab和MuJoCo，为什么还会出现 mjlab、Newton、UniLab、Genesis？](https://mp.weixin.qq.com/s/Z9pgVa48wQKLYVRD3psnhw) — 机器人训练栈分层
+
+- [XVINavBench](../wiki/entities/xvinavbench.md) — 真实扫描人形仿真导航；有序访问、STOP、部分进度与同版本榜单。
