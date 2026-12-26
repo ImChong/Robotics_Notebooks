@@ -5,7 +5,7 @@ project: https://cs329z.stanford.edu/
 code: https://github.com/cs329z/lecture5-frameworks
 tags: [course, stanford, ai-agent, agent-harness, evaluation]
 status: complete
-updated: 2026-12-23
+updated: 2026-12-26
 summary: "斯坦福 CS 329Z（2026 秋季）系统讲授 AI 智能体工程，已公开全部 19 讲 Stanford Online 视频（播放列表含 18 支）、17 份课件、3 个 MIT 教学/作业仓库及 104 道学生提交的匿名 Harbor 评测题。"
 original:
   - ../../sources/courses/cs329z-engineering-ai-agents.md
@@ -14,6 +14,7 @@ sources:
   - ../../sources/courses/cs329z-engineering-ai-agents.md
   - ../../sources/repos/cs329z-course-code.md
 related:
+  - ./cmu-11768-ai-agents.md
   - ../methods/robot-agent-harness.md
   - ../methods/agent-tool-use-interface.md
   - ../methods/ai-benchmark-evaluation.md
@@ -160,6 +161,8 @@ sequenceDiagram
 - **未重跑重型依赖**：Lecture 5 完整演示涉及外部模型与额外依赖。上一轮实测（2026-11-27）未调用 provider、未运行 Temporal 或 Harbor；本次（2026-12-23）仅复核元数据与 `task.toml`/manifest，未克隆 ~454 MiB 提交仓或运行 Docker 评测，不以 TinyCal 的通过结果证明整个系统可靠。
 
 ## 关联页面
+
+- [CMU 11-768：AI Agents 课程（含三份独立作业）](./cmu-11768-ai-agents.md)
 
 - [机器人智能体运行框架](../methods/robot-agent-harness.md)
 - [智能体工具接口](../methods/agent-tool-use-interface.md)

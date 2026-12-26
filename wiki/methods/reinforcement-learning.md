@@ -2,9 +2,10 @@
 type: method
 tags: [rl, locomotion, policy-optimization, model-free]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-26
 related:
   - ../entities/paper-ma-bptt.md
+  - ../entities/cmu-11768-assignment-3-scottyrl.md
   - ../entities/paper-cl1-biological-neural-platform-kagan-2025.md
   - ../entities/paper-kamino.md
   - ../entities/paper-monorace-champion-level-drone-racing.md
@@ -347,6 +348,8 @@ flowchart LR
 - [机器人论文阅读笔记：ASE](https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/01_Foundational_RL/ASE_Adversarial_Skill_Embeddings_for_Large-Scale_Motion_Control/ASE_Adversarial_Skill_Embeddings_for_Large-Scale_Motion_Control.html)
 
 ## 关联页面
+
+- [CMU 11-768 作业 3：ScottyRL 同步、异步 RL](../entities/cmu-11768-assignment-3-scottyrl.md)
 
 - [Nemotron-Cascade](../entities/paper-nemotron-cascade.md) 是语言模型按领域接续强化学习的案例，适合对照奖励验证条件和跨阶段回归，不是机器人控制基准。
 - [RL Runner（训练循环编排）](../concepts/rl-runner.md) — On-policy / Off-policy / 蒸馏 / 评测等十类循环，算法接到环境上的那一层
