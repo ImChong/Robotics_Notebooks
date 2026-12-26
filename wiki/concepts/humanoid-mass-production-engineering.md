@@ -2,7 +2,7 @@
 type: concept
 tags: [humanoid, hardware, manufacturing, dfm, supply-chain, reliability, yield]
 status: complete
-updated: 2026-11-17
+updated: 2026-12-26
 related:
   - structure-tolerance-simulation-toolchain.md
   - ./embodied-foundation-model-hardware-codesign.md
@@ -15,6 +15,7 @@ related:
   - ../entities/unitree-g1.md
   - ../../roadmap/depth-humanoid-hardware-design.md
   - ./humanoid-testing-workflow.md
+  - ./embodied-ai-commercial-moat-engineering-metrics.md
 original:
   - ../../sources/sites/nist-process-capability-acceptance-pcb-review.md
 sources:
@@ -161,6 +162,7 @@ flowchart LR
 - [PRS 腿执行器](./planetary-roller-screw-humanoid-leg-actuation.md) — 丝杠精度与线性关节  
 - [Humanoid Hardware 101 技术地图](../overview/humanoid-hardware-101-technology-map.md) — 七类子系统 hub  
 - [Unitree G1](../entities/unitree-g1.md) — 量产科研平台对照  
+- [具身智能商业护城河与工程验收口径](./embodied-ai-commercial-moat-engineering-metrics.md) — 从 FPY/RTY、LCC/TCO、硬件绑定数据闭环到 2027 合规门槛的六层验收视角  
 
 ## 参考来源
 

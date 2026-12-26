@@ -4,6 +4,7 @@ tags: [rl, locomotion, policy-optimization, model-free]
 status: complete
 updated: 2026-12-26
 related:
+  - ../entities/paper-ma-bptt.md
   - ../entities/cmu-11768-assignment-3-scottyrl.md
   - ../entities/paper-cl1-biological-neural-platform-kagan-2025.md
   - ../entities/paper-kamino.md
@@ -457,3 +458,5 @@ flowchart LR
 
 
 - [Effect-Driven Skill Abstractions](../entities/paper-effect-driven-skill-abstractions.md)：比较按可达状态效果量化的离散技能与基于重建的技能，用于长时目标条件离线 RL。
+
+- [MA-BPTT](../entities/paper-ma-bptt.md)：复制共享可微单体动力学、对团队回报沿时间及智能体交互路径反传，区分模型吞吐与跨智能体梯度贡献；全为仿真评测。

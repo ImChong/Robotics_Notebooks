@@ -3,8 +3,8 @@
 - **类型：** paper
 - **作者：** Yen-Jen Wang、Shuying Deng、Haozhe Jiang、S. Shankar Sastry、Haozhi Qi、Pieter Abbeel（后二人等量指导）
 - **机构：** 加州大学伯克利分校、芝加哥大学；论文明确该工作不关联 Amazon。
-- **原文：** <https://mimicnow.github.io/mimicnow-paper.pdf>
-- **版本：** 作者官网 19 页 PDF（PDF 元数据 2026-12-23，未核实独立 arXiv 编号/会议录用）；SHA-256 `f13f408c0925a41220fd9df4aa58985668ffac6f50a596c47e5898a614acbf6f`
+- **原文：** <https://arxiv.org/abs/2612.39768v1> · <https://arxiv.org/html/2612.39768v1> · <https://mimicnow.github.io/mimicnow-paper.pdf>
+- **版本：** 作者官网 19 页 PDF（PDF 元数据 2026-12-23，现已核对 arXiv v1；未核实会议录用）；SHA-256 `f13f408c0925a41220fd9df4aa58985668ffac6f50a596c47e5898a614acbf6f`
 - **项目：** <https://mimicnow.github.io/>
 - **代码：** <https://github.com/wangyenjen/MimicNow>
 - **核对范围：** 摘要、§I–VI、Algorithm 1、Fig.1–9、Table I–XVIII、Appendix A–F、致谢与参考文献；结合官方 README、配置与核心实现核对。
@@ -24,4 +24,8 @@
 - Appendix C、E：每次世界模型筛查 28.9 s（159,040 窗），单次物理整库评测 314.5±4.8 s；第 1 轮筛出 12.6% 片段、捕获五种子 332 个物理真失败中的 97%，精度约 0.4%。后续 4–5 轮，不是所有预测失败都真实发生。
 - Appendix D：仅在评估关闭 P_init 时 10 个种子累计 11 次失败，全落在 4 个初始重叠片段；129,283 个不重叠片段仍全过。训练协议不是完全统一，基线遵循其原生初始化方式。
 - §V-D 的真机为 G1 单策略 50 Hz 的七类动作示例（Fig.1、8），未给全库真机逐条试验与成功率；Appendix F 仅给四种 Dyna/TD3 配置的 15 分钟反例，并非 TD3 普遍无法学习。
-- 官网及源码公开性：[项目归档](../sites/mimicnow-project.md)、[仓库归档](../repos/mimicnow.md)；作者的 900 s 使用预热后的缓存，原实验的精确 129,514 条列表未发布，属于复现边界。
+- 官网及源码公开性：[项目归档](../sites/mimicnow-project.md)、[仓库归档](../repos/mimicnow.md)；作者的 900 s 使用预热后的缓存，精确129,514条索引及10个种子EMA权重现已发布；门控原始数据仍需授权。
+
+## 2026-12-26 复核
+
+正式 arXiv:2612.39768v1 的正文 I–VI、Algorithm 1、Appendix A–F、Table I–XVIII 逐节核对：900秒预算、10种子、失败门槛、32步 BPTT、8步动力学、原地几何约束、评价时间和旧作者PDF核心指标一致。官方公布完整十个seed checkpoint及数字索引属代码发布更新，不是新增真机全库实验。未下载权重或门控数据。

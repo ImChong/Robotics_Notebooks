@@ -2,8 +2,9 @@
 type: formalization
 tags: [math, probability, generative-ai, flow-matching, diffusion]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-26
 related:
+  - ../entities/paper-score-smoothing-diffusion-generalization.md
   - ../concepts/flow-matching-embodied-policy.md
   - ../methods/hy-motion-1.md
   - ../methods/diffusion-motion-generation.md
@@ -106,6 +107,8 @@ flowchart LR
 - **$C^1$ 运动学连续 $\neq$ 物理可行**：ODE 输出平滑的关节坐标或旋转曲线，并不意味着地面反作用力、摩擦锥或电机扭矩在实机安全包络内。
 
 ## 关联页面
+
+- [Score Smoothing：扩散模型泛化](../entities/paper-score-smoothing-diffusion-generalization.md) — 低噪声权重支配、平滑和生成质量的权衡；图像证据不是机器人物理策略评测。
 - [流匹配与具身策略（概念）](../concepts/flow-matching-embodied-policy.md) — VLA 动作头 FM 的工程口径（专栏编译）
 - [MIT 6.S184 Flow Matching & Diffusion（2026）](../overview/mit-flow-matching-diffusion-2026.md) — SDE/FM 系统课
 - [HY-Motion 1.0](../methods/hy-motion-1.md) — 十亿级 DiT + 流匹配文本到 SMPL-H 生成

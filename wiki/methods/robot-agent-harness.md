@@ -90,6 +90,7 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 
 ## 关联页面
 
+- [WEDex](../entities/paper-wedex.md) — 固定15工具、3决策段缓存及独立人审评分。
 - [CMU 11-768 AI Agents 课程](../entities/cmu-11768-ai-agents.md)
 - [CMU 11-768 作业 1：Harness](../entities/cmu-11768-assignment-1-harness.md)
 

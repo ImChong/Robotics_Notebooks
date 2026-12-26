@@ -128,6 +128,8 @@ LIBERO-PRO 四套件、Task/Position 均值 80.9%；ManiSkill3 以同 Franka 本
 
 ## 关联页面
 
+- [WEDex](paper-wedex.md) — 不同于训练后RUA，直接通用模型依赖手形、标定和当前观察。
+
 - [机器人 Agent Harness](../methods/robot-agent-harness.md)
 - [规划与反馈](../methods/agent-planning-feedback.md)
 - [RSI 纵深 Stage 2](../../roadmap/depth-rsi.md)
