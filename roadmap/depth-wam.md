@@ -423,3 +423,5 @@ flowchart LR
 - [GlanceWAM / VLA Crew 10 篇技术地图（2026-08-30 策展）](../wiki/overview/glancewam-vla-crew-10-papers-technology-map.md)
 - OpenMOSS [Awesome-WAM](https://github.com/OpenMOSS/Awesome-WAM)
 - [SLIM 原文 §3.3 / §4.4 / 附录 A.5](https://arxiv.org/html/2608.09771v1) — 训练期预测槽、推理接口与 H100 计时范围
+
+- [WAM Beats VLA](../wiki/entities/paper-wam-vs-vla-controlled.md) — 受控比较训练视频监督、显式未来token、视觉扰动与推理时延。

@@ -5,6 +5,7 @@ status: complete
 updated: 2026-12-12
 summary: "World Action Models（WAM）把环境前向预测与可执行动作生成耦合在同一具身策略里，以联合分布 p(o',a|o,l) 为对象，区别于纯反应式 VLA 与单独的世界模型；含 DreamWAM、FACT、Flex-π、LAWA、Dyna-2 与 Riemann-1.0（全因果动作优先）等实例。"
 related:
+  - ../entities/paper-wam-vs-vla-controlled.md
   - ../entities/paper-zeta0.md
   - ../entities/paper-ar-wam.md
   - ../entities/paper-mawam-coordinated-manipulation.md
@@ -738,3 +739,5 @@ flowchart TB
 ## 推理时先想象再行动：Optimist
 
 - [Optimist](../entities/optimist-world-action-value.md) 在推理时生成未来视频表征，再预测相对夹爪动作；作者在五套留出真机配置上评估。统一末端接口能复用策略，但不会消除采集同步与机器人适配。
+
+- [WAM Beats VLA](../entities/paper-wam-vs-vla-controlled.md)：匹配专家设计和数据下消融视频监督，比较推理是否显式生成未来、视觉扰动与延迟。

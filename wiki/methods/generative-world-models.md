@@ -4,6 +4,7 @@ tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
 updated: 2026-12-25
 related:
+  - ../entities/paper-wam-vs-vla-controlled.md
   - ../entities/paper-decode-long-video.md
   - ../entities/paper-film-world-model.md
   - ../entities/paper-vld-wam.md
@@ -842,3 +843,5 @@ sequenceDiagram
 - [RoboForcing：跨本体流式动作条件视频世界模型](../entities/paper-roboforcing.md)：用像素平面的关键点轨迹将人手和机械夹爪的动作统一成视频预测条件。
 - [WAMology：世界动作模型的受控设计对照](../entities/paper-wamology.md)：在统一训练与评测协议下拆分视频预训练、视频监督、未来条件、动作耦合与感知表征的作用。
 - [SwiftWAM：从零训练的滚动多跨度潜状态世界动作模型](../entities/paper-swiftwam.md)：用冻结视觉特征学习紧凑的多跨度未来，动作端只读取最接近执行时刻的计划。
+
+- [WAM Beats VLA](../entities/paper-wam-vs-vla-controlled.md)：匹配专家设计和数据下消融视频监督，比较推理是否显式生成未来、视觉扰动与延迟。
