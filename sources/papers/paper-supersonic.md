@@ -7,3 +7,7 @@
 - **通读：** 已完成
 - **2026-12-21 后训练复核：** 重新核对同一 SHA-256 的 v0 §5.5、图 29、图 33、表 4–5 与附录 E；对照官方项目页和作者[发布串原帖](https://x.com/zhengyiluo/status/2133984773743976930)（[公开存档](https://xitter.cf/zhengyiluo/status/2133984773743976930)）。严格真机楼梯指标 88%→98% 指 50 次上楼与 50 次下楼合计，不是单独下楼；脚尖对比是定性展示。
 - **复现边界：** 官方入口仍标注 Code coming soon；仅核对报告及公开项目页，未运行权重、控制器、仿真或真机。
+
+## 2026-12-26 项目页复查
+
+[NVIDIA 官方 Agentic Control](https://nvlabs.github.io/SuperSONIC/#agentic) 文本全文核对：Skydive GUI 7.7 min 六件物品分类，Astra API 7.5 min 八段导航五次递送，均为单次真机展示、3× 播放；未独立播放视频或测量。S0、S1 仍独立，Code Coming soon。用户提供的 NVIDIA-AI-IOT/supersonic 无法公开访问。

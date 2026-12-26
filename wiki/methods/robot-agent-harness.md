@@ -162,6 +162,15 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 
 ## 新增研究入口
 
+### 2026-12-26：Skydive 跨本体界面与实时闭环
+
+- [Skydive 产品与社区入口](../entities/openai-skydive.md)：连续桌面流不是关节控制策略。
+- [Tutor Intelligence](../entities/tutor-intelligence-skydive.md) 与 [Tuesday Labs](../entities/tuesday-labs-skydive.md)：作者原帖文本与实机 demo 边界。
+- [VBOT VPP Studio](../entities/vbot-vpp-studio.md) 与 [Skydive-Humanoid](../entities/skydive-humanoid.md)：复用本地控制和反馈接口。
+- [SuperServo](../entities/paper-superservo.md)、[DexSkydive](../entities/paper-dexskydive.md)、[AeroDive](../entities/paper-aerodive.md)：精确 S0、接触高速反馈、仿真导航评测的不同问题。
+- [SuperSONIC](../entities/paper-supersonic.md)：S2 选择既有技能，不替换 S1/S0。
+
+
 - [从 VLM 潜特征定位的实时操作](../entities/paper-robolive-latent2target.md)：把 VLM 的低频推理、连续目标定位和机器人的高频控制分开运行。
 
 - [RobotsHub：从 Skydive 到 Robot Harness](../entities/article-robotshub-skydive-robot-harness.md)：用三重时间尺度解释任务决策、执行与经验更新。

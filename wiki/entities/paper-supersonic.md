@@ -4,7 +4,7 @@ project_id: paper-supersonic
 project: https://nvlabs.github.io/SuperSONIC/
 venue: "NVIDIA GEAR 技术报告（v0，2026-12-18）"
 status: complete
-updated: 2026-12-21
+updated: 2026-12-26
 tags: [humanoid, loco-manipulation, whole-body-control, perceptive-locomotion, motion-token]
 summary: "NVIDIA SuperSONIC 将视觉导航、越障和拾放接入同一全身运动接口：上层预测运动与意图潜码，G1 的低层控制器结合本体反馈解码为关节目标。"
 original: ../../sources/papers/paper-supersonic.md
@@ -83,6 +83,12 @@ flowchart TD
 
 另一个 30 物体的重编码试验中，直接重编码为 63.3%，匹配扭矩和反馈后在两个目标 WBC 上分别为 86.7% 和 96.7%，源 WBC 为 86.7%。这不是上表 100 次真机拾取的消融。
 
+## System 2 的 Skydive GUI 真机演示
+
+[NVIDIA 官方 Agentic Control](https://nvlabs.github.io/SuperSONIC/#agentic) 报告 Skydive 与人类共享操作界面，选择既有 System 1 技能并在头部相机图像标记目标。在一次 7.7 分钟实体 G1 操作中完成六件物品分类：玩具放床上、水果放圆桌、垃圾放入垃圾桶。展示视频为 3× 播放。另一条 GPT-6 Astra API 演示为 7.5 分钟、八段导航和五次递送；不能把两条演示混算成功率。
+
+这是 System 2 调用已训练感知策略 (S1) 与全身控制 (S0) 的分层组合，不是 Skydive 直接控制29关节；官方项目页仍标明代码和 tablet app 待开放（2026-12-26），用户给出的 GitHub 入口未能公开访问，不填写 code。
+
 ## 结论
 
 **SuperSONIC 通过统一运动与意图潜码，让多个感知技能复用同一套全身控制接口。**
@@ -123,6 +129,8 @@ sequenceDiagram
 BONES-SEED 动作追踪评测中 98.5% 的记录与训练记录重叠；训练参考上的全身控制评测也不等于未见场景。附录 H 的拾放仿真为隔离参考追踪关闭了机器人与桌面的碰撞，不能用来证明现场避免碰撞。报告中的楼宇长程演示不是大样本成功率。
 
 ## 关联页面
+
+- [OpenAI Skydive](./openai-skydive.md) 与 [SuperServo](./paper-superservo.md)：对比 S2 使用技能与直接下发路点的两种接口。
 
 - [全身运动追踪](../methods/whole-body-motion-tracking.md)：从单纯跟踪扩展为可供上层多个感知技能共用的接口。
 - [感知步行](../methods/pie-perceptive-locomotion.md)：本方法把相机感知置于上层，低层只用本体反馈和潜码。
