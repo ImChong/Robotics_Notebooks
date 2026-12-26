@@ -8,9 +8,10 @@ tags:
   - testing
   - human-in-the-loop
 status: complete
-updated: 2026-12-25
+updated: 2026-12-26
 summary: "Coding Agent 验证闭环将 E2E、属性测试、差分测试和独立评审组成有证据的交付门禁；强调在真实系统运行、按 diff 触发可靠性检查、隔离审查规则，并用事故反例持续校准验证器。"
 related:
+  - ../entities/grape-devops.md
   - ../entities/claude-code-best-practice.md
   - ../entities/article-boris-cherny-claude-code-workflow-2026-01.md
   - ../entities/article-boris-cherny-claude-code-workflow-2026-12.md
@@ -160,6 +161,8 @@ flowchart TD
 [ManimCode](../entities/paper-manimcode.md) 把执行报错与渲染后的视觉审阅分开：编译通过后，还要看图文是否重叠、内容是否正确；反复修订时保留评分最好的可渲染版本。
 
 ## 关联页面
+
+- [Grape](../entities/grape-devops.md)：组织级事件和 Worker 编排，区分入队、审查、人工放行和真实交付。
 
 - [Claude Code Best Practice](../entities/claude-code-best-practice.md)：从 RPI 阶段门禁和 Claude/Codex 的跨会话独立评审核对计划与实作；社区配方不等于已测收益。
 
