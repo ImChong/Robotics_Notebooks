@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/method-ai-model-compression-primary-20261126.md
 related:
+  - ../entities/paper-neurocrispr.md
   - ./ai-model-serving-inference.md
   - ../concepts/vision-backbones.md
   - ../concepts/llm-inference-vram-estimation.md
@@ -64,6 +65,8 @@ flowchart LR
 性能对数据、目标硬件和算子覆盖敏感。离线校准集错配、量化/反量化开销和算子回退可以抵消收益；不可用平均数代替尾延迟或安全任务的分项指标。
 
 ## 关联页面
+
+- [NeuroCRISPR](../entities/paper-neurocrispr.md)：使用舒尔补估计通道释放的代价，并将原输出补偿至保留通道；区分纯剪枝与蒸馏联合加速。
 
 - [模型推理与服务部署](ai-model-serving-inference.md)
 - [视觉骨干](../concepts/vision-backbones.md)
