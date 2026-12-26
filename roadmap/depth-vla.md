@@ -149,6 +149,7 @@ flowchart LR
 - [VLA / 世界模型 14 篇阅读路线](../wiki/overview/vla-wm-reading-roadmap-14-papers-technology-map.md) — CLIP→RT→OpenVLA→π₀ + 四篇 WM，每篇独立 `paper-*`
 - [Robotics Transformer（RT 系列）](../wiki/methods/robotics-transformer-rt-series.md)、[RT-1](../wiki/entities/paper-rt-1.md)、[RT-2](../wiki/entities/paper-rt-2.md)、[OpenVLA](../wiki/entities/paper-openvla.md)、[Octo](../wiki/entities/paper-octo.md)
 - [π0](../wiki/entities/paper-pi0.md) 与 [π0.7](../wiki/methods/pi07-policy.md)
+- [SmolVLA](../wiki/entities/paper-smolvla.md) — 450M 轻量、社区数据驱动的 flow-matching VLA（SmolVLM2 前 16 层 + 0.75× 动作专家、每帧 64 视觉 token、异步推理）；适合作为低成本硬件（SO-100/101、消费级 GPU）的可复现微调基线。
 - [StarVLA-α](../wiki/entities/paper-starvla-alpha.md) — 强 VLM 加轻量动作头的受控基线，区分 specialist、generalist 与不同本体的评测协议。
 - [RoLT](../wiki/entities/paper-rolt.md) — 用普通文本预测稀疏动作关键点，比较动作表示与执行/规划重叠。
 - [GR00T N1](../wiki/entities/paper-hrl-stack-34-gr00t-n1.md) → [N1.6](../wiki/entities/paper-gr00t-n1-6.md) — 核对流匹配符号、动作块/执行频率、checkpoint 模态维与真机接口；分别看原论文与版本技术发布、[GR00T-Mimic](../wiki/entities/gr00t-mimic-blueprint.md) 与 [GR00T-Dreams](../wiki/entities/paper-gr00t-dreams-synthetic-trajectories.md) 合成数据蓝图。
