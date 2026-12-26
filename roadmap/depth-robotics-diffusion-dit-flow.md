@@ -78,6 +78,8 @@ flowchart TB
 
 ### 推荐读什么
 
+- [Score Smoothing](../wiki/entities/paper-score-smoothing-diffusion-generalization.md) — 读懂低噪声 score、记忆与局部泛化的权衡，论文为图像扩散实验，迁移到动作策略需另做闭环验证。
+
 - [Diffusion Policy 实体](../wiki/entities/paper-diffusion-policy.md) · [方法页](../wiki/methods/diffusion-policy.md) · [receding horizon](../wiki/concepts/receding-horizon-policy-execution.md)
 - 项目：<https://diffusion-policy.cs.columbia.edu/> · 代码：<https://github.com/real-stanford/diffusion_policy> · arXiv：<https://arxiv.org/abs/2303.04137>
 
