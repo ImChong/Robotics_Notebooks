@@ -221,6 +221,8 @@ flowchart LR
 
 ## Stage 5 进阶方向
 
+- [SeeMo](../wiki/entities/paper-seemo.md) — 双向人体动作与第一人称视频生成；3D回放闭环仍需机器人重定向及物理验收。
+
 ### 前置知识
 - Stage 4 内容
 
