@@ -3,9 +3,10 @@ type: method
 tags: [locomotion, perception, reinforcement-learning, parkour, depth, legged]
 status: complete
 original: ../../sources/papers/pie_arxiv_2408_13740.md
-updated: 2026-11-20
+updated: 2026-12-27
 summary: "PIE（Parkour with Implicit-Explicit Learning）单阶段端到端 RL：深度图+本体经多头估计器输出显式高度图/速度/足端离地量与隐式环境表征，实现低成本四足挑战地形零样本跑酷。"
 related:
+  - ../entities/paper-cts-moe-keeping-jerk-in-check.md
   - ../entities/paper-cref.md
   - ../queries/robot-perception-stack-selection-loop.md
   - ./dreamwaq.md
@@ -114,6 +115,8 @@ PIE 的核心价值是以单阶段 PPO + 隐式/显式双层估计，把低成�
 - 论文无官方源码，复现需自行实现估计器结构。
 
 ## 关联页面
+
+- [CTS-MoE](../entities/paper-cts-moe-keeping-jerk-in-check.md) — 并发师生训练 + 感知门控稠密动作专家 + 多任务 critic，关注地形边界的动作 jerk，与 PIE 的显隐式估计路径互补。
 
 - [DreamWaQ](./dreamwaq.md)、[DreamWaQ++](../entities/dreamwaq-plus.md) — 盲走与多模态扩展
 - [Extreme Parkour](../entities/extreme-parkour.md) — 两阶段视觉跑酷对照

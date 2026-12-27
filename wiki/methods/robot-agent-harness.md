@@ -11,6 +11,7 @@ original:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
 related:
   - ../entities/paper-bbm-brain-body-models.md
+  - ../entities/paper-rua-r1.md
   - ../entities/cmu-11768-ai-agents.md
   - ../entities/cmu-11768-assignment-1-harness.md
   - ../entities/paper-explicit-intelligence.md
@@ -92,6 +93,7 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 ## 关联页面
 
 - [BBM](../entities/paper-bbm-brain-body-models.md) — 时钟驱动静默/动作集合、异步在途调用与云边语义/控制分层；注意仅仿真原型及同主机计时。
+- [RUA-R1](../entities/paper-rua-r1.md) — 跨多个仿真器与机器人本体开展异步在线 RL，依据任务前沿采样提升泛化，同时区分训练规模和硬件验证。
 
 - [GBrain](../entities/gbrain.md)：慢速知识记忆层，可存带版本与证据的实验经验；不能替代物理状态核验或实时控制。
 

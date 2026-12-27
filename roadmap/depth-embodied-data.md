@@ -312,6 +312,7 @@ python3 examples/roadmap/splits.py runs/roadmap/splits/leak.csv
 - 了解 [具身规模法则](../wiki/concepts/embodied-scaling-laws.md) 的基本读法
 
 **方向 A：混合配比是配方问题，不是加总问题**
+- [Hi-H2H](../wiki/entities/paper-hi-h2h.md) — 人类动作中训练固定任务预算比较视觉与运动对齐，避免只按采集小时数判断价值。
 - [机器人策略到底需要多少数据？（Voxel51 综述）](../wiki/overview/voxel51-robot-policy-training-data.md) — 把数据预算拆解为场景覆盖、关键动作质量、失败恢复与留出闭环收益，而非用总小时数预测成功率
 - 五层金字塔的取点即配方：[Data Pyramid](../wiki/entities/paper-data-pyramid-embodied-manipulation.md) 从数据配方视角分析具身脑 / VLA / WAM 三类基础模型，说明同一批数据对不同模型族的价值并不相同
 - [京东 JoyAI 具身智能团队](../wiki/entities/joyai.md) — 按采集、仿真筛选、策略训练对照同一团队的报告，区分数据集发布规模和模型实际使用的训练规模。

@@ -2,8 +2,9 @@
 type: method
 tags: [residual-learning, reinforcement-learning, control, locomotion, manipulation, motion-tracking, sim2real, shared-autonomy]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-27
 related:
+  - ../entities/paper-dextrust.md
   - ../entities/paper-l2m-rc.md
   - ./reinforcement-learning.md
   - ./imitation-learning.md
@@ -140,6 +141,8 @@ $$a_t = a_t^{\text{base}} + \Delta a_t,\qquad \Delta a_t \sim \pi_\theta(\cdot \
 | [REFINE-DP](../entities/paper-loco-manip-161-157-refine-dp.md) 式联合 RLFT | 直接更新 DP 参数 + 同步低层跟踪器 | DP 可微（DPPO） | 规划命令空间 + 关节跟踪 | 规划–控制分布需一起拉齐；非加性残差 |
 
 ## 关联页面
+
+- [DexTrust](../entities/paper-dextrust.md) — 接触前后切换参考信任，并以成功到达的预接触状态回放提升逐任务残差训练效率。
 
 - [DAPR](../entities/paper-dapr.md)：在密度条件基础策略上增设区域约束条件残差，离线反事实构造区域监督。
 
