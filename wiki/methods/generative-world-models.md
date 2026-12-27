@@ -2,8 +2,9 @@
 type: method
 tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
-updated: 2026-12-26
+updated: 2026-12-27
 related:
+  - ../entities/paper-motion-world-models.md
   - ../entities/paper-dreamtamer.md
   - ../entities/paper-worldverse.md
   - ../entities/paper-wam-vs-vla-controlled.md
@@ -576,6 +577,8 @@ sequenceDiagram
 [World-T³](../entities/paper-world-t3.md) 以位姿索引的测试时训练记忆保存历史视觉特征，在有界上下文之外改善场景重访一致性；作者在 B200 上报告实时生成。
 
 ## 关联页面
+
+- [Motion World Models](../entities/paper-motion-world-models.md) — 训练时联合 RGB、光流和相对深度预测，控制时一次骨干前向读内部特征。
 
 - [WorldVerse](../entities/paper-worldverse.md)：以位姿排名组织离散视图、连续路线和重访，4步流式AR仍非实时或接触动力学。
 

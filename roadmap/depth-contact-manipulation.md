@@ -188,6 +188,10 @@ flowchart LR
 
 ### 推荐读什么
 
+- [SuTaR](../wiki/entities/paper-sutar.md) — 通过训练期代理模型搜索并验证触觉残差目标，部署移除搜索；区分已公开仿真检查点与真机权重。
+
+- [DexTrust](../wiki/entities/paper-dextrust.md) — 用接触门控决定残差 RL 可相信的参考，区分接触前手物距离和接触后物体运动。
+
 以下按任务选读。做腕部力控先查力觉标定与插装，做灵巧抓取再查指端触觉和滑移，设计策略时按传感模态选论文。
 - [FAKP：视觉关键点与触觉预测工具传力](../wiki/entities/paper-force-aware-keypoint-policies.md) — 夹钳留出测试，区分工具几何、接触状态与动作结果。
 

@@ -172,6 +172,9 @@ flowchart LR
 
 ---
 
+
+- [ProDigi](../wiki/entities/paper-prodigi.md) — 任务前编写并测试灵巧操作工具，任务中闭环规划多关节动作；注意推理停顿及占位仓库。
+
 ### 分支 2B：冻结 VLA 与异构技能编排（S2 调度 S1，不动或少动底层权重）
 
 #### 核心问题
@@ -315,6 +318,8 @@ flowchart LR
 - 在仿真中跑通一次「Agent 自动生成或修改环境/奖励代码 → 训练或筛选策略 → 独立 held-out 种子对比」闭环，确认增益可留存且旧任务不退化。
 
 ### 推荐读什么
+
+- [RUA-R1](../wiki/entities/paper-rua-r1.md) — 跨多个仿真器与机器人本体开展异步在线 RL，依据任务前沿采样提升泛化，同时区分训练规模和硬件验证。
 
 - [CMU 11-768 Assignment 3（ScottyRL）](../wiki/entities/cmu-11768-assignment-3-scottyrl.md) — token 轨迹的同步/异步强化学习教学，优先核对版本差、组退化与实际反馈，不能直接替代连续动作策略。
 

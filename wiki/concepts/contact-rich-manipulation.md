@@ -2,9 +2,11 @@
 type: concept
 tags: [manipulation, contact, force-control, impedance-control, tsid]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-27
 summary: "Contact-Rich Manipulation 指需要持续建模接触、摩擦和力约束的操作任务，难点不在于碰到物体，而在于控制接触过程本身。"
 related:
+  - ../entities/paper-sutar.md
+  - ../entities/paper-dextrust.md
   - ../entities/talk-xianyi-cheng-contact-robotic-dexterity.md
   - ../entities/paper-egophi.md
   - ../queries/contact-wrench-closed-loop.md
@@ -224,6 +226,10 @@ flowchart TD
 - Mordatch et al., *Contact-Invariant Optimization for Hand Manipulations*
 
 ## 关联页面
+
+- [SuTaR](../entities/paper-sutar.md) — 通过训练期代理模型搜索并验证触觉残差目标，部署移除搜索；区分已公开仿真检查点与真机权重。
+
+- [DexTrust](../entities/paper-dextrust.md) — 用接触门控决定残差 RL 可相信的参考，区分接触前手物距离和接触后物体运动。
 
 - [Xianyi Cheng Stanford 接触与灵巧性讲座](../entities/talk-xianyi-cheng-contact-robotic-dexterity.md) — 从接触模式、方向柔顺、环境辅助与不确定性收敛理解操作鲁棒性。
 

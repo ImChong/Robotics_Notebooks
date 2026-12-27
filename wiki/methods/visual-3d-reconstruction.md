@@ -2,13 +2,14 @@
 type: method
 tags: [3d, vision, reconstruction]
 status: complete
-updated: 2026-12-26
+updated: 2026-12-27
 summary: "从图像、视频或深度观测恢复可用于测量、渲染或仿真的三维场景表示。"
 sources:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 original:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 related:
+  - ../entities/paper-r2-registration.md
   - ../entities/paper-worldverse.md
   - ../entities/paper-spatial-coding-first-exam.md
   - ../entities/paper-mda-depth-ambiguity.md
@@ -75,6 +76,8 @@ flowchart LR
 镜面、透明、弱纹理和运动物体挑战同视角一致性；可注册相机、低重投影误差和视觉清晰不是几何完整性保证。仿真还需要材质、质量和接触属性。
 
 ## 关联页面
+
+- [R²](../entities/paper-r2-registration.md) — 共享坐标空间回归与 SVD 配准，为多视图点云几何对齐提供候选方法；独立核对相对位姿与重叠率。
 
 - [WorldVerse](../entities/paper-worldverse.md)：统一点云/3DGS渲染和相机条件的生成式补全，未知几何不是实测。
 - [Spatial Coding First Exam](../entities/paper-spatial-coding-first-exam.md)：原生VLM代码生成可渲染米制场景，严格禁止GT尺度对齐。

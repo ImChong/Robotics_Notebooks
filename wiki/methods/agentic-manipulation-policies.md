@@ -8,10 +8,11 @@ tags:
   - code-as-policy
   - apple
 status: complete
-updated: 2026-11-30
+updated: 2026-12-27
 original:
   - ../../sources/papers/apple_amp1_arxiv_2611_09892.md
 related:
+  - ../entities/paper-prodigi.md
   - ../entities/paper-snowball-robots-should-not-start-over.md
   - ../entities/paper-hiphys-rsi.md
   - ../entities/paper-apple-amp1.md
@@ -124,6 +125,8 @@ Apple 的 RoboLab-120 实验同时变更了模型与 harness，报告 AMP1 + Gem
 - **任务覆盖：** 静态桌面操作的高成功率不能外推出复杂动态操作、非刚体接触或开放世界安全部署。
 
 ## 关联页面
+
+- [ProDigi](../entities/paper-prodigi.md) — 任务前编写并测试灵巧操作工具，任务中闭环规划多关节动作；注意推理停顿及占位仓库。
 
 - [StreamRUA：全双工流式机器人使用智能体](../entities/paper-streamrua.md)：机械执行速度慢于语言输出时，真正的瓶颈不只在第一条动作，更在队列会变旧。
 - [Act2See：主动探测与结构化关节记忆](../entities/paper-act2see.md)：门轴方向不能始终靠看出来，真实试探的结果需要在后续步骤中可复用。

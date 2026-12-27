@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, data, learning]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-27
 summary: "把原始机器人记录转换为语义一致、时间对齐、可复现的 episode 和训练窗口，并隔离评测分布。"
 sources:
   - ../../sources/sites/robot-learning-data-pipelines-primary.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/robot-learning-data-pipelines-primary.md
 related:
+  - ../entities/paper-hi-h2h.md
   - ../entities/painode-085-bridgedatav2.md
   - ../entities/paper-rcl-ref-aa9c28fbf4242ea03696-droid-a-large-scale-in-the-wild-robot-manipulati.md
   - ../entities/leejy2006-plumb.md
@@ -87,6 +88,8 @@ flowchart LR
 同一种格式无法自动纠正延迟或不兼容的控制语义；不同站点的视频、传感器采样率及复位分布仍可能不可比。上线验收不能只检查下载成功、磁盘大小或离线损失。
 
 ## 关联页面
+
+- [Hi-H2H](../entities/paper-hi-h2h.md) — 把同步人类全身运动和第一视角视频用作中期训练，比较不同动作监督空间及真机示教成本。
 
 - [BridgeData V2](../entities/painode-085-bridgedatav2.md) 与 [DROID](../entities/paper-rcl-ref-aa9c28fbf4242ea03696-droid-a-large-scale-in-the-wild-robot-manipulati.md)：对照同构机器人采集的技能/场景多样性、动作时间尺度、语言覆盖与失败标注。
 
