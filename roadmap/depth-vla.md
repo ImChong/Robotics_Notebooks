@@ -355,6 +355,8 @@ flowchart LR
 - Stage 4 内容
 
 **方向 A：RL 微调与自改进**
+
+- [MF-OPD](../wiki/entities/paper-mf-opd.md) — 学生轨迹上的流式动作蒸馏、观测缓存及教师置信加权；主文所引附录未公开，暂为草稿。
 - [2026年11月上半月具身智能九篇技术地图](../wiki/overview/embodied-trends-2026-11-h1.md) — 按原语规划、视角鲁棒、动力学表征与遮挡推演选读；统计仅援引原作者。
 - [Agentic Robotics 六条研究路线对照](../wiki/comparisons/agentic-robotics-six-paths-2026.md) — 将决策层、策略学习、全身控制、触觉与 Real2Sim 六项成果按接口与开放边界横向定位。
 - [Robot Weight Debugging｜让语言模型直接稀疏编辑机器人策略权重](../wiki/entities/paper-robot-weight-debugging-2611-09376.md) — 事后推理/调试对照：语言模型驱动稀疏词嵌入行编辑，在不进行梯度再训练、也不补充示范的前提下改善已掌握技能与不同指令措辞的匹配（原文 arXiv:2611.09376；详见开放和实测边界）。
