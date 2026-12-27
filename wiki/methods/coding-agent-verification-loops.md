@@ -8,9 +8,10 @@ tags:
   - testing
   - human-in-the-loop
 status: complete
-updated: 2026-12-26
+updated: 2026-12-27
 summary: "Coding Agent 验证闭环将 E2E、属性测试、差分测试和独立评审组成有证据的交付门禁；强调在真实系统运行、按 diff 触发可靠性检查、隔离审查规则，并用事故反例持续校准验证器。"
 related:
+  - ../entities/article-addy-osmani-claude-code-bigger-work.md
   - ../entities/grape-devops.md
   - ../entities/claude-code-best-practice.md
   - ../entities/article-boris-cherny-claude-code-workflow-2026-01.md
@@ -161,6 +162,8 @@ flowchart TD
 [ManimCode](../entities/paper-manimcode.md) 把执行报错与渲染后的视觉审阅分开：编译通过后，还要看图文是否重叠、内容是否正确；反复修订时保留评分最好的可渲染版本。
 
 ## 关联页面
+
+- [Addy Osmani 大任务实践](../entities/article-addy-osmani-claude-code-bigger-work.md) — 先建立可运行的验收，再扩大目标；以独立反证、硬性门禁、权限和风险审阅约束无人值守交付。
 
 - [Context Mode](../entities/context-mode.md)：对长测试日志进行有出处的检索，保存原始失败证据，不能以短摘要替代验收。
 
