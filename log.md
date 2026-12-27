@@ -645,6 +645,8 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-27] ingest | Addy Osmani 大任务工作流：通读12项原帖文字镜像，原站403，复核 Claude Code 官方最佳实践；沉淀需求、验证、权限与风险审阅闭环。
+
 ## [2026-12-27] ingest | BBM：通读 arXiv:2612.36600v1 16页技术报告，区分时钟动作集合、共享主干和边缘学习设计与仿真验证；BrainAPI 入口访问失败，待复核。
 
 ## [2026-12-27] ingest | CTS-MoE：通读 arXiv:2606.19633v2 正文及附录 A–F，核对地形过渡 jerk、Go1 10/10 长路线与感知路由；项目页 Code (soon)，CoRL 2026 workshop。
