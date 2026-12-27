@@ -227,6 +227,8 @@ flowchart LR
 
 ## 关联页面
 
+- [FigArchitect](../entities/paper-figarchitect.md)：层级科研图契约、原生 SVG 对象及渲染反馈，S4 图表生成；科学关系仍需人工核查。
+
 - [EvoTrias](../entities/paper-evotrias.md)：把跨轮调度、程序构造和评测拆开，以固定验收口径比较候选。
 
 - [Human Frontier Mission（人类拓界计划）](../entities/human-frontier-mission.md) — 专家定义挑战、Agent 自主实验、具名审阅者复核与公开证据记录的组织模式；活动规模不能替代独立复现。
