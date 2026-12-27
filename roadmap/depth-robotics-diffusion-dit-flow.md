@@ -135,6 +135,7 @@ flowchart TB
 
 ### 推荐读什么
 
+- [Flow Matching 原论文导读](../wiki/entities/paper-flow-matching-generative-modeling.md) — 先理解怎样从条件概率路径构造速度监督，以及为何训练损失无需积分常微分方程。采样时仍要按速度场积分。
 - [π₀ 实体](../wiki/entities/paper-pi0.md)
 - [iMFPO](../wiki/entities/paper-imfpo.md) — 以漂移感知的速度对齐优化一步 Mean Flow 策略；区分动作生成时延与整机控制频率。
 - 博客：<https://www.physicalintelligence.company/blog/pi0> · 代码：<https://github.com/Physical-Intelligence/openpi> · arXiv：<https://arxiv.org/abs/2410.24164>

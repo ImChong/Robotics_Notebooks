@@ -139,8 +139,11 @@
         'wiki/concepts/cartpole.md',
         'wiki/concepts/centroidal-dynamics.md',
         'wiki/concepts/contact-dynamics.md',
+        'wiki/concepts/contact-estimation.md',
         'wiki/concepts/control-inference-frequency-decoupling.md',
+        'wiki/concepts/deep-learning-foundations.md',
         'wiki/concepts/diffusion-transformer.md',
+        'wiki/concepts/digital-control-sampling-period.md',
         'wiki/concepts/domain-randomization.md',
         'wiki/concepts/embodied-rl-minimal-closed-loop.md',
         'wiki/concepts/ethercat-protocol.md',
@@ -150,6 +153,7 @@
         'wiki/concepts/friction-compensation.md',
         'wiki/concepts/functional-taxonomy-world-models.md',
         'wiki/concepts/gravity-compensation.md',
+        'wiki/concepts/hand-eye-calibration.md',
         'wiki/concepts/hqp.md',
         'wiki/concepts/humanoid-policy-observation-inputs.md',
         'wiki/concepts/impedance-control.md',
@@ -164,6 +168,7 @@
         'wiki/concepts/null-space-control.md',
         'wiki/concepts/optimal-control.md',
         'wiki/concepts/receding-horizon-policy-execution.md',
+        'wiki/concepts/rgbd-camera-model.md',
         'wiki/concepts/ros2-basics.md',
         'wiki/concepts/sim2real.md',
         'wiki/concepts/state-estimation.md',
@@ -202,6 +207,7 @@
         'wiki/entities/nvidia-sonic.md',
         'wiki/entities/onnx.md',
         'wiki/entities/onnxruntime.md',
+        'wiki/entities/paper-act.md',
         'wiki/entities/paper-attention-is-all-you-need.md',
         'wiki/entities/paper-dit-scalable-diffusion-transformers.md',
         'wiki/entities/paper-gr00t-n1-5.md',
@@ -211,7 +217,11 @@
         'wiki/entities/paper-rcl-2407-07726-paligemma-a-versatile-3b-vlm-for-transfer.md',
         'wiki/entities/paper-real-time-chunking.md',
         'wiki/entities/paper-reco.md',
+        'wiki/entities/paper-ros-quigley-2009.md',
+        'wiki/entities/paper-ros2-macenski-2022.md',
+        'wiki/entities/paper-ross-dagger.md',
         'wiki/entities/paper-sa-2501-03575-cosmos-world-foundation-model-platform-for-physi.md',
+        'wiki/entities/paper-wampler-damped-least-squares-ik.md',
         'wiki/entities/perfetto.md',
         'wiki/entities/pinocchio.md',
         'wiki/entities/pybullet.md',
@@ -252,6 +262,7 @@
         'wiki/methods/policy-optimization.md',
         'wiki/methods/ppo.md',
         'wiki/methods/reinforcement-learning.md',
+        'wiki/methods/robot-model-description-workflow.md',
         'wiki/methods/teacher-student-dagger-training.md',
         'wiki/methods/trajectory-optimization.md',
         'wiki/methods/vla.md',
@@ -318,19 +329,34 @@
     'state-estimation': {
       segments: new Set(['state-estimation', 'contact-estimation', 'kalman-filter', 'inertial-odometry', 'sensor-fusion']),
       ids: mergeIds('state-estimation', [
-        'wiki/overview/hub-state-estimation.md',
+        'wiki/concepts/contact-estimation.md',
+        'wiki/concepts/humanoid-policy-observation-inputs.md',
+        'wiki/concepts/imu-principles-algorithms-camera-sync.md',
         'wiki/concepts/state-estimation.md',
-        'wiki/concepts/contact-estimation.md'
+        'wiki/entities/paper-kinetics-observer-2406-13267.md',
+        'wiki/entities/paper-sg-odom-2611-20710.md',
+        'wiki/formalizations/ekf.md',
+        'wiki/formalizations/robot-jacobian.md',
+        'wiki/formalizations/unit-quaternion-so3.md',
+        'wiki/overview/hub-state-estimation.md'
       ])
     },
     'motion-planning': {
       segments: new Set(['motion-planning', 'trajectory-optimization', 'footstep-planning', 'rrt', 'collision-detection']),
       ids: mergeIds('motion-planning', [
+        'wiki/concepts/collision-distance-optimization.md',
+        'wiki/concepts/footstep-planning.md',
+        'wiki/concepts/force-control-basics.md',
+        'wiki/concepts/kinematic-vs-dynamic-feasibility.md',
+        'wiki/entities/modern-robotics-book.md',
+        'wiki/entities/moveit2.md',
+        'wiki/entities/ompl.md',
+        'wiki/entities/ruckig.md',
+        'wiki/methods/a-star.md',
         'wiki/methods/rrt.md',
         'wiki/methods/rrt-connect.md',
-        'wiki/methods/trajectory-optimization.md',
-        'wiki/concepts/footstep-planning.md',
-        'wiki/concepts/kinematic-vs-dynamic-feasibility.md'
+        'wiki/methods/time-optimal-path-parameterization.md',
+        'wiki/methods/trajectory-optimization.md'
       ])
     },
     'rocket-landing': {
@@ -450,6 +476,7 @@
         'wiki/entities/drake.md',
         'wiki/entities/pinocchio.md',
         'wiki/entities/prime-system-id.md',
+        'wiki/entities/paper-certified-sysid-humanoid.md',
         'wiki/entities/g1-pushrod-ankle-closed-loop-modeling.md',
         'wiki/entities/step2urdf.md',
         'wiki/entities/urdf-studio.md',
@@ -462,12 +489,24 @@
     'realtime-systems': {
       segments: new Set(['rtos', 'real-time-control', 'realtime-scheduling', 'ethercat', 'ros2', 'inference-deployment-profiling']),
       ids: mergeIds('realtime-systems', [
+        'wiki/concepts/can-bus-protocol.md',
+        'wiki/concepts/clock-synchronization-algorithms.md',
+        'wiki/concepts/control-inference-frequency-decoupling.md',
+        'wiki/concepts/hardware-in-the-loop.md',
+        'wiki/concepts/processor-in-the-loop-sim2real.md',
+        'wiki/concepts/robot-safety-state-machine.md',
         'wiki/concepts/rtos-realtime-scheduling.md',
         'wiki/concepts/ros2-basics.md',
+        'wiki/concepts/software-in-the-loop.md',
+        'wiki/entities/embodiedrt.md',
+        'wiki/entities/onnx.md',
+        'wiki/entities/paper-asynchronous-robot-policies.md',
+        'wiki/entities/paper-embodiedperf.md',
+        'wiki/entities/paper-ros2smolvla.md',
+        'wiki/entities/paper-swiftrtc.md',
         'wiki/queries/real-time-control-middleware-guide.md',
         'wiki/queries/robot-inference-deployment-profiling.md',
-        'wiki/concepts/software-in-the-loop.md',
-        'wiki/concepts/hardware-in-the-loop.md'
+        'wiki/queries/sim2real-checklist.md'
       ])
     },
     'safe-control': {
@@ -700,6 +739,8 @@
         'wiki/entities/paper-coordex-dexterous-humanoid-loco-manipulation.md',
         'wiki/entities/paper-splitadapter-load-aware-loco-manipulation.md',
         'wiki/entities/paper-pilot-perceptive-loco-manipulation.md',
+        'wiki/entities/paper-steerwbc.md',
+        'wiki/entities/paper-awkn-mark.md',
         'wiki/entities/current-robotics-curr0.md',
         'wiki/entities/flexion-reflect-v1.md'
       ])
@@ -895,6 +936,7 @@
         'wiki/overview/hub-vision-backbone.md',
         'wiki/entities/extreme-parkour.md',
         'wiki/entities/dreamwaq-plus.md',
+        'wiki/entities/paper-mda-depth-ambiguity.md',
         'wiki/concepts/footstep-planning.md',
         'wiki/concepts/hierarchical-quadruped-navigation-stack.md'
       ])
@@ -1069,6 +1111,7 @@
         'wiki/entities/paper-scaledp-scaling-diffusion-transformer-policy.md',
         'wiki/entities/paper-rdt-1b.md',
         'wiki/entities/paper-dita-scaling-diffusion-transformer-vla.md',
+        'wiki/entities/paper-flow-matching-generative-modeling.md',
         'wiki/entities/paper-freqfm-vla-flow-matching.md',
         'wiki/entities/paper-notebook-flow-matching-imitation-learning-for-multi-suppo.md',
         'wiki/entities/paper-pi0.md',

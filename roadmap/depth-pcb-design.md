@@ -359,7 +359,7 @@ flowchart LR
 
 ## 参考来源
 
-- 起点里程碑：Paul Eisler 的印制电路——1936 年在英国提交首个相关专利，1943 年提交关键专利申请，并在 1940 年代初做出采用印制线路的收音机（多份 PCB 史料对年份表述不一，这里取"1936 首个专利 / 1943 关键专利"的通行说法）
+- 起点里程碑：Paul Eisler 于 1936 年开始做印制电路实验，1942 年做出使用印制电路板的收音机。英国专利记录载明 1943 年申请、1950 年公布。[Science Museum Group 收音机藏品记录](https://collection.sciencemuseumgroup.org.uk/objects/co521118/radio-set-containing-original-printed-circuit-boards) · [英国专利 GB639178A](https://patents.google.com/patent/GB639178A/en)
 - 教材：Horowitz & Hill, *The Art of Electronics*（3rd ed., Cambridge University Press, 2015）；Bogatin, *Signal and Power Integrity — Simplified*（3rd ed., Pearson, 2018）；Johnson & Graham, *High-Speed Digital Design: A Handbook of Black Magic*（Prentice Hall, 1993）；Ott, *Electromagnetic Compatibility Engineering*（Wiley, 2009）
 - IPC 标准：IPC-2221（印制板设计通用标准）、IPC-2152（载流能力）、IPC-7351（表贴焊盘图形）、IPC-2141A（高速受控阻抗设计指南）、IPC-2223（柔性 / 刚柔板设计）、IPC-6012（刚性板鉴定与性能，Class 1/2/3）、IPC-A-600（裸板可接受性）、IPC-A-610（组件可接受性）、J-STD-001（焊接要求）；以 IPC 当前有效版本为准
 - EMC 标准：IEC 61000-4-2（静电放电抗扰度）及 IEC 61000-4 系列、CISPR 11（工业 / 科学 / 医疗设备发射）、CISPR 32（多媒体设备发射）

@@ -191,7 +191,7 @@ flowchart LR
 
 ### 推荐读什么
 
-- [SteerWBC](../wiki/entities/paper-steerwbc.md) — 核对六关键点 mask、世界系误差与 50Hz 执行；先验证浏览器模型接口，再区分仿真追踪与真机操作。
+- [SteerWBC](../wiki/entities/paper-steerwbc.md) — 核对六关键点掩码、航向系位姿误差与 50 Hz 低层执行。官网提供 MuJoCo/ONNX 浏览器演示，[研究仓](https://github.com/zhangjingze21/SteerWBC)仍为发布占位，完整训练与真机部署代码待发布。
 - [SIMON](../wiki/entities/paper-simon-agentic-humanoid.md) — 用冻结全身跟踪器执行搬箱参考，按参考与执行的偏差区分站位、接触和运输失败，再修订动作程序。
 - [CoLM](../wiki/entities/paper-colm-humanoid.md) — 对物体姿态施加条件并以共享交互场跟踪参考；逐条训练策略，不是单一通用控制器。
 - [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md)
@@ -225,6 +225,7 @@ flowchart LR
 - [Thor2：对齐运动—力先验的人形全身控制](../wiki/entities/paper-thor2.md) — 同步采集 VR 姿态与双手三维力并经动力学可行缩放、有界特征残差训练，兼顾带载补偿与无载跟踪精度（arXiv:2612.05666v1）
 - [Motion2Force：运动条件交互力增强](../wiki/entities/paper-motion2force.md) — 为同一重定向动作配上与姿态、足底支撑和关节力矩预算相容的双手力轨迹，以物理一致外载荷增强全身动作模仿训练
 - [WBI-Arena：面向物理交互的人形全身智能基准](../wiki/entities/paper-wbi-arena.md) — 配对 600 条实测同步力回放与 10,080 回合分级物理难度闭环评测，暴露跨模式排名反转与接触→运动瓶颈（原 ThorArena，arXiv:2607.06052v2）
+- [AWKN-Mark](../wiki/entities/paper-awkn-mark.md) — 保留各阶段之间的机器人和场景状态，比较阶段得分与整任务成功率。官网已列演示数据和 Awaken-HI 训练入口，评测模拟器仍待发布。
 - [UpMimic：异构人—物交互的统一物理落地](../wiki/entities/paper-upmimic.md) — 面向异构人体运动与多样物体形状的统一物理落地全身控制框架
 - [Equipment-Aware Whole-Body Learning：非完整轮式设备操控](../wiki/entities/paper-equipment-aware-wheeled-maneuvering.md) — 在 MuJoCo Warp 以单点椭球轮接触 + 载荷比例库仑滚阻与设备速度奖励训练非对称 PPO，G1 无需设备运动反馈即可控制轮椅并零样本迁移工业推车（arXiv:2612.30814；未开源）
 

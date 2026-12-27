@@ -61,7 +61,6 @@ flowchart LR
 
 ### 推荐读什么
 
-- [MDA](../wiki/entities/paper-mda-depth-ambiguity.md)：候选多峰分离降低边界飞点；先测目标传感器的绝对尺度、薄结构与域外天空失败，不把论文点云质量当作越障成功。
 - [Terrain Adaptation](../wiki/concepts/terrain-adaptation.md)
 - [Privileged Training](../wiki/concepts/privileged-training.md)
 - [Curriculum Learning](../wiki/concepts/curriculum-learning.md)
@@ -109,6 +108,7 @@ flowchart LR
 - [LiDAR SLAM / LIO / VIO 选型](../wiki/comparisons/lidar-slam-lio-vio-selection.md)
 - [Query：感知 backbone 选型](../wiki/queries/perception-backbone-selection.md)
 - [Query：Attention 落足点优化与稀疏地形感知行走选型](../wiki/queries/attention-foot-placement-selection.md) — 对比 2.5D 高程建图与可解释 foothold 注意力编码的跨地形零样本泛化边界
+- [MDA](../wiki/entities/paper-mda-depth-ambiguity.md) — 用每像素多峰深度估计减少边缘飞点。先在目标场景核对绝对尺度、薄结构和天空等失效条件，越障表现另做闭环验收。
 - [BriLL：缩小人形运动中 LiDAR 高度图的仿真与实机差异](../wiki/entities/paper-brill-lidar-locomotion.md) — 将不可靠的地形绝对高度与局部可走几何分开建模，以机载 LiDAR 支撑感知行走（arXiv:2612.16671）
 
 ### 推荐做什么

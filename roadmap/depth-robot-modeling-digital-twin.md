@@ -249,6 +249,7 @@ flowchart LR
 - [URDF 连杆惯量对照真机检查](../wiki/queries/urdf-link-inertia-real-robot-check.md) — **本阶段核心实操清单**（0–4 五层抽检与失败改法）
 - [System Identification](../wiki/concepts/system-identification.md) · [MuJoCo SysID](../wiki/entities/mujoco-sysid.md) — 有界最小二乘、可辨识性分析与参数回写 MjSpec/URDF
 - [人形整机闭环惯量标定](../wiki/concepts/humanoid-closed-loop-inertia-calibration.md) · [PRIME](../wiki/entities/prime-system-id.md) — 绑定机身序列号的运动学/惯量/IMU/足底力闭环标定架构
+- [Certified SysId](../wiki/entities/paper-certified-sysid-humanoid.md) — 看如何在采集前分别约束参数估计方差和参数耦合，再用独立轨迹检查力矩预测。与下方 N6 对照，理解简单留出验证与激励设计各回答什么问题。
 
 <a id="lab-n6"></a>
 
