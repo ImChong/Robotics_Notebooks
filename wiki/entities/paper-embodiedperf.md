@@ -88,7 +88,7 @@ Policy Backbone：
 2. 适配器事先绑定 GPU/host pinned buffer 与各 stage graph，compiler 排序，native executor 一次提交 H2D、encoder、decoder、D2H，最后 event 确认；中间 latent 不回 host。
 3. 不改模型计算；每个 plan 单个固定 buffer slot，需自建具体 policy adapter 和 CUDA context。
 
-## 评测结果与条件（作者报告）
+## 评测条件与对比（作者报告）
 
 | 条件 | 实测 |
 |---|---|
@@ -175,6 +175,7 @@ sequenceDiagram
 - [模型服务与推理](../methods/ai-model-serving-inference.md)
 - [控制系统架构](../methods/robot-control-architecture.md)
 - [控制延迟建模](../formalizations/control-loop-latency-modeling.md)
+- 联合选取推理时延、控制截止率和任务成功率时，先明确各指标的评测层级。 [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 - [SONIC](./nvidia-sonic.md)
 - [OneFlow](./paper-oneflow-action-generation.md)
 - [实时部署纵深](../../roadmap/depth-realtime-systems.md)

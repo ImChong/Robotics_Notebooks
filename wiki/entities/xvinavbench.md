@@ -127,6 +127,7 @@ Home10 README列独立runtime资产tar，但release.json runtime_assets_bundled=
 ## 关联页面
 
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)
+- 将仿真导航成功率和停止判据放在执行评测层解读。 [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 - [机器人导航工程流程](../methods/robot-navigation-workflow.md)
 - [视觉语言导航](../tasks/vision-language-navigation.md)
 - [LightNav-0.5](./lightnav-0-5.md)

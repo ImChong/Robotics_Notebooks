@@ -107,6 +107,7 @@ Harbor 官方示例使用虚构 20 行运货账目。正确数据是 558、420�
 
 - [CMU 11-768: AI Agents · 卡内基梅隆大学 AI 智能体](./cmu-11768-ai-agents.md)
 - [智能体基准评测](../methods/ai-benchmark-evaluation.md)
+- 将作业中的流程评分迁移到机器人任务时，可对照过程指标与任务成功率的分工。 [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 - [智能体机器人纵深路线](../../roadmap/depth-agentic-robotics.md)
 
 ## 参考来源

@@ -143,6 +143,7 @@ sequenceDiagram
 - [Wuji Robotics](wuji-robotics.md) — 多指执行本体。
 - [Robot Agent Harness](../methods/robot-agent-harness.md) — 状态、工具与独立安全边界。
 - [Embodied Agent Benchmarking](../methods/embodied-agent-benchmarking.md) — 重复试验、任务等权及人审。
+- 真机灵巧任务可按阶段表现、整任务成功率和成本选取指标。 [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 - [Bimanual Manipulation](../tasks/bimanual-manipulation.md) — 双臂多指联动。
 
 ## 参考来源

@@ -72,7 +72,7 @@ flowchart TD
 
 训练复制末层并加小噪声破对称，先 mixture projection，再 DPT，最后 local attention；附录为1k+5k+5k=11k steps，4×RTX Pro 6000、batch48、lr1e-4；主文/README称10k，公开 YAML 的 lr/epochs 等不同。Marigold V2 冻结 DiT/encoder，仅改 decoder 最后两 upsample blocks，30M 可训练参数，Laplace+SinkLoss。
 
-## 评测与条件
+## 评测条件与基线对比
 
 | 口径 | 作者报告 |
 |---|---|
@@ -138,6 +138,7 @@ sequenceDiagram
 
 - [视觉三维重建](../methods/visual-3d-reconstruction.md)
 - [机器人视觉感知](../methods/robot-visual-perception.md)
+- 将多峰深度接入三维重建时，可结合感知链中的尺度对齐与延迟取舍。 [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)
 - [VGGT](./paper-vggt-visual-geometry-grounded-transformer.md)
 - [单目深度综述](./paper-monocular-depth-estimation-survey.md)
 - [感知越障路线](../../roadmap/depth-perceptive-locomotion.md)

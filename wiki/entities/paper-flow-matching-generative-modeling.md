@@ -59,7 +59,7 @@ flowchart TD
     G --> H["生成样本"]
 ```
 
-## 评测与工程实践
+## 评测对比与工程实践
 
 原文 Table 1：ImageNet-32 FM-OT FID 5.02 / NFE 122，相同训练框架的 FM-Diffusion 6.37 / 193；ImageNet-64 FM-OT 14.45 / 138；ImageNet-128 FM-OT FID 20.9。NFE 随数值容差与求解器改变，不是部署毫秒数。Table 2 为图像超分，非机器人操作成功率。
 

@@ -70,7 +70,7 @@ flowchart LR
     G --> I["Echo 相关事件干扰"]
 ```
 
-## 评测结果
+## 评测结果与对比条件
 
 | 条件 | 作者报告 |
 |---|---|
@@ -128,7 +128,9 @@ sequenceDiagram
 ## 关联页面
 
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)
+- 第一视角视频问答属于认知评测，可与后续策略执行指标分开选型。 [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 - [机器人视觉感知](../methods/robot-visual-perception.md)
+- 在线感知与历史记忆都依赖清楚的输入时序。 [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)
 - [S-EMBER](./paper-s-ember.md)
 - [EgoMemReason](./paper-sa-2605-09874-egomemreason-a-memory-driven-reasoning-benchmark.md)
 - [具身测评纵深](../../roadmap/depth-embodied-eval.md)
