@@ -222,6 +222,8 @@ flowchart LR
 - 对照 ABot-M0.5 的 Dream Forcing：解释自生成视频 latent 上训逆动力学在对齐什么
 
 ### 推荐读什么
+
+- [Motion World Models](../wiki/entities/paper-motion-world-models.md) — 共享骨干联合预测 RGB、像素运动和相对深度，直接利用内部特征生成动作块，不在控制时解码未来视频。
 - [V-JEPA Policy](../wiki/entities/paper-vjepa-policy.md) — 冻结 V-JEPA 2.1 表征、预测器 KV 与流匹配动作专家联合训练，注意无动作标签预测预训练与下游示范的边界。
 
 - [Mira-Action](../wiki/entities/paper-mira-action.md) — CCM 与 RGB 共用视频骨干；注意规范表面坐标、几何反解和发布 ALOHA 14维绝对目标的边界。
@@ -304,6 +306,8 @@ flowchart LR
 - 为自己的场景选一类部署接口，写清输入输出与是否冻结基础 VLA
 
 ### 推荐读什么
+
+- [SwiftRTC](../wiki/entities/paper-swiftrtc.md) — 保留 RTC 引导更新，冻结与动作无关的上下文梯度并重叠计算；分开验收端到端时延、动作失效和物理控制节拍。
 
 - [Spec-WAM](../wiki/entities/paper-spec-wam.md) — 提前生成后用当期反馈核验，将块间复用和块内去噪加速分开。
 - [MatNWM](../wiki/entities/paper-matnwm.md) — 导航世界模型的候选筛选案例：平均少步推演代价而非追求画面清晰度；不直接预测机器人动作。

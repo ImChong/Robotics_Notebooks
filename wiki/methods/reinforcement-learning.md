@@ -2,8 +2,9 @@
 type: method
 tags: [rl, locomotion, policy-optimization, model-free]
 status: complete
-updated: 2026-12-26
+updated: 2026-12-27
 related:
+  - ../entities/paper-difftau.md
   - ../entities/paper-ma-bptt.md
   - ../entities/cmu-11768-assignment-3-scottyrl.md
   - ../entities/paper-cl1-biological-neural-platform-kagan-2025.md
@@ -348,6 +349,8 @@ flowchart LR
 - [机器人论文阅读笔记：ASE](https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/01_Foundational_RL/ASE_Adversarial_Skill_Embeddings_for_Large-Scale_Motion_Control/ASE_Adversarial_Skill_Embeddings_for_Large-Scale_Motion_Control.html)
 
 ## 关联页面
+
+- [DiffTau](../entities/paper-difftau.md) — 将接触事件发生时刻的导数经 saltation matrix 传递给 actor 和 critic，HalfCheetah 结果不能外推至人形真机。
 
 - [CMU 11-768 作业 3：ScottyRL 同步、异步 RL](../entities/cmu-11768-assignment-3-scottyrl.md)
 

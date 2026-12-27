@@ -146,6 +146,8 @@ P99 取升序第 `ceil(0.99 × n)` 项。响应计全部拍，年龄仅排除异
 
 ### 推荐读什么
 
+- [SwiftRTC](../wiki/entities/paper-swiftrtc.md) — 对照动作缓冲余量与端到端时延，30 Hz 物理执行不等于每秒 30 次 WAM 推理。
+
 - [时钟同步算法](../wiki/concepts/clock-synchronization-algorithms.md)与[控制频率和推理频率解耦](../wiki/concepts/control-inference-frequency-decoupling.md)。
 - [Asynchronous Robot Policies](../wiki/entities/paper-asynchronous-robot-policies.md)　对比论文中陈旧语义记忆的处理和练习中的旧动作拒收，区分两者更新的信号。
 
