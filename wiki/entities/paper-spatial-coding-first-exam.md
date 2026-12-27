@@ -147,6 +147,7 @@ Franka 两个标定RGB外部与腕部视图。橙、橙+苹果两种方法均做
 - [视觉三维重建](../methods/visual-3d-reconstruction.md)
 - [仿真场景生成](../methods/robot-simulation-scene-generation.md)
 - [具身智能体基准评测](../methods/embodied-agent-benchmarking.md)
+- 分开解读几何重建评分、仿真动作回放和真机任务成绩。 [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 
 ## 参考来源
 

@@ -73,7 +73,7 @@ flowchart LR
     F --> C
 ```
 
-## 评测结果
+## WAM 与 VLA 的受控评测对比
 
 | 作者报告 | W-WAM | Q-VLA | 说明 |
 |---|---:|---:|---|
@@ -138,6 +138,7 @@ JAX源码实际检查MoT mask、flow loss、shared ActionBlock、single-frame pr
 
 - [World Action Models](../concepts/world-action-models.md)
 - [具身评测](../methods/embodied-agent-benchmarking.md)
+- 对照标准任务、分布偏移和真机扰动时，分别对齐任务判据和试验条件。 [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 - [生成式世界模型](../methods/generative-world-models.md)
 - [Fast-WAM](./paper-fast-wam.md)
 - [WAMology](./paper-wamology.md)

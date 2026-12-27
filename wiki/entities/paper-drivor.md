@@ -150,6 +150,7 @@ A100 batch1 预热3次、10次均值，41M参数、351GFLOPs、0.5GB peak，110m
 - [DiffusionDrive](paper-diffusiondrive.md) — 多模态规划对照。
 - [DAVE-2](paper-dave2-end-to-end-driving.md) — 直接视觉控制与规划层区别。
 - [NAVSIM](paper-rcl-ref-e25271fa6f028e5611cf-navsim-data-driven-non-reactive-autonomous-vehic.md) — 驾驶评测协议。
+- 对照非反应式评分、闭环仿真与真机评测各自能支持的结论。 [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 - [Robot Simulation Integration](../methods/robot-simulation-integration.md) — 非反应式评测和闭环驾驶仿真均需要显式仿真接口。
 - [Trajectory Optimization](../methods/trajectory-optimization.md) — 轨迹生成和评价。
 

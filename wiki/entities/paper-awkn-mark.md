@@ -156,6 +156,7 @@ sequenceDiagram
 - [VLA](../methods/vla.md) — 分阶段语言条件模型输入、动作块与下层控制器接口。
 - [移动操作](../tasks/loco-manipulation.md) — 全身和手操作。
 - [仿真评测基础设施](../concepts/simulation-evaluation-infrastructure.md) — 对照评测条件与经校准的排名。
+- 结合分阶段过程分数与整任务成功率，定位失败出现在任务的哪一阶段。 [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 
 ## 参考来源
 

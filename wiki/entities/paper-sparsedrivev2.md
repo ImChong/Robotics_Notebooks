@@ -67,7 +67,7 @@ flowchart TD
   S --> T["选最高分轨迹"]
 ```
 
-## 评测
+## 评测与基线对比
 
 | 设定 | 作者报告 |
 |---|---|
@@ -76,6 +76,8 @@ flowchart TD
 | Bench2Drive CARLA | Driving Score 89.15、成功率70.00%、五类能力均值67.67 |
 
 NAVSIM 4s horizon、0.5s 间隔8步与50m path；三相机256×512、ResNet34。Bench2Drive 附录A 3s 6步、15m path，六相机256×704、ResNet50，而非摘要一律ResNet34。仿真闭环≠道路实车验证。
+
+原文在 NAVSIM v2 上按修正后的 EPDMS 口径报告 SparseDriveV2 90.1、DiffusionDriveV2 87.5。旧口径下两者分别为 86.7 和 85.5。复核排名时应在同一评分口径下比较。 [原文归档](../../sources/papers/sparsedrivev2_arxiv_2603_29163.md)
 
 ## 工程实践
 
