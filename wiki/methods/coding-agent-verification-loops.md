@@ -162,6 +162,8 @@ flowchart TD
 
 ## 关联页面
 
+- [Context Mode](../entities/context-mode.md)：对长测试日志进行有出处的检索，保存原始失败证据，不能以短摘要替代验收。
+
 - [Grape](../entities/grape-devops.md)：组织级事件和 Worker 编排，区分入队、审查、人工放行和真实交付。
 
 - [Unity Codex Astra Games](../entities/unity-codex-astra-games.md) — 同起点成功、故意失败及恢复；Probe 仅收集帧时、日志和截图，不等同于自动玩家。

@@ -66,6 +66,8 @@ flowchart LR
 
 ## 关联页面
 
+- [Context Mode](../entities/context-mode.md)：工具结果可先本地索引再给 Agent 短指针；工具执行与授权并未消失。
+
 - [CMU 11-768 作业 1：工具调用和上下文压缩](../entities/cmu-11768-assignment-1-harness.md)
 
 - [Brainμ-MCP](../entities/brainmu-mcp.md)：跨领域工具接口实例，对照本地权限、只读过滤与事件对齐验证。
