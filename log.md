@@ -645,6 +645,8 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-27] ingest | sources/blogs/wechat_guyueju_ppo_quadruped_rough_terrain_2026-12-27.md — 归档古月居《基于近端策略优化的四足机器人复杂地形行走》并核对 7 项一手来源（纠偏非对称 critic、base_com=None、关节重置与摩擦常量、PPO 符号及 rsl-rl 版本差异），同时将 Isaac Lab 默认环境清单挂载至 RL 运动控制纵深路线 Stage 2
+
 ## [2026-12-27] ingest | Addy Osmani 大任务工作流：通读12项原帖文字镜像，原站403，复核 Claude Code 官方最佳实践；沉淀需求、验证、权限与风险审阅闭环。
 
 ## [2026-12-27] ingest | BBM：通读 arXiv:2612.36600v1 16页技术报告，区分时钟动作集合、共享主干和边缘学习设计与仿真验证；BrainAPI 入口访问失败，待复核。
