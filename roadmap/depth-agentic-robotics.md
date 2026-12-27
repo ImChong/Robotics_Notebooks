@@ -319,6 +319,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [DexTutor](../wiki/entities/dextutor.md) — 编码教师、冻结成功判据与视觉学生后训练：覆盖、学习效率、真机定性证据分别核验。
+
 - [RUA-R1](../wiki/entities/paper-rua-r1.md) — 跨多个仿真器与机器人本体开展异步在线 RL，依据任务前沿采样提升泛化，同时区分训练规模和硬件验证。
 
 - [CMU 11-768 Assignment 3（ScottyRL）](../wiki/entities/cmu-11768-assignment-3-scottyrl.md) — token 轨迹的同步/异步强化学习教学，优先核对版本差、组退化与实际反馈，不能直接替代连续动作策略。
