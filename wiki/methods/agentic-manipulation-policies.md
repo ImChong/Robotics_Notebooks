@@ -12,6 +12,7 @@ updated: 2026-12-27
 original:
   - ../../sources/papers/apple_amp1_arxiv_2611_09892.md
 related:
+  - ../entities/dextutor.md
   - ../entities/paper-prodigi.md
   - ../entities/paper-snowball-robots-should-not-start-over.md
   - ../entities/paper-hiphys-rsi.md
@@ -125,6 +126,8 @@ Apple 的 RoboLab-120 实验同时变更了模型与 harness，报告 AMP1 + Gem
 - **任务覆盖：** 静态桌面操作的高成功率不能外推出复杂动态操作、非刚体接触或开放世界安全部署。
 
 ## 关联页面
+
+- [DexTutor](../entities/dextutor.md)：先冻结成功判据，Agent教师生成多布局示范，经VLA微调和PPO训练视觉学生；区别任务覆盖与真机成功率。
 
 - [ProDigi](../entities/paper-prodigi.md) — 任务前编写并测试灵巧操作工具，任务中闭环规划多关节动作；注意推理停顿及占位仓库。
 
