@@ -2,7 +2,8 @@
 type: entity
 project_id: prompthub
 code: https://github.com/legeling/PromptHub
-tags: [agent, skills, mcp, coding-agents, tooling]
+repository_owner: legeling
+tags: [repo, agent, skills, mcp, coding-agents, tooling]
 status: complete
 updated: 2026-12-27
 summary: "PromptHub 是本地优先的 Prompt、Skill、Rules、MCP 与 Plugin 资产工作台，支持多端分发、版本、备份、模板渲染以及 v0.7.3 的只读 MCP 检索接口。"
