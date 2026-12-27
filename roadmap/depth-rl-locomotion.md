@@ -152,6 +152,7 @@ flowchart LR
 - [DiffTau](../wiki/entities/paper-difftau.md) — 将接触事件发生时刻的导数经 saltation matrix 传递给 actor 和 critic，HalfCheetah 结果不能外推至人形真机。
 - "Emergence of Locomotion Behaviours in Rich Environments" (Heess et al., 2017)
 - [legged_gym](../wiki/entities/legged-gym.md) 与 [Isaac Lab](../wiki/entities/isaac-lab.md)（实体页 + 官方代码）
+- [Isaac Lab 默认环境清单](../wiki/entities/isaac-lab-default-environments.md) — 查足式任务 ID 与起手基线（如 `Isaac-Velocity-Rough-Unitree-Go2-v0`）；复现或解读其配置时须以实际版本源码为准（如 `v2.3.2` 中 Go2 为对称 Actor-Critic、`base_com = None`、关节重置固定默认姿态且父配置摩擦上下界相等未实际随机化），勿混用父类默认值或不同版本文档
 - [RSL-RL](../wiki/entities/rsl-rl.md)（ETH RSL × NVIDIA）— legged_gym / Isaac Lab / mjlab 默认后端的那一份 GPU PPO 实现，PPO 与蒸馏共用同一套 runner 抽象；读它才知道训练脚本里几行 runner 配置到底在做什么，可选 BF16 autocast 单次 update 2.39×、显存 −33%；BSD-3-Clause 已开源
 - [Reward Design](../wiki/concepts/reward-design.md)
 - [Query：locomotion reward 设计指南](../wiki/queries/locomotion-reward-design-guide.md)
