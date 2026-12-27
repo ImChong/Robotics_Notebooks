@@ -645,6 +645,8 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-27] ingest | sources/repos/context-mode.md — 本地工具结果索引、上下文节省及 ELv2 边界
+
 ## [2026-12-27] ingest | sources/papers/steerwbc-arxiv-2612-40660.md、kit_arxiv_2612_37691.md — 两论文已有，复核主仓与浏览器资产版本及接触指标
 
 ## [2026-12-26] ingest | sources/repos/gbrain.md — 跨智能体共享记忆及混合检索，区分原型、正式版和评测限制
