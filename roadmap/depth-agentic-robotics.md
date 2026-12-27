@@ -389,6 +389,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [BBM 云脑与边缘本体](../wiki/entities/paper-bbm-brain-body-models.md) — 用时钟驱动的空集/动作/DEFER、call ID 与决策时限分析分布式本体；区分已实现仿真原型与尚未实现的快速适应和跨体监督。
 - [AsyncRUA](../wiki/entities/paper-async-rua.md) — 用同模型、同初态比较同步与异步调度，把首条命令等待、后续空闲和实际运动计入仿真逻辑时钟，再对照真机端到端计时所需的通信与控制数据。
 
 - [Anthropic FDE 智能体交付手册](../wiki/entities/anthropic-fde-agent-playbook.md)：用书面验收、影子运行与上线签署组织交付证据；这是企业软件流程参考，不替代本阶段的真机安全与实时评测。
