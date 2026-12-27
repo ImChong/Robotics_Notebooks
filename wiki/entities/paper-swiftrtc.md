@@ -114,12 +114,15 @@ flowchart TB
 
 确定性 FP32 eager，FC-VJP vs joint RTC 400请求 bitwise 一致，SwiftRTC vs serial FC-VJP 500请求 bitwise 一致。RTX PRO6000 BF16 相对动作 L2 差中位0.15–0.25%，并非所有设备/精度逐位相等。OpenWAM-1.3B 稳态显存上界从21.0到18.3GiB（无引导17.4GiB）；50/30% MPS SM 限制是共享资源模拟，不保证 8GB 消费卡可部署。XSO 对已做步内流水的四配置额外6.4–10.4%加速，Flex-π 基本持平；Phoenix 无引导时反而慢2.4%。
 
-### 双臂真机：分离时延实验与任务实验
+### RoboTwin 仿真
+
+- RoboTwin 三任务60回合：SwiftRTC 在60ms控制周期配690/690次按时请求（p95 837ms、max877ms 对960ms预算），在56ms周期629/629（max882ms 对896ms）；有逆解失败与其它截止失败导致提前终止的回合。以上不是所有回合均任务成功。
+
+## 双臂真机异步推理方式对比
 
 - 50组30Hz演示，59,631训练和2,446验证窗口；普通任务策略与 training-time RTC 分别以相同初始化在 B200 上做30,000次 BF16 更新，后者支持最多10步干净前缀。naive async、inference-time RTC、SwiftRTC 使用同一个普通任务权重。
 - 无动作融合的带网络计时实验（估计 RTT47ms），原推理 RTC → SwiftRTC，中位服务端801.1→386.2ms；E2E855.0→440.4ms。另两种模式 naive async / training-time RTC 455.5/458.2ms，均满足该组全部截止时间；SwiftRTC 偶发空缓冲。请求中位偏移14步，剩18步约599ms；缓冲余量中位 +4 ticks vs RTC −20 ticks，空缓冲76.0%→0.4%，是 tick 比例而非失败试次。
 - 单独低速传送带任务，每模式15试次、同权重、同命令限制、无融合，naive async 8/15（53.3%），inference-time RTC 2/15（13.3%），SwiftRTC 13/15（86.7%）；未报告 training-time RTC 该任务通过率。不能从这15试次外推任意任务。
-- RoboTwin 三任务60回合：SwiftRTC 在60ms控制周期配690/690次按时请求（p95 837ms、max877ms 对960ms预算），在56ms周期629/629（max882ms 对896ms）；有逆解失败与其它截止失败导致提前终止的回合。以上不是所有回合均任务成功。
 
 ## 结论
 
