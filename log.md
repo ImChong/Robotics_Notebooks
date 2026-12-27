@@ -645,6 +645,10 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-27] ingest | CTS-MoE：通读 arXiv:2606.19633v2 正文及附录 A–F，核对地形过渡 jerk、Go1 10/10 长路线与感知路由；项目页 Code (soon)，CoRL 2026 workshop。
+
+## [2026-12-27] ingest | MF-OPD (arXiv:2612.41128) — 主文 v1 核读；§4.1/4.6 所引附录未出现在 PDF/HTML/官方 TeX，保留 draft。
+
 ## [2026-12-27] ingest | 12月27日机器人热榜 — R²、SwiftRTC、Hi-H2H、DexTrust、RUA-R1、Motion World Models、SuTaR、ProDigi、DiffTau 9篇独立论文；另 MF-OPD 附录缺失单独 Draft #5189。
 
 ## [2026-12-27] ingest | sources/repos/context-mode.md — 本地工具结果索引、上下文节省及 ELv2 边界
