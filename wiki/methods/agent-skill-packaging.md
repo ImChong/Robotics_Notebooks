@@ -2,7 +2,7 @@
 type: method
 tags: [agent, skills, workflow]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-27
 summary: "把可复用任务指引、工具约束与可选脚本组织成可按需加载的技能。"
 sources:
   - ../../sources/sites/method-agent-skill-packaging-primary-20261126.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/method-agent-skill-packaging-primary-20261126.md
 related:
+  - ../entities/prompthub.md
   - ../entities/claude-code-best-practice.md
   - ../entities/pixelcore.md
   - ./agent-tool-use-interface.md
@@ -61,6 +62,8 @@ flowchart LR
 规范验证关注名称、目录与前置字段，不验证事实准确性、可移植性或脚本安全。产品可能使用不同的发现及权限模型，跨客户端迁移前要重测。
 
 ## 关联页面
+
+- [PromptHub](../entities/prompthub.md)：管理多平台原生技能目录、来源指纹、版本与 copy/symlink 分发；本地只读 Prompt MCP 与实际执行权限分离。
 
 - [Unity Codex Astra Games](../entities/unity-codex-astra-games.md) — 12 份技能与本地 MCP 桥接及四个 C# 工具，工作流提示与真正运行时接口分离。
 - [Claude Code Best Practice](../entities/claude-code-best-practice.md)：通过天气示例区分技能预加载、显式调用及实际工具授权，避免将 Skill 说明当成权限沙箱。
