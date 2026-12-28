@@ -2,13 +2,14 @@
 type: method
 tags: [robotics, simulation, data]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-28
 summary: "将布局、资产、语义和任务约束编译为可重置、可执行、可复核的仿真场景。"
 sources:
   - ../../sources/papers/robocasa_scene_generation_reading_arxiv_2406_02523.md
 original:
   - ../../sources/papers/robocasa_scene_generation_reading_arxiv_2406_02523.md
 related:
+  - ../entities/project-nobody-webgpu.md
   - ../entities/mora-world.md
   - ../entities/paper-from-parts-to-sim.md
   - ../entities/paper-spatial-coding-first-exam.md
@@ -68,6 +69,8 @@ flowchart LR
 静态场景通过导入和复位测试后，可按 [3D Coding 综述](../entities/paper-3d-coding-survey.md) 的反事实思路再验一次。例如搬动柜体后，通过已声明的关节接口开关柜门，检查转轴、限位与碰撞体是否仍正确跟随。原状态的画面相似不代表编辑后的交互正确。这是可选验收步骤，不是该综述已经发布的仿真基准。
 
 ## 关联页面
+
+- [Nobody](../entities/project-nobody-webgpu.md)：浏览器程序化虚拟人和局部软体物理示例，不是机器人训练仿真器。
 
 - [MoRA-World](../entities/mora-world.md)：OMP单示范生成多布局，48pp平均真机增益仅在作者五任务中。
 - [From Parts to Sim](../entities/paper-from-parts-to-sim.md)：生成细网格、刚体link、关节、行为物理先验；USD验证不等于实例精度。
