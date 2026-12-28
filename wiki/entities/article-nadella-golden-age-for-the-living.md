@@ -82,6 +82,7 @@ flowchart LR
 
 - [机器人智能体执行框架](../methods/robot-agent-harness.md)
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：为上文的机器人验收示例选择任务级指标和真机校准条件。
 - [编码智能体验证闭环](../methods/coding-agent-verification-loops.md)
 
 ## 参考来源

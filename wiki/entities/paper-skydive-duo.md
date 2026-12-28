@@ -83,7 +83,11 @@ sequenceDiagram
 
 ## 实验与评测
 
-作者报告27B-Fast 12.5Hz 在2-bit 4.30×RT（8-bit 3.01×RT），ASR Mandarin CER 5.97%、英语 WER5.72%，相比 41.7Hz 5.15/3.85%；速度非全会话响应。纯文本在关闭路由的 neutral probe max logit deviation 0。Duo trainable 6.58B→3.63B（−44.8%按四舍五入，文中44.7%），每GPU70.2→53.4GB，平均首响160ms/p50 135ms（用户结束至首PCM RMS>0.003），不是整轮完成或机器人周期。FDB-v3 27B-Fast Online ASR 55%、Audio Hist49%、Direct35%；零文本 bridge on/cut 因果例；带 reference plan 4.04 PPL vs 特定无多轮微调130B对照5.58，Free E2E 5.78，不互换。LIBERO 同一训练 buffer world-muted 0.1068→0.0908 normalized ODE MSE（−14.98%），PSNR 25.68dB；不是闭环成功率，未作真机。已复核计算与5个源码门控断言（开闭阈值、barge_in），44 Python AST 通过。
+作者报告27B-Fast 12.5Hz 在2-bit 4.30×RT（8-bit 3.01×RT），ASR Mandarin CER 5.97%、英语 WER5.72%，相比 41.7Hz 5.15/3.85%；速度非全会话响应。纯文本在关闭路由的 neutral probe max logit deviation 0。Duo trainable 6.58B→3.63B（−44.8%按四舍五入，文中44.7%），每GPU70.2→53.4GB，平均首响160ms/p50 135ms（用户结束至首PCM RMS>0.003），不是整轮完成或机器人周期。
+
+## 与其他设置对比
+
+FDB-v3 27B-Fast Online ASR 55%、Audio Hist49%、Direct35%；零文本 bridge on/cut 因果例；带 reference plan 4.04 PPL vs 特定无多轮微调130B对照5.58，Free E2E 5.78，不互换。LIBERO 同一训练 buffer world-muted 0.1068→0.0908 normalized ODE MSE（−14.98%），PSNR 25.68dB；不是闭环成功率，未作真机。已复核计算与5个源码门控断言（开闭阈值、barge_in），44 Python AST 通过。
 
 ## 结论
 

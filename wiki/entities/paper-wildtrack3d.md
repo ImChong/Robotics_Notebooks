@@ -93,7 +93,7 @@ WildTrack3D-2M 的14来源共238,297视频、2,289,545跟踪、42,653,603帧、8
 
 AUC按3D IoU阈值0.05至0.50、间隔0.05，先跨帧/轨迹后跨基准平均，缺失盒计失败，不是任务成功率；SA-V仅伪GT单列，不入均值；Objectron没有sensor depth，因此两组均使用RGB；未见特指未参与视频训练，Objectron、ARKitScenes非评测序列的训练图像曾在图像阶段出现。论文最终模型关闭3D记忆使转动速率误差12.7→25.7 deg/s，翻转率2.1%→5.9%（消融子集）；Argoverse 2远距离准确率仍低。
 
-## 与已有方法的对照
+## 与已有方法的对比
 
 - [FoundationPose](paper-foundationpose.md) 估计已知对象6D姿态，WildTrack3D估计一般对象的有向盒，不等同于模型坐标中完整刚体姿态。
 - 同包保留 WildDet3D 单图 prompt 接口；README 已明确继续维护于 WildTrack3D 仓库。发布模型 Omni3D RGB-D AP 50.0 对42.9；RGB only 32.9低于WildDet3D的34.2，不能称全面替代。
@@ -104,7 +104,7 @@ AUC按3D IoU阈值0.05至0.50、间隔0.05，先跨帧/轨迹后跨基准平均�
 
 固定代码见 [84d1f01](https://github.com/weikaih04/wildtrack3d/tree/84d1f01d8b63d0358dbbc2f680079416decc05b6)。README Python3.11、Torch2.8/cu128、GPU；`WildTrack3D.from_checkpoint` 加载配置和权重，`track` 对每帧 encode/step，仅用单目估计深度，不接受sensor depth；RGB-D 视频用评测路径 `scripts/unified/eval_s2_ckpt.py`，单图detect接口可接深度。默认2 FPS采样，不适合作为实时关节控制。注意输出 dims 是 W,H,L，但内部 Vis4D 10维盒顺序是 [cx,cy,cz,W,L,H,qw,qx,qy,qz]（README 单图 boxes3d 文档写成 W,H,L 与实际源码不同）。旋转矩阵从物体系到相机系；世界轨迹需独立相机位姿变换。
 
-### 源码运行时序图
+## 源码运行时序图
 
 ```mermaid
 sequenceDiagram
