@@ -2,7 +2,7 @@
 type: method
 tags: [agent, tools, interfaces]
 status: complete
-updated: 2026-12-26
+updated: 2026-12-28
 summary: "为智能体访问外部程序、数据或服务定义可调用接口和结果反馈。"
 sources:
   - ../../sources/sites/method-agent-tool-use-interface-primary-20261126.md
@@ -65,6 +65,11 @@ flowchart LR
 工具注解不是可靠的授权证明；外部返回是数据而非指令。客户端应限制细粒度超时和副作用，写入结果不确定时先查询状态，不盲目重试。
 
 ## 关联页面
+
+- [Unity-MCP：AI Game Developer 编辑器桥接](../entities/unity-mcp-ivanmurzak.md) — Unity 编辑器 RQL 查询、C# 执行、截图及测试工具；支持本地或云端 MCP，由 CLI 或技能编排。
+- [Godot-MCP：Godot 编辑器与运行时工具](../entities/godot-mcp-ivanmurzak.md) — Godot C# addon 与共享 MCP server 将 RQL、脚本构建、截图及 playtest 接入 Agent；提供本地和云端模式。
+- [MCP for Blender：Blender 双向工具桥](../entities/mcp-for-blender.md) — 原 blender-mcp，以 Python MCP stdio 服务与 Blender 内 TCP addon 连接模型和实时场景，支持 Python、视觉反馈和可选外部资产服务。
+- [GamRef MCP：游戏界面设计参考服务](../entities/gamref-mcp.md) — 面向 Agent 的游戏 UI 参考检索服务，返回模式摘要、层级树、设计 tokens、九宫格及状态机；非编辑器控制器，未确认开源。
 
 - [Context Mode](../entities/context-mode.md)：工具结果可先本地索引再给 Agent 短指针；工具执行与授权并未消失。
 

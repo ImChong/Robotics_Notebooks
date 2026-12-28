@@ -11,7 +11,7 @@ tags:
   - nyu
   - ami-labs
 status: complete
-updated: 2026-11-11
+updated: 2026-12-28
 arxiv: "2610.39302"
 project_id: prh-jepas-arxiv-2610-39302
 code: https://github.com/galilai-group/prh-proof

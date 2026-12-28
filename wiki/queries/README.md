@@ -152,3 +152,4 @@ flowchart LR
 | [yolo26-edge-deployment-selection](./yolo26-edge-deployment-selection.md) | 机器人机载部署 YOLO26 时，ONNX/ORT、TensorRT、OpenVINO、NCNN 运行时与量化/剪枝/蒸馏路线怎么选？ | YOLO26 边缘部署与模型压缩、Ultralytics、YOLO26 论文实体、ncnn、ONNX Runtime vs MNN vs TensorRT |
 | [wbc-tuning-guide](./wbc-tuning-guide.md) | WBC QP 求解器怎么调参？权重矩阵、约束松弛、热启动有哪些技巧？ | Whole-Body Control、TSID、WBC Implementation Guide |
 | [wheeled-dual-arm-humanoid-urdf-workflow](./wheeled-dual-arm-humanoid-urdf-workflow.md) | 输出轮式双臂人形机器人的 URDF 的基本流程与工具链是什么？ | Zane Hub 原文 PDF 归档、URDF 概念、URDF 惯量真机核查 与下列 ROS 规范。 |
+| [ml-fourteen-hypotheses-map](./ml-fourteen-hypotheses-map.md) | 支撑现代机器学习的 14 个关键假设各自处于什么证据层级，它们与机器人学习/具身模型有什么联系和边界？ | The Bitter Lesson、Kaplan Scaling Laws、Embodied Scaling Laws、PRH with JEPAs、Linear Representation Hypothesis for VLA、机制证据与进化叙事；叙事框架编译自 Datawhale 公众号（赵志民，2026-12-27），并定点核验 34 条 arXiv 题录、6 项关键摘要与 `datawhalechina/key-book`。 |

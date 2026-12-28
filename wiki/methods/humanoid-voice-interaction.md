@@ -151,6 +151,8 @@ flowchart LR
 
 - [AmphionLive：80 ms 全双工前端与后台异步委派；语音时钟并非物理制动时延](../entities/paper-amphionlive.md)
 
+- [Skydive Duo：冻结基座的可微潜空间桥接](../entities/paper-skydive-duo.md) — Skydive Duo 以低秩跨层残差桥接冻结语言与语音专家，四条独立历史共享权重实现全双工；同一方法探索冻结视频扩散与动作策略的离线潜变量耦合。
+
 - [全双工交互 2027 六方向](../entities/article-shao-full-duplex-2027.md)：交互前台、后台推理与机器人运动控制的三时钟边界，属于技术展望。
 
 - [Movens-Live](../entities/paper-movens-live.md) — 语音和全身动作共享实时音视频输入，由各自的分支判断何时发声或切换动作。

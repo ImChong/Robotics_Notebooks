@@ -359,6 +359,7 @@ flowchart LR
 - 关键词：[STMR 四足重定向](../wiki/entities/stmr-quadruped-retargeting.md)、[PAN Motion Retargeting](../wiki/entities/pan-motion-retargeting.md)、[X-Morph](../wiki/entities/paper-xmorph.md)（人体运动经 G1 中间表示 → 四足/六足/带臂四足跨形态重定向 + 物理感知校正 + 特权跟踪蒸馏，Go2 上脚滑降 27.2%、穿地降 46.9%；未开源）、[Any2Any 跨具身 WBT](../wiki/entities/paper-any2any-cross-embodiment-wbt.md)、[跨具身纵深](../wiki/overview/hub-cross-embodiment.md)、[Query：跨具身迁移策略](../wiki/queries/cross-embodiment-transfer-strategy.md)
 
 **方向 B：灵巧手与交互保留重定向**
+- [Unitree Dex5-S Vision Teleop](../wiki/entities/unitree-dex5s-vision-teleop.md) 与 [Dex5-S Pen Spin](../wiki/entities/unitree-dex5s-pen-spin.md) — 单目关键点重定向与物理接触跟踪 RL 的不同验证路径。
 - 手-物接触的拓扑保持：从全身骨架级映射细化到接触级映射
 - [HOI-Retarget](../wiki/entities/paper-hoi-retarget.md) — 物体轨迹固定时，用物体系锚点与窗口优化维持原有接触。
 - [PriMoRetarget](../wiki/entities/paper-primoretarget.md) — 用词典序优先级与阻尼零空间投影，在接触目标互相冲突时优先保住落脚。
@@ -374,6 +375,7 @@ flowchart LR
 - 大规模重定向管线为 BFM / 全身跟踪基座批量生产训练数据
 - 关键词：[OmniRetarget 数据集](../wiki/entities/omniretarget-dataset.md)、[Query：人形训练数据管线](../wiki/queries/humanoid-training-data-pipeline.md)、[BFM 纵深路线](depth-bfm.md)
 - [BeyondRetarget Plus：互联网视频到人形参考动作](../wiki/entities/paper-beyondretarget-monocular-humanoid.md) — 读详情页的 Plus 扩展一节，核对移动相机的全局轨迹、冻结 TRAM/VIMO 与 C-RC1 后处理。base 版实时遥操作另行评估。
+- [HMR-GPT：单目人体运动的智能体精修](../wiki/entities/paper-hmr-gpt.md) — HMR-GPT 用多模态 Agent 从单目视频中判断初始人体运动估计出错的部位及时间段，通过几何候选、留出帧验证和局部回滚改善世界轨迹及姿态。
 - [MetHoR](../wiki/entities/paper-methor.md) — TwinBox 双裁剪截断监督消除手部出画深度漂移，CaliFlow 在世界系补全出画空窗（H2O W-MPJPE -58%）。
 - [Comet](../wiki/entities/paper-comet-egocentric-motion.md) — 相机根射线–深度表示统一 3D 手腕与 2D 关键点，逐特征噪声感知扩散生长全身动作。
 - [EgoTrack](../wiki/entities/paper-egotrack.md) — BFM 五点骨盆系增量串联 308K 公开视频与仿真 ILC+视角重建人类任务示范，G1 真机 5 条遥操作达 63.2% 进程成功。

@@ -3,7 +3,7 @@ type: entity
 project_id: scaling-laws-neural-language-models
 tags: [paper, scaling-laws, nlp, foundation-model, openai, machine-learning]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-28
 arxiv: "2001.08361"
 venue: "arXiv 2020"
 related:
@@ -150,6 +150,7 @@ flowchart TD
 - [Light-O1](./light-o1.md)
 - [Dyna-2](./dyna-2.md)
 - [A Fix for Softmax and Cross-Entropy](./paper-softmax-cross-entropy-fix.md) — 交叉熵训练损失的浮点数值问题（高置信度梯度坍缩、蒸馏相消）与修正实现
+- [机器学习的 14 个关键假设](../queries/ml-fourteen-hypotheses-map.md) — 幂律缩放作为 14 个关键假设之一与其它理论/经验假设的证据层级对照
 
 ## 参考来源
 
