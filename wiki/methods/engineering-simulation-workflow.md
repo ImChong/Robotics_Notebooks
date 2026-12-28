@@ -2,7 +2,7 @@
 type: method
 tags: [simulation, engineering, validation]
 status: complete
-updated: 2026-12-26
+updated: 2026-12-28
 summary: "从几何、材料和边界条件建立可复查的工程仿真，并评估结果可信度。"
 sources:
   - ../../sources/blogs/wechat_zane_hub_structure_tolerance_simulation_toolchain_2026-10-17.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/platform-method-engineering-simulation-workflow.md
 related:
+  - ../entities/tensoraxiom.md
   - ../entities/mirrorlife.md
   - parametric-cad-workflow.md
   - ../concepts/structure-tolerance-simulation-toolchain.md
@@ -56,6 +57,8 @@ flowchart LR
 尖角和理想点载荷附近的局部最大应力可能不随网格加密稳定。线弹性计算不能直接判断塑性、接触滑移、疲劳寿命或屈曲。
 
 ## 关联页面
+
+- [TensorAxiom](../entities/tensoraxiom.md)：学习物理场的代理求解器；分开比较任务微调成本、场误差、推理速度与独立实物试验。
 
 - [CFD 仿真知识树](cfd-simulation-knowledge-tree.md)：由真实工况、控制体和数值模拟回到独立解析与实验核验。
 

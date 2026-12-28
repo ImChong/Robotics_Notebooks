@@ -309,6 +309,7 @@ flowchart LR
 - Stage 4 内容
 
 **方向 A：像素世界模型 vs 物理引擎孪生**
+- [TensorAxiom](../wiki/entities/tensoraxiom.md) — 代理模型直接预测物理场，区别于视频预测和刚体引擎；当前报告仍需任务微调，须单独验收接触动力学与闭环策略。
 - [仿真为何重新成为机器人训练场](../wiki/overview/embodied-epoch-simulation-comeback.md) — 从自动建场、物理建模、交互评测和训练系统四层拆解仿真回潮的可信度边界
 - [视频即仿真（Video-as-Simulation）](../wiki/concepts/video-as-simulation.md) 用交互式视频预测器代替刚体引擎做像素级反事实演练，与本路线的**物理引擎孪生**是两条不同范式；[Agentic Real2Sim](../wiki/entities/paper-agentic-real2sim.md) 的产物是**物理引擎 episode**，不是像素 rollout——勿混谈（范式边界对照：[视频生成工作流 vs 交互式世界模型](../wiki/comparisons/video-generation-workflow-vs-interactive-world-models.md)）
 - [Vedder：机器人学习的最后一项研究议程](../wiki/entities/article-vedder-end-of-robot-learning.md) 用同初态复位、接触可信度与迁移验收对照真机、学习型模拟器和传统物理引擎。它是研究观点，不是统一评测排名。

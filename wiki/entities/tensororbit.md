@@ -3,7 +3,7 @@ type: entity
 project_id: tensororbit
 project: https://www.tensorworld.com/blog/orbit/v1.0/
 status: complete
-updated: 2026-12-03
+updated: 2026-12-28
 tags: [world-models, simulation, manipulation, sim2real]
 summary: "TensorWorld 的动作条件世界模拟器从初始影像预测机器人交互后果，支持在学习式环境中闭环修改控制程序，再用真机验证。"
 original:
@@ -11,6 +11,7 @@ original:
 sources:
   - ../../sources/blogs/tensorworld-tensororbit.md
 related:
+  - ./tensoraxiom.md
   - ../methods/generative-world-models.md
   - ../methods/agentic-manipulation-policies.md
   - ./paper-real2worlds2real.md
@@ -88,6 +89,8 @@ flowchart LR
 这项工作的工程价值是把动作后果预测作为控制程序的训练反馈；选型时，应优先看被冻结的程序如何在真机上表现，而不是只看生成画面或建场速度。
 
 ## 关联页面
+
+- [TensorAxiom](tensoraxiom.md)：官方称为 TensorOrbit 底层技术之一；跨方程物理场预训练与具身动作条件观测预测分别验收。
 
 - [生成式世界模型](../methods/generative-world-models.md)
 - [智能体操作策略](../methods/agentic-manipulation-policies.md)
