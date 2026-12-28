@@ -374,6 +374,9 @@ flowchart LR
 - 大规模重定向管线为 BFM / 全身跟踪基座批量生产训练数据
 - 关键词：[OmniRetarget 数据集](../wiki/entities/omniretarget-dataset.md)、[Query：人形训练数据管线](../wiki/queries/humanoid-training-data-pipeline.md)、[BFM 纵深路线](depth-bfm.md)
 - [BeyondRetarget Plus：互联网视频到人形参考动作](../wiki/entities/paper-beyondretarget-monocular-humanoid.md) — 读详情页的 Plus 扩展一节，核对移动相机的全局轨迹、冻结 TRAM/VIMO 与 C-RC1 后处理。base 版实时遥操作另行评估。
+- [MetHoR](../wiki/entities/paper-methor.md) — TwinBox 双裁剪截断监督消除手部出画深度漂移，CaliFlow 在世界系补全出画空窗（H2O W-MPJPE -58%）。
+- [Comet](../wiki/entities/paper-comet-egocentric-motion.md) — 相机根射线–深度表示统一 3D 手腕与 2D 关键点，逐特征噪声感知扩散生长全身动作。
+- [EgoTrack](../wiki/entities/paper-egotrack.md) — BFM 五点骨盆系增量串联 308K 公开视频与仿真 ILC+视角重建人类任务示范，G1 真机 5 条遥操作达 63.2% 进程成功。
 
 ---
 

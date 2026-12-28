@@ -264,6 +264,8 @@ flowchart LR
 - [MorphMPC：可微接触 MPC 跨本体灵巧操作迁移](../wiki/entities/paper-morphmpc.md) — 从人类示范复用物体运动与接触意图，按实测状态闭环求解目标手控制
 - [LiteVA：实时工业操作的紧凑任务条件策略](../wiki/entities/paper-liteva.md) — 面向节拍敏感工业接触场景的轻量化视觉动作块策略
 - [KlaskTron-IL](../wiki/entities/paper-klasktron-il-adversarial-benchmark.md) — 用接触丰富的双人对局对照 BC 离线拟合与闭环表现，再核查策略的执行器限幅和真机迁移。
+- [Discovery of Action Abstraction](../wiki/entities/paper-discovery-of-action-abstraction.md) — ELBO 耦合条件动作重构与进度对齐 B 样条运动模板，无监督发现可复用技能并用 GRU 因果路由驱动多专家执行（RoboTwin 90.7%）。
+- [ForceWorld](../wiki/entities/paper-forceworld.md) — 无传感器电机电流外力矩代理与多视角 RGB 在 Wan DiT 联合去噪，穿模率 65%→5%，力感知策略闭环评测 Pearson r=0.956。
 - Luo et al., *DEFT: Dexterous Fine-Grained Manipulation Transformer* (2024)
 
 ### 推荐做什么
