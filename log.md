@@ -645,6 +645,11 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+# [2026-12-29] ingest | 补充 Padilla 与 Paxton 七类触觉传感路线 X 原帖
+
+- 意图：关联本次提交的作者 X 发布帖与同文 Article，复核 Substack 原文及作者公司、研究地图，不重复创建实体。
+- 关键页：[七类触觉传感路线](../wiki/entities/article-padilla-paxton-tactile-sensing-landscape.md)；[原文归档](../sources/blogs/padilla-paxton-tactile-sensing-landscape.md)。
+
 ## [2026-12-29] ingest | sources/papers/location-words-vla-arxiv-2612-23524.md — 收录夹爪相对位置词和无抓取运动数据修复 VLA 空间捷径；原文14页及附录 A–F 已核对，暂无本文可确认的公开实现。
 
 ## [2026-12-28] ingest | sources/blogs/wechat_tju_rl_lab_flow_policy_optimal_control_2026-12-14.md — 收录 TJU强化学习实验室公众号文章并通读核实三篇新论文（VGG-Flow arXiv:2512.05116v2、Adjoint Matching arXiv:2409.08861v5、QAM arXiv:2601.14234v4）与官方仓（lzzcd001/vggflow 无 LICENSE、microsoft/soc-fine-tuning-sd MIT、ColinQiyangLi/qam MIT），复用库内 Flow Matching 归档，标注 RLinf/RLinf#1811 仍为 open 未合并，新增三篇独立实体页与最优控制全景 query 页并挂载至扩散与流匹配策略及模仿学习纵深路线
