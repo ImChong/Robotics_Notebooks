@@ -2,8 +2,9 @@
 type: method
 tags: [speech, hri, humanoid, asr, tts, llm, vln, interaction]
 status: complete
-updated: 2026-12-23
+updated: 2026-12-28
 related:
+  - ../entities/article-shao-full-duplex-2027.md
   - ../entities/moss-live.md
   - ../overview/large-model-empowered-humanoids.md
   - ../tasks/vision-language-navigation.md
@@ -146,6 +147,8 @@ flowchart LR
 - 隐私：云 ASR 上传音频需合规。
 
 ## 关联页面
+
+- [全双工交互 2027 六方向](../entities/article-shao-full-duplex-2027.md)：交互前台、后台推理与机器人运动控制的三时钟边界，属于技术展望。
 
 - [Movens-Live](../entities/paper-movens-live.md) — 语音和全身动作共享实时音视频输入，由各自的分支判断何时发声或切换动作。
 

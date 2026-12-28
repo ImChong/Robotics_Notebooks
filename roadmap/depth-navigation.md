@@ -144,6 +144,8 @@ flowchart LR
 
 ## Stage 2 经典导航栈：Nav2 与路径规划
 
+相关阅读：[iPlanner](../wiki/entities/paper-iplanner.md)（学习局部路径，离线地图监督）与 [Microduck ToF 避障](../wiki/entities/article-nvidia-microduck-obstacle-avoidance.md)（固定行走策略、学习速度修正）；输出层级不同，不能互换。
+
 **ROS 2 时代的导航中枢：把地图、定位、全局规划、局部控制拼成一个可靠闭环。**
 
 ### 前置知识
