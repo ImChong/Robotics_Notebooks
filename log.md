@@ -645,6 +645,10 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-28] ingest | 收录 DexSkydive H2 双 Sharpa Wave 仿真驾驶舱，区别同名转笔论文，核对两后端并运行 CPU 回归测试。
+
+## [2026-12-28] ingest | 收录 Google OR-Tools，核对 v10.0-rc.1 破坏性变更及实测 CP-SAT、Routing、MathOpt 示例。
+
 ## [2026-12-28] ingest | 收录 WSP4VLA：校准配对、跨任务权重更新及技能保持；核对原文与官方源码并复算公开表。
 
 ## [2026-12-28] ingest | Snappy & Harambot、XIAO Robot Lab、EAI-Lab：核查仓库文档、关键源码和本地轻量断言，补充设计、控制与教学仿真工程案例
