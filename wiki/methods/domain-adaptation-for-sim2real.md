@@ -2,13 +2,14 @@
 type: method
 tags: [sim2real, domain-adaptation, robotics]
 status: complete
-updated: 2026-11-26
+updated: 2026-12-29
 summary: "用目标域信息减小源域与目标域的观测或特征偏差，并在独立真机集合检验任务是否获益。"
 sources:
   - ../../sources/papers/retinagan_reading_arxiv_2011_03148.md
 original:
   - ../../sources/papers/retinagan_reading_arxiv_2011_03148.md
 related:
+  - ../entities/paper-robotdlss.md
   - ../concepts/sim2real.md
   - ../concepts/domain-randomization.md
   - cyclegan-sim2real.md
@@ -58,6 +59,8 @@ flowchart LR
 一致性只能检查检测器会识别的内容；漏检、小目标和新域移位仍可能使适配更差。论文中推物复用适配器的结果限于视觉域相近的设定；不是所有新环境都不需真机资料。
 
 ## 关联页面
+
+- [RobotDLSS](../entities/paper-robotdlss.md) — 参考条件重渲染保持模拟动作标签，区分视觉数据与动力学迁移，检查蒸馏速度和许可。
 
 - [Sim2Real](../concepts/sim2real.md)
 - [域随机化](../concepts/domain-randomization.md)

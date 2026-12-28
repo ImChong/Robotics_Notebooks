@@ -2,13 +2,14 @@
 type: method
 tags: [sim2real, simulation, robotics]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-29
 summary: "将仿真中的感知模型或控制策略接入真实系统，逐项测量、缩小并验证实际迁移误差。"
 sources:
   - ../../sources/papers/tan_quadruped_sim2real_reading_arxiv_1804_10332.md
 original:
   - ../../sources/papers/tan_quadruped_sim2real_reading_arxiv_1804_10332.md
 related:
+  - ../entities/paper-robotdlss.md
   - ../concepts/sim2real.md
   - sim2real-joint-sysid-experiment-design.md
   - domain-adaptation-for-sim2real.md
@@ -62,6 +63,8 @@ flowchart LR
 模型标定不能消除全部接触、磨损或传感偏差；随机化范围过大也可能拒学有用行为。仿真器一致不是安全证明；没有独立真机数据不要写“迁移通过”。
 
 ## 关联页面
+
+- [RobotDLSS](../entities/paper-robotdlss.md) — 参考条件重渲染保持模拟动作标签，区分视觉数据与动力学迁移，检查蒸馏速度和许可。
 
 - [Real2Sim-Anything：从录像重建可评分的仿真任务](../entities/real2sim-anything.md)：同一个项目把场景复原、物理校准和轨迹验收拆成独立产物，比较时可定位失败在哪一环。
 
