@@ -645,6 +645,8 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-28] ingest | sources/blogs/wechat_tju_rl_lab_flow_policy_optimal_control_2026-12-14.md — 收录 TJU强化学习实验室公众号文章并通读核实三篇新论文（VGG-Flow arXiv:2512.05116v2、Adjoint Matching arXiv:2409.08861v5、QAM arXiv:2601.14234v4）与官方仓（lzzcd001/vggflow 无 LICENSE、microsoft/soc-fine-tuning-sd MIT、ColinQiyangLi/qam MIT），复用库内 Flow Matching 归档，标注 RLinf/RLinf#1811 仍为 open 未合并，新增三篇独立实体页与最优控制全景 query 页并挂载至扩散与流匹配策略及模仿学习纵深路线
+
 ## [2026-12-28] ingest | sources/blogs/wechat-alphaist-dexterous-manipulation-2026-review-2026-12-23.md — 收录 Alphaist Partners 灵巧操作 2026 年度回顾，补齐 4 篇一手论文实体（Dex-S0、DaP、EgoMyo 含开源代码核查、Fiber Optic Sensing Glove）并完成纵深路线挂载
 
 ## [2026-12-28] ingest | sources/blogs/wechat-datawhale-14-ml-hypotheses-2026-12-27.md — 收录 Datawhale 公众号《机器学习的 14 个关键假设，一篇讲明白！》及配套开源仓库 datawhalechina/key-book（CC BY-NC-SA 4.0），新建 wiki/queries/ml-fourteen-hypotheses-map.md 并挂载至模型架构纵深路线 Stage 0；完成 34 条 arXiv 题录与 6 项关键一手摘要/官方页核验及 Chinchilla 对比规模纠偏
