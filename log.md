@@ -645,6 +645,8 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-28] ingest | sources/blogs/wechat_embodied_ai_lab_39_projects_year_end_2026-12-28.md — 具身智能研究室年末 39 项目盘点：25 复用既有 canonical 节点，14 新建并通读 arXiv 一手全文（其中 4 项已开源可运行附源码运行时序图），新建技术地图并挂载至 7 条纵深路线
+
 ## [2026-12-28] ingest | 收录 DGSfM：v3 全文、ACCV 2026 最佳论文奖、固定源码、深度引导全局 SfM 证据边界
 
 ## [2026-12-28] ingest | 补充 ManiCycle 已有节点：LIBERO 三轮评估及真机示范数量边界
