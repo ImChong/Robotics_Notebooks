@@ -359,6 +359,7 @@ flowchart LR
 - 关键词：[STMR 四足重定向](../wiki/entities/stmr-quadruped-retargeting.md)、[PAN Motion Retargeting](../wiki/entities/pan-motion-retargeting.md)、[X-Morph](../wiki/entities/paper-xmorph.md)（人体运动经 G1 中间表示 → 四足/六足/带臂四足跨形态重定向 + 物理感知校正 + 特权跟踪蒸馏，Go2 上脚滑降 27.2%、穿地降 46.9%；未开源）、[Any2Any 跨具身 WBT](../wiki/entities/paper-any2any-cross-embodiment-wbt.md)、[跨具身纵深](../wiki/overview/hub-cross-embodiment.md)、[Query：跨具身迁移策略](../wiki/queries/cross-embodiment-transfer-strategy.md)
 
 **方向 B：灵巧手与交互保留重定向**
+- [Unitree Dex5-S Vision Teleop](../wiki/entities/unitree-dex5s-vision-teleop.md) 与 [Dex5-S Pen Spin](../wiki/entities/unitree-dex5s-pen-spin.md) — 单目关键点重定向与物理接触跟踪 RL 的不同验证路径。
 - 手-物接触的拓扑保持：从全身骨架级映射细化到接触级映射
 - [HOI-Retarget](../wiki/entities/paper-hoi-retarget.md) — 物体轨迹固定时，用物体系锚点与窗口优化维持原有接触。
 - [PriMoRetarget](../wiki/entities/paper-primoretarget.md) — 用词典序优先级与阻尼零空间投影，在接触目标互相冲突时优先保住落脚。
