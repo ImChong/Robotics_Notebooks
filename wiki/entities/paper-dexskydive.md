@@ -113,6 +113,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [DexSkydive H2 双 Sharpa 仿真驾驶舱](project-dex-skydive-h2.md)：wxx7777 的独立软件项目，与 gulucaptain 的 WUJI 转笔论文并非同一成果。
+
 - [机器人操作](../tasks/manipulation.md)
 
 - [OpenAI Skydive](./openai-skydive.md)

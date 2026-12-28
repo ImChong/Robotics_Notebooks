@@ -77,6 +77,8 @@ flowchart TD
 
 ## 关联页面
 
+- [DexSkydive H2 双 Sharpa 仿真驾驶舱](project-dex-skydive-h2.md)：wxx7777 的独立软件项目，与 gulucaptain 的 WUJI 转笔论文并非同一成果。
+
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)
 
 - [Robot-Use Agent](../concepts/robot-use-agent.md)
