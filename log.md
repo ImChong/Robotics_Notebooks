@@ -645,6 +645,14 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-28] ingest | 收录 DGSfM：v3 全文、ACCV 2026 最佳论文奖、固定源码、深度引导全局 SfM 证据边界
+
+## [2026-12-28] ingest | 补充 ManiCycle 已有节点：LIBERO 三轮评估及真机示范数量边界
+
+## [2026-12-28] ingest | 收录 GroundedRUA、ALK Retarget、RUA-Forget、Seasoned Place 四篇论文，核读正文附录、代码数据、实验边界及关联路线。
+
+## [2026-12-28] ingest | 收录 ETA0 与 LabAtlas，核读完整正文附录、官方源码资产，分别核验机器人后训练与科学证据评测。
+
 ## [2026-12-28] ingest | 收录 CFD 仿真知识树：从物理模型、网格与求解到独立工程验证，复算圆管示例。
 
 ## [2026-12-28] ingest | 更新 Project SuperDex v1.2.0，核对 Lab beta、CPU训练接口和61个release labs，复验5项recipe测试。
