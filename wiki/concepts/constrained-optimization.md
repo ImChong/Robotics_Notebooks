@@ -95,6 +95,8 @@ flowchart TD
 
 ## 关联页面
 
+- [Google OR-Tools](../entities/project-ortools.md)：面向离散任务调度、容量与时间窗约束的组合优化套件；与连续轨迹优化的层级不同。
+
 - [Optimal Control](../concepts/optimal-control.md)
 - [Numerical Optimization Curriculum](../entities/numerical-optimization-curriculum.md)
 - [MPC Solver Selection](../queries/mpc-solver-selection.md)
