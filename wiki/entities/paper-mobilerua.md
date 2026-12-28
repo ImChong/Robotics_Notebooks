@@ -128,6 +128,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [GroundedRUA](paper-groundedrua.md)：移动操作的局部可行性与偏差诊断，保障累计物理进度。
+
 - [Robot Agent Harness](../methods/robot-agent-harness.md) · [具身智能体评测](../methods/embodied-agent-benchmarking.md)
 - [移动操作](../tasks/loco-manipulation.md) · [BEHAVIOR-1K](./behavior-1k.md)
 

@@ -139,6 +139,8 @@ flowchart TB
 
 ## 关联页面
 
+- [Seasoned Place](paper-seasoned-place.md)：熟悉场所的长期重访与对象时序变化评测。
+
 - [Spatial Memory Agent](./paper-spatial-memory-agent.md) — 另一 VLM 空间记忆路线
 - [VLN 任务](../tasks/vision-language-navigation.md)
 - [Generative World Models](../methods/generative-world-models.md)
