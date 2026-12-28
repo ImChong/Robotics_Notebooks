@@ -188,6 +188,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [COLD](../wiki/entities/paper-cold.md) — 比较仿真 RL 轨迹回放、真机诊断与跨回合几何修正，不把首次完整回合当作成功率。
+
 - [SuTaR](../wiki/entities/paper-sutar.md) — 通过训练期代理模型搜索并验证触觉残差目标，部署移除搜索；区分已公开仿真检查点与真机权重。
 
 - [DexTrust](../wiki/entities/paper-dextrust.md) — 用接触门控决定残差 RL 可相信的参考，区分接触前手物距离和接触后物体运动。

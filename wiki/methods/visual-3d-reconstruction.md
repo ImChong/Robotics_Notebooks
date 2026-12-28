@@ -134,6 +134,8 @@ flowchart LR
 
 - [LatentSurflo](../entities/paper-latentsurflo.md)：生成共享场景假设后采样表面点与网格，区分遮挡补全、可见几何和米制碰撞真值。
 
+- [HyViGS-SLAM](../entities/paper-hyvigs-slam.md)：由 VIO 提供米制位姿和尺度，异步优化批量 Gaussian 地图。
+
 ## 参考来源
 
 - [方法一手资料与核对范围](../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md)
