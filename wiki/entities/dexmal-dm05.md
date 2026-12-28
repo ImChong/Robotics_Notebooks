@@ -2,10 +2,11 @@
 type: entity
 tags: [vla, dexmal, flow-matching, foundation-model, manipulation, navigation, cross-embodiment, open-world, open-source, china-embodied-opensource]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-28
 original:
   - ../../sources/blogs/dexmal_dm05.md
 related:
+  - ./dexmal-dm1-flash.md
   - ../methods/vla.md
   - ../methods/action-chunking.md
   - ../methods/diffusion-policy.md
@@ -320,6 +321,8 @@ sequenceDiagram
 - [国内具身智能开源全景（微信公众号）](../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md)
 
 ## 关联页面
+
+- [DM1-Flash](dexmal-dm1-flash.md)：后续 5B 模型，共用 OpenDM 仓库入口但权重、API 与训练实现不同；不要将 DM0.5 训练代码当作 DM1。
 
 - [VLA（Vision-Language-Action）](../methods/vla.md) — 方法总览与 DM0.5 在 flow/chunk 族中的位置
 - [Action Chunking](../methods/action-chunking.md) — 50 步 chunk 与 10Hz 推理的部署语境
