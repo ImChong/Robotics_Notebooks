@@ -4,6 +4,7 @@ tags: [speech, hri, humanoid, asr, tts, llm, vln, interaction]
 status: complete
 updated: 2026-12-28
 related:
+  - ../entities/paper-amphionlive.md
   - ../entities/article-shao-full-duplex-2027.md
   - ../entities/moss-live.md
   - ../overview/large-model-empowered-humanoids.md
@@ -147,6 +148,8 @@ flowchart LR
 - 隐私：云 ASR 上传音频需合规。
 
 ## 关联页面
+
+- [AmphionLive：80 ms 全双工前端与后台异步委派；语音时钟并非物理制动时延](../entities/paper-amphionlive.md)
 
 - [Skydive Duo：冻结基座的可微潜空间桥接](../entities/paper-skydive-duo.md) — Skydive Duo 以低秩跨层残差桥接冻结语言与语音专家，四条独立历史共享权重实现全双工；同一方法探索冻结视频扩散与动作策略的离线潜变量耦合。
 
