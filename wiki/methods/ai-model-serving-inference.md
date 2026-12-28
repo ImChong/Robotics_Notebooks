@@ -2,7 +2,7 @@
 type: method
 tags: [ai, inference, serving]
 status: complete
-updated: 2026-12-27
+updated: 2026-12-28
 summary: "将训练好的模型接入推理运行时或服务，并评估延迟、吞吐和资源使用。"
 sources:
   - ../../sources/sites/method-ai-model-serving-inference-primary-20261126.md
@@ -77,6 +77,8 @@ flowchart LR
 最大吞吐配置未必符合尾延迟目标。网络抖动、批形状不匹配和显存峰值均需单独评估；无法接受超时的实时环应本地独立运行，不能用服务 p50 宣称闭环时序保障。
 
 ## 关联页面
+
+- [LocalMaxxer](../entities/localmaxxer.md) — GPU/CPU/SSD 分层 MoE 与近似专家、速度和质量权衡。
 
 - [Ling-3.3-flash](../entities/ling-3-3-flash.md)：FP8多模态560B/25B活跃，实际分片约566.68GB；按完整权重和缓存估算多卡资源。
 
