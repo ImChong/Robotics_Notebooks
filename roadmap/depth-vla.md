@@ -268,6 +268,7 @@ flowchart LR
 
 - [具身 AI 高效可信执行综述](../wiki/entities/paper-efficient-trustworthy-embodied-execution.md) — 以动作片段交接为单位，统一测量推理、核验、共享资源与恢复后的任务节拍；同样的保障要求下再比较调度策略。
 
+- [位置词与无抓取运动数据](../wiki/entities/paper-location-words-vla.md) — 用目标互换、方向词反事实与近目标规划器区分到达和抓取泛化。
 - [LIBERO-PRO：评估策略对环境和指令扰动的鲁棒性](../wiki/entities/paper-agentic-2510-03827.md) — 给同一检查点增加对象、指令和布局扰动对照。
 - [Ora（Amazon FAR）](../wiki/entities/amazon-far-ora-roma.md) — 在同一自回归序列交替输出推理和双臂动作。区分 30 Hz 执行频率、每 167 ms 的动作块预算与整条任务的闭环耗时。
 - [SwiftWAM](../wiki/entities/paper-swiftwam.md) — 用上一轮近端计划缩短相机到动作的关键路径。按执行步数对照 4090 上的请求延迟、策略刷新率和真机插值频率。
