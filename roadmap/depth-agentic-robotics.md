@@ -129,6 +129,7 @@ flowchart LR
 - [PromptHub](../wiki/entities/prompthub.md) — 数字侧辅助工具：统一管理、版本化并分发工程 Agent 的 Prompt 与 Skill，先验收实际执行接口，不承担机器人控制。
 - [Claude Code Best Practice](../wiki/entities/claude-code-best-practice.md) — 数字侧 Command/Subagent/Skill 编排案例；用独立评审、结构化产物和最小授权理解 Harness 设计，不承担物理实时控制。
 - [Grape：AI Native DevOps](../wiki/entities/grape-devops.md) — 数字侧对照：需求、A2A 角色交接、持久化事件、QA 和人工发布门槛，不承担机器人控制。
+- [Skydive Duo：冻结基座的可微潜空间桥接](../wiki/entities/paper-skydive-duo.md) — Skydive Duo 以低秩跨层残差桥接冻结语言与语音专家，四条独立历史共享权重实现全双工；同一方法探索冻结视频扩散与动作策略的离线潜变量耦合。
 - [Agent Tool-use Interface · 智能体工具调用接口](../wiki/methods/agent-tool-use-interface.md) — 外部工具调用契约与结果回传的通用抽象基础。
 - [Unity-MCP](../wiki/entities/unity-mcp-ivanmurzak.md)、[Godot-MCP](../wiki/entities/godot-mcp-ivanmurzak.md)、[MCP for Blender](../wiki/entities/mcp-for-blender.md) 与 [GamRef MCP](../wiki/entities/gamref-mcp.md) — 数字侧编辑器动作、观察验证与参考检索的分工；不承担物理实时控制。
 - [NVIDIA Auto Ontology](../wiki/entities/nvidia-auto-ontology.md) — 可选的数字侧数据语义接口案例：把已审阅业务定义转换为可检索的 SQL 契约；适合借鉴机器人运维数据查询与证据验证，不负责实时控制或物理动作。
