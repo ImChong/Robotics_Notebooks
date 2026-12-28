@@ -266,6 +266,8 @@ flowchart LR
 - [KlaskTron-IL](../wiki/entities/paper-klasktron-il-adversarial-benchmark.md) — 用接触丰富的双人对局对照 BC 离线拟合与闭环表现，再核查策略的执行器限幅和真机迁移。
 - [Discovery of Action Abstraction](../wiki/entities/paper-discovery-of-action-abstraction.md) — ELBO 耦合条件动作重构与进度对齐 B 样条运动模板，无监督发现可复用技能并用 GRU 因果路由驱动多专家执行（RoboTwin 90.7%）。
 - [ForceWorld](../wiki/entities/paper-forceworld.md) — 无传感器电机电流外力矩代理与多视角 RGB 在 Wan DiT 联合去噪，穿模率 65%→5%，力感知策略闭环评测 Pearson r=0.956。
+- [Dex-S0](../wiki/entities/paper-dex-s0.md)（Amazon FAR）— 以语义技能 token、粗略 2 s 腕部轨迹与裁剪腕部深度驱动 Rectified Flow DiT 修正接触误差，无需配对数据即可让 GPT-6 Astra 在真机工具任务从 0/5 升至 ≥4/5（未公开代码）。
+- [Dataset as Policy (DaP)](../wiki/entities/paper-dataset-as-policy.md)（Sharpa / NTU）— 将 SharpaDex v1.0（300 h 双 22-DoF 触觉手）按 1 N 接触变化切为片段图，编码智能体经视觉与触觉闭环零训练组合新任务（80% vs RAX 18% / $\pi_{0.5}$ 0%），并可自举数据微调 $\pi_{0.5}$。
 - Luo et al., *DEFT: Dexterous Fine-Grained Manipulation Transformer* (2024)
 
 ### 推荐做什么

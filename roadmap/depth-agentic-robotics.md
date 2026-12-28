@@ -217,6 +217,8 @@ flowchart LR
 - [Skydive 与机器人界面](../wiki/entities/openai-skydive.md)：用连续桌面反馈调用已有执行接口；区分社区目录与一手实验。
 - [SuperServo](../wiki/entities/paper-superservo.md)：低频路点规划结合高频跟踪，真实 R1 Lite 与仿真控制器证据有别。
 - [DexSkydive](../wiki/entities/paper-dexskydive.md)：低频语义指令驱动 50 Hz 局部灵巧手执行。
+- [Dex-S0](../wiki/entities/paper-dex-s0.md)：语义技能 token + 粗略 2 s 腕部轨迹接入局部腕部深度 Rectified Flow 控制器，修正通用智能体的接触前最后几厘米误差（未公开代码）。
+- [Dataset as Policy (DaP)](../wiki/entities/paper-dataset-as-policy.md)：把 300 h 触觉示范数据集切分为接触片段图，由编码智能体检索、视触觉适配并补写自由运动代码零训练组合长程灵巧任务（仅数据集公开）。
 - [Skydive-Humanoid](../wiki/entities/skydive-humanoid.md) 与 [VBOT VPP Studio](../wiki/entities/vbot-vpp-studio.md)：人形与四足机器人界面工程。
 
 ### 分支 2C：离线编译计算图与可复用技能库（真机零在线 LLM 延迟，主攻 VA）

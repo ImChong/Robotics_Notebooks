@@ -120,6 +120,8 @@ flowchart LR
 - [ACT-1（Sunday Robotics）](../wiki/entities/sunday-robotics-act1.md) · [周日机器人（Sunday Robotics）](../wiki/entities/sunday-robotics.md) — 与 Memo 三指手 1:1 共设计的 Skill Capture Glove + Skill Transform（自报 90% 转化率）及 US Memory Developers 48h 居家采数闭环，全栈闭源对照样本
 - [HubEgo-100K：真实作业第一视角视频与惯性数据](../wiki/entities/hubego-100k.md) — 真实作业场所与家庭中的人类第一视角视频 + 同步 IMU，带语言与步骤标注及 LeRobot/MCAP 载体（不含机器人关节动作真值）
 - [BAAI VTLA Dataset（北邮–智源视触语言动作数据）](../wiki/entities/baai-vtla-dataset.md) — 配视觉触觉相机的天机 Syndexy 板卡装配与插销入孔抽样示范数据
+- [EgoMyo](../wiki/entities/paper-egomyo.md)（清华等）— 裸手第一视角 RGB + 18 通道腕部 sEMG + 注册到 MANO 网格的接触与法向力基准（50 被试、5.75M 帧、两次佩戴；代码与数据已开源，限桌面平面按压）
+- [Fiber Optic Sensing Glove](../wiki/entities/paper-fiber-optic-sensing-glove.md)（Meta / Shirley Ryan）— 多芯 FBG 形状传感手套抗视觉遮挡采集 22-DoF 全手姿态（实测 20 相机动捕在操纵阶段仍有 34% 帧被遮挡；未公开代码）
 
 ### 学完输出什么
 - 一张"范式 × 单位可用轨迹成本 × 对齐度"的选型表
