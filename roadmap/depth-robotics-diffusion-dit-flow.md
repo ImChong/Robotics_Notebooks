@@ -136,6 +136,7 @@ flowchart TB
 ### 推荐读什么
 
 - [Flow Matching 原论文导读](../wiki/entities/paper-flow-matching-generative-modeling.md) — 先理解怎样从条件概率路径构造速度监督，以及为何训练损失无需积分常微分方程。采样时仍要按速度场积分。
+- [最优控制视角下的流策略优化全景](../wiki/queries/flow-policy-optimal-control-map.md) — 进阶衔接 RL/偏好后训练：横向对比 [VGG-Flow](../wiki/entities/paper-vgg-flow.md)（确定性 HJB）、[Adjoint Matching](../wiki/entities/paper-adjoint-matching.md)（memoryless SDE + 精简伴随）与 [QAM](../wiki/entities/paper-qam.md)（连续控制 TD 学习与动作块抽取）。
 - [π₀ 实体](../wiki/entities/paper-pi0.md)
 - [iMFPO](../wiki/entities/paper-imfpo.md) — 以漂移感知的速度对齐优化一步 Mean Flow 策略；区分动作生成时延与整机控制频率。
 - 博客：<https://www.physicalintelligence.company/blog/pi0> · 代码：<https://github.com/Physical-Intelligence/openpi> · arXiv：<https://arxiv.org/abs/2410.24164>

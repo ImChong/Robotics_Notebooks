@@ -3,7 +3,7 @@ type: entity
 project_id: flow-matching-generative-modeling
 tags: [paper, flow-matching, generative-model, continuous-normalizing-flow, vla]
 status: complete
-updated: 2026-12-26
+updated: 2026-12-28
 arxiv: "2210.02747"
 venue: ICLR 2023
 original: ../../sources/papers/lipman_flow_matching_arxiv_2210_02747.md
@@ -83,6 +83,7 @@ CFM 的关键不是把噪声直接映射成动作，而是构造可监督的中�
 - [概率流形式化](../formalizations/probability-flow.md)
 - [VLA](../methods/vla.md) / [Diffusion Policy](../methods/diffusion-policy.md)
 - [SmolVLA](./paper-smolvla.md)
+- [Adjoint Matching](./paper-adjoint-matching.md) · [VGG-Flow](./paper-vgg-flow.md) · [QAM](./paper-qam.md) — 面向流匹配的奖励对齐与强化学习后训练（全景见[最优控制视角](../queries/flow-policy-optimal-control-map.md)）
 
 ## 参考来源
 
