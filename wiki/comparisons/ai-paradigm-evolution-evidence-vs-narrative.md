@@ -10,7 +10,7 @@ tags:
   - evaluation
   - evidence-based-engineering
 status: complete
-updated: 2026-11-21
+updated: 2026-12-28
 summary: "以复现、消融、外推及真实部署成本审查 CNN→Transformer→VLA→世界模型等直线进化叙事；六维度区分机制进展、条件结论和营销承诺，提供机器人模型评审协议。"
 original:
   - ../../sources/blogs/shenlan_ai_evolution_evidence_vs_narrative_2026_11_21.md
@@ -151,6 +151,7 @@ flowchart TB
 - [Diffusion Policy](../methods/diffusion-policy.md)
 - [具身大模型分类学选型闭环](../overview/hub-embodied-foundation-model.md) — VLM/VLA/WAM 的任务与输入输出边界
 - [具身模型评测基准选型枢纽](../overview/hub-embodied-eval-benchmark.md) — 区分感知基准分数、策略成功率与真机部署证据
+- [机器学习的 14 个关键假设](../queries/ml-fourteen-hypotheses-map.md) — 按定理、经验规律与工作假设补充五层诊断视角
 - [模型架构纵深路线](../../roadmap/depth-model-architecture.md)
 - [具身模型测评纵深路线](../../roadmap/depth-embodied-eval.md)
 
