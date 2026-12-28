@@ -76,6 +76,8 @@ flowchart LR
 - [机器人模型描述](robot-model-description-workflow.md)
 - [Sim2Real 工作流](sim2real-transfer-workflow.md)
 
+- [EAI-Lab：具身智能教学仿真实验室](../entities/eai-lab.md)：MuJoCo 与 Godot/FastAPI 分层及仿真控制、示教、训练、回放可核验接口。
+
 ## 参考来源
 
 - [gz_ros2_control Humble 官方集成文档](../../sources/sites/platform-method-robot-simulation-integration.md)

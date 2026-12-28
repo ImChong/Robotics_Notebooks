@@ -65,6 +65,8 @@ URDF、MJCF 与 USD 的执行器、约束和接触语义并不一一对应。导
 - [URDF 机器人描述](../concepts/urdf-robot-description.md)
 - [机器人仿真环境集成](robot-simulation-integration.md)
 
+- [Snappy & Harambot：可打印舵机机器人与 Robot Studio](../entities/snappy-and-harambot.md)：机器人注册、CAD/BOM 和仿真策略的版本一致性工程案例。
+
 ## 参考来源
 
 - [ROS 2 Humble URDF Adding Physical and Collision Properties](../../sources/sites/platform-method-robot-model-description-workflow.md)

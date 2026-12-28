@@ -151,6 +151,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 
 - [CaTS](../entities/paper-cats-tactile-supervisor.md)：单条 RGB-D 示范只用于编排与编译，以运行时的触觉接触模式触发本地有界修正和阶段转移。
 
+- [XIAO Robot Lab（Spark）：旧安卓手机与 BLE 机器人底盘](../entities/xiao-robot-lab.md)：低成本手机 Agent 通过结构化 BLE 操作与真实回执确认执行。
+
 ## 参考来源
 
 - [SayCan 原论文及公开示例归档](../../sources/papers/saycan_arxiv_2204_01691.md)
