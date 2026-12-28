@@ -2,8 +2,9 @@
 type: method
 tags: [il, behavior-cloning, diffusion-policy, sim2real]
 status: complete
-updated: 2026-12-26
+updated: 2026-12-29
 related:
+  - ../entities/paper-location-words-vla.md
   - ../concepts/embodied-data-collection-four-layers-taxonomy.md
   - ../concepts/robot-data-supervision-signal-types.md
   - ../overview/embodied-data-collection-to-flywheel-album.md
@@ -274,6 +275,8 @@ sequenceDiagram
 - **技能组合**：如何把多个独立技能串成复杂长序列
 
 ## 关联页面
+
+- [位置词与无抓取运动数据](../entities/paper-location-words-vla.md) — 交换目标位置，检查路径记忆捷径与运动数据覆盖的交互。
 
 - [WISP](../entities/paper-wisp-weight-space-programming.md) — 对照直接写小网络权重与逐拍查询 VLM：触觉闭环保留在本地。
 
