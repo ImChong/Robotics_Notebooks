@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/method-agent-skill-packaging-primary-20261126.md
 related:
+  - ../entities/agent-sprite-forge.md
   - ../entities/prompthub.md
   - ../entities/claude-code-best-practice.md
   - ../entities/pixelcore.md
@@ -62,6 +63,8 @@ flowchart LR
 规范验证关注名称、目录与前置字段，不验证事实准确性、可移植性或脚本安全。产品可能使用不同的发现及权限模型，跨客户端迁移前要重测。
 
 ## 关联页面
+
+- [Agent Sprite Forge](../entities/agent-sprite-forge.md)：五项美术技能明确区分生成模型、确定性处理、验证与资产导出，并保留路由与费用记录。
 
 - [PromptHub](../entities/prompthub.md)：管理多平台原生技能目录、来源指纹、版本与 copy/symlink 分发；本地只读 Prompt MCP 与实际执行权限分离。
 

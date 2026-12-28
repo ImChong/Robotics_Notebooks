@@ -60,6 +60,8 @@ flowchart LR
 
 - [TensorAxiom](../entities/tensoraxiom.md)：学习物理场的代理求解器；分开比较任务微调成本、场误差、推理速度与独立实物试验。
 
+- [twsim 超声脑感知仿真](../entities/paper-twsim-ultrasound-brain-sensing.md)：声传播缓存、ADC 和信号判定分层验证，检验运动假警与目标保留；不等同人体端到端验证。
+
 - [CFD 仿真知识树](cfd-simulation-knowledge-tree.md)：由真实工况、控制体和数值模拟回到独立解析与实验核验。
 
 - [MirrorLife](../entities/mirrorlife.md)：家庭 UE 场景与离线 C++ 物理回归的开放示例，区分刚体位姿回放、游戏交互及训练闭环。

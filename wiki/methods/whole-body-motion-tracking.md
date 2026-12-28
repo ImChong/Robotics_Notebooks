@@ -9,6 +9,7 @@ sources:
 original:
   - ../../sources/papers/beyondmimic_reading_arxiv_2508_08241.md
 related:
+  - ../entities/paper-retone.md
   - ../concepts/whole-body-tracking-pipeline.md
   - motion-retargeting-gmr.md
   - beyondmimic.md
@@ -62,6 +63,8 @@ flowchart LR
 锚点相对指标可能掩盖全局航迹漂移；可跟踪若干动作不等于能零样本完成任意技能。BeyondMimic 的部分导航与避障会用动捕定位，不能解释为纯本体感知。
 
 ## 关联页面
+
+- [ReTone](../entities/paper-retone.md)：冻结跟踪器下方的动态关节阻抗适配。
 
 - [Certified SysId](../entities/paper-certified-sysid-humanoid.md) — 相同动作策略训练的CAD/SysId×DR真机比较。
 
