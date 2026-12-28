@@ -168,6 +168,7 @@ flowchart TB
 
 ## 关联页面
 
+- [具身智能年末 39 项目技术地图（2026-12-28）](./embodied-ai-year-end-39-projects-technology-map.md)
 - [Humanoid Motion Intelligence](../entities/humanoid-motion-intelligence.md)
 - [人形 RL 运动控制身体系统栈](./humanoid-rl-motion-control-body-system-stack.md)
 - [Loco-manipulation](../tasks/loco-manipulation.md)

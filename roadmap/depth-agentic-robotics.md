@@ -331,6 +331,8 @@ flowchart LR
 
 - [RUA-R1](../wiki/entities/paper-rua-r1.md) — 跨多个仿真器与机器人本体开展异步在线 RL，依据任务前沿采样提升泛化，同时区分训练规模和硬件验证。
 
+- [XR-Harness](../wiki/entities/paper-xr-harness.md) — RAP 三原语（Describe/Read/Write）统一异构本体发现与契约校验，四角色异步协调 + 原子因果围栏与可逆人工接管（MIT 已开源）。
+
 - [CMU 11-768 Assignment 3（ScottyRL）](../wiki/entities/cmu-11768-assignment-3-scottyrl.md) — token 轨迹的同步/异步强化学习教学，优先核对版本差、组退化与实际反馈，不能直接替代连续动作策略。
 
 **一、原生机器人使用 RL 与蒸馏**

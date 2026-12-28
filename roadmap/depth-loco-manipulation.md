@@ -321,6 +321,7 @@ flowchart LR
 **方向 C：触觉与力觉增强**
 - 把接触信号纳入全身策略，而不是只靠视觉与本体感受
 - 关键词：[Humanoid Transformer with Touch Dreaming](../wiki/methods/humanoid-transformer-touch-dreaming.md)、[视触融合](../wiki/concepts/visuo-tactile-fusion.md)
+- [EgoTrack](../wiki/entities/paper-egotrack.md) — BFM 五点骨盆系增量统一 308K 公开视频与仿真 ILC+视角重建人类示范，G1 仅 5 条遥操作即达 63.2% 进程成功。
 
 **方向 D：产业级长程自主栈与多机协作延伸**
 - 跟踪工业界把移动操作串成长时程任务的整机方案，以及去中心化多人形协同搬运前沿

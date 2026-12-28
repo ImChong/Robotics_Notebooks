@@ -282,6 +282,7 @@ flowchart LR
 - [NablaPO：基于环境梯度的 G1 跟踪](../wiki/entities/paper-nablapo.md) — 在固定回报门槛下对照 PPO 和世界模型，区分计时边界与真机检查点。
 - [NDM Gym：可微状态动力学与训练计时](../wiki/entities/ndm-gym.md) — 在同一仿真管线上比较 SuperTrack / SuperMimic，区分达到回报阈值、单步推理与规划耗时。
 - [坍塌地形反应式撤退](../wiki/entities/paper-collapse-retreat-hybrid-terrain.md) — 轮足 Go2W 的混合地形并行 RL 与失支撑恢复。
+- [DashFORL](../wiki/entities/paper-dashforl.md) — 截断接触点/框梯度 + 收敛求解 IFT + BatchSHAC 截断批处理，MJX 上以 PPO 1/10–1/20 步数超越其回报（初步结果）。
 - 这四个方向各有独立纵深页：见主路线的[可选纵深索引](motion-control.md#depth-optional-index)
 
 ---

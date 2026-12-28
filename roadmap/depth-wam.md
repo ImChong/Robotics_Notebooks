@@ -372,11 +372,15 @@ flowchart LR
 - [小鹏 WorldGPT：跨六类本体的世界动作模型](../wiki/entities/project-xpeng-worldgpt.md) — 以像素作为多本体共训接口；将教师榜单、跨本体增益、学生闭环验收分开。项目技术报告待发布。
 - [FloMo：3D Scene Flow 桥接视频先验与动作](../wiki/entities/paper-flomo.md) — **Stage 5 监督目标对照**：冻结 Wan VAE 把 3D 累计位移映射到视频 latent，联合预测 motion + action；对照 MA/VA/VMA 与去人类视频消融，区分视频预训练与视频预测目标。
 - [RynnWorld-Teleop](../wiki/entities/paper-sa-2607-06558-rynnworld-teleop-an-action-conditioned-world-mod.md) — 达摩院基于 Wan2.2-TI2V-5B 以深度调制 21 关键点手部骨架与因果 4 步 DMD 蒸馏实现单卡 H100 40.0 FPS 实时数字遥操作数据合成（300 Real + 600 Teleop 驱动 π0.5 均值 92.86%，Apache-2.0 已开源）。
+- [Act by Drawing](../wiki/entities/paper-act-by-drawing.md) — 把本体状态与 6-DoF 末端动作画成三带宽规范化 Action Panel 拼入 RGB 画布，零动作头纯视频损失统一 9 个异构数据集。
+- [GoWAM](../wiki/entities/paper-gowam.md) — 联合预测近期帧与事件对齐子任务完成帧，经联合视频–动作自蒸馏实现部署期零记忆/零生视频（MIT 已开源）。
+- [MEO-WM](../wiki/entities/paper-meo-wm.md) — 压缩–处理–解压 V-JEPA 预测器将三视角 FLOPs 降 6×，配动态视角加权 DVW 免子目标求解 U 型抓放。
 
 - 野外 egocentric 人数据如何与机器人遥操作共训；世界预测目标（Pixel / DINO / 3D flow）如何改变具身差距下的增益；纯人预训练是否足以建立跨具身缩放律
 - 关键词：[阿里巴巴（Alibaba）](../wiki/entities/alibaba.md)、[EgoWAM](../wiki/entities/paper-egowam-egocentric-human-wam-co-training.md)、[Lend Me Your Hands（纯第一视角人数据预训练受控对照）](../wiki/entities/paper-lend-me-your-hands.md)（`kevin2000A/LendMeYourHands` 已开源）、[WAM-TTT（人视频测试时训练 steering）](../wiki/entities/paper-wam-ttt-human-video-test-time-steering.md)、[Dyna-2（1M h 人→机跨具身缩放 · 闭源）](../wiki/entities/dyna-2.md)、[EgoScale](../wiki/methods/egoscale.md)、[模仿学习纵深](depth-imitation-learning.md)
 
 **方向 B：导航与空间决策中的 WAM**
+- [NaviWAM](../wiki/entities/paper-naviwam.md) — 共享双流 MMDiT 分离调用 Policy 与 DINOv2 patch 网格 NF 预测，无需动作标注即可借互联网/目标场景视频离线适配。
 - image-goal / 空中 VLN 上的 Joint 或自回归 WAM；与经典 VLN / 导航 VLA 的接口
 - 关键词：[NavWAM](../wiki/entities/paper-navwam-goal-conditioned-visual-navigation-wam.md)、[WorldVLN](../wiki/entities/paper-worldvln-aerial-vln-wam.md)、[WAMderer](../wiki/entities/paper-wamderer.md)（像素对齐相机射线联合生成走行视频与相机轨迹，`cvlab-kaist/WAMderer` 已开源）、[导航纵深](depth-navigation.md)
 
@@ -388,6 +392,10 @@ flowchart LR
 - [VLAW：真实失败校准与想象策略改进](../wiki/entities/paper-rcl-2602-12063-vlaw-iterative-co-improvement-of-vision-language.md) — 对照接触物理误判、Qwen3-VL 奖励 FP/FN 和真机策略成功率，强调视觉逼真与物理可信不同；为 WM 辅助策略后训练的边界案例。
 - [WorldTruth：评测机器人世界模型能否保留操作失败](../wiki/entities/paper-worldtruth.md) — 检验世界模型是否在失败场景中伪造“看似成功”的视频，将画面质量、动作一致性与失败保真度分项评分
 - [AOPSI：用仿真辅助滚动采集改进 WAM](../wiki/entities/paper-aopsi.md) — 在策略失败的仿真场景中借助可访问状态诊断并辅助重试，再用成功轨迹做同策略更新
+- [Post-training World Models for Control](../wiki/entities/paper-post-training-world-models-control.md) — 固定无参数 CEM 规划器，用 Hyperscale ES 零阶对偶低秩扰动直接按终端控制误差后训练 WM 权重（标准预算 67%→88%、低预算 28%→55%）。
+- [PAVXploreRL](../wiki/entities/paper-pavxplorerl.md) — DiffusionNFT + 定制双流 VJEPA-2 在无真值视频的 OOD 扰动动作上优化 PAV 目标，缓解策略评测高估（已开源）。
+- [ForceWorld](../wiki/entities/paper-forceworld.md) — Wan DiT 联合去噪多视角 RGB 与电机电流估计的双臂 12D 外力矩代理，穿模率 65%→5%，力感知策略闭环评测 Pearson r=0.956。
+- [State World Models](../wiki/entities/paper-state-world-models.md) — Stateful Harness 将隐藏状态规则演化与冻结视频渲染解耦，WorldState-Bench PairFollow 32%/64%→92%（Apache-2.0 已开源）。
 - 关键词：综述评测节、[GigaWorld-1](../wiki/entities/paper-gigaworld-1-policy-evaluation.md)、[SC3-Eval](../wiki/entities/paper-sc3-eval.md)（自一致视频生成作真机 VLA 策略评估器，闭环 Pearson 0.929）、[HarnessEval-W](../wiki/entities/paper-harnesseval-w.md)（LLM harness 接交互式世界模型评测，Intentional 排序与人类 ρ=0.93）、开放挑战（想象未来与真实执行的因果一致）
 
 **方向 D：与 VLA / BFM / 移动操作整机栈汇合**
