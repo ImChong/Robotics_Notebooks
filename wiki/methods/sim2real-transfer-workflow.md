@@ -79,6 +79,8 @@ flowchart LR
 - [视觉域适应](domain-adaptation-for-sim2real.md)
 - [域随机化](../concepts/domain-randomization.md)
 
+- [COLD](../entities/paper-cold.md)：使用同步日志和有限轨迹编辑跨回合修正灵巧装配，最终单次示范与可靠性验收分开。
+
 ## 参考来源
 
 - [Tan 等人的四足 Sim2Real 一手资料归档](../../sources/papers/tan_quadruped_sim2real_reading_arxiv_1804_10332.md)

@@ -110,6 +110,8 @@ flowchart LR
 提交恢复成功率和误恢复率，分母均为全部注入回合。另报成功回合 `t1 − t0` 的中位数和 P95，无成功样本时留空。T3 再报全部注入回合的任务到达率。若两种方法放行一样快，检查[相似地图误匹配](../wiki/entities/lidar-localization-ros2.md)是否让其中一组更常走错走廊。
 
 ### 推荐读什么
+
+- [HyViGS-SLAM](../wiki/entities/paper-hyvigs-slam.md) — Stage 1 异步经典 VIO 与 GFM/3DGS 建图，对照定位 FPS 与地图排空时间。
 - [SLAM-All-In-One](../wiki/entities/slam-all-in-one-zhouyong1234.md) — 中文笔记、省时定位源码；各子项目的构建和许可分别检查。
 - [USB-LiDAR-VL53L9](../wiki/entities/usb-lidar-vl53l9.md) — 传感输入工程例：可追溯面阵深度、USB 帧与投影预览，不是定位或建图算法。
 - [LiDAR / LIO / VIO 开源选型对比](../wiki/comparisons/lidar-slam-lio-vio-selection.md) — 选型主入口
