@@ -57,6 +57,8 @@ flowchart LR
 
 ## 关联页面
 
+- [CFD 仿真知识树](cfd-simulation-knowledge-tree.md)：由真实工况、控制体和数值模拟回到独立解析与实验核验。
+
 - [MirrorLife](../entities/mirrorlife.md)：家庭 UE 场景与离线 C++ 物理回归的开放示例，区分刚体位姿回放、游戏交互及训练闭环。
 
 - [Modo 混合仿真与策略排序保真度评测](../entities/modo-sim.md)
