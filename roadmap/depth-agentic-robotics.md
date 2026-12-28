@@ -261,6 +261,9 @@ flowchart LR
 
 ### 推荐读什么
 
+- [RUA-Forget](../wiki/entities/paper-rua-forget.md) — 动作中检测失抓和选择性遗忘的反事实审计。
+- [GroundedRUA](../wiki/entities/paper-groundedrua.md) — 局部几何、可行性预检、动作偏差诊断与进度连续性。
+
 - [CMU 11-768 Assignment 2](../wiki/entities/cmu-11768-assignment-2-evaluation.md) — 用独立标签、oracle/NOP/反例和输入扰动定位验证器盲区，迁移至仿真终态与过程核验。
 
 **一、独立验证与因果故障归因**

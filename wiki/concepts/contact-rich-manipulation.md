@@ -227,6 +227,8 @@ flowchart TD
 
 ## 关联页面
 
+- [ALK Retarget](../entities/paper-alk-keypoint-retargeting.md)：单次接触丰富示范的关键点锚定与柔顺重放。
+
 - [SuTaR](../entities/paper-sutar.md) — 通过训练期代理模型搜索并验证触觉残差目标，部署移除搜索；区分已公开仿真检查点与真机权重。
 
 - [DexTrust](../entities/paper-dextrust.md) — 用接触门控决定残差 RL 可相信的参考，区分接触前手物距离和接触后物体运动。
