@@ -645,6 +645,8 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-28] ingest | COLD 与 HyViGS-SLAM：通读原文与项目页，补充真机轨迹修订、异步视觉惯性与高斯建图，官方实现均未核实
+
 ## [2026-12-28] ingest | FigArchitect：通读 arXiv:2612.16979v1 36页、官方项目页与固定源码，新增 paper-figarchitect 独立节点；公开源码无明确许可证，离线 smoke 通过。
 
 ## [2026-12-27] ingest | 收录 QuadArm-VLA 四足机械臂全身协调与结构化动作接口
