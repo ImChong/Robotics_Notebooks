@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/platform-method-engineering-simulation-workflow.md
 related:
+  - ../entities/tensoraxiom.md
   - ../entities/mirrorlife.md
   - parametric-cad-workflow.md
   - ../concepts/structure-tolerance-simulation-toolchain.md
@@ -56,6 +57,8 @@ flowchart LR
 尖角和理想点载荷附近的局部最大应力可能不随网格加密稳定。线弹性计算不能直接判断塑性、接触滑移、疲劳寿命或屈曲。
 
 ## 关联页面
+
+- [TensorAxiom](../entities/tensoraxiom.md)：学习物理场的代理求解器；分开比较任务微调成本、场误差、推理速度与独立实物试验。
 
 - [twsim 超声脑感知仿真](../entities/paper-twsim-ultrasound-brain-sensing.md)：声传播缓存、ADC 和信号判定分层验证，检验运动假警与目标保留；不等同人体端到端验证。
 
