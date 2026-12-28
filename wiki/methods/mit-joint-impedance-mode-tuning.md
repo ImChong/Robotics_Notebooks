@@ -4,6 +4,7 @@ tags: [control, impedance-control, joint-control, feedforward, pinocchio, manipu
 status: complete
 updated: 2026-10-01
 related:
+  - ../entities/paper-retone.md
   - ../concepts/impedance-control.md
   - ../concepts/gravity-compensation.md
   - ../concepts/joint-friction-models.md
@@ -126,6 +127,8 @@ $\tau_{ff}$ 若查表，应对角度 **插值平滑** 或 50–100 ms 一阶低�
 - **把 PD 当重力补偿** — 长期大 $K_p$ 导致电流与发热；应把 $g(q)$ 放进 $\tau_{ff}$。
 
 ## 关联页面
+
+- [ReTone](../entities/paper-retone.md)：冻结跟踪器下方的动态关节阻抗适配。
 
 - [Impedance Control（阻抗控制）](../concepts/impedance-control.md) — 任务空间虚拟弹簧–阻尼理论
 - [Gravity Compensation](../concepts/gravity-compensation.md) — $g(q)$ 与 RNEA
