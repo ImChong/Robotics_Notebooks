@@ -2,7 +2,7 @@
 type: comparison
 tags: [dexterity, data-collection, teleoperation, hardware, sensors]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-28
 related:
   - ../queries/dexterous-data-collection-guide.md
   - ../entities/paper-nestdex.md
@@ -106,6 +106,8 @@ flowchart LR
 - [HumanTouch](../entities/humantouch.md) — 全掌压阻 + EMF 手姿多模态人侧采数
 - [OSMO 触觉手套](../entities/paper-notebook-osmo-open-source-tactile-glove-for-human-to-robo.md) — 人机共用开源磁触觉
 - [NestDex](../entities/paper-nestdex.md) — copilot 嵌套采数：人控臂 + clutch，不直接编 20-DoF 手指
+- [Fiber Optic Sensing Glove](../entities/paper-fiber-optic-sensing-glove.md) — 多芯 FBG 形状传感手套，抗遮挡、零漂移且抗铁磁，一次性校准后操纵指尖误差 4.9 mm（解调仪 5 m 尾纤连接）。
+- [EgoMyo](../entities/paper-egomyo.md) — 裸手第一视角视觉 + 18 通道腕部 sEMG 互补路线，兼顾接触与法向力监督。
 - [SPD](../entities/paper-spd.md) — 仿真用头显手跟踪、真机改 Manus；同一目标本体两条通道
 - [Behavior Cloning (行为克隆)](../methods/behavior-cloning.md)
 

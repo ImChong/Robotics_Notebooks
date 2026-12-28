@@ -5,10 +5,12 @@ project_id: manuprax-arc0
 project: "https://x.com/ManuPraxRobo/status/2122567192994836693"
 tags: [dexterous-manipulation, system-0, hand-object-interaction, reinforcement-learning, sim2real, contact-rich-manipulation, foundation-model]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-28
 summary: "ManuPrax Robotics 的 ARC-0 Preview 采用 System 2 任务规划→物体运动目标→System 0 多指接触执行的分层灵巧操作路线；官方展示换灯泡、收纳、切黄瓜，报道披露同类未见物体泛化但训练与统计细节仍需官方公开核验。"
 related:
   - ./paper-teledexter.md
+  - ./paper-dex-s0.md
+  - ./paper-dataset-as-policy.md
   - ../concepts/contact-rich-manipulation.md
   - ../methods/in-hand-reorientation.md
   - ../concepts/sim2real.md
@@ -138,6 +140,8 @@ flowchart TB
 ## 关联页面
 
 - [TeleDexter](./paper-teledexter.md) — 对照有论文实验证据的前身控制器。
+- [Dex-S0](./paper-dex-s0.md) — 另一条 S2→S0 灵巧手局部交互控制器（技能 token + 腕部深度 Rectified Flow DiT）。
+- [Dataset as Policy (DaP)](./paper-dataset-as-policy.md) — 免训练检索并组合公开触觉示范片段的智能体灵巧操作路线。
 - [Contact-Rich Manipulation](../concepts/contact-rich-manipulation.md) — 持续接触的力学问题。
 - [In-hand Reorientation](../methods/in-hand-reorientation.md) — 换指和物体手内重定向。
 - [Manipulation](../tasks/manipulation.md) / [Bimanual Manipulation](../tasks/bimanual-manipulation.md) — 单/双手任务。

@@ -245,6 +245,7 @@ flowchart LR
 - 灵巧手硬件谱系：[Shadow Hand](../wiki/entities/shadow-hand.md)、[Allegro Hand](../wiki/entities/allegro-hand.md)、[RUKA v2](../wiki/entities/ruka-v2-hand.md)、[ORCA Hand](../wiki/entities/orca-hand.md)、[mimic hand M1](../wiki/entities/mimic-hand-m1.md)、[MIDAS Hand](../wiki/entities/midas-hand.md)、[Handroid](../wiki/entities/handroid.md)
 - [CoordEx 灵巧人形 loco-manipulation](../wiki/entities/paper-coordex-dexterous-humanoid-loco-manipulation.md) — 全身 + 灵巧手协同遥操作
 - [Dex-DAgger：主动柔顺手套纠正灵巧手策略](../wiki/entities/paper-dex-dagger.md) — 通过主动手套在策略运行时局部修正单指并借助接触反馈平滑交还控制权
+- [Fiber Optic Sensing Glove](../wiki/entities/paper-fiber-optic-sensing-glove.md)（Meta / Shirley Ryan）— 五指多芯 FBG 形状传感光纤 + 手背路由枢纽配准 + Momentum IK，抗遮挡零漂移，一次性校准后操纵阶段 F.MKPE 4.9 mm（未公开代码）
 
 ### 学完输出什么
 - 一条从人手姿态（手套或视觉）到灵巧手可执行指令的实时手部重定向回路
