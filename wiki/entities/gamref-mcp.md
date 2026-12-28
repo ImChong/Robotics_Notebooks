@@ -2,7 +2,7 @@
 type: entity
 project_id: gamref-mcp
 project: https://gamref.com/mcp
-tags: [mcp, coding-agents, game-engine, tooling]
+tags: [gamref, mcp, coding-agents, game-engine, tooling]
 status: complete
 updated: 2026-12-28
 summary: "面向 Agent 的游戏 UI 参考检索服务，返回模式摘要、层级树、设计 tokens、九宫格及状态机；非编辑器控制器，未确认开源。"
@@ -36,7 +36,7 @@ related:
 
 | 项目 | 内容 |
 |---|---|
-| 维护者 | GamRef 服务方 |
+| 机构 | 游戏界面参考服务（GamRef） |
 | 版本与许可 | 托管 Pro 服务；源码及 OSS 许可未确认 |
 | 一手入口 | [官方项目与文档](https://gamref.com/mcp) |
 

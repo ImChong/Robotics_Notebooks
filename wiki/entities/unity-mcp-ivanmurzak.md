@@ -3,7 +3,8 @@ type: entity
 project_id: unity-mcp-ivanmurzak
 project: https://github.com/IvanMurzak/Unity-MCP
 code: https://github.com/IvanMurzak/Unity-MCP
-tags: [mcp, coding-agents, game-engine, tooling]
+repository_owner: IvanMurzak
+tags: [repo, mcp, coding-agents, game-engine, tooling]
 status: complete
 updated: 2026-12-28
 summary: "Unity 编辑器 RQL 查询、C# 执行、截图及测试工具；支持本地或云端 MCP，由 CLI 或技能编排。"

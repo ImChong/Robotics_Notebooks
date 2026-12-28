@@ -3,7 +3,8 @@ type: entity
 project_id: mcp-for-blender
 project: https://mcp-for-blender.com/
 code: https://github.com/ahujasid/mcp-for-blender
-tags: [mcp, coding-agents, game-engine, tooling]
+repository_owner: ahujasid
+tags: [repo, mcp, coding-agents, game-engine, tooling]
 status: complete
 updated: 2026-12-28
 summary: "原 blender-mcp，以 Python MCP stdio 服务与 Blender 内 TCP addon 连接模型和实时场景，支持 Python、视觉反馈和可选外部资产服务。"

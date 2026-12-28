@@ -3,7 +3,8 @@ type: entity
 project_id: godot-mcp-ivanmurzak
 project: https://github.com/IvanMurzak/Godot-MCP
 code: https://github.com/IvanMurzak/Godot-MCP
-tags: [mcp, coding-agents, game-engine, tooling]
+repository_owner: IvanMurzak
+tags: [repo, mcp, coding-agents, game-engine, tooling]
 status: complete
 updated: 2026-12-28
 summary: "Godot C# addon 与共享 MCP server 将 RQL、脚本构建、截图及 playtest 接入 Agent；提供本地和云端模式。"
