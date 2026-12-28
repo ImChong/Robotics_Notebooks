@@ -13,6 +13,6 @@
 
 ## 本次运行核验
 
-Python NumPy 2.3.5、SciPy 1.17.0，PYTHONPATH=src python -m unittest discover -s tests：15/15 通过。完整 H1 回放覆盖 140 项，最大绝对率差 0.01171875（48/4096）超源码容差 1/4096，verify() 退出非零；运动上涨基线/校准分别 69.702%/2.441%，方向复现但数值未通过严格回归。官方参考 NumPy 2.2.6、SciPy 1.15.3 及不同平台，尚未确定差异来源。未执行新 CT 全波求解或人体实验。
+Python NumPy 2.3.5、SciPy 1.17.0，PYTHONPATH=src python -m unittest discover -s tests：15/15 通过。完整 H1 回放覆盖 140 项，最大绝对率差 0.01171875（48/4096）超源码容差 1/4096，verify() 退出非零；运动上涨基线/校准分别 69.702%/2.441%，方向复现但数值未通过严格回归。随后按作者固定 NumPy 2.2.6、SciPy 1.15.3、threadpoolctl 3.6.0 在本地 x86_64 Python 3.12 再跑，140 项最大误差仍为 0.01171875，严格校验未通过；不能归因于依赖小版本，差异来源未定。以官方固定依赖重新计算已保存的平板分数（shear_check.py 与 plate_controls.py 均退出 0），重现选定重复几何校准后的 0.03%/1.13% 假警及反向的 14.92%/5.73%。独立用 Python CSV 对 20 个模型等权复算上升运动假警与稳态翻倍检测的全部 8 个均值，吻合论文图 5。以上是统计表再计算，不是重新求解平板。未执行新 CT 全波求解或人体实验。
 
 对 wiki 的映射：[twsim](../../wiki/entities/paper-twsim-ultrasound-brain-sensing.md)。

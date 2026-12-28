@@ -7,9 +7,10 @@ repository_owner: adamcohenhillel
 tags: [paper, ultrasound, bci, signal-processing, simulation, medical-robotics, open-source]
 status: complete
 updated: 2026-12-28
-summary: "twsim 用 CT 派生的流体声学场与阵元回波模拟可穿戴超声脑感知；20 个开发模型均未达到完整接收器五秒平均检测率 80% 目标，无人体端到端验证。"
+summary: "twsim 用 CT 派生的流体声学场与阵元回波模拟可穿戴超声脑感知；完整接收器在 20 个开发模型上的五秒平均检测率未达到 80% 目标，无人体端到端验证。"
 related:
   - ../methods/engineering-simulation-workflow.md
+  - ../methods/generative-world-models.md
   - ./paper-femoral-vein-compressibility-sim.md
   - ./paper-sonoworld.md
 original:
@@ -114,6 +115,10 @@ sequenceDiagram
 - 稳态 +10% 回波功率，完整接收器检测接近假警率。完整接收器均未达到五秒 80% 平均检测目标；仅四个纯血散射点的诊断曲线不是完整接收器结果。
 - 额外固定 4 mm 偏心平板重复实验校准后保留目标增益仅 16.01%（流体）和 4.43%（弹性），ADC 量化可反转功率变化方向，不可据此推广曲面颅骨。
 
+## 与其他工作对比
+
+[股静脉压缩仿真](./paper-femoral-vein-compressibility-sim.md) 检验可变形组织力学与仿体；[SonoWorld](./paper-sonoworld.md) 由探头位姿条件生成超声视频。twsim 直接模拟阵元物理信号与接收器，用于独立控制、可重放干扰，未学习人体观测的生成分布；与 [生成式世界模型](../methods/generative-world-models.md) 的训练数据、输出和验证准则不同。
+
 ## 结论
 
 twsim 的价值是将传播、硬件量化和信号判定分层检验，并揭示空间隔离改善可能伴随检测退化。
@@ -125,7 +130,7 @@ twsim 的价值是将传播、硬件量化和信号判定分层检验，并揭�
 
 ## 工程实践
 
-H1 示例复用约 11.1 MiB 数值文件在 CPU 运行，无需外部 CT 或波动求解器。本次原仓库 15 个 unittest 全过，H1 140 项回放全部计算完成，但当前 NumPy 2.3.5 / SciPy 1.17.0 环境中 verify() 最大绝对率差 1.171875 个百分点，超过作者 1/4096 容差，不能声称完整回归通过；运动上涨基线/校准的 69.702%/2.441% 仍与作者方向一致。改变传播几何需外部 k-Wave 和合法 CT；仅换接收器可复用同一缓存。未执行新 CT 全波求解或人体实验，不提供人体使用指引或安全剂量结论。
+H1 示例复用约 11.1 MiB 数值文件在 CPU 运行，无需外部 CT 或波动求解器。本次原仓库 15 个 unittest 全过，H1 140 项回放全部计算完成，但当前 NumPy 2.3.5 / SciPy 1.17.0 环境中 verify() 最大绝对率差 1.171875 个百分点，超过作者 1/4096 容差，切换到官方固定依赖后最大率差不变，不能声称完整回归通过；运动上涨基线/校准的 69.702%/2.441% 仍与作者方向一致。改变传播几何需外部 k-Wave 和合法 CT；仅换接收器可复用同一缓存。未执行新 CT 全波求解或人体实验，不提供人体使用指引或安全剂量结论。
 
 ## 局限与风险
 
@@ -135,6 +140,8 @@ H1 示例复用约 11.1 MiB 数值文件在 CPU 运行，无需外部 CT 或波�
 - 软件与数据许可分开。
 
 ## 关联页面
+
+- [生成式世界模型](../methods/generative-world-models.md)：比较生成式观测与物理前向模拟的假设。
 
 - [工程仿真建模与验证流程](../methods/engineering-simulation-workflow.md)
 - [股静脉压缩仿真](./paper-femoral-vein-compressibility-sim.md)：医疗机器人相关的组织力学和仿体验证，任务不同。
