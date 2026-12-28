@@ -645,6 +645,16 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-28] ingest | 收录 DM1-Flash 官方技术报告与模型接口、Nobody WebGPU 虚拟人源码
+
+## [2026-12-28] ingest | 收录 WildTrack3D 米制视频目标跟踪与公开模型数据，区分论文和发布版本
+
+## [2026-12-28] ingest | 收录 Satya Nadella 黄金时代观点文章，核验作者 LinkedIn 全文及 X 镜像
+
+## [2026-12-28] ingest | 收录 iPlanner RSS 2023 与 NVIDIA Microduck 固定行走策略 ToF 避障教程
+
+## [2026-12-28] ingest | 收录 Yiwen Shao 全双工交互 2027 六方向原文与机器人三时钟编排
+
 ## [2026-12-28] ingest | 补充 MoMaInf 环境就绪、CoT 标注及 64 场景 Preview 目录复核，沿用已有节点
 
 ## [2026-12-28] ingest | sources/blogs/wechat_embodied_ai_lab_39_projects_year_end_2026-12-28.md — 具身智能研究室年末 39 项目盘点：25 复用既有 canonical 节点，14 新建并通读 arXiv 一手全文（其中 4 项已开源可运行附源码运行时序图），新建技术地图并挂载至 7 条纵深路线
