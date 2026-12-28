@@ -15,6 +15,7 @@ sources:
 related:
   - ../concepts/contact-rich-manipulation.md
   - ../methods/admittance-control.md
+  - ../tasks/manipulation.md
   - ./paper-aff-2409-01652-rekep-spatio-temporal-reasoning-of-relational-keypoint-c.md
 ---
 
@@ -156,6 +157,7 @@ sequenceDiagram
 
 - [接触丰富操作](../concepts/contact-rich-manipulation.md)
 - [导纳控制](../methods/admittance-control.md)
+- [机器人操作任务](../tasks/manipulation.md) — ALK 的一次示范几何迁移与接触执行属于操作任务的子问题。
 - [ReKep（关系关键点约束）](paper-aff-2409-01652-rekep-spatio-temporal-reasoning-of-relational-keypoint-c.md)
 - [接触丰富操作纵深路线](../../roadmap/depth-contact-manipulation.md)
 
