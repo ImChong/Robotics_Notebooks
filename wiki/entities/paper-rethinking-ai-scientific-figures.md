@@ -140,6 +140,8 @@ flowchart TD
 
 ## 关联页面
 
+- [FigArchitect](./paper-figarchitect.md)：以持久原生场景和局部修复生成新图，区别于本研究的原图保真修订与评分。
+
 - [AI Auto-Research](../concepts/ai-auto-research.md) — S4 Figure 与人机共同负责
 - [Diagram Design](./diagram-design.md) — 设计工具和量化评审的边界
 - [Draw.io Scientific Illustrator](./drawio-scientific-illustrator.md) — 可编辑科研示意图与关系保真
