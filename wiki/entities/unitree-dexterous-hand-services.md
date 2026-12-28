@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, unitree, unitreerobotics, dexterous-hand, dds, teleoperation, manipulation]
 status: complete
-updated: 2026-12-15
+updated: 2026-12-28
 related:
   - ./unitree.md
   - ./unitree-g1.md
@@ -99,6 +99,9 @@ Inspire H1 共用串口并用不同 ID 区分左右；G1 源码各开一根串�
 - 同机多 service 时注意 motor_id / 主题命名空间冲突。
 
 ## 关联页面
+
+- [Dex5-S Pen Spin](./unitree-dex5s-pen-spin.md) — 世界模型转笔，仿真 checkpoint 与评测。
+- [Dex5-S Vision Teleop](./unitree-dex5s-vision-teleop.md) — 单目手部关键点到关节目标，DDS 真机桥边界。
 
 - [遥操作](../tasks/teleoperation.md) — 从遥操作指令到手部关节反馈理解串口与 DDS 服务的分工。
 - [xr_teleoperate](./xr-teleoperate.md)
