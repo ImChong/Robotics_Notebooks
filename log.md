@@ -650,6 +650,8 @@ op: ingest
 - 意图：关联本次提交的作者 X 发布帖与同文 Article，复核 Substack 原文及作者公司、研究地图，不重复创建实体。
 - 关键页：[七类触觉传感路线](../wiki/entities/article-padilla-paxton-tactile-sensing-landscape.md)；[原文归档](../sources/blogs/padilla-paxton-tactile-sensing-landscape.md)。
 
+## [2026-12-29] ingest | sources/papers/robotdlss-arxiv-2612-14021.md — 收录 RobotDLSS 参考条件渲染，区分论文与蒸馏速度协议、可访问资源与许可边界。
+
 ## [2026-12-29] ingest | sources/papers/location-words-vla-arxiv-2612-23524.md — 收录夹爪相对位置词和无抓取运动数据修复 VLA 空间捷径；原文14页及附录 A–F 已核对，暂无本文可确认的公开实现。
 
 ## [2026-12-28] ingest | sources/blogs/wechat_tju_rl_lab_flow_policy_optimal_control_2026-12-14.md — 收录 TJU强化学习实验室公众号文章并通读核实三篇新论文（VGG-Flow arXiv:2512.05116v2、Adjoint Matching arXiv:2409.08861v5、QAM arXiv:2601.14234v4）与官方仓（lzzcd001/vggflow 无 LICENSE、microsoft/soc-fine-tuning-sd MIT、ColinQiyangLi/qam MIT），复用库内 Flow Matching 归档，标注 RLinf/RLinf#1811 仍为 open 未合并，新增三篇独立实体页与最优控制全景 query 页并挂载至扩散与流匹配策略及模仿学习纵深路线
