@@ -2,7 +2,7 @@
 type: concept
 tags: [concept, flow-matching, diffusion, vla, action-generation, generative-ai]
 status: complete
-updated: 2026-12-26
+updated: 2026-12-28
 related:
   - ../entities/paper-flow-matching-generative-modeling.md
   - ../formalizations/probability-flow.md
@@ -146,6 +146,7 @@ flowchart LR
 - [Flow Matching for Generative Modeling（ICLR 2023）](../entities/paper-flow-matching-generative-modeling.md)：原始 CNF 速度回归论文独立节点。
 
 - [iMFPO](../entities/paper-imfpo.md) — 以漂移感知的速度对齐优化一步 Mean Flow 策略；区分动作生成时延与整机控制频率。
+- [最优控制视角下的流策略优化全景](../queries/flow-policy-optimal-control-map.md) — 横向对比 BPTT、[VGG-Flow](../entities/paper-vgg-flow.md)、[Adjoint Matching](../entities/paper-adjoint-matching.md) 与 [QAM](../entities/paper-qam.md) 在多步流策略后训练中的信用分配与开源边界。
 
 - [Diffusion Transformer](./diffusion-transformer.md)
 - [Real-Time Chunking](../entities/paper-real-time-chunking.md)

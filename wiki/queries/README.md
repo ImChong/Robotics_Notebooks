@@ -153,3 +153,4 @@ flowchart LR
 | [wbc-tuning-guide](./wbc-tuning-guide.md) | WBC QP 求解器怎么调参？权重矩阵、约束松弛、热启动有哪些技巧？ | Whole-Body Control、TSID、WBC Implementation Guide |
 | [wheeled-dual-arm-humanoid-urdf-workflow](./wheeled-dual-arm-humanoid-urdf-workflow.md) | 输出轮式双臂人形机器人的 URDF 的基本流程与工具链是什么？ | Zane Hub 原文 PDF 归档、URDF 概念、URDF 惯量真机核查 与下列 ROS 规范。 |
 | [ml-fourteen-hypotheses-map](./ml-fourteen-hypotheses-map.md) | 支撑现代机器学习的 14 个关键假设各自处于什么证据层级，它们与机器人学习/具身模型有什么联系和边界？ | The Bitter Lesson、Kaplan Scaling Laws、Embodied Scaling Laws、PRH with JEPAs、Linear Representation Hypothesis for VLA、机制证据与进化叙事；叙事框架编译自 Datawhale 公众号（赵志民，2026-12-27），并定点核验 34 条 arXiv 题录、6 项关键摘要与 `datawhalechina/key-book`。 |
+| [flow-policy-optimal-control-map](./flow-policy-optimal-control-map.md) | 流匹配策略生成一步动作需要迭代 K 步，而奖励/critic 梯度只在终点给出，BPTT、VGG-Flow、Adjoint Matching 与 QAM 各自如何把终点梯度分配到中间生成步，工程上如何选型？ | Flow Matching、VGG-Flow、Adjoint Matching、QAM、流匹配与具身策略、反向传播；叙事框架编译自 TJU强化学习实验室公众号（廖睿浩，2026-12-14），并通读三篇新论文原文与官方仓库。 |

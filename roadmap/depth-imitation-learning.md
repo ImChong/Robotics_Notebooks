@@ -193,6 +193,7 @@ flowchart LR
 ### 推荐读什么
 - [GFC：按轨迹几何结构构造生成策略的扰动](../wiki/entities/paper-gfc.md) — 显式比较动作块耦合，并区分前向噪声与学习的终点源。
 - [SFEdit](../wiki/entities/paper-sfedit-flow-policy-optimization.md) — 对照流策略生成与强化学习动作编辑，在冻结策略外适配。
+- [QAM（ICLR 2026）](../wiki/entities/paper-qam.md) — 用精简伴随回归把 critic 动作梯度传回多步流策略，支持动作块离线与离线到在线 RL 后训练（上游基础见 [Adjoint Matching](../wiki/entities/paper-adjoint-matching.md)）。
 - "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion" (Chi et al., 2023)
 - [Diffusion Policy](../wiki/methods/diffusion-policy.md)
 - [Xbotics Handbook 第10讲](../wiki/entities/xbotics-handbook-lecture-10.md) — ACT 源码、LIBERO 与 SO-101 混合数据实战；对照 CVAE、扩散和连续流，分开理解预测时域与执行时域。

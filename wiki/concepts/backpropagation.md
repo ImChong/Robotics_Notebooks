@@ -3,7 +3,7 @@ type: concept
 status: complete
 summary: "反向传播是在分层可微计算图上高效应用链式法则、逐层回传损失梯度以训练神经网络权重的核心算法，是现代机器人端到端感知与策略学习的优化底座。"
 description: 反向传播（Backpropagation）算法：链式法则、前向/反向两趟、与自动微分及机器人策略训练的关系。
-updated: 2026-09-21
+updated: 2026-12-28
 original:
   - ../../sources/papers/rumelhart_backprop_learning_representations_nature_1986.md
   - ../../sources/books/udl_book.md
@@ -89,7 +89,7 @@ BP **只负责算梯度**；[SGD](../methods/sgd.md)、[Adam](../methods/adam.md
 
 - **感知栈**：[视觉骨干](./vision-backbones.md)、[目标检测](../methods/object-detection.md) 的 ImageNet 预训练权重，皆由 BP + SGD 在分类损失上习得表征。
 - **策略与模仿**：[强化学习](../methods/reinforcement-learning.md) 中策略网络 $\pi_\theta(a|s)$ 的 $\nabla_\theta J$ 经 **策略梯度定理** 仍化为对 $\theta$ 的反向传播；[Transformer](./transformer.md) / ACT 动作块预测同理。
-- **何时刻意避免完整 BP**：[LWD](../methods/lwd.md) 等对 flow-matching **多步生成头** 用 **Adjoint Matching** 等局部回归，就是为绕开对整条生成轨迹做不稳定的全链反向传播。
+- **何时刻意避免完整 BP**：[LWD](../methods/lwd.md) 与 [QAM](../entities/paper-qam.md) 等对 flow-matching **多步生成头** 用 [Adjoint Matching](../entities/paper-adjoint-matching.md) 等精简伴随回归，就是为绕开对整条生成轨迹做不稳定的全链反向传播（对比见[最优控制视角下的流策略优化全景](../queries/flow-policy-optimal-control-map.md)）。
 
 ## 工程实践
 
