@@ -125,6 +125,7 @@ flowchart LR
 - [Flexion × Niantic × NVIDIA RGB Sim2Real 管线](../wiki/entities/flexion-niantic-nvidia-rgb-sim2real-pipeline.md) — 360° 扫描 → 3DGS+碰撞 mesh 的 NuRec 数字孪生 → Isaac Lab RGB 导航零样本真机
 - [NVIDIA Omniverse NuRec](../wiki/entities/nvidia-nurec.md) — 官方 USDZ 体积与 Isaac / AV 两条重建入口
 - [Instant NuRec](../wiki/entities/paper-instant-nurec.md) — 驾驶日志单次前向 3DGS（~1.5 s），作逐场景 NuRec 种子；办公室扫描不要套这条 CLI
+- [DGSfM](../wiki/entities/paper-dgsfm.md)：单目深度提供相对尺度、配对过滤与确定性初值，保留显式几何优化；分别验收尺度、相机位姿、精度与完整度。
 - [无需全局初值的三维重建](../wiki/entities/paper-initfree-sfm.md)：联合求相机位姿和三维结构不必先得到一套全局位姿初值；前提是学习深度和跨图对应提供足够的度量几何约束。
 - [π⁴（Pi4）：4D 场景几何与运动基础模型](../wiki/entities/paper-pi4-4d-scene-geometry-motion.md) — 未标定单图/图集/视频的场景点图、相机尺度、轨迹与动态掩码；作为 Stage 1 感知上游，**不包含**可直接物理仿真的碰撞/物性资产。
 - [Jojo4D](../wiki/entities/paper-jojo4d.md) — 同步多机视频 → 鲁棒束调整 → 逐帧点云，用于对照前馈重建和多视角几何校正；不是物理资产导出。
