@@ -2,7 +2,7 @@
 type: entity
 project_id: padilla-paxton-tactile-sensing-landscape
 status: complete
-updated: 2026-12-18
+updated: 2026-12-29
 tags: [blog, tactile-sensing, sensor-selection, dexterous-manipulation]
 project: https://itcanthink.substack.com/p/tactile-sensing-in-robotics
 summary: "Padilla 与 Paxton 从信号、覆盖与速度、寿命与成本出发，比较七类机器人触觉换能路线。"
@@ -17,6 +17,8 @@ related:
 
 # 机器人触觉传感版图：七种路线的工程取舍 | The Landscape of Tactile Sensing
 
+[作者 Substack 原文](https://itcanthink.substack.com/p/tactile-sensing-in-robotics) · [作者 X 发布帖](https://x.com/theSamPadilla/status/2133619115541807356) · [同文 X Article](https://x.com/i/article/2133283533846429696) · [触觉公司地图](https://roboticsmap.org/tactile) · [触觉研究地图](https://roboticsmap.org/tactile/research)
+
 ## 一句话定义
 
 作者把触觉器件按换能原理分成七类，适合从任务所需的接触信息反推配置，而不是选一个对所有任务都最好的传感器。
@@ -24,7 +26,9 @@ related:
 ## 英文缩写速查
 
 - **Taxel**：触觉阵列的感测单元。
-- **PVDF**：可用于制作压电薄膜的聚合物。
+- **PVDF**（Polyvinylidene Fluoride）：可用于制作压电薄膜的聚合物。
+- **FSR**（Force Sensitive Resistor）：压力引起电阻变化的传感元件。
+- **MEMS**（Micro-Electro-Mechanical Systems）：气压芯片等微机电器件的技术路线。
 
 ## 为什么重要
 
@@ -55,6 +59,10 @@ flowchart LR
 
 这是阅读原文后整理的选型流程，不是源代码时序。
 
+### 分辨率与采样频率不能直接决定任务表现
+
+原文援引 [Tactile Genesis](https://arxiv.org/abs/2606.22332)：其三项仿真灵巧任务中，整手分布约 200 个 taxel 已足够有效；在掌内翻转中，传感分布比单纯增加指尖数量更值得优先验证。这是特定任务与仿真观察的作者报告，不是通用硬件最低规格。另以 [SpikeATac](https://arxiv.org/abs/2510.27048) 为快慢通道融合例：其 16 个动态压电 taxel 以 4 kHz 采样、与电容静态力感知互补。此处的采样速率也不等于从感知到执行器动作的总闭环频率。
+
 ## 工程实践
 
 1. 先区分单点定位误差、两点可分辨距离、接触力分辨率；它们都可能被供应商写成「分辨率」，数值不能混排。
@@ -63,7 +71,7 @@ flowchart LR
 
 ## 局限
 
-这是一篇作者行业综述，不是同一夹具、同一任务和同一标定条件下的七路对打。交互地图可以找候选器件和研究，不代表对厂商成熟度、报价或性能背书。
+这是一篇作者行业综述，不是同一夹具、同一任务和同一标定条件下的七路对打。交互地图可以找候选器件和研究，不代表对厂商成熟度、报价或性能背书。2026-12-29 访问作者地图显示 40 家公司、24 项研究，口径和分类会变化，不能把各路线数量相加作为市场规模。
 
 ## 关联页面
 
