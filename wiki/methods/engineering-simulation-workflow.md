@@ -2,7 +2,7 @@
 type: method
 tags: [simulation, engineering, validation]
 status: complete
-updated: 2026-12-26
+updated: 2026-12-28
 summary: "从几何、材料和边界条件建立可复查的工程仿真，并评估结果可信度。"
 sources:
   - ../../sources/blogs/wechat_zane_hub_structure_tolerance_simulation_toolchain_2026-10-17.md
@@ -56,6 +56,8 @@ flowchart LR
 尖角和理想点载荷附近的局部最大应力可能不随网格加密稳定。线弹性计算不能直接判断塑性、接触滑移、疲劳寿命或屈曲。
 
 ## 关联页面
+
+- [twsim 超声脑感知仿真](../entities/paper-twsim-ultrasound-brain-sensing.md)：声传播缓存、ADC 和信号判定分层验证，检验运动假警与目标保留；不等同人体端到端验证。
 
 - [CFD 仿真知识树](cfd-simulation-knowledge-tree.md)：由真实工况、控制体和数值模拟回到独立解析与实验核验。
 
