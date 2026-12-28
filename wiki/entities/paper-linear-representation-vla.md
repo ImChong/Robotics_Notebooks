@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, robotics, robot-learning]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-28
 project_id: linear-representation-vla
 arxiv: "2609.30996"
 related:

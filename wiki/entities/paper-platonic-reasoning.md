@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, jepa, self-supervised-learning, representation-alignment, multimodal-learning, brown, nyu, ami-labs]
 status: complete
-updated: 2026-12-23
+updated: 2026-12-28
 arxiv: "2611.41696"
 project_id: platonic-reasoning-arxiv-2611-41696
 code: https://github.com/galilai-group/platonic-reasoning
