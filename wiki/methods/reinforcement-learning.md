@@ -4,6 +4,7 @@ tags: [rl, locomotion, policy-optimization, model-free]
 status: complete
 updated: 2026-12-27
 related:
+  - ../entities/h1-humanoid-rl.md
   - ../entities/paper-difftau.md
   - ../entities/paper-ma-bptt.md
   - ../entities/cmu-11768-assignment-3-scottyrl.md
@@ -349,6 +350,8 @@ flowchart LR
 - [机器人论文阅读笔记：ASE](https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/01_Foundational_RL/ASE_Adversarial_Skill_Embeddings_for_Large-Scale_Motion_Control/ASE_Adversarial_Skill_Embeddings_for_Large-Scale_Motion_Control.html)
 
 ## 关联页面
+
+- [H1 Humanoid Locomotion with Massively Parallel RL](../entities/h1-humanoid-rl.md)：并行环境数对样本预算、时间和延迟随机化 sim-to-sim 的实验。
 
 - [DiffTau](../entities/paper-difftau.md) — 将接触事件发生时刻的导数经 saltation matrix 传递给 actor 和 critic，HalfCheetah 结果不能外推至人形真机。
 
