@@ -140,6 +140,8 @@ flowchart LR
 - **现成开源机器人模型目录**：何时自己从头建，何时从公开模型库（[robot_descriptions.py](../wiki/entities/robot-descriptions-py.md) 等）起步并二次核验
 
 ### 推荐读什么
+
+- [Snappy & Harambot：可打印舵机机器人与 Robot Studio](../wiki/entities/snappy-and-harambot.md) — 用实际机器人注册清单关联 CAD、MJCF、版本化策略和预览。
 - [URDF vs MJCF vs SDFormat vs OpenUSD：机器人描述格式横向对比](../wiki/comparisons/urdf-vs-mjcf-vs-sdf-vs-openusd.md) — **本阶段核心选型页**（逐条对齐一手官方规范）
 - [SDF 缩写辨析](../wiki/concepts/sdf.md) — 在格式管线中指 SDFormat 的 XML 描述，在距离查询与碰撞代价中常指有向距离场。
 - [URDF（统一机器人描述格式）](../wiki/concepts/urdf-robot-description.md) · [MJCF（MuJoCo XML 模型格式）](../wiki/concepts/mjcf.md) 与 [机器人模型描述与资产接入](../wiki/methods/robot-model-description-workflow.md) — `<link>`/`<joint>`/`<inertial>`、嵌套 `<body>` 与 `<default>` 继承机制
@@ -210,6 +212,8 @@ flowchart LR
 - **零后端浏览器轻量孪生可视化**：何时使用 [robot-viewer](../wiki/entities/robot-viewer.md) 或 [mjswan](../wiki/entities/mjswan.md)（MuJoCo WASM + ONNX）做跨团队评审、在线交互施力与模型巡检
 
 ### 推荐读什么
+
+- [EAI-Lab：具身智能教学仿真实验室](../wiki/entities/eai-lab.md) — 教学仿真的物理权威、渲染线程、状态推送和学习闭环验收。
 - [Awesome Robotics Libraries](../wiki/entities/painode-281-awesomeroboticslibraries.md) — 先区分动力学库、接触物理引擎与仿真应用，再到具体项目核对版本与后端。
 - [机器人仿真三层分工（Physics / Platform / Learning）](../wiki/concepts/robot-simulation-three-layers.md) — 厘清求解器、仿真平台、学习框架三层边界
 - [Locomotion RL 仿真器选型指南](../wiki/queries/simulator-selection-guide.md) — 主流开源/工业仿真引擎横向选型与生态坐标
