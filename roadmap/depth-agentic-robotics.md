@@ -322,6 +322,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [ETA0](../wiki/entities/paper-eta0.md) — 统一工具协议下的闭环原生模型与仿真后训练，区分有限真机和跨任务泛化。
+
 - [DexTutor](../wiki/entities/dextutor.md) — 编码教师、冻结成功判据与视觉学生后训练：覆盖、学习效率、真机定性证据分别核验。
 
 - [RUA-R1](../wiki/entities/paper-rua-r1.md) — 跨多个仿真器与机器人本体开展异步在线 RL，依据任务前沿采样提升泛化，同时区分训练规模和硬件验证。

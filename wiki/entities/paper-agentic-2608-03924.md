@@ -252,6 +252,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [ETA0](paper-eta0.md) — arXiv:2612.40976 独立训练模型论文，复用 OpenETA 但不同于本篇原始范式。
+
 - [Agentic Robots 综述](paper-towards-agentic-robots-survey.md)
 - [全量项目节点清单](../overview/awesome-agentic-robots-node-index.md)
 - [VLA 方法背景](../methods/vla.md)

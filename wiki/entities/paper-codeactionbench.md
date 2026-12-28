@@ -127,6 +127,8 @@ CodeActionBench 提供了一个信息边界相对明确、以隐藏物理结果�
 
 ## 关联页面
 
+- [LabAtlas](paper-labatlas.md) — 科学实验的物理操作和观测证据独立评分。
+
 - [操作任务](../tasks/manipulation.md) — 具身操作的任务边界与方法入口
 - [LLM 机器人控制接口](../concepts/llm-robotics-control-interfaces.md) — 通用 agent 如何通过程序和工具接入机器人
 - [LIBERO Benchmark](./libero-benchmark.md) — 可与该任务/评测基准作不同侧重点的参照
