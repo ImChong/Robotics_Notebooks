@@ -221,7 +221,7 @@ python3 examples/roadmap/splits.py runs/roadmap/splits/leak.csv
 - [BridgeData V2](../wiki/entities/painode-085-bridgedatav2.md) 和 [DROID](../wiki/entities/paper-rcl-ref-aa9c28fbf4242ea03696-droid-a-large-scale-in-the-wild-robot-manipulati.md) — 对比低成本同构数据的技能多样性与分布式采集的场景多样性，分别核对5Hz、15Hz及RLDS格式。
 - [Open X-Embodiment](../wiki/concepts/open-x-embodiment.md) 与 [OXE / RT-X 详情页](../wiki/entities/paper-open-x-embodiment.md) — 跨具身聚合的边界与正迁移证据链
 - [Open X-Simulation](../wiki/entities/oxs-trajectory-collaboration.md) — 跨实验室仿真轨迹的统一规范仍在共建；与 OXE 的已发布真机数据分开看。
-- [LeRobot（Hugging Face）](../wiki/entities/lerobot.md) — 采集–训练–评测–部署同框的数据抽象
+- [LeRobot（Hugging Face）](../wiki/entities/lerobot.md) — 串起采集、训练、评测和部署。固定接口版本时，按 [v3 格式文档](https://huggingface.co/docs/lerobot/lerobot-dataset-v3)核对 episode 元数据，并分别记录策略和电机周期。
 - [机器人操作数据集与基准选型](../wiki/comparisons/robot-manipulation-data-benchmark-selection.md) — 分开比较训练数据与评测套件，并核对观测、动作接口和许可，补足下列人体参考动作数据的另一类用途
 - [人形参考运动与操作数据集选型](../wiki/comparisons/humanoid-reference-motion-datasets.md) — AMASS / LAFAN1 / OMOMO / PHUMA / Humanoid Everyday 的对照
 - [HiPHI](../wiki/entities/paper-hiphi.md) — Frame–LU 设计采集覆盖；617.5 h 发布量含镜像增强；研究同步 HOI 与数据扩展时关注原始时长、单位、split 和许可
@@ -234,8 +234,6 @@ python3 examples/roadmap/splits.py runs/roadmap/splits/leak.csv
 - [WebDataset](../wiki/entities/webdataset.md) · [NVIDIA DALI](../wiki/entities/nvidia-dali.md) — 大规模具身多模态训练数据的 TAR 分片流式读取与 CPU/GPU 异步解码预处理底座
 
 - [BrainCo CoMaR RevoHuman](../wiki/entities/dataset-brainco-comar-revohuman.md) · [BrainCo Teleop RevoTron](../wiki/entities/dataset-brainco-teleop-revotron.md) — MCAP 人手实测触觉与双臂机器人动作分层，核对多频时钟、索引快照及不同许可。
-
-- [LeRobot 官方文档与 rollout](../wiki/entities/lerobot.md)：明确 v3 episode metadata、记录模式与策略/电机周期的区别，固定数据生产和训练接口版本。
 
 ### 学完输出什么
 - 数据格式说明（字段、单位、采样时钟、来源与许可）、冻结清单、自动检查结果和一次泄漏反例。

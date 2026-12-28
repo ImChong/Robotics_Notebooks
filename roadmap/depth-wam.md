@@ -123,7 +123,8 @@ flowchart LR
 - [WorldFlow：联合视频与 3D 运动预测](../wiki/entities/paper-worldflow.md) — **Stage 1 世界侧/几何预测对照**：MoT 联合生成视频和查询点 3D 位移，轨迹可作为下游操作规划参考，但不直接输出 robot action，故不是 Joint WAM；官方训练/推理代码待发布。
 - [Doppel：渲染机器人再预测未来](../wiki/entities/paper-doppel.md) — Stage 1 世界侧对照：输入相机对齐渲染与配置轨迹，输出视频而非动作；先核对外参方向，再分开读整帧、运动物体区和策略闭环指标。
 - [V-JEPA 2.1](../wiki/entities/paper-sa-2603-14482-v-jepa-2-1-unlocking-dense-features-in-video-sel.md) — dense context loss、深层监督和图像/视频 tokenizer；固定 CEM 预算考察几何感知对控制的净贡献。
-- [LeWorldModel](../wiki/entities/paper-lewm.md) — 小型动作条件端到端潜动力学，SIGReg 防坍塌与大规模 EMA 预训练的对照；仿真规划速度有条件。
+- [LeWorldModel（LeWM）](../wiki/entities/paper-lewm.md) — 用 SIGReg 稳定端到端潜动力学的训练，用 CEM 搜索动作序列。比较规划速度时对齐模型与求解预算。
+- [LG-DKGP](../wiki/entities/paper-lg-dkgp.md) — 与 LeWM 的潜空间规划对照，学习连续动作提议先验来辅助搜索。
 - [JEPA4R：单深度点云 4D 潜空间规划](../wiki/entities/paper-jepa4r-2611-19771.md) — 以公制点云和 action-conditioned JEPA 预测构建空间世界模型；训练/规划使用几何潜状态，不等于视频生成式 Joint WAM。
 - [反事实世界模型](../wiki/entities/paper-counterfactual-wm-2611-24778.md) — 从已观测的后继搬运同一事件的扰动残差，区分事后反事实与未来滚动规划。
 - [PixVid：逐帧像素视频生成](../wiki/entities/paper-pixvid-back-to-pixels.md) — 作为视频世界模型的**逐帧渲染架构对照**：像素 patch + 因果 detailer 消除时空 VAE 的块级动作等待；测的是相机控制到屏幕延迟，不是机器人动作头或物理一致性。
@@ -131,7 +132,6 @@ flowchart LR
 - [T2-z：测试时环境潜变量](../wiki/entities/paper-t2-z-environment-latents.md) — 冻结视频世界模型，用独立交互拟合 32 维 z，再评价候选动作；区分仿真与真机结果，以及适配与视频生成开销。
 - [SADL：JEPA 表征坍塌的供需几何](../wiki/entities/paper-sadl-2611-21596.md) — Stage 1 训练稳定性：以 H 的激励和传输供给匹配 Z 的需求，补足 BN projector 的上游坍塌盲区；并非独立 WAM 动作头。
 - [LpWM](../wiki/entities/paper-lpwm.md) · [INTACT](../wiki/entities/paper-intact.md) — 分别审计稀疏潜码与意图到动作读出，比较表示、搜索预算与因果历史协议，避免将所有 latent 世界模型视为同一种控制接口。
-- [LeWM](../wiki/entities/paper-lewm.md) 与 [LG-DKGP](../wiki/entities/paper-lg-dkgp.md) — 动作条件潜空间世界模型 + CEM 规划的对照支路；后者学习连续动作提议先验，不能因使用世界模型便自动归为 Cascaded/Joint WAM
 - [Fast LeWorldModel](../wiki/entities/paper-fast-leworldmodel.md) — 动作前缀并行预测和 CEM 耗时拆解；[RoboJEPA](../wiki/entities/paper-robojepa.md) — 固定 V-JEPA 2.1 表征、规模律和图像目标多 GPU 规划的对照支路。
 - [SLIM-0.5B](../wiki/entities/paper-slim-05b.md) — 边界对照：Stage-1 IDM/FDM 塑形预测槽，Stage-2 与推理不显式预测未来观测；按本文 Stage 0 的判据，不作为 `future plan → action` 的直接示例。受控 H100 模型推理为 60.6 ms / 增量峰值 4.26 GiB，不能与网页端到端部署数字混用
 - [τ₀-World Model（τ0-WM）](../wiki/entities/tau0-world-model.md) — 联合预测 + 测试时修订的对照实例

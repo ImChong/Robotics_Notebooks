@@ -177,6 +177,8 @@ P99 取升序第 `ceil(0.99 × n)` 项。响应计全部拍，年龄仅排除异
 
 [ONNX](../wiki/entities/onnx.md) 用于查策略导出接口。[机器人推理部署与性能剖析](../wiki/queries/robot-inference-deployment-profiling.md)用于区分构建、预热、传输与稳定运行时间；[EmbodiedPerf](../wiki/entities/paper-embodiedperf.md) 用于核对周期 release、completed-only P99、跳拍和共享 GPU 干扰，先跑 CPU stand-in 例程再验收真实策略。
 
+[EmbodiedRT](../wiki/entities/embodiedrt.md) 给出低精度推理与参考输出的数值一致性门槛。仓库的 Jetson Thor 结果来自模型推理测试，整机控制时限仍需在目标链路上验证。
+
 ### 学完输出什么
 
 交候选版和回退版清单、固定输入与逐项误差表。探针只覆盖所测输入，另用留出轨迹检查连续状态和重置行为。

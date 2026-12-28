@@ -26,10 +26,12 @@ flowchart LR
   S4["<b>Stage 4</b><br/>多模态基座<br/><em>VLA / WAM · 统一 token · 双系统</em>"]
   S5["<b>Stage 5</b><br/>规模与部署<br/><em>缩放 · 延迟预算 · 蒸馏量化</em>"]
 
-  S0 --> S1 --> S2 --> S3 --> S4 --> S5
+  S0 --> S1 --> S2 --> S3
+  S3 -->|部署单策略| S5
+  S3 -->|引入多模态基座| S4 --> S5
   S0 -. "已有基线" .-> S5
-  S2 <--> S5
-  S3 <--> S5
+  S5 -. "定位编码瓶颈" .-> S2
+  S5 -. "定位解码瓶颈" .-> S3
 
   classDef stage fill:#142a3a,stroke:#e67e22,stroke-width:2px,color:#fff
   class S0,S1,S2,S3,S4,S5 stage
@@ -41,7 +43,7 @@ flowchart LR
 - 这条路线回答的是 **"用什么函数族装这个映射"**，不回答"喂什么数据"（那是 [具身数据纵深](depth-embodied-data.md)）、"用什么目标训"（那是 [RL 运动控制](depth-rl-locomotion.md) 与 [模仿学习](depth-imitation-learning.md) 纵深）、"怎么证明它更好"（那是 [具身测评纵深](depth-embodied-eval.md)）
 - 先用 Stage 0 列出可用观测、控制周期和动作单位，在原策略上回放一个失败片段，排查观测、延迟和执行器误差后再决定改动哪一层。
 - 架构选择几乎总是被 **控制频率与时延预算** 反向约束：同一条栈里，慢语义层可以是几十亿参数的 VLM，快跟踪层必须能在毫秒级跑完
-- 初学可顺读各阶段。已有可运行策略时，双向箭头表示从模块查时延，或按时延定位模块。只有引入多模态基座时才需要 Stage 4。
+- 从 Stage 3 可直接进入 Stage 5 部署单策略。需要多模态基座时先读 Stage 4。已有可运行策略时，可先测 Stage 5 的时限，再沿虚线回查编码器或动作头。
 
 **和主路线的关系：**
 - 本路线横切主路线 L5（RL 与模仿学习）到 L7（出口层）：L5 之前先用小 MLP 打通闭环，读完 Stage 0–1 足够；进入操作、语言条件与基础模型时再走 Stage 2–4
@@ -101,7 +103,7 @@ flowchart LR
 
 ## Stage 1 骨干族谱：MLP / CNN / RNN / Transformer / SSM
 
-**四类骨干的差别可以压成三维——归纳偏置、长程依赖、推理复杂度；选型就是在这三维上对齐任务与时延预算。**
+**五类骨干可从归纳偏置、长程依赖与推理复杂度三方面比较。选型时把这三项与任务和时延预算对齐。**
 
 ### 前置知识
 - Stage 0 内容
@@ -128,7 +130,7 @@ flowchart LR
 - [A Visual Guide to Looped Transformers](../wiki/entities/article-visual-looped-transformers.md) — Maarten Grootendorst 的入门图解综述，以 Inkling 2 Mini 与 GLM-5.4 对照 Prelude/Core/Coda、跨循环门控、KV 缓存复用与两种训练路径，并附一手论文口径核验。
 - [位置编码：绝对、RoPE、NoPE 与相对偏置](../wiki/concepts/positional-encoding.md) — 对照 GPT-2、正弦编码、RoPE 旋转与现代混合层，理解长序列顺序建模、实现细节及外推边界
 - [卷积神经网络](../wiki/concepts/convolutional-neural-network.md) · [通道与空间注意力](../wiki/methods/channel-spatial-attention.md) — 卷积路线与 Transformer 之前的注意力增强
-- [TTT RNN](../wiki/entities/paper-ttt-rnn-2024.md) — 固定模型权重作为隐状态，比较内循环、缓存重置与实际 prefill/decode 开销。
+- [TTT RNN](../wiki/entities/paper-ttt-rnn-2024.md) — 以固定尺寸的内层模型权重作隐状态，在当前序列上自监督更新快权重。比较内循环、序列重置与 prefill/decode 开销。
 - [状态空间模型（SSM）](../wiki/concepts/state-space-model-ssm.md) — 选择性 SSM 如何在近线性复杂度下拿到长程能力
 - [SegMamba](../wiki/entities/paper-segmamba.md) — 三维密集感知的多尺度状态空间建模案例，比较论文与公开代码；不是机器人闭环验证。
 - [U-Net](../wiki/methods/unet.md) — 编码器–解码器 + 跳跃连接，后来成为扩散策略的常用去噪骨干
