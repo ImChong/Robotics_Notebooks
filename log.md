@@ -645,6 +645,8 @@ op: ingest
 
 - 18:54 ingest：新增 Spatial Intelligence Handbook，分九轮完成 662 页对应 arXiv v1 全书 HTML 正文核读、分章摘要、工程验收、配套策展；未逐幅核验独立原图或逐篇复读引用论文。
 
+## [2026-12-28] ingest | 收录 CFD 仿真知识树：从物理模型、网格与求解到独立工程验证，复算圆管示例。
+
 ## [2026-12-28] ingest | 更新 Project SuperDex v1.2.0，核对 Lab beta、CPU训练接口和61个release labs，复验5项recipe测试。
 
 ## [2026-12-28] ingest | 收录 DexSkydive H2 双 Sharpa Wave 仿真驾驶舱，区别同名转笔论文，核对两后端并运行 CPU 回归测试。
