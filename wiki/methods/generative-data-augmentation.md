@@ -4,6 +4,7 @@ tags: [data, generative-ai, simulation, long-tail, manipulation]
 status: complete
 updated: 2026-12-07
 related:
+  - ../entities/paper-slideredit-plusplus.md
   - ../entities/paper-xiaomi-robotics-u1.md
   - ../concepts/embodied-data-cleaning.md
   - ../methods/generative-world-models.md
@@ -105,6 +106,8 @@ sequenceDiagram
 - **叠加物理清洗**：生成样本入库前必须经过与真机数据相同的几何/动作对齐校验，防止视觉合理但动作不可行的样本污染策略。
 
 ## 关联页面
+
+- [SliderEdit++：中间轨迹正则化与多滑块解耦；生成样本仍须物理/标签校验](../entities/paper-slideredit-plusplus.md)
 
 - [Xiaomi-Robotics-U1](../entities/paper-xiaomi-robotics-u1.md)：同步编辑头部和双腕画面；仅当动作语义与接触未变时复用标签。
 

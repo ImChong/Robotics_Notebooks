@@ -4,6 +4,7 @@ tags: [speech, hri, humanoid, asr, tts, llm, vln, interaction]
 status: complete
 updated: 2026-12-28
 related:
+  - ../entities/paper-amphionlive.md
   - ../entities/article-shao-full-duplex-2027.md
   - ../entities/moss-live.md
   - ../overview/large-model-empowered-humanoids.md
@@ -147,6 +148,8 @@ flowchart LR
 - 隐私：云 ASR 上传音频需合规。
 
 ## 关联页面
+
+- [AmphionLive：80 ms 全双工前端与后台异步委派；语音时钟并非物理制动时延](../entities/paper-amphionlive.md)
 
 - [全双工交互 2027 六方向](../entities/article-shao-full-duplex-2027.md)：交互前台、后台推理与机器人运动控制的三时钟边界，属于技术展望。
 
