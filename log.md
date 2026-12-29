@@ -683,6 +683,12 @@ op: ingest
 - 保留现有论文节点；61 页 v2 完整核读，补进新模型评分、时钟有效性、正式私有布局与 CUA 局部 TEST 的边界。
 - 73 个实际任务配置逐项核对、12 个 CPU 单测与三个时序 guard 测试通过，未跑 GPU 仿真；更新公开策略与数据许可。
 
+## [2026-12-29] ingest | 收录 MAGI-2 基础音视频模型
+- 核对官方报告博客、推理代码、41 分片和许可；明确与旗舰 1080p、世界动作模型及机器人训练的区别。
+
+## [2026-12-29] ingest | 收录小型无人机具身自主观点与 CEFFYL，复核 Phycoder
+- 阅读 Science Robotics 正文与补充，复算文献统计；CEFFYL 论文与附录、公开代码及权重/评测集边界；已有 Phycoder 不重复建节点。
+
 ## [2026-12-29] ingest | 收录 OmniReset 与 SGS 在 UWLab 2.1 的 Newton 迁移
 
 ## [2026-12-29] ingest | sources/sites/roboscience-dodopod.md — 收录机科未来 EaaS 控制台及机器人技能创作入口；控制台访问受限，保留草稿
