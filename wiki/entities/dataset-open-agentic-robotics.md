@@ -12,6 +12,7 @@ sources:
   - ../../sources/datasets/open-agentic-robotics.md
 related:
   - ../methods/robot-learning-data-pipelines.md
+  - ../methods/robot-policy-learning.md
   - ./paper-pear-robot-use-rl.md
   - ./paper-guava-harness.md
   - ./robocurve.md
@@ -69,6 +70,7 @@ flowchart LR
 | PEAR real | 双臂YAM 148（53成功/95失败），避免混入对应 held-out |
 | Robocurve | 8,300真机，包括59前缀 |
 | Guava | 2,268精选仿真轨迹，714分支，不能估计原策略成功率 |
+| 重定向就绪度 | 未评估，跨来源接口、轨迹前缀、坐标/单位与目标本体不同，须独立校验与映射后才可训练或执行 |
 | 坐标约定审计 | 2,374 episode、45,232调用标记事先约定不可核实；EP-100另有episode级标注 |
 
 清单哈希14/14与根索引一致；各源统计求和一致，不等于亲自逐条审计全量数据。
@@ -107,6 +109,7 @@ sequenceDiagram
 ## 关联页面
 
 - [数据管线](../methods/robot-learning-data-pipelines.md)
+- [机器人策略学习](../methods/robot-policy-learning.md)：区分实际执行动作、事后标注和 agent 意图监督。
 - [PEAR](paper-pear-robot-use-rl.md)
 - [Guava Harness](paper-guava-harness.md)
 - [Robocurve](robocurve.md)
