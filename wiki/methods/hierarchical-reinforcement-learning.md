@@ -78,6 +78,7 @@ flowchart TD
 
 ## 关联页面
 
+- [Skill（机器人技能）](../concepts/skill.md) — 从启动条件、内部策略、终止规则和交接效果理解上层选择的行为单元。
 - [Reinforcement Learning](./reinforcement-learning.md)
 - [Curriculum Learning](../concepts/curriculum-learning.md)
 - [AWARE（轮足分层反射避障）](../entities/paper-aware-wheeled-legged-reflexive-evasion.md)

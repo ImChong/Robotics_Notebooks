@@ -238,6 +238,7 @@ sequenceDiagram
 ## 关联页面
 
 - [AGCCD](./paper-agccd.md)：使用技能图描述夹爪控制，并把机械结构也纳入迭代设计。
+- [Skill（机器人技能）](../concepts/skill.md) — 用启动条件与结束效果检查相邻执行节点能否交接。
 
 - [Agentic Robotics 纵深路线](../../roadmap/depth-agentic-robotics.md)
 - [VLA 纵深路线](../../roadmap/depth-vla.md)

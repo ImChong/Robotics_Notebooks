@@ -81,6 +81,7 @@ flowchart LR
 - [onetake](../entities/onetake-motion.md)：以可测的画面承接、节奏和出框规则验收连续镜头的程序化动效。
 
 - [智能体工具调用接口](agent-tool-use-interface.md)
+- [Skill（机器人技能）](../concepts/skill.md) — 当工作流调用机器人时，可在执行层定义技能的启动条件和物理结果验收。
 - [Agent Skill 封装 vs MCP 工具契约 vs CLI/SDK 调用接口](../comparisons/agent-skill-packaging-vs-mcp-cli-tool-interfaces.md)
 - [规划与反馈执行](agent-planning-feedback.md)
 - [智能体开发工程基础](../concepts/agentic-coding-software-fundamentals.md)
