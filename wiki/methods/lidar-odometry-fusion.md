@@ -2,7 +2,7 @@
 type: method
 tags: [localization, lidar, odometry, sensor-fusion, slam, navigation, ekf]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-29
 related:
   - ../concepts/sensor-fusion.md
   - ../formalizations/ekf.md
@@ -57,7 +57,7 @@ original:
 | 路线 | 融合对象 | 典型栈 |
 |------|----------|--------|
 | 2D EKF 松耦合 | 轮/腿 odom + 激光位姿观测 | 自研 EKF / robot_localization |
-| AMCL 粒子滤波 | odom 运动模型 + 激光似然 | [Nav2](../entities/navigation2.md) |
+| AMCL 粒子滤波 | odom 运动模型 + 激光似然 | [Nav2 AMCL（Humble）](../entities/nav2-amcl.md) |
 | Scan-to-map | 当前扫描 ↔ 静态栅格 | [slam_toolbox](../entities/slam-toolbox.md) 定位模式 |
 | Scan-to-mesh | 当前扫描 ↔ **Poisson 三角 mesh** | [PUMA](../entities/paper-puma-lidar-mesh-odometry.md)（ray cast + P2L；研究管线） |
 | 退化感知 P2L | 当前扫描 ↔ 点/面地图 + **Schur 物理轴 PCG** | [DCReg](../entities/paper-dcreg-degenerate-lidar-registration.md)（长廊/停车场等弱约束；Eigen+PCL 模块） |
@@ -154,6 +154,8 @@ FAST-LIO 的 ROS 1 建图路径示例。先按扫描的时间边界配对 IMU，
 - 人形晃动导致扫描拖影，需运动畸变补偿（LIO 常见，2D 简易栈易忽略）。
 
 ## 关联页面
+
+- [Nav2 AMCL](../entities/nav2-amcl.md) — 已知地图定位、KLD 粒子预算和全局恢复的固定源码入口。
 
 - [SLAM-All-In-One 中文资料汇编](../entities/slam-all-in-one-zhouyong1234.md) — 用各子目录对照定位、建图和点云配准，部署仍核对上游。
 

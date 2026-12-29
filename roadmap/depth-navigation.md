@@ -93,7 +93,7 @@ flowchart LR
 - 状态估计与传感器融合怎么给下游提供稳定位姿
 
 ### 推荐做什么
-- 用 slam_toolbox 在仿真里建一张 2D 地图，再用 AMCL 重定位
+- 用 slam_toolbox 在仿真里建一张 2D 地图，再用 [AMCL](../wiki/entities/nav2-amcl.md) 重定位（固定 Humble 参数，分别核验 map→odom、粒子数与错误恢复率）
 - 拿一个公开数据集跑 FAST-LIO 与 ORB-SLAM3，各自记录漂移与失效场景
 
 <a id="lab-d11"></a>
@@ -120,6 +120,7 @@ flowchart LR
 - [SLAM Toolbox](../wiki/entities/slam-toolbox.md)、[Cartographer](../wiki/entities/cartographer.md)、[FAST-LIO](../wiki/entities/fast-lio.md)、[ORB-SLAM3](../wiki/entities/orb-slam3.md)
 - [LiDAR 与深度相机选型及融合](../wiki/comparisons/lidar-depth-camera-selection.md) — 从失效覆盖、量程和同步误差确定感知配置。
 - [State Estimation](../wiki/concepts/state-estimation.md) 与 [Sensor Fusion](../wiki/concepts/sensor-fusion.md)
+- [Nav2 AMCL（Humble 1.1.18）](../wiki/entities/nav2-amcl.md) — 2D 已知地图定位与 TF/激光/odom 接口；理论源头：[MCL 1999](../wiki/entities/paper-mcl-1999.md)、[KLD-Sampling 2001](../wiki/entities/paper-kld-sampling-2001.md)、[Robust MCL 2001](../wiki/entities/paper-robust-mcl-2001.md)。
 - [MERLoc](../wiki/entities/paper-merloc.md) — 预渲染可通行空间的 3DGS 参考视图，以空间姿态近邻替代纯外观检索。
 - [Lightning-LM](../wiki/entities/lightning-lm.md) — ROS 2 激光惯性建图与分块地图定位；回环和二维栅格可选，离线 3DGS 不在定位闭环里。
 - [lidar_slam：点云制作与跨会话地图维护](../wiki/entities/rsasaki-lidar-slam.md) — 对照 rosbag → Autoware 地图包、长时地图冷启动与变化更新的实验边界。
