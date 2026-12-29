@@ -685,6 +685,10 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-29] ingest | 收录 GenieDrive 4D occupancy 引导驾驶视频世界模型
+
+- 核读 arXiv 正文及补充、CVF 接收版索引、固定官方源代码与权重，区分占用网络吞吐、视频率与第一阶段复现边界。
+
 ## [2026-12-29] ingest | Universal Brain Model 正式论文与 OmniEEG-0.1
 
 - 更新 Meta UBM 正式 arXiv 2612.34411v1，复核 59 页正文和附录、公开四种 61k h 子集模型卡与 MIT 源码/非商用权重。
