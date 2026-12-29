@@ -673,6 +673,20 @@ op: ingest
 - 核读两份16页全文及附录，记录显式几何和可执行运动不同；区分真实视觉环境扩增、物理间隙及边际加速。
 - 官网未开放可执行代码/权重或数据，未独立运行。
 
+# 2026-12-29 ingest：RUA Leaderboards
+
+- 核验四个分榜、固定源码与提交指南；逐样本 CSV 复算、配对差异、25 Hz 等待推进和三套示例校验，区分静态与实时场景。
+- 接入 RUA 项目地图、机器人智能体纵深路线 Stage 5；不把榜单成绩等同于受控基准复现或真机结果。
+
+# 2026-12-29 ingest：RUABench v2 与公开评测更新
+
+- 保留现有论文节点；61 页 v2 完整核读，补进新模型评分、时钟有效性、正式私有布局与 CUA 局部 TEST 的边界。
+- 73 个实际任务配置逐项核对、12 个 CPU 单测与三个时序 guard 测试通过，未跑 GPU 仿真；更新公开策略与数据许可。
+
+## [2026-12-29] ingest | sources/repos/awesome-robot-use-agent.md、awesome-rua-paper.md — 核对 RUA 三轴策展目录与 SQLite 资源索引，补充独立实体和学习入口
+
+## [2026-12-29] ingest | RoboDojo Agent Track — 更新独立规则、四维榜单、单 seed 与冻结系统说明，核对最新 MIT 代码与官方论文 v3
+
 ## [2026-12-29] ingest | sources/blogs/nikitamounier-reflex-full-duplex.md — 收录 Reflex 全双工动作研究原型与公开分析代码，补充 Versal-4B 500k BF16 新权重
 
 ## [2026-12-29] ingest | sources/papers/alphabrain-2-technical-report-202612.md — 收录智平方 AlphaBrain 2.0，核对72页技术报告、记忆时序、80D接口、评测与开放状态
