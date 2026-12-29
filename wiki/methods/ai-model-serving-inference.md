@@ -2,7 +2,7 @@
 type: method
 tags: [ai, inference, serving]
 status: complete
-updated: 2026-12-28
+updated: 2026-12-29
 summary: "将训练好的模型接入推理运行时或服务，并评估延迟、吞吐和资源使用。"
 sources:
   - ../../sources/sites/method-ai-model-serving-inference-primary-20261126.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/method-ai-model-serving-inference-primary-20261126.md
 related:
+  - ../entities/paper-tracer.md
   - ../entities/ling-3-3-flash.md
   - ../entities/openai-jalapeno.md
   - ../entities/embodiedrt.md
@@ -102,6 +103,8 @@ flowchart LR
 - [模型压缩与推理优化](ai-model-compression.md)
 - [控制与推理频率解耦](../concepts/control-inference-frequency-decoupling.md)
 - [视觉骨干](../concepts/vision-backbones.md)
+
+- [TRACER](../entities/paper-tracer.md)：世界模型量化的历史K/V敏感度加权校准，缓存存储精度保持不变。
 
 ## 参考来源
 

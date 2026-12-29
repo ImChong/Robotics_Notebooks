@@ -2,8 +2,9 @@
 type: method
 tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
-updated: 2026-12-27
+updated: 2026-12-29
 related:
+  - ../entities/paper-tracer.md
   - ../entities/paper-seemo.md
   - ../entities/paper-motion-world-models.md
   - ../entities/paper-dreamtamer.md
@@ -772,6 +773,8 @@ sequenceDiagram
 ## 相关研究与项目补充
 
 - [nopeworld](../entities/paper-nopeworld.md) — 冻结视频生成器的物理约束与动作筛选边界。
+
+- [TRACER](../entities/paper-tracer.md)：世界模型量化的历史K/V敏感度加权校准，缓存存储精度保持不变。
 
 ## 参考来源
 
