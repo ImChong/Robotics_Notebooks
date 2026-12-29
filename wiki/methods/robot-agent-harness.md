@@ -2,7 +2,7 @@
 type: method
 tags: [agentic, robotics, planning]
 status: complete
-updated: 2026-12-28
+updated: 2026-12-29
 summary: "以技能契约、执行状态和限额恢复连接任务规划与机器人控制；模型提议技能，调度器和控制层分别守住执行边界。"
 sources:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
 related:
+  - ../entities/paper-miniskydive.md
   - ../entities/article-nadella-golden-age-for-the-living.md
   - ../entities/paper-bbm-brain-body-models.md
   - ../entities/paper-rua-r1.md
@@ -155,6 +156,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 - [CaTS](../entities/paper-cats-tactile-supervisor.md)：单条 RGB-D 示范只用于编排与编译，以运行时的触觉接触模式触发本地有界修正和阶段转移。
 
 - [XIAO Robot Lab（Spark）：旧安卓手机与 BLE 机器人底盘](../entities/xiao-robot-lab.md)：低成本手机 Agent 通过结构化 BLE 操作与真实回执确认执行。
+
+- [MiniSkydive](../entities/paper-miniskydive.md)：桌面异步感知、动作后复核和可中断共享上下文，非机器人低层控制验证。
 
 ## 参考来源
 
