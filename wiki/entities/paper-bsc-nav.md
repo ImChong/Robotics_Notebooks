@@ -6,7 +6,7 @@ project: https://www.nature.com/articles/s41467-026-74358-5
 code: https://github.com/Heathcliff-saku/BSC-Nav
 tags: ["tsinghua", "buaa", "navigation", "spatial-memory", "embodied-ai"]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-29
 summary: "BSC-Nav 从 RGB-D 和位姿构建可跨任务复用的地标记忆与体素认知地图，由工作记忆检索候选坐标再交低层导航；类脑启发不是 JEPA 或端到端运动策略。"
 original:
   - ../../sources/papers/bsc_nav_arxiv_2508_17198.md
@@ -136,6 +136,7 @@ BSC-Nav 从 RGB-D 和位姿构建可跨任务复用的地标记忆与体素认�
 
 ## 推荐继续阅读
 
+- [神经科学前沿十问（2026）](./neuroscience-frontier-ten-questions.md)：关注神经编码与类脑智能研究议程；不是 BSC-Nav 的实验依据，原始十问材料待补。
 - [原论文](https://arxiv.org/abs/2508.17198)
 - [官方项目页](https://www.nature.com/articles/s41467-026-74358-5)
 - [官方实现](https://github.com/Heathcliff-saku/BSC-Nav)
