@@ -364,6 +364,7 @@ flowchart LR
 - [Agentic Robotics 六条研究路线对照](../wiki/comparisons/agentic-robotics-six-paths-2026.md) — 将决策层、策略学习、全身控制、触觉与 Real2Sim 六项成果按接口与开放边界横向定位。
 - [Robot Weight Debugging｜让语言模型直接稀疏编辑机器人策略权重](../wiki/entities/paper-robot-weight-debugging-2611-09376.md) — 事后推理/调试对照：语言模型驱动稀疏词嵌入行编辑，在不进行梯度再训练、也不补充示范的前提下改善已掌握技能与不同指令措辞的匹配（原文 arXiv:2611.09376；详见开放和实测边界）。
 - [CLARE：VLA 适配器持续学习](../wiki/entities/paper-clare-continual-vla.md) — 对照以分阶段示范而非 RL 学习新技能的路线：保留旧参数与按观测切换，分别评估新任务学习、旧任务遗忘和路由额外耗时。
+- [单卡 A800 LingBot-VLA 后训练诊断](../wiki/entities/lingbot-robotwin-posttrain.md) — 先看 Arrow 数据列投影、接口一致、有效参数更新与 checkpoint，再做统一闭环对照；完整修复后的成功率未公布。
 - [智元 BEE](../wiki/entities/paper-agibot-bee.md) — 用人工纠正的逐维方差约束残差后训练；对比局部接触、任务完成和训练接管率。
 - [RoboEval 冠军方案：离策略 RL 与在线推理调优](../wiki/entities/paper-roboeval-solution.md) — RDS 评分优势、共享 critic、Thompson 调参及失败恢复；仿真八项双臂任务的后训练实例。
 - [π*₀.₆ / RECAP：VLA 从自主经验中学习](../wiki/entities/paper-rcl-2511-14759-0-6-a-vla-that-learns-from-experience.md) — 离线 RL 预训练 + 真机 rollout/人工纠正 + 分布式价值函数与优势条件；用成功率及每小时成功次数同时衡量专精效果（官方完整训练代码未开放）。
