@@ -673,6 +673,10 @@ op: ingest
 - 核读两份16页全文及附录，记录显式几何和可执行运动不同；区分真实视觉环境扩增、物理间隙及边际加速。
 - 官网未开放可执行代码/权重或数据，未独立运行。
 
+## [2026-12-29] ingest | sources/blogs/nikitamounier-reflex-full-duplex.md — 收录 Reflex 全双工动作研究原型与公开分析代码，补充 Versal-4B 500k BF16 新权重
+
+## [2026-12-29] ingest | sources/papers/alphabrain-2-technical-report-202612.md — 收录智平方 AlphaBrain 2.0，核对72页技术报告、记忆时序、80D接口、评测与开放状态
+
 ## [2026-12-29] query | 写回机器人 Skill 概念页：用启动条件、执行策略、终止规则和可观测效果解释技能交接，并关联分层强化学习与 Agent Skills 封装
 
 ## [2026-12-29] ingest | sources/papers/robotdlss-arxiv-2612-14021.md — 收录 RobotDLSS 参考条件渲染，区分论文与蒸馏速度协议、可访问资源与许可边界。
