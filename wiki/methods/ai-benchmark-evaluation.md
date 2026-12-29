@@ -2,7 +2,7 @@
 type: method
 tags: [evaluation, benchmark, ai]
 status: complete
-updated: 2026-12-26
+updated: 2026-12-29
 summary: "使用明确的数据、任务协议和指标比较模型或智能体的行为。"
 sources:
   - ../../sources/blogs/wechat-deepblue-ai-iclr-2027-review-2026-12-13.md
@@ -71,6 +71,8 @@ flowchart LR
 训练集污染、任务覆盖偏窄和评分规则错位都可抬高分数。榜单值不是机器人部署验收；具身任务还需要控制相机、本体、动作接口和场景。
 
 ## 关联页面
+
+- [OmniEEG-Bench](../entities/paper-omnieeg-bench.md)、[EEG-Arena](../entities/paper-eeg-arena.md) 与 [MIND-EEG](../entities/paper-mind-eeg.md)：脑电跨受试者评估、先验标签和通道兼容性、预训练重叠、同架构控制与观察式跨模型比较；离线解码不能替代机器人闭环验收。
 
 - [CMU 11-768 作业 2：MCC 与 Harbor 评测](../entities/cmu-11768-assignment-2-evaluation.md)
 
