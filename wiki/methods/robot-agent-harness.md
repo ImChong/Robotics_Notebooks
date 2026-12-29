@@ -2,7 +2,7 @@
 type: method
 tags: [agentic, robotics, planning]
 status: complete
-updated: 2026-12-28
+updated: 2026-12-29
 summary: "以技能契约、执行状态和限额恢复连接任务规划与机器人控制；模型提议技能，调度器和控制层分别守住执行边界。"
 sources:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
 related:
+  - ../entities/roboscience-dodopod.md
   - ../entities/article-nadella-golden-age-for-the-living.md
   - ../entities/paper-bbm-brain-body-models.md
   - ../entities/paper-rua-r1.md
@@ -92,6 +93,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 可行性分数不是安全证明，规划器或调度器也不能替代实时控制与独立保护。SayCan 官方公开的是桌面仿真示例，不能当成论文中的移动操作真机栈原样复现；Nav2 文档的恢复示例也不等同于任意机器人都可安全执行的策略。本页是跨例子的编排方法，不是独立发布的软件。
 
 ## 关联页面
+
+- [Dodopod](../entities/roboscience-dodopod.md)：云端技能创作产品线索；尚未获得其实际技能契约与 HAL 文档。
 
 - [Nadella：A Golden Age for the Living](../entities/article-nadella-golden-age-for-the-living.md)：能力增益不自动扩大权限，外部控制、可审查记录与实际效用是独立验收项。
 
