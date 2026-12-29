@@ -8,7 +8,7 @@ tags:
   - agent-orchestration
   - human-in-the-loop
 status: complete
-updated: 2026-11-22
+updated: 2026-12-30
 summary: "多 Agent 编码管理与批判性思维：在并行委托中保留事前假设、反证验证、审查能力与最终责任，防止判断从认知卸载滑向认知投降。"
 related:
   - ../methods/coding-agent-verification-loops.md
@@ -180,6 +180,8 @@ flowchart TD
 - 此处整理的是**编码与工程治理知识**，三份材料均不是可运行的独立机器人项目，因此不存在需要解析的官方训练/推理源码运行时序图。
 
 ## 关联页面
+
+- [MiniMax Code（含 Bunny 协调器）](../entities/paper-minimax-code.md)：用单主对话、90/10 主从配模、工具白名单与三红线升级量化注意力效率。
 
 - [Mobius 多智能体工作台](../entities/mobius-system-mobius.md)：通过科研黑板在角色间分发提醒，但验收仍需要独立复核。
 
