@@ -2,8 +2,9 @@
 type: method
 tags: [data, generative-ai, simulation, long-tail, manipulation]
 status: complete
-updated: 2026-12-07
+updated: 2026-12-29
 related:
+  - ../entities/paper-splatworlds.md
   - ../entities/paper-slideredit-plusplus.md
   - ../entities/paper-xiaomi-robotics-u1.md
   - ../concepts/embodied-data-cleaning.md
@@ -106,6 +107,8 @@ sequenceDiagram
 - **叠加物理清洗**：生成样本入库前必须经过与真机数据相同的几何/动作对齐校验，防止视觉合理但动作不可行的样本污染策略。
 
 ## 关联页面
+
+- [SplatWorlds](../entities/paper-splatworlds.md)：交互轨迹与静态视觉背景解耦，离线重组。
 
 - [SliderEdit++：中间轨迹正则化与多滑块解耦；生成样本仍须物理/标签校验](../entities/paper-slideredit-plusplus.md)
 

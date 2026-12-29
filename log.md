@@ -650,6 +650,33 @@ op: ingest
 - 意图：关联本次提交的作者 X 发布帖与同文 Article，复核 Substack 原文及作者公司、研究地图，不重复创建实体。
 - 关键页：[七类触觉传感路线](../wiki/entities/article-padilla-paxton-tactile-sensing-landscape.md)；[原文归档](../sources/blogs/padilla-paxton-tactile-sensing-landscape.md)。
 
+# 2026-12-29 ingest：Obs2Act 与 DM1-Flash 推理更新
+
+- 独立收录 Obs2Act v1 全文与图表，区分每次尝试和摊销每成功 token；关联机器人执行框架、工具接口与纵深路线。
+- DM1-Flash 在 main 已有独立实体，补充 HF README 新增 vLLM-Omni 服务契约；基础模型指针与客户端未变。不重复节点。
+
+# 2026-12-29 ingest：Talk2Switch/SHINE 初步归档
+
+- v2 正文与表图通读；核实原文引用的附录缺失（PDF、HTML、TeX），项目评分 JS 提供真机语音独立试验补充；保持 draft。
+- 区分修订目标成功、指令约束、语音管理与问答；官方实现/基准未核实公开。
+
+# 2026-12-29 ingest：Open Agentic Robotics 数据集
+- 新增独立节点，固定 v0.1 revision，读取清单、格式、14来源卡与 reader，验证全部14来源清单 SHA 与6项合成读取测试。
+- 区分真实、仿真、部分轨迹，训练资格和实际上下文边界，挂载数据管线及纵深路线。
+
+# 2026-12-29 ingest：AdaFF-SLAM 与 SIFT-4D
+
+- 核读 AdaFF-SLAM v1 9页、SIFT-4D v1 14页含附录；比较几何定位和运动精度、模块时序。
+- SIFT-4D 固定推理源码与权重清单；28文件语法解析，训练与评测清单未发布，原创贡献无许可授权，未运行。
+
+# 2026-12-29 ingest：HOI-World 与 SplatWorlds
+- 核读两份16页全文及附录，记录显式几何和可执行运动不同；区分真实视觉环境扩增、物理间隙及边际加速。
+- 官网未开放可执行代码/权重或数据，未独立运行。
+
+## [2026-12-29] ingest | sources/blogs/nikitamounier-reflex-full-duplex.md — 收录 Reflex 全双工动作研究原型与公开分析代码，补充 Versal-4B 500k BF16 新权重
+
+## [2026-12-29] ingest | sources/papers/alphabrain-2-technical-report-202612.md — 收录智平方 AlphaBrain 2.0，核对72页技术报告、记忆时序、80D接口、评测与开放状态
+
 ## [2026-12-29] query | 写回机器人 Skill 概念页：用启动条件、执行策略、终止规则和可观测效果解释技能交接，并关联分层强化学习与 Agent Skills 封装
 
 ## [2026-12-29] ingest | sources/papers/robotdlss-arxiv-2612-14021.md — 收录 RobotDLSS 参考条件渲染，区分论文与蒸馏速度协议、可访问资源与许可边界。

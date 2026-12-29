@@ -142,6 +142,7 @@ sequenceDiagram
 
 ## 推荐继续阅读
 
+- [RL Sim2Sim 在线演示：G1 Tracking](https://imchong.github.io/Robot_Learning_Sim2Sim_Online/)
 - [机器人论文阅读笔记：HEFT](https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/07_Teleoperation/HEFT__Heavy-Payload_Full-size_Humanoid_Teleoperation_with_Privileged_Motion_Guidance/HEFT__Heavy-Payload_Full-size_Humanoid_Teleoperation_with_Privileged_Motion_Guidance.html)
 - [Axellwppr/motion_tracking GitHub 仓库](https://github.com/Axellwppr/motion_tracking)
 - [HEFT 项目主页](https://heft.axell.top/)

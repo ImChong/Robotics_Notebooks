@@ -10,6 +10,8 @@ sources:
 original:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
 related:
+  - ../entities/paper-obs2act.md
+  - ../entities/paper-miniskydive.md
   - ../entities/roboscience-dodopod.md
   - ../entities/article-nadella-golden-age-for-the-living.md
   - ../entities/paper-bbm-brain-body-models.md
@@ -94,6 +96,7 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 
 ## 关联页面
 
+- [Obs2Act](../entities/paper-obs2act.md)：结构化证据与工具进化的实例。
 - [Dodopod](../entities/roboscience-dodopod.md)：云端技能创作产品线索；尚未获得其实际技能契约与 HAL 文档。
 
 - [Nadella：A Golden Age for the Living](../entities/article-nadella-golden-age-for-the-living.md)：能力增益不自动扩大权限，外部控制、可审查记录与实际效用是独立验收项。
@@ -158,6 +161,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 - [CaTS](../entities/paper-cats-tactile-supervisor.md)：单条 RGB-D 示范只用于编排与编译，以运行时的触觉接触模式触发本地有界修正和阶段转移。
 
 - [XIAO Robot Lab（Spark）：旧安卓手机与 BLE 机器人底盘](../entities/xiao-robot-lab.md)：低成本手机 Agent 通过结构化 BLE 操作与真实回执确认执行。
+
+- [MiniSkydive](../entities/paper-miniskydive.md)：桌面异步感知、动作后复核和可中断共享上下文，非机器人低层控制验证。
 
 ## 参考来源
 

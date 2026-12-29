@@ -2,13 +2,16 @@
 type: method
 tags: [3d, vision, reconstruction]
 status: complete
-updated: 2026-12-28
+updated: 2026-12-29
 summary: "从图像、视频或深度观测恢复可用于测量、渲染或仿真的三维场景表示。"
 sources:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 original:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 related:
+  - ../entities/paper-adaff-slam.md
+  - ../entities/paper-sift4d.md
+  - ../entities/paper-uspace.md
   - ../entities/paper-dgsfm.md
   - ../entities/paper-r2-registration.md
   - ../entities/paper-worldverse.md
@@ -78,6 +81,9 @@ flowchart LR
 
 ## 关联页面
 
+- [AdaFF-SLAM](../entities/paper-adaff-slam.md)：稀疏几何监督在线适配 VGGT。
+- [SIFT-4D](../entities/paper-sift4d.md)：真实视频运动监督选择及动态数据权重。
+
 - [DGSfM](../entities/paper-dgsfm.md)：深度引导的全局 SfM，联合尺度平均、视图图过滤与几何优化；共用重建尺度不代表绝对米制准确。
 
 - [R²](../entities/paper-r2-registration.md) — 共享坐标空间回归与 SVD 配准，为多视图点云几何对齐提供候选方法；独立核对相对位姿与重叠率。
@@ -138,6 +144,8 @@ flowchart LR
 - [LatentSurflo](../entities/paper-latentsurflo.md)：生成共享场景假设后采样表面点与网格，区分遮挡补全、可见几何和米制碰撞真值。
 
 - [HyViGS-SLAM](../entities/paper-hyvigs-slam.md)：由 VIO 提供米制位姿和尺度，异步优化批量 Gaussian 地图。
+
+- [Uspace](../entities/paper-uspace.md)：统一因果流式几何输出与空间问答；注意尺度、时延和控制验证不同。
 
 ## 参考来源
 

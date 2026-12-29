@@ -2,13 +2,15 @@
 type: method
 tags: [vision, robotics, perception]
 status: complete
-updated: 2026-12-28
+updated: 2026-12-29
 summary: "把视觉观测转换为机器人可使用的对象、空间或场景信息。"
 sources:
   - ../../sources/sites/methods-primary-robot-visual-perception-2026-11-26.md
 original:
   - ../../sources/sites/methods-primary-robot-visual-perception-2026-11-26.md
 related:
+  - ../entities/openhd.md
+  - ../entities/paper-uspace.md
   - ../entities/paper-wildtrack3d.md
   - ../entities/paper-egoprobe.md
   - ../entities/paper-c4rt.md
@@ -90,6 +92,9 @@ flowchart LR
 - [感知坐标后处理](../concepts/perception-coordinate-postprocessing.md)
 - [视觉表征学习](visual-representation-learning.md)
 - [机器人感知技术栈选型](../queries/robot-perception-stack-selection-loop.md)
+
+- [openhd](../entities/openhd.md)：远程观察客户端，不是视觉定位或控制策略。
+- [Uspace](../entities/paper-uspace.md)：统一因果流式几何输出与空间问答；注意尺度、时延和控制验证不同。
 
 ## 参考来源
 

@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/papers/robot-policy-learning-primary.md
 related:
+  - ../entities/paper-openlam.md
   - ../concepts/foundation-policy.md
   - ../entities/paper-diffusion-policy.md
   - ../entities/paper-octo.md
@@ -85,6 +86,8 @@ flowchart TD
 - [行为克隆](./behavior-cloning.md)、[模仿学习](./imitation-learning.md)与[强化学习](./reinforcement-learning.md)：按训练信号选路线。
 - [基础策略](../concepts/foundation-policy.md)、[动作分块](./action-chunking.md)：区分模型泛化与执行接口。
 - [机器人学习数据管线](./robot-learning-data-pipelines.md)：划分训练样本并保证语义一致。
+
+- [OpenLAM](../entities/paper-openlam.md)：冻结潜动作教师离线标注；WAM/VLA在部署时联合预测潜动作和本体控制，不需教师。
 
 ## 参考来源
 

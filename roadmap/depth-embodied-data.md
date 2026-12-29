@@ -220,6 +220,8 @@ python3 examples/roadmap/splits.py runs/roadmap/splits/leak.csv
 
 ### 推荐读什么
 
+- [Open Agentic Robotics](../wiki/entities/dataset-open-agentic-robotics.md)：14源 Agent 轨迹、JSONL/TAR 配对与真实 actor 上下文边界和训练资格。
+
 - [BridgeData V2](../wiki/entities/painode-085-bridgedatav2.md) 和 [DROID](../wiki/entities/paper-rcl-ref-aa9c28fbf4242ea03696-droid-a-large-scale-in-the-wild-robot-manipulati.md) — 对比低成本同构数据的技能多样性与分布式采集的场景多样性，分别核对5Hz、15Hz及RLDS格式。
 - [Open X-Embodiment](../wiki/concepts/open-x-embodiment.md) 与 [OXE / RT-X 详情页](../wiki/entities/paper-open-x-embodiment.md) — 跨具身聚合的边界与正迁移证据链
 - [Open X-Simulation](../wiki/entities/oxs-trajectory-collaboration.md) — 跨实验室仿真轨迹的统一规范仍在共建；与 OXE 的已发布真机数据分开看。
