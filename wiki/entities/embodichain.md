@@ -13,7 +13,7 @@ tags:
   - dexforce
   - open-source
 status: complete
-updated: 2026-12-12
+updated: 2026-12-29
 related:
   - ./lerobot.md
   - ./isaac-lab-arena.md
@@ -30,15 +30,17 @@ related:
   - ../methods/robot-simulation-scene-generation.md
 original:
   - ../../sources/repos/embodichain.md
+  - ../../sources/videos/embodichain-gs-world-ball-demos.md
 sources:
   - ../../sources/repos/embodichain.md
   - ../../sources/sites/embodichain.md
+  - ../../sources/videos/embodichain-gs-world-ball-demos.md
 summary: "EmbodiChain 是 DexForce 的 Alpha 开源端到端 GPU 具身智能平台：DexSim 引擎 + Gym 任务 + 数据管线 + IL/RL 训练 + LeRobot 互操作，RoboSynChallenge 等下游栈的仿真与训练底座。"
 ---
 
 # EmbodiChain
 
-**EmbodiChain** 是 **灵巧智能（DexForce）** 发布的 **端到端、GPU 加速、模块化** 具身智能平台（[GitHub](https://github.com/DexForce/EmbodiChain)，[文档](https://dexforce.github.io/EmbodiChain/main/index.html)，[产品页](https://dexforce.com/embodichain/index.html#/EmbodiChain)）。它在自研 **DexSim** 物理渲染引擎之上，统一仿真环境、示范数据采集、IL/RL 训练与策略评测，并与 **LeRobot** 数据集格式对接。
+**EmbodiChain** 是 **灵巧智能（DexForce）** 发布的 **端到端、GPU 加速、模块化** 具身智能平台（[GS-World 官方演示](https://dexforce.github.io/embodichain-site/en/demos/)，[GitHub](https://github.com/DexForce/EmbodiChain)，[文档](https://dexforce.github.io/EmbodiChain/main/index.html)，[产品页](https://dexforce.com/embodichain/index.html#/EmbodiChain)）。它在自研 **DexSim** 物理渲染引擎之上，统一仿真环境、示范数据采集、IL/RL 训练与策略评测，并与 **LeRobot** 数据集格式对接。
 
 ## 一句话定义
 
@@ -132,6 +134,35 @@ sequenceDiagram
 
 最短核对路径是从固定 First Run 文档选择场景示例，或用 run-task 加载官方任务进行预览；采集、训练和评估是后续独立步骤。
 
+## GS-World：可微神经物理的球类动作优化（2026-12-29）
+
+[官方四项 Demo](https://dexforce.github.io/embodichain-site/en/demos/) 展示的并不是从零训练一个通用球类策略，而是**固定神经动力学模型（NDM）权重，对少量任务动作参数做梯度优化**；随后用仿真回放展示优化后的动作。
+
+| 项目 / 本体 | 优化量 | 视频中可核实的结果（作者演示） |
+|---|---|---|
+| [投篮 / G1](https://dexforce.github.io/embodichain-site/media/home-v2/videos/gs-world/basketball-shot.full.webm) | 双手推球速度 | 初始篮筐高度误差 1.78 m；最终推球速度 5.88 m/s、模型预测出手速度 7.07 m/s，预测高度误差 <0.01 cm；仿真回放空心入网 |
+| [颠球 / PiPER-X](https://dexforce.github.io/embodichain-site/media/home-v2/videos/gs-world/table-tennis-bounce.full.webm) | 拍面倾角与抬拍速度 | 目标弹跳高度 25 cm；首拍落点误差 114.9 → 0.016 mm；末帧记数 10/10 拍；未公布十拍逐项误差，不能把首拍精度当作每拍精度 |
+| [弧线任意球 / H1](https://dexforce.github.io/embodichain-site/media/home-v2/videos/gs-world/football-free-kick.full.webm) | 助跑航向 −53.57° → −42.76°（+10.81°） | 球门线预测横向误差 372.5 → 0.19 cm，侧旋使球绕过人墙后入网；这是预测误差与仿真演示 |
+| [台球借库 / PiPER-X](https://dexforce.github.io/embodichain-site/media/home-v2/videos/gs-world/billiards-bank-shot.full.webm) | 固定杆速 1.02 m/s，出杆角 26.50° → 25.64°（−0.86°） | 切球位置横向误差 14.98 → <0.001 mm，回放中母球经库边反弹击红球入袋 |
+
+### 可微优化为何适合接触任务
+
+[EmbodiChain 技术报告 v2](https://arxiv.org/abs/2612.18550v2) §3.1.4 描述 GS-World 可组合的运动、物理及渲染模块，§3.4.2–3.4.3 描述可微 rollout 与冻结动力学模型下的梯度更新。四段视频共同展示如下动作参数优化路径（**机制示意，不是已公开源码调用链**）。
+
+```mermaid
+flowchart LR
+  A["待优化动作参数"] --> B["接触与控制"]
+  B --> C["冻结 NDM 预测接触状态"]
+  C --> D["球体轨迹 rollout"]
+  D --> E["目标位置或高度误差"]
+  E -->|"反向传播更新动作参数"| A
+  A -->|"优化完成"| F["仿真回放验证"]
+```
+
+工程视角：令动作参数为 θ，冻结模型为 fφ，未来状态经 rollout 得到目标误差 L(θ)；计算 ∂L/∂θ 以修正速度、倾角或航向，不必对所有动作进行盲目采样。模型在接触切换、摩擦、旋转、反弹时的误差可能让梯度具有偏差；低预测误差不等于物理执行误差低。报告 §4.5.2 的独立案例（Franka 台球、双 Franka 抛布）区分预测与独立仿真回放，**与这里四段新 Demo 的机器人、设置和数值不同**，不可混用。
+
+**开放与复现边界：** [神经动力学模型官方文档](https://dexforce.github.io/EmbodiChain/main/resources/models/neural_dynamics/index.html) 已公开若干模型家族及训练接口；技术报告 §3.1.4 将该 GS-World 组合中的 NDM 标为未发表。固定公开仓库 [7a142b0d](https://github.com/DexForce/EmbodiChain/tree/7a142b0dcd2aa0c4a5e81497048a3f52e291352f) 核查未定位到四球专用 NDM 权重、对应训练数据、任务配置和完整优化脚本，不能直接复现这些数值。四段视频均为仿真展示，不代表真实 G1/H1/PiPER-X 已做到相同精度；无跨种子统计、扰动测试或真机验证。本次核查未运行模型。
+
 ## 工程实践
 
 **固定版本核对。** [c7a128a9](https://github.com/DexForce/EmbodiChain/tree/c7a128a92ae537359501c94ae0d6e873864b0ac0)：当前 embodichain CLI 调度到 lab.scripts.run_task 等入口；--preview 是已初始化场景预览，不代表完成操作评测。WebRTC 还依赖相应的 DexSim 构建与 NVENC。
@@ -175,3 +206,4 @@ sequenceDiagram
 
 - [EmbodiChain 仓库归档](../../sources/repos/embodichain.md)
 - [EmbodiChain 官方文档与产品页](../../sources/sites/embodichain.md)
+- [GS-World 四项球类官方视频归档](../../sources/videos/embodichain-gs-world-ball-demos.md)

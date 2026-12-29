@@ -183,6 +183,7 @@ flowchart LR
 - [人形机器人并联关节解算](../wiki/concepts/humanoid-parallel-joint-kinematics.md) 与 [Closing the Loop：G1 推杆踝闭链 MuJoCo 建模](../wiki/entities/g1-pushrod-ankle-closed-loop-modeling.md) — 真机联合限位、空间腱/实体杆闭链与非恒定传动比的实战样本
 - [Implicit / Explicit 执行器建模](../wiki/concepts/implicit-explicit-actuator-modeling.md) 与 [关节摩擦模型](../wiki/concepts/joint-friction-models.md) — 执行器延迟、力矩饱和与摩擦谱系
 - [Contact Dynamics](../wiki/concepts/contact-dynamics.md) · [solref（MuJoCo 软约束参数）](../wiki/concepts/solref.md) 与 [Differentiable Simulation](../wiki/concepts/differentiable-simulation.md) — 接触求解机制、MuJoCo 软接触参数化与可微物理路线
+- [EmbodiChain GS-World 球类优化](../wiki/entities/embodichain.md) — 用冻结的神经动力学预测模型将终点误差反传到少量动作参数；区分模型预测、仿真回放与真机精度。
 - [无旋接触场（Irrotational Contact Fields）](../wiki/entities/paper-irrotational-contact-fields.md) 与 [DrakeWarp（Newton 的 Warp 刚体接触求解器）](../wiki/entities/drake-warp.md) — 以严格凸的速度空间接触近似在 Newton + Warp 中实现 GPU 并行刚体接触求解（`ToyotaResearchInstitute/drake-warp` Apache-2.0 已开源）
 - [基于 Newton 的水弹性触觉仿真（TactileSim）](../wiki/entities/tactilesim-newton.md) — NVIDIA × Sharpa 在 Newton 中用同一水弹性压力面联合推导接触力与指尖变形图
 - [NeDO：神经可变形体优化器](../wiki/entities/paper-nedo.md) — NVIDIA/大工：以网络提出顶点位移并结合数值接触截断迭代降低变形体能量（`zhojyu/nedo` Apache-2.0 已开源）
