@@ -7,7 +7,7 @@ tags:
   - compliance
   - collaborative-robot
 status: complete
-updated: 2026-12-24
+updated: 2026-12-29
 summary: "力输入、运动输出的柔顺控制，适合协作臂与人机交互。"
 related:
   - ../concepts/impedance-control.md
@@ -15,6 +15,7 @@ related:
   - ./direct-force-feedback-control.md
 sources:
   - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
+  - ../../sources/papers/alk_retarget_arxiv_2612_41192.md
 original:
   - ../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md
 ---
@@ -58,6 +59,8 @@ flowchart LR
 
 低通滤波力信号；调 $M_d,B_d,K_d$ 模拟弹簧阻尼；内环高带宽位置跟踪。
 
+[ALK Retarget](../entities/paper-alk-keypoint-retargeting.md) 在 UR3 接触操作中将参考轨迹的跟踪速度与腕部力信号驱动的质量—阻尼导纳响应叠加，得到末端速度目标。论文的仿真环节使用操作空间控制，导纳对任务表现的影响应据真机消融来判断。
+
 ## 主要技术路线
 
 ### 1. 力输入外环 + 位置内环
@@ -83,6 +86,7 @@ flowchart LR
 ## 参考来源
 
 - [wechat_shenlan_robot_control_eight_paradigms.md](../../sources/blogs/wechat_shenlan_robot_control_eight_paradigms.md) — 深蓝具身智能《机器人控制算法八大体系详解：从 PID 到强化学习》（<https://mp.weixin.qq.com/s/Kp12BMBiC7YiIiDPi_P8-g>）
+- [ALK Retarget 原文归档](../../sources/papers/alk_retarget_arxiv_2612_41192.md) — 论文 v1 的方法与真机评测。
 
 ## 推荐继续阅读
 

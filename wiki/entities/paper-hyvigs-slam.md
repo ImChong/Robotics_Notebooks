@@ -79,7 +79,11 @@ flowchart LR
 | 对照 | VINGS-Mono/VIGS-SLAM 的 system FPS 4.37/3.42、峰值显存 21.15/31.64 GiB；本文系统速度分别 2.36/3.02 倍 |
 | R03 线程耗时（表 IV） | 88.57 ms/frame 跟踪，654.93 ms/batch GFM、11.40 s/batch 建图，每批 10 个关键帧 |
 
-实验用 Intel Xeon Platinum 8580、RTX PRO 5000 48GB。文中 system FPS 从序列输入至最终地图导出；跟踪 FPS 不代表地图同频刷新。Topt 从 100 增到 200，PSNR 仅再升 0.21 dB、系统 7.42 FPS、地图 drain time 从 10.83s 涨至 174.14s。单目视觉与视觉惯性轨迹使用不同对齐（Sim(3) 对 SE(3)）。
+实验用 Intel Xeon Platinum 8580、RTX PRO 5000 48GB。文中 system FPS 从序列输入至最终地图导出；跟踪 FPS 不代表地图同频刷新。Topt 从 100 增到 200，PSNR 仅再升 0.21 dB、系统 7.42 FPS、地图 drain time 从 10.83s 涨至 174.14s。
+
+## 与其他工作对比
+
+VINGS-Mono 与 VIGS-SLAM 的系统速度按序列输入到最终地图导出的时间比较。渲染质量另看共同有效序列上的结果。单目视觉与视觉惯性轨迹使用不同对齐（Sim(3) 对 SE(3)）。
 
 ## 结论
 
@@ -106,6 +110,7 @@ flowchart LR
 
 - [状态估计流程](../methods/robot-state-estimation-workflow.md)：低延迟定位与估计输入。
 - [视觉三维重建](../methods/visual-3d-reconstruction.md)：地图几何与渲染。
+- [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)：在三维建图层分别评估定位更新、地图刷新和算力预算。
 - [导航纵深](../../roadmap/depth-navigation.md)：Stage 1。
 
 ## 参考来源

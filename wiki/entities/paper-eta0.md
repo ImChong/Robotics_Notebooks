@@ -100,7 +100,7 @@ sequenceDiagram
 
 固定 main 81144b4 的本地 offline fixture 执行两段请求，首次动作预算耗尽，后续 native_success；未运行真实模型或仿真。生产部署另需有效 model endpoint、安全限位和硬件监督。
 
-## 工程实践
+## 评测与结果
 
 | 模型 | LIBERO 400 | LIBERO-Pro 1000 | RoboCasa 240 |
 |---|---:|---:|---:|
@@ -113,6 +113,12 @@ sequenceDiagram
 - Franka 三相机、Robotiq2F、未再微调，block10/10+food10/10+sorting4/5+扰动5/5=29/30。Stage2-only 扰动也5/5；full 首次横移目标较高5/5，only 2/5，不证明安全；Piper 新双臂示范1个成功做菜流程，约880秒，其他衣物/抽屉/套筒/插入失败。插花/写字为独立单例展示。
 - 同613个成功Pro初态 Stage1→full 13.83→5.98分钟，tokens95470→19620，仍非低延迟连续控制。Base真机75.1%命令被拒，η₀4.2%；收益同时可能来自协议格式学习与闭环技能。
 - 附录早期XML与JSON消融：S2 对对象歧义和部位抓取短文字有益、静态标记图可能退化；S0 rejection 降低非桌面接触13→5/72场景（检查47ms、重规划19秒），不是实机安全验证；K24N 两种子 native72/80。冻结模型 RoboLab 跨session notes重复任务15→23/100、held-out仅1/60，需避免把记忆收益当通用自进化。
+## 与其他训练及评测设置对比
+
+在统一的 OpenETA 接口上，用 Base、Stage1、Stage2-only 和 Full 对照不同训练阶段，分别查看任务完成、命令拒绝和用时。与 Kimi 教师或 VLA 榜单比较时，应先对齐执行预算和每种变体的评测次数。
+
+## 工程实践
+
 - Apache-2.0代码及BF16 checkpoint；HF主权重55.58GB（18 shards加MTP），数据55.48GB、27,011 fragments（7历史配方），只发布仿真部分，来源许可逐项核对。单5090 NVFP4是1204 XML preview而非论文主 JSON BF16；8GB RTX3070不宜直接部署。HF 模型卡不同统计结果另见归档。
 
 ## 局限与风险

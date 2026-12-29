@@ -864,6 +864,11 @@ MISSING_CONCEPT_COVERED_ELSEWHERE: set[str] = {
     # FoundationPose 是 6-DoF 位姿系统名，在 entities/paper-egoxperience.md 等
     # 实现链中作为跟踪器出现；与 VGG-T / SmolVLA 同类具体模型，不建同名概念页。
     "foundationpose",
+    # DROID 的真实操作数据、标准化硬件和采集协议由 arXiv:2403.12945 实体页覆盖，
+    # 策略训练入口见 entities/droid-policy-learning.md。
+    "droid",
+    # Fast-WAM 是具体的世界动作模型，详见 entities/paper-fast-wam.md。
+    "fast-wam",
     # RTC：Real-Time Chunking，已由 methods/action-chunking.md 的 RTC 谱系专段
     # 和 entities/paper-real-time-chunking.md / paper-training-time-real-time-chunking.md 覆盖。
     "rtc",

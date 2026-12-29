@@ -190,6 +190,7 @@ sequenceDiagram
 - [EgoScale](./paper-sa-2602-16710-egoscale-scaling-dexterous-manipulation-with-div.md) — 纯第一视角人类视频缩放路线
 - [触觉传感](../concepts/tactile-sensing.md) · [接触丰富操作](../concepts/contact-rich-manipulation.md)
 - [模仿学习](../methods/imitation-learning.md) · [机器人操作](../tasks/manipulation.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：分别验收手部状态估计的离线表现和下游机器人操作的任务成功率。
 - [具身数据纵深](../../roadmap/depth-embodied-data.md) · [接触丰富操作纵深](../../roadmap/depth-contact-manipulation.md)
 
 ## 参考来源

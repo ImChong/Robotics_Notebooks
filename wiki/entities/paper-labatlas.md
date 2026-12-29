@@ -123,6 +123,10 @@ sequenceDiagram
 
 34个需要操作与观测的任务，共272次试验：81次所有物体操作/仪器控制通过，其中24次缺观测（29.6%）；再限定样本处理也完全通过的70次中，14次仍缺观测（20.0%）。19次仅差一项的任务有11次缺观测。八种 agent 的独立成功并集只有29/45，不是联合作业成绩。样本制备仅1/56成功；长任务（≥10条件）仅2/72成功。全部未成功的291次中236次未耗尽墙钟或步数；不能简单归因于超时。
 
+## 与其他基准对比
+
+[CodeActionBench](paper-codeactionbench.md) 用物理终态核验通用智能体的双臂操作。LabAtlas 还将样本处理和科学观测纳入逐条件评分。选择评测时，先确认任务完成是否还要求提供有效的观测证据。
+
 ## 局限与风险
 
 - 所有统计来自固定初始状态和单次仿真试验；不估计多初态鲁棒性、随机方差或真实实验室能力。
@@ -145,6 +149,7 @@ sequenceDiagram
 - [双臂操作](../tasks/bimanual-manipulation.md)
 - [机器人策略学习](../methods/robot-policy-learning.md)
 - [AI 基准评测](../methods/ai-benchmark-evaluation.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：在仿真任务层区分单项操作通过、完整任务成功与真机验收。
 - [CodeActionBench](paper-codeactionbench.md)
 - [EmbodiedSWE](paper-embodiedswe.md)
 

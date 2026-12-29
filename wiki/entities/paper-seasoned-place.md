@@ -105,7 +105,7 @@ sequenceDiagram
 
 固定版本实际源码路径见 [仓库核查](../../sources/repos/seasoned-place.md)。完整 scoring GT 单独供评估，不能混入待测输出；CT1 也有自身 export 入口。
 
-## 工程实践与评测
+## 评测与结果
 
 | 作者报告指标 | 结果及条件 |
 |---|---|
@@ -115,8 +115,13 @@ sequenceDiagram
 | ST2 LLM 变化对象受体正确率 | ID79.4→89.0→89.0%；OOD47.7→39.5→79.9%；GPT-6.1 Sol 每 pair/条件一次低 reasoning 调用 |
 | ST3 事件集合 F1 | OOD 时间槽多数26.4%，LLM历史+time+历史事件87.4%，exact62.5%；不提供要推断的当前事件 |
 
+## 与其他工作对比
+
 CT1 扩展基线11/12列领先而非全面领先，办公室 APE 比 ORB-SLAM3 略差；LiDAR+IMU轨迹基线 Voxel-SLAM APE 1.56/1.00cm，非同传感输入且和参考真值存在同源条件。作者在线配置8 CPU核及 RTX A5000 一张；其他基线和 ORB-SLAM3共享资源。所有结果为作者报告，未独立复现。
 
+## 工程实践
+
+- **重定向就绪度**：手持传感记录和实例状态可直接用于相应的建图与空间记忆评测。机器人动作重定向还需要源动作轨迹、目标机器人映射和可执行性验证。
 - 官方现已开放 [benchmark 评估](https://github.com/JeonghwaHeo/seasoned-place) 与 [Preseasoned-SLAM 参考代码](https://github.com/tentothepowerof3/preseasoned_slam)（均 MIT）、[HF 数据](https://huggingface.co/datasets/Y-Jang/seasoned-place)（CC BY-NC-SA 4.0）。论文未来时的发布描述已经更新。
 - 小样本起步建议按参考仓下载两次 SPARSE 记录约3.6GB：完整数据卡约854GB、仅benchmark 仍443GB；Linux Python3.11 CUDA、SLAM README报告12–18GB显存、匹配≤5GB；DINOv3需申请权重访问，其他模型各自许可。评估仓建真值需要 NVIDIA Warp/GPU，评分可在CPU运行。
 - 固定源码 ST2/ST3 metric 的4组本地断言通过，验证未答回退上一 visit 状态与事件集合计分；未完整运行训练/建图/GPU评价。数据卡与两份 manifest 已核对，未下载全量传感数据。
@@ -138,6 +143,7 @@ CT1 扩展基线11/12列领先而非全面领先，办公室 APE 比 ORB-SLAM3 �
 - [ConceptGraphs](paper-conceptgraphs-open-vocabulary-3d-scene.md)：语义实例建图基线。
 - [ORB-SLAM3](orb-slam3.md)：相机轨迹估计基线。
 - [LT-Mem](paper-lt-mem.md)：多会话对象记忆及历史管理方向。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：将建图与时空推断的分项指标对应到感知和认知能力，再另行评测找物与取放。
 - [机器人导航工作流](../methods/robot-navigation-workflow.md)：地图与定位模块。
 - [视觉语言导航](../tasks/vision-language-navigation.md)：通过空间历史辅助搜索未见目标。
 
