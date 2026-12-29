@@ -15,7 +15,7 @@ SCHEMA_DIR = ROOT / "schema"
 INDEX_PATH = SCHEMA_DIR / "rl-sim2sim-demo-index.json"
 MAP_PATH = SCHEMA_DIR / "rl-sim2sim-demo-wiki-map.yml"
 LINK_PREFIX = "RL Sim2Sim 在线演示："
-SITE_MARKER = "RL_Sim2Sim_Demo_Website"
+LEGACY_URL = "https://imchong.github.io/RL_Sim2Sim_Demo_Website/index.html"
 
 
 def load_index() -> list[dict]:
@@ -46,20 +46,31 @@ def link_line(entry: dict) -> str:
     return f"- [{text}]({entry['url']})"
 
 
-def has_demo_link(text: str, entry: dict) -> bool:
-    if SITE_MARKER not in text:
-        return False
-    label = entry.get("label") or entry["title"]
-    return label in text or entry["id"] in text
-
-
 def inject_link(wiki_rel: str, line: str, entry: dict, dry_run: bool) -> bool:
     wiki_path = ROOT / wiki_rel
     if not wiki_path.exists():
         print(f"missing wiki page: {wiki_rel}", file=sys.stderr)
         return False
     text = wiki_path.read_text(encoding="utf-8")
-    if line in text or has_demo_link(text, entry):
+
+    # Migrate precisely the legacy generated bullet, not an unrelated mention
+    # of the demo label or site name elsewhere in the document.
+    legacy_line = link_line({**entry, "url": LEGACY_URL})
+    lines = text.splitlines(keepends=True)
+    has_current = any(part.rstrip("\n") == line for part in lines)
+    if legacy_line != line and any(part.rstrip("\n") == legacy_line for part in lines):
+        migrated = []
+        for part in lines:
+            if part.rstrip("\n") == legacy_line:
+                if not has_current:
+                    migrated.append(line + ("\n" if part.endswith("\n") else ""))
+                    has_current = True
+                continue
+            migrated.append(part)
+        if not dry_run:
+            wiki_path.write_text("".join(migrated), encoding="utf-8")
+        return True
+    if has_current:
         return False
 
     section = "## 推荐继续阅读"

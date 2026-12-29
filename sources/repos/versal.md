@@ -2,7 +2,7 @@
 
 - **类型：** repo / models
 - **代码：** https://github.com/LatentVerseTech/Versal
-- **版本：** 44f5aa877339f0c2ee2d52819af3cdaae50f8e04（2026-12-25 实查）
+- **版本：** acecddb7908832e9e7cc2b11bbaf84aa0b64e5f4（2026-12-29 实查；相对 2026-12-25 原精读版本 44f5aa877339f0c2ee2d52819af3cdaae50f8e04，仅 README 调整技术报告 PDF 链接展示，无源码差异）
 - **报告：** https://latentversetech.com/assets/docs/versal_technical_report.pdf
 - **官网：** https://latentversetech.com/blog/versal.html
 - **基准：** https://github.com/LatentVerseTech/VersalScope
@@ -13,9 +13,15 @@
 
 | HF（具体 revision） | safetensors 实际公开元数据 | 说明 |
 |---|---|---|
-| [versal4b](https://huggingface.co/LatentVerseTech/versal4b) 6416545fcd93e8f1521ac8f63e90aee86e26e3d1 | 3 shards约11.34GB BF16 (5.67B存储参数) | README标~12GB显存 |
+| [versal4b](https://huggingface.co/LatentVerseTech/versal4b) 74ef35ce3b2f0710912f6fdcf04c0f458e1c1cbe | 3 shards合计11,340,863,572 bytes，HF元数据 5,670,344,742 BF16参数（HF totalFileSize另为11,340,996,240 bytes） | 2026-12-29 更新500k checkpoint；README标~12GB显存 |
 | [versal9b](https://huggingface.co/LatentVerseTech/versal9b) ddce17e3543c4ed3877619afc312e7bdc8b34474 | single model.safetensors 38.095GB，HF标F32 (9.52B存储参数) | 与模型卡的BF16描述不同；loader逐tensor加载时转BF16；不把文件大小当显存 |
 | [versal16b](https://huggingface.co/LatentVerseTech/versal16b) 9e9dfdaaa3db08f17129a3e9cc352ba6981c9c10 | 9 BF16 shards约37.42GB另AE0.335GB | README标~40GB显存 |
+
+### 2026-12-29 权重复核
+
+- [4B 官方更新提交](https://huggingface.co/LatentVerseTech/versal4b/commit/74ef35ce3b2f0710912f6fdcf04c0f458e1c1cbe) 的作者提交说明为「Update Versal-4B weights to 500k BF16 checkpoint」，时间为 2026-12-29 06:20:02 UTC（北京时间 14:20:02）；替换了原 revision `6416545fcd93e8f1521ac8f63e90aee86e26e3d1` 的三份 safetensors 分片。通过 [新 revision HF API](https://huggingface.co/api/models/LatentVerseTech/versal4b/revision/74ef35ce3b2f0710912f6fdcf04c0f458e1c1cbe?blobs=true) 与旧 revision 比对：三分片 LFS SHA256 均变，文件尺寸和 BF16 参数计数不变；其余 sibling 元数据（模型卡、配置、归一化统计及 tokenizer 等）相同。
+- 9B 和 16B 各自 revision 与 12 月 25 日归档一致；[代码提交](https://github.com/LatentVerseTech/Versal/commit/acecddb7908832e9e7cc2b11bbaf84aa0b64e5f4) 仅文档变化。更新后 4B 模型卡仍载发布时的评测结果，未给出新 checkpoint 对比试验；不能将 91.3% 或 17.2 chunks/s 断言为新权重的独立实测值。
+- 本次仅核对公开 revision、元数据、模型卡和 Git diff，未下载大权重、未运行推理或调用托管 API。
 
 三仓 private=false、gated=false、CC BY-NC 4.0。仅查询公开文件元数据、未下载大型权重；代码亦CC BY-NC 4.0，商用需许可。模型名不等于存储参数数目。
 

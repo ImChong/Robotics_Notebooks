@@ -3,9 +3,10 @@ type: method
 tags: [egocentric, hand-pose, 3d-vision, data-engine, manipulation, imitation-learning, vla, macrodata, wilor, hawor]
 title: Macrodata Egocentric Hand-Action Pipeline
 summary: "Macrodata Labs 工程博客给出的 RGB-only 开源配方：保守 WiLoR 检测 + 时序 HaWoR 手重建 + 窗口化 VGGT-Omega 度量相机轨迹与窄后处理，把 egocentric 视频变成世界系 21 关节度量手轨迹；HOT3D Action MPJPE 52.04 mm、81.23% 覆盖、15.53 FPS@H100。"
-updated: 2026-12-07
+updated: 2026-12-29
 status: complete
 related:
+  - ../entities/paper-hoi-world.md
   - ./wilor.md
   - ./egoscale.md
   - ./auto-labeling-pipelines.md
@@ -154,6 +155,8 @@ flowchart TB
 - **复现风险：** 无官方 Macrodata 编排仓时，窗拼接与后处理细节需严格按博客消融复刻，否则易回到 ~90.73 mm 的断裂轨迹区。
 
 ## 关联页面
+
+- [HOI-World](../entities/paper-hoi-world.md)：用首帧几何和视频联合生成显式手物对应，再恢复参数化运动。
 
 - [Ego2Dex](../entities/paper-ego2dex.md)：以人手关键点和四类机器人手关节姿态共享32D潜空间，预训练世界动作策略后仍需适配目标手型和示范。
 

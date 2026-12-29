@@ -4,6 +4,7 @@ tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
 updated: 2026-12-29
 related:
+  - ../entities/paper-openlam.md
   - ../entities/paper-tracer.md
   - ../entities/paper-seemo.md
   - ../entities/paper-motion-world-models.md
@@ -774,6 +775,7 @@ sequenceDiagram
 
 - [nopeworld](../entities/paper-nopeworld.md) — 冻结视频生成器的物理约束与动作筛选边界。
 
+- [OpenLAM](../entities/paper-openlam.md)：冻结潜动作教师离线标注；WAM/VLA在部署时联合预测潜动作和本体控制，不需教师。
 - [TRACER](../entities/paper-tracer.md)：世界模型量化的历史K/V敏感度加权校准，缓存存储精度保持不变。
 
 ## 参考来源
