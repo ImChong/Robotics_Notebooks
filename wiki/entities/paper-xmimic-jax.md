@@ -4,7 +4,7 @@ project_id: xmimic-jax
 code: https://github.com/nico-bohlinger/xmimic
 title: "XMimic: Learning Whole-Body Motion Tracking in Under a Minute / 一分钟内学习全身动作跟踪"
 status: complete
-updated: 2026-11-07
+updated: 2026-12-29
 tags: [humanoid, motion-tracking, world-model, reinforcement-learning, mujoco]
 summary: "XMimic 将 BlinkMimic 重构为 JAX 编译训练与多 GPU 流水线；4×H100 NVL 上排除编译后平均 0.91 分钟达到 40 段 LAFAN1 严格目标，较单卡 BlinkMimic 快 3.5 倍。"
 related:
@@ -19,6 +19,8 @@ original:
 ---
 
 # XMimic：一分钟内学习全身动作跟踪 / Learning Whole-Body Motion Tracking in Under a Minute
+
+> 本页为 11 月早期独立稿历史记录。最新 v6 的 129,514 段 BONES-SEED 58/35 秒结果、计时边界及训练源码见 [联合论文最新更新](./paper-xmimic-xsoma-2611-20452.md)，不将 40 条 LAFAN1 结果与全库混用。
 
 ## 一句话定义
 

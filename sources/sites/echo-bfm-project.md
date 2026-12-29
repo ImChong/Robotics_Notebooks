@@ -4,8 +4,8 @@
 - **网址：** https://mwondering.github.io/echo-bfm/
 - **论文：** https://arxiv.org/abs/2611.25778（2026-11-19 v1）
 - **GitHub：** https://github.com/mwondering/echo-bfm（展示网站源码）
-- **模型代码：** 未发现 ECHO 策略训练/推理/部署代码（截至 2026-11-23）
-- **模型/数据：** 项目页未提供 ECHO checkpoint 或自有数据归档下载入口（截至 2026-11-23）
+- **模型代码：** 11-23 首次核查未开放；12-29 已有独立训练与部署仓，见下
+- **模型/数据：** 12-29 部署仓列两个 ONNX LFS 对象，完整训练数据未核实开放
 - **通读：** 已完成
 - **核对范围：** 阅读 Overview、Method Pipeline、Results、Context Representation、Demo Gallery 与 GitHub 资源入口；查阅链接仓库 README 与根目录。
 - **入库日期：** 2026-11-23
@@ -23,3 +23,8 @@
 - [ECHO 论文节点](../../wiki/entities/paper-echo-bfm.md)
 - [论文全文核对](../papers/echo_bfm_arxiv_2611_25778.md)
 - [展示网站仓库核查](../repos/echo-bfm-website.md)
+ 
+## 2026-12-29 更新
+
+- 官网两种交互 Demo（Policy Lab 改变摩擦对比 PRE/N、ECHO-H Live Demo 改变手部负载与 t-SNE）；已查阅页面全部 103 行，未实际运行互动程序。
+- [训练](../repos/echo-training.md) · [部署](../repos/echo-deploy.md)。

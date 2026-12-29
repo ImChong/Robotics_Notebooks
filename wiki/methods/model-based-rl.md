@@ -2,7 +2,7 @@
 type: method
 tags: [rl, model-based, planning, locomotion, sample-efficiency, horizon-robotics]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-29
 related:
   - ../entities/paper-ma-bptt.md
   - ../entities/paper-yanling.md
@@ -384,6 +384,11 @@ sequenceDiagram
 
 - [Sim2Real](../concepts/sim2real.md) — MBRL 的样本效率优势直接帮助真实机器人学习
 - [Imitation Learning](./imitation-learning.md) — 可以和 IL 结合：用演示数据初始化模型
+
+## 相关研究：仿真先验与真实适配
+
+- [SGFT：仿真价值引导真机微调](../entities/paper-sgft.md)：冻结仿真价值函数作为势函数，缩短在线真实RL的有效搜索视野，以短模型滚动适应低层动力学错设。
+- [SimDist：仿真蒸馏世界模型与快速真实适应](../entities/paper-simdist.md)：将仿真专家及混合质量轨迹蒸馏到规划型潜世界模型，在真实数据上冻结表征奖励价值与策略先验，仅微调潜动力学。
 
 ## 参考来源
 

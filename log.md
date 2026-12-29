@@ -683,6 +683,47 @@ op: ingest
 - 保留现有论文节点；61 页 v2 完整核读，补进新模型评分、时钟有效性、正式私有布局与 CUA 局部 TEST 的边界。
 - 73 个实际任务配置逐项核对、12 个 CPU 单测与三个时序 guard 测试通过，未跑 GPU 仿真；更新公开策略与数据许可。
 
+- 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
+
+## [2026-12-29] ingest | Universal Brain Model 正式论文与 OmniEEG-0.1
+
+- 更新 Meta UBM 正式 arXiv 2612.34411v1，复核 59 页正文和附录、公开四种 61k h 子集模型卡与 MIT 源码/非商用权重。
+- 收录 OmniEEG-0.1（官方技术页、encoder-only Large、Brain_Atlas 166 维敏感性先验、冻结 readout 排名矩阵、CC BY-NC 4.0），保留单设备与跨设备，模型体积与实际推理资源，以及网页自报/论文主榜的口径边界。
+
+## [2026-12-29] ingest | 收录 BCI2000、EEG跨人跨会话综述和 BCI Competition IV
+
+- 三篇独立详情，核对原文、经典实验协议与源码授权/数据开放边界。
+
+## [2026-12-29] ingest | ASID、SGFT、SimDist — 核对仿真主动辨识、价值塑形与仅微调潜动力学三条真实适配路线，区分公开代码子集与原文真机结果
+
+## [2026-12-29] ingest | 收录 POINSOT 五点仿真训练人形 VLA
+
+- 复核原文 9 页，明确 29+2 维动作、5/50Hz 控制、反馈消融与配对实验，真实楼梯抓取 2/3、人工技能切换及外置里程计，官方代码尚待发布。
+
+## [2026-12-29] ingest | 核读 MMP SGS UWLab 专用 CUDA 移植与原环境验收
+
+- 更新 Metamorphysics 与 SGS 既有节点、UWLab 2.1 归档；固定官方源码与原始报告，区分仿真评测、异构GPU时长和同卡吞吐。两条 X 帖文无法访问；不据此认定移植作者。
+
+## [2026-12-29] ingest | sources/blogs/wechat_zanehub_dexterous_hand_reducer_transmission_2026-12-29.md — 收录 Zane Hub #433《灵巧手的关节传动，未来会更倾向于哪种减速结构？》：新建 dexterous-hand-joint-transmission-selection 概念页（五约束/四减速路线/末端腱绳与连杆/远置与内置/力控耦合），对照 Faulhaber 06/1·08/1 与 Maxon GP 6/8、因时 RH56 手册、Shadow Hand 规格书、ORCA Hand 与 LEAP Hand 论文纠偏三处口径偏差并补全 Omdia vs IDC 2025 出货量口径；交叉 5 个相关概念/总览页并挂载人形整机硬件设计纵深 Stage 1
+
+## [2026-12-29] ingest | 收录 Bloodshot 代码式影视工作室
+
+- 核查 MIT 开源、Blood 固定版本、场景绝对时间与原生运行路径，连入程序化视频工具链，并明确机器人演示与物理验收边界。
+
+## [2026-12-29] ingest | AlphaNIST 与 DexScale 官方代码更新复核
+
+- 复用两篇既有节点，补充 Isaac Lab 3.1 NIST 任务的真实源码与 DexScale 1.1.0 版本差异；ResetBot 无新原文或代码。
+
+## [2026-12-29] ingest | 补充 RoboLive 官方实现、探针权重及异步控制评测
+
+- 沿用已有论文实体，复核 v1 全文与正式源码，补充训练、定位、执行时序及复现边界；区分论文设置与公开实现。
+
+## [2026-12-29] ingest | 收录 MAGI-2 基础音视频模型
+- 核对官方报告博客、推理代码、41 分片和许可；明确与旗舰 1080p、世界动作模型及机器人训练的区别。
+
+## [2026-12-29] ingest | 收录小型无人机具身自主观点与 CEFFYL，复核 Phycoder
+- 阅读 Science Robotics 正文与补充，复算文献统计；CEFFYL 论文与附录、公开代码及权重/评测集边界；已有 Phycoder 不重复建节点。
+
 ## [2026-12-29] ingest | 收录 OmniReset 与 SGS 在 UWLab 2.1 的 Newton 迁移
 
 ## [2026-12-29] ingest | sources/sites/roboscience-dodopod.md — 收录机科未来 EaaS 控制台及机器人技能创作入口；控制台访问受限，保留草稿

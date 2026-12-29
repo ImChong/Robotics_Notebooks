@@ -69,6 +69,7 @@ flowchart LR
 - 给三大类方法各写一句适用判据（何时该标定、何时该随机化、何时该在线适应）
 
 ### 推荐读什么
+
 - [Sim2Real](../wiki/concepts/sim2real.md) — 概念枢纽，含工程流程总览图
 - [Sim2Real 方法横向对比](../wiki/comparisons/sim2real-approaches.md) — 三大类路线的选型决策树
 - [Query：如何缩小 sim2real gap](../wiki/queries/sim2real-gap-reduction.md)
@@ -267,6 +268,7 @@ python3 examples/roadmap/run.py --replay runs/roadmap/failure.json
 - 已完成 Stage 4 仿真回归。开展真机微调前，还需在目标平台实测保护、人工接管与版本回退。
 
 **方向 A：真机安全微调与少样本适应**
+- [SGFT：仿真价值引导真机微调](../wiki/entities/paper-sgft.md) — 冻结仿真价值函数作为势函数，缩短在线真实RL的有效搜索视野，以短模型滚动适应低层动力学错设。
 - 冻结仿真策略 + 低秩残差（LoRA）+ 安全壳的收尾范式；只改执行映射不改任务意图的少样本动力学对齐
 - 关键词：[真机安全 RL 微调](../wiki/concepts/safe-real-world-rl-fine-tuning.md)、[ASRC（有限真机异步仿真—实机同策略训练）](../wiki/entities/paper-asrc-sim-real-cotraining.md)（清华/华为，arXiv:2612.16584）、[SLowRL](../wiki/entities/paper-slowrl-safe-lora-locomotion-sim2real.md)、[FADA](../wiki/entities/paper-fada-humanoid.md)、[LIFT](../wiki/entities/lift-humanoid.md)、[SplitAdapter](../wiki/entities/paper-splitadapter-load-aware-loco-manipulation.md)
 
@@ -275,6 +277,7 @@ python3 examples/roadmap/run.py --replay runs/roadmap/failure.json
 - [WMsysID](../wiki/entities/paper-wmsysid.md) — 从真机短窗异步估计摩擦与左右手负载，把估计值和不确定度送给条件策略，并用固定中点作对照。
 
 **方向 B：Real2Sim 与数字孪生**
+- [ASID：主动探索辨识仿真参数](../wiki/entities/paper-asid.md) — 先在粗略模拟器训练信息性探索策略，再用一次真机探索辨识物理参数，更新模拟器优化下游任务策略。
 - 从单目/真机视频构造接触动力学可信的仿真资产与 digital cousins，反向补齐仿真侧；本方向的完整展开见 [Real2Sim 纵深](depth-real2sim.md)（本路线的反向补集）
 - [EVA：从虚拟练习到真机经验回流](../wiki/entities/paper-eva-self-improving-embodied-agents.md) — 阶段 5 的综述参考；对照冷启动证据和上线后的仿真再校准，不把概念路线当成已验证部署协议。
 - 关键词：[CRISP](../wiki/methods/crisp-real2sim.md)、[SimFoundry](../wiki/entities/paper-simfoundry-real2sim-scene-generation.md)、[PhysX-Omni](../wiki/entities/physx-omni.md)

@@ -780,6 +780,10 @@ sequenceDiagram
 - [OpenLAM](../entities/paper-openlam.md)：冻结潜动作教师离线标注；WAM/VLA在部署时联合预测潜动作和本体控制，不需教师。
 - [TRACER](../entities/paper-tracer.md)：世界模型量化的历史K/V敏感度加权校准，缓存存储精度保持不变。
 
+## 相关研究：仿真先验与真实适配
+
+- [SimDist：仿真蒸馏世界模型与快速真实适应](../entities/paper-simdist.md)：将仿真专家及混合质量轨迹蒸馏到规划型潜世界模型，在真实数据上冻结表征奖励价值与策略先验，仅微调潜动力学。
+
 ## 参考来源
 
 - 延伸阅读：[Can Visual World Models See Force?](../entities/paper-visual-world-models-see-force.md)。用冻结视觉表征与轻量探针，分开测试有没有接触、力随时间怎么变以及力到底多大。
