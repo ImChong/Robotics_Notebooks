@@ -2,7 +2,7 @@
 type: entity
 tags: [vla, open-source, moe, flow-matching, multi-embodiment, humanoid, qwen, manipulation, loco-manipulation, depth-distillation, robbyant]
 status: complete
-updated: 2026-11-17
+updated: 2026-12-29
 arxiv: "2607.06403"
 code: https://github.com/robbyant/lingbot-vla-v2
 related:
@@ -207,6 +207,8 @@ sequenceDiagram
 | **HumanNet 实验设定** | HumanNet 论文用 **LingBot-VLA 架构** 做「人视频 vs 真机小时」对照；2.0 把该路线的数据规模与全身动作正式产品化 |
 
 ## 关联页面
+
+- [独立单卡 A800 后训练记录](./lingbot-robotwin-posttrain.md) — Arrow 列投影、归一化及 BF16 有效更新诊断，非本项目官方性能；完全 FP32 主权重续训后的闭环结果尚未测。
 
 - [首届蚂蚁灵波具身大模型挑战赛（2026）](./robbyant-embodied-ai-challenge-2026.md) — 基于本模型的 50 任务后训练协议与线下真机决赛
 
