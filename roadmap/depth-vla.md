@@ -342,7 +342,7 @@ flowchart LR
 - [VLA 加速 25 法：模型内部、异步执行、动作头与云边协同](../wiki/comparisons/vla-acceleration-25-methods-2026.md) — 按耗时位置选择优化层，保留硬件、动作可用延迟、任务完成时间与成功率的可比口径（Turing Post 2026-11-22 原文策展）。
 - [Real-Time Execution of Action Chunking Flow Policies（RTC）](../wiki/entities/paper-agentic-2510-26742.md) — 在推理延迟下用伪修补引导（pseudoinverse guidance）平滑拼接流匹配动作块，与 `Dexmal/realtime-vla` 的异步推理实现对照。
 - [VLA-Rolling](../wiki/entities/paper-vla-rolling.md) — 滚动复用动作块去噪状态、降低流式策略闭环延迟；`ZJU-OmniAI/VLA-Rolling` 已开源推理入口。
-- [RoboLive：从 VLM 潜特征定位的实时操作](../wiki/entities/paper-robolive-latent2target.md) — 解耦低频 VLM 推理、连续潜目标定位与高频机器人控制
+- [RoboLive：从 VLM 潜特征定位的实时操作](../wiki/entities/paper-robolive-latent2target.md) — 解耦低频 VLM 推理、连续潜目标定位与高频机器人控制；MIT 正式源码与探针权重已发布，区分 4–5 Hz 定位与 20 Hz 执行。
 - [WM4VLA：用世界模型前视补偿执行时延](../wiki/entities/paper-wm4vla.md) — 借助待执行旧动作前瞻预测新动作块起始画面，缓解 VLA 异步推理延迟
 - [VLA-HIL：嵌入式 VLA 硬件感知闭环评测](../wiki/entities/paper-vla-hil.md) — 在真实 Jetson Orin NX 上运行 VLA 与 Isaac Sim 仿真机器人闭环配对记录延迟、能耗、jerk 与成功率
 
