@@ -12,6 +12,7 @@ original:
 related:
   - ../entities/paper-obs2act.md
   - ../entities/paper-miniskydive.md
+  - ../entities/roboscience-dodopod.md
   - ../entities/article-nadella-golden-age-for-the-living.md
   - ../entities/paper-bbm-brain-body-models.md
   - ../entities/paper-rua-r1.md
@@ -96,6 +97,7 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 ## 关联页面
 
 - [Obs2Act](../entities/paper-obs2act.md)：结构化证据与工具进化的实例。
+- [Dodopod](../entities/roboscience-dodopod.md)：云端技能创作产品线索；尚未获得其实际技能契约与 HAL 文档。
 
 - [Nadella：A Golden Age for the Living](../entities/article-nadella-golden-age-for-the-living.md)：能力增益不自动扩大权限，外部控制、可审查记录与实际效用是独立验收项。
 

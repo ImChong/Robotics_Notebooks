@@ -2,8 +2,9 @@
 type: entity
 tags: [roboscience, vloa, visics, world-models, manipulation, differentiable-physics, cross-embodiment, dexterous-manipulation, object-centric, foundation-model]
 status: complete
-updated: 2026-12-18
+updated: 2026-12-29
 related:
+  - ./roboscience-dodopod.md
   - ../methods/generative-world-models.md
   - ../methods/vla.md
   - ../tasks/manipulation.md
@@ -147,6 +148,8 @@ flowchart TB
 - **数据规模**：10M 小时 / 1T 操纵实例为 **2026 目标**，非已发布可核验资产。
 
 ## 关联页面
+
+- [Dodopod 云控制台](./roboscience-dodopod.md)：同机构 EaaS 面向用户的技能创作产品入口；不视作 VLOA 新权重发布。
 
 - [Generative World Models（生成式世界模型）](../methods/generative-world-models.md)
 - [Manipulation（操作任务）](../tasks/manipulation.md)
