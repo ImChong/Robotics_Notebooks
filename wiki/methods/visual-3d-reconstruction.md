@@ -81,6 +81,8 @@ flowchart LR
 
 ## 关联页面
 
+- [EgoHOIR](../entities/paper-egohoir.md) — 手物联合重建的固定总体、接触相对几何与有效覆盖率验收；独立三维误差不能替代交互一致性。
+
 - [AdaFF-SLAM](../entities/paper-adaff-slam.md)：稀疏几何监督在线适配 VGGT。
 - [SIFT-4D](../entities/paper-sift4d.md)：真实视频运动监督选择及动态数据权重。
 
