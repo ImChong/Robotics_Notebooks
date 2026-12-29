@@ -15,6 +15,7 @@ sources:
   - ../../sources/sites/ceffyl.md
   - ../../sources/repos/ceffyl.md
 related:
+  - ../methods/robot-visual-perception.md
   - ./paper-c4rt.md
   - ./paper-track4world.md
   - ../methods/visual-3d-reconstruction.md
@@ -105,6 +106,10 @@ sequenceDiagram
 
 马模型在三个马数据集相对于同裁剪 AllTracker 提升 9.1/18.4/15.2 个百分点。联合模型比基线 SG All 44.8 提升至 61.2。删除三维几何，Horse10/SG Horse 降至 44.9/50.1。主 PFERD 评测有动作来源重叠，附录单独未见马 ID=3 得 88.6（AllTracker+SAM3 67.3）。Showground 30 条视频，每五帧标注，含可见、遮挡及出视野；点数和视频统计不代表独立全任务成功率。
 
+## 对比
+
+CEFFYL 将两帧对应放在同一规范形状，Track4World 则关注世界坐标中的稠密运动；两个任务输出不能直接互换。
+
 ## 结论
 
 - 规范几何比单纯增强图像特征更能解释报告中的长期跟踪收益。
@@ -117,6 +122,8 @@ sequenceDiagram
 官方公开检查点为 CC BY-NC 4.0；新增代码根许可文件未见，第三方许可独立。Showground 视频帧 CC BY/CC BY-SA，标注、裁剪框及掩膜许可作者标为待定。项目页摘要与论文个别基线差值不一致，正文以论文表 1 为准。官方报告的计算时间与精度未独立复现。
 
 ## 关联页面
+
+- [机器人视觉感知流程](../methods/robot-visual-perception.md)：区分图像对应与可验证的空间观测。
 
 - [C4RT](paper-c4rt.md)：完整表面预测与时间对应。
 - [Track4World](paper-track4world.md)：世界坐标稠密运动估计。

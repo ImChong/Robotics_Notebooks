@@ -12,6 +12,7 @@ original: ../../sources/papers/small_drones_embodied_autonomy_scirobotics_2026.m
 sources:
   - ../../sources/papers/small_drones_embodied_autonomy_scirobotics_2026.md
 related:
+  - ../methods/robot-agent-harness.md
   - ./paper-legged-robots-mission-readiness.md
   - ../methods/robot-navigation-workflow.md
   - ../concepts/affordance.md
@@ -78,6 +79,10 @@ flowchart LR
 
 复算 10 年逐年合计与总计一致；这些数值衡量研究发表活动，不能当作实际应用数量或系统成功率。检索依赖 OpenAlex 索引、关键词、类型与来源覆盖，未来复跑可能变化。
 
+## 对比
+
+同刊的足式机器人使命就绪观点讨论另一类机器人；两者的共同点是资源约束、证据和系统可靠性，而非提供可直接比较的统一运动成绩。
+
 ## 结论
 
 - 从单项能力到任务完成，需要区分学术演示、可重复验证与真实工作交付。
@@ -90,6 +95,8 @@ flowchart LR
 观点和引用证据不等于统一实证基准；文献计数并非系统综述或市场统计。原文涉及双用途风险，知识库仅保留民用、科学与负责任应用层面的分析。未独立复现引用工作。
 
 ## 关联页面
+
+- [机器人智能体执行框架](../methods/robot-agent-harness.md)：从任务交付证据与人类监督角度对照自主系统的评估边界。
 
 - [足式机器人使命就绪](paper-legged-robots-mission-readiness.md)
 - [机器人任务执行与导航工作流](../methods/robot-navigation-workflow.md)
