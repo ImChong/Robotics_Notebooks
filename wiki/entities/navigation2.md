@@ -2,7 +2,7 @@
 type: entity
 tags: [repo, ros2, navigation, nav2, mobile-robot, planning, linux-foundation]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-29
 related:
   - ./python-robotics.md
   - ../overview/navigation-slam-autonomy-stack.md
@@ -131,6 +131,8 @@ sequenceDiagram
 - 源码核对（2026-11-02）：ros-navigation/navigation2@20b9fa3，读过 `README.md`、`nav2_bringup/launch/bringup_launch.py`、`navigation_launch.py`、`localization_launch.py`、`nav2_bt_navigator/src/main.cpp`、`nav2_bt_navigator/src/bt_navigator.cpp`（部分）；时序图依据以上文件，未运行代码。
 
 ## 关联页面
+
+- [Nav2 AMCL](nav2-amcl.md) — 既有二维地图上的粒子滤波定位，Humble 1.1.18 源码、参数、TF 和重定位边界。
 
 - [轮式漫游车视觉导航栈](./paper-kodii-rover-navigation.md) — 视觉路标触发 Nav2 地图目标，车载转换层把跟踪指令接到四轮独立转向底盘。
 - [PythonRobotics](./python-robotics.md) — 规划/跟踪算法入门代码
