@@ -2,7 +2,7 @@
 type: method
 tags: [humanoid, motion, control]
 status: complete
-updated: 2026-12-19
+updated: 2026-12-29
 summary: "使人形机器人在动态和接触约束下追踪时间对齐的参考全身运动，而非只重放关节角。"
 sources:
   - ../../sources/papers/beyondmimic_reading_arxiv_2508_08241.md
@@ -63,6 +63,8 @@ flowchart LR
 锚点相对指标可能掩盖全局航迹漂移；可跟踪若干动作不等于能零样本完成任意技能。BeyondMimic 的部分导航与避障会用动捕定位，不能解释为纯本体感知。
 
 ## 关联页面
+
+- [POINSOT](../entities/paper-poinsot.md)：骨盆、双掌、双踝目标与冻结 tracker 连接仿真增广和 5 Hz VLA；50 Hz 位置误差反馈对楼梯闭环有可测贡献，未与动作表示完全解耦。
 
 - [ReTone](../entities/paper-retone.md)：冻结跟踪器下方的动态关节阻抗适配。
 
