@@ -250,6 +250,7 @@ flowchart LR
 ### 推荐读什么
 - [Litchi World](../wiki/entities/paper-litchi-world.md) — 将物理机制、测量、独立验收器和版本记录纳入可扩展仿真 harness；作者当前仅早期硬件试验，非权重级 RSI。
 - [Agent-first 软件工厂与 Harness Engineering](../wiki/concepts/agentic-software-factory-harness.md) — 梳理任务→CI→评审→预览 QA→回滚闭环及其向机器人栈迁移的可验证条件
+- [MiniMax Code（含 Bunny 协调器）](../wiki/entities/paper-minimax-code.md) — 将 Harness 效率拆为 Token、人类注意力与能力复用三层，附软压缩回查与 M4+Flash 主从分工对照（`arXiv:2612.13801`，非递归自改进实验）
 - [MetaRSI-v1 / RSI-Harness](../wiki/entities/paper-metarsi-v1.md) — Data / Harness / Model 三算子与两轴优化器，无外部 teacher 验证；Harness-RSI 官方实现为 RSI-Harness（Genome 配置层 + GEE）
 - [HarnessBank](../wiki/entities/paper-harnessbank.md) — 冻结模型下的语义归档与门控式 harness 自进化
 - [Robota-RSI](../wiki/entities/paper-robota-rsi.md) — 共享工具先预训练再整合为技能；看直接复用、按任务后训练与真机演示的证据差异。
