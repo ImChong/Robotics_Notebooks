@@ -2,7 +2,7 @@
 type: method
 tags: [video, generation, evaluation]
 status: complete
-updated: 2026-12-14
+updated: 2026-12-29
 summary: "利用生成模型或编辑工具产生、变换和检查时序视觉内容。"
 sources:
   - ../../sources/sites/methods-primary-video-generation-workflow-2026-11-26.md
@@ -63,6 +63,8 @@ flowchart LR
 看起来合理的视频不提供可执行动作或动力学真值；遮罩外也可能出现闪烁或身份漂移。官方发布的推理示例和权重不是对任意任务、许可证或数据来源的担保，本页未运行模型。
 
 ## 关联页面
+
+- [Bloodshot](../entities/bloodshot.md)：以 Blood 原生代码描述镜头、3D 资产和确定性帧采样，先执行 CPU 逐帧检查，再原生渲染与 QA；展示层不等于机器人真实物理闭环。
 
 - [AnyFlow 2.0](../entities/paper-anyflow-2.md)：少步蒸馏需同时对照质量、多样性和端到端延迟。
 
