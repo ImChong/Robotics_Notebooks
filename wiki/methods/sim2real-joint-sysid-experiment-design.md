@@ -2,7 +2,7 @@
 type: method
 tags: [system-identification, sim2real, actuator, friction, armature, identification, experiment-design]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-29
 related:
   - ../entities/paper-mini-cheetah-impedance-matching.md
   - ./ssrm-steady-state-response-method.md
@@ -222,6 +222,10 @@ flowchart TB
 - [执行器驱动链选型闭环](../queries/actuator-drive-chain-selection-loop.md) / [驱动链枢纽](../overview/hub-actuator-drive-chain.md)
 - [PACE](../entities/paper-pace-sim2real-legged-robots.md) / [BAM](../entities/paper-bam-extended-friction-servo-actuators.md) / [FloBaRoID](../entities/flobaroid.md)
 - [阻尼系统（ζ, ωₙ）](../formalizations/damped-systems.md) — 闭环二阶读法的形式化背景
+
+## 相关研究：仿真先验与真实适配
+
+- [ASID：主动探索辨识仿真参数](../entities/paper-asid.md)：先在粗略模拟器训练信息性探索策略，再用一次真机探索辨识物理参数，更新模拟器优化下游任务策略。
 
 ## 参考来源
 

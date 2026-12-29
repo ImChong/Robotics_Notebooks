@@ -87,6 +87,11 @@ flowchart LR
 
 - [dronelab](../entities/dronelab.md)：区分日志重放、模拟闭环与真实系统结果。
 
+## 相关研究：仿真先验与真实适配
+
+- [ASID：主动探索辨识仿真参数](../entities/paper-asid.md)：先在粗略模拟器训练信息性探索策略，再用一次真机探索辨识物理参数，更新模拟器优化下游任务策略。
+- [SGFT：仿真价值引导真机微调](../entities/paper-sgft.md)：冻结仿真价值函数作为势函数，缩短在线真实RL的有效搜索视野，以短模型滚动适应低层动力学错设。
+
 ## 参考来源
 
 - [Tan 等人的四足 Sim2Real 一手资料归档](../../sources/papers/tan_quadruped_sim2real_reading_arxiv_1804_10332.md)
