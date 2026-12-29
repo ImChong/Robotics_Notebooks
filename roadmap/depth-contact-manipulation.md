@@ -190,6 +190,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [OmniReset](../wiki/entities/paper-omnireset.md) 与 [SGS](../wiki/entities/paper-sgs-2610-12465.md) — 区分接触初态覆盖、自适应采样和真实部署成功率；UWLab Newton 版提供 UR7e 训练与视觉蒸馏入口。
+
 - [ALK Retarget](../wiki/entities/paper-alk-keypoint-retargeting.md) — 单示范关键点锚定、有界配准和接触柔顺执行。
 
 - [COLD](../wiki/entities/paper-cold.md) — 比较仿真 RL 轨迹回放、真机诊断与跨回合几何修正，不把首次完整回合当作成功率。

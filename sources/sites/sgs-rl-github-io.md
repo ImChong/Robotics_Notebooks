@@ -25,6 +25,9 @@ SGS（Success-Guided Sampling）通过追踪策略在任务配置上的近期成
 - Franka Panda nut-and-bolt：1M 并行环境时 SGS 为 0.70 ± 0.19；PLR 为 0.05 ± 0.11，Uniform 为 0.06 ± 0.13。
 - 上述为官网公开表格结果，完整实验定义、置信区间与消融应回到论文正文核对。
 
-## 开放状态边界
+## 旧项目页开放状态（2026-10 历史快照）
 
 官网论文链接已指向 arXiv:2610.12465，会议标注 CoRL 2026；代码明确显示 “coming soon”。因此当前可引用官方演示与论文，但不可声称训练/部署代码已开放，也不应将“无真实数据 / 无 demonstrations”简化成“训练完全没有数据”：策略仍从模拟器采样生成交互经验，承诺重点是无需人类演示或逐任务 reward engineering。
+## 2026-12-29 代码更新
+
+原项目页仍显示 Coming soon，[UWLab v2.1.0 官方发布](https://github.com/UW-Lab/UWLab/releases/tag/v2.1.0) 已实质开放 Newton UR7e NIST 六任务及三 RGB 学生；具体版本、权重、指标、复现边界见 [UWLab 2.1 归档](../repos/uwlab-newton-2-1.md)。旧页面日期的结论不再代表当前公开状态。
