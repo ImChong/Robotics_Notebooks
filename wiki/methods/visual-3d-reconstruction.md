@@ -11,6 +11,7 @@ original:
 related:
   - ../entities/paper-adaff-slam.md
   - ../entities/paper-sift4d.md
+  - ../entities/paper-uspace.md
   - ../entities/paper-dgsfm.md
   - ../entities/paper-r2-registration.md
   - ../entities/paper-worldverse.md
@@ -143,6 +144,8 @@ flowchart LR
 - [LatentSurflo](../entities/paper-latentsurflo.md)：生成共享场景假设后采样表面点与网格，区分遮挡补全、可见几何和米制碰撞真值。
 
 - [HyViGS-SLAM](../entities/paper-hyvigs-slam.md)：由 VIO 提供米制位姿和尺度，异步优化批量 Gaussian 地图。
+
+- [Uspace](../entities/paper-uspace.md)：统一因果流式几何输出与空间问答；注意尺度、时延和控制验证不同。
 
 ## 参考来源
 

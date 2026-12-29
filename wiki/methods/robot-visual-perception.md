@@ -10,6 +10,7 @@ original:
   - ../../sources/sites/methods-primary-robot-visual-perception-2026-11-26.md
 related:
   - ../entities/openhd.md
+  - ../entities/paper-uspace.md
   - ../entities/paper-wildtrack3d.md
   - ../entities/paper-egoprobe.md
   - ../entities/paper-c4rt.md
@@ -93,6 +94,7 @@ flowchart LR
 - [机器人感知技术栈选型](../queries/robot-perception-stack-selection-loop.md)
 
 - [openhd](../entities/openhd.md)：远程观察客户端，不是视觉定位或控制策略。
+- [Uspace](../entities/paper-uspace.md)：统一因果流式几何输出与空间问答；注意尺度、时延和控制验证不同。
 
 ## 参考来源
 
