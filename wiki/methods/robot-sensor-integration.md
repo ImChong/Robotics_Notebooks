@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, sensors, integration]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-29
 summary: "将相机、激光雷达、触觉等传感器数据接入机器人系统并核对时间与坐标。"
 sources:
   - ../../sources/blogs/wechat_realxiaoze_robot_simulation_stack_2026-09-20.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/platform-method-robot-sensor-integration.md
 related:
+  - ../entities/openhd.md
   - ../concepts/sensor-fusion.md
   - ../concepts/state-estimation.md
   - robot-software-integration.md
@@ -69,6 +70,8 @@ flowchart LR
 - [传感器融合](../concepts/sensor-fusion.md)
 - [状态估计](../concepts/state-estimation.md)
 - [机器人软件系统集成](robot-software-integration.md)
+
+- [openhd](../entities/openhd.md)：民用视频与状态观察，区分预览和真实控制。
 
 ## 参考来源
 
