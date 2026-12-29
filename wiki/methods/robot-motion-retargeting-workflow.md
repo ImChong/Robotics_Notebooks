@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, motion, retargeting]
 status: complete
-updated: 2026-12-28
+updated: 2026-12-29
 summary: "将人体或其他机器人参考动作映射到目标机器人，并检查运动可行性。"
 sources:
   - ../../sources/blogs/wechat_realxiaoze_robot_simulation_stack_2026-09-20.md
@@ -79,6 +79,8 @@ sequenceDiagram
 运动学适配不是动力学可行性证明；接触力、力矩饱和、冲击和稳定性需要独立验证。镜像、坐标约定和输出四元数顺序错配可能被单帧回放掩盖。
 
 ## 关联页面
+
+- [PhyRes](../entities/paper-phyres.md) — 固定控制器，物理闭环预补偿参考命令以抵消重力下垂。
 
 - [HMR-GPT：单目人体运动的智能体精修](../entities/paper-hmr-gpt.md) — HMR-GPT 用多模态 Agent 从单目视频中判断初始人体运动估计出错的部位及时间段，通过几何候选、留出帧验证和局部回滚改善世界轨迹及姿态。
 
