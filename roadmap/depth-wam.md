@@ -73,6 +73,7 @@ flowchart LR
 - [World Action Models（WAM）](../wiki/concepts/world-action-models.md) — 概念枢纽
 - [VLM / VLN / VLA / VLX / 世界模型分类学](../wiki/comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md)
 - [视频生成工作流 vs 交互式世界模型（技术边界）](../wiki/comparisons/video-generation-workflow-vs-interactive-world-models.md) — 区分训练期视频增扩工具链与推理/联合建模的交互式世界–动作模型
+- [MAGI-2](../wiki/entities/magi-2.md) — 作为通用音视频生成的边界对照，公开推理和权重不等于得到可训练机器人的许可或动作条件模型。
 - [Query：具身大模型家族分类学闭环](../wiki/queries/embodied-fm-taxonomy-loop.md) — WAM 对应五层闭环的 **⑤ 推演层 · 联合建模**
 - Wang et al., *World Action Models* — [arXiv:2605.12090](https://arxiv.org/abs/2605.12090)
 - Lu et al., *World-Action Models for Robot Learning and Control: A Survey* — [arXiv:2609.16074](https://arxiv.org/abs/2609.16074) · 站内 [RCL 综述实体](../wiki/entities/paper-rcl-wam-robot-learning-control-survey.md) + [Awesome 564 条技术地图](../wiki/overview/rcl-awesome-wam-technology-map.md)

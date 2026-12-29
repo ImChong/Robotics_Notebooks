@@ -71,6 +71,8 @@ flowchart LR
 
 ## 关联页面
 
+- [MAGI-2](../entities/magi-2.md) — 公开音视频基础模型，未提供动作接口；许可明确限制用输出训练其他模型。
+
 - [视频生成与编辑流程](../methods/video-generation-workflow.md) — T2V/I2V/首尾帧与 VACE 遮罩编辑标准流程
 - [生成式世界模型](../methods/generative-world-models.md) — 动作条件交互式世界模型与闭环推演方法
 - [生成式视觉预训练](../concepts/generative-vision-pretraining.md) — 视频/图像生成作为视觉与动态先验的概念基础
