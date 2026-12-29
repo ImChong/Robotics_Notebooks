@@ -120,6 +120,8 @@ sequenceDiagram
 - distilled：`RobotDLSS.from_pretrained(variant="distilled-l")`，`open_stream` 与 `Stream.step` 可返回 GPU tensor；每帧必须深度和 cam_to_world（OpenCV/OpenGL 约定），实例 ID 推荐。公开文档单相机一次一流；多相机串行或独立实例。
 - 许可警示：根 LICENSE 仍为 pending，限定邀请协作者研究评估且不得再分发；公开仓库和非 gated 权重不等于可自由商用的开源。DINOv3 派生权重、FLUX.2 和数据底层资产许可分别确认。尚未进行模型推理；静态 AST 检查72个 Python 文件无语法错误。
 
+## 实验评测与基线对比
+
 ### 量化渲染与速度
 
 论文 v2 表2：159真实片段7894帧、175未见仿真场景480对891视角，静态/运动/多机器人 PSNR 22.03/15.46/17.76 dB，模拟28.25 dB。作者 H100 在448×256、batch1预热后14.5 FPS。不是物理闭环控制频率。A8 无参考时仿真 PSNR下降13.68 dB，错误场景参考下降17.04 dB；A7 去模拟配对数据实例绑定下降47.6pp。

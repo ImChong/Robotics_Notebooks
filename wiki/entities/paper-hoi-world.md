@@ -72,7 +72,7 @@ flowchart TD
   P --> M["三角形固定重心 anchor 拟合 MANO"]
 ```
 
-## 实验结果与对照
+## 实验结果与基线对比
 
 | TACO split | CSIoU 本方法 vs SyncDiff（%） | IV 本方法 vs SyncDiff（cm³） |
 |---|---:|---:|

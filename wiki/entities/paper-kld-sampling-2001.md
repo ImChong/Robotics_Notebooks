@@ -1,6 +1,7 @@
 ---
 type: entity
 project_id: kld-sampling-fox-2001
+venue: "NIPS 2001"
 url: https://papers.neurips.cc/paper_files/paper/2001/file/c5b2cebf15b205503560c4e8e6d1ea78-Paper.pdf
 tags: [paper, localization, navigation, particle-filter, uw]
 status: complete
@@ -62,7 +63,7 @@ flowchart TD
   E -->|是| F["权重归一化"]
 ```
 
-## 评测
+## 评测与采样方法对比
 
 近似后验实验忽略实时约束，200,000 粒子的参考后验并非数学真值。16 次全局定位、每次约 150 个时刻对比：KLD 约 3,000 粒子达到 KL <0.25，固定采样约 50,000，基于似然约 36,000，分别约为 6% 和 8.3%。实时实验考虑数据时间戳及计算引起的丢帧，三方法误差曲线呈 U 型：最低平均 44 cm（KLD）、79 cm（似然）、114 cm（固定）。参考位置来自激光测距定位，非独立测量真值。上述是作者早期声呐实验，不是 Nav2 的现代 2D 激光定位指标。
 

@@ -77,7 +77,7 @@ flowchart TD
 3. 固定种子50个 GT 表面点，Hungarian 一对一匹配预测表面、重心坐标保存对应，再各自按原始物体位姿传播。DN 衡量绝对表面位置（形状与pose）；DV 衡量点间位移向量（平移不变、旋转/形状敏感）；DL 衡量点间长度（刚体位姿不变）。DHO,V 与 DHO,L 比较手关节到物体对应点的相对向量与距离；不是直接测接触力、穿透深度或拓扑。
 4. 每指标 acc=max(0,1−error/cap)。HOI 五指标 cap 450/200/50/400/350mm；对象gate拒绝或缺失为零，缺手但物体通过时保留物体三项，两个交互项计零。Hand-only 用全局与腕相对MPJPE（cap 300/100mm），按标注手帧实例加权；HOI 每clip等权。总体 S=(ΣwAiQi)/(Σw)=a×q；a是有效覆盖、q是有效样本条件质量。
 
-## 实验与评测
+## 实验评测与基线对比
 
 作者 v2 表1–4，未独立复现实际基准：
 
@@ -141,6 +141,7 @@ sequenceDiagram
 
 - [三维视觉重建](../methods/visual-3d-reconstruction.md)
 - [6D 物体位姿估计](../methods/object-6d-pose-estimation.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 分别考察手物几何重建质量、可用覆盖率和下游任务成功率。
 - [TopoRetarget](../methods/toporetarget-interaction-preserving-dexterous-retargeting.md) — 下游保持接触的动作重定向
 - [Do as I Do](./paper-do-as-i-do.md)
 - [RoboSkills](./roboskills.md)

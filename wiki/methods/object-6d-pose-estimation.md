@@ -25,6 +25,9 @@ related:
 | 缩写 | 英文全称 | 说明 |
 |---|---|---|
 | BOP | Benchmark for 6D Object Pose Estimation | 统一位姿估计协议 |
+| MSSD | Maximum Symmetry-Aware Surface Distance | 考虑物体对称性，衡量三维表面偏差 |
+| MSPD | Maximum Symmetry-Aware Projection Distance | 考虑物体对称性，衡量图像投影偏差 |
+| VSD | Visible Surface Discrepancy | 按可见表面衡量位姿误差 |
 
 ## 为什么重要
 
@@ -62,6 +65,7 @@ flowchart LR
 
 - [SE(3) 表示](../formalizations/se3-representation.md)
 - [grasp-pose-estimation](grasp-pose-estimation.md)
+- [抓取方案选型](../queries/grasp-policy-selection.md) — 将已知物体的位姿估计结果接入离线抓取候选和运动规划。
 - [robot-visual-perception](robot-visual-perception.md)
 
 ## 参考来源

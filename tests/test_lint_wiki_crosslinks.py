@@ -334,24 +334,34 @@ def test_contact_control_crosslink_requires_specific_tags(
     assert results["contact_control_crosslink"] == expected
 
 
-def test_eval_benchmark_science_vs_robotics_domain(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+@pytest.mark.parametrize(
+    "domain, offline_tag, robotics_tag",
+    [
+        ("ai-for-science", "wet-lab", "robotic-lab"),
+        ("eeg", "bci", "humanoid-control"),
+    ],
+)
+def test_eval_benchmark_checks_robotics_use_in_other_domains(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    domain: str,
+    offline_tag: str,
+    robotics_tag: str,
 ) -> None:
     wiki = _setup_wiki(tmp_path, monkeypatch, ("entities",))
-    science = wiki / "entities" / "wet-lab-prediction.md"
-    science.write_text(
-        "---\ntype: entity\ntags: [benchmark, ai-for-science, wet-lab, ai-agent-evaluation]\n"
-        "---\n[AI Agent 评测](../concepts/ai-agent-evaluation.md)\n",
+    offline = wiki / "entities" / "offline-benchmark.md"
+    offline.write_text(
+        f"---\ntype: entity\ntags: [benchmark, {domain}, {offline_tag}]\n---\n离线基准评测。\n",
         encoding="utf-8",
     )
-    robotics = wiki / "entities" / "robotic-lab.md"
+    robotics = wiki / "entities" / "robotics-benchmark.md"
     robotics.write_text(
-        "---\ntype: entity\ntags:\n  - benchmark\n  - ai-for-science\n"
-        "  - robotic-lab\n---\n实验室机器人任务评测，尚缺具身枢纽。\n",
+        f"---\ntype: entity\ntags:\n  - benchmark\n  - {domain}\n"
+        f"  - {robotics_tag}\n---\n机器人任务评测，尚缺具身枢纽。\n",
         encoding="utf-8",
     )
-    results = _run(lw._check_eval_benchmark_crosslink, [science, robotics])
-    assert results["eval_benchmark_crosslink"] == ["wiki/entities/robotic-lab.md"]
+    results = _run(lw._check_eval_benchmark_crosslink, [offline, robotics])
+    assert results["eval_benchmark_crosslink"] == ["wiki/entities/robotics-benchmark.md"]
 
 
 def test_eval_benchmark_non_embodied_llm_cad_exempt_while_embodied_flagged(

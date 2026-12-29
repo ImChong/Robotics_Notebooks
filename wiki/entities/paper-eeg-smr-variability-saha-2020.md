@@ -2,6 +2,7 @@
 type: entity
 project_id: eeg-smr-variability-saha-2020
 doi: "10.3389/fncom.2019.00087"
+venue: "Frontiers in Computational Neuroscience"
 tags: [paper, eeg, brain-computer-interface, transfer-learning, adelaide]
 status: complete
 updated: 2026-12-29

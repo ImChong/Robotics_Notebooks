@@ -3,6 +3,7 @@ type: entity
 project_id: robust-mcl-thrun-2001
 url: https://publications.ri.cmu.edu/storage/publications/pub_files/pub2/thrun_sebastian_2001_1/thrun_sebastian_2001_1.pdf
 doi: "10.1016/S0004-3702(01)00069-8"
+venue: "Artificial Intelligence"
 tags: [paper, localization, navigation, particle-filter, cmu, uni-freiburg]
 status: complete
 updated: 2026-12-29
@@ -63,7 +64,7 @@ flowchart TD
   F --> A
 ```
 
-## 评测
+## 评测与 MCL 采样方法对比
 
 Sec.6 作者报告，每个模拟点 1,000 次，传感噪声 1% 时 mixture 平均误差 24.6 cm、常规 MCL 238 cm、对偶 293 cm，理想无噪最优估计仍约 19.5 cm（视野有限）。50 个粒子时 mixture 仍有效，常规过滤难以跟踪。模拟 t=100 绑架至随机位姿，mixture 比随机补样更快恢复。Minerva 激光数据人工注入 odom 错误（0.01 每米），以 >2 m 的时间比例计错，mixture 相对常规 MCL 最多降 70%、相对 5% 均匀随机粒子减 32%，95% 置信水平。另一视觉数据约 4,000 s / 20,740 图像，在 630 s 左右因自然 odom 异常失定位，mixture 恢复而常规 MCL 未恢复；只有单次，不具统计显著性，加入随机样本的版本也相近。
 

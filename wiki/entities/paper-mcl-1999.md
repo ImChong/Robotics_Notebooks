@@ -1,6 +1,7 @@
 ---
 type: entity
 project_id: mcl-fox-1999
+venue: "AAAI 1999"
 url: https://www.cs.cmu.edu/~thrun/papers/fox.aaai99.pdf
 tags: [paper, localization, navigation, particle-filter, cmu, bonn]
 status: complete
@@ -62,7 +63,7 @@ flowchart LR
   E --> A
 ```
 
-## 评测
+## 评测与栅格定位对比
 
 RHINO 办公楼三图中约 1 m 后剩对称二义性，另走 2 m 后集中到真实位置。Fig. 6 中 MCL 在当时硬件的实时条件下 1,000–5,000 样本附近表现较好，等精度的栅格约需 4 cm 分辨率且不能实时；20 cm 网格内存约为 5,000 粒子的 10 倍。全局定位单扫描栅格最高 120 s，MCL 低于 3 s（特定实验）；已完成定位后栅格选择更新和 MCL 速度相当。Minerva 博物馆 700 m 顶视相机实验能重新恢复而非全程准确（部分时刻误差超过 1 m）。Fig.10 比较人工里程计注入：旋转 180±90°、平移 ±200 cm、概率 0.01 每米；自适应较固定粒子数在该极端条件更有利。
 

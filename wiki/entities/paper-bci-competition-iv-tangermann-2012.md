@@ -2,6 +2,7 @@
 type: entity
 project_id: bci-competition-iv-tangermann-2012
 doi: "10.3389/fnins.2012.00055"
+venue: "Frontiers in Neuroscience"
 project: https://www.bbci.de/competition/iv/
 tags: [paper, eeg, brain-computer-interface, benchmark, korea-university, uni-freiburg, university-of-tubingen, university-of-trento, ucsd, epfl, imperial-college, uw, ucl]
 status: complete
