@@ -201,6 +201,7 @@ flowchart LR
 - [Unitree RobotSkills](../wiki/entities/unitree-robotskills.md) — 用已有的确定性程序技能做编排，不要求 VLA；核对如何将图像验收、控制接入与模型决策分开。
 - [Contact Harness：多模态 VLM 调度本地力控接触原语](../wiki/entities/paper-contact-harness.md) — 冻结 VLM 判断接触阶段，本地阻抗控制与力反馈执行短动作，兼顾语义判断与快环稳定性。
 - [X-Harness：机器人执行框架大规模受控设计研究](../wiki/entities/paper-x-harness.md) — 跨 8 个基准对比感知、动作与恢复框架设计，展示固定模型权重下仅演化闭环代码的增益与代价。
+- [RoboLive](../wiki/entities/paper-robolive-latent2target.md) — 冻结 VLM 事件编排程序技能、4–5 Hz 潜目标定位与 20 Hz 伺服；对照已公开的三线程实现、目标年龄与真机接入边界。
 - [Hi Robot：分层 VLA 的开放式指令与实时纠正](../wiki/entities/paper-hi-robot.md) — 高层 VLM 将开放指令与现场口头纠正拆解为低层 π₀ 可执行的短语言步骤。
 - [VoLo：异步物理编排与 126 任务 RoboVoLo 基准](../wiki/entities/paper-agentic-2606-07723.md) — 0.2 Hz 异步 VLM 监控协同 15 Hz VLA/WAM 与 GraspGen/cuRobo/IK 原语的可中断工具闭环。
 - [RoboRouter：免训练多智能体策略路由](../wiki/entities/paper-agentic-2603-07892.md) — 检索历史执行经验与评估反馈，在异构现成策略池中为回合挑选最优执行器。
