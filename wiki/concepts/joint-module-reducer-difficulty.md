@@ -185,6 +185,7 @@ flowchart TD
 - [Humanoid Hardware 101：一体化执行器](../overview/humanoid-hardware-101-integrated-actuators.md)：模组集成视角
 - [关节模组自研流程](joint-module-self-development-workflow.md)：模组自研中的选型与验证步骤
 - [机器人关节轴承选型](robot-joint-bearing-selection.md)：串联刚度与轴承游隙的相关项
+- [灵巧手关节传动与微型减速结构选型](dexterous-hand-joint-transmission-selection.md)：从整机关节模组延伸到手指毫米级减速结构（多级微型行星实测效率/背隙纠偏、微型谐波、摆线、蜗杆/丝杠与腱绳复合）
 
 ## 参考来源
 

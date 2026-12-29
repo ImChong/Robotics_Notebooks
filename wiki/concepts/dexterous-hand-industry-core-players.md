@@ -124,6 +124,7 @@ flowchart TD
 ## 关联页面
 
 - [灵巧手负载核心指标](./dexterous-hand-payload-core-metrics.md)
+- [灵巧手关节传动与微型减速结构选型](./dexterous-hand-joint-transmission-selection.md) — 细化减速与传动模块的路线对比、微型目录纠偏及复合趋势
 - [触觉感知](./tactile-sensing.md)
 - [力控基础](./force-control-basics.md)
 - [阻抗控制](./impedance-control.md)
