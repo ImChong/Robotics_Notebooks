@@ -5,9 +5,9 @@
 - **标题：** RoboDojo: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies
 - **作者：** Tianxing Chen、Yue Chen 等（MMLab@HKU、UC Berkeley、THU、PKU 等联合）
 - **类型：** paper / benchmark / manipulation / sim2real / evaluation
-- **原文：** <https://arxiv.org/abs/2607.04434>（2026-11 通过 arXiv PDF v3 获取全文，pdftotext 提取）
+- **原文：** <https://arxiv.org/abs/2607.04434>（2026-11 首读；2026-12-29 重取 arXiv PDF v3（46 页，2026-07-08，SHA256 e07c215f30169dde6a792c34b046b1f54818d09331763988732dcf9ead89a9d4））
 - **一句话说明：** 提出 42 仿真任务（五维）+ 18 真机任务（三本体）的统一评测，配 Isaac Sim 异构并行、RoboDojo-RealEval 云真机与 XPolicyLab 统一策略接口；30 个策略的冻结榜（2026-07-03）显示最强仿真平均成功率仅 8.80%、真机最强 12.8%，人类遥操 76.03% / 100%。
-- **核对范围：** 通读摘要、§1–§8 正文（含两张榜单、六条仿真 Finding、三条真机 Finding、效率与稳定性实验、Future Extensions）及附录 A（榜单治理与验证细则）、B（基准对比表）、C（真机稳定性）、D/E（训练数据与评测设置）、F（仿真平台）、G（RealEval 硬件）、H（XPolicyLab 接口与协议）、K（各策略训练配置）；附录 I/J 的逐任务说明（指令文本、数据来源）仅按任务列表浏览，未逐条核对；参考文献列表未逐条核对。
+- **核对范围：** 通读摘要、§1–§8 正文（含两张榜单、六条仿真 Finding、三条真机 Finding、效率与稳定性实验、Future Extensions）及附录 A（榜单治理与验证细则）、B（基准对比表）、C（真机稳定性）、D/E（训练数据与评测设置）、F（仿真平台）、G（RealEval 硬件）、H（XPolicyLab 接口与协议）、K（各策略训练配置）；本次逐项阅读附录 I/J 42 项仿真、18 项真机的任务文字及数据/使用划分，核对附录 K 模型设置；参考文献列表未逐篇查读其所引论文。
 - **通读：** 已完成
 
 ## 核心摘录（面向 wiki 补强）
@@ -22,3 +22,5 @@
 - **治理与验证：** 官方榜须经在线评测、仿真三 seed、真机三本体、隐藏布局校验（与公开布局成功率差异显著则判无效）、经 XPolicyLab 公开 checkpoint 与训推代码、公开评测视频；缺产物的结果只进独立的 closed-source 非官方轨道。
 - **XPolicyLab 协议：** Model 抽象含 update_obs / get_action / reset，并行时 update_obs_batch / get_action_batch；WebSocket + MessagePack；位姿统一为 [x,y,z,qw,qx,qy,qz]；真机 EE 目标用 Pink 转为可执行运动。
 - **论文自述的局限：** 真机只评了仿真榜的子集（10 策略）；真机策略仅训 1 个 seed；真机与仿真任务不一一对应；未来计划扩展灵巧手、人形全身、触觉、移动操作。
+
+> 论文原协议与 2026-07-03 冻结表不等于持续迭代的 Agent Track 规则；当前赛道入口和限制见 [官方规则 2026-12-29 核查](../sites/robodojo-agent-track-rule-2026-12-29.md)。

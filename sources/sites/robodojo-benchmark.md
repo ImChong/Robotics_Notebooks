@@ -14,7 +14,7 @@
 - **策略基建：** <https://github.com/XPolicyLab/XPolicyLab>（文档亦链 <https://xpolicylab.github.io>）
 - **运营主体：** AI MMLab Club（非营利基金会）；全球学术机构联合公益运行，**不接受商业公司治理 / 资助 / 算力赞助**（官网 README / protocol 声明）
 - **入库日期：** 2026-07-27
-- **一句话说明：** 通用机器人操纵 **仿真+真机统一评测** 官网：开放长期公益榜单与线上评测入口；官方 verified 上榜要求经官方评测管线、隐藏布局校验，并在分数公开前经 **XPolicyLab** 开源训推代码、评测 checkpoint、配置与复现说明，同时公布评测视频。
+- **一句话说明：** 通用机器人操纵 **仿真+真机统一评测** 官网：开放长期公益榜单与线上评测入口；官方 verified 上榜要求经官方评测管线、隐藏布局校验，并在分数公开前经 **XPolicyLab** 开源训推代码、评测 checkpoint、配置与复现说明，同时公布评测视频（2026-07 初始口径，现行规则见下方更新）。
 
 ## 开源核查（步骤 2.5，2026-07-27）
 
@@ -25,7 +25,9 @@
 | 真机评测 | **部分开放** | RoboDojo-RealEval：远程云评测 + 标准化硬件 / 场景复位 / 协议；官方榜单走云端管线与防作弊校验 |
 | 权重 | **按上榜规则强制开源** | Private 迭代可不公开；**verified leaderboard 公布阶段**须释放 evaluated checkpoint |
 
-## 长期公益评测 / 上榜规则（官网 Eval + Protocol，策展）
+## 长期公益评测 / 上榜规则（2026-07 历史口径）
+
+> 2026-12-29 更新：Agent Track 现为四维单 seed；公开材料与待认证规则已变更，详见 [Agent Track 最新规则与榜单快照](robodojo-agent-track-rule-2026-12-29.md)，下节旧规则仅为历史口径。
 
 治理与公正性要点（与用户公告一致，细节以 protocol 页为准）：
 
@@ -47,6 +49,7 @@
 | `/doc/` | Starlight 文档：安装、XPolicyLab、Quick Eval、42 sim / 18 real 任务 |
 | `/leaderboard` | 在线榜单 |
 | `/leaderboard/protocol` | 评测完整性与反刷榜协议 |
+| `/leaderboard/agent-rule` | Agent Track 九节专门规则 |
 | `/eval` | 上榜入口与规则说明 |
 | `/community` | 社区入口 |
 

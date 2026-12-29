@@ -2,7 +2,7 @@
 type: overview
 tags: [robot-use-agent, comparison, survey]
 status: complete
-updated: 2026-12-15
+updated: 2026-12-29
 summary: "按阶段和瓶颈映射 RUA 综述的 16 项工作，并把前史、演示、工具与评测入口接到独立节点。"
 original: ../../sources/blogs/embodied-rua-three-months-2026-12-15.md
 sources:
@@ -85,7 +85,10 @@ flowchart LR
 | 评测 | [Galbot Astra 评估](../entities/paper-galbot-astra-embodied-policies.md) |
 | 相关工具 | [ORA](../entities/ora-open-robot-use-agents.md) |
 | 安全 | [SafeHarness](../entities/paper-agentic-2609-20822.md) |
+| 评测 | [RUA Leaderboards：逐样本与实时分榜](../entities/rua-leaderboards.md) |
+| 评测 | [RUABench：四档动态操作时钟](../entities/paper-ruabench.md) |
 | 资源 | [Awesome Robot Use Agent](../entities/awesome-robot-use-agent.md) |
+| 资源 | [Awesome RUA Papers](../entities/awesome-rua-paper.md) |
 | 训练 | [verl](../entities/verl-vla.md) |
 | 训练 | [slime](../entities/slime-rl-training.md) |
 | 推理 | [LMCache](../entities/lmcache-kv-cache.md) |
