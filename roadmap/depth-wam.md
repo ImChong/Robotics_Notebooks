@@ -70,6 +70,7 @@ flowchart LR
 - 从 [Awesome-WAM](../wiki/concepts/world-action-models.md) / OpenMOSS 列表挑 3 篇，各用一句话归入 Cascaded 或 Joint
 
 ### 推荐读什么
+
 - [World Action Models（WAM）](../wiki/concepts/world-action-models.md) — 概念枢纽
 - [VLM / VLN / VLA / VLX / 世界模型分类学](../wiki/comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md)
 - [视频生成工作流 vs 交互式世界模型（技术边界）](../wiki/comparisons/video-generation-workflow-vs-interactive-world-models.md) — 区分训练期视频增扩工具链与推理/联合建模的交互式世界–动作模型
@@ -105,6 +106,8 @@ flowchart LR
 - 在纸上画出一条 Cascaded 管线的信息流：观测 → 未来表征 → IDM / 动作头 → 控制
 
 ### 推荐读什么
+
+- [SimDist：仿真蒸馏世界模型与快速真实适应](../wiki/entities/paper-simdist.md) — 将仿真专家及混合质量轨迹蒸馏到规划型潜世界模型，在真实数据上冻结表征奖励价值与策略先验，仅微调潜动力学。（规划型潜世界模型基座，不是直接联合生成动作与视频的 WAM。）
 - [DexWLA](../wiki/entities/paper-dexwla.md) — 训练期引入语言、视觉、触觉与三维世界监督，部署移除辅助预测头；关注动作推理与控制节拍。
 - [DualWM](../wiki/entities/paper-dualwm.md) — 同一网络先出特征供规划，按需继续生成视频；区分它与直接输出动作的 WAM。
 - [Pelican-Sim 2.0](../wiki/entities/paper-pelican-sim-2-0.md) — 区分可组合视觉条件的视频仿真与直接输出控制的策略。

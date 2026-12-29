@@ -2,7 +2,7 @@
 type: method
 tags: [control, mpc, optimization, locomotion, humanoid]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-29
 related:
   - ../comparisons/robot-control-eight-paradigms-taxonomy.md
   - ../overview/robot-control-paradigm-receding-horizon-ilc.md
@@ -326,6 +326,10 @@ print("apply control:", u.ravel())
 - 对模型质量敏感：特别是人形机器人接触切换和摩擦建模不准时，预测会漂
 - 约束设计很考经验：硬约束和软约束怎么取舍，直接决定求解器稳定性
 - 通常还要下层控制器配合：MPC 负责规划得漂亮，但最后还得靠 WBC / impedance / PD 把它落到关节上
+
+## 相关研究：仿真先验与真实适配
+
+- [SimDist：仿真蒸馏世界模型与快速真实适应](../entities/paper-simdist.md)：将仿真专家及混合质量轨迹蒸馏到规划型潜世界模型，在真实数据上冻结表征奖励价值与策略先验，仅微调潜动力学。
 
 ## 参考来源
 
