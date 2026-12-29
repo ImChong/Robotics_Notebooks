@@ -14,6 +14,7 @@ sources:
   - ../../sources/sites/hoi-world.md
 related:
   - ../methods/macrodata-egocentric-hand-action.md
+  - ../methods/uhas-unified-hand-action-space.md
   - ./dataset-hot3d.md
   - ./paper-sa-2603-13615-egohoi-egocentric-world-model-for-photorealistic.md
   - ../../roadmap/depth-contact-manipulation.md
@@ -102,6 +103,7 @@ flowchart TD
 ## 关联页面
 
 - [第一人称手部动作](../methods/macrodata-egocentric-hand-action.md)
+- [统一手动作空间 UHAS](../methods/uhas-unified-hand-action-space.md)：对照 MANO 几何与不同机器人手的重定向接口。
 - [HOT3D](dataset-hot3d.md)
 - [EgoHOI](paper-sa-2603-13615-egohoi-egocentric-world-model-for-photorealistic.md)
 - [接触操作路线](../../roadmap/depth-contact-manipulation.md)
