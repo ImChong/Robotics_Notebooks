@@ -188,6 +188,7 @@ flowchart LR
 - [DDR](../wiki/entities/ddr-direct-dynamics-retargeting.md) — 保持求解器一致，比较任务空间跟踪与关节空间跟踪。
 - [GMR](../wiki/methods/motion-retargeting-gmr.md)、[NMR](../wiki/methods/neural-motion-retargeting-nmr.md)、[ReActor](../wiki/methods/reactor-physics-aware-motion-retargeting.md) — 三条代表路线
 - [GMR vs NMR vs ReActor 选型对比](../wiki/comparisons/gmr-vs-nmr-vs-reactor.md) — 谱系主入口
+- [PhyRes](../wiki/entities/paper-phyres.md) — 冻结运动学先验和 WBT，学习上游参考命令预补偿；与离线几何优化、执行姿态蒸馏及底层阻抗适配区分。
 - [DynaRetarget / SBTO](../wiki/methods/dynaretarget-sbto-motion-retargeting.md) 与 [SPIDER](../wiki/methods/spider-physics-informed-dexterous-retargeting.md) — 物理感知扩展
 - [MotionSkill：单视频跨机体运动参考](../wiki/entities/paper-motionskill-cross-embodiment.md) — 区分共享参考与逐机体训练的低层策略。
 - [XRetarget](../wiki/entities/paper-xretarget.md) — 跨人形迁移连杆方向与足接触时序，不固定源落脚位置；离线运动学参考与 G1 跟踪部署分层。
