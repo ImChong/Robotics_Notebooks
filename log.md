@@ -683,6 +683,8 @@ op: ingest
 - 保留现有论文节点；61 页 v2 完整核读，补进新模型评分、时钟有效性、正式私有布局与 CUA 局部 TEST 的边界。
 - 73 个实际任务配置逐项核对、12 个 CPU 单测与三个时序 guard 测试通过，未跑 GPU 仿真；更新公开策略与数据许可。
 
+## [2026-12-29] ingest | sources/sites/roboscience-dodopod.md — 收录机科未来 EaaS 控制台及机器人技能创作入口；控制台访问受限，保留草稿
+
 ## [2026-12-29] ingest | sources/repos/awesome-robot-use-agent.md、awesome-rua-paper.md — 核对 RUA 三轴策展目录与 SQLite 资源索引，补充独立实体和学习入口
 
 ## [2026-12-29] ingest | RoboDojo Agent Track — 更新独立规则、四维榜单、单 seed 与冻结系统说明，核对最新 MIT 代码与官方论文 v3
