@@ -685,6 +685,22 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-29] ingest | AMCL 导航定位基础论文与 Nav2 Humble 实现
+
+- 通读 MCL 1999、KLD 2001 与 Robust Mixture-MCL 2001 CMU 作者预印本；固定 Humble 1.1.18 核对运行链、配置、KLD、恢复和 map→odom。区分 Rolling 参数、理论与实际实现，未执行整机。挂载导航 Stage 1。
+
+## [2026-12-29] ingest | 收录单卡 A800 LingBot-VLA 后训练诊断
+
+- 核对固定工程仓、配置、代码与公开度；复算输入/整步计时，区分 BF16 真实训练作者诊断和独立轻量 CPU 验证，保留修复后闭环未测边界。
+
+## [2026-12-29] ingest | 更新 InterHarness 正式论文与发布的数据
+
+- 复用既有实体，核对 arXiv v1、官网更新、HF 固定版本 CSV 全表和抽样 NPZ、公开回放代码；分辨论文生成总量与发布范围、接触/运动学检查及未做下游策略和真机验证。
+
+## [2026-12-29] ingest | sources/blogs/wechat_deepblue_lecun_jepa_10_papers_2026-12-29.md — 收录深蓝AI盘点的 LeCun 团队 2026 十篇 JEPA 代表论文：8 篇复用已有 3/3 实体，新建 Temporal Straightening（arXiv:2603.12231v3，MIT 已开源含 UPDATES.md 复现对照）与 PALM（arXiv:2612.27954v1，一阶增广拉格朗日多重打靶，官方代码待发布），挂载至 WAM 纵深路线 Stage 1
+
+## [2026-12-29] ingest | sources/blogs/wechat_bcihub_neural_engineering_ten_open_problems_2026-12-29.md — 收录郭亮教授在「脑机接口社区」发布的原创战略议题建议稿《神经工程领域十大开放问题》（非学界共识、无开源代码），新建 wiki/entities/neural-engineering-ten-open-problems.md 并与《不断演进的重大挑战》《神经科学前沿十问》双向互链
+
 ## [2026-12-29] ingest | 收录 PhyRes 面向控制器的预补偿重定向
 
 - arXiv v1 全文 8 页和项目页；50 Hz 命令、冻结跟踪器、MuJoCo 重锚定和自碰撞解耦。明确 7/7 单腿 Balance 1 与脱绳 Balance 2 失败边界；未见源码/权重。挂载重定向纵深 Stage 3。
