@@ -3,18 +3,20 @@ type: entity
 project_id: metamorphysics
 tags: [paper, robotics, manipulation]
 status: complete
-updated: 2026-12-20
+updated: 2026-12-29
 arxiv: "2612.29337"
 summary: "用同一物理引擎串联工位数字孪生、并行策略预演与 GPU 强化学习；可按训练阶段换接触抽象和求解器。"
 original: ../../sources/papers/paper-metamorphysics.md
 sources:
   - ../../sources/papers/paper-metamorphysics.md
   - ../../sources/repos/metamorphysics-pypi-0-1-27.md
+  - ../../sources/repos/mmp-sgs-uwlab.md
 related:
   - mujoco-warp.md
   - isaac-lab.md
   - newton-physics.md
   - ../methods/ppo.md
+  - ./paper-sgs-2610-12465.md
   - ../methods/sim2real-transfer-workflow.md
 ---
 
@@ -82,6 +84,40 @@ sequenceDiagram
     Demo-->>CLI: 输出计时和方块高度
 ```
 
+## MMP SGS UWLab：任务专用训练路径（2026-12-29）
+
+[官方实现](https://github.com/metamorphysics/mmp_sgs_uwlab) 已公开训练、物理核、原环境评测和 checkpoint，不是原 Metamorphysics 论文完整引擎发布。UR7e M16 螺母旋入任务以原 UWLab 6caedf0 为验收裁判，专用 GPU 核、PPO、状态库及示范共同改变训练效率。
+
+| 同一原环境 2048 回合 | 训练时长 | mean actions | 训练噪声 |
+|---|---|---:|---:|
+| 发布专家 | 4×L40S 124h（原曲线） | 93.0% | 94.0% |
+| 移植 seed 5 | 1×RTX5090 18.7min | 90.6% | 93.3% |
+| 移植前四阶段 | 11.7min | 89.5% | 93.3% |
+
+约400倍时长不是纯引擎加速；同 RTX5090 原整环 10–12k 与移植平均 0.8M env steps/s（约70倍）；16.8B→0.90B 样本亦因示范/课程变化。原先 32768 reset states 已被收集，另有脚本示范。五阶段一次完整 seed；末阶段共享 GPU、提升小于作者约±1.3pp 的误差。两者仍有碰撞和接触差异；全部为仿真报告。
+
+```mermaid
+sequenceDiagram
+    participant R as recipe.sh
+    participant B as bridge
+    participant T as build/train
+    participant E as Environment and CUDA world
+    participant S as score_original.sh
+    participant U as UWLab evaluation
+    R->>B: reset bank to training states
+    loop physics curriculum 5 stages
+        R->>T: run.sh and previous checkpoint
+        T->>E: PPO action and advance physics
+        E-->>T: observation reward and done
+        T-->>R: checkpoint
+    end
+    S->>S: export_policy.py to NPZ
+    S->>U: evaluate_policy.py original environment
+    U-->>S: fixed seed success by family
+```
+
+原代码 `export_policy.py` 的 frame_matrix / scene_points 两套网格合成位姿 CPU 核验精度约 4e-15；未运行 GPU 或机器人。完整实验、时序、源码-权重-许可和作者证据边界见[归档](../../sources/repos/mmp-sgs-uwlab.md)。
+
 ## 结论
 
 MMP 同时处理场景孪生和训练吞吐。
@@ -113,5 +149,7 @@ MMP 同时处理场景孪生和训练吞吐。
 - [PyPI 0.1.27 软件预览核对记录](../../sources/repos/metamorphysics-pypi-0-1-27.md)
 
 ## 关联页面
+
+- [SGS](./paper-sgs-2610-12465.md)：原始 reset 采样任务与本次优化的验收口径。
 
 - [纵深路线](../../roadmap/depth-real2sim.md)
