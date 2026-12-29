@@ -117,6 +117,7 @@ flowchart LR
 
 - [CMU 11-768 AI Agents](../wiki/entities/cmu-11768-ai-agents.md) 与 [Assignment 1](../wiki/entities/cmu-11768-assignment-1-harness.md) — 数字 Agent 的 ReAct、工具契约、上下文压缩教学；迁移到物理技能时补独立实时保护。
 
+- [Omni-Agent](../wiki/entities/paper-omni-agent.md) — 通用文件感知、单位与时间基准核验、独立解题轨迹和分歧重测；用于离线机器人数据诊断，不是实时控制环。
 - [Brainμ-MCP](../wiki/entities/brainmu-mcp.md) — 跨领域结构化工具接口实例，核对工具过滤、文件权限、试次对齐和实际验证；不属于机器人控制策略。
 - [足式机器人未来十年：使命就绪综述](../wiki/entities/paper-legged-robots-mission-readiness.md) — 任务技能接口、预算与约束下传以及可行性/证据上报，明确使命级恢复与技能级成功的区别。
 - [Small drones 同刊观点](../wiki/entities/paper-small-drones-embodied-autonomy.md) — 从单项技能到民用任务能力的证据、资源与责任约束。
