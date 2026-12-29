@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, VLA, object-memory, loco-manipulation, keyframe-memory, mbzuai]
 status: complete
-updated: 2026-10-29
+updated: 2026-12-29
 original:
   - ../../sources/papers/wholebodymem_arxiv_2610_31166.md
 project_id: wholebodymem-prehistory-memory-humanoid-loco-manipulation
@@ -130,5 +130,6 @@ HuMeGo 包含六项仿真和六项真实 Unitree G1 任务。论文摘要报告�
 
 ## 推荐继续阅读
 
+- [MemSeek](./paper-memseek.md)：对照显式地图目标与门控记忆专家直接控制身体/视线的流匹配速度，区别于关键帧记忆；当前定量初步。
 - [arXiv:2610.31166](https://arxiv.org/abs/2610.31166)
 - [WholeBodyMem 项目主页](https://memory-before-goal.github.io/)
