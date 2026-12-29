@@ -141,6 +141,8 @@ flowchart LR
 
 - [Hi-H2H](../wiki/entities/paper-hi-h2h.md) — 把同步人类全身运动和第一视角视频用作中期训练，比较不同动作监督空间及真机示教成本。
 
+- [InterHarness](../wiki/entities/interharness.md) — 目标机体技能组合与视觉 critique 转为可执行质量门控；公开回放子集并非完整动力学数据。
+
 - [HuScale：用物体关键点扩增移动操作数据](../wiki/entities/paper-huscale.md) — 以可复用原子技能生成全身参考，再用闭环跟踪器采样成功示教；与直接用人体动作训练区分。
 
 - [ReEnact](../wiki/entities/paper-reenact.md) — 先提取视频任务语义，再面向 G1 合成经仿真验收的示范；区分闭环模拟与真机。
