@@ -51,3 +51,7 @@ CPU 核验：运行原 rank_layout 和 size_collision_buffers 的四组断言（
 
 - [SGS 论文](../papers/sgs_arxiv_2610_12465.md)
 - [OmniReset 论文](../papers/omnireset_arxiv_2603_15789.md)
+
+## 独立移植（2026-12-29）
+
+[Metamorphysics MMP SGS UWLab](mmp-sgs-uwlab.md) 使用原 UWLab 6caedf0 作螺母任务验收裁判，而训练在独立 CUDA 程序；不是 UWLab 2.1.2 本体版本自身提速或六任务普遍结果。
