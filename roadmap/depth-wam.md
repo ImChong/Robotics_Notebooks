@@ -129,6 +129,8 @@ flowchart LR
 - [Doppel：渲染机器人再预测未来](../wiki/entities/paper-doppel.md) — Stage 1 世界侧对照：输入相机对齐渲染与配置轨迹，输出视频而非动作；先核对外参方向，再分开读整帧、运动物体区和策略闭环指标。
 - [V-JEPA 2.1](../wiki/entities/paper-sa-2603-14482-v-jepa-2-1-unlocking-dense-features-in-video-sel.md) — dense context loss、深层监督和图像/视频 tokenizer；固定 CEM 预算考察几何感知对控制的净贡献。
 - [LeWorldModel（LeWM）](../wiki/entities/paper-lewm.md) — 用 SIGReg 稳定端到端潜动力学的训练，用 CEM 搜索动作序列。比较规划速度时对齐模型与求解预算。
+- [Temporal Straightening](../wiki/entities/paper-temporal-straightening.md) — 在 JEPA 世界模型训练时加局部潜轨迹曲率正则，改善欧氏距离对测地线距离的近似及梯度规划条件数（MIT 已开源，含 `UPDATES.md` 复现对照）。
+- [PALM（潜空间多重打靶规划）](../wiki/entities/paper-palm-multiple-shooting-wm.md) — 面向高维学习潜动力学的一阶增广拉格朗日多重打靶规划器，缓解单次打靶误差累积与局部极小（与表征拉直正交；截至 2026-12-29 官方代码待发布）。
 - [LG-DKGP](../wiki/entities/paper-lg-dkgp.md) — 与 LeWM 的潜空间规划对照，学习连续动作提议先验来辅助搜索。
 - [JEPA4R：单深度点云 4D 潜空间规划](../wiki/entities/paper-jepa4r-2611-19771.md) — 以公制点云和 action-conditioned JEPA 预测构建空间世界模型；训练/规划使用几何潜状态，不等于视频生成式 Joint WAM。
 - [反事实世界模型](../wiki/entities/paper-counterfactual-wm-2611-24778.md) — 从已观测的后继搬运同一事件的扰动残差，区分事后反事实与未来滚动规划。

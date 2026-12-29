@@ -3,7 +3,7 @@ type: entity
 project_id: le-world-model
 tags: [paper, jepa, world-models, latent-dynamics, planning, mila, nyu, brown, samsung, ami-labs]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-29
 arxiv: "2603.19312"
 venue: "arXiv 2026"
 code: https://github.com/lucas-maes/le-wm
@@ -192,6 +192,8 @@ sequenceDiagram
 - [AD-E2E-JEPA](./paper-ad-e2e-jepa.md) — 自动驾驶目标条件规划：冻结 DINOv3 并以 SIGReg projector 压缩 patch 表征，与 LeWM 像素端到端路线互补。
 - [MotionJEPA](./paper-motionjepa.md) — DISReg 防时间坍塌与 distractor 规划
 - [Traj-LeWM](./paper-traj-lewm.md) — 潜轨迹代价扩展
+- [Temporal Straightening](./paper-temporal-straightening.md) — 潜轨迹曲率正则改善欧氏距离代理与梯度规划条件数（ICML 2026，MIT 已开源）
+- [PALM（潜空间多重打靶规划）](./paper-palm-multiple-shooting-wm.md) — 一阶增广拉格朗日多重打靶规划器，与模型侧表征拉直正交（官方代码待发布）
 - [State–Readout Decoupling](./paper-state-readout-decoupling.md) — rollout 解耦
 - [CausalVAE WM Plug-in](./paper-causalvae-world-models.md) — 同组因果动力学线
 - [LeJEPA](./paper-lejepa.md) — SIGReg 出处：随机 1D 投影 + Epps–Pulley 特征函数检验，时间/内存对维数与 batch 近似线性；原文只做图像 SSL，无动作条件或机器人闭环评测（arXiv:2511.08544）
