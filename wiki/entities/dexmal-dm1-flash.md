@@ -3,11 +3,12 @@ type: entity
 project_id: dexmal-dm1-flash
 project: https://www.dexmal.com/blog/dm1-flash
 code: https://github.com/dexmal/opendm
+weights: https://huggingface.co/Dexmal/DM1-Flash
 code_scope: DM1-Flash release documentation and inference API; DM0.5 uses separate implementation and checkpoint
 project_distinction: DM1-Flash is the new 5B model, not DM0.5
 tags: [vla, dexmal, flow-matching, manipulation, foundation-model]
 status: complete
-updated: 2026-12-28
+updated: 2026-12-29
 summary: "5B 具身模型把视觉推理与连续控制统一在一个策略内，采用跨本体 TCP 表示与专家纠正在线学习。"
 original: ../../sources/papers/dexmal-dm1-flash-report.md
 sources:
@@ -100,7 +101,14 @@ sequenceDiagram
   S-->>C: actions 与可选 thinking/answer
 ```
 
-公开客户端实测四项离线编码/校准验证通过，未连接服务端或驱动机器人。官方 README 指定 Docker runtime-0.1.0、CUDA12.8 兼容驱动及 4090/RTX PRO6000/H100，示例验证 4090，H100 此 release 仅 GPU 检测。Dexinf Rust/CUDA 仓当前 404，不能声称已通读实现。模型单 safetensors 21.598 GB，未验证 8GB GPU 可运行；SFT recipe 尚未公开。
+公开客户端实测四项离线编码/校准验证通过，未连接服务端或驱动机器人。首版 README 指定 Docker runtime-0.1.0、CUDA12.8 兼容驱动及 4090/RTX PRO6000/H100，示例验证 4090，H100 此 release 仅 GPU 检测。Dexinf Rust/CUDA 仓当前 404，不能声称已通读实现。模型单 safetensors 21.598 GB，未验证 8GB GPU 可运行；SFT recipe 尚未公开。
+
+### 12 月 28 日晚发布的第二条推理路径（12 月 29 日核对）
+
+基础 HF revision [24a21c8](https://huggingface.co/Dexmal/DM1-Flash/tree/24a21c80013804ff6ea03bf0ffcb58ac13561721) 新增实验性 vLLM-Omni OpenPI WebSocket 服务说明，Dexinf 镜像升级 runtime-0.1.1。旧、新 revision 的模型 LFS 指针、infer.py、config.json、norm_stats.json、generation_config.json 逐字节一致；README 变化，不是新训练权重。
+
+- vLLM-Omni 单 GPU TP=1，CUDA 13.0 兼容驱动；Hopper SM90 有专用优化，其他 GPU 回退 BF16，未测 RTX3070。仅支持单观测 PiperX 双臂，三路同步 480×640 RGB、14维状态与指令；可选 seed、enable_cot（默认 False），输出 float32 50×14 绝对 TCP（米、弧度、夹爪米）。OpenPI WebSocket 仅返回动作，不含关节输出、历史帧、批处理或其他本体 profile；无碰撞检查与跟踪控制。
+- 官方文档给出镜像 digest 与健康检查，尚未启动容器或运行推理。与 Dexinf HTTP 客户端是不同的服务契约，不宜混用。
 
 ## 局限与风险
 

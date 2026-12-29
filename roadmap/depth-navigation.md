@@ -111,6 +111,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [AdaFF-SLAM](../wiki/entities/paper-adaff-slam.md)：稀疏定位、低频稠密映射与在线 LoRA 适配异步预算。
+
 - [HyViGS-SLAM](../wiki/entities/paper-hyvigs-slam.md) — Stage 1 异步经典 VIO 与 GFM/3DGS 建图，对照定位 FPS 与地图排空时间。
 - [SLAM-All-In-One](../wiki/entities/slam-all-in-one-zhouyong1234.md) — 中文笔记、省时定位源码；各子项目的构建和许可分别检查。
 - [USB-LiDAR-VL53L9](../wiki/entities/usb-lidar-vl53l9.md) — 传感输入工程例：可追溯面阵深度、USB 帧与投影预览，不是定位或建图算法。

@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, simulation, integration]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-29
 summary: "将机器人模型、控制接口、场景和仿真器组合为可运行的验证环境。"
 sources:
   - ../../sources/blogs/wechat_realxiaoze_robot_simulation_stack_2026-09-20.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/platform-method-robot-simulation-integration.md
 related:
+  - ../entities/dronelab.md
   - ../entities/mora-world.md
   - ../entities/paper-litchi-world.md
   - ../concepts/robot-simulation-three-layers.md
@@ -77,6 +78,8 @@ flowchart LR
 - [Sim2Real 工作流](sim2real-transfer-workflow.md)
 
 - [EAI-Lab：具身智能教学仿真实验室](../entities/eai-lab.md)：MuJoCo 与 Godot/FastAPI 分层及仿真控制、示教、训练、回放可核验接口。
+
+- [dronelab](../entities/dronelab.md)：民用仿真工作台，日志结果不等于实机闭环。
 
 ## 参考来源
 

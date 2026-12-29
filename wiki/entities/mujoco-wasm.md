@@ -41,7 +41,7 @@ summary: "MuJoCo WASM 指 DeepMind 官方 @mujoco/mujoco JavaScript/WebAssembly 
 ## 为什么重要
 
 - **零安装传播**：研究者可把 MJCF 场景、策略回放、交互施力演示直接嵌入 **论文项目页** 或课程页面，降低复现门槛。
-- **Sim2Sim / 部署前验**：与 [ONNX Runtime Web](./onnxruntime.md) 组合，可在浏览器跑 **obs → policy → ctrl → mj_step** 闭环（见 [BotLab MotionCanvas](./botlab-motioncanvas.md)、[RL Sim2Sim 在线演示](https://imchong.github.io/RL_Sim2Sim_Demo_Website/index.html)）。
+- **Sim2Sim / 部署前验**：与 [ONNX Runtime Web](./onnxruntime.md) 组合，可在浏览器跑 **obs → policy → ctrl → mj_step** 闭环（见 [BotLab MotionCanvas](./botlab-motioncanvas.md)、[RL Sim2Sim 在线演示](https://imchong.github.io/Robot_Learning_Sim2Sim_Online/)）。
 - **与原生 MuJoCo 对齐**：npm 版本号 **跟随 MuJoCo 发行版**，便于与桌面 `pip install mujoco` 对照调试。
 
 ## 核心原理与结构

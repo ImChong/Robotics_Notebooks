@@ -2,13 +2,15 @@
 type: method
 tags: [3d, vision, reconstruction]
 status: complete
-updated: 2026-12-28
+updated: 2026-12-29
 summary: "从图像、视频或深度观测恢复可用于测量、渲染或仿真的三维场景表示。"
 sources:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 original:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 related:
+  - ../entities/paper-adaff-slam.md
+  - ../entities/paper-sift4d.md
   - ../entities/paper-dgsfm.md
   - ../entities/paper-r2-registration.md
   - ../entities/paper-worldverse.md
@@ -77,6 +79,9 @@ flowchart LR
 镜面、透明、弱纹理和运动物体挑战同视角一致性；可注册相机、低重投影误差和视觉清晰不是几何完整性保证。仿真还需要材质、质量和接触属性。
 
 ## 关联页面
+
+- [AdaFF-SLAM](../entities/paper-adaff-slam.md)：稀疏几何监督在线适配 VGGT。
+- [SIFT-4D](../entities/paper-sift4d.md)：真实视频运动监督选择及动态数据权重。
 
 - [DGSfM](../entities/paper-dgsfm.md)：深度引导的全局 SfM，联合尺度平均、视图图过滤与几何优化；共用重建尺度不代表绝对米制准确。
 

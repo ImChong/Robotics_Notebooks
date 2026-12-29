@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
 related:
+  - ../entities/paper-obs2act.md
   - ../entities/paper-miniskydive.md
   - ../entities/article-nadella-golden-age-for-the-living.md
   - ../entities/paper-bbm-brain-body-models.md
@@ -93,6 +94,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 可行性分数不是安全证明，规划器或调度器也不能替代实时控制与独立保护。SayCan 官方公开的是桌面仿真示例，不能当成论文中的移动操作真机栈原样复现；Nav2 文档的恢复示例也不等同于任意机器人都可安全执行的策略。本页是跨例子的编排方法，不是独立发布的软件。
 
 ## 关联页面
+
+- [Obs2Act](../entities/paper-obs2act.md)：结构化证据与工具进化的实例。
 
 - [Nadella：A Golden Age for the Living](../entities/article-nadella-golden-age-for-the-living.md)：能力增益不自动扩大权限，外部控制、可审查记录与实际效用是独立验收项。
 

@@ -265,6 +265,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [Obs2Act](../wiki/entities/paper-obs2act.md)：逐子任务记录追溯上游策略和局部感知工具缺陷，三轮冻结验证。
+
 - [RUA-Forget](../wiki/entities/paper-rua-forget.md) — 动作中检测失抓和选择性遗忘的反事实审计。
 - [GroundedRUA](../wiki/entities/paper-groundedrua.md) — 局部几何、可行性预检、动作偏差诊断与进度连续性。
 

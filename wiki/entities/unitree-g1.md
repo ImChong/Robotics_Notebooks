@@ -268,7 +268,7 @@ sequenceDiagram
 
 - [G1 官方发布时间与版本边界](../../sources/sites/unitree-g1-official.md)
 
-- [RL Sim2Sim 在线演示：G1 AMP Walk/Run/Getup](https://imchong.github.io/RL_Sim2Sim_Demo_Website/index.html)
+- [RL Sim2Sim 在线演示：G1 AMP Walk/Run/Getup](https://imchong.github.io/Robot_Learning_Sim2Sim_Online/)
 - Unitree G1 官方规格书。
 - [sources/papers/exoactor.md](../../sources/papers/exoactor.md) — ExoActor 在 G1 上的端到端实现。
 - [sources/papers/roboreact_arxiv_2608_03387.md](../../sources/papers/roboreact_arxiv_2608_03387.md) — RoboReact：G1 生成视频蒸馏全身操作（arXiv:2608.03387）。
