@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, assembly, reinforcement-learning, sparse-reward, isaac-lab, franka, nvidia, uw]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-29
 arxiv: "2610.13354"
 project_id: alphanist
 project: https://alpha-nist.github.io/
@@ -18,7 +18,8 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_34_papers_spatial_grounding_2026-10-12.md
   - ../../sources/papers/alphanist_arxiv_2610_13354.md
   - ../../sources/sites/alphanist-project.md
-summary: "AlphaNIST（arXiv:2610.13354，NVIDIA/UW）：仅二元成功奖励，Isaac Lab 中单一 Franka 策略（64K 环境、410 GPU 小时）训练成功率 98.2% 覆盖 NIST 20 类装配，10 对连续装配 84%；纯仿真，代码待发布。"
+  - ../../sources/repos/alphanist-isaaclab-v31.md
+summary: "AlphaNIST（arXiv:2610.13354，NVIDIA/UW）：仅二元成功奖励，Isaac Lab 中单一 Franka 策略（64K 环境、410 GPU 小时）训练成功率 98.2% 覆盖 NIST 20 类装配，10 对连续装配 84%；纯仿真，Isaac Lab 3.1 已提供可训练任务实现。"
 original: ../../sources/papers/last500-20261212-0111-paper-alphanist.md
 ---
 
@@ -70,7 +71,23 @@ flowchart LR
 
 ## 源码运行时序图
 
-不适用：论文称代码在评审修订期后发布，项目页与 arXiv 页均无仓库链接，截至 2026-10-12 未发布。
+2026-12-29 静态核查 [Isaac Lab 3.1 NIST contrib](https://github.com/isaac-sim/IsaacLab/tree/ea68a5be7af4e4bc6d8f9d8d24f51c2a189af278/source/isaaclab_tasks/isaaclab_tasks/contrib/nist)（BSD-3-Clause），其中注册 `IsaacContrib-NIST-Franka`，可按 `uv run isaaclab train --rl_library rsl_rl --task IsaacContrib-NIST-Franka` 进入训练。流程为官方 config/`__init__.py` 注册 NISTEnv 和 NISTPPORunnerCfg。
+
+```mermaid
+sequenceDiagram
+    participant T as Isaac Lab 训练入口
+    participant E as NISTEnv
+    participant R as variant reset accumulator
+    participant P as RSL-RL PPO
+    T->>E: 根据 Gym 注册初始化配置
+    E->>R: 采样装配变体与重置状态
+    E-->>P: policy 与 perception 观测
+    P->>E: 七关节相对目标与二值夹爪动作
+    E-->>P: 成功奖励与惩罚以及终止信号
+    P->>P: 32步采样后PPO更新
+```
+
+这是工程发行版的单组件任务入口，不等于论文中全部训练配方/十件多对装配策略和 checkpoint 已开源。源码默认 14 s episode、仿真 dt=.01 s、decimation=4、Newton MJWarp 8 substeps；成功函数为 0/1、配置权重 25，与论文叙述的 15 s 与 +1 奖励不能混为一谈。未执行 GPU 仿真训练。
 
 ## 工程实践
 
@@ -111,7 +128,7 @@ flowchart LR
 
 ## 局限与风险
 
-- **开源状态：** 截至 2026-10-12 代码未发布（论文称评审修订期后发布）。
+- **开放状态：** Isaac Lab v3.1.0 已收录适配自 AlphaNIST 的 NIST 训练环境；网页演示入口也已提供，但未核实权重、十对装配训练与论文完整复现资产均已发布。
 - 全部为仿真训练成功率，真机鲁棒性未证明；仿真训练未描述域随机化。
 - 算力门槛高（410 GPU 小时、最多 256K 环境）。
 - 10 对策略是最大的多对结果，20 件全装配留作未来。
@@ -139,5 +156,7 @@ flowchart LR
 ## 推荐继续阅读
 
 - [AlphaNIST 项目页](https://alpha-nist.github.io/)
+- [官方发行源码核查](../../sources/repos/alphanist-isaaclab-v31.md)
+- [Isaac Lab Web Demos：AlphaNIST](https://isaac-sim.github.io/IsaacLab-Web-Demos/?demo=alphanist)
 - [arXiv HTML 全文](https://arxiv.org/html/2610.13354v1)
 - [NIST Assembly Task Board](https://www.nist.gov/el/intelligent-systems-division-73500/robotic-grasping-and-manipulation-assembly)
