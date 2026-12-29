@@ -12,6 +12,7 @@ sources:
   - ../../sources/papers/adaff-slam-arxiv-2612-41073.md
 related:
   - ../methods/visual-3d-reconstruction.md
+  - ../methods/robot-state-estimation-workflow.md
   - ./paper-vggt-visual-geometry-grounded-transformer.md
   - ./paper-lingbot-map-v2.md
   - ../../roadmap/depth-navigation.md
@@ -99,6 +100,7 @@ flowchart TD
 ## 关联页面
 
 - [视觉3D重建](../methods/visual-3d-reconstruction.md)
+- [机器人状态估计工作流](../methods/robot-state-estimation-workflow.md)：区分高频位姿与异步稠密地图。
 - [VGGT](paper-vggt-visual-geometry-grounded-transformer.md)
 - [LingBot-Map 2.0](paper-lingbot-map-v2.md)
 - [导航路线](../../roadmap/depth-navigation.md)
