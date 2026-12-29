@@ -650,6 +650,8 @@ op: ingest
 - 意图：关联本次提交的作者 X 发布帖与同文 Article，复核 Substack 原文及作者公司、研究地图，不重复创建实体。
 - 关键页：[七类触觉传感路线](../wiki/entities/article-padilla-paxton-tactile-sensing-landscape.md)；[原文归档](../sources/blogs/padilla-paxton-tactile-sensing-landscape.md)。
 
+## [2026-12-29] query | 写回机器人 Skill 概念页：用启动条件、执行策略、终止规则和可观测效果解释技能交接，并关联分层强化学习与 Agent Skills 封装
+
 ## [2026-12-29] ingest | sources/papers/robotdlss-arxiv-2612-14021.md — 收录 RobotDLSS 参考条件渲染，区分论文与蒸馏速度协议、可访问资源与许可边界。
 
 ## [2026-12-29] ingest | sources/papers/location-words-vla-arxiv-2612-23524.md — 收录夹爪相对位置词和无抓取运动数据修复 VLA 空间捷径；原文14页及附录 A–F 已核对，暂无本文可确认的公开实现。
