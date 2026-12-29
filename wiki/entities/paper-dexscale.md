@@ -7,7 +7,7 @@ code: https://github.com/NVlabs/DexScale
 repository_owner: NVlabs
 tags: [paper, repo, nvidia, reinforcement-learning, distributed-training, humanoid]
 status: complete
-updated: 2026-12-17
+updated: 2026-12-29
 summary: "把强化学习的仿真采样、GPU 经验缓存和学习器拆分为各自可编辑和扩缩容的组件。"
 original:
   - ../../sources/papers/dexscale_arxiv_2612_04162.md
@@ -86,6 +86,9 @@ sequenceDiagram
 
 
 ## 工程实践
+
+**Release 1.1.0（2026-12-29 复查）：** [官方发布提交](https://github.com/NVlabs/DexScale/commit/bc8a6354251dc6b0c7f217c08277862394fde756) 更新为 Isaac Lab v3.1.0 / Isaac Sim 6.3.0.0 / DexRL 1.1.0，Linux x86_64、Python 3.12、NVIDIA 驱动 ≥580.65.06。先安装锁定模拟器栈（uv sync --frozen --inexact），再以 editable 方式安装 DexRL/DexScale 并应用 stage-reuse patch，此后避免在 Lab checkout 重新 uv sync/run 覆盖补丁。Recorder Rerun 服务器生命周期由 Isaac Lab 管理，stage reuse 保留 visualizer、完整 teardown 关闭服务器，pool worker 崩溃时清理同进程组残留子进程；新增测试针对 recording identity 和 worker 子进程清理。参见 [1.1.0 发布源码归档](../../sources/repos/dexscale-v1.md)。上述为静态源码和文档核对，并非新的性能实测，原论文 v2 数字保持不变。
+
 
 每条实验记录保存场景、奖励、策略版本和检查点亲缘。调整前先列出允许保留的状态；检查某个任务是否被“更快的采集器”主导，以及无探索噪声的独立评测是否仍稳定。不要将跨版本奖励的混合缓冲当成来自同一目标函数。
 
