@@ -2,13 +2,14 @@
 type: method
 tags: [3d, vision, reconstruction]
 status: complete
-updated: 2026-12-28
+updated: 2026-12-29
 summary: "从图像、视频或深度观测恢复可用于测量、渲染或仿真的三维场景表示。"
 sources:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 original:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 related:
+  - ../entities/paper-uspace.md
   - ../entities/paper-dgsfm.md
   - ../entities/paper-r2-registration.md
   - ../entities/paper-worldverse.md
@@ -138,6 +139,8 @@ flowchart LR
 - [LatentSurflo](../entities/paper-latentsurflo.md)：生成共享场景假设后采样表面点与网格，区分遮挡补全、可见几何和米制碰撞真值。
 
 - [HyViGS-SLAM](../entities/paper-hyvigs-slam.md)：由 VIO 提供米制位姿和尺度，异步优化批量 Gaussian 地图。
+
+- [Uspace](../entities/paper-uspace.md)：统一因果流式几何输出与空间问答；注意尺度、时延和控制验证不同。
 
 ## 参考来源
 
