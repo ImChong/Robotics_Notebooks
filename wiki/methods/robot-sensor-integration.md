@@ -59,6 +59,10 @@ flowchart LR
 
 ## 关联页面
 
+- [BCI2000](../entities/paper-bci2000-schalk-2004.md)：脑电采集块、事件时钟、信号处理与应用反馈。
+- [EEG感觉运动BCI跨人/跨会话变异](../entities/paper-eeg-smr-variability-saha-2020.md)：区分受试者、会话与设备的分布漂移。
+- [BCI Competition IV](../entities/paper-bci-competition-iv-tangermann-2012.md)：逐时因果解码与分离测试标签，不混用离线指标和闭环能力。
+
 - [RevoHuman](../entities/brainco-revohuman.md) 与 [CoMaR](../entities/paper-comar.md)：带独立触觉采样时间、动态追踪延迟和名义 taxel 坐标的多模态校验案例。
 - [NVIDIA Aerial ISAC SDK](../entities/nvidia-aerial-isac-sdk.md)：把蜂窝参考信号转成辅助环境观测，分开核对仿真、离线数据和基站实时实验。
 
