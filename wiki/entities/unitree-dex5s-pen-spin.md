@@ -5,7 +5,7 @@ code: https://github.com/unitreerobotics/unitree_dex5s_pen_spin
 repository_owner: unitreerobotics
 tags: [repo, unitree, dexterous-hand, manipulation, reinforcement-learning, teleoperation]
 status: complete
-updated: 2026-12-28
+updated: 2026-12-29
 summary: "22 自由度 Dex5-S 以 SuperMimic 式可微世界模型预测运动与手笔接触，训练仿真转笔策略；公开训练、评测与 checkpoint，真机部署代码尚未发布。"
 original:
   - ../../sources/repos/unitree-dex5s-pen-spin.md
@@ -105,4 +105,5 @@ sequenceDiagram
 
 ## 推荐继续阅读
 
+- [独立 365 字节接落笔与自由转笔实验](./beating-neural-nets-with-code.md)：不同仿真目标（随机落笔、一次观察、60 s 有效净圈），不是官方 motion tracking 基准。
 - [部署前 Sim2Real 验证](../concepts/sim2real.md)
