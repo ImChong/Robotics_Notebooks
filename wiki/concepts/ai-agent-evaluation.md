@@ -7,7 +7,7 @@ tags:
   - software-engineering
   - anthropic
 status: complete
-updated: 2026-12-25
+updated: 2026-12-30
 related:
   - ../entities/paper-osworld-v2.md
   - ../entities/anthropic-fde-agent-playbook.md
@@ -209,6 +209,8 @@ Agent 评测的底层逻辑（出自 Anthropic 工程博文通读）：被评对
 - 本页的机器人迁移（仿真、真机 autoresearch）为本库推断，原文并未讨论机器人场景。
 
 ## 关联页面
+
+- [SimMarketBench](../entities/simmarketbench.md) — 共享种子、冻结策略、延迟反馈和终期清算；区分软件市场仿真与物理评测。
 
 - [Anthropic FDE 智能体交付手册](../entities/anthropic-fde-agent-playbook.md) — 把评测接到生产影子运行和上线签署，区分测试集通过与业务批准。
 
