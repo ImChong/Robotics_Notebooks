@@ -163,6 +163,7 @@ flowchart LR
 - [TeleDexter](./paper-teledexter.md) — 仿真 RL 手-物协同追踪控制器
 - [Dataset as Policy (DaP)](./paper-dataset-as-policy.md) — 复用公开触觉示范片段的智能体灵巧操作路线
 - [机器人使用智能体（RUA）](../concepts/robot-use-agent.md) — 高层智能体与底层执行接口的分工概念
+- [Skill（机器人技能）](../concepts/skill.md) — 说明语义技能标签如何与控制器输入及物理结果衔接。
 - [接触丰富操作](../concepts/contact-rich-manipulation.md) — 接触阶段误差敏感的物理背景
 - [手内重定向](../methods/in-hand-reorientation.md) · [机器人操作](../tasks/manipulation.md)
 - [接触丰富操作纵深](../../roadmap/depth-contact-manipulation.md) · [智能体机器人纵深](../../roadmap/depth-agentic-robotics.md)

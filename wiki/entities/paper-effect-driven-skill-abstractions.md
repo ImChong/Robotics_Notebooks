@@ -90,6 +90,7 @@ flowchart LR
 
 ## 关联页面
 
+- [Skill（机器人技能）](../concepts/skill.md) — 将技能码、底层策略和可观测状态效果对应起来。
 - [方法背景](../methods/hierarchical-reinforcement-learning.md)
 - [相关任务](../tasks/manipulation.md)
 - [学习路线 Stage 4](../../roadmap/depth-imitation-learning.md)
