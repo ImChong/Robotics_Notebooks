@@ -237,7 +237,7 @@ flowchart LR
 - [instantACP](../wiki/entities/instantacp.md) — 地形扫描 → 接触规划 → 条件全身跟踪；用参考与预测接触的独立评估理解分层接口。
 - [S-BFM（arXiv:2611.27552）](../wiki/entities/paper-s-bfm.md) — Stage 4 稀疏时空目标接口：指定姿态、世界位置、朝向和到达时间，由低层生成过渡；高层 VLA/WAM 集成尚待验证。
 - [ILA：接口级柔顺适配器](../wiki/entities/paper-ila-interface-level-adapter.md) — 在已有冻结 WBT 策略前修正上肢参考运动；与微调/内部特征适配形成接口层对照（MT、MimicLite、Sonic 三种 tracker 验证）。
-- [ECHO：上下文行为基础模型（arXiv:2611.25778）](../wiki/entities/paper-echo-bfm.md) — 冻结通用 ECHO-PRE，用状态—动作历史编码物性，再用残差策略适配负载与动力学；无需推理时梯度更新。
+- [ECHO：上下文行为基础模型（arXiv:2611.25778）](../wiki/entities/paper-echo-bfm.md) — 冻结通用 ECHO-PRE，用状态—动作历史编码物性，再用残差策略适配负载与动力学；无需推理时梯度更新。训练与 G1 CPU ONNX 部署已开放（PRE / CRA-NDR）。
 - [ALERT：通用 Motion Tracker 的轻量主动避人适配](../wiki/entities/paper-alert-human-avoidance.md) — Stage 4 轻量适配案例：冻结 SONIC/TWIST2/BFM-Zero 的原生参考编码与动作主干，在动作层用 LiDAR 人体势场和条件 LoRA 学局部避让；并区分习得避障与形式化安全约束。
 - [PERA：面向持续全身控制的可插拔动作专家](../wiki/entities/paper-pera-plugin-experts.md) — 冻结预训练 MoE 全身策略，以约 1.03% 参数插件专家学新任务且关闭即可无损恢复旧动作路径。
 - [Thor2：对齐运动—力先验的人形全身控制](../wiki/entities/paper-thor2.md) — BAAI：同步人体姿态与双手三维力先验 + 动力学可行缩放 + 有界特征残差训练 G1 带载跟踪；真机从观测历史估计潜变量，不读手部力传感器。

@@ -61,3 +61,8 @@
 
 - [ECHO 论文 v1（HTML）](https://arxiv.org/html/2611.25778v1)
 - [ECHO 项目主页](https://mwondering.github.io/echo-bfm/)
+
+## 2026-12-29 版本与开源更新
+
+- **通读：** 已核查 arXiv v2（2026-12-13，论文首页日期 12-15），22 页正文、表 1–9、附录 A–F；题名改为 γ-BFM，新增作者 Xuelong Li，保留 ECHO 方法名称。原 v1 归档保留；主要实验数值未变。表 9 明确有数值即 10/10，Fail 即 0/10；ECHO-PRE、ECHO-N 无负载四动作均 40/40，ECHO-H 双小腿各 2kg 四动作亦 40/40，属于有限试验。
+- [v2 PDF](https://arxiv.org/pdf/2611.25778v2)；[训练代码](../repos/echo-training.md)；[部署代码](../repos/echo-deploy.md)。
