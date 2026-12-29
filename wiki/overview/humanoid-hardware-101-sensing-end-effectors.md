@@ -105,6 +105,7 @@ flowchart TD
 - [DEUX（XYZ）](../entities/xyz-deux.md) — 半人形服务机器人 + 三指手 + Glove X 商业样本
 - [TwinDEX](../entities/twindex.md) — 三指外骨骼–同构手共设计；无本体采数（自变量，闭源）
 - [灵巧手负载与核心指标](../concepts/dexterous-hand-payload-core-metrics.md)
+- [灵巧手关节传动与微型减速结构选型](../concepts/dexterous-hand-joint-transmission-selection.md) — 手指内部减速结构（微型行星/谐波/摆线/蜗杆/丝杠）与远置腱绳 vs 关节内置耦合选型
 - [Humanoid Hardware 101 技术地图](./humanoid-hardware-101-technology-map.md)
 - [集成执行器](./humanoid-hardware-101-integrated-actuators.md)
 - [产业与成本地缘](./humanoid-hardware-101-supply-chain-economics.md)

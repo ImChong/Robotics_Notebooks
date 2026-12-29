@@ -149,6 +149,7 @@ flowchart TD
 ## 关联页面
 
 - [灵巧手行业核心企业与工程约束（Zane Hub 综述）](./dexterous-hand-industry-core-players.md) — 五模块、四类阵营与四个工程矛盾（作者表述，未核实）
+- [灵巧手关节传动与微型减速结构选型](./dexterous-hand-joint-transmission-selection.md) — 毫米级减速结构、背隙/蠕变与远置/内置架构选型
 
 - [灵巧手运动学](./dexterous-kinematics.md)：自由度、抓取构型的运动学基础
 - [触觉感知](./tactile-sensing.md)：触觉分辨率、覆盖与漂移

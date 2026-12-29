@@ -101,6 +101,7 @@ flowchart LR
 - [Actuator 102 · 02：旋转-直线分离架构](../wiki/overview/humanoid-actuator-102-split-architecture.md)
 - [Qmini（Unitree 11-DoF 3D 打印双足研究平台）](../wiki/entities/qmini.md) — 基于 11 个 Unitree 8010 电机的模块化 3D 打印开源双足平台（`unitreerobotics/Qmini` 硬件资料 + `vsislab/RoboTamer4Qmini` Isaac Gym RL 训练与真机控制链）
 - [人形膝/腿主承力链为何通常避开谐波减速器](../wiki/concepts/humanoid-knee-harmonic-drive-limits.md) — 膝/踝主承力关节优先解决冲击载荷谱、柔轮疲劳寿命、动态刚度与远端惯量，PRS 直线 / 摆线 RV / 低减速比 QDD 三条常见替代路线对照
+- [灵巧手关节传动与微型减速结构选型](../wiki/concepts/dexterous-hand-joint-transmission-selection.md) — 从手指毫米级约束出发对照多级微型行星（含 6–8 mm 目录效率/背隙纠偏）、微型谐波、摆线、蜗杆/丝杠及远置腱绳 vs 关节内置复合架构
 - [谐波减速器效率计算：轻载、温度与热预算](../wiki/concepts/harmonic-reducer-efficiency.md) — 传动方案定型前，按关节负载谱核算实际效率和持续散热而非套额定值
 - [LIP/ZMP](../wiki/concepts/lip-zmp.md) 与 [Capture Point / DCM](../wiki/concepts/capture-point-dcm.md) — 布局参数在控制里以什么形式出现
 - [连杆与转子惯量](../wiki/concepts/robot-link-and-rotor-inertia.md) 与 [URDF 机器人描述](../wiki/concepts/urdf-robot-description.md)

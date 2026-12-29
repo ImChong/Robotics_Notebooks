@@ -178,6 +178,7 @@ flowchart TD
 - [直线传动与轴承（Hardware 101）](../overview/humanoid-hardware-101-linear-transmission-bearings.md)
 - [人形并联关节运动学](./humanoid-parallel-joint-kinematics.md)
 - [关节力矩传感器选型](./joint-torque-sensor-selection.md)
+- [灵巧手关节传动与微型减速结构选型](./dexterous-hand-joint-transmission-selection.md) — 细化灵巧手与小关节的多级微型行星、微型谐波、丝杠+腱绳复合与力控架构耦合选型
 
 ## 参考来源
 
