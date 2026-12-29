@@ -1,7 +1,8 @@
 ---
 type: entity
 project_id: openhd
-code: "https://github.com/OpenHD/OpenHD"
+code: https://github.com/OpenHD/OpenHD
+repository_owner: OpenHD
 project: "https://openhd.gitbook.io/open-hd/"
 tags: [repo, video, telemetry, robotics, monitoring]
 status: complete

@@ -2,7 +2,8 @@
 type: entity
 project_id: dronelab
 project: "https://lucaf.me/DroneLab/"
-code: "https://github.com/lucialuka/DroneLab"
+code: https://github.com/lucialuka/DroneLab
+repository_owner: lucialuka
 tags: [repo, simulation, robotics, data, sim2real]
 status: complete
 updated: 2026-12-29
