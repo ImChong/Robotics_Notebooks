@@ -133,6 +133,8 @@ flowchart TD
 
 ## 关联页面
 
+- [Small drones（同刊 Viewpoint）](paper-small-drones-embodied-autonomy.md)：民用与科学应用中具身自主的系统约束、研究证据和责任边界。
+
 - [2026 年 7 月 Frey 等足式综述](paper-legged-robots-advances-challenges.md)：同刊不同研究，五柱全景与使命就绪框架互补。
 - [Loco-Manipulation](../tasks/loco-manipulation.md) — 腿臂协调与接触技能。
 - [机器人导航工作流](../methods/robot-navigation-workflow.md) — 场景路径更新与实际到达证据。

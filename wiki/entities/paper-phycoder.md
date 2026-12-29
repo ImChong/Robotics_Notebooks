@@ -3,7 +3,7 @@ type: entity
 project_id: manifold-phycoder
 tags: [paper, embodied-ai, manifold]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-29
 arxiv: "2612.15470"
 project: "https://manifoldai-research.github.io/phycoder/"
 summary: "Phycoder 用有界物理回执和 SPARK 仿真强化学习，让视觉语言模型生成可执行的 6 自由度末端路点块；作者报告 LIBERO 平均 75.0%，真机公开材料为定性演示。"
@@ -84,7 +84,7 @@ flowchart LR
 
 ## 局限与风险
 
-从 Base 起训的定量结果来自仿真；真机井字棋、数独、滑块拼图为定性演示，未公布对应成功率或端到端时延。Object 与 Long 两套未超 PEAR。公开仓库目前只有网站材料，未见训练、推理代码与权重。
+从 Base 起训的定量结果来自仿真；真机井字棋、数独、滑块拼图为定性演示，未公布对应成功率或端到端时延。Object 与 Long 两套未超 PEAR。2026-12-29 复核：公开 [GitHub 仓库](https://github.com/manifoldai-research/phycoder) 仍只有网站及展示材料；论文所列 HF 模型接口匿名访问 401，未确认训练、推理代码与权重开放。
 
 ## 关联页面
 
