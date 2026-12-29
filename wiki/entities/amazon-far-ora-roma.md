@@ -97,6 +97,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [Reflex](./nikitamounier-reflex.md)：独立研究原型及对 Ora 动作压缩与循环记忆的分析，不能将两者视为同一模型或官方复现。
+
 - [FAR-1 Manipulation](amazon-far-1-manipulation.md)：2026-12-16 公告所述的操作头依然走连续 flow；离散动作是后续计划，不能把 FAR-1 的扫码结果归给 Ora。
 
 - [机器人策略学习](../methods/robot-policy-learning.md)

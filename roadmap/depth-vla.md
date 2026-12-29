@@ -309,6 +309,8 @@ flowchart LR
 - [行为树 VLA 编排](../wiki/concepts/behavior-tree-vla-orchestration.md)
 - [Harness VLA](../wiki/entities/paper-harness-vla.md) · [GaP](../wiki/entities/paper-gap-graph-as-policy.md) — 对照固定原语和记忆驱动的冻结 VLA 编排、计算图与仿真排练，分别检查工具接口和复现入口。
 - [EventVLA](../wiki/entities/paper-eventvla-visual-evidence-memory.md) — 稀疏视觉证据记忆端到端 VLA，用基础锚点 + 前瞻式关键帧预测解决长程操作的记忆瓶颈，是行为树编排之外的模型内记忆路线
+- [AlphaBrain 2.0](../wiki/entities/paper-alphabrain-2.md) — 80D 跨本体接口、SynapMem 干净独立写入与 CUSUM 监测；先核对动作速率和 chunk 重规划周期，官方代码与检查点待发布。
+- [Reflex](../wiki/entities/nikitamounier-reflex.md) — 278M 连续流匹配模型的200ms重规划与已承诺动作前缀，作者报告用于记录数据分析而非真机部署；对照 RTC。
 - [RoboTTT](../wiki/entities/paper-robottt-test-time-training-vla-context.md) — 在 VLA 层内嵌测试时训练，将 visuomotor 上下文压缩进固定大小 fast weights，扩到约 8K 步且支持部署后在线自纠偏
 - [WACO](../wiki/entities/paper-waco-pose-robust-vla.md) — 少样本 VLA 的部署坐标检查：用机械臂与空场双锚点分辨相机和基座偏移，在 LIBERO-PoseShift 与 UR5e 上验证分通道补偿。
 - [Cairn](../wiki/entities/paper-cairn-frozen-vla-object-trajectory.md) — 部署时给冻结 VLA 提供几何绕障建议，不改权重，勿将已持物评测当作完整抓放。
