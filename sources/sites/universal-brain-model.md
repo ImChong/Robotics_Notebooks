@@ -10,3 +10,6 @@
 - **映射：** [知识详情](../../wiki/entities/paper-universal-brain-model.md) · [论文归档](../papers/universal-brain-model.md)
 
 项目说明解释五类设备和各任务。大模型论文成绩与 v0.1 公开权重必须分开解读；演示不能当作临床复现。
+
+
+- **2026-12-29 更新：** 正式论文 [arXiv:2612.34411v1](https://arxiv.org/abs/2612.34411v1) 已发布；项目页、源码及四公开模型卡的原始入口复核。主榜 large (308M encoder) 仍待发布，模型卡均为 61k h 子集 v0.1，不能把 113.1k h 主训练与公开模型直接等同。
