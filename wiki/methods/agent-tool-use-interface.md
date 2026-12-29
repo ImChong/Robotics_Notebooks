@@ -11,6 +11,7 @@ original:
   - ../../sources/sites/method-agent-tool-use-interface-primary-20261126.md
 related:
   - ../entities/paper-obs2act.md
+  - ../entities/paper-miniskydive.md
   - ../entities/cmu-11768-assignment-1-harness.md
   - ../entities/nvidia-auto-ontology.md
   - ../entities/humanoit.md
@@ -100,6 +101,8 @@ flowchart LR
 - [验证闭环](coding-agent-verification-loops.md)
 - [nanolize](../entities/nvlabs-nanolize.md)：在编码智能体重写仓库前冻结原实现的验收检查。
 - [智能体软件工厂 Harness](../concepts/agentic-software-factory-harness.md)
+
+- [MiniSkydive](../entities/paper-miniskydive.md)：桌面异步感知、动作后复核和可中断共享上下文，非机器人低层控制验证。
 
 ## 参考来源
 
