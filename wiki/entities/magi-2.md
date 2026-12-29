@@ -15,6 +15,7 @@ sources:
   - ../../sources/repos/magi-2.md
   - ../../sources/blogs/magi-2-scaling.md
 related:
+  - ../methods/generative-world-models.md
   - ../comparisons/video-generation-workflow-vs-interactive-world-models.md
   - ../methods/video-generation-workflow.md
   - ../concepts/video-as-simulation.md
@@ -100,6 +101,8 @@ sequenceDiagram
 **公开不等于自由开源。** 官方自定义许可第 I.6/III 节规定营利机构的内部评估和商业用途需要书面授权；第 V.2 禁止未经明确授权将本模型及输出（含合成数据、特征和中间结果）用于其他模型的训练、微调或蒸馏。非商业 MAGI 自身衍生例外。第三方编码器、VAE各按其许可。训练数据、完整训练实现、此次基础模型独立技术报告以及旗舰1080p上采样器未见公开。无具身动作接口或真机验证，不是机器人控制世界模型；视频帧率也不等于生成速率。
 
 ## 关联页面
+
+- [生成式世界模型](../methods/generative-world-models.md)：对照动作条件未来推演与通用音视频生成的接口和证据区别；不得默认用该模型输出训练其他模型。
 
 - [视频生成与交互世界模型对照](../comparisons/video-generation-workflow-vs-interactive-world-models.md)
 - [视频生成工作流](../methods/video-generation-workflow.md)
