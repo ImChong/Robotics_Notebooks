@@ -422,6 +422,7 @@ flowchart LR
 - [Anthropic FDE 智能体交付手册](../wiki/entities/anthropic-fde-agent-playbook.md)：用书面验收、影子运行与上线签署组织交付证据；这是企业软件流程参考，不替代本阶段的真机安全与实时评测。
 
 **一、公平归因评测与高保真基准**
+- [Galbot-RUA](../wiki/entities/galbot-rua.md) — Separate 榜与 Mixed 榜的排序、四维等权与展示回放分母不同；Streaming 原文待核。
 - [RUABench](../wiki/entities/paper-ruabench.md) — 同任务四档严格时钟、73 配置，分开验证 clock lag / frame age 与进度、成功率及 AT-Score；不把少样本 CUA TEST 视为全量排名。
 - [RUA Leaderboards](../wiki/entities/rua-leaderboards.md) — 用固定逐样本记录、双代理配对差异与 25 Hz 等待推进区分暂停世界成绩和动态实时评测，不能把不同 Harness、预算和硬件下的成绩当受控模型对照。
 - [OSWorld 2.0 / 2.1](../wiki/entities/paper-osworld-v2.md) — 软件 Agent 长时程工作流的版本、终态及安全分离评测参考；不替代机器人真机控制验收。

@@ -274,6 +274,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [Galbot-RUA](galbot-rua.md) — 2026-12-27 Agent Separate 榜 96.73/95.65%，区分官方榜单、回放样本和待核流式成绩。
+
 - [HERON-WorldRUA](heron-worldrua.md)：Agent Track 的仿真条目，分别记录过程分、成功率和规划等待。
 
 - [HWM-0](./hwm-0.md) — 团队项目页 RoboDojo Sim 与独立 Preview 推理资产版本分开核对，不能仅凭模型名对比分数。

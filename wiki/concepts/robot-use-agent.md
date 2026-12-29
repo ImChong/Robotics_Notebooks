@@ -2,7 +2,7 @@
 type: concept
 tags: [agentic, robotics, planning, vla]
 status: complete
-updated: 2026-12-28
+updated: 2026-12-29
 summary: "RUA（Robot-Use Agent）用任务和机器人反馈决定下一步，再经执行接口发出动作或调用技能。RUA 是系统里的决策角色，Harness 是执行框架，VLA 是可调用的策略类型。"
 original:
   - ../../sources/papers/justrua-arxiv-2611-16009.md
@@ -84,6 +84,8 @@ flowchart LR
 是否调用工具、使用多模态模型或采用两层控制，并不能自动证明任务级自主性、安全性或真机迁移。一套系统可能高效发指令却不能识别失败；可执行性、防碰撞与急停应在模型之外另行约束。RUA 不是统一训练算法，也不是标准认证等级。
 
 ## 关联页面
+
+- [Galbot-RUA](../entities/galbot-rua.md) — 固定评测协议下的机器人智能体榜单条目；流式执行细节待原文。
 
 - [Lento 1.0](../entities/paper-lento-1.md)：最小接口和纯仿真闭环后训练。
 
