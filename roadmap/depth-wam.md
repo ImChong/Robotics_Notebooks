@@ -105,6 +105,8 @@ flowchart LR
 - 在纸上画出一条 Cascaded 管线的信息流：观测 → 未来表征 → IDM / 动作头 → 控制
 
 ### 推荐读什么
+
+- [GenieDrive](../wiki/entities/paper-geniedrive.md)：先预测受控4D占用，再生成多视角视频的世界模型；区分占用预测、视频吞吐与实际控制接口。
 - [DexWLA](../wiki/entities/paper-dexwla.md) — 训练期引入语言、视觉、触觉与三维世界监督，部署移除辅助预测头；关注动作推理与控制节拍。
 - [DualWM](../wiki/entities/paper-dualwm.md) — 同一网络先出特征供规划，按需继续生成视频；区分它与直接输出动作的 WAM。
 - [Pelican-Sim 2.0](../wiki/entities/paper-pelican-sim-2-0.md) — 区分可组合视觉条件的视频仿真与直接输出控制的策略。
