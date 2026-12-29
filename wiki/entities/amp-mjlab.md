@@ -419,7 +419,7 @@ sequenceDiagram
 
 ## 参考来源
 
-- [RL Sim2Sim 在线演示：G1 AMP Walk/Run/Getup](https://imchong.github.io/RL_Sim2Sim_Demo_Website/index.html)
+- [RL Sim2Sim 在线演示：G1 AMP Walk/Run/Getup](https://imchong.github.io/Robot_Learning_Sim2Sim_Online/)
 - [sources/repos/amp_mjlab.md](../../sources/repos/amp_mjlab.md)
 - [AMP_mjlab Policy 训练本质 FAQ（维护者整理）](../../sources/personal/amp_mjlab_policy_training_essence.md)
 - [ccrpRepo/AMP_mjlab GitHub Repo](https://github.com/ccrpRepo/AMP_mjlab)
