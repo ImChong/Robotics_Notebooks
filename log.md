@@ -650,6 +650,11 @@ op: ingest
 - 意图：关联本次提交的作者 X 发布帖与同文 Article，复核 Substack 原文及作者公司、研究地图，不重复创建实体。
 - 关键页：[七类触觉传感路线](../wiki/entities/article-padilla-paxton-tactile-sensing-landscape.md)；[原文归档](../sources/blogs/padilla-paxton-tactile-sensing-landscape.md)。
 
+# 2026-12-29 ingest：Obs2Act 与 DM1-Flash 推理更新
+
+- 独立收录 Obs2Act v1 全文与图表，区分每次尝试和摊销每成功 token；关联机器人执行框架、工具接口与纵深路线。
+- DM1-Flash 在 main 已有独立实体，补充 HF README 新增 vLLM-Omni 服务契约；基础模型指针与客户端未变。不重复节点。
+
 ## [2026-12-29] query | 写回机器人 Skill 概念页：用启动条件、执行策略、终止规则和可观测效果解释技能交接，并关联分层强化学习与 Agent Skills 封装
 
 ## [2026-12-29] ingest | sources/papers/robotdlss-arxiv-2612-14021.md — 收录 RobotDLSS 参考条件渲染，区分论文与蒸馏速度协议、可访问资源与许可边界。
