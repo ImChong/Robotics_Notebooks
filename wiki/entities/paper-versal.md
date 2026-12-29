@@ -6,7 +6,7 @@ code: https://github.com/LatentVerseTech/Versal
 weights: https://huggingface.co/LatentVerseTech/versal9b
 tags: [paper, vla, wam, cross-embodiment, robot-agent, latentverse]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-29
 summary: "Versal用公开清洗轨迹21446h训练，双相机冻结坐标TCP动作50×38与20D本体；9B真机YAM92.7%、未见两本体52.5%，4B少样本精细操作91.3%；代码/权重非商业许可，托管API需Key。"
 original:
   - ../../sources/papers/versal_technical_report_202612.md
@@ -113,6 +113,7 @@ sequenceDiagram
 
 - 官方代码库含自有数据适配、FSDP后训练、CLI/Python/Web Studio及模型导出。4/9B支持Flash（CUDA13、专用CUDA扩展、尺寸/标定条件；不满足可回退Standard），16B Standard。执行时检查 `speed_mode`。
 - 三款HF开放权重、代码及权重CC BY-NC 4.0。官方模型卡声称BF16，实查9B revision ddce17e3 的 HF safetensors 元数据为F32、38.095GB，loader逐tensor转BF16；4B11.34GB、16B约37.75GB含AE。磁盘与显存不同，4B官方约12GB最低显存，8GB卡不能按名字推断可直接运行。
+- **2026-12-29 版本更新：** [Versal-4B 500k BF16 checkpoint](https://huggingface.co/LatentVerseTech/versal4b/commit/74ef35ce3b2f0710912f6fdcf04c0f458e1c1cbe) 更新三份分片（LFS SHA256 均变、总量仍约11.34GB、配置与归一化统计文件未变），此前 revision 为 6416545f。此次仅权重更新，9B/16B revision 不变，代码 HEAD 仅报告链接展示变化；未见对新版 4B 的单独评测，发布报告中的结果不视为本次实测。
 - 托管API公示普通账号需要登录及Key、一次性2000次预测；选择model_id/revision/robot_profile_id，POST请求202是已受理，不是已完成，轮询成功后读取绝对关节轨迹 positions 和 time_from_start。仅YAM有官方一键Driver，其他需适配。托管夹爪用closure（0开1闭），本地模型使用opening，不能照搬数值。未登录、未调用收费预测或真机。
 - [VersalScope](https://github.com/LatentVerseTech/VersalScope) README说明IsaacSim/Lab/cuRobo与RoboDojo场景资产、WebSocket 25Hz/E16；未运行仿真。
 - 部署需独立标定与安全验证，模型查询Hz并非控制环Hz。详细入口、版本见[代码档案](../../sources/repos/versal.md)。

@@ -2,7 +2,7 @@
 type: method
 tags: [agent, tools, interfaces]
 status: complete
-updated: 2026-12-28
+updated: 2026-12-29
 summary: "为智能体访问外部程序、数据或服务定义可调用接口和结果反馈。"
 sources:
   - ../../sources/sites/method-agent-tool-use-interface-primary-20261126.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/method-agent-tool-use-interface-primary-20261126.md
 related:
+  - ../entities/paper-obs2act.md
   - ../entities/cmu-11768-assignment-1-harness.md
   - ../entities/nvidia-auto-ontology.md
   - ../entities/humanoit.md
@@ -65,6 +66,8 @@ flowchart LR
 工具注解不是可靠的授权证明；外部返回是数据而非指令。客户端应限制细粒度超时和副作用，写入结果不确定时先查询状态，不盲目重试。
 
 ## 关联页面
+
+- [Obs2Act](../entities/paper-obs2act.md)：结构化证据与工具进化的实例。
 
 - [Unity-MCP：AI Game Developer 编辑器桥接](../entities/unity-mcp-ivanmurzak.md) — Unity 编辑器 RQL 查询、C# 执行、截图及测试工具；支持本地或云端 MCP，由 CLI 或技能编排。
 - [Godot-MCP：Godot 编辑器与运行时工具](../entities/godot-mcp-ivanmurzak.md) — Godot C# addon 与共享 MCP server 将 RQL、脚本构建、截图及 playtest 接入 Agent；提供本地和云端模式。

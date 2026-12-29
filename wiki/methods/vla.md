@@ -671,6 +671,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [AlphaBrain 2.0](../entities/paper-alphabrain-2.md)：统一80D动作接口、外部空间提示、快权重记忆与去噪不确定性；本代代码/权重待发布。
+
 - [位置词与无抓取运动数据](../entities/paper-location-words-vla.md) — 交换目标位置，检查路径记忆捷径与运动数据覆盖的交互。
 
 - [SuTaR](../entities/paper-sutar.md) — 训练时用代理搜索和验证形成触觉残差监督，部署直接运行适配后的策略。

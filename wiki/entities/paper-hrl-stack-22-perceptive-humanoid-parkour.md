@@ -285,7 +285,7 @@ BACKBONE=/tmp/php-student/depth_backbone.onnx STUDENT=/tmp/php-student/student.o
 ## 推荐继续阅读
 
 - [PHP 官方代码与安装入口](https://github.com/amazon-far/php_parkour) · [训练指南](https://github.com/amazon-far/php_parkour/blob/main/wbt_training/README.md) · [部署指南](https://github.com/amazon-far/php_parkour/blob/main/wbt_training/DEPLOY.md)
-- [RL Sim2Sim 在线演示：G1 Perceptive Parkour](https://imchong.github.io/RL_Sim2Sim_Demo_Website/index.html)
+- [RL Sim2Sim 在线演示：G1 Perceptive Parkour](https://imchong.github.io/Robot_Learning_Sim2Sim_Online/)
 - [机器人论文阅读笔记：Perceptive Humanoid Parkour](https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/04_Loco-Manipulation_and_WBC/Perceptive_Humanoid_Parkour__Chaining_Dynamic_Human_Skills_via_Motion_Matching/Perceptive_Humanoid_Parkour__Chaining_Dynamic_Human_Skills_via_Motion_Matching.html)
 - 论文 PDF：<https://php-parkour.github.io/static/images/paper.pdf>
 - arXiv：<https://arxiv.org/abs/2602.15827>

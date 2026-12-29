@@ -9,6 +9,7 @@ sources:
 original:
   - ../../sources/papers/tan_quadruped_sim2real_reading_arxiv_1804_10332.md
 related:
+  - ../entities/dronelab.md
   - ../entities/paper-robotdlss.md
   - ../concepts/sim2real.md
   - sim2real-joint-sysid-experiment-design.md
@@ -83,6 +84,8 @@ flowchart LR
 - [域随机化](../concepts/domain-randomization.md)
 
 - [COLD](../entities/paper-cold.md)：使用同步日志和有限轨迹编辑跨回合修正灵巧装配，最终单次示范与可靠性验收分开。
+
+- [dronelab](../entities/dronelab.md)：区分日志重放、模拟闭环与真实系统结果。
 
 ## 参考来源
 

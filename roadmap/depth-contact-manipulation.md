@@ -138,6 +138,8 @@ flowchart LR
 - ACT 和 Diffusion Policy 各适合什么场景
 
 ### 推荐读什么
+
+- [hoi-world](../wiki/entities/paper-hoi-world.md)：视频与显式4D点云联合生成，手部几何恢复与物理接触控制分开。
 - [Imitation Learning](../wiki/methods/imitation-learning.md)
 - [Behavior Cloning](../wiki/methods/behavior-cloning.md)
 - [Diffusion Policy](../wiki/methods/diffusion-policy.md) 与 [Action Chunking](../wiki/methods/action-chunking.md)
