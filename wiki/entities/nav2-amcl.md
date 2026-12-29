@@ -2,7 +2,8 @@
 type: entity
 project_id: nav2-amcl
 project: https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/others/configuring_amcl/
-code: https://github.com/ros-navigation/navigation2/tree/1c68c212db01f9f75fcb8263a0fbb5dfa711bdea/nav2_amcl
+code: https://github.com/ros-navigation/navigation2
+repository_owner: ros-navigation
 code_scope: nav2_amcl
 project_distinction: "Nav2 中的 2D 地图定位包，仅讲 AMCL 算法与运行接口，不重复 Nav2 整体导航框架。"
 tags: [repo, ros2, navigation, nav2, localization, lidar, particle-filter]
