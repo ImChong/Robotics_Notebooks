@@ -17,6 +17,7 @@ related:
   - ./ebkernel-cog-wm.md
   - ../tasks/teleoperation.md
   - ../methods/robot-navigation-workflow.md
+  - ./neural-engineering-ten-open-problems.md
 ---
 
 # 神经科学前沿十问（2026）｜Ten Frontier Questions in Neuroscience
@@ -79,6 +80,7 @@ related:
 - [Cog-WM](./ebkernel-cog-wm.md)
 - [机器人遥操作](../tasks/teleoperation.md)：第 8 项的工程对照，区分信号解码、意图输入与安全执行闭环。
 - [机器人导航工作流](../methods/robot-navigation-workflow.md)：第 4、9 项的工程对照，观察状态表征、记忆和规划之间的接口。
+- [神经工程领域十大开放问题（2026）](./neural-engineering-ten-open-problems.md)：2026-12-29 郭亮教授原创战略建议稿（非学界共识），偏神经工程接口与闭环系统，与本议程的基础脑科学视角互补。
 
 ## 推荐继续阅读
 

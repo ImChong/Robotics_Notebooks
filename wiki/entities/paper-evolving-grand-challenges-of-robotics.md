@@ -3,7 +3,7 @@ type: entity
 project_id: evolving-grand-challenges-of-robotics-2026
 tags: [paper, survey, physical-ai, sjtu]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-29
 venue: "Science Robotics"
 summary: "Science Robotics 十周年综述，将机器人领域的十项挑战重新组织为基础科学、使能技术和综合应用问题。"
 original: ../../sources/papers/evolving_grand_challenges_robotics_aej7050.md
@@ -14,6 +14,7 @@ related:
   - ../methods/robot-policy-learning.md
   - ../methods/embodied-agent-benchmarking.md
   - ../comparisons/robotics-research-venues.md
+  - ./neural-engineering-ten-open-problems.md
 doi: 10.1126/scirobotics.aej7050
 ---
 
@@ -91,6 +92,7 @@ flowchart LR
 - [机器人策略学习](../methods/robot-policy-learning.md)
 - [具身智能体基准评测](../methods/embodied-agent-benchmarking.md)
 - [机器人研究发表渠道](../comparisons/robotics-research-venues.md)
+- [神经工程领域十大开放问题（2026）](./neural-engineering-ten-open-problems.md)：郭亮教授原创战略建议稿（非学界共识），与本文「BCI 与人机共生」议题互补。
 
 ## 参考来源
 
