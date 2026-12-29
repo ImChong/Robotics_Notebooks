@@ -27,3 +27,10 @@
 - 全部关键成绩来自训练基准中的仿真任务，未证明真机部署的鲁棒性。
 - 多卡同步、旧策略/旧世界模型流水陈旧性以及机器资源成本需要单列。
 - 本论文以 XSoma 代码 URL 作为主项目入口；XMimic 已在站内有更早独立工作记录，本页不复制其独立论文主身份。
+
+## 2026-12-29 作者官网修订稿
+
+- [最新 PDF](https://nico-bohlinger.github.io/papers/2026_xmimic_xsoma.pdf)，14 页；SHA256 8b77aa1c09e611597125c9a91709b98c72833f205a68667de6a4fd48b546c80d。
+- **通读：** §I–VIII、附录A–G，含表I–VI、图1–5。arXiv 截至核查仍 v1；该 PDF 不标作已发布 arXiv v2。
+- BONES-SEED 同 H100 对照 892/57.57/35.30s，五种子；失败0/0/0/1/0 vs 两组全零、回报0.953/0.9656/0.9647。暖缓存，最终独立 Newton 评估不计时。新稿新增风险/稀有姿势预筛、残差跟踪、等变网络、分布 critic、NablaEngine、融合 CUDA。XSoma 新稿4.2/6.2s 达标并使用分布 critic，旧版本叙述保留为历史。
+- [更新后论文详情](../../wiki/entities/paper-xmimic-xsoma-2611-20452.md)
