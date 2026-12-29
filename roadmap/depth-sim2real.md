@@ -174,6 +174,8 @@ flowchart LR
 - 任选一篇视觉 sim2real 工作，画出它在"随机化 / 蒸馏 / VFM 替代"三分中的位置
 
 ### 推荐读什么
+
+- [splatworlds](../wiki/entities/paper-splatworlds.md)：分离环境视觉多样化与物理轨迹，评估纯合成和混合真机结果。
 - [SO-101 持拍平衡](../wiki/entities/so101-pingpong-balance.md) — 腕部视觉估计、差分速度和随机化延迟；区分无图像状态、完整相机仿真与真机演示。
 - [Asimov 1 持拍平衡](../wiki/entities/asimov-pingpong-balance.md) — 对照头部相机与旧观测回放；用公开真机日志区分累计时间、连续时间和仿真成功率。
 - [INTACT-Zero](../wiki/entities/intact-zero.md) — 约 18M 纯仿真训练策略的双臂真机接触丰富任务演示；明确区分零样本迁移、连续多次录制和有分母的定量成功率。
