@@ -289,6 +289,8 @@ ACT 评测中开启 temporal_agg 时每步查询策略并重叠融合。同时�
 
 ## 关联页面
 
+- [Reflex](../entities/nikitamounier-reflex.md)：每200ms重规划、未来20步双腕目标、实际执行前4步；作者公开原型和分析代码，未验证真机任务成功率。
+
 - [SwiftRTC](../entities/paper-swiftrtc.md) — 保留 RTC 引导更新，冻结与动作无关的上下文梯度并重叠计算；分开验收端到端时延、动作失效和物理控制节拍。
 
 - [OneFlow](../entities/paper-oneflow-action-generation.md)：复用不同噪声层的动作块，重规划 warm 一次批处理前向，需 H>E 且 reset 仍串行。
