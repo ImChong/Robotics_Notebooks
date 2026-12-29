@@ -14,7 +14,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-12-12
+updated: 2026-12-29
 related:
 - ./physical-rsi.md
 - ./paper-gpt-6-astra-embodied-policy.md
@@ -42,9 +42,11 @@ related:
 - ../methods/generative-world-models.md
 - ../tasks/locomotion.md
 original:
+- ../../sources/sites/robodojo-agent-track-rule-2026-12-29.md
 - ../../sources/papers/robodojo_arxiv_2607_04434_reading_rdx7.md
 - ../../sources/repos/robodojo.md
 sources:
+- ../../sources/sites/robodojo-agent-track-rule-2026-12-29.md
 - ../../sources/papers/robodojo_arxiv_2607_04434.md
 - ../../sources/papers/coap_embodied_turing_machines_arxiv_2610_12369.md
 - ../../sources/sites/robodojo-benchmark.md
@@ -58,9 +60,10 @@ sources:
 - ../../sources/papers/rcl_awesome_wam_2607_04434_robodojo-a-unified-sim-and-real-benchmar.md
 - ../../sources/papers/rcl_awesome_wam_catalog.md
 - ../../sources/repos/awesome-world-action-models-rcl.md
-summary: RoboDojo（arXiv:2607.04434）：通用操纵统一 sim-and-real 评测——42 仿真五维任务 + 18 真机任务（Piper X/Piper/ARX X5）；Isaac 异构并行 + RealEval 云真机；XPolicyLab 一次集成；2026-07 开放长期公益榜，verified 上榜须开源训推与权重并公布评测视频。
+summary: RoboDojo（arXiv:2607.04434）：通用操纵统一 sim-and-real 评测——42 仿真五维任务 + 18 真机任务（Piper X/Piper/ARX X5）；Isaac 异构并行 + RealEval 云真机；XPolicyLab 一次集成；2026-07 开放长期公益榜，Agent 赛道四维（不含 Open）及单 seed，官方认证须材料审核并公开视频。
 project_id: robodojo
 arxiv: '2607.04434'
+project: https://robodojo-benchmark.com/
 code: https://github.com/RoboDojo-Benchmark/RoboDojo
 venue: '2026'
 ---
@@ -82,7 +85,7 @@ venue: '2026'
 | DR | Domain Randomization | 仿真任务文档中的域随机化设定 |
 | EE | End-Effector | 末端执行器；策略动作常见表示空间 |
 | WSA | WebSocket Adapter | XPolicyLab 默认 `protocol: ws` 策略服务协议 |
-| MIT | Massachusetts Institute of Technology License | 官方评测仓根 `LICENSE` 文本（README 另有 Non-Commercial 文案，引用时以 LICENSE 为准） |
+| MIT | Massachusetts Institute of Technology License | 官方评测仓根 LICENSE 与最新 README 均为 MIT（2026-12-27） |
 
 | WAM | World Action Model | 世界预测与动作生成耦合 |
 | IDM | Inverse Dynamics Model | 先预测未来再反推动作 |
@@ -95,7 +98,7 @@ venue: '2026'
 - **补「只 sim 或只 real」的评测断层：** 仿真吞吐高但缺物理部署压力；真机代表性强但贵且难复现。RoboDojo 强制同一策略栈跨两侧报告，对齐 [sim↔real 评测 gap](../concepts/sim-vs-real-eval-gap.md) 校准需求。
 - **能力维而非换皮任务：** 五维（泛化 / 记忆 / 精度 / 长程 / 开放词汇）刻意拉开难度，暴露简单基准掩盖的失败模式。
 - **工程一次集成：** [XPolicyLab](./xpolicylab.md) 把 40+ 前沿模型接到统一观测–动作契约，本地 debug → 仿真 → 真机云评测路径清晰。
-- **公益治理 + 开源上榜门槛：** AI MMLab Club 与学术机构公益运行；**分数公开前**须开源训推与权重并公布视频——比「只贴数字」的社区摘录榜（如 [VLA SOTA Leaderboard](./vla-sota-leaderboard.md)）更强复现约束。
+- **公益治理 + 开源上榜门槛：** AI MMLab Club 与学术机构公益运行；**官方认证前**须公开所需训推材料、权重（第三方闭源基础模型例外）及视频——比「只贴数字」的社区摘录榜（如 [VLA SOTA Leaderboard](./vla-sota-leaderboard.md)）更强复现约束。
 - **榜单动态（项目页叙事，2026-09-28）：** [Physical RSI 1.0](./physical-rsi.md) 在 MMLab 项目页宣称 **RoboDojo-Sim Official Overall #1**（Score **36**、SR **31%**）；**以官网 verified 条目与开源 artifact 为准**，页内分数在代码未发布前仅供选型参考。
 
 ## 核心原理
@@ -119,17 +122,47 @@ venue: '2026'
 | **XPolicyLab** | 模型依赖、checkpoint、policy server、适配器、观测/动作契约；官方上榜产物发布口 |
 | **RoboDojo-RealEval** | 远程云真机：标准化硬件、场景复位、评测协议、部署接口 |
 
-### 长期公益评测与 verified 上榜规则（2026-07 开放）
+### 长期公益评测与 verified 上榜规则（2026-07 开放；2026-12-29 核查）
 
 运营声明：榜单由 **AI MMLab Club（非营利）** 维护，全球学术伙伴共治，**无商业资助/赞助**。
 
 | 阶段 | 要求 |
 |------|------|
-| **Private 迭代** | 可通过远程 policy server 接官方评测客户端；**不必**先开源代码/权重 |
-| **Verified 公布** | ① 走官方线上评测系统；② 仿真 **三 seed** mean±std，真机覆盖三本体；③ **hidden-layout** 一致性校验（公开布局为主榜，隐藏布局防刷榜）；④ 分数公开前经 **XPolicyLab** 释放训推与部署代码、evaluated checkpoint、配置、加载推理与统一接口评测说明；⑤ **公布评测视频** |
-| **非 verified** | 缺完整评测产物的结果单独标注，不算官方 verified 条目 |
+| **Private 评测** | 可远程接入官方客户端，无须先开源；当前规则禁止利用本地或官方评测布局 rollout 反馈迭代优化提交物 |
+| **Verified 公布** | ① 走官方线上评测系统；② 非 Agent 仿真 **三 seed** mean±std，Agent 只需 **一 seed**，真机覆盖三本体；③ **hidden-layout** 一致性校验（公开布局为主榜，隐藏布局防刷榜）；④ 上榜后 3 天内经 **XPolicyLab** 公开材料，含训推/部署代码、evaluated checkpoint、配置和复现说明（第三方闭源基础模型按披露例外）；⑤ **公布评测视频**，材料审核通过后才正式认证 |
+| **非 verified** | 可先以 Pending Verification 显示，后续补齐公开材料且审核通过才是 verified；Agent 星号是规则差异披露，不能视为当前规则下完全合规 |
 
 入口：[Eval](https://robodojo-benchmark.com/eval) · [Protocol](https://robodojo-benchmark.com/leaderboard/protocol) · [Leaderboard](https://robodojo-benchmark.com/leaderboard)。
+
+### RoboDojo Agent Track（RUA）：规则、指标与公平比较
+
+**独立规则入口：** [Agent Track Rule](https://robodojo-benchmark.com/leaderboard/agent-rule)；[榜单](https://robodojo-benchmark.com/leaderboard) 中选择仿真 Agent 筛选，Separate / Mixed 决定是否把标星项参与混排。以 2026-12-29 核读的 [官方九节规则与网站快照](../../sources/sites/robodojo-agent-track-rule-2026-12-29.md) 为依据，不将 7 月论文的普通策略赛道设置套到 RUA。
+
+| 维度 | 普通 sim 策略榜 | Agent 赛道 |
+|---|---|---|
+| 计分 | 五类能力含 Open、Score 与 SR 分列 | 四维等权（Generalization、Precision、Long-Horizon、Memory）；Open 不入均分 |
+| 重复评测 | 三 seed mean / std | 1 seed（成本例外）；默认并发 3×8×1 |
+| Action 来源 | 端到端模型实际生成，VLM 可先估任务阶段 | Agent 自主决策或编排的动作程序实际生成；仅包装/转发模型不改变分类 |
+| 公开条件 | 官网认证、隐藏布局校验与产物审核 | 同上，第三方闭源基础模型可以 API 接入，但须披露版本/推理参数；自有 harness、提示词、工具、日志及训练产物不豁免 |
+
+Agent 可以用官方示范提前训练通用 VLA，或在当前 episode 正式开始后自主从允许的示范与观测产生摘要、规划、工具编排；前者必须披露数据、训练与冻结 checkpoint，后者严格限定本回合，不能缓存为下回合技能。预写任务专属流程、按任务选择 checkpoint/代码路径、显式重放示范动作（包括单纯重定时/变换）均不合规。
+
+所有赛道禁止用 RoboDojo 布局试跑反馈进行 RL、调参、择优选择或修改 harness；固定版本的重复评测允许。当前回合内根据观测与执行反馈修改计划是正常闭环，不是跨回合自我改进。每回合都必须从同一冻结系统与新鲜记忆开始；官方允许的 Detail Description 含明示评分项，但隐藏评价器状态、真值或实现细节不能提供给策略。所有赛道累积实际评测时间超过 3 天，委员会可停止评测。
+
+**榜单快照（官方页面公布时间 2026.12.28，2026-12-29 核查）**：2026-12-27 新增 Galbot-RUA（无星号，四维 Score **96.73**、SR **95.65%**）和 SimplEvo*（68.12、61.71%）。Separate 模式命名 RoboDojo-Agent，标星项分列；Mixed 模式命名 RoboDojo-Agent*，标星项加入混合排名且保留具体偏离说明。此前 SOLVE* 79.50 / 74.96% 与 SOLVE-Base 74.78 / 69.52% 为不同条目，不能将带星分数当现行完全合规成绩，也不能把四维仿真成绩等同于五维策略榜或真机评测。分数仅为官网快照，未独立复跑。
+
+```mermaid
+flowchart LR
+  F["已冻结的通用模型、harness、工具"] --> A["回合内 Agent"]
+  D["官方 Detail Description 与允许的示范"] --> A
+  O["当回合合法观测与执行反馈"] --> A
+  A --> P["自主计划与动作程序"]
+  P --> I["官方 action 接口"]
+  I --> E["评估器：步数、终态、过程分"]
+  E --> O
+  E --> L["四维 Score / SR 与合规状态"]
+```
+
 
 ### 与相关基准定位
 
@@ -180,7 +213,7 @@ flowchart TB
 | **本地评测** | 文档 Quick Evaluation；XPolicyLab `EVAL_ENV_TYPE=debug` 可先无仿真验契约 |
 | **数据** | XPolicyLab 脚本可拉 RoboDojo HDF5 / LeRobot / `RoboDojo_real` 等导出 |
 | **种子与布局** | 公开布局可本地复现；官方榜另做隐藏布局一致性检查 |
-| **上榜路径** | 云评测通过 → XPolicyLab PR 附 checkpoint 下载脚本 → 公布视频 → verified 榜 |
+| **上榜路径** | 官方云评测 → 上榜待认证 → 3 天内补齐材料（按第三方 API 例外披露）与公布视频 → 审核通过正式认证 |
 
 ## 源码运行时序图
 
@@ -208,11 +241,34 @@ sequenceDiagram
 
 > 源码依据：[`RoboDojo-Benchmark/RoboDojo@a2bf7a7e`](https://github.com/RoboDojo-Benchmark/RoboDojo/tree/a2bf7a7e) 根目录 `scripts/robodojo.sh`、`scripts/internal/run_policy_eval.sh` 与 `env/environment/task_env.py`（`TaskEnv`），策略端适配见 [`XPolicyLab`](./xpolicylab.md)；官方榜分仍须经云评测管线与 hidden layout 验证。
 
+### Agent 赛道观测与执行源码补充（2026-12-27）
+
+```mermaid
+sequenceDiagram
+  participant CLI as scripts/eval_policy.sh
+  participant Driver as src/eval_client/main.py
+  participant Obs as ObsManager / DescManager
+  participant Agent as XPolicyLab deploy / Agent Server
+  participant Eval as eval_env.py
+  CLI->>Driver: 启动统一仿真客户端
+  Driver->>Obs: 按当前布局生成配对指令
+  Obs-->>Agent: obs.extra_info.detailed_instruction + vision/state
+  loop 当前回合
+    Agent->>Eval: take_action / take_action_batch
+    Eval->>Eval: 校验动作、步数、IK、控制步进
+    Eval->>Eval: reward_manager.step / is_episode_end
+    Obs-->>Agent: 合法的新观测及动作反馈
+  end
+  Eval-->>Driver: 回合结果汇总（评估侧）
+```
+
+源码实际入口见 [固定提交 c178b386](https://github.com/RoboDojo-Benchmark/RoboDojo/tree/c178b386181aba4caeed02c4b64d7df7d8401a38)：`scripts/eval_policy.sh` → `src/eval_client/main.py`；`src/eval_client/eval_env.py` 调用 XPolicyLab adapter。 `DescManager` 用同一标签绑定解析短指令和详细指令，`ObsManager.get_obs` 将详细指令放到 `extra_info.detailed_instruction`。环境动作接口检查格式及步数，关节/末端目标控制经过相应控制序列（末端目标经 IK）。这些是公开评估客户端行为，不等于官方审计逻辑源码或所有 Agent 的实现已开源。本地官方任务清单校验通过：42 个基础任务对应 54 个配置（多出 12 个随机变体），排除 Open 后 46 个配置；CPU fixture 中 7 条指令对齐及观测接口断言通过，未跑 Isaac Sim 或真实机器人。
+
 ## 局限与风险
 
 - **误区：本地仿真分 = verified 榜分。** 官方条目须经云评测与 hidden-layout；本地公开布局可复现但不足以单独认证。
 - **误区：私有远程评测分数可直接宣传为官方榜。** 无完整开源产物的结果不算 verified。
-- **许可证口径：** 根 `LICENSE` 为 **MIT**；README 仍出现 Non-Commercial 徽章/文案——引用与商用前自行核对最新 LICENSE。
+- **许可证口径：** 截至 2026-12-27，根 `LICENSE` 与 README 都明确 **MIT**（旧版 Non-Commercial 文案已移除）；独立数据/资产/依赖许可证另行核对。
 - **算力与硬件门槛：** 全量 42 任务异构并行与真机三本体覆盖成本高；论文早期集成 30 策略，仓内适配持续增长，引用「多少模型」须标注核查日。
 - **与认知基准不可混比：** [RoboBench](./robo-bench.md) 高分不蕴含 RoboDojo 高成功率。
 
@@ -259,6 +315,8 @@ sequenceDiagram
 
 ## 参考来源
 
+- [Agent Track 规则、评测协议与榜单快照（2026-12-29）](../../sources/sites/robodojo-agent-track-rule-2026-12-29.md)
+
 - [论文摘录 robodojo_arxiv_2607_04434](../../sources/papers/robodojo_arxiv_2607_04434.md)
 - [论文通读 robodojo_arxiv_2607_04434_reading_rdx7](../../sources/papers/robodojo_arxiv_2607_04434_reading_rdx7.md)
 - [官网归档 robodojo-benchmark](../../sources/sites/robodojo-benchmark.md)
@@ -277,6 +335,8 @@ sequenceDiagram
 - [dou_frontier_3d_modeling_robotics_mit_csail_2026](../../sources/papers/dou_frontier_3d_modeling_robotics_mit_csail_2026.md)
 
 ## 推荐继续阅读
+
+- [Agent Track Rule](https://robodojo-benchmark.com/leaderboard/agent-rule) · [官方任务描述](https://robodojo-benchmark.com/leaderboard/detail-description)
 
 - [机器人论文阅读笔记：RoboDojo](https://imchong.github.io/Robot_Learning_Paper_Notebooks/papers/11_Simulation_Benchmark/RoboDojo__A_Unified_Sim-and-Real_Benchmark_for_Generalist_Manipulation_Policies/RoboDojo__A_Unified_Sim-and-Real_Benchmark_for_Generalist_Manipulation_Policies.html)
 - [RoboDojo Leaderboard Protocol](https://robodojo-benchmark.com/leaderboard/protocol) — 官方完整性与反刷榜全文

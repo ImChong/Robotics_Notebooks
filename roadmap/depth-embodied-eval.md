@@ -221,7 +221,7 @@ print([means[ceil(p * len(means)) - 1] for p in (0.025, 0.975)])
 - [RUA-Arena](../wiki/entities/paper-rua-arena.md) — 固定基座与预算、冻结 harness 后配对比较六轴 OOD；分开终态成功、过程有效性与墙钟效率。
 - [EmbodiGrade](../wiki/entities/paper-embodigrade.md) — 固定预算对照 10 个泛化维度；分看零样本工作场景仿真、少样本真机和成功但扣安全分的情况。
 - [RoLT](../wiki/entities/paper-rolt.md) — 用同骨干、训练数据与双时刻输入的 OFT 对照评估动作表示，分别报告仿真成功率和块间等待；RoboTwin 的 clean 与 random 分列。
-- [RoboDojo](../wiki/entities/robodojo.md) — 统一 sim-and-real 评测：42 仿真五维任务 + 18 真机任务，Isaac 异构并行 + RealEval 云真机；verified 上榜须开源训推与权重
+- [RoboDojo](../wiki/entities/robodojo.md) — 统一 sim-and-real 评测：42 仿真五维任务 + 18 真机任务，Isaac 异构并行 + RealEval 云真机；Agent Track 单 seed 四维（不含 Open）与回合内闭环／跨回合迭代区分；认证须按规则披露评测产物。
 - [ZDTaichu5.1-4B](../wiki/entities/zdtaichu-5-1-4b.md) — 分开复核 VLA 技能与直接末端模式、两套 RoboDojo 报表，以及清单分母与有效结果分母。
 - [HERON-WorldRUA](../wiki/entities/heron-worldrua.md)：Agent Track 个案，比较排除 Open 的分数／成功率及等待时钟。
 - [RoboLab-120（NVIDIA）](../wiki/entities/robolab.md) — 120 项桌面通用操作任务，聚焦真机训练策略零样本仿真评测、成功率/子任务得分/执行事件与语言、视觉扰动；与 RoboDojo 的 sim+real 协议互补。

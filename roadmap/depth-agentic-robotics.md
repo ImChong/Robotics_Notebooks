@@ -75,6 +75,7 @@ flowchart LR
 
 - [Cognition on Graph](../wiki/entities/paper-cognition-on-graph.md) — 在知识问答中对照图文双向检索、证据记忆和策略恢复；不把问答基准当作机器人任务结果。
 - [机器人使用智能体（RUA）](../wiki/concepts/robot-use-agent.md) — 从 JustRUA、X-Harness 与后训练论文区分决策主体、执行框架和动作模型。
+- [Awesome Robot Use Agent](../wiki/entities/awesome-robot-use-agent.md) / [Awesome RUA Papers](../wiki/entities/awesome-rua-paper.md) — 分别按执行、演进、接口三轴浏览，或用 SQLite 结构化检索一手资料候选；不将热度视为实测性能。
 - [Envisioning Agentic Robotics：展望智能体机器人](../wiki/entities/paper-envisioning-agentic-robotics.md) — 确立 Embodied S2（FM + 具身 harness）、S2/S1/S0 分层、四层完成核验、9 维评测与 L1–L4 职责阶梯（核心立场与路线框架）。
 - [Towards Agentic Robots：模型、数据、环境与编排综述](../wiki/entities/paper-towards-agentic-robots-survey.md) — 按 Model / Data / Environment / Harness 四域十七个非互斥类别绘制全领域功能地图。
 - [Awesome Agentic Robots 330 条独立节点导航](../wiki/overview/awesome-agentic-robots-node-index.md) — 固定快照 330 项工作的规范入口索引，按四域十七类检索并跟踪开源与核读进度。
@@ -418,6 +419,8 @@ flowchart LR
 - [Anthropic FDE 智能体交付手册](../wiki/entities/anthropic-fde-agent-playbook.md)：用书面验收、影子运行与上线签署组织交付证据；这是企业软件流程参考，不替代本阶段的真机安全与实时评测。
 
 **一、公平归因评测与高保真基准**
+- [RUABench](../wiki/entities/paper-ruabench.md) — 同任务四档严格时钟、73 配置，分开验证 clock lag / frame age 与进度、成功率及 AT-Score；不把少样本 CUA TEST 视为全量排名。
+- [RUA Leaderboards](../wiki/entities/rua-leaderboards.md) — 用固定逐样本记录、双代理配对差异与 25 Hz 等待推进区分暂停世界成绩和动态实时评测，不能把不同 Harness、预算和硬件下的成绩当受控模型对照。
 - [OSWorld 2.0 / 2.1](../wiki/entities/paper-osworld-v2.md) — 软件 Agent 长时程工作流的版本、终态及安全分离评测参考；不替代机器人真机控制验收。
 - [BehR：文本世界模型的行为一致性](../wiki/entities/paper-behr-text-world-models.md) — 用原环境与世界模型动作回放的逐任务交集识别被总成功率掩盖的偏差，作为软件评测协议参考。
 - [Embodied Agent Benchmarking · 具身智能体评测方法](../wiki/methods/embodied-agent-benchmarking.md) 与 [AI Agent 评测](../wiki/concepts/ai-agent-evaluation.md) — 制定固定任务回归、真机盲测与防 grader 泄漏/过拟合的评估规范。
