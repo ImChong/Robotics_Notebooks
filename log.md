@@ -685,6 +685,8 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-30] ingest | sources/blogs/wechat_embodied_epoch_joint_history_2026-12-30.md — 收录具身纪元关节发展史并交叉核验一手来源，新建 wiki/overview/robot-joint-evolution-and-deployment.md 并挂载至人形整机硬件设计与力矩电机设计纵深路线
+
 ## [2026-12-30] lint | health-check | 一手资料复核消除全量 lint 的 18 条信息型预警
 
 - 最终全库 0 个阻塞、0 条信息型预警。
