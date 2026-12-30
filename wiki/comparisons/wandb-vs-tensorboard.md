@@ -2,7 +2,7 @@
 type: comparison
 tags: [experiment-tracking, software, mlops, reinforcement-learning, pytorch, collaboration]
 status: complete
-updated: 2026-06-25
+updated: 2026-12-30
 related:
   - ../entities/weights-and-biases.md
   - ../entities/tensorboard.md
@@ -16,7 +16,7 @@ original:
 sources:
   - ../../sources/sites/weights-and-biases.md
   - ../../sources/repos/tensorboard.md
-summary: "机器人 RL 训练期监控选型：TensorBoard 本地离线、零账号、与 rsl_rl 标量命名深度绑定；W&B 云端协作、Artifacts 与视频日志，适合多机 sweep 与 checkpoint 共享。二者常并行而非互斥。"
+summary: "TensorBoard 读取本地 event 文件用于训练诊断。W&B 提供 run 协作、版本化制品和离线回传，可按数据边界与团队工作流组合使用。"
 ---
 
 # Weights & Biases vs TensorBoard（训练实验监控选型）
@@ -46,16 +46,16 @@ summary: "机器人 RL 训练期监控选型：TensorBoard 本地离线、零账
 
 | 维度 | TensorBoard | Weights & Biases |
 |------|-------------|------------------|
-| **部署** | 完全本地；`tensorboard --logdir` | 默认 SaaS；支持 dedicated / customer-managed |
-| **账号 / 网络** | 无需账号；可断网 | 通常需 `wandb login` 与出站网络（私有部署除外） |
-| **数据落盘** | `events.out.tfevents.*` 在训练机 | 云端 + 可选本地缓存 |
+| **部署** | 本地 `tensorboard --logdir` | Forge 托管、Dedicated Cloud 或 Self-Managed |
+| **账号 / 网络** | 本地读取 event 文件无需第三方账号 | 离线记录可在训练机完成，在线同步与查询需要服务访问权限 |
+| **数据落盘** | `events.out.tfevents.*` 在训练机 | `WANDB_MODE=offline` 保存本地 run，可用 `wandb sync` 回传 |
 | **标量曲线** | 强；Scalars / HPARAMS | 强；表格 + 并行坐标 + Reports |
-| **分项 reward / loss** | rsl_rl、mjlab 默认写入，tag 见 [AMP_mjlab](../entities/amp-mjlab.md) | 需框架集成；tag 可自定义 |
+| **分项 reward / loss** | 按训练框架写入的 tag 查看，例见 [AMP_mjlab](../entities/amp-mjlab.md) | 由训练框架的 logger 或 SDK 决定指标键 |
 | **模型 / checkpoint** | 不原生版本化；文件在 `logs/` | **Artifacts** 版本化与 lineage |
 | **视频 / 媒体** | 支持 image/audio；RL rollout 视频较少用 | 常用 `wandb.log({"video": ...})` |
-| **团队协作** | 需自行共享 log 目录 | 项目成员默认可见 run |
+| **团队协作** | 共用 event 日志目录 | 按团队角色和项目可见性访问 run，可使用 Reports |
 | **真机调试** | 不负责 | 不负责（均见 [PlotJuggler](../entities/plotjuggler.md)） |
-| **许可 / 成本** | Apache 2.0 开源 | 免费档 + 企业付费 |
+| **许可 / 成本** | Apache 2.0 开源 | Forge 定价列 Free、Pro、Enterprise，存储与部署选项按计划确认 |
 
 ## 如何选型？
 
@@ -69,7 +69,7 @@ summary: "机器人 RL 训练期监控选型：TensorBoard 本地离线、零账
 ### 何时优先 Weights & Biases？
 
 1. **多机并行 sweep**：需要一张表对比数十个 run 的超参与最终 reward。
-2. **跨成员共享 checkpoint**：Holosoma、motion_tracking、SMP G1 等支持 **`--wandb-run-path`** 拉权重或 ONNX。
+2. **跨成员共享 checkpoint**：用 Artifacts 记录权重版本和源 run。Holosoma 可通过其推理入口加载授权 run 中的 ONNX。
 3. **rollout 视频留档**：排查「reward 升但步态怪」时，视频与标量同页回顾。
 4. **组织已采购 W&B 企业版**：合规、权限与私有 Registry 已就绪。
 
@@ -126,9 +126,11 @@ flowchart TB
 ## 推荐继续阅读
 
 - [TensorBoard 官方文档](https://www.tensorflow.org/tensorboard)
-- [W&B 文档 — 快速开始](https://docs.wandb.ai/quickstart)
+- [W&B 部署选项与访问边界](https://docs.coreweave.com/products/wandb/platform/hosting)
 
 ## 参考来源
+
+2026-12-30 复核。核对 TensorBoard 官方指南与 W&B 的部署、计划、制品和同步文档，并用 Holosoma 官方推理入口确认工程示例。
 
 - [sources/sites/weights-and-biases.md](../../sources/sites/weights-and-biases.md)
 - [sources/repos/tensorboard.md](../../sources/repos/tensorboard.md)

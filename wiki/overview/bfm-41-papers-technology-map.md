@@ -2,7 +2,7 @@
 type: overview
 tags: [bfm, behavior-foundation-model, humanoid, whole-body-control, survey, motion-tracking, foundation-model]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-30
 related:
   - ../concepts/behavior-foundation-model.md
   - ../entities/paper-bfm-survey-tpami-2025.md
@@ -31,6 +31,8 @@ sources:
   - ../../sources/repos/awesome_bfm_papers.md
   - ../../sources/papers/bfm_survey_arxiv_2506_20487.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
+  - ../../sources/papers/bfm_awesome_modskill_arxiv_2502_14140.md
+  - ../../sources/repos/modskill.md
 summary: "依据具身智能研究室 BFM 专题长文，把 awesome-bfm-papers 所列 41 篇论文整理为「五类问题」技术地图；核心判断：BFM 把人形运控从技能训练推向可复用、可适配、可调用的身体接口，与智元 BFM-2 运控基座叙事及众擎类 demo 需求同向。"
 ---
 
@@ -156,7 +158,7 @@ flowchart TB
 | 13 | Behavior Foundation Model for Humanoid Robots | [paper-behavior-foundation-model-humanoid](../entities/paper-behavior-foundation-model-humanoid.md) | [source](../../sources/papers/bfm_awesome_bfm_humanoid_arxiv_2509_13780.md) |
 | 14 | HOVER | [paper-bfm-14-hover](../entities/paper-bfm-14-hover.md) | [source](../../sources/papers/bfm_awesome_hover_arxiv_2410_21229.md) |
 | 15 | InterMimic | [paper-bfm-15-intermimic](../entities/paper-bfm-15-intermimic.md) | [source](../../sources/papers/bfm_awesome_intermimic_arxiv_2502_20390.md) |
-| 16 | ModSkill | [paper-bfm-16-modskill](../entities/paper-bfm-16-modskill.md) | [source](../../sources/papers/bfm_awesome_modskill_arxiv_2502_14140.md) |
+| 16 | ModSkill（ICCV 2025） | [ModSkill](../entities/paper-bfm-16-modskill.md) | [论文核读](../../sources/papers/bfm_awesome_modskill_arxiv_2502_14140.md) · [训练与评测源码](../../sources/repos/modskill.md) |
 | 17 | MaskedMimic | [paper-bfm-17-maskedmimic](../entities/paper-bfm-17-maskedmimic.md) | [source](../../sources/papers/bfm_awesome_maskedmimic_tog_2024.md) |
 | 18 | H-GAP | [paper-bfm-18-hgap](../entities/paper-bfm-18-hgap.md) | [source](../../sources/papers/bfm_awesome_hgap_arxiv_2312_02682.md) |
 | 19 | CALM | [paper-bfm-19-calm](../entities/paper-bfm-19-calm.md) | [source](../../sources/papers/bfm_awesome_calm_siggraph_2024.md) |
@@ -225,7 +227,8 @@ flowchart TB
 | 13 | **BFM for Humanoid Robots** | CVAE + 掩码 + 多接口统一 | [paper-behavior-foundation-model-humanoid](../entities/paper-behavior-foundation-model-humanoid.md) |
 | 14 | **HOVER** | 神经全身控制器 · 上层接口 | — |
 | 15 | **InterMimic** | 人-物交互 WBC | — |
-| 16–25 | **ModSkill … ASE** | 技能模块化、masked inpainting、planner、CALM/CASE、PHC、MTM、ASE 等 | [protomotions](../entities/protomotions.md)（MaskedMimic 生态） |
+| 16 | **ModSkill** | 用五个部位技能嵌入驱动局部控制器，可与 PHC+ 对照仿真跟踪误差 | [ModSkill（论文与源码核对）](../entities/paper-bfm-16-modskill.md) |
+| 17–25 | **MaskedMimic … ASE** | masked inpainting、planner、CALM/CASE、PHC、MTM、ASE 等 | [protomotions](../entities/protomotions.md)（MaskedMimic 生态） |
 
 ### 03 — Intrinsic reward 预训练（5 篇）
 
@@ -295,6 +298,8 @@ flowchart TB
 - [人形 RL 身体系统栈](./humanoid-rl-motion-control-body-system-stack.md)、[AMP 运动先验综述](./humanoid-amp-motion-prior-survey.md)
 
 ## 参考来源
+
+- 2026-12-30 复核第 16 项的发表入口、仿真评测及开源范围。[ModSkill 原文核读](../../sources/papers/bfm_awesome_modskill_arxiv_2502_14140.md) · [固定版官方仓库](../../sources/repos/modskill.md)
 
 - [BFM 41 篇 + 10 数据集 source 总索引](../../sources/papers/bfm_awesome_41_catalog.md)
 - [具身智能研究室 · BFM 41 篇微信公众号编译稿](../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md)

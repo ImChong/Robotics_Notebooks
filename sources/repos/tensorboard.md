@@ -74,3 +74,7 @@ tensorboard --logdir path/to/logs
 ## 2026-12-07 一手资料复核
 
 不同试验写入独立子目录；减少由并发 writer、恢复旧 checkpoint 或重置 global step 引起的曲线重叠。面板缺数据先用 `tensorboard --inspect --logdir <路径>` 查事件和 step 范围。展示可能执行蓄水池采样，不能把前端画点数当作训练步数；核对完整统计应以原始事件为准。未安装 TensorFlow 时可运行基础功能，但有插件或存储后端限制。
+
+## 2026-12-30 官方资料复核
+
+- [TensorBoard 官方指南](https://www.tensorflow.org/tensorboard)与[维护仓 README](https://github.com/tensorflow/tensorboard#tensorboard-visualization-toolkit)确认 event 文件、`--logdir` 和本地运行路径。本轮用于 W&B 对比页，本地监控不需要第三方账户。

@@ -2,7 +2,7 @@
 type: entity
 tags: [infrastructure, gpu-cloud, training, china, oss]
 status: complete
-updated: 2026-07-02
+updated: 2026-12-30
 related:
   - ./autodl.md
   - ./featurize.md
@@ -11,7 +11,7 @@ related:
   - ./isaac-lab.md
 sources:
   - ../../sources/sites/gpushare.md
-summary: "恒源云（gpushare.com）是国内 AI 共享算力平台，支持按量/包周/包月/包年与个人数据 OSS；实例系统盘约 20GB，数据放 /hy-tmp，关机 10 天自动释放。"
+summary: "恒源云支持按量和预付费 GPU 实例。训练临时文件放 `/hy-tmp`，重要数据在停机前转存。中国站文档区分 24 小时清理本地数据与 10 天删除实例。"
 original: ../../sources/sites/gpushare.md
 ---
 
@@ -38,7 +38,7 @@ original: ../../sources/sites/gpushare.md
 
 - **传数省运行费**：OSS 上传可在实例关机时进行，避免为传数据空跑 GPU 计费。
 - **计费周期灵活**：包周适合 1–2 周冲刺实验；按量适合调试。
-- **行业横评常客**：常与 AutoDL 并列为高性价比平台。
+- **分开估算计算与存储**：按量实例按秒计算、每小时结算，预付费有天、周、月、年。云盘与共享存储按各自的规则计费。
 
 ## 核心结构 / 机制
 
@@ -46,8 +46,8 @@ original: ../../sources/sites/gpushare.md
 
 | 路径 | 说明 |
 |------|------|
-| `/` | 系统盘 **~20GB** |
-| `/hy-tmp` | 数据目录；同物理机实例共享，容量登录后 `df -hT` 查看 |
+| `/` | 系统环境目录。大数据和训练输出使用约定的数据盘。 |
+| `/hy-tmp` | 服务器上的训练临时目录，同机实例共享存储资源。迁移前先转存。 |
 
 ### 典型流程
 
@@ -61,12 +61,12 @@ flowchart LR
 ```
 
 - **镜像**：官方 TensorFlow / PyTorch / MXNet / Paddle 等
-- **释放**：实例停止 **10 天**自动释放（不可恢复）
-- **资源配比**：CPU/内存 = 机器总量 × (租用卡数 / 总卡数)
+- **释放**：按量关机或包周包月到期超过 24 小时会清理 `/hy-tmp` 数据，超过 10 天会删除实例。
+- **资源配比**：CPU、内存和数据盘配额以所选实例详情为准。
 
 ## 核心机制
 
-恒源云（gpushare.com）是国内 AI 共享算力平台，支持按量/包周/包月/包年与个人数据 OSS；实例系统盘约 20GB，数据放 /hy-tmp，关机 10 天自动释放。
+恒源云支持按量和预付费 GPU 实例。训练临时文件放 `/hy-tmp`，重要数据在停机前转存。中国站文档区分 24 小时清理本地数据与 10 天删除实例。
 
 ## 源码运行时序图
 
@@ -80,7 +80,7 @@ flowchart LR
 ## 常见误区或局限
 
 - **OSS 仅支持压缩包上传**：目录需先打包；大项目要规划分包策略。
-- **`/hy-tmp` 共享**：同主机其他实例可见该目录逻辑，敏感数据注意权限与清理。
+- **`/hy-tmp` 生命周期**：关机前用 OSS 个人数据或外部存储备份。跨实例共享可先检查机型是否提供 `/hy-nas`。
 - **系统盘很小**：勿把 conda 环境外的巨型数据堆在 `/`。
 
 ## 关联页面
@@ -97,5 +97,7 @@ flowchart LR
 - [快速开始](https://gpushare.com/docs/getting-started/quickstart/)
 
 ## 参考来源
+
+2026-12-30 复核。中国站《产品价格》《数据存储》分别核对了计量、关机、到期、迁移和存储期限。
 
 - [恒源云用户文档](../../sources/sites/gpushare.md)
