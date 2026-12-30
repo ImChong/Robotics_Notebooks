@@ -5,16 +5,18 @@ project_id: atlas-humanoid-agentic-harness
 project: https://atlas-humanoid.github.io/
 tags: [humanoid, loco-manipulation, agentic-robotics, model-based-rl, online-learning, bptt, motion-tracking, vision-language-model, berkeley, nvidia, hku, stanford]
 status: complete
-updated: 2026-12-02
+updated: 2026-12-30
 original:
   - ../../sources/papers/atlas_arxiv_2611_39194.md
   - ../../sources/blogs/atlas_humanoid_early_release.md
 related:
+  - ./paper-anchor-1.md
   - ../tasks/loco-manipulation.md
   - ./paper-scaling-bfm-humanoid.md
   - ./paper-supermimic.md
   - ../concepts/whole-body-control.md
 sources:
+  - ../../sources/sites/anchor-1-community-projects.md
   - ../../sources/papers/atlas_arxiv_2611_39194.md
   - ../../sources/sites/atlas-humanoid.md
   - ../../sources/repos/atlas-humanoid-website.md
@@ -150,6 +152,21 @@ flowchart TD
 | Isaac Lab，变化执行偏差的 apple 消融 | model-based RL 83%；RLS 58%；model-free 13%；无学习 4% | 各组分到的尝试数不同；用于检验动态建模价值 |
 | 真机对 GR00T checkpoint | 作者写 loco-manipulation +36.2%、static pick-and-place +12.6% higher success | 原文未在博客给出完整样本数及此处百分比口径，不改写为百分点 |
 
+### Table 6：不同 System 0 的仿真比较
+
+[原文附录 C](https://arxiv.org/html/2611.39194v1#A3) 固定每项任务的 harness、任务规格与快速学习器，只更换 tracker；在 Isaac Lab 以机载定位执行。下表为作者评分回合：
+
+| Tracker | 开柜门成功（门≥30°） | 站姿苹果抓取成功（举起并持有） |
+|---|---:|---:|
+| Anchor 1 | 60/60 | 18/20 |
+| Metatron | 60/60 | 13/20 |
+| ScaleBFM（默认） | 59/60 | 13/20 |
+| SONIC | 53/60 | 5/20 |
+| CHIP | 46/60 | 0/20 |
+| HERO | 45/60 | 9/20 |
+
+开门三会话各5次热身、20次计分；苹果为45次中最后20次计分。Anchor 1 开门校正轴保持误差 2.44→0.18 cm，苹果 1.89→0.76 cm；前后是热身与计分中位误差（跨会话再平均），而非所有末端轴或真机误差。HERO 使用腿里程计与模拟器关节控制。故此结果说明 harness 可复用且 tracker 会影响任务成功，不能推断为六个 tracker 的统一硬件性能排名。原文默认真机基座仍为 ScaleBFM。
+
 ## 与其他工作对比
 
 - **相对 VLA / WAM：** ATLAS 不训练任务专属视觉到动作/视频预测基础模型，而复用预训练 VLM 和通用 whole-body tracker；不能因此认为无需先验、无训练成本。
@@ -167,6 +184,8 @@ flowchart TD
 
 ## 关联页面
 
+- [Anchor 1](./paper-anchor-1.md)：附录 C 中对比的可换仿真 tracker。
+
 - [视觉语言动作模型](../methods/vla.md) 与 [基于模型的强化学习](../methods/model-based-rl.md)：上层推理与在线残差的两个比较维度。
 
 - [模仿学习](../methods/imitation-learning.md) — 延伸阅读，理解示范数据如何用于策略训练。
@@ -176,6 +195,8 @@ flowchart TD
 - [Whole-Body Control](../concepts/whole-body-control.md)
 
 ## 参考来源
+
+- [Anchor 1 官方社区集成归档](../../sources/sites/anchor-1-community-projects.md)
 
 - [正式技术资料 arXiv:2611.39194v1](../../sources/papers/atlas_arxiv_2611_39194.md)
 
