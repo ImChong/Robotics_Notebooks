@@ -685,6 +685,16 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-30] ingest | 核对 Heuristic Learning 前置文章与无人机竞速演示线索
+
+- 通读原始 Learning Beyond Gradients 博客、附录、固定版本公开材料；补充现有 Beating Neural Nets with Code 节点，沿用智能体机器人纵深 Stage 2A。
+- 演示原帖、真实发布者、评测日志与代码尚未定位，保留待核线索、草稿 PR，不作为已核实成果或真机验证。
+
+## [2026-12-30] ingest | HomeBody 正式论文补录
+
+- 将 9 月项目节点补全 arXiv:2612.36163v1，原文全文、附录和表格核对；补齐作者 Justin Gu、正式结果及与旧演示的证据区别。
+- 核对 12-23 固定源码、默认技能与论文差异、真实部署边界；15个核心 Python AST 与 registry/频率断言通过。挂接 Agentic Robotics Stage 2B，修正移动操作页的过期开放状态。
+
 ## [2026-12-30] ingest | Xiaomi-Robotics-2
 
 - 通读 12 月 30 日官方技术博客，核对官方仓库与榜单，建立 XR-2 唯一实体、站点与仓库原文归档，连接 XR-1 与 VLA Stage 3。
