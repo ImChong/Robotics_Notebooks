@@ -685,6 +685,10 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-30] ingest | sources/papers/heron_e0_arxiv_2612_44790.md — 收录 HERON-E0 统一技能学习
+
+- 39页原文核心正文、官方博客与代码发布状态；核对 N3/G1 部署频率、真实任务数据与官方表格差异；Stage 4 挂载。
+
 ## [2026-12-30] ingest | sources/sites/anchor-1-community-projects.md — 收录 Anchor 1 四项社区集成
 
 - 新建 HUA 节点，ATLAS 补表6；复用 Skydive-Humanoid 与 EMR 已有节点，补官方社区集成入口及 HUA 纵深路线。
