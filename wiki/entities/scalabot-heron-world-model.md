@@ -2,7 +2,7 @@
 type: entity
 tags: [company, noetix, world-model, embodied-ai, humanoid]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-30
 related:
   - ../concepts/world-action-models.md
   - ../entities/cn-os-noetix-sdk-bumi.md
@@ -80,6 +80,8 @@ flowchart LR
 - **规划与未展开项边界**：官网关键词提到的 `HERON-CRA` 目前尚无公开技术白皮书或规格参数；博客展示的真机 MPC 与反事实闭环 RL 仍属品牌系统报告，交付成熟度需待后续权重或论文公开验证。
 
 ## 关联页面
+
+- [HERON-E0](./paper-heron-e0.md)：2026-12独立技术报告，统一未来全身运动 latent 预训练、交互目标与子任务选择；不等同于本页 HERON-World Model 视频预测模型。
 
 - [World Action Models](../concepts/world-action-models.md)
 - [Generative World Models (生成式世界模型)](../methods/generative-world-models.md)
