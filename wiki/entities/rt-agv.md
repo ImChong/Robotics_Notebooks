@@ -2,6 +2,7 @@
 type: entity
 project_id: rt-agv
 code: https://github.com/userjia123/RT-AGV
+repository_owner: userjia123
 tags: [repo, mobile-robot, ros, pid, navigation, embedded]
 status: complete
 updated: 2026-12-30
