@@ -189,6 +189,8 @@ flowchart LR
 
 ## Stage 3 数据与 Scaling
 
+- [ManyWorlds：同轨迹生成式重渲染与动作兼容性筛选](../wiki/entities/paper-manyworlds.md)
+
 **VLA 的瓶颈不在结构在数据：真机演示太贵，人类视频、世界模型、跨本体数据成为主战场。**
 
 ### 前置知识
