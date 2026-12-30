@@ -2,8 +2,9 @@
 type: entity
 tags: [entity, simulator, benchmark, embodied-ai, omniverse, everyday-activities, nvidia]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-30
 related:
+  - ./paper-behavior-humanoid.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./nvidia-omniverse.md
   - ./paper-behavior-foundation-model-humanoid.md
@@ -107,6 +108,8 @@ sequenceDiagram
 图依据：StanfordVL/OmniGibson@14bc29c，读过 README.md、OmniGibson/omnigibson/examples/environments/behavior_env_demo.py、OmniGibson/omnigibson/envs/env_base.py（load/step/reset）、OmniGibson/omnigibson/tasks/behavior_task.py（终止条件、奖励、BDDLSampler 创建处）、OmniGibson/omnigibson/tasks/task_base.py（step）、OmniGibson/omnigibson/termination_conditions/predicate_goal.py。
 
 ## 关联页面
+
+- [BEHAVIOR Humanoid](./paper-behavior-humanoid.md) — 独立全身移动操作基准，BHDDL 有序阶段、G1 与 SONIC 接口，区别于 BEHAVIOR-1K 千任务。
 
 - [NVIDIA Omniverse](./nvidia-omniverse.md)
 - [仿真评测基础设施](../concepts/simulation-evaluation-infrastructure.md)

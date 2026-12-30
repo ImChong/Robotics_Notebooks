@@ -190,6 +190,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [TouchOrPose](../wiki/entities/paper-touchorpose.md) — 同估计姿态、不同压力帧对与独立动捕审计，区分视觉力觉捷径、排序增益与实际接触力测量。
+
 - [OmniReset](../wiki/entities/paper-omnireset.md) 与 [SGS](../wiki/entities/paper-sgs-2610-12465.md) — 区分接触初态覆盖、自适应采样和真实部署成功率；UWLab Newton 版提供 UR7e 训练与视觉蒸馏入口。
 - [Metamorphysics MMP SGS UWLab](../wiki/entities/paper-metamorphysics.md) — 专用接触物理核与 reset/示范课程节省样本，两套仿真固定起点验收；区分同 GPU 吞吐与端到端异构硬件时长。
 

@@ -15,6 +15,8 @@ sources:
   - ../../sources/sites/geniedrive-project.md
   - ../../sources/repos/geniedrive.md
 related:
+  - ./paper-anyr2v.md
+  - ./paper-r2v-lidargen.md
   - ../methods/generative-world-models.md
   - ../methods/video-generation-workflow.md
   - ./paper-sa-2311-16038-occworld-learning-a-3d-occupancy-world-model-for.md
@@ -128,6 +130,8 @@ GenieDrive 将受控占用预报与视频外观生成解耦，带来可控条件
 - 在真实数据或可验证模拟器上单独核验时序、物理状态和闭环安全。
 
 ## 关联页面
+
+- [AnyR2V](./paper-anyr2v.md) 与 [R2V-LiDARGen](./paper-r2v-lidargen.md)：路侧观测向车载视点合成视频或点云，与自主占用预报不同。
 
 - [生成式世界模型](../methods/generative-world-models.md)：行动条件预测和像素生成。
 - [视频生成工作流](../methods/video-generation-workflow.md)：条件、去噪与输出流程。

@@ -299,7 +299,7 @@ flowchart LR
 
 ### 推荐读什么
 
-- [DriveSink](../wiki/entities/paper-drivesink.md) — 驾驶多模态模型第4层独立视觉剪枝与BOS补偿，分开测量视觉Token、预填充/解码吞吐和端到端时延；以 [STSBench](../wiki/entities/paper-stsbench.md) 作为离线时空认知评测对照，按四类宏平均与长尾失败分析，不能代替闭环安全验收。
+- [Time Travel Engine](../wiki/entities/paper-time-travel-engine.md) — 推理期残差方向干预的语言模型对照研究，分别验收可读表征、实际输出和独立质量；不要将时代操控视为机器人运动控制或物理时间预测。
 - [LightningMoBA](../wiki/entities/paper-lightningmoba.md) — 用 Hopper 长上下文实例区分动态稀疏选块、GPU 工作划分和端到端生成成本；不是机载推理实测。
 - [Nestor](../wiki/entities/paper-nestor-nested-sparsity.md) — 注意力列与前馈专家的嵌套路由；区分等 FLOPs 的预训练结果和实际设备吞吐。
 - [DIAMOND：实际测量扩散步数与闭环回报](../wiki/entities/paper-sa-2405-12399-diamond-diffusion-for-world-modeling-visual-deta.md) — 以 Atari 受限样本实验区分视觉细节、推演开销和原环境策略得分。
@@ -309,6 +309,7 @@ flowchart LR
 - [实时性与泛化取舍](../wiki/concepts/embodied-fm-latency-generalization-tradeoff.md) — 规模与推演步长如何压住控制带宽
 - [ONNX Runtime vs MNN vs TensorRT](../wiki/comparisons/onnxruntime-vs-mnn-vs-tensorrt.md) — 机载推理栈选型
 - [YOLO26 边缘部署与模型压缩](../wiki/methods/yolo26-edge-model-optimization.md) — 用官方导出/量化矩阵选择 ONNX、TensorRT、NCNN，区分 PTQ/QAT、结构化剪枝与蒸馏；按实际设备 mAP 与 P95/P99 延迟验收，而非套用转载加速比。
+- [DriveSink](../wiki/entities/paper-drivesink.md) — 驾驶多模态模型第4层独立视觉剪枝与BOS补偿，分开测量视觉Token、预填充/解码吞吐和端到端时延；以 [STSBench](../wiki/entities/paper-stsbench.md) 作为离线时空认知评测对照，按四类宏平均与长尾失败分析，不能代替闭环安全验收。
 - [LoRA](../wiki/concepts/lora.md) — 低秩适配用于大模型的低成本模块级微调
 - [执行器网络](../wiki/methods/actuator-network.md) — 网络在 sim2real 链路上的另一个落点
 - [具身大模型与本体协同设计](../wiki/concepts/embodied-foundation-model-hardware-codesign.md) — 分层频率与本体定义权
