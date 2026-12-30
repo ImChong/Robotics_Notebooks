@@ -298,6 +298,8 @@ flowchart LR
 - 选一条压缩路径（蒸馏或量化）做一次 A/B：记录成功率、动作平滑度与最坏时延三项，而不是只看平均时延
 
 ### 推荐读什么
+
+- [Time Travel Engine](../wiki/entities/paper-time-travel-engine.md) — 推理期残差方向干预的语言模型对照研究，分别验收可读表征、实际输出和独立质量；不要将时代操控视为机器人运动控制或物理时间预测。
 - [LightningMoBA](../wiki/entities/paper-lightningmoba.md) — 用 Hopper 长上下文实例区分动态稀疏选块、GPU 工作划分和端到端生成成本；不是机载推理实测。
 - [Nestor](../wiki/entities/paper-nestor-nested-sparsity.md) — 注意力列与前馈专家的嵌套路由；区分等 FLOPs 的预训练结果和实际设备吞吐。
 - [DIAMOND：实际测量扩散步数与闭环回报](../wiki/entities/paper-sa-2405-12399-diamond-diffusion-for-world-modeling-visual-deta.md) — 以 Atari 受限样本实验区分视觉细节、推演开销和原环境策略得分。
