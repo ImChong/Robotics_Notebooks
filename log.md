@@ -685,6 +685,10 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-30] ingest | 收录 FlashNeRD 神经动力学
+
+- 核对论文 v1、Newton Neural 固定实现与 Isaac Lab 3.1 发布演示；独立/混合求解、模型-only 性能与完整 PPO 吞吐分开记录。新增 FlashNeRD 实体与 Isaac Lab/Newton 双向关联。
+
 ## [2026-12-30] ingest | sources/blogs/wechat_ai_youmin_shijie_minimax_bunny_2026-12-10.md — 核对公众号《MiniMax Bunny：注意力约束下的规模化智能》与一手报告 arXiv:2612.13801、公开仓 83d6ef8 及 Bunny 文档；未另建重复实体，合入 wiki/entities/paper-minimax-code.md 并挂载至智能体机器人纵深路线
 
 ## [2026-12-30] lint | health-check | 全量 lint 修复 39 条确定性预警，剩余 15 页待时效性复核
