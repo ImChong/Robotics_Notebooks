@@ -685,6 +685,18 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-30] ingest | RoboVellum | 交互式机器人全栈手册
+
+- 核查固定仓库与官方指南、运行时入口、PID/LQR教学计算及许可缺口，新增实体。
+
+## [2026-12-30] ingest | MimicDuo | 可微物理长短窗课程
+
+- 原文 v1 §1–8 与附录 A/B；CUDA/ROCm/Metal 入口与部署边界核查，新增独立论文节点及全身动作跟踪、RL 运控路线索引。
+
+## [2026-12-30] ingest | 补充 G1 自由滚动球经典 LQR 仿真案例
+
+- 核对 Miles Miao 12 月 26 日演示与 28 日后续限域扰动结果，归档作者公开文字，更新 LQR / iLQR 工程案例；不将未公开控制设计或仿真性能误作真机验证。
+
 ## [2026-12-30] ingest | 收录 FlashNeRD 神经动力学
 
 - 核对论文 v1、Newton Neural 固定实现与 Isaac Lab 3.1 发布演示；独立/混合求解、模型-only 性能与完整 PPO 吞吐分开记录。新增 FlashNeRD 实体与 Isaac Lab/Newton 双向关联。
