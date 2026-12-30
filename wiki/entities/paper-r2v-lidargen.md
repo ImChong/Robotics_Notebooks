@@ -1,5 +1,6 @@
 ---
 type: entity
+project_id: r2v-lidargen
 arxiv: "2612.14275"
 project: https://runyih.github.io/r2v_lidargen/
 status: complete

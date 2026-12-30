@@ -1,5 +1,6 @@
 ---
 type: entity
+project_id: anyr2v
 arxiv: "2611.19830"
 code: https://github.com/AnyR2V/AnyR2V
 status: complete
