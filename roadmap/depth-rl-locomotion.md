@@ -149,6 +149,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [MimicDuo](../wiki/entities/paper-mimicduo.md) — 学习解析可微物理与长短窗课程协同；比较热缓存、同协议失败数、全局误差与真机定性证据。
 - [DiffTau](../wiki/entities/paper-difftau.md) — 将接触事件发生时刻的导数经 saltation matrix 传递给 actor 和 critic，HalfCheetah 结果不能外推至人形真机。
 - "Emergence of Locomotion Behaviours in Rich Environments" (Heess et al., 2017)
 - [legged_gym](../wiki/entities/legged-gym.md) 与 [Isaac Lab](../wiki/entities/isaac-lab.md)（实体页 + 官方代码）
