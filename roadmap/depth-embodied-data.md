@@ -161,6 +161,7 @@ flowchart LR
 - [Motion Data Quality](../wiki/concepts/motion-data-quality.md) — 用四轴口径给清洗结果打分
 - [Auto-labeling Pipelines](../wiki/methods/auto-labeling-pipelines.md) — VLM 自动生成描述与成功率标签
 - [灵巧操作数据管线与 RL 训练基建指南](../wiki/queries/dexterous-manipulation-data-pipeline.md) — 清洗产物如何接上训练基建
+- [Other hand：LeRobot 相机语义审计](../wiki/entities/other-hand.md) — 对比关节独立活动与腕部图像变化；区分双臂互换、缺少腕相机与拒答。
 - [Anneal：第一视角视频联合标注](../wiki/entities/dexgem-anneal.md) — Stage 2 对照相机与世界坐标的手部误差及子任务时间轴，分开审计原始输出和额外几何优化。
 - [AgiBot 真机数据质量隐藏变量（arXiv:2611.22388）](../wiki/entities/paper-hidden-variables-real-robot-data-quality-2611-22388.md) — Stage 2 质检前置：以真实遥操作与 π₀.₅ 真机对照检查决策可见性、关节零位对齐、冗余路程和轨迹连续性；避免只按成功率收录。
 - [FOCUS：按动作可观测性筛选示范](../wiki/entities/paper-focus-observability.md) — 用额外相机视角或历史帧检查部署输入是否漏掉关键线索。辅助观测用于离线筛选，部署策略沿用原输入。

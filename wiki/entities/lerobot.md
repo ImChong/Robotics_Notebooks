@@ -9,6 +9,7 @@ tags: [framework, robot-learning, open-source, dataset, huggingface]
 summary: "LeRobot 是 Hugging Face 的开源机器人学习框架（PyTorch，Apache 2.0）：GitHub 仓提供采集、训练、评测、部署的库与 CLI，Hugging Face Hub 分发策略权重、演示数据集和仿真环境；原生支持 SO-100/101 等低成本机械臂。"
 updated: 2026-12-26
 related:
+  - ./other-hand.md
   - ./paper-smolvla.md
   - ./stringman.md
   - ./flux-3-action.md
@@ -363,6 +364,8 @@ README 的 SOTA 模型表（固定提交 `9e5ee98`）逐项对应独立详情节
 - Robot Learning Tutorial 与 [模仿学习](../methods/imitation-learning.md)、[VLA](../methods/vla.md)
 
 ## 关联页面
+
+- [Other hand](./other-hand.md)：LeRobot v2/v3 相机标签物理一致性审计工具。
 
 - [SmolVLA](./paper-smolvla.md) / [官方基座模型归档](../../sources/models/smolvla-base.md)：固定 checkpoint 与当前代码输入输出、归一化约定及部署版本边界。
 

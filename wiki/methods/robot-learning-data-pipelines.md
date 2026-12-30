@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/robot-learning-data-pipelines-primary.md
 related:
+  - ../entities/other-hand.md
   - ../entities/dataset-open-agentic-robotics.md
   - ../entities/paper-hi-h2h.md
   - ../entities/painode-085-bridgedatav2.md
@@ -89,6 +90,8 @@ flowchart LR
 同一种格式无法自动纠正延迟或不兼容的控制语义；不同站点的视频、传感器采样率及复位分布仍可能不可比。上线验收不能只检查下载成功、磁盘大小或离线损失。
 
 ## 关联页面
+
+- [Other hand](../entities/other-hand.md)：用关节独立活动与图像全局变化审计相机语义，错配疑似项仍需核对画面和关节命名。
 
 - [OAR](../entities/dataset-open-agentic-robotics.md)：跨来源机器人 Agent 记录的实际上下文、资格及坐标审计。
 

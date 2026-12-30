@@ -4,6 +4,7 @@ tags: [data, machine-learning, manipulation, teleoperation, simulation]
 status: complete
 updated: 2026-11-19
 related:
+  - ../entities/other-hand.md
   - ./training-data-supervision-across-stack.md
   - ../queries/contact-wrench-closed-loop.md
   - ../tasks/manipulation.md
@@ -92,6 +93,8 @@ flowchart LR
 - **阈值依赖任务域**：关节速度、加速度与接触力阈值随机器人本体和任务类型变化，跨本体复用时需重新标定。
 
 ## 关联页面
+
+- [Other hand](../entities/other-hand.md)：用关节独立活动与图像全局变化审计相机语义，错配疑似项仍需核对画面和关节命名。
 
 - [训练数据从哪里来](./training-data-supervision-across-stack.md)：先按训练目标定义样本与验收，再设计清洗。
 - [Query：接触力旋量闭环知识链](../queries/contact-wrench-closed-loop.md) — 接触丰富操作示范的数据清洗质量，直接影响力控/触觉标签可用性

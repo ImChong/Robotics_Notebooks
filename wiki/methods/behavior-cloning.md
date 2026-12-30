@@ -5,6 +5,7 @@ status: complete
 updated: 2026-12-11
 summary: "Behavior Cloning 把专家演示转成监督学习问题，是机器人模仿学习最简单也最常用的基线。"
 related:
+  - ../entities/other-hand.md
   - ./imitation-learning.md
   - ../concepts/rl-runner.md
   - ./dagger.md
@@ -182,6 +183,8 @@ BC 的监督目标只在专家诱导的状态分布 \(d_{\pi^*}\) 上取期望�
 - Ross et al., *A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning* — 解释为什么纯 BC 会受到 covariate shift 影响
 
 ## 关联页面
+
+- [Other hand](../entities/other-hand.md)：相机语义与动作监督对齐的前置检查，不能只看字段形状。
 
 - [Imitation Learning](./imitation-learning.md)
 - [RL Runner（训练循环编排）](../concepts/rl-runner.md) — Imitation Runner 的离线监督形态：读演示、不探索
