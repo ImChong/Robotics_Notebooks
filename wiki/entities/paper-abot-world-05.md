@@ -14,6 +14,7 @@ sources:
   - ../../sources/sites/abot-world-05-project.md
   - ../../sources/repos/abot-world-05.md
 related:
+  - ./paper-abot-sim-0.md
   - ../methods/generative-world-models.md
   - ../methods/robot-simulation-scene-generation.md
 summary: "从带动作与后果时序的片段学习交互视频世界模型，公开 5B Iris 视频分支，并展示 30B Halo 音视频分支。"
@@ -103,3 +104,5 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - 使用 [相关方法](../methods/generative-world-models.md) 区分论文假设与实际部署条件。
+
+- [ABot-Sim 0 仿真资产与任务微调](./paper-abot-sim-0.md)：同一团队不同论文，非视频生成模型。
