@@ -271,6 +271,7 @@ flowchart LR
 - [Hyperagents（DGM-H）](../wiki/entities/paper-hyperagents.md) — 将任务 Agent 与元级改进者放入同一可编辑程序；Genesis Go2 奖励设计属于仿真实验，不等于真机策略自修改
 - [SIM：Self-Improvement Memory / 持续递归自改进记忆](../wiki/entities/paper-self-improvement-memory-crsi.md) — 对改进根因、编辑预测和评测结果做跨模型/跨数据集延续；含独立编程配对和单次 Workspace 对照，警惕迁移退化与内存成本。
 - [AIDE²：AI 研究智能体递归自改进](../wiki/entities/paper-aide2-recursive-self-improvement-ai-research-agents.md) — 在固定预算与隐藏评分下迭代改写 harness；独立 benchmark 迁移与 prompt 压缩，不代表底座权重提升。
+- [Thinker-RSI（v4）](../wiki/entities/paper-thinker-rsi.md) — 冻结评测批次的 HMR 与分量/闭环双门控的 VLA/WAM 更新；RoboDojo 两项布局留出12/20→18/20，真机 C1 混合控制3/50→22/50、完整搬篮扫拢2/10，不能把开发迭代成本下降当作开放式递归改进。
 - [Motubrain 2.0 技术报告](../wiki/entities/paper-motubrain-2.md) — 冻结 WAM 与规划 VLM，按真机日志修改工具、技能和指令；受控十任务 31/71→45/71，同表核对耗时与 token 代价。
 - [HandRSI：具身感知的 Harness + 权重联合 RSI](../wiki/entities/paper-handrsi-recursive-self-improvement-hand-pose.md) — 从 ACE-Ego-Hand 到十指标门控、选择性蒸馏、重验证及 20.7–41.1 FPS 分层；注意初轮人工干预和 HOI4D 退化
 - [RRSI](../wiki/entities/paper-rrsi-2609-24972.md) — 通过 proposal 与 selection 正则化，降低 harness 搜索对演化基准的过拟合
