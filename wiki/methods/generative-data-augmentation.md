@@ -4,6 +4,7 @@ tags: [data, generative-ai, simulation, long-tail, manipulation]
 status: complete
 updated: 2026-12-29
 related:
+  - ../entities/paper-manyworlds.md
   - ../entities/paper-agentic-teacher-2611-17394.md
   - ../entities/paper-splatworlds.md
   - ../entities/paper-slideredit-plusplus.md
@@ -133,3 +134,5 @@ sequenceDiagram
 
 - [具身数据清洗](../concepts/embodied-data-cleaning.md) — 合成样本入库前的质量把关
 - [具身数据纵深路线](../../roadmap/depth-embodied-data.md) — Stage 4 扩增与合成在全管线中的位置
+
+- [ManyWorlds：同轨迹重渲染、动作兼容性验证和筛选](../entities/paper-manyworlds.md)。

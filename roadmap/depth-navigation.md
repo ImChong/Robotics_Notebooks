@@ -348,6 +348,8 @@ flowchart LR
 | Stage 4 | VLN 主线 | [视觉–语言导航（VLN）](../wiki/tasks/vision-language-navigation.md) |
 | Stage 5 | 进阶方向 | [3D-IC](../wiki/entities/paper-3d-ic-joint-navigation-manipulation-planning.md) |
 
+- [RT-AGV：运输巡检全栈](../wiki/entities/rt-agv.md) — 任务编排、ROS导航到STM32轮速闭环。
+
 ## 和其他页面的关系
 
 - 完整成长路线参考：[主路线：运动控制 → 物理智能全栈成长路线](motion-control.md)
