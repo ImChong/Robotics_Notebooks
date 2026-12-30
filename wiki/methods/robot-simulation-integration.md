@@ -11,6 +11,7 @@ original:
   - ../../sources/sites/platform-method-robot-simulation-integration.md
 related:
   - ../entities/introduction-to-world-models.md
+  - ../entities/mujoco-robot-lab.md
   - ../entities/dronelab.md
   - ../entities/mora-world.md
   - ../entities/paper-litchi-world.md
@@ -96,3 +97,5 @@ flowchart LR
 ## 新增研究入口
 
 - [解耦物理与相机渲染的具身仿真](../entities/paper-spatialrt.md)：通过跨环境共享静态场景缓存，把物理步进与相机渲染拆开。
+
+- [mujoco-robot-lab](../entities/mujoco-robot-lab.md)：程序化资产、经典IK与接触装配验收。
