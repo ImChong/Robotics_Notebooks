@@ -227,6 +227,7 @@ flowchart LR
 - [ScaleVLA：552B 视觉语言骨干的动作化](../wiki/entities/paper-scalevla-2611-21607.md) — 对照十条演示 LIBERO-Goal 87.8%、LIBERO-PRO 45.1% 与单动作块 216 ms，分别核查规模、少样本与推理硬件。
 - [SALA](../wiki/entities/paper-sala-latent-actions.md) — 人类视频潜在动作的无配对语义对齐，连接机器人控制锚点与预/后训练扩展
 - [Xiaomi-Robotics-1](../wiki/entities/xiaomi-robotics-1.md) — 10 万小时 embodiment-free UMI 预训练 + 跨本体后训练，验证数据/模型规模双向可预测 scaling；`XiaomiRobotics/Xiaomi-Robotics-1`（Apache-2.0）已开源 5B 权重与评测/后训练代码，10 万小时预训练管线未公开
+- [Xiaomi-Robotics-2](../wiki/entities/xiaomi-robotics-2.md) — 多源动作语义对齐、因果历史上下文双监督与异步预填；开放任务 48 项 52/96、工厂双机 20 h/3294 箱，代码与权重待发布。
 - [JoyAI-RA 0.5](../wiki/entities/paper-joyai-ra-05.md) — VLWA：latent-action 隐式对齐吃无标签人视频 + 130-D 规范动作显式对齐吃可靠轨迹，双通道监督把人视频当主缩放轴；AgiBot G1 真机 seen 92.0/unseen 75.5 大幅超 π₀.₅（74.0），人视频缩放在最大测试规模仍未见饱和；确认未开源
 - [ACE-Data-0](../wiki/entities/paper-ace-data-0.md) — 真实家居双尺度同步度量 HOI/HSI（ego/exo/运动/物体/音频/触觉）；150 h 中规模高保真人类演示层，与 EgoScale/RekaDaily「拼小时」互补；HF 数据集 API 已设为公开非门控（`gated: false`，约 22.18 TB），README 仍留旧 Coming Soon 标记；训练代码未见
 - [RoboEdit](../wiki/entities/paper-roboedit.md) — 把人类操作 RGB 视频编辑为物理 plausible 机器人视频 + 3D hand states，自动构造 14M 帧 RoboEdit-14M（7 种本体）；编辑 SOTA + 真机 Franka 下游控制；`v4` 增补项目页 `roboedit.github.io`，仍无公开代码/数据仓
