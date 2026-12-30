@@ -20,6 +20,7 @@ related:
   - ./newton-physics.md
   - ./mujoco-warp.md
   - ../methods/model-based-rl.md
+  - ../methods/reinforcement-learning.md
 ---
 
 # FlashNeRD：面向接触丰富机器人的流式神经动力学
@@ -98,7 +99,7 @@ sequenceDiagram
 
 固定源码中检查 frame_dt、不变的执行器契约与 reset 历史清除。独立模式一个神经步覆盖录制的完整控制周期：例如 20 ms 轨迹帧由原 4 个 5 ms 子步采出，则神经 solver 使用 sim.dt=20 ms、decimation=1，而非 sim.dt=5 ms。混合模式不这样改；模型要与实际求解的物理步长一致。
 
-## 评测与证据口径
+## 评测与对比：证据口径
 
 | 证据 | 条件 | 结果 |
 |---|---|---|
@@ -128,6 +129,7 @@ sequenceDiagram
 - [Newton](./newton-physics.md)：场景与 solver 接口。
 - [MuJoCo Warp](./mujoco-warp.md)：解析动力学、参考数据和混合求解。
 - [Model-based RL](../methods/model-based-rl.md)：利用模型收集经验与独立评估的边界。
+- [强化学习](../methods/reinforcement-learning.md)：PPO 策略优化、样本吞吐和完整训练成本的区别。
 
 ## 参考来源
 
