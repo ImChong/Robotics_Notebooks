@@ -57,6 +57,8 @@ flowchart LR
 - 最优控制问题的标准形式长什么样
 
 ### 推荐读什么
+
+- [RoboVellum](../wiki/entities/robovellum.md) — 在入门阶段用 PID 与有限时域 LQR 交互算例练习误差、终端代价与验收口径，不替代多刚体动力学。
 - [Floating-Base Dynamics](../wiki/concepts/floating-base-dynamics.md)
 - [单位四元数与 SO(3)](../wiki/formalizations/unit-quaternion-so3.md) — Stage 0 姿态状态、世界系/本体系误差、角速度积分与欧拉奇异区验证（附 Zane Hub 工程案例勘误）
 - [MPC 预测模型完整推导](../wiki/formalizations/mpc-prediction-model-from-floating-base-dynamics.md) — Stage 0 从单摆虚功、点雅可比推导浮动基动力学，为 Stage 3 预测模型建立物理基础
