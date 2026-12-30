@@ -323,6 +323,8 @@ flowchart LR
 
 - [η₀-RL：仿真 RLVR、环境审计与多 harness](../wiki/entities/paper-eta-rl.md)
 
+- [ABot-Sim 0：部件级仿真资产与自动示范生成](../wiki/entities/paper-abot-sim-0.md)
+
 **冻结通用模型终有上限：下一跃迁是让模型在仿真里通过海量交互学会“原生使用机器人”，让智能体自己搭建带物理校准的训练环境与奖励，并建立带 held-out 验证锚的真机经验回流闭环。**
 
 ### 前置知识
