@@ -259,6 +259,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [BEHAVIOR Humanoid](../wiki/entities/paper-behavior-humanoid.md) — 统一 SONIC 80D 接口与 10,000 条遥操作示范，按有序阶段验证全身长程任务。
+
 - [Gamma-Zero](../wiki/entities/paper-gamma-zero.md) — 粗交互与细全身运动共同去噪、单向注意力、原始论文接口与公开 checkpoint 分离。
 
 - [QuadArm-VLA](../wiki/entities/paper-quadarm-vla.md) — 四足机械臂的臂体协调发现、解耦控制与结构化12D VLA动作，真机按阶段进度而非整任务成功率评分。

@@ -37,3 +37,7 @@
 - 7/7实际 `catalog_sha256` / `select_by_number` 原函数CPU合成合同测试通过：指定顺序、匹配hash、错误hash/重复/越界/负数/非法字符拒绝、无header的自定义列表通过。官方列表有header；这不是强制所有自定义列表hash检查。
 - README报告10种子0失败；回报分别0.9546/0.9540/0.9522/0.9544/0.9525/0.9532/0.9524/0.9542/0.9538/0.9535，计算均值0.95348，样本SD0.0008715。仅公开文件存在性、数值报告核对，未下载权重或跑全库。
 - 训练入口/世界模型/评估未变，无新增真机部署脚本。作者900s仍需预热缓存、另约5分钟全库评价，GPU不确定性/墙钟训练调度影响结果。
+
+## 2026-12-30 复查
+
+固定 `cca836c588f8ece73d4598b877722aa4cc5e6968`，比较旧 `5b88138` 后 16 个 commits，核对全部变更路径与关键差异：setup 使用锁文件 `--no-deps`；config 新增 `--fp8/--no-fp8`、`--amp_dtype bf16/fp32`，训练、gap cost 与 WM 筛查传递 dtype；Blackwell 启动选择 torch 自带 ptxas 并将路径纳入缓存键。新增 NOTICE 和 third-party notices，SuperMimic reproduction `supermimic_vibed` 派生代码保留 MIT，Unitree 资产 BSD-3-Clause，BONES 数据不再分发。README 新增社区工作链接，非作者新增实验或部署脚本。未执行 CUDA 训练或验证旧 GPU 适配。

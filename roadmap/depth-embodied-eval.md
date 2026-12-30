@@ -230,6 +230,7 @@ print([means[ceil(p * len(means)) - 1] for p in (0.025, 0.975)])
 - [RoboColosseum](../wiki/entities/paper-robocolosseum.md) — 跨 124 站点的真实机器人开放配对评测 + 同示范预算微调赛道，按本体报告 DCR / SR / PS 与不确定性，避免把单次真机成功率当通用能力；另有 [25K 公开轨迹](../sources/datasets/robocolosseum-25k.md)可复查成功、失败与人工进度，不能当作成功示范。
 - [RoboChallenge Zero](../wiki/entities/paper-robochallenge-zero.md) — 按月增换真机操作任务，严格零样本复测固定系统版本；首发 11 个 Agent、6 任务 330 次执行，需将完整成功率、部分进度和效率分开解释
 - [Poke & Wiggle 第 1 章：PAW-GEN-10](../wiki/entities/paw-reality-check.md) · [第 3 章：代码技能 vs 端到端](../wiki/entities/paw-agentic-robotics-fable.md) — Stage 3 同布局真机配对，分别核对成功、恢复、耗时与练习预算。
+- [BEHAVIOR Humanoid](../wiki/entities/paper-behavior-humanoid.md) — 50项有序阶段任务，实际论文评测30项，分离过程进度、完成率、留出扰动和真机迁移。
 - [2026 BEHAVIOR Challenge](../wiki/entities/behavior-challenge-2026.md) — 100 项长程家务任务的赛事协议：主排名 Q-score 是末状态 BDDL 谓词部分完成度，不等于 full-task success；同时核对 RGB-D+proprio 观测限制与公开/隐藏实例划分
 - [机器人操作基准审计](../wiki/entities/paper-manipulation-benchmark-audit.md) — 检查语言捷径、统计显著性、测试条件过拟合与训练数据来源，作为解释 LIBERO/CALVIN 等高分的对照读物
 - [RoboInF：操作指令保真度](../wiki/entities/paper-roboinf.md) — 同场景更换指令，比较任务达成与全部过程约束联合通过；清晰和随机外观用同一批案例。
