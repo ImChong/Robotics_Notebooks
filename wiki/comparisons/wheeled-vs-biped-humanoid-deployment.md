@@ -2,7 +2,7 @@
 type: comparison
 tags: [humanoid, wheeled-robot, biped, locomotion, mobile-manipulation, deployment, safety]
 status: complete
-updated: 2026-12-06
+updated: 2026-12-31
 summary: "比较静稳轮式人形与双足人形的通行、操作包络、能源热负载、故障与交付成本；先用现场硬约束筛方案，再用每合格件用时和成本做同工位验收。"
 original:
   - ../../sources/blogs/wechat_zane_hub_wheeled_vs_biped_deployment_2026-12-06.md
@@ -72,6 +72,7 @@ flowchart TD
 - [轮腿双足](../concepts/wheel-legged-biped.md)：识别会主动平衡的滚动底盘。
 - [移动操作](../tasks/loco-manipulation.md)：理解移动和操作何时耦合。
 - [人形硬件选型](../queries/humanoid-hardware-selection.md)：衔接具体平台选型。
+- [国内外具身智能机器人进厂技术路线与场景差异对照](./factory-embodied-robot-routes-cn-vs-overseas.md)：将构型取舍放入中外产线 KPI、回收期与合规框架中对照。
 
 ## 参考来源
 
