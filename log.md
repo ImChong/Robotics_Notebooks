@@ -685,6 +685,11 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-30] ingest | BEHAVIOR Humanoid 与 MimicNow 更新
+
+- 新收录 BEHAVIOR Humanoid，论文、三仓和 50 任务数据元信息已核对；沿具身评测与移动操作路线挂载。
+- MimicNow 原论文没有新版，现有节点已覆盖核心结果及部分 G1 真机演示；补充精度开关、安装/编译及许可证更新。
+
 ## [2026-12-30] ingest | 收录 GenericAgent 自进化智能体
 
 - 论文全文/附录、固定源码与复现实验材料核对；补充分层记忆、上下文、SOP 代码复用与证据边界。
