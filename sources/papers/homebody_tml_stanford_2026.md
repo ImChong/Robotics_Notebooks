@@ -9,9 +9,9 @@
 - **类型：** project / humanoid / loco-manipulation / VLM orchestration / spatial memory / Real2Sim
 - **项目页：** <https://tml.stanford.edu/homebody/>
 - **GitHub：** <https://github.com/Stanford-TML/homebody>（2026-11-06 核查：SIM、REAL2SIM 和 REAL 已发布）
-- **作者：** Gio Huh（Caltech）；Cayden Gu、Takara E. Truong、C. Karen Liu、Guy Tevet（Stanford；Liu & Tevet equal advising）
+- **作者：** Gio Huh（Caltech）；Cayden Gu、Takara E. Truong、Justin Gu、C. Karen Liu、Guy Tevet（Stanford；Liu & Tevet equal advising）
 - **机构：** 加州理工学院（Caltech）；斯坦福大学（Stanford University）The Movement Lab（TML）
-- **发布：** 项目页标注 **September 2026**
+- **发布：** 项目页标注 **September 2026**；2026-12-22 正式论文 [arXiv:2612.36163](https://arxiv.org/abs/2612.36163)，[最新原文归档](homebody_arxiv_2612_36163.md)；本页保留项目首发证据。
 - **入库日期：** 2026-09-28
 - **一句话说明：** **Unitree G1** + 远程 **GPT Astra** 系统 2：探索采集 SLAM/视频/关节/路点 → **Astra Real2Sim agent** 建 **Isaac Sim** 数字孪生 → **可组合技能库**（Navigate / Pick / Place / Open drawer / Pick from drawer）结构化 tool call 执行；**Super Odometry + ICP** 定位；低层 **AMO** 协调行走与操作；真机长程厨房整理与模糊取药 demo，**无环境专属训练数据**。
 
@@ -60,10 +60,11 @@
 
 ```bibtex
 @misc{huh2026homebody,
-  author       = {Huh, Gio and Gu, Cayden and Truong, Takara E. and Liu, C. Karen and Tevet, Guy},
+  author       = {Huh, Gio and Gu, Cayden and Truong, Takara E. and Gu, Justin and Liu, C. Karen and Tevet, Guy},
   title        = {{HomeBody}: A Humanoid That Explores, Remembers, and Acts on Its Own},
   year         = {2026},
-  howpublished = {Project page},
+  howpublished = {arXiv:2612.36163},
+  eprint       = {2612.36163},
   url          = {https://tml.stanford.edu/homebody/}
 }
 ```

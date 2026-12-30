@@ -12,8 +12,12 @@ tags:
   - stanford
   - caltech
 status: complete
-updated: 2026-12-10
-venue: "Project page September 2026"
+updated: 2026-12-30
+project_id: homebody
+arxiv: "2612.36163"
+project: https://tml.stanford.edu/homebody/
+code: https://github.com/Stanford-TML/homebody
+venue: "arXiv:2612.36163v1; project page September 2026"
 related:
   - ../tasks/loco-manipulation.md
   - ./paper-gpt-6-astra-embodied-policy.md
@@ -23,16 +27,20 @@ related:
   - ../methods/being-h07.md
   - ../concepts/sim2real.md
 sources:
+  - ../../sources/papers/homebody_arxiv_2612_36163.md
   - ../../sources/papers/homebody_tml_stanford_2026.md
   - ../../sources/sites/tml-stanford-homebody.md
   - ../../sources/repos/stanford-tml-homebody.md
 summary: "HomeBody：G1 探索、空间记忆、Real2Sim 与技能编排；官方已发布仿真、场景重建和真机部署代码。"
-original: ../../sources/papers/homebody_tml_stanford_2026.md
+original:
+  - ../../sources/papers/homebody_arxiv_2612_36163.md
+  - ../../sources/sites/tml-stanford-homebody.md
+  - ../../sources/repos/stanford-tml-homebody.md
 ---
 
 # HomeBody（探索、记忆与自主行动的人形系统）
 
-**HomeBody**（*A Humanoid That Explores, Remembers, and Acts on Its Own*，[项目页](https://tml.stanford.edu/homebody/)，[GitHub](https://github.com/Stanford-TML/homebody)，2026）由 **Caltech** 与 **Stanford The Movement Lab（TML）** 发布：在 **未见过的厨房** 中，让 **Unitree G1** 在远程 **GPT Astra** 指挥下完成 **跨房间整理** 与 **基于记忆的模糊取物**，**无需该环境专属训练数据或额外策略学习**。
+**HomeBody**（*A Humanoid That Explores, Remembers, and Acts on Its Own*，[项目页](https://tml.stanford.edu/homebody/)，[GitHub](https://github.com/Stanford-TML/homebody)，[arXiv:2612.36163v1](https://arxiv.org/abs/2612.36163)，2026）由 **Caltech** 与 **Stanford The Movement Lab（TML）** 发布：在 **未见过的厨房** 中，让 **Unitree G1** 在远程 **GPT Astra** 指挥下完成 **跨房间整理** 与 **基于记忆的模糊取物**，**无需该环境专属训练数据或额外策略学习**。
 
 ## 一句话定义
 
@@ -63,10 +71,10 @@ original: ../../sources/papers/homebody_tml_stanford_2026.md
 |------|------|
 | 机构 | 斯坦福大学 TML；加州理工学院（Caltech） |
 | 硬件 | Unitree G1；Intel RealSense D435i；LiDAR；0.5× iPhone 视频 |
-| 仿真 | NVIDIA Isaac Sim 数字孪生 |
+| 仿真 | 论文 Real2Sim 结合 Isaac Lab、Blender、MuJoCo；公开仿真执行为 MuJoCo |
 | System 2 | GPT Astra（远程 API） |
 | System 0 | [AMO](./paper-loco-manip-161-135-amo.md) 低层（50 Hz 策略 tick；臂/手 250 Hz） |
-| 开源（截至 2026-11-06） | GitHub 发布 SIM、REAL2SIM 和 REAL；开源定位版本与论文演示使用的内部版本不同 |
+| 开源（截至 2026-12-30） | GitHub 发布 SIM、REAL2SIM 和 REAL；开源定位版本与论文演示使用的内部版本不同 |
 
 ## 流程总览
 
@@ -112,7 +120,7 @@ flowchart TB
 | Open drawer | 视觉对准把手 + hook + **后退拉** |
 | Pick from drawer | 抽屉内抓取（含 retry demo） |
 
-VLM 输入含：当前 ego、地图上下文、夹爪状态、**召回观测**、上一 skill 结果。
+VLM 输入含任务指令、地图机器人位姿、实时 ego RGB-D 与局部俯视、手状态、场景描述/召回关键帧和近期技能结果；论文 Eq.(1) 输出技能及参数。在共同重建坐标系存关键帧的位置/朝向，按指定位置/朝向检索。
 
 ### 定位与纠错
 
@@ -122,7 +130,19 @@ VLM 输入含：当前 ego、地图上下文、夹爪状态、**召回观测**�
 
 ## 评测与结果
 
-项目页以 **定性真机长程 demo** 为主，**无** 公开 benchmark 表或 arXiv 号（截至 2026-09-28）。
+2026-09 项目首发以演示为主；2026-12-22 正式论文新增以下量化研究。均为作者报告，未重新运行模型。
+
+| 证据 | 结果 | 条件 |
+|---|---|---|
+| 地图与场景记忆消融（Fig. 7） | 两者俱备 76%（19/25），去任一或两者≤12%；平均16.7次工具调用 | Opus5.5；20个 BEHAVIOR-1K 场景25项任务，从仿真初始化地图和记忆。每项3物体、75次决策上限，不是探索-重建联合SR |
+| 12种 VLM（Table I） | Astra high 72%、89.3%进度、12.6s/有效决策、$3.75/次；xhigh 84%、92%、35s、$3.95；Fable max 80%、353.1s、$29.23 | 25任务，API成本为估算、响应时间不等于整任务时间；Table V–VI复算 high Astra/Fable/Opus 各18/25，交付67/65/65；与上面 Opus 76% 消融区分 |
+| Ψ0 同厨房 ID（Table II） | 21/30 vs 18/30 | 单物体 LocoPick |
+| Ψ0 同厨房新任务 OOD | 11/30 vs 0/30；交付69/90 vs 1/90 | 10任务×3起始状态，各3次交付；Ψ0基线有 VLM 子任务规划、仿真监控；较低桌台超技能设计范围 |
+| 独立 Pick / Place（Table III） | sim 36/39、38/39；G1 real 均18/21=85.7% | 仿真13物体，真机7物体各3次；抓取离桌持5s，放置从手中开始、落稳且中心在盘内，两者独立 |
+| 导航20目标 | sim/real 位置中位17.3/12.1 cm，朝向2.85°/3.68° | 真机动捕GT；不是抓取精度 |
+| Real2Sim 感知消融（Table IV） | 全部6.5cm；去SLAM 28.0cm；去广角32.2cm；两者都去82.2cm | 留出LiDAR扫描五个区域均匀平均点到表面距离，完整方案优于视频/SLAM单源，不代表全局/操作物体毫米级精度 |
+
+长程真机演示仍没有整体重复成功率；另有会议送咖啡与取3D打印件。
 
 | Demo | 指令要点 | 能力展示 |
 |------|----------|----------|
@@ -161,14 +181,14 @@ sequenceDiagram
   SIM-->>Session: 提供观测与执行反馈
 ```
 
-这张图仅描述 SIM 路径；REAL 入口使用 `run_real` 和 `RealG1Backend`，探索与重建走 `homebody real2sim`。
+这张图仅描述 SIM 路径；REAL 入口使用 `run_real` 和 `RealG1Backend`，探索与重建走 `homebody real2sim`。2026-12-23 固定源码 `1e4e6491`：`SKILLS` 仅 navigate/pick/place；REAL `task_registry(memory=True)` 替换经核查的导航并增加 remember/recall，而探索走独立 LIVE_SKILLS。开抽屉、抽屉内抓取是论文演示五技能之一，未见同名默认注册入口。REAL2SIM 的 runner 要求已闭合 capture、有效 metric stream、审计 ready 和场景校验再打包；代码默认生成命令为 Codex，并非仅有 Astra 专属实现。
 
 ## 工程实践
 
 | 项 | 建议 |
 |----|------|
 | 复现 | 安装官方仓库后先运行 `homebody check`；仿真可用 `homebody --env src_kitchen --model astra` |
-| 低层 | 全身 loco-manip 需预训练 **AMO**；与 [Being-H0.7](../methods/being-h07.md) 等上层接口可对照阅读 |
+| 低层 | 源码 `Physics` 默认 1ms 物理步/250Hz control/50Hz policy，物理:control=4、control:policy=5；全身 loco-manip 需预训练 **AMO**；与 [Being-H0.7](../methods/being-h07.md) 等上层接口可对照阅读 |
 | VLM | 依赖 **GPT Astra** 远程；latency 导致 skill 间停顿（项目页承认） |
 | 算力 | 本地 **RTX 4090** 笔记本；加更重感知/技能可能不够 |
 | Real2Sim | 需 API 成本与 setup 时间；几何以 **自采 SLAM** 为锚 |
@@ -179,21 +199,23 @@ sequenceDiagram
 - **硬件 endurance：** 长任务受 **指伺服过热**、reach 与 endurance 限制。
 - **Astra 延迟：** skill 间推理停顿影响长程流畅度。
 - **Real2Sim 成本：** 重建时间与 API 开销；交错域/动态场景 FAQ 未全面展开。
-- **无 arXiv：** 学术引用目前仅项目页与 GitHub 占位 citation 级信息。
+- **开源复现范围：** 论文 arXiv:2612.36163v1 已发布。固定仓库只有 src_kitchen 场景，未发现25任务/20个BEHAVIOR-1K场景完整评测包。仓库包含 AMO JIT 和 adapter 权重，REAL 还需外部 SAM2.1 / 深度引擎等；Fable CLI 配置为5.1，论文评测5.2，不能直接等同。15个核心 Python 文件 AST 及 registry/频率断言通过；未自行运行仿真或真机。
 
 ## 结论
 
 **HomeBody 的核心主张是：在 Astra 级 System 2 上，用持久空间记忆 + 自采 Real2Sim + 可组合技能库，可直接承担长程 G1 loco-manipulation，而未必需要再训一层 VLA。**
 
-1. **Demo 读数** — 未见厨房内 **跨房间整理** 与 **记忆 drawer 取药** 真机闭环（无公开 SR 表）。
+1. **Demo 与评测分开** — 真机厨房长程 demo 无整体重复成功率，但正式论文独立 Pick / Place 各18/21，导航位置中位12.1cm；不能将技能率当整体率。
 2. **Real2Sim 关键** — **自采 SLAM 几何** 约束房间尺度，优于纯人类录像估尺寸（项目页对比图）。
 3. **技能接口** — structured tool call + 本地 retry/visual servo，减轻 VLM 低频控制负担。
 4. **低层** — **AMO** 承担 walking+manipulation 协调（50 Hz / 250 Hz 分层）。
 5. **算力分割** — Astra 远程 + **4090 笔记本** 本地技能，适合「轻量真机 + 云端大脑」叙事。
 6. **开源边界** — 官方发布 SIM、REAL2SIM 和 REAL，但定位栈与演示版本不同，仍需单独验证。
-7. **选型** — 研究 **长程记忆 + VLM skill 编排** 时对照 [GPT-Policy](./paper-gpt-policy.md)/[GPT 6 Astra 评测](./paper-gpt-6-astra-embodied-policy.md)；要可跑 harness 优先后者生态。
+7. **选型** — 同一高层脑可组合冻结技能，按需求在 Astra high 12.6s 与 xhigh 35s/决策之间取舍，而非把远程脑计作高频控制。研究 **长程记忆 + VLM skill 编排** 时对照 [GPT-Policy](./paper-gpt-policy.md)/[GPT 6 Astra 评测](./paper-gpt-6-astra-embodied-policy.md)；要可跑 harness 优先后者生态。
 
 ## 关联页面
+
+- [Agentic Robotics 纵深路线](../../roadmap/depth-agentic-robotics.md) — 2B 技能编排与记忆契约
 
 - [Loco-Manipulation](../tasks/loco-manipulation.md)
 - [GPT 6 Astra 具身策略评测](./paper-gpt-6-astra-embodied-policy.md)
@@ -208,6 +230,8 @@ sequenceDiagram
 - Super Odometry（项目页引用 [1]）
 
 ## 参考来源
+
+- [正式论文 v1 原文归档](../../sources/papers/homebody_arxiv_2612_36163.md) — 评测及附录证据
 
 - [HomeBody 项目归档（TML 2026）](../../sources/papers/homebody_tml_stanford_2026.md)
 - [HomeBody 项目页归档](../../sources/sites/tml-stanford-homebody.md)
