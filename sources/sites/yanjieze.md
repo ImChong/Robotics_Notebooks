@@ -80,3 +80,8 @@ Stanford Computer Science 博士生（导师 Jiajun Wu、C. Karen Liu），本�
 
 - 个人主页：<https://yanjieze.com/>
 - GMR 博客（站点 Talks）：<https://yanjieze.com/post/gmr/>
+
+## 2026-12-30 官方资料复核
+
+- [个人主页](https://yanjieze.com/)与 [Humanoid Foundation 团队自述](https://yanjieze.com/humanoid-foundation/people/)均写明 Stanford CS 博士阶段与导师 Jiajun Wu、C. Karen Liu，Figure Helix 与 Amazon FAR 为曾参与团队，上海交通大学为本科经历。
+- 主页 Highlights 列 GMR、TWIST/TWIST2、VisualMimic；News 记录 TWIST2 为 ICRA 2026 口头报告以及 EgoNav 被 RA-L 2026 接收。项目进度以个人新闻与对应项目入口为准。

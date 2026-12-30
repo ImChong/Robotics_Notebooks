@@ -33,3 +33,9 @@
 
 - 实体页：[runpod.md](../../wiki/entities/runpod.md)
 - 统一选型：[international-gpu-cloud-platforms.md](../../wiki/comparisons/international-gpu-cloud-platforms.md)
+
+## 2026-12-30 官方资料复核
+
+- [Pods 文档](https://docs.runpod.io/pods/overview)区分 Secure Cloud 数据中心与 Community Cloud 主机。按秒计量和免费数据传输以官方账单文档为依据，模板可用性按实际 GPU 与容器镜像核对。
+- [存储](https://docs.runpod.io/pods/storage/types)区分容器盘、随 Pod 租约存在的 Volume disk、独立 Network volume 和 Global volume。停机、删除 Pod 与重启有不同的数据保留和 GPU 可用性边界。
+- [账单](https://docs.runpod.io/accounts-billing/billing)列出计算及存储按秒计与活动资源收费。[Instant Clusters](https://docs.runpod.io/instant-clusters)列多节点产品，规模和网络随集群规格选择。

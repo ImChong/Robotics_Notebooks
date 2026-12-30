@@ -91,6 +91,7 @@ flowchart LR
 - [Actuator 102 · 07：决策矩阵与三大物种](../wiki/overview/humanoid-actuator-102-decision-species.md) 与 [Actuator 102 · 06：工业执行器陷阱](../wiki/overview/humanoid-actuator-102-industrial-actuator-trap.md)
 - [Actuator 102 · 02：旋转-直线分离架构](../wiki/overview/humanoid-actuator-102-split-architecture.md) 与 [人形腿部行星滚柱丝杠直线驱动（PRS 路线）](../wiki/concepts/planetary-roller-screw-humanoid-leg-actuation.md)
 - [Humanoid Hardware 101 · 04：集成执行器](../wiki/overview/humanoid-hardware-101-integrated-actuators.md)
+- [机器人关节演进与部署瓶颈](../wiki/overview/robot-joint-evolution-and-deployment.md) — 从液压/SEA 到 QDD 行星与谐波/摆线/丝杠分化的演进脉络、模型双向耦合与散热板降额（RS04 40 vs 35 N·m）实例
 - [Quasi-Direct Drive for Low-Cost Compliant Robotic Manipulation](../wiki/entities/paper-notebook-quasi-direct-drive-for-low-cost-compliant-roboti.md) — QDD 路线的代表作
 - [Human-Level Actuation for Humanoids](../wiki/entities/paper-notebook-human-level-actuation-for-humanoids.md) — 指标怎么定义才防"刷分"
 

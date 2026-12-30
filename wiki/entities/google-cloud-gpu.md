@@ -2,14 +2,14 @@
 type: entity
 tags: [infrastructure, gpu-cloud, training, international, gcp, tpu, vertex-ai]
 status: complete
-updated: 2026-07-02
+updated: 2026-12-30
 related:
   - ./google-colab.md
   - ./aws-ec2-gpu.md
   - ../comparisons/international-gpu-cloud-platforms.md
 sources:
   - ../../sources/sites/google-cloud-gpu.md
-summary: "Google Cloud GPU VM 与 Vertex AI 提供 L4/A100/H100 及 TPU v5e/v5p/v6e；适合 GCS 数据栈、JAX/TensorFlow TPU 训练与 Vertex 托管 MLOps。"
+summary: "Google Cloud 提供 Compute Engine GPU、Cloud TPU 和 Vertex AI 托管服务。机型选择取决于加速器、区域、配额以及训练或推理框架。"
 original: ../../sources/sites/google-cloud-gpu.md
 ---
 
@@ -35,17 +35,17 @@ original: ../../sources/sites/google-cloud-gpu.md
 ## 为什么重要
 
 - **GPU + TPU 双轨**：大模型训练可在 TPU pod 与 NVIDIA GPU 间选型。
-- **Vertex 推理价**：L4 等推理档在公开比价中常低于 AWS G5。
+- **托管与自管**：Vertex AI 支持托管训练和推理。需要控制显卡驱动、仿真镜像或多机网络时先核对 Compute Engine 选项。
 - **与 Colab 同生态**：从 notebook 实验升级到 VM/Vertex 路径清晰。
 
 ## 核心结构 / 机制
 
 | 路径 | 说明 |
 |------|------|
-| **GPU VM** | a2（A100）、a3（H100）、G2（L4） |
-| **TPU** | v5e/v5p/v6e pods |
+| **GPU VM** | 示例包括 A2（A100）、A3（H100/H200，视子系列）、A4（B200）和 G2（L4）。 |
+| **Cloud TPU** | 独立加速器。按 TPU 版本、切片与区域核对，例如 v5e、v5p 和 v6e。 |
 | **Vertex AI** | Custom Training、Endpoints、Pipelines |
-| **计费** | 按秒；Preemptible VM 大幅降价 |
+| **计费** | Compute Engine VM 按秒计量，最低一分钟。Spot 可被回收，存储与网络分别计费。 |
 
 ## 机制与架构图
 
@@ -60,7 +60,7 @@ flowchart LR
 
 ## 核心机制
 
-Google Cloud GPU VM 与 Vertex AI 提供 L4/A100/H100 及 TPU v5e/v5p/v6e；适合 GCS 数据栈、JAX/TensorFlow TPU 训练与 Vertex 托管 MLOps。
+Google Cloud 提供 Compute Engine GPU、Cloud TPU 和 Vertex AI 托管服务。机型选择取决于加速器、区域、配额以及训练或推理框架。
 
 ## 源码运行时序图
 
@@ -73,7 +73,7 @@ Google Cloud GPU VM 与 Vertex AI 提供 L4/A100/H100 及 TPU v5e/v5p/v6e；适�
 
 ## 常见误区或局限
 
-- **H100 按需价仍高**：8×H100 a3 公开报价比 AWS p5 更贵的情形存在（需实时比价）。
+- **配额与容量**：机型在文档中的可用区仍需核库存和配额。比价时锁定 GPU 子型号、卡数、区域和数据传输，再估算单次训练成本。
 - **TPU ≠ 通用**：自定义 CUDA 内核多的机器人仿真栈仍偏 GPU。
 - **运维复杂度**：裸 VM 与 Vertex 托管能力差距大。
 
@@ -91,5 +91,7 @@ Google Cloud GPU VM 与 Vertex AI 提供 L4/A100/H100 及 TPU v5e/v5p/v6e；适�
 - [Vertex AI](https://cloud.google.com/vertex-ai)
 
 ## 参考来源
+
+2026-12-30 复核。Compute Engine 加速器目录、可用区、计费和 Spot 文档，以及独立的 Cloud TPU 与 Vertex AI 文档已核对。
 
 - [Google Cloud GPU 归档](../../sources/sites/google-cloud-gpu.md)
