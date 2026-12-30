@@ -2,12 +2,14 @@
 type: entity
 project_id: agnes-harness
 code: https://github.com/AgnesAI-Labs/agnes-harness
+project: https://www.agnes-ai.com/agnes-harness
+docs: https://github.com/AgnesAI-Labs/agnes-harness/blob/main/docs/README.md
 code_scope: "全仓 FDE agent runtime 本体（agnes.mjs、packages/{cli,sdk,host,loop-default,ai} 与 AgnesHub/MHS 插件体系）"
 project_distinction: "Agnes Harness 软件运行时项目主实体；独立系统技术报告（账本语义与受治理 Playbook RSI 研究评估）见 paper-agnes-harness-rsi-technical-report。"
 tags: [llm-agents, agent-infrastructure, open-source, device-integration, mcp, hardware]
 status: complete
 date: 2026-10-11
-updated: 2026-11-22
+updated: 2026-12-30
 related:
   - ../concepts/model-hardware-standard.md
   - ../concepts/llm-robotics-control-interfaces.md
@@ -86,7 +88,7 @@ mise exec -- node tools/toolchain/run.mjs --filter @agnes/cli build:local
 mise exec -- node agnes.mjs serve
 ```
 
-根 `agnes.mjs` 将参数转给打包 CLI（`packages/cli/dist/local/agnes.mjs`）。这是不迁移旧 home 的新预览版本；不得按旧版安装入口推断兼容性。
+根 `agnes.mjs` 将参数转给打包 CLI（`packages/cli/dist/local/agnes.mjs`）。插件内核之前的旧 home 不能自动迁移；Desktop 0.1.0 → 0.1.1 源码文档则声明两者使用同一 home layout 1 / data format 2，不能把早期清空环境的要求套到此次桌面升级。
 
 
 ## 设备协议：同名 MHS 的消歧
@@ -102,12 +104,36 @@ AGH 使用 **Agnes MHS（Model Hardware Standard）** 指代自己的设备协�
 - AGH 系统技术报告以 Jev 为 DM 案例；当前 README 中 Sys1 为默认建议的 side model，`@agnes/judgment` 属可选插件且检测默认关闭，不能混写成同一组 benchmark 配置。
 - 两份技术报告均已核对原始 PDF：AGH 系统 21 页和 Sys1 1.0 五页，并与官方 `REPORT.md` 对照；两篇来源归档均有原文通读记录，**不把任何一篇的团队指标称为独立复现**。
 
+## 2026-12 桌面端发布与运行恢复
+
+本次依据用户截图对应的原仓库主分支 [d683038](https://github.com/AgnesAI-Labs/agnes-harness/tree/d68303824397ab04b0070547f0d4cb546eb5b60a) 补充，而非重复建立项目节点。
+
+| 口径 | 已确认状态（2026-12-30 中国时间） |
+|---|---|
+| 公开安装器 | [Desktop 0.1.0](https://github.com/AgnesAI-Labs/agnes-harness/releases/tag/v0.1.0-desktop.60c09e60b)，12 月 25 日 UTC 发布，Node 24.20.0、Electron 45.5.0；macOS arm64/x64、Windows x64 三个安装包 |
+| 主分支源码 | 0.1.1 候选，包含自动更新、旧 daemon 恢复、macOS 签名/公证流水线与 Windows 图标、视觉反馈修正 |
+| 发布界限 | 官方 release API 的 latest 仍为 0.1.0，desktop-v0.1.1 查询 404；不能把源码变更宣称为已经发版或已公证的安装器 |
+| Node / npm | 源码固定 Node 24.20.0、pnpm 10.34.5，用户运行时 ≥24.10；@agnes/harness npm registry 查询 404 |
+| upstream CI | d683038 的 CI · main 为 cancelled；Release Desktop run 为 success，不能以此替代公开 release 或完整端到端验证 |
+
+**新增工程机制（源码与官方文档）：**
+
+1. **签名升级：** 0.1.1 起客户端定时读取发布清单，先验证 Ed25519 签名、schema、语义化版本与严格来源 URL，再校验安装包的字节数和 SHA-256。源码默认首次检查 15 秒，之后每 6 小时；Linux 和源码构建手工更新。
+2. **任务保护：** 用户确认安装后查询 daemon 活跃任务（running/waiting）；非零则阻塞，状态未知也阻塞，只有能确认 daemon 已停止的例外可继续。安装前重新验包、优雅停止后台；macOS 不可写目标转为手动安装，不盲目覆盖。旧运行时不匹配出现 E_DESKTOP_RUNTIME_MISMATCH 时由桌面交互请求用户确认停止旧服务，失败/取消不重启，成功只重试一次；这与自动更新的忙任务检查不同。
+3. **发布签名与版本保留：** 0.1.0 macOS 包为临时签名、未公证，Windows 安装器未签名。0.1.1 的源码新增 Apple Developer ID 签名、公证与验证流程，但只有确认对应公开产物方可声明通过。0.1.0/0.1.1 共享 home layout 1/data format 2，旧插件内核之前的数据仍需分开；不要删除原数据来解决一般启动错误。
+4. **桌面反馈：** Computer Use 的反馈在工具入口和模型推理期间续期（源码 100 ms heartbeat），显示交互窗口和虚拟指针，结束清理。不代表机器人控制频率，也不代表执行动作成功。Electron 桌面复用现有 Web 工作台、CLI、daemon、worker；本地默认端口 4182，背景任务可在退出桌面窗口后继续。
+5. **会话级版本治理：** 新会话用审核的新插件版本，已有会话保留固定后端代码；MCP 和 Skills 作为会话过滤的动态资源。Core 只有获得受信端口的执行前拒绝证明才确定「未发生副作用」，超时、断连或部分持久化按未知处理，避免盲目重派同一写操作。Agent 任务取消与物理设备安全停机必须独立验收。
+
+本次独立验证：获取 0.1.0 官方 SHA256SUMS.txt，三项安装器摘要与 Release API 一致；未下载约 726 MB 安装器，故不是二进制全量验签。固定源码 5 个纯 JS 模块语法检查通过，22 项独立合成/模拟断言通过，覆盖正确/篡改签名、未知 key、错误 tag、非可信来源、版本比较、文件长度和哈希、旧服务恢复成功/拒绝/失败。没有启动实际 daemon、运行安装器、构建完整框架或测试真实设备。
+
+作者 README 所列 ALE 专业工作流成绩为 Agnes 2.5 Pro Beta + AGH 总通过率 21.7%、总分 42.7；榜单网页动态数据未读取到该行，故只归为 README 快照，不归因于单独 Harness，不是机器人成功率。
+
 ## 工程实践与安全边界
 
-- **源码可用，产品仍在预览期：** 仓库公开且项目代码采用 Apache-2.0，但发布形态仍是 source build / pre-alpha；没有公开包发行、安装器或生产支持承诺。
+- **源码与桌面安装器可用，产品仍在预览期：** 项目自有代码采用 Apache-2.0；公开 Desktop 0.1.0 安装器，源码 main 为 0.1.1 候选。npm 公共包尚未发布，无生产支持承诺。
 - **插件是可信进程内代码：** 安装插件前检查来源、版本、完整性摘要、能力 hash 和许可证。命令审批及 sandbox 约束适用于指定执行路径，不隔离普通 backend plugin。
 - **物理安全必须落在设备层：** MHS 合规测试不等同于设备安全认证；保留设备控制器的实时闭环、互锁和急停，并针对断连、超时和 agent 取消单独验证。
-- **平台支持要按目标机验证：** README 记录 macOS / Node 24 检查，并明确 Linux 与 Windows 需要独立验收。
+- **平台支持要按目标机验证：** macOS 与 Linux 有维护检查，Windows 有安装器但尚未完成端到端验收；Linux 支持源码构建和 Web，原生 Computer Use 尚不支持 Linux。
 - **接口可能变化：** pre-alpha API、配置和插件接口仍在演进，不宜按稳定依赖或生产升级路径处理。
 - **外部 PR 受限：** README 当前称代码和文档 PR 限受邀内部开发者；公开 Issues 仍可提交问题和用例建议。
 
@@ -119,7 +145,7 @@ AGH 使用 **Agnes MHS（Model Hardware Standard）** 指代自己的设备协�
 
 ## 源码运行时序图
 
-下图取自当前官方 `agnes.mjs`、`docs/develop/architecture.md` 与 `docs/develop/source-map.md` 确认的源模块层次，不冒充两份技术报告中的实验脚本。
+下图取自既有核对版本的官方 `agnes.mjs`、`docs/develop/architecture.md` 与 `docs/develop/source-map.md` 确认的源模块层次，不冒充两份技术报告中的实验脚本。
 
 ```mermaid
 sequenceDiagram
@@ -149,7 +175,34 @@ sequenceDiagram
     SDK-->>U: 结果或审批要求
 ```
 
-未运行源码构建、GPU 评测或设备真机测试。此图仅陈述可复核的请求路径，细粒度插件实现仍以具体 commit 为准。
+未运行源码构建、GPU 评测或设备真机测试。本次复查新架构文档确认共享请求路径仍成立；细粒度插件实现仍以具体 commit 为准。
+
+桌面更新执行路径（0.1.1 候选源码）：
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant D as Electron Desktop
+    participant U as Updater Controller
+    participant R as GitHub Releases
+    participant W as Local CLI / daemon
+    D->>U: 启动定时检查
+    U->>R: 请求签名清单
+    R-->>U: 清单与平台资源
+    U->>U: Ed25519 验签与包完整性核验
+    D->>U: 用户确认安装
+    U->>W: 查询活跃任务
+    alt 仍有任务或状态未知
+        U-->>D: 阻塞升级
+    else 确认空闲或已停止
+        U->>U: 再次核验安装包
+        U->>W: 停止工作台与 daemon
+        U-->>D: 启动平台安装或提示错误
+    end
+```
+
+依据 packages/desktop/src/updater/controller.mjs、manifest.mjs、downloader.mjs 和 main.mjs。macOS 不可写场景转手动，安装失败可恢复工作台；这不是实际安装测试。
+
 
 
 ## 关联页面
@@ -177,6 +230,7 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [Agnes Harness 官方仓库](https://github.com/AgnesAI-Labs/agnes-harness)
+- [官方发布页](https://github.com/AgnesAI-Labs/agnes-harness/releases) · [桌面更新文档](https://github.com/AgnesAI-Labs/agnes-harness/blob/main/docs/guide/install.md#desktop)
 - [架构指南](https://github.com/AgnesAI-Labs/agnes-harness/blob/main/docs/develop/architecture.md)
 - [安全与信任指南](https://github.com/AgnesAI-Labs/agnes-harness/blob/main/docs/guide/security.md)
 - [MHS 与设备指南](https://github.com/AgnesAI-Labs/agnes-harness/blob/main/docs/guide/mhs.md)
