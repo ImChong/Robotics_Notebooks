@@ -135,6 +135,8 @@ print([means[ceil(p * len(means)) - 1] for p in (0.025, 0.975)])
 
 ### 推荐读什么
 
+- [NuInstruct](../wiki/entities/paper-nuinstruct.md) 与 [DriveMM](../wiki/entities/paper-drivemm.md) — 驾驶多视角/时序问答及跨数据集统一理解，分别核对场景与QA切分、离线认知指标和车端闭环行动能力。
+
 - [AIRIS](../wiki/entities/paper-airis.md) — 在第一视角视频流中测社交理解与恰当的主动判断，不等同于机器人执行。
 - [ROAM-Bench](../wiki/entities/paper-roam-bench.md) — 在可交互空间里检验主动找证据和验证答案，不与固定视角知识问答混算。
 - [ACE-Brain-0.7](../wiki/entities/paper-ace-brain-0-7.md) — 用时序配对和帧输入对照验证预测是否随执行状态变化，分开读任务分解、下一子任务与失败定位指标。
