@@ -13,6 +13,7 @@ sources:
   - ../../sources/papers/coding_wam_arxiv_2612_42338.md
 related:
   - ../methods/robot-agent-harness.md
+  - ../methods/robot-simulation-integration.md
   - ../concepts/digital-twin.md
   - ./paper-zero-wam.md
 ---
@@ -120,6 +121,7 @@ sequenceDiagram
 ## 关联页面
 
 - [机器人智能体 Harness](../methods/robot-agent-harness.md)
+- [机器人仿真集成](../methods/robot-simulation-integration.md)：物理孪生中的技能和判据与真实机器人执行分开验证。
 - [数字孪生](../concepts/digital-twin.md)
 - [Zero-WAM](./paper-zero-wam.md)
 - [Agentic Robotics 路线](../../roadmap/depth-agentic-robotics.md)
