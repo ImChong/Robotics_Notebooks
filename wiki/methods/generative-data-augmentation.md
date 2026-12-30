@@ -4,6 +4,7 @@ tags: [data, generative-ai, simulation, long-tail, manipulation]
 status: complete
 updated: 2026-12-29
 related:
+  - ../entities/paper-agentic-teacher-2611-17394.md
   - ../entities/paper-splatworlds.md
   - ../entities/paper-slideredit-plusplus.md
   - ../entities/paper-xiaomi-robotics-u1.md
@@ -107,6 +108,8 @@ sequenceDiagram
 - **叠加物理清洗**：生成样本入库前必须经过与真机数据相同的几何/动作对齐校验，防止视觉合理但动作不可行的样本污染策略。
 
 ## 关联页面
+
+- [Agentic-Teacher](../entities/paper-agentic-teacher-2611-17394.md)：失败状态生成局部纠错监督，动作扰动、去静帧与流匹配筛选提升可学习性。
 
 - [SplatWorlds](../entities/paper-splatworlds.md)：交互轨迹与静态视觉背景解耦，离线重组。
 
