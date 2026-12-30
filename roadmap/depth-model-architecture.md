@@ -298,6 +298,8 @@ flowchart LR
 - 选一条压缩路径（蒸馏或量化）做一次 A/B：记录成功率、动作平滑度与最坏时延三项，而不是只看平均时延
 
 ### 推荐读什么
+
+- [DriveSink](../wiki/entities/paper-drivesink.md) — 驾驶多模态模型第4层独立视觉剪枝与BOS补偿，分开测量视觉Token、预填充/解码吞吐和端到端时延；以 [STSBench](../wiki/entities/paper-stsbench.md) 作为离线时空认知评测对照，按四类宏平均与长尾失败分析，不能代替闭环安全验收。
 - [LightningMoBA](../wiki/entities/paper-lightningmoba.md) — 用 Hopper 长上下文实例区分动态稀疏选块、GPU 工作划分和端到端生成成本；不是机载推理实测。
 - [Nestor](../wiki/entities/paper-nestor-nested-sparsity.md) — 注意力列与前馈专家的嵌套路由；区分等 FLOPs 的预训练结果和实际设备吞吐。
 - [DIAMOND：实际测量扩散步数与闭环回报](../wiki/entities/paper-sa-2405-12399-diamond-diffusion-for-world-modeling-visual-deta.md) — 以 Atari 受限样本实验区分视觉细节、推演开销和原环境策略得分。
