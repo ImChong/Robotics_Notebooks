@@ -8,7 +8,7 @@ tags:
   - dexterous
   - archon-robotics
 status: complete
-updated: 2026-12-14
+updated: 2026-12-30
 arxiv: "2611.00193"
 project: https://archon.tech/research/anchor1
 code: https://github.com/ArchonRobotics/anchor
@@ -16,6 +16,10 @@ original:
   - ../../sources/papers/anchor_1_arxiv_2611_00193.md
   - ../../sources/sites/anchor-1.md
 related:
+  - ./atlas-agentic-harness.md
+  - ./skydive-humanoid.md
+  - ./humanoid-use-agent.md
+  - ./paper-emr-motion-retargeting.md
   - ./archon-robotics.md
   - ./archon-whole-body-intelligence.md
   - ./paper-egohumanoid-v2.md
@@ -25,6 +29,7 @@ related:
   - ../methods/imitation-learning.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
 sources:
+  - ../../sources/sites/anchor-1-community-projects.md
   - ../../sources/repos/archon-anchor.md
   - ../../sources/papers/anchor_1_arxiv_2611_00193.md
   - ../../sources/sites/anchor-1.md
@@ -123,11 +128,22 @@ sequenceDiagram
 - **双接口选型建议：** 若上游是遥操作（MoCap/VR 实时五点）或输出 57 维稀疏轨迹的 VLA，可直接走稀疏参考模式获取最高参考精度；若上游 VLA 直接预测紧凑 motion token，必须启用带重建反馈（`Recon. feedback`）的解码器，否则会导致闭环失控（Table 4 SR=0.00）。
 - **开源进展跟踪：** 部署代码与权重已发布，配套 MuJoCo 离线回放、PN-Link/PICO 遥操作及数据采集文档；未核实完整训练复现。
 
+## 社区集成项目（2026-12-30）
+
+[Anchor 1 官方社区页面](https://archonrobotics.github.io/anchor/built_with_anchor.zh.html) 列出四项仿真集成，分别对应上层任务 harness、浏览器交互、五点直接指令和人类遥操作入口。其证据与真实机器人的验收必须分开。
+
+| 项目 | Anchor 1 的角色 | 证据及边界 |
+|---|---|---|
+| [ATLAS](./atlas-agentic-harness.md) | 可替换的 System 0，跟踪编辑后骨盆、腕、踝参考 | 论文附录 C 表6，在相同任务 harness 下 Isaac Lab 开柜门60/60、站姿取苹果18/20；含在线快速修正，不是 Anchor 1 单独能力或硬件结果 |
+| [Skydive-Humanoid](./skydive-humanoid.md) | G1 全身参考跟踪；上层浏览器离散动作 | 社区列 MuJoCo 抓易拉罐；另有项目独立真机展示，50 Hz 策略与500 Hz DDS 命令区分 |
+| [Humanoid-Use Agent](./humanoid-use-agent.md) | HUA-5P 的默认全身 tracker；模型直接给五点位姿 | G1 厨房 Anchor 后端单例 strict pass，14条归档决策；同一序列换 SONIC 的公开参考仿真未通过目标架检查 |
+| [EMR](./paper-emr-motion-retargeting.md) | 人类动作经标定后以五点 H'₅ 与 ZMQ v5 接入 | 50 Hz 参考、200 Hz MuJoCo PD，EMR 不包含 Unitree DDS 或手部真机通信；v0.2.10 已有独立节点 |
+
 ## 局限与风险
 
 - **单一本体与无接触力建模（§3.2）：** 原文仅在单一形态人形机器人上验证，未测试跨形态迁移；五点稀疏运动学目标不显式表达物体几何、接触力或抓握稳定性，单靠跟踪精度无法保证复杂接触操作成功。
 - **重建误差残留：** 尽管重建反馈打通了 motion token 接口，重建分支自身仍会引入跟踪误差，长程接触切换场景下的精度落差仍有待缩小。
-- **数据与代码暂未开放：** 406k 条配对训练分布与控制器权重尚未发布，现阶段不可直接端到端复现。
+- **完整训练复现仍有限：** 406k 条配对训练分布与完整训练栈未核实公开；12-14 已发布部署代码与控制器权重，权重的 Archon 贡献及模型特定元数据按 CC BY-NC 4.0。
 
 ## 与其他工作对比
 
@@ -141,9 +157,11 @@ sequenceDiagram
 1. **精度评测必须看全局与持续窗口：** 局部腕部误差小不代表全局不漂移；In-house 真机全局误差 75.69 mm 明显优于基线，而局部误差（29.43 mm）与 MimicLite（25.63 mm）互有胜负。
 2. **高层 VLA 若走 motion token 接口，必须配合重建目标反馈：** 实测显示直接用编码器误差的变体在 token 模式下 SR 为 0.00，启用 `Recon. feedback` 后可达踢箱 0.90 SR。
 3. **部署免在线重定向 ≠ 训练不需要重定向：** 训练期仍依赖离线重定向与严格质检筛选的配对机器人动作 $R$ 来塑造冗余关节协同先验。
-4. **开源时间表待落地：** 关注官方 2026 年底权重、部署及 PICO 遥操作发布，勿将对照基线 MimicLite 误作本文实现。
+4. **以发布版本为准：** 12-14 权重、部署及 PICO 遥操作文档已发布；勿将对照基线 MimicLite 误作本文实现。
 
 ## 关联页面
+
+- [ATLAS](./atlas-agentic-harness.md) · [Skydive-Humanoid](./skydive-humanoid.md) · [Humanoid-Use Agent](./humanoid-use-agent.md) · [EMR](./paper-emr-motion-retargeting.md)：官方社区列出的四种集成。
 
 - [源策未来（Archon Robotics）](./archon-robotics.md) — 论文署名机构与产品路线
 - [Archon 全身智能（WBI）](./archon-whole-body-intelligence.md) — 公司的 S2/S1/S0.5/S0 分层愿景（Anchor 1 对应高精度 S0/S0.5 执行接口）
@@ -153,6 +171,8 @@ sequenceDiagram
 - [动作感知量化、失败定位与可验证自主：具身智能小站 11-03 期 49 篇阅读坐标](../overview/embodied-station-2026-11-03-49-papers-technology-map.md)
 
 ## 参考来源
+
+- [Anchor 1 社区项目归档](../../sources/sites/anchor-1-community-projects.md)
 
 - [anchor_1_arxiv_2611_00193.md](../../sources/papers/anchor_1_arxiv_2611_00193.md) — arXiv:2611.00193v1 全文通读归档
 - [官方项目页归档](../../sources/sites/anchor-1.md) — 项目页核查与开源状态
