@@ -2,7 +2,7 @@
 type: method
 tags: [agentic, robotics, planning]
 status: complete
-updated: 2026-12-29
+updated: 2026-12-30
 summary: "以技能契约、执行状态和限额恢复连接任务规划与机器人控制；模型提议技能，调度器和控制层分别守住执行边界。"
 sources:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
@@ -206,3 +206,5 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 - [Native-RUA](../entities/paper-native-rua.md)：按动作停止事件返回可检查的回执；使用动作前后观测更新锚点。
 - [AuroRUA](../entities/paper-aurorua.md)：在快照中重启错误根因所在回合，把成功纠错回放转成训练数据。
 - [Continual RUA](../entities/paper-continual-rua.md)：用异步事件与证据记忆把现场状态延续到下一任务。
+
+- [Omni-Agent](../entities/paper-omni-agent.md)：先核验非原生模态文件的解码与测量，再在独立轨迹分歧时重测；适合离线日志诊断与证据审计，不承担实时物理控制。
