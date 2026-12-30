@@ -17,6 +17,7 @@ tags:
 status: complete
 updated: 2026-12-26
 related:
+- ./paper-flashnerd.md
 - ./nvidia-isaac-lab-spot-locomotion-sim2real.md
 - ./nvidia-isaac-lab-ur10e-industrial-assembly-sim2real.md
 - ./isaac-lab-default-environments.md
@@ -557,6 +558,8 @@ sequenceDiagram
 - [nvidia_isaac_lab_arena_generalist_policy_eval](../../sources/blogs/nvidia_isaac_lab_arena_generalist_policy_eval.md)
 
 ## 关联页面
+
+- [FlashNeRD](./paper-flashnerd.md) — 有界流式神经动力学与 65536 环境 PPO 吞吐，区分独立/混合求解。
 
 - [DexBench](./dexbench.md) — RLWRLD × NVIDIA 工业灵巧规格；Arena README 仍标 coming soon，勿当成已注册环境
 - [Getting Started With Isaac Lab](./nvidia-getting-started-isaac-lab.md) — 官方入门课：manager 任务设计与 sim-to-real 分类
