@@ -17,6 +17,9 @@ sources:
   - ../../sources/sites/behavior-humanoid.md
   - ../../sources/repos/behavior-humanoid.md
 related:
+  - ../tasks/loco-manipulation.md
+  - ../methods/imitation-learning.md
+  - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./behavior-1k.md
   - ./paper-humanoidarena.md
   - ./nvidia-sonic.md
@@ -121,6 +124,10 @@ sequenceDiagram
 - Astra vanilla 2/60，RAX 冻结程序5/60（三任务），探索数据与测试分开，仿真暂停，RAX 代价636–1527M tokens/任务（大部分缓存输入），不是实时指标。
 - 真机：三项单任务数字孪生，篮筐收集 GR00T 3/10、XR1 2/10，仿真均12/20；踏板桶两模型合计0/6，抽屉0/6，后两任务多数只抓到物体。实机 Dex3 抓握力矩约仿真 1/4。成功必须无人协助完成全部阶段。
 
+## 对比与选型
+
+[移动操作](../tasks/loco-manipulation.md)聚焦全身任务，[模仿学习](../methods/imitation-learning.md)是示范到策略的学习路径；[具身基准选型](../queries/embodied-eval-benchmark-selection-loop.md)提醒区分阶段指标、仿真成功与真机证据。BEHAVIOR Humanoid 与 HumanoidArena 共享全身控制语境，但任务数量、底层接口、训练与随机化协议并不相同，不能直接比较成功率。
+
 ## 结论
 
 **核心判断：** 有示范与共享 tracker 的人形模型依然难以把多技能组合为可靠长程任务。
@@ -135,6 +142,10 @@ sequenceDiagram
 12 月 30 日代码与数据发布。三个仓库 MIT，数据卡 MIT，第三方模型、资产和 Isaac Sim EULA 独立。公开训练支持七类策略，论文主要评测四类；Problem 1 文件及留出资产不公开，榜单完整五场景尚无成绩。数据仓存储约378.47 GB；单任务可按需下载，Isaac Sim 全链路需 RTX GPU，CPU headless 不等价视觉评估。源代码核验运行了 5 项无仿真 schema/阶段聚合断言，核对全部 50 数据元信息；未复跑 GPU 训练、物理环境或真机，未完整下载数据。
 
 ## 关联页面
+
+- [移动操作](../tasks/loco-manipulation.md)
+- [模仿学习](../methods/imitation-learning.md)
+- [具身评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)
 
 - [BEHAVIOR-1K](./behavior-1k.md)
 - [HumanoidArena](./paper-humanoidarena.md)
