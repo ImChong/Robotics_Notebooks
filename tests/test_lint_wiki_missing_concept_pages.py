@@ -111,14 +111,13 @@ def test_toolchain_stopword_printf_ignored(tmp_path, monkeypatch) -> None:
     assert results["missing_concept_pages"] == []
 
 
-def test_runtime_command_stopword_stop_ignored(tmp_path, monkeypatch) -> None:
+def test_runtime_command_and_topic_stopwords_ignored(tmp_path, monkeypatch) -> None:
     wiki = _setup_wiki(tmp_path, monkeypatch)
     pages = [
-        _page(wiki, f"p{i}.md", "行为树里 `STOP` 后插入复位动作。")
+        _page(wiki, f"p{i}.md", "运行时枚举 `STOP`，ROS 话题 `scan`，流式原语 **Scan**。")
         for i in range(lw.MISSING_CONCEPT_PAGE_MIN_PAGES)
     ]
     results = _run(pages)
-    # STOP 是运行时命令名 / 动作枚举值，非单一可成页概念
     assert results["missing_concept_pages"] == []
 
 

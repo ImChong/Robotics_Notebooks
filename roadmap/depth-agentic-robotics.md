@@ -117,6 +117,7 @@ flowchart LR
 
 - [CMU 11-768 AI Agents](../wiki/entities/cmu-11768-ai-agents.md) 与 [Assignment 1](../wiki/entities/cmu-11768-assignment-1-harness.md) — 数字 Agent 的 ReAct、工具契约、上下文压缩教学；迁移到物理技能时补独立实时保护。
 
+- [Omni-Agent](../wiki/entities/paper-omni-agent.md) — 通用文件感知、单位与时间基准核验、独立解题轨迹和分歧重测；用于离线机器人数据诊断，不是实时控制环。
 - [Brainμ-MCP](../wiki/entities/brainmu-mcp.md) — 跨领域结构化工具接口实例，核对工具过滤、文件权限、试次对齐和实际验证；不属于机器人控制策略。
 - [足式机器人未来十年：使命就绪综述](../wiki/entities/paper-legged-robots-mission-readiness.md) — 任务技能接口、预算与约束下传以及可行性/证据上报，明确使命级恢复与技能级成功的区别。
 - [Small drones 同刊观点](../wiki/entities/paper-small-drones-embodied-autonomy.md) — 从单项技能到民用任务能力的证据、资源与责任约束。
@@ -424,6 +425,7 @@ flowchart LR
 - [Anthropic FDE 智能体交付手册](../wiki/entities/anthropic-fde-agent-playbook.md)：用书面验收、影子运行与上线签署组织交付证据；这是企业软件流程参考，不替代本阶段的真机安全与实时评测。
 
 **一、公平归因评测与高保真基准**
+- [SimMarketBench](../wiki/entities/simmarketbench.md) — 跨域市场仿真参考：固定初态配对、冻结代码与逐轮决策分开评测，按最终收益结算并保留失败归因；不作为真机证据。
 - [Galbot-RUA](../wiki/entities/galbot-rua.md) — Separate 榜与 Mixed 榜的排序、四维等权与展示回放分母不同；Streaming 原文待核。
 - [RUABench](../wiki/entities/paper-ruabench.md) — 同任务四档严格时钟、73 配置，分开验证 clock lag / frame age 与进度、成功率及 AT-Score；不把少样本 CUA TEST 视为全量排名。
 - [RUA Leaderboards](../wiki/entities/rua-leaderboards.md) — 用固定逐样本记录、双代理配对差异与 25 Hz 等待推进区分暂停世界成绩和动态实时评测，不能把不同 Harness、预算和硬件下的成绩当受控模型对照。

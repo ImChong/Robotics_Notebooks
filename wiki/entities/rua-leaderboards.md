@@ -122,6 +122,7 @@ LIBERO 两代理样本交集复核：双方成功 1878，仅 SPAR 成功 100，�
 ## 关联页面
 
 - [具身智能体评测方法](../methods/embodied-agent-benchmarking.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 比较榜单前，核对任务分母、执行预算和计分层级。
 - [机器人智能体执行框架](../methods/robot-agent-harness.md)
 - [RUABench 实时动态操纵基准](./paper-ruabench.md)
 - [RoboDojo](./robodojo.md)

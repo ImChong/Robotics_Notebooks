@@ -4,6 +4,7 @@ tags: [paper, vla, test-time-training, long-horizon, manipulation, cross-embodim
 status: complete
 updated: 2026-12-29
 project_id: alphabrain-2
+venue: "AI² Robotics XLab 技术报告（2026-12-29）"
 project: https://alphabrain2.ai2robotics.com/
 summary: "智平方 XLab 4.8B VLA：AlphaData 统一80D，多模态任务编排、SynapMem 快权重恒定开销、流匹配不确定性监测；RoboTwin 93.22%、AlphaBot 2 八项77.5%；本代源码权重待发布。"
 original:
@@ -118,7 +119,7 @@ AlphaLabel 用本体信号提议边界、轻量分割器筛选，冻结 VLM 为�
 
 **不适用：** 官方技术博客明确将 GitHub 与 Hugging Face 标为 Coming soon；本代源码、训练/推理入口、检查点尚未公开验证。上述流程图根据技术报告而非可执行源码绘制。
 
-## 实验与证据（均为作者报告）
+## 实验与基线对比（作者报告）
 
 | benchmark | 结果及协议 |
 |---|---|

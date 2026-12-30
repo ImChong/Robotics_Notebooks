@@ -685,6 +685,26 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-30] lint | health-check | 全量 lint 修复 39 条确定性预警，剩余 15 页待时效性复核
+
+- 发现 0 个阻塞、54 条信息型预警。
+- 修复论文结构和元数据、Wiki 互链、ECHO 来源更新及巡检误报。
+- 剩余 15 条时效性预警，逐项记录在 [Issue #3997](https://github.com/ImChong/Robotics_Notebooks/issues/3997)。
+
+## [2026-12-30] ingest | 补充 Agnes Harness 桌面分发与运行恢复
+
+- 原项目节点更新：核对 0.1.0 公开安装器与 0.1.1 候选、签名更新和活跃任务门控，验证原始源码合成断言，区分发布、上游 CI 和设备端安全。
+
+## [2026-12-30] ingest | sources/blogs/wechat_ai_nomad_shijie_minimax_bunny_2026-12-24.md — 合并升级 paper-minimax-code（补充 arXiv:2612.13801v1 §3.5/§4 实验、Bunny Coordinator Preview 83d6ef8 开源边界与时序图，并区分公众号补充口径）
+
+## [2026-12-30] ingest | 收录 Omni-Agent 任意模态感知与证据复核框架
+
+- 通读论文原文、项目与固定源码，归档 OmniSense-Bench 数据与评分口径；核对任务、清单、运行时及离线单测，区分模型外置工具与机器人实时控制。
+
+## [2026-12-30] ingest | 收录 SimMarketBench 市场策略评测
+
+- 通读技术报告及评分协议，读取固定源码并对账6600局、220份策略，验证复算与单测；记录发布和生成清单哈希差异，明确市场模拟而非现实与真机。
+
 ## [2026-12-29] ingest | AMCL 导航定位基础论文与 Nav2 Humble 实现
 
 - 通读 MCL 1999、KLD 2001 与 Robust Mixture-MCL 2001 CMU 作者预印本；固定 Humble 1.1.18 核对运行链、配置、KLD、恢复和 map→odom。区分 Rolling 参数、理论与实际实现，未执行整机。挂载导航 Stage 1。

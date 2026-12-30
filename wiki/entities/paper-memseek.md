@@ -103,7 +103,7 @@ flowchart TD
 
 **源码运行时序图不适用：** 项目页 Code soon；同名公开 [项目 Git](https://github.com/dscho1234/MemSeek/tree/08745b718e53b69e1798db2c65c96dda171f0c59) 只包含 Astro 展示站、PDF、图和视频，没有学习/部署源码；官方策略权重未确认发布。上述图由论文 Fig. 2 / Eq. 1–4 整理，不是可运行调用链。
 
-## 评测结果（作者报告，分版本）
+## 评测结果与基线对比（作者报告，分版本）
 
 | 证据 | 条件 / 指标 | 结果 |
 |---|---|---|
@@ -129,6 +129,7 @@ v1 定量为一项毛巾放篮初步真机实验，未报告每组样本数或�
 - [VLA](../methods/vla.md)
 - [全身动作跟踪](../methods/whole-body-motion-tracking.md)
 - [移动操作](../tasks/loco-manipulation.md)
+- [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 检查物体观测如何进入三维记忆，以及检索结果何时触发身体转向。
 - [WholeBodyMem](./paper-wholebodymem.md)
 - [POT-VLA](./paper-pot-vla.md)
 - [HALOMI](./paper-halomi-humanoid-loco-manipulation.md)

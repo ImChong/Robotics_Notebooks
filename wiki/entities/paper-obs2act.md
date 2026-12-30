@@ -68,7 +68,7 @@ flowchart TD
   R --> M
 ```
 
-## 实验结果与对照
+## 实验结果与基线对比
 
 | 条件 | 结果（作者报告） |
 |---|---|
@@ -105,6 +105,7 @@ flowchart TD
 - [机器人执行框架](../methods/robot-agent-harness.md)
 - [工具调用接口](../methods/agent-tool-use-interface.md)
 - [Agentic 操作](../methods/agentic-manipulation-policies.md)
+- [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 沿感知工具输出和下游动作两段定位操作失败。
 - [Agentic Robotics 纵深路线](../../roadmap/depth-agentic-robotics.md)
 
 ## 参考来源
