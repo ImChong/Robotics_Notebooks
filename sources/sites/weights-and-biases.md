@@ -61,3 +61,9 @@ run.log_artifact("./my_model.pt", type="model")
 
 - 升格实体：[weights-and-biases.md](../../wiki/entities/weights-and-biases.md)
 - 选型对比：[wandb-vs-tensorboard.md](../../wiki/comparisons/wandb-vs-tensorboard.md)
+
+## 2026-12-30 官方资料复核
+
+- 旧价格入口现转至 [CoreWeave Forge 定价](https://www.coreweave.com/forge-pricing)，公开表列 Free、Pro、Enterprise，团队角色、配额及可用部署按功能表核对。
+- [W&B 部署文档](https://docs.coreweave.com/products/wandb/platform/hosting)区分 Forge 托管、Dedicated Cloud 与 Self-Managed。[Artifacts 文档](https://docs.coreweave.com/products/wandb/artifacts)说明制品版本与数据/模型血缘。[离线运行环境变量](https://docs.coreweave.com/products/wandb/track/environment-variables)与 [`wandb sync`](https://docs.coreweave.com/products/wandb/ref/cli/wandb-sync)给出先本地记录再同步的路径。
+- [Holosoma 推理 README](https://github.com/amazon-far/holosoma/blob/main/src/holosoma_inference/README.md#loading-onnx-checkpoints-from-wandb)支持 `--task.model-path` 接收 `wandb://` 或 run 文件 HTTPS URL。此处是项目入口自身行为，具体文件路径与授权仍按环境配置。

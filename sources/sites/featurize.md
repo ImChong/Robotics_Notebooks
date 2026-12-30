@@ -33,3 +33,9 @@
 
 - 实体页：[featurize.md](../../wiki/entities/featurize.md)
 - 统一选型：[china-gpu-cloud-platforms.md](../../wiki/comparisons/china-gpu-cloud-platforms.md)
+
+## 2026-12-30 官方资料复核
+
+- [公开首页](https://featurize.cn/)展示 RTX 3090、RTX 4090、PRO 6000 的按量起价分别为 ¥1.62、¥1.87、¥6.19 每小时，对应本地磁盘 450、750、1,200 GB。首页另列 30 GB 免费云盘。这里记录公开展示配置，实际订单看实例报价与账户权益。
+- [实例租用文档](https://docs.featurize.cn/docs/manual/instance-rent)说明按量实例按分钟结算，并列日租、周租、30 天月租。重置或归还前须将输出备份到 `/home/featurize/work` 或下载。
+- [用户服务协议 §5.7](https://docs.featurize.cn/docs/agreement/agreement)区分同步盘、本地盘、内存和缓存。同步盘随账户，长期未用时按等级清理，余额为负时适用缩短期限。

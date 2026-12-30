@@ -280,6 +280,7 @@ flowchart LR
 - [CMU 11-768 Assignment 2](../wiki/entities/cmu-11768-assignment-2-evaluation.md) — 用独立标签、oracle/NOP/反例和输入扰动定位验证器盲区，迁移至仿真终态与过程核验。
 
 **一、独立验证与因果故障归因**
+- [Coding-WAM](../wiki/entities/paper-coding-wam.md) — Agent 在粗粒度数字孪生先验证，再提供参考视频给 WAM；仿真7项比较 54.57→61.64%，真机闭环仍需适配，注意分钟级准备与实际推理等待。
 - [Elad Gil 的 2027 AI 展望](../wiki/entities/article-elad-gil-ai-10x-2027.md) — 观点补读：将能力进步与现场部署分开，用同任务对照检查多代理协作的净收益。
 - [ARISE](../wiki/entities/paper-arise-stage-structured-skill-tree.md) — 在执行前用分阶段技能树审阅并改写冻结策略提议的末端轨迹。
 - [FormalGen](../wiki/entities/paper-formalgen.md) — 设计期验证的对照：Lean 核对机制组合，有限元检验数值，二者都不代替物理测量。
@@ -319,6 +320,8 @@ flowchart LR
 ---
 
 ## Stage 4 后训练、环境自举与真机闭环进化
+
+- [η₀-RL：仿真 RLVR、环境审计与多 harness](../wiki/entities/paper-eta-rl.md)
 
 - [ABot-Sim 0：部件级仿真资产与自动示范生成](../wiki/entities/paper-abot-sim-0.md)
 

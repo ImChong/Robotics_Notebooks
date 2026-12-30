@@ -3,7 +3,7 @@ type: entity
 project_id: simmarketbench
 code: https://github.com/TalkingData/SimMarketBench
 repository_owner: TalkingData
-tags: [repo, benchmark, agentic, evaluation, simulation]
+tags: [repo, benchmark, agentic, evaluation, simulation, language-model]
 status: complete
 updated: 2026-12-30
 summary: "SimMarketBench 用20项部分可观测经营任务检验冻结代码策略与逐轮智能体；6600局公开结果可复算，11模型综合分均负，尚不能推断真实市场收益。"

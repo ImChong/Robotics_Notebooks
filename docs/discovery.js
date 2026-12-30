@@ -2,46 +2,34 @@
 (function (root) {
   'use strict';
 
-  var STORAGE_LANG_KEY = 'robotics-home-language';
-
   var I18N = {
     zh: {
       page_title: '研究发现 | Robotics Notebooks',
       page_desc:
-        'Robotics Discovery（研究发现）：按论文、开源项目、模型与数据集分类的机器人研究网站列表，悬停查看详情并直达原站。',
-      skip_link: '跳到正文',
-      site_brand: 'Robotics Notebooks | 机器人技术栈地图',
-      home_aria: '机器人技术栈地图首页',
-      main_nav_aria: '主导航',
-      mobile_nav_aria: '移动端导航',
-      nav_top: '顶部',
-      nav_start: '入口',
-      nav_search: '搜索',
-      nav_latest: '最新',
-      nav_hubs: '枢纽',
-      nav_graph: '图谱',
-      nav_trends: '趋势',
-      nav_discovery: '发现',
-      theme_aria: '切换白天黑夜模式',
-      menu_aria: '打开或关闭导航菜单',
+        '浏览机器人论文、开源项目、模型和数据集，按研究方向查找真机、仿真与智能体评测榜单。',
       hero_kicker: '[00] ROBOTICS DISCOVERY · 研究发现与推荐网站',
       hero_title: '研究发现',
       hero_subtitle:
-        '面向机器人研究与工程的一手网站列表：按论文、开源项目、模型与数据集分类，鼠标悬停查看站点详情，点击直达原站浏览。',
+        '追踪机器人论文、开源项目、模型与数据集，或按研究方向查找评测榜单。',
       telemetry_aria: '研究发现概览',
-      stat_sources_sub: '精选网站入口',
+      stat_sources_sub: '精选入口',
+      stat_boards_sub: '评测榜单',
+      stat_areas_sub: '评测方向',
       stat_papers_sub: '论文跟踪榜单',
       stat_projects_sub: '开源项目热榜',
       stat_hubs_sub: '模型与数据集',
       sources_kicker: '01 / 推荐网站列表',
       sources_title: '推荐网站列表',
-      sources_subtitle: '鼠标悬停在任一条目上即可查看简介、适用场景与更新节奏，点击直达原站。',
+      sources_subtitle: '悬停、聚焦或点按「详情」查看简介，点击名称访问原站。',
       filter_aria: '按类别筛选推荐网站',
       cat_all: '全部',
       cat_papers: '论文',
       cat_projects: '开源项目',
       cat_models: '模型',
       cat_datasets: '数据集',
+      cat_leaderboards: '评测榜单',
+      area_filter_aria: '按评测方向筛选榜单',
+      all_areas: '全部方向',
       loading_sources: '正在加载推荐网站列表…',
       sources_error: '推荐网站配置加载失败，请刷新重试。',
       empty_sources: '该分类下暂无推荐网站。',
@@ -52,48 +40,36 @@
       row_info_close: '收起',
       row_info_aria: '查看详情',
       footer_author: '刘冲',
-      footer_tail: '2026 · 机器人技术栈地图',
-      lang_btn_label: 'English',
-      lang_btn_aria: 'Switch page to English'
+      footer_tail: '2026 · 机器人技术栈地图'
     },
     en: {
       page_title: 'Robotics Discovery | Robotics Notebooks',
       page_desc:
-        'Robotics Discovery: curated list of robotics paper, repository, model, and dataset feeds with hover details and direct links.',
-      skip_link: 'Skip to content',
-      site_brand: 'Robotics Notebooks | Robotics Knowledge Map',
-      home_aria: 'Robotics Knowledge Map Home',
-      main_nav_aria: 'Main navigation',
-      mobile_nav_aria: 'Mobile navigation',
-      nav_top: 'Top',
-      nav_start: 'Gateways',
-      nav_search: 'Search',
-      nav_latest: 'Latest',
-      nav_hubs: 'Hubs',
-      nav_graph: 'Graph',
-      nav_trends: 'Trends',
-      nav_discovery: 'Discovery',
-      theme_aria: 'Toggle light / dark mode',
-      menu_aria: 'Open or close navigation menu',
+        'Find robotics papers, repositories, models and datasets. Browse real robot, simulation and agent leaderboards by research area.',
       hero_kicker: '[00] ROBOTICS DISCOVERY · RESOURCE DIRECTORY',
       hero_title: 'Robotics Discovery',
       hero_subtitle:
-        'A compact directory for tracking robotics papers, open-source projects, models, and datasets directly on their original feeds. Hover any row for full details or click to open.',
+        'Track robotics papers, open-source projects, models and datasets, or browse leaderboards by research area.',
       telemetry_aria: 'Discovery overview',
-      stat_sources_sub: 'Curated Feeds',
+      stat_sources_sub: 'Curated links',
+      stat_boards_sub: 'Leaderboards',
+      stat_areas_sub: 'Test areas',
       stat_papers_sub: 'Paper Boards',
       stat_projects_sub: 'Repo Boards',
       stat_hubs_sub: 'Models & Datasets',
       sources_kicker: '01 / RECOMMENDED WEBSITES',
       sources_title: 'Recommended Websites',
       sources_subtitle:
-        'Hover or focus any row to inspect its summary, best-for scope, and update cadence; click to open directly.',
+        'Hover, focus or tap Info for details. Select a name to visit the site.',
       filter_aria: 'Filter recommended websites by category',
       cat_all: 'All',
       cat_papers: 'Papers',
       cat_projects: 'Open Source',
       cat_models: 'Models',
       cat_datasets: 'Datasets',
+      cat_leaderboards: 'Leaderboards',
+      area_filter_aria: 'Filter leaderboards by research area',
+      all_areas: 'All areas',
       loading_sources: 'Loading recommended websites…',
       sources_error: 'Could not load recommended websites configuration. Please refresh.',
       empty_sources: 'No websites under this category.',
@@ -104,9 +80,7 @@
       row_info_close: 'Hide',
       row_info_aria: 'Toggle details',
       footer_author: 'Chong Liu',
-      footer_tail: '2026 · Robotics Notebooks',
-      lang_btn_label: '中文',
-      lang_btn_aria: '切换页面为中文'
+      footer_tail: '2026 · Robotics Notebooks'
     }
   };
 
@@ -149,26 +123,20 @@
     if (!doc || !win) return null;
 
     var state = {
-      lang: 'zh',
+      lang: doc.documentElement.lang === 'en' ? 'en' : 'zh',
       activeCategory: 'all',
+      activeDirection: 'all',
       sourcesData: null,
       sourcesError: false
     };
 
-    try {
-      if (win.localStorage && win.localStorage.getItem(STORAGE_LANG_KEY) === 'en') {
-        state.lang = 'en';
-      }
-    } catch (_err) { /* ignore storage restriction */ }
-
     var els = {
-      langBtn: doc.getElementById('discoveryLanguageToggle'),
-      themeBtn: doc.getElementById('themeToggle'),
-      menuBtn: doc.getElementById('mobileMenuToggle'),
       telemetry: doc.querySelector('.discovery-telemetry'),
       sourcesMount: doc.getElementById('discoverySourcesMount'),
       categoryTabs: doc.getElementById('discoveryCategoryTabs'),
       statSources: doc.getElementById('discoveryStatSources'),
+      statBoards: doc.getElementById('discoveryStatBoards'),
+      statAreas: doc.getElementById('discoveryStatAreas'),
       statPapers: doc.getElementById('discoveryStatPapers'),
       statProjects: doc.getElementById('discoveryStatProjects'),
       statHubs: doc.getElementById('discoveryStatHubs'),
@@ -185,33 +153,12 @@
 
     function applyStaticI18n() {
       var dict = I18N[state.lang] || I18N.zh;
-      doc.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
       doc.title = dict.page_title;
       var descMeta = doc.querySelector('meta[name="description"]');
       if (descMeta) descMeta.setAttribute('content', dict.page_desc);
 
-      var siteTitle = doc.querySelector('.site-title');
-      if (siteTitle) siteTitle.setAttribute('aria-label', dict.home_aria);
-      var mainNav = doc.querySelector('.main-nav');
-      if (mainNav) mainNav.setAttribute('aria-label', dict.main_nav_aria);
-      var mobileNav = doc.getElementById('mobileNavSheet');
-      if (mobileNav) mobileNav.setAttribute('aria-label', dict.mobile_nav_aria);
       if (els.telemetry) els.telemetry.setAttribute('aria-label', dict.telemetry_aria);
       if (els.categoryTabs) els.categoryTabs.setAttribute('aria-label', dict.filter_aria);
-
-      if (els.themeBtn) {
-        els.themeBtn.setAttribute('aria-label', dict.theme_aria);
-        els.themeBtn.setAttribute('title', dict.theme_aria);
-      }
-      if (els.menuBtn) {
-        els.menuBtn.setAttribute('aria-label', dict.menu_aria);
-      }
-
-      if (els.langBtn) {
-        els.langBtn.textContent = dict.lang_btn_label;
-        els.langBtn.setAttribute('aria-label', dict.lang_btn_aria);
-        els.langBtn.setAttribute('lang', state.lang === 'en' ? 'zh-CN' : 'en');
-      }
 
       doc.querySelectorAll('[data-i18n]').forEach(function (el) {
         var key = el.getAttribute('data-i18n');
@@ -357,6 +304,9 @@
     }
 
     function updateTelemetry(sites) {
+      var boards = sites.filter(function (s) { return s.category === 'leaderboards'; });
+      if (els.statBoards) els.statBoards.textContent = String(boards.length);
+      if (els.statAreas) els.statAreas.textContent = String(new Set(boards.map(function (s) { return s.direction; })).size);
       var papersCount = sites.filter(function (s) { return s.category === 'papers'; }).length;
       var projectsCount = sites.filter(function (s) { return s.category === 'projects'; }).length;
       var hubsCount = sites.filter(function (s) {
@@ -366,6 +316,39 @@
       if (els.statPapers) els.statPapers.textContent = String(papersCount);
       if (els.statProjects) els.statProjects.textContent = String(projectsCount);
       if (els.statHubs) els.statHubs.textContent = String(hubsCount);
+    }
+
+    function renderSiteList(sites) {
+      return '<ul class="discovery-list" role="list">' + sites.map(renderSiteRow).join('') + '</ul>';
+    }
+
+    function renderLeaderboards(directions, boards) {
+      function filterButton(id, label, count) {
+        return '<button type="button" class="discovery-area-btn" data-direction="' + escapeHtml(id) +
+          '">' + escapeHtml(label) +
+          ' <span>' + count + '</span></button>';
+      }
+
+      var filters = filterButton('all', t('all_areas'), boards.length);
+      var groups = directions.map(function (direction) {
+        var sites = boards.filter(function (site) { return site.direction === direction.id; });
+        if (!sites.length) return '';
+        var label = state.lang === 'en' ? direction.label_en : direction.label_zh;
+        filters += filterButton(direction.id, label, sites.length);
+        return '<section class="discovery-area" data-area="' + escapeHtml(direction.id) + '">' +
+          '<h4>' + escapeHtml(label) + '</h4>' + renderSiteList(sites) + '</section>';
+      }).join('');
+      return '<div class="discovery-area-filters" role="group" aria-label="' +
+        escapeHtml(t('area_filter_aria')) + '">' + filters + '</div>' + groups;
+    }
+
+    function applyDirectionFilter() {
+      els.sourcesMount.querySelectorAll('button[data-direction]').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.direction === state.activeDirection));
+      });
+      els.sourcesMount.querySelectorAll('.discovery-area').forEach(function (group) {
+        group.hidden = state.activeDirection !== 'all' && group.dataset.area !== state.activeDirection;
+      });
     }
 
     function renderSources() {
@@ -415,14 +398,15 @@
               '</div>' +
               '<p class="discovery-cat-desc">' + escapeHtml(desc) + '</p>' +
             '</header>' +
-            '<ul class="discovery-list" role="list">' +
-              catSites.map(renderSiteRow).join('') +
-            '</ul>' +
+            (cat.id === 'leaderboards' && Array.isArray(cat.directions)
+              ? renderLeaderboards(cat.directions, catSites)
+              : renderSiteList(catSites)) +
           '</section>'
         );
       }).join('');
 
       els.sourcesMount.innerHTML = html || '<p class="data-meta">' + escapeHtml(t('empty_sources')) + '</p>';
+      applyDirectionFilter();
     }
 
     function renderAll() {
@@ -430,15 +414,10 @@
       renderSources();
     }
 
-    if (els.langBtn) {
-      els.langBtn.addEventListener('click', function () {
-        state.lang = state.lang === 'en' ? 'zh' : 'en';
-        try {
-          if (win.localStorage) win.localStorage.setItem(STORAGE_LANG_KEY, state.lang);
-        } catch (_err) { /* optional */ }
-        renderAll();
-      });
-    }
+    doc.addEventListener('rn:home-language-change', function () {
+      state.lang = doc.documentElement.lang === 'en' ? 'en' : 'zh';
+      renderAll();
+    });
 
     if (els.categoryTabs) {
       els.categoryTabs.addEventListener('click', function (ev) {
@@ -446,6 +425,7 @@
         var btn = target ? target.closest('button[data-category]') : null;
         if (!btn) return;
         state.activeCategory = btn.getAttribute('data-category') || 'all';
+        state.activeDirection = 'all';
         els.categoryTabs.querySelectorAll('button[data-category]').forEach(function (tab) {
           var active = tab === btn;
           tab.classList.toggle('is-active', active);
@@ -496,7 +476,15 @@
 
       els.sourcesMount.addEventListener('click', function (ev) {
         var target = ev.target && typeof ev.target.closest === 'function' ? ev.target : null;
-        var infoBtn = target ? target.closest('.discovery-row-info-btn') : null;
+        if (!target) return;
+        var filter = target.closest('button[data-direction]');
+        if (filter) {
+          hidePopover();
+          state.activeDirection = filter.dataset.direction;
+          applyDirectionFilter();
+          return;
+        }
+        var infoBtn = target.closest('.discovery-row-info-btn');
         if (!infoBtn) return;
         var siteId = infoBtn.getAttribute('data-site-id');
         var drawer = siteId ? doc.getElementById('discovery-inline-' + siteId) : null;

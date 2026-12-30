@@ -125,6 +125,8 @@ OmniSense-Bench 的 88 个开发任务、150 个测试任务合计 238 个，17 
 | GPT-6.2-sol + Sense/Mind | 96.9% | 95.4% | 94.8% |
 | GPT-5.4-mini tools → 完整 | 45.1% → 67.7% | 29.4% → 64.6% | 15.6% → 58.3% |
 
+## 与仅工具基线及其他 Harness 对比
+
 以上为作者报告。十个底座平均困难感知 +10.1 个百分点、困难回答 +15.0、总体回答 +8.8、总体感知 +6.1。GPT-6.2-sol 总体感知在 tools 和完整框架均为 98.1%；DeepSeek Flash 的 Sense 总体回答 84.1%，完整反为 83.4%，说明多轨迹复核不是全指标单调提升。小型 GPT-5.4-mini 使用更强 GPT-5.5 作为比较及裁决模型，不能把所有收益归因于纯框架。
 
 与 Claude Code + Claude Opus 5 比较，GPT-6.2-sol 完整硬感知 96.9% 对 84.4%，硬回答 94.8% 对 81.2%，全测试输入 token 中位数 147k 对 420k；模型底座不同，不是同底座效率消融。GPT-5.5 全任务 tools/Sense/Mind 输入中位数为 85k/94k/333k，困难任务 Sense 267k、Mind 1.23M；选择复核要看错误代价及成本。
@@ -154,6 +156,7 @@ Mind 的比较接口失败时可能返回空分歧，主轨迹也可能不采纳
 
 - [Robot Agent Harness](../methods/robot-agent-harness.md)：工具契约、证据复核与执行边界。
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)：分离感知与推理准确率、任务级评分与物理结果。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md)：离线日志测量可供感知与认知分项评估，物理操作成功率需要独立的闭环试验。
 
 ## 参考来源
 

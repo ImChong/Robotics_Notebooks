@@ -32,3 +32,9 @@
 
 - 实体页：[lambda-cloud.md](../../wiki/entities/lambda-cloud.md)
 - 统一选型：[international-gpu-cloud-platforms.md](../../wiki/comparisons/international-gpu-cloud-platforms.md)
+
+## 2026-12-30 官方资料复核
+
+- [Lambda 定价目录](https://lambda.com/pricing)按 GPU 小时报价，列出 B200、H100、A100 等实例配置。旧 `lambda.ai` 产品入口访问时重定向到 `lambda.com`。
+- [1-Click Clusters 文档](https://docs.lambda.com/products/1-click-clusters/)所述 H100 和 B200 集群上限分别为 512 和 1,536 卡，依所选配置。该页面描述 Quantum-2 InfiniBand，集群默认 GPU Base 镜像。
+- [账单说明](https://docs.lambda.com/platform/billing/)区分按需实例的分钟计量、独立存储费用和 1-Click Clusters 的预订账单。库存、实例拓扑和费用按实际规格确认。

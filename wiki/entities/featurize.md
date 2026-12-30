@@ -2,7 +2,7 @@
 type: entity
 tags: [infrastructure, gpu-cloud, training, china, ml-lab]
 status: complete
-updated: 2026-07-02
+updated: 2026-12-30
 related:
   - ./matpool.md
   - ./autodl.md
@@ -11,7 +11,7 @@ related:
   - ./isaac-lab.md
 sources:
   - ../../sources/sites/featurize.md
-summary: "Featurize（featurize.cn）是面向 ML 研究者的在线实验室，预装主流框架，按量租用 3090/4090/PRO 6000，强调超大免费磁盘（最高约 1.2TB）与 30GB 长效云盘。"
+summary: "Featurize 提供预装机器学习环境的 GPU 实例。实例本地盘适合缓存，账户同步盘用于跨实例保留代码和权重，长期未用时按协议清理。"
 original: ../../sources/sites/featurize.md
 ---
 
@@ -36,20 +36,20 @@ original: ../../sources/sites/featurize.md
 
 ## 为什么重要
 
-- **磁盘即卖点**：4090 实例示例 **750GB**、PRO 6000 **1200GB** 免费磁盘，减少 `/hy-tmp` vs 网盘分裂带来的工程摩擦。
+- **本地盘作为缓存**：首页所列 4090 和 PRO 6000 示例分别配 750 GB 和 1,200 GB 本地盘，适合暂存数据集和中间产物。
 - **环境开箱即用**：对比自建 conda + CUDA 组合，适合快速验证想法。
 - **96GB 显存档**：PRO 6000 适合极大 parallel env 或大型 checkpoint 微调。
 
 ## 核心结构 / 机制
 
-| 卡型 | 参考配置（官网） | 按量起价 |
+| 卡型 | 首页展示配置（2026-12-30） | 展示按量起价 |
 |------|------------------|----------|
 | RTX 3090 | 6 核、60GB 内存、450GB 磁盘 | ¥1.62/h |
 | RTX 4090 | 16 核 EPYC、60GB 内存、750GB 磁盘 | ¥1.87/h |
 | PRO 6000 | 96GB 显存、128GB 内存、1200GB 磁盘 | ¥6.19/h |
 
-- **长效存储**：30GB 免费云盘（跨实例持久，官网表述）
-- **计费**：按量 + 包月；首充满 5 元送 1 小时体验券
+- **账户同步盘**：首页列 30 GB 免费云盘。使用 `/home/featurize/work` 保存需跨实例保留的小文件。长期闲置和欠费时适用协议清理条款。
+- **计费**：按量报价以小时展示，按分钟结算。长租可选 1、7 或 30 天。实际配置和报价在下单前核对。
 
 ## 机制与架构图
 
@@ -63,7 +63,7 @@ flowchart LR
 
 ## 核心机制
 
-Featurize（featurize.cn）是面向 ML 研究者的在线实验室，预装主流框架，按量租用 3090/4090/PRO 6000，强调超大免费磁盘（最高约 1.2TB）与 30GB 长效云盘。
+Featurize 提供预装机器学习环境的 GPU 实例。实例本地盘适合缓存，账户同步盘用于跨实例保留代码和权重，长期未用时按协议清理。
 
 ## 源码运行时序图
 
@@ -76,8 +76,8 @@ Featurize（featurize.cn）是面向 ML 研究者的在线实验室，预装主�
 
 ## 常见误区或局限
 
-- **大磁盘≠高速网盘**：仍是实例本地盘逻辑，释放实例前须自行备份关键权重。
-- **社区体量小于 AutoDL**：遇到问题时可对照 [国内 GPU 云平台选型](../comparisons/china-gpu-cloud-platforms.md) 选备选平台。
+- **重置和归还**：本地盘和内存文件系统随实例清理。先将脚本、日志和 checkpoint 同步或下载。
+- **同步盘容量与生命周期**：在账户页检查用量。长期停用前导出权重和日志，并核对余额与会员等级对应的清理期限。
 - **图形仿真 GUI**：是否支持 Omniverse 远程桌面需实测镜像，不能仅凭大磁盘推断。
 
 ## 关联页面
@@ -93,5 +93,7 @@ Featurize（featurize.cn）是面向 ML 研究者的在线实验室，预装主�
 - [Featurize 官网](https://featurize.cn/)
 
 ## 参考来源
+
+2026-12-30 复核。公开首页和租用文档核对了三档报价与计量。长期存储边界按《用户服务协议》§5.7。
 
 - [Featurize 官方站](../../sources/sites/featurize.md)

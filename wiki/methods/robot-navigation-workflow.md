@@ -9,6 +9,7 @@ sources:
 original:
   - ../../sources/sites/methods-primary-robot-navigation-workflow-2026-11-26.md
 related:
+  - ../entities/rt-agv.md
   - ../entities/paper-iplanner.md
   - ../entities/article-nvidia-microduck-obstacle-avoidance.md
   - ../entities/xvinavbench.md
@@ -69,6 +70,8 @@ flowchart LR
 二维占用与膨胀半径不能刻画台阶、坡面和可跨越体积，不应视为复杂地形上的可通行性证明。规划器输出也不能替代硬件急停与安全层。
 
 ## 关联页面
+
+- [RT-AGV](../entities/rt-agv.md)：ROS任务执行与STM32轮速闭环的工程实例。
 
 - [iPlanner](../entities/paper-iplanner.md)：离线可微代价地图监督单帧深度到局部路径，无需在线训练地图。
 - [Microduck ToF 避障](../entities/article-nvidia-microduck-obstacle-avoidance.md)：固定行走策略，仅学习速度请求修正；区分手柄导航与自主全局规划。

@@ -79,3 +79,9 @@ Brooklyn 初创 **Kyber Labs** 面向 **具身 AI（embodied AI）** 构建 **�
 - FAQ：<https://kyberlabs.ai/faq>
 - Want a hand?（合作意向）：<https://kyberlabs.ai/want-a-hand%3F>
 - Contact：<https://kyberlabs.ai/contact-us>
+
+## 2026-12-30 官方资料复核
+
+- [公司 FAQ](https://kyberlabs.ai/faq)确认双臂加拟人手用于高混低量操作，强调背驱动、机械柔顺与成本目标。FAQ 明确当前不计划单独售手，数百美元是设计目标。
+- [官方演示](https://kyberlabs.ai/demos)展示与临床病理实验室合作的瓶间转移、开盖和装配。触觉原型为独立展示，页面标明尚未用于所列演示。
+- 核对了[首页](https://kyberlabs.ai/)、FAQ、演示和[联系入口](https://kyberlabs.ai/contact-us)。这些公开材料没有正式 SKU、完整规格表、量产交付时间表或可运行仓库，联系入口面向合作咨询。

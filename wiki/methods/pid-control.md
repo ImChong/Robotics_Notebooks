@@ -6,6 +6,7 @@ updated: 2026-12-30
 original:
   - ../../sources/books/modern_robotics_ch11_robot_control_reading.md
 related:
+  - ../entities/rt-agv.md
   - ../concepts/digital-control-sampling-period.md
   - ../concepts/bode-plots.md
   - ../comparisons/robot-control-eight-paradigms-taxonomy.md
@@ -178,6 +179,8 @@ RL 输出目标位置/力矩，**PD 仍作底层伺服**；复杂地形 loco 由
 - 忽视执行器本身：关节"力矩"并不理想——电流环、减速器摩擦 / 回差、SEA 弹簧都会改变实际带宽（原文 §11.8）。
 
 ## 关联页面
+
+- [RT-AGV](../entities/rt-agv.md)：ROS任务执行与STM32轮速闭环的工程实例。
 
 - [RoboVellum](../entities/robovellum.md)：可下载的六组 PID 教学算例，比较超调与调节时间，辨别观测窗口与控制强度。
 
