@@ -16,6 +16,8 @@ related:
   - ./paper-terminal-rsi.md
   - ./paper-reset-2611-31894.md
   - ./paper-wbc-agent.md
+  - ../methods/robot-agent-harness.md
+  - ../methods/embodied-agent-benchmarking.md
 ---
 
 # Skill2Env：把人类技能知识编译成可执行强化学习环境
@@ -155,6 +157,9 @@ Skill2Env 的独特贡献是将人类技能变成有环境、正确性和行为�
 - 只有在机器人独立物理评测成立时，才能声称把终端 Agent 环境思想迁移到具身任务。
 
 ## 关联页面
+
+- [Robot Agent Harness](../methods/robot-agent-harness.md)：借鉴可检查技能契约与有限重试，终端 sandbox 的执行接口不直接替代机器人实时安全层。
+- [Embodied Agent Benchmarking](../methods/embodied-agent-benchmarking.md)：比较独立验收与可复位评测条件，物理任务需要额外的接触状态和真机观测证据。
 
 - [Terminal-RSI](paper-terminal-rsi.md)：在固定终端评测中写回轨迹和权重；Skill2Env 重在生成训练环境。
 - [RESET](paper-reset-2611-31894.md)：用一次示范建立具身世界及独立物理评分，供对比终端 sandbox 的局限。
