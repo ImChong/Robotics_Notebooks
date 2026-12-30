@@ -288,7 +288,7 @@ flowchart LR
 - [H-VLA（关键动作→规划）](../wiki/entities/paper-h-vla.md) — 统一双臂相机坐标、关键末端目标与连续规划接口；关注相机标定和阶段间失效。
 - [Co-VLA（双臂协同 SAE/LAC）](../wiki/entities/paper-co-vla.md) — 共享/残差双臂结构加执行期修正，逐项对照 Handover 与 OOD 任务的正负增益。
 - [VLA 动作到关节力矩的执行链路](../wiki/concepts/vla-action-to-joint-torque.md) — 从模型动作反归一化、IK 与阻抗控制贯通到关节力矩与伺服电流环，核对模式、频率和安全约束。
-- [Agentic-Teacher：失败驱动 VLA 后训练](../wiki/entities/paper-agentic-teacher-2611-17394.md)：定向生成纠错演示并通过流匹配损失过滤。
+- [Agentic-Teacher：失败驱动 VLA 后训练](../wiki/entities/paper-agentic-teacher-2611-17394.md)：定向生成纠错演示并通过流匹配损失过滤；v3 新增真机三任务20次/项，独立VLA达90–100%。
 - [PEAR：仿真强化学习训练机器人原生推理模型](../wiki/entities/paper-pear-robot-use-rl.md)：记录大模型动作接口与分布式 rollout 部署前验收。
 - [Towards Agentic Robots：模型、数据、环境与 Harness 综述](../wiki/entities/paper-towards-agentic-robots-survey.md) — 固定 arXiv:2610.20442v1 的四域十七类地图；对照 VLA 执行器与工具编排、状态交接、失败恢复及分层实时控制，不是可直接部署的算法。
 - [HITCH：VLM 通过主动三维测量与全身 harness 操作 G1](../wiki/entities/paper-hitch.md) — 作为端到端 VLA 的分层接口对照：VLM 选图像点取深度、下发骨盆/躯干/手/行走/视线命令，规划器与 50 Hz 跟踪器执行；只用五个基础任务的仿真教师轨迹微调后，在**作者修改相机与指令的协议**下实现 SIMPLE 51.1%、HumanoidArena 四任务子集 42.5%，不可直接横比官方榜单。

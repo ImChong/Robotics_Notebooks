@@ -4,6 +4,7 @@ tags: [il, behavior-cloning, diffusion-policy, sim2real]
 status: complete
 updated: 2026-12-29
 related:
+  - ../entities/paper-agentic-teacher-2611-17394.md
   - ../entities/paper-location-words-vla.md
   - ../concepts/embodied-data-collection-four-layers-taxonomy.md
   - ../concepts/robot-data-supervision-signal-types.md
@@ -275,6 +276,8 @@ sequenceDiagram
 - **技能组合**：如何把多个独立技能串成复杂长序列
 
 ## 关联页面
+
+- [Agentic-Teacher](../entities/paper-agentic-teacher-2611-17394.md)：失败状态生成局部纠错监督，动作扰动、去静帧与流匹配筛选提升可学习性。
 
 - [位置词与无抓取运动数据](../entities/paper-location-words-vla.md) — 交换目标位置，检查路径记忆捷径与运动数据覆盖的交互。
 
