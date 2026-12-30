@@ -8,22 +8,28 @@ updated: 2026-12-30
 tags: [paper, minimax, coding-agents, harness, agent-infrastructure]
 code: https://github.com/MiniMax-AI/minimax-code
 project: https://code.minimax.io/about
+docs: https://code.minimax.io/docs/bunny/overview
 summary: "MiniMax Code 将编码智能体的效率拆成 token 消耗、人类注意力和能力复用三层，其 Bunny 协调器以单一主对话、一层直派、软硬异步压缩、持久账本与 M4+Flash 分工降低多任务协调开销。"
 related:
   - ../methods/coding-agent-verification-loops.md
   - ../methods/agent-skill-packaging.md
   - ../concepts/agentic-software-factory-harness.md
+  - ../concepts/coding-agent-orchestration-and-cognitive-oversight.md
+  - ./paper-minimax-m4.md
 sources:
   - ../../sources/papers/minimax-code-technical-report.md
   - ../../sources/repos/minimax-code.md
   - ../../sources/sites/minimax-code.md
   - ../../sources/blogs/wechat_ai_nomad_shijie_minimax_bunny_2026-12-24.md
+  - ../../sources/blogs/wechat_ai_youmin_shijie_minimax_bunny_2026-12-10.md
 original:
   - ../../sources/papers/minimax-code-technical-report.md
   - ../../sources/repos/minimax-code.md
 ---
 
 # MiniMax Code：面向智能体效率的执行框架工程 | MiniMax Code: Harness Engineering for Agent Efficiency
+
+[技术报告](https://arxiv.org/abs/2612.13801v1) · [源码](https://github.com/MiniMax-AI/minimax-code) · [Bunny 官方文档](https://code.minimax.io/docs/bunny/overview)
 
 ## 一句话定义
 
@@ -88,15 +94,30 @@ flowchart LR
 - **克制主动性与空闲技能沉淀：** 派单前反问澄清，后台简报经零模型差量校验与 `<20%` 低额度熔断（仅走桌面 L1）；空闲期识别重复 ≥2 次流程生成 `SKILL.md` / 例程草案，随简报附确认卡。
 - **额外基准与演进规划：** 提及 `LongMemEval-S`（`51.5% → 78.8%`）、影子回放（`84.5 → 90.6`）、59 题 / 75 评分卡上均衡推理档较极限档省 `43.1%` token、云端 7×24 Always-On（轻状态常驻云端 + 按需拉起弹性沙箱）；并转引 NBER `w35275`、Faros AI 2026、Atlassian 2026、ConPact（`arXiv:2608.11242`）、CooperBench（`arXiv:2601.13295`）与 `arXiv:2609.12205`（本库仅核验后三篇 arXiv 标题与摘要，未通读全文）。
 
+### 共作者早期公众号复盘（2026-12-10，非英文报告受控实验）
+
+《MiniMax Bunny：注意力约束下的规模化智能》中的示意公式 A=T+O、ρ/(1−ρ)（95% 忙碌度对应 19 倍积压）及内部统计不能归为论文基准。公众号作者报告：K=1 单任务63题、189次/臂，token 多31%–41%；344题弱主控主动求助率22%；三级套娃方案875→279行；自报覆盖9.4%、“必挑一错”改坏7/8题、3400+消息中位数488字对同事46字、约450字三层金字塔汇报阅读负担降78.6%。未在英文53页原报告中检出。两篇公众号原文分别归档，避免把不同日期的补充结果混作同一实验。
+
 ## 评测与对比
+
+### Token 层与八框架对照（§6.5 / 附录 D.2）
 
 | 设置 | 作者报告 | 读数边界 |
 |---|---|---|
 | 同一个 M4 检查点，8 个执行框架，230 项任务（表 15） | MiniMax Code 57.59%，Claude Code 58.18%；每分配任务的原始候选 token 为 20.68M 对 48.23M，少 57.1% | MiniMax Code 快照仅完结 229 项；token 分母仍是分配的 230 项。不含裁判或非 M4 辅助模型；不是实际账单或速度。 |
 | 追加完整回合（附录 D.2） | MiniMax Code 完结 230 项后为 57.75%，比 Claude Code 低 0.43 个百分点，配对 95% bootstrap 区间为 −3.47 至 +2.61 | 区间允许一定幅度的下降；不能据此宣称无条件质量等同。 |
 | 软压缩水位扫描（§3.5 表 6，适配版 BEAM 1M，8 对话 / 144 题，M3.1-Flash） | 开启原文检索下，`0.95 → 0.6 L_max` 主请求成本 `1.03× → 0.74×`（较同配 `0.95 L_max` −28%，较默认压缩 `1.00×` −26%），计入后台压缩综合 `0.77×`（−23%）；均值 `0.62 → 0.65`；关闭检索跌至 `0.47` | 不可与公开 BEAM 榜单直接比较；公众号简述将 `−28%` 笼统对应到早压缩降幅，需区分对照分母是同配 `0.95 L_max` 还是默认压缩。 |
-| 注意力八组基准（§4.3 表 9，24 题 × $K\in\{3,5\}$，384 次运行） | Example A 下 Bunny 相对单会话折算注意力：`K=3` 为 `0.352×`（G5/G2）、`0.803×`（G6/G4）、`0.600×`（G7/G4）；`K=5` 为 `0.316×`、`0.667×`、`0.509×`（45 组参数零反转）。共享大窗 G8 在 `K=3` 膨胀至 `2.055×`（78,781 vs 35,927 首读 token），`K=5` 压为 `0.364×` | **非真人秒表计时**，而是基于模拟用户与可见边界文本的折算；每条件单轮运行、无预注册非劣效边界。 |
+| 注意力八组基准（§4.3 表 9，24 题 × $K\in\{3,5\}$，384 次运行） | Example A 下 Bunny 相对单会话折算注意力：`K=3` 为 `0.352×`（G5/G2）、`0.803×`（G6/G4）、`0.600×`（G7/G4）；`K=5` 为 `0.316×`、`0.667×`、`0.509×`（45 组参数零反转）。共享大窗 G8 在 `K=3` 膨胀至 `2.055×`（78,781 vs 35,927 首读 token），`K=5` 压为 `0.364×`（33,413 vs 88,191 首读 token，二元通过数 13/16 vs 15/16） | **非真人秒表计时**，而是基于模拟用户与可见边界文本的折算；每条件单轮运行、无预注册非劣效边界。 |
 | 协调器/执行者 6 组搭配（§4.4 表 10，111 题 × 4 轮） | 基准 M4 High + M4 Medium `1.00×`（12.87 元/题，Q=0.700）；M4 + DeepSeek-V4.1-Flash-1017 为 `0.23×–0.28×`（Q=0.681–0.688）；M4 + M3.1-Flash 为 `0.37×–0.45×`（Q=0.676–0.689）；反向 Flash 主控 + M4 High 执行升至 `1.08×`（Q=0.654） | 公开 API 目录价情景（不含 MPlan 折扣），不是实际账单；DeepSeek+DeepSeek 点位未重跑 BrowseComp 交付提取；点估计不证明质量等效。 |
+
+补充表 9 / 26：G2→G5 求解 token 增至 2.00–2.27 倍；G4→G6 的 Write+sw 从 14.50/9.75 min 降至 0；6 个 Bunny 单元中 5 个为 0.00 min（单窗 8.03–16.83 min）。跨并发 K=5/K=3 的折算注意力比 Bunny 为 0.893–1.300，单窗为 1.445–2.392。表 10 反配超过 94% token 仍在 M4 上。独立验收须与成本一起报告。
+
+| 主控 + 执行 | 元/题 | 相对成本 | 均分 Q |
+|---|---|---|---|
+| M4 Medium + DeepSeek-V4.1-Flash-1017 High | 2.97 | 0.23× | 0.681 |
+| M4 High + DeepSeek-V4.1-Flash-1017 High | 3.63 | 0.28× | 0.688 |
+| M4 Medium + M3.1-Flash High | 4.73 | 0.37× | 0.676 |
+| M4 High + M3.1-Flash High | 5.73 | 0.45× | 0.689 |
 
 ## 结论
 
@@ -156,6 +177,8 @@ sequenceDiagram
 
 说明：以上两图对齐公开仓实际模块边界（`local-runtime-v2` 与 `agent-tools`）；远端 IM 通道适配器、桌面产品服务与云端 handoff 均不在公开仓中，未画入时序图。
 
+独立复核路径由 `review_dispatch` / `assignment_claim_verdict` 接续任务产物及机检条件；`local-bunny-space-tools.ts` 提供事项空间工具，`bunny-composition.ts` 组装协调器。完整桌面 UI 与远端 Apollo 策略服务未公开。
+
 ## 工程实践
 
 比较两套研发型智能体时，固定模型检查点、任务、输入、截止条件及独立测试，分开记录验收率、全部尝试的 token、人工审批与返工时间。若迁移 Bunny 式协调模式，先在隔离 worktree 和只读日志/代码审查任务中验证，明确约束账本和 `done_when` 机检项，不给开发代理真机控制权限。
@@ -173,6 +196,10 @@ sequenceDiagram
 - [Agent-first 软件工厂与 Harness Engineering](../concepts/agentic-software-factory-harness.md)：对比多工位交付流水线与面向人类注意力的单入口协调器设计。
 - [RSI 纵深路线](../../roadmap/depth-rsi.md)：Stage 4 将 Harness 工程与效率门槛作为自改进之前的对照基线。
 
+- [多 Agent 编码管理与认知把关](../concepts/coding-agent-orchestration-and-cognitive-oversight.md)：并行委托中的人类认知边界。
+- [MiniMax-M4](./paper-minimax-m4.md)：主控模型底座。
+- [智能体机器人纵深路线](../../roadmap/depth-agentic-robotics.md)：数字侧 Harness 工程对照。
+
 ## 参考来源
 
 - [技术报告原文核对（arXiv:2612.13801v1）](../../sources/papers/minimax-code-technical-report.md)
@@ -180,7 +207,11 @@ sequenceDiagram
 - [官方产品页](../../sources/sites/minimax-code.md)
 - [公众号拆解：AI游民谢世杰（2026-12-24，共作者补充）](../../sources/blogs/wechat_ai_nomad_shijie_minimax_bunny_2026-12-24.md)
 
+- [2026-12-10 公众号《MiniMax Bunny：注意力约束下的规模化智能》](../../sources/blogs/wechat_ai_youmin_shijie_minimax_bunny_2026-12-10.md)
+
 ## 推荐继续阅读
+
+- [Bunny 官方文档（英文镜像）](https://code.minimax.io/docs/bunny/overview)：中文域名直连超时，已核对英文镜像。
 
 - [MiniMax Code: Harness Engineering for Agent Efficiency（arXiv:2612.13801）](https://arxiv.org/abs/2612.13801)：完整 §3.5 表 6、§4 注意力模型与 §8.2 局限性。
 - [官方架构说明](https://github.com/MiniMax-AI/minimax-code/blob/83d6ef8/docs/architecture.md)：区分 CLI/本地运行时（含 Bunny 预览）与未分发的桌面/云端服务。

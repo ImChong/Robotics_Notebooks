@@ -1,6 +1,7 @@
 # MiniMax Code: Harness Engineering for Agent Efficiency
 
-- **类型：** 技术报告
+- **类型：** 技术报告（预印本）
+- **arXiv：** [2612.13801](https://arxiv.org/abs/2612.13801)（2026-12-08 提交）
 - **机构：** 稀宇科技（MiniMax）
 - **作者：** MiniMax Code 团队（含 Bowen Mao、Shijie Xie 等 42 位作者）
 - **arXiv：** [2612.13801v1](https://arxiv.org/abs/2612.13801v1)（提交日 2026-12-08）
@@ -9,6 +10,7 @@
 - **代码：** <https://github.com/MiniMax-AI/minimax-code>
 - **补充解读：** [AI游民谢世杰公众号拆解（Bunny 核心机制，2026-12-24）](../blogs/wechat_ai_nomad_shijie_minimax_bunny_2026-12-24.md)
 - **核对范围：** 固定提交的英文 PDF（53 页，正文 §§1–9，附录 A–F；重点复核表 15、质量门槛、附录 D.2 与 F.2），并于 2026-12-30 追加核对 `arXiv:2612.13801v1` HTML 中的 §§3.5（表 6）、4.1–4.4（表 8/9/10）与 §8.2 局限性。中文 PDF 为补充入口。
+- **补充解读（2026-12-10）：** [共作者公众号](../blogs/wechat_ai_youmin_shijie_minimax_bunny_2026-12-10.md)；核对附录表26的45组敏感性、图13/20/21–22、表10六组搭配。共享窗口 G8/G3 在 K=5 的质量 13/16 vs 15/16；六个 Bunny 单元五个 Write+sw=0，单窗 8.03–16.83 min；反配超94% token仍在M4上。
 - **通读：** 已完成
 
 ## 核对摘记

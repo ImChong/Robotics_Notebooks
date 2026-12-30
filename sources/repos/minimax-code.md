@@ -22,6 +22,10 @@
 - **工具门禁与任务派发：** `packages/agent-tools/src/desktop/local-coordinator-tool-guard.ts`（`withCoordinatorToolGuard`，在执行器侧拒绝不在协调器白名单内的工具）、`local-assignment-tools.ts`（含 `done_when` 机检标记与 `originAddress` 路由字段复制）、`local-mavis-bunny.ts`（`space` / `context.md` 管理，上限 `32000` 字符）。
 - **异步回报与段压缩：** `packages/local-runtime-v2/src/service/assignment/orchestration/assignment.service.ts`（`AssignmentService.create`）、`report.service.ts`（`AssignmentReportService`，按批等待当前轮次结束后合并回报、重启恢复与复核重试）、`application/session/bunny-compaction-features.ts`（`createBunnyCompactionFeatures`，挂接工作状态账本、空间摘要、任务快照与会话检索索引）。
 
+补充接口核查：`local-bunny-space-tools.ts`（事项空间与 task model）、`bunny-composition.ts`（协调器组装）、`verdict-discipline.md`（独立复核 review_dispatch / assignment_claim_verdict）。固定主干完整 SHA `83d6ef829e74471eef2ab0adfac9fad361c71967`，含 #674 arXiv 引用与 #721 edit 行号重试。官方 Bunny 英文文档 https://code.minimax.io/docs/bunny/overview 。
+
 ## 开放边界与许可
 
 [docs/architecture.md](https://github.com/MiniMax-AI/minimax-code/blob/83d6ef8/docs/architecture.md) 与 [LICENSE-STATUS.md](https://github.com/MiniMax-AI/minimax-code/blob/328e8f73de9aa993a94533d7f387b953cd0d0456/LICENSE-STATUS.md) 明确区分第一方 MIT 与第三方原有许可：`packages/local-runtime-v2/src/application` **不**实例化 `DesktopService`、HTTP 入口或云端 handoff 服务；飞书/微信等远端 IM 通道适配器、桌面端完整产品服务、云端 Always-On 弹性沙箱与模型权重**不在**公开仓库内（仅在 `local-assignment-tools.ts` 保留 `platform/clientName/chatId/chatType/senderId` 路由字段）。
+
+完整桌面产品 UI 与远端 Apollo 开关策略服务不在公开 CLI 独立运行面内。
