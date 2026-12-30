@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
 related:
+  - ../entities/paper-coding-wam.md
   - ../entities/paper-obs2act.md
   - ../entities/paper-miniskydive.md
   - ../entities/roboscience-dodopod.md
@@ -95,6 +96,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 可行性分数不是安全证明，规划器或调度器也不能替代实时控制与独立保护。SayCan 官方公开的是桌面仿真示例，不能当成论文中的移动操作真机栈原样复现；Nav2 文档的恢复示例也不等同于任意机器人都可安全执行的策略。本页是跨例子的编排方法，不是独立发布的软件。
 
 ## 关联页面
+
+- [Coding-WAM](../entities/paper-coding-wam.md)：先在物理孪生检验程序，再以视频条件交给闭环动作模型；区分规划核验、真实执行与公开评测边界。
 
 - [Obs2Act](../entities/paper-obs2act.md)：结构化证据与工具进化的实例。
 - [Dodopod](../entities/roboscience-dodopod.md)：云端技能创作产品线索；尚未获得其实际技能契约与 HAL 文档。
