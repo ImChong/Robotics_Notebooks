@@ -5,7 +5,7 @@ arxiv: "2612.37032"
 project: https://ant-research.github.io/Touch-AoE/
 code: https://github.com/ant-research/Touch-AoE
 status: complete
-updated: 2026-12-25
+updated: 2026-12-31
 tags: [paper, tactile-sensing, contact-rich, manipulation]
 summary: "以共享MANO网格输出手姿、表面交互向量、接触和相对响应；独立GT两轨24小时，2,000小时伪标注实验但首批仅100小时公开。"
 original: ../../sources/papers/touch-aoe-arxiv-2612-37032.md
@@ -13,6 +13,7 @@ sources:
   - ../../sources/papers/touch-aoe-arxiv-2612-37032.md
   - ../../sources/repos/touch-aoe.md
 related:
+  - ./paper-touchorpose.md
   - ../methods/egoscale.md
   - ../methods/imitation-learning.md
 ---
@@ -69,6 +70,8 @@ flowchart LR
 以共享MANO网格输出手姿、表面交互向量、接触和相对响应；独立GT两轨24小时，2,000小时伪标注实验但首批仅100小时公开。 以上均为作者报告或公开文件核对，无独立复现。
 
 ## 关联页面
+
+- [TouchOrPose](./paper-touchorpose.md)：对视觉预测相较姿态基线做同姿态不同压力及独立动捕审计，提醒共享几何与触觉响应不等于真实载荷可辨识。
 
 - [EgoScale](../methods/egoscale.md)：人视频预训练与机器人映射；区分预测指标和策略执行。
 - [模仿学习](../methods/imitation-learning.md)：核对数据监督、输入模态与实际下游验证。
