@@ -32,3 +32,8 @@
 
 - 实体页：[vast-ai.md](../../wiki/entities/vast-ai.md)
 - 统一选型：[international-gpu-cloud-platforms.md](../../wiki/comparisons/international-gpu-cloud-platforms.md)
+
+## 2026-12-30 官方资料复核
+
+- [实例计价](https://docs.vast.ai/guides/instances/pricing)区分 On-demand、Reserved 和竞价 Interruptible。报价由各主机决定，计算、存储和进出带宽分别计，避免对所有主机给统一折扣。
+- [账单 FAQ](https://docs.vast.ai/guides/reference/faq/billing)解释运行按秒和停机后仍计存储。[实例生命周期](https://docs.vast.ai/guides/instances/manage-instances)说明终止会删除实例数据，停止后恢复取决于该主机 GPU 是否空闲。

@@ -23,6 +23,50 @@ const EXPECTED_URLS = [
   'https://upstar.dev/t/robotics',
 ];
 
+const LEADERBOARDS = {
+  'manipulation': [
+    'https://robodojo-benchmark.com/leaderboard',
+    'https://robotwin-platform.github.io/leaderboard',
+    'https://robocasa.ai/leaderboard.html',
+    'https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html',
+  ],
+  'real-world': [
+    'https://robo-arena.github.io/',
+    'https://robochallenge.ai/leaderboard',
+    'https://robocolosseum.ai/leaderboard',
+  ],
+  'simulation': [
+    'https://robocoliseum.ai/leaderboard',
+    'https://huggingface.co/spaces/behavior-1k/2026-challenge-leaderboard',
+  ],
+  'dexterity': [
+    'https://bench2dex.github.io/Bench2Dex-Leaderboard/',
+  ],
+  'vla': [
+    'https://studio.evomind-tech.com/',
+    'https://studio.evomind-tech.com/benchmarks/libero',
+    'https://studio.evomind-tech.com/benchmarks/calvin',
+    'https://vla-arena.github.io/#leaderboard',
+  ],
+  'agents': [
+    'https://leaderboard.ieai.cc/',
+    'https://ruabench.github.io/leaderboard/',
+    'https://robo-bench.github.io/#leaderboard',
+    'https://robomemarena.github.io/leaderboard.html',
+  ],
+  'humanoid': [
+    'https://egalahad.github.io/sim2real/leaderboard/',
+    'https://humanoidworld.github.io/leaderboard.html',
+    'https://bigym2.github.io/#board',
+  ],
+  'world-models': [
+    'https://huggingface.co/spaces/WorldArena/WorldArena2.0',
+  ],
+  'navigation': [
+    'https://xvinavbench.xvirobotics.com/leaderboard/',
+  ],
+};
+
 function createDiscoveryDom(options = {}) {
   const html = readDoc('discovery.html');
   const dom = new JSDOM(html, {
@@ -48,6 +92,7 @@ function createDiscoveryDom(options = {}) {
     throw new Error(`unexpected fetch: ${url}`);
   };
 
+  w.eval(readDoc('home-i18n.js'));
   w.eval(readDoc('ui-icons.js'));
   w.__rnDiscoveryManualInit = true;
   w.RNDiscovery = null;
@@ -56,14 +101,23 @@ function createDiscoveryDom(options = {}) {
   return { dom, w, storage };
 }
 
-test('discovery-sources.json lists the 12 recommended websites across 4 categories without DailyArxiv', () => {
+test('discovery-sources.json lists the 35 recommended links across 5 categories without DailyArxiv', () => {
   const sources = JSON.parse(readDoc('discovery-sources.json'));
   assert.equal(sources.schema_version, 1);
   assert.deepEqual(
     sources.categories.map((c) => c.id),
-    ['papers', 'projects', 'models', 'datasets'],
+    ['papers', 'projects', 'models', 'datasets', 'leaderboards'],
   );
-  assert.equal(sources.sites.length, 12);
+  assert.equal(sources.sites.length, 35);
+  assert.equal(new Set(sources.sites.map((s) => s.id)).size, sources.sites.length);
+  assert.equal(new Set(sources.sites.map((s) => s.url)).size, sources.sites.length);
+  const directions = sources.categories.find((c) => c.id === 'leaderboards').directions;
+  assert.deepEqual(directions.map((d) => d.id), Object.keys(LEADERBOARDS));
+  for (const direction of directions) {
+    assert.ok(direction.label_zh && direction.label_en);
+    const boards = sources.sites.filter((s) => s.category === 'leaderboards' && s.direction === direction.id);
+    assert.deepEqual(boards.map((s) => s.url), LEADERBOARDS[direction.id]);
+  }
 
   const urls = sources.sites.map((s) => s.url);
   for (const expectedUrl of EXPECTED_URLS) {
@@ -76,6 +130,7 @@ test('discovery-sources.json lists the 12 recommended websites across 4 categori
   );
 
   for (const site of sources.sites) {
+    assert.ok(site.kind_badge_zh && site.kind_badge_en, `${site.id} has bilingual badges`);
     assert.ok(site.name_zh && site.name_en, `${site.id} has bilingual names`);
     assert.ok(site.summary_zh && site.summary_en, `${site.id} has bilingual summaries`);
     assert.ok(site.best_for_zh && site.best_for_en, `${site.id} has best_for descriptions`);
@@ -101,25 +156,19 @@ test('homepage anchors and discovery links preserve mobile navigation, i18n, SW,
   const indexDoc = indexDom.window.document;
   const discoveryDoc = discoveryDom.window.document;
 
-  const expectedDesktopNav = ['入口', '搜索', '最新', '枢纽', '图谱', '趋势', '发现'];
-  const expectedMobileNav = ['顶部', '入口', '搜索', '最新', '枢纽', '图谱', '趋势', '发现'];
-
-  assert.deepEqual(
-    Array.from(indexDoc.querySelectorAll('.site-header .main-nav a')).map((a) => a.textContent.trim()),
-    ['概览', '入口', '研究方向', '机构路线', '搜索', '最新', '枢纽'],
-  );
-  assert.deepEqual(
-    Array.from(discoveryDoc.querySelectorAll('.site-header .main-nav a')).map((a) => a.textContent.trim()),
-    expectedDesktopNav,
-  );
-  assert.deepEqual(
-    Array.from(indexDoc.querySelectorAll('#mobileNavSheet a [data-nav-label]')).map((el) => el.textContent.trim()),
-    ['顶部', '入口', '研究方向', '机构路线', '搜索', '最新', '枢纽', '图谱', '趋势', '发现'],
-  );
-  assert.deepEqual(
-    Array.from(discoveryDoc.querySelectorAll('#mobileNavSheet a [data-nav-label]')).map((el) => el.textContent.trim()),
-    expectedMobileNav,
-  );
+  function navLinks(doc, selector) {
+    return Array.from(doc.querySelectorAll(selector), (link) => ({
+      label: link.textContent.trim(),
+      href: link.getAttribute('href').replace(/^#/, 'index.html#'),
+    }));
+  }
+  for (const selector of ['.site-header .main-nav a', '#mobileNavSheet a', '.site-title', '.github-link']) {
+    assert.deepEqual(navLinks(discoveryDoc, selector), navLinks(indexDoc, selector), selector);
+  }
+  assert.ok(discoveryDoc.querySelector('#mobileNavSheet a[href="discovery.html"][aria-current="page"]'));
+  assert.ok(discoveryDoc.querySelector('script[src="home-i18n.js"]'));
+  assert.ok(discoveryDoc.querySelector('#mobileNavSheet #homeMobileTools'));
+  assert.ok(discoveryDoc.querySelector('.header-right #homeLanguageToggle'));
 
   for (const [label, doc] of [['index.html', indexDoc], ['discovery.html', discoveryDoc]]) {
     const sheet = doc.getElementById('mobileNavSheet');
@@ -172,11 +221,13 @@ test('ledger rows, hover/focus detail popover, inline drawer, category filters, 
   const app = w.RNDiscovery.initDiscoveryPage(w.document, w);
   await app.ready;
 
-  assert.equal(w.document.getElementById('discoveryStatSources').textContent, '12');
+  assert.equal(w.document.getElementById('discoveryStatSources').textContent, '35');
+  assert.equal(w.document.getElementById('discoveryStatBoards').textContent, '23');
+  assert.equal(w.document.getElementById('discoveryStatAreas').textContent, '9');
   assert.equal(w.document.getElementById('discoveryStatPapers').textContent, '6');
   assert.equal(w.document.getElementById('discoveryStatProjects').textContent, '4');
   assert.equal(w.document.getElementById('discoveryStatHubs').textContent, '2');
-  assert.equal(w.document.querySelectorAll('.discovery-row').length, 12);
+  assert.equal(w.document.querySelectorAll('.discovery-row').length, 35);
 
   const popover = w.document.getElementById('discoveryDetailPopover');
   assert.equal(popover.hidden, true);
@@ -202,7 +253,7 @@ test('ledger rows, hover/focus detail popover, inline drawer, category filters, 
   firstAnchor.dispatchEvent(new w.FocusEvent('focusin', { bubbles: true }));
   assert.equal(popover.hidden, false);
   w.document.getElementById('discoverySourcesMount').dispatchEvent(
-    new w.FocusEvent('focusout', { bubbles: true, relatedTarget: w.document.getElementById('discoveryLanguageToggle') }),
+    new w.FocusEvent('focusout', { bubbles: true, relatedTarget: w.document.getElementById('homeLanguageToggle') }),
   );
   assert.equal(popover.hidden, true);
 
@@ -231,9 +282,9 @@ test('ledger rows, hover/focus detail popover, inline drawer, category filters, 
   assert.equal(w.document.querySelectorAll('.discovery-row').length, 1);
 
   w.document.querySelector('#discoveryCategoryTabs button[data-category="all"]').click();
-  assert.equal(w.document.querySelectorAll('.discovery-row').length, 12);
+  assert.equal(w.document.querySelectorAll('.discovery-row').length, 35);
 
-  const langBtn = w.document.getElementById('discoveryLanguageToggle');
+  const langBtn = w.document.getElementById('homeLanguageToggle');
   langBtn.click();
   assert.equal(storage.get('robotics-home-language'), 'en');
   assert.equal(w.document.documentElement.lang, 'en');
@@ -241,8 +292,49 @@ test('ledger rows, hover/focus detail popover, inline drawer, category filters, 
   assert.equal(w.document.getElementById('themeToggle').getAttribute('aria-label'), 'Toggle light / dark mode');
   assert.deepEqual(
     Array.from(w.document.querySelectorAll('.site-header .main-nav a')).map((a) => a.textContent.trim()),
-    ['Gateways', 'Search', 'Latest', 'Hubs', 'Graph', 'Trends', 'Discovery'],
+    ['Overview', 'Gateways', 'Research', 'Organizations', 'Search', 'Latest', 'Hubs'],
   );
   assert.match(w.document.querySelector('footer.footer').textContent, /Chong Liu/);
+  dom.window.close();
+});
+
+test('leaderboards filter by area, preserve the selection across languages and reset with the category', async () => {
+  const { dom, w } = createDiscoveryDom();
+  const doc = w.document;
+  await w.RNDiscovery.initDiscoveryPage(doc, w).ready;
+  const visibleBoards = () => Array.from(
+    doc.querySelectorAll('.discovery-area:not([hidden]) .discovery-row-anchor'), (link) => link.href,
+  );
+
+  doc.querySelector('button[data-category="leaderboards"]').click();
+  assert.equal(doc.querySelectorAll('.discovery-row').length, 23);
+  assert.equal(doc.querySelectorAll('.discovery-area').length, 9);
+  assert.equal(visibleBoards().length, 23);
+  for (const [area, links] of Object.entries(LEADERBOARDS)) {
+    const button = doc.querySelector(`button[data-direction="${area}"]`);
+    assert.equal(button.querySelector('span').textContent, String(links.length));
+    button.click();
+    assert.equal(button.getAttribute('aria-pressed'), 'true');
+    assert.equal(doc.querySelectorAll('[data-direction][aria-pressed="true"]').length, 1);
+    assert.deepEqual(visibleBoards(), links);
+  }
+
+  doc.querySelector('button[data-direction="vla"]').click();
+  assert.match(doc.querySelector('#discovery-inline-libero').textContent, /社区汇总/);
+  doc.getElementById('homeLanguageToggle').click();
+  assert.deepEqual(visibleBoards(), LEADERBOARDS.vla);
+  assert.equal(doc.querySelector('[data-direction][aria-pressed="true"]').dataset.direction, 'vla');
+  assert.equal(doc.querySelector('.discovery-area:not([hidden]) h4').textContent, 'VLA benchmarks');
+  doc.querySelector('.discovery-row-info-btn[data-site-id="libero"]').click();
+  assert.equal(doc.querySelector('#discovery-inline-libero').hidden, false);
+  assert.match(doc.querySelector('#discovery-inline-libero').textContent, /Community/);
+
+  doc.querySelector('button[data-direction="all"]').click();
+  assert.equal(visibleBoards().length, 23);
+  doc.querySelector('button[data-direction="real-world"]').click();
+  doc.querySelector('button[data-category="projects"]').click();
+  assert.equal(doc.querySelector('.discovery-area-filters'), null);
+  doc.querySelector('button[data-category="all"]').click();
+  assert.equal(visibleBoards().length, 23);
   dom.window.close();
 });

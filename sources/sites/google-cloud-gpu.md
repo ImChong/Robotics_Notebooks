@@ -32,3 +32,9 @@
 
 - 实体页：[google-cloud-gpu.md](../../wiki/entities/google-cloud-gpu.md)
 - 统一选型：[international-gpu-cloud-platforms.md](../../wiki/comparisons/international-gpu-cloud-platforms.md)
+
+## 2026-12-30 官方资料复核
+
+- [Compute Engine GPU 机型](https://docs.cloud.google.com/compute/docs/gpus/)列 A2/A100、A3 系列的 H100/H200、A4/B200 和 G2/L4 示例。[GPU 可用区](https://docs.cloud.google.com/compute/docs/regions-zones/gpu-regions-zones)按机型列区，目录有机型仍需核配额和容量。
+- [TPU 架构与规格](https://docs.cloud.google.com/tpu/docs/system-architecture-tpu-vm)列独立 TPU 世代和切片。[Vertex AI 产品页](https://cloud.google.com/vertex-ai)是托管入口，部署前对照其服务、区域和配额。
+- [Compute Engine 计费 FAQ](https://docs.cloud.google.com/compute/docs/faq)说明 VM 按秒、最低一分钟，存储和网络分别计。[Spot VM](https://docs.cloud.google.com/compute/docs/instances/spot)可被回收，不能用一般折扣推断一次训练总成本。

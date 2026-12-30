@@ -4,6 +4,7 @@ tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
 updated: 2026-12-30
 related:
+  - ../entities/paper-worldbind.md
   - ../entities/introduction-to-world-models.md
   - ../entities/paper-openlam.md
   - ../entities/paper-tracer.md
@@ -870,3 +871,5 @@ sequenceDiagram
 
 - [DreamTamer](../entities/paper-dreamtamer.md)：在固定动作条件下减少生成交互结果的种子不一致，单步分支式RL、前景位移和下尾惩罚；预测结果与真实执行成功率分开。
 - [WAM Beats VLA](../entities/paper-wam-vs-vla-controlled.md)：匹配专家设计和数据下消融视频监督，比较推理是否显式生成未来、视觉扰动与延迟。
+
+- [WorldBind](../entities/paper-worldbind.md)：显式三维对应的4D视频合成，非控制策略。
