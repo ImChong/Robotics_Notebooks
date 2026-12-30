@@ -168,6 +168,7 @@ flowchart LR
 - **生成式世界模型能否作为多机策略“想象实验室”？** `γ-World`（SRAE 单纯形相位编码 + $O(N)$ Sparse Hub）如何做到 2 人训完零样本泛化 4 人并维持 24 FPS Rollout，同时看清生成画面与力级物理真值之间的差距
 
 ### 推荐读什么
+- [Look Ahead Together](../wiki/entities/paper-look-ahead-together.md) — 对照共享未来预测与独立动作专家的模块化接口，以及通信与重规划预算。
 - [RoboCompiler-Humanoids（可组合闭链人形动力学）](../wiki/entities/paper-robocompiler-humanoids-composable-dynamics.md) — 附开源仓库 `reproduce.py` 解析与两级约简实测
 - [多智能体强化学习（MARL）](../wiki/methods/marl.md) 与 [CTDE vs 完全去中心化 MARL](../wiki/comparisons/ctde-vs-decentralized-marl.md) — 核心范式、信用分配与非平稳性深度拆解
 - [H²MARL（分层异构人形 MARL）](../wiki/entities/paper-h2marl-hierarchical-heterogeneous-marl-humanoid.md) — HAPPO 异构物理描述符联合控制示例
