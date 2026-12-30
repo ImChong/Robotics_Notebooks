@@ -10,6 +10,7 @@ related:
   - ../methods/model-predictive-control.md
   - ../methods/trajectory-optimization.md
 sources:
+  - ../../sources/sites/miles-miao-g1-ball-lqr-20261226.md
   - ../../sources/sites/mit_underactuated_ch8_lqr_reading.md
   - ../../sources/courses/cmu_16_745_site_and_lecture_notes_reading_2025.md
   - ../../sources/papers/lqr_ilqr_primary_refs.md
@@ -17,7 +18,7 @@ sources:
   - ../../sources/papers/optimal_control.md
   - ../../sources/courses/mit_underactuated_kalman_lqr.md
 summary: "LQR 给出线性系统二次代价下的最优状态反馈（Riccati 方程），可用打靶 / QP / DP 三种方式推导；iLQR 是其对非线性轨迹优化的迭代推广。"
-updated: 2026-11-07
+updated: 2026-12-30
 original:
   - ../../sources/sites/mit_underactuated_ch8_lqr_reading.md
   - ../../sources/courses/cmu_16_745_site_and_lecture_notes_reading_2025.md
@@ -151,6 +152,16 @@ iLQR 是迭代算法，每轮包含：
 - 全身运动生成（WBC 轨迹优化层）
 - 人形行走摆腿轨迹设计
 
+### 案例：Unitree G1 在自由滚动瑜伽球上的平衡、变向与刹停（2026-12）
+
+[作者原帖](https://x.com/MilesMiaosx/status/2136813028280557719) · [12 月 28 日后续技术说明](https://x.com/MilesMiaosx/status/2137467016185540963) · [原始文字与证据边界归档](../../sources/sites/miles-miao-g1-ball-lqr-20261226.md)
+
+Miles Miao 报告仅用经典 LQR 在 MuJoCo 中让 G1 平衡于自由滚动球上，绕桩变向并于目标圆内停下。12 月 26 日演示为 20 s、209 个步事件、0 welds、0 falls；209/20=10.45 个步事件/s，不等于单脚频率、控制周期或经多次随机初态验证的成功率。
+
+后续 12 月 28 日实验报告同一 G1/2.2 kg 球：标称速度 0.14→1.00 m/s（巡航 0.96 m/s），行进 6.84 m，停止误差 2.7 cm。作者称用支撑脚跟随球面削减拖滑、加减速质心前馈、降低质心并扩大站距、速度自适应步进与减少速度反馈滞后提升速度。**可复核的适用边界**：±4 mm 初始偏移 5/5 完成、终点误差 1.8–3.0 cm，而 ±8 mm 偏移 0/4 完成。不是宽泛鲁棒性证明。
+
+工程启示（推论而非源码描述）：若球无滑滚动，球顶相对球心的速度为 v，地面坐标系中为 2v，因此足底跟随局部接触点而非假定静止地面，有助于解释降低拖滑的作用。应同时监测姿态、球心速度、足球相对切向速度、触地事件与最终制动误差。原帖未公开状态定义、线性化、Q/R、增益、模型与代码，不能还原完整 LQR 控制流程；作者 12 月 27 日回复暂不具备 G1 真机操作条件。当前仅归档作者仿真报告，未独立运行或逐帧核验。
+
 ## 机制/计算流程图
 
 ```mermaid
@@ -200,6 +211,8 @@ MPC 在某种意义上是"在线、有约束、有限时域的 LQR"。CMU 第 10
 - [lqr_ilqr_primary_refs.md](../../sources/papers/lqr_ilqr_primary_refs.md) — LQR / iLQR 一手索引（Kalman 1964；Bryson & Ho 1975；Li & Todorov 2004 等）
 - [mit_underactuated_kalman_lqr.md](../../sources/courses/mit_underactuated_kalman_lqr.md) — MIT LQR 三视角与 DDP 课程
 - [optimal_control.md](../../sources/papers/optimal_control.md) — DDP / Bellman 等最优控制主线归档
+
+- [Miles Miao 作者演示及后续初始扰动说明](../../sources/sites/miles-miao-g1-ball-lqr-20261226.md) — 公开文字转存，未定位可运行源码或真机证据。
 
 ## 推荐继续阅读
 
