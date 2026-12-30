@@ -11,6 +11,7 @@ original:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
 related:
   - ../entities/paper-coding-wam.md
+  - ../entities/paper-omnirua.md
   - ../entities/paper-obs2act.md
   - ../entities/paper-miniskydive.md
   - ../entities/roboscience-dodopod.md
@@ -98,6 +99,8 @@ SayCan 是“技能提议与可行性结合”的论文实例：对同一技能�
 ## 关联页面
 
 - [Coding-WAM](../entities/paper-coding-wam.md)：先在物理孪生检验程序，再以视频条件交给闭环动作模型；区分规划核验、真实执行与公开评测边界。
+
+- [OmniRUA](../entities/paper-omnirua.md)：单模型原生语音、跨层早退出与有界记忆；分开验收音频块就绪、停止指令、物理制动与重规划。
 
 - [Obs2Act](../entities/paper-obs2act.md)：结构化证据与工具进化的实例。
 - [Dodopod](../entities/roboscience-dodopod.md)：云端技能创作产品线索；尚未获得其实际技能契约与 HAL 文档。
