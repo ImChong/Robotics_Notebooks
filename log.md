@@ -685,6 +685,14 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-30] ingest | sources/sites/anchor-1-community-projects.md — 收录 Anchor 1 四项社区集成
+
+- 新建 HUA 节点，ATLAS 补表6；复用 Skydive-Humanoid 与 EMR 已有节点，补官方社区集成入口及 HUA 纵深路线。
+
+## [2026-12-30] ingest | sources/repos/touch-in-the-loop.md — 更新 TouchCompass 与 Hephaestus 部分开源状态
+
+- 复用现有论文详情；核对模型张量、七路采集、原仓测试与 HF 快照；训练、推理调度和权重待发布。
+
 ## [2026-12-30] ingest | sources/blogs/wechat_shenlan_dexterous_hand_2026_review_2027_outlook_2026-12-30.md — 收录深蓝具身智能《2027 年灵巧手要铺开，得解决两件事儿》（6 篇复用 / 4 篇新建通读一手全文：UniDex、VideoManip、DexImit、XL-VLA；核实工信部 SJ/T 12353-12357—2026 与 IDC 2.5 万台口径）
 
 ## [2026-12-30] ingest | 世界模型导论教材入库
