@@ -7,13 +7,16 @@ code: https://github.com/Trinkle23897/beating-neural-nets
 repository_owner: Trinkle23897
 tags: [heuristic-learning, code-as-policy, coding-agent, mujoco, dexterous-manipulation, policy-optimization]
 status: complete
-updated: 2026-12-29
+updated: 2026-12-30
 summary: "Jiayi Weng 的个人实验博客：用编码智能体在开发期生成、迭代非神经网络程序，冻结后在运行时执行；报告 ImageNet 66.0%、MuJoCo 11项7胜1平3负，12月28日补充 Dex5-S 接落笔并自由转笔仿真 913/1024。"
 original:
   - ../../sources/blogs/beating-neural-nets-with-code.md
+  - ../../sources/blogs/learning-beyond-gradients.md
 sources:
   - ../../sources/blogs/beating-neural-nets-with-code.md
   - ../../sources/repos/beating-neural-nets.md
+  - ../../sources/blogs/learning-beyond-gradients.md
+  - ../../sources/notes/heuristic-learning-drone-racing-pending.md
 related:
   - ../methods/agentic-manipulation-policies.md
   - ../methods/coding-agent-verification-loops.md
@@ -45,6 +48,10 @@ Jiayi Weng，2026-12-24 发表个人实验博客，2026-12-28 补充 Unitree Dex
 ## 为什么重要
 
 对于机器人控制，编码智能体可在离线阶段发现并调整 CPG、有限状态机、PD、解析 IK 或接触反馈等策略结构；部署时只执行代码。这与 [AGenCode](./paper-agencode.md) 的开发/执行分离相关，但不同实验的任务、允许的优化手段、硬件与泛化证据都要独立核验。**零运行时 token 不是零开发成本；不用神经网做控制，也不等于开发阶段不使用神经网或梯度。**
+
+### 前置思想：Learning Beyond Gradients（2026 年 5 月）
+
+作者早期博客区分 Heuristic Learning（更新过程）与 Heuristic System（带明确反馈、记录、测试和记忆的可执行程序系统）。在固定评测下保留旧能力、记录失败并简化结构，是程序迭代能否长期维持的关键；不应仅以代码大小或单次仿真成绩衡量。此博客的公开材料覆盖 Atari、MuJoCo 等实验，并非新近转述的无人机竞速演示。后者已作为[待核线索](../../sources/notes/heuristic-learning-drone-racing-pending.md)独立记录，不纳入本页已验证成果；测试时生成 S0 仍为研究设想。
 
 ## 核心机制
 
@@ -136,6 +143,9 @@ sequenceDiagram
 - [EnvPool 固定版本 MuJoCo 规则式策略](https://github.com/sail-sg/envpool/blob/3baecd0ce50c0e9b1664b4a9e291ed0c8e68dd74/envpool/mujoco/gym/heuristic.py)。
 
 ## 参考来源
+
+- [前置原始博客及仓库核对](../../sources/blogs/learning-beyond-gradients.md)
+- [无人机竞速演示待核线索（非已核实成果）](../../sources/notes/heuristic-learning-drone-racing-pending.md)
 
 - [原始博客及附录归档](../../sources/blogs/beating-neural-nets-with-code.md)
 - [公开源码与独立核验归档](../../sources/repos/beating-neural-nets.md)
