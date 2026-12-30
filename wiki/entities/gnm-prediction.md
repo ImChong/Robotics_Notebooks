@@ -8,13 +8,14 @@ project_distinction: "GNM 仓库内独立发布的图像推理与拟合套件，
 institution: Google
 tags: [facial-landmarks, face-model, 3d-reconstruction, open-source, google]
 status: complete
-updated: 2026-12-20
+updated: 2026-12-30
 summary: "GNM Prediction 用 729 个二维关键点、单帧 GNM 参数回归和 JAX 跨帧拟合，从单目素材重建可驱动头部网格，并可导出 68 个 Android OpenXR 表情通道。"
 original:
   - ../../sources/repos/gnm-prediction.md
 sources:
   - ../../sources/repos/gnm-prediction.md
 related:
+  - ./mlx-gnm.md
   - ./gnm-head.md
   - ../methods/visual-3d-reconstruction.md
   - ../methods/wilor.md
@@ -87,6 +88,8 @@ sequenceDiagram
 四框架指 Head 网格生成后端，不是整条感知栈原生支持四套；GLR/GMR 为 LiteRT/TFLite，完整拟合使用 JAX。缺失可见证据时，舌头及牙齿是模型约束下的估计，不能保证所有手机素材都准确，也不表示生物力学或医学测量。官方 Prediction 技术报告仍待发布。
 
 ## 关联页面
+
+- [mlx-gnm](./mlx-gnm.md)：社区 Apple Silicon MLX 后端迁移；GLR 单模块 70.81× 原始 CPU 基线不等于完整拟合加速。
 
 - [GNM Head](./gnm-head.md)：提供模型和解剖约束。
 - [MediaPipe](./mediapipe.md)：不同的脸部标志点接口，不能靠点数直接对齐。
