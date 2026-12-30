@@ -2,10 +2,11 @@
 type: entity
 tags: [paper, vla, foundation-policy, umi, scaling-laws, mobile-manipulation, cross-embodiment, flow-matching, xiaomi, xiaomi-robotics]
 status: complete
-updated: 2026-11-22
+updated: 2026-12-30
 arxiv: "2607.15330"
 code: https://github.com/XiaomiRobotics/Xiaomi-Robotics-1
 related:
+  - ./xiaomi-robotics-2.md
   - ../methods/vla.md
   - ../methods/diffusion-policy.md
   - ../methods/action-chunking.md
@@ -192,6 +193,8 @@ sequenceDiagram
 - **数字口径差异：** 论文 Intro 误印 RoboCasa365 为 **57.6%**（正文 Table 3/摘要/项目页均 **57.4%**，`eval_robocasa365/README.md` 参考 run **57.28%**）；RoboCasa 表 **74.5%** vs repo 日志 **74.2%**；RoboDojo 另有 **20.07 score** 与 **13.93% SR** 两种主指标（且无历史观察输入影响记忆维）。
 
 ## 关联页面
+
+- [Xiaomi-Robotics-2](./xiaomi-robotics-2.md) — 2026-12-30 后继通用 VLA；动作文本与连续流匹配双监督、历史 KV 异步预填，当前未开放模型。
 
 - [VLA（Vision-Language-Action）](../methods/vla.md) — 方法总览与 scaling 路线对照
 - [Teleoperation（遥操作）](../tasks/teleoperation.md) — UMI 无机器人采集与真机示教的后训练衔接
