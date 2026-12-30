@@ -127,6 +127,8 @@ flowchart LR
 - 机器人侧做一次技能库实验：把一个调通的控制程序参数化存起来，换一个近邻任务，统计 token 与试错次数是否下降
 
 ### 推荐读什么
+
+- [GenericAgent](../wiki/entities/paper-genericagent.md) — 分层记忆与可执行 SOP 复用，报告重复任务 token 降幅，未更新底座权重。
 - [ASPIRE](../wiki/methods/aspire.md) — 逐原语多模态 trace + 进化搜索 + 技能库蒸馏；LIBERO-Pro / Robosuite / BEHAVIOR-1K 上超 CaP-Agent0 与 VLA 基线
 - [SIMON](../wiki/entities/paper-simon-agentic-humanoid.md) — 将人形全身参考的物理执行失败写成经验证的经验与参数化技能，在新会话清空场景记录后测首试迁移。
 - [WBC-Agent](../wiki/entities/paper-wbc-agent.md) — 在固定全身控制器之上扩大程序技能库，按独立成功判据与依赖回归门筛选持久改进。
