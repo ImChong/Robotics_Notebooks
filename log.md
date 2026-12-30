@@ -685,6 +685,11 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-30] ingest | 收录 GenericAgent 自进化智能体
+
+- 论文全文/附录、固定源码与复现实验材料核对；补充分层记忆、上下文、SOP 代码复用与证据边界。
+- 4 项 mock loop 断言及 22 网页任务统计复核；未运行真实工具或模型。
+
 ## [2026-12-30] ingest | 核对 Heuristic Learning 前置文章与无人机竞速演示线索
 
 - 通读原始 Learning Beyond Gradients 博客、附录、固定版本公开材料；补充现有 Beating Neural Nets with Code 节点，沿用智能体机器人纵深 Stage 2A。
