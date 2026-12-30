@@ -287,6 +287,7 @@ flowchart LR
 - [Language-Forcing](../wiki/entities/paper-language-forcing.md) — 全身 WAM 的离线语义监督；用 35D 参考动作和 SONIC 对照仿真与 G1 的闭环成功率。
 - [Rhoda Mobile DVA](../wiki/entities/rhoda-direct-video-action.md) — 读详情页的 Mobile DVA 扩展一节。移动底盘和机械臂共享预测视频并统一解码动作，少量移动数据迁移与目标桌混淆均来自公司报告。
 - [ω-0](../wiki/entities/paper-omega-0.md) — 潜空间未来观测 embedding 驱动的人形并发 loco-manipulation Joint WAM，G1 上 11 任务 Omni 成功率 81.8%；代码、数据与预训练检查点入口已公开，运行仍依赖外部模型资产（[官方 README](https://github.com/gentlefress/Omega-0/tree/2ca35a3ff9363c54c9c206ca101cdf58028824cb)）
+- [HERON-E0：统一技能运动预训练](../wiki/entities/paper-heron-e0.md) — 约10,000小时共享运动latent、三维目标与分层控制；按G1/N3各自频率和目标本体微调协议评估。
 - [CHAMP：全身运动先验与跨层动作专家](../wiki/entities/paper-champ-2611-30449.md) — 异构身体/手部运动预训练，SONIC 闭环回放接地后微调 CAE；读 §4.4 区分运动先验、控制接口与特征选层的作用。
 - [Kimodo-Policy](../wiki/entities/paper-kimodo-policy.md) — 运动学生成骨干接视觉条件与实测历史，再由 SONIC 执行的 VLA 路线；与 WAM 对比时先检查是否显式预测世界后果，参见 [动作生成 Stage 4](depth-motion-generation.md)
 - [HITCH：主动感知 + 分身体部位命令 + 学习型全身跟踪](../wiki/entities/paper-hitch.md) — 本 Stage 的**分层 Agent 基线**，不是端到端 VLA 或显式预测未来的 WAM；用仿真教师的五类基础任务轨迹训练 VLM 调用接口，真机 G1 搬箱 13/20、导航 6/10。比较时须对齐作者调整过的相机、任务指令与时限。
