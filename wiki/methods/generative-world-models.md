@@ -2,9 +2,10 @@
 type: method
 tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
-updated: 2026-12-29
+updated: 2026-12-30
 related:
   - ../entities/paper-worldbind.md
+  - ../entities/introduction-to-world-models.md
   - ../entities/paper-openlam.md
   - ../entities/paper-tracer.md
   - ../entities/paper-seemo.md
@@ -583,6 +584,8 @@ sequenceDiagram
 [World-T³](../entities/paper-world-t3.md) 以位姿索引的测试时训练记忆保存历史视觉特征，在有界上下文之外改善场景重访一致性；作者在 B200 上报告实时生成。
 
 ## 关联页面
+
+- [世界模型导论](../entities/introduction-to-world-models.md)：教材对照生成质量、动作干预、策略评估与优化证据。
 
 - [SeeMo](../entities/paper-seemo.md)：冻结人体动作与视频模型，仅训练双向视觉运动桥；区分人体重建/生成与机器人动作执行。
 
