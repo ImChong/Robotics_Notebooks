@@ -4,7 +4,7 @@ project_id: article-shao-full-duplex-2027
 project: https://yiwenshaostephen.github.io/yiwenshao.github.io/blog/full-duplex-2027/
 tags: [blog, full-duplex, speech, hri, robot-use-agent, agentic-robotics]
 status: complete
-updated: 2026-12-28
+updated: 2026-12-31
 summary: "Yiwen Shao 将全双工交互视为独立于异步任务推理的前台能力，讨论六条研究路线与机器人三时钟编排。"
 original: ../../sources/blogs/shao-full-duplex-2027.md
 sources:
@@ -13,6 +13,7 @@ related:
   - ../methods/humanoid-voice-interaction.md
   - ../methods/robot-agent-harness.md
   - ../methods/embodied-agent-benchmarking.md
+  - ./minicpm-o-5-5.md
   - ./paper-moshi-speech-text-realtime-dialogue.md
   - ./openai-skydive.md
   - ./tutor-intelligence-skydive.md
@@ -87,6 +88,8 @@ flowchart LR
 对于机器人，最有参考价值的是交互层与物理执行层的明确契约，而不是将语音模型直接当作运控策略。应用层应独立验证纠正、取消、任务完成和真实停止结果；现有博客不提供可运行的机器人全双工实现。
 
 ## 关联页面
+
+- [MiniCPM-o 5.5](./minicpm-o-5-5.md)：2026-12-29 发布权重与推理入口，实际 spoken/non-spoken 槽和跨单元工具交互是该展望的后续实物对照；注意调用验收与真机物理效果的不同。
 
 - [人形语音交互](../methods/humanoid-voice-interaction.md)
 - [Robot Agent Harness](../methods/robot-agent-harness.md)
