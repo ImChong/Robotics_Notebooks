@@ -139,6 +139,8 @@ flowchart LR
 - [URDD](../wiki/entities/paper-urdd-universal-robot-description-directory.md) — 把 URDF 派生的 DoF 映射、链结构等整理成带版本的模块目录
 - 一手原文：[Polybot（arXiv:2307.03719）](https://arxiv.org/abs/2307.03719) · [CrossFormer（arXiv:2408.11812）](https://arxiv.org/abs/2408.11812) · [LAPA（arXiv:2410.11758）](https://arxiv.org/abs/2410.11758) · [Mirage（arXiv:2402.19249）](https://arxiv.org/abs/2402.19249) · [RoVi-Aug（arXiv:2409.03403）](https://arxiv.org/abs/2409.03403)
 - [CanonMimic：统一跨人形机体的零样本动作跟踪接口](../wiki/entities/paper-canonmimic.md) — 以规范化人形接口支撑未见人形机体的零样本全身动作跟踪（arXiv:2612.17317）
+- [UniDex：面向通用灵巧手控制的第一视角机器人基础套件](../wiki/entities/paper-unidex.md) — 82 维功能–执行器对齐空间（FAAS）映射 8 只异构灵巧手（6–24 主动 DoF），配合 Uni3D 3D 点云预训练实现跨手零样本迁移（CVPR 2026，arXiv:2603.22264）
+- [XL-VLA：跨手潜在表示与 VLA 统一接口](../wiki/entities/paper-xl-vla.md) — 无需配对示教，仅靠关节限位随机采样与可微 FK 捏合对齐学出跨手潜动作空间，接入 π₀ 显著提升 4 手 10 任务与 xArm+G1 跨机体共训（CVPR 2026 Highlight，arXiv:2603.10158）
 
 ### 学完输出什么
 - 一份接口选型便签：接口类型 × 能覆盖的本体范围 × 丢失的信息 × 需要的外参/标定

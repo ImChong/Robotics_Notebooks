@@ -301,6 +301,8 @@ python3 examples/roadmap/splits.py runs/roadmap/splits/leak.csv
 - [JoyAI-Sim：具身数据金字塔的仿真双向转换工具链](../wiki/entities/paper-joyai-sim.md) — 经校准仿真双向打通真机数字孪生、第一人称人类演示约束转换与策略评测（初稿旧名 DataLadder）
 - [Casual Exo2Ego：从移动第三人称相机生成第一视角](../wiki/entities/paper-casual-exo2ego.md) — 从单目第三人称视频恢复场景、人体与头部相机轨迹并条件渲染第一视角视频
 - [ReEmbody：零样本数据迁移实现跨本体学习](../wiki/entities/paper-reembody.md) — 保留源示范任务关系并重解目标机器人动作，经物理验收后同步渲染目标观测用于策略微调
+- [VideoManip：从单段 RGB 人类视频重建 3D 手–物轨迹](../wiki/entities/paper-videomanip.md) — 无穿戴零机器人示范，结合 ContactOpt 接触优化、GeoCalib 重力对齐与 DemoGen 单轨迹几何扩增训练真机 LEAP Hand（arXiv:2602.09013；仅重建管线已开源）
+- [DexImit：单目人类视频生成双手灵巧操作数据](../wiki/entities/paper-deximit.md) — 近度量 4D 重建 + Action-Centric 双手调度 + BODex 力闭合与 cuRobo 规划，兼容 Veo3/Wan2.2 生成视频并验证缩放复用源抓取（RSS 2026；开源 15 阶段数据生成管线）
 
 ### 学完输出什么
 - 一张自己场景的"便宜数据 → 有效真机样本"折算率表

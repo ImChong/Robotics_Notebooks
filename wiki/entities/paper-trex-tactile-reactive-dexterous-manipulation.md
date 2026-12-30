@@ -4,7 +4,7 @@
 type: entity
 tags: [paper, vla, tactile-sensing, dexterous-manipulation, flow-matching, bimanual, contact-rich, imitation-learning, egocentric-video, dataset, berkeley, nvidia, stanford, nvidia-gear]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-30
 original:
   - ../../sources/papers/trex_arxiv_2606_17055.md
   - ../../sources/sites/tactile-reactive-dexterous-github-io.md
