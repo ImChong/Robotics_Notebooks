@@ -3,8 +3,10 @@ type: concept
 tags: [cad, generative-ai, hardware, design, api, manufacturing, llm, robotics]
 status: complete
 date: 2026-05-14
-updated: 2026-12-12
+updated: 2026-12-31
 related:
+  - ../entities/paper-cadflow.md
+  - ../entities/paper-parametric-cad-bench-v3.md
   - ../entities/urdf-studio.md
   - ../entities/atom01-hardware.md
   - ../entities/articraft.md
@@ -41,6 +43,7 @@ sources:
   - ../../sources/papers/zero_to_cad_arxiv_2604_24479.md
   - ../../sources/models/zero-to-cad-qwen3-vl-2b.md
   - ../../sources/datasets/zero-to-cad-100k.md
+  - ../../sources/blogs/wechat_poisson_ratio_ai_cad_2026_roundup_2026-12-30.md
 summary: "文字生成 CAD 已从纯研究演示进入可用早期：适合概念件与参数化初稿，复杂装配与生产级 DFM 仍依赖专业 CAD；机器人方向更稳的是 LLM + CadQuery/OpenSCAD 参数化脚本再导出 STEP。"
 original:
   - ../../sources/papers/gencad_arxiv_2409_16294.md
@@ -233,6 +236,10 @@ flowchart LR
 
 - **机器人选型与管线**：机械支架、传感器转接板等原型部件优先走 **LLM/VLM + CadQuery/OpenSCAD → STEP** 路线，导出后必须经人工尺寸公差审查及物理引擎等效惯量/碰撞网格二次校验，再转入 URDF/MJCF。
 - **数据集与开源基准参考**：工程上可用 Zero-to-CAD 100K/1M 合成代码集作为微调或格式参考基准，但在面向产线装配与高强度承力件时仍须依赖专业 CAD 工具完成 FEA 与公差链闭合。
+- **2026 年底基准评测与接口启示**：
+  - [CADFlow](../entities/paper-cadflow.md)（130 题 FreeCAD/KiCad 工作流）显示前沿模型最高仅 **71.93/100**（GPT-6 Astra），能力从基础几何（80.7%）向装配（59.7%）、导出（55.3%）和制造维护（50.3%）阶梯下降；同一模型（GPT-6.1 Sol）用原生 MCP+Python（68.41）大幅优于纯 CadQuery（51.80）和纯 GUI 键鼠（42.98），提示**选型应将模型能力与原生接口分开验收**。
+  - [Parametric CAD Bench v3](../entities/paper-parametric-cad-bench-v3.md)（100 题 FreeCAD 单实体）显示 Opus 5→5.5 总分增量**约 87%** 来自看图重建，但两阶段「建后再改」零分率仍达 41.54%，且不检验特征树复用；企业验收宜用历史变更单（ECN）核对重开文件、约束联动与 BOM 一致性。
+  - 行业落地与成本边界线索（如 AdamBench、OpenAI×Mazda、AutoTimeline、Recursive×空研工業、SketchPro 等二手汇总与溯源状态）见[泊松比《2026 全球 AI-CAD 年终盘点！》归档](../../sources/blogs/wechat_poisson_ratio_ai_cad_2026_roundup_2026-12-30.md)。
 
 ## 当前能力边界（经验法则）
 
@@ -255,6 +262,8 @@ flowchart LR
 
 ## 关联页面
 
+- [CADFlow](../entities/paper-cadflow.md) — 跨 5 领域 130 题原生 FreeCAD/KiCad 工作流基准，量化接口差异与长程装配瓶颈。
+- [Parametric CAD Bench v3](../entities/paper-parametric-cad-bench-v3.md) — 100 题原生参数化 FreeCAD 基准与 Apache-2.0 确定性验证器。
 - [Sculta](../entities/sculta.md)：用声明式脚本生成并验证零件网格；核心不是完整的专业 CAD 工作流。
 - [print3d v0.1.0](../entities/print3d.md) — 以 Blender 脚本或现有网格为输入，做打印检查、Bambu Studio 切片与人工复核。
 
@@ -295,3 +304,4 @@ flowchart LR
 - [img2threejs 仓库源归档](../../sources/repos/img2threejs.md)
 - [freecad-mcp 仓库源归档](../../sources/repos/freecad-mcp.md)
 - [3D Gen Studio 官网 / 仓库归档](../../sources/sites/3dgenstudio-com.md) · [sources/repos/3dgenstudio.md](../../sources/repos/3dgenstudio.md)
+- [泊松比《2026 全球 AI-CAD 年终盘点！》（二手综述与一手溯源表）](../../sources/blogs/wechat_poisson_ratio_ai_cad_2026_roundup_2026-12-30.md)
