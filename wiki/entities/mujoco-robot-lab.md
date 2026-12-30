@@ -2,6 +2,7 @@
 type: entity
 project_id: mujoco-robot-lab
 code: https://github.com/Everloom-129/mujoco-robot-lab
+repository_owner: Everloom-129
 project: https://huggingface.co/spaces/Everloom/mujoco-robot-lab
 tags: [repo, mujoco, simulation, assembly, contact, rendering]
 status: complete
