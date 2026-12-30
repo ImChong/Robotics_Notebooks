@@ -33,3 +33,9 @@
 
 - 实体页：[ai-galaxy.md](../../wiki/entities/ai-galaxy.md)
 - 统一选型：[china-gpu-cloud-platforms.md](../../wiki/comparisons/china-gpu-cloud-platforms.md)
+
+## 2026-12-30 官方资料复核
+
+- [官网公司介绍](https://ai-galaxy.cn/aboutus)当前将智星云列为上海安诺其算力科技有限公司的品牌，并称该公司为安诺其集团全资子公司。按当前官网口径记录主体，未据此推断工商变更日期。
+- [企业产品页](https://ai-galaxy.cn/toB)列出算力市场、物理机交付、私有云和工作站等硬件供应。区分物理隔离与虚拟机 GPU 直通，CPU、显存和互连以具体规格为准。
+- [智星云 GPU 文档](https://gpu.ai-galaxy.cn/docs_v2/GPU%E6%B5%8B%E9%80%9F/)列出云主机、云容器、裸金属和硬件市场入口，以 A100-SXM4-80GB 为配置示例。库存、卡数和预约状态由控制台决定。

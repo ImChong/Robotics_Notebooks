@@ -96,3 +96,8 @@
 - Google Scholar：<https://scholar.google.com/citations?user=sljtWIUAAAAJ&hl=en>
 - GEAR Lab：<https://research.nvidia.com/labs/gear/>
 - X / Twitter：@DrJimFan（个人站 Follow 链接）
+
+## 2026-12-30 官方资料复核
+
+- [NVIDIA Research 人物页](https://research.nvidia.com/person/linxi-jim-fan)的自述使用 Senior AI Research Scientist，[个人主页](https://jimfan.me/)另列 Lead of AI Agents Initiative，以及 Stanford Vision Lab 与 Columbia 履历。[GEAR 门户](https://research.nvidia.com/labs/gear/)明确 Jim Fan 和 Yuke Zhu 共同领导研究组。
+- [HumanoidMimicGen 论文页](https://research.nvidia.com/index.php/publication/2026-06_humanoidmimicgen-data-generation-loco-manipulation-whole-body-planning)列 Fan 为合著者，并将其定位为全身规划驱动的人形移动操作数据生成研究。论文署名用于确认参与，研究组领导关系以门户为准。

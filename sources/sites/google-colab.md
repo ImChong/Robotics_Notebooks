@@ -33,3 +33,7 @@
 
 - 实体页：[google-colab.md](../../wiki/entities/google-colab.md)
 - 统一选型：[international-gpu-cloud-platforms.md](../../wiki/comparisons/international-gpu-cloud-platforms.md)
+
+## 2026-12-30 官方资料复核
+
+- [官方 FAQ](https://research.google.com/colaboratory/faq.html)区分免费托管 Notebook、Pro / Pro+ 和按需购买 Compute Units。限额、空闲超时和 GPU 型号受动态分配影响。用于国际比较页的会话和计费口径。

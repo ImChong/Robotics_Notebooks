@@ -7,8 +7,6 @@ const { JSDOM } = require('jsdom');
 const DOCS_DIR = resolve(__dirname, '../docs');
 const readDoc = (file) => readFileSync(resolve(DOCS_DIR, file), 'utf8');
 
-const EXPECTED_EN_NAV = ['Gateways', 'Search', 'Latest', 'Hubs', 'Graph', 'Trends', 'Discovery'];
-
 function extractSetupMobileNavSheet(mainJs) {
   const start = mainJs.indexOf('  // ── 移动端全屏导航抽屉 ──');
   const end = mainJs.indexOf('\n  const subnavLinks = document.querySelectorAll(', start);
@@ -81,6 +79,7 @@ test('homepage and discovery render 7 single-word English nav links', async () =
     status: 200,
     json: async () => JSON.parse(readDoc('discovery-sources.json')),
   });
+  dw.eval(readDoc('home-i18n.js'));
   dw.eval(readDoc('ui-icons.js'));
   dw.__rnDiscoveryManualInit = true;
   dw.RNDiscovery = null;
@@ -91,7 +90,7 @@ test('homepage and discovery render 7 single-word English nav links', async () =
   const discoveryNav = Array.from(dw.document.querySelectorAll('.site-header .main-nav a')).map((a) =>
     a.textContent.trim(),
   );
-  assert.deepEqual(discoveryNav, EXPECTED_EN_NAV);
+  assert.deepEqual(discoveryNav, indexNav);
   discoveryDom.window.close();
 });
 

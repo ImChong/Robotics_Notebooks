@@ -18,6 +18,7 @@ sources:
   - ../../sources/repos/eta0.md
   - ../../sources/sites/eta0.md
 related:
+  - ./paper-eta-rl.md
   - ./paper-agentic-2608-03924.md
   - ./paper-pear-robot-use-rl.md
   - ./libero-benchmark.md
@@ -151,3 +152,5 @@ sequenceDiagram
 - [论文 v1](https://arxiv.org/abs/2612.40976v1)
 - [OpenETA](https://github.com/OpenMOSS/OpenETA)
 - [模型](https://huggingface.co/OpenMOSS-Team/ETA0-27B) · [数据](https://huggingface.co/datasets/OpenMOSS-Team/ETA0-PostTraining-Data)
+
+- 后续独立 RLVR 工作：[η₀-RL](./paper-eta-rl.md)，不同于本篇离线 SFT。

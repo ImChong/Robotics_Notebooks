@@ -7160,17 +7160,30 @@ a.kb-chat-citation-passage:hover {
   }
 }
 
+:root[data-ui="tech"] :is(.page-home, .page-discovery) {
+  & .site-title { width: auto; max-width: 100%; }
+  & .github-link { gap: 6px; }
+  & .sponsor-icon { color: inherit; }
+  & #homeMobileTools { display: flex; gap: 12px; padding-top: 20px; }
+  & #homeMobileTools:empty { display: none; }
+  @media (min-width: 1241px) {
+    & .header-start { gap: 32px; }
+  }
+  @media (max-width: 639px) {
+    & .header-right button { height: 40px; min-width: 38px; }
+  }
+  @media (max-width: 359px) {
+    --gut: 16px;
+    & .header-right button { min-width: 34px; }
+  }
+}
+
 /* ── 2. 与 imchong.github.io 共用 7∶5 分栏、页首编号和细线数据格 ── */
 :root[data-ui="tech"] .page-home {
   --home-split: minmax(0, 7fr) minmax(0, 5fr);
   --home-inset: clamp(28px, 3.35vw, 48px);
   --band-space: clamp(56px, 6.1vw, 88px);
 
-  & .site-title { width: auto; max-width: 100%; }
-  & .github-link { gap: 6px; }
-  & .sponsor-icon { color: inherit; }
-  & #homeMobileTools { display: flex; gap: 12px; padding-top: 20px; }
-  & #homeMobileTools:empty { display: none; }
   & #hero {
     padding: clamp(36px, 5.5vw, 80px) 0;
     border-bottom: 1px solid var(--line);
@@ -7274,9 +7287,6 @@ a.kb-chat-citation-passage:hover {
     position: relative;
   }
 }
-@media (min-width: 1241px) {
-  :root[data-ui="tech"] .page-home .header-start { gap: 32px; }
-}
 :root[lang="en"][data-ui="tech"] .page-home .hero-title {
   font-size: clamp(1.65rem, 2.55vw, 2.5rem);
   letter-spacing: -.04em;
@@ -7295,7 +7305,6 @@ a.kb-chat-citation-passage:hover {
 }
 @media (max-width: 639px) {
   :root[data-ui="tech"] .page-home {
-    & .header-right button { height: 40px; min-width: 38px; }
     & #hero { padding: 20px 0 32px; }
     & .hero-primary { padding: 20px; }
     & .hero-title { font-size: clamp(1.4rem, 10vw - 9px, 2.35rem); line-height: 1.2; }
@@ -7315,8 +7324,6 @@ a.kb-chat-citation-passage:hover {
 }
 @media (max-width: 359px) {
   :root[data-ui="tech"] .page-home {
-    --gut: 16px;
-    & .header-right button { min-width: 34px; }
     & .hero-stat { padding-inline: 8px; }
   }
 }
@@ -8667,7 +8674,7 @@ body.page-discovery #discovery-hero.section {
 
 .discovery-telemetry {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 .discovery-telemetry-cell {
@@ -8701,6 +8708,48 @@ body.page-discovery #discovery-hero.section {
 
 .discovery-filter-tabs {
   flex-wrap: wrap;
+}
+.discovery-area-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0;
+}
+.discovery-area-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-btn);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.discovery-area-btn span {
+  color: var(--text-muted);
+  font: 0.75rem var(--font-mono);
+}
+.discovery-area-btn:hover,
+.discovery-area-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.discovery-area-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.discovery-area-btn[aria-pressed="true"] span {
+  color: inherit;
+}
+.discovery-area h4 {
+  margin: 20px 0 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
 }
 .discovery-sources-mount {
   display: flex;
@@ -9101,10 +9150,54 @@ body.page-discovery #discovery-hero.section {
   }
 }
 
+@media (max-width: 375px) {
+  :root[lang="en"][data-ui="tech"] .discovery-filter-tabs.home-hub-tabs,
+  .discovery-telemetry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 767px) {
   body.page-discovery main > .section,
   :root[data-ui="tech"] body.page-discovery main > .section {
     padding: 40px 0;
+  }
+  :root[data-ui="tech"] body.page-discovery #discovery-hero.section {
+    padding: 24px 0;
+  }
+  /* 让末行详情按钮能滚到浮动问答入口上方。 */
+  :root[data-ui="tech"] body.page-discovery #discovery-sources.section {
+    padding-bottom: 84px;
+  }
+  .discovery-intro-layout {
+    gap: 16px;
+  }
+  .discovery-telemetry-cell {
+    padding: 8px;
+  }
+  .discovery-telemetry-sub {
+    overflow-wrap: anywhere;
+  }
+  :root[data-ui="tech"] .discovery-filter-tabs,
+  .discovery-area-filters {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :root[data-ui="tech"] .discovery-filter-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  :root[data-ui="tech"] .discovery-filter-tabs .home-hub-tab {
+    justify-content: center;
+    min-height: 44px;
+    padding: 4px;
+    overflow-wrap: anywhere;
+  }
+  .discovery-area-btn {
+    min-height: 44px;
+    padding-inline: 10px;
+    justify-content: space-between;
+    text-align: left;
   }
   .discovery-row-anchor {
     grid-template-columns: 24px minmax(0, 1fr);

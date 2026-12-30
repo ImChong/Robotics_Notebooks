@@ -2,7 +2,7 @@
 type: concept
 tags: [humanoid, hardware, manufacturing, dfm, supply-chain, reliability, yield]
 status: complete
-updated: 2026-12-26
+updated: 2026-12-30
 related:
   - structure-tolerance-simulation-toolchain.md
   - ./embodied-foundation-model-hardware-codesign.md
@@ -163,6 +163,7 @@ flowchart LR
 - [Humanoid Hardware 101 技术地图](../overview/humanoid-hardware-101-technology-map.md) — 七类子系统 hub  
 - [Unitree G1](../entities/unitree-g1.md) — 量产科研平台对照  
 - [具身智能商业护城河与工程验收口径](./embodied-ai-commercial-moat-engineering-metrics.md) — 从 FPY/RTY、LCC/TCO、硬件绑定数据闭环到 2027 合规门槛的六层验收视角  
+- [机器人关节演进与部署瓶颈](../overview/robot-joint-evolution-and-deployment.md) — 关节热漂移、30 关节串联失效测算、打样迭代矛盾及 OEM/ODM 分工视角  
 
 ## 参考来源
 
