@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, recursive-self-improvement, llm-agents, reinforcement-learning, tencent, nus, umd]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-31
 project_id: terminal-rsi
 arxiv: "2610.22192"
 project: https://jyyang26.github.io/terminal-rsi/
@@ -148,6 +148,8 @@ SWR100 在 RPR-1 已达 6.00%，后两阶段持平。固定 4,352 条轨迹的�
 - [官方仓库及权重核查](../../sources/repos/terminal-rsi.md)
 
 ## 关联页面
+
+- [Skill2Env](paper-skill2env.md)：从公开技能构造具有独立 Oracle/NOP 门控的终端训练任务，对照固定 benchmark 中的轨迹重写及权重精炼。
 
 - [递归自我改进](../concepts/recursive-self-improvement.md)
 - [近端策略优化](../methods/ppo.md)
