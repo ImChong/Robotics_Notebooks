@@ -425,6 +425,7 @@ flowchart LR
 - [Anthropic FDE 智能体交付手册](../wiki/entities/anthropic-fde-agent-playbook.md)：用书面验收、影子运行与上线签署组织交付证据；这是企业软件流程参考，不替代本阶段的真机安全与实时评测。
 
 **一、公平归因评测与高保真基准**
+- [OmniRUA](../wiki/entities/paper-omnirua.md) — 单GPU语音视觉连续监控，从早退出和时限预算解释高频为何可能反而排队；区分halt指令与机械停稳、代表演示与全量成功率。
 - [SimMarketBench](../wiki/entities/simmarketbench.md) — 跨域市场仿真参考：固定初态配对、冻结代码与逐轮决策分开评测，按最终收益结算并保留失败归因；不作为真机证据。
 - [Galbot-RUA](../wiki/entities/galbot-rua.md) — Separate 榜与 Mixed 榜的排序、四维等权与展示回放分母不同；Streaming 原文待核。
 - [RUABench](../wiki/entities/paper-ruabench.md) — 同任务四档严格时钟、73 配置，分开验证 clock lag / frame age 与进度、成功率及 AT-Score；不把少样本 CUA TEST 视为全量排名。
