@@ -207,6 +207,8 @@ flowchart LR
 - 真机侧：挑一个任务把 reset 与 verify 完全自动化，统计一次 eval 的墙钟与人工介入次数
 
 ### 推荐读什么
+
+- [RSI-Index](../wiki/entities/paper-rsi-index.md) — 104长时程任务、隔离验证和难度加权复合分，区分最终产物得分、可比较初末增益与下一轮保持；不能拿榜单分数直接证明递归进化。
 - [AstraBrain-Agent](../wiki/entities/paper-astrabrain-agent.md) — 在线交互环境的时间戳和输出租约、显式终态回执及角色回归；递归改进与三轴盲测尚为计划，不能据此声称已完成 RSI。
 - [RESET](../wiki/entities/paper-reset-2611-31894.md) — 将单次示范用于可重置环境、只读终态条件与场景核查；对照几何检查漏报和 G1 真机差距。
 - [BennuFork](../wiki/entities/paper-bennufork.md) — 用预注册、交错的成对评测筛选分支，区分公开布局自测与隐藏榜单。
