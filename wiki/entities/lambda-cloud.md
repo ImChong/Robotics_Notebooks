@@ -2,7 +2,7 @@
 type: entity
 tags: [infrastructure, gpu-cloud, training, international, multinode, infiniband]
 status: complete
-updated: 2026-07-02
+updated: 2026-12-30
 related:
   - ./runpod.md
   - ./aws-ec2-gpu.md
@@ -10,13 +10,13 @@ related:
   - ./isaac-lab.md
 sources:
   - ../../sources/sites/lambda-cloud.md
-summary: "Lambda Cloud 面向 AI 生产级 GPU 云：Lambda Stack 预装环境，支持 A100/H100 与 1-Click Clusters（16–2000+ GPU、InfiniBand），适合多节点分布式训练与长跑。"
+summary: "Lambda 提供按需 GPU 实例和预订式 1-Click Clusters。官方分别公布实例计费、存储和按 GPU 类型区分的 InfiniBand 集群规格。"
 original: ../../sources/sites/lambda-cloud.md
 ---
 
 # Lambda Cloud
 
-**Lambda Cloud**（[lambda.ai](https://lambda.ai/service/gpu-cloud)）是 **AI 专用 GPU 云**，以 **Lambda Stack** 预配置环境与 **多机 HGX 集群**（1-Click Clusters）著称。
+**Lambda Cloud**（[lambda.com](https://lambda.com/)）提供按需 GPU 实例与 1-Click Clusters。预装 GPU 镜像，租用多节点集群时另选互连和调度配置。
 
 ## 一句话定义
 
@@ -35,31 +35,31 @@ original: ../../sources/sites/lambda-cloud.md
 
 ## 为什么重要
 
-- **多节点门槛最低之一**：16–2000+ GPU 集群，适合 SONIC 量级 motion tracking 或 VLA 预训练。
-- **环境省心**：Lambda Stack 含 CUDA/cuDNN/PyTorch/TensorFlow。
-- **预留定价**：1 年期可显著低于按需（公开比价资料）。
+- **多节点拓扑**：1-Click Clusters 文档列 H100 和 B200 集群上限分别为 512 和 1,536 卡。实际规模随 GPU 类型与预约方案选择。
+- **镜像选择**：按需可用 Lambda Stack 等基础镜像。1-Click Clusters 默认使用 GPU Base，依作业核对框架和驱动。
+- **预订排期**：集群与按需实例分别报价。固定算力需求先核对 GPU 类型、起止日期和所需的互连。
 
 ## 核心结构 / 机制
 
 | 层级 | 说明 |
 |------|------|
-| **On-Demand** | 单卡至 8 卡 SXM 实例 |
+| **On-Demand** | 支持单卡和多卡实例，报价目录列 B200、H100、A100 等机型。 |
 | **1-Click Clusters** | 多机 H100/B200，IB 互联 |
 | **Reservations** | 长期容量预订，缓解旺季缺卡 |
-| **计费** | 按分钟/小时；宣称无 egress 费 |
+| **计费** | 按需按分钟计量，存储单列。1-Click Clusters 按预订账期计费。 |
 
 ## 机制与架构图
 
 ```mermaid
 flowchart LR
     Mode["实例获取方式 (On-Demand / 1-Click Clusters / Reservations)"] --> Stack["Lambda Stack 预装环境 (CUDA / cuDNN / PyTorch / TensorFlow)"]
-    Stack --> Net["单机 NVLink + 多机 InfiniBand 高速互联 (16–2000+ GPU)"]
+    Stack --> Net["按规格选单机 GPU 与多机 InfiniBand"]
     Net --> Workload["Headless 大规模 RL 并行仿真与 VLA 分布式预训练"]
 ```
 
 ## 核心机制
 
-Lambda Cloud 面向 AI 生产级 GPU 云：Lambda Stack 预装环境，支持 A100/H100 与 1-Click Clusters（16–2000+ GPU、InfiniBand），适合多节点分布式训练与长跑。
+Lambda 提供按需 GPU 实例和预订式 1-Click Clusters。官方分别公布实例计费、存储和按 GPU 类型区分的 InfiniBand 集群规格。
 
 ## 源码运行时序图
 
@@ -72,8 +72,8 @@ Lambda Cloud 面向 AI 生产级 GPU 云：Lambda Stack 预装环境，支持 A1
 
 ## 常见误区或局限
 
-- **即时 H100 常缺货**：会议季可能连续数日无 8×SXM；需预订或改 RunPod。
-- **卡型目录窄**：偏高端；轻量 4090 实验未必最便宜。
+- **实例可用性**：选定 GPU、卡数和区域后核对实时库存。需要连续占用的大作业使用预订方案时，确认开始时间与保留周期。
+- **费用核算**：区分单卡标价、整实例卡数、存储和集群账期，按具体工作量估算总价。
 - **图形仿真**：仍以 headless 训练为主；Omniverse GUI 非其卖点。
 
 ## 关联页面
@@ -82,13 +82,15 @@ Lambda Cloud 面向 AI 生产级 GPU 云：Lambda Stack 预装环境，支持 A1
 - [RunPod](./runpod.md) — 卡型更全、按秒灵活
 - [AWS EC2 GPU](./aws-ec2-gpu.md) — 企业 AWS 栈内的多节点备选
 - [Reinforcement Learning (RL, 强化学习)](../methods/reinforcement-learning.md)：提供多卡 SXM 与 InfiniBand 集群算力，支撑大规模并行强化学习与全身运动跟踪训练。
-- [VLA（Vision-Language-Action）](../methods/vla.md)：适用于需要 16 至 2000+ GPU 互联的多节点 VLA 基础模型预训练与规模化扩展。
+- [VLA（Vision-Language-Action）](../methods/vla.md)：多节点训练应记录互连、卡型和通信效率。
 
 ## 推荐继续阅读
 
-- [Lambda Cloud](https://lambda.ai/service/gpu-cloud)
-- [Lambda 文档](https://docs.lambda.ai/)
+- [Lambda Cloud 定价与机型](https://lambda.com/pricing)
+- [Lambda 1-Click Clusters](https://docs.lambda.com/products/1-click-clusters/)
 
 ## 参考来源
+
+2026-12-30 复核。Lambda 当前定价、集群规格和账单说明已核对。集群规模按 H100 和 B200 分别记录。
 
 - [Lambda Cloud 官方资料](../../sources/sites/lambda-cloud.md)

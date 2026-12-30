@@ -2,7 +2,7 @@
 type: entity
 tags: [humanoid, manipulation, vla, reinforcement-learning, flow-matching, behavior-cloning, post-training, industrial-robotics, humanoid-ai]
 status: complete
-updated: 2026-06-27
+updated: 2026-12-30
 related:
   - ../methods/vla.md
   - ../methods/behavior-cloning.md
@@ -16,17 +16,17 @@ related:
   - ./paper-rove-humanoid-vla-intervention.md
 sources:
   - ../../sources/blogs/thehumanoid_kinetiq_ascend.md
-summary: "KinetIQ Ascend（Humanoid, 2026）在 CFM 基座操作 VLA 上叠加真机 24/7 PPO RL 后训练：解耦 Thor 采样/云端训练、prefix-CFM 稳定异步 chunk、稀疏奖励与在线 A/B 基线；Alpha 双臂三项产线任务数天 robot-time 达 42%–2× 吞吐与 10–20× 失败率下降。"
+summary: "KinetIQ Ascend 是 Humanoid 在 CFM 操作策略上实施的真机 PPO 后训练。官方报告 Alpha 双臂三项工业任务的结果，验证范围以作者披露的协议为准。"
 original: ../../sources/blogs/thehumanoid_kinetiq_ascend.md
 ---
 
 # KinetIQ Ascend（Humanoid · 真机 VLA 强化学习后训练）
 
-**KinetIQ Ascend** 是 **Humanoid**（[thehumanoid.ai](https://thehumanoid.ai/)）在 **KinetIQ** AI 框架上发布的 **操作层（System 1）真机强化学习** 扩展。它在 **条件流匹配（CFM）** 预训练的 **端到端视觉 VLA** 之上，用 **PPO** 在 **产线真实任务** 上 24/7 练习。官方将 **99.9% 任务成功率** 和 **达到或超过人类的作业速度** 列为产线目标。
+**KinetIQ Ascend** 是 Humanoid 在 KinetIQ 上扩展的 System 1 真机强化学习。以 CFM 动作头的行为克隆策略为起点，技术长文记录三项 Alpha 双臂工业任务的 PPO 后训练。99.9% 为作者设定的可靠性目标。
 
 ## 一句话定义
 
-**以 BC 预训练的 CFM-VLA 为起点，在解耦的真机 rollout 基础设施上用 PPO + 前缀 CFM 正则做稀疏奖励 RL，使双臂人形在数天 robot-time 内突破示教速度与可靠性天花板。**
+**KinetIQ Ascend** 用异步真机采样和云端 PPO 对 CFM 操作策略做后训练，在作者报告的三项工业任务上提高吞吐或成功率。
 
 ## 英文缩写速查
 
@@ -43,11 +43,11 @@ original: ../../sources/blogs/thehumanoid_kinetiq_ascend.md
 
 ## 为什么重要
 
-- **直面工业部署 KPI：** 把操作机器人从「demo 级 BC」推到 **数千次/日重复、人类或更快节拍、近零失败** 的产线叙事，与纯学术 benchmark 拉开距离。
+- **工业评测量度**：按站点任务记录单位时间吞吐、失败分布和人类基线，避免把某一任务成功率当作跨产线可用性。
 - **真机 RL 工程栈公开度高：** 解耦 **Jetson Thor 边缘采样 / 云端训练**、**sampler-trainer 数值 gap 修正**、**非平稳环境在线 A/B 基线**、**探索期力矩安全反射** 等细节，补全 [VLA 部署后训练](../methods/vla.md) 文献中偏仿真或臂部平台的空白。
 - **CFM-VLA × PPO 可落地配方：** 在 Flow-GRPO、ReinFlow 等路线样本效率不足时，收敛到 **PPO + ODE→SDE 单步加噪 + prefix-CFM 损失**——对 **flow matching 动作头** 如何做 RL 微调有直接参考价值。
 - **训练经济学洞见：** **仅 RL 瓶颈子阶段**、**单物体训练仍泛化**、**速度分步课程（sport mode + RL 恢复）** 降低 robot-time 成本，影响 BC→RL 管线设计。
-- **与姊妹产业路线对照：** [Curr-0](./current-robotics-curr0.md) 强调三系统单策略与世界模型环；KinetIQ Ascend 强调 **已部署 VLA 的真机 RL 缩放** 与 **车队持续学习**——代表 2026 人形操作 **后训练工业化** 的另一极。
+- **与跨层规划的分工**：[Curr-0](./current-robotics-curr0.md) 强调三系统与世界模型环。Ascend 本文讨论 System 1 操作策略的真机后训练。
 
 ## 流程总览
 
@@ -133,9 +133,13 @@ flowchart TB
 3. **RL rollout → 下一代预训练数据**（零 embodiment gap）。
 4. **24/7 真机 RL** 作为部署前压力测试。
 
+## 产线证据与复现边界
+
+Ascend 长文报告 Alpha 双臂设备的三项工业任务，其中料箱搬运 77.6% → 98.9%。Humanoid 另公布 SAP 与 Martur Fompak 的现场物流 POC，说明 KinetIQ 接入企业系统。该公告未披露 Ascend 策略版本。用两份材料分别评估任务后训练效果和系统集成证据。
+
 ## 源码运行时序图
 
-**不适用**：该节点对应公司/硬件平台、商业系统、课程大纲、综述文章或基准平台实体，未归档并审计可独立运行的核心源码入口。
+**不适用**：核对 Ascend 长文、官方简报和现场 POC 公告，均未列出相应训练或部署源码、权重及可重放的三任务日志。
 
 ## 工程实践
 
@@ -170,5 +174,7 @@ flowchart TB
 - Chen et al., *π RL: Online RL Fine-tuning for Flow-based Vision-Language-Action Models* — Flow-SDE 系 PPO 微调参考
 
 ## 参考来源
+
+2026-12-30 复核。核对 Ascend 官方长文、发布简报及 Alpha 与 SAP、Martur Fompak 的现场 POC 公告。
 
 - [thehumanoid_kinetiq_ascend.md](../../sources/blogs/thehumanoid_kinetiq_ascend.md)

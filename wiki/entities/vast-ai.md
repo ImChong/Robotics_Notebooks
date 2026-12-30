@@ -2,7 +2,7 @@
 type: entity
 tags: [infrastructure, gpu-cloud, training, international, marketplace]
 status: complete
-updated: 2026-07-02
+updated: 2026-12-30
 related:
   - ./runpod.md
   - ./lambda-cloud.md
@@ -12,12 +12,12 @@ original:
   - ../../sources/sites/vast-ai.md
 sources:
   - ../../sources/sites/vast-ai.md
-summary: "Vast.ai 是 P2P GPU 租赁市场：主机出租闲置算力，用户按报价筛选；价格常为传统云 40–60% 折扣，适合可 checkpoint 的实验，可靠性因主机而异。"
+summary: "Vast.ai 是按主机报价的 GPU 市场，可选按需、预订和竞价可中断实例。计算、存储与带宽分项计费，价格和恢复条件因主机而异。"
 ---
 
 # Vast.ai
 
-**Vast.ai**（[vast.ai](https://vast.ai/)）运营 **GPU 算力市场**：分散主机报价，用户按价格、显存、可靠性分数租卡，是国外 **极致低价** 实验路径。
+**Vast.ai**（[vast.ai](https://vast.ai/)）是 GPU 租赁市场。按显存、主机可靠性、算力费和数据费筛选实例，可分别选按需、预订或竞价可中断资源。
 
 ## 一句话定义
 
@@ -36,15 +36,15 @@ summary: "Vast.ai 是 P2P GPU 租赁市场：主机出租闲置算力，用户�
 
 ## 为什么重要
 
-- **成本地板低**：短跑 RL、渲染、超参 sweep 常比 neocloud 再省 40%+。
+- **按可恢复性选报价**：可以定期保存状态的超参搜索可考虑竞价可中断实例。将算力、停机重试和数据搬运一并列入试验成本。
 - **本库已有挂接**：[PPF Contact Solver](./ppf-contact-solver.md) 文档提及 vast.ai 远程求解模板。
-- **与 RunPod 分工**：Vast 省钱；RunPod Secure 要稳定。
+- **同配置比较**：跨市场比较时使用同卡型、同显存、同地区和预期运行时长。
 
 ## 核心原理与机制：核心结构 / 机制
 
 - **筛选维度**：$/hr、VRAM、DLPerf、reliability、上传带宽
-- **计费**：按秒/小时；实例可中断
-- **模板**：数百 Docker 模板（市场资料）
+- **计费**：计算按运行秒数计。实例保留时持续计存储，进出带宽按主机报价。
+- **模板**：使用市场 Docker 模板或自带镜像。选择报价时核对驱动、带宽和可用显存。
 - **最佳实践**：定期 `torch.save` / `rsl_rl` checkpoint；避开无 reliability 过滤的极低价主机
 
 ```mermaid
@@ -65,8 +65,8 @@ flowchart LR
 
 ## 常见误区或局限
 
-- **生产 API 不推荐**：延迟与可用性不可控。
-- **硬件参差**：数据中心卡与家用矿机混排；多卡 NVLink 不保证。
+- **停止与销毁**：停止计算后仍有存储账单，且重启受原主机空闲 GPU 约束。销毁前先确认 checkpoint 和日志已有副本。
+- **多卡规格**：主机硬件与网络各自报价，多卡训练前核对 NVLink 或其他互连。
 - **传数带宽**：上传大数据集前看主机网络评分。
 
 ## 关联页面
@@ -78,8 +78,10 @@ flowchart LR
 
 ## 推荐继续阅读
 
-- [Vast.ai 文档](https://vast.ai/docs/)
+- [Vast.ai 实例计费与类型](https://docs.vast.ai/guides/instances/pricing)
 
 ## 参考来源
+
+2026-12-30 复核。实例计价、账单和管理文档核对了租用类型、停机存储和恢复约束。
 
 - [Vast.ai 官方资料](../../sources/sites/vast-ai.md)

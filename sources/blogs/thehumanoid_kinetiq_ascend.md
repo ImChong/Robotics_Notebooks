@@ -81,3 +81,9 @@
     url = {https://thehumanoid.ai/technology/kinetiq-ascend/},
 }
 ```
+
+## 2026-12-30 官方资料复核
+
+- [Ascend 技术长文](https://thehumanoid.ai/technology/kinetiq-ascend/)和[官方简报](https://thehumanoid.ai/kinetiq-ascend-toward-100-reliable-manipulation-and-superhuman-speed/)共同支持 Alpha 双臂设备上三项工业任务的作者报告。99.9% 是目标，其中料箱搬运公开结果为 98.9%，其余任务有各自评估口径。
+- [SAP 与 Martur Fompak 的 Alpha POC 公告](https://thehumanoid.ai/hmnd-01-alpha-goes-to-work-humanoid-completes-automotive-manufacturing-logistics-poc-with-sap-and-martur-fompak/)记载 KinetIQ 接入现场生产物流和外部企业系统。公告未标明运行 Ascend 后训练策略，不能把 POC 的证据归到 Ascend。
+- 技术长文、产品简报及 POC 公告均未列本次三任务的训练代码、权重或可重放日志。本轮是公开证据复核。
