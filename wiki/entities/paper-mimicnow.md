@@ -5,7 +5,7 @@ arxiv: "2612.39768"
 title: "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula"
 tags: [paper, humanoid, motion-tracking, whole-body-control, world-model, reinforcement-learning, sim2real, unitree-g1, berkeley, uchicago]
 status: complete
-updated: 2026-12-26
+updated: 2026-12-30
 project: https://mimicnow.github.io/
 code: https://github.com/wangyenjen/MimicNow
 weights: https://github.com/wangyenjen/MimicNow/tree/5b88138e0ceebb16f29b692da0d216090c216c86/checkpoints
@@ -172,6 +172,12 @@ sequenceDiagram
 2. 对比同一套固定动作名单、终止条件、自碰撞设置与初始修正，并同时报告失败名、最差分位回报和 kinematic error，而不只看平均回报。
 3. 筛查和物理评估不是相互替代：前者在训练内定位长尾并节约时间，后者提供真实模拟失败证据。
 4. 真机部署需要另行确认实时 IO、安全和未见动作，不能用库内仿真覆盖替代独立泛化/硬件验收。
+
+## 2026-12-30 源码更新复核
+
+- 论文仍为 v1，原 §V-D 与 Fig.1/8 已报告部分动作的零样本真机演示，本次没有新增全库真机成绩。78.4× 为不同 GPU 的 GPU-hour 比；129,514 条零失败仍是训练库的物理仿真结果。
+- 官方仓库更新至 [cca836c](https://github.com/wangyenjen/MimicNow/tree/cca836c588f8ece73d4598b877722aa4cc5e6968)。修复锁文件依赖安装、增加非 FP8 训练路径与 BF16/FP32 精度选项、Blackwell ptxas 编译问题，以及第三方许可证说明。RTX 3070 属于没有 FP8 Tensor Core 的机型，精度开关不保证 8 GB 可训练或在 15 分钟达全覆盖；仍需单独验证显存和耗时。
+- README 新增社区本体及工具链接（含 mimic2real），是独立第三方工作，不能改写原论文真机验证或等同官方部署脚本。
 
 ## 工程实践与局限
 
