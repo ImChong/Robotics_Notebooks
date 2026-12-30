@@ -685,6 +685,14 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-30] ingest | 收录 Omni-Agent 任意模态感知与证据复核框架
+
+- 通读论文原文、项目与固定源码，归档 OmniSense-Bench 数据与评分口径；核对任务、清单、运行时及离线单测，区分模型外置工具与机器人实时控制。
+
+## [2026-12-30] ingest | 收录 SimMarketBench 市场策略评测
+
+- 通读技术报告及评分协议，读取固定源码并对账6600局、220份策略，验证复算与单测；记录发布和生成清单哈希差异，明确市场模拟而非现实与真机。
+
 ## [2026-12-29] ingest | AMCL 导航定位基础论文与 Nav2 Humble 实现
 
 - 通读 MCL 1999、KLD 2001 与 Robust Mixture-MCL 2001 CMU 作者预印本；固定 Humble 1.1.18 核对运行链、配置、KLD、恢复和 map→odom。区分 Rolling 参数、理论与实际实现，未执行整机。挂载导航 Stage 1。
