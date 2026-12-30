@@ -116,6 +116,7 @@ R2V360：单个信号交叉口89段真实交通记录，71/9/9训练/验证/测�
 
 - [生成式数据增强](../methods/generative-data-augmentation.md)
 - [目标检测](../methods/object-detection.md)
+- 对照道路视频合成带来的检测增益与目标部署场景的感知验收要求。[机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)
 - [视觉三维重建](../methods/visual-3d-reconstruction.md)
 - [R2V-LiDARGen](./paper-r2v-lidargen.md)：同一研究方向的车载点云生成，评估协议不同。
 - [GenieDrive](./paper-geniedrive.md)：占用引导驾驶视频，与路侧跨本体生成不同。

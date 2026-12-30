@@ -107,7 +107,12 @@ sequenceDiagram
 | OmniDrive（多视角输入） | 24.40 | 42.97 | 23.78 | 26.15 | 29.33±2.2 |
 | DriveMM（多视角视频） | 47.79 | 61.83 | 38.70 | 27.95 | 44.07±2.8 |
 
-专家强于自车相关互动却在第三方互动弱。真值轨迹文本相当于完美感知上限比较，不是可部署传感器成绩。选项数从2增到8准确率下降及方差增加，提示敏感性仍存在。DriveSink 另轮 DriveMM 基线42.53、10%视觉 Token 42.43，**不可**把 STSBench 原始44.07当成其分母。
+选项数从 2 增到 8 时准确率下降、方差增加，反映分数对题面设置的敏感性。
+
+## 与其他工作对比
+
+- 原论文中，DriveMM 在自车相关互动上得分较高，在第三方互动上低于 InternVL2.5-8B。GPT-4o 一行输入的是真值轨迹文本，提供理想感知条件下的对照。
+- DriveSink 用另一轮 DriveMM 评测衡量视觉 token 压缩，基线为 42.53，保留 10% token 时为 42.43。这一组结果按该轮基线计算相对保留率。[DriveSink](./paper-drivesink.md)
 
 ## 工程实践与局限
 
@@ -130,6 +135,7 @@ STSBench 把场景级时空推理的自动挖掘、标注核验和评测分离�
 - [AI 基准评测](../methods/ai-benchmark-evaluation.md)
 - [机器人视觉感知](../methods/robot-visual-perception.md)
 - [具身智能体测评](../methods/embodied-agent-benchmarking.md)
+- 将 STSnu 用于离线时空认知评测，驾驶执行另选闭环指标。[具身评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)
 - [DriveSink](./paper-drivesink.md)
 - [模型架构纵深](../../roadmap/depth-model-architecture.md)
 

@@ -116,6 +116,11 @@ sequenceDiagram
 | 8种网页任务每种3轮 | 61.0–92.4% token 节省 | 总降79.3%，重复环境非任意陌生环境 |
 | BrowseComp-ZH / WebCanvas | 0.600 / 0.83335 | OC0.200 /0.72223；复算同名22项，GA/OC均值 tokens 471,369/1,313,401、184,513/706,595，平均运行时间 GA251.69/178.18s vs OC217.18/162.96s（并非 token 降必然提速） |
 
+## 与其他 Agent 对比
+
+- 同用 Sonnet 4.6 时，GenericAgent 在 Lifelong AgentBench 的 20 项 SQL 任务里完成率更高、总 token 更少。SOP-Bench 上，Claude Code 用 token 更少，GenericAgent 完成率更高。
+- 在五个长程任务中，GenericAgent 比 OpenClaw 用 token 更少，耗时更长。比较两者时应分别记录完成率、token 和墙钟时间。
+
 ## 结论
 
 **核心判断：** 把已核验的可复用工作流从提示词转成代码，是减少重复工具推理的一条工程路线，但不能以提示词短或成功示范代替独立测试。

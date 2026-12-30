@@ -120,6 +120,7 @@ sequenceDiagram
 ## 关联页面
 
 - [AI 基准评估](../methods/ai-benchmark-evaluation.md)
+- 将 RSI-Index 里的仿真步态任务与面向实体机器人的验收协议分别对照。[具身评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)
 - [Coding Agent 验证闭环](../methods/coding-agent-verification-loops.md)
 - [递归自我改进](../concepts/recursive-self-improvement.md)
 - [Flex-RSI](./paper-flex-rsi.md)

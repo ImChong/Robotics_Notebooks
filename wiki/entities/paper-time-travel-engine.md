@@ -4,7 +4,7 @@ project_id: time-travel-engine
 code: https://github.com/LilTiger/Time-Travel-Engine
 status: complete
 updated: 2026-12-30
-tags: [paper, pku, zju, llm, representation, inference, evaluation]
+tags: [paper, pku, zju, llm, language-model, representation, inference, evaluation]
 summary: "TTE 估计四个时代的残差流锚点，以 PCA 与局部插值和推理期激活干预调节历史语体及时代相容知识；六模型12组均正 Mantel 相关，但不代表精确年代、事实真实性或统一连续时间轴。"
 original: ../../sources/papers/time-travel-engine-emnlp-2026.md
 sources:

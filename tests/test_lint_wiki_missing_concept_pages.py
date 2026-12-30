@@ -114,7 +114,11 @@ def test_toolchain_stopword_printf_ignored(tmp_path, monkeypatch) -> None:
 def test_runtime_command_and_topic_stopwords_ignored(tmp_path, monkeypatch) -> None:
     wiki = _setup_wiki(tmp_path, monkeypatch)
     pages = [
-        _page(wiki, f"p{i}.md", "运行时枚举 `STOP`，ROS 话题 `scan`，流式原语 **Scan**。")
+        _page(
+            wiki,
+            f"p{i}.md",
+            "运行时枚举 `STOP`，ROS 话题 `scan`，流式原语 **Scan**，命令 `verify`，验收阶段 **Verify**。",
+        )
         for i in range(lw.MISSING_CONCEPT_PAGE_MIN_PAGES)
     ]
     results = _run(pages)
