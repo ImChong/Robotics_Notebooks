@@ -584,7 +584,7 @@ sequenceDiagram
 
 ## 关联页面
 
-- [世界模型导论](../entities/introduction-to-world-models.md)：教材对照生成质量、动作干预、策略评估与优化证据；全书仍在选读。
+- [世界模型导论](../entities/introduction-to-world-models.md)：教材对照生成质量、动作干预、策略评估与优化证据。
 
 - [SeeMo](../entities/paper-seemo.md)：冻结人体动作与视频模型，仅训练双向视觉运动桥；区分人体重建/生成与机器人动作执行。
 
