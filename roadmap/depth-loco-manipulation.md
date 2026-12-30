@@ -259,6 +259,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [Gamma-Zero](../wiki/entities/paper-gamma-zero.md) — 粗交互与细全身运动共同去噪、单向注意力、原始论文接口与公开 checkpoint 分离。
+
 - [QuadArm-VLA](../wiki/entities/paper-quadarm-vla.md) — 四足机械臂的臂体协调发现、解耦控制与结构化12D VLA动作，真机按阶段进度而非整任务成功率评分。
 
 - [Nav2Manip：轮式全身导航与抓取 VLA](../wiki/entities/paper-nav2manip.md) — 22D状态、50×11动作与异步重规划；用规则专家合成数据和 Galbot G1 实机验证，区别人形平衡控制。
