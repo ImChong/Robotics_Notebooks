@@ -1,4 +1,4 @@
-/* Homepage interface copy only. Keep node titles, summaries and user input in their original language. */
+/* Homepage and shared header interface copy only. Keep node titles, summaries and user input in their original language. */
 (function () {
   'use strict';
   var button = document.getElementById('homeLanguageToggle');
@@ -305,7 +305,7 @@
   function applyLanguage() {
     document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN';
     button.textContent = language === 'en' ? '中文' : 'English';
-    button.setAttribute('aria-label', language === 'en' ? '切换首页为中文' : 'Switch homepage to English');
+    button.setAttribute('aria-label', language === 'en' ? '切换页面为中文' : 'Switch page to English');
     button.setAttribute('lang', language === 'en' ? 'zh-CN' : 'en');
     apply(document);
   }
