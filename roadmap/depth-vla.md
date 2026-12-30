@@ -358,6 +358,8 @@ flowchart LR
 
 ## Stage 5 进阶方向
 
+- [WorldBind：RGB/XYZ 显式对应的4D生成](../wiki/entities/paper-worldbind.md)
+
 ### 前置知识
 - Stage 4 内容
 
