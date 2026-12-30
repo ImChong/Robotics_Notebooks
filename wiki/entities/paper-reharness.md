@@ -3,13 +3,14 @@ type: entity
 project_id: reharness-continual-learning
 tags: [paper, agent-harness, continual-learning, memory, reflection]
 status: complete
-updated: 2026-12-10
+updated: 2026-12-30
 arxiv: "2610.12668"
 summary: "ReHarness 用本轮执行结果回头修订本轮检索到的旧反思，再将新反思写入下一轮状态；更新的是文本记忆，不是模型参数。"
 original: ../../sources/papers/reharness_arxiv_2610_12668.md
 sources:
   - ../../sources/papers/reharness_arxiv_2610_12668.md
 related:
+  - ./paper-genericagent.md
   - ../methods/agent-planning-feedback.md
   - ../methods/robot-agent-harness.md
   - ./paper-memskill.md
@@ -76,6 +77,8 @@ Top-K Raw 和 Full Raw 直接读轨迹，是比多数结构化记忆基线更强
 当环境奖励噪声大或不稳定，回写可能强化偶然结果。论文仍保存原轨迹，省提示词不等于省存储；模型判定的溯源可靠性也需人工抽样。没有在人形机器人或安全关键闭环上验证，不能用文本评测替代真机测试。
 
 ## 关联页面
+
+- [GenericAgent](./paper-genericagent.md) — 按需分层记忆和已验证 SOP/代码复用，与 ReHarness 的旧反思修订互补。
 
 - [Agent 计划与反馈](../methods/agent-planning-feedback.md) · [机器人 Agent Harness](../methods/robot-agent-harness.md)
 - [MemSkill](paper-memskill.md)
