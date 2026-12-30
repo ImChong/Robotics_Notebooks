@@ -16,7 +16,7 @@ tags:
   - buaa
   - bit
 status: complete
-updated: 2026-11-22
+updated: 2026-12-30
 original:
   - ../../sources/papers/motus2_arxiv_2608_30237.md
 arxiv: "2608.30237"

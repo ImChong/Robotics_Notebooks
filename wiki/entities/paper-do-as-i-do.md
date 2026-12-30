@@ -10,7 +10,7 @@ tags:
   - sharpa-robotics
   - berkeley
 status: complete
-updated: 2026-11-21
+updated: 2026-12-30
 original:
   - ../../sources/papers/do_as_i_do_arxiv_2606_19333.md
 project_id: do-as-i-do
@@ -29,6 +29,10 @@ related:
   - ../concepts/motion-retargeting-pipeline.md
   - ../queries/dexterous-data-collection-guide.md
   - ../tasks/manipulation.md
+  - ./paper-unidex.md
+  - ./paper-videomanip.md
+  - ./paper-deximit.md
+  - ./paper-xl-vla.md
 sources:
   - ../../sources/papers/do_as_i_do_arxiv_2606_19333.md
   - ../../sources/blogs/wechat_sharpa_dexterous_manipulation_2026-10-16.md
@@ -226,6 +230,10 @@ sequenceDiagram
 - [运动重定向管线](../concepts/motion-retargeting-pipeline.md) — 重定向通用背景
 - [灵巧操作数据采集指南](../queries/dexterous-data-collection-guide.md) — 采数通道选型
 - [Manipulation（操作任务）](../tasks/manipulation.md)
+- [UniDex](./paper-unidex.md) — 8 手 52K 轨迹第一视角 3D 数据集与 FAAS 统一动作空间
+- [VideoManip](./paper-videomanip.md) — 单段纯 RGB 视频 3D 重建 + ContactOpt/DRO 与 DemoGen
+- [DexImit](./paper-deximit.md) — 单目视频四阶段双手灵巧数据生成与零样本部署
+- [XL-VLA](./paper-xl-vla.md) — 自监督跨手潜动作表示与多手 VLA 混训
 
 ## 参考来源
 

@@ -237,6 +237,8 @@ flowchart LR
 - [Less Fusion, Same Action](../wiki/entities/paper-less-fusion-same-action.md) — 下游适配时仅保留浅层跨专家注意力，检验 MoT 机器人策略冗余融合裁剪后的动作保持边界
 - [Spirit v1.8（千寻智能）](../wiki/entities/spirit-v1-8.md) — 先以数据覆盖缺口、跨本体配比和训练采样优化缩放曲线，再扩大数据规模；公开 Moz1/Franka 权重及推训代码（`Spirit-AI-Tech/spirit-v1.8` MIT 已开源）
 - [GEN-1.6（Generalist AI）](../wiki/entities/generalist-gen16.md) — 聚焦提升具身基础模型预训练算力效率、动作预测精度与长上下文记忆（厂商技术报告，早期伙伴访问）
+- [UniDex](../wiki/entities/paper-unidex.md) — 52K 条机器人中心第一视角 3D 轨迹（8 只灵巧手，6–24 DoF）+ FAAS 统一动作空间 + UniDex-Cap 2:1 人机共训置换斜率（CVPR 2026；HF 权重公开，训练脚本标明开发中）
+- [XL-VLA](../wiki/entities/paper-xl-vla.md) — 4 只灵巧手 × 10 任务（~2M state-action pairs）自监督跨手潜空间 VLA，总均成功率 0.32→0.72（CVPR 2026 Highlight；仅 `DexLatent` 潜空间模块开源，HF 数据集返回 401）
 
 ### 学完输出什么
 - 能说清 VLA 数据金字塔（真机演示 / 仿真 / 人类视频 / 互联网视频）各层的作用与代价

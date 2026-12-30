@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, dexterous-manipulation, egocentric-video, scaling-laws, human-to-robot, sharpa-robotics, nvidia, berkeley, umd]
 status: complete
-updated: 2026-10-16
+updated: 2026-12-30
 arxiv: "2602.16710"
 venue: "arXiv 2026"
 summary: "EgoScale（NVIDIA / UC Berkeley / UMD，arXiv:2602.16710）：在 20,854 小时带动作标签的第一人称人视频上预训练流匹配 VLA，自报验证损失随数据量近似 log-linear 下降且与真机表现相关，再经小规模人–机对齐 mid-training 迁移到 22-DoF Sharpa Wave 灵巧手；官方代码未核实到公开。"

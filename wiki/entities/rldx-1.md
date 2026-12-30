@@ -6,7 +6,7 @@ status: complete
 arxiv: "2605.03269"
 project: https://rlwrld.ai/rldx-1
 code: https://github.com/RLWRLD/RLDX-1
-updated: 2026-12-07
+updated: 2026-12-30
 original:
   - ../../sources/papers/rldx_1_arxiv_2605_03269.md
   - ../../sources/repos/rldx-1.md

@@ -16,7 +16,7 @@ tags:
 - stanford
 - cornell
 status: complete
-updated: 2026-11-21
+updated: 2026-12-30
 original:
 - ../../sources/papers/simtoolreal_arxiv_2602_16863.md
 - ../../sources/repos/simtoolreal.md
