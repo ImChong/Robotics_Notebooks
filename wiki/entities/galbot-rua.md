@@ -92,6 +92,7 @@ flowchart LR
 - [RUA](../concepts/robot-use-agent.md) — 区分基础模型、harness 和执行技能。
 - [Robot Agent Harness](../methods/robot-agent-harness.md) — 观测、命令契约、恢复与调度。
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md) — 固定预算和独立环境验证。
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 按仿真任务结果、执行过程和真机证据核对榜单结论。
 - [Agentic Robotics 纵深路线](../../roadmap/depth-agentic-robotics.md) — Stage 5 公平归因与实时评测。
 
 ## 参考来源

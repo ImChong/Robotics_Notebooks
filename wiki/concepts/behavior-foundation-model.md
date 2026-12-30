@@ -2,7 +2,7 @@
 type: concept
 tags: [bfm, behavior-foundation-model, humanoid, whole-body-control, foundation-policy, pretraining, survey]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-30
 related:
   - ./foundation-policy.md
   - ./whole-body-control.md
@@ -34,6 +34,9 @@ sources:
   - ../../sources/papers/ttco_test_time_compute_humanoid_bfm_arxiv_2610_14896.md
   - ../../sources/sites/ttco-test-time-compute-humanoid-bfm.md
   - ../../sources/repos/bfm_ttc.md
+  - ../../sources/papers/echo_bfm_arxiv_2611_25778.md
+  - ../../sources/repos/echo-training.md
+  - ../../sources/repos/echo-deploy.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
   - ../../sources/blogs/zhihu_jagger_task_space_fb_bfm_intact_mimic_vla.md
 summary: "Behavior Foundation Model（BFM）在大规模多样化行为数据上预训练广义行为先验，使人形全身控制可零样本或快速适应多下游任务；与 VLA 操作向基础策略互补，预训练常分 goal-conditioned、intrinsic-reward、forward-backward 三线，适应分微调与层次化控制两线。"
@@ -162,7 +165,7 @@ flowchart TB
 - [BFM（Behavior Foundation Model for Humanoid Robots）](../entities/paper-behavior-foundation-model-humanoid.md) — CVAE+掩码人形 WBC 单篇深读
 - [Perceptive BFM](../entities/paper-perceptive-bfm.md) — raw 参考 + 地形感知 PMT/TCRS
 - [ReactiveBFM](../entities/paper-reactivebfm.md) — 闭环 AR 规划 + BFM 跟踪，真机 reactive WBC
-- [ECHO：In-Context BFM](../entities/paper-echo-bfm.md) — MIAS 学通用全身动作先验，CRA 用物性上下文残差适配冻结先验；不同于示范提示式 ICL。
+- [ECHO / γ-BFM](../entities/paper-echo-bfm.md) — MIAS 学习全身动作先验，CRA 从交互历史估计动力学上下文，用残差适配冻结先验。论文 v2 保留 ECHO 方法名，官方已公开训练和 G1 部署实现。
 - [ScaleBFM](../entities/paper-scaling-bfm-humanoid.md) — BFM scaling 三轴配方与 Humanoid Transformer
 - [TTCO](../entities/paper-ttco-test-time-compute-humanoid-bfm.md) — 冻结行为基础模型，通过采样优化缩小 motion command 的执行误差
 - [GPC](../entities/paper-gpc-generative-pretrained-controllers.md) — FSQ 离散技能 + GPT 式预训练生成式控制器（>600 h，SIGGRAPH 2026）
@@ -186,6 +189,7 @@ flowchart TB
 - [BFM 综述（arXiv:2506.20487）](../../sources/papers/bfm_survey_arxiv_2506_20487.md)
 - [awesome-bfm-papers 精选列表](../../sources/repos/awesome_bfm_papers.md)
 - [BFM 论文来源笔记（arXiv:2509.13780）](../../sources/papers/bfm_humanoid_arxiv_2509_13780.md)
+- [ECHO 论文 v2 核读](../../sources/papers/echo_bfm_arxiv_2611_25778.md) · [训练源码归档](../../sources/repos/echo-training.md) · [G1 部署源码归档](../../sources/repos/echo-deploy.md)
 - [zhihu_jagger_task_space_fb_bfm_intact_mimic_vla.md](../../sources/blogs/zhihu_jagger_task_space_fb_bfm_intact_mimic_vla.md) — 任务空间表征对照（知乎专栏）
 
 ## 推荐继续阅读

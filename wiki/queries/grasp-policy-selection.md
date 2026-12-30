@@ -132,7 +132,7 @@ flowchart LR
 下面四种是真机系统里出镜率最高的「检测 + 执行 + 兜底」组合，按工程化难度递增：
 
 1. **已知物体 / 工业站**
-   - 6D 位姿（AprilTag / 模板）→ 离线 grasp set → IK / [cuRobo](../entities/curobo.md) 规划 → 阻抗执行
+   - [物体 6D 位姿估计](../methods/object-6d-pose-estimation.md)（AprilTag / 模板）→ 用物体位姿变换离线抓取候选 → IK / [cuRobo](../entities/curobo.md) 规划 → 阻抗执行
    - 失败兜底：触觉滑移检测 → scripted regrasp
 2. **桌面 / bin picking（开放词汇）**
    - 深度/点云 → [Grasp Pose Estimation](../methods/grasp-pose-estimation.md)（GraspNet 或 [AnyGrasp](../entities/anygrasp.md)）→ Top-K + 显式碰撞检查 → IK → 阻抗闭合

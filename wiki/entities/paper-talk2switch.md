@@ -71,7 +71,7 @@ flowchart TD
   R --> P
 ```
 
-## 实验结果与对照
+## 实验结果与基线对比
 
 | 指标 | 对照（作者报告） |
 |---|---|
@@ -107,6 +107,7 @@ flowchart TD
 
 - [规划与反馈执行](../methods/agent-planning-feedback.md)
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 分别检验指令修订、任务完成和真机交互。
 - [具身评测纵深路线](../../roadmap/depth-embodied-eval.md)
 
 ## 参考来源

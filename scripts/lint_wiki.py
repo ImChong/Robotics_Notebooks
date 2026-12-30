@@ -265,6 +265,9 @@ MISSING_CONCEPT_STOPWORDS: set[str] = {
     # 元数据字段（paper-lt-mem 的 **Meta** 动态性元数据、LeRobot 数据集的 `meta` 目录），
     # 被小写 slug 合并，非单一可成页概念；与 clip 同类多义停用词。
     "meta",
+    # scan / Scan 分别用作 CLI 子命令、ROS 话题、技能名和流式处理原语。
+    # 小写归并把不同含义计成同一概念。
+    "scan",
     # v1：命中处均为 arXiv 版本号（「截至某日仍为 **v1**」「本页依据 **v1**」），是论文
     # 元数据的版本标记，非机器人概念/方法/形式化；与 arxiv / venue 同类出版元数据停用词。
     "v1",
@@ -2910,14 +2913,16 @@ def _check_eval_benchmark_crosslink(pages: list[Path], results: dict[str, Any]) 
 
         # SPU 等 ai-for-science 基准评估湿实验结果预测，通用语言模型/自动科研/CAD
         # 评测基准（language-model / ai-auto-research / autoresearch / cad）也非具身闭环任务。
+        # EEG 信号解码基准也沿用独立评测协议。
         # 已归各自评测链的非具身基准无需强连具身枢纽；同时带机器人/具身领域标签
-        # 的跨域基准仍检查，避免漏掉实验室机器人或具身仿真评测等真实用例。
+        # 的跨域基准仍检查，避免漏掉实验室机器人或脑机接口控制任务。
         non_embodied_markers = (
             "ai-for-science",
             "language-model",
             "ai-auto-research",
             "autoresearch",
             "cad",
+            "eeg",
         )
         embodied_domain_keywords = (
             "robot",

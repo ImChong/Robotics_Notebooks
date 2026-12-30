@@ -2,6 +2,7 @@
 type: entity
 project_id: bci2000-schalk-2004
 doi: "10.1109/TBME.2004.827072"
+venue: "IEEE Transactions on Biomedical Engineering"
 project: https://www.bci2000.org/
 tags: [paper, brain-computer-interface, eeg, real-time, university-of-tubingen, university-of-trento]
 status: complete
