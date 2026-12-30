@@ -2,7 +2,7 @@
 type: method
 tags: [robotics, simulation, integration]
 status: complete
-updated: 2026-12-29
+updated: 2026-12-30
 summary: "将机器人模型、控制接口、场景和仿真器组合为可运行的验证环境。"
 sources:
   - ../../sources/blogs/wechat_realxiaoze_robot_simulation_stack_2026-09-20.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/platform-method-robot-simulation-integration.md
 related:
+  - ../entities/introduction-to-world-models.md
   - ../entities/mujoco-robot-lab.md
   - ../entities/dronelab.md
   - ../entities/mora-world.md
@@ -61,6 +62,8 @@ flowchart LR
 插件与 ROS 发行版有版本边界。仿真的驱动、延迟和接触可能过于理想；SIL 验证不等于通过硬件验收。
 
 ## 关联页面
+
+- [世界模型导论](../entities/introduction-to-world-models.md)：区分离线数据生成器、闭环环境代理与在线控制，规划独立物理验收。
 
 - [Litchi World](../entities/paper-litchi-world.md)：跨尺度共享任务契约、物理机制复用和真机留出验证；公开核心源码尚未发布。
 

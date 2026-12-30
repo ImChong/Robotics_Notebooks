@@ -25,6 +25,8 @@ sources:
   - ../../sources/papers/receding_horizon_il_primary_refs.md
   - ../../sources/blogs/seohong_behavioral_cloning_mystery.md
 related:
+  - ../entities/paper-contrastflow.md
+  - ../entities/paper-s2ctrl.md
   - ../entities/paper-swiftrtc.md
   - ../entities/paper-oneflow-action-generation.md
   - ../entities/blog-srinivasan-from-vlms-to-vlas.md
@@ -288,6 +290,10 @@ ACT 评测中开启 temporal_agg 时每步查询策略并重叠融合。同时�
 覆盖核对见 [HMI 开源项目主表覆盖索引](../queries/hmi-opensource-projects-coverage.md)。
 
 ## 关联页面
+
+- [ContrastFlow](../entities/paper-contrastflow.md)：冻结流策略，用高注意力视觉证据掩蔽增强条件化；负分支前向、掩码年龄与闭环延迟需一起验收。
+
+- [S²Ctrl](../entities/paper-s2ctrl.md)：视觉锚点独立异步返回，5步边界才决定接管，配对统计救回/损害；位置任务增益不代替真机安全评测。
 
 - [Reflex](../entities/nikitamounier-reflex.md)：每200ms重规划、未来20步双腕目标、实际执行前4步；作者公开原型和分析代码，未验证真机任务成功率。
 

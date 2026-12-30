@@ -280,6 +280,7 @@ flowchart LR
 - [CMU 11-768 Assignment 2](../wiki/entities/cmu-11768-assignment-2-evaluation.md) — 用独立标签、oracle/NOP/反例和输入扰动定位验证器盲区，迁移至仿真终态与过程核验。
 
 **一、独立验证与因果故障归因**
+- [Coding-WAM](../wiki/entities/paper-coding-wam.md) — Agent 在粗粒度数字孪生先验证，再提供参考视频给 WAM；仿真7项比较 54.57→61.64%，真机闭环仍需适配，注意分钟级准备与实际推理等待。
 - [Elad Gil 的 2027 AI 展望](../wiki/entities/article-elad-gil-ai-10x-2027.md) — 观点补读：将能力进步与现场部署分开，用同任务对照检查多代理协作的净收益。
 - [ARISE](../wiki/entities/paper-arise-stage-structured-skill-tree.md) — 在执行前用分阶段技能树审阅并改写冻结策略提议的末端轨迹。
 - [FormalGen](../wiki/entities/paper-formalgen.md) — 设计期验证的对照：Lean 核对机制组合，有限元检验数值，二者都不代替物理测量。
@@ -319,6 +320,10 @@ flowchart LR
 ---
 
 ## Stage 4 后训练、环境自举与真机闭环进化
+
+- [η₀-RL：仿真 RLVR、环境审计与多 harness](../wiki/entities/paper-eta-rl.md)
+
+- [ABot-Sim 0：部件级仿真资产与自动示范生成](../wiki/entities/paper-abot-sim-0.md)
 
 - [mujoco-robot-lab：程序化资产与接触装配检查](../wiki/entities/mujoco-robot-lab.md)
 
@@ -427,6 +432,7 @@ flowchart LR
 - [Anthropic FDE 智能体交付手册](../wiki/entities/anthropic-fde-agent-playbook.md)：用书面验收、影子运行与上线签署组织交付证据；这是企业软件流程参考，不替代本阶段的真机安全与实时评测。
 
 **一、公平归因评测与高保真基准**
+- [OmniRUA](../wiki/entities/paper-omnirua.md) — 单GPU语音视觉连续监控，从早退出和时限预算解释高频为何可能反而排队；区分halt指令与机械停稳、代表演示与全量成功率。
 - [SimMarketBench](../wiki/entities/simmarketbench.md) — 跨域市场仿真参考：固定初态配对、冻结代码与逐轮决策分开评测，按最终收益结算并保留失败归因；不作为真机证据。
 - [Galbot-RUA](../wiki/entities/galbot-rua.md) — Separate 榜与 Mixed 榜的排序、四维等权与展示回放分母不同；Streaming 原文待核。
 - [RUABench](../wiki/entities/paper-ruabench.md) — 同任务四档严格时钟、73 配置，分开验证 clock lag / frame age 与进度、成功率及 AT-Score；不把少样本 CUA TEST 视为全量排名。

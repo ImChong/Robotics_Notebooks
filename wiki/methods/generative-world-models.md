@@ -2,8 +2,10 @@
 type: method
 tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
-updated: 2026-12-29
+updated: 2026-12-30
 related:
+  - ../entities/paper-worldbind.md
+  - ../entities/introduction-to-world-models.md
   - ../entities/paper-openlam.md
   - ../entities/paper-tracer.md
   - ../entities/paper-seemo.md
@@ -583,6 +585,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [世界模型导论](../entities/introduction-to-world-models.md)：教材对照生成质量、动作干预、策略评估与优化证据。
+
 - [SeeMo](../entities/paper-seemo.md)：冻结人体动作与视频模型，仅训练双向视觉运动桥；区分人体重建/生成与机器人动作执行。
 
 - [Motion World Models](../entities/paper-motion-world-models.md) — 训练时联合 RGB、光流和相对深度预测，控制时一次骨干前向读内部特征。
@@ -867,3 +871,5 @@ sequenceDiagram
 
 - [DreamTamer](../entities/paper-dreamtamer.md)：在固定动作条件下减少生成交互结果的种子不一致，单步分支式RL、前景位移和下尾惩罚；预测结果与真实执行成功率分开。
 - [WAM Beats VLA](../entities/paper-wam-vs-vla-controlled.md)：匹配专家设计和数据下消融视频监督，比较推理是否显式生成未来、视觉扰动与延迟。
+
+- [WorldBind](../entities/paper-worldbind.md)：显式三维对应的4D视频合成，非控制策略。

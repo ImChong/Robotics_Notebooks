@@ -2,7 +2,7 @@
 type: entity
 tags: [software, experiment-tracking, mlops, pytorch, reinforcement-learning, collaboration, weights-and-biases]
 status: complete
-updated: 2026-06-25
+updated: 2026-12-30
 related:
   - ./tensorboard.md
   - ../comparisons/wandb-vs-tensorboard.md
@@ -13,17 +13,17 @@ related:
   - ../methods/reinforcement-learning.md
 sources:
   - ../../sources/sites/weights-and-biases.md
-summary: "Weights & Biases（W&B）是云端优先的 AI 实验追踪与制品协作平台：run 配置/标量/媒体日志、Artifacts 版本化、团队 Reports 与 sweep；机器人 RL 仓库常通过 wandb SDK 或 Lightning/HF 集成做跨机对比与 checkpoint 共享。"
+summary: "Weights & Biases（W&B）用于追踪训练 run、管理版本化制品和团队协作。部署可选 Forge 托管、Dedicated Cloud 或 Self-Managed，也可以先本地记录再同步。"
 original: ../../sources/sites/weights-and-biases.md
 ---
 
 # Weights & Biases（W&B）
 
-**Weights & Biases**（[wandb.ai](https://wandb.ai/site/)）是面向 AI 研发团队的 **实验追踪与协作平台**。在机器人学习工程里，它最常承担「**多 GPU / 多 run 对比、共享 checkpoint、记录 rollout 视频**」角色，而不是替代本地物理仿真或真机 log 分析。
+**Weights & Biases** 是 CoreWeave Forge 体系内的实验追踪、制品管理和团队协作平台。在机器人学习中用来对比 run、回看 rollout 视频和共享带版本的权重。
 
 ## 一句话定义
 
-用一行 `wandb.init` 把超参、标量曲线、模型权重与媒体文件同步到可检索的云端（或企业私有部署）项目，让团队能在浏览器里对比实验、复现 run 并从 **Artifacts** 拉取 ONNX / checkpoint。
+使用 `wandb.init` 建立 run，记录训练配置、指标和媒体，再把模型文件加入 Artifacts，以便在团队项目中查到是哪个 run 生成了该版本。
 
 ## 英文缩写速查
 
@@ -41,7 +41,7 @@ original: ../../sources/sites/weights-and-biases.md
 ## 为什么重要
 
 - **协作成本**：单机 TensorBoard 适合个人 debug；当实验室多台机器并行 sweep 时，W&B 的 **run 表格、超参并行坐标、Reports** 能避免「谁的 `logs/` 在哪台服务器」的混乱。
-- **制品链路**：Holosoma、axellwppr motion_tracking、SMP G1 等流程支持 **`--wandb-run-path` 评估 / 从云端拉 checkpoint**，把训练与 sim2real 导出串成可追溯流水线。
+- **制品链路**：以 [Holosoma](./holosoma.md) 为例，推理 README 的 `--task.model-path` 支持 run 里的 `wandb://` ONNX 入口。跨 run 发布用版本化 Artifacts 管理来源。
 - **与本库栈对齐**：mjlab、Holosoma、gr00t_visual_sim2real、leggedrobotics RWM-Lite 等均文档化 W&B 集成；MimicKit 与 rsl_rl 系框架常提供 `logger_type="wandb"` 开关。
 
 ## 核心结构 / 机制
@@ -56,7 +56,10 @@ import wandb
 run = wandb.init(project="humanoid-amp", config={"lr": 3e-4, "num_envs": 4096})
 for step, metrics in enumerate(training_loop):
     run.log(metrics, step=step)
-run.log_artifact("policy.onnx", type="model")
+artifact = wandb.Artifact("policy", type="model")
+artifact.add_file("policy.onnx")
+run.log_artifact(artifact)
+run.finish()
 ```
 
 | 概念 | 作用 |
@@ -76,9 +79,9 @@ run.log_artifact("policy.onnx", type="model")
 | Hugging Face | `TrainingArguments(report_to="wandb")` |
 | 本库 RL 仓 | 环境/训练脚本 `logger:wandb` 或 `logger_type="wandb"`（如 Holosoma、MimicKit） |
 
-### 平台其它模块（选型时知晓即可）
+### 部署与团队协作
 
-官网还宣传 **Weave**（Agent/LLM 链路追踪）、**Registry**、托管 Training/Inference 与企业合规部署；机器人 **locomotion / manipulation RL** 主线仍以 **Models 实验追踪 + Artifacts** 为主。
+W&B 部署文档列出 Forge 托管、Dedicated Cloud 独立托管与 W&B Self-Managed。定价页列 Free、Pro、Enterprise，具体存储、席位、项目权限与部署可用性以所用计划的功能表为准。团队访问取决于团队角色和项目可见性。
 
 ### 流程总览（训练 → 共享 → 部署）
 
@@ -107,7 +110,7 @@ flowchart LR
 ## 常见误区或局限
 
 - **不是真机调试 GUI**：W&B 记录的是 **训练/离线评估** 指标；真机 obs/action 时序对比仍用 [PlotJuggler](./plotjuggler.md) 或 rerun（见 [调试 Playbook](../queries/robot-policy-debug-playbook.md)）。
-- **需要账号与网络（默认 SaaS）**：离线集群可用 **[本地 TensorBoard](./tensorboard.md)** 或企业 **customer-managed** 部署；不要把「必须联网」当作所有环境的唯一方案。
+- **离线训练**：设置 `WANDB_MODE=offline` 保存本地 run。具备相应网络与访问权限后运行 `wandb sync`。需要当场读曲线时可同时写 TensorBoard event。
 - **与 TensorBoard 二选一？** 多数框架可 **同时写 TB event 与 wandb**；详见 [W&B vs TensorBoard](../comparisons/wandb-vs-tensorboard.md)。
 - **日志成本**：高频 scalar + 大视频会占存储配额；rollout 视频宜设 `video_interval`。
 
@@ -122,19 +125,21 @@ flowchart LR
 
 ## 推荐继续阅读
 
-- [W&B 官方产品站](https://wandb.ai/site/)
+- [W&B 官方文档](https://docs.coreweave.com/products/wandb)
 - [W&B PyTorch 快速入门](https://docs.wandb.ai/quickstart)
-- [Holosoma README — Wandb 视频与 checkpoint](https://github.com/amazon-science/holosoma)
+- [Holosoma 推理 README：从 W&B 加载 ONNX](https://github.com/amazon-far/holosoma/blob/main/src/holosoma_inference/README.md#loading-onnx-checkpoints-from-wandb)
 
 ## 核心机制
 
-Weights & Biases（W&B）是云端优先的 AI 实验追踪与制品协作平台：run 配置/标量/媒体日志、Artifacts 版本化、团队 Reports 与 sweep；机器人 RL 仓库常通过 wandb SDK 或 Lightning/HF 集成做跨机对比与 checkpoint 共享。
+Weights & Biases（W&B）用于追踪训练 run、管理版本化制品和团队协作。部署可选 Forge 托管、Dedicated Cloud 或 Self-Managed，也可以先本地记录再同步。
 
 ## 关联页面
 
 - [策略优化](../methods/policy-optimization.md)：了解策略更新的目标与方法。
 
 ## 参考来源
+
+2026-12-30 复核。核对 CoreWeave Forge 定价、W&B 部署、Artifacts、离线同步文档和 Holosoma 推理入口。
 
 - [sources/sites/weights-and-biases.md](../../sources/sites/weights-and-biases.md)
 - [Weights & Biases 官网](https://wandb.ai/site/)

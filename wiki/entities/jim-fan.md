@@ -2,7 +2,7 @@
 type: entity
 tags: [nvidia, gear, embodied-ai, foundation-models, humanoid, vla, reinforcement-learning, agent, stanford]
 status: complete
-updated: 2026-07-02
+updated: 2026-12-30
 related:
   - ./nvidia-gear-lab.md
   - ./paper-hrl-stack-34-gr00t-n1.md
@@ -18,7 +18,7 @@ related:
   - ../concepts/reward-design.md
 sources:
   - ../../sources/sites/jim-fan.md
-summary: "范林熹（Linxi Jim Fan）为 NVIDIA Senior Research Scientist、AI Agents Initiative 负责人，与 Yuke Zhu 共同领导 GEAR；公开使命是在物理与虚拟世界构建通才具身智能体基础模型，代表作含 Voyager、MineDojo、Eureka、VIMA 与 GR00T N1。"
+summary: "范林熹（Linxi Jim Fan）在 NVIDIA Research 从事通才智能体研究，与 Yuke Zhu 共同领导 GEAR。个人工作涉及 Voyager、MineDojo、Eureka、VIMA 及人形机器人研究。"
 original: ../../sources/sites/jim-fan.md
 ---
 
@@ -26,7 +26,7 @@ original: ../../sources/sites/jim-fan.md
 
 ## 一句话定义
 
-**Linxi "Jim" Fan** 是 **NVIDIA 具身智能与通才 agent** 方向的 **PI 级研究科学家**：与 [Yuke Zhu](https://yukezhu.me/) 共同领导 [NVIDIA GEAR Lab](./nvidia-gear-lab.md)，把 **游戏/仿真中的 Foundation Agents（Voyager、MineDojo）** 与 **通用人形基础模型（GR00T、SONIC、EgoScale 等）** 放在同一「虚拟与真实多世界通才」叙事下；Stanford Vision Lab 博士（导师 Fei-Fei Li），职业轨迹横跨 **OpenAI 首位实习生（World of Bits）→ 视觉 agent 规模化 RL → NVIDIA 具身基础模型**。
+**Linxi "Jim" Fan** 是 NVIDIA Research 高级研究科学家，与 [Yuke Zhu](https://yukezhu.me/) 共同领导 [NVIDIA GEAR Lab](./nvidia-gear-lab.md)，研究虚拟环境智能体与物理世界的具身基础模型。
 
 ## 英文缩写速查
 
@@ -42,13 +42,13 @@ original: ../../sources/sites/jim-fan.md
 
 - **GEAR 组的「人物锚点」**：本库多条 **人形 VLA、WBC、真机 autoresearch、人视频 scaling** 页面（如 [GR00T N1](./paper-hrl-stack-34-gr00t-n1.md)、[SONIC](./nvidia-sonic.md)、[EgoScale](../methods/egoscale.md)、[ENPIRE](../methods/enpire.md)）共享 GEAR 署名网络；理解 Fan 的公开议程有助于判断 **哪些工作是同一研究组长期主线、哪些是合作外延**。
 - **「通才 agent」叙事的一致提出者**：个人站与 GEAR 门户均强调 *generally capable agents in many worlds, virtual and real*——把 **Minecraft agent、LLM 奖励设计、多模态 manipulation、人形 foundation model** 视为同一问题族的不同实例，而非孤立项目。
-- **社区高引用论文集群的作者节点**：Google Scholar 上 Voyager、Open X-Embodiment、Eureka、MineDojo、GR00T N1 等条目引用量处于领域前列，是后续单篇论文 ingest 与 [Foundation Policy](../concepts/foundation-policy.md) 讨论的自然索引。
+- **研究主题入口**：用 Voyager、MineDojo、Eureka、VIMA 看虚拟环境和操作的研究脉络，用 GR00T、EgoScale 与 HumanoidMimicGen 跟进机器人基础模型与数据生成。
 
 ## 核心信息
 
 | 字段 | 内容 |
 |------|------|
-| 机构 | 英伟达（NVIDIA）Research；Lead of AI Agents Initiative |
+| 机构与研究职责 | NVIDIA Research 机构档案列 Senior AI Research Scientist。个人主页另列 Lead of AI Agents Initiative。 |
 | 研究组 | [NVIDIA GEAR Lab](./nvidia-gear-lab.md)（与 Yuke Zhu 共同领导） |
 | 教育 | Stanford Ph.D. in CS（Fei-Fei Li）；Columbia B.A.（2016 Valedictorian） |
 | 公开使命 | 在物理世界（机器人）与虚拟世界（游戏、仿真）构建通才具身智能体 |
@@ -87,15 +87,15 @@ flowchart TB
 | **多模态 manipulation** | VIMA、Open X-Embodiment | [VLA](../methods/vla.md) |
 | **人形通才基础模型** | GR00T N1、SONIC | [GR00T N1](./paper-hrl-stack-34-gr00t-n1.md)、[SONIC](./nvidia-sonic.md) |
 | **真机策略开发闭环** | ENPIRE、ASPIRE | [ENPIRE](../methods/enpire.md)、[ASPIRE](../methods/aspire.md) |
-| **人视频 scaling** | EgoScale | [EgoScale](../methods/egoscale.md) |
+| **人类视频与训练数据** | EgoScale、HumanoidMimicGen | [EgoScale](../methods/egoscale.md)、[HumanoidMimicGen](./paper-humanoidmimicgen.md) |
 
 ## GEAR 合作者网络（本库已索引）
 
-Fan 领导的 GEAR 与 CMU / 产业界人形研究网络高度重叠，本库已有人物节点包括 [Zhengyi Luo](./zhengyi-luo.md)、[Tairan He](./tairan-he.md) 等；阅读 GEAR 系论文时宜同时对照 **作者页职业阶段**（如 He 已转 OpenAI）与 **论文署名机构**。
+GEAR 的论文可从研究组门户逐篇查到个人署名。阅读人员职责时，区分论文当时的署名机构和人物档案的当前任职。
 
 ## 核心机制
 
-范林熹（Linxi Jim Fan）为 NVIDIA Senior Research Scientist、AI Agents Initiative 负责人，与 Yuke Zhu 共同领导 GEAR；公开使命是在物理与虚拟世界构建通才具身智能体基础模型，代表作含 Voyager、MineDojo、Eureka、VIMA 与 GR00T N1。
+范林熹（Linxi Jim Fan）在 NVIDIA Research 从事通才智能体研究，与 Yuke Zhu 共同领导 GEAR。个人工作涉及 Voyager、MineDojo、Eureka、VIMA 及人形机器人研究。
 
 ## 源码运行时序图
 
@@ -108,9 +108,9 @@ Fan 领导的 GEAR 与 CMU / 产业界人形研究网络高度重叠，本库已
 
 ## 常见误区或局限
 
-- **个人站职位表述 vs 机构档案**：个人站写 *Lead of AI Agents Initiative*，NVIDIA 档案写 *Senior AI Research Scientist*；**以论文与 GEAR 门户为准**理解其当前研究组角色，不必过度解读职级称谓差异。
+- **头衔与研究组角色**：个人页补充计划职责，NVIDIA 人物页给出研究职称，GEAR 门户确认共同领导。
 - **高引用 ≠ 机器人主线**：Scholar 最高引用含 **DeepSpeech 2** 等语音工作，属于早期实习经历；**具身智能相关应以 2018 年后视觉 agent / GEAR 论文为主**。
-- **Featured 列表不完整**：个人站与 GEAR 首页只展示子集；SONIC、EgoScale、ENPIRE 等可能 **滞后出现在 Featured**，策展应以 arXiv / 项目页为准。
+- **项目署名**：个人 Featured 与 GEAR 首页覆盖部分文章。按机构论文页查新项目署名与发布日期。
 
 ## 关联页面
 
@@ -128,6 +128,8 @@ Fan 领导的 GEAR 与 CMU / 产业界人形研究网络高度重叠，本库已
 - [Tairan He（何泰然）](./tairan-he.md)
 
 ## 参考来源
+
+2026-12-30 复核。核对 NVIDIA 人物档案、个人主页、GEAR 门户和 HumanoidMimicGen 的机构署名。
 
 - [Jim Fan 个人主页与机构档案原始资料](../../sources/sites/jim-fan.md)
 

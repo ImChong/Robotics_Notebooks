@@ -130,6 +130,7 @@ flowchart LR
 
 - [Zero-Tracker：显式运动学支持跨本体跟踪](../wiki/entities/paper-zero-tracker.md) — 共享策略权重，按本体计算雅可比；v2 真机仅验证 G1，其他未见机型结果来自仿真。
 - 谱系锚点：[DeepMimic](../wiki/methods/deepmimic.md)、[ASE](../wiki/methods/ase.md)、[PHC](../wiki/entities/phc.md)、[MaskedMimic](../wiki/entities/paper-bfm-17-maskedmimic.md)、[HOVER](../wiki/entities/paper-bfm-14-hover.md)
+- [ModSkill](../wiki/entities/paper-bfm-16-modskill.md) — 对照 PHC+ 的全身跟踪和部位控制模块的消融，再用三点跟踪判断局部目标的控制边界。
 - [SONIC](../wiki/entities/nvidia-sonic.md)、[BeyondMimic](../wiki/methods/beyondmimic.md) 与 [Holosoma](../wiki/entities/holosoma.md)（Amazon FAR 开源人形全身 RL 训练、推理与 OmniRetarget 一体化框架，支持 IsaacSim/MJWarp/MuJoCo 与 G1/T1 部署）— 工程可用的跟踪基座
 - [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md)
 - [Query：人形动作跟踪方法选型](../wiki/queries/humanoid-motion-tracking-method-selection.md)

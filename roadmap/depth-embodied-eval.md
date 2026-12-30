@@ -172,6 +172,8 @@ print([means[ceil(p * len(means)) - 1] for p in (0.025, 0.975)])
 
 ### 推荐读什么
 
+- [世界模型导论](../wiki/entities/introduction-to-world-models.md) — 第 13 章 L0–L7 证据阶梯，先区分视觉工件质量与动作干预、评估、优化效用。
+
 - [WorldAA](../wiki/entities/paper-worldaa.md) — 比较生成、交互与策略结果时，分开看任务覆盖、同协议成绩和长程成功衰减。
 - [WorldAAKit](../wiki/entities/worldaakit.md) — 兼容协议匹配和评分证据归档；用 mock 检查接线，不把自检作真实性验证。
 

@@ -42,3 +42,9 @@ CPU/内存按租用 GPU 数占机器总卡数比例分配（例：8 卡机租 1 
 
 - 实体页：[gpushare.md](../../wiki/entities/gpushare.md)
 - 统一选型：[china-gpu-cloud-platforms.md](../../wiki/comparisons/china-gpu-cloud-platforms.md)
+
+## 2026-12-30 官方资料复核
+
+- [中文产品价格](https://www.gpushare.com/docs/product/price/)区分按量与预付费。按量按秒计、每小时结算，预付费有天、周、月、年。
+- [中文数据存储文档](https://www.gpushare.com/docs/data/storage/)区分 `/hy-tmp` 与个人数据。按量关机或包周包月到期超过 24 小时会清理本地 `/hy-tmp`，超过 10 天删除实例。`/hy-tmp` 不随实例迁移，个人数据经 OSS 命令工具转存。
+- [官网新手指南](https://www.gpushare.com/introduction)另列 `/hy-nas` 跨实例存储，具体机型要检查目录是否可用。费用和保留政策以所用账户、存储类型和地区的官方说明为准。

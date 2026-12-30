@@ -35,3 +35,8 @@
 
 - 实体页：[aws-ec2-gpu.md](../../wiki/entities/aws-ec2-gpu.md)
 - 统一选型：[international-gpu-cloud-platforms.md](../../wiki/comparisons/international-gpu-cloud-platforms.md)
+
+## 2026-12-30 官方资料复核
+
+- [P5 实例文档](https://aws.amazon.com/ec2/instance-types/p5/)区分 P5/H100 与 P5e、P5en/H200，列 EFA 网络及实例配置。[按需计费页](https://aws.amazon.com/ec2/pricing/on-demand/)说明支持按秒结算的操作系统及最低计费规则，网络和 EBS 另按相关条目收费。
+- 本轮复核覆盖比较页所述 P5、EFA 与按需计量。实际区域、配额、Spot 和实例规格各自核对。
