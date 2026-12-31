@@ -251,6 +251,7 @@ flowchart LR
 - [ASPIRE：进化搜索与技能库蒸馏](../wiki/methods/aspire.md) — 闭环执行引擎暴露逐原语多模态 trace 供编码智能体修补，再将验证通过的程序蒸馏入可扩展技能库，实现跨任务与跨本体上下文加速。
 - [HiPhys-RSI：BEHAVIOR 2026 冠军结构化扩展 Pipeline](../wiki/entities/paper-hiphys-rsi.md) — 冻结编码智能体离线诊断并迭代修订可执行机器人 Pipeline，推理时按 policy cards 路由 Pipeline 或 VLA。
 - [PyRUA-Dex：编码智能体学习双臂灵巧操作程序](../wiki/entities/paper-pyrua-dex.md) — 并行探索并按失败阶段打磨双手技能，部署期只跑冻结 Python 程序。
+- [RUHL：机器人操作启发式学习](../wiki/entities/ruhl.md) — 两层离线闭环演化 33 个纯 Python 模块（`NumPy`/`OpenCV`/`SciPy`，零神经网络/零在线 LLM，MIT 已开源）；对照其 RoboDojo Seed-0 自报分与 Agent Track 合规规则边界。
 - [STRING：多物理经验归纳关系图式](../wiki/entities/paper-string-schema-thinking-robot-agent.md) — 从人类示范与多物理接触日志归纳可复用图式，并在真机三维观测上逐阶段重绑定验证。
 - [Uni-Skill：四层自演化技能树](../wiki/entities/paper-agentic-2603-02623.md) — 结合技能感知 VLM 规划与四层技能树 SkillFolder 实现 6-DoF 操作轨迹零样本迁移。
 
