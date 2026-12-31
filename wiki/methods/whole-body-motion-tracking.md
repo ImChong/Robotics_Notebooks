@@ -2,7 +2,7 @@
 type: method
 tags: [humanoid, motion, control]
 status: complete
-updated: 2026-12-30
+updated: 2026-12-31
 summary: "使人形机器人在动态和接触约束下追踪时间对齐的参考全身运动，而非只重放关节角。"
 sources:
   - ../../sources/papers/beyondmimic_reading_arxiv_2508_08241.md
@@ -63,6 +63,8 @@ flowchart LR
 锚点相对指标可能掩盖全局航迹漂移；可跟踪若干动作不等于能零样本完成任意技能。BeyondMimic 的部分导航与避障会用动捕定位，不能解释为纯本体感知。
 
 ## 关联页面
+
+- [Humaniom-WBC](../entities/humaniom-wbc.md)：50 Hz 稠密/稀疏跟踪接口、骨盆系四肢误差与 SuperMimic 世界模型镜像一致性；四模式统一参考标签。
 
 - [MimicDuo](../entities/paper-mimicduo.md)：同一可微物理引擎长窗筛查、短窗解析反传，区分 scON 零失败与严格姿态准则。
 

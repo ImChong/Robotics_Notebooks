@@ -127,6 +127,7 @@ flowchart LR
 - 对比"单片段模仿"与"全库跟踪"策略在未见动作上的表现
 
 ### 推荐读什么
+- [Humaniom-WBC](../wiki/entities/humaniom-wbc.md) — SuperMimic、PPO 同环境训练，稠密/五点指令，50Hz关节目标；独立核对 EMA ONNX 与仿真 220/228 完成率。
 
 - [Zero-Tracker：显式运动学支持跨本体跟踪](../wiki/entities/paper-zero-tracker.md) — 共享策略权重，按本体计算雅可比；v2 真机仅验证 G1，其他未见机型结果来自仿真。
 - 谱系锚点：[DeepMimic](../wiki/methods/deepmimic.md)、[ASE](../wiki/methods/ase.md)、[PHC](../wiki/entities/phc.md)、[MaskedMimic](../wiki/entities/paper-bfm-17-maskedmimic.md)、[HOVER](../wiki/entities/paper-bfm-14-hover.md)

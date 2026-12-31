@@ -189,6 +189,7 @@ flowchart LR
 - 对同一段全身遥操作分别用"逐帧硬跟踪"与"运动流形约束"低层，对比稳定性与可行域
 
 ### 推荐读什么
+- [Humaniom-WBC + Sim2real Workbench](../wiki/entities/humaniom-wbc.md) — 四种控制模式共用参考输出，录制后以时间戳对齐相机、实测状态和参考，支持人工纠错与 LeRobot 导出。
 - [Whole-Body Tracking Pipeline](../wiki/concepts/whole-body-tracking-pipeline.md) 与 [WBT 纵深汇总](../wiki/overview/hub-wbt.md) — 全身跟踪主链路
 - [SONIC（规模化运动跟踪）](../wiki/entities/nvidia-sonic.md) 与 [TWIST2](../wiki/entities/paper-twist2.md) — 双 GMT 后端，头手三点驱动上身 + 规划补下身
 - [MoViC：单目视频流实时全身控制](../wiki/entities/paper-movic-monocular-video-whole-body-control.md) — 单 RGB 相机经 SAM 3D Body/GMR、FLD 10→50 Hz 外推驱动 PM01；θ 频域条件化 BFM 的仿真消融与真机遥操作对照，官方代码待发布
