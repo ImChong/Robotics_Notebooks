@@ -685,6 +685,10 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-31] ingest | Ultralytics MCP 视觉模型研发工具
+
+- 核对官方远程 OAuth 服务、视觉模型生命周期、客户端配置与技能仓开放边界；挂载 Agentic Robotics Stage 1。
+
 ## [2026-12-31] ingest | Instant-RUA、LiveRUA、ain_slam、Yuheng
 
 - 收录程序复用与异步抢占、固定滞后 LIO；更新玉衡多帧因果采样与解析回退。
