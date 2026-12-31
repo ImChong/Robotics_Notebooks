@@ -17,6 +17,7 @@ related:
   - ./paper-hrl-stack-03-omniretarget.md
   - ./paper-hrl-stack-22-perceptive-humanoid-parkour.md
   - ../tasks/stair-obstacle-perceptive-locomotion.md
+  - ../methods/teacher-student-dagger-training.md
 ---
 
 # PACT：接触与路径组合的人形感知式全身穿越
@@ -129,6 +130,7 @@ flowchart TB
 - [LadderMan](./paper-ladderman-humanoid-perceptive-ladder-climbing.md)：梯子任务单参考自适应和接触目标奖励。
 - [OmniRetarget](./paper-hrl-stack-03-omniretarget.md)：保留交互关系的重定向对照。
 - [PHP](./paper-hrl-stack-22-perceptive-humanoid-parkour.md)：长程 motion matching 与教师学生。
+- [Teacher-Student 与 DAgger 训练](../methods/teacher-student-dagger-training.md)：对照训练期特权教师、学生观测与闭环分布偏移。
 - [楼梯与障碍感知 locomotion](../tasks/stair-obstacle-perceptive-locomotion.md)
 - [感知越障纵深路线 Stage 3](../../roadmap/depth-perceptive-locomotion.md#stage-3-越障进阶楼梯--离散地形--跑酷)
 
