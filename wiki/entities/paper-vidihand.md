@@ -3,7 +3,7 @@ type: entity
 tags: [paper, hand-pose, egocentric, video-diffusion, perception, manipulation, embodied-ai, ntu, sjtu]
 status: complete
 summary: "ViDiHand（arXiv:2606.30308，NTU/SJTU）：hand-overlay 微调 Wan2.1-VACE，双分支解码 egocentric 双手 4D MANO——无 detector/infiller/TTO；ARCTIC/HOT3D/HOI4D SOTA；共享仓已有 v1 推理入口。"
-updated: 2026-12-11
+updated: 2026-12-31
 arxiv: "2606.30308"
 code: "https://github.com/NTUYWANG103/ViDiHand"
 venue: "arXiv 2026"
@@ -205,6 +205,8 @@ sequenceDiagram
 - Wang et al., *The Surprising Effectiveness of Video Diffusion Models for Hand Motion Reconstruction*, [arXiv:2606.30308](https://arxiv.org/abs/2606.30308)
 
 ## 关联页面
+
+- [HandCrafter](paper-handcrafter.md)：受控相机运动下从扩散合成新视角取手姿先验；其重训 ViDiHand 对照并非各指标都优于后者。
 
 - [WiLoR](../methods/wilor.md) — per-frame 强基线与失败模式对照
 - [Hand Visibility Detector](./paper-hand-visibility-detector.md) — 单帧逐关节可见性插件；不替代 4D 重建
