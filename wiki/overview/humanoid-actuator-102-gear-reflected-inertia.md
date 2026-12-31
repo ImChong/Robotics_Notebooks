@@ -2,7 +2,7 @@
 type: overview
 tags: [humanoid, actuator, reflected-inertia, qdd, backdrivability, category-hub]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-31
 summary: "Actuator 102 · 03 — N² 反射惯量：100:1 减速使输出端惯量放大 10000 倍；透明性光谱从谐波到 QDD，决定绊障退让与 RL 力感知。"
 related:
   - ./humanoid-actuator-102-technology-map.md
@@ -85,6 +85,7 @@ flowchart TD
 - [Hardware 101 · 传动链](./humanoid-hardware-101-actuation-sensing-chain.md)
 - [柔顺与感知反馈](./humanoid-actuator-102-compliance-sensing.md)
 - [工业执行器陷阱](./humanoid-actuator-102-industrial-actuator-trap.md)
+- [关节反驱性与准直驱透明性](../concepts/joint-backdrivability.md) — 在 $N^2$ 反射惯量之外补齐双向效率耦合、摩擦反射公式勘误与跨机构反驱机理对比
 
 ## 推荐继续阅读
 
