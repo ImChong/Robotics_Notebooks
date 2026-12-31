@@ -5,7 +5,7 @@ project: https://huggingface.co/XeeAGI/XeeVision-1-9B
 tags: [vision, multimodal, token-compression, video-understanding, perception, foundation-model]
 status: complete
 updated: 2026-12-31
-summary: "XeeVision-1-9B 在编码前按空间细节及跨帧变化分配非均匀视觉 token，一套 ViT/LLM 处理多尺度视觉；官方24场景演示和模型卡已公开，权重、推理代码、报告待发布。"
+summary: "XeeVision-1-9B 在编码前按空间细节及跨帧变化分配非均匀视觉 token，一套 ViT/LLM 处理多尺度视觉；官方模型卡和演示公开（英文最新20案例，中文仍24案例），权重、推理代码、报告待发布。"
 original:
   - ../../sources/models/xeevision-1-9b.md
 sources:
@@ -40,7 +40,7 @@ related:
 | 机构 | 晰见科技（PrimeVision / XeeAGI） |
 | 官方入口 | [HF 组织](https://huggingface.co/XeeAGI) · [XeeVision-1-9B](https://huggingface.co/XeeAGI/XeeVision-1-9B) |
 | 底座 | Qwen3.5-9B，重置3×3空间 merger |
-| 版本 | HF 5cf5f5846199d22e442b568ce8cca1f485bd9161，2026-12-30 |
+| 版本 | [747d36c451fa2e9ad0ecce6367ae376a08a99f75](https://huggingface.co/XeeAGI/XeeVision-1-9B/tree/747d36c451fa2e9ad0ecce6367ae376a08a99f75)，2026-12-31；历史评测固定 5cf5f584 |
 | 开放 | **模型卡、演示媒体已公开，权重、推理代码、技术报告 coming soon** |
 | 许可 | 模型卡 CC BY-NC 4.0；权重/代码许可尚待发布 |
 
@@ -75,7 +75,7 @@ flowchart TD
 | 高帧率10场景 | 720p 24–30fps vs 4fps | 7841→1180 | 471→108ms | 16/77→71/77 |
 | 高速近景4场景 | 60fps vs 4fps | 3947→563 | 310→81ms | 8/60→53/60 |
 
-单RTX PRO 6000，对照 Qwen3.5-9B；相位计数由官方全24场景列表独立求和，未运行模型。输入采样与模型改变，且场景为演示集，不能推断机器人泛化。官方12视频、6高分辨率图像 benchmark 曲线另以同 checkpoint 稀疏/稠密评测；单H200 BF16 128帧4K，预计算视觉输入之后到首 token 35.5→4.5s（4× token压缩7.9×骨干加速），不含视频采集及采样预处理的完整实时闭环。
+以上为 2026-12-30 固定 revision 的作者报告。2026-12-31 英文 README 与 DEMOS 删除60fps近景组，英文标题和总述仍称24场景，中文两个文件仍与旧版一致；表中60fps为历史/中文仍可核读的演示，不再出现在最新英文清单。作者未说明删减原因，不推断实验失效或撤回。单RTX PRO 6000，对照 Qwen3.5-9B；相位计数由官方全24场景列表独立求和，未运行模型。输入采样与模型改变，且场景为演示集，不能推断机器人泛化。官方12视频、6高分辨率图像 benchmark 曲线另以同 checkpoint 稀疏/稠密评测；单H200 BF16 128帧4K，预计算视觉输入之后到首 token 35.5→4.5s（4× token压缩7.9×骨干加速），不含视频采集及采样预处理的完整实时闭环。
 
 ## 与其他工作对比
 
