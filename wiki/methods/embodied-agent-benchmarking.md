@@ -2,13 +2,14 @@
 type: method
 tags: [robotics, evaluation, benchmark]
 status: complete
-updated: 2026-12-29
+updated: 2026-12-31
 summary: "固定任务与预算做可复现回归，或用配对盲测比较开放式真机表现；两类评测分别报告成功、进度与失效。"
 sources:
   - ../../sources/papers/roboarena_arxiv_2506_18123.md
 original:
   - ../../sources/papers/roboarena_arxiv_2506_18123.md
 related:
+  - ../entities/article-yunzhu-li-cost-of-next-task.md
   - ../entities/paper-talk2switch.md
   - ../entities/paper-egoprobe.md
   - ../entities/xvinavbench.md
@@ -96,6 +97,8 @@ RoboArena 的实证覆盖单一 DROID 类配置及其策略池；不能直接推
 - [RoboChallenge Zero](../entities/paper-robochallenge-zero.md)：报告版本、真机成功、部分进度与执行代价。
 
 ## 关联页面
+
+- [The Cost of the Next Task](../entities/article-yunzhu-li-cost-of-next-task.md) — 固定交付门槛之后比较达标的总墙钟、人时和资源成本；未达阈值的路线同样记录。
 
 - [Talk2Switch / SHINE](../entities/paper-talk2switch.md)：非复位任务修订、版本化状态及过程约束评测。
 
