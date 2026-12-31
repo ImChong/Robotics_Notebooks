@@ -209,7 +209,7 @@ flowchart LR
 以下按任务选读。做腕部力控先查力觉标定与插装，做灵巧抓取再查指端触觉和滑移，设计策略时按传感模态选论文。
 - [FAKP：视觉关键点与触觉预测工具传力](../wiki/entities/paper-force-aware-keypoint-policies.md) — 夹钳留出测试，区分工具几何、接触状态与动作结果。
 
-- [WISP](../wiki/entities/paper-wisp-weight-space-programming.md) — 对照直接写小网络权重与逐拍查询 VLM：触觉闭环保留在本地。
+- [WISP](../wiki/entities/paper-wisp-weight-space-programming.md) — 对照直接写小网络权重与逐拍查询 VLM：Allegro V5 真机 20 Hz 本地触觉闭环；项目版附录表 III 给出最终网球策略 846 参数，4 次开发试跑与独立 30 次评测分开。
 - [Fan Shi：仿真回归（IEEE RAS TCOptRob）](../wiki/entities/talk-fan-shi-simulation-is-back-tcoptrob-2026.md) — 分开看衣物接触保真、部署时 MPPI 修正，以及置信度门控进度奖励。
 - [Lagrange](../wiki/entities/paper-lagrange.md) — 用 Franka 的杂物堆消融检查密集接触场景是否因容量不足被选择性丢样。
 - [FBI](../wiki/entities/paper-sa-2508-14441-fbi-learning-dexterous-in-hand-manipulation-with.md) — 用点云场景流估计密集接触，和实测触觉输入做对照。

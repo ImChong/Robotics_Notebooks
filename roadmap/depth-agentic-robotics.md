@@ -86,6 +86,7 @@ flowchart LR
 - [LLM OS（Karpathy）](../wiki/concepts/llm-os-karpathy.md) — 理解大模型作为协调上下文、工具与持久存储的核心过程隐喻（及其向物理世界迁移的限制）。
 - [具身大模型分类学选型闭环](../wiki/queries/embodied-fm-taxonomy-loop.md) 与 [五大具身模型分类：VLM、VLN、VLA、VLX 与世界模型](../wiki/comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md) — 建立被 Harness 调度的下游底层模型家族地图。
 - [Agentic Robot 这一年（2026 工程复盘）](../wiki/entities/article-yusen-agentic-robot-evolution.md) — 工程视角复盘慢推理、常规决策、技能执行与故障恢复的职责切分（非新算法/基准发布）。
+- [Chris Paxton：机器人学习走到头了吗？](../wiki/entities/article-paxton-is-robot-learning-over.md) — 对“前沿通用大模型吃掉基础抓放”的一线部署校准：拆解 API 化趋势与 RL、训练效率、传感数据、硬件、高成功率评测五大未解瓶颈（观点长文，已对照 Dyna-1 / Tinker / 本库论文归档核验）。
 
 ### 学完输出什么
 - 一份团队/目标任务的「S2–S1–S0 分层与四域缺口表」，明确当前卡点到底在模型能力、技能词表、场景约束还是 Harness 调度。
@@ -137,6 +138,7 @@ flowchart LR
 - [MiniMax Code（含 Bunny 协调器）](../wiki/entities/paper-minimax-code.md) — 数字侧效率导向 Harness 案例（arXiv:2612.13801）：以工具按需加载、90/10 主从配模与异步软压缩衡量 token 与注意力效率，不承担物理实时控制。
 - [Grape：AI Native DevOps](../wiki/entities/grape-devops.md) — 数字侧对照：需求、A2A 角色交接、持久化事件、QA 和人工发布门槛，不承担机器人控制。
 - [Skydive Duo：冻结基座的可微潜空间桥接](../wiki/entities/paper-skydive-duo.md) — Skydive Duo 以低秩跨层残差桥接冻结语言与语音专家，四条独立历史共享权重实现全双工；同一方法探索冻结视频扩散与动作策略的离线潜变量耦合。
+- [Mossdive（纸飞机）](../wiki/entities/mossdive.md) — 全双工桌面产品的中途改需求体验；公开 SDK 独立提供异步任务回传和取消契约，物理停稳另验。
 - [Agent Tool-use Interface · 智能体工具调用接口](../wiki/methods/agent-tool-use-interface.md) — 外部工具调用契约与结果回传的通用抽象基础。
 - [Unity-MCP](../wiki/entities/unity-mcp-ivanmurzak.md)、[Godot-MCP](../wiki/entities/godot-mcp-ivanmurzak.md)、[MCP for Blender](../wiki/entities/mcp-for-blender.md) 与 [GamRef MCP](../wiki/entities/gamref-mcp.md) — 数字侧编辑器动作、观察验证与参考检索的分工；不承担物理实时控制。
 - [Ultralytics MCP](../wiki/entities/ultralytics-mcp.md) — 视觉研发的授权工具与后台任务回执案例；区分自动标注、模型验证、边缘推理和计费。
@@ -250,6 +252,7 @@ flowchart LR
 - [ASPIRE：进化搜索与技能库蒸馏](../wiki/methods/aspire.md) — 闭环执行引擎暴露逐原语多模态 trace 供编码智能体修补，再将验证通过的程序蒸馏入可扩展技能库，实现跨任务与跨本体上下文加速。
 - [HiPhys-RSI：BEHAVIOR 2026 冠军结构化扩展 Pipeline](../wiki/entities/paper-hiphys-rsi.md) — 冻结编码智能体离线诊断并迭代修订可执行机器人 Pipeline，推理时按 policy cards 路由 Pipeline 或 VLA。
 - [PyRUA-Dex：编码智能体学习双臂灵巧操作程序](../wiki/entities/paper-pyrua-dex.md) — 并行探索并按失败阶段打磨双手技能，部署期只跑冻结 Python 程序。
+- [RUHL：机器人操作启发式学习](../wiki/entities/ruhl.md) — 两层离线闭环演化 33 个纯 Python 模块（`NumPy`/`OpenCV`/`SciPy`，零神经网络/零在线 LLM，MIT 已开源）；对照其 RoboDojo Seed-0 自报分与 Agent Track 合规规则边界。
 - [STRING：多物理经验归纳关系图式](../wiki/entities/paper-string-schema-thinking-robot-agent.md) — 从人类示范与多物理接触日志归纳可复用图式，并在真机三维观测上逐阶段重绑定验证。
 - [Uni-Skill：四层自演化技能树](../wiki/entities/paper-agentic-2603-02623.md) — 结合技能感知 VLM 规划与四层技能树 SkillFolder 实现 6-DoF 操作轨迹零样本迁移。
 
@@ -293,6 +296,7 @@ flowchart LR
 - [CMU 11-768 Assignment 2](../wiki/entities/cmu-11768-assignment-2-evaluation.md) — 用独立标签、oracle/NOP/反例和输入扰动定位验证器盲区，迁移至仿真终态与过程核验。
 
 **一、独立验证与因果故障归因**
+- [ReTrace：跨阶段失败归因与渐进修正](../wiki/entities/paper-retrace-failure-attribution.md) — 无示范/无参数更新的双智能体回溯归因框架，以容量受限待测缓冲保留有效方向并调节修正幅度（Astra-low 倒球 0%→100%、插头 0%→80%，暂无官方源码）。
 - [Coding2Anything](../wiki/entities/paper-coding2anything.md) — 从七领域区分程序、执行器与验收；比较代码策略和在线 Agent 时固定接口、预算及留出条件。
 - [Coding-WAM](../wiki/entities/paper-coding-wam.md) — Agent 在粗粒度数字孪生先验证，再提供参考视频给 WAM；仿真7项比较 54.57→61.64%，真机闭环仍需适配，注意分钟级准备与实际推理等待。
 - [Elad Gil 的 2027 AI 展望](../wiki/entities/article-elad-gil-ai-10x-2027.md) — 观点补读：将能力进步与现场部署分开，用同任务对照检查多代理协作的净收益。

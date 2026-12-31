@@ -9,6 +9,7 @@ sources:
 original:
   - ../../sources/papers/beyondmimic_reading_arxiv_2508_08241.md
 related:
+  - ../entities/paper-flashmimic.md
   - ../entities/paper-retone.md
   - ../concepts/whole-body-tracking-pipeline.md
   - motion-retargeting-gmr.md
@@ -64,11 +65,13 @@ flowchart LR
 
 ## 关联页面
 
-- [CBWBT](../entities/cbwbt-heuristic-whole-body-tracking.md)：编码智能体离线设计 C/Python 规则与模型控制器、EKF 200 Hz 观测和 iLQR 50 Hz 滚动目标，通用版本验证 14 种身体仿真；不等同严格未见本体真机迁移。
+- [FlashMimic](../entities/paper-flashmimic.md) — FlashMimic：1749D本体+参考输入，50Hz策略与200Hz仿真，比较严格跟踪、根漂移及尾部生存。
 
 - [MimicDuo](../entities/paper-mimicduo.md)：同一可微物理引擎长窗筛查、短窗解析反传，区分 scON 零失败与严格姿态准则。
 
 - [POINSOT](../entities/paper-poinsot.md)：骨盆、双掌、双踝目标与冻结 tracker 连接仿真增广和 5 Hz VLA；50 Hz 位置误差反馈对楼梯闭环有可测贡献，未与动作表示完全解耦。
+
+- [CBWBT](../entities/cbwbt-heuristic-whole-body-tracking.md)：编码智能体离线设计 C/Python 规则与模型控制器、EKF 200 Hz 观测和 iLQR 50 Hz 滚动目标，通用版本验证 14 种身体仿真；不等同严格未见本体真机迁移。
 
 - [ReTone](../entities/paper-retone.md)：冻结跟踪器下方的动态关节阻抗适配。
 

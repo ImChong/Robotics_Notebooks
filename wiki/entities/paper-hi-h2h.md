@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, pku, x-humanoid, baai, loco-manipulation, human-data, motion-retargeting, imitation-learning]
 status: complete
-updated: 2026-12-27
+updated: 2026-12-31
 project_id: hi-h2h
 arxiv: "2612.40758"
 project: https://hi-h2h.github.io/
@@ -87,11 +87,11 @@ GR00T N1.7 保留 Cosmos-Reason2-2B 前 16 语言层，身体/根姿态与手动
 | 项 | 内容 |
 |---|---|
 | 机构 | 北京大学（Peking University）、北京人形机器人创新中心（Beijing Humanoid Robot Innovation Center）、北京智源人工智能研究院（BAAI） |
-| 论文 | arXiv:2612.40758v1，2026-12-24 |
+| 论文 | arXiv:2612.40758v2，2026-12-29 修订（v1 2026-12-24） |
 | 真机 | 天工 3.0，Gemini 336 头部相机，BrainCo Revo 2 手（论文 §4.1 拼作 Reno2，Appendix E 与手册为 Revo 2），Jetson Thor |
 | policy input/output | 最新 RGB + 当前子任务指令 + 47 维测得状态；输出 40×47 参考序列（29 关节 rad +6D root rotation +12 actuator） |
 | 控制分层 | 动作序列 30 Hz，15 帧 / 0.5 s 重规划；5 帧 RTC prefix，约 0.167 s 重叠；过时帧跳过；桥接重采样 50 Hz，底层 WBC 用 IMU/关节状态执行 |
-| 开放状态 | 论文与[官方展示](https://hi-h2h.github.io/)；截至 2026-12-27 未见项目专属训练/部署代码、权重、自采数据下载 |
+| 开放状态 | 论文与[官方展示](https://hi-h2h.github.io/)；截至 2026-12-31 未见项目专属训练/部署代码、权重、自采数据下载 |
 
 ## 实验与评测
 
@@ -121,6 +121,10 @@ GR00T N1.7 保留 Cosmos-Reason2-2B 前 16 语言层，身体/根姿态与手动
 | 仅图像接近 | 28% | 36% |
 | 均远 | 0% | 4% |
 | 双近 + 100 h 随机数据 | 4% | 10% |
+
+### 版本复核（2026-12-31）
+
+v2 仍为21页，作者重写摘要，把人类数据25小时、真机数据2小时、GR00T 50→84%、FasterWAM 34→76%及与6/4小时 robot-only均值匹配明确列出。逐项比对 HTML 正文段落、标题、表行、图表标题和附录：提取364块→362块，唯一差分为删除 v1 的 LLM Usage Statement 标题和段落；PDF 首页同时删除 Ziluo Ding 的通讯作者标记（作者名单本身不变）、调整版式。v1全文已核读，本次核对v1/v2差分及官网公开正文；未新做机器人训练或试验。此前记录的 LLM 辅助仿真重建属于 v1 公开说明，v2 已删除该说明，不推断原因。
 
 ## 监督接口消融对比（Appendix H，开环误差）
 
@@ -163,7 +167,7 @@ GR00T N1.7 保留 Cosmos-Reason2-2B 前 16 语言层，身体/根姿态与手动
 
 ## 推荐继续阅读
 
-- [Hi-H2H v1 原文](https://arxiv.org/html/2612.40758v1)（Appendix C–E：重定向与部署；F–I：筛选与评测）
+- [Hi-H2H v2 原文](https://arxiv.org/html/2612.40758v2)（Appendix C–E：重定向与部署；F–I：筛选与评测）
 - [官方项目页](https://hi-h2h.github.io/)
 
 ## 参考来源

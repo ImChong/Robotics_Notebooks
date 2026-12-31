@@ -3,7 +3,7 @@ type: entity
 project_id: r2-point-cloud-registration
 tags: [paper, point-cloud, registration, lidar, 3d-perception, transformer, xjtu, nankai]
 status: complete
-updated: 2026-12-27
+updated: 2026-12-31
 arxiv: "2612.37025"
 project: https://dengh293.github.io/r2-project-page/
 code: https://github.com/DengH293/R2
@@ -50,7 +50,7 @@ summary: "R² 用一遍前向把两幅部分点云预测到对称中间坐标系
 | 机构 | 西安交通大学、南开大学、西北大学（Northwest University，中国西安） |
 | 出处 | arXiv v1 2026-12-22；ICLR 2027 接收（作者 arXiv 备注与官网） |
 | 输入 / 输出 | 两组部分三维点云 → 源到目标 SE(3) |
-| 发布状态 | 2026-12-27 已核查 GitHub MIT 训练与评测代码、三种权重文件元数据及项目页；未运行 GPU 代码 |
+| 发布状态 | 2026-12-31 复核：arXiv v1 未变化，官方中英文项目页与 README 已开放；MIT 训练与评测代码、三种权重文件元数据可访问；未运行 GPU 代码 |
 
 ## 核心原理
 
@@ -109,6 +109,7 @@ sequenceDiagram
 
 - 按 [源码归档](../../sources/repos/r2-registration.md) 安装 Linux/CUDA12.4、PyTorch2.5.0、spconv、FlashAttention 和 pointops；第三方 PARE-Net 点云与 GeoTransformer 元数据需独立准备。训练裁剪需要 overlap masks。
 - 原论文室内 checkpoint 可用 README 的 `scripts/eval_3dmatch_tta.sh`，设置 `R2_CONFIG=configs/r2_3dmatch_original.py` 和 `R2_CHECKPOINT=checkpoints/r2_3dmatch_original.pth`，也可通过 `evaluate.py` 单次评估。KITTI 为另外的权重。
+- [官方中文 README](https://github.com/DengH293/R2/blob/0c67a22c1f0876855a3632f5b44fb13fcaf7dbc0/README.zh-CN.md) 提供安装、数据准备、评测与训练命令。作者报告 Retrained 室内模型双 RTX4090、全局 batch 16、200 epoch 用时约33小时10分钟（含验证和检查点）；约66.3 GPU·小时是按卡数乘墙钟时长估算，不是测得的纯计算时间。四 GPU 每卡 batch 4 维持全局16，未报告同等收敛时长。恢复训练/初始化权重参数分别为 `--resume`/`--weight`，用于 `torchrun train.py` 入口。
 - 原配置模型16层、512宽度、8头；AdamW lr2e-4，200 epoch，batch/GPU8，MSE权重10、角度1；新发布再训把角度权重增至10，仍200 epoch，是不同权重。HF 文件树三个 state_dict 约254 MB/个（但推理显存远大于权重存储值）。
 - TTA 残差定义为每视图输入对其预测坐标的刚体拟合归一化 RMSE，取两者最大。首轮≤0.020即停，重试首个≤0.015即停，否则取最小残差。它并不使用 GT 来筛选；残差小仍可能场景错配。
 - 将配准嵌入机器人时应单测传感器去畸变/外参、动态物体剔除、无足够对应的拒绝策略、定位后端融合；记录全链路 p95/p99 与失败回合。本文未验证 ROS、真机行为闭环或 8GB 本地显存可行性。
@@ -159,4 +160,6 @@ sequenceDiagram
 ## 推荐继续阅读
 
 - [R² 官方交互项目页](https://dengh293.github.io/r2-project-page/)
+- [R² 官方中文项目页](https://dengh293.github.io/r2-project-page/zh/)
+- [R² 官方中文 README](https://github.com/DengH293/R2/blob/main/README.zh-CN.md)
 - [R² 代码仓库](https://github.com/DengH293/R2)

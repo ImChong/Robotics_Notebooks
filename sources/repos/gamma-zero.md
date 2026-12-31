@@ -16,3 +16,7 @@ run.sh → benchmark/run_eval.py route → benchmark/humanoidarena 或 locomanil
 ## 可复核的归档数字
 
 从固定版本的 episodes.csv 逐组聚合，与 scores.csv 的成功数和 trials 对比：single/multi 7+7行完全一致，357/420、314/420；atomic/compositional 252+282 行完全一致；去掉 DR 后234任务、3340回合等权49.316239%，seen85.1、unseen23.495935、unseen scene12.727273。全部归档10,180回合包含DR，公开视频9,382条（Arena每任务每seed一条）。这只是归档一致性，不是重新运行物理或独立评测。
+
+## 2026-12-31 仓库更新核查
+
+[新 HEAD db48cebcb66797c52d984ad31fa583d2598f9158](https://github.com/Gamma-Robot/Gamma-Zero/commit/db48cebcb66797c52d984ad31fa583d2598f9158) 与此前固定提交的完整 GitHub compare 仅一提交，修改 README、SHA256SUMS、新增微信群二维码图；未改变推理、权重或真实机器人部署接口。原源码评估结论不变。

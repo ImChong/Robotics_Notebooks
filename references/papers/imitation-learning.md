@@ -22,6 +22,7 @@ updated: 2026-11-24
 | 为什么纯行为克隆会漂移，DAgger 怎么纠偏？ | [Behavior Cloning](../../wiki/methods/behavior-cloning.md) · Ross et al. 2011 |
 | 如何建模多模态动作分布与长时序动作块？ | [Diffusion Policy](../../wiki/methods/diffusion-policy.md) · [Action Chunking](../../wiki/methods/action-chunking.md) |
 | 如何不写手工奖励、从演示推断奖励或做占用匹配？ | [Inverse Reinforcement Learning](../../wiki/methods/inverse-reinforcement-learning.md) |
+| 想按课程顺序补齐行为克隆、DAgger、逆强化学习、ACT、Diffusion Policy 的前置知识与一手文献？ | [机器人抓取与操作学习八章一手资料索引](robot-grasp-learning-course-primary-reading.md)（重点读第 5、7 章） |
 | 如何用互联网视频或 egocentric 人视频做预训练迁移？ | [mimic-video / VAM](../../wiki/methods/mimic-video.md) · [EgoScale](../../wiki/methods/egoscale.md) |
 | 如何把演示压缩进可复用的隐空间技能先验？ | [隐空间技能先验论文导航](latent-skill-prior.md) |
 

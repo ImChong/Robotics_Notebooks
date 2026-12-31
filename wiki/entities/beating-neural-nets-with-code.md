@@ -131,6 +131,7 @@ sequenceDiagram
 
 ## 关联页面
 
+- [RUHL：机器人操作启发式学习](./ruhl.md) — 将 Heuristic Learning 思路延伸至 RoboDojo 双臂操作（纯 Python 策略，MIT 已开源）
 - [CBWBT](./cbwbt-heuristic-whole-body-tracking.md)：另一团队将 HL 用于人形全身跟踪，模型控制器冻结后独立计算，14 身体仿真证据与本项目的转笔/标准 Gym 试验不同。
 
 - [AGenCode](./paper-agencode.md)

@@ -15,6 +15,7 @@ related:
   - ../methods/sim2real-transfer-workflow.md
   - ../methods/generative-world-models.md
   - ./paper-real2worlds2real.md
+  - ./article-paxton-is-robot-learning-over.md
   - ../../roadmap/depth-real2sim.md
 ---
 
@@ -87,6 +88,7 @@ flowchart TD
 - [Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)：给仿真、辨识和真机验收划分职责。
 - [生成式世界模型](../methods/generative-world-models.md)：区分视觉生成与可干预的动力学模型。
 - [Real2Worlds2Real](./paper-real2worlds2real.md)：把真实视频转成仿真场景并在限定操作任务评价，供对照。
+- [Chris Paxton：机器人学习走到头了吗？](./article-paxton-is-robot-learning-over.md)：直接回应本文「最后一项研究议程」判断，补全数据、传感、硬件与高成功率评测瓶颈。
 - [Real2Sim 纵深路线 Stage 5](../../roadmap/depth-real2sim.md)：像素模型与物理孪生的选型。
 
 ## 参考来源

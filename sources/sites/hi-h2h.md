@@ -5,8 +5,8 @@
 - **项目：** Hi-H2H — Human Motion Mid-Training for Data-Efficient Humanoid Learning
 - **类型：** site
 - **地址：** <https://hi-h2h.github.io/>
-- **论文：** <https://arxiv.org/abs/2612.40758v1>；[论文归档](../papers/hi_h2h_arxiv_2612_40758.md)
-- **核对日期：** 2026-12-27
+- **论文：** <https://arxiv.org/abs/2612.40758v2>；[论文归档](../papers/hi_h2h_arxiv_2612_40758.md)
+- **核对日期：** 2026-12-27；2026-12-31 再核读全部公开 HTML 文本，主页 PDF 入口已更新为 v2，未增加代码/权重/自采数据公开链接。
 - **核对范围：** 从论文首页 PDF 注释确认项目主页 URL；公开 HTML 的 overview、demos、data relevance、capture、mid-training、results、citation 和页尾。Web 查询入口失败，HTTPS GET 项目页成功；未逐帧观看视频。
 - **通读：** 已完成
 

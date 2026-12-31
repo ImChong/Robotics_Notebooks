@@ -3,13 +3,14 @@ type: entity
 project_id: drivesink
 arxiv: "2612.05634"
 status: complete
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [paper, whu, ustc, hku, shanghai-ai-lab, driving, mllm, inference, token-compression]
 summary: "DriveSink 在第4解码层将低分Token汇聚到BOS注意力汇流位置，同时独立按视角保留高价值多样Token；DriveMM在10%名义视觉Token保留率下STSBench42.43对42.53，NuInstruct预填充吞吐3.19倍，不是端到端安全或时延保证。"
 original: ../../sources/papers/drivesink-arxiv-2612-05634.md
 sources:
   - ../../sources/papers/drivesink-arxiv-2612-05634.md
 related:
+  - ./xeevision-1-9b.md
   - ../methods/ai-model-compression.md
   - ../methods/ai-model-serving-inference.md
   - ../methods/ai-benchmark-evaluation.md
@@ -113,6 +114,8 @@ DriveSink 用共享评分分离显著多样性选择和低分视觉上下文补�
 - 未取得正式可运行代码之前，不把论文宣称当作独立复现。
 
 ## 关联页面
+
+- [XeeVision-1-9B](./xeevision-1-9b.md) — 对照编码前预算分配与解码层压缩；不可直接比较 TTFT 与机器人闭环时延。
 
 - [AI 模型压缩](../methods/ai-model-compression.md)
 - [AI 模型推理与服务](../methods/ai-model-serving-inference.md)

@@ -235,6 +235,7 @@ flowchart LR
 - [Proxy2Policy](../wiki/entities/paper-proxy2policy.md) — 把交互物理与渲染外观拆给两份代理场景，合成训练数据。
 - [MirrorLife](../wiki/entities/mirrorlife.md) — 人工制作家庭 UE 交互原型与独立资产/动作回放；区分静态网格、局部物理回归及未发布的训练闭环。
 - [Query：机器人仿真场景生成有哪些路线？如何验收物理可用性与防泄漏切分](../wiki/queries/robot-simulation-scene-generation-routes.md) — 从单景重建到多场景生成的物理可碰撞验收与切分边界
+- [ActMirror](../wiki/entities/paper-actmirror.md) — 手物联合拟合、独立 Episode 读回与资产编辑；物性和机器人抓法需另配置。
 - [Agentic Real2Sim（VLM Agent 编排的物理 Real2Sim）](../wiki/entities/paper-agentic-real2sim.md) — episode 孪生 + 可换 VLM 后端 + 确定性工具解耦
 - [SimFoundry](../wiki/entities/paper-simfoundry-real2sim-scene-generation.md) — 场景孪生 + 三类数字表亲的完整增扩管线
 - [SceneAgent](../wiki/entities/paper-sceneagent-real2sim-capture-physics.md) — 3DGS/摄影测量/LiDAR → 预测物理 USD + **digital sisters** + demonstration factory（Harvard；代码待发布）
