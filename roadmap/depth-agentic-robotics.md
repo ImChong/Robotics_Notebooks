@@ -86,6 +86,7 @@ flowchart LR
 - [LLM OS（Karpathy）](../wiki/concepts/llm-os-karpathy.md) — 理解大模型作为协调上下文、工具与持久存储的核心过程隐喻（及其向物理世界迁移的限制）。
 - [具身大模型分类学选型闭环](../wiki/queries/embodied-fm-taxonomy-loop.md) 与 [五大具身模型分类：VLM、VLN、VLA、VLX 与世界模型](../wiki/comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md) — 建立被 Harness 调度的下游底层模型家族地图。
 - [Agentic Robot 这一年（2026 工程复盘）](../wiki/entities/article-yusen-agentic-robot-evolution.md) — 工程视角复盘慢推理、常规决策、技能执行与故障恢复的职责切分（非新算法/基准发布）。
+- [Chris Paxton：机器人学习走到头了吗？](../wiki/entities/article-paxton-is-robot-learning-over.md) — 对“前沿通用大模型吃掉基础抓放”的一线部署校准：拆解 API 化趋势与 RL、训练效率、传感数据、硬件、高成功率评测五大未解瓶颈（观点长文，已对照 Dyna-1 / Tinker / 本库论文归档核验）。
 
 ### 学完输出什么
 - 一份团队/目标任务的「S2–S1–S0 分层与四域缺口表」，明确当前卡点到底在模型能力、技能词表、场景约束还是 Harness 调度。
