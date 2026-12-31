@@ -8,7 +8,7 @@ tags:
   - code-as-policy
   - apple
 status: complete
-updated: 2026-12-27
+updated: 2026-12-31
 original:
   - ../../sources/papers/apple_amp1_arxiv_2611_09892.md
 related:
@@ -126,6 +126,8 @@ Apple 的 RoboLab-120 实验同时变更了模型与 harness，报告 AMP1 + Gem
 - **任务覆盖：** 静态桌面操作的高成功率不能外推出复杂动态操作、非刚体接触或开放世界安全部署。
 
 ## 关联页面
+
+- [ReTrace：跨阶段失败归因](../entities/paper-retrace-failure-attribution.md)：以限量待测缓冲保留有效修正方向并调节幅度，将真机跨阶段失败沉淀为可复用技能（无官方源码）。
 
 - [RUA-Forget](../entities/paper-rua-forget.md)：动作中监控失抓状态并选择性清除过时记忆。
 

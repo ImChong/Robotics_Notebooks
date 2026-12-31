@@ -292,6 +292,7 @@ flowchart LR
 - [CMU 11-768 Assignment 2](../wiki/entities/cmu-11768-assignment-2-evaluation.md) — 用独立标签、oracle/NOP/反例和输入扰动定位验证器盲区，迁移至仿真终态与过程核验。
 
 **一、独立验证与因果故障归因**
+- [ReTrace：跨阶段失败归因与渐进修正](../wiki/entities/paper-retrace-failure-attribution.md) — 无示范/无参数更新的双智能体回溯归因框架，以容量受限待测缓冲保留有效方向并调节修正幅度（Astra-low 倒球 0%→100%、插头 0%→80%，暂无官方源码）。
 - [Coding2Anything](../wiki/entities/paper-coding2anything.md) — 从七领域区分程序、执行器与验收；比较代码策略和在线 Agent 时固定接口、预算及留出条件。
 - [Coding-WAM](../wiki/entities/paper-coding-wam.md) — Agent 在粗粒度数字孪生先验证，再提供参考视频给 WAM；仿真7项比较 54.57→61.64%，真机闭环仍需适配，注意分钟级准备与实际推理等待。
 - [Elad Gil 的 2027 AI 展望](../wiki/entities/article-elad-gil-ai-10x-2027.md) — 观点补读：将能力进步与现场部署分开，用同任务对照检查多代理协作的净收益。

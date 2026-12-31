@@ -21,7 +21,7 @@ tags:
 status: complete
 original:
   - ../../sources/papers/harness_vla_arxiv_2607_08448_full_reading_2026_11_15.md
-updated: 2026-12-14
+updated: 2026-12-31
 arxiv: "2607.08448"
 code: https://github.com/RLinf/RPent
 related:
@@ -224,6 +224,8 @@ sequenceDiagram
 - **工程风险：** 依赖LLM端点、仿真资产与权重；2026-11-15已列出的RoboCasa/Franka支持与论文v3是不同发布时点。README的后续Astra/记忆批次成绩不能替换论文82.4%后仍声称同一协议。
 
 ## 关联页面
+
+- [ReTrace：跨阶段失败归因](./paper-retrace-failure-attribution.md) — Table 2 直接以 Harness VLA 为真机学习效率对照基线，验证限量待测缓冲与幅度细化在跨阶段依赖任务上的收益。
 
 - [Lento 1.0](./paper-lento-1.md)：复用 RPent 运行时的独立技术报告，不是 Harness VLA 的新论文版本。
 
