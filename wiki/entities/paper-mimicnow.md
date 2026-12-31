@@ -5,12 +5,13 @@ arxiv: "2612.39768"
 title: "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula"
 tags: [paper, humanoid, motion-tracking, whole-body-control, world-model, reinforcement-learning, sim2real, unitree-g1, berkeley, uchicago]
 status: complete
-updated: 2026-12-30
+updated: 2026-12-31
 project: https://mimicnow.github.io/
 code: https://github.com/wangyenjen/MimicNow
 weights: https://github.com/wangyenjen/MimicNow/tree/5b88138e0ceebb16f29b692da0d216090c216c86/checkpoints
 summary: "MimicNow 用可微世界模型全库筛查、物理仿真 Thompson sampling、续接重置及几何可靠区软屏障，在单 RTX 5090 的 900 秒训练预算内清除 BONES-SEED 训练库 129,514 片段的仿真尾部失败；精确子集数字索引及10种子EMA权重现已公开；真机仅示范部分动作。"
 related:
+  - ./paper-flashmimic.md
   - ./paper-supermimic.md
   - ./bones-seed.md
   - ./blinkmimic.md
@@ -188,6 +189,8 @@ sequenceDiagram
 - [官方浏览器演示](https://mimicnow.github.io/#demo) 为 MuJoCo 互动，不能作为真机闭环验证，也非完整训练集评测。
 
 ## 关联页面
+
+- [FlashMimic](./paper-flashmimic.md) — FlashMimic：无模型离策略、四通道价值与低漂移；不同库、GPU、Strict 阈值和真机协议分开。
 
 - [SuperMimic](./paper-supermimic.md)：共享可微世界模型和长尾对照。
 - [BONES-SEED](./bones-seed.md)：数据许可证与训练参考动作。
