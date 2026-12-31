@@ -36,6 +36,7 @@ updated: 2026-04-23
 |---------|-----------|
 | 想查 ICRA / IROS / CoRL / RSS 等发表渠道与官方投稿入口 | [机器人顶会顶刊发表渠道对比](../../wiki/comparisons/robotics-research-venues.md) |
 | 想看 locomotion RL 论文 | [Locomotion RL](locomotion-rl.md) |
+| 想逐项查机器人抓取、规划控制、视觉、强化学习与 VLA 的八章原始资料 | [机器人抓取与操作学习：八章一手资料索引](robot-grasp-learning-course-primary-reading.md) |
 | 想看模仿学习论文 | [Imitation Learning](imitation-learning.md) |
 | 想看 WBC / TSID / whole-body 论文 | [Whole-Body Control](whole-body-control.md) |
 | 想看 sim2real 论文 | [Sim2Real（概念总览）](../../wiki/concepts/sim2real.md) |
