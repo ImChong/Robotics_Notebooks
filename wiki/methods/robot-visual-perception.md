@@ -2,13 +2,14 @@
 type: method
 tags: [vision, robotics, perception]
 status: complete
-updated: 2026-12-29
+updated: 2026-12-31
 summary: "把视觉观测转换为机器人可使用的对象、空间或场景信息。"
 sources:
   - ../../sources/sites/methods-primary-robot-visual-perception-2026-11-26.md
 original:
   - ../../sources/sites/methods-primary-robot-visual-perception-2026-11-26.md
 related:
+  - ../entities/xeevision-1-9b.md
   - ../entities/openhd.md
   - ../entities/paper-uspace.md
   - ../entities/paper-wildtrack3d.md
@@ -67,6 +68,8 @@ flowchart LR
 单帧高置信检测不构成距离、法向或姿态可靠性。对运动物体，使用当前 TF 配准旧图像会引入随速度增加的误差。
 
 ## 关联页面
+
+- [XeeVision-1-9B](../entities/xeevision-1-9b.md) — 编码前时空非均匀采样，当前仅模型卡和演示，需把观测时效与漏检纳入验收。
 
 - [WildTrack3D](../entities/paper-wildtrack3d.md)：跨帧身份与几何记忆解耦，估计三维有向包围盒；不等同物体表面重建或真机操作成功。
 

@@ -171,6 +171,8 @@ flowchart LR
 - 统计自己视觉栈的 token 预算：视角数 × patch 数 × 历史帧数，算出注意力部分的理论开销
 
 ### 推荐读什么
+
+- [XeeVision-1-9B](../wiki/entities/xeevision-1-9b.md) — 编码前自适应时空 token 分配，与后层压缩区分，模型权重和推理实现尚待发布。
 - [视觉骨干](../wiki/concepts/vision-backbones.md) · [Vision Transformer](../wiki/concepts/vision-transformer.md) · [CNN vs ViT 骨干选型](../wiki/comparisons/cnn-vs-vit-backbones.md)
 - [策略的视觉表征](../wiki/concepts/visual-representation-for-policy.md) — 端到端 / 冻结骨干 / 机器人专用表征三条路径的取舍
 - [RAEv2：改进表征自编码器基线](../wiki/entities/paper-raev2-improved-representation-autoencoders.md) — Stage2 的冻结视觉 backbone → 生成 latent：末 K 层聚合 + REPA 与低开销 guidance；RECON 仅验证导航未来帧，不是闭环策略。
