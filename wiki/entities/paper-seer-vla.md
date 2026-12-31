@@ -5,7 +5,7 @@ arxiv: "2607.11498"
 project: https://davian-robotics.github.io/pointmap/
 tags: [paper, vla, manipulation, kaist]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-31
 related:
   - ../tasks/manipulation.md
   - ../concepts/vision-language-feature-fusion.md
@@ -98,6 +98,8 @@ flowchart TD
 4. 项目页尚无官方代码、权重及数据链接，复现与部署耗时仍需自行验证。
 
 ## 关联页面
+
+- [PointmapVLA](paper-pointmapvla.md)：后续将机器人基座系点图引入大规模预训练、空间 VQA 与连续动作联合监督，应区分两个论文的表示和训练阶段。
 
 - [视觉–语言–动作模型](../methods/vla.md) — 延伸阅读，理解视觉与语言条件化策略。
 - [机器人操作](../tasks/manipulation.md)
