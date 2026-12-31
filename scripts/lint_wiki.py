@@ -268,6 +268,8 @@ MISSING_CONCEPT_STOPWORDS: set[str] = {
     # scan / Scan 分别用作 CLI 子命令、ROS 话题、技能名和流式处理原语。
     # 小写归并把不同含义计成同一概念。
     "scan",
+    # verify / Verify 用于不同工具的子命令、感知技能和验收步骤，具体含义由各页定义。
+    "verify",
     # v1：命中处均为 arXiv 版本号（「截至某日仍为 **v1**」「本页依据 **v1**」），是论文
     # 元数据的版本标记，非机器人概念/方法/形式化；与 arxiv / venue 同类出版元数据停用词。
     "v1",

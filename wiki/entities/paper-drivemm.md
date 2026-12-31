@@ -120,6 +120,7 @@ DriveMM 是自动驾驶 MLLM 多数据集统一训练和驾驶场景理解的候
 - [机器人视觉感知](../methods/robot-visual-perception.md)
 - [NuInstruct](./paper-nuinstruct.md)：驾驶问答训练数据之一。
 - [具身模型测评纵深](../../roadmap/depth-embodied-eval.md)：Stage 1。
+- 将多视角驾驶问答纳入认知层评测，再单独选择策略执行协议。[具身评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)
 
 ## 参考来源
 

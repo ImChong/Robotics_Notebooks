@@ -132,6 +132,7 @@ TouchOrPose 的主要价值是给视觉力觉伪标签补充可审计的对照�
 ## 关联页面
 
 - [AI 模型与智能体基准评测](../methods/ai-benchmark-evaluation.md)：预先登记检验及配对统计。
+- 将配对力排序作为感知证据，与操作任务成功率分别验收。[具身评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)
 - [机器人传感器集成](../methods/robot-sensor-integration.md)：独立测量、同步与误差预算。
 - [触觉感知](../concepts/tactile-sensing.md)与[视触融合](../concepts/visuo-tactile-fusion.md)：区分实际传感和视觉补全。
 - [TouchAnything / EgoTouch](./paper-sa-2605-13083-touchanything-a-dataset-and-framework-for-bimanu.md)：被审计的模型与数据。

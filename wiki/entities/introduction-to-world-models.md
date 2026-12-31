@@ -124,6 +124,7 @@ flowchart TD
 ## 关联页面
 
 - [生成式世界模型](../methods/generative-world-models.md)：按生成与决策接口看架构和训练循环。
+- 从视频预测保真度到策略任务成功率，按验收目标选择对应基准。[具身评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)
 - [机器人仿真环境集成](../methods/robot-simulation-integration.md)：区分物理执行系统与学习式环境代理，建立独立闭环验收环境。
 
 ## 参考来源

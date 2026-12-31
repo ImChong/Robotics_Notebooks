@@ -52,7 +52,7 @@ original:
 |------|----------|----------|
 | VLM | Vision-Language Model | System 2：GPT Astra 远程推理与 tool call |
 | VLA | Vision-Language-Action | 传统 System 1 学习式策略；本文主张可省略 |
-| Real2Sim | Real to Simulation | 自采数据 → Isaac Sim 数字孪生 |
+| Real2Sim | Real to Simulation | 从自采数据构建场景级数字孪生 |
 | SLAM | Simultaneous Localization and Mapping | LiDAR 几何 + 与仿真 ICP 对齐 |
 | ICP | Iterative Closest Point | G1 定位：SLAM 图与重建仿真配准 |
 | AMO | Adaptive Motion Optimization | 预训练 upper-body-aware 低层全身控制 |
@@ -87,7 +87,7 @@ flowchart TB
   end
   subgraph r2s["Step 2 · Real2Sim"]
     AG[Astra Real2Sim agent]
-    IS[Isaac Sim 数字孪生]
+    TWIN[场景级数字孪生]
   end
   subgraph task["Step 3 · Task"]
     VLM[GPT Astra 规划]
@@ -95,8 +95,8 @@ flowchart TB
     FB[执行反馈 / retry]
   end
   IP --> WP --> MEM
-  MEM --> AG --> IS
-  IS --> VLM
+  MEM --> AG --> TWIN
+  TWIN --> VLM
   VLM --> SK --> FB
   FB --> VLM
   SK --> G1[Unitree G1 + AMO]
@@ -107,7 +107,7 @@ flowchart TB
 ### 三阶段管线
 
 1. **Explore：** 角色设定 + 自然语言探索指令；采集多模态轨迹（含 **人形视角** 路点与观测），物体离开视场后仍可召回。
-2. **Real2Sim：** Astra agent 用 **自采 SLAM 几何**（非仅外观估尺寸）+ ego 视图 + 关节 + 路点，在 Isaac Sim 建孪生；项目页提供 LiDAR vs 仿真 **可比对 3D**。
+2. **Real2Sim。** Astra agent 用自采 SLAM 几何、第一视角视频、关节状态和路点构建孪生。早期项目页称在 Isaac Sim 中建孪生，并提供与 LiDAR 观测的 3D 对照。正式论文第 III-B 节列出 Isaac Lab、Blender 和 MuJoCo，公开 SIM 入口使用 MuJoCo。
 3. **Task：** 自然语言日常指令（如整理厨房）；VLM 用空间上下文选 **skill + target**，无 action-level 脚本。
 
 ### 技能库（可扩展）

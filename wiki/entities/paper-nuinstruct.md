@@ -110,6 +110,7 @@ NuInstruct 建立多视角驾驶认知评测任务链，BEV 注入提供空间�
 - [目标检测](../methods/object-detection.md)
 - [DriveMM](./paper-drivemm.md)：同为自动驾驶 MLLM，使用 NuInstruct 并增强、重标准化其 QA。
 - [具身模型测评纵深](../../roadmap/depth-embodied-eval.md)：Stage 1 认知层，不替代闭环。
+- 按认知层拆分感知、预测、风险与规划解释的问答指标。[具身评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)
 
 ## 参考来源
 

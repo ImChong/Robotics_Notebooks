@@ -20,7 +20,7 @@ tags:
   - style3d
 status: complete
 original: ../../sources/papers/agentic_real2sim_arxiv_2607_19190.md
-updated: 2026-12-12
+updated: 2026-12-31
 arxiv: "2607.19190"
 related:
   - ./paper-spatial-coding-first-exam.md
@@ -227,7 +227,7 @@ README 的主要产物在 `sysid_inputs/manifest.yaml`、`objects/`、`physical_
 - [AgentSTAR](./paper-agenticstar.md) — 单目视频 agentic shape + pose track（GLB + 关节轨迹，非 episode twin）
 - [Video2DoorTraversal（论文实体）](./paper-video2door-traversal.md) — 同属 simulator-in-the-loop agent，单位是单门视频孪生再学穿门策略，不是 DROID episode twin
 - [BFM-Zero](./paper-bfm-zero.md) — 人形适配器运动上下文
-- [HomeBody](./paper-homebody.md) — 同属 VLM agent 做 Real2Sim 的谱系，但粒度不同：人形自采探索数据（SLAM 几何、关节、ego 视频）→ Astra agent 建 Isaac Sim 场景级孪生，供长程 loco-manipulation 任务，而非逐条 episode 回放
+- [HomeBody](./paper-homebody.md) — Astra 根据人形自采的 SLAM、关节状态和第一视角视频构建场景级孪生，服务长程移动操作。Agentic Real2Sim 以单条示范 episode 为重建单位。
 - [Manipulation](../tasks/manipulation.md) — 操作任务入口
 
 ## 参考来源
@@ -235,6 +235,7 @@ README 的主要产物在 `sysid_inputs/manifest.yaml`、`objects/`、`physical_
 - [Agentic Real2Sim 论文摘录](../../sources/papers/agentic_real2sim_arxiv_2607_19190.md)
 - [Agentic Real2Sim 项目页归档](../../sources/sites/agentic-real2sim-github-io.md)
 - [Agentic Real2Sim 源码归档](../../sources/repos/agentic-real2sim.md)
+- [HomeBody 正式论文原文归档](../../sources/papers/homebody_arxiv_2612_36163.md) — 核对场景级孪生的输入与用途。
 
 ## 推荐继续阅读
 
