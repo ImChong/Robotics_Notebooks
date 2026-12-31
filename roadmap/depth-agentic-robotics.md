@@ -134,6 +134,7 @@ flowchart LR
 - [智能体规划反馈循环 vs 确定性工作流 vs 机器人执行框架](../wiki/comparisons/agent-planning-feedback-vs-deterministic-workflow.md) — 划清静态工作流、受限 FSM 重规划与独立机器人执行框架的选型边界。
 - [Agent Skill 封装 vs MCP 工具契约 vs CLI/SDK 调用接口](../wiki/comparisons/agent-skill-packaging-vs-mcp-cli-tool-interfaces.md) — 对比三类主流扩展接口在上下文开销、跨客户端契约与同机执行中的取舍。
 - [PromptHub](../wiki/entities/prompthub.md) — 数字侧辅助工具：统一管理、版本化并分发工程 Agent 的 Prompt 与 Skill，先验收实际执行接口，不承担机器人控制。
+- [Lauren Tan Coding Agent 信任金字塔与软件交付](../wiki/concepts/agentic-coding-trust-pyramid.md) — 数字侧任务隔离、独立行为核验、确定性门禁与权限控制；七个公开组件不等于完整 Grok Bot 生产配置，用于离线工程迭代而非物理实时环。
 - [Claude Code Best Practice](../wiki/entities/claude-code-best-practice.md) — 数字侧 Command/Subagent/Skill 编排案例；用独立评审、结构化产物和最小授权理解 Harness 设计，不承担物理实时控制。
 - [MiniMax Code（含 Bunny 协调器）](../wiki/entities/paper-minimax-code.md) — 数字侧效率导向 Harness 案例（arXiv:2612.13801）：以工具按需加载、90/10 主从配模与异步软压缩衡量 token 与注意力效率，不承担物理实时控制。
 - [Grape：AI Native DevOps](../wiki/entities/grape-devops.md) — 数字侧对照：需求、A2A 角色交接、持久化事件、QA 和人工发布门槛，不承担机器人控制。
