@@ -6,7 +6,7 @@ tags:
   - manipulation
   - imitation-learning
 status: complete
-updated: 2026-12-12
+updated: 2026-12-31
 arxiv: "2611.06184"
 project: https://bingaochen.github.io/Astra-on-RoboMME/
 code: https://github.com/bingaochen/Astra-on-RoboMME
@@ -108,6 +108,8 @@ sequenceDiagram
 §4 只评估完整系统，不能据此隔离历史、规划器和监控器的因果贡献。StopCube 与 InsertPeg 各 9/50。
 
 ## 关联页面
+
+- [WoRV-0](paper-worv-0.md)：9B VLM 在约16k RoboMME 演示训练后以文本记忆和 Adaptive Keypose 达93.1%，与 Astra 零样本非同数据预算。
 
 - [imitation-learning](../methods/imitation-learning.md)
 - [manipulation](../tasks/manipulation.md)

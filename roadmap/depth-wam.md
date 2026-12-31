@@ -314,6 +314,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [MixWorld](../wiki/entities/paper-mixworld.md) — 在既有 VLA 动作候选上用虚实联合训练的独立世界模型做 Best-of-N，属于筛选职责而非联合动作生成。
+
 - [SwiftRTC](../wiki/entities/paper-swiftrtc.md) — 保留 RTC 引导更新，冻结与动作无关的上下文梯度并重叠计算；分开验收端到端时延、动作失效和物理控制节拍。
 
 - [Spec-WAM](../wiki/entities/paper-spec-wam.md) — 提前生成后用当期反馈核验，将块间复用和块内去噪加速分开。
