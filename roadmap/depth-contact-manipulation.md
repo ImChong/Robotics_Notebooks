@@ -139,6 +139,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [HandCrafter](../wiki/entities/paper-handcrafter.md) — 遮挡下的单目手姿合成多视角先验，评测包含漏检；大幅 egocentric 相机运动与机器人重定向需另验。
 - [hoi-world](../wiki/entities/paper-hoi-world.md)：视频与显式4D点云联合生成，手部几何恢复与物理接触控制分开。
 - [Imitation Learning](../wiki/methods/imitation-learning.md)
 - [Behavior Cloning](../wiki/methods/behavior-cloning.md)
@@ -189,6 +190,8 @@ flowchart LR
 **研究对照**　对同一组插装起点与传感延迟，比较仅视觉和视觉加力反馈的成功率及峰值力，保留超限中止的回合。
 
 ### 推荐读什么
+
+- [SoftSkill](../wiki/entities/paper-softskill.md)：柔性手离散原语与分阶段真机在线RL，核对环境适配和未见物体的协议。
 
 - [TouchOrPose](../wiki/entities/paper-touchorpose.md) — 同估计姿态、不同压力帧对与独立动捕审计，区分视觉力觉捷径、排序增益与实际接触力测量。
 

@@ -11,7 +11,7 @@ tags:
   - stanford
   - tsinghua
 status: complete
-updated: 2026-12-12
+updated: 2026-12-31
 arxiv: "2510.10125"
 related:
   - ../methods/generative-world-models.md
@@ -216,6 +216,8 @@ sequenceDiagram
 | **主卖点** | VLA 闭环评估 + 合成 SFT | 前向/逆向统一 + 跨具身 | 1-step 速度 + 搜索 | 自一致防漂移 + 早停评估 |
 
 ## 关联页面
+
+- [MixWorld](paper-mixworld.md)：保持 Ctrl-World 动作条件接口，加入仿真失抓/重试轨迹联合训练，比较预测与真机策略排序，并做 Best-of-N 筛选。
 
 - [VLA（Vision-Language-Action）](../methods/vla.md) — policy-in-the-loop 将预测观测返回 VLA，再用合成轨迹微调；评测与 SFT 两种用途应分别报告。
 

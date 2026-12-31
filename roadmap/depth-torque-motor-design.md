@@ -88,6 +88,7 @@ flowchart LR
 
 ### 推荐读什么
 - [Actuator 102 · 01：负载与质量螺旋](../wiki/overview/humanoid-actuator-102-load-and-mass-spiral.md) 与 [Actuator 102 · 03：减速与反射惯量](../wiki/overview/humanoid-actuator-102-gear-reflected-inertia.md)
+- [关节反驱性与准直驱透明性](../wiki/concepts/joint-backdrivability.md) — 区分反驱性、背隙与柔顺，核算摩擦反射、双向效率 $\eta_{\text{bwd}}\approx 2-1/\eta_{\text{fwd}}$ 与无自锁持续铜损代价（含 QDD/3K/谐波/RV 对比与勘误）
 - [Actuator 102 · 07：决策矩阵与三大物种](../wiki/overview/humanoid-actuator-102-decision-species.md) 与 [Actuator 102 · 06：工业执行器陷阱](../wiki/overview/humanoid-actuator-102-industrial-actuator-trap.md)
 - [Actuator 102 · 02：旋转-直线分离架构](../wiki/overview/humanoid-actuator-102-split-architecture.md) 与 [人形腿部行星滚柱丝杠直线驱动（PRS 路线）](../wiki/concepts/planetary-roller-screw-humanoid-leg-actuation.md)
 - [Humanoid Hardware 101 · 04：集成执行器](../wiki/overview/humanoid-hardware-101-integrated-actuators.md)

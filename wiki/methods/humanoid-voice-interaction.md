@@ -2,7 +2,7 @@
 type: method
 tags: [speech, hri, humanoid, asr, tts, llm, vln, interaction]
 status: complete
-updated: 2026-12-28
+updated: 2026-12-31
 related:
   - ../entities/paper-amphionlive.md
   - ../entities/article-shao-full-duplex-2027.md
@@ -148,6 +148,8 @@ flowchart LR
 - 隐私：云 ASR 上传音频需合规。
 
 ## 关联页面
+
+- [Clank Bot](../entities/clank-bot.md)：桌面本地 ASR、文本工具路由及 RP2040 双舵机控制，硬件原型尚在建。
 
 - [AmphionLive：80 ms 全双工前端与后台异步委派；语音时钟并非物理制动时延](../entities/paper-amphionlive.md)
 

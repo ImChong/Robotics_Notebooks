@@ -49,6 +49,21 @@
 
 最小示例运行 `uv run examples/00_getting_started/00_hello_world.py`。擦拭示例运行 `uv run --extra superdex python examples/08_demos/wipe_the_bar/wipe_the_bar.py`，其 README 指明 Python 3.12 与 GPU。此处为静态源码阅读，并未在本次 ingest 中运行或复现。
 
+## 后续源码核查（2026-12-31）
+
+官方论文未再修订，仍为 arXiv v2。仓库最新已核对提交为 [`c418751a39d524c67cb117af9ba20bb1f27c5efb`](https://github.com/robosimstudio/robosimstudio/tree/c418751a39d524c67cb117af9ba20bb1f27c5efb)，日期 2026-12-08；[`robosimstudio/_version.py`](https://github.com/robosimstudio/robosimstudio/blob/c418751a39d524c67cb117af9ba20bb1f27c5efb/robosimstudio/_version.py) 版本为 0.1.0。README 最新标题图标注二十项并行场景展示，不能与论文 18 个仿真示例直接等同。README 标记 2026-11-13 在 CoRL 2026 Late Breaking Results 展示并成为 PhysWM Workshop Best Paper Finalist；这是作者公告，不是论文正式主会录用证据。
+
+| 新增核查入口 | 实际行为 |
+|---|---|
+| [`robosimstudio/specs/run.py`](https://github.com/robosimstudio/robosimstudio/blob/c418751a39d524c67cb117af9ba20bb1f27c5efb/robosimstudio/specs/run.py)、[`scripts/bench_run.py`](https://github.com/robosimstudio/robosimstudio/blob/c418751a39d524c67cb117af9ba20bb1f27c5efb/scripts/bench_run.py) | 默认 free clock，单环境图策略计算时仿真可继续推进；lockstep 只在图策略发出模拟请求、等待控制步或结束时推进，减少主机推理耗时对仿真步数的扰动。多世界 barrier 自身采用 lockstep。 |
+| [`robosimstudio/record/recorder.py`](https://github.com/robosimstudio/robosimstudio/blob/c418751a39d524c67cb117af9ba20bb1f27c5efb/robosimstudio/record/recorder.py) | `begin` 先记录复位后的状态点，并注册步观察器；`_record_capture` 从 `last_context` 和共享 host snapshot 记录控制步，不另步进仿真。Graph blocking tool 内部控制步也可被记录。 |
+| [`robosimstudio/record/store.py`](https://github.com/robosimstudio/robosimstudio/blob/c418751a39d524c67cb117af9ba20bb1f27c5efb/robosimstudio/record/store.py) | 原生 episode 存储包含 `steps.npz`、`capture.npz`（原始逐控制步状态）、`contacts.jsonl`（有接触对/冲量/distance 的带 step 记录）、`privileged.npz`（仿真真值）等。训练格式在转换层处理，禁止将 privileged 真值误作策略观测。 |
+| [`tests/test_fix_core_record_handles.py`](https://github.com/robosimstudio/robosimstudio/blob/c418751a39d524c67cb117af9ba20bb1f27c5efb/tests/test_fix_core_record_handles.py) | 12 月 8 日针对复位步新增回归：构造含接触对的 mock env，记录 step 0 和 1，期望接触列表仅保留 1，状态列表保持两帧。 |
+
+工程注意：reset 到首控制步尚未执行碰撞求解，旧缓冲区可能来自上一 episode 或 warm-up。此次补丁将 `_record_capture` 接触分支额外限制为 `int(env.step_count) > 0`，不删除 step 0 的状态帧；仅正步数且存在接触对时附加记录。缺失 step 0 的接触数据不代表物体必然没有接触。旧数据复查应按 episode、step、版本号定位，不能把 `contacts.jsonl` 逐行当成稠密时序标签。
+
+安装与入门仍以 [`examples/install.md`](https://github.com/robosimstudio/robosimstudio/blob/c418751a39d524c67cb117af9ba20bb1f27c5efb/examples/install.md) 与 [擦拭示例 README](https://github.com/robosimstudio/robosimstudio/blob/c418751a39d524c67cb117af9ba20bb1f27c5efb/examples/08_demos/wipe_the_bar/README.md) 为准：基础示例支持 CPU，SuperDex 海绵擦拭仍需要 GPU 与 Python 3.12。上述为固定版本源码、文档及回归测试的核读；另从源码 AST 提取未经改写的 `_record_capture`，用合成接触视图验证 step 0、1、2 的稠密状态点与稀疏接触记录（四个断言：只保留 step 1 接触行，状态步为 [0,1,2]，两个 shape ID 按预期读回）。未重跑 GPU 仿真、真机或完整上游测试。
+
 ## 对 wiki 的映射
 
 - RoboSimStudio 工具页：[wiki/entities/robosimstudio.md](../../wiki/entities/robosimstudio.md)

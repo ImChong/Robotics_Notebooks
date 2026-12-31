@@ -4,8 +4,9 @@ project_id: physical-rsi-research-map
 papers: ["2610.18842"]
 tags: [physical-ai, recursive-self-improvement, embodied-ai, research-map, literature-review, evaluation, safety, harness]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-31
 related:
+  - ./paper-physical-ai-rsi-survey.md
   - ./physical-rsi.md
   - ./robodojo.md
   - ./paper-compounding-physical-rsi.md
@@ -118,6 +119,8 @@ flowchart TD
 - 需要判断单项方法是否真正实现递归改进时，应回到原论文检查物理反馈、更新保留与继承、验证器独立性、跨任务评估和资源预算等证据。
 
 ## 关联页面
+
+- [Physical2RSI 综述（2610.29677）](./paper-physical-ai-rsi-survey.md) — 另一篇综述，提出 R1/R2 同父代冻结修复知识与匹配学习器对照，补充本地图 L0–L5 证据层级。并非本地图对应的 2610.18842。
 
 - [Physical RSI 1.0（HKU MMLab × Kinetix AI）](./physical-rsi.md) — 同名但不同项目的具体系统。
 - [RoboDojo](./robodojo.md) — 项目地图中的机器人操作评测基准。

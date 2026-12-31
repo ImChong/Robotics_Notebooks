@@ -2,7 +2,7 @@
 type: comparison
 tags: [fde, embodied-ai, robotics-deployment, systems-integration, raas, maas, industrial-robotics]
 status: complete
-updated: 2026-11-19
+updated: 2026-12-31
 summary: "对比本体厂商现场交付、具身模型 API/MaaS、第三方集成及 RaaS；以现场验收闭环与可复用资产辨别 FDE 规模化，而非将 demo 当成交付。"
 sources:
   - ../../sources/blogs/wechat_embodied_ai_heart_robot_fde_delivery_20261119.md

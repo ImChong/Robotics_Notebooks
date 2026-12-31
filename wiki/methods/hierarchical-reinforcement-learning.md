@@ -6,7 +6,7 @@ tags:
   - hierarchical
   - long-horizon
 status: complete
-updated: 2026-12-25
+updated: 2026-12-31
 summary: "移动-抓取-放置等长流程任务的层次化 RL。"
 related:
   - ../overview/robot-control-paradigm-rl-intelligent-control.md
@@ -77,6 +77,8 @@ flowchart TD
 层间接口设计难；错误子目标导致下层无法完成。
 
 ## 关联页面
+
+- [SoftSkill](../entities/paper-softskill.md)：固定柔顺手原语，关键接触阶段独立真机 RL，其他阶段走冻结 VLA。
 
 - [Skill（机器人技能）](../concepts/skill.md) — 从启动条件、内部策略、终止规则和交接效果理解上层选择的行为单元。
 - [Reinforcement Learning](./reinforcement-learning.md)

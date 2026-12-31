@@ -2,7 +2,7 @@
 type: concept
 tags: [humanoid, joint, actuator, reducer, harmonic-drive, planetary-gear, roller-screw, selection, wechat]
 status: complete
-updated: 2026-12-30
+updated: 2026-12-31
 related:
   - ../overview/humanoid-actuator-102-decision-species.md
   - ../overview/humanoid-actuator-102-gear-reflected-inertia.md
@@ -179,6 +179,7 @@ flowchart TD
 - [人形并联关节运动学](./humanoid-parallel-joint-kinematics.md)
 - [关节力矩传感器选型](./joint-torque-sensor-selection.md)
 - [灵巧手关节传动与微型减速结构选型](./dexterous-hand-joint-transmission-selection.md) — 细化灵巧手与小关节的多级微型行星、微型谐波、丝杠+腱绳复合与力控架构耦合选型
+- [关节反驱性与准直驱透明性](./joint-backdrivability.md) — 细化反驱力矩、双向效率耦合、摩擦反射与自锁边界，含行星/3K/谐波/RV/摆线对比及国标/指标勘误
 - [机器人关节演进与部署瓶颈](../overview/robot-joint-evolution-and-deployment.md) — 补齐上下肢历史脉络、模型—硬件双向耦合、串联可靠性与产业链分工视角
 
 ## 参考来源
