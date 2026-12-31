@@ -82,6 +82,8 @@ flowchart LR
 
 **"我在哪"是一切导航的前提：2D/3D 激光、视觉与惯性各有一条成熟工具链。**
 
+**经典激光 SLAM 补课**： [自动驾驶与机器人中的 SLAM 技术八章一手资料索引](../references/papers/slam-autonomous-driving-robotics-course-primary-reading.md) 逐项覆盖惯导与预积分、2D/3D 扫描匹配、松紧耦合 LIO、地图切片和融合定位，可用作者配套源码定位实现。
+
 ### 前置知识
 - Stage 0 内容
 - 理解贝叶斯滤波 / 最小二乘的基本思想
