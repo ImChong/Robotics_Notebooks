@@ -1,7 +1,15 @@
 ---
 type: reference_page
+status: complete
 summary: "按主题整理机器人学（locomotion, manipulation, learning control）主线核心论文入口。"
-updated: 2026-04-23
+sources:
+  - https://arxiv.org/abs/1707.06347
+  - https://arxiv.org/abs/2102.02915
+  - ../../sources/papers/diffusion_policy_reading_arxiv_2303_04137.md
+  - ../../sources/papers/khatib_sentis_ijhr_2004_whole_body_dynamic_behavior.md
+  - ../../sources/papers/humanoid_hardware.md
+  - ../../sources/courses/shenlan-robot-grasping-manipulation-syllabus.md
+updated: 2026-12-31
 ---
 
 # 论文导航 / Papers
@@ -96,3 +104,8 @@ updated: 2026-04-23
 1. 让每个主题页更能回答“先看哪几篇”
 2. 和 wiki 主线对应得更显式
 3. 控制“论文入口”和“单篇深读”之间的边界
+
+## 参考来源与选读口径
+
+- 代表性原始入口：[PPO](https://arxiv.org/abs/1707.06347)、[机器人 RL 综述](https://arxiv.org/abs/2102.02915)、[Diffusion Policy 原文归档](../../sources/papers/diffusion_policy_reading_arxiv_2303_04137.md)、[全身动态行为原文归档](../../sources/papers/khatib_sentis_ijhr_2004_whole_body_dynamic_behavior.md)、[人形硬件来源归档](../../sources/papers/humanoid_hardware.md)、[敬巍课程官方公开课纲归档](../../sources/courses/shenlan-robot-grasping-manipulation-syllabus.md)。
+- 各专题索引分别保留具体来源和选读顺序；本导航完成仅表示来源入口和分类导航齐备，不意味着所列全部论文均已逐篇精读或完整课程已通读。
