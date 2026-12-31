@@ -139,6 +139,7 @@ flowchart LR
 - [Skydive Duo：冻结基座的可微潜空间桥接](../wiki/entities/paper-skydive-duo.md) — Skydive Duo 以低秩跨层残差桥接冻结语言与语音专家，四条独立历史共享权重实现全双工；同一方法探索冻结视频扩散与动作策略的离线潜变量耦合。
 - [Agent Tool-use Interface · 智能体工具调用接口](../wiki/methods/agent-tool-use-interface.md) — 外部工具调用契约与结果回传的通用抽象基础。
 - [Unity-MCP](../wiki/entities/unity-mcp-ivanmurzak.md)、[Godot-MCP](../wiki/entities/godot-mcp-ivanmurzak.md)、[MCP for Blender](../wiki/entities/mcp-for-blender.md) 与 [GamRef MCP](../wiki/entities/gamref-mcp.md) — 数字侧编辑器动作、观察验证与参考检索的分工；不承担物理实时控制。
+- [Ultralytics MCP](../wiki/entities/ultralytics-mcp.md) — 视觉研发的授权工具与后台任务回执案例；区分自动标注、模型验证、边缘推理和计费。
 - [NVIDIA Auto Ontology](../wiki/entities/nvidia-auto-ontology.md) — 可选的数字侧数据语义接口案例：把已审阅业务定义转换为可检索的 SQL 契约；适合借鉴机器人运维数据查询与证据验证，不负责实时控制或物理动作。
 - [ROSClaw：基于 OpenClaw 与 ROS 2 的智能体控制框架](../wiki/entities/paper-agentic-2603-26997.md) — 面向 ROS 2 的形式化四元组契约、动态能力发现、观测归一化、执行前安全包络与审计日志。
 - [RoboClaw：数据采集、策略训练与调度一体框架](../wiki/entities/paper-agentic-2603-11558.md) — 用纠缠动作对（EAP）打通自重置采集、π0.5 VLA 训练与长程闭环调度。
