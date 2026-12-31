@@ -4,10 +4,10 @@ project_id: spatial-intelligence-handbook
 title: "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges"
 tags: [paper, survey, spatial-intelligence, perception, world-models, embodied-ai, robotics, oxford, nus, ntu, rochester, cuhk, umac, stanford, imperial, monash, cambridge, ucla, harvard, microsoft, unitn, mit, uiuc, columbia, uw-madison]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-31
 arxiv: "2612.31362"
 project: https://spatial-agi.github.io/
-summary: "39 位作者的 662 页空间智能 handbook；以持续更新的世界中心表征衔接感知、推理、预测、行动，从几何认知史、表示与模型深入到具身、孪生等应用及评测开放问题。已核读 17 章 HTML 正文，非单一已复现模型。"
+summary: "38 位作者的 669 页空间智能 handbook（v2）；以持续更新的世界中心表征衔接感知、推理、预测、行动，从几何认知史、表示与模型深入到具身、孪生等应用及评测开放问题。已核读 17 章 HTML 正文，非单一已复现模型。"
 related:
   - ../methods/robot-visual-perception.md
   - ../methods/visual-3d-reconstruction.md
@@ -43,11 +43,21 @@ original:
 
 | 项目 | 内容 |
 |---|---|
-| 作者 | Shengqiong Wu、Yu Zhao、Tianjie Ju、Jundong Xu、Bobo Li 等 39 位 |
+| 作者 | Shengqiong Wu、Yu Zhao、Tianjie Ju、Jundong Xu、Bobo Li 等 38 位（v2） |
 | 机构 | 牛津大学、新加坡国立大学、南洋理工大学、罗切斯特大学、香港中文大学、澳门大学、斯坦福大学、帝国理工学院、蒙纳士大学、剑桥大学、加州大学洛杉矶分校、哈佛大学、微软研究院、特伦托大学、麻省理工学院、伊利诺伊大学厄巴纳-香槟分校、哥伦比亚大学、威斯康星大学麦迪逊分校、加州大学默塞德分校 |
-| 原文 | [arXiv v1](https://arxiv.org/abs/2612.31362v1)，2026-12-18，662 页、163 图、78 表 |
+| 原文 | [arXiv v2](https://arxiv.org/abs/2612.31362v2)，2026-12-25，669 页、163 图、78 表；[v1](https://arxiv.org/abs/2612.31362v1) 为662页 |
 | 官网 | [Read](https://spatial-agi.github.io/read/) · [Explore](https://spatial-agi.github.io/explore/) · [配套文献清单](https://github.com/spatial-agi/awesome-spatial-intelligence) |
 | 核对范围 | 已分九轮读完 arXiv v1 HTML：Preface、Part I–V 导言、Ch1–17 正文、表格/公式/图注、作者贡献。原图未逐幅查看、引用原文未逐篇复验。 |
+
+## 2026-12-31：v2 增量核读与中文清单
+
+v1 已完整核读；本次下载 v1/v2 完整 HTML，逐段归一化比较标题、正文、表格、公式、图注、贡献（排除引用链接文字、参考文献编号及脚本）。v1 3585 blocks、v2 3590 blocks，3546 相同，79 diff opcodes；核读变化块及23个新增文献条目（未逐篇读新引论文）。v2 作者38（v1 39）；HTML bibitem 3049（v1 3026），官网同步显示3049。原书仍五部17章，163图78表；不是另一个独立论文。
+
+- Ch2 增补物体/部件、属性、可供性、空间关系、物体及动作交互；世界模型广义是环境内部模型，狭义是学习状态演化的预测模型，状态可为像素、3D/4D、latent、符号/文本、程序/模拟器、其他人的信念。
+- Ch4/6 补语言模型指令/偏好/长推理和 Agent 发展，并更正 grounding 的单目标与零或多目标集合输出，补 VDLM、VISA、OpenVLHarness、3D-DRES 等；统一文本接口不等于任务特定头或不同 benchmark 条件完全等价。
+- Ch7 扩充工具中间证据、多模态记忆/检索与 world model 主动/按需想象，强调力、可供性与信念并非仅靠像素能验证。实体状态、可执行动作与观测验证仍须分开。
+- Ch16 新增可证伪假说“Physical laws can constrain the spatial state”：同模型有/无力和接触约束，改变质量、摩擦、支撑后比较 OOD 预测及规划；若更大无约束模型匹配即可否定假说。新增主动采集视角的 BeyondSight 示例；这些是未来实验议程，不是已完成的机器人验证。
+- [配套中文资源列表](https://github.com/spatial-agi/awesome-spatial-intelligence/blob/09913cadac69734e639e404d207554aae28498fd/README.zh-CN.md) 当前与英文均4591行、1470主要条目；英文旧版1466，新增4个 arXiv 条目及 HiSpace benchmark 行。列表不是逐篇论文阅读结论。
 
 ## 为什么重要
 
@@ -87,7 +97,7 @@ flowchart LR
 | IV Applications | 9 具身系统；10 XR 等虚拟现实；11 地理空间系统与数字孪生；12 生物医疗与自然科学；13 智能辅助；14 建筑、体育、文化遗产、海洋、零售等 |
 | V Futures | 15 可观测、充分、持久、真实预测、互动；16 研究与评测缺口、部署瓶颈与未来；17 总结 |
 
-已核读 Preface、Part I–V 导言、全书 Ch1–17 正文与作者贡献；详见[分章阅读记录](../../sources/papers/spatial-intelligence-handbook-arxiv-2612-31362.md)。全文阅读不代表每篇引用均已独立复验、每幅原图都视觉检查过。官网标称覆盖 3,031 文献、574 数据集与 benchmark、124 工具、104 里程碑；[策展目录固定版本](https://github.com/spatial-agi/awesome-spatial-intelligence/tree/c71e6e26bf7e1b0d8d4c6700785452384dd1f6b9) 的 README 解析所得是 1,466 条特定格式列表行，含跨章重复且表格条目另计，不能互换统计。
+已核读 Preface、Part I–V 导言、全书 Ch1–17 正文与作者贡献；详见[分章阅读记录](../../sources/papers/spatial-intelligence-handbook-arxiv-2612-31362.md)。全文阅读不代表每篇引用均已独立复验、每幅原图都视觉检查过。12月31日官网标称覆盖 3,049 文献、574 数据集与 benchmark、124 工具、104 里程碑；[策展目录固定版本](https://github.com/spatial-agi/awesome-spatial-intelligence/tree/09913cadac69734e639e404d207554aae28498fd) 的 README 解析所得是 1,470 条特定格式列表行，含跨章重复且表格条目另计，不能互换统计。
 
 ## 工程实践
 
@@ -176,7 +186,7 @@ Handbook 的实际价值是把分散的空间研究归入可检验的世界状�
 
 ## 局限与风险
 
-- 662 页为 PDF 页数，核读基于对应 arXiv v1 HTML 全文，含公式、表及图注；未逐幅检查独立原图、未逐篇通读引用论文，也没有复现实验。
+- v1 662 页已按 HTML 全文核读，v2 669 页采用完整 HTML 逐块差异核读，含变化的公式、表及图注；未逐幅检查独立原图、未逐篇通读引用论文，也没有复现实验。
 - 综述归纳异构基准、不同平台与指标，不是统一训练预算下排序；不把引文中作者报告当独立复现。
 - 文献清单不是可运行基础模型。资源代码、数据、权重需分别查许可证与版本。
 - 正确的地图不必然是可交互的世界状态；反馈滞后、动态遮挡、未知材质、传感噪声和动力学缺失都会限制安全部署。
@@ -196,6 +206,6 @@ Handbook 的实际价值是把分散的空间研究归入可检验的世界状�
 
 ## 推荐继续阅读
 
-- [完整原文](https://arxiv.org/html/2612.31362v1)
+- [完整原文 v2](https://arxiv.org/html/2612.31362v2) · [v1](https://arxiv.org/html/2612.31362v1)
 - [按章节阅读](https://spatial-agi.github.io/read/)
 - [文献与数据集探索器](https://spatial-agi.github.io/explore/)
