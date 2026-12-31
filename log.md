@@ -685,6 +685,11 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-31] ingest | sources/courses/robot-grasp-learning-outline-2026-12-31.md — 收录八章机器人抓取与操作学习目录的一手资料索引
+
+- 180 个编号末级知识点均匹配至少一个相关原始入口，136 个去重来源；阅读索引见 references/papers/robot-grasp-learning-course-primary-reading.md。
+- 已找到高度吻合的深蓝学院敬巍官方公开课纲，并与既有八章枢纽互链；课程原视频、讲义及具体课堂引用仍未取得；目录已核查，原课程通读未完成，保留草稿；来源入口核验非逐篇全文精读。
+
 ## [2026-12-31] ingest | sources/sites/mosmos-mossdive.md — 收录 Mossdive 纸飞机及实时交互配套接口
 
 - 核对官方 MosMos 产品正文、MOSS 发布线程十项演示说明、MOSS-Live 1.1 模型和接入指南；明确桌面核心未公开，不将仿真/游戏描述作真机验证。
