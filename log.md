@@ -685,6 +685,11 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-31] ingest | Physical2RSI：物理递归自改进证据与 R1/R2 两轮对照
+
+- 通读 arXiv:2610.29677v1 正文与附录，核对官方文献库，资源代码非机器人训练/部署。
+- 新建论文详情与三份来源归档，回链 SAIL 研究地图及 RSI Stage 0，区分行为、学习程序与递归因果证据。
+
 ## [2026-12-31] lint | 全量健康检查发现 15 条信息型预警，核对 HomeBody 来源、补齐评测和感知回链及页面结构，修正通用验证步骤的缺页误报
 
 ## [2026-12-31] ingest | sources/blogs/wechat_poisson_ratio_ai_cad_2026_roundup_2026-12-30.md — 收录泊松比《2026全球AI-CAD年终盘点！》二手综述并一手溯源通读 CADFlow (arXiv:2612.41332, MIT 已开源) 与 Parametric CAD Bench v3 (arXiv:2611.02659, Apache-2.0 已开源)，新建两篇独立论文实体页，更新 text-to-cad、pdf-engineering-drawing-pmi-ocr-vlm 与机器人建模数字孪生纵深路线
