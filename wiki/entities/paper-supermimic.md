@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, whole-body-control, motion-tracking, world-model, reinforcement-learning, sim2real, unitree-g1, berkeley]
 status: complete
-updated: 2026-12-24
+updated: 2026-12-31
 project_id: supermimic-humanoid-wbc-2026
 arxiv: "2610.28480"
 venue: "CoRL 2026 (Oral)"
@@ -12,6 +12,7 @@ original:
   - ../../sources/papers/supermimic_arxiv_2610_28480.md
 summary: "SuperMimic 将运动跟踪策略与一个从仿真器转移数据学习的可微世界模型联合训练，用短时想象 rollout 和解析梯度显著降低大规模人形全身控制的训练计算。"
 related:
+  - ./paper-flashmimic.md
   - ../concepts/bptt.md
   - ../methods/mbpo.md
   - ../methods/model-based-rl.md
@@ -239,6 +240,8 @@ sequenceDiagram
 - **两种规模不能混看。** 单卡 3 小时超过已发布 SONIC checkpoint 的归一化回报；零失败来自双卡 9.8 小时，仍在同一个 129,514 段评估运动库上。访谈另谈长尾再采样、全身与手部接触数据短缺，以及 Real2Sim 扩展，后两项不是本论文的新实证。
 
 ## 关联页面
+
+- [FlashMimic](./paper-flashmimic.md) — FlashMimic：直接刚体仿真复用经验的互补路线，注意相同物理、PD权限与预算归因。
 
 - [Certified SysId](paper-certified-sysid-humanoid.md) — 可微世界模型模仿训练中比较同一机器人CAD与实测动力学。
 
