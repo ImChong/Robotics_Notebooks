@@ -274,6 +274,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [WoRV-0](../wiki/entities/paper-worv-0.md) — 历史证据监督与可提前观察的 AK4，区分记忆推理和20/30Hz仿真执行；没有实时真机验证。
+
 - [GenericAgent](../wiki/entities/paper-genericagent.md) — 记忆索引、工作锚和历史压缩的通用 Agent 设计；不能把计算机任务成绩当作真机控制证据。
 
 - [Obs2Act](../wiki/entities/paper-obs2act.md)：逐子任务记录追溯上游策略和局部感知工具缺陷，三轮冻结验证。
