@@ -159,6 +159,7 @@ flowchart LR
 - [Centroidal NMPC + WBC 栈](../wiki/methods/centroidal-nmpc-wbc-stack.md) — 质心动力学 + 非线性 MPC，比凸 SRBD-MPC 更高保真的传统控制顶层
 - [磁场感知四足控制](../wiki/entities/paper-magnet-aware-legged-control.md) — 将姿态相关外力旋量同时纳入质心 MPC 和 WBC，对照完整物理仿真与 HIL 数值注入的证据边界。
 - [LQR / iLQR](../wiki/methods/lqr-ilqr.md)
+- [CBWBT](../wiki/entities/cbwbt-heuristic-whole-body-tracking.md) — 200 Hz 状态观测、50 Hz iLQR 滚动规划与接触规则；以 14 种本体仿真案例核对模型准确度、延迟和参考可行性。
 - [MPC vs RL](../wiki/comparisons/mpc-vs-rl.md)
 - [Query：MPC 求解器选型](../wiki/queries/mpc-solver-selection.md) 与 [Query：MPC 调参指南](../wiki/queries/mpc-tuning-guide.md)
 - [可捕获性约束的安全走廊足步规划](../wiki/entities/paper-capturability-footstep-mpc.md) — 针对狭窄动态走廊的双足安全足步规划，比较线性可达集 / MIP 与可捕获性感知 MPC 的算力与可行域权衡
