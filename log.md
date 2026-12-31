@@ -685,6 +685,8 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-31] ingest | sources/papers/pact_arxiv_2612_44993.md — 收录 PACT 接触与路径组合感知全身穿越；论文全文与项目页已核对，算法源码和权重未发布
+
 ## [2026-12-31] ingest | sources/sites/latent-space-programming.md — 收录 LSP 与权重空间编程对照
 
 - 通读作者 LSP 技术博客和原帖，核对官网仓库，明确其非模型推理实现；与已收录 MIT WSP 去重关联。
