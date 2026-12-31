@@ -12,3 +12,7 @@
 [Read](https://spatial-agi.github.io/read/) · [Explore Literature](https://spatial-agi.github.io/explore/literature/) · [Datasets](https://spatial-agi.github.io/explore/datasets/) · [Tools](https://spatial-agi.github.io/explore/tools/) · [完整定义 §2.2](https://spatial-agi.github.io/read/2.2/)。配套仓不是机器人算法训练代码。
 
 [论文阅读记录](../papers/spatial-intelligence-handbook-arxiv-2612-31362.md)。
+
+## 2026-12-31 官网复核
+
+当前官网显示38位研究者、19机构、3049文献（与 v2 HTML bibitem 一致），其他5部17章、163图、574数据集/benchmark、124工具、104里程碑不变。以官网显示为目录统计，不视为逐条独立验证。原 v1 统计继续保留以区分版本。
