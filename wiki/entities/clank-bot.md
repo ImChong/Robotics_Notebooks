@@ -3,6 +3,7 @@ type: entity
 project_id: clank-bot
 project: https://heyclank.dev
 code: https://github.com/jon-lange/clank-bot
+repository_owner: jon-lange
 tags: [repo, hri, speech, rust, raspberry-pi, robot-agent]
 status: complete
 updated: 2026-12-31
