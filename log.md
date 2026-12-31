@@ -685,6 +685,10 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-31] ingest | FlashMimic 无模型全身参考运动跟踪
+
+- 核读 35 页论文与附录、官方代码和仿真权重；核实 1749D 输入、50Hz/200Hz、MFRL 与 WM 比较条件、真机证据和高速预设差异。
+
 ## [2026-12-31] ingest | Ultralytics MCP 视觉模型研发工具
 
 - 核对官方远程 OAuth 服务、视觉模型生命周期、客户端配置与技能仓开放边界；挂载 Agentic Robotics Stage 1。
