@@ -107,6 +107,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [Latent Space Programming](../wiki/entities/latent-space-programming.md) — Stage 1 冻结生成模型的推理期表示干预，区分物理视频分数、仿真动作验证与真机部署；作者技术博客已读，论文/模型代码待发布。
 - [ViDecide：因果视频状态转移与视觉 EOS](../wiki/entities/paper-videcide.md) — Stage 1 视频规划边界对照：逐段回放验收、失败噪声纠错，RoboTwin-Plan 78% 为生成视频 SSR，尚未接通可执行动作。
 - [SimDist：仿真蒸馏世界模型与快速真实适应](../wiki/entities/paper-simdist.md) — 将仿真专家及混合质量轨迹蒸馏到规划型潜世界模型，在真实数据上冻结表征奖励价值与策略先验，仅微调潜动力学。（规划型潜世界模型基座，不是直接联合生成动作与视频的 WAM。）
 - [GenieDrive](../wiki/entities/paper-geniedrive.md)：先预测受控4D占用，再生成多视角视频的世界模型；区分占用预测、视频吞吐与实际控制接口。
