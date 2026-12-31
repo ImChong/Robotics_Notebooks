@@ -685,6 +685,58 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-31] ingest | sources/courses/robot-grasp-learning-outline-2026-12-31.md — 收录八章机器人抓取与操作学习目录的一手资料索引
+
+- 180 个编号末级知识点均匹配至少一个相关原始入口，136 个去重来源；阅读索引见 references/papers/robot-grasp-learning-course-primary-reading.md。
+- 已找到高度吻合的深蓝学院敬巍官方公开课纲，并与既有八章枢纽互链；课程原视频、讲义及具体课堂引用仍未取得；目录已核查，原课程通读未完成，保留草稿；来源入口核验非逐篇全文精读。
+
+## [2026-12-31] ingest | sources/sites/mosmos-mossdive.md — 收录 Mossdive 纸飞机及实时交互配套接口
+
+- 核对官方 MosMos 产品正文、MOSS 发布线程十项演示说明、MOSS-Live 1.1 模型和接入指南；明确桌面核心未公开，不将仿真/游戏描述作真机验证。
+- 固定 npm 配套 SDK 0.1.0/0.2.0，分别运行官方生成模板契约测试 3/3；新增 [Mossdive 实体](wiki/entities/mossdive.md) 并串联语音交互、Skydive 与 Harness 路线。
+
+## [2026-12-31] ingest | ViDecide 因果视频状态转移与自停决策
+
+- 核读 arXiv:2611.26389v1 28页正文与补充材料，公开官网、源码、模型数据卡；新增唯一论文实体及来源。
+- 核验 RoboTwin 700 测试清单及原作者 CPU 配置/规则测试；视频 SSR 与真机执行分开，WAM Stage 1 和智能体规划反馈入口保持交叉导航。
+
+## [2026-12-31] ingest | R² 点云配准中英文官方资料复核
+
+- 复用 arXiv:2612.37025 唯一既有实体，补充官方中文项目页、README、训练耗时与权重版本；论文仍 v1，核心源码和指标未变。
+- 相关路线已经挂载，未重复建页；OpenReview PDF 仍 403，未执行 GPU 推理或交互演示。
+
+## [2026-12-31] ingest | Hi-H2H v2 复核
+
+- 更新既有论文节点与项目入口至 v2；全文既有核读，新增摘要与版式、LLM Usage Statement 移除，核心实验数值无变。
+
+## [2026-12-31] ingest | 更新 WISP 正式项目页与附录
+
+- 复核 arXiv 原论文及项目 PDF 新增附录，记录真机 20 Hz 接口、六项网络参数数和评估口径。
+- 官方代码权重待发布；保留原节点并更新接触操作路线。
+
+## [2026-12-31] ingest | 小种群 GA 网络拓扑优化
+
+- 核对 IEEE 与 SYNASC 公开作者摘要、DOI；录入独立论文草稿，连接 GA 和模型架构路线。
+- IEEE 全文受限，源码未核实，待补全文后转正式。
+
+## [2026-12-31] ingest | XeeVision-1-9B 稀疏视觉模型公开卡片
+
+- 核读官方模型卡与24场景分项，明确权重、报告和推理代码待发布，挂载感知编码路线。
+
+## [2026-12-31] ingest | sources/blogs/wechat_robotics_forward_alphabrain2_2026-12-31.md — 查重确认 AlphaBrain 2.0 已于 PR #5250 入库，补充微信报道核验与 AlphaBrainGroup/AlphaBrain2_0_RoboCasa365（eval-only，memory.enabled=false，replan_steps=15）源码时序图；核实 HF 权重匿名 401、arXiv:2612.45040 被管理员移除（PDF 404），同步更新 paper-alphabrain-2/vla/depth-vla
+
+## [2026-12-31] ingest | sources/blogs/paxton_is_robot_learning_over_2026-12-30.md — 收录 Chris Paxton《Is Robot Learning Over?》Substack 一手原文及 SourceMind 微信编译稿差异核对，沉淀至 wiki/entities/article-paxton-is-robot-learning-over.md 并挂载具身评测/智能体机器人纵深路线 Stage 0（观点文章无配套开源代码）
+
+## [2026-12-31] ingest | sources/blogs/wechat_robotshub_5_computer_robot_projects_2026-12-31.md — 收录 RobotsHub《不用买真机！一台电脑就能玩的5个机器人项目》二手综述，核实 16 条引述并一手溯源通读 ReTrace (arXiv:2610.15814v3，未列出官方代码/项目页)，新建独立论文实体页，更新 paper-harness-vla、agentic-manipulation-policies 与智能体机器人纵深路线 Stage 3
+
+## [2026-12-31] ingest | FlashMimic 无模型全身参考运动跟踪
+
+- 核读 35 页论文与附录、官方代码和仿真权重；核实 1749D 输入、50Hz/200Hz、MFRL 与 WM 比较条件、真机证据和高速预设差异。
+
+## [2026-12-31] ingest | Ultralytics MCP 视觉模型研发工具
+
+- 核对官方远程 OAuth 服务、视觉模型生命周期、客户端配置与技能仓开放边界；挂载 Agentic Robotics Stage 1。
+
 ## [2026-12-31] ingest | Instant-RUA、LiveRUA、ain_slam、Yuheng
 
 - 收录程序复用与异步抢占、固定滞后 LIO；更新玉衡多帧因果采样与解析回退。

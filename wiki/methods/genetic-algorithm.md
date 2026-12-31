@@ -2,13 +2,14 @@
 type: method
 tags: [evolutionary-computation, genetic-algorithm, optimization, robotics, locomotion]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-31
 related:
   - ./genetic-programming.md
   - ./reinforcement-learning.md
   - ../concepts/reinforcement-learning-history.md
   - ../tasks/locomotion.md
   - ../entities/paper-ga-biped-slope-gait.md
+  - ../entities/paper-small-population-ga-ann-topology.md
 sources:
   - ../../sources/papers/genetic_algorithms_foundations.md
   - ../../sources/papers/evolutionary_optimization_foundations.md
@@ -83,6 +84,10 @@ flowchart LR
 
 GA 是进化算法的一员；它与 [强化学习](./reinforcement-learning.md) 的差别不在是否出现“reward/fitness”字样：RL 学习状态条件策略并利用序贯状态转移，GA 通常评估整条候选方案后做群体搜索。与 GP 的差别是染色体表示固定参数/结构，还是可变程序。
 
+### 小种群搜索网络拓扑
+
+[Zmuschi 与 Croitoru（SYNASC 2023，待全文核读）](../entities/paper-small-population-ga-ann-topology.md)的公开摘要将进化搜索层类型、数目与规模，与反向传播拟合权重分开。MNIST 上两名个体的最佳精度能接近百名个体的结果，但平均精度更低；种群大小不是总评估预算，不能由此推断机器人策略也能如此训练。
+
 ## 工程实践
 
 - 先选低维、可解释参数化；把大规模策略权重直接塞进基础 GA 往往评估成本过高。
@@ -103,6 +108,7 @@ GA 是进化算法的一员；它与 [强化学习](./reinforcement-learning.md)
 - [强化学习史](../concepts/reinforcement-learning-history.md)
 - [Locomotion](../tasks/locomotion.md)
 - [GA 坡面双足](../entities/paper-ga-biped-slope-gait.md)
+- [小种群 GA 网络拓扑优化（草稿）](../entities/paper-small-population-ga-ann-topology.md)
 
 ## 参考来源
 

@@ -1,7 +1,7 @@
 # DengH293/R2 — 代码与模型发布核验
 
 - **类型：** repo
-- **官方代码：** [DengH293/R2](https://github.com/DengH293/R2)
+- **官方代码：** [DengH293/R2](https://github.com/DengH293/R2) · [中文 README](https://github.com/DengH293/R2/blob/0c67a22c1f0876855a3632f5b44fb13fcaf7dbc0/README.zh-CN.md)
 - **项目页：** [R²](https://dengh293.github.io/r2-project-page/) · [项目页归档](../sites/r2-project-page.md)
 - **论文：** [arXiv:2612.37025](https://arxiv.org/abs/2612.37025) · [论文归档](../papers/r2_arxiv_2612_37025.md)
 - **权重：** [模型卡](https://huggingface.co/Dh293/R2) · [公开文件树](https://huggingface.co/Dh293/R2/tree/main)
@@ -19,6 +19,12 @@
 - 原版室内配置：FPS1500、16层/512维/8头、spconv、深监督4/8/12、200 epoch、AdamW lr2e-4、batch/GPU8、坐标损失权重10、角度1、K64/radius0.25/最短边0.05/角度差容差0.001。重新训练配置只把角度权重改为10（新 checkpoint）。KITTI 有独立配置/权重，默认单次评测而非 TTA。
 - HF 公开文件树显示三个独立 `.pth`，各约254 MB（总763 MB）：原论文室内、重新训练室内、KITTI；模型卡声明各为 state_dict。室内每个模型同时用于两个基准。代码以 `torch.load(weights_only=True)` 读取 plain state_dict 或 checkpoint 后严格检查模型配置；未下载文件验哈希。
 - README 声明重新训练结果（非论文原始结果）：3DMatch/3DLoMatch 单次96.96/83.89%，TTA97.34/86.84%；原始分别95.28/81.63%、96.41/85.32%。代码注释涉及 OpenReview Appendix C.4，未能核查该附录，不以其叙述作为新数值的独立证明。
+
+## 2026-12-31 复核
+
+- [提交 0c67a22c](https://github.com/DengH293/R2/commit/0c67a22c1f0876855a3632f5b44fb13fcaf7dbc0) 仅变更英文 README 和新增中文 README；两份文档完整核读。英文 README blob `7700b65f04a83a82e13839c2d2f960d5bd4e00d7`，中文 `55692014149a72773d238d476a7ab2e7d37d5c1a`。上述模型、损失、室内评估、TTA 和 LICENSE 的 blob 与 12-27 原归档相符。
+- 作者在中英文 README 中报告 Retrained 3DMatch 模型以两张 RTX4090、每卡8对点云、200 epoch 从零训练约33小时10分钟，包含验证及保存 checkpoint。四卡每卡4对可保持全局 batch 16，未给四卡实测耗时。KITTI 默认独立配置4卡、每卡4对、400 epoch；不能把室内耗时外推到 KITTI。恢复和初始化权重参数用于 `torchrun train.py`。
+- HF API 当前 revision `954c61c34a506fda1168510c3c2f0d8619b1dbbf`（2026-12-25），三份权重仍可见；未新下载或运行权重。
 
 ## 工程准备
 

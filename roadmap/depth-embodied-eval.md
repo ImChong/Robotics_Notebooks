@@ -82,6 +82,7 @@ flowchart LR
 - [具身智能模型评测：从感知到执行](../wiki/entities/paper-embodied-eval-perception-execution.md) — 从静态筛查到仿真和真机验收；对照实验厘清静态分数可代理哪些动作误差。
 - [具身评测六份原文入口](../wiki/methods/embodied-agent-benchmarking.md#六篇原文的互补读法) — 将真机零样本、审计、过程安全、世界模型效用和仿真校准分开。
 - [OpenAI 机器人团队重组：通用模型与专用策略的证据审计](../wiki/entities/openai-robotics-reorganization-aiwang-2026.md) — Stage 0 反例：一次团队调整与 RoboLab 仿真分数不能证明专用 VLA/WAM 必然消失；先核对时延、成本和真机协议。
+- [Chris Paxton：机器人学习走到头了吗？](../wiki/entities/article-paxton-is-robot-learning-over.md) — 以 20 步串联成功率（约 81.8%）、Dyna-1 99.4% 长时跑测与 `time to a useful policy` 说明高成功率区间的独立评测与统计检验成本；区分一手事实、动态榜单快照与观点判断。
 - [Bloomberg Primer：人形机器人热度与真实落地差距](../wiki/entities/bloomberg-primer-humanoid-hype-reality-2026.md) — 把视频演示、遥操作、数据缺口与 GXO 仓库试点的错误/人工介入拆成可验收证据
 
 ### 学完输出什么

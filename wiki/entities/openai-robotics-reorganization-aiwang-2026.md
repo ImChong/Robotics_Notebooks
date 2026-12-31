@@ -13,6 +13,7 @@ original:
 related:
   - ./astranomy.md
   - ./robolab.md
+  - ./article-paxton-is-robot-learning-over.md
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../concepts/world-action-models.md
@@ -147,6 +148,7 @@ flowchart TD
 
 - [Astranomy：Astra 原生机器人策略](./astranomy.md) — 66.3%、74.8%、推理延迟和仿真暂停的证据来源。
 - [RoboLab-120](./robolab.md) — 基准定义、协议与动态榜单读法。
+- [Chris Paxton：机器人学习走到头了吗？](./article-paxton-is-robot-learning-over.md) — 同期从真机部署一线审视前沿通用模型 API 化与机器人学习的五大未解瓶颈。
 - [VLA](../methods/vla.md) — 专用动作策略并未因为通用模型做规划而在定义上消失。
 - [机器人操作任务](../tasks/manipulation.md) — 将语义推理效果落实到抓放、接触与任务执行的成功判据。
 - [世界–动作模型（WAM）](../concepts/world-action-models.md) — 不应将全部物理世界预测方案当成一个待被取代的产品类别。

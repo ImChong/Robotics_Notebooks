@@ -46,3 +46,9 @@
 Part I–V 导言强调共享世界状态贯穿历史、表示、能力、部署和挑战；作者贡献明确 Hao Fei 负责项目统筹、世界模型 §8.6，Ruining Li 与 Hao Fei 共同撰写 WM 推理 §7.3.8，Jiafei Duan 负责机器人操作 §9.1，Shengqiong Wu 负责若干章/节及整体导言等，39 位作者贡献形式不一（写作与评阅/咨询）。全文含 662 页原始 PDF 对应的 HTML 版本；图像单独未逐幅视觉查验，未重新评判引用论文每项结果。
 
 对应：[官网](../sites/spatial-intelligence-handbook.md) · [配套策展](../repos/awesome-spatial-intelligence.md) · [知识页](../../wiki/entities/paper-spatial-intelligence-handbook.md)。
+
+## 2026-12-31 版本增量核读（v2）
+
+[arXiv v2](https://arxiv.org/abs/2612.31362v2) 2026-12-25 17:45 UTC，669页、163图、78表，38作者。v2 完整 HTML 7,941,142 bytes，SHA256 `f3aa457889d10f364b3514280430fe8a6f2753dfbe433477a5fc589d68e1d134`。v1 复取 hash 与历史一致。对全部 HTML 的结构化正文、表/公式/图注与作者贡献进行归一化段落差异对比：3585→3590 blocks，3546 匹配，79 diff opcodes；已核读变化的正文块，参考文献 bibitem 3026→3049，新增23条且无移除；未逐篇核读引用文献，未逐页视觉检查新版PDF。此前 v1 17章完整核读记录保留。
+
+重点变化：Ch2 世界表征内容及 world model 广/狭义区分；Ch4 语言与 agent 扩展；Ch6 set-valued grounding、视频与3D grounding新引用、任务/输出表与比较口径修订；Ch7 视觉中间证据、记忆类型、按需/主动世界模型想象及非像素状态；Ch8 用户模拟等；Ch12 双表示化学结构与生成可制造性；Ch13 导盲机器人；Ch16 BeyondSight 主动探索、物理约束可证伪假说及后续子节顺延。物理假说不是本书已验证的新模型。作者贡献和38作者信息按新版更新。详细机器人启示见 wiki 新增 v2 节。

@@ -149,6 +149,7 @@ flowchart LR
 - [FMP](../wiki/entities/paper-fmp-humanoid.md) — 冻结流匹配运动先验从自身短运动窗构造局部跟踪参考，为 PPO 提供可分组风格奖励；部署仅运行策略。
 - [SuperMimic](../wiki/entities/paper-supermimic.md) — 动作跟踪策略与可微世界模型联合训练，短时想象 rollout + 解析梯度降低大规模人形全身控制的训练算力
 - [MimicNow](../wiki/entities/paper-mimicnow.md) — 世界模型课程筛查与自碰撞可靠区屏障，验证训练库极端尾部、独立计时与精确数据子集边界。
+- [FlashMimic](../wiki/entities/paper-flashmimic.md) — 以无模型离策略经验复用和真实刚体仿真提高运动精度；比较 Uni/Strict、根漂移、计时、PD 对齐与独立 Real 权重。
 - [DynaMimic](../wiki/entities/paper-dynamimic.md) — 以接触力监督和刚体积分替代直接状态转移，对比分离的全局与根相对误差。
 - [InstantTrack](../wiki/entities/instanttrack.md) — G1 全身动作跟踪的单卡吞吐优化；用 40 段同集评估区分每秒迭代、连续达标与未见动作泛化。
 - [Trust What Repeats](../wiki/entities/paper-trust-what-repeats.md) — 用同起点复抽与仿真差分检查梯度，区分逐轨迹限幅、起点加权和难例重置；比较 BONES-SEED 留出动作的尾部与达到同一回报的墙钟时间。
