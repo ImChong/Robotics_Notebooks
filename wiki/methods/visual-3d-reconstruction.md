@@ -81,6 +81,8 @@ flowchart LR
 
 ## 关联页面
 
+- [ActMirror](../entities/paper-actmirror.md) — 由单目操作视频重建手物轨迹与独立可编辑 Episode；编辑与回放、接触和仿真物理分别验收。
+
 - [EgoHOIR](../entities/paper-egohoir.md) — 手物联合重建的固定总体、接触相对几何与有效覆盖率验收；独立三维误差不能替代交互一致性。
 
 - [AdaFF-SLAM](../entities/paper-adaff-slam.md)：稀疏几何监督在线适配 VGGT。
