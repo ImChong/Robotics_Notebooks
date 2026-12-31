@@ -12,6 +12,7 @@ sources:
   - ../../sources/models/xeevision-1-9b.md
 related:
   - ../methods/robot-visual-perception.md
+  - ../methods/ai-model-compression.md
   - ./paper-drivesink.md
 ---
 
@@ -91,7 +92,7 @@ flowchart TD
 ## 关联页面
 
 - [机器人视觉感知流程](../methods/robot-visual-perception.md)
-- [DriveSink](./paper-drivesink.md)
+- [DriveSink](./paper-drivesink.md) · [模型压缩](../methods/ai-model-compression.md)
 - [模型架构纵深路线](../../roadmap/depth-model-architecture.md)
 
 ## 参考来源
