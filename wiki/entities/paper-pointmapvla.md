@@ -112,6 +112,11 @@ sequenceDiagram
 
 模拟每项三次评估运行；Longer 将 Stage2 延至150K steps，Plus 下降1.4百分点。真实每任务60示范、3任务180；每模型20 trial/task/condition、共120。主模型 seen/unseen：插销75/45%、堆叠75/50%、空间指令放置80/50%，对比 Pose-VLA 总均52/27%。校准扰动1°/1cm为75/47%，3°/3cm为68/38%，7°/7cm仅28/17%；删除点图22/12%，跨视角错配30/17%，原始深度70/42%，说明几何对应与标定质量尤为关键。SpatialRGPT-Bench 70.43%（几何专项更大数据 HiSpatial 为79.28，不直接可比）。
 
+## 与其他工作对比
+
+- 论文的 Franka 三任务里，PointmapVLA 和 Pose-VLA 的已见及未见条件采用同一评测划分。两组应分别比较，先用未见条件判断任务内空间泛化，再用标定扰动检查部署余量。
+- 原始深度是论文内部的输入替换对照，保留了大部分点图模型的真机成绩。删除或跨视角错配点图时下降更大，选传感输入时应一并验收像素对齐和外参稳定性。
+
 ## 局限与工程实践
 
 - 部分公开：官方 MIT 仓库提供模拟微调/评测、基础及 Longer 检查点与部分数据；未提供完整预训练代码、完整预训练语料与真机代码。HF 文件清单验证7个模型，完整权重约10.884GB（3分片），不能直接在8GB RTX3070运行。Stage1-only约9.756GB；第三方数据/资产许可各自遵守。
@@ -131,6 +136,7 @@ sequenceDiagram
 ## 关联页面
 
 - [机器人仿真环境集成](../methods/robot-simulation-integration.md)
+- 核对 RGB、深度、基座坐标系及策略输入之间的对齐。[机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)
 - [SeeR-VLA](paper-seer-vla.md)
 - [VLA 纵深路线 Stage 3](../../roadmap/depth-vla.md)

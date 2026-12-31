@@ -119,6 +119,7 @@ MixWorld 表明动作覆盖互补对世界模型物理预测有价值，同时�
 
 - [生成式世界模型](../methods/generative-world-models.md)
 - [具身 Agent 评测](../methods/embodied-agent-benchmarking.md)
+- 分别评估视频世界模型的预测与候选排序，以及按排序选出的动作在真机上的完成率。[具身评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)
 - [Ctrl-World](paper-ctrl-world.md)
 - [世界动作模型纵深](../../roadmap/depth-wam.md)
 

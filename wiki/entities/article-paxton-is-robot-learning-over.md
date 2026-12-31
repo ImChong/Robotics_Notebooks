@@ -133,6 +133,7 @@ flowchart TD
 - [机器人触觉传感版图：七种路线的工程取舍](./article-padilla-paxton-tactile-sensing-landscape.md) — Chris Paxton 参与撰写的触觉选型综述，展开本文“VLA 过度依赖视觉”的硬件细节。
 - [RoboColosseum](./paper-robocolosseum.md) — 文中引用的跨形态真机评测平台；区分动态榜单快照与论文 124 站点固定快照。
 - [Robocurve](./robocurve.md) — 文中提及的独立物理 AI 能力评测机构。
+- 将单任务成功率与长时无人运行的干预、吞吐和复位要求分别纳入验收。[具身评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)
 - [SuperMimic](./paper-supermimic.md) — 文中作为训练效率突破代表引用的 CoRL 2026 获奖论文（arXiv:2610.28480）。
 - [π₀.₅](./paper-pi05-open-world-vla.md) — 文中作为长寿命高质量数据基线引用的开放世界 VLA（arXiv:2504.16054）。
 - [Amazon FAR Ora](./amazon-far-ora-roma.md) — 文中作为“小模型推理与动作交替 + 去动作专家”积极信号引用的 9B ROMA 模型。

@@ -126,6 +126,11 @@ R1 要求更新改进者生成的程序优于早期改进者；R2 要求新后�
 
 论文 §4.4 提议从奖励构造或技能库编辑着手，利用仿真/记录轨迹筛候选，每个改进者只留下一个候选时，每 seed 需要 4 个真机训练学习器。按 FIERCE 的每条件 300 次 refinement rollout 作数量级估算，共约 1,200 次，不含验证、reset 或失败家族重复；这不是已经执行的实验。
 
+## 与其他工作对比
+
+- Physical RSI Research Map 的 L0–L5 可用于给留存的改进对象及其任务迁移范围分类。Physical2RSI 的 R1/R2 用匹配学习器与冻结修复知识的对照，检验下一轮收益能否归因于改进机制。[Physical RSI Research Map](./physical-rsi-research-map.md)
+- 解读表 13 时，分别记录 PhysEvo 的真机任务成绩与数字或仿真智能体的固定改进者对照。判定物理 R1/R2 需要同时核对载体、留出任务和对照条件。
+
 ## 结论
 
 这是一套把机器人自改进从宣传术语变成可反驳实验主张的评判框架，主要贡献是跨论文因果与部署边界，而非统一新策略。
@@ -159,6 +164,7 @@ R1 要求更新改进者生成的程序优于早期改进者；R2 要求新后�
 
 - [机器人策略学习](../methods/robot-policy-learning.md) — 把采集、训练和闭环结果分开。
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md) — 配对、独立结果检验、预算与统计不确定性。
+- 将 R1/R2 的学习收益、独立真机验收与仿真到真机的偏差分开记录。[具身评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)
 - [递归自我改进](../concepts/recursive-self-improvement.md) — 与广义 RSI 证据梯度联系。
 - [Physical RSI Research Map](./physical-rsi-research-map.md) — 不同团队的另一份物理 RSI 整理，比较 L0–L5 与 R1/R2。
 - [RSI 纵深路线](../../roadmap/depth-rsi.md) — Stage 0 判别证据层级。

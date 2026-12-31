@@ -136,6 +136,7 @@ sequenceDiagram
 - [Ultralytics YOLO 工程主仓](./ultralytics.md)
 - [智能体工具调用接口](../methods/agent-tool-use-interface.md)
 - [目标检测](../methods/object-detection.md)
+- 将数据标注和云训练工具接入检测模型工作流，部署时单独评估设备侧输入和推理时延。[机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)
 - [Agentic Robotics 纵深 Stage 1](../../roadmap/depth-agentic-robotics.md)
 
 ## 参考来源

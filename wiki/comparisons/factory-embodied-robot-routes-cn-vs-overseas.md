@@ -154,6 +154,7 @@ $$
 ## 关联页面
 
 - [具身智能商业护城河与工程验收口径](../concepts/embodied-ai-commercial-moat-engineering-metrics.md) — 六层护城河尽调框架（姊妹页：Zane Hub #430）。
+- 从任务规划、动作生成和底层控制的接口入手，定位工厂案例中的模型分工。[具身大模型分类学选型闭环](../overview/hub-embodied-foundation-model.md)
 - [轮式与双足人形机器人部署选型](./wheeled-vs-biped-humanoid-deployment.md) — 静稳轮式 vs 双足物理与成本取舍（姊妹页：Zane Hub #411）。
 - [具身机器人 FDE：部署能力、交付链与商业模式（2026）](./embodied-fde-deployment-business-models-2026.md) — 本体厂商、MaaS 与 RaaS 交付链对比。
 - [人形机器人量产工程能力](../concepts/humanoid-mass-production-engineering.md) — FPY/RTY、Cpk/PPAP 与核心件工艺命门。

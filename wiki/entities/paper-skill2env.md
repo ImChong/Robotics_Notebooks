@@ -3,7 +3,7 @@ type: entity
 project_id: skill2env
 arxiv: "2612.31936"
 code: https://github.com/NVlabs/Skill2Env
-tags: [paper, nvidia, agentic-rl, reinforcement-learning, agent-skills, executable-environment, benchmark]
+tags: [paper, nvidia, agentic-rl, reinforcement-learning, agent-skills, executable-environment, language-model, benchmark]
 status: complete
 updated: 2026-12-31
 summary: "Skill2Env 把公开 Agent Skills 编译成 Harbor 终端任务，采用宿主 Oracle/NOP 双门控和结果/过程奖励；Qwen3.8-27B 的 TB2.1 从 49.4% 提升至 58.4%，公开数据与训练实验集不完全相同。"
