@@ -136,6 +136,7 @@ flowchart LR
 - [SegMamba](../wiki/entities/paper-segmamba.md) — 三维密集感知的多尺度状态空间建模案例，比较论文与公开代码；不是机器人闭环验证。
 - [U-Net](../wiki/methods/unet.md) — 编码器–解码器 + 跳跃连接，后来成为扩散策略的常用去噪骨干
 - [深度学习优化器对比](../wiki/comparisons/deep-learning-optimizers.md) — 换骨干往往要连带换优化器与学习率策略
+- [小种群 GA 网络拓扑优化](../wiki/entities/paper-small-population-ga-ann-topology.md) — 结构搜索与权重训练分工的 MNIST 案例（待全文核读），对齐候选评估预算与独立验证，不能外推机载控制性能。
 - [MemT-1.0](../wiki/entities/paper-memt-1-0-memory-native-evolution.md) — 对照骨干旁的原生记忆支路；读 v5 表 5 区分逐 token 写入和逐轮提交，并分开衡量召回、查询延迟与持久状态。属于语言模型架构案例，非机器人控制验证。
 - [Gated DeltaNet-2：解耦线性注意力的擦除与写入](../wiki/entities/paper-gated-deltanet-2.md) — NVIDIA 等以独立 key 轴擦除门与 value 轴写入门改进固定状态线性注意力（`NVlabs/GatedDeltaNet-2`）
 - [Attention Residuals：沿网络深度选择信息](../wiki/entities/paper-attention-residuals.md) — 以深度维注意力替代静态残差相加，对照深层骨干的信息汇聚方式
