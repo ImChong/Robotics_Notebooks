@@ -191,6 +191,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [SoftSkill](../wiki/entities/paper-softskill.md)：柔性手离散原语与分阶段真机在线RL，核对环境适配和未见物体的协议。
+
 - [TouchOrPose](../wiki/entities/paper-touchorpose.md) — 同估计姿态、不同压力帧对与独立动捕审计，区分视觉力觉捷径、排序增益与实际接触力测量。
 
 - [OmniReset](../wiki/entities/paper-omnireset.md) 与 [SGS](../wiki/entities/paper-sgs-2610-12465.md) — 区分接触初态覆盖、自适应采样和真实部署成功率；UWLab Newton 版提供 UR7e 训练与视觉蒸馏入口。

@@ -113,6 +113,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [Clank Bot](../wiki/entities/clank-bot.md)：桌面交互链的文本技能、MCP 工具、权限与独立运动环；尚无完整实体验收。
+
 - [XIAO Robot Lab（Spark）：旧安卓手机与 BLE 机器人底盘](../wiki/entities/xiao-robot-lab.md) — 对照低成本 BLE 平台的受限技能、K 受理、F 终态与本地停止。
 
 - [CMU 11-768 AI Agents](../wiki/entities/cmu-11768-ai-agents.md) 与 [Assignment 1](../wiki/entities/cmu-11768-assignment-1-harness.md) — 数字 Agent 的 ReAct、工具契约、上下文压缩教学；迁移到物理技能时补独立实时保护。
