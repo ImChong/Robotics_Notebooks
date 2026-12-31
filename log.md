@@ -685,6 +685,11 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-31] ingest | sources/sites/mosmos-mossdive.md — 收录 Mossdive 纸飞机及实时交互配套接口
+
+- 核对官方 MosMos 产品正文、MOSS 发布线程十项演示说明、MOSS-Live 1.1 模型和接入指南；明确桌面核心未公开，不将仿真/游戏描述作真机验证。
+- 固定 npm 配套 SDK 0.1.0/0.2.0，分别运行官方生成模板契约测试 3/3；新增 [Mossdive 实体](wiki/entities/mossdive.md) 并串联语音交互、Skydive 与 Harness 路线。
+
 ## [2026-12-31] ingest | ViDecide 因果视频状态转移与自停决策
 
 - 核读 arXiv:2611.26389v1 28页正文与补充材料，公开官网、源码、模型数据卡；新增唯一论文实体及来源。
