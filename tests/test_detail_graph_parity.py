@@ -379,7 +379,7 @@ def test_project_index_has_one_distinct_detail_per_repository() -> None:
 
 
 @pytest.mark.full_only
-def test_repo_exports_detail_graph_parity_and_34_governed_nodes() -> None:
+def test_repo_exports_detail_graph_parity_and_governed_nodes() -> None:
     exports_dir = REPO_ROOT / "exports"
     site_catalog_path = exports_dir / "site-catalog-v1.json"
     link_graph_path = exports_dir / "link-graph.json"
@@ -405,16 +405,77 @@ def test_repo_exports_detail_graph_parity_and_34_governed_nodes() -> None:
     graph_stats = json.loads(graph_stats_path.read_text(encoding="utf-8"))
     assert graph_stats.get("orphan_nodes", []) == []
 
-    ref_paths = sorted(
-        p for p in expected_paths if p.relative_to(REPO_ROOT).parts[0] == "references"
+    # Retain the original 34 named governed pages as a regression baseline, but
+    # do not cap the catalog at their historical size. New reference/tech pages
+    # must satisfy the same parity, health, community and title assertions below.
+    baseline_governed_paths = {
+        "references/benchmarks/humanoid-environments.md",
+        "references/benchmarks/locomotion-benchmarks.md",
+        "references/papers/humanoid-hardware.md",
+        "references/papers/imitation-learning.md",
+        "references/papers/latent-skill-prior.md",
+        "references/papers/locomotion-rl.md",
+        "references/papers/mpc.md",
+        "references/papers/optimal-control.md",
+        "references/papers/survey-papers.md",
+        "references/papers/whole-body-control.md",
+        "references/repos/humanoid-projects.md",
+        "references/repos/manipulation-perception.md",
+        "references/repos/retarget-tools.md",
+        "references/repos/rl-frameworks.md",
+        "references/repos/robotics-and-ai-project-links.md",
+        "references/repos/simulation.md",
+        "references/repos/utilities.md",
+        "tech-map/modules/control/humanoid-locomotion.md",
+        "tech-map/modules/control/mpc.md",
+        "tech-map/modules/control/whole-body-control.md",
+        "tech-map/modules/il/behavior-cloning.md",
+        "tech-map/modules/il/diffusion-policy.md",
+        "tech-map/modules/il/motion-retarget.md",
+        "tech-map/modules/il/policy-network-architecture.md",
+        "tech-map/modules/math/linear-algebra.md",
+        "tech-map/modules/rl/humanoid-rl.md",
+        "tech-map/modules/rl/ppo.md",
+        "tech-map/modules/robotics/dynamics.md",
+        "tech-map/modules/robotics/kinematics.md",
+        "tech-map/modules/robotics/rigid-body-motion.md",
+        "tech-map/modules/system/deployment.md",
+        "tech-map/modules/system/ros2.md",
+        "tech-map/modules/system/simulation.md",
+        "tech-map/overview.md",
+    }
+
+    # Independently enumerate the governed directories, so a new source file
+    # accidentally omitted by collect_paths() cannot disappear from both exports.
+    governed_patterns = (
+        "references/papers/*.md",
+        "references/repos/*.md",
+        "references/benchmarks/*.md",
+        "tech-map/overview.md",
+        "tech-map/modules/*/*.md",
+        "tech-map/research-directions/*.md",
     )
-    tech_paths = sorted(
-        p for p in expected_paths if p.relative_to(REPO_ROOT).parts[0] == "tech-map"
+    actual_governed_paths = {
+        p.relative_to(REPO_ROOT).as_posix()
+        for pattern in governed_patterns
+        for p in REPO_ROOT.glob(pattern)
+        if p.is_file() and p.name != "README.md"
+    }
+    assert baseline_governed_paths <= actual_governed_paths, (
+        f"Missing original governed pages: {baseline_governed_paths - actual_governed_paths}"
     )
-    assert len(ref_paths) == 17
-    assert REPO_ROOT / "references/repos/robotics-and-ai-project-links.md" in ref_paths
-    assert len(tech_paths) == 17
-    assert len(ref_paths) + len(tech_paths) == 34
+    collected_governed_paths = {
+        p.relative_to(REPO_ROOT).as_posix()
+        for p in expected_paths
+        if p.relative_to(REPO_ROOT).parts[0] in ("references", "tech-map")
+    }
+    assert collected_governed_paths == actual_governed_paths, (
+        f"Missing from collection: {actual_governed_paths - collected_governed_paths}, "
+        f"unexpectedly collected: {collected_governed_paths - actual_governed_paths}"
+    )
+
+    ref_paths = sorted(REPO_ROOT / p for p in actual_governed_paths if p.startswith("references/"))
+    tech_paths = sorted(REPO_ROOT / p for p in actual_governed_paths if p.startswith("tech-map/"))
 
     for p in ref_paths:
         did = path_to_id(p, REPO_ROOT)

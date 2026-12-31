@@ -2,7 +2,7 @@
 type: overview
 tags: [shenlan, manipulation, grasp, curriculum, learning-path]
 status: complete
-updated: 2026-12-18
+updated: 2026-12-31
 summary: "以八章抓取与操作课表为索引，把经典规划、视觉、抓取、模仿、强化学习、VLA 与部署连成一条可逐项核对的路线。"
 original:
   - ../../sources/courses/shenlan-robot-grasping-manipulation-syllabus.md
@@ -31,7 +31,7 @@ related:
 
 ## 为什么重要
 
-课程地图和算法目录承担不同任务：前者告诉你先学什么、下一节用来解决什么；后者负责保留一手资料、接口和证据。这里与八章一一对齐，已有独立节点直接重用；没有专题页但课表明确要求的方法，本次补上。学习建议是本库整理，不是付费作业答案。
+课程地图和算法目录承担不同任务：前者告诉你先学什么、下一节用来解决什么；后者负责保留一手资料、接口和证据。这里与八章一一对齐，已有独立节点直接重用；没有专题页但课表明确要求的方法，本次补上。学习建议是本库整理，不是付费作业答案。若需逐个知识点查看作者原论文、教材和官方文档，请进入[180 项知识点一手资料索引](../../references/papers/robot-grasp-learning-course-primary-reading.md)；该矩阵为独立参考文献匹配，非讲师指定书目。
 
 ## 核心原理
 
