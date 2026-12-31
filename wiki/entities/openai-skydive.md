@@ -3,7 +3,7 @@ type: entity
 project_id: openai-skydive
 project: https://openai.com/index/meet-skydive/
 status: complete
-updated: 2026-12-26
+updated: 2026-12-31
 tags: [openai, agentic-robotics, robot-use-agent, computer-use]
 summary: "Skydive 是 ChatGPT 的流式计算机操作界面，机器人团队可让它观察网页仪表并调用现有控制器，而不是把它当作关节策略。"
 original: ../../sources/blogs/openai-skydive-2026-12-26.md
@@ -22,6 +22,7 @@ related:
   - ./vbot-vpp-studio.md
   - ./tutor-intelligence-skydive.md
   - ./tuesday-labs-skydive.md
+  - ./mossdive.md
 ---
 
 # OpenAI Skydive：实时计算机使用与机器人界面
@@ -76,6 +77,8 @@ flowchart TD
 桌面 benchmark 不是机器人成功率；官方产品不等于开源模型。独立策展目录数量动态变化，不能把 topic 总数或视频热度当成验证结果。未运行 Skydive。
 
 ## 关联页面
+
+- [Mossdive（纸飞机）](mossdive.md)：同类全双工桌面应用，公开产品证据不构成同架构或同基准。
 
 - [DexSkydive H2 双 Sharpa 仿真驾驶舱](project-dex-skydive-h2.md)：wxx7777 的独立软件项目，与 gulucaptain 的 WUJI 转笔论文并非同一成果。
 
