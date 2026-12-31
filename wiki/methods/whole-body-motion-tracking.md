@@ -66,6 +66,7 @@ flowchart LR
 ## 关联页面
 
 - [FlashMimic](../entities/paper-flashmimic.md) — FlashMimic：1749D本体+参考输入，50Hz策略与200Hz仿真，比较严格跟踪、根漂移及尾部生存。
+- [Humaniom-WBC](../entities/humaniom-wbc.md)：50 Hz 稠密/稀疏跟踪接口、骨盆系四肢误差与 SuperMimic 世界模型镜像一致性；四模式统一参考标签。
 
 - [MimicDuo](../entities/paper-mimicduo.md)：同一可微物理引擎长窗筛查、短窗解析反传，区分 scON 零失败与严格姿态准则。
 

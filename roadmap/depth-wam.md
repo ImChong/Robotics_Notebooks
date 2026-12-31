@@ -231,6 +231,7 @@ flowchart LR
 - 对照 ABot-M0.5 的 Dream Forcing：解释自生成视频 latent 上训逆动力学在对齐什么
 
 ### 推荐读什么
+- [OpenHumaniom](../wiki/entities/openhumaniom.md) — Qwen3.5 条件 + LTX 视频与两路动作专家；48步30Hz真机轨迹由独立全身控制器跟踪，RTC、延迟及不同数据口径单列。
 
 - [Motion World Models](../wiki/entities/paper-motion-world-models.md) — 共享骨干联合预测 RGB、像素运动和相对深度，直接利用内部特征生成动作块，不在控制时解码未来视频。
 - [V-JEPA Policy](../wiki/entities/paper-vjepa-policy.md) — 冻结 V-JEPA 2.1 表征、预测器 KV 与流匹配动作专家联合训练，注意无动作标签预测预训练与下游示范的边界。
