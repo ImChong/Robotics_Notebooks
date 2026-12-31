@@ -685,6 +685,11 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-31] ingest | sources/sites/cbwbt-project.md — 收录启发式学习人形全身跟踪 CBWBT
+
+- 核读单机和跨本体技术博客，固定公开 MIT 源码；区分开发期程序优化和运行时 EKF/iLQR、跨本体测试后修正与真机验证边界。
+- 挂载全身跟踪、传统模型控制和智能体机器人入口；核查公开数字和示例测试，不声称复现完整动捕数据。
+
 ## [2026-12-31] ingest | OpenHumaniom 与 Humaniom-WBC
 
 - 通读两个技术博客，固定四个仓库与HF公开资源，区分高层WAM、重建标注、WBC和数据工作台；新增两个实体及关联入口。
