@@ -685,6 +685,11 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-31] ingest | Instant-RUA、LiveRUA、ain_slam、Yuheng
+
+- 收录程序复用与异步抢占、固定滞后 LIO；更新玉衡多帧因果采样与解析回退。
+- WoRV-0、ChangeJEPA 已在 #5340、#5339，避免重复实体。
+
 ## [2026-12-31] ingest | WoRV-0 与 MixWorld 独立论文收录
 
 - 仿真监督文本记忆与 Adaptive Keypose、混合虚实数据的动作条件世界模型；核对公开推理与权重边界、真机评测条件、原文与路线页面。
