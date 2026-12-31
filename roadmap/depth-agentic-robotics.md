@@ -169,6 +169,7 @@ flowchart LR
 - 在仿真中跑通一条「多轮编码 → 几何/碰撞检查 → 执行 → 读关键帧诊断改代码」的闭环任务，记录每轮的**总墙钟推理时间 vs 物理执行时间**。
 
 #### 推荐读什么
+- [PodeRUA](../wiki/entities/paper-poderua.md) — 2B VLM 写目标像素与三维偏移的 Python 单元，持久变量、解析几何和模板投机解码；模型等待与真机执行时间分开。
 - [Agentic Manipulation Policies：可编程的智能体机器人操作策略](../wiki/methods/agentic-manipulation-policies.md) — 综述代码生成型、固定原语型、异构路由与结构化演化四类操作代理接口及延时边界。
 - [Freehand](../wiki/entities/paper-freehand.md) — 数字任务上的少预设框架对照；用来思考权限、接口与模型能力，不是真机证据。
 - [RoboAgentLab](../wiki/entities/paper-roboagentlab.md) — 按执行（Acting）、建设（Building）和演进（Evolving）三角色组织智能体机器人平台与 Pi 扩展（`RoboAgentLab/RoboAgentLab` 已开源）。

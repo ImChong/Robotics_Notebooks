@@ -190,6 +190,8 @@ flowchart LR
 
 ## Stage 3 数据与 Scaling
 
+- [PointmapVLA](../wiki/entities/paper-pointmapvla.md) — 机器人基座系点图与 RGB、三维空间 VQA/动作联合预训练；几何校准、错配和数据扩展消融供下游复验。
+
 - [ManyWorlds：同轨迹生成式重渲染与动作兼容性筛选](../wiki/entities/paper-manyworlds.md)
 
 **VLA 的瓶颈不在结构在数据：真机演示太贵，人类视频、世界模型、跨本体数据成为主战场。**
