@@ -2,9 +2,11 @@
 type: comparison
 tags: [pmi, engineering-drawings, ocr, vlm, gdt, manufacturing, inspection, document-ai]
 status: complete
-updated: 2026-12-23
+updated: 2026-12-31
 related:
   - ../entities/paper-multistage-engineering-drawing-vlm-pmi.md
+  - ../entities/paper-parametric-cad-bench-v3.md
+  - ../entities/paper-cadflow.md
   - ../concepts/structure-tolerance-simulation-toolchain.md
   - ../methods/yolo26-ocr-document-parsing.md
   - ../concepts/text-to-cad.md
@@ -132,6 +134,8 @@ flowchart TD
 - [结构公差仿真工具链](../concepts/structure-tolerance-simulation-toolchain.md)：提取后如何进入尺寸链与公差预算。
 - [YOLO26 + PP-OCRv6 文档 OCR](../methods/yolo26-ocr-document-parsing.md)：检测 + 识别的另一条工程路线（非 PMI 对照试验）。
 - [Text-to-CAD](../concepts/text-to-cad.md)：面向制造设计的上游 CAD 数据路径。
+- [Parametric CAD Bench v3](../entities/paper-parametric-cad-bench-v3.md)：另一条二维工程图下游路径——直接从带尺寸工程图重建可编辑 FreeCAD 实体（40 题 Image-to-CAD，Opus 5→5.5 增幅 22.02 pp）。
+- [CADFlow](../entities/paper-cadflow.md)：多模态工程图与规格书联合驱动的原生 FreeCAD/KiCad 工作流基准。
 
 ## 参考来源
 

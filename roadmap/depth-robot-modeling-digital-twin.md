@@ -107,6 +107,7 @@ flowchart LR
 - [文字生成 CAD（Text-to-CAD）](../wiki/concepts/text-to-cad.md) · [CAD Skills](../wiki/entities/cad-skills.md) — 参数化脚本生成与自然语言建草稿的适用范围
 - [3D-as-Code、网格与机器人仿真描述](../wiki/comparisons/3d-as-code-to-robot-simulation.md) — 程序化建模、网格与物理资产三层边界
 - [前沿模型 × 3D / CAD / 机器人（MIT CDFG Survey）](../wiki/overview/frontier-models-3d-cad-robotics-survey.md) — AI 辅助建 CAD 草稿与仿真资产的现实成熟度证据边界
+- [CADFlow](../wiki/entities/paper-cadflow.md) · [Parametric CAD Bench v3](../wiki/entities/paper-parametric-cad-bench-v3.md) — 原生 FreeCAD/KiCad 多阶段工作流与工程图重建基准，用于核验 AI 智能体的装配、导出与尺寸约束短板
 - [Sculta：面向智能体的无界面程序化三维建模](../wiki/entities/sculta.md) — 通过声明式脚本与命令行/MCP 校验零件网格尺寸、间隙并导出模型
 
 ### 推荐做什么
