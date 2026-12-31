@@ -7,7 +7,7 @@ tags:
   - verification
   - agent-infrastructure
 status: complete
-updated: 2026-11-17
+updated: 2026-12-31
 summary: "Lauren Tan 在 AI Engineer CODE 2026 提出的 Coding Agent 信任金字塔：先用 API 与架构防止错误、静态分析拒绝反模式，再用真实运行及形式化验证提供证据，最后才扩展可自主合并的多 Agent 软件工厂。"
 related:
   - ../methods/coding-agent-verification-loops.md
@@ -15,13 +15,20 @@ related:
   - ./coding-agent-orchestration-and-cognitive-oversight.md
   - ./test-driven-development.md
   - ./ai-agent-evaluation.md
+  - ../entities/michael-denyer-pstack-claude.md
 original:
   - ../../sources/videos/lauren-tan-all-code-is-slop-2026.md
+  - ../../sources/blogs/lauren-tan-agentic-software-factory-20261208.md
+  - ../../sources/repos/lauren-tan-software-factory-components.md
 sources:
   - ../../sources/videos/lauren-tan-all-code-is-slop-2026.md
+  - ../../sources/blogs/lauren-tan-agentic-software-factory-20261208.md
+  - ../../sources/repos/lauren-tan-software-factory-components.md
 ---
 
 # Coding Agent 信任金字塔 / Trust Pyramid for Agentic Coding
+
+> 一手资料：[大会演讲与原始图表](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine) · [作者 12 月 8 日原帖](https://x.com/poteto/status/2130046873268334977) · [七个公开组件及固定版本](../../sources/repos/lauren-tan-software-factory-components.md)。
 
 ## 一句话定义
 
@@ -88,6 +95,55 @@ flowchart TD
 4. **从看 diff 到看证据：** 通过 feature map 提供用户视角的功能词汇，使用可复用 CLI / CDP 运行应用，审阅截图、视频与状态图；对复杂用户流探索 TLA+，对部分算法使用 Lean，UI 引入 Bombadil 属性测试。
 5. **产能数字需谨慎读：** 演讲报告 Lauren 个人约 3,000 个生产 PR，团队上月约 11,000 个 PR、回滚比例约 0.5%、10 月约 227 位参与者。这些均为团队自述，不能将“较低回滚率”直接解释成无 bug 或经过对照研究验证。
 
+### 2026 年 12 月更新：七类工程方法与七个开源入口并不是一套完整软件工厂
+
+作者在 12 月 8 日的原帖中将技术具体化为七类：代码形态、静态分析、行为测试、形式化方法、运行时验证、反馈基础设施、Agent 判断。最后一类只用于前面无法机械判定的情况；技能自身亦应做评测。她不赞成将 software factory 当成泛化营销术语。
+
+| 能力 | 公开入口 | 使用边界 |
+| --- | --- | --- |
+| 任务编排 | [Noodle](https://github.com/poteto/noodle) | 根据 backlog 和技能条件生成订单，独立 worktree 执行；合并按模式控制 |
+| 工程技能 | [pstack](https://github.com/cursor/plugins/tree/main/pstack) | `poteto-mode` 匹配 playbook；需宿主模型、工具、权限 |
+| 代码理解 | [How](https://github.com/poteto/how) | 复杂问题并行探索、综合后可独立批评 |
+| 验收地图 | [verification-skill-example](https://github.com/poteto/verification-skill-example) | 虚构示例，驱动故意省略 |
+| 真实浏览器路径 | [Playwright](https://github.com/microsoft/playwright) | 用户路径断言、trace 与视频，不代替物理结果 |
+| 属性测试 | [Bombadil](https://github.com/antithesishq/bombadil) | 探索状态空间与动作生成器，性质必须先定义 |
+| 纠错沉淀 | [brainmaxxing](https://github.com/poteto/brainmaxxing) | Markdown 记忆与审计，不保证知识始终正确 |
+
+**核对结论：** 找到与流传七步描述对应的 [Codez 第三方 X 整理](https://x.com/0xCodez/status/2137619388945604997)，该帖正文只给出以上七个仓库入口（不是作者本人的七步统一配置）。七个仓库 README 已完整核对并锁定版本，其各自入口、许可、文档和未开放部分见[来源索引](../../sources/repos/lauren-tan-software-factory-components.md)。公开组件不等于 Grok Bot 生产配置、内部 Dune 源码或实际团队工作流全量公开。
+
+### 可迁移的夜间交付闭环（编辑者归纳）
+
+以开源组件体现的职责组织流水线，而非声称这是 Grok Bot 的真实内部实现：
+
+```mermaid
+flowchart LR
+    A["需求与授权边界"] --> B["协调器分派独立任务"]
+    B --> C["隔离 worktree：调查、实现、提交"]
+    C --> D["确定性门禁：lint、测试、构建"]
+    D -->|失败| C
+    D -->|通过| E["独立验证：功能路径、属性、证据"]
+    E -->|失败| C
+    E -->|通过| F{"当前提交获授权合并？"}
+    F -->|否| G["留待人工审核"]
+    F -->|是| H["串行合并与发布监测"]
+    H --> I["复盘：规则、测试、经过评测的 Skill"]
+    I --> B
+```
+
+pstack 当前文档明确区分只交付 PR 的 autopilot-stack 和经授权自动合并的 autopilot-full；独立核验与当前 head 的 CI 是不同门槛。夜间任务应提前明确完成谓词、预算、审批边界和停机条件，不能仅凭一条「早上前全部合并」提示跳过验证。新 head 必须重新核对 CI/证据适用性。
+
+### 原始演讲的精确吞吐数字
+
+| 月份（2026） | 团队 merged PR | 至少贡献一条 PR 的人数 |
+| --- | ---: | ---: |
+| 6 月 | 809 | 15 |
+| 7 月 | 1,784 | 48 |
+| 8 月 | 4,203 | 95 |
+| 9 月 | 5,648 | 163 |
+| 10 月 | 10,926 | 227 |
+
+大会[原始演讲图表](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine) 13:30、13:52：5 个月合计 23,370 条；10 月 / 6 月约 13.51 倍。人数也显著增加，PR 粒度、实际成本、任务复杂度和贡献构成不同，因此不能把总量比解释为单人效率或 AI 因果增益。另在同一演讲中，7 月到 11 月 1 日的 lint 数 7→167；7 月 31 日到演讲时注释 65,824→1,227，均为团队内部统计。回滚比例约 0.5% 不等于缺陷比例；和新 PR 修复、漏报、安全事故、成本及性能回归分开衡量。
+
 ## 工程实践
 
 ### 可应用到知识仓库、机器人仿真和真机工程的步骤
@@ -127,11 +183,15 @@ flowchart TD
 - [多 Agent 编码管理与认知把关](./coding-agent-orchestration-and-cognitive-oversight.md) — 并行代理与人类责任边界。
 - [测试驱动开发](./test-driven-development.md) — 将反复纠错转成可执行回归。
 - [AI Agent 评测](./ai-agent-evaluation.md) — 验证器、指标与评测本身也需校准。
+- [pstack-claude 跨宿主移植](../entities/michael-denyer-pstack-claude.md) — 与作者原版 pstack 区分，核查不同执行宿主的真实支持。
+- [智能体机器人纵深 Stage 1](../../roadmap/depth-agentic-robotics.md) — 数字侧验证与权限契约，迁移到物理侧必须独立验证。
 
 ## 参考来源
 
 - [Lauren Tan 演讲完整核对归档](../../sources/videos/lauren-tan-all-code-is-slop-2026.md)
 - [AI Engineer CODE 2026：官方完整字幕](https://ai.engineer/code/2026/talks/lauren-tan)
+- [12 月 8 日作者原帖归档](../../sources/blogs/lauren-tan-agentic-software-factory-20261208.md)
+- [七个公开组件及源码版本归档](../../sources/repos/lauren-tan-software-factory-components.md)
 
 ## 推荐继续阅读
 
