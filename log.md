@@ -685,6 +685,10 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-31] ingest | Hi-H2H v2 复核
+
+- 更新既有论文节点与项目入口至 v2；全文既有核读，新增摘要与版式、LLM Usage Statement 移除，核心实验数值无变。
+
 ## [2026-12-31] ingest | 更新 WISP 正式项目页与附录
 
 - 复核 arXiv 原论文及项目 PDF 新增附录，记录真机 20 Hz 接口、六项网络参数数和评估口径。
