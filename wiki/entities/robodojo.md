@@ -274,6 +274,8 @@ sequenceDiagram
 
 ## 关联页面
 
+- [RUHL](./ruhl.md) — 启发式学习纯 Python 双臂策略（Seed-0 46 配置自报 Mean Score 90.66% / SR 85.19%，MIT 开源）；其离线 rollout 迭代与指令关键词路由不同于 Agent Track 2026-12-29 §3/§4 合规规则。
+
 - [Galbot-RUA](galbot-rua.md) — 2026-12-27 Agent Separate 榜 96.73/95.65%，区分官方榜单、回放样本和待核流式成绩。
 
 - [HERON-WorldRUA](heron-worldrua.md)：Agent Track 的仿真条目，分别记录过程分、成功率和规划等待。
