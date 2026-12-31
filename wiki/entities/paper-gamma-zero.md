@@ -7,7 +7,7 @@ code: https://github.com/Gamma-Robot/Gamma-Zero
 weights: https://huggingface.co/GammaRobotics/Gamma-Zero
 tags: [paper, wam, humanoid, loco-manipulation, gamma-robotics, teleai, nwpu, fudan, sjtu]
 status: complete
-updated: 2026-12-30
+updated: 2026-12-31
 summary: "Gamma-Zero 以交互专家作为视觉到全身运动的单向信息瓶颈，让粗交互预测与细全身运动共同去噪，再由高频控制器跟踪。"
 original:
   - ../../sources/papers/gamma-zero-2612-44265.md
@@ -25,7 +25,7 @@ related:
 ---
 # Gamma-Zero：粗到细的人形移动操作世界动作模型
 
-[论文](https://arxiv.org/abs/2612.44265v1) · [项目](https://gamma0-robotics.github.io/) · [代码](https://github.com/Gamma-Robot/Gamma-Zero) · [权重](https://huggingface.co/GammaRobotics/Gamma-Zero)
+[论文 v2](https://arxiv.org/abs/2612.44265v2) · [项目](https://gamma0-robotics.github.io/) · [代码](https://github.com/Gamma-Robot/Gamma-Zero) · [权重](https://huggingface.co/GammaRobotics/Gamma-Zero)
 
 ## 一句话定义
 
@@ -113,6 +113,13 @@ sequenceDiagram
 | 去 egocentric pretrain/mid-training/放开 M 直接视觉 | 36.0/32.8/37.7% | 完整49.3% |
 
 实机 ZED Mini 头部 RGB、BrainCo Revo 2双手、RTX4090、ECHO50Hz；两项扰动恢复仅为例示。归档CSV自行重算548个成绩行，234任务等权49.316239%，与作者描述一致；未独立跑仿真。
+
+## 2026-12-31 官方榜单与修订复核
+
+- 论文 [v2](https://arxiv.org/abs/2612.44265v2) 与已通读的 v1 共21页；完整 PDF 抽取文本逐行差异仅为 arXiv 版本日期和封面 Date，正文、公式/表格文本无变化。未逐像素比较原图。原核心结论不变。
+- [HumanoidArena 官方榜](https://humanoidarena.github.io/#leaderboard) 截至榜单标记 2026-12-29，SONIC 单任务 85.00%、多任务 74.76%，分别领先所列同训练模式的模型。单任务 HOI 三任务 81.67%（RAX agent 79.43%），HSI 87.50%（RAX 97.50%），七任务总体 RAX 89.76% > Gamma-Zero 85%。RAX 是按任务最大探索预算编译程序，训练方式不同；不表述为七任务全模型第一。
+- [LocoManiLab 官方榜](https://locomanilab.github.io/leaderboard.html) 最新15项 policy generalization 总体：DM1-Flash 50.3%、Gamma-Zero 49.3%、XR-1 47.9%，Gamma-Zero 排第二；官网另列 DR 平均71.5%（DM1-Flash80.6%），不混为同一指标。论文 49.3% 为特定仿真协议；榜单更新与论文对照集不同。
+- 训练报告为 10,000 h 人类视频预训练与 1,030 h 有配对 motion 的 mid-training，另有任务微调数据；不能从宣发的“数万/数千小时”推断额外独立训练样本或 GData-System 全量开放。12月31日代码新增社区二维码而非训练或真机部署入口。
 
 ## 结论
 
