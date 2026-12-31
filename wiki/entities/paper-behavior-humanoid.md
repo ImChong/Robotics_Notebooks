@@ -5,7 +5,7 @@ arxiv: "2612.44088"
 title: "BEHAVIOR Humanoid: A Large-scale Loco-manipulation Simulation Benchmark for Whole-body Intelligence"
 tags: [paper, benchmark, humanoid, loco-manipulation, whole-body-control, imitation-learning, sim2real, unitree-g1, stanford, usc, northwestern]
 status: complete
-updated: 2026-12-30
+updated: 2026-12-31
 project: https://behavior-humanoid.stanford.edu/
 code: https://github.com/BEHAVIOR-Humanoid/BEHAVIOR-Humanoid
 dataset: https://huggingface.co/datasets/Stanford-Behavior-Humanoid/BEHAVIOR-Humanoid
@@ -77,7 +77,7 @@ BHDDL 扩展 BDDL：初态允许逻辑组合、方向/层级位置修饰、采�
 
 | 接口 | 论文/公开实现 |
 |---|---|
-| 视觉 | 左 active ego 与双腕 RGB 224×224；PICO 接收 H.264 双目视频 |
+| 视觉 | 论文策略使用左 active ego 和双腕 RGB 224×224；PICO 接收 H.264 双目视频。2026-12-31 数据集 meta/info.json 另含右 ego，共四路 224×224 / 50Hz RGB；发布通道数不等于评测策略输入数。 |
 | 高层状态 | 48-D = 29 身体、7+7 手、2 颈位置、3 投影重力；原始仿真状态 103-D；不把特权状态全交给策略 |
 | 高层动作 | 80-D = 64 SONIC latent、7 左手、7 右手、2 颈目标；50 Hz 训练数据 |
 | 执行 | SONIC decoder 50 Hz；物理 dt=1 ms、decimation=20；遥操作异步渲染，策略评估暂停仿真等待推理 |
@@ -139,7 +139,7 @@ sequenceDiagram
 
 ## 工程实践与局限
 
-12 月 30 日代码与数据发布。三个仓库 MIT，数据卡 MIT，第三方模型、资产和 Isaac Sim EULA 独立。公开训练支持七类策略，论文主要评测四类；Problem 1 文件及留出资产不公开，榜单完整五场景尚无成绩。数据仓存储约378.47 GB；单任务可按需下载，Isaac Sim 全链路需 RTX GPU，CPU headless 不等价视觉评估。源代码核验运行了 5 项无仿真 schema/阶段聚合断言，核对全部 50 数据元信息；未复跑 GPU 训练、物理环境或真机，未完整下载数据。
+12 月 30 日代码与数据发布。三个仓库 MIT，数据卡 MIT，第三方模型、资产和 Isaac Sim EULA 独立。公开训练支持七类策略，论文主要评测四类；Problem 1 文件及留出资产不公开，榜单完整五场景尚无成绩。数据仓 HF 12月31日新版（14888935）API 总存储约380.37 GB（旧快照378.47 GB）；重新核对全部50任务元信息，200示范/任务、10000 episode、29,022,311帧与原统计一致，四路图像、48D state /80D action 不变。未复核视频及 parquet 字节；单任务可按需下载，Isaac Sim 全链路需 RTX GPU，CPU headless 不等价视觉评估。源代码核验运行了 5 项无仿真 schema/阶段聚合断言，核对全部 50 数据元信息；未复跑 GPU 训练、物理环境或真机，未完整下载数据。
 
 ## 关联页面
 
