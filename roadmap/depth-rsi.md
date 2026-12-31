@@ -90,6 +90,7 @@ flowchart LR
 - 对自己的场景写一句话：我想自动化的是 **执行** 还是 **判断**？——想自动化判断的，先回到 Stage 0 重读四道门
 
 ### 推荐读什么
+- [Physical2RSI 综述（arXiv:2610.29677）](../wiki/entities/paper-physical-ai-rsi-survey.md) — 四级证据区分、物理 R1/R2 两轮因果试验与冻结修复知识；所审阅真机研究尚未隔离递归收益。
 - [RSI 四层标准与五次边界推进](../wiki/queries/rsi-four-tier-five-pushes.md) — 本路线的判别底座：四层表、五次推进与 2026 信号读法
 - [递归自改进（宏观）](../wiki/concepts/recursive-self-improvement.md) — Anthropic 的完整 RSI 定义、内部生产率数字与三情景；含"具身跟随"假设
 - [RSI 全谱系 survey（arXiv:2607.07663）](../wiki/entities/paper-rsi-survey-2607-07663.md) — 1,250 篇文献的 **改进对象 × 闭环程度** 两轴 taxonomy，把有界 self-refinement 与开放式 RSI 切开；语料与脚本已开源
