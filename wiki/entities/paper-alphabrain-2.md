@@ -2,17 +2,21 @@
 type: entity
 tags: [paper, vla, test-time-training, long-horizon, manipulation, cross-embodiment, alphasquare, cuhk, hitsz, pku, xjtu, hkust, hkust-gz]
 status: complete
-updated: 2026-12-29
+updated: 2026-12-31
 project_id: alphabrain-2
-venue: "AI² Robotics XLab 技术报告（2026-12-29）"
+venue: "AI² Robotics XLab 技术报告（2026-12-29；arXiv:2612.45040 已被移除）"
 project: https://alphabrain2.ai2robotics.com/
-summary: "智平方 XLab 4.8B VLA：AlphaData 统一80D，多模态任务编排、SynapMem 快权重恒定开销、流匹配不确定性监测；RoboTwin 93.22%、AlphaBot 2 八项77.5%；本代源码权重待发布。"
+code: https://github.com/AlphaBrainGroup/AlphaBrain2_0_RoboCasa365
+arxiv: "2612.45040"
+summary: "智平方 XLab 4.8B VLA：AlphaData 统一80D，多模态任务编排、SynapMem 快权重恒定开销、流匹配不确定性监测；RoboTwin 93.22%、RoboCasa365 64.67%、AlphaBot 2 77.5%；已公开 RoboCasa365 eval-only 推理仓，HF 权重匿名 401，无训练代码。"
 original:
   - ../../sources/papers/alphabrain-2-technical-report-202612.md
   - ../../sources/sites/alphabrain-2.md
 sources:
   - ../../sources/papers/alphabrain-2-technical-report-202612.md
   - ../../sources/sites/alphabrain-2.md
+  - ../../sources/repos/alphabrain2_0_robocasa365.md
+  - ../../sources/blogs/wechat_robotics_forward_alphabrain2_2026-12-31.md
 related:
   - ../methods/vla.md
   - ../methods/robot-agent-harness.md
@@ -22,13 +26,13 @@ related:
 
 # AlphaBrain 2.0：类脑具身基础模型、超长记忆与动作置信度监测
 
-[官方项目页](https://alphabrain2.ai2robotics.com/) · [技术报告 PDF（72 页）](https://ai2r-files.oss-rg-china-mainland.aliyuncs.com/research/AlphaBrain-2.0-Technical-Report.pdf)
+[官方项目页](https://alphabrain2.ai2robotics.com/) · [技术报告 PDF（72 页）](https://ai2r-files.oss-rg-china-mainland.aliyuncs.com/research/AlphaBrain-2.0-Technical-Report.pdf) · [RoboCasa365 评测推理仓](https://github.com/AlphaBrainGroup/AlphaBrain2_0_RoboCasa365)
 
 | 机构 | 智平方（AI² Robotics）XLab、香港中文大学、哈尔滨工业大学（深圳）、北京大学、西安交通大学、香港科技大学（广州）、香港科技大学 |
 |---|---|
-| 发布 | 2026-12-29 技术报告，榜单比较截止 12 月 23 日 |
+| 发布 | 2026-12-29 技术报告，榜单比较截止 12 月 23 日；[`arXiv:2612.45040`](https://arxiv.org/abs/2612.45040)（2026-12-28 提交）已被管理员移除（PDF HTTP 404） |
 | 项目负责人 | Weiyu Guo，完整名单见报告第72页 |
-| 开放状态 | 原厂报告与博客公开；GitHub 与 Hugging Face 标注 Coming soon |
+| 开放状态 | **部分开源（2026-12-31 复核）：** 已公开 [`AlphaBrainGroup/AlphaBrain2_0_RoboCasa365`](https://github.com/AlphaBrainGroup/AlphaBrain2_0_RoboCasa365)（commit `ed90710053`，2026-12-24，MIT 附上游归因条款，**eval-only**）；无训练代码与 RoboTwin/RoboDojo 发布；脚本指向的 HF 权重 `AlphaBrain2/AlphaBrain2_0_RoboCasa365` 与 `AlphaBrain2/RoboTwin` 匿名访问均返回 **HTTP 401** |
 
 ## 一句话定义
 
@@ -117,7 +121,49 @@ AlphaLabel 用本体信号提议边界、轻量分割器筛选，冻结 VLM 为�
 
 ## 源码运行时序图
 
-**不适用：** 官方技术博客明确将 GitHub 与 Hugging Face 标为 Coming soon；本代源码、训练/推理入口、检查点尚未公开验证。上述流程图根据技术报告而非可执行源码绘制。
+以下时序对齐已公开的 **eval-only** 仓库 [`AlphaBrainGroup/AlphaBrain2_0_RoboCasa365`](https://github.com/AlphaBrainGroup/AlphaBrain2_0_RoboCasa365)（`ed90710053`，归档见 [sources/repos/alphabrain2_0_robocasa365.md](../../sources/repos/alphabrain2_0_robocasa365.md)），仅覆盖 **RoboCasa365 推理评测**路径，不含训练代码；该发布配置中 `memory.enabled=false`、`harness.mode=null`，未启用 SynapMem 快权重支路。
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant SH as scripts/serve.sh & eval_50tasks.sh
+  participant SRV as code/serve_release.py
+  participant WS as WebsocketPolicyServer + BatchExecutor
+  participant POL as BatchPolicy (AlphaVLA)
+  participant RUN as scripts.v2.eval.rollout
+  participant WRK as worker.py / robocasa.Environment
+  participant SIM as RoboSuite / RoboCasa v1.0.1
+
+  SH->>SRV: 启动策略服务 (ckpt, config.inference.json)
+  SRV->>POL: load_model (Qwen3-VL-4B + 16层 DiT) & warmup
+  SRV->>WS: 启动 WebSocket 服务并写 ready_file
+  SH->>RUN: 合并 scene manifest (seed7/seed17)
+  RUN->>WRK: forkserver 拉起并行 worker
+  WRK->>WS: 连接 WebSocket 获取 server metadata 契约
+  WRK->>SIM: gym.make 并 reset (seed)
+  loop 每个重规划周期 (replan_steps=15)
+    SIM-->>WRK: 三视图 RGB + 本体状态
+    WRK->>WRK: ObservationHistory (sparse12) 维护观测窗口
+    WRK->>WS: WebsocketClientPolicy.infer(examples)
+    WS->>POL: BatchExecutor 组批 -> _predict_action
+    POL-->>WS: 50x12 native actions (10 Euler 步)
+    WS-->>WRK: msgpack 返回动作块
+    WRK->>SIM: advance 执行前 15 步并更新历史
+  end
+  WRK-->>RUN: 回合结果 (success/steps/queries)
+  RUN-->>SH: summarize_results.py 汇总分拆指标
+```
+
+关键复现路径：`scripts/download_ckpt.sh`（当前 HF 匿名访问返回 **401**）→ `scripts/serve.sh` 启动 `code/serve_release.py`（包一层显存采样与 `BatchExecutor._execute` hook）→ 另一终端跑 `scripts/eval_smoke.sh` 或 `scripts/eval_50tasks.sh`。源码中 `alphavla.py`、`server_policy.py` 等标注承袭 `starVLA` `QwenPI_v3`（MIT），`memory/write_rules/gd.py` 注释指明梯度写规则公式对齐 JAX `ttt_robottt.py`。
+
+### 发布配置与技术报告关键差异（2026-12-31 源码核查）
+
+| 配置项 | 技术报告通用协议 | RoboCasa365 发布配置（`eval_configs/`） |
+|---|---|---|
+| `execution_steps` / `replan_steps` | **16**（30 Hz 约 0.533 s） | **15**（`action_horizon=50`、`denoising_steps=10`） |
+| 记忆机制 | SynapMem（`memory` 模块快权重） | **`memory.enabled: false`**，改用 `observation_history.mode: "sparse12"`（含首帧与 `[-6,-4,-2,0]`，`multiscale_video` `256` / `[256,384]`） |
+| Harness / ICL / Sensors | 支持四类空间提示与高频传感器 | **`harness.mode: null`**、`icl.enabled: false`、`sensors.enabled: false` |
+| 相机顺序与几何 | 最多三视图 256×256 | `["left", "right", "wrist"]`，`frame_flag: true`，`camera_pe: true`（`dims: 32`） |
 
 ## 实验与基线对比（作者报告）
 
@@ -140,15 +186,17 @@ AlphaLabel 用本体信号提议边界、轻量分割器筛选，冻结 VLM 为�
 - 记忆状态固定的是资源复杂度，而不是历史无损容量；1.96×延迟固定仍需和实际部署预算比较。
 - 数据对齐与质量审计往往是模型增益的重要前提，不能从 SFT 榜单反向证明某一独立模块有效。
 - CUSUM 可作为额外异常信号，不能替代独立真实传感器与硬件保护。
-- 此代仍待代码与权重发布，优先复查官方发布再做实际接入或模型试验。
+- 此代已公开 RoboCasa365 **eval-only** 推理代码，但 HF 权重匿名访问返回 401 且无训练代码；接入前先核实权重开放与许可证范围。
 
 ## 工程实践
 
-在本代代码发布之前，可先建立机器人 SDK 的80维映射单元测试：检查左/右臂槽位、无效槽归零、参考系与单位、关节/动作模式，以及 chunk 内执行段与重规划时间；记录每次调用的快权重会话版本、观测时间戳与动作实际生效时间，区分记忆读取、写入及终止事件。以下并非已经实施的厂商 API。
+基于已公开的 [`AlphaBrain2_0_RoboCasa365`](https://github.com/AlphaBrainGroup/AlphaBrain2_0_RoboCasa365) 仓库，可先复用 `eval_configs/` 契约并核对自身机器人 SDK 的 80 维映射单元测试：检查左/右臂槽位、无效槽归零、参考系与单位、关节/动作模式，以及 `execution_steps`（报告通用 16 步 vs RoboCasa365 实发 15 步）与重规划周期；若后续使用 SynapMem 变体，还需记录快权重会话版本、观测时间戳与动作生效时间，区分记忆读取、写入及终止事件。
 
 ## 局限与风险
 
-模型许可证、checkpoint、实际部署代码和完整训练配置尚未核验。原厂网页和72页报告已通读；没有实际推理/GPU/机器人实验。仅按 BF16 4.8B 权重计算约9.6GB（8.94GiB），不含 activations 等，不能假设可直接在8GB GPU运行。报告没有 LIBERO-Pro 独立成绩，博客提及不能当作榜单数字。
+- **开放与可复现边界（2026-12-31 复核）：** ① [`arXiv:2612.45040`](https://arxiv.org/abs/2612.45040)（2026-12-28 提交）已被 arXiv 管理员因提交者当时无权同意许可协议移除（`/pdf/2612.45040` 返回 HTTP 404）；② GitHub 仓 `AlphaBrain2_0_RoboCasa365` 仅含 RoboCasa365 eval-only 推理与评测代码（根 `LICENSE` 为 MIT 并附上游归因条款），**无训练代码与数据处理源码**；③ 脚本指向的 Hugging Face 权重 `AlphaBrain2/AlphaBrain2_0_RoboCasa365`（及检索可见的 `AlphaBrain2/RoboTwin`）匿名 HTTP 请求均返回 **401**；④ 2026-12-31 自本主机访问 `alphabrain2.ai2robotics.com` 与 OSS PDF 超时，沿用 2026-12-29 通读 SHA256 记录。
+- **公开榜单与媒体报道核验边界：** 2026-12-31 检查 `robotwin-platform.github.io/leaderboard`、`robodojo-benchmark.com` 前端 bundle 与 `robocasa.ai/leaderboard.html` 均未见 AlphaBrain 条目（结果目前属作者自评）。[机器人前瞻 2026-12-31 报道](../../sources/blogs/wechat_robotics_forward_alphabrain2_2026-12-31.md) 中“同步开源模型”与实测状态不符；“RoboDojo 成功率达 GR00T N1.7 的 36 倍”未附同协议基线绝对值（反推约 1.30%，与 RoboCasa365 公开提交中 GR00T N1.7 的 29.78% 属不同基准不可混推）；“APEC 7 天 1 万杯饮品”“洁净车间/产线部署”“前三个月全量回流后转事件触发回流”“错误率较上一代下降 40%”“团队背景与履历”属媒体/公司自述，无独立审计或报告协议对应。
+- **算力与缺失项：** 未实际运行推理/GPU/机器人实验。仅按 BF16 4.8B 权重计算约 9.6GB（8.94GiB），不含 activations 等，不能假设可直接在 8GB GPU 运行。报告没有 LIBERO-Pro 独立成绩，博客提及不能当作榜单数字。
 
 ## 关联页面
 
@@ -162,8 +210,11 @@ AlphaLabel 用本体信号提议边界、轻量分割器筛选，冻结 VLM 为�
 
 - [官方72页报告全文归档](../../sources/papers/alphabrain-2-technical-report-202612.md)
 - [官方项目博客、权重和代码状态核验](../../sources/sites/alphabrain-2.md)
+- [AlphaBrain2_0_RoboCasa365 评测推理仓归档](../../sources/repos/alphabrain2_0_robocasa365.md)
+- [机器人前瞻 2026-12-31 报道归档与核验](../../sources/blogs/wechat_robotics_forward_alphabrain2_2026-12-31.md)
 
 ## 推荐继续阅读
 
 - [原厂 AlphaBrain 2.0](https://alphabrain2.ai2robotics.com/)
+- [AlphaBrainGroup/AlphaBrain2_0_RoboCasa365](https://github.com/AlphaBrainGroup/AlphaBrain2_0_RoboCasa365)
 - [RoboTTT 原论文](https://arxiv.org/abs/2607.15275)

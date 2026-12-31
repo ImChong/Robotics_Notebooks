@@ -2,7 +2,7 @@
 type: method
 tags: [vla, vision-language-action, foundation-policy, manipulation, rt2, pi0, pi07, vam]
 status: complete
-updated: 2026-12-29
+updated: 2026-12-31
 summary: "VLA（Vision-Language-Action）把语言、视觉和动作统一进一个多模态策略模型，是 manipulation、loco-manipulation 与端到端驾驶等任务上最具代表性的 foundation policy 实例化路径，使机器人能够直接从自然语言与图像条件生成控制动作；真机部署受推理延迟约束，常以 action chunk 异步执行衔接低层控制器。"
 related:
   - ../entities/paper-location-words-vla.md
@@ -671,7 +671,7 @@ sequenceDiagram
 
 ## 关联页面
 
-- [AlphaBrain 2.0](../entities/paper-alphabrain-2.md)：统一80D动作接口、外部空间提示、快权重记忆与去噪不确定性；本代代码/权重待发布。
+- [AlphaBrain 2.0](../entities/paper-alphabrain-2.md)：统一80D动作接口、外部空间提示、快权重记忆与去噪不确定性；已公开 RoboCasa365 eval-only 推理评测仓（未启 SynapMem），HF 权重匿名访问 401、无训练代码。
 
 - [位置词与无抓取运动数据](../entities/paper-location-words-vla.md) — 交换目标位置，检查路径记忆捷径与运动数据覆盖的交互。
 

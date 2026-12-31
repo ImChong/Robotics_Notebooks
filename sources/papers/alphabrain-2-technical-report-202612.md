@@ -4,8 +4,10 @@
 - **机构：** 智平方（AI² Robotics）XLab、香港中文大学、哈尔滨工业大学（深圳）、北京大学、西安交通大学、香港科技大学（广州）、香港科技大学。
 - **作者：** AI2 Robotics XLab Team；项目负责人 Weiyu Guo；完整贡献及机构名单见第 72 页。
 - **原文：** [技术报告 PDF](https://ai2r-files.oss-rg-china-mainland.aliyuncs.com/research/AlphaBrain-2.0-Technical-Report.pdf)
+- **arXiv 状态（2026-12-31 核查）：** [`arXiv:2612.45040`](https://arxiv.org/abs/2612.45040)（2026-12-28 提交，作者 `AI2 Robotics XLab Team`）摘要页注明 **`arXiv admin note: This version has been removed by arXiv administrators as the submitter did not have the right to agree to the license at the time of submission`**，`/pdf/2612.45040` 返回 HTTP **404**。
 - **项目页：** <https://alphabrain2.ai2robotics.com/>
-- **核对范围：** 2026-12-29 直接获取原厂 PDF（16,608,153 bytes，SHA256 `338f69f436db18e2cfcc9359f36e0f578b18e9e7ac9c81706675164badf6a099`），通读第 1–72 页，包括 §1–8、公式、图表、参考文献、附录 A.1（表22–24）与贡献名单；并核对官方双语技术博客正文/图表文字及发布状态。原厂页面 GitHub 与 Hugging Face 均标 Coming soon，未取得本代实现。
+- **评测代码仓库（2026-12-31 核查）：** [`AlphaBrainGroup/AlphaBrain2_0_RoboCasa365`](../repos/alphabrain2_0_robocasa365.md)（commit `ed90710053`，2026-12-24；RoboCasa365 **eval-only** 推理评测代码；脚本指向的 HF 权重 `AlphaBrain2/AlphaBrain2_0_RoboCasa365` 匿名访问返回 **401**）。
+- **核对范围：** 2026-12-29 直接获取原厂 PDF（16,608,153 bytes，SHA256 `338f69f436db18e2cfcc9359f36e0f578b18e9e7ac9c81706675164badf6a099`），通读第 1–72 页，包括 §1–8、公式、图表、参考文献、附录 A.1（表22–24）与贡献名单；并核对官方双语技术博客正文/图表文字及发布状态。2026-12-31 复核 arXiv 移除状态、机器人前瞻媒体报道与新发现的 `AlphaBrainGroup/AlphaBrain2_0_RoboCasa365` 评测代码仓（OSS PDF 当日连接超时，沿用 2026-12-29 SHA256 通读记录）。
 - **通读：** 已完成
 
 ## 原文要点与定位
@@ -22,8 +24,9 @@
 
 ## 局限
 
-报告本身已读完；尚无 AlphaBrain 2.0 官方代码、权重与完整训练配置可核验，博客明确还未发布。此前 AlphaBrainGroup/AlphaBrain、NeuroVLA 是相关项目而不是本代可直接部署实现。报告结果均作者自评，表16明确为非 agent 路径，基准外部比较截至12月23日。未执行策略推理或真机操作。
+报告本身已于 2026-12-29 读完；2026-12-31 核查显示 `arXiv:2612.45040` 已被管理员因提交许可权限问题移除（PDF 404）。官方已于 2026-12-24 公开 RoboCasa365 **eval-only** 推理评测仓 [`AlphaBrainGroup/AlphaBrain2_0_RoboCasa365`](../repos/alphabrain2_0_robocasa365.md)，但**无训练代码**且指向的 HF 权重匿名访问返回 401，故仍不能完成端到端权重复现。此前 `AlphaBrainGroup/AlphaBrain`、NeuroVLA 是相关旧代项目而非本代可直接部署实现。报告结果均作者自评，表16明确为非 agent 路径，基准外部比较截至12月23日；2026-12-31 复查 RoboTwin / RoboDojo / RoboCasa 公开榜单页面均未检索到 AlphaBrain 条目。未执行策略推理或真机操作。
 
 ## Wiki 映射
 
 - [AlphaBrain 2.0](../../wiki/entities/paper-alphabrain-2.md)
+- [机器人前瞻报道核验（2026-12-31）](../blogs/wechat_robotics_forward_alphabrain2_2026-12-31.md)
