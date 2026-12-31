@@ -2,7 +2,7 @@
 type: method
 tags: [agentic, robotics, planning]
 status: complete
-updated: 2026-12-30
+updated: 2026-12-31
 summary: "以技能契约、执行状态和限额恢复连接任务规划与机器人控制；模型提议技能，调度器和控制层分别守住执行边界。"
 sources:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
@@ -10,6 +10,8 @@ sources:
 original:
   - ../../sources/papers/saycan_arxiv_2204_01691.md
 related:
+  - ../entities/paper-instant-rua.md
+  - ../entities/paper-live-rua.md
   - ../entities/paper-coding-wam.md
   - ../entities/paper-omnirua.md
   - ../entities/paper-obs2act.md

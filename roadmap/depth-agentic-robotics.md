@@ -274,6 +274,9 @@ flowchart LR
 
 ### 推荐读什么
 
+- [Instant-RUA](../wiki/entities/paper-instant-rua.md) — 成功程序逐接触对齐与跨回合记忆；分清共同成功速度及失败成本。
+- [LiveRUA](../wiki/entities/paper-live-rua.md) — 监控器、规划器与执行 harness 分层抢占；区分触发延迟与物理停止。
+
 - [GenericAgent](../wiki/entities/paper-genericagent.md) — 记忆索引、工作锚和历史压缩的通用 Agent 设计；不能把计算机任务成绩当作真机控制证据。
 
 - [Obs2Act](../wiki/entities/paper-obs2act.md)：逐子任务记录追溯上游策略和局部感知工具缺陷，三轮冻结验证。

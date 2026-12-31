@@ -138,6 +138,7 @@ flowchart LR
 - [VIStream（MBZUAI）](../wiki/entities/paper-vistream-mbzuai.md) — 单目惯性与流式三维模型的紧耦合案例，串联短窗初始化、退化视觉跟踪和度量点云评测。
 - [ABot-Recon](../wiki/entities/paper-abot-recon.md) — 阿里 AMap CV Lab，固定 12 帧局部上下文的单目 RGB 长视频流式 3D 重建，状态不随序列长度增长；Oxford Spires ATE 4.35 m（约 −40%），与 SLAMFormer-∞ 同属单目稠密流式 SLAM 前沿；已开源（GitHub + HF 权重）
 - [CIO-LIO：协方差感知激光惯性里程计](../wiki/entities/cio-lio.md) — IMU 去畸变扫描匹配局部平面/高斯体素地图，并随每帧里程计输出位姿协方差
+- [ain_slam](../wiki/entities/ain-slam.md) — ROS 2 Jazzy 固定滞后 LIO 与可选全局位姿图，比较公共时间戳误差与完整输入的尾延迟。
 
 ### 学完输出什么
 - 能为给定平台（室内 AMR / 野外四足 / 手持建图）选出合理的 SLAM 配置
