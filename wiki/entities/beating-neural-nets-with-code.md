@@ -7,7 +7,7 @@ code: https://github.com/Trinkle23897/beating-neural-nets
 repository_owner: Trinkle23897
 tags: [heuristic-learning, code-as-policy, coding-agent, mujoco, dexterous-manipulation, policy-optimization]
 status: complete
-updated: 2026-12-30
+updated: 2026-12-31
 summary: "Jiayi Weng 的个人实验博客：用编码智能体在开发期生成、迭代非神经网络程序，冻结后在运行时执行；报告 ImageNet 66.0%、MuJoCo 11项7胜1平3负，12月28日补充 Dex5-S 接落笔并自由转笔仿真 913/1024。"
 original:
   - ../../sources/blogs/beating-neural-nets-with-code.md
@@ -130,6 +130,8 @@ sequenceDiagram
 - 核验固定程序、训练成本和最终独立评测三种层次，尤其在修改规则后检查遇到异常输入与训练分布偏移的行为。此处无真机测试。
 
 ## 关联页面
+
+- [CBWBT](./cbwbt-heuristic-whole-body-tracking.md)：另一团队将 HL 用于人形全身跟踪，模型控制器冻结后独立计算，14 身体仿真证据与本项目的转笔/标准 Gym 试验不同。
 
 - [AGenCode](./paper-agencode.md)
 - [Unitree Dex5-S Pen Spin](./unitree-dex5s-pen-spin.md)
