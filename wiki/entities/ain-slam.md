@@ -2,7 +2,7 @@
 type: entity
 project_id: ain-slam
 repository_owner: RyuYamamoto
-tags: [slam, lidar, odometry, sensor-fusion, ros2, navigation]
+tags: [repo, slam, lidar, odometry, sensor-fusion, ros2, navigation]
 status: complete
 updated: 2026-12-31
 code: https://github.com/RyuYamamoto/ain_slam
