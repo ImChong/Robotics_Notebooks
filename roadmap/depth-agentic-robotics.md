@@ -278,6 +278,8 @@ flowchart LR
 ### 推荐读什么
 
 - [WoRV-0](../wiki/entities/paper-worv-0.md) — 历史证据监督与可提前观察的 AK4，区分记忆推理和20/30Hz仿真执行；没有实时真机验证。
+- [Instant-RUA](../wiki/entities/paper-instant-rua.md) — 成功程序逐接触对齐与跨回合记忆；分清共同成功速度及失败成本。
+- [LiveRUA](../wiki/entities/paper-live-rua.md) — 监控器、规划器与执行 harness 分层抢占；区分触发延迟与物理停止。
 
 - [GenericAgent](../wiki/entities/paper-genericagent.md) — 记忆索引、工作锚和历史压缩的通用 Agent 设计；不能把计算机任务成绩当作真机控制证据。
 

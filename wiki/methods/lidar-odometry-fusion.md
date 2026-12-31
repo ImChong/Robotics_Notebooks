@@ -2,8 +2,9 @@
 type: method
 tags: [localization, lidar, odometry, sensor-fusion, slam, navigation, ekf]
 status: complete
-updated: 2026-12-29
+updated: 2026-12-31
 related:
+  - ../entities/ain-slam.md
   - ../concepts/sensor-fusion.md
   - ../formalizations/ekf.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
