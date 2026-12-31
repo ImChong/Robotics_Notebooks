@@ -685,6 +685,8 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-31] ingest | sources/blogs/wechat_poisson_ratio_ai_cad_2026_roundup_2026-12-30.md — 收录泊松比《2026全球AI-CAD年终盘点！》二手综述并一手溯源通读 CADFlow (arXiv:2612.41332, MIT 已开源) 与 Parametric CAD Bench v3 (arXiv:2611.02659, Apache-2.0 已开源)，新建两篇独立论文实体页，更新 text-to-cad、pdf-engineering-drawing-pmi-ocr-vlm 与机器人建模数字孪生纵深路线
+
 ## [2026-12-30] ingest | BEHAVIOR Humanoid 与 MimicNow 更新
 
 - 新收录 BEHAVIOR Humanoid，论文、三仓和 50 任务数据元信息已核对；沿具身评测与移动操作路线挂载。
