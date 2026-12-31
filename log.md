@@ -685,6 +685,8 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-31] ingest | sources/blogs/wechat_zanehub_factory_embodied_robot_routes_cn_vs_overseas_2026-12-30.md — 收录 Zane Hub #434 国内外具身智能机器人进厂技术路线与场景差异对照，回源核对 Figure 02/03 宝马、Agility GXO 10 万箱、Boston Dynamics Atlas HMGMA（补齐 98% 完成率 / 9.5% 干预率 / 三层栈）、Gemini Robotics 2.5 奔驰 PoC、ISO 10218:2025 与国标 GB/T 48316-48317，新建 wiki/comparisons/factory-embodied-robot-routes-cn-vs-overseas.md 并挂载至人形整机硬件设计纵深路线 Stage 6
+
 ## [2026-12-31] ingest | Physical2RSI：物理递归自改进证据与 R1/R2 两轮对照
 
 - 通读 arXiv:2610.29677v1 正文与附录，核对官方文献库，资源代码非机器人训练/部署。
