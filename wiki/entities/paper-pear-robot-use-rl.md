@@ -20,7 +20,7 @@ status: complete
 original:
   - ../../sources/papers/pear_robot_use_rl_mit_2026.md
   - ../../sources/repos/mit_han_lab_pear.md
-updated: 2026-12-07
+updated: 2026-12-31
 related:
   - ../methods/vla.md
   - ./paper-harness-vla.md
@@ -195,6 +195,8 @@ sequenceDiagram
 - **验证范围：** 本次对原文、仓库及入口作静态核对，未运行 27B 训练、基准测试或真机控制。
 
 ## 关联页面
+
+- [Robota-PD](paper-robota-pd.md)：冻结高 effort 或模拟器特权教师，学生自身 rollout 接收奖励和优势而非模仿 token。
 
 - [Datum](./paper-datum.md) — 小型 RUA 的脚本 SFT 冷启动与后续在线 RL 对照。
 
