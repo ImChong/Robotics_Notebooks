@@ -474,12 +474,8 @@ def test_repo_exports_detail_graph_parity_and_governed_nodes() -> None:
         f"unexpectedly collected: {collected_governed_paths - actual_governed_paths}"
     )
 
-    ref_paths = sorted(
-        REPO_ROOT / p for p in actual_governed_paths if p.startswith("references/")
-    )
-    tech_paths = sorted(
-        REPO_ROOT / p for p in actual_governed_paths if p.startswith("tech-map/")
-    )
+    ref_paths = sorted(REPO_ROOT / p for p in actual_governed_paths if p.startswith("references/"))
+    tech_paths = sorted(REPO_ROOT / p for p in actual_governed_paths if p.startswith("tech-map/"))
 
     for p in ref_paths:
         did = path_to_id(p, REPO_ROOT)
