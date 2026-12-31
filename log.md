@@ -685,6 +685,11 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-31] ingest | sources/sites/latent-space-programming.md — 收录 LSP 与权重空间编程对照
+
+- 通读作者 LSP 技术博客和原帖，核对官网仓库，明确其非模型推理实现；与已收录 MIT WSP 去重关联。
+- 核查视频物理一致性、仿真动作成对计数、跨模态结果及反馈预算，标注待发布论文/完整代码。
+
 ## [2026-12-31] ingest | sources/blogs/yunzhu-li-cost-of-the-next-task-20261230.md — 收录下一项机器人任务的成本
 
 - 核读作者原帖和所附 X Article 全文，整理 time-and-effort-to-skill、长尾恢复数据、仿真保真与成本账本。
