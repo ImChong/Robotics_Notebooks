@@ -5,7 +5,7 @@
 - **模型卡：** <https://huggingface.co/XeeAGI/XeeVision-1-9B>
 - **固定 revision：** [5cf5f5846199d22e442b568ce8cca1f485bd9161](https://huggingface.co/XeeAGI/XeeVision-1-9B/tree/5cf5f5846199d22e442b568ce8cca1f485bd9161)，2026-12-30 13:31:20 UTC
 - **核对范围：** 官方 HF API 模型/数据集/Space 列表，完整 README 英文/中文、DEMOS 英文/中文及全24场景分项计数；模型卡图表说明，未逐视频观看，未取得技术报告或权重/推理实现。
-- **通读：** 已完成（范围为现有公开模型卡与演示说明）
+- **通读：** 已完成
 - **开放状态：** HF 组织唯一模型条目、无数据集或 Space；67 文件条目，285,252,836 bytes 存储为文档和 demo 媒体，未见权重、推理代码、config；官方明示三者（权重、推理代码、报告）coming soon。模型卡 CC BY-NC 4.0，未来权重/代码许可尚未发布。
 
 ## 机制与作者自报
