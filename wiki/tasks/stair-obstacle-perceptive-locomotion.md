@@ -2,8 +2,9 @@
 type: task
 tags: [locomotion, stairs, obstacle, perception, blind-locomotion, parkour, humanoid, quadruped, hub]
 status: complete
-updated: 2026-12-12
+updated: 2026-12-31
 related:
+  - ../entities/paper-pact-humanoid-traversal.md
   - ../entities/paper-visir-parkour.md
   - ../entities/paper-terrain-traversal-without-motion-priors.md
   - ../entities/paper-dawn.md
@@ -158,6 +159,7 @@ flowchart TB
 | **有**（单胸深相机 → 逐格查询 16×32 高程） | **连续户外 1.5 km · 踏石 · 楼梯** | [SOLO](../entities/paper-solo.md) | QR 保边界 + TA-MSE 轨迹蒸馏；天工 Omni 零样本；应力 97.5% / 踏石 96%；截至入库日未开源 |
 | **有**（深度历史 + per-foot 触地前瞻 query） | **户外/室内楼梯 · 平台 · 沟** | [FootQuery](../entities/paper-footquery-perceptive-humanoid-locomotion.md) | 预测下一触地点分布 → cross-attention 检索历史 depth；历史 ROI 监督；G1 单策略混合路线；arXiv:2609.21447；无官方代码 |
 | **有**（机载深度 + VFM） | **梯子攀爬 · 梯上操作** | [LadderMan](../entities/paper-ladderman-humanoid-perceptive-ladder-climbing.md) | 单参考 hybrid tracking 多几何专家 + DAgger+RL；RFM/VFM 零样本 sim-to-real；G1 双向 ~3.4 s/踏棍；梯顶 VR 双智能体操作 |
+| **有**（双目深度 + 本体） | **梯子、栏、窗全身穿越** | [PACT](../entities/paper-pact-humanoid-traversal.md) | 少量示范接触策略组合、方向场、定时与 IK 生成训练参考，每类单独感知学生；G1 三类各 5/5，未开源算法 |
 | **有**（机器人中心高程扫描 + identity-gated 残差） | **楼梯/块/坡/草地 · raw 参考 BFM** | [Perceptive BFM](../entities/paper-perceptive-bfm.md) | TCRS 离线监督 + PMT 四阶段；部署仍用 **原始人体参考**；G1 单策略覆盖 mocap 遥操作、舞蹈、杂技与户外 |
 | **有**（本体历史 + 高程 CNN → VAE latent） | **踏石 / 楼梯 / 缺口 · VAE-PPO 优化** | [P³](../entities/paper-p3.md) | 不改感知架构，把 PPO clip 改成边缘策略似然；G1 真机 8/9/10（10 trial）；代码已开源 |
 | **有**（单头戴深度 + RSSM 预测特征，无落脚标签） | **踏石 / 楼梯 / 沟 · 世界模型共训** | [WM-LOCO](../entities/paper-wm-loco.md) | 匹配 PPO 在沟/踏石 0%；G1 机载平均 93.3%；代码待发布 |
