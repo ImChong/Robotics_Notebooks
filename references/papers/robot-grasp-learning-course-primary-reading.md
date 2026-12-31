@@ -4,6 +4,7 @@ status: complete
 summary: "按上传的八章课程目录逐项映射规划、视觉、抓取、模仿学习、强化学习、VLA 与工程后处理的一手参考入口。"
 sources:
   - ../../sources/courses/robot-grasp-learning-outline-2026-12-31.md
+  - ../../sources/courses/shenlan-robot-grasping-manipulation-syllabus.md
   - https://modernrobotics.northwestern.edu/nu-gm-book-resource/
   - https://arxiv.org/abs/2303.04137
   - https://arxiv.org/abs/2410.24164
@@ -14,7 +15,7 @@ updated: 2026-12-31
 
 **首屏导读**：这是一份课程逐知识点原始文献导航（8 章、180 个编号末级条目、136 个去重资料入口），不是课程讲义，也不是对全部论文的逐篇精读。基础概念以作者教材或官方文档入门，具名方法优先原论文与作者代码。
 
-来源：用户提供的课程目录图；[原始资料归档与核对口径](../../sources/courses/robot-grasp-learning-outline-2026-12-31.md)。未提供原课程链接、课程作者和完整视频/讲义，因此独立映射的文献不等于原讲师的指定参考书目。小字辨认疑点与相关案例特意标注。
+来源：用户提供的课程目录图；[原始资料归档与核对口径](../../sources/courses/robot-grasp-learning-outline-2026-12-31.md)。复核发现该图与敬巍讲授的[深蓝学院《机器人抓取与操作：经典方法与端到端》官方公开课纲](https://www.shenlanxueyuan.com/course/937)八章及主要节名高度吻合；站内[八章课程枢纽](../../wiki/overview/shenlan-robot-grasping-manipulation-curriculum.md)负责学习顺序和方法节点导航，本页补充逐知识点的一手文献矩阵。仍未取得完整视频/讲义或确认截图版本，独立映射的文献不等于讲师指定参考书目。小字辨认疑点与相关案例特意标注。
 
 ## 快速入口
 
@@ -450,6 +451,7 @@ updated: 2026-12-31
 
 ## 参考来源
 
+- [深蓝学院官方公开课纲（敬巍）](https://www.shenlanxueyuan.com/course/937) · [原课纲归档](../../sources/courses/shenlan-robot-grasping-manipulation-syllabus.md)
 - [课程目录资料归档、逐条资料 ID 和书目信息](../../sources/courses/robot-grasp-learning-outline-2026-12-31.md)
 - [作者教材 Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/)
 - [作者教材 Robotic Manipulation](https://manipulation.csail.mit.edu/)
