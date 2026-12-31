@@ -3,13 +3,14 @@ type: entity
 project_id: ultralytics
 tags: [repo, tooling, computer-vision, object-detection, yolo, real-time, perception, robotics, ultralytics]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-31
 project: https://docs.ultralytics.com/
 code: https://github.com/ultralytics/ultralytics
 code_scope: "ultralytics/ultralytics 全仓 Python 包与 yolo CLI 工程工具链（覆盖 YOLOv8/11/26/RT-DETR/SAM 多代多任务训练、跟踪与导出）"
 project_distinction: "Ultralytics 开源工程主仓与工具链实体（pip install ultralytics）；独立论文 YOLO26（arXiv:2606.03748）的机制与评测见 paper-yolo26-unified-realtime-e2e-vision。"
 original: ../../sources/repos/ultralytics.md
 related:
+  - ./ultralytics-mcp.md
   - ../queries/robot-perception-stack-selection-loop.md
   - ../methods/object-detection.md
   - ../queries/object-detection-model-selection.md
@@ -184,6 +185,8 @@ sequenceDiagram
 - [HierText：分层场景文本数据集](./hiertext.md) — 词/行/段标注和评测协议；注意 Ultralytics 公开测试只用其中 80 张验证图片。
 
 ## 关联页面
+
+- [Ultralytics MCP](./ultralytics-mcp.md) — OAuth 连接云端数据集、标注、训练与部署；与本地模型推理栈分开。
 
 - [YOLO26 边缘部署与压缩：ONNX、量化、剪枝、蒸馏](../methods/yolo26-edge-model-optimization.md) — 核对官方 PTQ/QAT、NMS 分支、蒸馏与推理后端，避免直接引用未验证的转载 FPS。
 - [YOLO26 边缘部署运行时与模型压缩选型](../queries/yolo26-edge-deployment-selection.md) — 按硬件选 TensorRT/ORT/OpenVINO/NCNN 与量化蒸馏验收闭环。
