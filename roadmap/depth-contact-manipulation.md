@@ -139,6 +139,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [HandCrafter](../wiki/entities/paper-handcrafter.md) — 遮挡下的单目手姿合成多视角先验，评测包含漏检；大幅 egocentric 相机运动与机器人重定向需另验。
 - [hoi-world](../wiki/entities/paper-hoi-world.md)：视频与显式4D点云联合生成，手部几何恢复与物理接触控制分开。
 - [Imitation Learning](../wiki/methods/imitation-learning.md)
 - [Behavior Cloning](../wiki/methods/behavior-cloning.md)
