@@ -4,6 +4,7 @@ project_id: small-population-ga-ann-topology
 tags: [paper, genetic-algorithm, evolutionary-computation, neural-architecture-search, model-architecture]
 status: draft
 updated: 2026-12-31
+venue: "SYNASC 2023"
 doi: "10.1109/SYNASC61333.2023.00030"
 paper_url: https://ieeexplore.ieee.org/document/10522708
 summary: "用小种群岛模型模因算法选择网络层类型、数量和尺寸，再用反向传播训练权重；MNIST 结果来自公开作者摘要，全文待核。"

@@ -79,6 +79,7 @@ flowchart TD
 ## 关联页面
 
 - [具身智能体评测](../methods/embodied-agent-benchmarking.md)：固定成功与预算、配对留出、进度和恢复统计。
+- 在统一成功率、真实吞吐和干预门槛下，比较达到验收的时间和人力成本。[具身评测基准选型闭环](../overview/hub-embodied-eval-benchmark.md)
 - [机器人智能体执行框架](../methods/robot-agent-harness.md)：接口契约、真实状态反馈与可取消执行。
 - [Sim2Real 迁移工作流](../methods/sim2real-transfer-workflow.md)：物理校准与独立真机验证。
 - [具身测评纵深](../../roadmap/depth-embodied-eval.md)：从能力分数转向可部署的验收。

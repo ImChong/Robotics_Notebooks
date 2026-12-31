@@ -92,6 +92,7 @@ flowchart TD
 ## 关联页面
 
 - [机器人视觉感知流程](../methods/robot-visual-perception.md)
+- 评估视觉 token 压缩用于机器人时，结合下游任务检查细节保留、计算开销和端到端时延。[机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md)
 - [DriveSink](./paper-drivesink.md) · [模型压缩](../methods/ai-model-compression.md)
 - [模型架构纵深路线](../../roadmap/depth-model-architecture.md)
 
