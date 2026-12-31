@@ -685,6 +685,25 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-31] ingest | WoRV-0 与 MixWorld 独立论文收录
+
+- 仿真监督文本记忆与 Adaptive Keypose、混合虚实数据的动作条件世界模型；核对公开推理与权重边界、真机评测条件、原文与路线页面。
+
+## [2026-12-31] ingest | 收录 HandCrafter 与 ChangeJEPA
+
+- 两篇独立原文通读，核查 HandCrafter 发布边界及 ChangeJEPA 24预测器、几何规划源码，互链与纵深路线。
+
+## [2026-12-31] ingest | GRAM 与 Robota-PD — 收录显式几何关系 VLA 和特权蒸馏 Robot-Use RL 的完整论文与附录，区分仿真/真机评测及尚未公开可运行实现的边界
+
+## [2026-12-31] ingest | sources/blogs/wechat_zanehub_planetary_joint_backdrivability_2026-12-31.md — 收录 Zane Hub #435《为什么行星关节模组反驱性最好？》，新建 wiki/concepts/joint-backdrivability.md 并完成多项一手纠偏（摩擦折算公式倒置、GB/T 41400 张冠李戴、GB/T 30819 过期、Schaeffler CES 2026 卖点反转、MIT Cheetah 0.25 N 归因错误、Unitree G1 拆解速比差异）；无开源仓库发布；已双向互链并挂载至人形整机硬件设计与力矩电机设计纵深路线 Stage 1
+
+## [2026-12-31] ingest | sources/blogs/wechat_zanehub_factory_embodied_robot_routes_cn_vs_overseas_2026-12-30.md — 收录 Zane Hub #434 国内外具身智能机器人进厂技术路线与场景差异对照，回源核对 Figure 02/03 宝马、Agility GXO 10 万箱、Boston Dynamics Atlas HMGMA（补齐 98% 完成率 / 9.5% 干预率 / 三层栈）、Gemini Robotics 2.5 奔驰 PoC、ISO 10218:2025 与国标 GB/T 48316-48317，新建 wiki/comparisons/factory-embodied-robot-routes-cn-vs-overseas.md 并挂载至人形整机硬件设计纵深路线 Stage 6
+
+## [2026-12-31] ingest | Physical2RSI：物理递归自改进证据与 R1/R2 两轮对照
+
+- 通读 arXiv:2610.29677v1 正文与附录，核对官方文献库，资源代码非机器人训练/部署。
+- 新建论文详情与三份来源归档，回链 SAIL 研究地图及 RSI Stage 0，区分行为、学习程序与递归因果证据。
+
 ## [2026-12-31] lint | 全量健康检查发现 15 条信息型预警，核对 HomeBody 来源、补齐评测和感知回链及页面结构，修正通用验证步骤的缺页误报
 
 ## [2026-12-31] ingest | sources/blogs/wechat_poisson_ratio_ai_cad_2026_roundup_2026-12-30.md — 收录泊松比《2026全球AI-CAD年终盘点！》二手综述并一手溯源通读 CADFlow (arXiv:2612.41332, MIT 已开源) 与 Parametric CAD Bench v3 (arXiv:2611.02659, Apache-2.0 已开源)，新建两篇独立论文实体页，更新 text-to-cad、pdf-engineering-drawing-pmi-ocr-vlm 与机器人建模数字孪生纵深路线

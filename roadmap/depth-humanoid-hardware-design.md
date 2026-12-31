@@ -103,6 +103,7 @@ flowchart LR
 - [人形膝/腿主承力链为何通常避开谐波减速器](../wiki/concepts/humanoid-knee-harmonic-drive-limits.md) — 膝/踝主承力关节优先解决冲击载荷谱、柔轮疲劳寿命、动态刚度与远端惯量，PRS 直线 / 摆线 RV / 低减速比 QDD 三条常见替代路线对照
 - [灵巧手关节传动与微型减速结构选型](../wiki/concepts/dexterous-hand-joint-transmission-selection.md) — 从手指毫米级约束出发对照多级微型行星（含 6–8 mm 目录效率/背隙纠偏）、微型谐波、摆线、蜗杆/丝杠及远置腱绳 vs 关节内置复合架构
 - [谐波减速器效率计算：轻载、温度与热预算](../wiki/concepts/harmonic-reducer-efficiency.md) — 传动方案定型前，按关节负载谱核算实际效率和持续散热而非套额定值
+- [关节反驱性与准直驱透明性](../wiki/concepts/joint-backdrivability.md) — 辨析反驱力矩、双向效率耦合、摩擦反射与自锁边界，对照行星/3K/谐波/RV/摆线混搭选型（含 Zane Hub #435 多处标准与论文指标勘误）
 - [LIP/ZMP](../wiki/concepts/lip-zmp.md) 与 [Capture Point / DCM](../wiki/concepts/capture-point-dcm.md) — 布局参数在控制里以什么形式出现
 - [连杆与转子惯量](../wiki/concepts/robot-link-and-rotor-inertia.md) 与 [URDF 机器人描述](../wiki/concepts/urdf-robot-description.md)
 - [RoboBuilder：真机视频反馈在环的智能体软硬件协同设计](../wiki/entities/paper-robobuilder-agentic-co-design.md) — MIT：给定零件库存、障碍与真机视频反馈迭代优化机械结构与控制策略
@@ -265,6 +266,7 @@ flowchart LR
 - [人形机器人量产工程能力](../wiki/concepts/humanoid-mass-production-engineering.md) — 验收之后的那一步：三大核心件（谐波 / PRS / 无框力矩电机）工艺定型、良率 S 曲线与 CPK 门槛、供应链一致性与 ISO/IEC 可靠性体系，以及汽车 PPAP、3C MES 的跨行业迁移——样机与资本不等于量产
 - [机器人关节演进与部署瓶颈](../wiki/overview/robot-joint-evolution-and-deployment.md) — 上下肢传动脉络、热漂移与安装态降额、30 关节串联失效测算、线束弯折疲劳及类比汽车电驱的 OEM/ODM 供应链分工
 - [具身智能商业护城河与工程验收口径](../wiki/concepts/embodied-ai-commercial-moat-engineering-metrics.md) — 验收与商业尽调的六层标尺：LCC/TCO、Weibull/$L_{10}$ 与带分母现场可用率/接管记录、硬件绑定数据闭环、末端快换、FPY/RTY 直通率及 ISO 10218:2025 / EU 2023/1230 合规时间线
+- [国内外具身智能机器人进厂技术路线与场景差异对照](../wiki/comparisons/factory-embodied-robot-routes-cn-vs-overseas.md) — 将演示/实训/部署三层口径、有效作业效率 $\eta$ 公式、六项导入协议指标与中外标杆一手实测数据放到同一张工程表对照
 
 ### 推荐做什么
 - 汇总 [PCB 设计](depth-pcb-design.md)的板级上电记录和 Stage 3 的整机保护测试表，按[人形测试流程](../wiki/concepts/humanoid-testing-workflow.md)编写分级上电检查单

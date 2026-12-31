@@ -7,7 +7,7 @@ code: https://github.com/Yuntian-Gao/Fast-LeWorldModel
 weights: https://huggingface.co/naiverer/fast-leworldmodel
 tags: ["xjtu", "jepa", "world-models", "mpc"]
 status: complete
-updated: 2026-12-25
+updated: 2026-12-31
 summary: "Fast-LeWM 用因果动作前缀编码和共享锚点潜状态并行预测多个未来，减少 CEM 中逐步自回归调用；在四个仿真任务同预算下成功率更高、总规划耗时更低。"
 original:
   - ../../sources/papers/fast_leworldmodel_arxiv_2606_26217.md
@@ -113,6 +113,8 @@ Fast-LeWM 用因果动作前缀编码和共享锚点潜状态并行预测多个�
 - 优先复现 PushT 等仿真后再考虑真实控制，固定 MuJoCo 版本。
 
 ## 关联页面
+
+- [ChangeJEPA](paper-changejepa.md)：改预测和评分空间为任务几何变化，区分首次 CEM 与完整控制延迟。
 
 - [基于模型的强化学习（与本文无奖励 CEM 潜空间规划区分）](../methods/model-based-rl.md)
 - [generative-world-models](../methods/generative-world-models.md)

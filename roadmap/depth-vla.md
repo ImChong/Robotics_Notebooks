@@ -154,6 +154,7 @@ flowchart LR
 - [RoLT](../wiki/entities/paper-rolt.md) — 用普通文本预测稀疏动作关键点，比较动作表示与执行/规划重叠。
 - [GR00T N1](../wiki/entities/paper-hrl-stack-34-gr00t-n1.md) → [N1.6](../wiki/entities/paper-gr00t-n1-6.md) — 核对流匹配符号、动作块/执行频率、checkpoint 模态维与真机接口；分别看原论文与版本技术发布、[GR00T-Mimic](../wiki/entities/gr00t-mimic-blueprint.md) 与 [GR00T-Dreams](../wiki/entities/paper-gr00t-dreams-synthetic-trajectories.md) 合成数据蓝图。
 - [SayCan](../wiki/entities/paper-saycan.md) 与 [DIAL 指令增强](../wiki/methods/dial-instruction-augmentation.md)
+- [GRAM](../wiki/entities/paper-gram-geometric-relational-action-model.md) — 预测视觉目标之外显式手—目标几何关系与动作锚点；在 RoboCasa-Geom 区分单轴内/外插、组合及相对变化。
 - [Xbotics 第11讲：VLA 模型导览](../wiki/entities/xbotics-handbook-lecture-11.md) — 配合第 8 讲的闭环例子，按动作接口和评测口径比较 OpenVLA 与 π₀ 家族。
 - [ELMO](../wiki/entities/paper-elmo-dynamic-action-chunking.md) — 按语义动态分段动作，观察条件解码器与高层计划联合训练。
 - [stereovlm](../wiki/entities/paper-stereovlm.md) — 标定双目几何与视觉语言骨干的空间推理。

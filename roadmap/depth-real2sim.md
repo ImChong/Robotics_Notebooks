@@ -275,6 +275,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [RoboSimStudio](../wiki/entities/robosimstudio.md) — 手机视频到可编辑的多求解器仿真，真机失败反修支撑约束；复用接触日志前按 episode/step 检查 reset 边界，冻结 free/lockstep 时钟条件。
+
 - [Litchi World](../wiki/entities/paper-litchi-world.md) — 跨尺度任务契约、人反馈扩展物理模型族、实测残差校准；75任务复用和三项冻结策略真机测试，核心源码尚未开放。
 
 - [CoSiT](../wiki/entities/paper-cosit.md) — 物理代理与视频渲染解耦，冻结策略仅迁移试错上下文；真机每条件一次。

@@ -2,7 +2,7 @@
 type: concept
 tags: [humanoid, hardware, joint-module, reducer, harmonic-drive, efficiency, friction, thermal, testing, wechat]
 status: complete
-updated: 2026-11-19
+updated: 2026-12-31
 original:
   - ../../sources/blogs/wechat_zanehub_harmonic_reducer_efficiency_2026-11-19.md
 related:
@@ -170,6 +170,7 @@ T_{L,ref}=0.09882\,\mathrm{N\cdot m},\quad k=0.00087185,\quad
 - [空载：速度环与力矩环](./joint-module-no-load-velocity-vs-torque-loop.md)：空载阻力和电流分析
 - [关节摩擦模型](./joint-friction-models.md)：摩擦拟合和补偿
 - [关节模组自研流程](./joint-module-self-development-workflow.md)：模组选型与试验闭环
+- [关节反驱性与准直驱透明性](./joint-backdrivability.md)：正反向效率耦合、自锁边界及行星/3K/谐波/RV/摆线反驱机理对照
 - [Actuator 102：热与控制](../overview/humanoid-actuator-102-thermal-and-control.md)：热设计
 - [人形整机硬件设计纵深](../../roadmap/depth-humanoid-hardware-design.md)：关节损耗与整机功率预算
 

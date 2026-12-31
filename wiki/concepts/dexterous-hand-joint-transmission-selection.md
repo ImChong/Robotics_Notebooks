@@ -2,7 +2,7 @@
 type: concept
 tags: [dexterous-hand, hardware, actuator, reducer, harmonic-drive, planetary-gear, cycloidal, worm-gear, tendon, linkage, transmission, humanoid]
 status: complete
-updated: 2026-12-29
+updated: 2026-12-31
 topic: [hardware, manipulation]
 original:
   - ../../sources/blogs/wechat_zanehub_dexterous_hand_reducer_transmission_2026-12-29.md
@@ -150,6 +150,7 @@ flowchart TD
 - [灵巧手行业核心企业与工程约束（Zane Hub 综述）](./dexterous-hand-industry-core-players.md) — 五模块、四类阵营与 12 家企业索引
 - [灵巧手负载与核心指标](./dexterous-hand-payload-core-metrics.md) — 六层自由度定义与抓握/自锁/耐久测试口径
 - [人形膝/腿主承力链为何通常避开谐波减速器](./humanoid-knee-harmonic-drive-limits.md) — 与上肢/手指工况形成对照
+- [关节反驱性与准直驱透明性](./joint-backdrivability.md) — 整机关节反驱力矩、双向效率耦合、摩擦反射与行星/3K/谐波/RV 对比（含 Zane Hub #435 勘误）
 - [Humanoid Hardware 101 · 06：传感与末端执行器](../overview/humanoid-hardware-101-sensing-end-effectors.md) — 末端执行器手指谱系与触觉方案
 - [Shadow Hand](../entities/shadow-hand.md) · [因时 RH56](../entities/inspire-robots-rh56-dexterous-hand.md) · [兆威 ZWHAND](../entities/zhaowei-zwhand-dexterous-hand.md) · [ORCA Hand](../entities/orca-hand.md) · [Tesla Optimus](../entities/tesla-optimus.md)
 - [人形整机硬件设计纵深路线](../../roadmap/depth-humanoid-hardware-design.md) — Stage 1 构型与机械布局挂载

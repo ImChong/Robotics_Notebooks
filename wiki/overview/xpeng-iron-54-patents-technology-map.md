@@ -2,7 +2,7 @@
 type: overview
 tags: [overview, patent, humanoid, hardware, xpeng, iron, technology-map]
 status: complete
-updated: 2026-12-11
+updated: 2026-12-31
 related:
   - ../entities/paper-xpace.md
   - ../entities/paper-rove-humanoid-vla-intervention.md

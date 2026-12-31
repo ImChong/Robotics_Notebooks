@@ -90,6 +90,7 @@ flowchart LR
 - 对自己的场景写一句话：我想自动化的是 **执行** 还是 **判断**？——想自动化判断的，先回到 Stage 0 重读四道门
 
 ### 推荐读什么
+- [Physical2RSI 综述（arXiv:2610.29677）](../wiki/entities/paper-physical-ai-rsi-survey.md) — 四级证据区分、物理 R1/R2 两轮因果试验与冻结修复知识；所审阅真机研究尚未隔离递归收益。
 - [RSI 四层标准与五次边界推进](../wiki/queries/rsi-four-tier-five-pushes.md) — 本路线的判别底座：四层表、五次推进与 2026 信号读法
 - [递归自改进（宏观）](../wiki/concepts/recursive-self-improvement.md) — Anthropic 的完整 RSI 定义、内部生产率数字与三情景；含"具身跟随"假设
 - [RSI 全谱系 survey（arXiv:2607.07663）](../wiki/entities/paper-rsi-survey-2607-07663.md) — 1,250 篇文献的 **改进对象 × 闭环程度** 两轴 taxonomy，把有界 self-refinement 与开放式 RSI 切开；语料与脚本已开源
@@ -210,6 +211,7 @@ flowchart LR
 
 - [RSI-Index](../wiki/entities/paper-rsi-index.md) — 104长时程任务、隔离验证和难度加权复合分，区分最终产物得分、可比较初末增益与下一轮保持；不能拿榜单分数直接证明递归进化。
 - [AstraBrain-Agent](../wiki/entities/paper-astrabrain-agent.md) — 在线交互环境的时间戳和输出租约、显式终态回执及角色回归；递归改进与三轴盲测尚为计划，不能据此声称已完成 RSI。
+- [Skill2Env](../wiki/entities/paper-skill2env.md) — 将 Agent Skills 转为可执行 Harbor 环境，采用 Oracle 满分/NOP 零分及结果与行为双评价；终端实验不能直接当真机验收。
 - [RESET](../wiki/entities/paper-reset-2611-31894.md) — 将单次示范用于可重置环境、只读终态条件与场景核查；对照几何检查漏报和 G1 真机差距。
 - [BennuFork](../wiki/entities/paper-bennufork.md) — 用预注册、交错的成对评测筛选分支，区分公开布局自测与隐藏榜单。
 - [Skeptic](../wiki/entities/paper-skeptic.md) — 以执行日志验证故障原因与候选技能，区别诊断得分和实际任务通过。
@@ -271,6 +273,7 @@ flowchart LR
 - [Hyperagents（DGM-H）](../wiki/entities/paper-hyperagents.md) — 将任务 Agent 与元级改进者放入同一可编辑程序；Genesis Go2 奖励设计属于仿真实验，不等于真机策略自修改
 - [SIM：Self-Improvement Memory / 持续递归自改进记忆](../wiki/entities/paper-self-improvement-memory-crsi.md) — 对改进根因、编辑预测和评测结果做跨模型/跨数据集延续；含独立编程配对和单次 Workspace 对照，警惕迁移退化与内存成本。
 - [AIDE²：AI 研究智能体递归自改进](../wiki/entities/paper-aide2-recursive-self-improvement-ai-research-agents.md) — 在固定预算与隐藏评分下迭代改写 harness；独立 benchmark 迁移与 prompt 压缩，不代表底座权重提升。
+- [Thinker-RSI（v4）](../wiki/entities/paper-thinker-rsi.md) — 冻结评测批次的 HMR 与分量/闭环双门控的 VLA/WAM 更新；RoboDojo 两项布局留出12/20→18/20，真机 C1 混合控制3/50→22/50、完整搬篮扫拢2/10，不能把开发迭代成本下降当作开放式递归改进。
 - [Motubrain 2.0 技术报告](../wiki/entities/paper-motubrain-2.md) — 冻结 WAM 与规划 VLM，按真机日志修改工具、技能和指令；受控十任务 31/71→45/71，同表核对耗时与 token 代价。
 - [HandRSI：具身感知的 Harness + 权重联合 RSI](../wiki/entities/paper-handrsi-recursive-self-improvement-hand-pose.md) — 从 ACE-Ego-Hand 到十指标门控、选择性蒸馏、重验证及 20.7–41.1 FPS 分层；注意初轮人工干预和 HOI4D 退化
 - [RRSI](../wiki/entities/paper-rrsi-2609-24972.md) — 通过 proposal 与 selection 正则化，降低 harness 搜索对演化基准的过拟合

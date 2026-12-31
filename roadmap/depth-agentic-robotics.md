@@ -113,6 +113,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [Clank Bot](../wiki/entities/clank-bot.md)：桌面交互链的文本技能、MCP 工具、权限与独立运动环；尚无完整实体验收。
+
 - [XIAO Robot Lab（Spark）：旧安卓手机与 BLE 机器人底盘](../wiki/entities/xiao-robot-lab.md) — 对照低成本 BLE 平台的受限技能、K 受理、F 终态与本地停止。
 
 - [CMU 11-768 AI Agents](../wiki/entities/cmu-11768-ai-agents.md) 与 [Assignment 1](../wiki/entities/cmu-11768-assignment-1-harness.md) — 数字 Agent 的 ReAct、工具契约、上下文压缩教学；迁移到物理技能时补独立实时保护。
@@ -275,6 +277,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [WoRV-0](../wiki/entities/paper-worv-0.md) — 历史证据监督与可提前观察的 AK4，区分记忆推理和20/30Hz仿真执行；没有实时真机验证。
+
 - [GenericAgent](../wiki/entities/paper-genericagent.md) — 记忆索引、工作锚和历史压缩的通用 Agent 设计；不能把计算机任务成绩当作真机控制证据。
 
 - [Obs2Act](../wiki/entities/paper-obs2act.md)：逐子任务记录追溯上游策略和局部感知工具缺陷，三轮冻结验证。
@@ -285,6 +289,7 @@ flowchart LR
 - [CMU 11-768 Assignment 2](../wiki/entities/cmu-11768-assignment-2-evaluation.md) — 用独立标签、oracle/NOP/反例和输入扰动定位验证器盲区，迁移至仿真终态与过程核验。
 
 **一、独立验证与因果故障归因**
+- [Coding2Anything](../wiki/entities/paper-coding2anything.md) — 从七领域区分程序、执行器与验收；比较代码策略和在线 Agent 时固定接口、预算及留出条件。
 - [Coding-WAM](../wiki/entities/paper-coding-wam.md) — Agent 在粗粒度数字孪生先验证，再提供参考视频给 WAM；仿真7项比较 54.57→61.64%，真机闭环仍需适配，注意分钟级准备与实际推理等待。
 - [Elad Gil 的 2027 AI 展望](../wiki/entities/article-elad-gil-ai-10x-2027.md) — 观点补读：将能力进步与现场部署分开，用同任务对照检查多代理协作的净收益。
 - [ARISE](../wiki/entities/paper-arise-stage-structured-skill-tree.md) — 在执行前用分阶段技能树审阅并改写冻结策略提议的末端轨迹。
@@ -363,6 +368,7 @@ flowchart LR
 **一、原生机器人使用 RL 与蒸馏**
 - [Body-of-Thought](../wiki/entities/paper-body-of-thought.md) — 在训练工具沙箱中改变控制抽象，通过 ROS bag 的真机反馈修订程序及仿真，核验控制器、程序与物理迁移能力。
 - [PEAR（Post-training Engine for Agentic Robotics）](../wiki/entities/paper-pear-robot-use-rl.md) — 用纯仿真二值成功奖励训练推理模型多轮看图并决策末端位姿（无机器人示范轨迹），官方训练/部署代码与权重已公开。
+- [Robota-PD](../wiki/entities/paper-robota-pd.md) — 冻结特权教师只通过奖励/优势帮助学生纯 RL，分别检验低 effort 思考 token 与新 RGB 几何 harness 训练成本。
 - [Datum](../wiki/entities/paper-datum.md) — 特权状态脚本产生示范与恢复标签，SFT 冷启动后用在线 RL 巩固技能。
 - [JevBot](../wiki/entities/paper-jevbot.md) — 用分类关键帧取代生成式推理，再经 BC 和 RURL，区分单轮推理与外部规划及真实执行。
 - [RoboHarness-RL](../wiki/entities/paper-roboharness-rl.md) 与 [Neso](../wiki/entities/paper-neso.md) — 分别优化 LiteHarness 工具调用策略与将 27B 闭环操作 RL 成果蒸馏到 4B 边缘模型。
@@ -438,6 +444,7 @@ flowchart LR
 
 **一、公平归因评测与高保真基准**
 - [OmniRUA](../wiki/entities/paper-omnirua.md) — 单GPU语音视觉连续监控，从早退出和时限预算解释高频为何可能反而排队；区分halt指令与机械停稳、代表演示与全量成功率。
+- [MiniCPM-o 5.5](../wiki/entities/minicpm-o-5-5.md) — 同一时轴 spoken/non-spoken 槽的连续交互与工具调用；用 OmniLiveAct 作软件层事件验收，另测真机物理停稳、技能结果与取消。
 - [SimMarketBench](../wiki/entities/simmarketbench.md) — 跨域市场仿真参考：固定初态配对、冻结代码与逐轮决策分开评测，按最终收益结算并保留失败归因；不作为真机证据。
 - [Galbot-RUA](../wiki/entities/galbot-rua.md) — Separate 榜与 Mixed 榜的排序、四维等权与展示回放分母不同；Streaming 原文待核。
 - [RUABench](../wiki/entities/paper-ruabench.md) — 同任务四档严格时钟、73 配置，分开验证 clock lag / frame age 与进度、成功率及 AT-Score；不把少样本 CUA TEST 视为全量排名。

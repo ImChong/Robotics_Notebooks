@@ -139,6 +139,7 @@ flowchart LR
 - [T2-z：测试时环境潜变量](../wiki/entities/paper-t2-z-environment-latents.md) — 冻结视频世界模型，用独立交互拟合 32 维 z，再评价候选动作；区分仿真与真机结果，以及适配与视频生成开销。
 - [SADL：JEPA 表征坍塌的供需几何](../wiki/entities/paper-sadl-2611-21596.md) — Stage 1 训练稳定性：以 H 的激励和传输供给匹配 Z 的需求，补足 BN projector 的上游坍塌盲区；并非独立 WAM 动作头。
 - [LpWM](../wiki/entities/paper-lpwm.md) · [INTACT](../wiki/entities/paper-intact.md) — 分别审计稀疏潜码与意图到动作读出，比较表示、搜索预算与因果历史协议，避免将所有 latent 世界模型视为同一种控制接口。
+- [ChangeJEPA](../wiki/entities/paper-changejepa.md) — 从完整隐状态转为少量任务几何变化，固定候选预算验证排序与重测反馈；不是联合动作头。
 - [Fast LeWorldModel](../wiki/entities/paper-fast-leworldmodel.md) — 动作前缀并行预测和 CEM 耗时拆解；[RoboJEPA](../wiki/entities/paper-robojepa.md) — 固定 V-JEPA 2.1 表征、规模律和图像目标多 GPU 规划的对照支路。
 - [SLIM-0.5B](../wiki/entities/paper-slim-05b.md) — 边界对照：Stage-1 IDM/FDM 塑形预测槽，Stage-2 与推理不显式预测未来观测；按本文 Stage 0 的判据，不作为 `future plan → action` 的直接示例。受控 H100 模型推理为 60.6 ms / 增量峰值 4.26 GiB，不能与网页端到端部署数字混用
 - [τ₀-World Model（τ0-WM）](../wiki/entities/tau0-world-model.md) — 联合预测 + 测试时修订的对照实例
@@ -313,6 +314,8 @@ flowchart LR
 - 为自己的场景选一类部署接口，写清输入输出与是否冻结基础 VLA
 
 ### 推荐读什么
+
+- [MixWorld](../wiki/entities/paper-mixworld.md) — 在既有 VLA 动作候选上用虚实联合训练的独立世界模型做 Best-of-N，属于筛选职责而非联合动作生成。
 
 - [SwiftRTC](../wiki/entities/paper-swiftrtc.md) — 保留 RTC 引导更新，冻结与动作无关的上下文梯度并重叠计算；分开验收端到端时延、动作失效和物理控制节拍。
 

@@ -120,6 +120,7 @@ sequenceDiagram
 
 ## 关联页面
 
+- [Coding2Anything](paper-coding2anything.md)：跨领域综述将代码作为可执行接口，Coding-WAM 是其机器人场景中的代码验证与下游动作策略组合实例。
 - [PodeRUA](paper-poderua.md)：小 VLM 在线生成代码并解析几何和执行，与先通过数字孪生验证再交给 WAM 的路径不同。
 
 - [机器人智能体 Harness](../methods/robot-agent-harness.md)

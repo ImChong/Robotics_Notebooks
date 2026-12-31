@@ -2,7 +2,7 @@
 type: concept
 tags: [humanoid, hardware, joint-module, reducer, harmonic-drive, rv-reducer, planetary-gear, manufacturing, wechat]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-31
 original:
   - ../../sources/blogs/wechat_zane_hub_joint_module_reducer_difficulty_2026-10-06.md
 related:
@@ -186,6 +186,7 @@ flowchart TD
 - [关节模组自研流程](joint-module-self-development-workflow.md)：模组自研中的选型与验证步骤
 - [机器人关节轴承选型](robot-joint-bearing-selection.md)：串联刚度与轴承游隙的相关项
 - [灵巧手关节传动与微型减速结构选型](dexterous-hand-joint-transmission-selection.md)：从整机关节模组延伸到手指毫米级减速结构（多级微型行星实测效率/背隙纠偏、微型谐波、摆线、蜗杆/丝杠与腱绳复合）
+- [关节反驱性与准直驱透明性](joint-backdrivability.md)：从制造难度延伸到双向效率耦合、摩擦反射、自锁边界及行星/3K/谐波/RV/摆线反驱机理对比
 
 ## 参考来源
 

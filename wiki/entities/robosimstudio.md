@@ -4,9 +4,9 @@ project_id: robosimstudio
 project: https://robosimstudio.github.io/
 code: https://github.com/robosimstudio/robosimstudio
 arxiv: "2610.18835"
-tags: [simulation, real2sim, manipulation, gpu, newton, agentic-robotics]
+tags: [simulation, real2sim, manipulation, gpu, newton, agentic-robotics, uc-berkeley, nvidia]
 status: complete
-updated: 2026-11-18
+updated: 2026-12-31
 related:
   - ./newton-physics.md
   - ../concepts/sim2real.md
@@ -35,6 +35,15 @@ summary: "RoboSimStudio 是基于 Newton 等 GPU 仿真组件的开放式交互�
 | GPU | Graphics Processing Unit | 并行仿真的计算平台 |
 | FEM | Finite Element Method | SuperDex 用于模拟海绵软体形变的有限元方法 |
 | MuJoCo | Multi-Joint dynamics with Contact | Newton 生态中用于刚体与关节体仿真的组件 |
+
+## 核心信息
+
+| 项 | 内容 |
+|---|---|
+| 机构 | 加州大学伯克利分校、NVIDIA |
+| 作者 | Kaiyuan Chen、Shuangyu Xie、Uksang Yoo 等，项目页将前三位标为共同贡献 |
+| 论文 | arXiv:2610.18835v2（2026-10-14）；13 页、7 图、1 表 |
+| 源码 | Apache-2.0；本次固定核对 2026-12-08 提交 `c418751a` |
 
 ## 为什么重要？
 
@@ -120,6 +129,32 @@ sequenceDiagram
 
 `Scene` 保存声明，`build()` 生成拥有状态的 `Sim`，`Ref` 读取实时状态。示例使用 `MUJOCO_500HZ`：控制频率 50 Hz，150 控制步为 3 秒；这不是所有场景的默认频率。GPU 状态读取前执行 `sync()`。源码的 `ScenePipeline` 将碰撞、求解和读回组织在统一步骤中，具体 solver 由场景配置决定。
 
+## 最新源码核查：评测时钟与接触数据（2026-12-31）
+
+固定 [2026-12-08 提交 `c418751a`](https://github.com/robosimstudio/robosimstudio/tree/c418751a39d524c67cb117af9ba20bb1f27c5efb)，包内版本仍为 0.1.0。论文仍是 arXiv v2（2026-10-14），以下是后续代码实现，不是新的论文实验。
+
+- **评测时钟：** 单环境图策略在 `scripts/bench_run.py` 可选择 `--clock free`（默认：Agent 推理等待期间仿真仍推进，步数受主机速度影响）或 `--clock lockstep`（图策略不请求仿真时不持续推进）。多世界批处理默认由 barrier 做同步，不按单环境参数工作。做可重复的逻辑对照宜固定 lockstep、种子与预算；实时时延和动态接触验证须另报墙钟与自由运行条件，不能用暂停仿真代替。
+- **接触记录的 episode 边界：** `EpisodeRecorder._record_capture(env)` 在复位后仍记录 step 0 的位姿、关节状态等，但复位与第一控制步之间尚无碰撞计算，接触缓冲区可能仍属于上一 episode 或预热。因此自 12 月 8 日修复起，仅在 `env.step_count > 0` 时记录接触对。step 0 没有接触条目是未计算的情况，不是已测定物体没有接触。导入 `contacts.jsonl` 务必用 step 索引匹配 `capture.npz`，不能按行号一一配对。旧记录可用源码版本和 episode 边界筛查；没有新仿真数据不应补造标签。
+- **可核验回归：** 上游 `test_the_reset_step_records_no_contacts` 用 mock 接触视图分别记录 step 0 与 1，断言接触行只有 step 1，而状态仍有两帧。本次读取真实测试实现，并从固定版源码提取实际 `_record_capture` 函数，用合成 ContactView 替身实测四个断言通过；未运行上游完整测试与物理引擎。
+
+```mermaid
+sequenceDiagram
+    participant E as Env
+    participant R as EpisodeRecorder
+    participant C as ContactView
+    participant A as capture.npz
+    participant B as contacts.jsonl
+    E->>R: begin / reset state at step 0
+    R->>A: Preserve state point
+    Note over R,C: Collision not yet updated
+    E->>R: Control step observer after stepping
+    R->>A: State and step index
+    R->>C: Read current contact pairs if step greater than 0
+    R->>B: Store nonempty pairs with step index
+```
+
+图中两个文件是最终落盘的逻辑数据通路（`EpisodeRecorder` 在内存累计并于 episode 结束时写出），不是每次控制步的同步文件 IO。详见[仓库归档](../../sources/repos/robosimstudio.md)。
+
 ## 人机反馈与真实校准
 
 ```mermaid
@@ -180,6 +215,8 @@ RoboSimStudio 的主要价值是把场景构建、物理建模和人机反馈连
 - 不能把擦拭案例外推为任意机器人、物体或操作任务都能一小时建模或稳定 Sim2Real。
 
 ## 关联页面
+
+- [Real2Sim 纵深路线 Stage 4](../../roadmap/depth-real2sim.md)：冻结评测时钟和接触证据口径后再开展真机回放与失败驱动仿真修订。
 
 - [AGCCD](./paper-agccd.md)：将仿真反馈用于联合修订夹爪机构和控制图；该论文六项仿真任务使用 MuJoCo。
 
