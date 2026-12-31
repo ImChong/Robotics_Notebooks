@@ -3,7 +3,7 @@ type: entity
 project_id: xpeng-dial
 tags: [paper, vla, world-model, robocasa, manipulation, repo, open-source, china-embodied-opensource, project]
 status: complete
-updated: 2026-11-21
+updated: 2026-12-31
 arxiv: "2603.29844"
 code: https://github.com/xpeng-robotics/DIAL
 project: https://xpeng-robotics.github.io/dial/
@@ -179,6 +179,8 @@ sequenceDiagram
 5. **部署** 仍依赖仿真 teleop 数据分布；真机 zero-shot 未作为本文主 claim。
 
 ## 关联页面
+
+- [GRAM](paper-gram-geometric-relational-action-model.md)：显式手—目标几何关系、动作提议与视觉目标条件；评测视觉目标捷径。
 
 - [视觉–语言–动作模型](../methods/vla.md) — 对照 VLA 的感知、语言和动作接口，定位视觉意图与动作解码的分工。
 - [ThinkWorld](./paper-thinkworld.md) — 用未来特征预测强化动作推理，并利用人类视频学习技能组合
