@@ -2,7 +2,7 @@
 type: concept
 tags: [humanoid, hardware, reliability, manufacturing, compliance, economics, data-flywheel, standards, end-effector, yield]
 status: complete
-updated: 2026-12-26
+updated: 2026-12-31
 related:
   - ./humanoid-mass-production-engineering.md
   - ./humanoid-testing-workflow.md
@@ -184,6 +184,7 @@ $$
 - [机器人安全状态机](./robot-safety-state-machine.md) — 硬件安全回路、急停与功能安全隔离。
 - [Humanoid Hardware 101 · 07：产业与成本地缘](../overview/humanoid-hardware-101-supply-chain-economics.md) — 部件级 BOM 结构与中美供应链分工。
 - [轮式与双足人形机器人部署选型](../comparisons/wheeled-vs-biped-humanoid-deployment.md) — 场景约束与每合格件成本对比。
+- [国内外具身智能机器人进厂技术路线与场景差异对照](../comparisons/factory-embodied-robot-routes-cn-vs-overseas.md) — 中外验证语言、数据闭环、ROI 公式与工业验收六指标清单（Zane Hub #434）。
 - [Agility Robotics（Digit 5 与 RaaS/安全演进）](../entities/agility-robotics.md) — 商业运行小时数、RoboFab 产能与合规架构案例。
 - [人形整机硬件设计纵深路线 Stage 6](../../roadmap/depth-humanoid-hardware-design.md) — 整机集成、验收交付与量产衔接。
 
