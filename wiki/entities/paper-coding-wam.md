@@ -6,7 +6,7 @@ project: https://bwr-hhh.github.io/Coding-WAM/
 code: https://github.com/BWR-hhh/Coding-WAM
 tags: [paper, wam, coding-agent, digital-twin, in-context-imitation, robotwin, manipulation]
 status: complete
-updated: 2026-12-30
+updated: 2026-12-31
 summary: "Coding-WAM 用编码智能体在当前场景的粗粒度 MuJoCo 数字孪生中验证程序，再将机器人自身的孪生视频作为 WAM 闭环控制条件。七项未见 RoboTwin 任务 54.57%→61.64%。"
 original: ../../sources/papers/coding_wam_arxiv_2612_42338.md
 sources:
@@ -119,6 +119,8 @@ sequenceDiagram
 将已在物理孪生中测试的任务过程编码成视觉参考，能够改善 WAM 的任务条件依赖和部分未见任务成功率；代价是测试时分钟级规划，跟踪控制仍受原模型能力与场景变化限制。
 
 ## 关联页面
+
+- [Coding2Anything](paper-coding2anything.md)：跨领域综述将代码作为可执行接口，Coding-WAM 是其机器人场景中的代码验证与下游动作策略组合实例。
 
 - [机器人智能体 Harness](../methods/robot-agent-harness.md)
 - [机器人仿真集成](../methods/robot-simulation-integration.md)：物理孪生中的技能和判据与真实机器人执行分开验证。
