@@ -5,11 +5,12 @@ project: https://rikiyat.github.io/blog/weight-space-programming/
 code: https://github.com/RikiyaT/lm_understand-logs
 tags: [llm, interpretability, model-editing, reinforcement-learning, mit]
 status: complete
-updated: 2026-11-19
+updated: 2026-12-31
 summary: "权重空间编程：通用大模型像读写程序一样推理神经网络权重；Qwen 去循环显效，Gemma 反例限制能力提升外推。"
 original:
   - ../../sources/blogs/weight_space_programming.md
 related:
+  - latent-space-programming.md
   - paper-interpretable-weight-space-programming.md
   - paper-capvector-capability-vectors-vla.md
   - ../methods/reinforcement-learning.md
@@ -121,6 +122,8 @@ sequenceDiagram
 - 日志仓库只包含报告中的运行，早期提示词试验未收录；部分运行时材料缺失。
 
 ## 关联页面
+
+- [Latent Space Programming](latent-space-programming.md)（CMU，2026-12-29 技术博客）—— 与本页直接编辑权重不同，LSP 将程序作用于冻结模型的中间表示、注意力和去噪过程。两者都是早期探索；LSP 的论文及模型实现待开放。2026-12-31 复核 MIT 原始博客全部八组实验、Gemma 反例及 11-12 回复，未发现需更换现有权重空间编程实体的结论。
 
 - [WSP4VLA](paper-wsp4vla.md)：视觉投影闭式编辑区别程序复用与更新迁移；同时衡量同初态恢复和原技能保持。
 
