@@ -685,6 +685,16 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-31] ingest | XeeVision-1-9B 稀疏视觉模型公开卡片
+
+- 核读官方模型卡与24场景分项，明确权重、报告和推理代码待发布，挂载感知编码路线。
+
+## [2026-12-31] ingest | sources/blogs/wechat_robotics_forward_alphabrain2_2026-12-31.md — 查重确认 AlphaBrain 2.0 已于 PR #5250 入库，补充微信报道核验与 AlphaBrainGroup/AlphaBrain2_0_RoboCasa365（eval-only，memory.enabled=false，replan_steps=15）源码时序图；核实 HF 权重匿名 401、arXiv:2612.45040 被管理员移除（PDF 404），同步更新 paper-alphabrain-2/vla/depth-vla
+
+## [2026-12-31] ingest | sources/blogs/paxton_is_robot_learning_over_2026-12-30.md — 收录 Chris Paxton《Is Robot Learning Over?》Substack 一手原文及 SourceMind 微信编译稿差异核对，沉淀至 wiki/entities/article-paxton-is-robot-learning-over.md 并挂载具身评测/智能体机器人纵深路线 Stage 0（观点文章无配套开源代码）
+
+## [2026-12-31] ingest | sources/blogs/wechat_robotshub_5_computer_robot_projects_2026-12-31.md — 收录 RobotsHub《不用买真机！一台电脑就能玩的5个机器人项目》二手综述，核实 16 条引述并一手溯源通读 ReTrace (arXiv:2610.15814v3，未列出官方代码/项目页)，新建独立论文实体页，更新 paper-harness-vla、agentic-manipulation-policies 与智能体机器人纵深路线 Stage 3
+
 ## [2026-12-31] ingest | FlashMimic 无模型全身参考运动跟踪
 
 - 核读 35 页论文与附录、官方代码和仿真权重；核实 1749D 输入、50Hz/200Hz、MFRL 与 WM 比较条件、真机证据和高速预设差异。
