@@ -685,6 +685,16 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-31] ingest | sources/blogs/yunzhu-li-cost-of-the-next-task-20261230.md — 收录下一项机器人任务的成本
+
+- 核读作者原帖和所附 X Article 全文，整理 time-and-effort-to-skill、长尾恢复数据、仿真保真与成本账本。
+- 关联具身评测、Robot Agent Harness、Sim2Real 工作流与纵深路线；区分作者说明性目标、引用实验和编辑者计算。
+
+## [2026-12-31] ingest | sources/repos/lauren-tan-software-factory-components.md — 核对 Lauren Tan 软件工厂原始资料与七个公开入口
+
+- 复用信任金字塔详情页，核对原帖七类工程约束、独立组件版本、许可证和实际文档，区分第三方七步操作建议与内部生产配置。
+- 原始大会图表补齐月度 PR 数与贡献者规模；挂载智能体机器人 Stage 1，明确独立验证、真机安全和授权合并边界。
+
 ## [2026-12-31] ingest | sources/sites/cbwbt-project.md — 收录启发式学习人形全身跟踪 CBWBT
 
 - 核读单机和跨本体技术博客，固定公开 MIT 源码；区分开发期程序优化和运行时 EKF/iLQR、跨本体测试后修正与真机验证边界。
