@@ -21,6 +21,7 @@ related:
   - ./paper-supermimic.md
   - ./paper-flashsac.md
   - ../methods/whole-body-motion-tracking.md
+  - ../methods/flashsac.md
 ---
 
 # FlashMimic：无模型离策略强化学习的高速全身运动跟踪
@@ -185,7 +186,7 @@ Table 1 清洗库129,430（129,785 filtered raw 减5 jump、350 blacklist；不�
 
 - [MimicNow](./paper-mimicnow.md)
 - [SuperMimic](./paper-supermimic.md)
-- [FlashSAC](./paper-flashsac.md)
+- [FlashSAC](./paper-flashsac.md) · [FlashSAC 算法方法](../methods/flashsac.md)
 - [全身运动跟踪](../methods/whole-body-motion-tracking.md)
 - [BFM 纵深](../../roadmap/depth-bfm.md)
 - [RL 运控纵深](../../roadmap/depth-rl-locomotion.md)
