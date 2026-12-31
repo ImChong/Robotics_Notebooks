@@ -2,7 +2,7 @@
 type: method
 tags: [agent, planning, feedback]
 status: complete
-updated: 2026-12-29
+updated: 2026-12-31
 summary: "将任务分解、行动选择和环境反馈组织为可检查的智能体执行循环。"
 sources:
   - ../../sources/sites/method-agent-planning-feedback-primary-20261126.md
@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/method-agent-planning-feedback-primary-20261126.md
 related:
+  - ../entities/paper-videcide.md
   - ../entities/paper-talk2switch.md
   - ../entities/paper-pat-local-physical-agent.md
   - ./agent-tool-use-interface.md
@@ -94,6 +95,8 @@ sequenceDiagram
 模型自评可能与执行器错误相关；优先用工件和程序断言。更长上下文或更多尝试不保证改善，要对照固定流程测成功率、平均耗时和停不下来的失败。
 
 ## 关联页面
+
+- [ViDecide：视频中的转移验收和自停](../entities/paper-videcide.md) — 先对生成的视频做规则回放并纠正失败噪声，规划质量不等同于机器人已执行。
 
 - [Talk2Switch / SHINE](../entities/paper-talk2switch.md)：非复位任务修订、版本化状态及过程约束评测。
 
