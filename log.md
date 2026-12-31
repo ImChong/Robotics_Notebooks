@@ -685,6 +685,23 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+## [2026-12-31] ingest | XeeVision 官方发布状态复核
+
+- 固定更新版模型卡，记录中英文演示清单差异；仍无权重、代码及技术报告。复用既有节点。
+
+## [2026-12-31] ingest | Gamma-Zero v2 与官方榜单
+
+- 复核论文版本、HumanoidArena 和 LocoManiLab 官网数据，区分 HOI、HSI、总体、DR 与训练协议，保留既有实体。
+
+## [2026-12-31] ingest | sources/blogs/wechat_sourcemind_ruhl_2026-12-31.md — 收录 SourceMind 微信报道及一手项目页/源码仓库（xwzhang221/RUHL，commit ec38d04，MIT 已开源），新建 wiki/entities/ruhl.md，挂载至智能体机器人纵深路线 Stage 2C 并补齐与 Beating Neural Nets with Code / RoboDojo 的互链；核实 46 配置均值 90.66%（过程分，SR 85.19% 无分任务表）、33 运行时模块、deploy.py SHA-256 及与 RoboDojo Agent Track §3/§4 规则差异
+
+## [2026-12-31] ingest | sources/courses/slam-autonomous-driving-robotics-outline-2026-12-31.md — 自动驾驶与机器人 SLAM 八章课程一手资料索引
+
+- 图中 38 个原目录条目拆为 60 个知识点，全部映射相关 75 个去重一手入口；导航纵深 Stage 1 已挂接。
+- 核对深蓝学院公开大纲、高翔 SAD 配套代码、原论文和作者教材等；完整课件和视频未访问，归档未通读，PR保留草稿。
+
+## [2026-12-31] ingest | sources/papers/actmirror-arxiv-2612-48047.md — 单目手物联合重建、可编辑 Episode 与仿真复用，CPU及Blender合成例验证
+
 ## [2026-12-31] ingest | sources/courses/robot-grasp-learning-outline-2026-12-31.md — 收录八章机器人抓取与操作学习目录的一手资料索引
 
 - 180 个编号末级知识点均匹配至少一个相关原始入口，136 个去重来源；阅读索引见 references/papers/robot-grasp-learning-course-primary-reading.md。
