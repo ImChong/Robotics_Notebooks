@@ -57,6 +57,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote, urlsplit
 
+from check_project_nodes import is_project_node
 from export_minimal import (
     collect_paths,
     extract_summary,
@@ -66,6 +67,7 @@ from export_minimal import (
     resolve_page_updated,
     strip_frontmatter,
 )
+from hub_authors import node_authors
 from lint_wiki import has_section
 from markdown_it import MarkdownIt
 from original_reading import original_fully_read
@@ -151,6 +153,12 @@ INSTITUTION_REGISTRY: dict[str, dict[str, Any]] = _load_institution_registry(
     INSTITUTIONS_REGISTRY_PATH
 )
 INSTITUTION_ALIAS_MAP: dict[str, str] = _build_institution_alias_map(INSTITUTION_REGISTRY)
+# 排除署名中的机构中英文名称（如 Physical Intelligence）。
+INSTITUTION_NAMES = {
+    name.casefold()
+    for meta in INSTITUTION_REGISTRY.values()
+    for name in str(meta["label"]).rstrip("）").split("（")
+}
 
 OTHER_COMMUNITY_ID = "community-other"
 OTHER_COMMUNITY_LABEL = "其他（Other） 社区"
@@ -1580,6 +1588,8 @@ def _build_graph_data() -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
         page_id = str(page.relative_to(REPO_ROOT))
         node_type = _node_type_for_page(page, content)
         node_tags = [str(t).strip().lower() for t in parse_frontmatter_list(content, "tags")]
+        meta = parse_frontmatter(content)
+        body = strip_frontmatter(content)
         internal_links = extract_internal_links(content, page)
         section = page.relative_to(REPO_ROOT).parts[0]
         # 不同页面类型走各自的健康度规则，避免套用单篇论文原文通读口径
@@ -1597,11 +1607,11 @@ def _build_graph_data() -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
             "label": extract_title(content) or page.stem,
             "type": node_type,
             # 与详情页使用同一更新时间口径，禁止用导出时的文件 mtime。
-            "updated": resolve_page_updated(page, parse_frontmatter(content)),
+            "updated": resolve_page_updated(page, meta),
             "health_score": health_score,
             # 缺项位掩码：图谱浮窗 / 侧栏，以及榜单、更新记录行的悬停提示
             "health_gaps": health_gaps,
-            "summary": extract_summary(strip_frontmatter(content), parse_frontmatter(content)),
+            "summary": extract_summary(body, meta),
             "_recency": wiki_recency_date(content, page).isoformat(),
             # 论文节点：type=entity/method 且 frontmatter tags 含 paper（私有标记，写出前剔除）。
             # method 页覆盖 SONIC、BeyondMimic 等升格为深度拆解页的论文，须一并进论文榜单。
@@ -1616,6 +1626,14 @@ def _build_graph_data() -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
         institutions = derive_node_institutions(content)
         if institutions:
             node["institutions"] = institutions
+        if node_type in ("entity", "method") and (
+            meta.get("project_id") or is_project_node(page, meta)
+        ):
+            node["_authors"] = [
+                name
+                for name in node_authors(page, body, meta, SOURCES_DIR)
+                if name.casefold() not in INSTITUTION_NAMES
+            ]
         if node_type == "roadmap_page":
             node["route_order"] = extract_route_order(content, page)
             # 路线知识地图节点（各阶段 related_items，与路线页知识地图同源；私有，写出前剔除）
@@ -1726,6 +1744,39 @@ def route_health_distribution(nodes: list[dict[str, Any]]) -> list[dict[str, Any
     return out
 
 
+def _group_hubs(
+    ranked_all: list[dict[str, Any]], total_degree: dict[str, int], field: str
+) -> list[dict[str, Any]]:
+    """每个归属各计一次完整度数。成员仅存全站榜下标，保持降序并避免重复传输节点。"""
+    groups: dict[str, dict[str, Any]] = {}
+    for index, node in enumerate(ranked_all):
+        seen: set[str] = set()
+        for name in node.get(field, []):
+            key = name.casefold()
+            if key in seen:
+                continue
+            seen.add(key)
+            if key not in groups:
+                label = (
+                    INSTITUTION_REGISTRY.get(key, {}).get("label", name)
+                    if field == "institutions"
+                    else name
+                )
+                groups[key] = {"id": key, "label": label, "degree": 0, "size": 0, "members": []}
+            group = groups[key]
+            group["members"].append(index)
+            group["degree"] += total_degree[node["id"]]
+            group["size"] += 1
+    return sorted(groups.values(), key=lambda group: (-group["degree"], group["id"]))
+
+
+def _top_groups(groups: list[dict[str, Any]], *, by_nodes: bool = False) -> list[dict[str, Any]]:
+    # 从全量取前十。稳定排序让节点数相同的条目沿用互链榜的先后顺序。
+    if by_nodes:
+        groups = sorted(groups, key=lambda group: -group["size"])
+    return [{k: v for k, v in group.items() if k != "members"} for group in groups[:10]]
+
+
 def _compute_graph_stats(
     nodes: list[dict[str, Any]],
     edges: list[dict[str, str]],
@@ -1795,7 +1846,11 @@ def _compute_graph_stats(
         for meta in ranked_communities
     ]
     # 完整榜单供 hubs.html；graph-stats 仍只保留 Top-10 以控制入库体积
+    institutions = _group_hubs(ranked_all, total_degree, "institutions")
+    authors = _group_hubs(ranked_all, total_degree, "_authors")
     stats_hub_rankings = {
+        "institutions": institutions,
+        "authors": authors,
         "all": [_hub_entry(node) for node in ranked_all],
         "paper": [_hub_entry(node) for node in ranked_papers],
         # 社区榜单：hubs.html?community=<id> 按 community_label 从 all 中筛出；按规模降序
@@ -1885,6 +1940,10 @@ def _compute_graph_stats(
         "top_hubs": hub_list,
         "top_paper_hubs": paper_hub_list,
         "top_community_hubs": community_hub_list,
+        "top_institution_hubs": _top_groups(institutions),
+        "top_institution_hubs_by_nodes": _top_groups(institutions, by_nodes=True),
+        "top_author_hubs": _top_groups(authors),
+        "top_author_hubs_by_nodes": _top_groups(authors, by_nodes=True),
         "orphan_nodes": orphans,
         "type_distribution": dict(sorted(type_dist.items(), key=lambda x: x[1], reverse=True)),
         "community_distribution": community_dist,
@@ -2224,6 +2283,7 @@ def main() -> None:
     added_dates = wiki_added_dates(nodes)
     for node in nodes:
         node.pop("_is_paper", None)
+        node.pop("_authors", None)
         node.pop("_tags", None)
         node.pop("_topics", None)
         node.pop("_topic_source", None)
@@ -2305,9 +2365,7 @@ def main() -> None:
         "generated_at": stats["generated_at"],
         "node_count": stats["node_count"],
         "edge_count": stats["edge_count"],
-        "all": hub_rankings["all"],
-        "paper": hub_rankings["paper"],
-        "communities": hub_rankings["communities"],
+        **hub_rankings,
     }
     HUB_RANKINGS_PATH.write_text(
         json.dumps(hub_rankings_payload, ensure_ascii=False, separators=(",", ":")),

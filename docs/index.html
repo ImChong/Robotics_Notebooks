@@ -390,11 +390,18 @@
             <p class="band-kicker" data-home-copy>04 / 核心枢纽</p>
             <h2 class="section-title" id="home-hub-heading" data-home-copy>互链枢纽 · 前 10 名</h2>
           </div>
-          <div class="home-hub-tabs" role="group" aria-label="切换全站 / 论文 / 社区互链枢纽" data-home-copy>
+          <div class="home-hub-tabs" role="group" aria-label="切换互链枢纽榜单" data-home-copy>
             <button type="button" id="homeHubTabAll" class="home-hub-tab is-active" aria-pressed="true" data-home-copy>全站</button>
             <button type="button" id="homeHubTabPaper" class="home-hub-tab" aria-pressed="false" data-home-copy>论文</button>
             <button type="button" id="homeHubTabCommunity" class="home-hub-tab" aria-pressed="false" hidden data-home-copy>社区</button>
+            <button type="button" id="homeHubTabInstitution" class="home-hub-tab" aria-pressed="false" hidden data-home-copy>机构</button>
+            <button type="button" id="homeHubTabAuthor" class="home-hub-tab" aria-pressed="false" hidden data-home-copy>个人</button>
           </div>
+        </div>
+        <div id="homeHubSort" class="hub-sort" role="group" aria-label="选择排序依据" data-home-copy hidden>
+          <span data-home-copy>排序</span>
+          <button type="button" data-hub-sort="nodes" aria-pressed="true" data-home-copy>节点数</button>
+          <button type="button" data-hub-sort="connections" aria-pressed="false" data-home-copy>连接数</button>
         </div>
         <div id="homeHubPanelAll" class="home-hub-panel data-loading" aria-live="polite">
           <p class="data-meta" data-home-copy>正在加载互链统计…</p>
@@ -409,6 +416,8 @@
           </span>
         </div>
         <div id="homeHubPanelCommunity" class="home-hub-panel" aria-live="polite" hidden></div>
+        <div id="homeHubPanelInstitution" class="home-hub-panel" aria-live="polite" hidden></div>
+        <div id="homeHubPanelAuthor" class="home-hub-panel" aria-live="polite" hidden></div>
         <p class="home-hub-more"><a id="homeHubMoreLink" href="hubs.html" data-home-copy>查看完整榜单</a></p>
       </div>
     </section>
