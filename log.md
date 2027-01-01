@@ -706,6 +706,8 @@ op: ingest
 - 论文全文及附录、项目页、代码核心合同和配方核读；Table6 4500次聚合复算及2项回归通过；两种子MuJoCo小型示例回放验证一致。
 - 补充运控学习路线与全身追踪反链，明确缺少外部权重/模型及真机验证。
 
+## [2027-01-01] ingest | sources/papers/roz-open-source-robot-use-agent.md — 收录 Roz 四基准仿真与信息边界、受限程序、独立裁判及逐题评测
+
 ## [2027-01-01] ingest | sources/blogs/bubbdex-reliable-ai-agent-architecture-2026-12-06.md — 通读可靠智能体架构 X 长文全部 11 节、配图与 3 条嵌入推文，升级为 complete 实体页并同步 Harness 概念页与智能体机器人路线 Stage 1
 
 ## [2027-01-01] ingest | 收录 LibreYOLO26 独立五任务视觉模型家族
