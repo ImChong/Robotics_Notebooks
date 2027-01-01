@@ -20,7 +20,7 @@ tags:
   - shanghaitech
   - unitree
 status: complete
-updated: 2026-12-10
+updated: 2027-01-01
 arxiv: "2610.30876"
 venue: "2026 · arXiv preprint"
 project: "https://locomanilab.github.io/"
@@ -34,6 +34,7 @@ sources:
   - ../../sources/sites/locomanilab-project.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 related:
+  - ./paper-agent2body.md
   - ../tasks/loco-manipulation.md
   - ./paper-humanoidarena.md
   - ./paper-i-bfm.md
@@ -168,6 +169,8 @@ Kimodo 的 39.7%–90.7% 是论文表 5 这一动作生成实验的指标（30 �
 - **项目页与论文统计略有出入：** SONIC 原子 / 组合 episode 拆分在项目页为 5,258 / 6,801，论文附录 A 为 5,207 / 6,852（合计一致）；引用时以论文为准并注明来源。
 
 ## 关联页面
+
+- [Agent2Body](./paper-agent2body.md) — 使用同一 SONIC 的通用 CLI Agent 在 234 个仿真任务上评测（12 倍步数预算）；Astra 163/234，未验证真机。
 
 - [Teleoperation（遥操作）](../tasks/teleoperation.md) — 仿真与真机遥操作示范应保持独立统计，比较策略时固定全身控制器、任务和成功谓词。
 
