@@ -706,6 +706,8 @@ op: ingest
 - 论文全文及附录、项目页、代码核心合同和配方核读；Table6 4500次聚合复算及2项回归通过；两种子MuJoCo小型示例回放验证一致。
 - 补充运控学习路线与全身追踪反链，明确缺少外部权重/模型及真机验证。
 
+## [2027-01-01] ingest | sources/papers/shadowmimic_arxiv_2612_29589.md — 更新 ShadowMimic v2 匹配预算、135 数据活跃系数与真机证据边界
+
 ## [2027-01-01] ingest | sources/blogs/wechat_embodied_epoch_optimus_gen3_2027-01-01.md — 收录具身纪元 Optimus Gen 3 解读并核验官方 X 原帖与专利 US20260310299A1，升级唯一实体页 wiki/entities/tesla-optimus.md（确认未开源）
 
 ## [2027-01-01] ingest | sources/papers/dive-mapping-arxiv-2612-41852.md — 收录多会话 LiDAR 散度引导建图与秩自适应 PGO
