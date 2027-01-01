@@ -3,7 +3,7 @@ type: concept
 tags: [software-engineering, coding-agents, llm-agents, ai-engineering, agent-harness, ci-cd, reliability]
 status: complete
 date: 2026-11-21
-updated: 2026-12-31
+updated: 2027-01-01
 summary: "以 Runway 自动化软件交付各工位、OpenAI Harness Engineering 和 Felix 的目标抽象为证据，梳理 agent-first 软件工厂的任务→CI→评审→风险审批→预览 QA→主干监测/回滚闭环，以及可迁移到机器人栈的可验证条件。"
 original:
   - ../../sources/blogs/runway_building_a_software_factory_2026-11-20.md
@@ -112,6 +112,8 @@ Matt McDonagh 的 [《Software Engineering in 2027》](https://x.com/McDonaghMat
 **边界：** 作者设想默认取消人工 PR 审查、五人每月花四万美元于推理和云沙箱并超越五十人团队、机器人般的值班 agent 一分钟内修复生产。文中没有受控样本、完整成本/质量数据、代码或运行日志，因此不当成已达到的工程指标。取消人工逐行审查不等于取消变更留痕、独立验证或高风险审批。
 
 **面向 Robotics Notebooks 的可测推论（编辑建议，未实施）：** 固定同一批 ingest 与同一质量门槛（主节点和一跳关联节点健康度、全量 CI、事实核验），比较单 agent 与独立 verifier 流程的每条验收通过记录的 token/人时成本；同一证据要绑定精确 head。不要为提高合并量改写验收标准。与 [信任金字塔](./agentic-coding-trust-pyramid.md) 和 [验证闭环](../methods/coding-agent-verification-loops.md) 对读，区分可执行约束、模型判断与人为许可。真实物理控制、数据删除和安全关键更新的后果不能靠代码回滚撤销。
+
+bubbdex 的[可靠智能体架构文章（部分核实，草稿）](../entities/article-bubbdex-reliable-ai-agent-architecture.md)补充了契约与工作假设的区别、任务状态对账和预算/停滞停止条件；全文未能取得，不作为上述数字证据。
 
 ## 工程实践
 
