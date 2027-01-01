@@ -7,8 +7,9 @@ tags:
   - real-time
   - robotics
 status: complete
-updated: 2026-12-31
+updated: 2027-01-01
 related:
+  - ../entities/libreyolo26.md
   - ../entities/ultralytics-mcp.md
   - ../entities/paper-archeone-3d.md
   - ../entities/paper-loopdvr.md
@@ -183,6 +184,8 @@ sequenceDiagram
 [Annotator-Free Object Detection via Foundation Model Collaboration](../entities/paper-annotator-free-object-detection-foundation-model-collaboration.md)（arXiv:2611.06195）将 **SAM 候选 → CLIP 语义对齐 → LVLM 词表/标注 → YOLO World 自精炼** 组合为目标数据集无需人工 bbox/类别标签的离线构建管线；原文报告 COCO **60.8 AP**、LVIS **47.4 AP**（AP@[.50:.95]）。Landmark 聚类用于摊销 LVLM 离线查询，**并非**直接增加机载推理 FPS。COCO OVD 的一个对照实验使用基础类 ground truth 训练，且截至 2026-11-23 未发现本文公开可运行代码，详见论文独立节点的监督/性能口径说明。
 
 ## 关联页面
+
+- [LibreYOLO26](../entities/libreyolo26.md) — 区分同名独立 YOLO 家族、T4 模型计时与机器人完整链路，以及 Apache 声明和上游训练权重许可边界。
 
 - [Ultralytics MCP](../entities/ultralytics-mcp.md) — 作为检测模型研发工具，连接自动候选标注、独立验证及导出；部署时仍需评测机载推理。
 - [ArcheOne-3D](../entities/paper-archeone-3d.md)：比较按类别找目标和按语言指代直接输出米制三维框。
