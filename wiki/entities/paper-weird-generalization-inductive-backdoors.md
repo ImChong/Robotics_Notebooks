@@ -4,7 +4,7 @@ project_id: weird-generalization-inductive-backdoors
 arxiv: "2512.09742"
 project: https://weird-generalization.com/
 code: https://github.com/JCocola/weird-generalization-and-inductive-backdoors
-tags: [paper, post-training, evaluation, alignment, llm, safety]
+tags: [paper, post-training, evaluation, alignment, llm, safety, language-model]
 status: draft
 updated: 2027-01-01
 summary: "窄分布微调可能改变无关任务和未见上下文的行为，需要将异常泛化纳入部署前评估。"

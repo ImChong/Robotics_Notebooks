@@ -3,7 +3,7 @@ type: entity
 project_id: dsse-training-side-effects
 arxiv: "2611.06324"
 project: https://dsse.transluce.org/
-tags: [paper, dataset, post-training, evaluation, safety, llm]
+tags: [paper, dataset, post-training, evaluation, safety, llm, language-model]
 status: draft
 updated: 2027-01-01
 summary: "以微调前后行为差、数据自然程度和审计可预测性区分训练数据副作用，提出数据侧安全评估基准。"
@@ -41,6 +41,13 @@ related:
 ## 核心原理
 
 将微调后的非目标行为变化、数据自然程度以及审计者能否预见变化分开衡量。原文的实证指标取决于固定微调与留出评判条件，不能从搜索基准推导自然生产语料发生异常的真实概率。
+
+## 数据集速查
+
+| 维度 | 说明 |
+|---|---|
+| 模态 | 合成的单轮用户与助手文本，用于语言模型微调。 |
+| 重定向就绪度 | 不适用。样本用于评估文本交互中的行为变化。 |
 
 ## 评测与对比
 

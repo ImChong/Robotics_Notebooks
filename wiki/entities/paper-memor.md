@@ -124,6 +124,10 @@ sequenceDiagram
 - PointBench 10 Hz 是仿真时钟：H200 测 1455 warm plans，中位整周期 1.41 s、解码 161ms，模型每次重建记忆；不能当作 100ms 实时规划。长流记忆线性增，缓存淘汰不移除历史。
 - 本次下载固定源码后独立运行静态 import 契约测试逻辑及 compile：54/54 通过；未跑 PyTorch 模型、GPU 或真机。
 
+## 与其他工作对比
+
+在 TDX 长上下文位姿评测中，Memor 和 COLMAP 的相对表现随误差阈值变化。宽松阈值的汇总结果有利于 Memor，较严格的 AUC@1 仍由 COLMAP 领先。动态点跟踪另在 WorldTrack 上与 OpenD4RT 对照，报告经过尺度对齐的 APD。
+
 ## 局限与风险
 
 Oxford Spires 多数和 VBR 全部超论文记忆 token 预算；KITTI 长程 ATE 67m（LingBot-Map 28.5m、HorizonStream 17.8m）。跟踪快运动、长遮挡、语言方位判定可能失败；新视图隐藏区域可能幻觉。训练脚本、评测套件及新视图生成代码暂未发布。内部训练语料未完整公开。无操控/开放问答/动作条件物理预测验证。
