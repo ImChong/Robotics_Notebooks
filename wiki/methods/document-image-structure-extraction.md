@@ -3,8 +3,9 @@ type: method
 tags: [document-ai, ocr, structure-recognition, data-quality]
 topic: [perception]
 status: complete
-updated: 2026-12-23
+updated: 2027-01-01
 related:
+  - ../entities/paper-ocrbench-v2.md
   - ./yolo26-ocr-document-parsing.md
   - ../comparisons/pdf-engineering-drawing-pmi-ocr-vlm.md
   - ../concepts/perception-coordinate-postprocessing.md
@@ -81,5 +82,7 @@ flowchart LR
 - [Yang Lab OCSR 与文献反应提取服务归档](../../sources/sites/sjtu-yang-lab-ocsr.md)
 
 ## 推荐继续阅读
+
+- [OCRBench v2.2](../entities/paper-ocrbench-v2.md)：双语困难 OCR 与视觉定位 benchmark，公开/私有加权分别核对；不能代替现场图纸字段级验收。
 
 - [DarkChem 中文项目页与交互图表](https://comdec.github.io/darkchem/zh/)
