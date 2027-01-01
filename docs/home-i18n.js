@@ -113,7 +113,9 @@
     '知识图谱预览': 'Graph preview',
     '二维': '2D', '三维': '3D', '切换二维与三维预览': 'Switch preview between 2D and 3D',
     '互链枢纽 · 前 10 名': 'Most connected · Top 10',
-    '切换全站 / 论文 / 社区互链枢纽': 'Switch between all pages, papers and communities',
+    '切换互链枢纽榜单': 'Switch hub rankings',
+    '机构': 'Institutions', '个人': 'Contributors',
+    '选择排序依据': 'Choose ranking metric', '排序': 'Sort by', '节点数': 'Nodes', '连接数': 'Connections',
     '社区': 'Communities', '选择社区': 'Choose a community',
     '该社区暂无互链统计。': 'No connection statistics for this community yet.',
     '全站': 'All pages', '论文': 'Papers',
@@ -216,7 +218,7 @@
     '#homeLatestWikiModule > .data-meta',
     '#homeLatestWikiModule .updates-badge', '.home-latest-row-type',
     '#homeHubPanelAll > .data-meta', '#homeHubPanelPaper > .data-meta', '#homeHubPanelCommunity > .data-meta',
-    '.home-hub-row-degree', '.home-hub-row-type', '#wikiSearchResults > p',
+    '.home-hub-row-degree', '.home-hub-row-type', '.hub-node-count', '#wikiSearchResults > p',
     '#wikiSearchResults > div > p', '#wikiSearchResults > div > ul > li',
     '#wikiSearchResults > div a', '#wikiSearchResults .search-retry',
     '#wikiSearchResults .search-full-text', '#wikiSearchResults .search-scope-note',
@@ -234,7 +236,7 @@
     [/^展开全部 (\d+) 家公司 ↓$/, 'Show all $1 companies ↓'],
     [/^展开全部 (\d+) 个实验室 ↓$/, 'Show all $1 labs ↓'],
     [/^首次需下载约 (\d+) MB$/, 'Requires ~$1 MB initial download'],
-    [/^互链 (\d+)$/, 'Connections $1'], [/^· (\d+) 项$/, '· $1 results'],
+    [/^(\d+) 个节点$/, '$1 nodes'], [/^互链 (\d+)$/, 'Connections $1'], [/^· (\d+) 项$/, '· $1 results'],
     [/^(\d+) 个节点命中$/, '$1 hits'],
     [/^(\d+) 个节点 · (\d+) 条连线$/, '$1 nodes · $2 links'],
     [/^预览：全站连接度前 (\d+) 名的枢纽节点$/, 'Preview: top $1 nodes by connections'],
@@ -333,6 +335,7 @@
       'homeRouteToggle', 'homeCompanyToggle', 'homeLabToggle', 'wikiCommunityFilter', 'wikiSearchResults',
       'wikiHotTopics', 'homeHubCommunitySelect', 'detail-inline-link-tooltip',
       'homeLatestWikiModule', 'homeHubPanelAll', 'homeHubPanelPaper', 'homeHubPanelCommunity',
+      'homeHubPanelInstitution', 'homeHubPanelAuthor',
       'mini-graph-stats', 'mini-graph-tooltip', 'sponsorDialog'
     ].forEach(function (id) {
       var el = document.getElementById(id);

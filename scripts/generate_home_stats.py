@@ -146,6 +146,14 @@ def build_payload(
     top_community_hubs = community_hub_entries(graph_stats)
     if top_community_hubs:
         payload["top_community_hubs"] = top_community_hubs
+    for key in (
+        "top_institution_hubs",
+        "top_institution_hubs_by_nodes",
+        "top_author_hubs",
+        "top_author_hubs_by_nodes",
+    ):
+        if graph_stats.get(key):
+            payload[key] = graph_stats[key]
     return payload
 
 

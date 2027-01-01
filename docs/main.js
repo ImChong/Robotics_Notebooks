@@ -1184,8 +1184,7 @@
     removeLoadingState(container);
   }
 
-  // 首页「互链枢纽 · Top 10」：数据来自 home-stats.json 的 top_hubs / top_paper_hubs
-  //（graph-stats.json 全站互链度 Top-10 的轻量投影），全站 / 论文两个 tab 共用一套紧凑行渲染
+  // 首页和完整榜单中的知识节点行。
   function renderHomeHubList(mount, hubs, emptyText) {
     if (!mount) return;
     mount.classList.remove('data-loading');
@@ -1218,98 +1217,177 @@
       : '<p class="data-meta">' + escapeHtml(emptyText) + '</p>';
   }
 
-  function renderHomeHubs(homeStats) {
-    var panelAll = document.getElementById('homeHubPanelAll');
-    var panelPaper = document.getElementById('homeHubPanelPaper');
-    var panelCommunity = document.getElementById('homeHubPanelCommunity');
-    if (!panelAll && !panelPaper) return;
-    renderHomeHubList(panelAll, homeStats && homeStats.top_hubs, '暂无互链统计数据。');
-    renderHomeHubList(panelPaper, homeStats && homeStats.top_paper_hubs, '暂无论文互链统计数据。');
+  // 机构和作者共用一个榜单行。名称进入所属节点榜，页尾链接进入对应的完整榜单。
+  function renderHubGroupList(mount, groups, tab, sort) {
+    var rows = groups.map(function (group, index) {
+      var href = 'hubs.html' + hubQuery(tab, group.id, sort);
+      return '<li class="home-hub-row">' +
+        '<span class="home-hub-row-rank">' + (Number(group.rank) || index + 1) + '</span>' +
+        '<span class="home-hub-row-main"><a href="' + escapeHtml(href) + '">' +
+        escapeHtml(group.label) + '</a></span>' +
+        '<span class="hub-node-count">' + Number(group.size) + ' 个节点</span>' +
+        '<span class="home-hub-row-degree">互链 ' + Number(group.degree) + '</span></li>';
+    });
+    mount.dataset.sort = sort;
+    mount.innerHTML = rows.length
+      ? '<ol class="home-hub-list hub-group-list">' + rows.join('') + '</ol>'
+      : '<p class="data-meta">没有匹配的结果。</p>';
+  }
 
-    var tabAll = document.getElementById('homeHubTabAll');
-    var tabPaper = document.getElementById('homeHubTabPaper');
-    var tabCommunity = document.getElementById('homeHubTabCommunity');
+  // 首页与完整榜单的按钮和面板一一对应。旧缓存缺少新统计时保留原有榜单。
+  function hubViews(prefix) {
+    var views = {};
+    ['All', 'Paper', 'Community', 'Institution', 'Author'].forEach(function (name) {
+      var button = document.getElementById(prefix + 'Tab' + name);
+      var panel = document.getElementById(prefix + 'Panel' + name);
+      if (button && panel) views[name.toLowerCase()] = { button: button, panel: panel };
+    });
+    return views;
+  }
+
+  function showHubView(views, tab) {
+    Object.keys(views).forEach(function (key) {
+      var view = views[key];
+      view.button.classList.toggle('is-active', key === tab);
+      view.button.setAttribute('aria-pressed', String(key === tab));
+      view.panel.hidden = key !== tab;
+    });
+  }
+
+  function isGroupTab(tab) {
+    return tab === 'institution' || tab === 'author';
+  }
+
+  function hubQuery(tab, id, sort) {
+    if (tab === 'all') return '';
+    var query = id ? '?' + tab + '=' + encodeURIComponent(id) : '?tab=' + tab;
+    return isGroupTab(tab) && sort === 'connections' ? query + '&sort=connections' : query;
+  }
+
+  function setupHubSort(id, initial, onChange) {
+    var bar = document.getElementById(id);
+    var sort = {
+      value: initial === 'connections' ? 'connections' : 'nodes',
+      show: function (visible) { if (bar) bar.hidden = !visible; }
+    };
+    if (!bar) return sort;
+    var buttons = bar.querySelectorAll('[data-hub-sort]');
+    function sync() {
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.dataset.hubSort === sort.value));
+      });
+    }
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        if (button.dataset.hubSort === sort.value) return;
+        sort.value = button.dataset.hubSort;
+        sync();
+        onChange();
+      });
+    });
+    sync();
+    return sort;
+  }
+
+  function renderHomeHubs(homeStats) {
+    var views = hubViews('homeHub');
+    if (!views.all || !views.paper) return;
+    renderHomeHubList(views.all.panel, homeStats.top_hubs, '暂无互链统计数据。');
+    renderHomeHubList(views.paper.panel, homeStats.top_paper_hubs, '暂无论文互链统计数据。');
+    ['institution', 'author'].forEach(function (tab) {
+      var groups = homeStats['top_' + tab + '_hubs'];
+      if (!views[tab] || !Array.isArray(groups) || !groups.length) return;
+      views[tab].button.hidden = false;
+    });
+
     var communityBar = document.getElementById('homeHubCommunityBar');
     var communitySelect = document.getElementById('homeHubCommunitySelect');
     var moreLink = document.getElementById('homeHubMoreLink');
-    if (!tabAll || !tabPaper || !panelAll || !panelPaper) return;
-    // 社区标签：各社区前 10（top_community_hubs，按规模降序）；旧缓存的 home-stats 没有该字段时不显示标签
-    var communities = Array.isArray(homeStats && homeStats.top_community_hubs) ? homeStats.top_community_hubs : [];
-    var hasCommunities = !!(communities.length && tabCommunity && panelCommunity && communityBar && communitySelect);
+    var communities = homeStats.top_community_hubs;
     var activeTab = 'all';
-
-    function currentCommunity() {
-      return communities[communitySelect.selectedIndex] || communities[0];
-    }
-    function renderCommunityHubs() {
-      renderHomeHubList(panelCommunity, currentCommunity().hubs, '该社区暂无互链统计。');
-    }
-    // 「查看完整榜单」跟随当前标签，进入 hubs.html 的同一份榜单
-    function syncMoreLink() {
-      if (!moreLink) return;
-      var href = 'hubs.html';
-      if (activeTab === 'paper') href = 'hubs.html?tab=paper';
-      if (activeTab === 'community' && hasCommunities) {
-        href = 'hubs.html?community=' + encodeURIComponent(currentCommunity().id);
-      }
-      moreLink.setAttribute('href', href);
-    }
-    function activateHubTab(tab) {
+    var sort = setupHubSort('homeHubSort', 'nodes', function () { activate(activeTab); });
+    function activate(tab) {
       activeTab = tab;
-      [[tabAll, panelAll, 'all'], [tabPaper, panelPaper, 'paper'], [tabCommunity, panelCommunity, 'community']]
-        .forEach(function (t) {
-          if (!t[0] || !t[1]) return;
-          var on = t[2] === tab;
-          t[0].classList.toggle('is-active', on);
-          t[0].setAttribute('aria-pressed', String(on));
-          t[1].hidden = !on;
-        });
+      showHubView(views, tab);
       if (communityBar) communityBar.hidden = tab !== 'community';
-      syncMoreLink();
+      sort.show(isGroupTab(tab));
+      var id = '';
+      if (tab === 'community') {
+        var current = communities[communitySelect.selectedIndex] || communities[0];
+        id = current.id;
+        renderHomeHubList(views.community.panel, current.hubs, '该社区暂无互链统计。');
+      } else if (isGroupTab(tab)) {
+        var key = 'top_' + tab + '_hubs';
+        var groups = homeStats[key + (sort.value === 'nodes' ? '_by_nodes' : '')];
+        renderHubGroupList(views[tab].panel, groups || homeStats[key], tab, sort.value);
+      }
+      if (moreLink) moreLink.setAttribute('href', 'hubs.html' + hubQuery(tab, id, sort.value));
     }
-    if (hasCommunities) {
+    if (Array.isArray(communities) && communities.length && views.community && communityBar && communitySelect) {
       communitySelect.innerHTML = communities.map(function (c) {
         return '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.label) + ' · ' + escapeHtml(String(c.size)) + '</option>';
       }).join('');
-      renderCommunityHubs();
-      tabCommunity.hidden = false;
-      tabCommunity.addEventListener('click', function () { activateHubTab('community'); });
-      communitySelect.addEventListener('change', function () {
-        renderCommunityHubs();
-        syncMoreLink();
-      });
+      views.community.button.hidden = false;
+      communitySelect.addEventListener('change', function () { activate('community'); });
     }
-    tabAll.addEventListener('click', function () { activateHubTab('all'); });
-    tabPaper.addEventListener('click', function () { activateHubTab('paper'); });
+    Object.keys(views).forEach(function (tab) {
+      views[tab].button.addEventListener('click', function () { activate(tab); });
+    });
   }
 
-  // 完整互链榜单页 hubs.html：数据来自 hub-rankings.json（全站 / 论文全量排序）
-  // 交互对齐 change-log：默认前 30、再展开 30、展开全部、收起至 30
+  // 完整榜单与所属节点榜共用原有的 30 条展开窗口。只渲染当前标签。
   function renderHubsPage(rankings) {
-    var panelAll = document.getElementById('hubsPanelAll');
-    var panelPaper = document.getElementById('hubsPanelPaper');
-    var panelCommunity = document.getElementById('hubsPanelCommunity');
+    var views = hubViews('hubs');
+    if (!views.all || !views.paper) return;
     var picker = document.getElementById('hubsCommunityPicker');
-    if (!panelAll && !panelPaper) return;
+    var heading = document.getElementById('hubs-heading');
+    var description = document.getElementById('hubsDescription');
+    var search = document.getElementById('hubsSearch');
+    var defaultHeading = heading.textContent;
+    var defaultDescription = description && description.textContent;
     var HUBS_WINDOW = 30;
     var HUBS_STEP = 30;
-    var allHubs = Array.isArray(rankings && rankings.all) ? rankings.all : [];
-    var paperHubs = Array.isArray(rankings && rankings.paper) ? rankings.paper : [];
-    // 社区榜单：按 community_label 从全站榜单筛出，沿用全站的互链度降序；社区按规模降序
-    var communities = Array.isArray(rankings && rankings.communities) ? rankings.communities : [];
+    var communities = rankings.communities || [];
     var activeCommunity = null;
-    var communityHubs = [];
-    var state = {
-      all: { limit: HUBS_WINDOW, showAll: false },
-      paper: { limit: HUBS_WINDOW, showAll: false },
-      community: { limit: HUBS_WINDOW, showAll: false }
+    var lists = {
+      all: rankings.all || [],
+      paper: rankings.paper || [],
+      community: [],
+      institution: rankings.institutions || [],
+      author: rankings.authors || []
     };
+    var state = {};
     var activeTab = 'all';
+    var activeGroup = null;
+    var activeList = [];
+    var params = new URLSearchParams(window.location.search);
+    var sort = setupHubSort('hubsSort', params.get('sort'), function () {
+      orderGroups();
+      resetWindow(activeTab);
+      refreshHubsPanel();
+      syncHubsUrl();
+    });
+    var orderedGroups = [];
 
-    function listFor(tab) {
-      if (tab === 'paper') return paperHubs;
-      if (tab === 'community') return communityHubs;
-      return allHubs;
+    function resetWindow(tab) {
+      state[tab] = { limit: HUBS_WINDOW, showAll: false };
+    }
+
+    // 导出按连接数降序。按节点数稳定排序，同节点数沿用连接数排名。
+    function orderGroups() {
+      orderedGroups = lists[activeTab].slice();
+      if (sort.value === 'nodes') {
+        orderedGroups.sort(function (a, b) { return b.size - a.size; });
+      }
+      orderedGroups.forEach(function (group, index) { group.rank = index + 1; });
+      filterGroups();
+    }
+
+    function filterGroups() {
+      var query = search.value.trim().toLowerCase();
+      activeList = query ? orderedGroups.filter(function (group) {
+        return group.label.toLowerCase().includes(query) || group.id.includes(query);
+      }) : orderedGroups;
     }
 
     // 「视觉-语言-动作（Vision-Language-Action, VLA） 社区」→「视觉-语言-动作」
@@ -1352,59 +1430,37 @@
       );
     }
 
-    function updateHubsMeta() {
-      var meta = document.getElementById('hubsMeta');
-      if (!meta) return;
-      var activeList = listFor(activeTab);
-      var activeState = state[activeTab];
-      var visibleCount = visibleSlice(activeList, activeState).length;
+    function refreshHubsPanel() {
+      var panel = views[activeTab].panel;
+      var st = state[activeTab];
+      var visible = visibleSlice(activeList, st);
       var parts = [];
-      if (allHubs.length) parts.push('全站 ' + allHubs.length + ' 个节点');
-      if (paperHubs.length) parts.push('论文 ' + paperHubs.length + ' 篇');
-      if (rankings && rankings.edge_count != null) {
-        parts.push(String(rankings.edge_count) + ' 条互链');
-      }
-      if (activeTab === 'community' && activeCommunity) {
-        parts.push(shortCommunityLabel(activeCommunity.label) + '社区 ' + communityHubs.length + ' 个节点');
-      }
-      if (activeList.length) {
-        if (activeState.showAll || visibleCount >= activeList.length) {
-          parts.push('当前显示全部 ' + visibleCount + ' 名');
+      if (isGroupTab(activeTab) && !activeGroup) {
+        renderHubGroupList(panel, visible, activeTab, sort.value);
+        parts.push('共 ' + lists[activeTab].length + (activeTab === 'author' ? ' 位贡献者' : ' 家机构'));
+        if (search && search.value.trim()) parts.push('匹配 ' + activeList.length + ' 条');
+      } else {
+        renderHomeHubList(panel, visible, '暂无互链统计数据。');
+        if (activeGroup) {
+          parts.push(activeGroup.size + ' 个节点', '互链总数 ' + activeGroup.degree);
         } else {
-          parts.push('当前显示前 ' + visibleCount + ' 名');
+          parts.push('全站 ' + lists.all.length + ' 个节点', '论文 ' + lists.paper.length + ' 篇');
+          if (rankings.edge_count != null) parts.push(rankings.edge_count + ' 条互链');
+          if (activeTab === 'community' && activeCommunity) {
+            parts.push(shortCommunityLabel(activeCommunity.label) + '社区 ' + activeList.length + ' 个节点');
+          }
         }
       }
-      meta.textContent = parts.length ? parts.join(' · ') : '';
-    }
-
-    function renderPanel(panel, list, st, emptyText) {
-      if (!panel) return;
-      renderHomeHubList(panel, visibleSlice(list, st), emptyText);
-      if (list.length) {
-        panel.insertAdjacentHTML('beforeend', buildHubsActions(list, st));
+      if (activeList.length) {
+        parts.push((visible.length === activeList.length ? '当前显示全部 ' : '当前显示前 ') + visible.length + ' 名');
+        panel.insertAdjacentHTML('beforeend', buildHubsActions(activeList, st));
       }
+      document.getElementById('hubsMeta').textContent = parts.join(' · ');
     }
 
-    function refreshHubsPanels() {
-      renderPanel(panelAll, allHubs, state.all, '暂无互链统计数据。');
-      renderPanel(panelPaper, paperHubs, state.paper, '暂无论文互链统计数据。');
-      renderPanel(panelCommunity, communityHubs, state.community,
-        communities.length ? '该社区暂无节点。' : '暂无社区榜单数据。');
-      updateHubsMeta();
-    }
-
-    refreshHubsPanels();
-
-    var tabAll = document.getElementById('hubsTabAll');
-    var tabPaper = document.getElementById('hubsTabPaper');
-    var tabCommunity = document.getElementById('hubsTabCommunity');
-    if (!tabAll || !tabPaper || !panelAll || !panelPaper) return;
-
-    // 地址栏同步当前榜单（?tab=paper / ?community=<id>），可分享、可从增长趋势页直达
     function syncHubsUrl() {
-      var query = '';
-      if (activeTab === 'paper') query = '?tab=paper';
-      if (activeTab === 'community' && activeCommunity) query = '?community=' + encodeURIComponent(activeCommunity.id);
+      var selected = activeTab === 'community' ? activeCommunity : activeGroup;
+      var query = hubQuery(activeTab, selected && selected.id, sort.value);
       try {
         window.history.replaceState(null, '', window.location.pathname + query + window.location.hash);
       } catch { /* file:// 等环境不支持时忽略 */ }
@@ -1431,73 +1487,105 @@
 
     // 未知 id 时回落到规模最大的社区
     function selectCommunity(id) {
-      activeCommunity = communities.filter(function (c) { return c.id === id; })[0] || communities[0] || null;
-      communityHubs = activeCommunity
-        ? allHubs.filter(function (h) { return h.community_label === activeCommunity.label; })
+      activeCommunity = communities.find(function (c) { return c.id === id; }) || communities[0] || null;
+      lists.community = activeCommunity
+        ? lists.all.filter(function (h) { return h.community_label === activeCommunity.label; })
         : [];
-      state.community.limit = HUBS_WINDOW;
-      state.community.showAll = false;
+      resetWindow('community');
       renderCommunityPicker();
-      refreshHubsPanels();
-      syncHubsUrl();
     }
 
-    function activateHubsTab(tab) {
+    function activateHubsTab(tab, id) {
+      if (activeGroup) resetWindow(activeTab);
       activeTab = tab;
-      [[tabAll, panelAll, 'all'], [tabPaper, panelPaper, 'paper'], [tabCommunity, panelCommunity, 'community']]
-        .forEach(function (t) {
-          if (!t[0] || !t[1]) return;
-          var on = t[2] === tab;
-          t[0].classList.toggle('is-active', on);
-          t[0].setAttribute('aria-pressed', String(on));
-          t[1].hidden = !on;
-        });
+      activeGroup = null;
+      showHubView(views, tab);
       if (picker) picker.hidden = tab !== 'community';
-      if (tab === 'community' && !activeCommunity) selectCommunity(null);
-      if (tab === 'community') centerActiveCommunityChip();
-      updateHubsMeta();
+      if (tab === 'community') {
+        if (!activeCommunity || id) selectCommunity(id);
+        centerActiveCommunityChip();
+      }
+      activeList = lists[tab];
+      heading.textContent = defaultHeading;
+      if (description) description.textContent = defaultDescription;
+      sort.show(false);
+      if (search) {
+        search.hidden = true;
+        search.value = '';
+      }
+      if (isGroupTab(tab)) {
+        var isAuthor = tab === 'author';
+        var label = isAuthor ? '个人贡献者' : '机构';
+        activeGroup = id && activeList.find(function (group) { return group.id === id; });
+        if (activeGroup) {
+          // members 指向同一份 JSON 中已按互链数降序排列的全站节点。
+          activeList = activeGroup.members.map(function (index) { return lists.all[index]; });
+          heading.textContent = activeGroup.label;
+          description.innerHTML = '<a href="hubs.html' + escapeHtml(hubQuery(tab, null, sort.value)) + '">← 返回' + label + '榜</a>' +
+            ' · ' + (isAuthor ? '参与节点' : '所属节点') + '按互链数从高到低排列';
+        } else {
+          heading.textContent = label + '完整榜单';
+          description.textContent = isAuthor
+            ? '仅统计论文和项目已收录的具名作者，同名合并。每位合作者都计入该节点及其全部连接。'
+            : '合作节点在每家机构各计一次。连接数为所属节点的入链数与出链数之和。';
+          if (id) description.textContent = '未找到该' + label + '，已显示完整榜单。';
+          search.hidden = false;
+          search.placeholder = isAuthor ? '搜索作者姓名' : '搜索机构名称或简称';
+          search.setAttribute('aria-label', search.placeholder);
+          sort.show(true);
+          orderGroups();
+        }
+      }
+      document.title = heading.textContent + ' | Robotics Notebooks';
+      refreshHubsPanel();
       syncHubsUrl();
     }
-    tabAll.addEventListener('click', function () { activateHubsTab('all'); });
-    tabPaper.addEventListener('click', function () { activateHubsTab('paper'); });
-    if (tabCommunity && panelCommunity) {
-      tabCommunity.addEventListener('click', function () { activateHubsTab('community'); });
-    }
 
-    var params = new URLSearchParams(window.location.search);
-    if (params.has('community') && tabCommunity && panelCommunity) {
-      selectCommunity(params.get('community'));
-      activateHubsTab('community');
-    } else if (params.get('tab') === 'paper') {
-      activateHubsTab('paper');
-    }
+    Object.keys(views).forEach(function (tab) {
+      resetWindow(tab);
+      if (isGroupTab(tab)) {
+        if (!lists[tab].length || !description || !search) return;
+        views[tab].button.hidden = false;
+      }
+      views[tab].button.addEventListener('click', function () { activateHubsTab(tab); });
+    });
+    if (search) search.addEventListener('input', function () {
+      filterGroups();
+      resetWindow(activeTab);
+      refreshHubsPanel();
+    });
+
+    var requested = ['community', 'institution', 'author'].find(function (key) { return params.has(key); });
+    var tab = requested || params.get('tab');
+    if (!Object.hasOwn(views, tab) || views[tab].button.hidden) tab = 'all';
+    activateHubsTab(tab, requested && params.get(requested));
 
     var hubsSection = document.getElementById('hubs-section');
     if (!hubsSection) return;
     hubsSection.addEventListener('click', function (ev) {
       var communityBtn = ev.target.closest('button[data-community]');
       if (communityBtn) {
-        selectCommunity(communityBtn.getAttribute('data-community'));
+        activateHubsTab('community', communityBtn.getAttribute('data-community'));
         return;
       }
       var activeState = state[activeTab];
       var moreBtn = ev.target.closest('button.hubs-list-more');
       if (moreBtn) {
         if (!activeState.showAll) activeState.limit += HUBS_STEP;
-        refreshHubsPanels();
+        refreshHubsPanel();
         return;
       }
       var showAllBtn = ev.target.closest('button.hubs-list-show-all');
       if (showAllBtn) {
         activeState.showAll = true;
-        refreshHubsPanels();
+        refreshHubsPanel();
         return;
       }
       var collapseBtn = ev.target.closest('button.hubs-list-collapse');
       if (collapseBtn) {
         activeState.limit = HUBS_WINDOW;
         activeState.showAll = false;
-        refreshHubsPanels();
+        refreshHubsPanel();
         return;
       }
       var backTopBtn = ev.target.closest('button.hubs-list-back-top');

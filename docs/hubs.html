@@ -7,9 +7,9 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'inline-speculation-rules' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self'; worker-src 'self' blob:; frame-src https://challenges.cloudflare.com; connect-src 'self' data: blob: https://cdn.jsdelivr.net https://challenges.cloudflare.com https://*.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="description" content="Robotics Notebooks 互链枢纽完整榜单：按站内互链总数（无向度数）排序的全站、论文与各社区核心页。" />
+  <meta name="description" content="Robotics Notebooks 互链枢纽完整榜单：按站内互链数浏览全站、论文和各社区的核心节点，查看机构和个人贡献者排名。" />
   <meta property="og:title" content="互链枢纽完整榜单 | Robotics Notebooks" />
-  <meta property="og:description" content="Robotics Notebooks 互链枢纽完整榜单：按站内互链总数（无向度数）排序的全站、论文与各社区核心页。" />
+  <meta property="og:description" content="Robotics Notebooks 互链枢纽完整榜单：按站内互链数浏览全站、论文和各社区的核心节点，查看机构和个人贡献者排名。" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Robotics Notebooks" />
   <meta property="og:url" content="https://imchong.github.io/Robotics_Notebooks/hubs.html" />
@@ -52,14 +52,24 @@
       <div class="container">
         <div class="home-hub-head">
           <h1 class="section-title" id="hubs-heading">互链枢纽完整榜单</h1>
-          <div class="home-hub-tabs" role="group" aria-label="切换全站 / 论文 / 社区互链枢纽">
+          <div class="home-hub-tabs" role="group" aria-label="切换互链枢纽榜单">
             <button type="button" id="hubsTabAll" class="home-hub-tab is-active" aria-pressed="true">全站</button>
             <button type="button" id="hubsTabPaper" class="home-hub-tab" aria-pressed="false">论文</button>
             <button type="button" id="hubsTabCommunity" class="home-hub-tab" aria-pressed="false">社区</button>
+            <button type="button" id="hubsTabInstitution" class="home-hub-tab" aria-pressed="false" hidden>机构</button>
+            <button type="button" id="hubsTabAuthor" class="home-hub-tab" aria-pressed="false" hidden>个人</button>
           </div>
         </div>
-        <p class="section-subtitle">按站内互链总数（无向度数）排序。默认展示前 30 名，可继续展开或查看全部。</p>
-        <p id="hubsMeta" class="data-meta hubs-meta" aria-live="polite"></p>
+        <p class="section-subtitle" id="hubsDescription">按站内互链总数（无向度数）排序。默认展示前 30 名，可继续展开或查看全部。</p>
+        <div class="hubs-tools">
+          <p id="hubsMeta" class="data-meta hubs-meta" aria-live="polite"></p>
+          <input type="search" id="hubsSearch" class="home-card-search co-search-input" placeholder="搜索榜单" aria-label="搜索榜单" hidden />
+          <div id="hubsSort" class="hub-sort" role="group" aria-label="选择排序依据" hidden>
+            <span>排序</span>
+            <button type="button" data-hub-sort="nodes" aria-pressed="true">节点数</button>
+            <button type="button" data-hub-sort="connections" aria-pressed="false">连接数</button>
+          </div>
+        </div>
         <div id="hubsPanelAll" class="home-hub-panel data-loading" aria-live="polite">
           <p class="data-meta">正在加载互链统计…</p>
         </div>
@@ -67,6 +77,8 @@
         <!-- 社区榜单：先选「社区」标签，再在下方选具体社区；?community=<id> 直达 -->
         <nav id="hubsCommunityPicker" class="co-tabs hubs-community-picker" aria-label="选择社区" hidden></nav>
         <div id="hubsPanelCommunity" class="home-hub-panel" aria-live="polite" hidden></div>
+        <div id="hubsPanelInstitution" class="home-hub-panel" aria-live="polite" hidden></div>
+        <div id="hubsPanelAuthor" class="home-hub-panel" aria-live="polite" hidden></div>
         <p class="home-hub-more"><a href="graph.html">在知识图谱中查看全站结构 →</a></p>
       </div>
     </section>

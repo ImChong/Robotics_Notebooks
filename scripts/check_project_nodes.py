@@ -131,6 +131,15 @@ def added_entities(root: Path, base: str) -> set[str]:
     return now - before - renamed_targets
 
 
+def is_project_node(path: Path, meta: dict[str, Any]) -> bool:
+    """按文件名、标签或资源字段识别论文和项目，供校验与互链榜共用。"""
+    return (
+        path.stem.startswith(("paper-", "project-", "repo-"))
+        or bool(set(values(meta.get("tags"))) & {"paper", "repo", "project"})
+        or any(meta.get(k) for k in ("arxiv", "paper", "papers", "code", "project"))
+    )
+
+
 def check(root: Path, *, new_pages: set[str] | None = None) -> list[str]:
     errors: list[str] = []
     identities: dict[tuple[str, str], list[str]] = defaultdict(list)
@@ -154,12 +163,7 @@ def check(root: Path, *, new_pages: set[str] | None = None) -> list[str]:
                         errors.append(f"{name}: {key} 必须是官方项目的 HTTP(S) 地址")
                     else:
                         identities["project_url", normalized].append(name)
-            tags = values(meta.get("tags"))
-            is_project = (
-                path.stem.startswith(("paper-", "project-", "repo-"))
-                or bool(set(tags) & {"paper", "repo", "project"})
-                or any(meta.get(k) for k in ("arxiv", "paper", "papers", "code", "project"))
-            )
+            is_project = is_project_node(path, meta)
             if name in new_pages and is_project and not project:
                 errors.append(f"{name}: 新项目实体缺 project_id；先检索既有项目并复用主节点")
             if (

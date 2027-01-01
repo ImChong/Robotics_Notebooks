@@ -967,7 +967,7 @@ a.hero-stat-num:focus-visible {
   }
 }
 .home-latest-wiki-intro { margin-bottom: 20px; }
-/* 首页「互链枢纽 · Top 10」：全站 / 论文双 tab + 紧凑行列表（排名/类型/标题/互链度四列跨行对齐） */
+/* 首页「互链枢纽 · Top 10」：榜单切换与紧凑行列表 */
 .home-hub-head {
   display: flex;
   align-items: center;
@@ -1141,7 +1141,6 @@ a.hero-stat-num:focus-visible {
   }
   .detail-compact-main .updates-item-cat { white-space: normal; }
 }
-.hubs-meta { margin: 0 0 16px; }
 .hubs-list-actions { padding-left: 0; padding-right: 0; }
 @media (max-width: 860px) {
   /* 窄屏标签换到标题下一行：标题与标签贴近成组，标签与副标题拉开（原先标签紧贴副标题） */
@@ -8163,6 +8162,116 @@ a.kb-chat-citation-passage:hover {
     }
     & .kb-chat-toggle { width: 44px; height: 44px; }
   }
+}
+
+/* 机构和贡献者行只展示名次、名称、节点数与互链总数。 */
+.home-hub-tab[hidden] { display: none; }
+.hubs-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.hubs-tools .hubs-meta { margin: 0; }
+.hub-sort:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: .82rem;
+  color: var(--ink-muted);
+}
+.hub-sort button {
+  min-height: 34px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.hub-sort button:hover { color: var(--ink); }
+.hub-sort button[aria-pressed="true"] {
+  color: var(--accent);
+  border-bottom-color: currentColor;
+  font-weight: 600;
+}
+.hub-sort button::after { content: ' ↓'; visibility: hidden; }
+.hub-sort button[aria-pressed="true"]::after { visibility: visible; }
+#home-hub-section .home-hub-head:has(+ .hub-sort:not([hidden])) { margin-bottom: 8px; }
+#homeHubSort { justify-content: flex-end; margin-bottom: 12px; }
+#hubs-heading { margin-bottom: 0; overflow-wrap: anywhere; }
+#hubsDescription { max-width: none; word-break: normal; }
+.hub-node-count {
+  color: var(--ink-muted);
+  font-size: .85rem;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root[data-ui="tech"] .hub-group-list .home-hub-row > .home-hub-row-main {
+  display: block;
+}
+:root[data-ui="tech"] .hub-group-list .home-hub-row:nth-child(-n+3) .home-hub-row-rank,
+:root[data-ui="tech"] [data-sort="nodes"] .hub-group-list .hub-node-count,
+:root[data-ui="tech"] [data-sort="connections"] .hub-group-list .home-hub-row-degree { color: var(--accent); }
+:root[data-ui="tech"] [data-sort="nodes"] .hub-group-list .home-hub-row-degree { color: var(--ink-muted); }
+@media (min-width: 861px) {
+  #home-hub-section, #hubs-section { --hub-degree-width: 7.5rem; }
+  :root[lang="en"] #home-hub-section { --hub-degree-width: 10rem; }
+  .hub-sort:not([hidden]) {
+    display: grid;
+    grid-template-columns: max-content 5rem var(--hub-degree-width);
+    justify-items: end;
+    gap: 0;
+  }
+  /* 完整榜单可达上万行，让浏览器跳过屏外行的布局。 */
+  #hubs-section .hub-group-list { display: block; }
+  #hubs-section .hub-group-list .home-hub-row {
+    display: grid;
+    grid-template-columns: 3.75rem minmax(0, 1fr) 7rem var(--hub-degree-width);
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 47px;
+  }
+  :root[data-ui="tech"] .page-home .hub-group-list .home-hub-row {
+    grid-template-columns: 2rem minmax(0, 1fr) 7rem calc(var(--hub-degree-width) - 20px);
+  }
+  :root[data-ui="tech"] .home-hub-row > .hub-node-count {
+    padding-right: 0;
+    justify-content: flex-end;
+    text-align: right;
+  }
+}
+@media (max-width: 500px) {
+  :is(#home-hub-section, #hubs-section) .home-hub-tabs { width: 100%; }
+}
+@media (max-width: 860px) {
+  #homeHubSort { justify-content: flex-start; }
+  :root[data-ui="tech"] .page-home #home-hub-section .home-hub-more { text-align: left; }
+  .hub-sort button { min-height: 44px; }
+  :root[data-ui="tech"] .home-hub-head .home-hub-tabs {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  :root[data-ui="tech"] .home-hub-head .home-hub-tab {
+    justify-content: center;
+    flex: 1 0 auto;
+    min-height: 44px;
+    padding-inline: clamp(6px, 2.5vw, 14px);
+  }
+  /* 数字排在名称下方，避开右下角的悬浮按钮。 */
+  :root[data-ui="tech"] .home-hub-panel .hub-group-list .home-hub-row {
+    display: grid;
+    grid-template-columns: minmax(1.5rem, max-content) max-content minmax(0, 1fr);
+    gap: 4px 12px;
+    align-items: baseline;
+  }
+  .hub-group-list .home-hub-row-rank { grid-area: 1 / 1; }
+  .hub-group-list .home-hub-row-main { grid-area: 1 / 2 / 2 / -1; }
+  .hub-group-list .hub-node-count { grid-area: 2 / 2; font-size: .78rem; }
+  .hub-group-list .home-hub-row-degree { grid-area: 2 / 3; justify-self: start; margin-left: 0; }
+  #hubs-section .home-hub-row-degree { margin-left: 0; }
 }
 
 :root[data-ui="tech"] .page-home .footer {
