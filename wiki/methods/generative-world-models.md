@@ -2,8 +2,9 @@
 type: method
 tags: [world-models, generative-ai, simulation, video-generation, driving]
 status: complete
-updated: 2026-12-30
+updated: 2027-01-01
 related:
+  - ../entities/paper-kinvas.md
   - ../entities/paper-worldbind.md
   - ../entities/introduction-to-world-models.md
   - ../entities/paper-openlam.md
@@ -584,6 +585,8 @@ sequenceDiagram
 [World-T³](../entities/paper-world-t3.md) 以位姿索引的测试时训练记忆保存历史视觉特征，在有界上下文之外改善场景重访一致性；作者在 B200 上报告实时生成。
 
 ## 关联页面
+
+- [Kinvas](../entities/paper-kinvas.md)：运动学与相机射线画布联合预测，标定条件、几何对齐与视觉token成本需独立核对。
 
 - [世界模型导论](../entities/introduction-to-world-models.md)：教材对照生成质量、动作干预、策略评估与优化证据。
 

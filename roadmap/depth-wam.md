@@ -249,6 +249,7 @@ flowchart LR
 - [Being-H0.7（第一视角预训练隐式 WAM）](../wiki/methods/being-h07.md) — 训练期未来观测后验对齐可学习 Latent Queries，推理期 3–4 ms/step、零像素生成
 - [Cosmos 3](../wiki/entities/cosmos-3.md) — 平台级 Joint / 多任务 I/O 对照
 - [FoveaWAM：角色感知 4D 动态操作 WAM](../wiki/entities/paper-foveawam.md) — **Stage 3 空间聚焦 Joint WAM**：精细预测留给目标物体执行位姿、周围预测稀疏 3D 流、静态背景沿用当前帧
+- [Kinvas](../wiki/entities/paper-kinvas.md) — 相机射线与FK夹爪表面编码联合未来RGB/动作；对照标定、裁剪、附加token与真机空间泛化。
 - [EponaX：真实道路驾驶 WAM](../wiki/entities/paper-eponax.md) — 六相机与结构化导航共享表征，未来视觉/深度/语义只作训练监督，车端仅解码轨迹；对照 NAVSIM 与实车人工干预。
 - [HOG-WAM](../wiki/entities/paper-hog-wam.md) — 以未来帧方向梯度直方图作为训练期结构监督，部署时保留动作路径。
 - [Language-Forcing](../wiki/entities/paper-language-forcing.md) — 对齐动作条件的未来视觉 token 与离线任务进度语义，部署保留 action-only；对比正确配对和跨轨迹打乱。
