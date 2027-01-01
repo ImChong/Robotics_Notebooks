@@ -2,6 +2,8 @@
 type: entity
 project_id: weird-generalization-inductive-backdoors
 arxiv: "2512.09742"
+project: https://weird-generalization.com/
+code: https://github.com/JCocola/weird-generalization-and-inductive-backdoors
 tags: [paper, post-training, evaluation, alignment, llm, safety]
 status: draft
 updated: 2027-01-01
@@ -43,11 +45,11 @@ related:
 
 ## 评测与对比
 
-论文报告多个异常泛化案例；在附录 H 表9的数学问答对照中，两组 greedy 正确率分别90.75%与90.77%，异常内容的比例0与0.05%，而较高采样温度下准确率和异常比例会进一步分化。这说明常规基准得分接近不能排除低频行为变化，仅对应特定模型和试验。
+论文报告多个异常泛化案例；在附录 H 表9的数学问答对照中，两组 greedy 正确率分别90.75%与90.77%，异常内容的比例0与0.05%，而较高采样温度下准确率和异常比例会进一步分化。这说明常规基准得分接近不能排除低频行为变化，仅对应特定模型和试验。附录 B.3 中，特定 GPT-4.1 实验的历史时代相关回答63%，现代合成对照0；B.7 的 Qwen3 两档模型在该实验没有显著效应。不能将一个实验的强泛化解读为所有模型必然出现异常。
 
 ## 源码运行时序图
 
-不适用：未核验完整可运行源码、LoRA权重或许可证，不归档异常行为训练与触发实例。
+不适用：论文指向的官方仓库公开，README 说明有实验材料、评估代码和部分 LoRA，仓库根目录未见 LICENSE；未下载权重、未运行或核验完整实现，也不归档异常行为训练或触发实例。
 
 ## 工程实践
 
