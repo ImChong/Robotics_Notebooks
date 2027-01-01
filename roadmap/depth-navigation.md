@@ -132,6 +132,7 @@ flowchart LR
 - [Ultra-Fusion](../wiki/entities/paper-ultra-fusion-multi-sensor-slam.md) — 韧性多传感器融合前沿
 - [CO-Calib](../wiki/entities/paper-co-calib-multi-fisheye-calibration.md) — 多鱼眼标定 failure-oriented 分析：可观测性引导选帧将 Kalibr 类管线成功率 68.1%→99.3%，多相机 VIO/SLAM 外参标定的前置工具
 - [visloc-rs：Rust SfM / 双目惯性 SLAM / 3DGS / 地图定位](../wiki/entities/visloc-rs.md) — Stage 1 的 Rust/wgpu 一体化工程案例：Basalt 移植的 VIO、跨会话地图定位与 Nav2 仿真集成；照片 3DGS 不自动成为碰撞物理场景。
+- [Memor](../wiki/entities/paper-memor.md) — Stage 1 共享几何记忆、可重读旧位姿及 Stage 3 路点查询；PointBench 仿真闭环仍需里程计尺度与 MPPI，墙钟延迟另测。
 - [LingBot-Map 2.0](../wiki/entities/paper-lingbot-map-v2.md) — Stage 1 学习型视觉里程计和稠密几何：对比纯在线基座与可修订关键帧的研究版，不等同于具米制尺度的 VIO。
 - [Stereo_VO](../wiki/entities/stereo-vo-twin-vo.md) — 双目米制 VO，ROS 2 与 GTSAM 滑窗优化，配 11 模块 C++ 课程。
 - [RigVis：双目 SLAM + 松耦合 ESKF + 稠密地图](../wiki/entities/rigvis.md) — Stage 1 C++17 实现：ORB/PnP、Ceres BA/回环、SGBM；独立 VIO 输出、可选（默认关闭）ICP；KITTI 00 作者报告 1.20% / 2.81 m，未独立复现。
