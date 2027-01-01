@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/method-ai-model-serving-inference-primary-20261126.md
 related:
+  - ../entities/paper-specwm.md
   - ../entities/paper-tracer.md
   - ../entities/ling-3-3-flash.md
   - ../entities/openai-jalapeno.md
@@ -75,11 +76,15 @@ flowchart LR
 
 [Meta-Infer](../entities/meta-infer.md) 在 PCIe SM120 多卡上比较同根会话并发与满足全部 SLO 的最大聚合吞吐；量化通信、KV 布局和 P/D 调度共同影响服务结果，不把 CPU 启动预览当作 GPU 性能复现。
 
+[SpecWM](../entities/paper-specwm.md) 在流式视频推理中用目标速度场验稿并修正，以 8 GPU 重叠 draft/target 对比单模型 4 GPU 的生成循环取得 1.63× wall-clock speedup。评估时须区分缓存回滚/重提、端到端输出时延和预留 GPU·s，不能由去噪次数直接推断等资源吞吐。
+
 ## 局限与风险
 
 最大吞吐配置未必符合尾延迟目标。网络抖动、批形状不匹配和显存峰值均需单独评估；无法接受超时的实时环应本地独立运行，不能用服务 p50 宣称闭环时序保障。
 
 ## 关联页面
+
+- [SpecWM：验稿与修正复用](../entities/paper-specwm.md) — 门控、异步抢跑与提交历史的版本一致性。
 
 - [LocalMaxxer](../entities/localmaxxer.md) — GPU/CPU/SSD 分层 MoE 与近似专家、速度和质量权衡。
 
