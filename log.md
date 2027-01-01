@@ -685,6 +685,30 @@ op: ingest
 
 - 2026-12-29 ingest：独立归档 OmniEEG-Bench / EEG-Arena / MIND-EEG 三篇一手论文、固定代码与实际权重，区分离线脑电迁移评测和机器人闭环。
 
+# 2027-01-01 VisionCoder 收录
+
+- 通读 arXiv:2612.48731v1 正文、附录、图表和参考文献，归档物理门控、RLOO、外观奖励消融与仿真转移边界。
+- 新建知识节点，补充 RoboSimReady 反链和 Agentic Robotics 路线。
+- 论文预告评估器与权重发布，尚未验证对应公开代码；不声称运行复现。
+
+# 2027-01-01 WeaveWAM 收录
+
+- 完整核对 arXiv:2612.48085v1、附录与项目页正文，区分公开前/中训练与内部后训练数据，以及仿真和真机。
+- 单卡动作吞吐不等同新策略推理频率，列出峰值显存与刷新延迟。
+- 补 Fast-WAM 反链及 WAM 路线，未确认源码权重开放。
+
+## [2027-01-01] ingest | sources/papers/qmimic-arxiv-2612-49114.md — 收录 HE-FastSAC 分钟级全身动作跟踪与评测边界
+
+## [2027-01-01] ingest | sources/papers/panoexchange-arxiv-2612-47118.md — 收录多智能体共享全景世界模型
+
+## [2027-01-01] ingest | sources/papers/kinvas-arxiv-2612-44926.md — 收录运动学画布空间对齐与世界动作模型
+
+## [2027-01-01] ingest | sources/papers/goodrua-arxiv-2612-44628.md — 收录机器人使用智能体动态配额与失败态纠错后训练
+
+## [2027-01-01] ingest | sources/papers/anthrovla-arxiv-2612-49157.md — 收录四末端人形全身移动操作与锚定RTC
+
+## [2027-01-01] ingest | sources/videos/gamma-brain-christmas-demo.md — 补 Gamma-Brain 作者圣诞演示原件与证据边界，技术报告及权重待发布
+
 ## [2026-12-31] ingest | sources/blogs/matt-mcdonagh-software-engineering-2027.md — 收录 Software Engineering in 2027 原文观点并更新软件工厂与 Harness Engineering；区分预测与实测
 
 ## [2027-01-01] lint | 全量检查发现 0 个阻塞项及 16 条信息型提示，补齐已核实的会议字段、论文对比与导航，标注终端语言模型评测
