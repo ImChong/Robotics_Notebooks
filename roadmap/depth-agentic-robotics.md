@@ -389,6 +389,8 @@ flowchart LR
 - [PAT：在本地编排闭环中自举动作策略](../wiki/entities/paper-pat-local-physical-agent.md) — 让 VLA 在编排器实际产生的子目标与状态分布下持续自举训练，消除编排与底层策略分布错配。
 
 **二、智能体驱动的仿真场景、奖励与数据自举**
+
+- [VisionCoder](../wiki/entities/paper-visioncoder.md) — 将交互视频重建为可执行 MJCF，物理门控反馈训练空间和动力学先验。
 - [Eureka：编程大模型进化式奖励函数设计](../wiki/entities/paper-eureka-llm-reward-design.md) 与 [RDA：VLM 轨迹诊断双层奖励反思](../wiki/entities/paper-agentic-2606-01672.md) — 自动化代码奖励设计与视觉失败轨迹反思闭环。
 - [RoboSimStudio](../wiki/entities/robosimstudio.md)、[SceneSmith](../wiki/entities/paper-agentic-2602-09153.md)、[SAGE](../wiki/entities/paper-agentic-2602-10116.md) 与 [SimWorld Studio](../wiki/entities/paper-agentic-2605-09423.md) — 多智能体从视频或文本自动合成带关节属性、碰撞分解与物理沉降的仿真环境与训练数据。
 - [Cléo：Robot-Dev Agent 仿真构建与蒸馏](../wiki/entities/cleo-robot-dev-agent.md) — 让编程智能体在开发阶段建仿真、生成教师示范并迭代蒸馏，让快策略而非开发智能体留在真机控制回路。
