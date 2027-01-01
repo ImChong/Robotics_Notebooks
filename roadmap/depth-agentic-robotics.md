@@ -134,7 +134,7 @@ flowchart LR
 - [智能体规划反馈循环 vs 确定性工作流 vs 机器人执行框架](../wiki/comparisons/agent-planning-feedback-vs-deterministic-workflow.md) — 划清静态工作流、受限 FSM 重规划与独立机器人执行框架的选型边界。
 - [Agent Skill 封装 vs MCP 工具契约 vs CLI/SDK 调用接口](../wiki/comparisons/agent-skill-packaging-vs-mcp-cli-tool-interfaces.md) — 对比三类主流扩展接口在上下文开销、跨客户端契约与同机执行中的取舍。
 - [PromptHub](../wiki/entities/prompthub.md) — 数字侧辅助工具：统一管理、版本化并分发工程 Agent 的 Prompt 与 Skill，先验收实际执行接口，不承担机器人控制。
-- [可靠智能体架构：Harness、记忆、循环与图（草稿）](../wiki/entities/article-bubbdex-reliable-ai-agent-architecture.md) — 数字侧通过目标契约、有限纠错与状态对账保护交付，全文待核；机器人执行另需物理保护。
+- [可靠智能体架构：Harness、记忆、循环与图](../wiki/entities/article-bubbdex-reliable-ai-agent-architecture.md) — 数字侧 11 节工程指南：通过契约与假设分离、四类状态分离、定向退回及对账恢复保护交付，机器人执行另需物理保护。
 - [Agent-first 软件工厂与 Harness Engineering](../wiki/concepts/agentic-software-factory-harness.md) — 对读实际交付工位与 McDonagh 的 2027 前瞻：把结果契约、独立验证、权限与可追溯成本固化在工程环境中，预测非生产基准。
 - [Lauren Tan Coding Agent 信任金字塔与软件交付](../wiki/concepts/agentic-coding-trust-pyramid.md) — 数字侧任务隔离、独立行为核验、确定性门禁与权限控制；七个公开组件不等于完整 Grok Bot 生产配置，用于离线工程迭代而非物理实时环。
 - [Claude Code Best Practice](../wiki/entities/claude-code-best-practice.md) — 数字侧 Command/Subagent/Skill 编排案例；用独立评审、结构化产物和最小授权理解 Harness 设计，不承担物理实时控制。

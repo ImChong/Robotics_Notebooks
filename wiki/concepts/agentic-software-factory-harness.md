@@ -113,7 +113,7 @@ Matt McDonagh 的 [《Software Engineering in 2027》](https://x.com/McDonaghMat
 
 **面向 Robotics Notebooks 的可测推论（编辑建议，未实施）：** 固定同一批 ingest 与同一质量门槛（主节点和一跳关联节点健康度、全量 CI、事实核验），比较单 agent 与独立 verifier 流程的每条验收通过记录的 token/人时成本；同一证据要绑定精确 head。不要为提高合并量改写验收标准。与 [信任金字塔](./agentic-coding-trust-pyramid.md) 和 [验证闭环](../methods/coding-agent-verification-loops.md) 对读，区分可执行约束、模型判断与人为许可。真实物理控制、数据删除和安全关键更新的后果不能靠代码回滚撤销。
 
-bubbdex 的[可靠智能体架构文章（部分核实，草稿）](../entities/article-bubbdex-reliable-ai-agent-architecture.md)补充了契约与工作假设的区别、任务状态对账和预算/停滞停止条件；全文未能取得，不作为上述数字证据。
+bubbdex 的[可靠智能体架构文章](../entities/article-bubbdex-reliable-ai-agent-architecture.md)（已通读全文 11 节）进一步补全了需求契约与工作假设分离、四类状态存储分离（context / memory / state / history）、按单元定向退回、外部副作用对账恢复及最小 7 要素起点；全文为工程指南，不作为上述数字证据。
 
 ## 工程实践
 
