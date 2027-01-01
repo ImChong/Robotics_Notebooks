@@ -706,6 +706,8 @@ op: ingest
 - 论文全文及附录、项目页、代码核心合同和配方核读；Table6 4500次聚合复算及2项回归通过；两种子MuJoCo小型示例回放验证一致。
 - 补充运控学习路线与全身追踪反链，明确缺少外部权重/模型及真机验证。
 
+## [2027-01-01] ingest | sources/papers/ocrbench-v2-arxiv-2501-00321.md — 收录 OCRBench v2.2 双语高难度评测与判分口径
+
 ## [2027-01-01] ingest | sources/papers/memor-arxiv-2612-38632.md — 收录 Meta CMU 共享空间记忆、多任务解码及导航证据
 
 ## [2027-01-01] ingest | sources/papers/roz-open-source-robot-use-agent.md — 收录 Roz 四基准仿真与信息边界、受限程序、独立裁判及逐题评测
