@@ -14,6 +14,8 @@ original:
   - ../../sources/papers/weavewam-arxiv-2612-48085.md
   - ../../sources/sites/weavewam-project.md
 related:
+  - ../methods/action-chunking.md
+  - ../methods/vla.md
   - ../concepts/world-action-models.md
   - ../concepts/flow-matching-embodied-policy.md
   - ./paper-fast-wam.md
@@ -68,7 +70,7 @@ flowchart TD
 - 训练中噪声动作只看过去、当前观测和目标，不看未来视频；未来视频显式读取干净动作；视觉目标仅从初始上下文生成。目标噪声与10%屏蔽提高不完美目标下执行的鲁棒性。
 - 真机双臂改用16D关节空间，避免依赖IK在接触附近的不连续；目标每7个16动作块刷新，总112命令约3.73s。VAE增量编码、首步视频MoE预填KV，后9步0.9B BF16动作分支；跳过未来视频去噪但不等于跳过视觉条件。
 
-## 实验与评测
+## 实验与评测对比
 
 | 场景 | 结果 | 条件 |
 |---|---|---|
@@ -97,6 +99,8 @@ WAM 并非必须每块生成密集视频。将目标预测、动作和动作条�
 RoboDojo内部数据与测试设置选择不能公平纳入官方数据榜单；真机试验局限两任务。延迟是录制数据平均量，无p99与周期成功率；紧接触仍是瓶颈。项目页未公开对应权重/代码，非可独立复现的开源模型报告。
 
 ## 关联页面
+
+- [动作分块](../methods/action-chunking.md)、[VLA 策略](../methods/vla.md)
 
 - [WAM](../concepts/world-action-models.md)、[Flow Matching](../concepts/flow-matching-embodied-policy.md)
 - [Fast-WAM](./paper-fast-wam.md)、[Riemann-1.0](./paper-riemann-1.md)
