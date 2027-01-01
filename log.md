@@ -706,6 +706,10 @@ op: ingest
 - 论文全文及附录、项目页、代码核心合同和配方核读；Table6 4500次聚合复算及2项回归通过；两种子MuJoCo小型示例回放验证一致。
 - 补充运控学习路线与全身追踪反链，明确缺少外部权重/模型及真机验证。
 
+## [2027-01-01] ingest | sources/repos/ewokos.md — 更新 EwokOS 微内核 IPC、异构 CUDA 编译及边缘推理证据
+
+## [2027-01-01] ingest | sources/papers/llada3-live-arxiv-2612-44721.md — 收录全双工语音、异步委派与自投机解码
+
 ## [2027-01-01] ingest | sources/repos/native-rua.md — 增补 Native-RUA 模型合集、实时赛道原始计分及训练审计
 
 ## [2027-01-01] ingest | sources/papers/ocrbench-v2-arxiv-2501-00321.md — 收录 OCRBench v2.2 双语高难度评测与判分口径
