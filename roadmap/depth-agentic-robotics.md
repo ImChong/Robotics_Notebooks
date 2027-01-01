@@ -125,6 +125,7 @@ flowchart LR
 - [足式机器人未来十年：使命就绪综述](../wiki/entities/paper-legged-robots-mission-readiness.md) — 任务技能接口、预算与约束下传以及可行性/证据上报，明确使命级恢复与技能级成功的区别。
 - [Small drones 同刊观点](../wiki/entities/paper-small-drones-embodied-autonomy.md) — 从单项技能到民用任务能力的证据、资源与责任约束。
 - [Humanoid-Use Agent（HUA）](../wiki/entities/humanoid-use-agent.md) — 直接数值五点接口、状态版本预检与独立物理回放；同一记录换 tracker 可能失败，分开验证接口兼容与任务结果。
+- [Agent2Body](../wiki/entities/paper-agent2body.md) — 通用 CLI Agent 在仿真暂停等待推理，物理短命令转换为 50 Hz SONIC 遥操作流；独立验收回执和任务成功，未验证真机。
 - [Robot Agent Harness · 机器人智能体执行框架](../wiki/methods/robot-agent-harness.md) — 用技能契约、前置校验、执行状态与限额恢复连接高层提议和底层控制的核心方法页。
 - [Genie Master-Harness：具身执行协议](../wiki/entities/paper-genie-master-harness.md) — 把策略引导、物理反馈和可续接的工作进度放进同一接口，结合真机插单与仿真回归案例阅读。
 - [SayCan（Do As I Can）](../wiki/entities/paper-saycan.md) — **2022 起点之一**：LLM 语义评分（Say）× RL 价值 affordance（Can），奠定可行性门控技能编排范式。
