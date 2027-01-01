@@ -9,6 +9,7 @@ sources:
 original:
   - ../../sources/papers/beyondmimic_reading_arxiv_2508_08241.md
 related:
+  - ../entities/paper-openmotion.md
   - ../entities/paper-flashmimic.md
   - ../entities/paper-qmimic.md
   - ../entities/paper-retone.md
@@ -65,6 +66,8 @@ flowchart LR
 锚点相对指标可能掩盖全局航迹漂移；可跟踪若干动作不等于能零样本完成任意技能。BeyondMimic 的部分导航与避障会用动捕定位，不能解释为纯本体感知。
 
 ## 关联页面
+
+- [OpenMotion](../entities/paper-openmotion.md)：物理语义合同、确定式回放及策略/动力学预测时域受控消融。
 
 - [QMimic](../entities/paper-qmimic.md)：放大离策略 learner，直接物理仿真全库筛查难例；分别核对训练库零失败、独立模拟器整段及真机。
 

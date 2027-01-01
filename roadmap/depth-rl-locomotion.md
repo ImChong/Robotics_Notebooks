@@ -206,6 +206,8 @@ flowchart LR
 
 ## Stage 4 Sim2Real 迁移
 
+- [OpenMotion](../wiki/entities/paper-openmotion.md)：先检查模型、关节名和控制周期，再以任务完成而非直立时长评价；配方复用不等于跨动作同权重泛化。
+
 **仿真里能跑是真机部署的前提，但不是全部。**
 
 ### 前置知识
