@@ -706,6 +706,14 @@ op: ingest
 - 论文全文及附录、项目页、代码核心合同和配方核读；Table6 4500次聚合复算及2项回归通过；两种子MuJoCo小型示例回放验证一致。
 - 补充运控学习路线与全身追踪反链，明确缺少外部权重/模型及真机验证。
 
+## [2027-01-01] ingest | sources/blogs/wechat_embodied_epoch_optimus_gen3_2027-01-01.md — 收录具身纪元 Optimus Gen 3 解读并核验官方 X 原帖与专利 US20260310299A1，升级唯一实体页 wiki/entities/tesla-optimus.md（确认未开源）
+
+## [2027-01-01] ingest | sources/papers/dive-mapping-arxiv-2612-41852.md — 收录多会话 LiDAR 散度引导建图与秩自适应 PGO
+
+## [2027-01-01] ingest | sources/papers/looped-convnext-arxiv-2612-37755.md — 收录 Looped ConvNeXt 分层共享权重、循环视觉计算与表征
+
+## [2027-01-01] ingest | sources/papers/paper-pear-go.md — 增补 PEAR-Go 模型与数据入口、版本和行数复核
+
 ## [2027-01-01] ingest | sources/repos/ewokos.md — 更新 EwokOS 微内核 IPC、异构 CUDA 编译及边缘推理证据
 
 ## [2027-01-01] ingest | sources/papers/llada3-live-arxiv-2612-44721.md — 收录全双工语音、异步委派与自投机解码
