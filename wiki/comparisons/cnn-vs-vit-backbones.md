@@ -9,8 +9,9 @@ tags:
   - deep-learning
   - robotics
 status: complete
-updated: 2026-11-21
+updated: 2027-01-01
 related:
+  - ../entities/paper-looped-convnext.md
   - ../entities/transformer-cv-curriculum.md
   - ../queries/robot-perception-stack-selection-loop.md
   - ../concepts/vision-transformer.md
@@ -21,6 +22,7 @@ related:
   - ../entities/paper-resnet-deep-residual-learning.md
   - ../entities/paper-yolo-unified-realtime-detection.md
 sources:
+  - ../../sources/papers/looped-convnext-arxiv-2612-37755.md
   - ../../sources/blogs/wechat_human_five_vit_intro.md
   - ../../sources/papers/resnet_arxiv_1512_03385.md
   - ../../sources/papers/vision_backbone_detection_classics.md
@@ -93,6 +95,10 @@ flowchart TB
 - **通用预训练视觉表征**（冻结骨干喂策略）：ViT SSL（DINOv2 等）在跨场景迁移与全局语义上常更稳，契合 [视觉骨干](../concepts/vision-backbones.md) 的「预训练 → 下游」链条。
 - **混合务实路线**：Swin/ConvNeXt 等把层次结构与（窗口）注意力结合，在精度—吞吐折中上常是工程默认选择。
 - **不换骨干的第三条路**：CNN 阵营对「全局上下文弱」的低成本答案是[通道–空间注意力](../methods/channel-spatial-attention.md)（SE / CBAM 类模块）——在既有 ResNet 上重加权特征，参数与延迟增量都小，但拿到的是**重加权后的局部特征**，不是 ViT 那种浅层即有的全局 token 关系。数据规模不够上 ViT、又嫌 CNN 局部性太强时先试这一档。
+
+### 循环骨干的参数与算力独立选型
+
+[Looped ConvNeXt](../entities/paper-looped-convnext.md)（arXiv:2612.37755）将后级独立 ConvNeXt 块改为组内共享循环，保持 Tiny 展开深度及 4.46 GFLOPs 时 28.64M→11.87M 参数。分类近参数/近 FLOPs 对照 LC-U4 81.53%（9.75G）vs ViT-5 middle6 79.50%（10.11G）；各自训练 recipe 不同，静态图像生成单网格 SiT 仍略优。重复次数不会自动降低激活、延迟或提高准确率。机器人端应分开测参数量、计算、访存与任务级表征质量，不能据此直接替换 VLA 的通用视觉塔。
 
 ## 常见误区或局限
 
