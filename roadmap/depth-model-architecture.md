@@ -324,6 +324,7 @@ flowchart LR
 - [AIInfraGuide：AI Infra 全栈学习指南](../wiki/entities/aiinfraguide.md) — 单卡 Kernel、显存与多卡通信到推理调度的分层 Profiling 路线，用于给架构选型补性能证据
 - [Jalapeño 推理芯片](../wiki/entities/openai-jalapeno.md) — 以三种语言模型区分混合 TPS/kW 峰值、匹配 TBT 操作点和额定功耗归一化，不把服务器芯片 benchmark 解释为机载控制频率。
 - [Zero to SGLang｜从零手搓推理服务](../wiki/entities/zero-to-sglang.md) — 为 VLA 语义层补上 KV Cache、Continuous Batching、请求生命周期和 Profiling 的推理服务基础；不替代机载低层控制环时延测试
+- [Meta-Infer](../wiki/entities/meta-infer.md) — PCIe 多卡量化通信、紧凑 KV 与模型专用执行路径；区分同并发吞吐、最大达标吞吐与机器人实际控制延迟。
 - [AutoKernel DeepSeek-V4.1-Flash 4P4D](../wiki/entities/autokernel-deepseek-v41-flash-4p4d.md) — 单机八卡的 P/D 分离、边界传输、队列调度与 SLO goodput；不替代机器人控制延迟测试。
 - [WePM：统一多模态模型的层级冲突协调](../wiki/entities/paper-wepm-hierarchical-conflict-reconciliation.md) — 2B/4B 同一视觉语言骨干统一表征、生成与类型化决策；区分 BF16 驻留权重节省、训练峰值显存与实际机器人闭环时延。
 - [ITT：Inner Thinking Transformer](../wiki/entities/paper-inner-thinking-transformer.md) — ACL 2025 的 token 级动态深度与残差思考：相同参数可多用计算提升语言准确率，但无机器人闭环验证；同时核算 FLOPs、训练显存和 P95 延迟。
