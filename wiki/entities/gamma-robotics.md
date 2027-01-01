@@ -4,7 +4,7 @@ tags: [company, gamma-robotics, teleai, humanoid, whole-body-control, loco-manip
 title: 伽马智能（Gamma Robotics）
 status: complete
 summary: "伽马智能（Gamma Robotics）是中国电信 TeleAI 孵化的人形机器人公司，2026-10-20 官宣在上海徐汇注册成立，入驻模速空间。创始人兼 CEO 为白辰甲，李学龙任科学顾问，中电信（上海）人工智能产业私募基金战略投资，金额未披露。方向是「自进化 + 全身模型」，官网分 System 2 / 1 / 0 三层栈。产品有轮式双臂人形 GBot-W 和 GData 数采套件。GitHub 组织 Gamma-Robot 开源 5 个仓库：NEXUS、TTCO（bfm_ttc）、GR-BC、KODA、LocoManiLab，对应论文均与 TeleAI 联合署名。"
-updated: 2026-11-06
+updated: 2027-01-01
 institutions: [gamma-robotics]
 related:
   - ./paper-nexus-terrain-adaptive-teleoperation.md
@@ -171,7 +171,7 @@ sequenceDiagram
 
 ## 关联页面
 
-- [Gamma-Brain](gamma-brain.md)：2026-12-20团队提交完整 Bench2Dex 视觉多任务 WAM 评测；模型技术报告和权重待发布。
+- [Gamma-Brain](gamma-brain.md)：2026-12-20团队提交完整 Bench2Dex 视觉多任务 WAM 评测；创始人主页另公开圣诞双手礼物包装视频，模型技术报告和权重待发布。
 
 - [机器人基础模型公司路线对照](../comparisons/robot-foundation-model-company-paths-2026.md) — 伽马智能在三视角矩阵中的位置
 - [NEXUS](./paper-nexus-terrain-adaptive-teleoperation.md) · [TTCO](./paper-ttco-test-time-compute-humanoid-bfm.md) · [GR-BC](./paper-gr-bc.md) · [KODA](./paper-koda-egocentric-vla.md) · [LocoManiLab](./paper-locomanilab.md) — 署名公司的五篇开源工作
