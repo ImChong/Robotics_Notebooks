@@ -2,7 +2,7 @@
 type: method
 tags: [ai, inference, serving]
 status: complete
-updated: 2026-12-29
+updated: 2027-01-01
 summary: "将训练好的模型接入推理运行时或服务，并评估延迟、吞吐和资源使用。"
 sources:
   - ../../sources/sites/method-ai-model-serving-inference-primary-20261126.md
@@ -72,6 +72,8 @@ flowchart LR
 [MiniMax-M4](../entities/paper-minimax-m4.md) 展示了提前筛选稀疏 KV 块和 SSD 异步预取如何配合。报告将每用户输出速度与每芯片聚合吞吐分别计量；跨模型、跨设备的结果不能替代同条件容量测试。
 
 [Hugging Face Transformers](../entities/huggingface-transformers.md) 可作核对模型定义、处理器和任务输出的参考实现。迁移到专用服务引擎时，先核对检查点、模板和生成参数，再比较尾延迟与吞吐。
+
+[Meta-Infer](../entities/meta-infer.md) 在 PCIe SM120 多卡上比较同根会话并发与满足全部 SLO 的最大聚合吞吐；量化通信、KV 布局和 P/D 调度共同影响服务结果，不把 CPU 启动预览当作 GPU 性能复现。
 
 ## 局限与风险
 
