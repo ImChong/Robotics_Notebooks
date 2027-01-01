@@ -175,6 +175,7 @@ flowchart LR
 - [奖励工程的终结（LLM 重塑多智能体奖励）](../wiki/entities/paper-end-of-reward-engineering.md) — 区分静态奖励生成与运行时自然语言协同激励
 - [quad-swarm-rl](../wiki/entities/quad-swarm-rl.md) — Gym 兼容多机群组 RL 开源实验底座
 - [Gamma-World（多智能体生成式世界模型）](../wiki/entities/paper-gamma-world-multi-agent.md) — SRAE 置换对称性与 `nv-tlabs/Gamma-World` 开源推理入口分析
+- [PanoExchange](../wiki/entities/paper-panoexchange.md) — 共享全景与局部双向几何token交换，区分多视角生成一致性和实际多机闭环。
 - [ACAP（异步编码智能体共享空间协同）](../wiki/entities/paper-acap.md) — 多智能体按物理耦合依赖动态授权共享控制权限
 
 ### 推荐做什么
