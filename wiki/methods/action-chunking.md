@@ -2,7 +2,7 @@
 type: method
 tags: [imitation-learning, vla, action-chunking, latency, transformers, deployment]
 status: complete
-updated: 2026-12-27
+updated: 2027-01-01
 summary: "Action Chunking 让策略一次输出未来多步动作序列，以降低长时序误差并缓解高延迟模型与高频控制器之间的时域错配；机制上可拆为延迟观测条件化与隐式集成，部署不必等于播放整段 chunk；长 open-loop 执行多因短上下文模仿非马尔可夫专家。"
 sources:
   - ../../sources/papers/discrete_forcing_arxiv_2609_39526.md
@@ -25,6 +25,7 @@ sources:
   - ../../sources/papers/receding_horizon_il_primary_refs.md
   - ../../sources/blogs/seohong_behavioral_cloning_mystery.md
 related:
+  - ../entities/paper-anthrovla.md
   - ../entities/paper-contrastflow.md
   - ../entities/paper-s2ctrl.md
   - ../entities/paper-swiftrtc.md
@@ -290,6 +291,8 @@ ACT 评测中开启 temporal_agg 时每步查询策略并重叠融合。同时�
 覆盖核对见 [HMI 开源项目主表覆盖索引](../queries/hmi-opensource-projects-coverage.md)。
 
 ## 关联页面
+
+- [AnthroVLA](../entities/paper-anthrovla.md)：移动本体每块固定观测锚点，重表达承诺前缀并同步相位；区分坐标跳变与时间延迟。
 
 - [ContrastFlow](../entities/paper-contrastflow.md)：冻结流策略，用高注意力视觉证据掩蔽增强条件化；负分支前向、掩码年龄与闭环延迟需一起验收。
 
