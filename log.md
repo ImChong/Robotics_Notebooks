@@ -706,6 +706,8 @@ op: ingest
 - 论文全文及附录、项目页、代码核心合同和配方核读；Table6 4500次聚合复算及2项回归通过；两种子MuJoCo小型示例回放验证一致。
 - 补充运控学习路线与全身追踪反链，明确缺少外部权重/模型及真机验证。
 
+## [2027-01-02] ingest | sources/papers/sceneanything-arxiv-2611-25340.md — 收录可编辑场景重建、独立盲评与官方资产
+
 ## [2027-01-01] ingest | sources/papers/specwm-arxiv-2611-26211.md — 收录 SpecWM 速度场验稿、转向修正与流式推理调度证据
 
 ## [2027-01-01] ingest | sources/repos/babon-breath.md — 收录 BREATH 数字人体与 MOTOR 肌骨运动分析，核对 416→444 模型版本、许可及验证边界
