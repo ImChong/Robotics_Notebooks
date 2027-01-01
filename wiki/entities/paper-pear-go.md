@@ -4,8 +4,10 @@ project_id: paper-pear-go
 arxiv: "2612.29072"
 project: https://czg1225.github.io/PEAR-Go-Project-Page/
 code: https://github.com/czg1225/PEAR-Go
+weights: https://huggingface.co/Zigeng/PEAR-Go-27B-LIBERO
+dataset: https://huggingface.co/datasets/Zigeng/LIBERO-Atomic
 status: complete
-updated: 2026-12-21
+updated: 2027-01-01
 tags: [robotics, robot-agent-harness, reinforcement-learning]
 summary: "用比较容易验证成败的短子任务训练，再让同一代理串接完整操作，同时压缩跨子任务上下文。"
 original: ../../sources/papers/paper-pear-go.md
@@ -17,6 +19,8 @@ related:
 ---
 
 # PEAR-Go：用原子任务与短推理训练 Robot-Use Agent / PEAR-Go: Learning to Use Robots Efficiently
+
+[论文](https://arxiv.org/abs/2612.29072) · [项目主页 / 视频](https://czg1225.github.io/PEAR-Go-Project-Page/) · [官方代码](https://github.com/czg1225/PEAR-Go) · [模型权重](https://huggingface.co/Zigeng/PEAR-Go-27B-LIBERO) · [数据集](https://huggingface.co/datasets/Zigeng/LIBERO-Atomic)
 
 ## 一句话定义
 
@@ -66,7 +70,7 @@ flowchart TD
 
 比较上下文丢弃开关时用相同的模型目录、评测回合和生成预算。分开读取成功率、生成 token 和每轮上下文规模。
 
-**先验收环境，再跑模型。** [LIBERO-Atomic 作者数据卡](https://huggingface.co/datasets/Zigeng/LIBERO-Atomic) 发布的是 12,492 个起始状态和验收条件，不是等量动作轨迹。默认表格约 8 MB，和约 5 GB 的相机图像包分开。作者的 `examples/check_install.py` 用已知动作在 CPU 上覆盖 64 个起点，不需要模型。建议先分别核验空手与已持物两种复位：例如 `demo:libero_spatial/0/demo_6/t45` 是已经夹住碗的状态；仅恢复 `sim_state` 不够，还要恢复夹爪命令并重设臂控制器目标。原生夹爪命令 +1 表示闭合；高层 `AtomicEnv.act` 的宽度增量为正表示张开，0 表示保持，不能混用。该数据没有留出划分，2,000 条 `trial` 起点来自标准 LIBERO 评测，不应算作未见起点。本页未实际运行这项检查。
+**先验收环境，再跑模型。** [LIBERO-Atomic 作者数据卡](https://huggingface.co/datasets/Zigeng/LIBERO-Atomic) 发布的是 12,492 个起始状态和验收条件，不是等量动作轨迹。默认表格约 7.51 MB，和约 5.03 GB 的相机图像包分开。HF Viewer 显示两配置各 12,492 行（合计 24,984 行），它们对应相同起点集合，并非独立任务翻倍。作者的 `examples/check_install.py` 用已知动作在 CPU 上覆盖 64 个起点，不需要模型。建议先分别核验空手与已持物两种复位：例如 `demo:libero_spatial/0/demo_6/t45` 是已经夹住碗的状态；仅恢复 `sim_state` 不够，还要恢复夹爪命令并重设臂控制器目标。原生夹爪命令 +1 表示闭合；高层 `AtomicEnv.act` 的宽度增量为正表示张开，0 表示保持，不能混用。该数据没有留出划分，2,000 条 `trial` 起点来自标准 LIBERO 评测，不应算作未见起点。本页未实际运行这项物理检查。2027-01-01 实际下载并用 PyArrow 审计固定版本 starts 表，SHA-256 与 HF LFS OID 一致：12,492 个唯一 ID，其中 demo 10,492（来自 1,955 条不同示范）、trial 2,000；grasp/place/unary 分别 5,872/5,733/887，覆盖四个任务套件共 40 个 suite/task 组合。31 个 Parquet 物理叶列对应 25 个逻辑列；未下载 frames 图像分片，未执行环境、策略或训练。
 
 ## 源码运行时序图
 
@@ -101,7 +105,7 @@ sequenceDiagram
 ## 参考来源
 
 - [官方代码及评测配方](https://github.com/czg1225/PEAR-Go)
-- [27B LIBERO 权重与文件树](https://huggingface.co/Zigeng/PEAR-Go-27B-LIBERO/tree/076dae2)：两份 safetensors 合计约 55.7 GB，压低生成 token 不等于压低权重体积。模型卡标注 Apache-2.0；LIBERO-Atomic 数据卡标注 CC BY 4.0，配套代码另有许可说明。未下载权重或数据，未验证 8 GB 显卡部署。
+- [27B LIBERO 权重与文件树](https://huggingface.co/Zigeng/PEAR-Go-27B-LIBERO/tree/076dae2)：两份 safetensors 合计 55,635,071,320 B（约 55.64 GB / 51.81 GiB），压低生成 token 不等于压低权重体积。模型卡标注 Apache-2.0；LIBERO-Atomic 数据卡标注 CC BY 4.0，配套代码按数据卡为 Apache-2.0。未下载权重、未验证 8 GB 显卡部署。
 
 - [原文与源码核对记录](../../sources/papers/paper-pear-go.md)
 
