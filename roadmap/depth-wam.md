@@ -398,6 +398,7 @@ flowchart LR
 - 关键词：[NavWAM](../wiki/entities/paper-navwam-goal-conditioned-visual-navigation-wam.md)、[WorldVLN](../wiki/entities/paper-worldvln-aerial-vln-wam.md)、[WAMderer](../wiki/entities/paper-wamderer.md)（像素对齐相机射线联合生成走行视频与相机轨迹，`cvlab-kaist/WAMderer` 已开源）、[导航纵深](depth-navigation.md)
 
 **方向 C：评测与安全一致性**
+- [Gamma-Brain](../wiki/entities/gamma-brain.md) — 共享多任务 Bench2Dex 仿真评测与作者双手包装视频分开验收；技术架构、真机频率与连续成功率仍缺报告。
 - [RoboWM-Bench：世界视频的可执行性评测](../wiki/entities/paper-rcl-2604-19092-robowm-bench-a-benchmark-for-evaluating-world-mo.md) — 把视频观感、动作提取和仿真执行结果分别评估。
 - [WAM 设计要素受控实证](../wiki/entities/paper-wam-design-empirical-study.md) — 六种因果、八种潜表征、四类目标的 ID/OOD 对照；用时序反转和 DROID 离线验证区分辅助世界监督与真实闭环价值。
 - [HINT-WAM：未来视频自蒸馏后训练](../wiki/entities/paper-hint-wam.md) — 无 reward 的学生自采样分布监督，比较新任务收益与原任务遗忘。

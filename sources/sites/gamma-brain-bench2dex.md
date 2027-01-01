@@ -15,6 +15,6 @@
 
 复算 JSON：None 857/1300=65.92%；Equi.760/1300=58.46%；Inv.831/1300=63.92%；Full 876/1300=67.38%。总计3324/5200=63.9231%；LSCR80.8712%、Efficiency0.968396，综合0.45×SR+0.45×LSCR+10×Eff=74.84136。通道样本数一致，task macro 与总分母结果一致。并非真机成功率或真实推理频率。
 
-2026-12-25 用户转发称5B、JEPA未来预测、第一视角灵巧先验、20Hz、圣诞包装真机短片；尚未定位发布者原始短片或报告，因此这些为待核线索。官方仓库组织 <https://github.com/Gamma-Robot> 当前无对应模型训练代码，团队PR注明相关 code/weights N/A。尚不可核实网络结构、训练数据及真机 I/O。
+2026-12-25 用户转发称5B、JEPA未来预测、第一视角灵巧先验、20Hz、圣诞包装真机短片；当时尚未定位发布者原始短片或报告。2027-01-01 已定位[作者公开视频](../videos/gamma-brain-christmas-demo.md)，仅确认包装演示，5B/JEPA/20Hz 等技术仍待正式报告。官方仓库组织 <https://github.com/Gamma-Robot> 当前无对应模型训练代码，团队PR注明相关 code/weights N/A。尚不可核实网络结构、训练数据及真机 I/O。
 
 - [wiki 实体](../../wiki/entities/gamma-brain.md)
