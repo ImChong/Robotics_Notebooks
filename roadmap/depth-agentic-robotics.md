@@ -386,6 +386,7 @@ flowchart LR
 - [Guava：经共享语义 Harness 将前沿 VLM 蒸馏到 4B 模型](../wiki/entities/paper-guava-harness.md) — 采成功及扰动恢复轨迹 SFT 蒸馏，在保持语义鲁棒的同时把推理降到端侧可运行规模。
 - [RoMA：批量构造可验证仿真环境后训练 VLM 策略](../wiki/entities/paper-roma-vlm-policy.md) 与 [VLAs-as-Tools（TAPT 工具对齐后训练）](../wiki/entities/paper-agentic-2605-13119.md) — 打通「环境供给」与「VLA 带进度反馈工具化」的协同微调。
 - [Phycoder：高效强化学习训练原生机器人使用模型](../wiki/entities/paper-phycoder.md) — 清华/Manifold AI 等：用高效 RL 后训练原生机器人物理编程模型（arXiv:2612.15470）。
+- [GoodRUA](../wiki/entities/paper-goodrua.md) — 布局四桶动态采样、无特权失败态纠错；对照有效组产出、在线计时与泛化。
 - [PAT：在本地编排闭环中自举动作策略](../wiki/entities/paper-pat-local-physical-agent.md) — 让 VLA 在编排器实际产生的子目标与状态分布下持续自举训练，消除编排与底层策略分布错配。
 
 **二、智能体驱动的仿真场景、奖励与数据自举**

@@ -4,8 +4,9 @@ tags: [reinforcement-learning, llm, policy-optimization, grpo]
 status: complete
 original:
   - ../../sources/papers/deepseekmath_grpo_2024.md
-updated: 2026-12-12
+updated: 2027-01-01
 related:
+  - ../entities/paper-goodrua.md
   - ./policy-optimization.md
   - ./ppo.md
   - ./reinforcement-learning.md
@@ -85,6 +86,8 @@ flowchart LR
 - [Limit of RLVR](../entities/paper-limit-of-rlvr.md)（NeurIPS 2025）进一步以同题 base/RLVR 的大 k 采样揭示：pass@1 增益通常来自高回报轨迹采样概率升高，而有限采样可解问题的覆盖可能收窄。该结论针对语言模型的可验证奖励设置，不能直接推广到机器人控制。
 
 ## 关联页面
+
+- [GoodRUA](../entities/paper-goodrua.md)：二值奖励下调度有成有败的布局、失败态教师纠错，单独报告有效组产出与覆盖。
 
 - [AesFormer：七维美学编辑规划](../entities/paper-aesformer.md) — GRPO-A 在照片编辑计划上用格式、参考意图对齐与创造性奖励做组内优化；这里的 action 是照片编辑指令，并非机器人控制量。
 
