@@ -12,6 +12,7 @@ related:
   - ../entities/paper-panoexchange.md
   - ../entities/paper-adaff-slam.md
   - ../entities/paper-sift4d.md
+  - ../entities/paper-memor.md
   - ../entities/paper-uspace.md
   - ../entities/paper-dgsfm.md
   - ../entities/paper-r2-registration.md
@@ -152,6 +153,7 @@ flowchart LR
 
 - [HyViGS-SLAM](../entities/paper-hyvigs-slam.md)：由 VIO 提供米制位姿和尺度，异步优化批量 Gaussian 地图。
 
+- [Memor](../entities/paper-memor.md)：共享几何记忆独立读取重建、动态跟踪、语言定位与导航；区分全局记忆、缓存预算和仿真闭环。
 - [Uspace](../entities/paper-uspace.md)：统一因果流式几何输出与空间问答；注意尺度、时延和控制验证不同。
 
 ## 参考来源
