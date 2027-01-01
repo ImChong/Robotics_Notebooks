@@ -1,5 +1,26 @@
 ---
 type: entity
+authors:
+  - "Dibya Ghosh"
+  - "Homer Walke"
+  - "Karl Pertsch"
+  - "Kevin Black"
+  - "Oier Mees"
+  - "Sudeep Dasari"
+  - "Joey Hejna"
+  - "Tobias Kreiman"
+  - "Ria Doshi"
+  - "Charles Xu"
+  - "Jianlan Luo"
+  - "You Liang Tan"
+  - "Lawrence Yunliang Chen"
+  - "Pannag Sanketi"
+  - "Quan Vuong"
+  - "Ted Xiao"
+  - "Dorsa Sadigh"
+  - "Chelsea Finn"
+  - "Sergey Levine"
+institutions: [berkeley, stanford, cmu, google-deepmind]
 tags:
 - paper
 - vla
@@ -16,7 +37,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-12-25
+updated: 2027-01-02
 arxiv: '2405.12213'
 code: https://github.com/octo-models/octo
 project: https://octo-models.github.io/
@@ -61,6 +82,8 @@ venue: RSS 2024
 # Octo: An Open-Source Generalist Robot Policy · Octo：开源通用机器人操作策略
 
 **Octo**（*Octo: An Open-Source Generalist Robot Policy*，[arXiv:2405.12213v2](https://arxiv.org/abs/2405.12213)，[项目页](https://octo-models.github.io/)，[代码](https://github.com/octo-models/octo)）由 **UC Berkeley、Stanford、CMU 与 Google DeepMind** 联合提出并发表于 **RSS 2024**：模型将多视角 RGB 观测、语言指令与目标图像条件统一组装为 token 序列，通过块级因果注意力主干与被动 `readout_action` token 驱动轻量扩散动作头，在约 27M–93M 参数量下在匹配预训练接口的多种机器人设定上支持零样本操作，并通过少量目标演示适配新相机或动作空间。HMI 论文总索引编号 **P056**（世界模型、VLA 与 Agent 分组；参见 [HMI 论文导读](../queries/hmi-papers-coverage.md) 与 [Foundation Policy](../concepts/foundation-policy.md)）。
+
+> 署名核对：[arXiv:2405.12213v2 论文首页](https://arxiv.org/pdf/2405.12213v2)（2027-01-02）。v2 PDF 首页有 Ria Doshi（摘要页和项目页未列）；采用论文 PDF 完整署名，不把 Octo Model Team 算个人；Google DeepMind 为第四家署名，不另记 Google。
 
 ## 一句话定义
 

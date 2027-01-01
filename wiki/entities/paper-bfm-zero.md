@@ -2,9 +2,24 @@
 
 
 type: entity
+authors:
+  - "Yitang Li"
+  - "Zhengyi Luo"
+  - "Tonghe Zhang"
+  - "Cunxi Dai"
+  - "Andrea Tirinzoni"
+  - "Anssi Kanervisto"
+  - "Haoyang Weng"
+  - "Kris Kitani"
+  - "Mateusz Guzek"
+  - "Ahmed Touati"
+  - "Alessandro Lazaric"
+  - "Matteo Pirotta"
+  - "Guanya Shi"
+institutions: [tsinghua, cmu, meta]
 tags: [paper, humanoid, rl, motion-control, body-system-stack, bfm, behavior-foundation-model, meta, cmu]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2511.04131"
 venue: "2025 · arXiv"
 code: https://github.com/LeCAR-Lab/BFM-Zero
@@ -46,6 +61,8 @@ sources:
 > **同主题深读：** [paper-behavior-foundation-model-humanoid](../entities/paper-behavior-foundation-model-humanoid.md) — 同题材（人形 BFM）的另一篇论文深读页，两者并非同一工作；本页保留本文的 survey 坐标与交叉引用。
 
 > **相关新工作：** [BeJEPA](./paper-bejepa.md) — 进一步把世界位置与朝向纳入人形目标条件行为模型，并用 Dynamic / Successor 双预测器拆分即时物理变化与长期行为。
+
+> 署名核对：[arXiv:2511.04131v2 论文首页](https://arxiv.org/pdf/2511.04131v2)（2027-01-02）。按 v2 PDF 首页顺序（Andrea Tirinzoni 在 Anssi Kanervisto 前），含清华 IIIS 实习作者署名机构。
 
 ## 一句话定义
 

@@ -1,5 +1,11 @@
 ---
 type: entity
+authors:
+  - "Tianyuan Yuan"
+  - "Zibin Dong"
+  - "Yicheng Liu"
+  - "Hang Zhao"
+institutions: [tsinghua, galaxea]
 tags:
   - paper
   - world-model
@@ -8,7 +14,7 @@ tags:
   - galaxea
   - tsinghua
 status: complete
-updated: 2027-01-01
+updated: 2027-01-02
 arxiv: "2603.16666"
 code: https://github.com/yuantianyuan01/FastWAM
 related:
@@ -33,6 +39,8 @@ summary: "Fast-WAM（arXiv:2603.16666）：训练期保留 Wan2.2-5B + 1B Action
 # Fast-WAM（arXiv:2603.16666）
 
 **Fast-WAM**（*Fast-WAM: Do World Action Models Need Test-time Future Imagination?*，[arXiv:2603.16666](https://arxiv.org/abs/2603.16666)，[项目页](https://yuantianyuan01.github.io/FastWAM/)，[代码](https://github.com/yuantianyuan01/FastWAM)）来自 [机器人研发工程师 · 前沿算法盘点](../../sources/blogs/wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md)。
+
+> 署名核对：[arXiv:2603.16666v2 论文首页](https://arxiv.org/pdf/2603.16666v2)（2027-01-02）。论文首页署名机构清华 IIIS / Galaxea AI。
 
 ## 一句话定义
 

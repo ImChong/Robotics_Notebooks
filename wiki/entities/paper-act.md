@@ -1,5 +1,11 @@
 ---
 type: entity
+authors:
+  - "Tony Z. Zhao"
+  - "Vikash Kumar"
+  - "Sergey Levine"
+  - "Chelsea Finn"
+institutions: [stanford, meta, berkeley]
 tags:
   - paper
   - imitation-learning
@@ -11,7 +17,7 @@ status: complete
 original:
   - ../../sources/papers/act_arxiv_2304_13705.md
   - ../../sources/repos/act-aloha.md
-updated: 2026-12-25
+updated: 2027-01-02
 arxiv: "2304.13705"
 code: https://github.com/tonyzhaozh/act
 related:
@@ -34,6 +40,8 @@ summary: "ACT（arXiv:2304.13705，Stanford）：CVAE + Transformer 预测动作
 # ACT：低成本硬件上的动作块 Transformer
 
 **ACT**（*Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware*，[arXiv:2304.13705](https://arxiv.org/abs/2304.13705)，[代码](https://github.com/tonyzhaozh/act)）由 **Stanford、UC Berkeley、Meta** 作者共同提出：用 **CVAE + Transformer** 一次预测未来 **K** 步动作，在整套成本 **低于 $20k** 的 ALOHA 双臂上做精细操作。机制页见 [action-chunking](../methods/action-chunking.md)。
+
+> 署名核对：[arXiv:2304.13705v1 论文首页](https://arxiv.org/pdf/2304.13705v1)（2027-01-02）。首页四作者、三署名机构，保留原始拼写。
 
 ## 一句话定义
 

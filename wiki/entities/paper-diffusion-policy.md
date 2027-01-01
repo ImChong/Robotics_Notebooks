@@ -1,5 +1,15 @@
 ---
 type: entity
+authors:
+  - "Cheng Chi"
+  - "Zhenjia Xu"
+  - "Siyuan Feng"
+  - "Eric Cousineau"
+  - "Yilun Du"
+  - "Benjamin Burchfiel"
+  - "Russ Tedrake"
+  - "Shuran Song"
+institutions: [columbia, toyota-research, mit, stanford]
 tags:
 - paper
 - imitation-learning
@@ -10,7 +20,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-12-25
+updated: 2027-01-02
 project_id: diffusion-policy
 project: https://diffusion-policy.cs.columbia.edu/
 arxiv: '2303.04137'
@@ -55,6 +65,8 @@ summary: Diffusion Policy（arXiv:2303.04137 / IJRR 2025，Columbia/MIT）：用
 # Diffusion Policy：用去噪生成动作序列
 
 **Diffusion Policy**（*Visuomotor Policy Learning via Action Diffusion*，[arXiv:2303.04137](https://arxiv.org/abs/2303.04137)，IJRR 2025，[项目页](https://diffusion-policy.cs.columbia.edu/)，[代码](https://github.com/real-stanford/diffusion_policy)）由 **哥伦比亚大学 / MIT / Toyota Research Institute** 提出：将去噪扩散概率模型引入机器人视觉运动策略，直接在**动作序列（action chunk）**空间拟合条件动作分布 $p(\mathbf{A}_t \mid \mathbf{O}_t)$ 并结合滚动执行控制。它虽非带语言条件的多模态 VLA，但奠定了 [π₀](./paper-pi0.md)、[RDT-1B](./paper-rdt-1b.md) 等后续模型的动作生成范式。方法综述见 [diffusion-policy](../methods/diffusion-policy.md)。
+
+> 署名核对：[arXiv:2303.04137v5 论文首页](https://arxiv.org/pdf/2303.04137v5)（2027-01-02）。以 v5 期刊扩展版 affiliation 为准，含 Toyota Research Institute 和 Stanford。
 
 ## 一句话定义
 

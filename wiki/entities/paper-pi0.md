@@ -1,5 +1,31 @@
 ---
 type: entity
+authors:
+  - "Kevin Black"
+  - "Noah Brown"
+  - "Danny Driess"
+  - "Adnan Esmail"
+  - "Michael Equi"
+  - "Chelsea Finn"
+  - "Niccolo Fusai"
+  - "Lachy Groom"
+  - "Karol Hausman"
+  - "Brian Ichter"
+  - "Szymon Jakubczak"
+  - "Tim Jones"
+  - "Liyiming Ke"
+  - "Sergey Levine"
+  - "Adrian Li-Bell"
+  - "Mohith Mothukuri"
+  - "Suraj Nair"
+  - "Karl Pertsch"
+  - "Lucy Xiaoyang Shi"
+  - "James Tanner"
+  - "Quan Vuong"
+  - "Anna Walling"
+  - "Haohuan Wang"
+  - "Ury Zhilinsky"
+institutions: [physical-intelligence]
 tags:
 - paper
 - vla
@@ -10,7 +36,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-12-25
+updated: 2027-01-02
 arxiv: '2410.24164'
 code: https://github.com/Physical-Intelligence/openpi
 code_scope: "openpi 中的 π₀ 模型族与推理/微调配置（如 pi0_base、pi0_aloha_sim、Pi0.sample_actions）"
@@ -54,6 +80,8 @@ venue: RSS 2025
 # π₀：流匹配动作专家的通用 VLA
 
 **π₀**（*π0: A Vision-Language-Action Flow Model for General Robot Control*，[arXiv:2410.24164](https://arxiv.org/abs/2410.24164)，[代码](https://github.com/Physical-Intelligence/openpi)）由 **Physical Intelligence** 提出：预训练 VLM 负责语义，**Action Expert** 用 **Flow Matching** 生成连续动作，面向叠衣服、装袋等精细操作与约 **50 Hz** 控制。
+
+> 署名核对：[arXiv:2410.24164v4 论文首页](https://arxiv.org/pdf/2410.24164v4)（2027-01-02）。v1/v4 首页名单一致，团体署名不作为个人。
 
 ## 一句话定义
 
