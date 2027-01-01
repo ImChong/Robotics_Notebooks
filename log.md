@@ -706,6 +706,20 @@ op: ingest
 - 论文全文及附录、项目页、代码核心合同和配方核读；Table6 4500次聚合复算及2项回归通过；两种子MuJoCo小型示例回放验证一致。
 - 补充运控学习路线与全身追踪反链，明确缺少外部权重/模型及真机验证。
 
+## [2027-01-01] ingest | sources/papers/specwm-arxiv-2611-26211.md — 收录 SpecWM 速度场验稿、转向修正与流式推理调度证据
+
+## [2027-01-01] ingest | sources/repos/babon-breath.md — 收录 BREATH 数字人体与 MOTOR 肌骨运动分析，核对 416→444 模型版本、许可及验证边界
+
+- 完整核读 MOTOR 工作草稿与 BREATH 技术文档，计数固定版本 XML 驱动元素、运行四项官方数学测试；模型预测不等于照片直接测力或真机运动。
+
+## [2027-01-01] ingest | sources/blogs/transluce-finetuning-effect-prediction.md — 归档微调意外泛化、监督预测与模型回归验收一手证据
+
+## [2027-01-01] ingest | sources/papers/easynav-arxiv-2611-19894.md — 收录 EasyNav 实时导航架构与真机对比、当前安全边界
+
+## [2027-01-01] ingest | sources/papers/agent2body-arxiv-2612-43096.md — 收录通用 CLI 智能体全身控制与仿真证据
+
+## [2027-01-01] ingest | sources/papers/shadowmimic_arxiv_2612_29589.md — 更新 ShadowMimic v2 匹配预算、135 数据活跃系数与真机证据边界
+
 ## [2027-01-01] ingest | sources/blogs/wechat_embodied_epoch_optimus_gen3_2027-01-01.md — 收录具身纪元 Optimus Gen 3 解读并核验官方 X 原帖与专利 US20260310299A1，升级唯一实体页 wiki/entities/tesla-optimus.md（确认未开源）
 
 ## [2027-01-01] ingest | sources/papers/dive-mapping-arxiv-2612-41852.md — 收录多会话 LiDAR 散度引导建图与秩自适应 PGO
