@@ -2,7 +2,7 @@
 type: method
 tags: [humanoid, motion, control]
 status: complete
-updated: 2026-12-31
+updated: 2027-01-01
 summary: "使人形机器人在动态和接触约束下追踪时间对齐的参考全身运动，而非只重放关节角。"
 sources:
   - ../../sources/papers/beyondmimic_reading_arxiv_2508_08241.md
@@ -10,6 +10,7 @@ original:
   - ../../sources/papers/beyondmimic_reading_arxiv_2508_08241.md
 related:
   - ../entities/paper-flashmimic.md
+  - ../entities/paper-qmimic.md
   - ../entities/paper-retone.md
   - ../concepts/whole-body-tracking-pipeline.md
   - motion-retargeting-gmr.md
@@ -64,6 +65,8 @@ flowchart LR
 锚点相对指标可能掩盖全局航迹漂移；可跟踪若干动作不等于能零样本完成任意技能。BeyondMimic 的部分导航与避障会用动捕定位，不能解释为纯本体感知。
 
 ## 关联页面
+
+- [QMimic](../entities/paper-qmimic.md)：放大离策略 learner，直接物理仿真全库筛查难例；分别核对训练库零失败、独立模拟器整段及真机。
 
 - [FlashMimic](../entities/paper-flashmimic.md) — FlashMimic：1749D本体+参考输入，50Hz策略与200Hz仿真，比较严格跟踪、根漂移及尾部生存。
 - [Humaniom-WBC](../entities/humaniom-wbc.md)：50 Hz 稠密/稀疏跟踪接口、骨盆系四肢误差与 SuperMimic 世界模型镜像一致性；四模式统一参考标签。
