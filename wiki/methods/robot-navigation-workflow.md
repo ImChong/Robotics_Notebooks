@@ -2,13 +2,14 @@
 type: method
 tags: [navigation, robotics, planning]
 status: complete
-updated: 2026-12-28
+updated: 2027-01-01
 summary: "将目标、环境感知、路径规划和运动控制连接为可验证的机器人导航流程。"
 sources:
   - ../../sources/sites/methods-primary-robot-navigation-workflow-2026-11-26.md
 original:
   - ../../sources/sites/methods-primary-robot-navigation-workflow-2026-11-26.md
 related:
+  - ../entities/paper-easynav.md
   - ../entities/rt-agv.md
   - ../entities/paper-iplanner.md
   - ../entities/article-nvidia-microduck-obstacle-avoidance.md
@@ -70,6 +71,8 @@ flowchart LR
 二维占用与膨胀半径不能刻画台阶、坡面和可跨越体积，不应视为复杂地形上的可通行性证明。规划器输出也不能替代硬件急停与安全层。
 
 ## 关联页面
+
+- [EasyNav](../entities/paper-easynav.md)：共享时空状态、感知触发实时循环与异构地图插件；分别测速度发布频率和新控制更新频率，不把反应命令时延当物理制动。
 
 - [RT-AGV](../entities/rt-agv.md)：ROS任务执行与STM32轮速闭环的工程实例。
 
