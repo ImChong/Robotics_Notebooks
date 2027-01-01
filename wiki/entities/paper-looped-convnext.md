@@ -18,6 +18,7 @@ related:
   - ../comparisons/cnn-vs-vit-backbones.md
   - ../concepts/vision-backbones.md
   - ../methods/visual-representation-learning.md
+  - ../methods/object-detection.md
   - ./paper-dinov2.md
 ---
 
@@ -155,6 +156,7 @@ sequenceDiagram
 
 - [CNN vs ViT](../comparisons/cnn-vs-vit-backbones.md) · [视觉骨干](../concepts/vision-backbones.md)
 - [视觉表征学习](../methods/visual-representation-learning.md) · [DINOv2](./paper-dinov2.md)
+- [目标检测](../methods/object-detection.md)：可作为下游机器人感知对照，原论文未报告目标检测指标。
 
 ## 参考来源
 
