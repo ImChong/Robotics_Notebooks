@@ -2,9 +2,9 @@
 
 - **类型：** repo
 - **代码：** [PoirotJin/ShadowMimic](https://github.com/PoirotJin/ShadowMimic)
-- **核查版本：** [`c64ceb3`](https://github.com/PoirotJin/ShadowMimic/tree/c64ceb3698694df495396fe4df5916ce415bb5a4)（`main` 分支，2026-12-21 提交，2026-12-23 核查；`pyproject.toml` 包版本 `0.1.0`）
+- **核查版本：** [`c64ceb3`](https://github.com/PoirotJin/ShadowMimic/tree/c64ceb3698694df495396fe4df5916ce415bb5a4)（`main` 分支，2026-12-21 提交，2026-12-23 核查；2027-01-01 再核对远端 HEAD 仍为该提交；`pyproject.toml` 包版本 `0.1.0`）
 - **代码许可证：** [MIT](https://github.com/PoirotJin/ShadowMimic/blob/c64ceb3698694df495396fe4df5916ce415bb5a4/LICENSE)
-- **论文：** [ShadowMimic 原文归档](../papers/shadowmimic_arxiv_2612_29589.md)（arXiv:2612.29589v1）
+- **论文：** [ShadowMimic 原文归档](../papers/shadowmimic_arxiv_2612_29589.md)（arXiv:2612.29589v2）
 - **项目入口：** 仓库主页字段为空，核查时未见独立项目站或 GitHub Releases 附件；仓库根目录附 1 段 Unitree G1 Sim2Sim/Sim2Real 演示视频 [`g1_demo.mp4`](https://github.com/PoirotJin/ShadowMimic/blob/main/g1_demo.mp4)（1280×720，H.264，约 17.4 MB）。
 - **沉淀到 wiki：** [ShadowMimic](../../wiki/entities/paper-shadowmimic.md)
 
@@ -18,6 +18,12 @@
 | 6 植物 OOF 恢复边界与对照脚本 | `physmimic/oof_plants.py`（`OOF_PLANT_SPECS`、`OOFPlantAdapter`）、`scripts/eval_oof_h2_and_sysid.py`、`scripts/train_learned_residual.py`、`scripts/eval_multistep_model_selection.py`、`scripts/eval_log_noise_sensitivity.py`、`scripts/eval_stage2_suite.py`、`scripts/eval_stress_suite.py` | 覆盖 `oof_torque_lag_mild/severe`、`oof_hysteresis_rleg`、`oof_payload_torso_15kg_com`、`oof_payload_rleg_13kg`、`oof_low_friction_015` 等 OOF 植物、无界/有界残差 MLP（`LearnedDeltaActionMLP`）、$H=16$ 开环多步筛选与日志噪声敏感度评测。 |
 | ONNX 导出、纯 MuJoCo Sim2Sim 与站立推理 | `scripts/export_onnx_and_sim2sim.py`（`DeployActorWrapper`、`DeployStage2Wrapper`）、`scripts/g1_deploy_inference.py`（`G1Phase`、`SoftEStopGuard`） | 零 `mjlab`/零全局 XY 依赖的纯 CPU MuJoCo（500 Hz 仿真 / 50 Hz 控制）Sim2Sim 审计与 ONNX 导出；`g1_deploy_inference.py` 实现 `STAND_HOLD → LEAD_IN → TRACKING → LEAD_OUT → END_HOLD / SOFT_ESTOP` 状态机与 50/500 Hz 纯本体看门狗，并提供 `sdk2_lowcmd_damping()` 载荷格式。 |
 | 单元测试（CPU） | `tests/test_physmimic_v6_clean.py`、`tests/test_stage2_compensator.py`、`tests/test_real2sim.py` | 使用纯 PyTorch `MockMjlabAdapter`，不依赖外部动作集与 GPU 仿真器。 |
+
+## v2 复查
+
+在同一公开代码提交下，`physmimic/stage2_compensator.py` 的 `expand_dq_from_y` 首先建 21 维零张量再按 `valid_vel_idx` 填入 17 维观测；`diagnose_motor_aging` 的速度依赖三项（附加阻尼、库仑阻力、速度降额）在这四关节的零填充输入下不进入数据损失梯度。源码保留 147 个名义参数字段，与 v2 澄清的 135 个数据活跃项一致。实际源码使用 p=8 soft-clamp，内部 ratio 限至 8 并对参数施加边界和名义先验；位置及已缩放速度误差权重分别为 1 和 $4\Delta t^2$。
+
+本次从同一提交稀疏拉取文本源码，32 份 Python 文件 AST 解析通过；环境未安装 PyTorch，因此未运行官方 CPU 单测或模型。论文式（9）/（10）纯 Python 合成数值验证与表格复算见原文归档，不代表完整源码运行或硬件复现。视频入口已确认仍公开，未下载重新评判逐帧动作；未见新版 checkpoint、真实遥测或独立项目页面。
 
 ## 开源范围与核对说明
 
