@@ -2,8 +2,9 @@
 type: method
 tags: [speech, hri, humanoid, asr, tts, llm, vln, interaction]
 status: complete
-updated: 2026-12-31
+updated: 2027-01-01
 related:
+  - ../entities/paper-llada3-live.md
   - ../entities/paper-amphionlive.md
   - ../entities/article-shao-full-duplex-2027.md
   - ../entities/moss-live.md
@@ -152,6 +153,7 @@ flowchart LR
 
 - [Clank Bot](../entities/clank-bot.md)：桌面本地 ASR、文本工具路由及 RP2040 双舵机控制，硬件原型尚在建。
 
+- [LLaDA3.0-Live](../entities/paper-llada3-live.md)：400ms 决策块，80ms 语音输出与异步委派；600ms 停话不等同机器人急停，10ms 是 Talker 合成首帧。
 - [AmphionLive：80 ms 全双工前端与后台异步委派；语音时钟并非物理制动时延](../entities/paper-amphionlive.md)
 
 - [Skydive Duo：冻结基座的可微潜空间桥接](../entities/paper-skydive-duo.md) — Skydive Duo 以低秩跨层残差桥接冻结语言与语音专家，四条独立历史共享权重实现全双工；同一方法探索冻结视频扩散与动作策略的离线潜变量耦合。
