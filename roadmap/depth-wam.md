@@ -216,6 +216,8 @@ flowchart LR
 
 ## Stage 3 Joint WAM：共享骨干下联合预测未来与动作
 
+- [WeaveWAM](../wiki/entities/paper-weavewam.md)：31B稀疏视频与动作分支，动作条件未来和独立视觉目标，单5090选择性量化。
+
 **耦合更紧、一致性目标更直接；主张力是推理延迟、训练目标设计与多模态扩展。**
 
 ### 前置知识

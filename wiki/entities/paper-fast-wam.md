@@ -8,10 +8,11 @@ tags:
   - galaxea
   - tsinghua
 status: complete
-updated: 2026-11-22
+updated: 2027-01-01
 arxiv: "2603.16666"
 code: https://github.com/yuantianyuan01/FastWAM
 related:
+  - ./paper-weavewam.md
   - ../concepts/world-action-models.md
   - ./paper-memorywam.md
   - ./paper-tempowam.md
@@ -196,6 +197,8 @@ sequenceDiagram
 3. **选型边界**：高实时闭环场景优先用 Fast-WAM First-frame 模式（190 ms 内出块）；仅在可容忍 ~4× 延迟的离线评测中考虑 Optional-IDM / 想象分支；记忆与超长程时序扩展可搭配 [MemoryWAM](./paper-memorywam.md) 与 [TempoWAM](./paper-tempowam.md)。
 
 ## 关联页面
+
+- [WeaveWAM](./paper-weavewam.md)：共享因果注意力，低频目标与动作专用推理；训练未来视频条件化于动作。
 
 - [Genmo Mochi 2](./paper-mochi-2.md) — 另一种设计：执行时保留因果视频主干，但从潜特征直接解码动作，不渲染 RGB。
 
