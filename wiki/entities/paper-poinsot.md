@@ -5,13 +5,14 @@ arxiv: "2612.42774"
 project: https://xiaodao-chen.github.io/poinsot/
 tags: [paper, humanoid, loco-manipulation, vla, sim2real, light-origins, sysu, pku, hkust-gz, hku, hkust, hitsz]
 status: complete
-updated: 2026-12-29
+updated: 2027-01-01
 original:
   - ../../sources/papers/poinsot-arxiv-2612-42774.md
 sources:
   - ../../sources/papers/poinsot-arxiv-2612-42774.md
   - ../../sources/sites/poinsot.md
 related:
+  - ./paper-stickrua.md
   - ../methods/whole-body-motion-tracking.md
   - ../methods/robot-motion-retargeting-workflow.md
   - ./paper-steerwbc.md
@@ -127,6 +128,8 @@ flowchart LR
 **不适用**：2026-12-29 项目页 Code 为 coming soon，无官方可运行训练/推理/真机实现入口。因此本页流程仅基于论文，未执行训练或仿真。
 
 ## 关联页面
+
+- [StickRUA](./paper-stickrua.md) — 六部件同步轨迹由冻结 S2 编写而非训练 VLA 输出，条件化 StickMimic S0；G1 仿真与 X2 真机分别训练策略。
 
 - [全身动作跟踪](../methods/whole-body-motion-tracking.md)
 - [动作重定向流程](../methods/robot-motion-retargeting-workflow.md)
