@@ -2,8 +2,9 @@
 type: method
 tags: [localization, lidar, odometry, sensor-fusion, slam, navigation, ekf]
 status: complete
-updated: 2026-12-31
+updated: 2027-01-01
 related:
+  - ../entities/paper-dive-mapping.md
   - ../entities/ain-slam.md
   - ../concepts/sensor-fusion.md
   - ../formalizations/ekf.md
@@ -155,6 +156,8 @@ FAST-LIO 的 ROS 1 建图路径示例。先按扫描的时间边界配对 IMU，
 - 人形晃动导致扫描拖影，需运动畸变补偿（LIO 常见，2D 简易栈易忽略）。
 
 ## 关联页面
+
+- [DIVE-Mapping](../entities/paper-dive-mapping.md) — 粗对齐多 session 轨迹后，以残差与有效重叠度、几何可观性统一局部 BA 分片及全局 PGO 加权；离线建图而非在线定位器，当前官方仓仅 README。
 
 - [Nav2 AMCL](../entities/nav2-amcl.md) — 已知地图定位、KLD 粒子预算和全局恢复的固定源码入口。
 
