@@ -33,3 +33,10 @@
 
 - [CBWBT](../../wiki/entities/cbwbt-heuristic-whole-body-tracking.md)
 - [官方技术博客归档](../sites/cbwbt-project.md)
+
+## 2027-01-01 发布快照复核
+
+- [2f02b584](https://github.com/fxxie2/cbwbt_blog/commit/2f02b5846564d38eb3c8d71ca83a524c323ab2f4)（当前官方 HEAD，2027-01-01 05:22:18 UTC）为无父提交的重发快照，旧 SHA 的 raw JSON 仍可读取；不称作普通增量 commit。旧版运行测试仅对应 94e310af，不继承为新版验证。
+- 读取新 README、三个实现 README、page.html/page_cross.html、生成后的 site/index.html/cross.html、numbers/data.json/cross.json，并检查新旧 13 个核心文件。通用版 controller.py、plan.c、estimator.c、evaluate.py、score.py 和跨本体 JSON 字节一致；X2 的 controller.py、estimator.c、plan.c 与 T2 的 controller.py、plan.c 有改动；X2 evaluate.py、score.py 未变。X2 新 controller.act 用 thread_time()+.014 作为截止，要求递增 step 与命令历史前缀一致，再调用 p.drive；T2 新 deadline=.0155。两者为专用控制器，不改变通用版 94 KB 的主体。
+- numbers/data.json：六抽样各 draw 完成数加总与 done 一致。X2 LAFAN1 242/282（218/282）、日常531/552（526/552）、地面282/288（274/288）；SuperMimic 273/282（269/282）、539/552（539/552）、278/288（280/288）；T2 268/282（247/282）、441/492（416/492）、271/288（265/288）。专用杂技详见主节点。LAFAN1 X2 4.939° vs SuperMimic 9.526°，236 共同完成的 world_cm 28.157 vs 70.465。X2 78,927 步 CPU p50 1.497509 ms、p99 2.008981 ms、max 3.321568 ms，ROS 仿真消息 500 次典型2.0/max5.2 ms。
+- numbers/cross.json 对 14×12 格整数重加，总数 833/840、留出237/240、G1 59/60，固定 X2 常数834/840；原跨本体记录保持不变。没有 129,514 全库 per-motion 日志。此次为静态与 JSON 复算，未重跑新版专用控制器、传感器或真实机器人。

@@ -7,13 +7,14 @@ code: https://github.com/fxxie2/cbwbt_blog
 repository_owner: fxxie2
 tags: [humanoid, motion-tracking, heuristic-learning, model-predictive-control, coding-agent, mujoco, cross-embodiment]
 status: complete
-updated: 2026-12-31
-summary: "编码智能体离线迭代规则和模型控制程序，在线用 EKF 与单次 iLQR 滚动优化追踪全身运动。通用版 14 种人形仿真 833/840 完成，未验证真机，跨本体修正发生在初次测试后。"
+updated: 2027-01-01
+summary: "编码智能体离线迭代规则和模型控制程序，在线用 EKF 与单次 iLQR 滚动优化追踪全身运动。通用版 14 种人形仿真 833/840；MimicNow 作者在 G1 全 129,514 段动作报告不同仿真环境 99.04% 与 96.94%，无公开原始日志或真机全库证据。"
 original:
   - ../../sources/sites/cbwbt-project.md
 sources:
   - ../../sources/sites/cbwbt-project.md
   - ../../sources/repos/cbwbt-blog.md
+  - ../../sources/blogs/mimicnow-author-cbwbt-20270101.md
 related:
   - ../methods/whole-body-motion-tracking.md
   - ../methods/model-predictive-control.md
@@ -21,11 +22,12 @@ related:
   - ../methods/coding-agent-verification-loops.md
   - ./beating-neural-nets-with-code.md
   - ./paper-supermimic.md
+  - ./paper-mimicnow.md
 ---
 
 # CBWBT｜Heuristic learning for humanoid whole-body tracking
 
-[官方技术博客](https://fxxie2.github.io/cbwbt_blog/) ｜ [跨本体篇](https://fxxie2.github.io/cbwbt_blog/cross.html) ｜ [MIT 源码](https://github.com/fxxie2/cbwbt_blog) ｜ [固定版本](https://github.com/fxxie2/cbwbt_blog/tree/94e310af0566c157805ee3ba2387d6d2121e8142)
+[官方技术博客](https://fxxie2.github.io/cbwbt_blog/) ｜ [跨本体篇](https://fxxie2.github.io/cbwbt_blog/cross.html) ｜ [MIT 源码](https://github.com/fxxie2/cbwbt_blog) ｜ [初版](https://github.com/fxxie2/cbwbt_blog/tree/94e310af0566c157805ee3ba2387d6d2121e8142) ｜ [2027-01-01 发布快照](https://github.com/fxxie2/cbwbt_blog/commit/2f02b5846564d38eb3c8d71ca83a524c323ab2f4)
 
 Fengze Xie、Yuyang Wang、Yisong Yue。作者技术博客与可运行程序（本次核查未见该项目独立论文；原文引用的 SuperMimic 是另一项工作）。
 
@@ -70,6 +72,8 @@ flowchart LR
 ```
 
 ## 核心原理
+
+以下描述来自 2026-12-31 核对的初版实现；2027-01-01 通用版核心文件未变，X2/T2 专用程序有实质更新，见评测更新及源码归档。
 
 - EKF 每 5 ms 用受控动力学预测、用编码器和一套 IMU 残差校正，估计根位置/速度、姿态、摩擦、躯干质心偏差及六组腿部编码器偏差；比较不同龄期命令导致的关节速度以估计到达延迟（候选约至 50 ms）。没有绝对位置测量，所以水平漂移并未消失。重放未到命令再开始规划，减少估计时刻和生效时刻不一致。
 - 常规预测时域 16 步×20 ms=320 ms（低姿态可 19 步、侧手翻 20 步；X2 前翻分支另有 10 步）。初段 MuJoCo 接触，后段更粗的可微接触近似；平滑法向力和摩擦、质心和角动量修正捕获点，并用参考未来支撑加权、落足和制动来改善可行性。前一计划 warm start，经一次反向递推更新；固定步长约 0.68–0.86，不做随机 rollout 采样，也不等同全局求优。
@@ -120,7 +124,7 @@ sequenceDiagram
 
 ## 评测与结果
 
-作者报告（全部为仿真，三随机种子/动作；括号为额外模拟硬件误差）：
+历史版本 94e310af 作者报告（2026-12-31 核对，全部为仿真，三随机种子/动作；括号为额外模拟硬件误差）：
 
 | 组别 | X2 程序 | X2 SuperMimic | T2 专用程序 |
 |---|---:|---:|---:|
@@ -136,6 +140,39 @@ sequenceDiagram
 - 单核数据 76,974 次，X2 p50 3.088 ms/p99 3.701 ms/max 4.792 ms；所有模拟运行中的峰值 9.4 ms、模拟慢机 17.5 ms。ROS2 消息仿真 500 次最大 6.6 ms。均非 G1 真机测试或端到端闭环时延。
 
 本次独立核验：固定源码 HEAD 和原 JSON；复算 14×12×5 格子、留出身体和 G1 分组，结果一致；X2 23 项公开测试、T2 专用版 22 项通过；通用版 7 项通过（六个随仓机器人例程各三 seed，18/18；另一个 C 内核名称检查）。不是复跑完整受限动捕数据，未运行真机。详细口径见[源码归档](../../sources/repos/cbwbt-blog.md)。
+
+### 2027-01-01 更新：MimicNow 作者的全库 G1 跨环境对照 / Cross-environment comparison
+
+MimicNow 作者 Yen-Jen Wang 报告使用 94 KB 通用规则控制器，在 **Unitree G1 仿真**、129,514 段 BONES-SEED 动作上比较（[原帖](https://x.com/wangyenjen/status/2138627123590078530)；[核对记录](../../sources/blogs/mimicnow-author-cbwbt-20270101.md)）：
+
+| 控制器与环境 / Controller and simulator | 成功率 / Success | Return |
+|---|---:|---:|
+| CBWBT：原作者仿真 / Original CBWBT environment | 99.04% | 0.902 |
+| CBWBT：MimicNow 仿真 / MimicNow environment | 96.94% | 0.835 |
+| MimicNow 已训练的策略 / Trained MimicNow policy | 100% | 0.954 |
+
+- 同一个规则控制器更换仿真环境后，成功率低 2.10 个百分点、return 低 0.067。在 MimicNow 环境与其已训练策略相差 3.06 个百分点、return 差 0.119；不能把 99.04% 当同环境对照，也不能将百分比四舍五入后反推出确切成功次数。
+- 对照者是 MimicNow 作者，不是 CBWBT 开发者自身的 14 本体小集评测；但仍是作者报告，不是匿名盲测、独立复现或论文同预算比较。MimicNow 官方 README 的 129,514 动作结果是训练库上的独立评估，部分真机展示不是全库评估。
+- G1 在通用控制器早期开发阶段留出，但初次留出测试后共同估计器/模型/参考处理已经修正（原作者明确披露）。因此可以说未为 G1 单独训练神经策略；不把“unseen robot / zero-shot”扩大为整个流水线从未接触 G1 或 BONES-SEED 动作，也不据此证明跨实际硬件迁移。
+- 原 X 站直接访问 HTTP 403，使用公开索引保留的同 ID 作者帖及共同作者复述核对文字。未取得全库逐动作输出、适配脚本、seed、成功判据对齐及 return 细节；公开仓快照下的 JSON 仍是原小集、X2/T2 汇总，不包含这次外部全库评测原始日志。
+
+### 2027-01-01 发布快照：X2/T2 六抽样组别 / Revised six-draw cohorts
+
+[固定提交](https://github.com/fxxie2/cbwbt_blog/commit/2f02b5846564d38eb3c8d71ca83a524c323ab2f4) 更新专用控制器与统计。每动作六抽样，括号为额外模拟硬件误差；当前 README 与 numbers/data.json 相符：
+
+| 组别 | X2 规则程序 | X2 SuperMimic | T2 规则程序 |
+|---|---:|---:|---:|
+| LAFAN1 | 242/282（218/282） | 273/282（269/282） | 268/282（247/282） |
+| 日常 | 531/552（526/552） | 539/552（539/552） | 441/492（416/492） |
+| 地面 | 282/288（274/288） | 278/288（280/288） | 271/288（265/288） |
+| 后翻 | 28/42（17/42） | — | 3/42（0/42） |
+| 前翻 | 5/6（0/6） | — | 0/6（0/6） |
+| 侧手翻 | 20/24（22/24） | — | 42/48（45/48） |
+| 手倒立 | 24/54（0/54） | — | 8/48（1/48） |
+| 侧翻 | 0/18（0/18） | — | 2/18（3/18） |
+
+- 新版正常 LAFAN1 关节误差 4.94° 对 9.53°；共同完成 236 次的位置距离 28.16 cm 对 70.47 cm。X2 单核 78,927 步 p50 1.498 ms、p99 2.009 ms、max 3.322 ms；ROS2 仿真消息 500 次典型 2.0 ms/max 5.2 ms。X2 act 新增 14 ms thread CPU time 截止，T2 新封装仍为 15.5 ms。均不是实际电机环时延。
+- 新旧 X2/T2 控制器和统计均有改动；两组不同版本和随机数条件，不能当同一冻结规则的纯增加样本或计算加速因果消融。新版通用版 controller.py、plan.c、estimator.c、evaluate.py、score.py 和 numbers/cross.json 与旧版字节一致，14 本体数据 833/840、留出 237/240、G1 59/60 保持不变。
 
 ## 结论
 
@@ -159,13 +196,14 @@ sequenceDiagram
 - [MPC](../methods/model-predictive-control.md) · [LQR / iLQR](../methods/lqr-ilqr.md)
 - [Coding Agent 验证闭环](../methods/coding-agent-verification-loops.md)
 - [Beating Neural Nets with Code](./beating-neural-nets-with-code.md)
-- [SuperMimic](./paper-supermimic.md)
+- [SuperMimic](./paper-supermimic.md) · [MimicNow](./paper-mimicnow.md)：全库仿真对照的不同环境及训练状态。
 - [传统控制纵深 Stage 3](../../roadmap/depth-classical-control.md) · [智能体机器人纵深 Stage 2](../../roadmap/depth-agentic-robotics.md)
 
 ## 参考来源
 
 - [作者两篇原文核读](../../sources/sites/cbwbt-project.md)
 - [固定源码及复算范围](../../sources/repos/cbwbt-blog.md)
+- [MimicNow 作者的全库评测原帖核对记录](../../sources/blogs/mimicnow-author-cbwbt-20270101.md)
 - [官方跨本体技术说明](https://fxxie2.github.io/cbwbt_blog/cross.html)
 - [Jiayi Weng 的 Heuristic Learning 前置思想](https://trinkle23897.github.io/learning-beyond-gradients/)
 

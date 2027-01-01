@@ -23,3 +23,8 @@
 
 - [CBWBT 技术条目](../../wiki/entities/cbwbt-heuristic-whole-body-tracking.md)
 - [源码及独立验证](../repos/cbwbt-blog.md)
+
+## 2027-01-01 发布页和公开对照追踪
+
+- 当前两份作者页面直接 HTTP 200 获取并核对文字，SHA-256 与 [2f02b584](https://github.com/fxxie2/cbwbt_blog/commit/2f02b5846564d38eb3c8d71ca83a524c323ab2f4) 生成 site/index.html、site/cross.html 字节相同。README 明确测试全部为仿真、六随机抽样；未播放全部视频。原作者页新版各任务数字、执行时间及程序更新见 [源码复查](../repos/cbwbt-blog.md)，旧版上文保留作历史证据。通用版统计和早期四身体修正说明未变。
+- [MimicNow 作者的 G1 全库仿真报告](../blogs/mimicnow-author-cbwbt-20270101.md) 来源独立于作者小集表，成功率 99.04%（CBWBT 环境）、96.94%（MimicNow 环境）、100%（训练的 MimicNow），return 分别 0.902、0.835、0.954；公开文字报告不是原始实验数据，未验证硬件。
