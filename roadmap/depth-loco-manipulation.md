@@ -194,6 +194,7 @@ flowchart LR
 ### 推荐读什么
 
 - [POINSOT](../wiki/entities/paper-poinsot.md) — 五点显式动作接口统一程序化示范、VLA 和冻结 WBC；用配对楼梯轨迹与位置反馈率消融区分表示、反馈与真实技能切换。
+- [AnthroVLA](../wiki/entities/paper-anthrovla.md) — 四末端+冻结 S0，A-RTC 固定观测锚点、承诺前缀重表达和时间同步，G1 真机任务与仿真交接对照。
 - [SteerWBC](../wiki/entities/paper-steerwbc.md) — 核对六关键点掩码、航向系位姿误差与 50 Hz 低层执行。官网提供 MuJoCo/ONNX 浏览器演示，[研究仓](https://github.com/zhangjingze21/SteerWBC)仍为发布占位，完整训练与真机部署代码待发布。
 - [SIMON](../wiki/entities/paper-simon-agentic-humanoid.md) — 用冻结全身跟踪器执行搬箱参考，按参考与执行的偏差区分站位、接触和运输失败，再修订动作程序。
 - [CoLM](../wiki/entities/paper-colm-humanoid.md) — 对物体姿态施加条件并以共享交互场跟踪参考；逐条训练策略，不是单一通用控制器。

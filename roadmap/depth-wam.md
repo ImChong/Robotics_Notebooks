@@ -216,6 +216,8 @@ flowchart LR
 
 ## Stage 3 Joint WAM：共享骨干下联合预测未来与动作
 
+- [WeaveWAM](../wiki/entities/paper-weavewam.md)：31B稀疏视频与动作分支，动作条件未来和独立视觉目标，单5090选择性量化。
+
 **耦合更紧、一致性目标更直接；主张力是推理延迟、训练目标设计与多模态扩展。**
 
 ### 前置知识
@@ -249,6 +251,7 @@ flowchart LR
 - [Being-H0.7（第一视角预训练隐式 WAM）](../wiki/methods/being-h07.md) — 训练期未来观测后验对齐可学习 Latent Queries，推理期 3–4 ms/step、零像素生成
 - [Cosmos 3](../wiki/entities/cosmos-3.md) — 平台级 Joint / 多任务 I/O 对照
 - [FoveaWAM：角色感知 4D 动态操作 WAM](../wiki/entities/paper-foveawam.md) — **Stage 3 空间聚焦 Joint WAM**：精细预测留给目标物体执行位姿、周围预测稀疏 3D 流、静态背景沿用当前帧
+- [Kinvas](../wiki/entities/paper-kinvas.md) — 相机射线与FK夹爪表面编码联合未来RGB/动作；对照标定、裁剪、附加token与真机空间泛化。
 - [EponaX：真实道路驾驶 WAM](../wiki/entities/paper-eponax.md) — 六相机与结构化导航共享表征，未来视觉/深度/语义只作训练监督，车端仅解码轨迹；对照 NAVSIM 与实车人工干预。
 - [HOG-WAM](../wiki/entities/paper-hog-wam.md) — 以未来帧方向梯度直方图作为训练期结构监督，部署时保留动作路径。
 - [Language-Forcing](../wiki/entities/paper-language-forcing.md) — 对齐动作条件的未来视觉 token 与离线任务进度语义，部署保留 action-only；对比正确配对和跨轨迹打乱。
@@ -398,6 +401,7 @@ flowchart LR
 - 关键词：[NavWAM](../wiki/entities/paper-navwam-goal-conditioned-visual-navigation-wam.md)、[WorldVLN](../wiki/entities/paper-worldvln-aerial-vln-wam.md)、[WAMderer](../wiki/entities/paper-wamderer.md)（像素对齐相机射线联合生成走行视频与相机轨迹，`cvlab-kaist/WAMderer` 已开源）、[导航纵深](depth-navigation.md)
 
 **方向 C：评测与安全一致性**
+- [Gamma-Brain](../wiki/entities/gamma-brain.md) — 共享多任务 Bench2Dex 仿真评测与作者双手包装视频分开验收；技术架构、真机频率与连续成功率仍缺报告。
 - [RoboWM-Bench：世界视频的可执行性评测](../wiki/entities/paper-rcl-2604-19092-robowm-bench-a-benchmark-for-evaluating-world-mo.md) — 把视频观感、动作提取和仿真执行结果分别评估。
 - [WAM 设计要素受控实证](../wiki/entities/paper-wam-design-empirical-study.md) — 六种因果、八种潜表征、四类目标的 ID/OOD 对照；用时序反转和 DROID 离线验证区分辅助世界监督与真实闭环价值。
 - [HINT-WAM：未来视频自蒸馏后训练](../wiki/entities/paper-hint-wam.md) — 无 reward 的学生自采样分布监督，比较新任务收益与原任务遗忘。

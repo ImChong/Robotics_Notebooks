@@ -11,6 +11,7 @@ original:
 related:
   - ../entities/paper-openmotion.md
   - ../entities/paper-flashmimic.md
+  - ../entities/paper-qmimic.md
   - ../entities/paper-retone.md
   - ../concepts/whole-body-tracking-pipeline.md
   - motion-retargeting-gmr.md
@@ -67,6 +68,8 @@ flowchart LR
 ## 关联页面
 
 - [OpenMotion](../entities/paper-openmotion.md)：物理语义合同、确定式回放及策略/动力学预测时域受控消融。
+
+- [QMimic](../entities/paper-qmimic.md)：放大离策略 learner，直接物理仿真全库筛查难例；分别核对训练库零失败、独立模拟器整段及真机。
 
 - [FlashMimic](../entities/paper-flashmimic.md) — FlashMimic：1749D本体+参考输入，50Hz策略与200Hz仿真，比较严格跟踪、根漂移及尾部生存。
 - [Humaniom-WBC](../entities/humaniom-wbc.md)：50 Hz 稠密/稀疏跟踪接口、骨盆系四肢误差与 SuperMimic 世界模型镜像一致性；四模式统一参考标签。

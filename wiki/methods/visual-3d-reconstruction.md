@@ -2,13 +2,14 @@
 type: method
 tags: [3d, vision, reconstruction]
 status: complete
-updated: 2026-12-29
+updated: 2027-01-01
 summary: "从图像、视频或深度观测恢复可用于测量、渲染或仿真的三维场景表示。"
 sources:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 original:
   - ../../sources/sites/methods-primary-visual-3d-reconstruction-2026-11-26.md
 related:
+  - ../entities/paper-panoexchange.md
   - ../entities/paper-adaff-slam.md
   - ../entities/paper-sift4d.md
   - ../entities/paper-uspace.md
@@ -80,6 +81,8 @@ flowchart LR
 镜面、透明、弱纹理和运动物体挑战同视角一致性；可注册相机、低重投影误差和视觉清晰不是几何完整性保证。仿真还需要材质、质量和接触属性。
 
 ## 关联页面
+
+- [PanoExchange](../entities/paper-panoexchange.md)：多初帧深度投影与全景补全后，以初始网格建立双向视频生成对应；非动态真值重建。
 
 - [ActMirror](../entities/paper-actmirror.md) — 由单目操作视频重建手物轨迹与独立可编辑 Episode；编辑与回放、接触和仿真物理分别验收。
 

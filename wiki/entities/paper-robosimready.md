@@ -3,7 +3,7 @@ type: entity
 project_id: robosimready
 tags: [paper, benchmark, simulation, real2sim, uiuc]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-01
 arxiv: "2612.00957"
 project: "https://robosimready.github.io/"
 code: "https://github.com/RoboSimReady/code"
@@ -12,6 +12,7 @@ original: ../../sources/papers/robosimready-arxiv-2612-00957.md
 sources:
   - ../../sources/papers/robosimready-arxiv-2612-00957.md
 related:
+  - ./paper-visioncoder.md
   - ../methods/sim2real-transfer-workflow.md
   - ../methods/robot-policy-learning.md
 ---
@@ -122,6 +123,8 @@ sequenceDiagram
 交互依赖脚本、辅助初始位置及开环示范重放，未评估学得策略迁移到真实机器人的收益；私有子集未公开。公开仓库没有根目录许可证文件，不能把论文许可等同代码或第三方资产许可。
 
 ## 关联页面
+
+- [VisionCoder](./paper-visioncoder.md)：利用仿真资产行为监督智能体重建，物理门控 RL 与本基准的实景资产验收互补。
 
 - [仿真到真机流程](../methods/sim2real-transfer-workflow.md)
 - [机器人策略学习](../methods/robot-policy-learning.md)

@@ -3,17 +3,21 @@ type: concept
 tags: [software-engineering, coding-agents, llm-agents, ai-engineering, agent-harness, ci-cd, reliability]
 status: complete
 date: 2026-11-21
-updated: 2026-12-24
+updated: 2026-12-31
 summary: "以 Runway 自动化软件交付各工位、OpenAI Harness Engineering 和 Felix 的目标抽象为证据，梳理 agent-first 软件工厂的任务→CI→评审→风险审批→预览 QA→主干监测/回滚闭环，以及可迁移到机器人栈的可验证条件。"
 original:
   - ../../sources/blogs/runway_building_a_software_factory_2026-11-20.md
   - ../../sources/blogs/openai_harness_engineering_2026-02-11.md
   - ../../sources/blogs/felix_rieseberg_how_to_be_more_ambitious_2026-10-13.md
+  - ../../sources/blogs/matt-mcdonagh-software-engineering-2027.md
 sources:
   - ../../sources/blogs/runway_building_a_software_factory_2026-11-20.md
   - ../../sources/blogs/openai_harness_engineering_2026-02-11.md
   - ../../sources/blogs/felix_rieseberg_how_to_be_more_ambitious_2026-10-13.md
+  - ../../sources/blogs/matt-mcdonagh-software-engineering-2027.md
 related:
+  - ./agentic-coding-trust-pyramid.md
+  - ../methods/coding-agent-verification-loops.md
   - ./software-singularity.md
   - ./agentic-coding-software-fundamentals.md
   - ./coding-agent-orchestration-and-cognitive-oversight.md
@@ -92,6 +96,23 @@ flowchart TD
 - **Runway 风险：** 2026 年 10–11 月 AI-only approval 回滚率约 **0.10%**，人工审批组约 **0.5%**；两组变更风险构成不同，**不得当成 AI 审批优越性因果证据**。
 - **OpenAI：** 内部实验约五个月由三名工程师推动约 **1,500** 个合并 PR、约百万行 agent 生成代码；“人工开发用时的 1/10”是作者估计，并非对外统一的效能基准。
 
+### 2026 年末观点对读：面向结果的工程与 Agent 自治边界
+
+Matt McDonagh 的 [《Software Engineering in 2027》](https://x.com/McDonaghMatthew/status/2136821054131646796) 是对下一年软件工程的预测，**不是公开软件工厂实现或生产 benchmark**。与 Runway、OpenAI 的实践相比，新增的关注点是：
+
+| 预测方向 | 对现有交付流程的可操作解释 |
+|---|---|
+| 结果工程 | 把业务目标、可执行验收、费用/时间/权限硬限制及冲突取舍编译为版本化契约；变化触发验收重跑 |
+| 独立验证 | 设计者、实现者、独立审查者及确定性测试职责分离；人工保留高风险审批 |
+| 隔离执行 | 每任务独立运行环境、最小权限 IAM 身份与审计日志；语义合并和来源追溯记录规范、模型执行、变更与验证证据的对应关系 |
+| 自治理与运维 | 事故复现、失败回归、修复和灰度监测，反复错误形成机械约束；修改约束本身也需独立验收 |
+| 无头接口 | CLI、幂等 API、dry-run、结构化错误及有条件的撤销优先；临时 UI 不是持久权限边界 |
+| 结果经济性 | 统计达标任务数、推理/环境成本、验证失败与人工介入，而非代码行数或 PR 数 |
+
+**边界：** 作者设想默认取消人工 PR 审查、五人每月花四万美元于推理和云沙箱并超越五十人团队、机器人般的值班 agent 一分钟内修复生产。文中没有受控样本、完整成本/质量数据、代码或运行日志，因此不当成已达到的工程指标。取消人工逐行审查不等于取消变更留痕、独立验证或高风险审批。
+
+**面向 Robotics Notebooks 的可测推论（编辑建议，未实施）：** 固定同一批 ingest 与同一质量门槛（主节点和一跳关联节点健康度、全量 CI、事实核验），比较单 agent 与独立 verifier 流程的每条验收通过记录的 token/人时成本；同一证据要绑定精确 head。不要为提高合并量改写验收标准。与 [信任金字塔](./agentic-coding-trust-pyramid.md) 和 [验证闭环](../methods/coding-agent-verification-loops.md) 对读，区分可执行约束、模型判断与人为许可。真实物理控制、数据删除和安全关键更新的后果不能靠代码回滚撤销。
+
 ## 工程实践
 
 可以先在纯软件 / 仿真环境用以下顺序建立流水线，而非立即授权真机自治：
@@ -116,12 +137,15 @@ flowchart TD
 
 ## 局限与风险
 
-- **证据类型：** 三篇均为作者/组织的实践与论述，非机器人 benchmark 或跨团队随机试验；Runway/OpenAI 的内部吞吐、回滚率不能直接外推。
+- **证据类型：** 原三篇为作者/组织的实践与论述；McDonagh 的文章为前瞻观点，非机器人 benchmark 或跨团队随机试验；Runway/OpenAI 的内部吞吐、回滚率不能直接外推。
 - **发布边界：** 两篇工程文章没有公开完整内部产品/工厂可运行仓库；**源码运行时序图不适用**，以上仅是由原文描述核实的工作流图，不能当作源码调用栈。
 - **模型自审并非充分验证：** 需要真实 CI/预览/回归数据，且对认证、密钥、数据库迁移与物理控制保留额外审查。
 - **流程开销：** 仓库太小、低风险原型或缺可复位环境时，复杂协调器会提高维护成本；先记录瓶颈，再决定要自动化哪一工位。
 
 ## 关联页面
+
+- [Coding Agent 信任金字塔](./agentic-coding-trust-pyramid.md) — 优先让架构与确定性约束消除反复错误。
+- [Coding Agent 验证闭环](../methods/coding-agent-verification-loops.md) — 区分编写、独立验收和审批。
 
 - [Uber 的 Agent 技能分发与评测](../entities/uber-agent-skills-platform.md)：用调用遥测、隔离评测和故障回流治理共享技能。
 
@@ -134,6 +158,8 @@ flowchart TD
 - [ENPIRE](../methods/enpire.md) — 真机策略自改进的环境边界
 
 ## 参考来源
+
+- [Matt McDonagh：Software Engineering in 2027（原文归档）](../../sources/blogs/matt-mcdonagh-software-engineering-2027.md)
 
 - [Runway：Building a Software Factory（原文归档）](../../sources/blogs/runway_building_a_software_factory_2026-11-20.md)
 - [OpenAI：Harness Engineering（原文归档）](../../sources/blogs/openai_harness_engineering_2026-02-11.md)

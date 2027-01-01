@@ -134,6 +134,7 @@ flowchart LR
 - [智能体规划反馈循环 vs 确定性工作流 vs 机器人执行框架](../wiki/comparisons/agent-planning-feedback-vs-deterministic-workflow.md) — 划清静态工作流、受限 FSM 重规划与独立机器人执行框架的选型边界。
 - [Agent Skill 封装 vs MCP 工具契约 vs CLI/SDK 调用接口](../wiki/comparisons/agent-skill-packaging-vs-mcp-cli-tool-interfaces.md) — 对比三类主流扩展接口在上下文开销、跨客户端契约与同机执行中的取舍。
 - [PromptHub](../wiki/entities/prompthub.md) — 数字侧辅助工具：统一管理、版本化并分发工程 Agent 的 Prompt 与 Skill，先验收实际执行接口，不承担机器人控制。
+- [Agent-first 软件工厂与 Harness Engineering](../wiki/concepts/agentic-software-factory-harness.md) — 对读实际交付工位与 McDonagh 的 2027 前瞻：把结果契约、独立验证、权限与可追溯成本固化在工程环境中，预测非生产基准。
 - [Lauren Tan Coding Agent 信任金字塔与软件交付](../wiki/concepts/agentic-coding-trust-pyramid.md) — 数字侧任务隔离、独立行为核验、确定性门禁与权限控制；七个公开组件不等于完整 Grok Bot 生产配置，用于离线工程迭代而非物理实时环。
 - [Claude Code Best Practice](../wiki/entities/claude-code-best-practice.md) — 数字侧 Command/Subagent/Skill 编排案例；用独立评审、结构化产物和最小授权理解 Harness 设计，不承担物理实时控制。
 - [MiniMax Code（含 Bunny 协调器）](../wiki/entities/paper-minimax-code.md) — 数字侧效率导向 Harness 案例（arXiv:2612.13801）：以工具按需加载、90/10 主从配模与异步软压缩衡量 token 与注意力效率，不承担物理实时控制。
@@ -286,6 +287,7 @@ flowchart LR
 - [WoRV-0](../wiki/entities/paper-worv-0.md) — 历史证据监督与可提前观察的 AK4，区分记忆推理和20/30Hz仿真执行；没有实时真机验证。
 - [Instant-RUA](../wiki/entities/paper-instant-rua.md) — 成功程序逐接触对齐与跨回合记忆；分清共同成功速度及失败成本。
 - [LiveRUA](../wiki/entities/paper-live-rua.md) — 监控器、规划器与执行 harness 分层抢占；区分触发延迟与物理停止。
+- [ThinkTime-Bench](../wiki/entities/paper-thinktime-bench.md) — 将技能级思考时间计入任务预算，验证暂停评分与实时决策效率的差异。
 
 - [GenericAgent](../wiki/entities/paper-genericagent.md) — 记忆索引、工作锚和历史压缩的通用 Agent 设计；不能把计算机任务成绩当作真机控制证据。
 
@@ -386,9 +388,12 @@ flowchart LR
 - [Guava：经共享语义 Harness 将前沿 VLM 蒸馏到 4B 模型](../wiki/entities/paper-guava-harness.md) — 采成功及扰动恢复轨迹 SFT 蒸馏，在保持语义鲁棒的同时把推理降到端侧可运行规模。
 - [RoMA：批量构造可验证仿真环境后训练 VLM 策略](../wiki/entities/paper-roma-vlm-policy.md) 与 [VLAs-as-Tools（TAPT 工具对齐后训练）](../wiki/entities/paper-agentic-2605-13119.md) — 打通「环境供给」与「VLA 带进度反馈工具化」的协同微调。
 - [Phycoder：高效强化学习训练原生机器人使用模型](../wiki/entities/paper-phycoder.md) — 清华/Manifold AI 等：用高效 RL 后训练原生机器人物理编程模型（arXiv:2612.15470）。
+- [GoodRUA](../wiki/entities/paper-goodrua.md) — 布局四桶动态采样、无特权失败态纠错；对照有效组产出、在线计时与泛化。
 - [PAT：在本地编排闭环中自举动作策略](../wiki/entities/paper-pat-local-physical-agent.md) — 让 VLA 在编排器实际产生的子目标与状态分布下持续自举训练，消除编排与底层策略分布错配。
 
 **二、智能体驱动的仿真场景、奖励与数据自举**
+
+- [VisionCoder](../wiki/entities/paper-visioncoder.md) — 将交互视频重建为可执行 MJCF，物理门控反馈训练空间和动力学先验。
 - [Eureka：编程大模型进化式奖励函数设计](../wiki/entities/paper-eureka-llm-reward-design.md) 与 [RDA：VLM 轨迹诊断双层奖励反思](../wiki/entities/paper-agentic-2606-01672.md) — 自动化代码奖励设计与视觉失败轨迹反思闭环。
 - [RoboSimStudio](../wiki/entities/robosimstudio.md)、[SceneSmith](../wiki/entities/paper-agentic-2602-09153.md)、[SAGE](../wiki/entities/paper-agentic-2602-10116.md) 与 [SimWorld Studio](../wiki/entities/paper-agentic-2605-09423.md) — 多智能体从视频或文本自动合成带关节属性、碰撞分解与物理沉降的仿真环境与训练数据。
 - [Cléo：Robot-Dev Agent 仿真构建与蒸馏](../wiki/entities/cleo-robot-dev-agent.md) — 让编程智能体在开发阶段建仿真、生成教师示范并迭代蒸馏，让快策略而非开发智能体留在真机控制回路。

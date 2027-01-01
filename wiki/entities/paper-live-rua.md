@@ -20,6 +20,7 @@ related:
   - ../methods/agentic-manipulation-policies.md
   - ../tasks/manipulation.md
   - ./paper-fast-rua.md
+  - ./paper-thinktime-bench.md
 ---
 
 # LiveRUA：实时物理交互的 Robot-Use Agent
@@ -141,6 +142,8 @@ sequenceDiagram
 - [操作任务](../tasks/manipulation.md)
 - [Fast-RUA](paper-fast-rua.md)
 - [Agentic Robotics 纵深](../../roadmap/depth-agentic-robotics.md)
+
+- [ThinkTime-Bench](paper-thinktime-bench.md)：对照快慢决策的预算内进度、建议延迟与阻塞时间重放。
 
 ## 推荐继续阅读
 
