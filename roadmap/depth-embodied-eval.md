@@ -202,6 +202,8 @@ print([means[ceil(p * len(means)) - 1] for p in (0.025, 0.975)])
 
 ## Stage 3 ③ 策略成功率评测：结果指标、过程指标与成功判据
 
+- [TOWER](../wiki/entities/paper-tower.md)：配对真机/仿真 Jenga 双臂评测，TSR、LHPR、ODR；校准不代表同权重零样本迁移。
+
 **这一层最像"最终答案"，也最容易被均值、魔法抓取和跨榜比较骗过去。本阶段说的是任务侧（操作 / VLA / 长时序任务链）；运控模型的指标体系见下面的 Stage 4。**
 
 ### 前置知识

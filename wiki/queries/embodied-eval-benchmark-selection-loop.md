@@ -2,7 +2,7 @@
 type: query
 tags: [benchmark, evaluation, embodied-ai, mllm, world-model, vla, sim2real, taxonomy]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-01
 summary: "具身大模型评测基准选型闭环知识链：把具身大脑/MLLM 认知评测 → 世界模型预测保真度评测 → 策略任务成功率评测 → sim↔real 评测 gap 校准 四层评测，从分散的评测基准实体页沉淀为一条端到端选型决策链，逐层说明测什么、用什么代表性基准、指标的可复现性/真实代表性/过程 vs 结果/成本如何取舍及典型误判。"
 sources:
   - ../../sources/papers/agentic_real2sim_arxiv_2607_19190.md
@@ -39,6 +39,7 @@ original:
   - ../../sources/papers/robo_bench_reading_arxiv_2510_17801.md
   - ../../sources/papers/worldscore_reading_arxiv_2504_00983.md
 related:
+  - ../entities/paper-tower.md
   - ../overview/hub-embodied-eval-benchmark.md
   - ../entities/anthropic-embody.md
   - ../concepts/llm-robotics-control-interfaces.md
@@ -230,6 +231,8 @@ flowchart TD
 - [robodojo_open_longterm_eval_2026-07.md](../../sources/blogs/robodojo_open_longterm_eval_2026-07.md) — 长期公益评测与 verified 开源上榜公告
 
 ## 关联页面
+
+- [TOWER](../entities/paper-tower.md)：用整任务、计划操作进度与结构扰动分别评分；原始和归一化跨域相关性不可混用。
 
 - [WorldAA](../entities/paper-worldaa.md)：把已评任务的表现与覆盖范围分开报告。
 - [WorldAAKit](../entities/worldaakit.md)：按协议配对模型和基准，记录逐样本证据。
