@@ -11,6 +11,7 @@ original:
   - ../../sources/papers/ems-arxiv-2612-07853.md
 related:
   - ../methods/trajectory-optimization.md
+  - ../methods/graph-search-dijkstra-astar.md
   - ../concepts/diffusion-model.md
   - ./paper-compositional-generalization-diffusion-planning.md
 sources:
@@ -71,6 +72,11 @@ flowchart TD
 
 Table 8 中四个推理任务模型参数少约 33–40%；图染色总 NFE 64,128 vs 64,320,128，8 皇后 2,688 vs 5,377,024，3-SAT 103,424 vs 5,377,024，填字 501 vs 5,377,024。比较针对给定 DiffEBM+PEM 实现（多次扩散内循环），不是所有扩散推理的普遍加速，也不是实际壁钟时延。不同候选或约束规模影响计算量。
 
+## 与经典图搜索和扩散规划的对比
+
+- Dijkstra / A* 在给定边代价及适当启发式条件下具有明确的最优性保证；EMS 通过学习能量与连续候选梯度搜索，适合组合约束但没有相同保证，不能仅凭首动作准确率替代图搜索。
+- 对 DiffEBM+PEM，固定能量面避免多重时间条件搜索的开销；对 CompDiffuser，大迷宫拼接反而明显落后，说明局部能量的协调并未解决长程规划困难。
+
 ## 工程实践与源码
 
 - 公开训练、推理、评估配置：`reasoning/` 四任务；`planning/ired-eqm/` 最短路；`planning/compeqm/` OGBench 拼接。根许可 Apache-2.0，上游子目录许可单独遵守。仓库未见模型权重或 Ghugare 完整轨迹独立实现目录；数据部分外部下载，非一键复现实验全部结果。
@@ -87,8 +93,13 @@ Table 8 中四个推理任务模型参数少约 33–40%；图染色总 NFE 64,1
 ## 关联页面
 
 - [轨迹优化](../methods/trajectory-optimization.md)：将手工代价换成学习兼容性目标，但物理约束与安全仍应显式验证。
+- [Dijkstra 与 A* 图搜索](../methods/graph-search-dijkstra-astar.md)：给定显式图和边代价时可作确定性规划基线，与学习能量搜索的可行性和最优性口径不同。
 - [扩散模型](../concepts/diffusion-model.md)：固定能量面区别于噪声时间条件化的去噪轨迹。
 - [组合泛化扩散规划](./paper-compositional-generalization-diffusion-planning.md)：对照局部条件与长时域拼接的结构设计。
+
+## 结论
+
+EMS 证明固定能量面可作为离散推理与连续规划的共同学习接口，但不是单一通用控制器。最有说服力的结果在局部约束组合与推理预算，真实机器人部署及长程拼接的可靠性仍待验证。
 
 ## 继续阅读
 
