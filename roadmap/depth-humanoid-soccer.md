@@ -139,6 +139,7 @@ flowchart LR
 
 ### 推荐读什么
 - [Object Detection](../wiki/methods/object-detection.md) — 检测方法谱系
+- [LibreYOLO26](../wiki/entities/libreyolo26.md) — 选 n/m/其他检测器在相同球场留出图像比较漏检、误检与完整机载延时；COCO/T4 作者结果不是足球实测，模型权重许可证需独立核对。
 - [Query：目标检测模型选型](../wiki/queries/object-detection-model-selection.md) 与 [Query：感知 backbone 选型](../wiki/queries/perception-backbone-selection.md)
 - [Vision-Driven Reactive Soccer](../wiki/entities/paper-hrl-stack-26-learning-vision-driven-reactive-socc.md) — 视觉驱动反应式足球技能
 - [Booster RoboCup Demo](../wiki/entities/booster-robocup-demo.md) — YOLOv8 感知在整队系统里的位置
