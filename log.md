@@ -706,6 +706,8 @@ op: ingest
 - 论文全文及附录、项目页、代码核心合同和配方核读；Table6 4500次聚合复算及2项回归通过；两种子MuJoCo小型示例回放验证一致。
 - 补充运控学习路线与全身追踪反链，明确缺少外部权重/模型及真机验证。
 
+## [2027-01-02] ingest | 更新 MotrixSim 1.1 技术报告、公开 SDK 边界与 CPU 复核
+
 ## [2027-01-01] ingest | sources/repos/wmsysid-web-demo.md — 实测浏览器七项自测与参数耦合不确定性复核
 
 ## [2027-01-01] ingest | sources/papers/stickrua-arxiv-2612-50021.md — 收录六部件运动程序、条件化跟踪与真机证据
