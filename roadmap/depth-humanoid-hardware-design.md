@@ -203,6 +203,7 @@ flowchart LR
 - [力矩电机设计纵深 Stage 4](depth-torque-motor-design.md) — 驱动板功率级与采样链路的板级细节（本阶段是它的整机侧对偶）
 - [磁场定向控制（FOC）](../wiki/concepts/field-oriented-control.md) — 理解噪声源的机理
 - [IPC 标准（IPC-2221 / IPC-2152 载流与温升）](https://www.ipc.org/)
+- [Sabi Nimbus-1](../wiki/entities/sabi-nimbus-1.md) — 可用于学习低幅值传感器电容耦合、噪声预算与硬件/下游模型验收的差别，并非人形关节硬件或医疗认证。
 - [Beckhoff · EtherCAT/Ethernet 屏蔽说明](https://infosys.beckhoff.com/content/1033/ethernetcabling/1952414987.html) — 双端低阻抗端接、避免长尾辫及等电位/RC 环流处置的接口实例；其他传感器须回到各自厂商要求
 
 ### 推荐做什么
