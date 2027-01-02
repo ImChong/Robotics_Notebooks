@@ -302,6 +302,7 @@ flowchart LR
 
 ### 推荐读什么
 
+- [Stanford CS336 Spring 2026](../wiki/entities/painode-069-cs336robotlearningstanford.md) — A1/A2 自实现 Transformer 与 GPU 剖析，A3 缩放规律和 A5 reasoning RL；把算力/显存/训练成本的测量方法带到具身模型，仍需独立闭环验收。
 - [Time Travel Engine](../wiki/entities/paper-time-travel-engine.md) — 推理期残差方向干预的语言模型对照研究，分别验收可读表征、实际输出和独立质量；不要将时代操控视为机器人运动控制或物理时间预测。
 - [mlx-gnm](../wiki/entities/mlx-gnm.md) — GNM v4 的 Apple Silicon 社区后端移植；对照单组件 CPU/GPU 比值、精度配置和完整视频拟合吞吐，不能把 70.8× 直接套成在线控制频率。
 - [LightningMoBA](../wiki/entities/paper-lightningmoba.md) — 用 Hopper 长上下文实例区分动态稀疏选块、GPU 工作划分和端到端生成成本；不是机载推理实测。

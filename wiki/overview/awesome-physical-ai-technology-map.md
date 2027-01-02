@@ -153,7 +153,7 @@ sources:
 | 066 | [CS 234 — Reinforcement Learning (Stanford)](../entities/painode-066-cs234reinforcementlearningstanfo.md) | natnew |
 | 067 | [CS 285 — Deep Reinforcement Learning (Berkeley)](../entities/painode-067-cs285deepreinforcementlearningb.md) | natnew |
 | 068 | [CS 287 — Advanced Robotics (Berkeley)](../entities/painode-068-cs287advancedroboticsberkeley.md) | natnew |
-| 069 | [CS 336 — Robot Learning (Stanford)](../entities/painode-069-cs336robotlearningstanford.md) | natnew |
+| 069 | [CS336 — Language Modeling from Scratch (Stanford；原清单误标 Robot Learning)](../entities/painode-069-cs336robotlearningstanford.md) | natnew |
 | 070 | [Deep RL Bootcamp](../entities/painode-070-deeprlbootcamp.md) | natnew |
 | 071 | [DeepMind x UCL RL Lecture Series](../entities/painode-071-deepmindxuclrllectureseries.md) | natnew |
 | 072 | [Fast.ai Practical Deep Learning](../entities/painode-072-fastaipracticaldeeplearning.md) | natnew |
