@@ -706,6 +706,8 @@ op: ingest
 - 论文全文及附录、项目页、代码核心合同和配方核读；Table6 4500次聚合复算及2项回归通过；两种子MuJoCo小型示例回放验证一致。
 - 补充运控学习路线与全身追踪反链，明确缺少外部权重/模型及真机验证。
 
+## [2027-01-02] ingest | 更新 YanLing 双阶段训练、接触修正与仿真校准
+
 ## [2027-01-02] ingest | sources/papers/conditional-feasible-motion-families-arxiv-2612-50214.md — 收录条件可行运动族与 G1 感知式足端控制
 
 ## [2027-01-02] ingest | 增量核对 FlashMimic 快速配方与 CPU 试玩
