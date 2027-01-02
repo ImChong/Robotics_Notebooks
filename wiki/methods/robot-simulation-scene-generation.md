@@ -9,6 +9,7 @@ sources:
 original:
   - ../../sources/papers/robocasa_scene_generation_reading_arxiv_2406_02523.md
 related:
+  - ../entities/paper-hy-world-3.md
   - ../entities/paper-sceneanything.md
   - ../entities/project-nobody-webgpu.md
   - ../entities/mora-world.md
@@ -70,6 +71,8 @@ flowchart LR
 静态场景通过导入和复位测试后，可按 [3D Coding 综述](../entities/paper-3d-coding-survey.md) 的反事实思路再验一次。例如搬动柜体后，通过已声明的关节接口开关柜门，检查转轴、限位与碰撞体是否仍正确跟随。原状态的画面相似不代表编辑后的交互正确。这是可选验收步骤，不是该综述已经发布的仿真基准。
 
 ## 关联页面
+
+- [Hy-World 3](../entities/paper-hy-world-3.md)：背景 3DGS、全局碰撞 mesh 与独立对象网格分离；视觉人工评分不替代机器人场景接触和复位验收。
 
 - [SceneAnything](../entities/paper-sceneanything.md)：测量工具、程序化组件和独立场景盲评分工；100个可下载Blender场景，仍需物性、碰撞和任务重置验收。
 
