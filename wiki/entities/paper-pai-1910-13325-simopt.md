@@ -30,11 +30,14 @@ authors:
   - "Jan Issac"
   - "Nathan Ratliff"
   - "Dieter Fox"
+institutions: [nvidia, usc, uw]
 ---
 
 # SimOpt · SimOpt：用真实轨迹更新仿真参数分布
 
 > 署名核对（2027-01-02）：[arXiv:1810.05687v4 作者元数据](https://arxiv.org/abs/1810.05687v4)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
+
+> 机构署名复核（2027-01-02）：[arXiv:1810.05687v4 同版本原文署名区](https://arxiv.org/html/1810.05687v4)，核对论文标题；明确匹配的已注册机构：NVIDIA、University of Southern California、University of Washington。仅归一正式署名，不从邮箱、经费、产品名推断；未核定其他机构与逐作者关系。
 
 ## 一句话定义
 

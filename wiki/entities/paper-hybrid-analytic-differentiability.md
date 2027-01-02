@@ -19,11 +19,14 @@ authors:
   - "Eliot Xing"
   - "Eric Heiden"
   - "Miles Macklin"
+institutions: [cmu, nvidia]
 ---
 
 # 混合解析可微物理仿真 / Hybrid Analytic Differentiability for Physics Simulation
 
 > 署名核对（2027-01-02）：[arXiv:2612.29429v1 作者元数据](https://arxiv.org/abs/2612.29429v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
+
+> 机构署名复核（2027-01-02）：[arXiv:2612.29429v1 同版本原文署名区](https://arxiv.org/html/2612.29429v1)，核对论文标题；明确匹配的已注册机构：Carnegie Mellon University、NVIDIA。仅归一正式署名，不从邮箱、经费、产品名推断；未核定其他机构与逐作者关系。
 
 ## 一句话定义
 

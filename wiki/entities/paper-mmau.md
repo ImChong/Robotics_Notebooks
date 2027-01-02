@@ -31,6 +31,7 @@ authors:
   - "Ramani Duraiswami"
   - "Sreyan Ghosh"
   - "Dinesh Manocha"
+institutions: [umd]
 ---
 
 # MMAU：音频理解与推理基准
@@ -38,6 +39,8 @@ authors:
 MMAU 使用音频与选择题评估音频语言模型的感知、知识提取和推理，不直接测试机器人动作。
 
 > 署名核对（2027-01-02）：[arXiv:2410.19168v1 作者元数据](https://arxiv.org/abs/2410.19168v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
+
+> 机构署名复核（2027-01-02）：[arXiv:2410.19168v1 同版本原文署名区](https://arxiv.org/html/2410.19168v1)，核对论文标题；明确匹配的已注册机构：University of Maryland。仅归一正式署名，不从邮箱、经费、产品名推断；未核定其他机构与逐作者关系。
 
 ## 一句话定义
 

@@ -24,6 +24,7 @@ authors:
   - "Roman Mykhailyshyn"
   - "Hugo Duarte"
   - "Yukiyasu Domae"
+institutions: [aist]
 ---
 
 # Self-Supervised Anchoring of Fingertip Sensing to Proprioception and Proactive Actions for Robot Imitation Learning
@@ -31,6 +32,8 @@ authors:
 **Self-Supervised Anchoring of Fingertip Sensing to Proprioception and Proactive Actions for Robot Imitation Learning**（*Self-Supervised Anchoring of Fingertip Sensing to Proprioception and Proactive Actions for Robot Imitation Learning*，[arXiv:2609.29822](https://arxiv.org/abs/2609.29822)，[项目页](https://tomohiromotoda.github.io/nia.propra/)）收录自 [具身智能小站 12 篇清单](../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md)。
 
 > 署名核对（2027-01-02）：[arXiv:2609.29822v1 作者元数据](https://arxiv.org/abs/2609.29822v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
+
+> 机构署名复核（2027-01-02）：[arXiv:2609.29822v1 同版本原文署名区](https://arxiv.org/html/2609.29822v1)，核对论文标题；明确匹配的已注册机构：National Institute of Advanced Industrial Science and Technology。仅归一正式署名，不从邮箱、经费、产品名推断；未核定其他机构与逐作者关系。
 
 ## 一句话定义
 

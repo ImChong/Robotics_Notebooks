@@ -19,11 +19,14 @@ authors:
   - "Oisin Mac Aodha"
   - "Michael Firman"
   - "Gabriel Brostow"
+institutions: [ucl, caltech]
 ---
 
 # Monodepth2 / Digging Into Self-Supervised Monocular Depth Estimation
 
 > 署名核对（2027-01-02）：[arXiv:1806.01260v4 作者元数据](https://arxiv.org/abs/1806.01260v4)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
+
+> 机构署名复核（2027-01-02）：[arXiv:1806.01260v4 同版本原文署名区](https://arxiv.org/html/1806.01260v4)，核对论文标题；明确匹配的已注册机构：UCL、Caltech。仅归一正式署名，不从邮箱、经费、产品名推断；未核定其他机构与逐作者关系。
 
 ## 一句话定义
 

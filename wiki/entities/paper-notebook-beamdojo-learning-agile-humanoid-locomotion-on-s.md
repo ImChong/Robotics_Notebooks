@@ -19,6 +19,7 @@ authors:
   - "Tao Huang"
   - "Weinan Zhang"
   - "Jiangmiao Pang"
+institutions: [cuhk, sjtu, hku, shanghai-ai-lab, zju]
 ---
 
 # BeamDojo
@@ -26,6 +27,8 @@ authors:
 **BeamDojo: Learning Agile Humanoid Locomotion on Sparse Footholds** 已列入 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html) 的 **PROGRESS.md 待深读** 清单（分类：05_Locomotion）。本页 **还没有深读笔记**：只给出这篇论文的分类位置与原文入口，方法细节与数据请直接看原文。
 
 > 署名核对（2027-01-02）：[arXiv:2502.10363v3 作者元数据](https://arxiv.org/abs/2502.10363v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
+
+> 机构署名复核（2027-01-02）：[arXiv:2502.10363v3 同版本原文署名区](https://arxiv.org/html/2502.10363v3)，核对论文标题；明确匹配的已注册机构：Chinese University of Hong Kong、Shanghai Jiao Tong University、University of Hong Kong、Shanghai AI Laboratory、Zhejiang University。仅归一正式署名，不从邮箱、经费、产品名推断；未核定其他机构与逐作者关系。
 
 ## 一句话定义
 

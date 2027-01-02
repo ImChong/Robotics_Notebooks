@@ -37,6 +37,7 @@ authors:
   - "Sophia Bano"
   - "Adam Schmidt"
   - "Omid Mohareri"
+institutions: [ucl]
 ---
 
 # iMED（arXiv:2611.04755）
@@ -44,6 +45,8 @@ authors:
 **iMED**（*iMED: A Multi-Endoscope Dataset for Surgical 3D Perception*，[arXiv:2611.04755](https://arxiv.org/abs/2611.04755)，[项目页](https://imed-challenge.github.io/)，[代码](https://github.com/surgical-vision/imed)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「评测、数据与基准」组。
 
 > 署名核对（2027-01-02）：[arXiv:2611.04755v1 作者元数据](https://arxiv.org/abs/2611.04755v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
+
+> 机构署名复核（2027-01-02）：[arXiv:2611.04755v1 同版本原文署名区](https://arxiv.org/html/2611.04755v1)，核对论文标题；明确匹配的已注册机构：University College London。仅归一正式署名，不从邮箱、经费、产品名推断；未核定其他机构与逐作者关系。
 
 ## 一句话定义
 

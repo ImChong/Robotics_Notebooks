@@ -29,6 +29,7 @@ authors:
   - "Yip Fun Yeung"
   - "Zelin Wang"
   - "Lingfeng Sun"
+institutions: [ut-austin, berkeley]
 ---
 
 # PARTS（arXiv:2609.21788）
@@ -36,6 +37,8 @@ authors:
 **PARTS**（*From Pretraining to Proficiency: Real-World Subtask RL for Long-Horizon Manipulation with Minimal Human Intervention*，[arXiv:2609.21788](https://arxiv.org/abs/2609.21788)）来自 [具身智能小站 10 篇盘点](../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md)（策展档位：**扫读**）。
 
 > 署名核对（2027-01-02）：[arXiv:2609.21788v2 作者元数据](https://arxiv.org/abs/2609.21788v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
+
+> 机构署名复核（2027-01-02）：[arXiv:2609.21788v2 同版本原文署名区](https://arxiv.org/html/2609.21788v2)，核对论文标题；明确匹配的已注册机构：UT Austin、UC Berkeley。仅归一正式署名，不从邮箱、经费、产品名推断；未核定其他机构与逐作者关系。
 
 ## 一句话定义
 

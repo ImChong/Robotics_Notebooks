@@ -16,6 +16,7 @@ authors:
   - "Michal Ciebielski"
   - "Victor Dhédin"
   - "Majid Khadiv"
+institutions: [tum]
 ---
 
 # Task and Motion Planning for Humanoid Loco-manipulation
@@ -23,6 +24,8 @@ authors:
 **Task and Motion Planning for Humanoid Loco-manipulation** 已列入 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html) 的 **progress 待深读** 清单（分类：04_Loco-Manipulation_and_WBC）。本页 **还没有深读笔记**：只给出这篇论文的分类位置与原文入口，方法细节与数据请直接看原文。
 
 > 署名核对（2027-01-02）：[arXiv:2508.14099v1 作者元数据](https://arxiv.org/abs/2508.14099v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
+
+> 机构署名复核（2027-01-02）：[arXiv:2508.14099v1 同版本原文署名区](https://arxiv.org/html/2508.14099v1)，核对论文标题；明确匹配的已注册机构：Technical University of Munich。仅归一正式署名，不从邮箱、经费、产品名推断；未核定其他机构与逐作者关系。
 
 ## 一句话定义
 

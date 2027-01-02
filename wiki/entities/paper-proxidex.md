@@ -26,6 +26,7 @@ authors:
   - "Yuchuang Tong"
   - "En Li"
   - "Zhengtao Zhang"
+institutions: [casia, ucas]
 ---
 
 # ProxiDex（arXiv:2609.16586）
@@ -33,6 +34,8 @@ authors:
 **ProxiDex**（*ProxiDex: Learning Dynamics-Guided Proximity Policy for Dexterous Manipulation*，[arXiv:2609.16586](https://arxiv.org/abs/2609.16586)，[项目页](https://proxidex.github.io/)）来自 [具身智能小站 12 篇盘点](../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md)。
 
 > 署名核对（2027-01-02）：[arXiv:2609.16586v1 作者元数据](https://arxiv.org/abs/2609.16586v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
+
+> 机构署名复核（2027-01-02）：[arXiv:2609.16586v1 同版本原文署名区](https://arxiv.org/html/2609.16586v1)，核对论文标题；明确匹配的已注册机构：Institute of Automation, Chinese Academy of Sciences、University of Chinese Academy of Sciences。仅归一正式署名，不从邮箱、经费、产品名推断；未核定其他机构与逐作者关系。
 
 ## 一句话定义
 

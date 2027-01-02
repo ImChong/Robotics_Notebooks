@@ -20,6 +20,7 @@ authors:
   - "Kyuwon Kim"
   - "Seungyeon Ryu"
   - "Chang D. Yoo"
+institutions: [kaist]
 ---
 
 # Locomotion-Grounded Humanoid Soccer：以行走为基础的多方向踢球
@@ -27,6 +28,8 @@ authors:
 **Locomotion-Grounded Humanoid Soccer**（*Task-Gated Reinforcement Learning of a Multi-Directional Kicking Library*，[arXiv:2609.38852](https://arxiv.org/abs/2609.38852)）研究如何让人形在行走与踢球间切换，并保留不同方向的踢球能力。
 
 > 署名核对（2027-01-02）：[arXiv:2609.38852v1 作者元数据](https://arxiv.org/abs/2609.38852v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
+
+> 机构署名复核（2027-01-02）：[arXiv:2609.38852v1 同版本原文署名区](https://arxiv.org/html/2609.38852v1)，核对论文标题；明确匹配的已注册机构：KAIST。仅归一正式署名，不从邮箱、经费、产品名推断；未核定其他机构与逐作者关系。
 
 ## 一句话定义
 
