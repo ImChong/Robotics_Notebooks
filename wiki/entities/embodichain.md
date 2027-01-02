@@ -13,8 +13,9 @@ tags:
   - dexforce
   - open-source
 status: complete
-updated: 2026-12-29
+updated: 2027-01-02
 related:
+  - ./paper-embodichain-technical-report.md
   - ./lerobot.md
   - ./isaac-lab-arena.md
   - ./isaac-lab.md
@@ -60,9 +61,9 @@ summary: "EmbodiChain 是 DexForce 的 Alpha 开源端到端 GPU 具身智能平
 ## 先说结论
 
 - **选型：** 若你要跑 **[RoboSynChallenge](./paper-robosynchallenge.md)**、复现 DexForce 论文栈，或需要 **DexSim + LeRobot** 一体化 GPU 数据/训练闭环，EmbodiChain 是官方底座；若只要公开 kitchen/manipulation **leaderboard**，优先 [RoboCasa](./robocasa.md) / [Isaac Lab-Arena](./isaac-lab-arena.md)。
-- **成熟度：** v0.2.4、**Alpha**；API 与 roadmap 仍快速迭代，**勿当生产栈**。
+- **成熟度：** 固定旧版 v0.2.4、**Alpha**；2027-01-02 代码 VERSION 0.4.0；API 与 roadmap 仍快速迭代，**勿当生产栈**。
 - **安装门槛：** 除 GitHub 源码外，须配置 **DexForce PyPI index** 安装 `dexsim_engine`；首推 Docker 镜像 `dexforce/embodichain:ubuntu22.04-cuda12.8`。
-- **开源：** GitHub **已开源**（Apache 2.0）；仿真后端 wheel 经 DexForce index 分发，非默认 PyPI 一键装。
+- **许可：** 框架 Apache-2.0；必需 DexSim runtime 专有（两种后端都依赖它），不是全栈开源。见下方最新核查。
 
 ## 为什么重要
 
@@ -163,6 +164,14 @@ flowchart LR
 
 **开放与复现边界：** [神经动力学模型官方文档](https://dexforce.github.io/EmbodiChain/main/resources/models/neural_dynamics/index.html) 已公开若干模型家族及训练接口；技术报告 §3.1.4 将该 GS-World 组合中的 NDM 标为未发表。固定公开仓库 [7a142b0d](https://github.com/DexForce/EmbodiChain/tree/7a142b0dcd2aa0c4a5e81497048a3f52e291352f) 核查未定位到四球专用 NDM 权重、对应训练数据、任务配置和完整优化脚本，不能直接复现这些数值。四段视频均为仿真展示，不代表真实 G1/H1/PiPER-X 已做到相同精度；无跨种子统计、扰动测试或真机验证。本次核查未运行模型。
 
+## 2027-01-02 物理能力与许可更新
+
+已建立独立 [59页技术报告详解](./paper-embodichain-technical-report.md)，保留上方四球 Demo，区分报告案例与视频。公开 [固定源码 11b7f09a](https://github.com/DexForce/EmbodiChain/tree/11b7f09a2d4874332b0b9ed2f95235949ea8c9f6) 的 VERSION 0.4.0；pyproject 钉 DexSim 0.7.1rc1。官方新 [Licensing](https://dexforce.github.io/EmbodiChain/main/licensing.html) 说明 0.7.1 runtime 为专有，内部研发/商业内部生产、独立输出许可与再分发/对外提供仿真服务是不同情形，后两者原则上需事先书面授权，实际以对应 wheel 条款为准。
+
+- [Physics](https://dexforce.github.io/EmbodiChain/main/overview/sim/sim_manager/physics/index.html) 与 [Newton Runtime Qualification](https://dexforce.github.io/EmbodiChain/main/overview/sim/sim_manager/physics/newton/runtime_qualification.html)：数值 Composed/CHA，多物理与可微刚体的支持矩阵不同；不能将所有物理场无条件混合或都可微。
+- [官方 Sensor Backend Support](https://dexforce.github.io/EmbodiChain/main/overview/sim/sensors/backend_support.html)：接触几何不是接触力，必须检查原生量、有效标志、冲量对应时长。当前 native JointWrench 有非可微 CUDA MuJoCo Warp 等条件。
+- 报告 256相机640×480 2842 vs1275帧/s 属静态批渲染；G1 rough完整PPO在PRO5000仅1.065×，A100约0.927×，故不能将图像吞吐当训练提速。详情见报告节点。
+
 ## 工程实践
 
 **固定版本核对。** [c7a128a9](https://github.com/DexForce/EmbodiChain/tree/c7a128a92ae537359501c94ae0d6e873864b0ac0)：当前 embodichain CLI 调度到 lab.scripts.run_task 等入口；--preview 是已初始化场景预览，不代表完成操作评测。WebRTC 还依赖相应的 DexSim 构建与 NVENC。
@@ -182,7 +191,7 @@ flowchart LR
 - **安装摩擦：** `dexsim_engine` 依赖 DexForce 私有 index，离线/防火墙环境可能失败。
 - **平台：** 文档明确 **Linux x86_64 + NVIDIA**；无 macOS/纯 CPU 官方支持路径。
 - **benchmark 生态：** 尚无 RoboCasa 级公开 leaderboard；跨栈 SR 数字不可直接与 MuJoCo/Isaac 榜混比。
-- **Newton 后端：** 部分任务 YAML 支持 `--physics newton`，与默认 DexSim 路径并存，复现时须钉配置。
+- **Newton 后端：** 与 Default 均经 DexSim；Newton 的默认 solver 为 DexUni。复现须钉 backend、solver、device、scene、renderer 与版本。
 
 ## 关联页面
 

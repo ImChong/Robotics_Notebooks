@@ -125,3 +125,11 @@ embodichain run-env --gym_config embodichain_tasks/configs/tasks/manipulation/re
 - **核对范围：** [README.md](https://github.com/DexForce/EmbodiChain/blob/c7a128a92ae537359501c94ae0d6e873864b0ac0/README.md)、[LICENSE](https://github.com/DexForce/EmbodiChain/blob/c7a128a92ae537359501c94ae0d6e873864b0ac0/LICENSE)、[docs/source/quick_start/first_run.md](https://github.com/DexForce/EmbodiChain/blob/c7a128a92ae537359501c94ae0d6e873864b0ac0/docs/source/quick_start/first_run.md)、[embodichain/__main__.py](https://github.com/DexForce/EmbodiChain/blob/c7a128a92ae537359501c94ae0d6e873864b0ac0/embodichain/__main__.py)、[embodichain/cli/main.py](https://github.com/DexForce/EmbodiChain/blob/c7a128a92ae537359501c94ae0d6e873864b0ac0/embodichain/cli/main.py)、[embodichain/lab/scripts/run_task.py](https://github.com/DexForce/EmbodiChain/blob/c7a128a92ae537359501c94ae0d6e873864b0ac0/embodichain/lab/scripts/run_task.py)，以覆盖本节点描述的功能边界为限；未构建、执行或连接设备。
 - **许可核对：** 固定根 LICENSE 为 Apache-2.0；第三方依赖、权重和资产需查各自条款。
 - **实现与复现边界：** 当前 embodichain CLI 调度到 lab.scripts.run_task 等入口；--preview 是已初始化场景预览，不代表完成操作评测。WebRTC 还依赖相应的 DexSim 构建与 NVENC。
+
+
+## 2027-01-02 增量核对（11b7f09a）
+
+- [固定源码](https://github.com/DexForce/EmbodiChain/tree/11b7f09a2d4874332b0b9ed2f95235949ea8c9f6)：VERSION 0.4.0、pyproject 依赖 dexsim_engine==0.7.1rc1。
+- [官方新许可页](https://github.com/DexForce/EmbodiChain/blob/11b7f09a2d4874332b0b9ed2f95235949ea8c9f6/docs/source/licensing.md) 阐明框架 Apache-2.0、必需 runtime 专有。0.7.1 官方摘要允许内部研发及生产、独立输出；再分发和托管第三方可控仿真服务需先获书面许可。0.7.1rc1 的 Docker 文档也标专有；未下载 wheel 直接核查完整条款，不等于许可法律审查。
+- [Physics 配置](https://github.com/DexForce/EmbodiChain/blob/11b7f09a2d4874332b0b9ed2f95235949ea8c9f6/docs/source/overview/sim/sim_manager/physics/index.md)、DexUni、Runtime Qualification、Sensor Backend Support 文档与源码 `SimulationManager.update`、`NewtonPhysicsBackend._step`、`ContactResultant.update`：每 manager 步先 world.update，再增加时钟，采样完成边界，按需渲染；接触冲量按有效行和实际 duration 转力，保留 normal/friction validity。可微路径不支持所有 coupled deformables。
+- 对独立 `embodichain/lab/gym/utils/control_timing.py` 直接导入并执行17个上游 declaration 测试用例，全部通过；25 个下载文件与远端 Git blob hash 对齐、9 个 Python AST 无错。**未运行引擎/仿真训练**。主报告见 [技术报告原文记录](../papers/embodichain-arxiv-2612-18550.md)。
