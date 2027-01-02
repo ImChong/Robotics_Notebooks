@@ -9,3 +9,6 @@
 - **源码时序图：** 不适用；不能按论文推测伪造软件运行时路径。
 
 [项目归档](../sites/robota-pd.md) · [论文归档](../papers/robota_pd_arxiv_2612_46308.md)
+
+
+- **2027-01-02 复核：** git ls-remote main = ad2f097fadf39ae9c083cf819ff02ea53b850b02，与12月31日核查的固定提交一致；实际重新读取 PD README，按钮及 Release 声明仍为 code coming soon。保留已通读论文的状态，并不将共享 repo 标为已发布可运行 PD。README 对 outcome 表的简化依旧与论文 Eq.(5)/(8) 不一致，采用论文及项目页明确描述。
