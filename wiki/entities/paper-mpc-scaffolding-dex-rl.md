@@ -7,7 +7,7 @@ tags:
   - mpc
   - allegro
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.14878"
 related:
   - ../methods/reinforcement-learning.md
@@ -19,11 +19,20 @@ sources:
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-14_18.md
 summary: "MPC 脚手架灵巧 RL（arXiv:2609.14878）：Sampling MPC 初始化 buffer 并预训练；在线 SAC 与 MPC 共训，逐渐交权；16-DoF Allegro 手内旋转 7 min 达 5/5，20 min 速度超 MPC 5×、1000 次旋转。"
 original: ../../sources/papers/health-next500-420-mpc-scaffolding-dex-rl.md
+authors:
+  - "Emek Barış Küçüktabak"
+  - "Karankumar Patel"
+  - "Zhaodong Yang"
+  - "Jinda Cui"
+  - "Kazuhiro Sasabuchi"
+  - "Jun Takamatsu"
 ---
 
 # MPC 脚手架灵巧 RL（arXiv:2609.14878）
 
 **MPC 脚手架灵巧 RL**（*Real-World Reinforcement Learning with MPC Scaffolding for Dexterous Manipulation*，[arXiv:2609.14878](https://arxiv.org/abs/2609.14878)）来自 [senlanke 具身运控lab 周更盘点](../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-14_18.md)（2026-09-14–18）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.14878v2 作者元数据](https://arxiv.org/abs/2609.14878v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

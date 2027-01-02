@@ -8,7 +8,7 @@ tags:
   - accelerator
   - energy-efficiency
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 project_id: wmpa-world-model-planning-accelerator
 arxiv: "2611.10316"
 code: https://github.com/Prk10/world-models-theoretical-min
@@ -25,11 +25,17 @@ related:
 sources:
   - ../../sources/papers/wmpa-world-model-planning-accelerator_arxiv_2611_10316.md
 summary: "WMPA（arXiv:2611.10316）：用信息论与 CMOS 开关能耗推出世界模型潜空间 rollout 的能耗下界，在 T4 上实测相差约 5.9×10^10 倍且全程访存受限，据此提出近存计算加合变精度的概念性加速器；40 倍降功耗只是设计目标，未综合、未流片。"
+authors:
+  - "Prerana Ramkumar"
+  - "Suhas Suresh Bharadwaj"
+  - "Fazal Hameed"
 ---
 
 # WMPA：世界模型规划加速器（arXiv:2611.10316）
 
 **WMPA**（*The World Model Planning Accelerator: Hardware-Algorithm Co-Design for Embedded AI in Robotics*，[arXiv:2611.10316](https://arxiv.org/abs/2611.10316)，cs.AR，v1 2026-11-06）来自美国沙迦大学与 BITS Pilani 迪拜校区（以论文首页为准）。它不是机器人策略论文，而是一篇**体系结构论文**：分析机载世界模型规划的能耗与散热瓶颈，并提出一个概念性芯片架构。
+
+> 署名核对（2027-01-02）：[arXiv:2611.10316v2 作者元数据](https://arxiv.org/abs/2611.10316v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

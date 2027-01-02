@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-action-models, wam, efficient-inference, diffusion, robot-manipulation]
 status: complete
-updated: 2026-11-12
+updated: 2027-01-02
 project_id: elastic-wam
 arxiv: "2611.14257"
 project: https://lihaitian.com/Elastic-WAM/
@@ -17,9 +17,23 @@ original:
 sources:
   - ../../sources/papers/elastic-wam_arxiv_2611_14257.md
   - ../../sources/sites/elastic-wam.md
+authors:
+  - "Haitian Li"
+  - "Tianfu Li"
+  - "Xuxi Zhao"
+  - "Zizheng Liu"
+  - "Yangcheng Yu"
+  - "Yiwen Hou"
+  - "Zeyu Xiao"
+  - "Mutian Xu"
+  - "Ziqian Yang"
+  - "Haonan Chen"
+  - "Lin Shao"
 ---
 
 # Elastic-WAM： 自适应时空想象的高效机器人控制
+
+> 署名核对（2027-01-02）：[arXiv:2611.14257v1 作者元数据](https://arxiv.org/abs/2611.14257v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

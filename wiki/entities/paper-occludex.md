@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, locomotion, sjtu]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.39017"
 related:
   - ../tasks/locomotion.md
@@ -13,11 +13,23 @@ sources:
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "分层融合局部触觉接触与全局三维视觉几何，在遮挡过程中维持物体和接触状态表征"
 original: ../../sources/papers/health-next500-443-occludex.md
+authors:
+  - "Ziheng Xu"
+  - "Yueyuan Chen"
+  - "Xinyuan He"
+  - "Guoxing Liu"
+  - "Yuanshuo Tan"
+  - "Huiming Pan"
+  - "Bin He"
+  - "Shuo Jiang"
+  - "Peter B. Shull"
 ---
 
 # OccluDex：自遮挡第一视角灵巧操作的分层三维视触觉表征学习
 
 **OccluDex: Hierarchical 3D Visuo-Tactile Representation Learning for Egocentric Dexterous Manipulation under Self-Occlusion**（[arXiv:2609.39017](https://arxiv.org/abs/2609.39017)）聚焦一个机器人学习/控制缺口：操作手会遮挡物体表面与接触区域，导致第一视角视觉状态估计失效。文章列出的机构：上海交通大学、同济大学、香港中文大学（深圳）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.39017v1 作者元数据](https://arxiv.org/abs/2609.39017v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

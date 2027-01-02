@@ -8,7 +8,7 @@ tags:
   - sim2real
   - aist
 status: complete
-updated: 2026-12-15
+updated: 2027-01-02
 arxiv: "2609.00771"
 code: https://github.com/Abdullah-AIST/NP-Throw
 related:
@@ -24,11 +24,21 @@ summary: "NP-Throw（arXiv:2609.00771，AIST / Waseda）：RL 优化关节轨迹
 original:
   - ../../sources/papers/np_throw_arxiv_2609_00771.md
   - ../../sources/repos/abdullah-aist-np-throw.md
+authors:
+  - "Abdullah Mustafa"
+  - "Ryo Hanai"
+  - "Ixchel G. Ramirez-Alpizar"
+  - "Floris Erich"
+  - "Ryoichi Nakajo"
+  - "Yukiyasu Domae"
+  - "Tetsuya Ogata"
 ---
 
 # NP-Throw：强化学习视角的非抓取投掷
 
 **NP-Throw**（*Non-Prehensile Throwing: A Reinforcement Learning Perspective*，[arXiv:2609.00771](https://arxiv.org/abs/2609.00771)，IROS 2026，[项目页](https://abdullah-aist.github.io/NP-Throw/)，[代码](https://github.com/Abdullah-AIST/NP-Throw)）由 **日本产业技术综合研究所（AIST）** 与 **早稻田大学（Waseda University）** 提出：用 **强化学习** 直接优化关节空间轨迹，额外利用 **滑动与滚动** 接触模式，无需解析接触模型或低维轨迹参数化。
+
+> 署名核对（2027-01-02）：[arXiv:2609.00771v1 作者元数据](https://arxiv.org/abs/2609.00771v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

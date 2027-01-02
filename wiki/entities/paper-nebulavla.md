@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, manipulation, dual-frequency]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2608.16503"
 summary: "NebulaVLA（arXiv:2608.16503，中兴）：低频理解 + 高频 Guide Action；统一语言化动作跨本体。"
 original: ../../sources/papers/nebulavla_arxiv_2608_16503.md
@@ -13,11 +13,28 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../overview/vla-weekly-trends-2026-08-17-part1-technology-map.md
+authors:
+  - "Cong Zhao"
+  - "Shuai Tian"
+  - "Xu Zhang"
+  - "Baocheng Ni"
+  - "Xinguo Song"
+  - "Xueying Sun"
+  - "Shu Jiang"
+  - "Shouchang Yang"
+  - "Bo Tang"
+  - "Jin Deng"
+  - "Ge Zhu"
+  - "YongCheng Wang"
+  - "Jin Xu"
+  - "Ri Yang"
 ---
 
 # NebulaVLA
 
 **NebulaVLA: A Dual-Frequency Vision-Language-Action Model With Guide Action for Robotic Manipulation**（arXiv:[2608.16503](https://arxiv.org/abs/2608.16503)）— **中兴通讯（ZTE）**。多模空间 [2026.08.17–08.23 周报](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-17_part1.md) 策展条目；细节以 arXiv 为准。
+
+> 署名核对（2027-01-02）：[arXiv:2608.16503v1 作者元数据](https://arxiv.org/abs/2608.16503v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

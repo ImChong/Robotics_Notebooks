@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2606.09811"
 code: "https://github.com/serene-sivy/AHA-WAM"
 summary: "Therefore, we propose AHA-WAM, an Asynchronous Horizon-Adaptive World-Action Model built on a dual Diffusion Transformer (DiT) architecture that reorganizes world-action modeling around this temporal asymmetry. To suppor"
@@ -18,11 +18,27 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Jisong Cai"
+  - "Long Ling"
+  - "Shiwei Chu"
+  - "Zhongshan Liu"
+  - "Jiayue Kang"
+  - "Zhixuan Liang"
+  - "Wenjie Xu"
+  - "Yinan Mao"
+  - "Weinan Zhang"
+  - "Xiaokang Yang"
+  - "Ru Ying"
+  - "Ran Zheng"
+  - "Yao Mu"
 ---
 
 # AHA-WAM
 
 **AHA-WAM:Asynchronous Horizon-Adaptive World-Action Modeling with Observation-Guided Context Routing** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 276/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2606.09811v2 作者元数据](https://arxiv.org/abs/2606.09811v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

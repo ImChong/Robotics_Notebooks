@@ -6,7 +6,7 @@ tags:
   - world-model
   - simulation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.28585"
 project: https://red-fairy.github.io/SceneRig/
 code: https://github.com/Red-Fairy/SceneRig
@@ -25,11 +25,21 @@ sources:
   - ../../sources/sites/scenerig.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "SceneRig（arXiv:2610.28585）：真实场景搬进仿真后，物体看起来相似，却可能一碰就倒、抓取位置错位。"
+authors:
+  - "Rundong Luo"
+  - "Yunong Liu"
+  - "Di Cao"
+  - "Matthew Tancik"
+  - "Shyamal Buch"
+  - "Colton Stearns"
+  - "Wenqi Xian"
 ---
 
 # SceneRig（arXiv:2610.28585）
 
 **SceneRig**（*SceneRig: An Agentic System for Simulation-Ready 3D Scene Reconstruction from Single Images*，[arXiv:2610.28585](https://arxiv.org/abs/2610.28585)，[项目页](https://red-fairy.github.io/SceneRig/)，[代码](https://github.com/Red-Fairy/SceneRig)）来自 [具身智能小站 2026-10-31 盘点](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)，属「世界模型与仿真重建」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.28585v1 作者元数据](https://arxiv.org/abs/2610.28585v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

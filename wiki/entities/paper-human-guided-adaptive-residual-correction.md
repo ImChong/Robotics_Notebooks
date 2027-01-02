@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-learning
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "2610.37547"
 project: https://anonymous.4open.science/w/arc-6DD5/
 related:
@@ -23,11 +23,18 @@ sources:
   - ../../sources/sites/human-guided-adaptive-residual-correction.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "Human-Guided Adaptive Residual Correction（arXiv:2610.37547）：冻结原策略，用少量人工纠正确定残差控制的激活位置与探索子空间，再由任务奖励优化动作。"
+authors:
+  - "Anukriti Singh"
+  - "Maxime Caniot"
+  - "Pratap Tokekar"
+  - "Firas Abi-Farraj"
 ---
 
 # Human-Guided Adaptive Residual Correction（arXiv:2610.37547）
 
 **Human-Guided Adaptive Residual Correction**（*When, Where, and What to Correct: Human-Guided Adaptive Residual Correction for Robot Policies*，[arXiv:2610.37547](https://arxiv.org/abs/2610.37547)，[项目页](https://anonymous.4open.science/w/arc-6DD5/)）来自 [具身智能小站 2026-10-28 盘点](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)，属「VLA 与策略后训练」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.37547v1 作者元数据](https://arxiv.org/abs/2610.37547v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -7,7 +7,7 @@ tags:
   - impedance-control
   - manipulation
 status: complete
-updated: 2026-09-23
+updated: 2027-01-02
 arxiv: "2609.25630"
 related:
   - ../methods/reinforcement-learning.md
@@ -22,11 +22,16 @@ sources:
 summary: "PAKT（arXiv:2609.25630）：导纳控制把人施加力映射为动作，经与策略相同运动学限制的参考轨迹 + 1 kHz 阻抗控制执行。"
 original:
   - ../../sources/papers/next500-20261212-rank-307.md
+authors:
+  - "Lars Johannsmeier"
+  - "Yashraj Narang"
 ---
 
 # PAKT（arXiv:2609.25630）
 
 **PAKT**（*PAKT: Physically-Aligned Kinesthetic Teaching for Reinforcement Learning*，[arXiv:2609.25630](https://arxiv.org/abs/2609.25630)，[项目页](https://pakt-website.github.io/pakt-website)）来自 [具身智能小站 12 篇盘点](../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.25630v1 作者元数据](https://arxiv.org/abs/2609.25630v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

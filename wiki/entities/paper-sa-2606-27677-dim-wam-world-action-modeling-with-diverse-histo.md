@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2606.27677"
 venue: "arXiv 2026"
 summary: "Augments WAM with Diverse Historical Event Memory (DHEM)."
@@ -18,11 +18,24 @@ sources:
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
 original: ../../sources/papers/sun_awesome_wm_2606_27677_dim-wam-world-action-modeling-with-diver.md
+authors:
+  - "Kai Wang"
+  - "Zhaopeng Gu"
+  - "Yixiang Chen"
+  - "Yuan Xu"
+  - "Qisen Ma"
+  - "Jiabing Yang"
+  - "Zhaowen Li"
+  - "Yan Huang"
+  - "Liang Wang"
+  - "Peng Su"
 ---
 
 # DiM-WAM
 
 **DiM-WAM: World Action Modeling with Diverse Historical Event Memory** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 190/571** 篇，分组 **62 Joint WAM & Unified VLA-World Models**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2606.27677v2 作者元数据](https://arxiv.org/abs/2606.27677v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

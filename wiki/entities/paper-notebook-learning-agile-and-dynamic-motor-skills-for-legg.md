@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "1901.08652"
 summary: "把\"电机 + 减速箱 + 控制器 + 通信延迟\"全部用一个 MLP 致动器网络（actuator network）离线辨识，然后在刚体动力学 + actuator net 的混合仿真器里做高速 RL 训练，最终把策略零样本搬到 ANYmal 上，让它能跟随速度指令、奔跑（最高 1.5 m/s，比厂家 MPC 快 25%）以及从任意倒地姿态自主翻身爬起——首次系统性证明 sim-to-real RL 可以在真实四足上稳定落地。"
 original: ../../sources/papers/humanoid_pnb_learning-agile-and-dynamic-motor-skills-for-legg.md
@@ -14,11 +14,21 @@ related:
   - ../overview/paper-notebook-category-03-high-impact-selection.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
+authors:
+  - "Jemin Hwangbo"
+  - "Joonho Lee"
+  - "Alexey Dosovitskiy"
+  - "Dario Bellicoso"
+  - "Vassilios Tsounis"
+  - "Vladlen Koltun"
+  - "Marco Hutter"
 ---
 
 # Learning Agile and Dynamic Motor Skills for Legged Robots
 
 **Learning Agile and Dynamic Motor Skills for Legged Robots** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：03_High_Impact_Selection）。本页为 **清单索引实体**，链向深读笔记与原始论文；详细机制待从笔记消化后补充。
+
+> 署名核对（2027-01-02）：[arXiv:1901.08652v1 作者元数据](https://arxiv.org/abs/1901.08652v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -5,7 +5,7 @@ arxiv: "2611.11941"
 project: "https://berkeleyautomation.github.io/flipanything/"
 tags: [robotics, dexterous-manipulation, agentic-rl, sim2real, skill-learning]
 status: complete
-updated: 2026-11-11
+updated: 2027-01-02
 summary: "Flip Anything 用编码智能体在仿真中迭代双臂翻转技能，作者报告360次仿真成功率由24.7%升至95%，真实机器人迁移有示范；未确认独立源码仓。"
 original:
   - ../../sources/papers/flip-anything-2611-11941.md
@@ -15,9 +15,15 @@ sources:
 related:
   - ./paper-world-in-context-learning-roboscript.md
   - ./paper-swam-cross-modal-alignment.md
+authors:
+  - "Shuangyu Xie"
+  - "Kaiyuan Chen"
+  - "Ken Goldberg"
 ---
 
 # Flip Anything with Agentic Robotics Self-Learning（通过智能体式机器人自学翻转物体）
+
+> 署名核对（2027-01-02）：[arXiv:2611.11941v1 作者元数据](https://arxiv.org/abs/2611.11941v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

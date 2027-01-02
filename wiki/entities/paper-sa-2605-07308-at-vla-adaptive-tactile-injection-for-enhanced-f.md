@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2605.07308"
 venue: "arXiv 2026"
 summary: "Adaptive tactile injection strategy for enhanced feedback reaction in VLA models; dynamically determines timing and locations for tactile injection."
@@ -18,11 +18,22 @@ sources:
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
 original: ../../sources/papers/sun_awesome_touch_2605_07308_at-vla-adaptive-tactile-injection-for-en.md
+authors:
+  - "Xiaoqi Li"
+  - "Muhe Cai"
+  - "Jiadong Xu"
+  - "Juan Zhu"
+  - "Hongwei Fan"
+  - "Yan Shen"
+  - "Guangrui Ren"
+  - "Hao Dong"
 ---
 
 # AT-VLA
 
 **AT-VLA: Adaptive Tactile Injection for Enhanced Feedback Reaction in Vision-Language-Action Models** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 001/065** 篇，分组 **21 Unified Vision-Tactile-Language-Action Frameworks**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2605.07308v2 作者元数据](https://arxiv.org/abs/2605.07308v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

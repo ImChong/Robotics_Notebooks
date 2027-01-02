@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, computational-imaging, uc-riverside, cmu]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 project_id: coprime-psi
 arxiv: "2604.03564"
 venue: "ECCV 2026 Oral"
@@ -17,11 +17,18 @@ sources:
   - ../../sources/papers/coprime_psi_wavefront_sensing_arxiv_2604_03564.md
   - ../../sources/sites/coprime-psi.md
   - ../../sources/repos/csiplab-coprime-psi-code.md
+authors:
+  - "Nebiyou Yismaw"
+  - "Vishwanath Saragadam"
+  - "Aswin C. Sankaranarayanan"
+  - "M. Salman Asif"
 ---
 
 # Coprime-PSI：Provable and Robust Wavefront Sensing via Self-Reference Interferometry
 
 **Coprime-PSI**（*Provable and Robust Wavefront Sensing via Self-Reference Interferometry*；[arXiv:2604.03564](https://arxiv.org/abs/2604.03564)，[项目页](https://csiplab.github.io/coprime-psi/)，[代码](https://github.com/CSIPlab/coprime-psi-code)）由 **加州大学河滨分校（UC Riverside）；卡内基梅隆大学（CMU）** 提出（ECCV 2026 Oral）。
+
+> 署名核对（2027-01-02）：[arXiv:2604.03564v1 作者元数据](https://arxiv.org/abs/2604.03564v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

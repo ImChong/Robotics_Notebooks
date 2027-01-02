@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2605.09874"
 venue: "arXiv 2026"
 summary: "A benchmark for evaluating week-level egocentric video memory-driven reasoning, containing 500 questions, with the best model only achieving 39.6% accuracy"
@@ -19,11 +19,23 @@ sources:
   - ../../sources/papers/sun_awesome_ego_2605_09874_egomemreason-a-memory-driven-reasoning-b.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
+authors:
+  - "Ziyang Wang"
+  - "Yue Zhang"
+  - "Shoubin Yu"
+  - "Ce Zhang"
+  - "Zengqi Zhao"
+  - "Jaehong Yoon"
+  - "Hyunji Lee"
+  - "Gedas Bertasius"
+  - "Mohit Bansal"
 ---
 
 # EgoMemReason
 
 **EgoMemReason: A Memory-Driven Reasoning Benchmark for Long-Horizon Egocentric Video Understanding** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 036/249** 篇，分组 **24 Long-form Video Understanding & Structured Reasoning**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2605.09874v2 作者元数据](https://arxiv.org/abs/2605.09874v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

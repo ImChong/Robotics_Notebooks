@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, continuum-robots, motion-planning, diffusion]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2609.09745"
 code: https://github.com/qiuke-qiuke/pcc_diffuser
 related:
@@ -16,11 +16,20 @@ sources:
 summary: "条件扩散生成连续体机器人多模态配置空间路径；障碍物图网络+解析微分运动学；混合测试集 91% 成功率。"
 original:
   - ../../sources/papers/next500-20261212-rank-309.md
+authors:
+  - "Ke Qiu"
+  - "Sifan Chen"
+  - "Si Wang"
+  - "Rong Xiong"
+  - "Yue Wang"
+  - "Haojian Lu"
 ---
 
 # PccDiffuser（arXiv:2609.09745）
 
 **PccDiffuser**（[PccDiffuser: Multi-solution Motion Planning for Continuum Robots](https://arxiv.org/abs/2609.09745)）来自 [具身智能小站 11 篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_vlm_manipulation_2026-09-10.md)。条件扩散生成连续体机器人多模态配置空间路径；障碍物图网络+解析微分运动学；混合测试集 91% 成功率。
+
+> 署名核对（2027-01-02）：[arXiv:2609.09745v1 作者元数据](https://arxiv.org/abs/2609.09745v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

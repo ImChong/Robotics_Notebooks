@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2410.12361"
 venue: "ICLR 2025"
 summary: "Paradigm shifting LLM agents from reactive response to proactive procedural assistance"
@@ -18,11 +18,29 @@ sources:
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
 original: ../../sources/papers/sun_awesome_ego_2410_12361_proactive-agent-shifting-llm-agents-from.md
+authors:
+  - "Yaxi Lu"
+  - "Shenzhi Yang"
+  - "Cheng Qian"
+  - "Guirong Chen"
+  - "Qinyu Luo"
+  - "Yesai Wu"
+  - "Huadong Wang"
+  - "Xin Cong"
+  - "Zhong Zhang"
+  - "Yankai Lin"
+  - "Weiwen Liu"
+  - "Yasheng Wang"
+  - "Zhiyuan Liu"
+  - "Fangming Liu"
+  - "Maosong Sun"
 ---
 
 # Proactive Agent
 
 **Proactive Agent: Shifting LLM Agents from Reactive Responses to Active Assistance** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 148/249** 篇，分组 **294 Real-time Streaming & Proactive Interaction**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2410.12361v3 作者元数据](https://arxiv.org/abs/2410.12361v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

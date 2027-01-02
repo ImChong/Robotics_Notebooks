@@ -3,7 +3,7 @@ type: entity
 project_id: sight-rlt
 tags: [paper, robot-learning, cityu, sydney, dexmal]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2612.07033"
 code: https://github.com/theSleepyPig/Sight-RLT
 project: https://thesleepypig.github.io/Sight-RLT-web/
@@ -17,9 +17,22 @@ related:
   - ../methods/reinforcement-learning.md
   - ../tasks/manipulation.md
 summary: "从同一个冻结 π0.5 读出全局隐藏特征均值和示范动作监督的局部线索，再通过依赖当前上下文的后融合训练控制器。"
+authors:
+  - "Zixuan Huang"
+  - "Yanxiang Ma"
+  - "Jianyuan Guo"
+  - "Jiaqi Liu"
+  - "Leyang Wang"
+  - "Jiahang Bai"
+  - "Ze Chen"
+  - "Kaixin Liu"
+  - "Erjin Zhou"
+  - "Chang Xu"
 ---
 
 # 从冻结视觉语言动作模型提取面向控制的强化学习表征 / Sight-RLT: Control-Oriented RL Tokens from Vision-Language-Action Models
+
+> 署名核对（2027-01-02）：[arXiv:2612.07033v2 作者元数据](https://arxiv.org/abs/2612.07033v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

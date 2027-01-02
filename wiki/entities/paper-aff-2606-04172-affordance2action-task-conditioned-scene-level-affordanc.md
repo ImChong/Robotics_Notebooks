@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 project_id: aff-affordance2action-task-conditioned-scene-level-affordanc
 arxiv: "2606.04172"
 venue: "IEEE RA-L / arXiv 2026"
@@ -23,11 +23,26 @@ sources:
   - ../../sources/repos/awesome-affordance-learning.md
   - ../../sources/papers/aff-2606-04172-a2a_arxiv_2606_04172.md
   - ../../sources/repos/arc-l-a2a.md
+authors:
+  - "Litao Liu"
+  - "Yifan Han"
+  - "Pengfei Yi"
+  - "Wenbo Yu"
+  - "Hanqing Wang"
+  - "Haoran Du"
+  - "Enze Yuan"
+  - "Zilin Yuan"
+  - "Ruiding Feng"
+  - "Michael Liu"
+  - "Qi Zhang"
+  - "Jingjin Yu"
 ---
 
 # Affordance2Action
 
 **Affordance2Action: Task-Conditioned Scene-level Affordance Grounding for Real-Time Manipulation**（arXiv 2026）收录于 [Awesome-Affordance-Learning](https://github.com/hq-King/Awesome-Affordance-Learning)，属于具身 AI affordance 学习综述的配套论文清单。本页是 **清单索引**：给出它在综述分类里的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2606.04172v2 作者元数据](https://arxiv.org/abs/2606.04172v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

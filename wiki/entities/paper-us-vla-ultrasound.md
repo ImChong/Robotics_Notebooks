@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, medical, ultrasound]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2608.16074"
 code: "https://github.com/VMVLab/US-VLA"
 summary: "US-VLA（arXiv:2608.16074）：超声 VLA 控探头；VMVLab/US-VLA 已开源。"
@@ -14,11 +14,21 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../overview/vla-weekly-trends-2026-08-17-part1-technology-map.md
+authors:
+  - "Cheng Zhang"
+  - "Xingzheng Wu"
+  - "Guihao Yan"
+  - "Xifeng Hu"
+  - "Zhi Liu"
+  - "Mei Wu"
+  - "Qing Cai"
 ---
 
 # US-VLA
 
 **US-VLA: An Ultrasound Vision-Language-Action Model for Embodied Abdominal Scanning**（arXiv:[2608.16074](https://arxiv.org/abs/2608.16074)）— **中国海洋大学、山东大学、合肥工业大学等**。多模空间 [2026.08.17–08.23 周报](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-17_part1.md) 策展条目；细节以 arXiv 为准。
+
+> 署名核对（2027-01-02）：[arXiv:2608.16074v1 作者元数据](https://arxiv.org/abs/2608.16074v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2605.25829"
 summary: "We propose OASIS, a visuomotor policy that aligns the intermediate representation with the action space via SE(3)SE(3) end-effector trajectory prediction. Across simulation and real-world experiments, OASIS outperforms V"
 original: ../../sources/papers/rcl_awesome_wam_2605_25829_oasis-observation-action-space-alignment.md
@@ -17,11 +17,22 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Xinzhe Chen"
+  - "Sihua Ren"
+  - "Liqi Huang"
+  - "Haowen Sun"
+  - "Mingyang Li"
+  - "Zeyang Liu"
+  - "Xingyu Chen"
+  - "Xuguang Lan"
 ---
 
 # OASIS
 
 **OASIS: Observation-Action Space Alignment via SE(3) Trajectory Prediction for Robotic Manipulation** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 245/564** 篇，分组 **VLA**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2605.25829v2 作者元数据](https://arxiv.org/abs/2605.25829v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

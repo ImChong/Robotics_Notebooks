@@ -5,7 +5,7 @@ arxiv: "2611.14815"
 project: https://research.nvidia.com/labs/sil/projects/birddreams/
 tags: [paper, nvidia, world-model, autonomous-driving, bev]
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 summary: "BirdDreams 联合生成驾驶前视 RGB 与示意 BEV 视频，并用 BEV 重投影实现米制自车轨迹条件控制。"
 original:
   - ../../sources/papers/birddreams-2611-14815.md
@@ -15,9 +15,18 @@ sources:
 related:
   - ../methods/generative-world-models.md
   - ./paper-sa-2606-03159-nvidia-omnidreams-real-time-generative-world-mod.md
+authors:
+  - "Junyoung Seo"
+  - "Jaewoo Seo"
+  - "Seungryong Kim"
+  - "Laura Leal-Taixé"
+  - "Xiuming Zhang"
+  - "Seung Wook Kim"
 ---
 
 # BirdDreams：联合前视与 BEV 视频生成的可响应驾驶世界模型
+
+> 署名核对（2027-01-02）：[arXiv:2611.14815v1 作者元数据](https://arxiv.org/abs/2611.14815v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

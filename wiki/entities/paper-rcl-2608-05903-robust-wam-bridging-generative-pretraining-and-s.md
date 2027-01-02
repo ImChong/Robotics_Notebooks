@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2608.05903"
 code: "https://github.com/Haodong-Yan/Robust-WAM-release"
 summary: "To overcome this dilemma, we propose Robust-WAM, a general post-training method for video-generation-based WAMs that preserves the VAE-based generative path and adds a lightweight semantic foresight alignment objective o"
@@ -18,11 +18,29 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Haodong Yan"
+  - "Junfeng Li"
+  - "Junjie He"
+  - "Zhide Zhong"
+  - "MingMing Yu"
+  - "Wenxuan Song"
+  - "Jiaguan Zhu"
+  - "Yangyang Zheng"
+  - "Yuqiao Du"
+  - "Jiadi You"
+  - "Yingjie Cai"
+  - "Xu Yan"
+  - "Guanyi Zhao"
+  - "Bingbing Liu"
+  - "Haoang Li"
 ---
 
 # Robust-WAM
 
 **Robust-WAM: Bridging Generative Pretraining and Semantic Foresight in World-Action Models** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 469/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2608.05903v2 作者元数据](https://arxiv.org/abs/2608.05903v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -4,7 +4,7 @@ project_id: paper-dexloop
 arxiv: "2612.29272"
 project: https://dexmal.github.io/dexloop/
 status: complete
-updated: 2026-12-25
+updated: 2027-01-02
 tags: [paper, robotics, robot-learning-data-pipelines, hil-hybrid-imitation-learning, dexmal]
 summary: "边缘保留控制与接管权、云端异步执行采集后训练，16个独立真机任务平均93.1%，三任务在线HIL流程周转缩短3.9–8.3倍；GitHub公开静态项目页、报告及汇总数据，未发布运行栈。"
 original: ../../sources/papers/paper-dexloop.md
@@ -15,9 +15,26 @@ sources:
 related:
   - ../methods/robot-learning-data-pipelines.md
   - ../methods/hil-hybrid-imitation-learning.md
+authors:
+  - "Long Yang"
+  - "Xiaohang Shi"
+  - "Xianchi Deng"
+  - "Chao Wang"
+  - "Siyu Zhang"
+  - "Biao Wang"
+  - "Zhiyu Duan"
+  - "Ze Yu"
+  - "Botao Liu"
+  - "Kangjun Guo"
+  - "Jie Zhao"
+  - "Kai Liu"
+  - "Bin Xie"
+  - "Tiancai Wang"
 ---
 
 # DexLoop：边缘执行与云端异步真机后训练 / DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training
+
+> 署名核对（2027-01-02）：[arXiv:2612.29272v1 作者元数据](https://arxiv.org/abs/2612.29272v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

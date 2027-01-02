@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, video-reasoning, mllm, visual-prompting, motion, training-free]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2608.11655"
 code: https://github.com/SunVictor23/MaP
 related:
@@ -17,11 +17,20 @@ sources:
 summary: "MaP（arXiv:2608.11655）：轨迹画在帧间作 visual prompt；冻结 MLLM；CLEVRER/SSv2 运动推理涨点。GitHub 框架已开源，无 MaP 专用权重。"
 original:
   - ../../sources/papers/next500-20261212-rank-284.md
+authors:
+  - "Xikai Sun"
+  - "Kebin Liu"
+  - "Haotian Wang"
+  - "Li Liu"
+  - "Xu Wang"
+  - "Yunhao Liu"
 ---
 
 # Motion-as-Prompt：先把运动画给 MLLM 看
 
 **Motion-as-Prompt（MaP）**（*Enhancing Motion Reasoning in Multimodal Large Language Models via Motion-Guided Cross-Frame Visual Prompting*；[arXiv:2608.11655](https://arxiv.org/abs/2608.11655)，[代码](https://github.com/SunVictor23/MaP)）是 **training-free** 框架：恢复密集点轨迹，选运动信息高的帧，把 **相邻采样帧间累积轨迹** 直接标注到视觉输入上。
+
+> 署名核对（2027-01-02）：[arXiv:2608.11655v1 作者元数据](https://arxiv.org/abs/2608.11655v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

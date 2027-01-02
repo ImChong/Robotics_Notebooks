@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2207.06780"
 summary: "不是又一篇新算法，而是一篇「实测对比」基准论文：作者用同一套手持 / 车载四传感器采集架，在六段室内外序列（83–3052 m）上对比四款商用闭源 VIO（Apple ARKit、Google ARCore、Intel RealSense T265、Stereolabs ZED 2）的终点漂移（FDE）。结论是 ARKit 在楼梯、地下车库、城市道路三段 FDE 最小，且只有它在高速车载测试中保持稳定；但 ARCore 在走廊、大厅、校园三段 FDE 更小，因此「综合最稳」不等于逐段第一。ARKit 只能跑 iOS；T265 与 ZED 2 分别在尺度一致性与旋转正交性上表现较差。"
 original: ../../sources/papers/humanoid_pnb_an-empirical-evaluation-of-four-off-the-shelf-pr.md
@@ -14,11 +14,19 @@ related:
   - ../concepts/state-estimation.md
   - ../concepts/imu-principles-algorithms-camera-sync.md
   - orb-slam3.md
+authors:
+  - "Jungha Kim"
+  - "Minkyeong Song"
+  - "Yeoeun Lee"
+  - "Moonkyeong Jung"
+  - "Pyojin Kim"
 ---
 
 # An Empirical Evaluation of Four Off-the-Shelf Proprietary Visual-Inertial Odometry Systems
 
 **An Empirical Evaluation of Four Off-the-Shelf Proprietary Visual-Inertial Odometry Systems**（Kim 等，Sookmyung Women's University，arXiv:2207.06780v1，2022-07）收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：09_State_Estimation）。本页已依据论文 PDF 全文通读完成；深读笔记为第三方入口，未作为事实依据。
+
+> 署名核对（2027-01-02）：[arXiv:2207.06780v1 作者元数据](https://arxiv.org/abs/2207.06780v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

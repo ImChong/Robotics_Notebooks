@@ -6,7 +6,7 @@ tags:
   - tactile
   - manipulation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.26680"
 project: https://poyotamu000.github.io/biomimetic-skin-sensory-arrangements/
 related:
@@ -22,11 +22,20 @@ sources:
   - ../../sources/sites/biomimetic-skin-sensory-arrangements.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "Biomimetic Skin Sensory Arrangements（arXiv:2610.26680）：在柔性材料内布置不同传感器，比较仿生与反事实排列的弱接触、两点辨别和纹理感知；结果为布局设计提供依据，范围限于所测试的被动触觉任务。"
+authors:
+  - "Akihiro Miki"
+  - "Shun Hasegawa"
+  - "Yoshimoto Ribayashi"
+  - "Yuta Sahara"
+  - "Kento Kawaharazuka"
+  - "Kei Okada"
 ---
 
 # Biomimetic Skin Sensory Arrangements（arXiv:2610.26680）
 
 **Biomimetic Skin Sensory Arrangements**（*Robotic Physical Comparison of Biologically Motivated and Counterfactual Sensory Arrangements using Biomimetic Skin*，[arXiv:2610.26680](https://arxiv.org/abs/2610.26680)，[项目页](https://poyotamu000.github.io/biomimetic-skin-sensory-arrangements/)）来自 [具身智能小站 2026-10-31 盘点](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)，属「触觉与精细操作」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.26680v2 作者元数据](https://arxiv.org/abs/2610.26680v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

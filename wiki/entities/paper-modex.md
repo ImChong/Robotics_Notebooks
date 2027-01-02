@@ -6,7 +6,7 @@ tags:
   - manipulation
   - contact-rich
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.23888"
 code: https://github.com/Aurora-Xiong/MoDex
 related:
@@ -22,11 +22,19 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "MoDex（arXiv:2610.23888）：MoDex学习参考轨迹的残差，按物体距离选择一次抓取或顺序交互；未见物体及真机迁移展示潜力，目前主要验证双物体，现实表现仍落后于仿真。"
 original: ../../sources/papers/health-next500-411-modex.md
+authors:
+  - "Jing Xiong"
+  - "Jiale Xie"
+  - "Haoqi Yuan"
+  - "Chaoyi Xu"
+  - "Zongqing Lu"
 ---
 
 # MoDex（arXiv:2610.23888）
 
 **MoDex**（*MoDex: Towards Universal Multi-Object Dexterous Grasping*，[arXiv:2610.23888](https://arxiv.org/abs/2610.23888)，[代码](https://github.com/Aurora-Xiong/MoDex)）来自 [具身智能小站 2026-11-01 盘点](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)，属「灵巧、接触与精细操作」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.23888v1 作者元数据](https://arxiv.org/abs/2610.23888v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

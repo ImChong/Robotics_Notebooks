@@ -3,7 +3,7 @@ type: entity
 project_id: rgb-scene-contact-retargeting
 tags: [paper, humanoid, motion-retargeting, contact, real2sim]
 status: complete
-updated: 2026-11-16
+updated: 2027-01-02
 arxiv: "2611.14981"
 related:
   - ../concepts/motion-retargeting.md
@@ -15,12 +15,21 @@ sources:
 original:
   - ../../sources/papers/rgb-scene-contact-retargeting_arxiv_2611_14981.md
 summary: "单图度量场景对齐与接触引导动作重定向：单目重建的场景尺度误差使人体交互错位，而人体到 G1 的关节映射又会额外破坏脚底支持关系。"
+authors:
+  - "Zhenxuan Ding"
+  - "Yu Huang"
+  - "Xinmiao Wang"
+  - "Chenghao Sun"
+  - "Ziyang Dong"
+  - "Wenhao Cui"
 ---
 
 # 单图度量场景对齐与接触引导动作重定向（From a Single RGB Image to Robot Execution: Metric Scene Alignment and Contact-Guided Retargeting）
 
 **机构：** 北京化工大学、国防科技大学、松延动力  
 **论文：** [arXiv:2611.14981](https://arxiv.org/abs/2611.14981)
+
+> 署名核对（2027-01-02）：[arXiv:2611.14981v1 作者元数据](https://arxiv.org/abs/2611.14981v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-10-31
+updated: 2027-01-02
 arxiv: "2610.26395"
 code: https://github.com/MrTomzor/foragersim
 related:
@@ -23,11 +23,20 @@ sources:
 summary: "ForagerSim（arXiv:2610.26395）：ForagerSim独立调节感知、尺度、拓扑、动态和任务难度，对比学习策略、建图方案与人类；复杂大地图暴露推理瓶颈，人类参照样本也需谨慎解释。"
 original:
   - ../../sources/papers/last500-20261212-rank-295.md
+authors:
+  - "Tomáš Musil"
+  - "Martin Kotík"
+  - "Michal Vavrečka"
+  - "Karla Štěpánová"
+  - "Sebastian Scherer"
+  - "Martin Saska"
 ---
 
 # ForagerSim（arXiv:2610.26395）
 
 **ForagerSim**（*ForagerSim: Evaluating Embodied Map-Based Reasoning in Large-Scale Dynamic Worlds*，[arXiv:2610.26395](https://arxiv.org/abs/2610.26395)，[代码](https://github.com/MrTomzor/foragersim)）来自 [具身智能小站 2026-10-31 盘点](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)，属「评测、基准与可靠性」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.26395v1 作者元数据](https://arxiv.org/abs/2610.26395v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

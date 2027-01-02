@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2512.10958"
 venue: "arXiv 2025"
 summary: "Full-spectrum evaluations of driving world models in the real world."
@@ -18,11 +18,36 @@ sources:
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
 original: ../../sources/papers/sun_awesome_wm_2512_10958_worldlens-full-spectrum-evaluations-of-d.md
+authors:
+  - "Ao Liang"
+  - "Lingdong Kong"
+  - "Tianyi Yan"
+  - "Hongsi Liu"
+  - "Wesley Yang"
+  - "Ziqi Huang"
+  - "Wei Yin"
+  - "Jialong Zuo"
+  - "Yixuan Hu"
+  - "Dekai Zhu"
+  - "Dongyue Lu"
+  - "Youquan Liu"
+  - "Guangfeng Jiang"
+  - "Linfeng Li"
+  - "Xiangtai Li"
+  - "Long Zhuo"
+  - "Lai Xing Ng"
+  - "Benoit R. Cottereau"
+  - "Changxin Gao"
+  - "Liang Pan"
+  - "Wei Tsang Ooi"
+  - "Ziwei Liu"
 ---
 
 # WorldLens
 
 **WorldLens: Full-Spectrum Evaluations of Driving World Models in Real World** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 497/571** 篇，分组 **82 Autonomous Driving**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2512.10958v2 作者元数据](https://arxiv.org/abs/2512.10958v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

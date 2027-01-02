@@ -6,7 +6,7 @@ tags:
   - navigation
   - mobile-robot
 status: complete
-updated: 2026-10-28
+updated: 2027-01-02
 arxiv: "2610.37203"
 project: https://leonmgns.github.io/RememberWhereYouWalkWebiste/
 code: https://github.com/LeonMGNS/RememberWhereYouWalk
@@ -25,11 +25,18 @@ sources:
 summary: "RememberWhereYouWalk（arXiv:2610.37203）：以位置索引的局部空间矩阵记忆替代单纯循环状态，在迷宫探索中保留离开视野的布局信息。"
 original:
   - ../../sources/papers/next500-20261212-rank-337.md
+authors:
+  - "Leon Magnus"
+  - "Nico Bohlinger"
+  - "Jan Peters"
+  - "Oleg Arenz"
 ---
 
 # RememberWhereYouWalk（arXiv:2610.37203）
 
 **RememberWhereYouWalk**（*Remember Where You Walk: Learning Spatial Memory for End-to-End Legged Robot Exploration*，[arXiv:2610.37203](https://arxiv.org/abs/2610.37203)，[项目页](https://leonmgns.github.io/RememberWhereYouWalkWebiste/)，[代码](https://github.com/LeonMGNS/RememberWhereYouWalk)）来自 [具身智能小站 2026-10-28 盘点](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)，属「导航、无人机与群体」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.37203v1 作者元数据](https://arxiv.org/abs/2610.37203v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

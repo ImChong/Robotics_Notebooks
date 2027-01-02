@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.10540"
 venue: "2026"
 summary: "Programmable World Model makes a rule-executing engine authoritative for world facts and uses a conditioned video model to render them. State-augmented 3D oriented bounding boxes connect these components without requirin"
@@ -18,11 +18,25 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Zheng-Hui Huang"
+  - "Guixu Lin"
+  - "Jiacheng Lin"
+  - "Yi-Chuan Huang"
+  - "Ruihan Yu"
+  - "Muyao Niu"
+  - "Siqi Yang"
+  - "Yu-Lun Liu"
+  - "Yung-Yu Chuang"
+  - "Kaipeng Zhang"
+  - "Zhixiang Wang"
 ---
 
 # Programmable World Model
 
 **Programmable World Model** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 044/564** 篇，分组 **Benchmarks & simulators**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2609.10540v2 作者元数据](https://arxiv.org/abs/2609.10540v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

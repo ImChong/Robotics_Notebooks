@@ -3,7 +3,7 @@ type: entity
 project_id: picking-bins-empty-2608-28175
 tags: [paper, industrial-robotics, grasping, reliability, manipulation, iros-2026]
 status: complete
-updated: 2026-11-17
+updated: 2027-01-02
 arxiv: "2608.28175"
 venue: "IROS 2026"
 original:
@@ -18,11 +18,19 @@ related:
   - ../tasks/manipulation.md
   - ../methods/grasp-pose-estimation.md
   - ../../roadmap/depth-contact-manipulation.md
+authors:
+  - "Florian Töper"
+  - "Samarth Kishor Yelvande"
+  - "Jan Niklas Ewertz"
+  - "Rudolph Triebel"
+  - "Peter Ohlhausen"
 ---
 
 # Picking Bins Empty：在线抓取点自学习的层级混合工业料箱清空
 
 **英文：** Picking Bins Empty: A Hierarchical Hybrid Approach with Online Self-Learning of Grasp Points for Reliable Industrial Bin-Picking · [原论文](https://arxiv.org/abs/2608.28175)
+
+> 署名核对（2027-01-02）：[arXiv:2608.28175v1 作者元数据](https://arxiv.org/abs/2608.28175v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

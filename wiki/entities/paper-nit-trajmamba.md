@@ -6,7 +6,7 @@ tags:
   - navigation
   - mobile-robot
 status: complete
-updated: 2026-10-28
+updated: 2027-01-02
 arxiv: "2610.33916"
 code: https://github.com/basheeraltawil/NIT-TrajMamba
 related:
@@ -22,11 +22,17 @@ sources:
 summary: "NIT-TrajMamba（arXiv:2610.33916）：统一训练与部署中的姿态检测、深度反投影和平滑流程，再用双向 Mamba 与解码器预测短期速度。"
 original:
   - ../../sources/papers/next500-20261212-rank-292.md
+authors:
+  - "Basheer Al-Tawil"
+  - "Magnus Jung"
+  - "Ayoub Al-Hamadi"
 ---
 
 # NIT-TrajMamba（arXiv:2610.33916）
 
 **NIT-TrajMamba**（*Real-Time Human Trajectory Prediction from RGB-D for Mobile Robots Using Bi-Mamba*，[arXiv:2610.33916](https://arxiv.org/abs/2610.33916)，[代码](https://github.com/basheeraltawil/NIT-TrajMamba)）来自 [具身智能小站 2026-10-28 盘点](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)，属「导航、无人机与群体」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.33916v1 作者元数据](https://arxiv.org/abs/2610.33916v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

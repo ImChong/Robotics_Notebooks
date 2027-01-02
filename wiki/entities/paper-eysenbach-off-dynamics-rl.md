@@ -6,7 +6,7 @@ tags:
   - off-dynamics
   - reinforcement-learning
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2006.13916"
 related:
   - ../methods/reinforcement-learning.md
@@ -20,11 +20,19 @@ sources:
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 summary: "训练分类器判断仿真轨迹在真机上的可信度，无需显式目标动力学模型即可面向迁移训练。"
 original: ../../sources/papers/freedof_sim2real_35_eysenbach-off-dynamics-rl.md
+authors:
+  - "Benjamin Eysenbach"
+  - "Swapnil Asawa"
+  - "Shreyas Chaudhari"
+  - "Sergey Levine"
+  - "Ruslan Salakhutdinov"
 ---
 
 # Off-dynamics reinforcement learning: training for transfer with domain classifiers
 
 **Off-dynamics reinforcement learning: training for transfer with domain classifiers**（[arXiv:2006.13916](https://arxiv.org/abs/2006.13916)）收录于 [自由度FreeDof · Sim2Real 四条路线梳理](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md) 参考文献 **[35/44]**，归类 **残差学习**。
+
+> 署名核对（2027-01-02）：[arXiv:2006.13916v2 作者元数据](https://arxiv.org/abs/2006.13916v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

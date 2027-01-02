@@ -3,7 +3,7 @@ type: entity
 project_id: proactive-human-in-the-loop-correction
 tags: [paper, benchmark, evaluation]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.05667"
 project: "https://intuitive-robots.github.io/PHIL-page/"
 summary: "Proactive Human-in-the-Loop Correction（arXiv:2611.05667）：操作者能在扩展现实设备里看见机器人下一步打算怎么动。"
@@ -18,11 +18,24 @@ related:
   - ../methods/imitation-learning.md
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
   - ../overview/hub-embodied-eval-benchmark.md
+authors:
+  - "Xinkai Jiang"
+  - "Jing Jiang"
+  - "Hongyi Zhou"
+  - "Pankhuri Vanjani"
+  - "Ahmad Baki"
+  - "Jakub Suliga"
+  - "Ge Li"
+  - "Zhuoyue Li"
+  - "Gerhard Neumann"
+  - "Rudolf Lioutikov"
 ---
 
 # Proactive Human-in-the-Loop Correction（arXiv:2611.05667）
 
 **Proactive Human-in-the-Loop Correction**（*Correct Robots Before They Make Mistakes: Proactive Human-in-the-Loop Intervention via Preference Learning*，[arXiv:2611.05667](https://arxiv.org/abs/2611.05667)，[项目页](https://intuitive-robots.github.io/PHIL-page/)）来自 [具身智能小站 2026-11-05 盘点](../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md)，属「策略泛化与评测」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.05667v1 作者元数据](https://arxiv.org/abs/2611.05667v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

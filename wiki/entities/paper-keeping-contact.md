@@ -6,7 +6,7 @@ tags:
   - manipulation
   - contact-rich
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.36961"
 project: https://keeping-contact.github.io/
 related:
@@ -22,11 +22,17 @@ sources:
   - ../../sources/sites/keeping-contact.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "Keeping Contact（arXiv:2610.36961）：用有符号摩擦距离衡量接触力距滑移边界的余量，再依据任务力矩需求自适应调整。"
+authors:
+  - "Qian Ying Lee"
+  - "Lin Yang"
+  - "Domenico Campolo"
 ---
 
 # Keeping Contact（arXiv:2610.36961）
 
 **Keeping Contact**（*Keeping Contact: Task-Adaptive Friction Margins for Bimanual Non-Prehensile Manipulation*，[arXiv:2610.36961](https://arxiv.org/abs/2610.36961)，[项目页](https://keeping-contact.github.io/)）来自 [具身智能小站 2026-10-28 盘点](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)，属「灵巧与接触操作」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.36961v1 作者元数据](https://arxiv.org/abs/2610.36961v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

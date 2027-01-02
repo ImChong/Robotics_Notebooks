@@ -7,7 +7,7 @@ tags:
   - teleoperation
   - low-cost-arm
 status: complete
-updated: 2026-09-23
+updated: 2027-01-02
 arxiv: "2606.03392"
 code: https://github.com/sii-research/ORoboSoul
 related:
@@ -23,11 +23,21 @@ sources:
 summary: "OpenEAI-VLA（arXiv:2606.03392）：开源 6+1 DoF OpenEAI-Arm + Qwen3-VL-4B Diffusion Transformer VLA；两阶段仅用公开数据集预训练/后训练，对标 π₀ 成功率。"
 original:
   - ../../sources/papers/next500-20261212-rank-301.md
+authors:
+  - "Jinyuan Zhang"
+  - "Luoyi Fan"
+  - "Leiyu Wang"
+  - "Yeqiang Wang"
+  - "Yicheng Zhu"
+  - "Cewu Lu"
+  - "Nanyang Ye"
 ---
 
 # OpenEAI-VLA（arXiv:2606.03392）
 
 **OpenEAI-VLA**（*OpenEAI-Platform: An Open-source Embodied Artificial Intelligence Hardware-Software Unified Platform*，[arXiv:2606.03392](https://arxiv.org/abs/2606.03392)，[代码](https://github.com/sii-research/ORoboSoul)）来自 [机器人研发工程师 · 前沿算法盘点](../../sources/blogs/wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2606.03392v1 作者元数据](https://arxiv.org/abs/2606.03392v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

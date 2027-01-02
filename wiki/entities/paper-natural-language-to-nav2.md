@@ -6,7 +6,7 @@ tags:
   - navigation
   - planning
 status: complete
-updated: 2026-10-29
+updated: 2027-01-02
 arxiv: "2610.32633"
 project: https://a56239637-dot.github.io/Natural-Language-to-Nav2-Project-Page/
 code: https://github.com/a56239637-dot/Natural-Language-to-Nav2-Operational-Policies-for-Costmap-Based-Navigation
@@ -24,11 +24,18 @@ sources:
   - ../../sources/sites/natural-language-to-nav2.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "Natural-Language to Nav2（arXiv:2610.32633）：将自然语言转为经确定性检查的导航策略，再投影成禁行区与代价层；语言解析仍有误接收，导航收益是在使用正确任务策略的条件下测得。"
+authors:
+  - "Jiyeong Chae"
+  - "Hyunkyo Seo"
+  - "Heonjae Lee"
+  - "Kyung-Joon Park"
 ---
 
 # Natural-Language to Nav2（arXiv:2610.32633）
 
 **Natural-Language to Nav2**（*Natural-Language to Nav2: Operational Policies for Costmap-Based Navigation*，[arXiv:2610.32633](https://arxiv.org/abs/2610.32633)，[项目页](https://a56239637-dot.github.io/Natural-Language-to-Nav2-Project-Page/)，[代码](https://github.com/a56239637-dot/Natural-Language-to-Nav2-Operational-Policies-for-Costmap-Based-Navigation)）来自 [具身智能小站 2026-10-29 盘点](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)，属「导航、规划与定位」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.32633v1 作者元数据](https://arxiv.org/abs/2610.32633v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

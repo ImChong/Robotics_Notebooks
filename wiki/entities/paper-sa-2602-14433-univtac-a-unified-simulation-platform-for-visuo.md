@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2602.10093"
 venue: "arXiv 2026"
 summary: "Unified simulation platform with eight representative visuo-tactile manipulation tasks; UniVTAC Encoder improves average success rates by 17.1%."
@@ -18,11 +18,30 @@ sources:
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
 original: ../../sources/papers/sun_awesome_touch_2602_14433_univtac-a-unified-simulation-platform-fo.md
+authors:
+  - "Baijun Chen"
+  - "Weijie Wan"
+  - "Tianxing Chen"
+  - "Xianda Guo"
+  - "Congsheng Xu"
+  - "Yuanyang Qi"
+  - "Haojie Zhang"
+  - "Longyan Wu"
+  - "Tianling Xu"
+  - "Zixuan Li"
+  - "Yizhe Wu"
+  - "Rui Li"
+  - "Xiaokang Yang"
+  - "Ping Luo"
+  - "Wei Sui"
+  - "Yao Mu"
 ---
 
 # UniVTAC
 
 **UniVTAC: A Unified Simulation Platform for Visuo-Tactile Manipulation Data Generation, Learning, and Benchmarking** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 054/065** 篇，分组 **Tactile Simulation & Sim2Real**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2602.10093v2 作者元数据](https://arxiv.org/abs/2602.10093v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

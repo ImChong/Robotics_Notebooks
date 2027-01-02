@@ -7,7 +7,7 @@ tags:
   - manipulation
   - bimanual
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.22085"
 related:
   - ../overview/contact-rich-sim-10-papers-technology-map.md
@@ -21,11 +21,20 @@ sources:
   - ../../sources/sites/seeq.md
   - ../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md
 summary: "SeeQ（arXiv:2609.22085）：Q 函数先预测当前子任务再估短时域 TD 价值，对 π₀.₅ base policy 做 best-of-N 排序；四真机双臂任务 24 次试验均有提升。"
+authors:
+  - "Saksham Singh"
+  - "Zheyuan Hu"
+  - "Max Sobol Mark"
+  - "Jeffrey Yu"
+  - "Zackory Erickson"
+  - "Aviral Kumar"
 ---
 
 # SeeQ（arXiv:2609.22085）
 
 **SeeQ**（*SeeQ: Training Generalist Value Functions for Long-Horizon Robotic Manipulation*，[arXiv:2609.22085](https://arxiv.org/abs/2609.22085)）来自 [具身智能小站 10 篇盘点](../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md)（策展档位：**扫读**）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.22085v3 作者元数据](https://arxiv.org/abs/2609.22085v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

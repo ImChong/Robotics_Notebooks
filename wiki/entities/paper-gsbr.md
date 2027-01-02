@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-05
+updated: 2027-01-02
 arxiv: "2611.05295"
 project: https://charlesxu0124.github.io/gsbr/
 code: https://github.com/charlesxu0124/gsbr
@@ -24,11 +24,18 @@ sources:
 summary: "GSBR（arXiv:2611.05295）：GSBR 用基础策略采样的动作估计可行范围，范围内允许策略挑出表现更好的动作，越过边界才逐渐加重惩罚。"
 original:
   - ../../sources/papers/next500-20261212-rank-248.md
+authors:
+  - "Charles Xu"
+  - "Jacob Berg"
+  - "Liyiming Ke"
+  - "Sergey Levine"
 ---
 
 # GSBR（arXiv:2611.05295）
 
 **GSBR**（*GSBR: Geometric Support Behavior Regularization for Online RL*，[arXiv:2611.05295](https://arxiv.org/abs/2611.05295)，[项目页](https://charlesxu0124.github.io/gsbr/)，[代码](https://github.com/charlesxu0124/gsbr)）来自 [具身智能小站 2026-11-05 盘点](../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md)，属「策略泛化与评测」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.05295v1 作者元数据](https://arxiv.org/abs/2611.05295v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

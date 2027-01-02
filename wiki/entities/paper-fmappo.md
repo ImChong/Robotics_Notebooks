@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, multi-robot, navigation, sim2real]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.14567"
 summary: "FMAPPO（arXiv:2609.14567）：2D LiDAR + 任务状态去中心化 MAPPO；仿真 +106% 交付；真机暴露频率/通信 sim-to-real 差。"
 original: ../../sources/papers/fmappo_arxiv_2609_14567.md
@@ -12,11 +12,17 @@ sources:
 related:
   - ../overview/embodied-resources-10-papers-technology-map.md
   - ../tasks/manipulation.md
+authors:
+  - "Abdalwhab Bakheet Mohamed Abdalwhab"
+  - "Giovanni Beltrame"
+  - "David St-Onge"
 ---
 
 # FMAPPO：工厂多机任务分配与导航
 
 **FMAPPO**（[arXiv:2609.14567](https://arxiv.org/abs/2609.14567)）——2D LiDAR + 任务状态去中心化 MAPPO；仿真 +106% 交付；真机暴露频率/通信 sim-to-real 差。
+
+> 署名核对（2027-01-02）：[arXiv:2609.14567v1 作者元数据](https://arxiv.org/abs/2609.14567v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

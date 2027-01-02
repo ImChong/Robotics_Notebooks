@@ -3,7 +3,7 @@ type: entity
 project_id: pyrua-real
 tags: [paper, manipulation, imitation-learning]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.06768"
 project: "https://dagroup-pku.github.io/PyRUA-Lean/real/"
 code: "https://github.com/DAGroup-PKU/PyRUA-Lean/tree/REAL"
@@ -22,11 +22,24 @@ related:
   - ../overview/embodied-station-2026-11-06-20-papers-technology-map.md
 code_scope: DAGroup-PKU/PyRUA-Lean 仓库 REAL 分支（真机试错写成程序）
 project_distinction: PyRUA-REAL（arXiv 2611.06768）与 paper-pyrua-datafarm（DataFarm，2611.05320）共用 PyRUA-Lean 仓库，但各用独立分支与不同任务：REAL 针对真机试错经验沉淀，DataFarm 针对多视角合成数据
+authors:
+  - "Qiang Wang"
+  - "Jianxin Bi"
+  - "Shulong Jiang"
+  - "Ruiyang Si"
+  - "Wenbo Huang"
+  - "Kaiqi Chen"
+  - "Jiaxin Li"
+  - "Liyun Li"
+  - "Xuanyi Li"
+  - "Daquan Zhou"
 ---
 
 # PyRUA-REAL（arXiv:2611.06768）
 
 **PyRUA-REAL**（*PyRUA-REAL: Robot Exploration and Adaptive Learning through RSI in the Real World*，[arXiv:2611.06768](https://arxiv.org/abs/2611.06768)，[项目页](https://dagroup-pku.github.io/PyRUA-Lean/real/)，[代码](https://github.com/DAGroup-PKU/PyRUA-Lean/tree/REAL)）来自 [具身智能小站 2026-11-06 盘点](../../sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md)，属「操作策略与数据」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.06768v1 作者元数据](https://arxiv.org/abs/2611.06768v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

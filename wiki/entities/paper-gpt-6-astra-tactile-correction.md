@@ -6,7 +6,7 @@ tags:
   - tactile
   - manipulation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.28457"
 project: https://gpt-as-tactile-policy.github.io/
 related:
@@ -21,11 +21,20 @@ sources:
   - ../../sources/sites/gpt-6-astra-tactile-correction.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "GPT-6 Astra Tactile Correction（arXiv:2610.28457）：将专家示范整理成任务指导与触觉参照，再由冻结多模态模型闭环出动作；在五项UniVTAC仿真任务比较策略，效果依赖示范和观测接口。"
+authors:
+  - "Ziyong Wang"
+  - "Yupei Lin"
+  - "Runxuan Huang"
+  - "Liang Lin"
+  - "Dongyu Zhang"
+  - "Guangrun Wang"
 ---
 
 # GPT-6 Astra Tactile Correction（arXiv:2610.28457）
 
 **GPT-6 Astra Tactile Correction**（*GPT-6-Astra Understands Touch and Outperform Vision–Tactile–Language–Action Models*，[arXiv:2610.28457](https://arxiv.org/abs/2610.28457)，[项目页](https://gpt-as-tactile-policy.github.io/)）来自 [具身智能小站 2026-10-31 盘点](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)，属「触觉与精细操作」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.28457v1 作者元数据](https://arxiv.org/abs/2610.28457v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

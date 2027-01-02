@@ -6,7 +6,7 @@ tags:
   - manipulation
   - contact-rich
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.33852"
 project: https://janebek.github.io/AdaDexTrack/
 code: https://github.com/Janebek/AdaDexTrack
@@ -24,11 +24,19 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "AdaDexTrack（arXiv:2610.33852）：先蒸馏通用灵巧追踪器，再用闭环调制器持续调整参考轨迹、物体表征和位置目标。"
 original: ../../sources/papers/last500-20261212-0095-paper-adadextrack.md
+authors:
+  - "Jianibieke Adalibieke"
+  - "Qianwei Han"
+  - "Xueyi Liu"
+  - "Yuzhe Qin"
+  - "Li Yi"
 ---
 
 # AdaDexTrack（arXiv:2610.33852）
 
 **AdaDexTrack**（*AdaDexTrack: Dynamic Modulation for Adaptive and Generalizable Dexterous Manipulation Tracking*，[arXiv:2610.33852](https://arxiv.org/abs/2610.33852)，[项目页](https://janebek.github.io/AdaDexTrack/)，[代码](https://github.com/Janebek/AdaDexTrack)）来自 [具身智能小站 2026-10-28 盘点](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)，属「灵巧与接触操作」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.33852v1 作者元数据](https://arxiv.org/abs/2610.33852v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

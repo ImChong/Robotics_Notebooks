@@ -6,7 +6,7 @@ project: https://github.com/nianticlabs/monodepth2
 code: https://github.com/nianticlabs/monodepth2
 tags: [3d-vision, point-cloud, depth-estimation, autonomous-perception]
 status: complete
-updated: 2026-11-08
+updated: 2027-01-02
 sources:
   - ../../sources/papers/vision3d_monodepth2_primary_paper_20261108.md
   - ../../sources/repos/vision3d_monodepth2_20261108.md
@@ -14,9 +14,16 @@ original:
   - ../../sources/papers/vision3d_monodepth2_primary_paper_20261108.md
   - ../../sources/repos/vision3d_monodepth2_20261108.md
 summary: "Monodepth2 以逐像素最小重投影、自动静止像素掩码和多尺度全分辨率损失改进单目视频自监督深度估计。"
+authors:
+  - "Clément Godard"
+  - "Oisin Mac Aodha"
+  - "Michael Firman"
+  - "Gabriel Brostow"
 ---
 
 # Monodepth2 / Digging Into Self-Supervised Monocular Depth Estimation
+
+> 署名核对（2027-01-02）：[arXiv:1806.01260v4 作者元数据](https://arxiv.org/abs/1806.01260v4)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

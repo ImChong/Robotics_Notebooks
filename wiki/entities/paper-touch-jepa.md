@@ -6,7 +6,7 @@ tags:
   - tactile
   - manipulation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.28519"
 project: https://touch-jepa.github.io
 related:
@@ -21,11 +21,18 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "Touch-JEPA（arXiv:2610.28519）：Touch-JEPA在手部几何上预测被遮蔽的视觉特征，用少量触觉标注校准表示；覆盖三个人手基准与机器人迁移，触觉幅值不等于跨传感器力标定。"
 original: ../../sources/papers/health-rank500-380-touch-jepa.md
+authors:
+  - "Minseong Kweon"
+  - "Qiao Feng"
+  - "Yiming Huang"
+  - "Lingjie Liu"
 ---
 
 # Touch-JEPA（arXiv:2610.28519）
 
 **Touch-JEPA**（*Touch-JEPA: Tactile Representation Learning from Hand-Object Video with Limited Tactile Supervision*，[arXiv:2610.28519](https://arxiv.org/abs/2610.28519)，[项目页](https://touch-jepa.github.io)）来自 [具身智能小站 2026-10-31 盘点](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)，属「触觉与精细操作」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.28519v1 作者元数据](https://arxiv.org/abs/2610.28519v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

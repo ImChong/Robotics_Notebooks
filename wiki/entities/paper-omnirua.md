@@ -6,7 +6,7 @@ project: https://boss-server-ops.github.io/OmniRUA-Page/
 code: https://github.com/boss-server-ops/OmniRUA
 tags: [paper, rua, full-duplex, speech, early-exit, kv-cache, robot-control]
 status: complete
-updated: 2026-12-30
+updated: 2027-01-02
 summary: "以 Qwen3.5 混合骨干实现原生语音、视觉早退出与分层记忆；单5090真机六任务167/180，57–85ms 为音频块就绪后停止指令，不是物理停车。"
 original: ../../sources/papers/omnirua_arxiv_2612_45239.md
 sources:
@@ -15,11 +15,21 @@ related:
   - ../methods/robot-agent-harness.md
   - ../methods/ai-model-serving-inference.md
   - ./paper-fast-rua.md
+authors:
+  - "Yixiang Zhu"
+  - "Chenxi Xu"
+  - "Jiangtao Xu"
+  - "Yonghan Jiang"
+  - "Ruilong Wu"
+  - "Yusong Hu"
+  - "Xinyu Chen"
 ---
 
 # OmniRUA：单模型连续感知与全双工机器人智能体
 
 [论文](https://arxiv.org/abs/2612.45239) · [项目页](https://boss-server-ops.github.io/OmniRUA-Page/) · [代码](https://github.com/boss-server-ops/OmniRUA) · [9B](https://huggingface.co/heart666888/OmniRUA-9B) · [27B](https://huggingface.co/heart666888/OmniRUA-27B)
+
+> 署名核对（2027-01-02）：[arXiv:2612.45239v1 作者元数据](https://arxiv.org/abs/2612.45239v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

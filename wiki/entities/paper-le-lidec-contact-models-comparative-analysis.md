@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, contact-model, simulation, sim2real]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2304.06372"
 summary: "从 Signorini、库仑摩擦与最大耗散原理比较各引擎接触近似及其物理松弛。"
 original: ../../sources/papers/freedof_sim2real_22_le-lidec-contact-models-comparative-analysis.md
@@ -14,11 +14,20 @@ related:
   - ../comparisons/sim2real-four-routes-identifiability.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
   - ../concepts/sim2real.md
+authors:
+  - "Quentin Le Lidec"
+  - "Wilson Jallet"
+  - "Louis Montaut"
+  - "Ivan Laptev"
+  - "Cordelia Schmid"
+  - "Justin Carpentier"
 ---
 
 # Contact models in robotics: a comparative analysis
 
 **Contact models in robotics: a comparative analysis**（[arXiv:2304.06372](https://arxiv.org/abs/2304.06372)）收录于 [自由度FreeDof · Sim2Real 四条路线梳理](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md) 参考文献 **[22/44]**，归类 **域随机化**。
+
+> 署名核对（2027-01-02）：[arXiv:2304.06372v3 作者元数据](https://arxiv.org/abs/2304.06372v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

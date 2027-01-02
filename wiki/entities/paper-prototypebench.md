@@ -3,7 +3,7 @@ type: entity
 project_id: prototypebench
 tags: [paper, robot-learning, bupt, cuhk-sz, ucas]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2612.13404"
 project: https://pbench-team.github.io/PrototypeBench/
 code: https://github.com/PBench-Team/PBench-VLA-Sim
@@ -17,9 +17,31 @@ related:
   - ../methods/ai-benchmark-evaluation.md
   - ../methods/robot-simulation-integration.md
 summary: "§3–4 与附录 A–B 区分 PBench-VLA 策略执行和 PBench-VLM 过程理解；后者还区分给定画面证据判定与全视频事件检索。"
+authors:
+  - "Guoyang Xia"
+  - "Kun Peng"
+  - "Zeyu Liao"
+  - "Chenbo Lü"
+  - "Haofu Yu"
+  - "Shuwen Zhang"
+  - "Yueyan Li"
+  - "Haibo Wang"
+  - "Dapeng Li"
+  - "Zundi Ke"
+  - "Mengke Cui"
+  - "Guanlin Li"
+  - "Hongjin Ji"
+  - "Luoyang Sun"
+  - "Fengfa Li"
+  - "Lei Ren"
+  - "Xiaojie Wang"
+  - "Caixia Yuan"
+  - "Fangxiang Feng"
 ---
 
 # 可复现场景、自动换景与过程理解的真机机器人评测 / PrototypeBench: Real-World Robot Evaluation with Reproducible Scenes, Automated Scene Switching, and Process Understanding
+
+> 署名核对（2027-01-02）：[arXiv:2612.13404v1 作者元数据](https://arxiv.org/abs/2612.13404v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

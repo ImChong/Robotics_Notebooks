@@ -7,7 +7,7 @@ project: https://roboarcade.org/
 code: https://github.com/Satvik1701/RoboARCade
 tags: [paper, benchmark, agentic-robot-control, manipulation]
 status: complete
-updated: 2026-11-09
+updated: 2027-01-02
 summary: "面向 22 个长时程操作任务的 agentic robot control 评测，提供模拟器、工具接口、分步打分与可运行开放代码。"
 related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
@@ -20,8 +20,17 @@ sources:
   - ../../sources/papers/roboarcade_arxiv_2611_08209.md
   - ../../sources/sites/roboarcade.md
   - ../../sources/repos/satvik1701_roboarcade.md
+authors:
+  - "Satvik Sharma"
+  - "Hengyuan Hu"
+  - "Mihika Kamat"
+  - "Samrat Sahoo"
+  - "Dorsa Sadigh"
+  - "Jeannette Bohg"
 ---
 # RoboARCade：智能体式机器人控制评测
+
+> 署名核对（2027-01-02）：[arXiv:2611.08209v2 作者元数据](https://arxiv.org/abs/2611.08209v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

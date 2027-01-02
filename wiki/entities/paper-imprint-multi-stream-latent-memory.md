@@ -3,7 +3,7 @@ type: entity
 project_id: imprint-multi-stream-latent-memory
 tags: [paper, memory, policy, long-horizon, latent-memory]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2610.14406"
 project: "https://yilin-wu98.github.io/imprint_website/"
 summary: "IMPRINT（arXiv:2610.14406）：联合记忆观察、动作与本体信息：先训练历史重建与进度估计，再与策略联合微调；推理增量更新潜在记忆。"
@@ -17,11 +17,22 @@ related:
   - ../tasks/manipulation.md
   - ./paper-ttt-rm-residual-memory.md
   - ../overview/embodied-station-2026-10-14-41-papers-technology-map.md
+authors:
+  - "Yilin Wu"
+  - "Rutav Shah"
+  - "Shuaiyi Huang"
+  - "Sumedh A. Sontakke"
+  - "Homanga Bharadhwaj"
+  - "Andrea Bajcsy"
+  - "Max Simchowitz"
+  - "Guanya Shi"
 ---
 
 # IMPRINT（arXiv:2610.14406）
 
 **IMPRINT**（*Memory Without Curation: Learning Multi-Stream Latent Memory for Robot Policies*，[arXiv:2610.14406](https://arxiv.org/abs/2610.14406)，[项目页](https://yilin-wu98.github.io/imprint_website/)）来自 [具身智能小站 2026-10-14 盘点](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)，属「世界模型与记忆」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.14406v1 作者元数据](https://arxiv.org/abs/2610.14406v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

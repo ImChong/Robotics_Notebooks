@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'dexterous-manipulation', 'tactile', 'proximity', 'manipulation']
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.16586"
 related:
   - ../tasks/manipulation.md
@@ -18,11 +18,21 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md
 summary: "ProxiDex（arXiv:2609.16586）：把手—物体接近关系转为硬件无关交互表征，学习动作条件下的接近动态，补视觉不可靠时的策略信号。"
 original: ../../sources/papers/inbound200-20261212-259-paper-proxidex.md
+authors:
+  - "Yushan Bai"
+  - "Boyu Zheng"
+  - "Zhiyang Mao"
+  - "Hongzheng Sun"
+  - "Yuchuang Tong"
+  - "En Li"
+  - "Zhengtao Zhang"
 ---
 
 # ProxiDex（arXiv:2609.16586）
 
 **ProxiDex**（*ProxiDex: Learning Dynamics-Guided Proximity Policy for Dexterous Manipulation*，[arXiv:2609.16586](https://arxiv.org/abs/2609.16586)，[项目页](https://proxidex.github.io/)）来自 [具身智能小站 12 篇盘点](../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.16586v1 作者元数据](https://arxiv.org/abs/2609.16586v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

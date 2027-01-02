@@ -3,7 +3,7 @@ type: entity
 tags: [paper, humanoid, teleoperation, vr, mit]
 status: complete
 original: ../../sources/papers/spot_humanoid_teleoperation_arxiv_2609_07933.md
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.07933"
 project_id: spot-humanoid-teleoperation
 project: https://owenowl.github.io/spot/
@@ -15,11 +15,19 @@ related:
 sources:
   - ../../sources/papers/spot_humanoid_teleoperation_arxiv_2609_07933.md
 summary: "SPOT（arXiv:2609.07933）：binocular fisheye + wide FOV stereo display; visual stabilization; viewpoint-action decoupling; operator head turn doesn；官方公开 Unity VR 前端。"
+authors:
+  - "Lixing Fang"
+  - "Ziyan Xiong"
+  - "Sunli Chen"
+  - "Zhiyang Dou"
+  - "Chuang Gan"
 ---
 
 # SPOT：面向空间感知的长时人形遥操作 / SPOT: Spatial Perception-Oriented Long-Horizon Humanoid Teleoperation
 
 **SPOT**（*SPOT: Spatial Perception-Oriented Long-Horizon Humanoid Teleoperation*，[arXiv:2609.07933](https://arxiv.org/abs/2609.07933)）由 **马萨诸塞大学阿默斯特分校（UMass Amherst）；麻省理工（MIT）** 提出（公众号周更 ingest 见 [策展索引](../../sources/blogs/wechat_shenlan_weekly_humanoid_quadruped_2026-09-14.md)）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.07933v1 作者元数据](https://arxiv.org/abs/2609.07933v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

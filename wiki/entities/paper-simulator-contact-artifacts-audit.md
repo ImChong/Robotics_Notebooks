@@ -3,7 +3,7 @@ type: entity
 project_id: simulator-contact-artifacts-audit
 tags: [paper, benchmark, evaluation]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2610.41857"
 code: "https://github.com/ALEXander22568/simuguard"
 summary: "Simulator Contact Artifacts Audit（arXiv:2610.41857）：SimuGuard 记录物理步状态并重放异常，通过单参数干预定位接触碰撞错误。"
@@ -19,11 +19,22 @@ related:
   - ../concepts/sim2real.md
   - ../overview/embodied-station-2026-11-03-49-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+authors:
+  - "Alex Zhou"
+  - "Junhao Wu"
+  - "Xueyang Zhou"
+  - "Yixiao Huo"
+  - "Hongcheng Gao"
+  - "Di Zhu"
+  - "Zhenghao Zhang"
+  - "Yongchao Chen"
 ---
 
 # Simulator Contact Artifacts Audit（arXiv:2610.41857）
 
 **Simulator Contact Artifacts Audit**（*When the Simulator Fails, Not the Policy:Auditing Contact Artifactsin Simulated Robot Benchmarks*，[arXiv:2610.41857](https://arxiv.org/abs/2610.41857)，[代码](https://github.com/ALEXander22568/simuguard)）来自 [具身智能小站 2026-11-03 盘点](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)，属「评测、数据与基准」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.41857v2 作者元数据](https://arxiv.org/abs/2610.41857v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

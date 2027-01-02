@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2606.14981"
 venue: "arXiv 2026"
 summary: "Visuo-tactile inference-time steering framework formulating multimodal guidance as bi-level optimization; improves overall success by 51% over base policy."
@@ -18,11 +18,19 @@ sources:
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
 original: ../../sources/papers/sun_awesome_touch_2606_14981_inference-time-policy-steering-via-visio.md
+authors:
+  - "Yilin Wu"
+  - "Zilin Si"
+  - "Zeynep Temel"
+  - "Oliver Kroemer"
+  - "Andrea Bajcsy"
 ---
 
 # Inference-time Policy Steering via Vision and Touch (ViTaL)
 
 **Inference-time Policy Steering via Vision and Touch (ViTaL)** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 025/065** 篇，分组 **51 Imitation Learning with Tactile Feedback**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2606.14981v1 作者元数据](https://arxiv.org/abs/2606.14981v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

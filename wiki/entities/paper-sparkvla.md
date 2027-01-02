@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'vla', 'action-chunking', 'manipulation', 'long-horizon']
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.16172"
 code: https://github.com/huhuhushou/SparkVLA
 related:
@@ -19,11 +19,18 @@ sources:
   - ../../sources/sites/sparkvla.md
   - ../../sources/repos/sparkvla.md
 summary: "SparkVLA（arXiv:2608.16172）：层级 VLA 将 Stop 与 action-prefix 统一排序；RoboCerebra 47.12%；GitHub 已开源。"
+authors:
+  - "Xunyao Lei"
+  - "Renjun Wu"
+  - "Tianlin Huo"
+  - "Xuesong Li"
 ---
 
 # SparkVLA
 
 **SparkVLA: Stop-Aware Hierarchical VLA with Adaptive Action Chunking for Long-Horizon Manipulation**（[arXiv:2608.16172](https://arxiv.org/abs/2608.16172)，[项目页](https://icr-lab.github.io/SparkVLA)）——（见论文作者列表；项目页标注 Anonymous Authors）。
+
+> 署名核对（2027-01-02）：[arXiv:2608.16172v1 作者元数据](https://arxiv.org/abs/2608.16172v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

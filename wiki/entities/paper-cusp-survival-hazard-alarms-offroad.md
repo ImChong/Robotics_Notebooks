@@ -8,7 +8,7 @@ tags:
   - safety
   - anomaly-detection
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.07882"
 project: https://in-uk.github.io/cusp-project/
 related:
@@ -23,11 +23,16 @@ sources:
   - ../../sources/sites/cusp-survival-hazard-alarms-offroad.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
 summary: "CUSP（arXiv:2610.07882）：把人类感知危险时刻与实际接管时刻分开标注，累积生存风险信号；五个未见场地统一误报率评测。"
+authors:
+  - "Inuk Kang"
+  - "Seung-Woo Seo"
 ---
 
 # CUSP（arXiv:2610.07882）
 
 **CUSP**（*CUSP: CUSUM-Governed Survival Hazard Alarms at the Perception Onset for Off-Road Navigation*，[arXiv:2610.07882](https://arxiv.org/abs/2610.07882)，[项目页](https://in-uk.github.io/cusp-project/)）来自 [具身智能小站 2026-10-13 盘点](../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md)，属「导航、足式与规划」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.07882v1 作者元数据](https://arxiv.org/abs/2610.07882v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -6,7 +6,7 @@ arxiv: '2611.08338'
 project: https://robertren1122.github.io/gpwm/
 tags: [paper, world-model, physics, 3d]
 status: complete
-updated: 2026-11-09
+updated: 2027-01-02
 summary: "利用多分辨率 3D 粒子与 Flow Matching / Diffusion Forcing 统一建模多种物理动力学；ParticleWorlds 约 2550 万帧。"
 related:
   - ../concepts/world-action-models.md
@@ -17,8 +17,19 @@ original:
 sources:
   - ../../sources/papers/gpwm_arxiv_2611_08338.md
   - ../../sources/sites/gpwm.md
+authors:
+  - "Robert Ren"
+  - "Matthew Bronars"
+  - "He Zhu"
+  - "Yikai Tang"
+  - "Jianing Zhang"
+  - "Sergey Zakharov"
+  - "Pavel Tokmakov"
+  - "Katerina Fragkiadaki"
 ---
 # GPWM：把世界建成 3D 粒子运动模型
+
+> 署名核对（2027-01-02）：[arXiv:2611.08338v1 作者元数据](https://arxiv.org/abs/2611.08338v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

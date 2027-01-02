@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-real2sim2real, sun254667-r2s2r]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2411.11839"
 venue: "arXiv 2024"
 summary: "A Real2Sim2Real robotic Gaussian Splatting simulator for synthesizing simulated data with novel views, objects, trajectories, and scenes"
@@ -18,11 +18,23 @@ sources:
   - ../../sources/papers/sun_awesome_r2s2r_catalog.md
   - ../../sources/repos/awesome-real2sim2real.md
 original: ../../sources/papers/sun_awesome_r2s2r_2411_11839_robogsim-a-real2sim2real-robotic-gaussia.md
+authors:
+  - "Xinhai Li"
+  - "Jialin Li"
+  - "Ziheng Zhang"
+  - "Rui Zhang"
+  - "Fan Jia"
+  - "Tiancai Wang"
+  - "Haoqiang Fan"
+  - "Kuo-Kun Tseng"
+  - "Ruiping Wang"
 ---
 
 # RoboGSim
 
 **RoboGSim: A Real2Sim2Real Robotic Gaussian Splatting Simulator** 收录于 [Awesome-Real2Sim2Real](https://github.com/sun254667/Awesome-Real2Sim2Real) **第 058/063** 篇，分组 **Benchmarks Simulators & Datasets**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2411.11839v2 作者元数据](https://arxiv.org/abs/2411.11839v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

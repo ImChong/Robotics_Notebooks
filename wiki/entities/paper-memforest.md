@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'agent-memory', 'llm-agents']
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2609.08273"
 venue: "arXiv 2026"
 code: https://github.com/Celina-love-sweet/MemForest
@@ -18,11 +18,26 @@ sources:
 summary: "MemForest（arXiv:2609.08273）：EventTree 分区 + 渐进合并压缩智能体记忆；50% 压缩下 Mem0 保留 97.1% 性能、检索 1.89× 加速。"
 original:
   - ../../sources/papers/next500-20261212-rank-279.md
+authors:
+  - "Junxi Wang"
+  - "Te Sun"
+  - "Jiayi Zhu"
+  - "Chen Zhang"
+  - "Siyuan Li"
+  - "Xuyang Liu"
+  - "Zichen Wen"
+  - "Xiaobing Tu"
+  - "Jinkui Ren"
+  - "Xiantao Zhang"
+  - "Ziqi Yuan"
+  - "Linfeng Zhang"
 ---
 
 # MemForest
 
 **MemForest**（*Efficient Agent Memory Management via EventTree Partitioning and Progressive Merging*，[arXiv:2609.08273](https://arxiv.org/abs/2609.08273)，[项目/代码](https://github.com/Celina-love-sweet/MemForest)）— 详见 [具身智能小站 10 篇盘点（2026-09-09）](../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.08273v2 作者元数据](https://arxiv.org/abs/2609.08273v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

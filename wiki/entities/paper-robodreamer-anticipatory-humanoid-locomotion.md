@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, world-model, mamba, teacher-student, ntu, baai, pku, nju]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.07096"
 related:
   - ../tasks/humanoid-locomotion.md
@@ -13,11 +13,21 @@ original:
 sources:
   - ../../sources/papers/robodreamer_arxiv_2609_07096.md
 summary: "RoboDreamer（arXiv:2609.07096）：two-stage Teacher-Student; random masking; next-obs consistency; Mamba long sequence; action refinement at inference；截至入库日未见官方代码。"
+authors:
+  - "Zhe Li"
+  - "Yangyang Wei"
+  - "Xichen Yuan"
+  - "Zhenzhe Zhang"
+  - "Weihao Yuan"
+  - "Shanghang Zhang"
+  - "Jianfei Yang"
 ---
 
 # RoboDreamer（arXiv:2609.07096）
 
 **RoboDreamer**（*RoboDreamer: Anticipatory Humanoid Locomotion with Predictive State-Space Models*，[arXiv:2609.07096](https://arxiv.org/abs/2609.07096)）由 **南洋理工大学（NTU）；北京智源（BAAI）；北京大学（PKU）；南京大学（NJU）** 提出（公众号周更 ingest 见 [策展索引](../../sources/blogs/wechat_shenlan_weekly_humanoid_quadruped_2026-09-14.md)）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.07096v4 作者元数据](https://arxiv.org/abs/2609.07096v4)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

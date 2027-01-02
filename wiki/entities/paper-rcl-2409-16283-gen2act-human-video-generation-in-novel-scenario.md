@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2409.16283"
 venue: "arXiv preprint"
 summary: "Gen2Act turns a language instruction and an initial scene image into a generated human demonstration, then uses that video to condition a separate closed-loop robot policy. A pretrained VideoPoet supplies the demonstrati"
@@ -18,11 +18,24 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Homanga Bharadhwaj"
+  - "Debidatta Dwibedi"
+  - "Abhinav Gupta"
+  - "Shubham Tulsiani"
+  - "Carl Doersch"
+  - "Ted Xiao"
+  - "Dhruv Shah"
+  - "Fei Xia"
+  - "Dorsa Sadigh"
+  - "Sean Kirmani"
 ---
 
 # Gen2Act
 
 **Gen2Act: Human Video Generation in Novel Scenarios enables Generalizable Robot Manipulation** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 367/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2409.16283v1 作者元数据](https://arxiv.org/abs/2409.16283v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

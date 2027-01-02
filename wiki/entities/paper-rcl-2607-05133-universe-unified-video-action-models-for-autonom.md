@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2607.05133"
 summary: "We propose UNIVERSE, a unified video-action model built upon a single mask-modulated Diffusion Transformer. To ensure causal validity and efficient deployment, we introduce a Modality-Decoupling Visibility Mask, which sh"
 original: ../../sources/papers/rcl_awesome_wam_2607_05133_universe-unified-video-action-models-for.md
@@ -17,11 +17,24 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Mengmeng Liu"
+  - "Diankun Zhang"
+  - "Jiuming Liu"
+  - "Jianfeng Cui"
+  - "Hongwei Xie"
+  - "Guang Chen"
+  - "Hangjun Ye"
+  - "Francesco Nex"
+  - "Hao Cheng"
+  - "Michael Ying Yang"
 ---
 
 # UNIVERSE
 
 **UNIVERSE: Unified Video Action Models for Autonomous Driving with Flexible Mask-Modulated Modality Generation** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 500/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2607.05133v2 作者元数据](https://arxiv.org/abs/2607.05133v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

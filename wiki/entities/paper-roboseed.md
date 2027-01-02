@@ -6,7 +6,7 @@ tags:
   - data-collection
   - evaluation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.40026"
 code: https://github.com/PrimitiveX/RoboSeed
 related:
@@ -22,11 +22,26 @@ sources:
   - ../../sources/repos/roboseed.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 summary: "RoboSeed（arXiv:2610.40026）：RoboSeed 将能力、训练和部署负担、研究价值及复现证据分维度评估。"
+authors:
+  - "Xin Ma"
+  - "Furong Chen"
+  - "Xinlong Man"
+  - "Bo Zhang"
+  - "Yalong Guo"
+  - "Haolan Lei"
+  - "Chaochen Cui"
+  - "Hongyuan Zhang"
+  - "Mulin Chen"
+  - "Yi Wang"
+  - "Lap-pui Chau"
+  - "Chuang Yang"
 ---
 
 # RoboSeed（arXiv:2610.40026）
 
 **RoboSeed**（*RoboSeed: Multidimensional Evaluation of Vision-Language-Action and World-Action Models: Capability, Resource Affordability, and Research Evidence*，[arXiv:2610.40026](https://arxiv.org/abs/2610.40026)，[代码](https://github.com/PrimitiveX/RoboSeed)）来自 [具身智能小站 2026-10-30 盘点](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)，属「示范数据与评测」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.40026v2 作者元数据](https://arxiv.org/abs/2610.40026v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

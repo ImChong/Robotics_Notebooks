@@ -6,7 +6,7 @@ tags:
   - world-model
   - video-generation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2611.07229"
 project: https://weiduoyuan.com/spatial-umi-dream/
 related:
@@ -23,11 +23,21 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md
 summary: "Spatial-UMI-Dream（arXiv:2611.07229）：夹爪靠近目标时，画面变化既来自物体，也来自相机自身。"
 original: ../../sources/papers/health-rank500-369-spatial-umi-dream.md
+authors:
+  - "Weiduo Yuan"
+  - "Ze Yuan"
+  - "Sihan Liu"
+  - "Jionghao Wang"
+  - "Liang Heng"
+  - "Zhenyu Zhao"
+  - "Yue Wang"
 ---
 
 # Spatial-UMI-Dream（arXiv:2611.07229）
 
 **Spatial-UMI-Dream**（*Spatial-UMI-Dream: Scaling World Action Models with Metric Geometry for UMI Manipulation*，[arXiv:2611.07229](https://arxiv.org/abs/2611.07229)，[项目页](https://weiduoyuan.com/spatial-umi-dream/)）来自 [具身智能小站 2026-11-06 盘点](../../sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md)，属「交互式世界模型」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.07229v1 作者元数据](https://arxiv.org/abs/2611.07229v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: liteva
 tags: [paper, robot-learning, pku, nyu]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2612.07734"
 code: https://github.com/aitu-tech/LiteVA
 original:
@@ -15,9 +15,21 @@ related:
   - ../methods/action-chunking.md
   - ../methods/vla.md
 summary: "§4 的 ConvNeXt V2 Atto 负责编码视觉，策略将任务 ID、状态和视觉合成条件；从本体条件的可学习源分布开始生成动作块。"
+authors:
+  - "Bo Zhan"
+  - "Junhao Tan"
+  - "Rouru Ruan"
+  - "Heshuai Li"
+  - "Dongxu Zhou"
+  - "Liang Zhang"
+  - "Zhijun Yang"
+  - "Wenhai Hu"
+  - "Weihao Yu"
 ---
 
 # 用于实时工业操作的紧凑任务条件视觉动作策略 / LiteVA: A Compact Task-Conditioned Vision-Action Policy for Real-Time Industrial Manipulation
+
+> 署名核对（2027-01-02）：[arXiv:2612.07734v1 作者元数据](https://arxiv.org/abs/2612.07734v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: seeingtouch
 arxiv: "2612.06044"
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 tags: [paper, tactile, manipulation, open-source, purdue, texas-am]
 project: https://seeingtouch.github.io/
 code: https://github.com/ZhangZhiyuanZhang/SeeingTouch
@@ -17,9 +17,26 @@ sources:
 related:
   - ../methods/robot-visual-perception.md
   - ../tasks/loco-manipulation.md
+authors:
+  - "Zhiyuan Zhang"
+  - "Md Rakibul Islam Prince"
+  - "Katherine Pesetski"
+  - "Davood Soleymanzadeh"
+  - "Bihao Zhang"
+  - "Jiuzhou Lei"
+  - "Yicong Wang"
+  - "Parth Yadav"
+  - "Adyaa Khera"
+  - "Cyrus Chan"
+  - "Beiwen Li"
+  - "Xiao Liang"
+  - "Minghui Zheng"
+  - "Yu She"
 ---
 
 # SeeingTouch：将触觉显示在视野内的接触丰富操作 | SeeingTouch: Grounding Touch in Vision for Contact-Rich Manipulation
+
+> 署名核对（2027-01-02）：[arXiv:2612.06044v1 作者元数据](https://arxiv.org/abs/2612.06044v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 SeeingTouch 把触觉传感器信号转换为统一接触图，并用夹爪上的 RGB LED 显示给摄像头，以视觉策略执行接触丰富操作。

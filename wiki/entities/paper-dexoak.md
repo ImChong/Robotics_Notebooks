@@ -6,7 +6,7 @@ tags:
   - data-collection
   - demonstration
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.26762"
 project: https://fspinola.github.io/dexoak/
 related:
@@ -24,11 +24,17 @@ sources:
   - ../../sources/sites/dexoak.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "DexOAK（arXiv:2610.26762）：DexOAK用手—物交互图保留相对几何，再学习可快速推理的重定向网络；结合动力学修正提升双手操作，并完成真机开环回放，不能只看手姿态相似。"
+authors:
+  - "Federica Spinola"
+  - "Robert Katzschmann"
+  - "Cordelia Schmid"
 ---
 
 # DexOAK（arXiv:2610.26762）
 
 **DexOAK**（*DexOAK: Object-Aware Kinematic Retargeting*，[arXiv:2610.26762](https://arxiv.org/abs/2610.26762)，[项目页](https://fspinola.github.io/dexoak/)）来自 [具身智能小站 2026-10-31 盘点](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)，属「数据采集与示范迁移」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.26762v1 作者元数据](https://arxiv.org/abs/2610.26762v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

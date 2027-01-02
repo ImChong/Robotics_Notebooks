@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-03
+updated: 2027-01-02
 arxiv: "2610.41377"
 code: https://github.com/allenai/molmospaces
 related:
@@ -22,11 +22,20 @@ sources:
 summary: "MolmoSpaces-CommonSense（arXiv:2610.41377）：MolmoSpaces-CommonSense 将遮挡、容纳、支撑和抓取部位等常识纳入操作基准，暴露通用策略在杂乱环境中的弱点，适合补充纯动作执行评测。"
 original:
   - ../../sources/papers/next500-20261212-rank-283.md
+authors:
+  - "Arjun Guru"
+  - "Max Argus"
+  - "Jae Sung Park"
+  - "Jiafei Duan"
+  - "Ali Farhadi"
+  - "Ranjay Krishna"
 ---
 
 # MolmoSpaces-CommonSense（arXiv:2610.41377）
 
 **MolmoSpaces-CommonSense**（*MolmoSpaces-CommonSense: Evaluating Commonsense in Robotic Manipulation Policies*，[arXiv:2610.41377](https://arxiv.org/abs/2610.41377)，[代码](https://github.com/allenai/molmospaces)）来自 [具身智能小站 2026-11-03 盘点](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)，属「评测、数据与基准」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.41377v1 作者元数据](https://arxiv.org/abs/2610.41377v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

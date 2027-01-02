@@ -9,7 +9,7 @@ tags:
   - streaming
   - manipulation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.15585"
 project: https://renshaojie233.github.io/StreamingWAM/
 code: https://github.com/renshaojie233/StreamingWAM
@@ -27,11 +27,21 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "StreamingWAM（arXiv:2610.15585）：把整块生成改为滚动动作缓冲 + 阶梯式分块噪声 + 历史条件，新观察到达后持续细化未来动作，同时压低响应延迟与跨块顿挫。"
 original: ../../sources/papers/inbound200-20261212-280-paper-streamingwam.md
+authors:
+  - "Shaojie Ren"
+  - "Jingwen Sun"
+  - "Zezhi Liu"
+  - "Hongjin Chen"
+  - "Xin Jin"
+  - "Wei Zou"
+  - "Zhibo Chen"
 ---
 
 # StreamingWAM（arXiv:2610.15585）
 
 **StreamingWAM**（*StreamingWAM: Streaming World Action Modeling via Chunk-Wise Staircase Flow Matching*，[arXiv:2610.15585](https://arxiv.org/abs/2610.15585)，[项目页](https://renshaojie233.github.io/StreamingWAM/)，[代码](https://github.com/renshaojie233/StreamingWAM)）来自 [具身智能小站 2026-10-14 盘点](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)，属「VLA 与动作生成」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.15585v1 作者元数据](https://arxiv.org/abs/2610.15585v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: capturability-footstep-mpc
 tags: [paper, footstep-planning, mpc, humanoid, capturability]
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 arxiv: "2611.10169"
 related:
   - ../tasks/humanoid-locomotion.md
@@ -15,12 +15,20 @@ sources:
 original:
   - ../../sources/papers/capturability-footstep-mpc_arxiv_2611_10169.md
 summary: "可捕获性约束的安全走廊足步规划：几何路线能避障，却可能无法让人形机器人停稳；论文要求相邻走廊切换时保留可捕获的未来状态。"
+authors:
+  - "Athanasios Kyriakopoulos"
+  - "Shubham S. Kumbhar"
+  - "Kunal S. Narkhede"
+  - "Abhijeet M. Kulkarni"
+  - "Ioannis Poulakakis"
 ---
 
 # 可捕获性约束的安全走廊足步规划（Capturability-Aware Footstep Planning in Cluttered Environments: A Recursively Feasible Sequential MPC on Axis-Aligned Safe Corridors）
 
 **机构：** 雅典国家技术大学、加州大学伯克利分校、特拉华大学、Athena 研究中心  
 **论文：** [arXiv:2611.10169](https://arxiv.org/abs/2611.10169)
+
+> 署名核对（2027-01-02）：[arXiv:2611.10169v1 作者元数据](https://arxiv.org/abs/2611.10169v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

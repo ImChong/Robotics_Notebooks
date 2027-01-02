@@ -6,7 +6,7 @@ tags:
   - data-collection
   - evaluation
 status: complete
-updated: 2026-10-30
+updated: 2027-01-02
 arxiv: "2610.38199"
 project: https://lair-research-nyu.github.io/Embodied-at-Sea/
 related:
@@ -22,11 +22,20 @@ sources:
 summary: "Embodied at Sea（arXiv:2610.38199）：研究比较水下操作中的观测设计和策略架构，并报告海域作业案例。"
 original:
   - ../../sources/papers/last500-20261212-rank-252.md
+authors:
+  - "Greta Perez-Haiek"
+  - "Luca Macesanu"
+  - "Kevin Angers"
+  - "Mohammed Imam"
+  - "Timothy Gambin"
+  - "Christopher Clark"
 ---
 
 # Embodied at Sea（arXiv:2610.38199）
 
 **Embodied at Sea**（*Embodied at Sea: Imitation Learning for Multi-Task Underwater Manipulation*，[arXiv:2610.38199](https://arxiv.org/abs/2610.38199)，[项目页](https://lair-research-nyu.github.io/Embodied-at-Sea/)）来自 [具身智能小站 2026-10-30 盘点](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)，属「示范数据与评测」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.38199v1 作者元数据](https://arxiv.org/abs/2610.38199v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

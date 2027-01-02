@@ -3,7 +3,7 @@ type: entity
 project_id: revise
 tags: [paper, robot-learning, agibot, sjtu, nju, buaa]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2612.01887"
 project: https://ursulalujun.github.io/ReViSE-Homepage/
 code: https://github.com/ursulalujun/ReViSE
@@ -17,9 +17,26 @@ related:
   - ../methods/dagger.md
   - ../methods/vla.md
 summary: "§3–4 用失败片段的关键帧生成物体定位、接近区域和动作相关的纠错问答，过滤质量并给因目标错误却完成其他操作的轨迹重标指令。"
+authors:
+  - "Xiaoya Lu"
+  - "Zhichao Wu"
+  - "Sukai Wang"
+  - "Zeren Chen"
+  - "Wenyuan Xie"
+  - "Feng Han"
+  - "Runkun Ju"
+  - "Xiaowei Cai"
+  - "Chiming Liu"
+  - "Lu Sheng"
+  - "Wei Shan"
+  - "Maoqing Yao"
+  - "Jing Shao"
+  - "Guanghui Ren"
 ---
 
 # 从专家干预转向纠错视觉监督的迭代策略改进 / ReViSE: From Expert Intervention to Corrective Visual Supervision for Iterative Policy Improvement
+
+> 署名核对（2027-01-02）：[arXiv:2612.01887v1 作者元数据](https://arxiv.org/abs/2612.01887v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

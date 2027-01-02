@@ -6,7 +6,7 @@ tags:
   - differentiable-simulation
   - locomotion
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2508.04696"
 related:
   - ../comparisons/sim2real-four-routes-identifiability.md
@@ -19,11 +19,18 @@ sources:
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 summary: "用可微仿真梯度替代纯采样优化，在高维参数空间做精确 locomotion SysID。"
+authors:
+  - "Vyacheslav Kovalev"
+  - "Ekaterina Chaikovskaia"
+  - "Egor Davydenko"
+  - "Roman Gorbachev"
 ---
 
 # Achieving precise and reliable locomotion with differentiable simulation-based system identification
 
 **Achieving precise and reliable locomotion with differentiable simulation-based system identification**（[arXiv:2508.04696](https://arxiv.org/abs/2508.04696)）收录于 [自由度FreeDof · Sim2Real 四条路线梳理](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md) 参考文献 **[07/44]**，归类 **系统辨识**。
+
+> 署名核对（2027-01-02）：[arXiv:2508.04696v1 作者元数据](https://arxiv.org/abs/2508.04696v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: lumine2-2612-02332
 tags: [paper, game-agent, visual-policy, imitation-learning, inference, memory, ntu, nus, sjtu, eth]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2612.02332"
 summary: "Lumine 2 只用屏幕和键鼠持续操作游戏；用 SASH 管理近期动作与稀疏推理历史，并在作者指定条件下完成部分 AAA 主线。"
 original: ../../sources/papers/lumine2-arxiv-2612-02332.md
@@ -21,6 +21,24 @@ institutions:
   - eth
   - university-of-bristol
   - singapore-management-university
+authors:
+  - "Weihao Tan"
+  - "Zhiyuan Hu"
+  - "Bairen Yi"
+  - "Longtao Zheng"
+  - "Yuze Ma"
+  - "Wentao Zhang"
+  - "Liyuan Tan"
+  - "Rundong Wang"
+  - "Huihui Li"
+  - "Qi Xiong"
+  - "Rui Huang"
+  - "Hongnan Ma"
+  - "Siyuan Li"
+  - "Xinrun Wang"
+  - "Bo An"
+  - "Mengyue Yang"
+  - "Yingtian Zou"
 ---
 
 # Lumine 2：能完成长篇 AAA 游戏主线的开放通用智能体
@@ -28,6 +46,8 @@ institutions:
 **英文原题：** Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games
 
 Weihao Tan 等，2026-12-01。[论文全文 v1](https://arxiv.org/html/2612.02332v1) · [项目主页](https://lumine2-ai.org/) · [官方代码](https://github.com/LumineResearch/Lumine2)。
+
+> 署名核对（2027-01-02）：[arXiv:2612.02332v1 作者元数据](https://arxiv.org/abs/2612.02332v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

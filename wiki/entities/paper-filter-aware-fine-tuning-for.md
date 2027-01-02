@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, locomotion, nvidia]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2610.02341"
 related:
   - ../tasks/locomotion.md
@@ -13,11 +13,18 @@ sources:
 summary: "CoFiT在安全过滤器启用状态下微调跟踪策略，并输入约束信息和干预历史，使策略主动减少 过滤器修正"
 original:
   - ../../sources/papers/last500-20261212-rank-279.md
+authors:
+  - "Pranit Mohnot"
+  - "Christian Helten"
+  - "Daniele Gammelli"
+  - "Marco Pavone"
 ---
 
 # 面向安全人形全身跟踪的过滤器感知微调
 
 **Filter-Aware Fine-Tuning for Safe Humanoid Whole-Body Tracking**（[arXiv:2610.02341](https://arxiv.org/abs/2610.02341)）聚焦一个机器人学习/控制缺口：运行时安全过滤器会修改动作并改变状态分布，与原跟踪策略形成动力学、目标和信息 不匹配。文章列出的机构：斯坦福大学、慕尼黑工业大学、意大利人工智能研究院、NVIDIA。
+
+> 署名核对（2027-01-02）：[arXiv:2610.02341v1 作者元数据](https://arxiv.org/abs/2610.02341v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

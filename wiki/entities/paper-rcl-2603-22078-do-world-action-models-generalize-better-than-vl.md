@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2603.22078"
 venue: "2026"
 code: "https://github.com/Robot-Robustness/RoboTwin2.0-Plus"
@@ -19,11 +19,28 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Zhanguang Zhang"
+  - "Zhiyuan Li"
+  - "Behnam Rahmati"
+  - "Rui Heng Yang"
+  - "Yintao Ma"
+  - "Amir Rasouli"
+  - "Sajjad Pakdamansavoji"
+  - "Yangzheng Wu"
+  - "Lingfeng Zhang"
+  - "Tongtong Cao"
+  - "Feng Wen"
+  - "Xinyu Wang"
+  - "Xingyue Quan"
+  - "Yingxue Zhang"
 ---
 
 # Do World Action Models Generalize Better than VLAs? A Robustness Study
 
 **Do World Action Models Generalize Better than VLAs? A Robustness Study** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 012/564** 篇，分组 **Benchmarks & simulators**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2603.22078v5 作者元数据](https://arxiv.org/abs/2603.22078v5)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

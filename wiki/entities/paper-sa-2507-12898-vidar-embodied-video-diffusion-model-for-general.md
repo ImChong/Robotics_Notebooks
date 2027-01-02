@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2507.12898"
 venue: "arXiv 2025"
 summary: "Embodied video diffusion model for generalist manipulation."
@@ -18,11 +18,22 @@ sources:
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
 original: ../../sources/papers/sun_awesome_wm_2507_12898_vidar-embodied-video-diffusion-model-for.md
+authors:
+  - "Yao Feng"
+  - "Hengkai Tan"
+  - "Xinyi Mao"
+  - "Chendong Xiang"
+  - "Guodong Liu"
+  - "Shuhe Huang"
+  - "Hang Su"
+  - "Jun Zhu"
 ---
 
 # Vidar: Embodied Video Diffusion Manipulation（arXiv:2507.12898）
 
 **Vidar: Embodied Video Diffusion Model for Generalist Manipulation** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 338/571** 篇，分组 **812 Manipulation**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2507.12898v4 作者元数据](https://arxiv.org/abs/2507.12898v4)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

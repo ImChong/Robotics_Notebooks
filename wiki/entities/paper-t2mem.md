@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, vla, nvidia, stanford]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2609.36720"
 related:
   - ../tasks/manipulation.md
@@ -13,11 +13,21 @@ sources:
 summary: "T²Mem 不增加独立 Memory Model，也不要求额外 Memory Annotation，而是直接让预训练 VLA 自己在 Test Time 学习记忆。历史 observation 通过在线 self-supervised update 被写入一组 compact fast weights，之后 VLA 不需要每一步重新处理全部历史，而是从 fa"
 original:
   - ../../sources/papers/last500-20261212-rank-633.md
+authors:
+  - "Yize Liu"
+  - "Huang Huang"
+  - "Yining Hong"
+  - "Zijian Du"
+  - "Zhi Cao"
+  - "Li Fei-Fei"
+  - "Jiajun Wu"
 ---
 
 # T²Mem：面向机器人的测试时记忆学习
 
 **T²Mem: Learning Test-Time Memory for Robotics**（[arXiv:2609.36720](https://arxiv.org/abs/2609.36720)）聚焦一个机器人学习/控制缺口：很多长程 Manipulation 是部分可观测的。例如机器人几分钟前看见某个物体被放进抽屉， 现在当前相机画面已经没有这条信息；仅扩大 observation-history window 会不断增加 Transformer 的上下文 长度和推理开销，而且保存“所有历史”并不等于保存“未来真正需要的信息”。文章列出的机构：Stanford University、NVIDIA、University of Michigan。
+
+> 署名核对（2027-01-02）：[arXiv:2609.36720v1 作者元数据](https://arxiv.org/abs/2609.36720v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

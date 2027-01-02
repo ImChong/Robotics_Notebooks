@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-05
+updated: 2027-01-02
 arxiv: "2611.04755"
 project: https://imed-challenge.github.io/
 code: https://github.com/surgical-vision/imed
@@ -26,11 +26,24 @@ sources:
 summary: "iMED（arXiv:2611.04755）：用同步双内镜数据评估跨视角几何泛化，避免把沿单一路径的图像插值当成三维理解；覆盖不同组织与运动条件，适合手术视觉评测。"
 original:
   - ../../sources/papers/next500-20261212-rank-262.md
+authors:
+  - "Sierra Bonilla"
+  - "Fengyi Jiang"
+  - "Chinedu Nwoye"
+  - "Jingpei Lu"
+  - "Kailey Reardon"
+  - "Humphrey W. Chow"
+  - "Francisco Vasconcelos"
+  - "Sophia Bano"
+  - "Adam Schmidt"
+  - "Omid Mohareri"
 ---
 
 # iMED（arXiv:2611.04755）
 
 **iMED**（*iMED: A Multi-Endoscope Dataset for Surgical 3D Perception*，[arXiv:2611.04755](https://arxiv.org/abs/2611.04755)，[项目页](https://imed-challenge.github.io/)，[代码](https://github.com/surgical-vision/imed)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「评测、数据与基准」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.04755v1 作者元数据](https://arxiv.org/abs/2611.04755v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

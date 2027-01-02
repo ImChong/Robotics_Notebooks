@@ -8,7 +8,7 @@ tags:
   - latent-planning
   - decision-alignment
 status: complete
-updated: 2026-11-13
+updated: 2027-01-02
 arxiv: "2609.24749"
 project: https://nebulis-lab.com/D-JEPA/
 code: https://github.com/NEBULIS-Lab/D-JEPA
@@ -25,11 +25,22 @@ sources:
   - ../../sources/sites/d-jepa-decision-aligned-latent-world-model.md
   - ../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md
 summary: "D-JEPA（arXiv:2609.24749）：用实际执行结果学习候选未来之间的关系，修正潜在距离与任务成败不一致的问题，让世界模型选对能成功的动作。"
+authors:
+  - "Shuaijun Liu"
+  - "Chengyu Wu"
+  - "Qifu Wen"
+  - "Feiyang You"
+  - "Chenglong Zhang"
+  - "Shuyang Hao"
+  - "Xi Lin"
+  - "Ningxin Su"
 ---
 
 # D-JEPA（arXiv:2609.24749）
 
 **D-JEPA**（*D-JEPA: A Decision-Aligned Latent World Model*，[arXiv:2609.24749](https://arxiv.org/abs/2609.24749)，[项目页](https://nebulis-lab.com/D-JEPA/)，[代码](https://github.com/NEBULIS-Lab/D-JEPA)）由HKUST(GZ)、Boston University、上海交大作者提出；已通读arXiv v1和官方实现，原盘点作为发现线索保留。
+
+> 署名核对（2027-01-02）：[arXiv:2609.24749v2 作者元数据](https://arxiv.org/abs/2609.24749v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

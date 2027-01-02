@@ -9,7 +9,7 @@ tags:
   - audio
   - evaluation
 status: complete
-updated: 2026-11-06
+updated: 2027-01-02
 related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
   - ./paper-daily-omni.md
@@ -21,11 +21,23 @@ sources:
 summary: "MMAU 是覆盖语音、音乐和环境声音的音频理解与推理选择题基准；需区分数据版本与 test/test-mini。"
 original:
   - ../../sources/papers/next500-20261212-rank-281.md
+authors:
+  - "S Sakshi"
+  - "Utkarsh Tyagi"
+  - "Sonal Kumar"
+  - "Ashish Seth"
+  - "Ramaneswaran Selvakumar"
+  - "Oriol Nieto"
+  - "Ramani Duraiswami"
+  - "Sreyan Ghosh"
+  - "Dinesh Manocha"
 ---
 
 # MMAU：音频理解与推理基准
 
 MMAU 使用音频与选择题评估音频语言模型的感知、知识提取和推理，不直接测试机器人动作。
+
+> 署名核对（2027-01-02）：[arXiv:2410.19168v1 作者元数据](https://arxiv.org/abs/2410.19168v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

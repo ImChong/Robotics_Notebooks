@@ -6,7 +6,7 @@ tags:
   - policy-learning
   - vla
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.39212"
 project: https://niejunnan25.github.io/Event2Reward/
 code: https://github.com/niejunnan25/Event2Reward
@@ -25,11 +25,31 @@ sources:
   - ../../sources/sites/event2reward.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 summary: "Event2Reward（arXiv:2610.39212）：机器人探索时会停滞甚至倒退，把示范时间当作进度容易奖励错误动作。"
+authors:
+  - "Junnan Nie"
+  - "Zitian Fan"
+  - "Jiachen Zhang"
+  - "Junyi Lao"
+  - "Likui Zhang"
+  - "Chenghao Liu"
+  - "Xiaoyang Lu"
+  - "Yunbo Wang"
+  - "Yixue Zhang"
+  - "Linbo Zhai"
+  - "Jiayi Li"
+  - "Mengzhe Wang"
+  - "Xichang Wu"
+  - "Bin Wang"
+  - "Chang Liu"
+  - "Tianle Zhang"
+  - "Songfang Huang"
 ---
 
 # Event2Reward（arXiv:2610.39212）
 
 **Event2Reward**（*Event2Reward: Learning Robotic Rewards from Progress Relations*，[arXiv:2610.39212](https://arxiv.org/abs/2610.39212)，[项目页](https://niejunnan25.github.io/Event2Reward/)，[代码](https://github.com/niejunnan25/Event2Reward)）来自 [具身智能小站 2026-10-30 盘点](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)，属「奖励学习与 VLA 策略」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.39212v1 作者元数据](https://arxiv.org/abs/2610.39212v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

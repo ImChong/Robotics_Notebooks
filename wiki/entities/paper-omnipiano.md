@@ -6,7 +6,7 @@ tags:
   - humanoid
   - dexterous
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2611.00243"
 project: https://sail-research-lab.github.io/omnipiano/
 code: https://github.com/SAIL-Research-Lab/omnipiano
@@ -24,11 +24,24 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "OmniPiano（arXiv:2611.00243）：OmniPiano 在同一任务族中覆盖多手协作、扰动和安全约束，适合比较强化学习方法。"
 original: ../../sources/papers/health-next500-448-omnipiano.md
+authors:
+  - "Fan Xu"
+  - "Fan Yang"
+  - "Yifan Xu"
+  - "Ruiyuan Zhang"
+  - "Yimou Wu"
+  - "Nuo Yi"
+  - "Muning Wen"
+  - "Guang Chen"
+  - "Costas Spanos"
+  - "Shangding Gu"
 ---
 
 # OmniPiano（arXiv:2611.00243）
 
 **OmniPiano**（*OmniPiano: Diverse Dexterous Piano-Playing Challenges for Standard, Robust, Safe, and Multi-Agent RL*，[arXiv:2611.00243](https://arxiv.org/abs/2611.00243)，[项目页](https://sail-research-lab.github.io/omnipiano/)，[代码](https://github.com/SAIL-Research-Lab/omnipiano)）来自 [具身智能小站 2026-11-03 盘点](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)，属「人形与灵巧控制」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.00243v1 作者元数据](https://arxiv.org/abs/2611.00243v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

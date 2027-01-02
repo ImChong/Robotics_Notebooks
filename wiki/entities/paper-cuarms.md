@@ -6,7 +6,7 @@ tags:
   - control
   - planning
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.36250"
 project: https://cuarms.github.io/
 related:
@@ -23,11 +23,19 @@ sources:
   - ../../sources/sites/cuarms.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "cuArms（arXiv:2610.36250）：复用单臂多模式路线图，以延迟冲突搜索处理多臂碰撞与死锁，再联合任务分配和调度。"
+authors:
+  - "Philip Huang"
+  - "Fabio Ramos"
+  - "Jiaoyang Li"
+  - "Caelan Garrett"
+  - "Lars Johannsmeier"
 ---
 
 # cuArms（arXiv:2610.36250）
 
 **cuArms**（*cuArms: GPU-Accelerated Conflict-Based Planning for Multi-Arm Manipulation*，[arXiv:2610.36250](https://arxiv.org/abs/2610.36250)，[项目页](https://cuarms.github.io/)）来自 [具身智能小站 2026-10-28 盘点](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)，属「控制、规划与系统」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.36250v1 作者元数据](https://arxiv.org/abs/2610.36250v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

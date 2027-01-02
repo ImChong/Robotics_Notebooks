@@ -3,7 +3,7 @@ type: entity
 project_id: dynamicalnodes
 tags: [paper, ros2, control, software-framework, prototyping]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.07565"
 code: "https://github.com/nehalsinghmangat/dynamicalnodes"
 summary: "dynamicalnodes（arXiv:2611.07565）：把控制器、被控对象、观测器等模块写成离散时间 (f, h) 函数对，先在 Python 循环里组合仿真，再由 ROSNode 自动生成 rclpy 文件，得到与框图一一对应的 ROS 2 节点图；仅用单变量巡航控制演示，无定量评测与真机实验。"
@@ -17,11 +17,17 @@ related:
   - ../methods/pid-control.md
   - ../methods/model-predictive-control.md
   - ../concepts/sim2real.md
+authors:
+  - "Nehal Singh Mangat"
+  - "Humberto Ramos"
+  - "Floris van Breugel"
 ---
 
 # dynamicalnodes（arXiv:2611.07565）
 
 **dynamicalnodes**（*dynamicalnodes: Block Diagrams to ROS2 Graphs*，[arXiv:2611.07565](https://arxiv.org/abs/2611.07565)，v1 2026-11-05，eess.SY）由内华达大学里诺分校的 Nehal Singh Mangat、Floris van Breugel 与佛罗里达大学的 Humberto Ramos 提出。它是一个控制与估计算法的 ROS 2 原型框架，不是学习或强化学习方法。收录自「具身智能小站」2026-11-09 更新（扫读类条目）。原文归档：[dynamicalnodes_arxiv_2611_07565](../../sources/papers/dynamicalnodes_arxiv_2611_07565.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2611.07565v1 作者元数据](https://arxiv.org/abs/2611.07565v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

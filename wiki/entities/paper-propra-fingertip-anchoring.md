@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, tactile, imitation-learning]
 status: complete
-updated: 2026-09-26
+updated: 2027-01-02
 arxiv: "2609.29822"
 related:
   - ../overview/embodied-research-12-papers-technology-map.md
@@ -14,11 +14,23 @@ sources:
 summary: "PROPRA（arXiv:2609.29822）：本体+动作片段分别锚定接近与触觉；四项真机任务检验预训练；非每项都优于图像锚定。"
 original:
   - ../../sources/papers/next500-20261212-rank-325.md
+authors:
+  - "Tomohiro Motoda"
+  - "Masaki Murooka"
+  - "Keisuke Shirai"
+  - "Hanbit Oh"
+  - "Ryoichi Nakajo"
+  - "Shotaro Miwa"
+  - "Roman Mykhailyshyn"
+  - "Hugo Duarte"
+  - "Yukiyasu Domae"
 ---
 
 # Self-Supervised Anchoring of Fingertip Sensing to Proprioception and Proactive Actions for Robot Imitation Learning
 
 **Self-Supervised Anchoring of Fingertip Sensing to Proprioception and Proactive Actions for Robot Imitation Learning**（*Self-Supervised Anchoring of Fingertip Sensing to Proprioception and Proactive Actions for Robot Imitation Learning*，[arXiv:2609.29822](https://arxiv.org/abs/2609.29822)，[项目页](https://tomohiromotoda.github.io/nia.propra/)）收录自 [具身智能小站 12 篇清单](../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.29822v1 作者元数据](https://arxiv.org/abs/2609.29822v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

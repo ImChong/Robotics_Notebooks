@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, locomotion, gait-analysis]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2602.21666"
 summary: "GDAF 提出一个与控制器无关、面向生物力学的评估框架，把\"人形机器人走路像不像人\"拆成波形相似度 + 双侧对称性 + 能量学行为三类指标，在 0.5–1.85 m/s 共 28 个速度档对一个 SOTA RL 人形控制器进行扫描，量化结论是：视觉上像人，生物力学上仍系统性偏离。"
 original: ../../sources/papers/humanoid_pnb_biomechanical-comparisons-reveal-divergence-of-h.md
@@ -14,11 +14,18 @@ related:
   - ../concepts/gait-generation.md
   - ../concepts/reward-design.md
   - ../concepts/sim2real.md
+authors:
+  - "Luying Feng"
+  - "Yaochu Jin"
+  - "Hanze Hu"
+  - "Wei Chen"
 ---
 
 # Biomechanical Comparisons Reveal Divergence of Human and Humanoid Gaits
 
 **Biomechanical Comparisons Reveal Divergence of Human and Humanoid Gaits** 是 Luying Feng、Yaochu Jin、Hanze Hu、Wei Chen 的 arXiv 论文（2602.21666v1，2026-02-25），收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：05_Locomotion）。本页基于 arXiv PDF 全文（正文 §I–V、参考文献与附录 A–B）整理；深读笔记页未作为依据核对。
+
+> 署名核对（2027-01-02）：[arXiv:2602.21666v1 作者元数据](https://arxiv.org/abs/2602.21666v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -8,7 +8,7 @@ tags:
   - aerial-manipulation
   - soft-robotics
 status: complete
-updated: 2026-10-14
+updated: 2027-01-02
 arxiv: "2610.15308"
 code: https://github.com/elhussieny/quad-soft-continuum
 related:
@@ -22,11 +22,15 @@ sources:
   - ../../sources/repos/quadrotor_tendon_soft_continuum_arm_mujoco.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "四旋翼软连续体臂 MuJoCo 框架（arXiv:2610.15308）：把腱驱动连续体臂近似为柔性铰链连接的分段刚体链，与四旋翼控制联合仿真。"
+authors:
+  - "Haitham El-Hussieny"
 ---
 
 # 四旋翼软连续体臂 MuJoCo 框架（arXiv:2610.15308）
 
 **四旋翼软连续体臂 MuJoCo 框架**（*An Open MuJoCo Simulation Framework for a Quadrotor Carrying a Tendon-Driven Soft Continuum Arm*，[arXiv:2610.15308](https://arxiv.org/abs/2610.15308)，[代码](https://github.com/elhussieny/quad-soft-continuum)）来自 [具身智能小站 2026-10-14 盘点](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)，属「导航、足式与规划」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.15308v1 作者元数据](https://arxiv.org/abs/2610.15308v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

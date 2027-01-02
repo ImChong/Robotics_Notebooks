@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2611.01190"
 project: https://clothdojo.github.io/
 code: https://github.com/clothdojo/clothdojo.github.io
@@ -26,11 +26,19 @@ sources:
   - ../../sources/sites/clothdojo.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "ClothDojo（arXiv:2611.01190）：官方仓库提供衣物展平与折叠的仿真基准、固定初态和统一成功判据，并支持生成轨迹与随机化图像数据；本次未能读取论文全文，暂不转述性能数字。"
+authors:
+  - "Zilong Huang"
+  - "Zipeng Ye"
+  - "Caicheng Wang"
+  - "Yuchen Xie"
+  - "Jiaxiang Luo"
 ---
 
 # ClothDojo（arXiv:2611.01190）
 
 **ClothDojo**（*ClothDojo: Learned Data Generation and Benchmarking for Bimanual Garment Flattening and Folding*，[arXiv:2611.01190](https://arxiv.org/abs/2611.01190)，[项目页](https://clothdojo.github.io/)，[代码](https://github.com/clothdojo/clothdojo.github.io)）来自 [具身智能小站 2026-11-03 盘点](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)，属「评测、数据与基准」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.01190v1 作者元数据](https://arxiv.org/abs/2611.01190v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

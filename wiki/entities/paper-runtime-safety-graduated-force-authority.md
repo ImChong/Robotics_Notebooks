@@ -3,7 +3,7 @@ type: entity
 project_id: runtime-safety-graduated-force-authority
 tags: [paper, humanoid, safety, emergency-stop, runtime-monitoring, whole-body-control]
 status: complete
-updated: 2026-11-16
+updated: 2027-01-02
 arxiv: "2611.15928"
 related:
   - ../tasks/humanoid-locomotion.md
@@ -14,12 +14,21 @@ sources:
 original:
   - ../../sources/papers/runtime_safety_graduated_force_authority_arxiv_2611_15928.md
 summary: "H1-2 实机经验显示：独立安全层的关节限位或急停会关闭平衡控制而造成摔倒；MJPC 推扰 15/15 次触发人为急停，ALMI 恢复 14/15 次；论文提出尚未实现的分级力权限构想。"
+authors:
+  - "Max Conway"
+  - "Yutong Zhang"
+  - "Allen Devaraj"
+  - "William Xie"
+  - "Alessandro Roncone"
+  - "Nikolaus Correll"
 ---
 
 # 全尺寸人形运行时安全与紧急停止：分级力权限的部署教训（Runtime Safety and Emergency Stops on a Full-Size Humanoid: Deployment Lessons and a Case for Graduated Force Authority）
 
 **机构：** 科罗拉多大学博尔德分校（University of Colorado Boulder）、圣母大学（University of Notre Dame）  
 **论文：** [arXiv:2611.15928](https://arxiv.org/abs/2611.15928)
+
+> 署名核对（2027-01-02）：[arXiv:2611.15928v2 作者元数据](https://arxiv.org/abs/2611.15928v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

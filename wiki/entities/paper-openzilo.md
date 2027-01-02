@@ -6,7 +6,7 @@ tags:
   - tactile
   - dexterous
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2611.03410"
 project: https://openzilo.com/
 code: https://github.com/ziloai/openzilo
@@ -23,11 +23,24 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "OpenZilo（arXiv:2611.03410）：把语音、惯性手势与生理传感接到分层机器人接口，区分识别准确与任务完成；实验覆盖指令和完整任务，生理事件环节使用模拟通知。"
 original: ../../sources/papers/health-next500-455-openzilo.md
+authors:
+  - "Qianggang Ding"
+  - "Xingyao Wang"
+  - "Rui Feng"
+  - "Chi Qin"
+  - "Weijian Lin"
+  - "Lizhi Ding"
+  - "Jiankai Tang"
+  - "Yuntao Wang"
+  - "Xiangke Liu"
+  - "Bang Liu"
 ---
 
 # OpenZilo（arXiv:2611.03410）
 
 **OpenZilo**（*OpenZilo: An Open Smart-Ring Platform for Human-Centric Sensing and Interaction with Robots*，[arXiv:2611.03410](https://arxiv.org/abs/2611.03410)，[项目页](https://openzilo.com/)，[代码](https://github.com/ziloai/openzilo)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「触觉与灵巧操作」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.03410v1 作者元数据](https://arxiv.org/abs/2611.03410v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

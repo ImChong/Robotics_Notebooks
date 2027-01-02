@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2512.04441"
 venue: "2025"
 summary: "MindDrive couples action-conditioned BEV scene prediction with anchor refinement and a VLM trajectory scorer. Its main contribution is the connection between future-aware candidate generation and selection. NAVSIM scores"
@@ -18,11 +18,25 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Bin Sun"
+  - "Yaoguang Cao"
+  - "Yan Wang"
+  - "Rui Wang"
+  - "Jiachen Shang"
+  - "Xiejie Feng"
+  - "Jiayi Lu"
+  - "Jia Shi"
+  - "Shichun Yang"
+  - "Xiaoyu Yan"
+  - "Ziying Song"
 ---
 
 # MindDrive
 
 **MindDrive: An All-in-One Framework Bridging World Models and Vision-Language Model for End-to-End Autonomous Driving** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 428/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2512.04441v2 作者元数据](https://arxiv.org/abs/2512.04441v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

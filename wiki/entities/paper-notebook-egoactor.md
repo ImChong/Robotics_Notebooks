@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2602.04515"
 summary: "EgoActor 把\"高层语言指令 → 低层人形动作\"的落地过程统一成一个 VLM：仅用第一视角 RGB 与指令，就能同时输出移动 / 头部姿态 / 操作 / 人机交互这四类动作原语，亚秒级推理，4B / 8B 双尺寸，覆盖仿真与真机环境。"
 original: ../../sources/papers/humanoid_pnb_egoactor.md
@@ -13,11 +13,20 @@ related:
   - ../overview/humanoid-paper-notebooks-index.md
   - ../methods/vla.md
   - ../concepts/lora.md
+authors:
+  - "Yu Bai"
+  - "MingMing Yu"
+  - "Chaojie Li"
+  - "Ziyi Bai"
+  - "Xinlong Wang"
+  - "Börje F. Karlsson"
 ---
 
 # EgoActor
 
 **EgoActor: Grounding Task Planning into Spatial-aware Egocentric Actions for Humanoid Robots via Visual-Language Models**（arXiv:2602.04515，北京智源人工智能研究院 BAAI）收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：08_Navigation）。论文提出 **EgoActing** 任务与 **EgoActor** 模型：以 Qwen3-VL 为底座，用 LoRA 微调成一个能直接输出人形机器人低层动作文本的 VLM。
+
+> 署名核对（2027-01-02）：[arXiv:2602.04515v1 作者元数据](https://arxiv.org/abs/2602.04515v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -8,7 +8,7 @@ tags:
   - human-in-the-loop
   - dagger
 status: complete
-updated: 2026-10-14
+updated: 2027-01-02
 arxiv: "2610.05882"
 project: https://mulligan.page/
 code: https://github.com/ankile/mulligan
@@ -26,11 +26,21 @@ sources:
 summary: "Mulligan（arXiv:2610.05882）：先评测再采集：优先重试失败起点、补足未探索状态，策略用成功人类片段训练、价值函数利用全部交互。"
 original:
   - ../../sources/papers/next500-20261212-rank-287.md
+authors:
+  - "Lars Ankile"
+  - "Perry Dong"
+  - "Rohan Bhowmik"
+  - "Aneesh Muppidi"
+  - "David D. Yuan"
+  - "Shuran Song"
+  - "Chelsea Finn"
 ---
 
 # Mulligan（arXiv:2610.05882）
 
 **Mulligan**（*Mulligan: Performance-Guided Data Collection for Efficient On-Robot Learning*，[arXiv:2610.05882](https://arxiv.org/abs/2610.05882)，[项目页](https://mulligan.page/)，[代码](https://github.com/ankile/mulligan)）来自 [具身智能小站 2026-10-13 盘点](../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md)，属「强化学习与数据采集」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.05882v1 作者元数据](https://arxiv.org/abs/2610.05882v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-real2sim2real, sun254667-r2s2r]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2605.13591"
 venue: "arXiv 2026"
 summary: "Explicitly reconstructs dynamic driving scenes as temporally continuous Gaussian primitives, supports instance-level editing, and simulates realistic object-object and object-environment interactions"
@@ -20,11 +20,18 @@ sources:
   - ../../sources/repos/discoverse-real2sim.md
   - ../../sources/repos/paper_sa_2605_13591_real2sim_a_physics_driven_and_editable_gaussian.md
 original: ../../sources/papers/sun_awesome_r2s2r_2605_13591_real2sim-a-physics-driven-and-editable-g.md
+authors:
+  - "Kaicong Huang"
+  - "Talha Azfar"
+  - "Weisong Shi"
+  - "Ruimin Ke"
 ---
 
 # Real2Sim
 
 **Real2Sim: A Physics-driven and Editable Gaussian Splatting Framework for Autonomous Driving Scenes** 收录于 [Awesome-Real2Sim2Real](https://github.com/sun254667/Awesome-Real2Sim2Real) **第 033/063** 篇，分组 **32 Real2Sim for Manipulation & Interaction**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2605.13591v1 作者元数据](https://arxiv.org/abs/2605.13591v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

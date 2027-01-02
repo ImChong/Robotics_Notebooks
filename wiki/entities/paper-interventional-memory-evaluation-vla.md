@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-01
+updated: 2027-01-02
 arxiv: "2610.23372"
 project: https://anonymous.4open.science/r/IMEP-ChainBench-DC83/
 related:
@@ -22,11 +22,20 @@ sources:
 summary: "Interventional Memory Evaluation VLA（arXiv:2610.23372）：IMEP在检索接口替换事实、保留事实或施加微小数值扰动，分开判断决策与执行；ChainBench补充历史依赖任务，强调用事实特异性证据验证记忆作用。"
 original:
   - ../../sources/papers/last500-20261212-rank-362.md
+authors:
+  - "Keyuan Luo"
+  - "Yi Xie"
+  - "Wanyun Ling"
+  - "Yuanzhe Li"
+  - "Ziyue Li"
+  - "Zhuoqi Zeng"
 ---
 
 # Interventional Memory Evaluation VLA（arXiv:2610.23372）
 
 **Interventional Memory Evaluation VLA**（*Beyond Success Rate: Interventional Evaluation of Memory in Vision–Language–Action Systems*，[arXiv:2610.23372](https://arxiv.org/abs/2610.23372)，[项目页](https://anonymous.4open.science/r/IMEP-ChainBench-DC83/)）来自 [具身智能小站 2026-11-01 盘点](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)，属「评测与基准」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.23372v1 作者元数据](https://arxiv.org/abs/2610.23372v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

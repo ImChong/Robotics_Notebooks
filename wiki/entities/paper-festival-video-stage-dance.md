@@ -3,7 +3,7 @@ type: entity
 project_id: festival-video-stage-dance
 tags: [paper, humanoid, dance, sim2real, motion-tracking]
 status: complete
-updated: 2026-11-16
+updated: 2027-01-02
 arxiv: "2611.11127"
 related:
   - ../concepts/motion-retargeting.md
@@ -15,12 +15,16 @@ sources:
 original:
   - ../../sources/papers/festival-video-stage-dance_arxiv_2611_11127.md
 summary: "节庆视频到人形机器人长时舞台表演的 Sim2Real 阶梯：仿真能跟踪动作不等于实机能连续演出；部署的 ONNX 元数据、估计器漂移和控制器增益切换同样关键。"
+authors:
+  - "Hesham Shehata"
 ---
 
 # 节庆视频到人形机器人长时舞台表演的 Sim2Real 阶梯（From Festival Video to the Stage: A Sim-to-Real Ladder for Long-Horizon Expressive Whole-Body Dance on a Commercial Humanoid）
 
 **机构：** Arithmer 株式会社研发部  
 **论文：** [arXiv:2611.11127](https://arxiv.org/abs/2611.11127)
+
+> 署名核对（2027-01-02）：[arXiv:2611.11127v2 作者元数据](https://arxiv.org/abs/2611.11127v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

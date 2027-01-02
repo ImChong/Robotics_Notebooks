@@ -8,7 +8,7 @@ tags:
   - agentic
   - manipulation
 status: complete
-updated: 2026-11-15
+updated: 2027-01-02
 arxiv: "2609.24563"
 project: https://boweili666.github.io/ARSTAG/
 code: https://github.com/boweili666/ARSTAG
@@ -25,11 +25,17 @@ sources:
 summary: "ARSTAG（arXiv:2609.24563）：协调场景重建、专家生成与数据扩增，把单张图像和任务指令转成仿真训练示范。"
 original:
   - ../../sources/papers/arstag_arxiv_2609_24563.md
+authors:
+  - "Bowei Li"
+  - "Yuner Zhang"
+  - "Changliu Liu"
 ---
 
 # ARSTAG（arXiv:2609.24563）
 
 **ARSTAG**（*ARSTAG: An Agentic Real2Sim2Real System for Task-Specific Robot Data Generation*，[arXiv:2609.24563](https://arxiv.org/abs/2609.24563)，[项目页](https://boweili666.github.io/ARSTAG/)，[代码](https://github.com/boweili666/ARSTAG)）来自 [具身智能小站 2026-10-18 盘点](../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md)，属「数据生成与示范」组。
+
+> 署名核对（2027-01-02）：[arXiv:2609.24563v1 作者元数据](https://arxiv.org/abs/2609.24563v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

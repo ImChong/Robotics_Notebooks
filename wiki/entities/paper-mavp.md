@@ -7,7 +7,7 @@ tags:
   - mapping
   - loco-manipulation
 status: complete
-updated: 2026-09-23
+updated: 2027-01-02
 arxiv: "2609.26378"
 related:
   - ../tasks/loco-manipulation.md
@@ -22,11 +22,17 @@ sources:
 summary: "MAVP（arXiv:2609.26378）：从遥操作示范重建共享静态地图，策略显式预测 map-frame 底盘目标，前馈 + 位姿误差反馈跟踪。"
 original:
   - ../../sources/papers/next500-20261212-rank-278.md
+authors:
+  - "Jinhe Tang"
+  - "Ruixiao Dai"
+  - "Weiming Zhi"
 ---
 
 # MAVP（arXiv:2609.26378）
 
 **MAVP**（*MAVP: Map-Aware Visuomotor Policies for Mobile Manipulation*，[arXiv:2609.26378](https://arxiv.org/abs/2609.26378)，[项目页](https://123qwedsa123.github.io/mavp/)）来自 [具身智能小站 12 篇盘点](../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.26378v1 作者元数据](https://arxiv.org/abs/2609.26378v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

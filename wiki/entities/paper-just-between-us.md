@@ -6,7 +6,7 @@ tags:
   - humanoid
   - tutorial
 status: complete
-updated: 2026-11-05
+updated: 2027-01-02
 arxiv: "2611.04692"
 code: https://github.com/atikkhannilgar/Discreet_Interaction
 related:
@@ -23,11 +23,17 @@ sources:
 summary: "Just Between Us（arXiv:2611.04692）：通过耳内音频与侧倾头部建立定向交流通道，研究共享游戏中的可用性与公平感；实验采用研究员操控的屏幕代理，不能等同自主机器人。"
 original:
   - ../../sources/papers/next500-20261212-rank-267.md
+authors:
+  - "Atikkhan Faridkhan Nilgar"
+  - "Manuel Dietrich"
+  - "Kristof Van Laerhoven"
 ---
 
 # Just Between Us（arXiv:2611.04692）
 
 **Just Between Us**（*Just Between Us? Exploring a Wearable-Mediated Channel for Discreet Human-Agent Interaction in a Shared Game Setting*，[arXiv:2611.04692](https://arxiv.org/abs/2611.04692)，[代码](https://github.com/atikkhannilgar/Discreet_Interaction)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「人形运动与教程」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.04692v1 作者元数据](https://arxiv.org/abs/2611.04692v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

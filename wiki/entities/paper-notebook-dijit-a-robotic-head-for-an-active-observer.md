@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2512.07998"
 code: "https://gitlab.nvision.eecs.yorku.ca/robots/dijit-pub"
 related:
@@ -14,11 +14,22 @@ sources:
   - ../../sources/papers/next-inbound-health-20261212-247.md
   - ../../sources/papers/humanoid_pnb_dijit-a-robotic-head-for-an-active-observer.md
 summary: "DIJIT 的核心是：不把相机当成被动取景器，而是当成会「主动注视」的眼睛——给每只相机 3 个机械自由度 + 4 个光学自由度、再给脖子 3 个自由度，凑齐了会聚立体视觉所需的 vergence（聚散）/ version（共轭转动）/ cyclotorsion（眼球扭转），并实现了速度达人类峰值扫视 85% 以上、精度与人相当的仿生扫视，从而能在真实平台上对照「人眼-头-颈协同」与「现有计算机视觉」的差距。"
+authors:
+  - "Mostafa Kamali Tabrizi"
+  - "Mingshi Chi"
+  - "Bir Bikram Dey"
+  - "Kelly Yuan"
+  - "Markus D. Solbach"
+  - "Yiqian Liu"
+  - "Michael Jenkin"
+  - "John K. Tsotsos"
 ---
 
 # DIJIT
 
 **DIJIT: A Robotic Head for an Active Observer** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：12_Hardware_Design）。本页基于 **论文全文（arXiv:2512.07998，IEEE RA-L 预印本）** 与官方 GitLab 仓库的 ROS 入口撰写；深读笔记作为补充入口保留。
+
+> 署名核对（2027-01-02）：[arXiv:2512.07998v2 作者元数据](https://arxiv.org/abs/2512.07998v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

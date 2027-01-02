@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, continual-learning, moe, skill-adaptation]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2608.19589"
 code: https://github.com/Jiaqi-Wangx/OrthoSkillVLA
 related:
@@ -18,11 +18,18 @@ sources:
 summary: "OrthoSkillVLA（arXiv:2608.19589，PRCV 2026）：VLM/ActionHead 分组件正交子空间 + 轻量 MoE 输出层；缓解 VLA 连续学技能遗忘；GitHub 已开源。"
 original:
   - ../../sources/papers/next500-20261212-rank-303.md
+authors:
+  - "Jiaqi Wang"
+  - "Zhou Fang"
+  - "Qiongfeng Shi"
+  - "Yi Zhou"
 ---
 
 # OrthoSkillVLA
 
 **OrthoSkillVLA: Continual Skill Learning via Gradient-Informed Skill Subspace Adaptation**（[arXiv:2608.19589](https://arxiv.org/abs/2608.19589)，[代码](https://github.com/Jiaqi-Wangx/OrthoSkillVLA)）——（见论文；PRCV 2026）。
+
+> 署名核对（2027-01-02）：[arXiv:2608.19589v1 作者元数据](https://arxiv.org/abs/2608.19589v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

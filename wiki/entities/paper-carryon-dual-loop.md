@@ -3,7 +3,7 @@ type: entity
 project_id: carryon-dual-loop
 tags: [paper, robotics, vla, safety, long-horizon, ingest-2026-11]
 status: complete
-updated: 2026-11-15
+updated: 2027-01-02
 topic: [vla, systems]
 arxiv: "2610.21453"
 project: https://vincent2311.github.io/Projects/CarryOn/
@@ -21,9 +21,22 @@ sources:
   - ../../sources/sites/carryon-dual-loop.md
   - ../../sources/repos/carryon-dual-loop.md
 summary: "围绕冻结 VLA 的规划与执行双循环"
+authors:
+  - "Zixuan Wang"
+  - "Yuqi Liu"
+  - "Yuxin Chen"
+  - "Sengqiao Yang"
+  - "Jinhui Ye"
+  - "Pengguang Chen"
+  - "Changsheng Lu"
+  - "Shu Liu"
+  - "Bei Yu"
+  - "Jiaya Jia"
 ---
 
 # CarryOn：具备记忆、安全与失败恢复的双循环机器人 Harness
+
+> 署名核对（2027-01-02）：[arXiv:2610.21453v1 作者元数据](https://arxiv.org/abs/2610.21453v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2601.04137"
 venue: "2026"
 summary: "WoW-World-Eval tests whether instruction-conditioned robot videos are visually convincing, task-correct, physically plausible and usable for action extraction. Its 609-sample benchmark combines automated metrics, human j"
@@ -18,11 +18,35 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Chun-Kai Fan"
+  - "Xiaowei Chi"
+  - "Xiaozhu Ju"
+  - "Hao Li"
+  - "Yong Bao"
+  - "Yu-Kai Wang"
+  - "Lizhang Chen"
+  - "Zhiyuan Jiang"
+  - "Kuangzhi Ge"
+  - "Ying Li"
+  - "Weishi Mi"
+  - "Qingpo Wuwu"
+  - "Peidong Jia"
+  - "Yulin Luo"
+  - "Kevin Zhang"
+  - "Zhiyuan Qin"
+  - "Yong Dai"
+  - "Sirui Han"
+  - "Yike Guo"
+  - "Shanghang Zhang"
+  - "Jian Tang"
 ---
 
 # Wow, wo, val! A Comprehensive Embodied World Model Evaluation Turing Test
 
 **Wow, wo, val! A Comprehensive Embodied World Model Evaluation Turing Test** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 062/564** 篇，分组 **Benchmarks & simulators**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2601.04137v1 作者元数据](https://arxiv.org/abs/2601.04137v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

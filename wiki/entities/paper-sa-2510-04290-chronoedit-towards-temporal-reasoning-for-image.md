@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2510.04290"
 venue: "arXiv 2025"
 code: https://github.com/nv-tlabs/ChronoEdit
@@ -19,11 +19,28 @@ sources:
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
 original: ../../sources/papers/sun_awesome_wm_2510_04290_chronoedit-towards-temporal-reasoning-fo.md
+authors:
+  - "Jay Zhangjie Wu"
+  - "Xuanchi Ren"
+  - "Tianchang Shen"
+  - "Tianshi Cao"
+  - "Kai He"
+  - "Yifan Lu"
+  - "Ruiyuan Gao"
+  - "Enze Xie"
+  - "Shiyi Lan"
+  - "Jose M. Alvarez"
+  - "Jun Gao"
+  - "Sanja Fidler"
+  - "Zian Wang"
+  - "Huan Ling"
 ---
 
 # ChronoEdit
 
 **ChronoEdit: Towards Temporal Reasoning for Image Editing and World Simulation** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 010/571** 篇，分组 **102 Post-Training & Test-Time Scaling**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2510.04290v2 作者元数据](https://arxiv.org/abs/2510.04290v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 
