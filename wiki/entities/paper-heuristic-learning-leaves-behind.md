@@ -20,6 +20,7 @@ related:
   - ./ruhl.md
   - ./cbwbt-heuristic-whole-body-tracking.md
   - ../methods/coding-agent-verification-loops.md
+  - ../methods/agentic-manipulation-policies.md
 ---
 
 # What Heuristic Learning Leaves Behind｜启发式学习留下什么
@@ -115,6 +116,10 @@ CLI 接受已产生的两 bit 和几何描述；不实际驱动机械臂。另�
 
 本次在固定代码版本独立运行官方双 bit 路由和离线复算，输出 S/T 与 6,144 条共同起点的重算均一致。未运行完整机器人仿真和智能体修改过程。
 
+## 对比
+
+固定代码策略将搜索计算前置，本文还考察部署时使用新观测的规则。与纯离线的 RUHL 不同，并未限定所有模块无神经网络。
+
 ## 结论
 
 启发式学习不只缓存现成答案，更重要的是让程序在未来的任务中能够辨识、质疑并用较低代价修订答案。
@@ -136,6 +141,7 @@ CLI 接受已产生的两 bit 和几何描述；不实际驱动机械臂。另�
 - [RUHL](./ruhl.md)
 - [CBWBT](./cbwbt-heuristic-whole-body-tracking.md)
 - [Coding Agent 验证闭环](../methods/coding-agent-verification-loops.md)
+- [智能体操作策略](../methods/agentic-manipulation-policies.md)
 - [智能体机器人纵深路线](../../roadmap/depth-agentic-robotics.md)
 
 ## 推荐继续阅读
