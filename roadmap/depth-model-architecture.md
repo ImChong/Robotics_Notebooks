@@ -313,6 +313,7 @@ flowchart LR
 - [具身规模法则](../wiki/concepts/embodied-scaling-laws.md) — 数据 / 参数 / 泛化的幂律关系与边界
 - [实时性与泛化取舍](../wiki/concepts/embodied-fm-latency-generalization-tradeoff.md) — 规模与推演步长如何压住控制带宽
 - [ONNX Runtime vs MNN vs TensorRT](../wiki/comparisons/onnxruntime-vs-mnn-vs-tensorrt.md) — 机载推理栈选型
+- [Bottle Line Counter](../wiki/entities/bottle-line-counter.md) — 固定产线的 INT4 存储/FP32 运行 CNN 与 16 项整数规则；分别核算参数、代码、RAM、虚拟处理时间和真实传感器端到端预算，另测跨产线泛化。
 - [YOLO26 边缘部署与模型压缩](../wiki/methods/yolo26-edge-model-optimization.md) — 用官方导出/量化矩阵选择 ONNX、TensorRT、NCNN，区分 PTQ/QAT、结构化剪枝与蒸馏；按实际设备 mAP 与 P95/P99 延迟验收，而非套用转载加速比。
 - [DriveSink](../wiki/entities/paper-drivesink.md) — 驾驶多模态模型第4层独立视觉剪枝与BOS补偿，分开测量视觉Token、预填充/解码吞吐和端到端时延；以 [STSBench](../wiki/entities/paper-stsbench.md) 作为离线时空认知评测对照，按四类宏平均与长尾失败分析，不能代替闭环安全验收。
 - [LoRA](../wiki/concepts/lora.md) — 低秩适配用于大模型的低成本模块级微调
