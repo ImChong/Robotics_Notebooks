@@ -3,8 +3,9 @@
 type: entity
 tags: [software, dcc, 3d-creation, animation, open-source, asset-pipeline, visualization, blender-foundation]
 status: complete
-updated: 2026-12-20
+updated: 2027-01-02
 related:
+  - ./splatgen.md
   - ./physika.md
   - ./anime-character-studio.md
   - ./freecad.md
@@ -186,3 +187,5 @@ sequenceDiagram
 ## 独立扩展与工作流
 
 [Physika](./physika.md) 是单独的刚体破坏烘焙扩展；[Anime Character Studio](./anime-character-studio.md) 是用渲染与人工验收迭代角色的工作流，二者均不是 Blender 内置功能。
+
+- [SplatGen](./splatgen.md)：把已有 Blender 场景转成可编辑高斯外观；重光照及查看器碰撞不替代机器人接触物性验证。
