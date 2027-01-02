@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/platform-method-engineering-simulation-workflow.md
 related:
+  - ../entities/freedof-cablesim.md
   - ../entities/tensoraxiom.md
   - ../entities/mirrorlife.md
   - parametric-cad-workflow.md
@@ -57,6 +58,8 @@ flowchart LR
 尖角和理想点载荷附近的局部最大应力可能不随网格加密稳定。线弹性计算不能直接判断塑性、接触滑移、疲劳寿命或屈曲。
 
 ## 关联页面
+
+- [freedof CableSim](../entities/freedof-cablesim.md) — 区分数值稳定、网格收敛、跨软件对标与实物实验。
 
 - [TensorAxiom](../entities/tensoraxiom.md)：学习物理场的代理求解器；分开比较任务微调成本、场误差、推理速度与独立实物试验。
 

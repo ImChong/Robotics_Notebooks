@@ -216,6 +216,7 @@ flowchart LR
 ### 推荐读什么
 
 - [EAI-Lab：具身智能教学仿真实验室](../wiki/entities/eai-lab.md) — 教学仿真的物理权威、渲染线程、状态推送和学习闭环验收。
+- [freedof CableSim](../wiki/entities/freedof-cablesim.md) — 水下柔性缆索专用求解，四类单元与数值验证边界。
 - [Awesome Robotics Libraries](../wiki/entities/painode-281-awesomeroboticslibraries.md) — 先区分动力学库、接触物理引擎与仿真应用，再到具体项目核对版本与后端。
 - [机器人仿真三层分工（Physics / Platform / Learning）](../wiki/concepts/robot-simulation-three-layers.md) — 厘清求解器、仿真平台、学习框架三层边界
 - [Locomotion RL 仿真器选型指南](../wiki/queries/simulator-selection-guide.md) — 主流开源/工业仿真引擎横向选型与生态坐标
