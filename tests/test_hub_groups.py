@@ -142,24 +142,20 @@ def test_ai_surname_is_not_organization(tmp_path: Path) -> None:
     meta = {"original": "../../sources/papers/roz.md"}
     expected = ["Hongfeng Ai", "Bo Ai", "Ai Wei"]
     assert node_authors(page, "", meta, root) == expected
-    assert node_authors(
-        page,
-        "",
-        {
-            **meta,
-            "authors": [
-                *expected,
-                "Physical AI",
-                "Generalist AI",
-                "Open Ai",
-                "Squirrel Ai Learning",
-                "AI Team",
-                "ai research",
-                "Ai",
-            ],
-        },
-        root,
-    ) == expected
+    declared = {
+        **meta,
+        "authors": [
+            *expected,
+            "Physical AI",
+            "Generalist AI",
+            "Open Ai",
+            "Squirrel Ai Learning",
+            "AI Team",
+            "ai research",
+            "Ai",
+        ],
+    }
+    assert node_authors(page, "", declared, root) == expected
     # Use real production grouping and assert the sourced name reaches the leaderboard.
     nodes = [{"id": "roz", "_authors": [expected[0]]}]
     assert graph._group_hubs(nodes, {"roz": 3}, "_authors")[0]["label"] == "Hongfeng Ai"

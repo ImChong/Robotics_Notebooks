@@ -50,7 +50,6 @@ def _is_ai_organization(name: str) -> bool:
     return match.group() != "Ai" or not (match.start() == 0 or match.end() == len(name))
 
 
-
 def _names(value: str, *, combined: bool = False) -> list[str]:
     value = unicodedata.normalize("NFKC", value).replace("’", "'")
     value = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", value)
