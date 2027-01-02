@@ -1,8 +1,15 @@
 ---
+authors:
+  - "João Pedro Araújo"
+  - "Yanjie Ze"
+  - "Pei Xu"
+  - "Jiajun Wu"
+  - "C. Karen Liu"
+institutions: [stanford]
 type: method
 tags: [robotics, kinematics, retargeting, humanoid]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2510.02252"
 related:
   - ../concepts/motion-retargeting.md
@@ -44,6 +51,8 @@ summary: "GMR (General Motion Retargeting) 是一种高效的通用动作重定�
 **GMR (General Motion Retargeting)** 是运动控制流程中的“前端”模块，负责将人类或其他来源的动作序列转换为机器人可理解的关节角度序列。
 
 > **命名说明**：本知识库中的 **GMR** 默认指 *General Motion Retargeting*（通用动作重定向），与统计学里的 **Gaussian Mixture Regression（高斯混合回归）** 缩写相同但无关。亦勿与 Disney Research 的 [Generative Motion Rig（SIGGRAPH Talks 2026）](../entities/generative-motion-rig.md)（同缩写 **GMR**，Blender 生成式关键帧插件）混淆。
+
+> 署名核对：[arXiv:2510.02252v1 原文](https://arxiv.org/html/2510.02252v1)（2027-01-02）。机构：斯坦福大学（Stanford University）。原文首页列五名作者；保留原始重音拼写，不把 Joao Pedro Araujo 另计一人。
 
 ## 一句话定义
 

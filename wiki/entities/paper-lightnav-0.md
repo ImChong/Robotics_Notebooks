@@ -1,4 +1,26 @@
 ---
+authors:
+  - "Qianli Ma"
+  - "Ran Mei"
+  - "Jia Wei"
+  - "Fei Huang"
+  - "Shaoan Wang"
+  - "Jingyi Xu"
+  - "Yueyu Wang"
+  - "Aocheng Luo"
+  - "Fan Yang"
+  - "Xiaoyang Wang"
+  - "Jiangpeng Hu"
+  - "Xuhao Liu"
+  - "Hongming Chen"
+  - "Yuanbin Shao"
+  - "Yiyang Lin"
+  - "Ziliang Li"
+  - "Tingxiang Fan"
+  - "Liang Pan"
+  - "Xinhang Liu"
+  - "Yuntao Ma"
+institutions: [light-origins]
 type: entity
 tags:
   - paper
@@ -10,7 +32,7 @@ tags:
   - open-source
   - china-embodied-opensource
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2608.30935"
 original:
   - ../../sources/papers/lightnav0_reading_arxiv_2608_30935_ln0r.md
@@ -46,6 +68,8 @@ summary: "LightNav-0（arXiv:2608.30935，Light Origins）：dual-channel pointi
 后续版本见 [LightNav-0.5](./lightnav-0-5.md)。它新增程序化场景扩展与不同的权重许可，不沿用本页论文编号。
 
 **LightNav-0**（*Eliciting VLM Spatial Intelligence for Generalist Embodied Navigation*，[arXiv:2608.30935](https://arxiv.org/abs/2608.30935)，[项目页](https://www.lightorigins.com/en/blog/lightnav-0)，[代码](https://github.com/lightorigins/LightNav-0)）由 **亮源新创（Light Origins）** 提出：通过 **统一 token 接口** 对齐预训练 **VLM** 的空间智能——**dual-channel pointing** 表达任务、场景与本体无关的空间意图，**residual vector-quantized action tokenizer** 映射为精确轨迹。
+
+> 署名核对：[arXiv:2608.30935v2 原文](https://arxiv.org/html/2608.30935v2)（2027-01-02）。机构：亮源新创（Light Origins）。论文首页仅署 Light Origins Team；Contributors 章节逐工作组列出上述 20 位具名贡献者（按首次出现去重），用于项目个人榜，不宣称是独立论文作者署名；不计仅致谢的人员和机构。
 
 ## 一句话定义
 

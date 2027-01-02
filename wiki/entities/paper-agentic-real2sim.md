@@ -1,4 +1,33 @@
 ---
+authors:
+  - "Guanxiong Chen"
+  - "Qianjun Xia"
+  - "Jiawei Peng"
+  - "Heng Zhang"
+  - "Pengyu Jing"
+  - "Bole Ma"
+  - "Justin Qian"
+  - "Yixian Cheng"
+  - "Ziyi Jiao"
+  - "Bingyang Zhou"
+  - "Yiduo Qu"
+  - "Luoxin Ye"
+  - "Kaifeng Zhang"
+  - "Kunyi Wang"
+  - "Weijia Zeng"
+  - "Yunuo Chen"
+  - "Pengzhi Yang"
+  - "Ziqiu Zeng"
+  - "Siyuan Luo"
+  - "Huamin Wang"
+  - "Chao Liu"
+  - "Alan Yuille"
+  - "Fan Shi"
+  - "Changxi Zheng"
+  - "Yunzhu Li"
+  - "Chenfanfu Jiang"
+  - "Peter Yichen Chen"
+institutions: [ubc, nus, jhu, fau, cambridge, columbia, ucla, style3d]
 type: entity
 tags:
   - paper
@@ -20,7 +49,7 @@ tags:
   - style3d
 status: complete
 original: ../../sources/papers/agentic_real2sim_arxiv_2607_19190.md
-updated: 2026-12-31
+updated: 2027-01-02
 arxiv: "2607.19190"
 related:
   - ./paper-spatial-coding-first-exam.md
@@ -48,6 +77,8 @@ summary: "Agentic Real2Sim（arXiv:2607.19190，UBC×JHU×Columbia×UCLA×NUS �
 # Agentic Real2Sim（VLM Agent 编排的物理 Real2Sim）
 
 **Agentic Real2Sim**（*Physics-based World Modeling with Vision-Language Agents*，[arXiv:2607.19190](https://arxiv.org/abs/2607.19190)，2026；[项目页](https://agentic-real2sim.github.io/)）把「真机机器人–物体交互录像」写成 **可仿真的 episode twin**：在共享产物合约下，用 **VLM agent 做有界决策**、用 **确定性感知/仿真工具做几何与物理**，把 DROID 类 episode 装进 **MuJoCo**，并演示同一框架向 **可变形（PhysTwin 风格）** 与 **人形运动（BFM-Zero 风格）** 扩展。
+
+> 署名核对：[arXiv:2607.19190v5 原文](https://arxiv.org/html/2607.19190v5)（2027-01-02）。机构：英属哥伦比亚大学、新加坡国立大学、约翰霍普金斯大学、埃尔朗根-纽伦堡大学（NHR@FAU）、剑桥大学、哥伦比亚大学、加州大学洛杉矶分校、凌迪科技（Style3D）。v5 原文首页逐人列名；机构归属按所有作者发表时署名去重，剑桥大学此前仅在正文中列出。
 
 ## 一句话定义
 

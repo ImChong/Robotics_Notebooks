@@ -17,7 +17,7 @@ authors:
   - "Dahua Lin"
   - "Yu-Gang Jiang"
   - "Xiangyu Yue"
-institutions: [cuhk, fudan, tsinghua, zju, sysu]
+institutions: [cuhk, fudan, novaxbot, tsinghua, zju, sysu]
 tags: [paper, survey, agentic-robots, vla, world-model, world-action-model, data-pipeline, robot-learning]
 status: complete
 updated: 2027-01-02
@@ -41,7 +41,7 @@ summary: "Towards Agentic Robots（arXiv:2610.20442v1）将机器人智能体工
 
 **英文论文：** *Towards Agentic Robots: Model, Data, Environment, and Harness*，Chonghan Qin 等，arXiv:2610.20442v1（2026-10-14）。
 
-> 署名核对：[arXiv:2610.20442v1 论文首页](https://arxiv.org/pdf/2610.20442v1)（2027-01-02）。论文首页另列 NovaXBot；注册表暂无该机构、未核实官方中文名，暂不强行归并。
+> 署名核对：[arXiv:2610.20442v1 论文首页](https://arxiv.org/pdf/2610.20442v1)（2027-01-02）。论文首页另列 NovaXBot，已按原文精确英文署名登记；中文标签为描述性名称，不宣称已核定公司法定名称。
 
 ## 一句话定义
 
