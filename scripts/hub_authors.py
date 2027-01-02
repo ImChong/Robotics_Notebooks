@@ -20,7 +20,7 @@ _BYLINE = re.compile(
 )
 _ORGANIZATION = re.compile(
     r"\b(?:team|group|labs?|research|university|college|institute|robotics|technolog(?:y|ies)|"
-    r"collaboration|consortium|contributors|project|community|foundation|inc|ltd|ai|"
+    r"collaboration|consortium|contributors|project|community|foundation|inc|ltd|"
     r"technical staff|telecom|intelligence|deepmind|google|eth|uc|université|politecnico)\b|"
     r"团队|大学|学院|公司|机构|社区|组织|项目|实验室|研究|作者|开发|维护|贡献|未知|未列|不详|佚名|科技|署名|单位|通讯|独立|工作|论文|详见|名单|分组|前.{1,2}位",
     re.I,
@@ -29,6 +29,25 @@ _ORGANIZATION = re.compile(
 _WORD = r"[^\W\d_](?:[^\W\d_]|[.'-])*"
 _FULL_NAME = re.compile(rf"{_WORD}(?: {_WORD}){{1,6}}")
 _CJK = re.compile(r"[\u3400-\u9fff]")
+_AI_WORD = re.compile(r"\bai\b", re.I)
+_AI_ORGANIZATION_PHRASE = re.compile(
+    r"\b(?:physical|embodied|artificial|open|generative|generalist)\s+ai\b", re.I
+)
+
+
+def _is_ai_organization(name: str) -> bool:
+    """Treat the AI abbreviation as an organization clue, but preserve the surname Ai.
+
+    Only an exact title-case Ai at a name boundary can be a person. Ambiguous
+    organization phrases and middle-position tokens remain conservative.
+    """
+    matches = list(_AI_WORD.finditer(name))
+    if not matches:
+        return False
+    if len(matches) != 1 or _AI_ORGANIZATION_PHRASE.search(name):
+        return True
+    match = matches[0]
+    return match.group() != "Ai" or not (match.start() == 0 or match.end() == len(name))
 
 
 def _names(value: str, *, combined: bool = False) -> list[str]:
@@ -49,7 +68,7 @@ def _names(value: str, *, combined: bool = False) -> list[str]:
             r"(?:等.*|\bet al\.?|共同一作|通讯|教授)$", "", part.strip(" 。."), flags=re.I
         )
         name = " ".join(part.strip(" *†‡✉\\0123456789").split())
-        if not name or _ORGANIZATION.search(name):
+        if not name or _ORGANIZATION.search(name) or _is_ai_organization(name):
             continue
         if _CJK.search(name):
             # 英文署名后常跟随中文机构、备注，避免把“清华”等简称当作姓名。
