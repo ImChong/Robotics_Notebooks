@@ -4797,6 +4797,10 @@
       "label": "华东师范大学（East China Normal University）",
       "aliases": ["ecnu"]
     },
+    "forgeai": {
+      "label": "机器人研究团队（ForgeAI）",
+      "aliases": ["forgeai", "forgeai-robotics"]
+    },
     "sutd": {
       "label": "新加坡科技设计大学（Singapore University of Technology and Design）",
       "aliases": ["sutd", "singapore-university-of-technology-and-design"]
