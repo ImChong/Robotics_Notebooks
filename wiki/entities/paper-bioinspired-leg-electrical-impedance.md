@@ -20,6 +20,8 @@ related:
   - ../concepts/impedance-control.md
   - ./paper-retone.md
   - ../concepts/implicit-explicit-actuator-modeling.md
+  - ../methods/mit-joint-impedance-mode-tuning.md
+  - ../methods/tactile-impedance-control.md
 ---
 
 # Electrically Tunable Mechanical Impedance｜亚毫秒电调机械阻抗仿生腿
@@ -104,6 +106,10 @@ sequenceDiagram
 | 调制延迟 | 0.1–0.2 ms | 论文定义为检测至开关指令及电路输出；不是整个高层控制链或机器人停稳时长 |
 | 脆弱表面 | 破损薯片平均 3.0±0.0→0.8±1.2 | 固定 n=3 vs 主动 n=5；并非每次零损伤 |
 
+## 对比
+
+传统关节阻抗可通过软件调整位置/速度误差增益；本论文改变执行器物理力响应。两者对比必须统一任务、负载与计时条件。
+
 ## 结论
 
 物理执行器的机电耦合提供了不同于电磁伺服虚拟增益的快速局部阻抗调制路径，但整机移动、负载和长时间稳定性证据还不足。
@@ -129,6 +135,8 @@ sequenceDiagram
 - [阻抗控制](../concepts/impedance-control.md)
 - [ReTone](./paper-retone.md)
 - [Implicit/Explicit 执行器建模](../concepts/implicit-explicit-actuator-modeling.md)
+- [MIT 关节阻抗模式调参](../methods/mit-joint-impedance-mode-tuning.md)
+- [触觉阻抗控制](../methods/tactile-impedance-control.md)
 - [人形机器人硬件设计纵深路线](../../roadmap/depth-humanoid-hardware-design.md)
 
 ## 推荐继续阅读
