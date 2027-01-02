@@ -14,6 +14,7 @@ sources:
   - ../../sources/papers/bci2000-schalk-2004.md
   - ../../sources/sites/bci2000-official-docs.md
 related:
+  - ./sabi-nimbus-1.md
   - ../methods/robot-sensor-integration.md
   - ../methods/robot-state-estimation-workflow.md
   - ../tasks/teleoperation.md
@@ -94,6 +95,8 @@ Fig.4：感觉运动节律控制游标（78人多 session）、SCP 游标（例�
 论文面向研究平台，未给硬实时上界或现代机器人实验。当前许可证与访问方式按官方文档判断；未通过认证、下载、编译、试跑，不能声称源码复现或硬件可用；商用分发需另外核对GPL及依赖许可。
 
 ## 关联页面
+
+- [Sabi Nimbus-1](./sabi-nimbus-1.md) — 非接触 EEG 的采集端证据和数据/解码边界。
 
 - [传感器接口](../methods/robot-sensor-integration.md)
 - [机器人状态估计工作流](../methods/robot-state-estimation-workflow.md)
