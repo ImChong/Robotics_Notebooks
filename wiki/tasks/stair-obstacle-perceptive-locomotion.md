@@ -5,6 +5,7 @@ status: complete
 updated: 2027-01-02
 related:
   - ../entities/paper-conditional-feasible-motion-families.md
+  - ../entities/paper-dots-humanoid-traversal.md
   - ../entities/paper-pact-humanoid-traversal.md
   - ../entities/paper-visir-parkour.md
   - ../entities/paper-terrain-traversal-without-motion-priors.md
@@ -319,5 +320,7 @@ flowchart TB
 - [Agile Perceptive Traversal 论文摘录（arXiv:2608.29769）](../../sources/papers/agile_perceptive_traversal_arxiv_2608_29769.md)
 - [VB-Com 论文摘录（arXiv:2502.14814）](../../sources/papers/vb_com_arxiv_2502_14814.md)
 - [ParkourFormer 论文摘录（arXiv:2605.25782）](../../sources/papers/parkourformer_arxiv_2605_25782.md)
+
+- [DOTS：从单障碍动作学习连续穿越](../entities/paper-dots-humanoid-traversal.md)：五个孤立动作的成功示范回放与冻结风格奖励，十障碍仿真课程 91.57% 完成率；真机未验证。
 
 - [Beyond Task Routing：条件可行运动族](../entities/paper-conditional-feasible-motion-families.md) — 区分候选覆盖与选择失败；固定交接下 G1 在线摆幅 6/6。

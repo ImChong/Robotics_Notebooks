@@ -5,7 +5,10 @@ status: complete
 title: Motrix (MotrixSim / MotrixLab)
 tags: [simulation, physics-engine, robot-learning, rust, mjcf, web-viewer, motphys]
 summary: "Motrix 是高性能机器人物理仿真与训练平台，采用 Rust 开发，深度兼容 MJCF 格式，并提供浏览器 Web Viewer 零安装验模；MotrixLab 侧含 Microduck 球平衡等 FastSAC 任务。"
-updated: 2026-11-21
+updated: 2027-01-02
+institutions: [motphys]
+project: https://motrixsim.motphys.com/
+code: https://github.com/Motphys/motrixsim
 related:
   - ./botworld.md
   - ./pollen-microduck.md
@@ -14,7 +17,9 @@ original:
   - ../../sources/repos/motphys-motrix.md
   - ../../sources/repos/motrixlab.md
   - ../../sources/sites/motrixsim-web-viewer.md
+  - ../../sources/sites/motrixsim-technical-report.md
 sources:
+  - ../../sources/sites/motrixsim-technical-report.md
   - ../../sources/repos/motphys-motrix.md
   - ../../sources/repos/motrixlab.md
   - ../../sources/sites/motrixsim-web-viewer.md
@@ -53,7 +58,7 @@ Motrix 平台由三层耦合架构构成：底层 **MotrixSim** 提供广义坐�
 
 ```mermaid
 flowchart LR
-    MJCF["MJCF / URDF / Scene XML"] --> Sim["MotrixSim Engine (SDF 接触 / 闭链 / CPU-GPU 批量 / Gel 触觉 / PBR-3DGS)"]
+    MJCF["MJCF / URDF / USD"] --> Sim["MotrixSim Engine (SDF 接触 / 闭链 / CPU-GPU 批量 / Gel 触觉 / PBR-3DGS)"]
     Sim -->|"Batch State / Env Core"| Lab["MotrixLab (mxlab CLI + Hydra TaskConfig)"]
     Sim -.->|"WASM 编译"| Web["MotrixSim Web Viewer (Online / Customize 零安装检视)"]
     Lab -->|"plugins: FastSAC / SKRL / RSL-RL"| Run["runner.train() 采集-训练-评估"]
@@ -62,9 +67,9 @@ flowchart LR
 ```
 
 ### 1. MotrixSim (仿真引擎)
-- **定位**：工业级高性能多体动力学与渲染引擎（Python 二进制包 `motrixsim` 与示例文档库 `Motphys/motrixsim-docs`）。
+- **定位**：工业级高性能多体动力学与渲染引擎（Python 二进制包 `motrixsim` 与示例文档库 `Motphys/motrixsim`（旧名 motrixsim-docs））。
 - **技术底座**：Rust 核心，支持 Linux/Windows x86_64 与 macOS Apple Silicon（windowed 示例用 `mxpython`），提供 CPU/GPU 批量仿真接口与 SDF 精细接触、闭链约束（Strandbeest 示例）、MPM 刚软耦合及凝胶触觉位移场求解。
-- **兼容性**：深度支持 **MJCF** 格式，并可加载 **URDF**、**JSON** 等场景描述；视觉侧支持 SSGI PBR 与 3DGS 混合渲染。
+- **兼容性**：深度支持 **MJCF** 格式，并原生加载 **URDF**、**USD**，支持混合文件格式；视觉侧支持 SSGI PBR 与 3DGS 混合渲染。
 
 ### 2. MotrixLab (训练平台)
 - **统一 CLI（`motrixlab/src/motrixlab/cli.py`）**：`mxlab` 子命令涵盖 `train`、`play`、`view`、`export-onnx`、`export-deploy`、`deploy` 与 `bench`。
@@ -79,6 +84,54 @@ flowchart LR
   - **Customize**：当前会话中由用户拖入的本地资产，刷新后消失。
 - **交互**：顶部栏 Play / Pause / Next、Reset、Reload；支持轨道相机、单步（F10）、重置（Ctrl+E）、重载（Ctrl+R）及可选的 **Ctrl+左键物理拖拽**。
 - **定位**：快速验模、教学演示与对外分享；[UniLab](unilab.md) 等叙事中的浏览器 MotrixSim 策略试玩与此同属 Web 侧能力。大规模 RL 批量训练仍应使用 MotrixLab / 桌面 MotrixSim。
+
+## 2026-12-24：MotrixSim 1.1 / SDK 1.1.1 技术报告
+
+[官方完整报告](https://motrixsim.motphys.com/)（十章及车辆附录） · [版本 1.1 特辑](https://motrixsim.motphys.com/releases/1.1/) · [PyPI 1.1.1](https://pypi.org/project/motrixsim/1.1.1/) · [固定源码及示例](https://github.com/Motphys/motrixsim/tree/5ff21e99d03d29e27d70d9fa1a0224157dae7226)
+
+### 机制更新
+
+- **刚柔耦合**：GPU MPM 与多体引擎双向交换运动边界和接触反力。交错推进每个子步更新双方；异步多速率方案在宏步内累积软体冲量再推进刚体一次，节省多体求解但要约束边界变化误差。1.1 增加多材料 MPM 独立速度场、SDF 碰撞、螺旋关节、传送带及视触觉。
+- **传感与域随机化**：本体状态、接触/凝胶位移、LiDAR/RaycastCamera、RGB/深度/分割统一观察。1.1 支持被动阻尼、接触响应和阻抗逐环境随机化，GPU 新增三通道摩擦、碰撞尺寸和重力；执行器力限幅新接口仅 CPU。注意 GPU 构建、射线和求解器选项存在升级不兼容，不能直接替换旧版。
+- **视觉与规划**：3DGS 与 PBR 网格分层，碰撞和惯量必须单独配置；批量观测按 `(batch, tile_h, tile_w, channel)` 输出；Depth 为光轴深度而非射线距离。规划从目标位姿经 IK、避障搜索、时间参数化生成轨迹，规划通过不等于机器人执行成功。
+
+### 性能与精度（作者结果）
+
+| 实验 | 条件 | 结果 |
+|---|---|---|
+| G1 物理步进 | 4096 env，9950X / EPYC 9J14 / RTX 5090 | 661,245 / 1,355,437 / 2,939,598 physics steps/s |
+| G1 全身跟踪 FastSAC | 同 obs/reward/算法/超参数，score 5.34 | MotrixLab 10.2 min vs Holosoma (IsaacSim) 130.8 min，12.8× |
+| 圆球、方块、瓶抓取 | 2 ms、10 ms，保持至 20 s | 6/6 组合未掉落（不代表无滑移） |
+| MPM 软立方体 | 2048 env，每环境 1000 粒子 | 43,312 vs Genesis 37,758 env-steps/s（1.15×） |
+| 触觉凝胶 | 7.5 mm 方块压入 0.125–1 mm，FEM 参照 | 法向全场相关 0.950–0.987、中心偏差 ≤1.04 µm |
+| 批触觉 | 1024 env，RTX 5060 Ti+i5-14600KF，64×48 网格，1 ms | 10.8k–21.2k env-steps/s |
+| 规划 | Robometrics 2590 有效题，端点 ≤5 mm、≤0.05 rad，独立碰撞检查 | 2549/2590（98.42%）；成功题单次调用中位 34 ms，P98 322 ms |
+| 批渲染 | 1024 env，每环境 32×32 | 87.6 ms 整批、11,690 obs/s |
+
+**选型提醒：** 纯物理 steps/s 不等于包含观测、动作、reset、数据传输与 learner 的完整训练吞吐；G1 的 12.8× 并非同机严格引擎微基准或 BONES-SEED 全库覆盖。报告的 Go2 行走、G1 攀爬真机是定性对照，没有公开成功率统计。完整数据、条件与限制见[报告归档](../../sources/sites/motrixsim-technical-report.md)。
+
+### Python SDK 源码入口与 CPU 复核
+
+官方 `examples/parallel/parallelsim.py` 加载 100 个独立环境，一次 `SceneData(model, batch=(100,))`，物理 step 与 60 Hz 渲染分离，支持单环境和掩码写控制。渲染偏移仅影响显示，而非物理坐标。
+
+```mermaid
+sequenceDiagram
+    participant P as parallelsim.py main
+    participant M as motrixsim.load_model
+    participant D as SceneData batch
+    participant R as RenderApp
+    P->>M: load_model(scene_position.xml)
+    P->>D: SceneData(model, batch=(100,))
+    P->>R: launch(model, batch=100, render_offset)
+    loop run.render_loop
+        P->>M: model.step(data)
+        P->>R: render.sync(data)
+        R-->>P: keyboard input
+        P->>D: reset or set actuator_ctrls on batch / subset
+    end
+```
+
+独立 CPU smoke test 使用实际 PyPI core 1.1.1：4 并行自由落球、2 ms 步长，0.2 秒 z=0.801838 m（理论 0.8038 m，差 1.96 mm）；2 秒稳定在 z=0.049633 m（半径 0.05 m），只重置 [1,3] 后其余两个环境不变。197 个示例/测试和 2 个脚本语法解析通过；未独立跑 GPU、控制策略训练或真机。
 
 ## 为什么选择 Motrix？
 
@@ -118,7 +171,7 @@ python scripts/train.py task=microduck-ball-balance/motrix.fastsac play=true
 
 ## 局限与风险
 
-- **引擎二进制闭源边界**：`Motphys/motrixsim-docs`（即 `motrixsim` 示例仓库）明确声明仓库仅包含文档、示例、测试与资产，`motrixsim` 物理求解运行时以闭源二进制 Python 包分发，无法直接审计底层 Rust/CUDA 求解器源码。
+- **引擎二进制闭源边界**：`Motphys/motrixsim-docs`（即 `motrixsim` 示例仓库）明确声明仓库仅包含文档、示例、测试与资产，`motrixsim` 物理求解运行时以二进制 Python 包分发，无法直接审计底层 Rust/CUDA 求解器源码。已核对 CPU wheel `motrixsim-core==1.1.1` METADATA 与 LICENSE 均标注 Apache-2.0；这不等于完整引擎源码开放，GPU、触觉、第三方资产需另核许可证。
 - **GPU 与渲染额外前提**：官方标称的 Rust CPU 仿真覆盖 Linux/Windows x86_64 与 macOS Apple Silicon，但 GPU 批量仿真、SSGI PBR 与 3DGS 渲染均需额外图形/驱动栈，macOS 窗口示例须改用 `mxpython`。
 - **任务与真机迁移约束**：如 `microduck-ball-balance` 当前仅配置了 `motrix.fastsac` 配方且默认无物理域随机化，直接迁移到真实硬件前仍需在任务配置中补齐系统辨识、延迟与观测噪声随机化。
 
@@ -179,6 +232,7 @@ sequenceDiagram
 - [MotrixLab GitHub](https://github.com/Motphys/MotrixLab) — RL 训练栈
 
 ## 参考来源
+- [MotrixSim 官方技术报告（2027-01-02 核对）](../../sources/sites/motrixsim-technical-report.md)
 - [Motrix 原始资料](../../sources/repos/motphys-motrix.md)
 - [MotrixLab 仓库归档](../../sources/repos/motrixlab.md)
 - [MotrixSim Web Viewer 用户指南](../../sources/sites/motrixsim-web-viewer.md)

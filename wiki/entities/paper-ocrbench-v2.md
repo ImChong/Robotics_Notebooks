@@ -126,12 +126,18 @@ OCRBench 可作为具身智能视觉文字能力的离线筛选，但对机器�
 
 固定源码运行 `get_score.py` 对两份公开缓存评分聚合，Qwen4-35B-A3B 64.97/81.53、Muse-Glimmer 62.07/73.25；与论文略有差异，未重跑模型判官。样本切换等权会改变分数，三题 fixture（两题1、一题0分属两个子任务）task-equal 0.5 vs sample-equal 2/3，通过 2/2。评分跳过无效、ignore 行，必须记录覆盖。TeX 不可用时 CDM fallback 1−NED，应单列。数据非商业研究，源码 MIT。
 
+## 与其他工作对比
+
+OCRBench v2 提供覆盖较广的双语任务，v2.2 聚焦筛出的难题并修订部分标注和评分。做版本回归时应固定公开或私有分组及评分版本。工程落地可分别看文字答案、区域定位和元素解析，定位指标更直接反映能否找准读数区域。
+
 ## 局限与风险
 
 数据集仅单图文本任务；基于特定六模型过滤存在选择偏差，不是独立随机总体。私有原始样本不公开，不能独立复现私有榜单；本次仅公开样例聚合，未运行端到端评测。HF viewer 行数与论文独立图像计数相差1，原因未确认。LLM judge 的小分差和提示格式敏感性需记录；没有机器人真机安全验证。
 
 ## 关联页面
 
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 将文字读取与定位作为感知子任务单独验收。
+- [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 从二维区域质量追踪到下游任务使用。
 - [文献图像结构化](../methods/document-image-structure-extraction.md)、[YOLO26 OCR](../methods/yolo26-ocr-document-parsing.md)、[工程图 PMI](../comparisons/pdf-engineering-drawing-pmi-ocr-vlm.md)
 - [感知坐标后处理](../concepts/perception-coordinate-postprocessing.md)、[TeleOCR](./paper-teleocr.md)、[Unlimited OCR 2](./unlimited-ocr-2.md)
 

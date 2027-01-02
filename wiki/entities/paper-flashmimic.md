@@ -5,7 +5,7 @@ arxiv: "2612.45543"
 title: "FlashMimic: Fast and Precise General Humanoid Motion Tracking with Model-Free RL"
 tags: [paper, humanoid, motion-tracking, whole-body-control, reinforcement-learning, off-policy, sim2real, unitree-g1, sjtu, shanghai-innovation-institute, tsinghua, berkeley, zju, buaa, tongji, fudan, motphys]
 status: complete
-updated: 2026-12-31
+updated: 2027-01-02
 project: https://flashmimic.github.io/
 code: https://github.com/caozx1110/FlashMimic
 weights: https://huggingface.co/caozx1110/FlashMimic
@@ -162,7 +162,23 @@ Table 1 清洗库129,430（129,785 filtered raw 减5 jump、350 blacklist；不�
 - [MimicNow](./paper-mimicnow.md) 侧重世界模型课程筛查极端尾部与极快覆盖；这里的模型自由直接仿真路线在固定预算下精度好，但不保证更快达到完全无失败。
 - [SuperMimic](./paper-supermimic.md) 通过学习型可微动力学短时 imagined rollout 和梯度优化；FlashMimic 依赖 replay sample reuse 与物理仿真吞吐。
 - [FlashSAC](./paper-flashsac.md) 为底层离策略算法基础；增加四通道不同 γ、对称/尾部采样与硬件流水线以面向参考动作控制。
-- 官网及开源仓另提供 **Fast 10–15min** opt-in 配方（compact replay、single-batch BN、paired_1x actor、新航空采样与预算），H200 15min n=3 99.95/94.22%、9.16mm/70.4mm，峰值124.6GiB；4090 10min n=2 99.77/88.50%、11.88mm/105.4mm，18.7GiB，均为厂方报告，非论文默认15min或真机。原始表与新配方分开保留。
+- 2026-12-31 时点官网及开源仓提供 **Fast 10–15min** opt-in 配方（compact replay、single-batch BN、paired_1x actor、新航空采样与预算），H200 15min n=3 99.95/94.22%、9.16mm/70.4mm，峰值124.6GiB；4090 10min n=2 99.77/88.50%、11.88mm/105.4mm，18.7GiB，均为厂方报告，非论文默认15min或真机。原始表与新配方分开保留。
+
+## 2027-01-02 增量：45 分钟新配方与零训练 CPU 试玩
+
+截至 2027-01-02，官方仓库 [固定提交 c63c3c1f](https://github.com/caozx1110/FlashMimic/tree/c63c3c1f2b254f60522e3f12a913d4db226c3cdb) 对 2026-12-31 已核查的 aa842c9a 新增 5 次提交；arXiv 仍是 v1，项目页的 data.js 仍按原论文指标展示，以下为代码仓库 2026-12-31/2027-01-01 的新增作者报告，不替换论文旧表。
+
+| 最新 opt-in 配方（3 seeds EMA，单卡） | Uni / Strict | 局部 L / 漂移 mm | LAFAN1 Strict | 峰值 VRAM |
+|---|---:|---:|---:|---:|
+| H200 45 min | 99.98% / 95.36% | 8.29 / 56.0 | 65.24% | 133.4 GiB |
+| H200 15 min | 99.95% / 94.45% | 9.03 / 65.7 | 62.10% | 133.4 GiB |
+| H200 10 min | 99.94% / 93.79% | 9.40 / 71.0 | 60.09% | 132.5 GiB |
+| RTX 4090 15 min | 99.90% / 91.42% | 10.53 / 83.7 | 50.93% | 19.5 GiB |
+| RTX 4090 10 min | 99.82% / 89.53% | 11.47 / 97.0 | 45.51% | 19.3 GiB |
+
+45 min 与两个 15 min 配方作者称均实现 3/3 种子 28/28 后空翻，所有五个配方 3/3 ONNX Gate 1、8/8 CPU Sim2Sim；28 个后空翻子集不是论文 42 个空翻口径。45 min 配方 24576 环境、8192 batch、512 ring、UTD=12、182250 调度步，actor paired_1x、critic 为全宽 dense（1024 hidden、expansion 2），actor-only Muon 学习率 0.011，critic time_left 使 2043D→2044D，actor ABI 仍 1749→29。短时配方使用 Z2 paired_1x critic 以降低 critic 计算；45 min 配方明确不用该 critic，短时优势不能泛化到长期。不同时间配方包含多项联合变更，不是单变量消融。README 的 45 min 是新实验的 wall-clock schedule，并非重新发布论文、低成本 8GB 训练或真机验证。
+
+[固定版本训练文档](https://github.com/caozx1110/FlashMimic/tree/c63c3c1f2b254f60522e3f12a913d4db226c3cdb/docs/TRAINING_AND_EVAL.md) 与 [45min 配置](https://github.com/caozx1110/FlashMimic/tree/c63c3c1f2b254f60522e3f12a913d4db226c3cdb/configs/g1_h200_45m.yaml) 对齐。新 CPU 试玩入口 `flashmimic-prepare-data demo --output data/demo_g1` 构建三条 LAFAN1 G1 示例 50 Hz motion pack，配合 HF 默认仿真权重（仍为旧 revision，不是新 45 min 权重）及 `flashmimic-sim2sim` / Viser mesh-free 模式，不需下载完整 BONES-SEED。此处“一分钟”是作者的 quickstart 标签，未独立计时；真实准备、下载依网络和设备。新 C++17 适配器文档说明 pre-roll 后 frame-0 yaw 重新对齐且保留观测历史，ORT 环境与匹配配置 session 复用，改进同步阻尼与力矩估算；不把这些代码变更等同新增真机试验。详见[增量源码归档](../../sources/repos/flashmimic.md)。
 
 ## 结论
 

@@ -104,6 +104,7 @@ sequenceDiagram
 
 ## 关联页面
 
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 对照足式运动任务的控制接口、成功判据与训练条件。
 - [Whole-body motion tracking](../methods/whole-body-motion-tracking.md)、[Sim2Real](../methods/sim2real-transfer-workflow.md)
 - [RL](../methods/reinforcement-learning.md)、[Locomotion](../tasks/locomotion.md)
 - [SuperMimic](./paper-supermimic.md)
