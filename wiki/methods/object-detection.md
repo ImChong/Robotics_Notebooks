@@ -7,8 +7,9 @@ tags:
   - real-time
   - robotics
 status: complete
-updated: 2027-01-01
+updated: 2027-01-02
 related:
+  - ../entities/bottle-line-counter.md
   - ../entities/libreyolo26.md
   - ../entities/ultralytics-mcp.md
   - ../entities/paper-archeone-3d.md
@@ -184,6 +185,8 @@ sequenceDiagram
 [Annotator-Free Object Detection via Foundation Model Collaboration](../entities/paper-annotator-free-object-detection-foundation-model-collaboration.md)（arXiv:2611.06195）将 **SAM 候选 → CLIP 语义对齐 → LVLM 词表/标注 → YOLO World 自精炼** 组合为目标数据集无需人工 bbox/类别标签的离线构建管线；原文报告 COCO **60.8 AP**、LVIS **47.4 AP**（AP@[.50:.95]）。Landmark 聚类用于摊销 LVLM 离线查询，**并非**直接增加机载推理 FPS。COCO OVD 的一个对照实验使用基础类 ground truth 训练，且截至 2026-11-23 未发现本文公开可运行代码，详见论文独立节点的监督/性能口径说明。
 
 ## 关联页面
+
+- [Bottle Line Counter](../entities/bottle-line-counter.md) — 固定单目产线的 4,422 B 压缩 CNN 与整数规则检测，越线时刻/确认时刻分别统计；用不同拍摄条件的留出集检验退化，不能把模拟器虚拟时延当机载性能。
 
 - [LibreYOLO26](../entities/libreyolo26.md) — 区分同名独立 YOLO 家族、T4 模型计时与机器人完整链路，以及 Apache 声明和上游训练权重许可边界。
 
