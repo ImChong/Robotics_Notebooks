@@ -7,6 +7,7 @@ arxiv: "2610.13354"
 project_id: alphanist
 project: https://alpha-nist.github.io/
 related:
+  - ./xos9000-nist-assembly-demo.md
   - ../overview/embodied-station-34-papers-spatial-grounding-technology-map.md
   - ../concepts/contact-rich-manipulation.md
   - ../methods/reinforcement-learning.md
@@ -152,6 +153,8 @@ sequenceDiagram
 - 10 对策略是最大的多对结果，20 件全装配留作未来。
 
 ## 关联页面
+
+- [XOS9000 NIST 装配演示（草稿）](./xos9000-nist-assembly-demo.md)：同类装配板仿真演示，原帖、任务计数及训练条件尚不完整，不能直接比较训练耗时。
 
 - [34 篇论文空间落地技术地图（汇总页）](../overview/embodied-station-34-papers-spatial-grounding-technology-map.md)
 - [接触丰富操作](../concepts/contact-rich-manipulation.md)
