@@ -10,6 +10,7 @@ sources:
 original:
   - ../../sources/sites/method-ai-model-serving-inference-primary-20261126.md
 related:
+  - ../entities/river-1-base-gguf.md
   - ../entities/paper-specwm.md
   - ../entities/paper-tracer.md
   - ../entities/ling-3-3-flash.md
@@ -83,6 +84,8 @@ flowchart LR
 最大吞吐配置未必符合尾延迟目标。网络抖动、批形状不匹配和显存峰值均需单独评估；无法接受超时的实时环应本地独立运行，不能用服务 p50 宣称闭环时序保障。
 
 ## 关联页面
+
+- [River-1-Base GGUF](../entities/river-1-base-gguf.md) — 巨型 MoE 的 CPU/SSD 按需读权重案例，区分磁盘、RAM、逻辑读与实际吞吐。
 
 - [SpecWM：验稿与修正复用](../entities/paper-specwm.md) — 门控、异步抢跑与提交历史的版本一致性。
 
