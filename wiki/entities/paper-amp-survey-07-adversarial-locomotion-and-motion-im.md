@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, amp, locomotion, loco-manipulation, adversarial-rl, teleai, shanghaitech, neurips]
 status: complete
-updated: 2026-11-25
+updated: 2027-01-02
 arxiv: "2504.14305"
 venue: NeurIPS 2025
 code: https://github.com/TeleHuman/ALMI-Open
@@ -25,11 +25,23 @@ sources:
 original:
   - ../../sources/papers/almi_adversarial_locomotion_motion_imitation_arxiv_2504_14305.md
   - ../../sources/repos/almi-open.md
+authors:
+  - "Jiyuan Shi"
+  - "Xinzhe Liu"
+  - "Dewei Wang"
+  - "Ouyang Lu"
+  - "Sören Schwertfeger"
+  - "Chi Zhang"
+  - "Fuchun Sun"
+  - "Chenjia Bai"
+  - "Xuelong Li"
 ---
 
 # ALMI：对抗 locomotion 与运动模仿的人形策略学习
 
 **ALMI**（*Adversarial Locomotion and Motion Imitation for Humanoid Policy Learning*，arXiv:2504.14305，NeurIPS 2025）收录于 [AMP 运动先验专题](https://mp.weixin.qq.com/s/YZsm3855iP3TNTTt1aou7w) **第 07/19** 篇（**02 人形走跑**）。策展切入点：**人形上半身与下半身在控制里不是同一种角色**——ALMI 用 **上下半身互相对抗的迭代 RL** 而非单一全身 AMP 判别器笼统约束。
+
+> 署名核对（2027-01-02）：[arXiv:2504.14305v3 作者元数据](https://arxiv.org/abs/2504.14305v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

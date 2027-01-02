@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, reinforcement-learning, cluttered-navigation, sim2real, usc]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.25363"
 related:
   - ../tasks/loco-manipulation.md
@@ -20,11 +20,19 @@ sources:
   - ../../sources/sites/hotice2027-github-io.md
   - ../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md
 summary: "HOTICE（arXiv:2609.25363，USC）：HOD-PF 人形/物体解耦势场 + dual-agent RL + specialist 蒸馏；MuJoCo 88.5% SR、G1 真机 cluttered 搬运；代码待发布。"
+authors:
+  - "Toan Nguyen"
+  - "Weiduo Yuan"
+  - "Siheng Zhao"
+  - "Yue Wang"
+  - "Daniel Seita"
 ---
 
 # HOTICE（arXiv:2609.25363）
 
 **HOTICE**（*Whole-Body Humanoid Object Transportation in Cluttered Environments*，[arXiv:2609.25363](https://arxiv.org/abs/2609.25363)，[项目页](https://hotice2027.github.io)）由 **南加州大学（USC）** Physical Superintelligence Lab 提出：在 **侧向 /  overhead / 地面** 三类 clutter 同时约束 **人形与载荷** 时，用 **Humanoid-Object Decoupled Potential Fields（HOD-PF）**、**dual-agent RL** 与 **specialist→generalist 蒸馏**，在 **Unitree G1** 上实现 collision-aware **物体搬运**。
+
+> 署名核对（2027-01-02）：[arXiv:2609.25363v2 作者元数据](https://arxiv.org/abs/2609.25363v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

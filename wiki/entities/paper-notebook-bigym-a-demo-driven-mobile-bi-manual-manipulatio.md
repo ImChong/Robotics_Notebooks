@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, benchmark, simulation, bimanual-manipulation, imperial-college]
 status: complete
-updated: 2026-11-14
+updated: 2027-01-02
 arxiv: "2407.07788"
 code: https://github.com/chernyadev/bigym
 related:
@@ -19,11 +19,20 @@ original:
   - ../../sources/papers/bigym_arxiv_2407_07788_reading.md
   - ../../sources/repos/chernyadev_bigym.md
 summary: "BiGym 是一个面向移动双手、演示驱动机器人操作的新基准与学习环境。它含 40 个家居任务，从简单到达到复杂厨房清洁。为准确反映真实表现，BiGym 为每个任务提供人类采集的演示，体现真实机器人轨迹的多样模态。它支持多种观测，包括本体感受与视觉输入（3 个相机视角的 RGB 与深度）。为验证可用性，作者在环境中充分评测了当时代表性的模仿学习与演示驱动强化学习算法，并讨论了未来机会（CoRL 2024）。"
+authors:
+  - "Nikita Chernyadev"
+  - "Nicholas Backshall"
+  - "Xiao Ma"
+  - "Yunfan Lu"
+  - "Younggyo Seo"
+  - "Stephen James"
 ---
 
 # BiGym
 
 **BiGym: A Demo-Driven Mobile Bi-Manual Manipulation Benchmark** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：11_Simulation_Benchmark）。本页已对照论文全文（arXiv v2，17 页，正文 §1–§5、附录 A–C、Table 1–2）与官方代码仓库 `chernyadev/bigym` 通读核对并编译。
+
+> 署名核对（2027-01-02）：[arXiv:2407.07788v2 作者元数据](https://arxiv.org/abs/2407.07788v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

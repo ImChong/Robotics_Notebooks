@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, quadruped, compliant-locomotion, force-estimation, payload-interaction, impedance-control, reinforcement-learning, dagger, unitree-go2, fujitsu-research-america, cmu]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.08637"
 project_id: feeling-through-the-load-compliant-quadruped
 project: https://feelthroughload.github.io/
@@ -21,11 +21,19 @@ sources:
   - ../../sources/sites/feelthroughload.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "arXiv:2610.08637：Fujitsu Research of America 与 CMU 在 Go2 上训练载荷感知的柔顺行走策略与仅用机载量测的因果力估计器，经一轮 DAgger 式估计器在环聚合与 KL 锚定微调；仿真 ρ_cmd 0.826（oracle 0.865），避障联合成功 76.9%，代码标注 coming soon 未发布。"
+authors:
+  - "Shaunak A. Mehta"
+  - "Mayank Mishra"
+  - "Prajit KrisshnaKumar"
+  - "Sebastian Scherer"
+  - "Koichiro Niinuma"
 ---
 
 # Feeling Through the Load：载荷交互下的四足柔顺运动
 
 论文 *Feeling Through the Load: Compliant Quadruped Locomotion under Payload Interactions*（[arXiv:2610.08637](https://arxiv.org/abs/2610.08637)）来自 **富士通美国研究院（Fujitsu Research of America）** 与 **卡内基梅隆大学（CMU）AirLab**：人可以直接推拉四足背上的未固定载荷，机器人需要从自身感知中“感觉”到这个力，并顺从地改变运动。
+
+> 署名核对（2027-01-02）：[arXiv:2610.08637v1 作者元数据](https://arxiv.org/abs/2610.08637v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

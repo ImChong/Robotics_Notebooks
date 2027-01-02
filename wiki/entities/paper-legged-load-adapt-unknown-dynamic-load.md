@@ -14,7 +14,7 @@ tags:
   - uiuc
   - unitree
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2507.07825"
 related:
   - ../concepts/privileged-training.md
@@ -33,11 +33,18 @@ sources:
   - ../../sources/papers/legged_load_adapt_arxiv_2507_07825.md
   - ../../sources/sites/leggedloadadapt-github-io.md
 summary: "Legged Load Adapt（arXiv:2507.07825，ZJU-UIUC）：用 load characteristics 显式建模箱载动态载荷，teacher–student + concurrent estimator + student reinforce；盲本体感觉崎岖地形载荷适应，Go2 零样本真机。"
+authors:
+  - "Leixin Chang"
+  - "Yuxuan Nai"
+  - "Hua Chen"
+  - "Liangjing Yang"
 ---
 
 # Legged Load Adapt（未知动态载荷四足行走）
 
 **Legged Load Adapt**（*Beyond Robustness: Learning Unknown Dynamic Load Adaptation for Quadruped Locomotion on Rough Terrain*，[arXiv:2507.07825](https://arxiv.org/abs/2507.07825)；Chang / Nai / Chen / Yang · **浙江大学国际联合学院（ZJU-UIUC）**）针对箱载**未知动态载荷**（滑动/滚动导致 CoM 持续漂移），提出 **load characteristics modeling**，并嵌入 teacher–student + concurrent estimator 的 RL 训练管线，使 [Unitree Go2](./unitree.md) 仅用本体感觉在崎岖地形上稳定行走并稳住载荷。项目页：<https://leixinjonaschang.github.io/leggedloadadapt.github.io/>。
+
+> 署名核对（2027-01-02）：[arXiv:2507.07825v1 作者元数据](https://arxiv.org/abs/2507.07825v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

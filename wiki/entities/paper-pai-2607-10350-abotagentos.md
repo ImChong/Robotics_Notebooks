@@ -10,7 +10,7 @@ tags:
 - alibaba
 - amap-cvlab
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: '2607.10350'
 venue: arXiv 2026
 summary: 'ABot-AgentOS（arXiv:2607.10350，高德地图 AMAP CV Lab）提出面向物理机器人的通用智能体操作系统：以 Agent Harness 分离场景规划、技能执行与多阶段核验，以类型化可溯源多模态图记忆与跨分割门控自进化资产（evo-assets）支撑长期持续学习，配套推出 EmbodiedWorldBench 长程具身基准与沙盒小模型 SFT/RL+Meta-Judge 蒸馏管线；当前核心系统及项目页未开源。'
@@ -35,11 +35,47 @@ original: ../../sources/papers/pai_awesome_2607_10350_abot-agentos.md
 institutions:
 - alibaba
 project_id: abot-agentos
+authors:
+  - "Jiayi Tian"
+  - "Shiao Liu"
+  - "Yuting Xu"
+  - "Jia Lu"
+  - "Zihao Guan"
+  - "Honglin Han"
+  - "Di Yang"
+  - "Minqi Gu"
+  - "Yifei Qian"
+  - "Tianlin Zhang"
+  - "Yanqing Zhu"
+  - "Zeqian Ye"
+  - "Menglin Yang"
+  - "Fei Wang"
+  - "Xu Hu"
+  - "Xiuxian Li"
+  - "Wei Zhang"
+  - "Shihui Su"
+  - "Yiyan Ji"
+  - "Jingbo Wang"
+  - "Ziteng Feng"
+  - "Jiaheng Liu"
+  - "Zhaoxiang Zhang"
+  - "Xiaolong Wu"
+  - "Zixiao Tang"
+  - "Zhining Gu"
+  - "Yang Cai"
+  - "Linbo Zheng"
+  - "Jingjing Ma"
+  - "Mingyang Yin"
+  - "Zedong Chu"
+  - "Wenbin Tang"
+  - "Mu Xu"
 ---
 
 # ABot-AgentOS: A General Robotic Agent OS with Lifelong Multi-modal Memory
 
 **ABot-AgentOS** 是阿里巴巴高德地图视觉实验室（AMAP CV Lab）提出的面向通用机器人的**审议式智能体操作系统（Robotic Agent OS）**架构与多模态终身记忆系统（arXiv:2607.10350），在基础 VLM/VLA 策略层之上补齐长时程规划编排、执行核验与可溯源记忆自进化能力。
+
+> 署名核对（2027-01-02）：[arXiv:2607.10350v3 作者元数据](https://arxiv.org/abs/2607.10350v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

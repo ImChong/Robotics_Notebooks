@@ -9,7 +9,7 @@ tags:
 - x-humanoid
 - demo-only
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: '2609.23483'
 related:
 - ../tasks/humanoid-locomotion.md
@@ -27,11 +27,23 @@ sources:
 summary: STRIDER（arXiv:2609.23483）：AMP 行走 + 3D 落脚专家 + 笛卡尔上肢；LD-PPO 在线 RL + DAgger + Teacher latent 对齐蒸馏统一 Student。
 project_id: strider-multi-gait-loco-manip
 venue: X-Humanoid public demo (YouTube) 2026-09
+authors:
+  - "Yuanzhuo Li"
+  - "Wen Zhao"
+  - "Zhe Yong"
+  - "Xiang Meng"
+  - "Gang Han"
+  - "Hengle Ren"
+  - "Xiaoyang Zheng"
+  - "Zhen Wang"
+  - "Yijie Guo"
 ---
 
 # STRIDER（arXiv:2609.23483）
 
 **STRIDER**（*STRIDER: Stepping-Enabled Multi-Gait Hierarchical 3D Loco-Manipulation Framework for Humanoid Robots*，[arXiv:2609.23483](https://arxiv.org/abs/2609.23483)）来自 [senlanke 具身运控lab 周更盘点](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md)（2026-09-21–25）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.23483v1 作者元数据](https://arxiv.org/abs/2609.23483v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

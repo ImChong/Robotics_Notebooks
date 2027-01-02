@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2504.11054"
 venue: "2025 · ICLR"
 code: https://github.com/facebookresearch/metamotivo
@@ -23,11 +23,22 @@ sources:
 original:
   - ../../sources/papers/bfm_awesome_metamotivo_arxiv_2504_11054.md
   - ../../sources/repos/metamotivo.md
+authors:
+  - "Andrea Tirinzoni"
+  - "Ahmed Touati"
+  - "Jesse Farebrother"
+  - "Mateusz Guzek"
+  - "Anssi Kanervisto"
+  - "Yingchen Xu"
+  - "Alessandro Lazaric"
+  - "Matteo Pirotta"
 ---
 
 # Meta Motivo（Zero-shot Whole-body Humanoid Control via BFMs）
 
 **Meta Motivo**（*Zero-shot Whole-body Humanoid Control via Behavioral Foundation Models*，[arXiv:2504.11054](https://arxiv.org/abs/2504.11054)，ICLR 2025，[awesome-bfm-papers #02/41](https://github.com/friedrichyuan/awesome-bfm-papers)）由 **Meta FAIR** 提出：构建首个可用于无监督全身体控的 **Behavioral Foundation Model（BFM）**。作者提出 **FB-CPR（Forward-Backward Representations with Conditional Policy Regularization）**，让智能体在无任务奖励条件下与仿真环境在线交互，并利用无动作标签的 AMASS 轨迹通过 **隐变量条件判别器** 对行为流形做正则化，训练出的模型可在 **不重训、不微调、不做在线规划** 的前提下，直接通过潜变量推断零样本求解奖励优化、目标到达与全身动作跟踪。
+
+> 署名核对（2027-01-02）：[arXiv:2504.11054v1 作者元数据](https://arxiv.org/abs/2504.11054v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

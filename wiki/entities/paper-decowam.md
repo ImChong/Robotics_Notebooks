@@ -12,7 +12,7 @@ tags:
   - hit
   - deep-robotics
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2608.20114"
 venue: "arXiv 2026"
 related:
@@ -28,11 +28,21 @@ sources:
   - ../../sources/papers/decowam_arxiv_2608_20114.md
 summary: "DECOWAM（arXiv:2608.20114，清华 / 上海 AI Lab / 哈工大 / 云深处）：腿足移动操作解耦全身 WAM——冻结 FastWAM 后仅训 25.95M 适配参数，分离 base/arm latent 与 ego-motion 条件；ARMDOG 217 集真机数据；action MSE −21.7%，79 次闭环全身协调领先。"
 original: ../../sources/papers/decowam_arxiv_2608_20114.md
+authors:
+  - "Siyuan Ma"
+  - "Boshi Zhang"
+  - "Yutian Zhang"
+  - "Qinglian Wu"
+  - "Jiaqi Zhai"
+  - "Dong Wei"
+  - "Qiaojun Yu"
 ---
 
 # DECOWAM（腿足移动操作解耦全身 WAM）
 
 **DECOWAM**（*Decoupled Whole-Body World-Action Model for Legged Mobile Manipulation*，[arXiv:2608.20114](https://arxiv.org/abs/2608.20114)）在 **FastWAM（Wan-2.2 + ActionDiT）** 上为 **四足+臂** 移动操作显式分解 **基座运动、臂操作与相机 ego-motion**，用参数高效残差适配联合预测 **未来 RGB** 与 **48 步 14-D 全身 action chunk**。
+
+> 署名核对（2027-01-02）：[arXiv:2608.20114v2 作者元数据](https://arxiv.org/abs/2608.20114v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

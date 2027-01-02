@@ -14,7 +14,7 @@ tags:
   - open-source
   - china-embodied-opensource
 status: complete
-updated: 2026-11-14
+updated: 2027-01-02
 project_id: galaxea-g05
 arxiv: "2608.11739"
 project: "https://opengalaxea.github.io/G05/"
@@ -49,11 +49,41 @@ sources:
   - ../../sources/repos/galaxeavla.md
   - ../../sources/repos/lerobot.md
 summary: "G0.5（星海图，arXiv:2608.11739）：Qwen3.5-2B 单一解码器在同一自回归流里发 CoT 与动作 token；跨本体 RVQ ActionCodec + 视觉记忆。真机 76.7%、LIBERO 98.9%、RoboTwin 93.3%。GitHub + HF 权重已开源（Community License，HF 设 gated: auto）。"
+authors:
+  - "Yicheng Liu"
+  - "Zibin Dong"
+  - "Baijun Ye"
+  - "Tianyuan Yuan"
+  - "Tao Jiang"
+  - "Anqi Yang"
+  - "Shicheng Cao"
+  - "Haonan Liu"
+  - "Yue Sun"
+  - "Zihan Guo"
+  - "Xiao Liu"
+  - "Dong Ke"
+  - "Changxun Pan"
+  - "Chenru Wu"
+  - "Tailai Cheng"
+  - "Xiaoshu Ren"
+  - "Xinlei Zhang"
+  - "Jianning Cui"
+  - "Zijie Zhao"
+  - "Haoyu Zhang"
+  - "Kaiming Xu"
+  - "Haodong Yang"
+  - "Bowen Zhang"
+  - "Jiahui Niu"
+  - "Shaoting Zhu"
+  - "Shiduo Zhang"
+  - "Hang Zhao"
 ---
 
 # G0.5：推理与动作同一自回归流
 
 **G0.5**（*Galaxea G0.5: One Autoregressive Stream for Robot Reasoning and Action*，[arXiv:2608.11739](https://arxiv.org/abs/2608.11739)，[项目页](https://opengalaxea.github.io/G05/)，[代码](https://github.com/OpenGalaxea/GalaxeaVLA)，[权重](https://huggingface.co/OpenGalaxea/G05)）由 **星海图（Galaxea）** 提出：反对把预训练 VLM 降成 flow-matching 动作专家的条件编码器，改回 **VLM-as-Actor**——一个 Transformer、一套权重、一个 next-token 目标，同时生成 **链式推理** 与 **压缩动作码**。跨本体 **ActionCodec** 把异构机器人收进共享 27 维词表；视觉记忆给长程移动操作补多秒历史。
+
+> 署名核对（2027-01-02）：[arXiv:2608.11739v1 作者元数据](https://arxiv.org/abs/2608.11739v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

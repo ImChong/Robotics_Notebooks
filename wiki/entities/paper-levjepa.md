@@ -15,7 +15,7 @@ tags:
   - nyu
   - ami-labs
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2608.27395"
 code: "https://github.com/MLO-lab/LeVJEPA"
 summary: "LeVJEPA（arXiv:2608.27395，DKFZ/Mila/NYU/Brown/AMI Labs）：把 LeJEPA 的不变性+SIGReg 接到视频编码器——不要 EMA teacher、predictor 或像素重建；95% 随机 token drop 反而涨点，并免费得到 block-causal 逐帧表征。同数据重训下相对 V-JEPA 2 省 5.6–20.8× FLOPs；VideoMix ViT-L 冻结 probe IN1K 69.5%。代码 MIT，module.py 与权重 CC BY-NC。"
@@ -37,11 +37,21 @@ related:
   - ../concepts/video-as-simulation.md
   - ./paper-odeworld.md
   - ./paper-intact.md
+authors:
+  - "Lukas Kuhn"
+  - "Lucas Maes"
+  - "Giuseppe Serra"
+  - "Quentin Le Lidec"
+  - "Yann LeCun"
+  - "Randall Balestriero"
+  - "Florian Buettner"
 ---
 
 # LeVJEPA（无启发式视频预训练 · arXiv:2608.27395）
 
 **LeVJEPA**（*LeVJEPA: Efficient & Scalable Video Pretraining without the Heuristics*，[arXiv:2608.27395](https://arxiv.org/abs/2608.27395)；[项目页](https://levjepa.github.io/)，[代码](https://github.com/MLO-lab/LeVJEPA)）由 **Lukas Kuhn / Lucas Maes / Giuseppe Serra / Quentin Le Lidec / Yann LeCun / Randall Balestriero / Florian Buettner** 提出：把图像侧 [LeJEPA](./paper-lejepa.md) 的 **坍塌无关目标**接到 V-JEPA 风格的视频 Transformer。可训练件只剩 **encoder + 小 projector**，目标只剩一个超参 \(\lambda=0.02\)。
+
+> 署名核对（2027-01-02）：[arXiv:2608.27395v1 作者元数据](https://arxiv.org/abs/2608.27395v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

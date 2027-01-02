@@ -9,7 +9,7 @@ tags:
   - manipulation
   - meta
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 arxiv: "2607.02865"
 related:
   - ../overview/wm-action-consequence-category-01-wam-action-prediction.md
@@ -27,11 +27,22 @@ sources:
   - ../../sources/papers/dreamsteer_arxiv_2607_02865.md
   - ../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md
 summary: "DreamSteer（arXiv:2607.02865）：部署时冻结 VLA 采样多候选 + 运动原语，潜变量 WM 预演未来、语言价值模型排序；四组真机 OOD 成功率 23.75%→66.25%、指令遵循 38.75%→56.25%。"
+authors:
+  - "Hanchen Cui"
+  - "Sergio Arnaud"
+  - "Arjun Majumdar"
+  - "Daniel Dugas"
+  - "Elie Aljalbout"
+  - "Karthik Desingh"
+  - "Krishna Murthy Jatavallabhula"
+  - "Franziska Meier"
 ---
 
 # DreamSteer（Latent World Model Steering for VLA · arXiv:2607.02865）
 
 **DreamSteer**（*DreamSteer: Latent World Models can steer VLA Policies during deployment without any finetuning*，[arXiv:2607.02865](https://arxiv.org/abs/2607.02865)，Meta FAIR + University of Minnesota，[项目页](https://dream-steer.github.io/)）提出 **零微调部署时 steering**：冻结 VLA 采样多个 action chunk，辅以 **预定义 Cartesian 运动原语**；**动作条件潜变量世界模型** 想象各候选未来观测，**语言条件价值模型** 按任务指令排序，仅执行最高分 chunk。
+
+> 署名核对（2027-01-02）：[arXiv:2607.02865v1 作者元数据](https://arxiv.org/abs/2607.02865v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

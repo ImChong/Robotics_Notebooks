@@ -11,7 +11,7 @@ tags:
   - whu
   - sensenova
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 venue: "CVPR 2023"
 arxiv: "2212.10156"
 code: https://github.com/OpenDriveLab/UniAD
@@ -33,6 +33,23 @@ sources:
 summary: "UniAD（arXiv:2212.10156，CVPR 2023 Best Paper）：以规划为优化中心，把多视角相机 BEV 上的 Track/Map/Motion/Occ 与 Planner 串成可解释端到端管线。 开源：已开源。"
 original:
   - ../../sources/papers/e2e_ad_uniad_fulltext_audit_20261212.md
+authors:
+  - "Yihan Hu"
+  - "Jiazhi Yang"
+  - "Li Chen"
+  - "Keyu Li"
+  - "Chonghao Sima"
+  - "Xizhou Zhu"
+  - "Siqi Chai"
+  - "Senyao Du"
+  - "Tianwei Lin"
+  - "Wenhai Wang"
+  - "Lewei Lu"
+  - "Xiaosong Jia"
+  - "Qiang Liu"
+  - "Jifeng Dai"
+  - "Yu Qiao"
+  - "Hongyang Li"
 ---
 
 # UniAD（Planning-oriented Autonomous Driving · arXiv:2212.10156）
@@ -40,6 +57,8 @@ original:
 **UniAD**（*Planning-oriented Autonomous Driving*，[2212.10156](https://arxiv.org/abs/2212.10156)，CVPR 2023 Best Paper）由 **自动驾驶开放实验室（OpenDriveLab）；武汉大学（WHU）；商汤科技（SenseTime）** 提出，收录于深蓝AI《端到端自动驾驶：十大前沿算法盘点》**规划导向** 线索代表作。
 
 
+
+> 署名核对（2027-01-02）：[arXiv:2212.10156v2 作者元数据](https://arxiv.org/abs/2212.10156v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

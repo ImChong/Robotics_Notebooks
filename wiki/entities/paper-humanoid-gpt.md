@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, humanoid, motion-tracking, imitation-learning, reinforcement-learning, transformer, dagger, scaling-law, zero-shot, unitree-g1, cvpr2026, galbot, tsinghua]
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2606.03985"
 venue: "CVPR 2026"
 code: https://github.com/GalaxyGeneralRobotics/Humanoid-GPT
@@ -33,9 +33,25 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
   - ../../sources/repos/humanoid-gpt.md
 summary: "Humanoid-GPT（arXiv:2606.03985，CVPR 2026）在 2B 帧 G1 重定向语料上，以 HME 聚类训练 ~384 个 PPO motion expert，再经并行 DAgger 蒸馏为带 RoPE 的 GPT 式因果 Transformer 通用人形 tracker，实现高动态跟踪与未见动作零样本泛化，并给出数据/模型 scaling law；官方已公开 @9f9e7b7 推理、评测与 G1/Jetson/BrainCo 部署入口。"
+authors:
+  - "Zekun Qi"
+  - "Xuchuan Chen"
+  - "Dairu Liu"
+  - "Chenghuai Lin"
+  - "Yunrui Lian"
+  - "Sikai Liang"
+  - "Zhikai Zhang"
+  - "Yu Guan"
+  - "Jilong Wang"
+  - "Wenyao Zhang"
+  - "Xinqiang Yu"
+  - "He Wang"
+  - "Li Yi"
 ---
 
 # Humanoid-GPT（Scaling Data and Structure for Zero-Shot Motion Tracking）
+
+> 署名核对（2027-01-02）：[arXiv:2606.03985v1 作者元数据](https://arxiv.org/abs/2606.03985v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

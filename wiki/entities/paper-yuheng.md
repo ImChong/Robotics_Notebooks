@@ -3,7 +3,7 @@ type: entity
 project_id: yuheng-progress-model
 tags: [paper, robotics, progress-model, reward-model, in-context-learning, manipulation]
 status: complete
-updated: 2026-12-31
+updated: 2027-01-02
 arxiv: "2611.38542"
 project: https://primotion-ai.github.io/yuheng.github.io/
 code: https://github.com/primotion-ai/Yuheng
@@ -22,9 +22,19 @@ sources:
   - ../../sources/papers/yuheng_arxiv_2611_38542.md
   - ../../sources/repos/primotion-yuheng.md
 summary: "玉衡（Yuheng）由一条示范的参考关键帧和用户指定的进度锚点定义量尺，给任意查询画面评分，允许停滞和倒退；公开 4B / 27B 单帧与 Yuheng2-800M 多帧推理实现和权重。"
+authors:
+  - "Zihao Liu"
+  - "Chunfeng Wang"
+  - "Xinpan Meng"
+  - "Siyi Lang"
+  - "Yifan Bai"
+  - "Xinyuan Chang"
+  - "Zhiheng Ma"
 ---
 
 # 玉衡：用上下文学习和语义对齐做通用进度建模（Yuheng: Toward Universal Progress Modeling through In-Context Learning and Semantic Alignment）
+
+> 署名核对（2027-01-02）：[arXiv:2611.38542v1 作者元数据](https://arxiv.org/abs/2611.38542v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

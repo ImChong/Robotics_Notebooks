@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, egocentric, ego-survey, embodied-ai, stanford]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2605.30282"
 code: "https://zuo-kuangji.github.io/Gaze2Act/"
 summary: "将人类第一视角 gaze 映射到机器人视角，作为 VLA 条件输入，补语言难以精确描述的空间意图。"
@@ -15,11 +15,26 @@ related:
   - ../overview/ego-9-papers-technology-map.md
   - ../overview/ego-category-02-human-to-robot.md
   - ../methods/vla.md
+authors:
+  - "Kuangji Zuo"
+  - "Gen Li"
+  - "Bofan Lyu"
+  - "Yanshuo Lu"
+  - "Boyu Ma"
+  - "Shijia Han"
+  - "Xinyu Zhou"
+  - "Xichen Yuan"
+  - "Chuhao Zhou"
+  - "Jiaqi Bai"
+  - "Geng Li"
+  - "Jianfei Yang"
 ---
 
 # Gaze2Act
 
 **Gaze2Act** 收录于 [具身智能研究室 · Ego 9 篇专题](https://mp.weixin.qq.com/s/4JQ1xa-cJ7J1ep_e4txNnA) **第 05/9** 篇，归类为 **02 人→机器人**。
+
+> 署名核对（2027-01-02）：[arXiv:2605.30282v1 作者元数据](https://arxiv.org/abs/2605.30282v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

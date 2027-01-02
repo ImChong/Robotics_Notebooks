@@ -15,7 +15,7 @@ tags:
   - z-trans-ai
   - closed-loop
 status: complete
-updated: 2026-09-26
+updated: 2027-01-02
 arxiv: "2608.16590"
 code: https://github.com/air-embodied-brain/Zetta-Embodiment
 related:
@@ -36,11 +36,29 @@ sources:
   - ../../sources/sites/zetta-air-embodied-brain.md
   - ../../sources/repos/air-embodied-brain-zetta-embodiment.md
 summary: "Zetta ζ（arXiv:2608.16590，清华 AIR / Z-Trans AI）：冻结 VLA 下闭环进化代码化 critics+recovery；三时间尺度循环 + Z-Infra rollout 基建；LIBERO-Pro 90.8%、RoboCasa 93.6%、11.1× 推理加速；Zetta-Embodiment 已开源。"
+authors:
+  - "Xin Ding"
+  - "Liang Mi"
+  - "Mingzhe Huang"
+  - "Zixuan Wang"
+  - "Chao Zhang"
+  - "Zixu Hao"
+  - "Fu Chen"
+  - "Xiangyu Li"
+  - "Yikai Zheng"
+  - "Yaoyu Guo"
+  - "Weijun Wang"
+  - "Kun Li"
+  - "Hao Wu"
+  - "Yunxin Liu"
+  - "Ting Cao"
 ---
 
 # Zetta ζ：高效闭环具身 Harness 与自进化物理智能
 
 **Zetta ζ**（*Zetta ζ: An Efficient Closed-Loop Embodied Harness for Self-Evolving Physical Intelligence*，[arXiv:2608.16590](https://arxiv.org/abs/2608.16590)，[项目页](https://air-embodied-brain.github.io/zetta/)，[代码](https://github.com/air-embodied-brain/Zetta-Embodiment)，[HF Papers](https://huggingface.co/papers/2608.16590)）由 **清华大学 AIR** 与 **Z-Trans AI** 提出：在 **冻结** 视觉–语言–动作（VLA）策略权重的前提下，在线进化 **代码化 runtime critics** 与 **recovery skills**，构成可版本化的 harness \(H=\{C,R,T\}\)，并通过 **Z-Infra** 将 agent 逻辑与异构仿真/GPU 资源解耦，以 **rollout 吞吐** 作为智能缩放瓶颈。
+
+> 署名核对（2027-01-02）：[arXiv:2608.16590v1 作者元数据](https://arxiv.org/abs/2608.16590v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

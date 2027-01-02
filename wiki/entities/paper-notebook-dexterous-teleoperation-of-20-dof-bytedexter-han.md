@@ -11,7 +11,7 @@ tags:
   - bytedance
   - humanoid-paper-notebooks
 status: complete
-updated: 2026-11-15
+updated: 2027-01-02
 arxiv: "2507.03227"
 related:
   - ../overview/paper-notebook-category-12-hardware-design.md
@@ -27,11 +27,29 @@ sources:
   - ../../sources/papers/humanoid_pnb_dexterous-teleoperation-of-20-dof-bytedexter-han.md
   - ../../sources/sites/bytedexter.md
 summary: "ByteDexter（arXiv:2507.03227）：20-DoF/15 主动 DoF 连杆手，以 Manus 手套 keyvector 优化重定向、Quest 3 腕姿和 FR3 构成 27-DoF 遥操作；100 Hz 手控、50 Hz VR、1 kHz 臂控制，项目页未公开代码/CAD/数据。"
+authors:
+  - "Ruoshi Wen"
+  - "Jiajun Zhang"
+  - "Guangzeng Chen"
+  - "Zhongren Cui"
+  - "Min Du"
+  - "Yang Gou"
+  - "Zhigang Han"
+  - "Junkai Hu"
+  - "Liqun Huang"
+  - "Hao Niu"
+  - "Wei Xu"
+  - "Haoxiang Zhang"
+  - "Zhengming Zhu"
+  - "Hang Li"
+  - "Zeyu Ren"
 ---
 
 # ByteDexter：20-DoF 连杆手与人手运动重定向
 
 **Dexterous Teleoperation of 20-DoF ByteDexter Hand via Human Motion Retargeting**（[arXiv:2507.03227](https://arxiv.org/abs/2507.03227)）由 ByteDance Seed 提出。
+
+> 署名核对（2027-01-02）：[arXiv:2507.03227v1 作者元数据](https://arxiv.org/abs/2507.03227v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

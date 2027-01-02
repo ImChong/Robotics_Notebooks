@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, voice-agent, full-duplex, llm-agent, tool-use, alibaba, open-source, orchestration, hri]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.25195"
 code: https://github.com/QwenAudio/qwen-audio-agent
 related:
@@ -18,11 +18,22 @@ sources:
   - ../../sources/repos/qwen-audio-agent.md
   - ../../sources/sites/qwen-audio-agent.md
 summary: "Qwen-Audio-Agent（arXiv:2609.25195）：阿里开源全双工语音 harness，前台对话与后台 Agent 异步委派由 Orchestration Runtime 协调；座舱 134 例 mixed 路由任务成功率 91.04%，GitHub QwenAudio/qwen-audio-agent。"
+authors:
+  - "Chong Deng"
+  - "Yunjie Ji"
+  - "Yuxiang Kong"
+  - "Xiangang Li"
+  - "Xu Li"
+  - "Binbin Zhang"
+  - "Haina Zhu"
+  - "Jianheng Zhuo"
 ---
 
 # Qwen-Audio-Agent：全双工语音与异步任务怎么同时跑？
 
 **Qwen-Audio-Agent**（*Qwen-Audio-Agent Technical Report*，[arXiv:2609.25195](https://arxiv.org/abs/2609.25195)，[代码](https://github.com/QwenAudio/qwen-audio-agent)）由 **阿里巴巴（Alibaba）Token Foundry** 提出并 **开源**：一套 **harness（编排运行时）**，把 **全双工语音 Frontend Agent** 与 **可委派的后台 Backend Agent** 拆开，在对话不停的前提下并行执行多步工具任务，并独立处理 **打断、取消、结果投递与跨会话记忆**。对人形 / 座舱 / 桌面 HRI 而言，它补的是「语音环路与 Agent 任务环路的 **时间尺度不一致**」这一工程缝。
+
+> 署名核对（2027-01-02）：[arXiv:2609.25195v1 作者元数据](https://arxiv.org/abs/2609.25195v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

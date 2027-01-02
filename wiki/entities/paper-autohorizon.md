@@ -11,7 +11,7 @@ tags:
   - uic
   - cisco-research
 status: complete
-updated: 2026-09-30
+updated: 2027-01-02
 arxiv: "2602.21445"
 code: https://github.com/hatchetProject/AutoHorizon
 venue: "ECCV 2026"
@@ -34,11 +34,19 @@ sources:
   - ../../sources/sites/autohorizon-project.md
   - ../../sources/repos/autohorizon.md
 summary: "AutoHorizon / VLA Knows Its Limits（arXiv:2602.21445，UIC + Cisco Research，ECCV 2026）：用 flow VLA 的 action self-attention 在 test-time 动态估计每 chunk 的 execution horizon；π0.5 上 LIBERO / RoboTwin 接近 per-task oracle，Apache-2.0 代码已开源（权重走 OpenPI）。"
+authors:
+  - "Haoxuan Wang"
+  - "Gengyu Zhang"
+  - "Yan Yan"
+  - "Ramana Rao Kompella"
+  - "Gaowen Liu"
 ---
 
 # AutoHorizon（VLA Knows Its Limits · arXiv:2602.21445）
 
 **VLA Knows Its Limits: Adaptive Execution Horizons for Robot Policies**（[arXiv:2602.21445](https://arxiv.org/abs/2602.21445)，[项目页](https://hatchetproject.github.io/autohorizon/)，ECCV 2026）由 **伊利诺伊大学芝加哥分校（UIC）** 与 **思科研究（Cisco Research）** 提出 **AutoHorizon**：首个在 **test-time** 为每个 predicted action chunk **动态估计 execution horizon** 的方法，面向 **flow-based VLA**，几乎不增加推理开销。
+
+> 署名核对（2027-01-02）：[arXiv:2602.21445v2 作者元数据](https://arxiv.org/abs/2602.21445v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

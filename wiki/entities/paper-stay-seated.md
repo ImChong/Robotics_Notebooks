@@ -9,7 +9,7 @@ tags:
   - unitree
   - osaka
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.28090"
 related:
   - ../tasks/humanoid-locomotion.md
@@ -23,11 +23,17 @@ sources:
   - ../../sources/papers/stay_seated_arxiv_2608_28090.md
 summary: "Stay Seated（arXiv:2608.28090，大阪大学）：在 mjlab 上扩展站立速度跟踪环境，学习 Unitree G1 于被动万向椅上的全向坐姿速度跟踪；非对称 AC（actor 无接触传感）零样本 sim2real；$2^3$ 因子揭示 FS 单独易陷静止局部最优。"
 original: ../../sources/papers/health-rank500-370-stay-seated.md
+authors:
+  - "Kango Yanagida"
+  - "Kazuki Miyazawa"
+  - "Takato Horii"
 ---
 
 # Stay Seated：G1 被动椅上的全向坐姿移动
 
 **Stay Seated**（*Learning Omnidirectional Humanoid Locomotion on a Passive Mobile Chair with Casters*，[arXiv:2608.28090](https://arxiv.org/abs/2608.28090)，大阪大学 / 东京大学 Horii 组）将 **seated loco-manipulation** 的第一步形式化为：在 **不固定** 骨盆–椅面接触的前提下，用双脚间歇蹬地推动 **G1 + 被动五万向轮椅** 系统，跟踪全向 $(v_x, v_y, \omega_z)$。
+
+> 署名核对（2027-01-02）：[arXiv:2608.28090v2 作者元数据](https://arxiv.org/abs/2608.28090v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: r2live
 tags: [paper, slam, lidar, visual-inertial, lio, vio, kalman-filter, factor-graph, livox, hku]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2102.12400"
 code: "https://github.com/hku-mars/r2live"
 summary: "R2LIVE（HKU MARS，RA-L 2021）：在 FAST-LIO 与 VINS-Mono 之上，用误差状态迭代卡尔曼滤波紧耦合融合 LiDAR、IMU、相机，再以固定 LiDAR 位姿的滑窗因子图优化相机关键帧与视觉路标；在 Livox AVIA 小视场场景验证鲁棒性。"
@@ -22,9 +22,16 @@ related:
   - ../concepts/sensor-fusion.md
   - ../concepts/lidar-sensing.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
+authors:
+  - "Jiarong Lin"
+  - "Chunran Zheng"
+  - "Wei Xu"
+  - "Fu Zhang"
 ---
 
 # R2LIVE：鲁棒实时的激光-惯性-视觉紧耦合状态估计与建图
+
+> 署名核对（2027-01-02）：[arXiv:2102.12400v1 作者元数据](https://arxiv.org/abs/2102.12400v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

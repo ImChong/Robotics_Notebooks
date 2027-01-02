@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2504.07896"
 venue: "2025 · CoRL"
 summary: "适配速度决定 BFM 工程价值：新任务样本与开发成本。"
@@ -15,11 +15,23 @@ sources:
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
 original: ../../sources/papers/bfm_awesome_fast_adaptation_bfm_corl_2025.md
+authors:
+  - "Harshit Sikchi"
+  - "Andrea Tirinzoni"
+  - "Ahmed Touati"
+  - "Yingchen Xu"
+  - "Anssi Kanervisto"
+  - "Scott Niekum"
+  - "Amy Zhang"
+  - "Alessandro Lazaric"
+  - "Matteo Pirotta"
 ---
 
 # Fast Adaptation With Behavioral Foundation Models
 
 **Fast Adaptation With Behavioral Foundation Models** 收录于 [awesome-bfm-papers](https://github.com/friedrichyuan/awesome-bfm-papers) **第 33/41** 篇，归类为 **04 Adaptation**（2025 · CoRL）。
+
+> 署名核对（2027-01-02）：[arXiv:2504.07896v1 作者元数据](https://arxiv.org/abs/2504.07896v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

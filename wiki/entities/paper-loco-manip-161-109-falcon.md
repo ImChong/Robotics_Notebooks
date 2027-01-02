@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, loco-manip-contact-survey, force-adaptive-control, reinforcement-learning, whole-body-control, sim2real, humanoid, unitree-g1, cmu]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2505.06776"
 venue: "L4DC 2026 Oral"
 code: https://github.com/LeCAR-Lab/FALCON
@@ -23,11 +23,24 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 summary: "FALCON（L4DC 2026 Oral, arXiv:2505.06776）面向载荷搬运、拉车与开门等强力人形移动操作，将全身控制分解为共享 5 步本体历史的下肢稳定 Agent 与上肢隐式力补偿 Agent，并用遵循关节力矩可行边界的 3D 外力课程联合训练；相比基准在仿真与真机负重上取得约 2× 上肢追踪精度提升，MIT 代码已开源训练与 G1/T1 Sim2Real 部署。"
+authors:
+  - "Yuanhang Zhang"
+  - "Yifu Yuan"
+  - "Prajwal Gurunath"
+  - "Ishita Gupta"
+  - "Shayegan Omidshafiei"
+  - "Ali-akbar Agha-mohammadi"
+  - "Marcell Vazquez-Chanlatte"
+  - "Liam Pedersen"
+  - "Tairan He"
+  - "Guanya Shi"
 ---
 
 # FALCON
 
 **FALCON**（*Learning Force-Adaptive Humanoid Loco-Manipulation*，L4DC 2026 Oral / `arXiv:2505.06776v2`）由 CMU LeCAR-Lab、Field AI 与 Nissan USA 提出，解决「持续未知 3D 末端外力」下的人形移动操作问题（搬运重物、拉重车、推开阻尼门）：既克服「下肢 RL + 上肢 IK」缺少动力学力补偿的迟滞与漂移，又避免「单一全身 RL」在强弱相关上下肢目标间探索低效的问题。
+
+> 署名核对（2027-01-02）：[arXiv:2505.06776v2 作者元数据](https://arxiv.org/abs/2505.06776v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

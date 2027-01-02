@@ -11,7 +11,7 @@ tags:
   - ucsb
   - nvidia
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2611.06817"
 project: https://dagroup-pku.github.io/open-humanwam/
 code: https://github.com/DAGroup-PKU/HumanNet/tree/Open-HumanWAM
@@ -33,9 +33,47 @@ sources:
   - ../../sources/datasets/humannet-modelscope-ego.md
   - ../../sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md
 summary: "Open-HumanWAM（arXiv:2611.06817）构建约 5 万小时人类第一视角动作语料，并比较纯人类预训练 HumanWAM-Vanilla 与人机联合、视觉目标条件 HumanWAM-Goal；区分受控缩放、最终后训练和零样本评测口径。"
+authors:
+  - "Juncheng Ma"
+  - "Jiaxin Li"
+  - "Jiankai Tu"
+  - "Bo Liang"
+  - "Guodong Lv"
+  - "Yufan Deng"
+  - "Junzhe Tang"
+  - "Liangzhu Yang"
+  - "Chen Bian"
+  - "Shukai Gong"
+  - "Ye Huang"
+  - "Yintianrun Zhang"
+  - "Zicong Cao"
+  - "Baohao Zhu"
+  - "Jianxin Bi"
+  - "Tengfei Yan"
+  - "Yinyuan Zhang"
+  - "Kewei Zhang"
+  - "Xinglong Chen"
+  - "Kaiqi Chen"
+  - "Duomin Wang"
+  - "Xiaotian Tang"
+  - "Liang Tan"
+  - "Li Li"
+  - "Yuan Xu"
+  - "Haosen Yang"
+  - "Yuqi Wang"
+  - "Jingfei Xia"
+  - "Songyan Huang"
+  - "Zhiyang Dou"
+  - "Zhen Dong"
+  - "Enze Xie"
+  - "Wojciech Matusik"
+  - "Tat-Seng Chua"
+  - "Daquan Zhou"
 ---
 
 # Open-HumanWAM：规模化人类与机器人经验的具身基础模型开放配方 / An Open Recipe for Scaling Human and Robot Experience for Embodied Foundation Models
+
+> 署名核对（2027-01-02）：[arXiv:2611.06817v3 作者元数据](https://arxiv.org/abs/2611.06817v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

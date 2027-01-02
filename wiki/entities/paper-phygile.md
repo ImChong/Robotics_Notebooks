@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, text-to-motion, diffusion, motion-tracking, gmt, moe, whole-body-control, shanghai-ai-lab, agile-motion]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2603.19305"
 code: https://github.com/Baojch/phygile_tracking
 venue: "2026 · arXiv"
@@ -29,11 +29,24 @@ original:
   - ../../sources/sites/phygile-page.md
   - ../../sources/repos/phygile_tracking.md
 summary: "PhyGile（arXiv:2603.19305）以 physics-prefix 引导的 262D 机器人原生扩散生成与 12 级课程 MoE GMT 跟踪器闭环，从文本直接产出可执行高动态全身动作；G1 29 DoF 50Hz ONNX 真机验证 breakdance 与旋跳，GMT 跟踪代码已开源（Baojch/phygile_tracking），生成器暂未释放。"
+authors:
+  - "Jiacheng Bao"
+  - "Haoran Yang"
+  - "Yucheng Xin"
+  - "Junhong Liu"
+  - "Yuecheng Xu"
+  - "Han Liang"
+  - "Pengfei Han"
+  - "Xiaoguang Ma"
+  - "Dong Wang"
+  - "Bin Zhao"
 ---
 
 # PhyGile（Physics-Prefix Guided Motion Generation for Agile General Humanoid Motion Tracking）
 
 **PhyGile** 是西北工业大学、上海 AI Lab、中科大、清华、复旦、字节与东北大学等团队的 **文本驱动人形敏捷全身控制** 工作（[arXiv:2603.19305v3](https://arxiv.org/abs/2603.19305)）：在 **262 维机器人原生骨骼空间** 做 **physics-prefix 引导的扩散生成**，并与 **General Motion Tracking (GMT)** 通才跟踪器形成 **生成–验证–微调–部署** 闭环，避免传统「人体 text-to-motion → 重定向」在真机上的 **物理不可行** 与 **生成–执行鸿沟**。
+
+> 署名核对（2027-01-02）：[arXiv:2603.19305v3 作者元数据](https://arxiv.org/abs/2603.19305v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

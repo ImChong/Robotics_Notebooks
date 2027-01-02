@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, loco-manip-contact-survey, contact-representation, root-trajectory, digital-twin, recovery, reinforcement-learning, unitree-g1, humanoid]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2603.01126"
 venue: "arXiv 2026"
 summary: "Pro-HOI（arXiv:2603.01126）以 root trajectory + contact state 作为高层接口，用参考全身运动只做奖励而非观测，并结合 FoundationPose、FAST-LIO2 与 MuJoCo digital twin 实现箱子搬运、避障和掉落后 re-grasp；OOD MuJoCo 任务 Ours w/ FR. 99.93% grasp success、88.38% task success。"
@@ -16,11 +16,21 @@ related:
   - ../overview/loco-manip-161-category-03-visuomotor.md
   - ../overview/loco-manip-contact-category-02-contact-representation.md
   - ../tasks/loco-manipulation.md
+authors:
+  - "Yuhang Lin"
+  - "Jiyuan Shi"
+  - "Dewei Wang"
+  - "Jipeng Kong"
+  - "Yong Liu"
+  - "Chenjia Bai"
+  - "Xuelong Li"
 ---
 
 # Pro-HOI
 
 **Pro-HOI**（*Perceptive Root-guided Humanoid-Object Interaction*）把人形抱箱/搬运任务的高层接口改写为 **root trajectory + desired contact state**：策略不再观测完整参考动作，而只根据根轨迹、接触状态和本体信息学习何时蹲、抓、走、放，并通过数字孪生处理物体掉落后的恢复。
+
+> 署名核对（2027-01-02）：[arXiv:2603.01126v1 作者元数据](https://arxiv.org/abs/2603.01126v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

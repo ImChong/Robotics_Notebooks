@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, motion-tracking, perceptive-locomotion, unitree-g1, sim2real, zju, nus]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.08511"
 related:
   - ../concepts/whole-body-tracking-pipeline.md
@@ -20,11 +20,26 @@ sources:
   - ../../sources/papers/pgmt_arxiv_2609_08511.md
   - ../../sources/sites/pgmt.md
 summary: "PGMT（arXiv:2609.08511，浙大/NUS/MirrorMe）：两阶段感知通用动作跟踪——平地 tracking/recovery 先验 + motion-conditioned terrain glimpses；G1 零样本过 37 cm 障碍；截至入库日代码未开源。"
+authors:
+  - "Hongyi Li"
+  - "Li Peizhuo"
+  - "Yucheng Tao"
+  - "Ze Wang"
+  - "Fangzhou Xu"
+  - "Jinyi Chen"
+  - "Yanyan Yuan"
+  - "Dapeng Jia"
+  - "Yongbin Jin"
+  - "Mingfeng Fan"
+  - "Guillaume Sartoretti"
+  - "Hongtao Wang"
 ---
 
 # PGMT：人形感知通用动作跟踪
 
 **PGMT**（*Perceptive General Motion Tracking for Humanoid Robots*，[arXiv:2609.08511](https://arxiv.org/abs/2609.08511)，[项目页](https://luyili.github.io/pgmt/)）由 **浙江大学**（Center of X-Mechanics）、**新加坡国立大学**（MARMot Lab）与 **MirrorMe Technology** 的 Hongyi Li、Peizhuo Li、Yucheng Tao 等提出：在通用全身 motion tracking 已能复现多样动作的前提下，**平地策略在复杂地形上会因参考动作物理不可行而崩溃**。PGMT 用 **独立选取的运动参考与地形** 学习地形适应，把感知注入 tracking 策略而非另起一套 locomotion 控制器。
+
+> 署名核对（2027-01-02）：[arXiv:2609.08511v2 作者元数据](https://arxiv.org/abs/2609.08511v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

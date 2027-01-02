@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, survey, recursive-self-improvement, llm-agents, ai-auto-research, self-evaluation, governance, literature-review]
 status: complete
-updated: 2026-11-11
+updated: 2027-01-02
 original:
   - ../../sources/papers/rsi_survey_arxiv_2607_07663.md
 arxiv: "2607.07663"
@@ -22,11 +22,18 @@ sources:
   - ../../sources/papers/rsi_survey_arxiv_2607_07663.md
   - ../../sources/repos/recursive-self-improvement-deepgrounding.md
 summary: "arXiv:2607.07663：1,250 篇（2024–2026）自改进文献 survey；两轴 taxonomy（改什么 × 闭环程度）区分有界 refinement 与开放式 RSI；自评估单列；验证层级解释改进强度与失效模式；语料与脚本已开源。"
+authors:
+  - "Mingguang Chen"
+  - "Licheng Wang"
+  - "Bo Qu"
+institutions: [deepgrounding, alphaavatar, illinois-tech]
 ---
 
 # RSI Survey（2607.07663）：从有界 Self-Refinement 到自主研究闭环
 
 **Recursive Self-Improvement in AI**（Chen, Wang & Qu；[arXiv:2607.07663](https://arxiv.org/abs/2607.07663)，2026）是一份 **44 页、6 图** 的系统综述：从 **1,250 篇** arXiv（2024–2026）出发，用 **改进对象 × 闭环程度** 两轴 taxonomy 把「self-X」词汇下的不同野心分开，并把 **self-evaluation** 提升为与部署/训练/Auto Research **并列的第四技术类** — 因为每条改进环都是「某信号可替代人类判断」的 claim。
+
+> 署名核对（2027-01-02）：[arXiv:2607.07663v2 原文首页](https://arxiv.org/html/2607.07663v2)（[作者元数据](https://arxiv.org/abs/2607.07663v2)）。署名机构：DeepGrounding；AlphaAvatar；Illinois Institute of Technology (IIT)。按论文署名保留机构名称；不把资助、机器人平台或独立研究者作机构。
 
 ## 一句话定义
 

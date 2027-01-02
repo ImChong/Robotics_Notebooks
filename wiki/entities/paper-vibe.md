@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, vision, motion-tracking, sim2real, unitree-g1, lora, post-training, usc]
 status: complete
-updated: 2026-12-06
+updated: 2027-01-02
 original:
   - ../../sources/papers/vibe_arxiv_2609_09918.md
 arxiv: "2609.09918"
@@ -21,11 +21,18 @@ sources:
   - ../../sources/sites/vibe-control-github-io.md
   - ../../sources/repos/lok_i_orcs.md
 summary: "ViBe（arXiv:2609.09918）：USC 在 motion tracker 上做视觉后训练——预训练视觉编码器 + 多 query 抽取器 + LoRA；G1 四任务零样本 sim2real。2026-09-15：配套 ORCS 已开源特权后训练栈与 HF checkpoint；视觉模块与 student 蒸馏仍未发布。"
+authors:
+  - "Lokesh Krishna"
+  - "Sarvesh Venkatesan"
+  - "An Zhang"
+  - "Quan Nguyen"
 ---
 
 # ViBe：感知人形全身控制的视觉行为适配
 
 **ViBe**（*Visual Behavior Adaptation for Perceptive Humanoid Whole-Body Control*，[arXiv:2609.09918](https://arxiv.org/abs/2609.09918)，[项目页](https://lok-i.github.io/vibe-control)）由 **南加州大学（USC）** 提出：在已有 **motion tracking** 策略之上做 **视觉后训练**，把预训练视觉编码器的任务相关反馈经 **LoRA** 嫁接进 tracker 输入，从而在保留可扩展跟踪底座的同时获得 **外感受闭环** 能力。
+
+> 署名核对（2027-01-02）：[arXiv:2609.09918v1 作者元数据](https://arxiv.org/abs/2609.09918v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

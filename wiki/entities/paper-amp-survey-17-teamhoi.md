@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, amp, motion-prior, adversarial-imitation, multi-agent, hoi, transformer, sea-ai-lab, nus]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2603.07988"
 venue: "CVPR 2026"
 code: https://github.com/sail-sg/TeamHOI
@@ -21,11 +21,16 @@ sources:
   - ../../sources/papers/humanoid_amp_survey_19_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md
 original: ../../sources/papers/teamhoi_arxiv_2603_07988.md
+authors:
+  - "Stefan Lionar"
+  - "Gim Hee Lee"
 ---
 
 # TeamHOI：任意队形的协作人–物交互统一策略
 
 **TeamHOI**（*Learning a Unified Policy for Cooperative Human-Object Interactions with Any Team Size*，arXiv:2603.07988，**CVPR 2026**）收录于 [AMP 运动先验专题](https://mp.weixin.qq.com/s/YZsm3855iP3TNTTt1aou7w) **第 17/19** 篇。核心命题：协作搬桌缺 **多人体 MoCap**，但不能因此放弃 **自然步态**——用 **masked AMP** 让单人参考约束非交互肢体，用 **任务奖** 塑造手–桌接触，再用 **Transformer 队友 token** 让 **同一参数化策略** 适配 2–8 人。
+
+> 署名核对（2027-01-02）：[arXiv:2603.07988v1 作者元数据](https://arxiv.org/abs/2603.07988v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

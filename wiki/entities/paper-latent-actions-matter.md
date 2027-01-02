@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, latent-action, vla, empirical-study, fudan, xiaomi]
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 original:
   - ../../sources/papers/latent_actions_matter_arxiv_2608_19613.md
 arxiv: "2608.19613"
@@ -19,11 +19,30 @@ sources:
   - ../../sources/repos/latent-actions-matter.md
   - ../../sources/blogs/wechat_embodied_station_video_contact_control_10_papers_2026-08-22.md
 summary: "Latent Actions 实证研究（arXiv:2608.19613）：统一 41 项 LAM 设计；LAPO/ΔDINO 强基线；VLM+潜动作微调更强初始化；GitHub+HF 已开源。"
+authors:
+  - "Xizhou Bu"
+  - "Qingda Hu"
+  - "Lei Zhou"
+  - "Lingfeng Zhang"
+  - "Yingbo Tang"
+  - "Zihao Liu"
+  - "Xinyi Tao"
+  - "Zhiqiang Ma"
+  - "Qingqiu Huang"
+  - "Chufeng Tang"
+  - "Hongbo Wang"
+  - "Jing Zhang"
+  - "Jiayi Ma"
+  - "Hangjun Ye"
+  - "Wei Li"
+  - "Xiaoshuai Hao"
 ---
 
 # What Matters for Latent Actions
 
 **What Matters for Latent Actions in Robot Learning**（[arXiv:2608.19613](https://arxiv.org/abs/2608.19613)，[代码](https://github.com/XizoB/What-Matters-for-Latent-Actions-in-Robot-Learning)）——复旦大学；清华大学；小米 EV 等。
+
+> 署名核对（2027-01-02）：[arXiv:2608.19613v2 作者元数据](https://arxiv.org/abs/2608.19613v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -10,7 +10,7 @@ tags:
   - contact-rich
   - tsinghua
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2507.09160"
 venue: "arXiv 2025"
 summary: "Tactile-VLA（arXiv:2507.09160，清华/UESTC/SJTU）：VLM token 级 cross-attn 融合 + 混合位置–力控制器 + CoT；USB/Charger 35%/90% vs π₀-base 5%/40%；擦板 CoT 域外 80% vs 0%；代码 coming soon。"
@@ -29,11 +29,20 @@ original:
 sources:
   - ../../sources/papers/tactile_vla_arxiv_2507_09160.md
   - ../../sources/sites/tactile-vla-jialeihuang.md
+authors:
+  - "Jialei Huang"
+  - "Shuo Wang"
+  - "Fanqi Lin"
+  - "Yihang Hu"
+  - "Chuan Wen"
+  - "Yang Gao"
 ---
 
 # Tactile-VLA：解锁 VLA 物理知识用于触觉泛化（arXiv:2507.09160）
 
 **Tactile-VLA**（*Unlocking Vision-Language-Action Model's Physical Knowledge for Tactile Generalization*，[arXiv:2507.09160](https://arxiv.org/abs/2507.09160)，Jialei Huang 等 · **清华大学 / UESTC / 上海交大**；[项目页](https://jialeihuang.github.io/tactileVLA.github.io/)）把预训练 VLM 的 **物理交互语义** 用少量触觉 demo **激活**：token 级 cross-attention 融合 RGB+语言+触觉+本体，**tactile-aware action expert** 输出位置与力目标，经 **混合位置–力控制器** 执行。
+
+> 署名核对（2027-01-02）：[arXiv:2507.09160v1 作者元数据](https://arxiv.org/abs/2507.09160v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

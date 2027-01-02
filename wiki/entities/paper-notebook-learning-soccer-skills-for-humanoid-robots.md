@@ -15,7 +15,7 @@ tags:
   - zju
   - sjtu
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2602.05310"
 code: https://github.com/TeleHuman/HumanoidSoccer
 related:
@@ -38,11 +38,22 @@ summary: "PAiD（arXiv:2602.05310）：运动跟踪 → 轻量感知融合 → �
 original:
   - ../../sources/papers/humanoid_pnb_learning-soccer-skills-for-humanoid-robots.md
   - ../../sources/repos/humanoid_soccer.md
+authors:
+  - "Jipeng Kong"
+  - "Xinzhe Liu"
+  - "Yuhang Lin"
+  - "Jinrui Han"
+  - "Jiyuan Shi"
+  - "Sören Schwertfeger"
+  - "Chenjia Bai"
+  - "Xuelong Li"
 ---
 
 # PAiD：Learning Soccer Skills for Humanoid Robots
 
 **PAiD**（*Perception-Action integrated Decision-making*，*Learning Soccer Skills for Humanoid Robots: A Progressive Perception-Action Framework*，[arXiv:2602.05310](https://arxiv.org/abs/2602.05310)，[代码](https://github.com/TeleHuman/HumanoidSoccer)）由 **中国电信人工智能研究院（TeleAI）· 上海科技大学 · 浙江大学 · 上海交通大学** 提出：把人形踢球从端到端奖励冲突中拆出，用 **三阶段渐进** 先学拟人踢球先验，再融第一视角球/门位置，最后用接触动力学对齐 + 感知噪声完成 **Unitree G1** 真机部署。收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：04_Loco-Manipulation_and_WBC）。
+
+> 署名核对（2027-01-02）：[arXiv:2602.05310v2 作者元数据](https://arxiv.org/abs/2602.05310v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

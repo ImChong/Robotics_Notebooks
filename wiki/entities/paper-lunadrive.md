@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, hardware, motor-driver, gan, foc, flat-bldc, dynamic-robot, u-tokyo, iros-2026]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.21818"
 venue: "IROS 2026"
 related:
@@ -19,11 +19,20 @@ sources:
   - ../../sources/sites/lunadrive-woodrobo-github-io.md
   - ../../sources/sites/nikhilkr_x_lunadrive_2026.md
 summary: "LunaDrive（东大 JSK, IROS 2026）：70 mm 盘式 GaN 高压 flat BLDC 驱动，96 V 下 8890 rpm/3110 Hz 电频率；编码器 DAEC + MCU 延迟补偿；峰值 80 A。"
+authors:
+  - "Sota Yuzaki"
+  - "Temma Suzuki"
+  - "Hiromi Tada"
+  - "Masanori Konishi"
+  - "Kento Kawaharazuka"
+  - "Kei Okada"
 ---
 
 # LunaDrive（arXiv:2609.21818）
 
 **LunaDrive**（*A Delay-Compensated High-Voltage GaN FET-Based Motor Driver for Dynamic Robots with Flat BLDC Motors*，东京大学 JSK，[arXiv:2609.21818](https://arxiv.org/abs/2609.21818)，**IROS 2026**）是贴装于 **高功率 flat BLDC** 背面的 compact **GaN FET** 驱动器：在 **96 V**（150 V 器件）下实现 **8890 rpm / 3110 Hz** 电频率 FOC，并通过 **编码器 DAEC + MCU 角度超前补偿** 解决超压高速区的延迟致稳问题。
+
+> 署名核对（2027-01-02）：[arXiv:2609.21818v1 作者元数据](https://arxiv.org/abs/2609.21818v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

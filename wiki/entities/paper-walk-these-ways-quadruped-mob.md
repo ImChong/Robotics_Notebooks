@@ -3,7 +3,7 @@ type: entity
 tags: [quadruped, reinforcement-learning, sim2real, generalization, legged-gym, mit]
 status: complete
 summary: "四足 MoB：单一策略嵌入多种步态与风格参数，部署时人类可调参以适配分布外地形与任务；开源 Walk These Ways 控制器。"
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2212.03238"
 related:
   - ./paper-raibo2-marathon-energy-efficient-quadruped.md
@@ -15,11 +15,16 @@ related:
 sources:
   - ../../sources/papers/rl_pd_action_interface_locomotion.md
 original: ../../sources/papers/rl_pd_action_interface_locomotion.md
+authors:
+  - "Gabriel B Margolis"
+  - "Pulkit Agrawal"
 ---
 
 # Walk These Ways: Tuning Robot Control for Generalization with Multiplicity of Behavior
 
 **一句话定义**：学习 **单一条件策略** \(\pi(a|c,b)\)：在 **同一平坦训练分布** 上，用少量 **行为参数 \(b\)** 切换步态族（频率、摆腿高度、躯干姿态等），从而在 **未见地形与扰动** 上通过 **在线调参** 快速找到可行解，而不是立刻重训。
+
+> 署名核对（2027-01-02）：[arXiv:2212.03238v1 作者元数据](https://arxiv.org/abs/2212.03238v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

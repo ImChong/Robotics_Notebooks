@@ -9,7 +9,7 @@ tags:
   - baai
   - xjtu
 status: complete
-updated: 2026-11-12
+updated: 2027-01-02
 project_id: vista-hierarchical-world-model-goalvla
 arxiv: "2602.10983"
 original: ../../sources/papers/vista-hierarchical-world-model-goalvla_arxiv_2602_10983.md
@@ -26,11 +26,30 @@ related:
 sources:
   - ../../sources/papers/vista-hierarchical-world-model-goalvla_arxiv_2602_10983.md
 summary: "VISTA（arXiv:2602.10983）：在 Emu3.5 上继续训练的 34.1B 世界模型当高层规划器，生成交错的文本子任务与多视角目标图，再由 π0 架构的 GoalVLA 执行；仅 2 小时真机数据，63 个新物体场景下执行成功率由 π0 的约 14% 升至约 69%（论文自述，抓放任务）。"
+authors:
+  - "Qian Long"
+  - "Yueze Wang"
+  - "Jiaxi Song"
+  - "Junbo Zhang"
+  - "Peiyan Li"
+  - "Wenxuan Wang"
+  - "Yuqi Wang"
+  - "Haoyang Li"
+  - "Shaoxuan Xie"
+  - "Guocai Yao"
+  - "Hanbo Zhang"
+  - "Xinlong Wang"
+  - "Zhongyuan Wang"
+  - "Xuguang Lan"
+  - "Huaping Liu"
+  - "Xinghang Li"
 ---
 
 # Scaling World Model for Hierarchical Manipulation Policies（VISTA，arXiv:2602.10983）
 
 > 本页依据 arXiv v1 全文（见 [来源归档](../../sources/papers/vista-hierarchical-world-model-goalvla_arxiv_2602_10983.md) 的核对范围）。作者自述与本页判断分开标注，章节号指论文章节。
+
+> 署名核对（2027-01-02）：[arXiv:2602.10983v2 作者元数据](https://arxiv.org/abs/2602.10983v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

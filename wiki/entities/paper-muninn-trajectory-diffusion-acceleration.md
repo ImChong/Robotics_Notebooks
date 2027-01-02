@@ -10,7 +10,7 @@ tags:
   - uiuc
 status: complete
 project_id: muninn-2605-09999
-updated: 2026-11-17
+updated: 2027-01-02
 arxiv: "2605.09999"
 venue: RSS 2026
 code: https://github.com/gokulp01/Muninn
@@ -27,11 +27,21 @@ sources:
   - ../../sources/papers/muninn_arxiv_2605_09999.md
   - ../../sources/repos/muninn.md
 summary: "Muninn（arXiv:2605.09999 · RSS 2026）：免训练轨迹扩散缓存包装器——probe 稳定性 + 采样器解析灵敏度经 conformal 标定为逐步偏差预算，在 D4RL / 构型规划 / Diffusion Policy 上最高约 4.6× 墙钟加速且可证轨迹偏离界；官方 Diffuser 集成开源。"
+authors:
+  - "Gokul Puthumanaillam"
+  - "Hao Jiang"
+  - "Ruben Hernandez"
+  - "Jose Fuentes"
+  - "Paulo Padrao"
+  - "Leonardo Bobadilla"
+  - "Melkior Ornik"
 ---
 
 # Muninn（轨迹扩散免训练加速）
 
 **Muninn**（*Your Trajectory Diffusion Model But Faster*，arXiv:2605.09999，[RSS 2026](https://arxiv.org/abs/2605.09999)，[代码](https://github.com/gokulp01/Muninn)）是 UIUC 等提出的 **training-free 缓存包装器**：在 **不改 denoiser 权重、不重训** 的前提下，用 **廉价 probe 特征** 与 **DDPM/DDIM 采样器解析灵敏度** 估计逐步复用风险，经 **split-conformal 标定** 形成 **轨迹偏差预算**，在线选择性 **复用或重算** denoiser，使状态空间轨迹扩散规划器与 [Diffusion Policy](../methods/diffusion-policy.md) 类策略逼近 **全量计算教师** 的同时显著降延迟。
+
+> 署名核对（2027-01-02）：[arXiv:2605.09999v1 作者元数据](https://arxiv.org/abs/2605.09999v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

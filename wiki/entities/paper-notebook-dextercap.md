@@ -12,7 +12,7 @@ tags:
   - tencent
   - humanoid-paper-notebooks
 status: complete
-updated: 2026-11-15
+updated: 2027-01-02
 arxiv: "2601.05844"
 code: https://github.com/PKU-MoCCA/dextercap
 related:
@@ -29,11 +29,20 @@ sources:
   - ../../sources/sites/dextercap.md
   - ../../sources/repos/dextercap.md
 summary: "DexterCap（Eurographics 2026）：用 19 片字符编码密集标记、同步多相机与 Corner→Edge→Block 识别，在遮挡下重建 MANO 手和物体状态；代码/最终参数公开，但原始视频和完整中间数据未发。"
+authors:
+  - "Yutong Liang"
+  - "Shiyi Xu"
+  - "Yulong Zhang"
+  - "Bowen Zhan"
+  - "He Zhang"
+  - "Libin Liu"
 ---
 
 # DexterCap：低成本自动化灵巧手—物运动捕获
 
 **DexterCap**（*An Affordable and Automated System for Capturing Dexterous Hand-Object Manipulation*，[arXiv:2601.05844](https://arxiv.org/abs/2601.05844)）由北京大学与腾讯 Robotics X 提出，入选 Eurographics 2026。
+
+> 署名核对（2027-01-02）：[arXiv:2601.05844v2 作者元数据](https://arxiv.org/abs/2601.05844v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

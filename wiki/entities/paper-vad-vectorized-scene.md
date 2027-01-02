@@ -8,7 +8,7 @@ tags:
   - planning
   - hust
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 venue: "ICCV 2023"
 arxiv: "2303.12077"
 code: https://github.com/hustvl/VAD
@@ -26,6 +26,17 @@ sources:
   - ../../sources/repos/hustvl_vad.md
 summary: "VAD（arXiv:2303.12077，ICCV 2023）：把驾驶场景压成边界/车道/运动/自车四类向量，在向量空间做交互与规划，摆脱密集栅格渲染。 开源：已开源。"
 original: ../../sources/papers/inbound-next200-054-paper-vad-vectorized-scene.md
+authors:
+  - "Bo Jiang"
+  - "Shaoyu Chen"
+  - "Qing Xu"
+  - "Bencheng Liao"
+  - "Jiajie Chen"
+  - "Helong Zhou"
+  - "Qian Zhang"
+  - "Wenyu Liu"
+  - "Chang Huang"
+  - "Xinggang Wang"
 ---
 
 # VAD（VAD: Vectorized Scene Representation for Efficient Autonomous Driving · arXiv:2303.12077）
@@ -33,6 +44,8 @@ original: ../../sources/papers/inbound-next200-054-paper-vad-vectorized-scene.md
 **VAD**（*VAD: Vectorized Scene Representation for Efficient Autonomous Driving*，[2303.12077](https://arxiv.org/abs/2303.12077)，ICCV 2023）由 **华中科技大学 hustvl（HUST）** 提出，收录于深蓝AI《端到端自动驾驶：十大前沿算法盘点》**全向量化** 线索代表作。
 
 
+
+> 署名核对（2027-01-02）：[arXiv:2303.12077v3 作者元数据](https://arxiv.org/abs/2303.12077v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

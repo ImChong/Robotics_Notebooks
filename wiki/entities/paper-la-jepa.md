@@ -3,7 +3,7 @@ type: entity
 project_id: la-jepa
 tags: [paper, world-model, wam, jepa, vla, manipulation, huawei]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.08156"
 code: "https://github.com/mt-clemente/lajepa"
 summary: "La-JEPA（arXiv:2611.08156，Huawei 等）：在冻结 V-JEPA 2.1 特征空间中从零训练紧凑的 World DiT + Action DiT，训练时联合预测未来特征与动作、推理只出动作；无具身预训练策略中 RoboTwin 2.0 与（修正指令后的）LIBERO-Plus 最优，S/B 延迟约为 Fast-WAM 的 1/5 至 1/3.5。"
@@ -22,11 +22,22 @@ related:
   - ../entities/paper-sa-2603-14482-v-jepa-2-1-unlocking-dense-features-in-video-sel.md
   - ../entities/libero-benchmark.md
   - ../entities/robotwin.md
+authors:
+  - "Mateo Clémente"
+  - "George Z. Xue"
+  - "Amin Abyaneh"
+  - "Liheng Ma"
+  - "Rui Heng Yang"
+  - "Tongtong Cao"
+  - "Zhanguang Zhang"
+  - "Yingxue Zhang"
 ---
 
 # La-JEPA（arXiv:2611.08156）
 
 **La-JEPA**（*La-JEPA: Compact Robot Policies with Latent World Modeling*，[arXiv:2611.08156](https://arxiv.org/abs/2611.08156)，v1 2026-11-05）：Huawei Technologies 与多伦多大学、McGill、Mila 作者的论文。代码地址为 [mt-clemente/lajepa](https://github.com/mt-clemente/lajepa)（论文自述，本页编写时未能核实仓库内容）。通读记录见 [来源归档](../../sources/papers/la-jepa_arxiv_2611_08156.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2611.08156v2 作者元数据](https://arxiv.org/abs/2611.08156v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

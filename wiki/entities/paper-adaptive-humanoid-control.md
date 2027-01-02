@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, rl, motion-control, multi-behavior, distillation, amp, teleai, unitree-g1, aaai]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2511.06371"
 venue: AAAI 2026 Oral
 summary: "AHC（AAAI 2026 Oral）三阶段：起身/行走专精策略（含 AMP）→ MoE 蒸馏统一 π^d → PCGrad 多任务微调得地形自适应 G1 控制器。"
@@ -26,11 +26,22 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md
 original:
   - ../../sources/papers/adaptive_humanoid_control_ahc_arxiv_2511_06371.md
+authors:
+  - "Yingnan Zhao"
+  - "Xinmiao Wang"
+  - "Dewei Wang"
+  - "Xinzhe Liu"
+  - "Dan Lu"
+  - "Qilong Han"
+  - "Peng Liu"
+  - "Chenjia Bai"
 ---
 
 # AHC：多行为蒸馏与强化微调的自适应人形控制
 
 **AHC**（*Towards Adaptive Humanoid Control via Multi-Behavior Distillation and Reinforced Fine-Tuning*，arXiv:2511.06371，**AAAI 2026 Oral**）在 [42 篇 RL 身体系统栈](https://mp.weixin.qq.com/s/hz9JXtJeUPRfUGzfD-pZuA) 为 **21/42**（02 参考跟踪 · 通用控制），在 [AMP 专题](https://mp.weixin.qq.com/s/YZsm3855iP3TNTTt1aou7w) 为 **11/19**（**03 多技能与自适应**）。核心：**先把走/起身专精策略（均含 AMP）压进统一身体，再强化微调适应地形**。
+
+> 署名核对（2027-01-02）：[arXiv:2511.06371v3 作者元数据](https://arxiv.org/abs/2511.06371v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

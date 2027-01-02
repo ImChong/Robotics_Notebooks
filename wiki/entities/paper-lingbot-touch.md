@@ -4,7 +4,7 @@ project_id: lingbot-touch
 arxiv: "2611.12806"
 tags: [robotics, tactile-perception, dexterous-manipulation, representation-learning, jepa, transformer, robbyant, ant-group]
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 project: "https://technology.robbyant.com/lingbot-touch"
 code: "https://github.com/Robbyant/lingbot-touch"
 summary: "LingBot-Touch 是 Robbyant 发布的异构触觉 JEPA 表征模型：将压阻、磁性与视触觉信号统一为可迁移触觉 token，并提供 Tiny/Small 冻结 encoder 推理代码及权重；官方技术报告 27 页已通读；明确 JEPA 训练目标、布局增强、真实/仿真评测及有限开源边界。"
@@ -22,12 +22,34 @@ related:
   - ./lingbot-vla-v2.md
   - ../tasks/manipulation.md
   - ../queries/robot-perception-stack-selection-loop.md
+authors:
+  - "Bing Han"
+  - "Yichuan Peng"
+  - "Haoyu Dong"
+  - "Yuanmeng Hu"
+  - "Yongyi Jia"
+  - "Fangjing Wang"
+  - "Kecheng Zheng"
+  - "Yiming Zhang"
+  - "Yanhong Zeng"
+  - "Xiaoqing Zhang"
+  - "Chen Song"
+  - "Rundong Zou"
+  - "Anqi Dong"
+  - "Yuan Guan"
+  - "Ka Leong Cheng"
+  - "Xing Zhu"
+  - "Yujun Shen"
+  - "Nan Xue"
+  - "Wei Ning"
 ---
 
 # LingBot-Touch：面向通用灵巧操作的异构触觉基础表征模型
 **Learning Heterogeneous Tactile Representation for General Dexterous Manipulation**
 
 > **核验状态：已通读技术报告全文（27 页，包括 §1–6、附录 A–C、Tables 1–8、Figures 1–16 与 References 1–37）。** 从 Git LFS 下载的正式 PDF 经 SHA-256 `1d68b6ce43470b9ffbdfd7425480581845b2515eb7897661e26152c5b257a3ce` 核对。以下实验为**论文作者报告**，不代表独立复现。
+
+> 署名核对（2027-01-02）：[arXiv:2611.12806v1 作者元数据](https://arxiv.org/abs/2611.12806v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

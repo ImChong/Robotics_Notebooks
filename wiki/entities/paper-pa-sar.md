@@ -3,7 +3,7 @@ type: entity
 project_id: pa-sar
 tags: [paper, multi-robot, search-and-rescue, mpc, reinforcement-learning, tudelft]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.11648"
 code: "https://github.com/svenschoonebeek/Perception-Aware-Search-and-Rescue"
 summary: "PA-SaR（arXiv:2611.11648，TU Delft）：把真值环境、机器人感知与模拟受害者行为分开建模的多机器人搜救仿真框架，含 MPC / 循环 PPO 局部控制、感知屏蔽、集中式事件触发任务分配与信任感知引导；结论仅限自建网格仿真，且发现多探索不等于多救援。"
@@ -20,11 +20,21 @@ related:
   - ../concepts/recurrent-neural-network.md
   - ./paper-rl-heterogeneous-task-allocation-spatio-temporal.md
   - ./paper-as-1708-08611-safe-reinforcement-learning-via-shielding.md
+authors:
+  - "Jokūbas Dimša"
+  - "Maria Grouev"
+  - "Filip Keerberg"
+  - "Nicolas Laplagne"
+  - "Tigo Schutgens"
+  - "Sven Schoonebeek"
+  - "Anahita Jamshidnejad"
 ---
 
 # PA-SaR：感知感知的多机器人搜救学习、控制与协调（arXiv:2611.11648）
 
 **PA-SaR**（*Perception-Aware Learning, Control, and Coordination for Multi-Robot Search and Rescue*，[arXiv:2611.11648](https://arxiv.org/abs/2611.11648)，TU Delft，v1 于 2026-11-08）是一个数学 + 架构框架：把局部运动控制、学习式探索、集中式任务分配和受害者引导放进同一个仿真，用「救援结果」而不是单项指标来衡量各模块的改进。
+
+> 署名核对（2027-01-02）：[arXiv:2611.11648v2 作者元数据](https://arxiv.org/abs/2611.11648v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

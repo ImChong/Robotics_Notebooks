@@ -22,7 +22,7 @@ tags:
 - privileged-training
 - dagger
 status: complete
-updated: 2026-11-15
+updated: 2027-01-02
 arxiv: '2604.13015'
 venue: IROS 2026
 code: https://github.com/chrisyrniu/humanoid-touch-dream
@@ -56,11 +56,25 @@ original:
 - ../../sources/papers/humanoid_touch_dream.md
 summary: HTD（IROS 2026，CMU/UTA/Bosch）：RL 解耦 WBC + VR 全身采数 + 多模态 Transformer 行为克隆；Touch Dreaming 预测未来手部力与触觉 latent，五任务真机相对更强 ACT 基线约 +90.9% relative；WBC 已开源，策略与遥操作仍 on-going。
 project_id: humanoid-touch-dream
+authors:
+  - "Yaru Niu"
+  - "Zhenlong Fang"
+  - "Binghong Chen"
+  - "Shuai Zhou"
+  - "Revanth Krishna Senthilkumaran"
+  - "Hao Zhang"
+  - "Bingqing Chen"
+  - "Chen Qiu"
+  - "H. Eric Tseng"
+  - "Jonathan Francis"
+  - "Ding Zhao"
 ---
 
 # Humanoid Touch Dream（Learning Versatile Humanoid Manipulation with Touch Dreaming）
 
 **Humanoid Touch Dream（HTD）**（[arXiv:2604.13015](https://arxiv.org/abs/2604.13015)，[项目页](https://humanoid-touch-dream.github.io/)，[论文仓](https://github.com/chrisyrniu/humanoid-touch-dream)）由 **卡内基梅隆大学（CMU）**、**德克萨斯大学阿灵顿分校（UT Arlington）** 与 **博世人工智能中心（Bosch Center for AI）** 提出：在 **解耦全身控制（WBC/LBC）** 稳定下肢与躯干的前提下，用 **VR 全身遥操作** 采集含双手分布式触觉与手部关节力的示范，再以 **Humanoid Transformer with Touch Dreaming** 做多模态行为克隆——训练期额外预测 **未来手部力** 与 **触觉 latent**，迫使共享 trunk 学到接触动态；部署时仅输出 action chunks。
+
+> 署名核对（2027-01-02）：[arXiv:2604.13015v3 作者元数据](https://arxiv.org/abs/2604.13015v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

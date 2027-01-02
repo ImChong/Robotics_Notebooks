@@ -7,7 +7,7 @@ tags:
   - x-humanoid
   - manipulation
 status: complete
-updated: 2026-09-16
+updated: 2027-01-02
 arxiv: "2609.12036"
 code: https://github.com/ZouShilong1024/Pelican-Sim1.0
 related:
@@ -23,11 +23,25 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
 summary: "28 维统一动作 + URDF 渲染动作视频 + 稀疏 MoE + 四步 rollout；约百万轨迹；RoboTwin 50+500 轨迹 70%→93%；官方仓 ZouShilong1024/Pelican-Sim1.0（占位，训练栈待发布）。"
 original: ../../sources/papers/pelican-sim_arxiv_2609_12036.md
+authors:
+  - "Shilong Zou"
+  - "Shilin Zhang"
+  - "Yingji Zhang"
+  - "Yuhang Huang"
+  - "Yi Zhang"
+  - "Zeyuan Ding"
+  - "Han Dong"
+  - "Junwei Liao"
+  - "Yong Dai"
+  - "Jian Tang"
+  - "Xiaozhu Ju"
 ---
 
 # Pelican-Sim 1.0（arXiv:2609.12036）
 
 **Pelican-Sim 1.0**（[Pelican-Sim 1.0: A General World Model Simulator for Embodied Intelligence](https://arxiv.org/abs/2609.12036)）由 **北京人形机器人创新中心（X-Humanoid）** WFM System Group 提出（Shilong Zou、Shilin Zhang 等）。世界模型价值在于能否被策略训练与决策使用；Pelican-Sim 把 WM 变成 **数据生成、策略评测、动作选择与策略改进** 四类下游工具，核心设计是 **28 维统一动作数值 + URDF 渲染动作视频** 双分支注入 Cosmos-Predict 2.5 DiT，辅以稀疏 MoE 与 **四步** 因果 rollout（相对 35 步 **5.67×** 加速）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.12036v1 作者元数据](https://arxiv.org/abs/2609.12036v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

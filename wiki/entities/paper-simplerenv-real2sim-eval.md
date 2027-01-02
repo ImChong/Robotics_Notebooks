@@ -15,7 +15,7 @@ tags:
 - eval
 status: complete
 original: ../../sources/papers/simplerenv_arxiv_2405_05941.md
-updated: 2026-11-28
+updated: 2027-01-02
 arxiv: '2405.05941'
 venue: arXiv 2024
 code: https://github.com/simpler-env/SimplerEnv
@@ -37,11 +37,30 @@ sources:
 - ../../sources/repos/awesome-physical-ai-aichr.md
 summary: SIMPLER / SimplerEnv（arXiv:2405.05941）：real-to-sim 评测通才操作策略；对齐控制与视觉 gap 后 sim 与 Google Robot / Bridge WidowX 真机强相关；Apache-2.0 开源。
 project_id: simplerenv-real2sim-eval
+authors:
+  - "Xuanlin Li"
+  - "Kyle Hsu"
+  - "Jiayuan Gu"
+  - "Karl Pertsch"
+  - "Oier Mees"
+  - "Homer Rich Walke"
+  - "Chuyuan Fu"
+  - "Ishikaa Lunawat"
+  - "Isabel Sieh"
+  - "Sean Kirmani"
+  - "Sergey Levine"
+  - "Jiajun Wu"
+  - "Chelsea Finn"
+  - "Hao Su"
+  - "Quan Vuong"
+  - "Ted Xiao"
 ---
 
 # SIMPLER：在仿真中评估真机操作策略 / Evaluating Real-World Robot Manipulation Policies in Simulation
 
 **SIMPLER**（*Evaluating Real-World Robot Manipulation Policies in Simulation*，[arXiv:2405.05941](https://arxiv.org/abs/2405.05941)，[SimplerEnv](https://github.com/simpler-env/SimplerEnv)）提出 **real-to-sim evaluation**：在 purpose-built 仿真中跑 **已在真实数据上训练** 的通才策略，使分数与真机 ** scalable、可复现且强相关**——方向与常见的 sim-to-real **训练** 相反。
+
+> 署名核对（2027-01-02）：[arXiv:2405.05941v1 作者元数据](https://arxiv.org/abs/2405.05941v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

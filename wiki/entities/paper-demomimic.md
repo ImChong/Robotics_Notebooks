@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-manipulation, sim2real, imitation-learning, reinforcement-learning, contact-rich, single-demo, stanford, realab]
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 arxiv: "2609.01938"
 venue: "2026 · Stanford（arXiv:2609.01938）"
 related:
@@ -25,11 +25,21 @@ sources:
 summary: "DemoMimic（Stanford，2026）：单次人类示范 + 接触局部几何与 AR/SCR 接触中心奖励训 RL 教师，再蒸馏腕部深度模仿策略；16 物体/4 任务/2 灵巧手真机平均 71% SR，sim-to-real gap 小于 DexMachina*/HERMES*；代码待发布。"
 original:
   - ../../sources/papers/demomimic_stanford_2026.md
+authors:
+  - "Satvik Sharma"
+  - "Samrat Sahoo"
+  - "Huang Huang"
+  - "Fei-Fei Li"
+  - "Jiajun Wu"
+  - "Dorsa Sadigh"
+  - "Jeannette Bohg"
 ---
 
 # DemoMimic（One Demonstration, Many Objects）
 
 **DemoMimic**（*Dexterous Motion Mimic*；Stanford；[arXiv:2609.01938](https://arxiv.org/abs/2609.01938)，[项目页](https://demomimic.github.io/)，[PDF](https://demomimic.github.io/static/demomimic_paper.pdf)）提出从 **单次人类示范** 学习灵巧操作策略：在仿真中用 **接触点局部几何** 与 **接触中心奖励（AR / SCR）** 训练 RL 教师，再蒸馏为 **腕部深度 + 本体** 的闭环模仿策略，并借高层 **腕部轨迹** 引导接近阶段。真机报告 **16 物体、四类任务、两种灵巧手** 上 **71%** 平均成功率，且相对 DexMachina* / HERMES* **sim-to-real gap 最小**。
+
+> 署名核对（2027-01-02）：[arXiv:2609.01938v2 作者元数据](https://arxiv.org/abs/2609.01938v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

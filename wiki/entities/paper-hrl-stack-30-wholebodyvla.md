@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, rl, motion-control, body-system-stack, loco-manip-contact-survey, vla, latent-action, whole-body-control, opendrivelab, agibot, hku, fudan]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2512.11047"
 venue: "ICLR 2026"
 related:
@@ -19,11 +19,25 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 summary: "WholeBodyVLA（ICLR 2026, arXiv:2512.11047）用 Latent Action Model 从 manipulation 和 manipulation-aware locomotion 视频学习 latent action token，再由 VLM 以约 10 Hz 解码双臂关节动作和 LMO locomotion commands，LMO 以 50 Hz 执行；项目展示 Agibot X2 推动超过 50 kg 负载。"
+authors:
+  - "Haoran Jiang"
+  - "Jin Chen"
+  - "Qingwen Bu"
+  - "Li Chen"
+  - "Modi Shi"
+  - "Yanjie Zhang"
+  - "Delong Li"
+  - "Chuanzhe Suo"
+  - "Chuang Wang"
+  - "Zhihui Peng"
+  - "Hongyang Li"
 ---
 
 # WholeBodyVLA
 
 **WholeBodyVLA**（*Towards Unified Latent VLA for Whole-body Loco-manipulation Control*）把全身移动操作拆成「高层 VLM 预测 latent action token」与「底层 LMO RL locomotion policy 执行」：行走不只是速度跟踪，而是为抓取、搬运、推车提供合适身体姿态和位置。
+
+> 署名核对（2027-01-02）：[arXiv:2512.11047v2 作者元数据](https://arxiv.org/abs/2512.11047v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

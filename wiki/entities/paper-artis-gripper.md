@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, gripper, hardware, disassembly, tool-use, osaka, aist]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2609.03362"
 code: https://github.com/RomanMykhailyshyn/artis
 related:
@@ -18,11 +18,17 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-09-04.md
 summary: "ARTiS（arXiv:2609.03362，大阪大学/AIST，TASE）：三指拆解夹爪，掌部 active jamming + 指尖 fin-ray，7-DoF 朝向不同表面；项目页提供 CAD/BOM/hardware，仓为站点镜像。"
 original: ../../sources/papers/artis_gripper_arxiv_2609_03362.md
+authors:
+  - "Roman Mykhailyshyn"
+  - "Yukiyasu Domae"
+  - "Kensuke Harada"
 ---
 
 # ARTiS：面向拆解的自适应工具夹爪
 
 **ARTiS**（*Adaptive Robotic Tool Gripper in Disassembly Systems*，[arXiv:2609.03362](https://arxiv.org/abs/2609.03362)，[项目页](https://romanmykhailyshyn.github.io/artis/)）由 **大阪大学** Roman Mykhailyshyn、**AIST** Yukiyasu Domae 与 Kensuke Harada 提出，录用 **TASE**：抓持并使用工具对机器人很难，拆解任务尤其依赖快速适应不同工具与接触面。ARTiS 是三指自适应夹爪，结合软体适应性、类人手灵巧与刚性机构稳健性；核心是 **掌部 active jamming** 与 **指尖 fin-ray**，**七自由度** 让指尖能朝向不同表面。
+
+> 署名核对（2027-01-02）：[arXiv:2609.03362v2 作者元数据](https://arxiv.org/abs/2609.03362v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

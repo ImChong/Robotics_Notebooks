@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, visual-cot, world-models, predictive-world-model, autonomous-driving, efficiency, xpeng]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2606.28758"
 related:
   - ../methods/vla.md
@@ -17,11 +17,34 @@ sources:
   - ../../sources/sites/xp-x-mind-github-io.md
 summary: "X-Mind（arXiv:2606.28758，小鹏）：把 PWM 内化为驾驶 VLA 的 Visual CoT；抽象 sketch + DC-AE（12 帧→96 token）与 Recurrent Block Diffusion 单次前向去噪；项目页截至入库日未开源。"
 original: ../../sources/papers/inbound-next200-056-paper-x-mind.md
+authors:
+  - "Bohao Zhao"
+  - "Chengrui Wei"
+  - "Guangfeng Jiang"
+  - "Ruixin Liu"
+  - "Xuejie Lv"
+  - "Liu Liang"
+  - "Sutao Deng"
+  - "Xiuyang Fan"
+  - "Pengkun Zheng"
+  - "Jinyun Zhou"
+  - "Rui Guo"
+  - "Hanpeng Liu"
+  - "Yutong Zheng"
+  - "Yi Guo"
+  - "Xinlong Zheng"
+  - "Qingyu Luo"
+  - "Zhuangzhuang Ding"
+  - "Yu Zhang"
+  - "Hang Zhang"
+  - "Xianming Liu"
 ---
 
 # X-Mind（Efficient Visual Chain-of-Thought via Predictive World Model）
 
 **X-Mind**（arXiv:2606.28758）由[小鹏（XPeng）](https://www.xiaopeng.com/) PWM 团队提出：将 **Predictive World Model** 内化为驾驶大模型的 **Visual Chain-of-Thought**，先想象未来再规划动作，并用压缩表示与层间扩散解决车载时延。
+
+> 署名核对（2027-01-02）：[arXiv:2606.28758v1 作者元数据](https://arxiv.org/abs/2606.28758v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

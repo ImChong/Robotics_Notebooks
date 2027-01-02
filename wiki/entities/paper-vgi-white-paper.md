@@ -22,7 +22,7 @@ tags:
   - nyu
   - imperial-college
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2608.25924"
 venue: "arXiv preprint (CVPR 2026 VGI Workshop white paper)"
 summary: "Visual General Intelligence 白皮书（arXiv:2608.25924）：CVPR 2026 VGI 工作坊十篇立场合集，把视觉通才智能写成「从视觉经验涌现智能」的研究议程，而不是更准的分类器或挂在 LLM 上的视觉编码器；对机器人读者，价值在于把视频生成基座、具身闭环、Spatial AI 与物理结构可编辑性从语言中介 VLA 路径里拆出来。"
@@ -39,11 +39,35 @@ related:
   - ../comparisons/vlm-vln-vla-vlx-world-model-taxonomy.md
   - ./paper-worldscore.md
   - ../methods/vla.md
+authors:
+  - "Hirokatsu Kataoka"
+  - "Yoshihiro Fukuhara"
+  - "Yonglong Tian"
+  - "Shangzhe Wu"
+  - "Oishi Deb"
+  - "Ryousuke Yamada"
+  - "Christian Rupprecht"
+  - "Jianyuan Wang"
+  - "Kohsuke Ide"
+  - "Koichi Namekata"
+  - "Xianzheng Ma"
+  - "Yiming Chen"
+  - "Robert Geirhos"
+  - "Aditi Raghunathan"
+  - "Yuki M. Asano"
+  - "Deva Ramanan"
+  - "David Fouhey"
+  - "Andrew J. Davison"
+  - "Yilun Du"
+  - "Jiajun Wu"
+  - "Zhuang Liu"
 ---
 
 # Visual General Intelligence（视觉通才智能白皮书）
 
 **Visual General Intelligence: A White Paper**（[arXiv:2608.25924](https://arxiv.org/abs/2608.25924)）由 **AIST / 牛津 VGG** 牵头，汇集 DeepMind、CMU、剑桥、帝国理工、哈佛、斯坦福、普林斯顿、OpenAI 等作者在 [CVPR 2026 VGI Workshop](https://cvpr2026-vgi-workshop.limitlab.xyz/) 上的立场。它 **不给单一 VGI 定义或模型**，而是把「视觉经验能否涌现智能、进而通向 AGI」写成一份 **多路径研究议程**。主体不是机器人系统论文；但对 **世界模型、VLA、Spatial AI 与具身持续学习** 读者，它提供与 [From AGI to ASI](./paper-from-agi-to-asi.md) 互补的 **视觉优先** 坐标系。
+
+> 署名核对（2027-01-02）：[arXiv:2608.25924v1 作者元数据](https://arxiv.org/abs/2608.25924v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

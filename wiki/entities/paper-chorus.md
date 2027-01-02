@@ -3,7 +3,7 @@ type: entity
 project_id: chorus-decentralized-multi-embodiment
 tags: [paper, vla, multi-robot, multi-embodiment, decentralized, mobile-manipulation, corl-2026, stanford, pi05]
 status: complete
-updated: 2026-11-29
+updated: 2027-01-02
 arxiv: "2606.12352"
 venue: "CoRL 2026"
 project: https://chorus-model.github.io/
@@ -24,11 +24,19 @@ sources:
   - ../../sources/papers/chorus_arxiv_2606_12352.md
   - ../../sources/sites/chorus-model.md
 summary: "CHORUS（arXiv:2606.12352，CoRL 2026）：在 π₀.₅ 上微调单一 VLA 权重，推理时每台机器人独立运行、仅本地观测与身份 prompt，无机间通信；真机多本体协作显著优于从零扩散与集中式 VLA；代码未开源。"
+authors:
+  - "Ria Doshi"
+  - "Tian Gao"
+  - "Annie Chen"
+  - "Chelsea Finn"
+  - "Jeannette Bohg"
 ---
 
 # CHORUS：单一 VLA 权重的去中心化多本体协作
 
 **CHORUS**（*Decentralized Multi-Embodiment Collaboration with One VLA Policy*，[arXiv:2606.12352](https://arxiv.org/abs/2606.12352)，[项目页](https://chorus-model.github.io/)，CoRL 2026）由 **斯坦福大学** Ria Doshi、Tian Gao、Annie Chen、Chelsea Finn、Jeannette Bohg 提出：把 **一台预训练 VLA 骨干** 微调成 **整支异构移动操作团队的共享策略**——推理时各机 **独立副本**、只吃 **本机相机** 与 **机器人身份 prompt**，**不共享相机、本体状态或通信信道**，仍能在洗衣篮抬升、卷尺测量、图书交接等任务上形成反应式协作。
+
+> 署名核对（2027-01-02）：[arXiv:2606.12352v1 作者元数据](https://arxiv.org/abs/2606.12352v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

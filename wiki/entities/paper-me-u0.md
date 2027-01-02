@@ -8,7 +8,7 @@ tags:
   - embodied-ai
   - li-auto
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2609.25627"
 code: https://github.com/MachEmbodied/ME-U0
 original:
@@ -31,11 +31,32 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md
   - ../../sources/blogs/wechat_li_auto_me_brain_vlm_u0_dex_2026-09-25.md
 summary: "MachEmbodied-U0（arXiv:2609.25627）：Mixture-of-Transformers 连接子任务理解、affordance grounding、视觉动态与连续动作生成；~4200h 预训练。"
+authors:
+  - "Haoran Wen"
+  - "Wenfu Wang"
+  - "Kunsong Shi"
+  - "Jingke Wang"
+  - "Wancheng Feng"
+  - "Yiren Zhang"
+  - "Yueran Zhao"
+  - "Xuancheng Zhang"
+  - "Nanfei Ye"
+  - "Xingru Chen"
+  - "Zhaohong Sun"
+  - "Chengmin Yang"
+  - "Zikang Yu"
+  - "Penghao Bi"
+  - "Jia Shi"
+  - "Yu Liu"
+  - "Kun Zhan"
+  - "Yan Xie"
 ---
 
 # MachEmbodied-U0（arXiv:2609.25627）
 
 **MachEmbodied-U0**（*MachEmbodied-U0: Unified Understanding and Generation Model for Embodied Intelligence*，[arXiv:2609.25627](https://arxiv.org/abs/2609.25627)，[项目页](https://machembodied.com/ME-U/ME-U0.html)，[代码](https://github.com/MachEmbodied/ME-U0)）来自 [具身智能小站 12 篇盘点](../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md)；[2026-09-25 理想四篇盘点](../../sources/blogs/wechat_li_auto_me_brain_vlm_u0_dex_2026-09-25.md) 将其与 ME-Brain / ME-VLM / ME-Dex 并读（**复用本页，不重复 arXiv 节点**）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.25627v1 作者元数据](https://arxiv.org/abs/2609.25627v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

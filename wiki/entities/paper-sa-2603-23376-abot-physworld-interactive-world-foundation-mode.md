@@ -10,7 +10,7 @@ tags:
 - alibaba
 - amap-cvlab
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: '2603.23376'
 venue: arXiv 2026
 code: https://github.com/amap-cvlab/ABot-PhysWorld
@@ -34,11 +34,28 @@ original: ../../sources/papers/sun_awesome_wm_2603_23376_abot-physworld-interact
 institutions:
 - alibaba
 project_id: abot-physworld
+authors:
+  - "Yuzhi Chen"
+  - "Ronghan Chen"
+  - "Dongjie Huo"
+  - "Yandan Yang"
+  - "Dekang Qi"
+  - "Haoyun Liu"
+  - "Tong Lin"
+  - "Shuang Zeng"
+  - "Junjin Xiao"
+  - "Xinyuan Chang"
+  - "Feng Xiong"
+  - "Xing Wei"
+  - "Zhiheng Ma"
+  - "Mu Xu"
 ---
 
 # ABot-PhysWorld: Interactive World Foundation Model for Robotic Manipulation with Physics Alignment
 
 **ABot-PhysWorld** 是阿里巴巴高德地图视觉实验室（AMAP CV Lab）推出的面向机器人操作、注重物理规律一致性与动作可控性的交互式世界基础模型（arXiv:2603.23376v2），并曾在 WorldArena 榜单获得第 1 名、CVPR 2026 GigaBrain Challenge World Model Track 获得第 2 名。
+
+> 署名核对（2027-01-02）：[arXiv:2603.23376v2 作者元数据](https://arxiv.org/abs/2603.23376v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

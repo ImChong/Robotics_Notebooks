@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, qdd, actuator, manipulation, compliant-control, backdrivability, low-cost, ros, berkeley, humanoid-paper-notebooks]
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "1904.03815"
 code: https://github.com/berkeleyopenarms/blue_core
 venue: "ICRA / RA-L 2019"
@@ -23,11 +23,27 @@ sources:
   - ../../sources/sites/berkeley-open-arms-blue.md
   - ../../sources/repos/blue-core.md
 summary: "Blue（arXiv:1904.03815）用 7.125:1 同步带 QDD、差动关节和后移电机质量构成低成本 7-DoF 柔顺机械臂：2 kg 负载、4 mm 重复定位、7.5 Hz 位置带宽与 13.8 Hz 力矩带宽；ROS 核心软件部分开源。"
+authors:
+  - "David V. Gealy"
+  - "Stephen McKinley"
+  - "Brent Yi"
+  - "Philipp Wu"
+  - "Phillip R. Downey"
+  - "Greg Balke"
+  - "Allan Zhao"
+  - "Menglong Guo"
+  - "Rachel Thomasson"
+  - "Anthony Sinclair"
+  - "Peter Cuellar"
+  - "Zoe McCarthy"
+  - "Pieter Abbeel"
 ---
 
 # Quasi-Direct Drive for Low-Cost Compliant Robotic Manipulation
 
 **Quasi-Direct Drive for Low-Cost Compliant Robotic Manipulation**（[arXiv:1904.03815](https://arxiv.org/abs/1904.03815)，ICRA / RA-L 2019）由加州大学伯克利分校团队提出，原型是 7-DoF 机械臂 **Blue**。
+
+> 署名核对（2027-01-02）：[arXiv:1904.03815v2 作者元数据](https://arxiv.org/abs/1904.03815v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

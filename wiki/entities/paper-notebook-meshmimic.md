@@ -4,7 +4,7 @@ project_id: meshmimic
 project: https://meshmimic.github.io/
 tags: [paper, humanoid, motion-imitation, motion-retargeting, loco-manipulation, sim2real, x-humanoid]
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2602.15733"
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
@@ -15,11 +15,37 @@ original:
 sources:
   - ../../sources/papers/humanoid_pnb_meshmimic.md
 summary: "MeshMimic 把普通单目 RGB 视频变成可训练人形机器人的“运动-地形”耦合数据：先用 3D 视觉重建人体 SMPL-X、场景几何和接触，再通过运动优化与接触不变重定向，将人类在复杂地形上的动作迁移到人形机器人策略中，缓解传统 MoCap 缺少环境几何导致的脚滑、穿模和接触不一致问题。"
+authors:
+  - "Qiang Zhang"
+  - "Jiahao Ma"
+  - "Peiran Liu"
+  - "Shuai Shi"
+  - "Zeran Su"
+  - "Zifan Wang"
+  - "Jingkai Sun"
+  - "Wei Cui"
+  - "Jialin Yu"
+  - "Gang Han"
+  - "Wen Zhao"
+  - "Pihai Sun"
+  - "Kangning Yin"
+  - "Jiaxu Wang"
+  - "Jiahang Cao"
+  - "Lingfeng Zhang"
+  - "Hao Cheng"
+  - "Xiaoshuai Hao"
+  - "Yiding Ji"
+  - "Junwei Liang"
+  - "Jian Tang"
+  - "Renjing Xu"
+  - "Yijie Guo"
 ---
 
 # MeshMimic
 
 **MeshMimic: Geometry-Aware Humanoid Motion Learning through 3D Scene Reconstruction** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：04_Loco-Manipulation_and_WBC）。本页在原有清单实体上补齐对 arXiv:2602.15733v1 全文的深读，重点检验三维重建、接触约束和真机指标。
+
+> 署名核对（2027-01-02）：[arXiv:2602.15733v1 作者元数据](https://arxiv.org/abs/2602.15733v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, bfm, behavior-foundation-model, motion-tracking, perceptive-locomotion, terrain-adaptation, privileged-training, distillation, transformer, unitree-g1, mocap, teleoperation, parkour, miaodong, mondo-robotics, hkust, hkust-gz, ustc]
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2606.08059"
 venue: "CoRL 2026 · submission"
 code: https://github.com/Mondo-Robotics/PMT
@@ -35,11 +35,22 @@ original:
   - ../../sources/papers/perceptive_bfm_corl_2026.md
   - ../../sources/repos/mondo_robotics_pmt.md
 summary: "Perceptive BFM（arXiv:2606.08059v3，CoRL 2026）：保留原始人体运动参考为部署命令，用机器人中心高程感知在线补落脚/间隙/接触时序；TCRS 离线合成地形监督，PMT 在 1,650 地形试验达 94.0% 完成率（vs 盲/无TCRS/无地图基线 19.5–23.4%），官方代码 Mondo-Robotics/PMT 已开源。"
+authors:
+  - "Zifan Wang"
+  - "Yizhao Li"
+  - "Teli Ma"
+  - "Qiang Zhang"
+  - "Yudong Fan"
+  - "Hao Xu"
+  - "Shuo Yang"
+  - "Junwei Liang"
 ---
 
 # Perceptive BFM：Adapting Human Motion Priors to Robot-Centric Terrain
 
 **Perceptive BFM**（*Perceptive Behavior Foundation Model: Adapting Human Motion Priors to Robot-Centric Terrain*，[项目页](https://acodedog.github.io/perceptive-bfm/)，[代码](https://github.com/Mondo-Robotics/PMT)，[arXiv:2606.08059v3](https://arxiv.org/abs/2606.08059)，CoRL 2026 submission）提出 **地形感知的人形行为基础模型**：在 **16,813 段（43.3 h）** 动作语料上预训练单一策略，部署期仍接受 **任意平地人体运动参考**（动捕、遥操作或库内片段）作为行为接口，由 **机器人中心 17×11 高程扫描（1.6 m × 1.0 m，0.1 m 分辨率）** 在线决定落脚、摆动间隙、支撑高度与接触时序——把「人类先验说什么」与「机器人在哪踩」解耦。
+
+> 署名核对（2027-01-02）：[arXiv:2606.08059v3 作者元数据](https://arxiv.org/abs/2606.08059v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

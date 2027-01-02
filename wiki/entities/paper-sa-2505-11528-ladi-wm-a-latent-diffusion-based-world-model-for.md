@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-models, diffusion, manipulation, vla, nudt, pku, szu, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 project_id: ladiwm
 arxiv: "2505.11528"
 venue: "CoRL 2025"
@@ -23,11 +23,20 @@ sources:
   - ../../sources/repos/guhuangai-ladiwm.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
 summary: "LaDi-WM（arXiv:2505.11528，NUDT/PKU/SZU，CoRL 2025）：DINOv2+SigLIP 隐空间交互扩散世界模型，用未来预测迭代优化操作策略。GuHuangAI/LaDiWM 已开源。"
+authors:
+  - "Yuhang Huang"
+  - "Jiazhao Zhang"
+  - "Shilong Zou"
+  - "Xinwang Liu"
+  - "Ruizhen Hu"
+  - "Kai Xu"
 ---
 
 # LaDi-WM：隐空间扩散世界模型做预测式操作
 
 **LaDi-WM**（*A Latent Diffusion-based World Model for Predictive Manipulation*，[arXiv:2505.11528](https://arxiv.org/abs/2505.11528)，[项目页](https://guhuangai.github.io/LaDiWM.github.io/)，[代码](https://github.com/GuHuangAI/LaDiWM)）由 **国防科技大学 / 北京大学 / 深圳大学** 提出（CoRL 2025）：在 **DINOv2 + SigLIP** 隐空间做交互扩散动力学，用世界模型未来预测多次引导策略。Awesome World Models **第 306/571**（812 Manipulation）清单索引页在此升格为阅读主线详情。
+
+> 署名核对（2027-01-02）：[arXiv:2505.11528v6 作者元数据](https://arxiv.org/abs/2505.11528v6)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

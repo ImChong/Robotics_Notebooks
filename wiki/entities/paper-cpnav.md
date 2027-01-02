@@ -10,7 +10,7 @@ tags:
   - ucla
 status: complete
 original: ../../sources/papers/cpnav_arxiv_2611_10366.md
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.10366"
 code: https://github.com/practice-lab-ucla/CPnav
 related:
@@ -23,11 +23,18 @@ related:
 sources:
   - ../../sources/papers/cpnav_arxiv_2611_10366.md
 summary: "CPNAV（arXiv:2611.10366，UCLA）：用保形预测把 VLM 对导航候选动作的分数离线校准成阈值，在线过滤低置信动作并配合探索树回退；HM3D / MP3D 仿真与两间公寓真机均优于未校准基线，理论保证依赖校准与部署 episode 可交换。"
+authors:
+  - "Qizhao Chen"
+  - "Yuanhong Zeng"
+  - "Shoh Nishino"
+  - "Anushri Dixit"
 ---
 
 # CPNAV：校准的视觉语言导航（arXiv:2611.10366）
 
 **CPNAV**（*CPNAV: Calibrated Vision–Language Navigation for Object-Goal Search in Unseen Environments*，[arXiv:2611.10366](https://arxiv.org/abs/2611.10366)，cs.RO，v1 于 2026-11-07）来自 UCLA（Qizhao Chen、Yuanhong Zeng、Shoh Nishino、Anushri Dixit）。代码：[practice-lab-ucla/CPnav](https://github.com/practice-lab-ucla/CPnav)，项目页：[practice-lab-ucla.github.io/papers/cpnav](https://practice-lab-ucla.github.io/papers/cpnav/)。本页依据论文全文（含附录）撰写，详见 [来源归档](../../sources/papers/cpnav_arxiv_2611_10366.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2611.10366v1 作者元数据](https://arxiv.org/abs/2611.10366v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

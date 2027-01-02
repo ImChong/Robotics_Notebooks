@@ -11,7 +11,7 @@ tags:
   - shanghai-ai-lab
   - sjtu
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2608.20087"
 venue: "arXiv 2026"
 related:
@@ -35,6 +35,25 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_video_contact_control_10_papers_2026-08-22.md
   - ../../sources/repos/paper_adapt.md
 summary: "AdaPT（arXiv:2608.20087，Noitom / 上海 AI Lab / 上交）：人形网球自适应规划–跟踪——转播视频/MoCap 风格数据 + MVAE 对拉规划与 AdaMimic 式发球残差跟踪，速度变量 α 联合缓解 sim2real 跟踪退化；G1 与 Atom P3 真机；GitHub 已开源 Stage1 发球跟踪训练。"
+authors:
+  - "Tao Huang"
+  - "Ruofei Liu"
+  - "Xuchen Tang"
+  - "Xinyin Zhang"
+  - "Junli Ren"
+  - "Huayi Wang"
+  - "Feiyu Jia"
+  - "Yukai Qi"
+  - "Kangning Yin"
+  - "Weishuai Zeng"
+  - "Lipeng Chen"
+  - "Xi Li"
+  - "Ting Wu"
+  - "Kailin Li"
+  - "Ruoli Dai"
+  - "Jingbo Wang"
+  - "Lei Han"
+  - "Jiangmiao Pang"
 ---
 
 # AdaPT（人形网球自适应规划与跟踪）
@@ -42,6 +61,8 @@ summary: "AdaPT（arXiv:2608.20087，Noitom / 上海 AI Lab / 上交）：人形
 > **同名警告：** 本页是网球规划–跟踪 **AdaPT**（arXiv:2608.20087）。ETH 的端到端文本运动控制见 [ADAPT（Agile Diffusion Action Priors）](./paper-adapt-text-driven-humanoid.md)（arXiv:2609.00677），两篇缩写相近、问题不同。
 
 **AdaPT**（*Towards Professional Tennis Styles for Humanoid Robots with Adaptive Motion Planning and Tracking*，[arXiv:2608.20087](https://arxiv.org/abs/2608.20087)，[项目页](https://humanoidtennis.github.io/AdaPT/)）提出 **Adaptive motion Planning and Tracking**：从职业球员转播与 MoCap 学习 **风格化全身网球技能**，用 **解耦规划–跟踪** 保留运动风格，并以 **执行速度自适应** 缩小仿真到真机的复合误差。
+
+> 署名核对（2027-01-02）：[arXiv:2608.20087v1 作者元数据](https://arxiv.org/abs/2608.20087v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

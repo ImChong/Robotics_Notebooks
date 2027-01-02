@@ -2,7 +2,7 @@
 type: entity
 tags: [quadruped, reinforcement-learning, sim2real, torque-control, berkeley]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2203.05194"
 venue: "RSS 2018"
 summary: "四足 RL：策略直接输出关节扭矩（高频），弱化固定 PD 内环，与位置目标+PD 路线形成对照，用于判断何时应弃用 PD 先验。"
@@ -14,11 +14,19 @@ related:
   - ../entities/paper-tan-quadruped-agile-locomotion-sim2real.md
   - ../entities/legged-gym.md
   - ../tasks/locomotion.md
+authors:
+  - "Shuxiao Chen"
+  - "Bike Zhang"
+  - "Mark W. Mueller"
+  - "Akshara Rai"
+  - "Koushil Sreenath"
 ---
 
 # Learning Torque Control for Quadrupedal Locomotion
 
 **一句话定义**：用 **单网络策略直接预测关节扭矩**（相对高频），在仿真中训练并完成 **sim2real**，在多种地形与扰动下与 **位置+PD** 基线对比 **奖励与鲁棒性**。
+
+> 署名核对（2027-01-02）：[arXiv:2203.05194v2 作者元数据](https://arxiv.org/abs/2203.05194v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

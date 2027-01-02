@@ -8,7 +8,7 @@ tags:
   - planning
   - hust
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 venue: "arXiv 2024"
 arxiv: "2410.22313"
 code: https://github.com/hustvl/Senna
@@ -26,6 +26,16 @@ sources:
   - ../../sources/papers/e2e_ad_senna.md
   - ../../sources/repos/hustvl_senna.md
 summary: "Senna（arXiv:2410.22313，arXiv 2024）：Senna-VLM 输出自然语言高层决策，Senna-E2E 在该条件下做精确数值轨迹——让语言模型做常识、专用网络做几何。 开源：已开源。"
+authors:
+  - "Bo Jiang"
+  - "Shaoyu Chen"
+  - "Bencheng Liao"
+  - "Xingyu Zhang"
+  - "Wei Yin"
+  - "Qian Zhang"
+  - "Chang Huang"
+  - "Wenyu Liu"
+  - "Xinggang Wang"
 ---
 
 # Senna（Senna: Bridging Large Vision-Language Models and End-to-End Autonomous Driving · arXiv:2410.22313）
@@ -33,6 +43,8 @@ summary: "Senna（arXiv:2410.22313，arXiv 2024）：Senna-VLM 输出自然语�
 **Senna**（*Senna: Bridging Large Vision-Language Models and End-to-End Autonomous Driving*，[2410.22313](https://arxiv.org/abs/2410.22313)，arXiv 2024）由 **华中科技大学 hustvl（HUST）等** 提出，收录于深蓝AI《端到端自动驾驶：十大前沿算法盘点》**决策与控制解耦** 线索代表作。
 
 
+
+> 署名核对（2027-01-02）：[arXiv:2410.22313v1 作者元数据](https://arxiv.org/abs/2410.22313v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manip-contact-survey, humanoid, loco-manipulation, diffusion, reinforcement-learning, goal-conditioned, curriculum-learning, motion-tracking, data-augmentation, unitree-g1, mpi-is]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2606.26855"
 venue: "2026 · arXiv"
 summary: "Humanoid-DART（arXiv:2606.26855，MPI-IS）用 Diffusion-guided Augmentation through Relabeling and Tracking 从 2–4 条稀疏 base demos 自举目标条件人形 loco-manipulation：dual-branch DiT 生成机器人/物体参考轨迹，RL tracker 在 MuJoCo/mjlab 中物理执行并用 fitness 过滤 elite archive，goal relabeling 回收 near-miss rollout；4 generations × 10 iterations 后，pick-and-place 覆盖率达 96.4%，并在 Unitree G1 上展示 push、kick、handoff、pick-and-place。"
@@ -20,11 +20,19 @@ related:
   - ./paper-grail.md
   - ./paper-humanoidmimicgen.md
   - ./paper-vlk-synthetic-loco-manipulation.md
+authors:
+  - "Kanish Thiagarajan"
+  - "Pranav Debbad"
+  - "Victor Dhédin"
+  - "Shafeef Omar"
+  - "Majid Khadiv"
 ---
 
 # Humanoid-DART
 
 **Humanoid-DART: Humanoid Loco-Manipulation using Diffusion-guided Augmentation through Relabeling and Tracking**（arXiv:2606.26855，Max Planck Institute for Intelligent Systems 等）收录于 [具身智能研究室 Loco-Manip 接触专题](../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md) **03 生成式补数** 组。它不是单纯用扩散模型生成漂亮轨迹，而是把 **goal-conditioned diffusion generator**、**physics-based evaluator** 和 **RL motion tracker** 放进迭代 curriculum，从少量示范逐步扩展可解目标空间。
+
+> 署名核对（2027-01-02）：[arXiv:2606.26855v2 作者元数据](https://arxiv.org/abs/2606.26855v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

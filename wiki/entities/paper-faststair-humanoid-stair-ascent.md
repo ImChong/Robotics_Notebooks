@@ -14,7 +14,7 @@ tags:
   - stairs
   - limx
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2601.10365"
 related:
   - ../../roadmap/depth-perceptive-locomotion.md
@@ -34,11 +34,24 @@ sources:
 original:
   - ../../sources/papers/faststair_arxiv_2601_10365.md
 summary: "FastStair（arXiv:2601.10365）把 GPU 并行离散搜索的 DCM 落脚点规划嵌进 Isaac Lab 大规模 RL：先用 foothold-tracking 强监督得到偏安全的基策略，再分训高速/低速专家并用 LoRA 合成单网络，在 LimX Oli 上报告约 1.65 m/s 指令速度下的稳定上楼与长螺旋梯实机结果。"
+authors:
+  - "Yan Liu"
+  - "Tao Yu"
+  - "Haolin Song"
+  - "Hongbo Zhu"
+  - "Nianzong Hu"
+  - "Yuzhi Hao"
+  - "Xiuyong Yao"
+  - "Xizhe Zang"
+  - "Hua Chen"
+  - "Jie Zhao"
 ---
 
 # FastStair（Learning to Run Up Stairs with Humanoid Robots）
 
 **FastStair** 是面向 **人形机器人高速上楼梯** 的 **规划引导 + 多阶段强化学习** 工作（arXiv:2601.10365，LimX Dynamics 等）：用 **DCM 落脚点规划器** 在训练中提供 **显式动态可行接触** 的引导信号，再用 **专家分解与 LoRA 融合** 缓解「规划器保守性」与「全速域单策略难训」的矛盾，在 **LimX Oli** 全尺寸人形上给出 **高指令速度仍稳定爬梯** 的实机证据链。
+
+> 署名核对（2027-01-02）：[arXiv:2601.10365v1 作者元数据](https://arxiv.org/abs/2601.10365v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

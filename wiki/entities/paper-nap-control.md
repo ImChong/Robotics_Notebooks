@@ -9,7 +9,7 @@ tags:
   - physics-based-control
   - eth
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2605.20209"
 code: https://github.com/chiawenchen/NaP
 related:
@@ -25,11 +25,18 @@ sources:
   - ../../sources/repos/nap_control.md
 summary: "NaP-Control（arXiv:2605.20209）用 PPO 在冻结扩散动作先验的初始噪声空间导航，一次前向去噪替代测试时梯度引导，在 Isaac Gym 多任务全身控制上实现更高成功率与约 7.7× 推理加速；官方训测代码已开源。"
 original: ../../sources/papers/nap_control_arxiv_2605_20209.md
+authors:
+  - "Chia-Wen Chen"
+  - "Yan Wu"
+  - "Korrawe Karunratanakul"
+  - "Siyu Tang"
 ---
 
 # NaP-Control：扩散先验噪声导航的快速全身角色控制
 
 **NaP-Control**（*Navigating Diffusion Prior for Versatile and Fast Character Control*，[arXiv:2605.20209](https://arxiv.org/abs/2605.20209)）由苏黎世联邦理工提出：在冻结的任务无关扩散动作先验上，用强化学习直接预测任务最优的 **初始扩散噪声**，从而把全身物理角色控制从「测试时迭代梯度引导」切换到「训练期环境交互 + 推理期单次去噪」。
+
+> 署名核对（2027-01-02）：[arXiv:2605.20209v2 作者元数据](https://arxiv.org/abs/2605.20209v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

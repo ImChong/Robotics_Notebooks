@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vla, dexterous-manipulation, bimanual, flow-matching, pi05, benchmark, sysu, yinwang]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.13212"
 project_id: afce
 project: https://afceproject.github.io/AFCE-Web/
@@ -23,11 +23,25 @@ sources:
   - ../../sources/repos/afce.md
 summary: "AFCE（arXiv:2610.13212，中山大学/Yinwang）：把动作、机器人实际响应与稀疏 DINOv3 视觉变化压成连续 Effect 令牌，让 π0.5 基座的流匹配 VLA 预测 Effect 再由状态条件解码器还原动作块；DexJoCo 11 任务总体 50.97%（π0.5 为 39.15%），双臂均值 37.33%；仅仿真，MIT 代码已开放。"
 original: ../../sources/papers/last500-20261212-0099-paper-afce-action-future-coupled-effect-vla.md
+authors:
+  - "Min Lin"
+  - "Bokai Zhou"
+  - "Jianqi Lin"
+  - "Kaiyuan Yang"
+  - "Yicheng Chang"
+  - "Junjie Yu"
+  - "Xiaofan Liu"
+  - "Jianhua Han"
+  - "Rui Li"
+  - "Shen Zhao"
+  - "Xiaodan Liang"
 ---
 
 # AFCE：让 VLA 预测「动作将产生的效果」而不只是动作
 
 **AFCE**（*Action–Future Coupled Effect Learning*；论文 *Beyond Actions: Learning Future Operation Targets for Vision-Language-Action Models*，[arXiv:2610.13212](https://arxiv.org/abs/2610.13212)，[项目页](https://afceproject.github.io/AFCE-Web/)，[代码](https://github.com/AFCEProject/AFCE)）由 **中山大学（SYSU）与 Yinwang Intelligent Technology** 提出：不再让 VLA 直接回归动作块，而是回归一种由「示范动作 + 机器人实际响应 + 稀疏视觉变化」构成的连续 **Effect** 目标，再由状态条件解码器翻译成可执行动作。
+
+> 署名核对（2027-01-02）：[arXiv:2610.13212v2 作者元数据](https://arxiv.org/abs/2610.13212v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -10,7 +10,7 @@ tags:
   - agentic-coding
   - nvidia
 status: complete
-updated: 2026-11-26
+updated: 2027-01-02
 arxiv: "2610.26825"
 project: https://github.com/MemTensor/MemT-1.0
 code: https://github.com/MemTensor/MemT-1.0
@@ -25,9 +25,86 @@ sources:
   - ../../sources/sites/memt-1-0.md
   - ../../sources/repos/memtensor-memt-1-0.md
 summary: "MemT-1.0 将持续演化的局部记忆与可训练超记忆纳入模型计算；Pro/Flash/Nano 在论文所比较的参数化记忆方法中表现领先，但文本记忆系统在部分长历史证据检索任务上仍有优势，机器人应用需单独验证。"
+authors:
+  - "Zhiyu Li"
+  - "Zeyu Zhang"
+  - "Linyun Liu"
+  - "Yiwei Bu"
+  - "Chenyang Xi"
+  - "Xichong Zhang"
+  - "Yi Yu"
+  - "Yu Yu"
+  - "Zhichen Liu"
+  - "Yuxiao Yi"
+  - "Chunyu Li"
+  - "Haoran Liu"
+  - "Zhenkai Ding"
+  - "Le Zhou"
+  - "Juncheng Zhang"
+  - "Boyu Chen"
+  - "Zehao Lin"
+  - "Guorui Li"
+  - "Renyu Fu"
+  - "Ji Li"
+  - "Youyang Xia"
+  - "Jiajun Shen"
+  - "Harvey Li"
+  - "Jinsong Zhou"
+  - "Helan Hu"
+  - "Tong Shen"
+  - "Tianxiao Xu"
+  - "Chenye Han"
+  - "Weijie Li"
+  - "Zhongquan Zhou"
+  - "Hongming Xu"
+  - "Yuekeng Li"
+  - "Erenkai Zhu"
+  - "Peng Yu"
+  - "Wenhao Li"
+  - "Jingyi Kang"
+  - "Xixuan Hao"
+  - "Xuzhou Zhu"
+  - "Can Chen"
+  - "Jiawei Liu"
+  - "Chen Jiang"
+  - "Tao Jiang"
+  - "Fangwei Xiang"
+  - "Zepeng Yao"
+  - "Kai Chen"
+  - "Guang Yang"
+  - "Mingfei Lu"
+  - "Chunhui Li"
+  - "Zhengxuan Jiang"
+  - "Bo Tang"
+  - "Shiyu Zhan"
+  - "Yihang Sun"
+  - "Jie Chu"
+  - "Wenjun Xiong"
+  - "Zhenxiang Hua"
+  - "Chen Lin"
+  - "Detong Su"
+  - "Dongyu Deng"
+  - "Qiuping Ding"
+  - "Guofeng Ding"
+  - "Si Chen"
+  - "Guohua Wen"
+  - "Xu Chen"
+  - "Zhi-Qin John Xu"
+  - "Ying-Cong Chen"
+  - "Ningyu Zhang"
+  - "Haofen Wang"
+  - "Muning Wen"
+  - "Haotian Chen"
+  - "Wentao Zhang"
+  - "Xuanhe Zhou"
+  - "Rita Zhang"
+  - "Junchi Yan"
+  - "Feiyu Xiong"
 ---
 
 # MemT-1.0: Towards Memory-Native Evolution（面向原生记忆演化的记忆基础模型）
+
+> 署名核对（2027-01-02）：[arXiv:2610.26825v6 作者元数据](https://arxiv.org/abs/2610.26825v6)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

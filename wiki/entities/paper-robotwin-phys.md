@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, benchmark, manipulation, physics-diversity, pku, memo, wam, vla]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.26292"
 related:
   - ../entities/robotwin.md
@@ -15,11 +15,23 @@ sources:
   - ../../sources/papers/robotwin_phys_arxiv_2609_26292.md
 summary: "RoboTwin-Phys（arXiv:2609.26292）：RoboTwin 2.0 上 13 维 episode 级物理参数连续采样；5000+ 标注 demo；WAM/VLA 物理鲁棒性显著低于视觉 DR。"
 original: ../../sources/papers/inbound200-20261212-267-paper-robotwin-phys.md
+authors:
+  - "Jiaqi Zhang"
+  - "Feng Ye"
+  - "Mingjia Yang"
+  - "Zhihong Chen"
+  - "Mingkang Xiang"
+  - "Xinglin Yao"
+  - "Yanbin Li"
+  - "Siwei Ma"
+  - "Chuanmin Jia"
 ---
 
 # RoboTwin-Phys（arXiv:2609.26292）
 
 **RoboTwin-Phys**（*Do WAMs and VLAs Understand the Physical World?*，[arXiv:2609.26292](https://arxiv.org/abs/2609.26292)，北大 / Memo 等）在 [RoboTwin 2.0](./robotwin.md) **50 任务** 上新增 **物理条件多样性** 维度：每 episode **连续采样 13 个物理属性**（质量、摩擦、CoM、关节阻尼等），并发布 **5000+** 带 **13-d ground-truth 物理参数** 的专家示范。
+
+> 署名核对（2027-01-02）：[arXiv:2609.26292v1 作者元数据](https://arxiv.org/abs/2609.26292v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manip-contact-survey, humanoid, humanoid-locomotion, loco-manipulation, vla, optimal-control, ocp, crocoddyl, pinocchio, dataset, gr00t, dfki]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2606.25591"
 venue: "2026 · arXiv"
 related:
@@ -21,11 +21,18 @@ sources:
   - ../../sources/papers/wolf_vla_arxiv_2606_25591.md
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 summary: "WOLF-VLA（arXiv:2606.25591，DFKI / University of Oldenburg）用 Whole-Body Humanoid Optimal Locomotion Framework 通过多相 OCP/Box-FDDP/Crocoddyl/Pinocchio 自动生成 277h、15,276 episodes 的 RH5 全身 locomotion 数据，覆盖前行、侧行、阶梯上下、180° 转身和可变高度下蹲；同步 ego RGB、自然语言与关节轨迹后 fine-tune GR00T-N1.5-3B action diffusion，形成动态一致、接触可行的 humanoid locomotion VLA benchmark，官方承诺未来开放 dataset/model/checkpoints/simulation suite。"
+authors:
+  - "Melya Boukheddimi"
+  - "Omar Adjali"
+  - "Daniel Sontag"
+  - "Frank Kirchner"
 ---
 
 # WOLF-VLA
 
 **WOLF-VLA: Whole-Body Humanoid Optimal Locomotion Framework for Vision-Language-Action Learning**（arXiv:2606.25591，DFKI / University of Oldenburg 等）收录于 [具身智能研究室 Loco-Manip 接触专题](../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md) **05 VLA/WM 调用** 组。它更偏 **humanoid locomotion VLA benchmark** 而非物体操作论文：用全身最优控制（OC/OCP）合成动态一致、接触相干的人形 locomotion 轨迹，再同步 ego 视觉与自然语言训练 VLA。
+
+> 署名核对（2027-01-02）：[arXiv:2606.25591v2 作者元数据](https://arxiv.org/abs/2606.25591v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

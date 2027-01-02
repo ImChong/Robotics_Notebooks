@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vision-transformer, visual-encoder, vlm, efficiency, linear-attention, xpeng]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2606.24253"
 related:
   - ../concepts/vision-transformer.md
@@ -18,11 +18,36 @@ sources:
   - ../../sources/papers/turingvit_arxiv_2606_24253.md
   - ../../sources/sites/turingvit-github-io.md
 summary: "TuringViT（arXiv:2606.24253，小鹏）：VLM-native 高效 ViT，用 TLA+VISTA-Curation+动态分辨率四阶段预训练，以约 10% 数据量超越 SigLIP2 等开源骨干；项目页截至入库日未列代码/权重。"
+authors:
+  - "Qiman Wu"
+  - "Hanlin Chen"
+  - "Lyujie Chen"
+  - "Rui Xin"
+  - "Jianlei Zheng"
+  - "Mingyuan Wang"
+  - "Jiahui Hu"
+  - "Da Zhu"
+  - "Yuecheng Ma"
+  - "Yuhua Wei"
+  - "Yizhao Wang"
+  - "Hua Zhou"
+  - "Yuheng Zhang"
+  - "Anhua Liu"
+  - "Shaman Tang"
+  - "Yue He"
+  - "Pengfei Diao"
+  - "Shuang Su"
+  - "Haotong Xin"
+  - "Weichao Huang"
+  - "Hang Zhang"
+  - "Xianming Liu"
 ---
 
 # TuringViT（Making SOTA Vision Transformers Accessible to All）
 
 **TuringViT**（arXiv:2606.24253）由[小鹏（XPeng）](https://www.xiaopeng.com/)提出：面向 VLM/VLA 时代的 **可定制 SOTA 视觉编码器**，沿 **架构 / 数据 / 训练** 三轴协同设计，使高分辨率与动态分辨率预训练在可控算力下可完成，并成为小鹏 AI 系统公开叙事中的统一视觉底座。
+
+> 署名核对（2027-01-02）：[arXiv:2606.24253v2 作者元数据](https://arxiv.org/abs/2606.24253v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

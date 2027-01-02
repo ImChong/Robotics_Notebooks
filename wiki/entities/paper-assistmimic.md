@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, marl, motion-tracking, imitation-learning, reinforcement-learning, ppo, caregiving, human-human-interaction, phc, cvpr2026, cmu, keio]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2603.11346"
 venue: "CVPR 2026"
 related:
@@ -21,11 +21,20 @@ sources:
   - ../../sources/sites/yutoshibata07-assistmimic-github-io.md
 summary: "AssistMimic（arXiv:2603.11346，CVPR 2026）将紧密接触的双人 assistive 动作模仿表述为 MARL：联合训练 supporter/recipient 的 PHC 式 tracking 策略，以单人 prior 零填充初始化、recipient-adaptive 动态参考重定向与接触促进奖励解决高接触探索，在 Inter-X / HHI-Assist 上首次稳定跟踪力交换参考并泛化至未见动力学与扩散生成交互。"
 original: ../../sources/papers/assistmimic_arxiv_2603_11346.md
+authors:
+  - "Yuto Shibata"
+  - "Kashu Yamazaki"
+  - "Lalit Jayanti"
+  - "Yoshimitsu Aoki"
+  - "Mariko Isogawa"
+  - "Katerina Fragkiadaki"
 ---
 
 # AssistMimic（Learning to Assist: Physics-Grounded Human-Human Control）
 
 **AssistMimic** 是 CMU 与庆应等团队的 **物理仿真双人 assistive 交互 tracking** 论文（arXiv:2603.11346，项目页标注 **CVPR 2026**）：把 **扶起、床椅护理** 等 **力交换、紧密接触** 的人–人 MoCap 序列，从「单人 GMT + kinematic replay」推进到 **supporter 与 recipient 联合优化的 MARL**，并报告在 **Inter-X Help-up** 与 **HHI-Assist** 基准上 **首次** 稳定复现 assistive 参考。
+
+> 署名核对（2027-01-02）：[arXiv:2603.11346v2 作者元数据](https://arxiv.org/abs/2603.11346v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

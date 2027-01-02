@@ -13,7 +13,7 @@ tags:
   - rai-institute
   - boston-dynamics
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "2602.00401"
 doi: "10.1126/scirobotics.aec7695"
 venue: "Science Robotics 2026"
@@ -36,11 +36,42 @@ sources:
 original:
   - ../../sources/papers/zest.md
 summary: "ZEST（Science Robotics 2026，DOI 10.1126/scirobotics.aec7695）：RAI × 波士顿动力的单阶段极简运动模仿。MoCap / 单目视频 / 动画三类参考，无接触标签与状态估计，零样本上 Atlas、G1、Spot。确认未开源。"
+authors:
+  - "Jean Pierre Sleiman"
+  - "He Li"
+  - "Alphonsus Adu-Bredu"
+  - "Robin Deits"
+  - "Arun Kumar"
+  - "Kevin Bergamin"
+  - "Mohak Bhardwaj"
+  - "Scott Biddlestone"
+  - "Nicola Burger"
+  - "Matthew A. Estrada"
+  - "Francesco Iacobelli"
+  - "Twan Koolen"
+  - "Alexander Lambert"
+  - "Erica Lin"
+  - "M. Eva Mungai"
+  - "Zach Nobles"
+  - "Shane Rozen-Levy"
+  - "Yuyao Shi"
+  - "Jiashun Wang"
+  - "Jakob Welner"
+  - "Fangzhou Yu"
+  - "Mike Zhang"
+  - "Alfred Rizzi"
+  - "Jessica Hodgins"
+  - "Sylvain Bertrand"
+  - "Yeuhi Abe"
+  - "Scott Kuindersma"
+  - "Farbod Farshidian"
 ---
 
 # ZEST：异构运动参考的零样本具身技能迁移
 
 **ZEST**（*Zero-shot Embodied Skill Transfer*；期刊标题 *Embodied skill transfer for locomotion control*，[*Science Robotics* 11(117)，2026-08-12](https://doi.org/10.1126/scirobotics.aec7695)；预印本 [arXiv:2602.00401](https://arxiv.org/abs/2602.00401)）由 **机器人与人工智能研究所（RAI Institute）** 与 **波士顿动力（Boston Dynamics）** 提出：用同一套单阶段 RL 配方，把 MoCap、带噪声的单目视频和物理上往往不可行的关键帧动画，变成 Atlas、Unitree G1、Spot 上的零样本全身技能。方法导航见 [ZEST](../methods/zest.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2602.00401v1 作者元数据](https://arxiv.org/abs/2602.00401v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

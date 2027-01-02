@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, humanoid, benchmark, behavior-foundation-model, steerability, evaluation, unitree-g1, zju, unitree, nus, csu]
 status: complete
-updated: 2026-11-07
+updated: 2027-01-02
 arxiv: "2610.10198"
 original:
   - ../../sources/papers/robosteer_arxiv_2610_10198.md
@@ -22,11 +22,26 @@ sources:
   - ../../sources/repos/robosteer.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "RoboSteer（arXiv:2610.10198v2）：浙大/宇树/NUS/中南大学提出行为基础模型可操控性基准，三层共 773,716 任务实例、38,522 条源动作，评测 9 组代表性 BFM；v2 全文与附录 A–E 已核对。数据、评测器权重及网页评测入口已公开，完整官方适配/评测源码尚未公开。"
+authors:
+  - "Minghe Gao"
+  - "Zhanxi Yan"
+  - "Jiahui Liu"
+  - "Wendong Bu"
+  - "Xiaoting Chen"
+  - "Qizhou Wang"
+  - "Yi Su"
+  - "Siliang Tang"
+  - "Jun Xiao"
+  - "Yueting Zhuang"
+  - "Tat-Seng Chua"
+  - "Juncheng Li"
 ---
 
 # RoboSteer：行为基础模型可操控性基准 / Benchmarking Behavioral Steerability in Behavior Foundation Models
 
 **RoboSteer**（[arXiv:2610.10198v2](https://arxiv.org/html/2610.10198v2)，[项目页](https://robosteer.github.io/)）提出「行为可操控性」——行为基础模型（BFM）能否准确产出符合用户意图的行为——并用三层基准（条件、约束、组合操控）对 9 个 BFM 做首次大规模评测，核心结论是：生成得好不等于控得住。
+
+> 署名核对（2027-01-02）：[arXiv:2610.10198v2 作者元数据](https://arxiv.org/abs/2610.10198v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

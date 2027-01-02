@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, world-action-model, manipulation, diffusion, flow-matching, forward-dynamics, inverse-dynamics, limx, sustech]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 project_id: hwam-humanoid-world-action-model
 arxiv: "2610.12026"
 project: https://hwam.vercel.app/
@@ -23,9 +23,22 @@ sources:
   - ../../sources/papers/hwam_arxiv_2610_12026.md
   - ../../sources/sites/hwam-project.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
+authors:
+  - "Yan Yang"
+  - "Jikun Rong"
+  - "Minzhao Zhu"
+  - "Zheyi Zhao"
+  - "Qirui Hu"
+  - "Zihan Lan"
+  - "Weixin Mao"
+  - "Yinhao Li"
+  - "Zhen Fu"
+  - "Hua Chen"
 ---
 
 # HWAM：联合状态–动作生成的人形世界动作模型
+
+> 署名核对（2027-01-02）：[arXiv:2610.12026v2 作者元数据](https://arxiv.org/abs/2610.12026v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

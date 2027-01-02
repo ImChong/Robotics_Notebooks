@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, physics-based-animation, human-object-interaction, imitation-learning, hierarchical-rl, basketball, isaac-gym, contact-graph, cvpr2025, hkust, unitree, pku, tsinghua, idea, tencent, cmu]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2408.15270"
 venue: "CVPR 2025 Highlight"
 code: https://github.com/wyhuai/SkillMimic
@@ -23,11 +23,27 @@ sources:
   - ../../sources/sites/ingrid789-skillmimic-github-io.md
 summary: "SkillMimic（arXiv:2408.15270，CVPR 2025 Highlight）：统一 HOI 模仿奖励 + Contact Graph 从人–球演示学可复用篮球技能，HLC 组合完成连续得分；Isaac Gym 开源训练/评测与 BallPlay-M 子集。"
 original: ../../sources/papers/skillmimic_arxiv_2408_15270.md
+authors:
+  - "Yinhuai Wang"
+  - "Qihan Zhao"
+  - "Runyi Yu"
+  - "Hok Wai Tsui"
+  - "Ailing Zeng"
+  - "Jing Lin"
+  - "Zhengyi Luo"
+  - "Jiwen Yu"
+  - "Xiu Li"
+  - "Qifeng Chen"
+  - "Jian Zhang"
+  - "Lei Zhang"
+  - "Ping Tan"
 ---
 
 # SkillMimic（Learning Basketball Interaction Skills from Demonstrations）
 
 **SkillMimic**（arXiv:[2408.15270](https://arxiv.org/abs/2408.15270)，**CVPR 2025 Highlight**；[项目页](https://ingrid789.github.io/SkillMimic/)，[代码](https://github.com/wyhuai/SkillMimic)）提出 **数据驱动、技能无关** 的 HOI 模仿范式：用 **统一配置** 模仿人–球状态转移，使物理仿真人形掌握运球、上篮、投篮等多样篮球技能，并由 **高层控制器（HLC）** 复用技能完成连续得分等长程任务。本页为知识库 **策展摘要**；姊妹仓库 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html) 深读笔记仍待撰写。
+
+> 署名核对（2027-01-02）：[arXiv:2408.15270v2 作者元数据](https://arxiv.org/abs/2408.15270v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, jepa, world-models, latent-dynamics, planning, oxford, vivo, bielefeld, slater-labs, cshl, brown, ami-labs]
 status: complete
-updated: 2026-09-26
+updated: 2027-01-02
 arxiv: "2609.23881"
 code: https://github.com/mkarmann/motion-jepa
 related:
@@ -19,11 +19,27 @@ sources:
 summary: "MotionJEPA（arXiv:2609.23881，Oxford/vivo 等）：DISReg 在隐空间捕获视觉变化、平衡静/动态特征，缓解 JEPA 时间坍塌；三游戏 probing 唯一全组 NMSE≤0.1；LeWM 四任务静态干扰 CEM 25/50 步均值 81.8%/70.3%。mkarmann/motion-jepa 已开源。"
 original:
   - ../../sources/papers/next500-20261212-rank-285.md
+authors:
+  - "Markus Karmann"
+  - "Shile Li"
+  - "Christian Internò"
+  - "Bruno Andreis"
+  - "David Klindt"
+  - "Randall Balestriero"
+  - "Jindong Gu"
+  - "Philip Torr"
+  - "Qi Zhang"
+  - "Peng-Tao Jiang"
+  - "Hao Zhang"
+  - "Bo Li"
+  - "Onay Urfalioglu"
 ---
 
 # MotionJEPA：在隐空间捕获视觉变化以防止时间特征坍塌
 
 **MotionJEPA**（*Preventing Temporal Feature Collapse by Capturing Visual Changes in Latent Space*，[arXiv:2609.23881](https://arxiv.org/abs/2609.23881)；[项目页](https://mkarmann.github.io/motion-jepa-project-page/)，[代码](https://github.com/mkarmann/motion-jepa)）在标准 JEPA 上加入 **DISReg**（Difference Image and Single image embedding **Reg**ularization）：用 **差分 embedding 预测** 激励动态特征，用 **SIGReg** 塑形单帧分布，**无需像素重建** 也 **不依赖动作标签** 即可缓解「只学慢特征」的时间坍塌。实现继承 [LeWM](./paper-lewm.md) 骨干；官方仓库 **已开源**（规划评测在 `planning/` 子模块）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.23881v1 作者元数据](https://arxiv.org/abs/2609.23881v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

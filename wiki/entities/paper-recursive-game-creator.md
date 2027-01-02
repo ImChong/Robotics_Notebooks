@@ -6,7 +6,7 @@ code: https://github.com/IMBALDY/RecursiveGameCreator
 arxiv: "2610.08621"
 tags: [hku, shenzhen-loop-area, coding-agents, agent-evaluation, game-development, software-engineering]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 summary: "Recursive Game Creator 把游戏开发组织为 Designer、Builder、coding-native Player、Reviewer 四角色闭环，以可复用策略轨迹、视觉证据和用户偏好迭代体验；MIT 代码公开，评测对象是游戏而非机器人。"
 related:
   - ../concepts/agentic-coding-software-fundamentals.md
@@ -19,9 +19,16 @@ sources:
   - ../../sources/papers/recursive_game_creator.md
   - ../../sources/sites/recursive-game-creator.md
   - ../../sources/repos/recursive-game-creator.md
+authors:
+  - "Jiajun Chen"
+  - "Haoyu Wu"
+  - "Mingda Jia"
+  - "Xihui Liu"
 ---
 
 # Recursive Game Creator
+
+> 署名核对（2027-01-02）：[arXiv:2610.08621v2 作者元数据](https://arxiv.org/abs/2610.08621v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

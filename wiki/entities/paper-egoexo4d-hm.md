@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dataset, human-motion, egocentric, exocentric, ego-exo, smpl-h, mocap, embodied-ai, ut-austin, motion-retargeting]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.30187"
 venue: "arXiv 2026-09-24"
 summary: "Ego-Exo4D-HM（UT Austin，arXiv:2609.30187）在 Ego-Exo4D 标定多视角视频上发布 2,649 takes、104.59 h 的 SMPL-H 4D 重建（ViTPose+HaMeR→三角化→改造 SLAHMR），HF 预计算 npz 与 MIT 管线已开源；global MPJPE 身体 56.21 mm / 手 51.59 mm，为机器人「人视频→可执行监督」补中间层，但策略收益仍待下游验证。"
@@ -20,11 +20,16 @@ related:
   - ./paper-egoexomocap.md
   - ../concepts/motion-retargeting.md
   - ../methods/vla.md
+authors:
+  - "Abhiram Maddukuri"
+  - "Georgios Pavlakos"
 ---
 
 # Ego-Exo4D-HM
 
 **Ego-Exo4D Human Meshes Dataset: 4D Human Motion Reconstruction for Ego-Exo Captures**（Maddukuri & Pavlakos, UT Austin）回答一个具身数据里的中间问题：Ego-Exo4D 已有大量 **同步 ego + 多 exo** 技能视频，但原始包只带 **稀疏** 3D 人体姿态；要把「人眼前画面」和 **稠密、带手、度量世界系** 的身体运动对齐，需要一条可复现的重建管线。作者改造 **SLAHMR**，批量产出 **Ego-Exo4D-HM** 并开源代码与 Hugging Face 预计算结果。
+
+> 署名核对（2027-01-02）：[arXiv:2609.30187v1 作者元数据](https://arxiv.org/abs/2609.30187v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

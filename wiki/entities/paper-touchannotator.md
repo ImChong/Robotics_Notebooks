@@ -8,7 +8,7 @@ tags:
   - human-demonstration
   - tsinghua
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 project_id: touchannotator
 arxiv: "2611.09129"
 code: https://github.com/RammusLeo/TouchAnnotator
@@ -28,11 +28,23 @@ sources:
   - ../../sources/papers/touchanything_arxiv_2605_13083.md
   - ../../sources/papers/trex_arxiv_2606_17055.md
 summary: "TouchAnnotator（arXiv:2611.09129）：把手套压力、几何推得的人手接触与机器人指尖形变统一到双手 21×21 网格，用 ego+腕部视图的 EMA 教师蒸馏出只吃第一视角视频的触觉标注器；输出是传感器相对压力与接触，不是标定的力。"
+authors:
+  - "Ao Li"
+  - "Zhihao Yuan"
+  - "Chubin Zhang"
+  - "Kunrui Huang"
+  - "Sheng Xu"
+  - "Zengjue Chen"
+  - "Junjie Wang"
+  - "Jiawei Li"
+  - "Yansong Tang"
 ---
 
 # TouchAnnotator（arXiv:2611.09129）
 
 **TouchAnnotator**（*Multi-Source Tactile Supervision with Privileged-View Distillation*，[arXiv:2611.09129](https://arxiv.org/abs/2611.09129)，清华大学 / 京东，2026-11-06 v1）：给没有触觉传感器的第一视角视频补上双手的接触图与相对压力图。原文归档见 [sources/papers/touchannotator_arxiv_2611_09129.md](../../sources/papers/touchannotator_arxiv_2611_09129.md)（通读已完成，范围与缺项见该文）。
+
+> 署名核对（2027-01-02）：[arXiv:2611.09129v1 作者元数据](https://arxiv.org/abs/2611.09129v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

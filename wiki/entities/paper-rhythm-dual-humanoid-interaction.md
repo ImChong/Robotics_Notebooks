@@ -3,7 +3,7 @@ type: entity
 project_id: rhythm-dual-humanoid-interaction
 tags: [paper, humanoid, marl, motion-retargeting, motion-tracking, reinforcement-learning, mappo, sim2real, unitree-g1, dual-humanoid, human-human-interaction, contact-rich, arxiv2026, fudan, tars-robotics, tsinghua, sjtu, shanghai-innovation-institute, casia]
 status: complete
-updated: 2026-11-29
+updated: 2027-01-02
 arxiv: "2603.02856"
 venue: "arXiv preprint"
 project: https://hoshi-no-ai.github.io/Rhythm/
@@ -28,11 +28,27 @@ sources:
   - ../../sources/papers/rhythm_arxiv_2603_02856.md
   - ../../sources/sites/hoshi-no-ai-rhythm-github-io.md
 summary: "Rhythm（arXiv:2603.02856）提出双 humanoid 物理交互统一框架：IAMR 解耦自运动与交互几何生成可行双人参考并发布 MAGIC 数据集，IGRL 以 MAPPO + 图结构奖励学耦合动力学，相对定位与相位同步在 Unitree G1 真机实现拥抱、共舞等复杂交互的 sim2real 迁移。"
+authors:
+  - "Hongjin Chen"
+  - "Wei Zhang"
+  - "Pengfei Li"
+  - "Shihao Ma"
+  - "Ke Ma"
+  - "Yujie Jin"
+  - "Zijun Xu"
+  - "Xiaohui Wang"
+  - "Yupeng Zheng"
+  - "Zining Wang"
+  - "Jieru Zhao"
+  - "Yilun Chen"
+  - "Wenchao Ding"
 ---
 
 # Rhythm（Learning Interactive Whole-Body Control for Dual Humanoids）
 
 **Rhythm**（[arXiv:2603.02856](https://arxiv.org/abs/2603.02856)，[项目页](https://hoshi-no-ai.github.io/Rhythm/)）由复旦大学、它石智航（TARS Robotics）、清华大学、上海交通大学、上海创智学院与中科院自动化所联合提出：在 **两台 Unitree G1** 真机上首次实现 **拥抱、共舞、问候、肩并肩** 等 **富接触 / 长时域** 双机全身物理交互的 **稳健 sim2real**。
+
+> 署名核对（2027-01-02）：[arXiv:2603.02856v3 作者元数据](https://arxiv.org/abs/2603.02856v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -9,7 +9,7 @@ tags:
   - action-chunking
   - georgia-tech
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2608.21204"
 code: https://github.com/varungiridhar/qplanning-code
 related:
@@ -28,11 +28,19 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-08-25.md
 summary: "Q-Planning（arXiv:2608.21204，Georgia Tech）：冻结大型 BC/VLA + 小型离策略 Q-chunking；推理 Q 加权平均 N 个 BC 采样；在线只微调 Q、吸收失败 rollout；LIBERO-10 93→99%、双臂真机 stack-cups 40→90%；代码已开源。"
 original: ../../sources/papers/qplanning_arxiv_2608_21204.md
+authors:
+  - "Varun Giridhar"
+  - "Anant Khandelwal"
+  - "Jeremy A. Collins"
+  - "Ignat Georgiev"
+  - "Animesh Garg"
 ---
 
 # Q-Planning：冻结 VLA 的离策略 Q 函数自改进
 
 **Q-Planning**（*Beyond Imitation: Self-Improving Robot Policies via Off-Policy Q-Planning*，[arXiv:2608.21204](https://arxiv.org/abs/2608.21204)，[项目页](https://varungiridhar.github.io/qplanning/)，[代码](https://github.com/varungiridhar/qplanning-code)）由 **佐治亚理工学院（Georgia Tech）** 提出：为大型 visuomotor **行为克隆（BC）** 策略配备小型 **离策略 Q 函数**，在 **不更新 BC 权重** 的前提下，用价值引导 action 选择并从部署期 **成功与失败** rollout 中持续自改进。
+
+> 署名核对（2027-01-02）：[arXiv:2608.21204v1 作者元数据](https://arxiv.org/abs/2608.21204v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

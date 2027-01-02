@@ -8,7 +8,7 @@ tags:
   - perception
   - heilbronn
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.22965"
 code: https://github.com/nhessenthaler/simple-evrgb-cal
 venue: "BMVC 2026"
@@ -27,11 +27,17 @@ sources:
   - ../../sources/repos/simple-evrgb-cal.md
   - ../../sources/blogs/wechat_embodied_station_7_papers_vla_intent_space_2026-08-26.md
 summary: "simple-evrgb-cal（arXiv:2608.22965，海尔布隆应用科学大学，BMVC 2026）：显示器调制混合 ChArUco，无运动、只需粗同步的事件—RGB 立体标定；相对最强运动式参考重投影误差 ↓44%；GUI 工具已开源。"
+authors:
+  - "Nico Hessenthaler"
+  - "Adam T. Müller"
+  - "Nicolaj C. Stache"
 ---
 
 # simple-evrgb-cal：无运动的事件—RGB 标定
 
 **Simplified Cross-Modal Calibration for Heterogeneous Event-RGB Stereo Systems**（[arXiv:2608.22965](https://arxiv.org/abs/2608.22965)，[代码](https://github.com/nhessenthaler/simple-evrgb-cal)）由 **海尔布隆应用科学大学（Heilbronn University of Applied Sciences）** 提出：用消费级显示器在原始与部分混合的 ChArUco 之间切换，让靶标对 RGB 持续可见、对事件相机稳定触发，从而去掉运动、神经网络重建和严格硬件同步。发表于 **BMVC 2026**。
+
+> 署名核对（2027-01-02）：[arXiv:2608.22965v1 作者元数据](https://arxiv.org/abs/2608.22965v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

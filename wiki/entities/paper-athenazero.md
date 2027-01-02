@@ -11,7 +11,7 @@ tags:
   - effective-mass
   - rai-institute
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2609.19194"
 doi: "10.1126/scirobotics.aee1868"
 venue: "Science Robotics 2026"
@@ -33,6 +33,33 @@ sources:
   - ../../sources/sites/rai-athenazero-blog.md
   - ../../sources/repos/effective_mass_analysis.md
 summary: "AthenaZero（SciRob 2026，DOI aee1868）：RAI 低惯量准直驱双臂原型，腕部有效质量 ~4 kg（人臂 ~3 kg、FR3 ~29 kg）；棒球投/接/打与人机对传验证 human cadence 动态操作。有效质量分析 MIT 开源 + Zenodo 数据；真机控制/CAD 未开源。"
+authors:
+  - "Andrew S. Morgan"
+  - "Gregory Xie"
+  - "Capprin Bass"
+  - "Rachel Thomasson"
+  - "Chunpeng Wang"
+  - "Erfan Shahriari"
+  - "Harrison Busa"
+  - "Oluwaseun Araromi"
+  - "Joseph Aronov"
+  - "Michael Burgess"
+  - "Velin D. Dimitrov"
+  - "Matthew A. Estrada"
+  - "Faris Hamdi"
+  - "Samuel Kendig"
+  - "Taeyoon Lee"
+  - "Jose Oscar Mur-Miranda"
+  - "Emma Sommers"
+  - "Paul Titchener"
+  - "Margaret Wang"
+  - "Achu Wilson"
+  - "Mark Yeatman"
+  - "Osman Dogan Yirmibesoglu"
+  - "Alfred A. Rizzi"
+  - "Annan Mozeika"
+  - "Nicolas Rojas"
+  - "Lael Odhner"
 ---
 
 # AthenaZero：低惯量双臂动态操作平台
@@ -40,6 +67,8 @@ summary: "AthenaZero（SciRob 2026，DOI aee1868）：RAI 低惯量准直驱双�
 **AthenaZero**（*A low-inertia, bimanual robot for dynamic manipulation*，[*Science Robotics* 11(118)，2026-09-16](https://doi.org/10.1126/scirobotics.aee1868)）由 **机器人与人工智能研究所（RAI Institute）**（现代汽车集团资助）提出：首款强调 **有效质量（effective mass）** 与 **力透明** 的双臂操作原型，通过 **准直驱（多数 5:1）** 与 **传动远端化** 把接触点惯量压到人臂量级，并以 **棒球式投/接/打** 与人机对传展示 **毫秒级** 动态交互。
 
 > **同平台软件线：** [Robot Juggling（arXiv:2608.26800）](./paper-robot-juggling-athenazero.md) — 正则化记忆学习 + 三球抛接；**学习栈仍确认未开源**，硬件设计以本页与 SciRob 论文为准。
+
+> 署名核对（2027-01-02）：[arXiv:2609.19194v1 作者元数据](https://arxiv.org/abs/2609.19194v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

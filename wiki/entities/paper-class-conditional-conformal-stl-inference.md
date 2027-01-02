@@ -8,7 +8,7 @@ tags:
   - temporal-logic
   - ucr
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2610.14352"
 project: https://sites.google.com/ucr.edu/multiclasswithconditionalcp?usp=sharing
 related:
@@ -21,11 +21,19 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "类条件保形 STL 推断（arXiv:2610.14352）：指出时序逻辑分类的准确率与公式满足度错位，固定结构后调整谓词阈值并逐类校准预测集合。"
 original: ../../sources/papers/class_conditional_conformal_stl_inference_arxiv_2610_14352.md
+authors:
+  - "Yixuan Wang"
+  - "Danyang Li"
+  - "Matthew Cleaveland"
+  - "Roberto Tron"
+  - "Mingyu Cai"
 ---
 
 # 类条件保形 STL 推断（arXiv:2610.14352）
 
 **类条件保形 STL 推断**（*Class-Conditional Conformal Prediction for Signal Temporal Logic Inference with Many Classes*，[arXiv:2610.14352](https://arxiv.org/abs/2610.14352)，[项目页](https://sites.google.com/ucr.edu/multiclasswithconditionalcp?usp=sharing)）来自 [具身智能小站 2026-10-14 盘点](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)，属「多机器人协作与评测」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.14352v1 作者元数据](https://arxiv.org/abs/2610.14352v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

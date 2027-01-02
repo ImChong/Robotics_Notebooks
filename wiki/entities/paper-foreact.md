@@ -3,7 +3,7 @@ type: entity
 project_id: foreact
 tags: [paper, world-action-model, vla, geometry, flow-matching, libero, manipulation, hkust-gz]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.11500"
 code: "https://github.com/Bulrush666/ForeAct"
 summary: "ForeAct（arXiv:2611.11500）：把预训练视频世界模型 Cosmos-Predict2-2B 当单次前向表征骨干，训练时用 8 个几何 token 预测下一帧相对深度作辅助，推理移除该头；动作头仍为流匹配 DiT。LIBERO 96.6%，SimplerEnv-Bridge 63.5%，真机 67/90。"
@@ -20,11 +20,25 @@ related:
   - ./libero-benchmark.md
   - ./paper-simplerenv-real2sim-eval.md
   - ./paper-leapbot-jac-joint-action-chains.md
+authors:
+  - "Wei Lu"
+  - "Jiaxi Zhang"
+  - "Yunheng Wang"
+  - "Taowen Wang"
+  - "Yuetong Fang"
+  - "Zhenhui Zhang"
+  - "Shuning Zhang"
+  - "Zizhao Yuan"
+  - "Yixiao Feng"
+  - "Zecui Zeng"
+  - "Renjing Xu"
 ---
 
 # ForeAct：用未来相对深度塑形世界模型表征（arXiv:2611.11500）
 
 **ForeAct**（*Geometry-Guided Action Learning from World Representations*，[arXiv:2611.11500](https://arxiv.org/abs/2611.11500)，香港科技大学（广州）与京东探索研究院，v1 于 2026-11-08）。本页依据论文 v1 全文与仓库 README 撰写，逐条记录见 [来源归档](../../sources/papers/foreact_arxiv_2611_11500.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2611.11500v1 作者元数据](https://arxiv.org/abs/2611.11500v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

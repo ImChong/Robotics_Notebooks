@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2412.04368"
 venue: "2024 · arXiv"
 summary: "潜空间要「细」才可被上层精确调用；FB-AW / FB-AWARE 在连续控制 benchmark 上优于粗表征。"
@@ -15,11 +15,17 @@ sources:
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
 original: ../../sources/papers/bfm_awesome_fb_aw_arxiv_2412_04368.md
+authors:
+  - "Edoardo Cetin"
+  - "Ahmed Touati"
+  - "Yann Ollivier"
 ---
 
 # Finer Behavioral Foundation Models via Auto-regressive Features and Advantage Weighting
 
 **Finer Behavioral Foundation Models via Auto-regressive Features and Advantage Weighting** 收录于 [awesome-bfm-papers](https://github.com/friedrichyuan/awesome-bfm-papers) **第 03/41** 篇，归类为 **01 Forward-backward 表征**（2024 · arXiv）。
+
+> 署名核对（2027-01-02）：[arXiv:2412.04368v1 作者元数据](https://arxiv.org/abs/2412.04368v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

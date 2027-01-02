@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, locomotion, perception, world-model, unitree-g1, fudan, tars, hit, sjtu]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.11553"
 code: https://github.com/Hoshi-No-Ai/CAP
 related:
@@ -21,11 +21,25 @@ sources:
   - ../../sources/repos/hoshi-no-ai-cap.md
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
 summary: "CoRL 2026：去噪感知世界模型 + 并行本体 VAE 的单策略人形行走；G1 真机 39/40 受控试验成功（清洁+部分遮挡）；2026-09-17 再核代码仍待发布。"
+authors:
+  - "Hongjin Chen"
+  - "Zijun Xu"
+  - "Shihao Ma"
+  - "Yi Zhao"
+  - "Xilai Liu"
+  - "Ke Ma"
+  - "Wei Zhang"
+  - "Chunyang Xie"
+  - "Pengfei Li"
+  - "Jieru Zhao"
+  - "Wenchao Ding"
 ---
 
 # CAP（arXiv:2609.11553）
 
 **CAP**（*Continuously Adaptive Perception-Blind Humanoid Locomotion via Learned Denoising*，[arXiv:2609.11553](https://arxiv.org/abs/2609.11553)，[项目页](https://hoshi-no-ai.github.io/CAP/)，**CoRL 2026**）由复旦大学、TARS Robotics、哈工大、上交等提出：用 **单阶段策略** 覆盖从清洁深度到感知失效的全谱质量，而非在感知/盲走子策略间硬切换。
+
+> 署名核对（2027-01-02）：[arXiv:2609.11553v1 作者元数据](https://arxiv.org/abs/2609.11553v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

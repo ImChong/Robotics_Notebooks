@@ -8,7 +8,7 @@ tags:
   - space-robotics
   - uni-luxembourg
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.22976"
 code: https://github.com/snt-spacer/RAFT
 related:
@@ -25,6 +25,9 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_7_papers_vla_intent_space_2026-08-26.md
 summary: "RAFT（arXiv:2608.22976，卢森堡大学）：非对称 PPO，critic 训练时看见推进器退化向量，GRU actor 部署无故障传感器；四故障同时 70.2% SR，弥合 VAN→Oracle 差距的 84%；代码与评测脚本已开源。"
 original: ../../sources/papers/inbound200-20261212-261-paper-raft-thruster-fault.md
+authors:
+  - "Ricard Marsal I Castan"
+  - "Miguel A. Olivares-Méndez"
 ---
 
 # RAFT：特权 Critic 塑造无传感器推进器容错
@@ -32,6 +35,8 @@ original: ../../sources/papers/inbound200-20261212-261-paper-raft-thruster-fault
 **RAFT**（*Recurrent Asymmetric Fault Tolerant*，[arXiv:2608.22976](https://arxiv.org/abs/2608.22976)，[代码](https://github.com/snt-spacer/RAFT)）由 **卢森堡大学（University of Luxembourg）** 提出：给 PPO **价值函数**训练期特权 \(D_{gt}\)，actor 只收标准任务观测；部署时无需故障检测传感器，也能补偿连续退化、死推进器与卡开阀门。
 
 > 名称易与光流 **RAFT** 混淆；本页专指推进器容错策略。
+
+> 署名核对（2027-01-02）：[arXiv:2608.22976v1 作者元数据](https://arxiv.org/abs/2608.22976v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, egocentric, ego-survey, embodied-ai, alibaba, baai, pku, ucas, zju]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2602.23893"
 summary: "颈挂手机 + 端云协同：把「人人可采」的第一视角交互数据做成系统，而非实验室专用设备。"
 original: ../../sources/papers/ego_survey_01_aoe.md
@@ -13,11 +13,32 @@ sources:
 related:
   - ../overview/ego-9-papers-technology-map.md
   - ../overview/ego-category-01-data-collection.md
+authors:
+  - "Bowen Yang"
+  - "Zishuo Li"
+  - "Yang Sun"
+  - "Changtao Miao"
+  - "Yifan Yang"
+  - "Man Luo"
+  - "Xiaotong Yan"
+  - "Feng Jiang"
+  - "Jinchuan Shi"
+  - "Yankai Fu"
+  - "Ning Chen"
+  - "Junkai Zhao"
+  - "Pengwei Wang"
+  - "Guocai Yao"
+  - "Shanghang Zhang"
+  - "Hao Chen"
+  - "Zhe Li"
+  - "Kai Zhu"
 ---
 
 # AoE
 
 **AoE** 收录于 [具身智能研究室 · Ego 9 篇专题](https://mp.weixin.qq.com/s/4JQ1xa-cJ7J1ep_e4txNnA) **第 01/9** 篇，归类为 **01 数据采集**。
+
+> 署名核对（2027-01-02）：[arXiv:2602.23893v2 作者元数据](https://arxiv.org/abs/2602.23893v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

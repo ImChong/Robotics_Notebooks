@@ -3,7 +3,7 @@ type: entity
 project_id: omnihoi
 tags: [paper, manipulation, dexterous-hand, human-video, retargeting, hand-object-interaction, bimanual, mujoco, zju, hku, sjtu, shanghai-ai-lab]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.10855"
 venue: "arXiv 2026"
 project: https://hydrofoooil.github.io/OmniHOI/
@@ -22,11 +22,21 @@ sources:
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
 summary: "OmniHOI（arXiv:2610.10855）：单目 RGB 手物交互视频经关键帧重建、接触感知重定向、MuJoCo+CMA-ES 物理回路精修，在 5 种 6–22 DoF 灵巧手上动捕迁移成功率 39–89%（SPIDER/OmniRetarget 等最高 31%），60 段视频 53% 对 28%；代码截至 2026-10-12 未发布。"
 original: ../../sources/papers/inbound200-20261212-252-paper-omnihoi.md
+authors:
+  - "Ting Mao"
+  - "Yanming Shao"
+  - "Ziheng Wang"
+  - "Haoyu Liu"
+  - "Yiqun Wang"
+  - "Xuanye Wu"
+  - "Yao Mu"
 ---
 
 # OmniHOI
 
 **OmniHOI**（*Dexterous Hand-Object Interaction from Monocular Human Video*，arXiv:2610.10855）把一段单目 RGB 手物交互视频转成可驱动灵巧手的物体轨迹：先重建手与物体，再按接触几何重定向到机器人手，最后在 MuJoCo 物理回路里用 CMA-ES 修正，使物体真正被「推着走」。它是优化型流水线，不训练神经策略。
+
+> 署名核对（2027-01-02）：[arXiv:2610.10855v3 作者元数据](https://arxiv.org/abs/2610.10855v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

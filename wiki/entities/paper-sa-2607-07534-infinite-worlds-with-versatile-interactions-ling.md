@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, interactive-world-model, video-generation, real-time, robbyant, wan, causal-inference, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 original:
   - ../../sources/papers/lingbot_world_v2_arxiv_2607_07534.md
   - ../../sources/repos/lingbot-world-v2.md
@@ -26,6 +26,27 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2607_07534_infinite-worlds-with-versatile-interacti.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
 summary: "LingBot-World 2.0 / Infinity（Robbyant，arXiv:2607.07534）：因果交互世界模型，720p@60fps 亚秒延迟、无界交互视界、Pilot/Director 双 Agent 与多人共 steering；14B+1.3B 权重与 causal-fast 推理已开源（CC BY-NC-SA 4.0，Wan2.2 栈）。"
+authors:
+  - "Zelin Gao"
+  - "Qiuyu Wang"
+  - "Jiapeng Zhu"
+  - "Jingye Chen"
+  - "Zichen Liu"
+  - "Qingyan Bai"
+  - "Jiahao Wang"
+  - "Yufeng Yuan"
+  - "Hanlin Wang"
+  - "Yichong Lu"
+  - "Ka Leong Cheng"
+  - "Haojie Zhang"
+  - "Jian Gao"
+  - "Tianrui Feng"
+  - "Yuzheng Liu"
+  - "Yao Yao"
+  - "Yinghao Xu"
+  - "Xing Zhu"
+  - "Yujun Shen"
+  - "Hao Ouyang"
 ---
 
 # LingBot-World 2.0 / LingBot-World-Infinity
@@ -33,6 +54,8 @@ summary: "LingBot-World 2.0 / Infinity（Robbyant，arXiv:2607.07534）：因果
 **LingBot-World 2.0**（亦称 **LingBot-World-Infinity**，*Infinite Worlds with Versatile Interactions*，arXiv:[2607.07534](https://arxiv.org/abs/2607.07534)，[项目页](https://technology.robbyant.com/lingbot-world-v2)，[代码](https://github.com/robbyant/lingbot-world-v2)，[HF 权重集合](https://huggingface.co/collections/robbyant/lingbot-world-v2)）是蚂蚁 **Robbyant** 在 [LingBot-World 1.0](./paper-sa-2601-20540-advancing-open-source-world-models-lingbot-world.md) 上的 **交互式升级**：从「高质量视频世界生成」推进到 **可实时游玩、可多人共 steering、可长时探索而不漂移** 的 **live world simulator**，并引入 **Pilot / Director 双 Agent harness** 把世界建模与角色/事件编排解耦。
 
 > **Awesome 坐标：** 同时收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **079/571**（分组 42 Visual / Video World Models）与 **161/571**（分组 51 General Interactive Frameworks）。
+
+> 署名核对（2027-01-02）：[arXiv:2607.07534v1 作者元数据](https://arxiv.org/abs/2607.07534v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -6,7 +6,7 @@ project: https://kaiknower.github.io/RoboEvo2/
 code: https://github.com/kaiknower/RoboEvo2
 tags: [paper, robot-learning, continual-learning, hku, zju, sustech, cuhk-sz, cityu-hk]
 status: complete
-updated: 2026-11-30
+updated: 2027-01-02
 summary: "RoboEvo² 用当前策略失败驱动代码智能体并行修复，再用已验证的纠错轨迹与同起点偏好对训练策略；八轮 LIBERO-PRO 独立成功率 11.0%→84.1%。"
 original:
   - ../../sources/papers/roboevo2-2611-34675.md
@@ -18,8 +18,23 @@ sources:
 related:
   - ../tasks/manipulation.md
   - ../methods/action-chunking.md
+authors:
+  - "Chenzhi Liu"
+  - "Jiehong Lin"
+  - "Wei Huang"
+  - "Xuzhao Huang"
+  - "Haoyuan Li"
+  - "Yang Zhang"
+  - "Junchao Huang"
+  - "Chenyeyang Cai"
+  - "Bo Wang"
+  - "Kazuhiro Kosuge"
+  - "Zhongrui Wang"
+  - "Xiaojuan Qi"
 ---
 # RoboEvo²: Recursive Robot Self-Improvement via Harness–Policy Co-Evolution / 执行框架与策略协同演进的机器人自改进
+
+> 署名核对（2027-01-02）：[arXiv:2611.34675v1 作者元数据](https://arxiv.org/abs/2611.34675v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

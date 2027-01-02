@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, humanoid, navigation, tactile-sensing, active-perception, state-estimation, particle-filter, whole-body-control, unitree-g1, georgia-tech, harvey-mudd]
 status: complete
-updated: 2026-11-08
+updated: 2027-01-02
 project_id: tapnav-humanoid-tactile-navigation
 arxiv: "2610.10748"
 original:
@@ -24,9 +24,23 @@ sources:
   - ../../sources/papers/tapnav_arxiv_2610_10748.md
   - ../../sources/sites/tapnav-project.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
+authors:
+  - "Huaze Liu"
+  - "Zhenyu Wu"
+  - "Jaehwi Jang"
+  - "Junjie Sheng"
+  - "Andrew Collins"
+  - "Aaron Xie"
+  - "Zhaoyuan Gu"
+  - "Kaijie Zhu"
+  - "Ding Jiang"
+  - "Kevin Cai"
+  - "Ye Zhao"
 ---
 
 # TAPNAV：通过触觉主动感知实现人形机器人导航
+
+> 署名核对（2027-01-02）：[arXiv:2610.10748v2 作者元数据](https://arxiv.org/abs/2610.10748v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

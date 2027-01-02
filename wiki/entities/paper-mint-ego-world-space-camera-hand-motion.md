@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, wuji, shanghaitech, tsinghua, hku, zju, egocentric, hand-pose, perception, manipulation, embodied-ai, camera-trajectory]
 status: complete
-updated: 2026-12-23
+updated: 2027-01-02
 arxiv: "2609.04958"
 code: https://github.com/wuji-technology/wuji-ego-mint
 venue: "arXiv 2026 (under review)"
@@ -23,11 +23,21 @@ sources:
   - ../../sources/sites/mint-project-page.md
   - ../../sources/repos/wuji-ego-mint.md
 original: ../../sources/papers/mint_arxiv_2609_04958.md
+authors:
+  - "Zijie Zhu"
+  - "Weiren Cai"
+  - "Yizhou Wang"
+  - "Zhenjie Yang"
+  - "Yide Liu"
+  - "Jiahao Chen"
+  - "Guanqi He"
 ---
 
 # MINT — World-Space Camera and Hand Motion Estimation
 
 **MINT**（*Minting IN-the-Wild Trajectories*，arXiv:2609.04958，[项目页](https://1847540790.github.io/mint-project-page/)，[代码](https://github.com/wuji-technology/wuji-ego-mint)）提出首个从普通 **第一视角 RGB 视频** **单次前向** 联合恢复 **世界系相机轨迹 + 双手 MANO + 手部存在性** 的基础模型。训练依赖开源 **EgoPipeline** 将 Ego4D / EPIC-KITCHENS / EgoDex 等 **1,729 h** 视频转为 **1,021 h** 结构化伪标签，再以小量高精度遥操作数据 **Stage 2** 精调相机头；在 **HOT3D / ARCTIC** 零样本评测上相对级联基线具竞争力，并发布 **1.139B** 权重、Web Viewer、训练代码与数据集标注。
+
+> 署名核对（2027-01-02）：[arXiv:2609.04958v2 作者元数据](https://arxiv.org/abs/2609.04958v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

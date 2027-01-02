@@ -9,7 +9,7 @@ tags:
   - uic
   - cisco-research
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2601.20130"
 code: https://github.com/hatchetProject/REMAC
 related:
@@ -26,11 +26,20 @@ sources:
   - ../../sources/sites/remac-async-github-io.md
   - ../../sources/repos/remac.md
 summary: "REMAC（ICLR 2026，UIC/Cisco 等）：训练期 masked action chunking + 自条件课程 + prefix-preserving 采样，针对异步 chunk 的 intra-chunk 不一致与 inter-chunk 跳变；推理无额外延迟，可与 RTC 等 test-time 方法叠加；官方 Kinetix 仓已开源。"
+authors:
+  - "Haoxuan Wang"
+  - "Gengyu Zhang"
+  - "Yan Yan"
+  - "Yuzhang Shang"
+  - "Ramana Rao Kompella"
+  - "Gaowen Liu"
 ---
 
 # REMAC（Masked Action Chunking · arXiv:2601.20130）
 
 **REMAC**（*Real-Time Robot Execution with Masked Action Chunking*，[arXiv:2601.20130](https://arxiv.org/abs/2601.20130)，[项目页](https://remac-async.github.io/)，[代码](https://github.com/hatchetProject/REMAC)）由 **伊利诺伊大学芝加哥分校（UIC）**、**中佛罗里达大学（UCF）**、**思科研究（Cisco Research）** 等提出：**训练期** 让 flow VLA 适应异步执行，同时显式处理 **chunk 内感知–动作错位（intra-chunk inconsistency）** 与 **chunk 边界不连续（inter-chunk discontinuity）**。
+
+> 署名核对（2027-01-02）：[arXiv:2601.20130v1 作者元数据](https://arxiv.org/abs/2601.20130v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

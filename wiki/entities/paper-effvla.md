@@ -3,7 +3,7 @@ type: entity
 arxiv: "2609.13984"
 tags: [paper, vla, efficient-policy, libero, li-auto, casia, ucas, bupt, ucl, edinburgh]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 code: https://github.com/mindvla-team/EFFVLA
 related:
   - ../methods/vla.md
@@ -20,11 +20,26 @@ sources:
   - ../../sources/repos/mindvla-effvla.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md
 summary: "EffVLA（MindVLA / 理想等，2026）：固定 SigLIP2+Qwen2.5 扫 action-head 四轴；VLM-init 对齐单杠杆 +7.1 点零延迟；~3.75B 效率膝；LIBERO-Plus 六轴领先；mindvla-team/EFFVLA 部分开源。"
+authors:
+  - "Luoyang Sun"
+  - "Guoyang Xia"
+  - "Fengfa Li"
+  - "Lei Ren"
+  - "Xinyu Cui"
+  - "Haifeng Zhang"
+  - "Fangxiang Feng"
+  - "Kaike Zhang"
+  - "Kun Zhan"
+  - "Yan Xie"
+  - "Jun Wang"
+  - "Cheng Deng"
 ---
 
 # EffVLA：什么决定高效 VLA 的 action head
 
 **EffVLA**（*What Makes an Efficient VLA? Navigating Action-Head Design, Scaling, and Latency*，[项目页](https://mindvla-team.github.io/EFFVLA/)，[代码](https://github.com/mindvla-team/EFFVLA)）由 **中科院自动化所 / 国科大 / 理想汽车 / 北邮 / UCL / 爱丁堡** 等联合开展：在 **固定骨干**（SigLIP2-So400m + Qwen2.5）与 **固定管线**（DROID → LIBERO / LIBERO-Plus）下，对 action head 的 **decoder / loss / init / inference passes** 与 **V/L/A 模块尺度** 做 **延迟配对** 的 factorial 设计空间研究。
+
+> 署名核对（2027-01-02）：[arXiv:2609.13984v2 作者元数据](https://arxiv.org/abs/2609.13984v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

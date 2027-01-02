@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, benchmark, dataset, motion-evaluation, human-likeness, smpl-x, xmu, oppo, shanghaitech, humanoid-paper-notebooks]
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2603.06181"
 original: ../../sources/papers/humanoid_pnb_towards-motion-turing-test.md
 venue: "CVPR 2026"
@@ -19,11 +19,26 @@ sources:
   - ../../sources/papers/humanoid_pnb_towards-motion-turing-test.md
   - ../../sources/sites/motion-turing-test.md
 summary: "Motion Turing Test（CVPR 2026）用 1,000 个统一 SMPL-X 的人/机器人动作与 0–5 人工类人度评分建立 HHMotion，并以 PTR-Net 回归人类判断；跳跃、拳击、跑步差距最大，代码和数据截至 2026-07-28 尚无下载入口。"
+authors:
+  - "Mingzhe Li"
+  - "Mengyin Liu"
+  - "Zekai Wu"
+  - "Xincheng Lin"
+  - "Junsheng Zhang"
+  - "Ming Yan"
+  - "Zengye Xie"
+  - "Changwang Zhang"
+  - "Chenglu Wen"
+  - "Lan Xu"
+  - "Siqi Shen"
+  - "Cheng Wang"
 ---
 
 # Towards Motion Turing Test：量化人形动作类人度
 
 **Towards Motion Turing Test: Evaluating Human-Likeness in Humanoid Robots**（[arXiv:2603.06181](https://arxiv.org/abs/2603.06181)，CVPR 2026）由厦门大学、OPPO 研究院与上海科技大学提出。
+
+> 署名核对（2027-01-02）：[arXiv:2603.06181v2 作者元数据](https://arxiv.org/abs/2603.06181v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

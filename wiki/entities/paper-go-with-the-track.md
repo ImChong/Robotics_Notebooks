@@ -13,7 +13,7 @@ tags:
   - ucla
   - columbia
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2606.20891"
 venue: "SIGGRAPH 2026"
 code: https://github.com/Eyeline-Labs/Go-with-the-Track
@@ -32,11 +32,26 @@ sources:
 summary: "Go-with-the-Track（arXiv:2606.20891，SIGGRAPH 2026，Eyeline Labs / Netflix 等）：在 Wan2.2 上引入 reference-anchored point-tracks，统一多参考图合成与轨迹运动控制；spatially-aware embedder + track adapter；官方 Apache-2.0 仓 + HF 模型/评测集。"
 original:
   - ../../sources/papers/next500-20261212-rank-241.md
+authors:
+  - "Koichi Namekata"
+  - "Yash Kant"
+  - "Zhizheng Liu"
+  - "Ryan D Burgert"
+  - "Yuancheng Xu"
+  - "Kuan Heng Lin"
+  - "Emmett Steven"
+  - "Julien Philip"
+  - "Li Ma"
+  - "Andrea Vedaldi"
+  - "Paul Debevec"
+  - "Ning Yu"
 ---
 
 # Go-with-the-Track
 
 **Go-with-the-Track**（*Video Compositing and Motion Control with Point Tracking*，[arXiv:2606.20891](https://arxiv.org/abs/2606.20891)，SIGGRAPH 2026，Koichi Namekata / Yash Kant / Zhizheng Liu 等 · **Eyeline Labs** / **Netflix** / **牛津大学（Oxford）** / UCLA / Stony Brook / **哥伦比亚大学（Columbia）**；[项目页](https://eyeline-labs.github.io/Go-with-the-Track/)，[代码](https://github.com/Eyeline-Labs/Go-with-the-Track)，[HF 模型](https://huggingface.co/Eyeline-Labs/Go-with-the-Track)）在 **Wan2.2** 视频扩散骨干上，用 **reference-anchored point-tracks** 把 **运动控制** 与 **多参考图视频合成** 统一到单一生成模型：点轨迹不仅描述生成序列内的 2D 流，还 **锚定在参考帧** 上，显式建立生成像素与参考内容的对应。
+
+> 署名核对（2027-01-02）：[arXiv:2606.20891v1 作者元数据](https://arxiv.org/abs/2606.20891v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

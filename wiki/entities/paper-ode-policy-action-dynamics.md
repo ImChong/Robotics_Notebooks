@@ -6,7 +6,7 @@ tags:
   - ntu
   - policy-learning
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2611.01729"
 project: https://ntumars.github.io/ODE/
 code: https://github.com/NTUMARS/ODE-POLICY
@@ -23,11 +23,26 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "ODE Policy 学习动作的物理时间向量场，从上一目标动作积分生成下一目标动作。"
 original: ../../sources/papers/health-next500-444-ode-policy-action-dynamics.md
+authors:
+  - "Jindou Jia"
+  - "Jingliang Li"
+  - "Kuangji Zuo"
+  - "Tuo An"
+  - "Yuxuan Hu"
+  - "Mengfei Zhao"
+  - "Bofan Lyu"
+  - "Jiaqi Bai"
+  - "Daoyuan Zhu"
+  - "Hengyu Dai"
+  - "Junpeng Zhang"
+  - "Jianfei Yang"
 ---
 
 # ODE Policy: Robot Learning via Action Dynamics, Not Actions（基于动作动力学的机器人学习）
 
 **ODE Policy**（*ODE Policy: Robot Learning via Action Dynamics, Not Actions*，[arXiv:2611.01729](https://arxiv.org/abs/2611.01729)，[项目页](https://ntumars.github.io/ODE/)，[代码](https://github.com/NTUMARS/ODE-POLICY)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「奖励学习与策略后训练」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.01729v2 作者元数据](https://arxiv.org/abs/2611.01729v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

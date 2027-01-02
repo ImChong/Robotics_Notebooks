@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, benchmark, failure-detection, vlm, metric-ai]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2609.03611"
 code: https://github.com/Metric-AI-Lab/failbench
 related:
@@ -21,11 +21,17 @@ sources:
   - ../../sources/repos/metric-ai-failbench.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-09-04.md
 summary: "FailBench（arXiv:2609.03611，Metric AI Lab）：2197 次操作尝试、14 个公共来源，评 13 个 VLM 失败检测器；最好 mean balanced accuracy 仅 0.77，接触装配无模型超过 0.60；GitHub 目前仅为项目页镜像。"
+authors:
+  - "Zaruhi Navasardyan"
+  - "Tatul Danielyan"
+  - "Hrant Davtyan"
 ---
 
 # FailBench：VLM 当裁判有多可靠
 
 **FailBench**（*How Reliable are VLMs at Judging Robot Task Success?*，[arXiv:2609.03611](https://arxiv.org/abs/2609.03611)，[项目页](https://metric-ai-lab.github.io/failbench/)）由 **Metric AI Lab** Zaruhi Navasardyan、Tatul Danielyan、Hrant Davtyan 提出：机器人学习越来越把 VLM 判断当作 RL 奖励、数据过滤、策略排序或重试触发，但跨域证据不足。FailBench 收集 **14 个公共来源、2197 次** 操作尝试（12 真机 + 2 仿真），**保留原始 outcome labels**；其中 **75%** 失败为自然发生，六个真实来源本不是失败检测数据集。
+
+> 署名核对（2027-01-02）：[arXiv:2609.03611v1 作者元数据](https://arxiv.org/abs/2609.03611v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

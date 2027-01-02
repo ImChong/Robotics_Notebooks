@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, humanoid, motion-tracking, martial-arts, reinforcement-learning, unitree-g1, sim2real, teleai, sjtu, hit, shanghaitech, neurips-2025]
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2506.12851"
 code: https://github.com/TeleHuman/PBHC
 venue: "NeurIPS 2025"
@@ -29,11 +29,23 @@ summary: "KungfuBot（TeleAI/SJTU 等，NeurIPS 2025）以多阶段 SMPL motion 
 original:
   - ../../sources/papers/kungfubot_pbhc_neurips2025.md
   - ../../sources/repos/pbhc.md
+authors:
+  - "Weiji Xie"
+  - "Jinrui Han"
+  - "Jiakun Zheng"
+  - "Huanyu Li"
+  - "Xinzhe Liu"
+  - "Jiyuan Shi"
+  - "Weinan Zhang"
+  - "Chenjia Bai"
+  - "Xuelong Li"
 ---
 
 # KungfuBot（Physics-Based Highly-Dynamic WBT）
 
 **KungfuBot**（*Physics-Based Humanoid Whole-Body Control for Learning Highly-Dynamic Skills*，NeurIPS 2025，arXiv:[2506.12851](https://arxiv.org/abs/2506.12851)，[项目页](https://kungfubot.github.io/)，[PBHC](https://github.com/TeleHuman/PBHC)）由 **中国电信人工智能（TeleAI）**、**上海交通大学（SJTU）** 等提出：在 physics-based 框架下，让人形通过模仿人类 **高动态** 行为（武术、舞蹈）获得稳定全身控制，并 **成功部署于 Unitree G1**。
+
+> 署名核对（2027-01-02）：[arXiv:2506.12851v3 作者元数据](https://arxiv.org/abs/2506.12851v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

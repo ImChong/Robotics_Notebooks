@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, odometry, sensor-fusion, imu, lidar, slam, cmu, buffalo]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.25427"
 code: https://github.com/superxslam/SuperOdom
 related:
@@ -19,11 +19,21 @@ sources:
   - ../../sources/repos/superodom.md
   - ../../sources/blogs/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md
 summary: "SUPER ODOMETRY 2.0（arXiv:2608.25427，Science Robotics）：四级自适应融合 + 学习式 IMU；200 km / 800 h；slim ROS 2 仓已开，完整层级以论文为准。"
+authors:
+  - "Shibo Zhao"
+  - "Sifan Zhou"
+  - "Yuchen Zhang"
+  - "Ji Zhang"
+  - "Chen Wang"
+  - "Wenshan Wang"
+  - "Sebastian Scherer"
 ---
 
 # SUPER ODOMETRY 2.0
 
 **SUPER ODOMETRY 2.0: Resilient Odometry via Hierarchical Adaptation**（[arXiv:2608.25427](https://arxiv.org/abs/2608.25427)，[项目页](https://superodometry.com)，*Science Robotics* 2025）——卡内基梅隆大学（CMU）AirLab；纽约州立大学布法罗分校（University at Buffalo）。
+
+> 署名核对（2027-01-02）：[arXiv:2608.25427v1 作者元数据](https://arxiv.org/abs/2608.25427v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

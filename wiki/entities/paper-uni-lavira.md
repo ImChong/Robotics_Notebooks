@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vln, objectnav, eqa, aerial-vln, zero-shot, agentic, mllm, navigation, multi-embodiment, unitree-g1, nju, casia, buaa, bmw-nanjing, rochester]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2605.27582"
 venue: "arXiv 2026"
 related:
@@ -23,11 +23,30 @@ sources:
 original:
   - ../../sources/notes/node-health-inbound-2026-12-12-r16.md
 summary: "Uni-LaViRA（NJU×CASIA×BUAA×BMW Nanjing×Rochester，arXiv:2605.27582）：training-free 三层 Language→Vision→Robot 翻译 + TDM/SCB；统一 VLN-CE/ObjectNav/EQA/Aerial-VLN 与四异质真机；R2R SR 60.7%，代码已开源（CC BY-NC-SA）。"
+authors:
+  - "Hongyu Ding"
+  - "Sizhuo Zhang"
+  - "Ziming Xu"
+  - "Jinwen Guo"
+  - "Hongxiu Liu"
+  - "Xingzhi Cheng"
+  - "Zixuan Chen"
+  - "Haifei Qi"
+  - "Duo Wang"
+  - "Hao Xu"
+  - "Jieqi Shi"
+  - "Yifan Zhang"
+  - "Jing Huo"
+  - "Jian Cheng"
+  - "Yang Gao"
+  - "Jiebo Luo"
 ---
 
 # Uni-LaViRA：统一具身导航的语言–视觉–机器人动作翻译
 
 **Uni-LaViRA**（*Language-Vision-Robot Actions Translation for Unified Embodied Navigation*，arXiv:[2605.27582](https://arxiv.org/abs/2605.27582)，[项目页](https://xetroubadour.github.io/Uni-LaViRA/)，[代码](https://github.com/NJU-R-L-Group-Embodied-Lab/uni-lavira-code)）由 **南京大学** 联合 **中科院自动化所、北航、宝马南京信息技术、罗切斯特大学** 提出：把具身导航写成 **Language Action → Vision Action → Robot Action** 三层翻译，用预训练 MLLM 做 **零机器人数据训练** 的统一 agent，覆盖四任务族与四异质真机。
+
+> 署名核对（2027-01-02）：[arXiv:2605.27582v1 作者元数据](https://arxiv.org/abs/2605.27582v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

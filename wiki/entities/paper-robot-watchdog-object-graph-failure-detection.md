@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, failure-detection, anomaly-detection, graph-neural-network, object-centric, manipulation, corl-2026, cea, inria]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.13403"
 project_id: robot-watchdog
 project: https://cea-list.github.io/Robot-WATCHDOG/
@@ -19,11 +19,17 @@ sources:
   - ../../sources/sites/robot_watchdog_project_page.md
 summary: "Robot-WATCHDOG（arXiv:2610.13403，CEA List / Inria，CoRL 2026）：只用正常示范，把操作场景转成物体中心时空图，用非参数 TPC 与 GATv2+Transformer 的 GnnT 两种失败分数检测语义/交互错误；TPC 在 BotFails 与新数据集上 AUPR 0.811/0.810，SAM2+TPC 端到端 33.6 FPS；无公开代码。"
 original: ../../sources/papers/health-rank500-348-robot-watchdog-object-graph-failure-detection.md
+authors:
+  - "Quentin Rolland"
+  - "Fabrice Mayran de Chamisso"
+  - "Jean-Baptiste Mouret"
 ---
 
 # Robot-WATCHDOG：用对象关系图检测操作失败
 
 **Robot-WATCHDOG**（*failure detection through object-centric graph representation*，[arXiv:2610.13403](https://arxiv.org/abs/2610.13403)，[项目页](https://cea-list.github.io/Robot-WATCHDOG/)，CoRL 2026 接收）由 Université Paris-Saclay CEA List、Inria / LORIA 与 Bleu Robotics 的 Rolland、Mayran de Chamisso、Mouret 提出。它只从正常示范学习，用物体中心的时空图来判断“这次执行偏离了正常多少”。
+
+> 署名核对（2027-01-02）：[arXiv:2610.13403v1 作者元数据](https://arxiv.org/abs/2610.13403v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

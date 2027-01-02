@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-survey, loco-manip-contact-survey, tactile, force-control, admittance-control, teleoperation, whole-body-manipulation, humanoid, georgia-tech]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2606.13232"
 venue: "arXiv 2026"
 summary: "WT-UMI（arXiv:2606.13232）用可穿戴/可安装的全身触觉接口采集触觉图像、接触力与末端位姿，训练力监督 planner 与触觉 admittance controller；五类接触丰富任务中 Human Correction + Admittance 达 96.15% 平均成功率，代码截至核查日仍为 Coming Soon。"
@@ -18,11 +18,32 @@ related:
   - ./paper-uni-vlat.md
   - ../overview/motion-cerebellum-category-09-compliance-contact.md
   - ../concepts/hybrid-force-position-control.md
+authors:
+  - "Jaehwi Jang"
+  - "Zhaoyuan Gu"
+  - "Alfred Cueva"
+  - "Zimeng Chai"
+  - "Junjie Sheng"
+  - "Thong Nguyen"
+  - "Himank Galundia"
+  - "Yifan Wu"
+  - "Huishu Xue"
+  - "Isaac Legene"
+  - "Ojas Mediratta"
+  - "Davin Doan"
+  - "Andrew Collins"
+  - "Sarah Sadegh"
+  - "KyoungMok Kim"
+  - "Rishita Dhalbisoi"
+  - "Zun Chen"
+  - "Ye Zhao"
 ---
 
 # WT-UMI
 
 **WT-UMI**（*Whole-Body Tactile UMI for Force-Supervised Humanoid Manipulation*）把 UMI 式示范接口扩展为 **全身触觉与力监督**：同一套穿戴式触觉系统可由人类示范者穿戴，也可安装在人形机器人上，从而桥接「人类自然受力」与「机器人可执行动作」。
+
+> 署名核对（2027-01-02）：[arXiv:2606.13232v1 作者元数据](https://arxiv.org/abs/2606.13232v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

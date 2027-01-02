@@ -9,7 +9,7 @@ tags:
   - horizon-robotics
   - tsinghua
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 venue: "CVPR 2025"
 arxiv: "2503.03125"
 code: https://github.com/adept-thu/MomAD
@@ -28,6 +28,17 @@ sources:
   - ../../sources/papers/e2e_ad_momad.md
   - ../../sources/repos/momad.md
 summary: "MomAD（arXiv:2503.03125，CVPR 2025）：用轨迹动量与感知动量抑制单帧 E2E「左右横跳」，面向量产乘坐舒适与控制稳定。 开源：已开源。"
+authors:
+  - "Ziying Song"
+  - "Caiyan Jia"
+  - "Lin Liu"
+  - "Hongyu Pan"
+  - "Yongchang Zhang"
+  - "Junming Wang"
+  - "Xingyu Zhang"
+  - "Shaoqing Xu"
+  - "Lei Yang"
+  - "Yadan Luo"
 ---
 
 # MomAD（Don't Shake the Wheel: Momentum-Aware Planning in End-to-End Autonomous Driving · arXiv:2503.03125）
@@ -35,6 +46,8 @@ summary: "MomAD（arXiv:2503.03125，CVPR 2025）：用轨迹动量与感知动�
 **MomAD**（*Don't Shake the Wheel: Momentum-Aware Planning in End-to-End Autonomous Driving*，[2503.03125](https://arxiv.org/abs/2503.03125)，CVPR 2025）由 **地平线（Horizon Robotics）；清华大学（Tsinghua）等** 提出，收录于深蓝AI《端到端自动驾驶：十大前沿算法盘点》**动量感知 / 帧间一致** 线索代表作。
 
 
+
+> 署名核对（2027-01-02）：[arXiv:2503.03125v3 作者元数据](https://arxiv.org/abs/2503.03125v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

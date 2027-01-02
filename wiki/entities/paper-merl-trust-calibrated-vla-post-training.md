@@ -3,7 +3,7 @@ type: entity
 project_id: merl-trust-calibrated-vla
 tags: [paper, vla, reinforcement-learning, model-based-rl, world-model, post-training, imagination, sysu, shanghai-ai-lab]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2610.16517"
 summary: "MERL（arXiv:2610.16517）：信任校准的 VLA 后训练框架，在线更新的想象器（世界模型加奖励代理头）与策略交替训练，阶段级可靠度控制想象比例与视野，块级信任控制回放与权重；LIBERO-PRO 平均成功率 79.7%，真机为固定示范离线精修（2 任务 80.0%）。"
 original: ../../sources/papers/merl_arxiv_2610_16517.md
@@ -23,9 +23,18 @@ related:
   - ./paper-rcl-2602-13977-wovr-world-models-as-reliable-simulators-for-pos.md
   - ./paper-sa-2511-09515-wmpo-world-model-based-policy-optimization-for-v.md
   - ./paper-sa-2509-19080-world4rl-diffusion-world-models-for-policy-refin.md
+authors:
+  - "Wenzhan Li"
+  - "Yiran Qin"
+  - "Heng Zhou"
+  - "Huirui Wang"
+  - "Yulan Guo"
+  - "Ruimao Zhang"
 ---
 
 # MERL：信任校准的 VLA 后训练
+
+> 署名核对（2027-01-02）：[arXiv:2610.16517v1 作者元数据](https://arxiv.org/abs/2610.16517v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

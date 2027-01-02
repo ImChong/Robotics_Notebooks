@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, alibaba, embodied-foundation-model, vla, qwen, spatial-grounding, 3d-grounding, contact-point, flow-matching, unitree, astribot, wuji-robotics, scaling, foundation-policy, open-source, china-embodied-opensource]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2607.17977"
 related:
   - ../methods/vla.md
@@ -27,11 +27,45 @@ sources:
 summary: "RynnBrain 1.1（阿里达摩院，arXiv:2607.17977）：Qwen3.5 系 2B/9B/122B-A10B 具身基础模型；新增接触点预测与（2B/9B）原生 3D grounding；RynnBrain-VLA 用 81 维统一动作空间+mask+flow matching，在 G1/Astribot/Tianji-Wuji 上优于同配方 Qwen-VLA 与 π₀.₅/GR00T；权重与基础模型推理已开源，VLA 训练栈未公开。"
 original:
   - ../../sources/papers/rynnbrain_1_1_arxiv_2607_17977.md
+authors:
+  - "Kehan Li"
+  - "Bohan Hou"
+  - "Minghao Zhu"
+  - "Tianyi Zhang"
+  - "Zesen Cheng"
+  - "Zhikai Wang"
+  - "Sicong Leng"
+  - "Xin Li"
+  - "Xiao Lin"
+  - "Biying Yao"
+  - "Minghua Zeng"
+  - "Jiangpin Liu"
+  - "Ronghao Dang"
+  - "Jiayan Guo"
+  - "Siteng Huang"
+  - "Haoyu Zhao"
+  - "Heng Ping"
+  - "Yaxi Zhao"
+  - "Tong Zhao"
+  - "Kexiang Wang"
+  - "Tong Lu"
+  - "Shengke Xue"
+  - "Jiahao Tang"
+  - "Yulei Wang"
+  - "Zejing Wang"
+  - "Jianwei Gao"
+  - "Shijian Lu"
+  - "Chengju Liu"
+  - "Jianfei Yang"
+  - "Mingxiu Chen"
+  - "Deli Zhao"
 ---
 
 # RynnBrain 1.1：更强、更可泛化的具身基础模型
 
 **RynnBrain 1.1**（*Towards More Capable and Generalizable Embodied Foundation Model*，[arXiv:2607.17977](https://arxiv.org/abs/2607.17977)，[项目页](https://alibaba-damo-academy.github.io/RynnBrain)，阿里巴巴达摩院 + 湖畔实验室）是在 **RynnBrain 1.0** 上的系统升级：在 **统一时空–物理 grounding** 配方下发布 **2B / 9B / 122B-A10B** 三尺度家族；新增面向操作的 **接触点预测** 与（紧凑模型）**原生度量 3D grounding**；并以骨干作单流 DiT 的 **RynnBrain-VLA**（**81 维统一动作空间 + embodiment mask + RTC**）部署到 **Unitree G1、Astribot-S1、Tianji-Wuji**。
+
+> 署名核对（2027-01-02）：[arXiv:2607.17977v2 作者元数据](https://arxiv.org/abs/2607.17977v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

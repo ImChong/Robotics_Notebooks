@@ -3,7 +3,7 @@ type: entity
 tags: [paper, vla, flow-matching, knowledge-insulation, manipulation, physical-intelligence]
 title: Knowledge Insulation 知识隔离 VLA
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2505.23705"
 original:
   - ../../sources/papers/knowledge_insulation_arxiv_2505_23705.md
@@ -16,11 +16,25 @@ sources:
   - ../../sources/papers/knowledge_insulation_arxiv_2505_23705.md
   - ../../sources/sites/pi-website-technical-articles.md
 summary: "Knowledge Insulation（arXiv:2505.23705）：FAST token 训练 VLM 骨干，flow 动作专家出连续动作且梯度不回传。π₀.₅ 权重在 openpi，KI 微调配方未实现。"
+authors:
+  - "Danny Driess"
+  - "Jost Tobias Springenberg"
+  - "Brian Ichter"
+  - "Lili Yu"
+  - "Adrian Li-Bell"
+  - "Karl Pertsch"
+  - "Allen Z. Ren"
+  - "Homer Walke"
+  - "Quan Vuong"
+  - "Lucy Xiaoyang Shi"
+  - "Sergey Levine"
 ---
 
 # Knowledge Insulation：隔离动作专家梯度
 
 **Knowledge Insulation**（*Knowledge Insulating Vision-Language-Action Models: Train Fast, Run Fast, Generalize Better*，[arXiv:2505.23705](https://arxiv.org/abs/2505.23705)，[项目页](https://www.pi.website/research/knowledge_insulation)）由 **物理智能（Physical Intelligence）** 提出。它形式化 π₀.₅ 已经在用的训练方式，并给出单阶段配方：骨干学离散动作与网页知识，动作专家学连续控制，两边的梯度分开。
+
+> 署名核对（2027-01-02）：[arXiv:2505.23705v1 作者元数据](https://arxiv.org/abs/2505.23705v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

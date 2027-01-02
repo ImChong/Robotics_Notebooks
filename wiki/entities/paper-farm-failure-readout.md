@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, safety, deployment, jepa, casia]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.11445"
 code: "https://github.com/HaoranPei-casia/FARM"
 summary: "冻结 VLA-JEPA 预测态 + 33,985 参数 readout 做逐步失败评分；7 源任务五折 OOF pooled AUROC 85.68；跨 PIPER X/SO-101/Franka 迁移；官方 readout 代码已开源。"
@@ -19,11 +19,21 @@ related:
   - ./paper-map-wam.md
   - ./paper-unimpa.md
   - ./paper-reacthuman.md
+authors:
+  - "Haoran Pei"
+  - "Mingrui Luo"
+  - "Senbao Wang"
+  - "Haoran Lv"
+  - "Jie Guo"
+  - "Sheng Zhong"
+  - "Ruixi Ci"
 ---
 
 # FARM（arXiv:2609.11445）
 
 **FARM**（*Reading Failure Signals from the Internal Predictive States of a Frozen Robotic World Model*，[arXiv:2609.11445](https://arxiv.org/abs/2609.11445)，[GitHub](https://github.com/HaoranPei-casia/FARM)）提出 **Failure-Aware Readout from World Models**：在 **冻结** 的机器人世界模型（论文用 **VLA-JEPA** 预测态）上，只训 **33,985 参数** 监督 readout，输出逐步失败分数与轨迹级风险。
+
+> 署名核对（2027-01-02）：[arXiv:2609.11445v1 作者元数据](https://arxiv.org/abs/2609.11445v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

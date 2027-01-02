@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, pku]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2402.15852"
 summary: "将导航历史建模为视频流输入 Vicuna-7B VLM，仅依赖 RGB 视频流输出前进/转向等底层动作。"
 related:
@@ -14,11 +14,23 @@ sources:
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
   - ../../sources/papers/vln_10_papers_catalog.md
 original: ../../sources/papers/vln_survey_10_navid.md
+authors:
+  - "Jiazhao Zhang"
+  - "Kunyu Wang"
+  - "Rongtao Xu"
+  - "Gengze Zhou"
+  - "Yicong Hong"
+  - "Xiaomeng Fang"
+  - "Qi Wu"
+  - "Zhizheng Zhang"
+  - "He Wang"
 ---
 
 # NaVid
 
 **NaVid** 收录于 [深蓝具身智能 · VLN 10 项代表性研究](https://mp.weixin.qq.com/s/2_dYaN6IeWn_vvS_jmGqRQ) **第 10/10** 篇，归类为 **02 算法框架**。
+
+> 署名核对（2027-01-02）：[arXiv:2402.15852v7 作者元数据](https://arxiv.org/abs/2402.15852v7)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

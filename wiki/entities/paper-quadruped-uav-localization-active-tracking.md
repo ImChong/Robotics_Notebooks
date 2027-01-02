@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, quadruped, uav, localization, apriltag, active-perception, boston-dynamics-spot, crazyflie, heterogeneous-robots, itu-copenhagen, novo-nordisk]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.06215"
 project_id: quadruped-uav-localization-active-tracking
 related:
@@ -19,11 +19,16 @@ sources:
   - ../../sources/papers/quadruped_uav_localization_arxiv_2610_06215.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "arXiv:2610.06215：哥本哈根信息技术大学等让带 7 自由度臂的 Spot 用臂端相机检测 Crazyflie 上的 AprilTag，把外部位姿喂给只带 IMU 的微型无人机；静止对齐后位置中位误差 12–16 mm，主动跟踪把飞行轨迹误差从 11.0 cm 降到 6.9 cm，代码未发布。"
+authors:
+  - "Alejandro Lorite Mora"
+  - "Andrés Faíña"
 ---
 
 # 四足机器人为微型无人机提供定位与主动跟踪
 
 论文 *Towards Quadruped-Provided Localization and Active Tracking for Micro-UAVs*（[arXiv:2610.06215](https://arxiv.org/abs/2610.06215)）由 **哥本哈根信息技术大学（IT University of Copenhagen）**、**Helix Lab** 与 **诺和诺德（Novo Nordisk A/S）** 的作者完成，已被 CLAWAR 2026 接收（出版版标题改称 Nano-UAVs）。
+
+> 署名核对（2027-01-02）：[arXiv:2610.06215v1 作者元数据](https://arxiv.org/abs/2610.06215v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

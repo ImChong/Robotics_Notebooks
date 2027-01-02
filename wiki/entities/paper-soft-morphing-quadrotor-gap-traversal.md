@@ -3,7 +3,7 @@ type: entity
 project_id: soft-quadrotor-optimization
 tags: [paper, uav, morphing, design-optimization, nmpc, sim2real, ntnu, eth]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2611.09272"
 code: https://github.com/ntnu-arl/soft-quadrotor-optimization
 original:
@@ -21,11 +21,21 @@ related:
 sources:
   - ../../sources/papers/soft-morphing-quadrotor-gap-traversal_arxiv_2611_09272.md
 summary: "用贝叶斯优化加 CMA-ES 在 Isaac Lab 里以穿缝成功率为目标，联合优化四旋翼几何与两条被动折臂的弹性滚动凸轮力矩响应，实机把宽度从 31.3 cm 折到 14.1 cm，以 2 m/s 参考速度穿过 15 cm 宽开口。"
+authors:
+  - "Etor Arza"
+  - "Luca Girardi"
+  - "Gabriel Maquignaz"
+  - "Javier Paez"
+  - "Stefan Leutenegger"
+  - "Stefano Mintchev"
+  - "Kostas Alexis"
 ---
 
 # 被动变形四旋翼的任务驱动闭环设计优化（arXiv:2611.09272）
 
 *Task-Driven Closed-Loop Design Optimization of Passively Morphing Quadrotors for Contact-Mediated Narrow Gap Traversal*，[arXiv:2611.09272](https://arxiv.org/abs/2611.09272)，Arza、Girardi 等，NTNU / ETH Zurich / 波恩大学（论文首页）。本页依据 [来源归档](../../sources/papers/soft-morphing-quadrotor-gap-traversal_arxiv_2611_09272.md) 对原文 v1 的通读。
+
+> 署名核对（2027-01-02）：[arXiv:2611.09272v2 作者元数据](https://arxiv.org/abs/2611.09272v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

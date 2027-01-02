@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog, vla, world-model, reinforcement-learning, grpo, libero, tsinghua, casia, ucas, zhongguancun-academy, infinigence]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2602.13977"
 venue: "2026"
 code: https://github.com/RLinf/RLinf
@@ -27,11 +27,28 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2602_13977_wovr-world-models-as-reliable-simulators.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+authors:
+  - "Zhennan Jiang"
+  - "Shangqing Zhou"
+  - "Yutong Jiang"
+  - "Zefang Huang"
+  - "Mingjie Wei"
+  - "Yuhui Chen"
+  - "Tianxing Zhou"
+  - "Zhen Guo"
+  - "Hao Lin"
+  - "Quanlu Zhang"
+  - "Yu Wang"
+  - "Haoran Li"
+  - "Dongbin Zhao"
+  - "Chao Yu"
 ---
 
 # WoVR
 
 **WoVR: World Models as Reliable Simulators for Post-Training VLA Policies with RL**（[arXiv:2602.13977](https://arxiv.org/abs/2602.13977)，清华、中科院自动化所、中国科学院大学、北京中关村学院、无问芯穹，构建于 RLinf）。同时收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) 第 542/564 篇，分组 WAMs；也在 CoRL 2026 阅读清单中。本页依据 arXiv v1 全文（21 页）写成，来源归档见 [wovr_arxiv_2602_13977.md](../../sources/papers/wovr_arxiv_2602_13977.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2602.13977v3 作者元数据](https://arxiv.org/abs/2602.13977v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

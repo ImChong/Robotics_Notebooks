@@ -3,7 +3,7 @@ type: entity
 project_id: rarm-confidence-gated-progress-reward
 tags: [paper, nus, reward-modeling, progress-reward, reinforcement-learning, manipulation, corl-2026]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2606.22027"
 code: "https://github.com/pengzhi1998/rarm"
 summary: "RARM（arXiv:2606.22027，CoRL 2026）：在通用视频上自监督训练片段比较器，部署时把一条成功示范当进度锚，只对置信度过阈值的前向进度发奖励；9 个仿真任务与 4 个 π0+DSRL 真机任务，叠衣 90 条 rollout 后 8/10 对稀疏奖励 2/10。"
@@ -21,11 +21,24 @@ related:
   - ../entities/libero-benchmark.md
   - ../methods/reinforcement-learning.md
   - ../methods/sac.md
+authors:
+  - "Pengzhi Yang"
+  - "Xinyu Wang"
+  - "Pengyu Jing"
+  - "Kehan Wen"
+  - "Yiduo Qu"
+  - "Zhenhao Huang"
+  - "Minghao Fu"
+  - "Xin Liu"
+  - "Yaheng Shen"
+  - "Fan Shi"
 ---
 
 # RARM：置信门控的进度奖励模型（arXiv:2606.22027）
 
 **RARM**（*Reference-Anchored Reward Model*，*RARM: Confidence-Gated Progress Reward Modeling for RL in Manipulation*，[arXiv:2606.22027](https://arxiv.org/abs/2606.22027)，NUS Human-Centered Robotic Lab 等，项目页自称 CoRL 2026 接收）把一条成功示范变成稠密的进度奖励：先用比较器找到当前 rollout 片段最像示范中的哪一段，再只在「匹配置信度达标且进度向前推进」时给奖励。
+
+> 署名核对（2027-01-02）：[arXiv:2606.22027v5 作者元数据](https://arxiv.org/abs/2606.22027v5)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

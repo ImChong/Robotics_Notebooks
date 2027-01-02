@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, rl, motion-control, body-system-stack, bigai, sdu, tsinghua]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2511.18509"
 venue: "arXiv:2511.18509 / curated"
 summary: "SafeFall 做的是 protective control for humanoid robots。它的出发点非常现实：双足机器人不可避免会摔倒，而摔倒会损伤传感器、执行器和结构件。"
@@ -20,11 +20,21 @@ related:
   - ../overview/humanoid-rl-motion-control-body-system-stack.md
   - ../overview/humanoid-amp-motion-prior-survey.md
   - ./paper-humanoid-multiple-contact-fall-planning.md
+authors:
+  - "Ziyu Meng"
+  - "Tengyu Liu"
+  - "Le Ma"
+  - "Yingying Wu"
+  - "Ran Song"
+  - "Wei Zhang"
+  - "Siyuan Huang"
 ---
 
 # SafeFall
 
 **SafeFall** 收录于 [具身智能研究室 · 42 篇 humanoid RL 运动控制长文](https://mp.weixin.qq.com/s/hz9JXtJeUPRfUGzfD-pZuA) **第 41/42** 篇，归类为 **05 接触 · 柔顺 · 安全恢复**。
+
+> 署名核对（2027-01-02）：[arXiv:2511.18509v1 作者元数据](https://arxiv.org/abs/2511.18509v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

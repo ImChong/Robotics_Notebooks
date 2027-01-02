@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, tactile-sensing, reinforcement-learning, residual-policy, contact-rich, visuo-tactile-fusion, imitation-learning, georgia-tech]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2607.03723"
 summary: "OmniTacTune（arXiv:2607.03723，UMD / Georgia Tech）：策略无关两阶段真机 RL，冻结视觉基策略（Flow/ACT/DP/π₀.₅），用触觉残差在线修正接触丰富操作；无需离线触觉演示，四任务 40–80 min 内 5–40%→85–100% 成功率。"
 original: ../../sources/papers/omnitactune_arxiv_2607_03723.md
@@ -22,11 +22,19 @@ related:
   - ../methods/vla.md
   - ../entities/paper-trex-tactile-reactive-dexterous-manipulation.md
   - ../entities/paper-tacrefinenet-tactile-grasp-refinement.md
+authors:
+  - "Kelin Yu"
+  - "Haode Zhang"
+  - "Harish Ravichandar"
+  - "Yunhai Han"
+  - "Ruohan Gao"
 ---
 
 # OmniTacTune：视觉策略的触觉残差真机适应
 
 **OmniTacTune**（*Policy-Agnostic Real-World RL for Tactile Residual Adaptation of Visual Policies*，UMD / Georgia Tech，arXiv:[2607.03723](https://arxiv.org/abs/2607.03723)，[项目页](https://colinyu1.github.io/omnitactune-site/)）提出 **「冻结视觉先验 + 触觉残差真机 RL」** 管线：不重新训练端到端 visuo-tactile 策略，而是在已有 **人视频或遥操视觉策略** 之上，用 **40–80 分钟** 在线交互学习 **轻量触觉残差**，把接触丰富任务的成功率从 **5–40% 拉到 85–100%**。
+
+> 署名核对（2027-01-02）：[arXiv:2607.03723v1 作者元数据](https://arxiv.org/abs/2607.03723v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

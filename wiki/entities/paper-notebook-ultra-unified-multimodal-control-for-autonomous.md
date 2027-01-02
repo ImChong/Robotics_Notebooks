@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, rl, imitation-learning, sim2real, unitree-g1, uiuc, iros2026, isaac-gym]
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2603.03279"
 venue: "IROS 2026"
 code: https://github.com/Sirui-Xu/ULTRA
@@ -28,11 +28,21 @@ sources:
   - ../../sources/papers/humanoid_pnb_ultra-unified-multimodal-control-for-autonomous.md
 summary: "ULTRA（arXiv:2603.03279，IROS 2026）：UIUC 开源的统一多模态 G1 loco-manipulation——RL 神经重定向规模化 OMOMO→机器人轨迹，privileged teacher 蒸馏为可吃稠密参考/稀疏目标/egocentric 点云的单一 student，RL finetune 后无测试时参考亦可 goal following。"
 original: ../../sources/papers/ultra_arxiv_2603_03279.md
+authors:
+  - "Xialin He"
+  - "Sirui Xu"
+  - "Xinyao Li"
+  - "Runpei Dong"
+  - "Liuyu Bian"
+  - "Yu-Xiong Wang"
+  - "Liang-Yan Gui"
 ---
 
 # ULTRA：统一多模态人形全身 loco-manipulation
 
 **ULTRA**（*Unified Multimodal Control for Autonomous Humanoid Whole-Body Loco-Manipulation*，[arXiv:2603.03279](https://arxiv.org/abs/2603.03279)，[项目页](https://ultra-humanoid.github.io/)，[代码](https://github.com/Sirui-Xu/ULTRA)）由 **伊利诺伊大学厄巴纳-香槟分校（UIUC）** 提出：用 **一套权重** 同时支持 **稠密 MoCap 参考跟踪**、**稀疏键盘/点击目标** 与 **第一人称深度点云** 下的长时域全身移动操作，并在 **Unitree G1** 真机与 **MuJoCo sim2sim** 上验证。
+
+> 署名核对（2027-01-02）：[arXiv:2603.03279v3 作者元数据](https://arxiv.org/abs/2603.03279v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

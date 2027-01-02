@@ -3,7 +3,7 @@ type: entity
 project_id: omnidex
 tags: [paper, manipulation, dexterous-hand, grasping, clutter, diffusion, benchmark, shadow-hand, ace-robotics, cuhk, tongji, sjtu, zju, ntu]
 status: complete
-updated: 2026-10-12
+updated: 2027-01-02
 arxiv: "2610.11194"
 venue: "arXiv 2026"
 related:
@@ -21,11 +21,24 @@ sources:
 summary: "OmniDex（arXiv:2610.11194）：seed-and-filter 生成 2.6M 杂乱场景、0.4B 场景级抓取真值的 Shadow Hand 基准；扩散抓取模型加 Soft WTA、可微物理损失与物理排序，D_std 已见/未见物体 SR_scene 33.60/40.15；无公开代码。"
 original:
   - ../../sources/papers/next500-20261212-rank-294.md
+authors:
+  - "Naiyu Fang"
+  - "Zhongjin Luo"
+  - "Yuxin Mo"
+  - "Siyuan Huang"
+  - "Jianbo Liu"
+  - "Yufei Liu"
+  - "Zheyuan Zhou"
+  - "Chenkai Jin"
+  - "Xiaogang Wang"
+  - "Hongsheng Li"
 ---
 
 # OmniDex
 
 **OmniDex**（*Scaling Dexterous Hand Grasping to Diverse Cluttered Scenes*，arXiv:2610.11194）同时给出一个杂乱场景灵巧抓取基准（超过 2.6M 场景、约 0.4B 场景级抓取真值）和一个扩散式抓取模型：用 Soft Winner-Takes-All 处理抓取多模态，用可微物理损失和推理期物理排序修正末端接触。
+
+> 署名核对（2027-01-02）：[arXiv:2610.11194v2 作者元数据](https://arxiv.org/abs/2610.11194v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

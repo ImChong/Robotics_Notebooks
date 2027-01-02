@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, rl, motion-control, body-system-stack, teleoperation, dagger, loco-manipulation, unitree-h1, sjtu, cmu, corl-2024]
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2406.08858"
 venue: "CoRL 2024"
 code: https://github.com/LeCAR-Lab/human2humanoid
@@ -22,11 +22,23 @@ sources:
 original:
   - ../../sources/papers/humanoid_rl_stack_08_omnih2o_universal_and_dexterous_human_to_humanoi.md
   - ../../sources/repos/human2humanoid.md
+authors:
+  - "Tairan He"
+  - "Zhengyi Luo"
+  - "Xialin He"
+  - "Wenli Xiao"
+  - "Chong Zhang"
+  - "Weinan Zhang"
+  - "Kris Kitani"
+  - "Changliu Liu"
+  - "Guanya Shi"
 ---
 
 # OmniH2O
 
 **OmniH2O**（*OmniH2O: Universal and Dexterous Human-to-Humanoid Whole-Body Teleoperation and Learning*，arXiv:[2406.08858](https://arxiv.org/abs/2406.08858)，CoRL 2024，[项目页](https://omni.human2humanoid.com/)，[代码](https://github.com/LeCAR-Lab/human2humanoid)）由 CMU / LeCAR 与上海交通大学团队提出，收录于人形 RL 身体系统栈 **第 08/42** 篇（**01 数据 · 重定向 · 遥操作**）。
+
+> 署名核对（2027-01-02）：[arXiv:2406.08858v1 作者元数据](https://arxiv.org/abs/2406.08858v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

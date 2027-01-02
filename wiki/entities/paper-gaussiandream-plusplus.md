@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, gaussian-splatting, world-model, tuojing, casia, ucas]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.25659"
 code: https://github.com/TuojingAI/GaussianDream
 related:
@@ -19,6 +19,18 @@ sources:
   - ../../sources/repos/gaussiandream.md
   - ../../sources/blogs/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md
 summary: "GaussianDream++（arXiv:2608.25659）：20 个世界令牌嵌入 VLA；训练期高斯监督、推理期移除解码；LIBERO 98.6% / 真机 52.5%；相对清单索引页 GaussianDream（2605.20752）为独立节点。"
+authors:
+  - "Yuqing Jiang"
+  - "Zijian Zhang"
+  - "Weitao Zhou"
+  - "Jiawei Wang"
+  - "Junjie He"
+  - "Lei Yang"
+  - "Haifang Qing"
+  - "Si Liu"
+  - "Ding Zhao"
+  - "Ping Luo"
+  - "Haibao Yu"
 ---
 
 # GaussianDream++
@@ -26,6 +38,8 @@ summary: "GaussianDream++（arXiv:2608.25659）：20 个世界令牌嵌入 VLA�
 **GaussianDream++: Efficient 3D Gaussian World Modeling for Robotic Manipulation**（[arXiv:2608.25659](https://arxiv.org/abs/2608.25659)，[项目页](https://tuojingai.github.io/GaussianDream-Series-project-page/)）——拓境智能（Tuojing Intelligence）；中国科学院自动化研究所（CASIA）；中国科学院大学（UCAS）等。
 
 本页覆盖 **++（2608.25659）**。前作 [GaussianDream](./paper-sa-2605-20752-gaussiandream-a-feed-forward-3d-gaussian-world-m.md)（[arXiv:2605.20752](https://arxiv.org/abs/2605.20752)）是 Awesome 清单索引页，**不是**同一论文，勿合并。
+
+> 署名核对（2027-01-02）：[arXiv:2608.25659v1 作者元数据](https://arxiv.org/abs/2608.25659v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

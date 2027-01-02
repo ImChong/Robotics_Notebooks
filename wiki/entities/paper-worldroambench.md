@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, benchmark, interactive-world-model, world-model, evaluation, video-generation, open-world, alibaba, nju, thu, pku]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2606.31672"
 venue: arXiv
 related:
@@ -19,11 +19,29 @@ sources:
   - ../../sources/sites/worldroambench.md
 original: ../../sources/papers/worldroambench_arxiv_2606_31672.md
 summary: "WorldRoamBench（arXiv:2606.31672，Amap CV Lab/NJU/THU/PKU）：开放域交互世界模型长程稳定性基准——1000+ 例、四维 15 指标（逐帧动作/视觉漂移/交互物理/轨迹感知记忆）；在线 Leaderboard 与数据集已开放，评测代码待发布。"
+authors:
+  - "Ting-Bing Xu"
+  - "Jiacheng Sui"
+  - "Zhe Gao"
+  - "Kewei Shi"
+  - "Wenjin Yang"
+  - "Zhicheng Liu"
+  - "Zhaoxu Sun"
+  - "Mingchao Sun"
+  - "Hongyu Pan"
+  - "Fan Jiang"
+  - "Mu Xu"
+  - "Qi Fan"
+  - "Yang Gao"
+  - "Yong Li"
+  - "Baoquan Chen"
 ---
 
 # WorldRoamBench：交互世界模型长程稳定性开放基准
 
 **WorldRoamBench**（*An Open-World Benchmark for Long-Horizon Stability of Interactive World Models*；[arXiv:2606.31672](https://arxiv.org/abs/2606.31672)；[项目页 / Leaderboard](https://worldroam.amap.com/)）由 **高德地图视觉技术实验室（Amap CV Lab）** 与 **南京大学、清华大学、北京大学** 联合提出：面向 **交互世界模型（IWM）** 的 **开放域、长时程（10–60s）** 稳定性评测，补齐既有基准在 **逐帧动作精度、视觉漂移、交互物理、轨迹感知记忆** 上的缺口。
+
+> 署名核对（2027-01-02）：[arXiv:2606.31672v5 作者元数据](https://arxiv.org/abs/2606.31672v5)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

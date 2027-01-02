@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, berkeley]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2504.21738"
 venue: "2025 · arXiv"
 summary: "语言直接进入端到端 WBC；难在语义进入身体后不打散稳定性。"
@@ -16,6 +16,16 @@ sources:
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
 original: ../../sources/papers/bfm_awesome_langwbc_arxiv_2504_21738.md
+authors:
+  - "Yiyang Shao"
+  - "Xiaoyu Huang"
+  - "Bike Zhang"
+  - "Qiayuan Liao"
+  - "Yuman Gao"
+  - "Yufeng Chi"
+  - "Zhongyu Li"
+  - "Sophia Shao"
+  - "Koushil Sreenath"
 ---
 
 # LangWBC
@@ -23,6 +33,8 @@ original: ../../sources/papers/bfm_awesome_langwbc_arxiv_2504_21738.md
 **LangWBC** 收录于 [awesome-bfm-papers](https://github.com/friedrichyuan/awesome-bfm-papers) **第 37/41** 篇，归类为 **05 Hierarchical control**（2025 · arXiv）。
 
 > **方法背景：** [vla](../methods/vla.md) — 通用方法页（非本文专属深读）；本文机制与实验以原文为准，本页保留 survey 坐标与交叉引用。
+
+> 署名核对（2027-01-02）：[arXiv:2504.21738v1 作者元数据](https://arxiv.org/abs/2504.21738v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

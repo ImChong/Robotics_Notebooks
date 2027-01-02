@@ -10,7 +10,7 @@ tags:
   - sysu
   - peng-cheng-lab
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 arxiv: "2603.07648"
 code: https://github.com/zhanglk9/AtomicVLA
 related:
@@ -30,11 +30,26 @@ sources:
   - ../../sources/sites/atomicvla-zhanglk9-github-io.md
   - ../../sources/repos/atomicvla.md
 summary: "AtomicVLA（arXiv:2603.07648，CVPR 2026）：统一规划–执行 VLA，联合任务计划、原子技能抽象与细粒度动作；SG-MoE 技能库 + routing encoder 支持持续扩技能；LIBERO/LONG、CALVIN 与真机长程/终身学习超 π₀/π₀.₅；MIT 开源（openpi 基座）。"
+authors:
+  - "Likui Zhang"
+  - "Tao Tang"
+  - "Zhihao Zhan"
+  - "Xiuwei Chen"
+  - "Zisheng Chen"
+  - "Jianhua Han"
+  - "Jiangtong Zhu"
+  - "Pei Xu"
+  - "Hang Xu"
+  - "Hefeng Wu"
+  - "Liang Lin"
+  - "Xiaodan Liang"
 ---
 
 # AtomicVLA：原子技能学习的统一规划–执行 VLA
 
 **AtomicVLA**（*AtomicVLA: Unlocking the Potential of Atomic Skill Learning in Robots*，[arXiv:2603.07648](https://arxiv.org/abs/2603.07648)，[项目页](https://zhanglk9.github.io/atomicvla-web/)，[代码](https://github.com/zhanglk9/AtomicVLA)）由中山大学、鹏城实验室与引望智能等提出：**CVPR 2026**。在 [openpi / π₀](./paper-pi0.md) 栈上，把长程操纵从「单体 action decoder 拟合聚合轨迹」改为 **任务计划 + 原子技能 + 细粒度动作** 的统一生成，并用 **Skill-Guided MoE（SG-MoE）** 与 **routing encoder** 支撑技能库扩展与持续学习。
+
+> 署名核对（2027-01-02）：[arXiv:2603.07648v2 作者元数据](https://arxiv.org/abs/2603.07648v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

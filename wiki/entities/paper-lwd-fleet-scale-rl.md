@@ -3,7 +3,7 @@ type: entity
 project_id: lwd-fleet-scale-rl
 tags: [paper, vla, rl, fleet, agibot, shanghai-innovation-institute]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2605.00416"
 summary: "LWD（arXiv:2605.00416）：16 台 AgiBot G1 双臂机器人组成机队，用 DIVL 分布式价值学习加 QAM 策略抽取，对 π0.5 式 flow VLA 做离线到在线 RL 后训练；8 个真机任务平均 0.95。"
 original: ../../sources/papers/lwd-fleet-scale-rl_arxiv_2605_00416.md
@@ -21,9 +21,28 @@ related:
   - ../entities/paper-pi05-open-world-vla.md
   - ../entities/paper-training-in-deployment.md
   - ../entities/paper-cel-fleet-experience.md
+authors:
+  - "Yi Wang"
+  - "Xinchen Li"
+  - "Pengwei Xie"
+  - "Pu Yang"
+  - "Buqing Nie"
+  - "Yunuo Cai"
+  - "Qinglin Zhang"
+  - "Chendi Qu"
+  - "Jeffrey Wu"
+  - "Jianheng Song"
+  - "Xinlin Ren"
+  - "Jingshun Huang"
+  - "Mingjie Pan"
+  - "Siyuan Feng"
+  - "Zhi Chen"
+  - "Jianlan Luo"
 ---
 
 # Learning While Deploying（LWD，arXiv:2605.00416）
+
+> 署名核对（2027-01-02）：[arXiv:2605.00416v4 作者元数据](https://arxiv.org/abs/2605.00416v4)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

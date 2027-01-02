@@ -6,7 +6,7 @@ project: https://yeezie6.github.io/methor/
 code: https://github.com/Yeezie6/MetHoR
 tags: [paper, egocentric, pose-estimation, human-video, manipulation, sjtu, sharpa-robotics]
 status: complete
-updated: 2026-12-28
+updated: 2027-01-02
 summary: "用 TwinBox 配对截断双裁剪克服手部出画时的 Box Illusion 深度漂移，并由 CaliFlow 在截断标定误差模拟下精修与补全世界系 3D 手部轨迹。"
 original: ../../sources/papers/methor-arxiv-2612-28413.md
 sources:
@@ -19,11 +19,29 @@ related:
   - ../tasks/manipulation.md
   - ../concepts/motion-retargeting.md
   - ../overview/embodied-ai-year-end-39-projects-technology-map.md
+authors:
+  - "Yiqing Wang"
+  - "Congsheng Xu"
+  - "Dongping Chen"
+  - "Yi Yang"
+  - "Ziheng Xi"
+  - "Xiangcheng Liu"
+  - "Wei Xiao"
+  - "Mingzhe Ye"
+  - "Wenchao Yue"
+  - "Qi Zhang"
+  - "Zhisheng Zheng"
+  - "Haonan Wang"
+  - "Xiaokang Yang"
+  - "Zhijie Deng"
+  - "Yao Mu"
 ---
 
 # MetHoR：第一视角手部出画时的度量 3D 运动重建
 
 [arXiv:2612.28413v1](https://arxiv.org/abs/2612.28413v1) · [项目页](https://yeezie6.github.io/methor/) · [仓库（占位）](https://github.com/Yeezie6/MetHoR)
+
+> 署名核对（2027-01-02）：[arXiv:2612.28413v1 作者元数据](https://arxiv.org/abs/2612.28413v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, multi-arm, compositional-generalization, dut]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2608.25864"
 code: "https://github.com/zhangzaibin/future-robots"
 summary: "MA-VLA（arXiv:2608.25864，ECCV 2026）：逐臂原子动作 + Arm Shuffle；未见协作模式上既有 VLA 大多失败；future-robots 已开源训练/部署。"
@@ -17,11 +17,28 @@ related:
   - ../overview/wam-vla-cross-embodiment-9-papers-technology-map.md
   - ./paper-r3-robotic-reasoner.md
   - ./paper-ucag-p.md
+authors:
+  - "Zaibin Zhang"
+  - "Junlan Xiao"
+  - "Zhongbo Zhang"
+  - "Yifan Wang"
+  - "Li Kang"
+  - "Yiran Qin"
+  - "Changxing Xia"
+  - "Heng Zhou"
+  - "Talas Fu"
+  - "Enshen Zhou"
+  - "Ruimao Zhang"
+  - "Zhenfei Yin"
+  - "Huchuan Lu"
+  - "Lijun Wang"
 ---
 
 # MA-VLA
 
 **MA-VLA: Multi-Arm Vision-Language-Action Model for Collaboration and Compositional Generalization**（[arXiv:2608.25864](https://arxiv.org/abs/2608.25864)，[代码](https://github.com/zhangzaibin/future-robots)）——大连理工大学（DUT）等；ECCV 2026。
+
+> 署名核对（2027-01-02）：[arXiv:2608.25864v1 作者元数据](https://arxiv.org/abs/2608.25864v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

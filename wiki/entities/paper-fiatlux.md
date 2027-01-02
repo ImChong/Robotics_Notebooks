@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, benchmark, humanoid, loco-manipulation, isaac-lab, unitree-g1, teleoperation, purdue]
 status: complete
-updated: 2026-10-02
+updated: 2027-01-02
 arxiv: "2609.38216"
 code: "https://github.com/haw-ai-i/fiatlux"
 related:
@@ -17,9 +17,17 @@ sources:
   - ../../sources/datasets/fiatlux-teleoperation.md
 summary: "Fiatlux：Isaac Lab 中 G1 搬梯、攀梯、换灯与处置的十二子任务长时程基准；代码/数据公开，八项有成功遥操作、四项攀爬仍欠可达性验证，整链尚未解决。"
 original: ../../sources/papers/fiatlux_arxiv_2609_38216.md
+authors:
+  - "Pavel Bushuyeu"
+  - "Yujin Chen"
+  - "Anton Nikolaev"
+  - "Brian Shu"
+  - "Igor Molybog"
 ---
 
 # Fiatlux：G1 攀梯换灯长时程基准
+
+> 署名核对（2027-01-02）：[arXiv:2609.38216v1 作者元数据](https://arxiv.org/abs/2609.38216v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

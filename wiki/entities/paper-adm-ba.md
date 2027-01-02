@@ -9,7 +9,7 @@ tags:
   - robot-perception
   - edinburgh
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.01089"
 code: https://github.com/YiranZhou-Robotics/ADM-BA
 related:
@@ -24,11 +24,18 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_7_papers_contact_manipulation_2026-09-02.md
   - ../../sources/repos/yiranzhou-robotics-adm-ba.md
 summary: "ADM-BA（arXiv:2609.01089，UTS / Edinburgh）：无对应点多视角点云配准，自适应分层深度图引导 BA；面向废钢工业 3D 测量；YiranZhou-Robotics/ADM-BA 已开源。"
+authors:
+  - "Yiran Zhou"
+  - "Yingyu Wang"
+  - "Shoudong Huang"
+  - "Liang Zhao"
 ---
 
 # ADM-BA：无对应点的多视角点云配准
 
 **ADM-BA**（*Adaptive Depth-Map-Guided Bundle Adjustment for Correspondence-Free Multi-View Point Cloud Registration*，[arXiv:2609.01089](https://arxiv.org/abs/2609.01089)，[代码](https://github.com/YiranZhou-Robotics/ADM-BA)）由 **悉尼科技大学（UTS）** 与 **爱丁堡大学（University of Edinburgh）** 合作提出：用 **全局 2.5-D 分层深度图** 表示场景，绕开光滑金属表面的错误特征对应，直接以深度观测约束联合优化位姿与深度图。
+
+> 署名核对（2027-01-02）：[arXiv:2609.01089v1 作者元数据](https://arxiv.org/abs/2609.01089v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

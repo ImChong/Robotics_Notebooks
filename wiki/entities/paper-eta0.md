@@ -3,7 +3,7 @@ type: entity
 project_id: eta0
 tags: [paper, robot-use-agent, embodied-agent, agentic-sft, manipulation, shanghai-innovation-institute, fudan]
 status: complete
-updated: 2026-12-28
+updated: 2027-01-02
 arxiv: "2612.40976"
 project: https://openmoss.ai/OpenETA/
 weights: https://huggingface.co/OpenMOSS-Team/ETA0-27B
@@ -26,9 +26,38 @@ related:
   - ../methods/robot-agent-harness.md
   - ../methods/agentic-manipulation-policies.md
 summary: "基于 Qwen3.8-27B 两阶段离线 SFT，以统一视觉查询及末端运动命令闭环控制机器人；LIBERO 38任务2083成功轨迹能迁移其他仿真和有限真机任务。"
+authors:
+  - "Yifei Zhang"
+  - "Zezheng Huai"
+  - "Jinhao Wu"
+  - "Yitong Chen"
+  - "Yubang Wang"
+  - "Yang Wang"
+  - "Changyi Li"
+  - "Yuhao Xu"
+  - "Haocheng Xu"
+  - "Jiahao Lu"
+  - "Shicheng Fang"
+  - "Sixian Li"
+  - "Haozhe Zhang"
+  - "Xuyang Ge"
+  - "Lei Xiao"
+  - "Pengfang Qian"
+  - "Qiming Fan"
+  - "Yikang Zhou"
+  - "Jingjing Gong"
+  - "Yang Gao"
+  - "Jing Huo"
+  - "Jie Tang"
+  - "Hechang Chen"
+  - "Yuxin Wang"
+  - "Kai Lv"
+  - "Xipeng Qiu"
 ---
 
 # η₀ / ETA0：从模拟交互学习机器人使用能力
+
+> 署名核对（2027-01-02）：[arXiv:2612.40976v1 作者元数据](https://arxiv.org/abs/2612.40976v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

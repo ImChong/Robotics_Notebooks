@@ -9,7 +9,7 @@ tags:
   - visuotactile
   - eccv
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2607.05390"
 related:
   - ../entities/paper-clothtransformer-unified-latent-cloth-simulation.md
@@ -25,11 +25,29 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md
 summary: "Deform360（arXiv:2607.05390）：198 类可变形物体、1980 序列、215.7h/23.3M 帧；41 环绕相机 + 双手 UMI 触觉夹爪；系统比较 2D 视频 WM vs 3D 粒子模型并演示 MPC 规划。"
 original: ../../sources/papers/deform360_arxiv_2607_05390.md
+authors:
+  - "Hongyu Li"
+  - "Wanjia Fu"
+  - "Xiaoyan Cong"
+  - "Zekun Li"
+  - "Binghao Huang"
+  - "Hanxiao Jiang"
+  - "Xintong He"
+  - "Yiqing Liang"
+  - "Rao Fu"
+  - "Tao Lu"
+  - "Srinath Sridhar"
+  - "Kevin A. Smith"
+  - "George Konidaris"
+  - "Yunzhu Li"
+institutions: [brown, columbia, mit]
 ---
 
 # Deform360（Massive Multi-view Visuotactile Dataset · arXiv:2607.05390）
 
 **Deform360**（*Deform360: A Massive Multi-view Visuotactile Dataset for Deformable World Models*，[arXiv:2607.05390](https://arxiv.org/abs/2607.05390)，Brown / Columbia / MIT 等，ECCV 2026，[deform360.lhy.xyz](https://deform360.lhy.xyz)）发布 **大规模真实世界可变形体视触觉数据**：198 类日常物体、1980 条交互、**215.7 小时 / 2330 万帧**；**41 路环绕相机 + 双手触觉 UMI 夹爪** 同步记录 **全局运动与接触诱发局部形变**，支撑 **2D 视频 WM vs 3D 粒子 WM** 系统对照与 **MPC 规划** 初步验证。
+
+> 署名核对（2027-01-02）：[arXiv:2607.05390v1 原文首页](https://arxiv.org/html/2607.05390v1)（[作者元数据](https://arxiv.org/abs/2607.05390v1)）。署名机构：Brown University；Columbia University；Massachusetts Institute of Technology。按论文署名保留机构名称；不把资助、机器人平台或独立研究者作机构。
 
 ## 一句话定义
 

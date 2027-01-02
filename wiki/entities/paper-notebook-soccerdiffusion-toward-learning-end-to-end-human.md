@@ -12,7 +12,7 @@ tags:
   - uni-hamburg
   - bit-bots
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2504.20808"
 code: https://github.com/bit-bots/SoccerDiffusion
 related:
@@ -31,11 +31,19 @@ summary: "SoccerDiffusion（arXiv:2504.20808）：从 RoboCup 真机比赛录像
 original:
   - ../../sources/papers/humanoid_pnb_soccerdiffusion-toward-learning-end-to-end-human.md
   - ../../sources/repos/soccerdiffusion.md
+authors:
+  - "Florian Vahl"
+  - "Jörn Griepenburg"
+  - "Jan Gutsche"
+  - "Jasper Güldenstein"
+  - "Jianwei Zhang"
 ---
 
 # SoccerDiffusion：从比赛录像学端到端人形足球
 
 **SoccerDiffusion**（*Toward Learning End-to-End Humanoid Robot Soccer from Gameplay Recordings*，[arXiv:2504.20808](https://arxiv.org/abs/2504.20808)，[代码](https://github.com/bit-bots/SoccerDiffusion)）由 **汉堡大学 · Hamburg Bit-Bots** 提出：用 RoboCup Kid-Size 真机比赛 **ROS bag 录像** 训练 **transformer 扩散模型**，从视觉 / 本体 / 比赛状态直接生成关节命令轨迹，并用蒸馏压成 **单步推理** 以适配嵌入式机载。收录于 Paper Notebooks 分类 **05_Locomotion**（原 progress 待深读条目已在本库升格为完整实体）。
+
+> 署名核对（2027-01-02）：[arXiv:2504.20808v2 作者元数据](https://arxiv.org/abs/2504.20808v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

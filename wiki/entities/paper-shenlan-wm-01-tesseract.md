@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, world-models, shenlan-survey, open-source, hkust]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2504.20995"
 venue: ICCV 2025
 summary: "首个开源通用 4D 机器人 WM：RGB+深度+法线视频与动作预测，跨域泛化优于 2D 视频 WM。"
@@ -19,11 +19,21 @@ sources:
   - ../../sources/papers/shenlan_wm_survey_01_tesseract.md
   - ../../sources/papers/shenlan_world_models_15_reference_catalog.md
   - ../../sources/blogs/wechat_shenlan_world_models_15_open_source_2026.md
+authors:
+  - "Haoyu Zhen"
+  - "Qiao Sun"
+  - "Hongxin Zhang"
+  - "Junyan Li"
+  - "Siyuan Zhou"
+  - "Yilun Du"
+  - "Chuang Gan"
 ---
 
 # TesserAct
 
 **TesserAct: Learning 4D Embodied World Models** 收录于 [深蓝具身智能 · 世界模型 15 开源项目专题](https://mp.weixin.qq.com/s/KZT8sI4n7GvHWyM20wN3gg) **第 01/15** 篇，归类为 **01 级联架构**。
+
+> 署名核对（2027-01-02）：[arXiv:2504.20995v1 作者元数据](https://arxiv.org/abs/2504.20995v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

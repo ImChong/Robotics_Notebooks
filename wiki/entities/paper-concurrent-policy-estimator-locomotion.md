@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, rl, state-estimation, locomotion, quadruped, sim2real, kaist]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2202.05481"
 related:
   - ./paper-raibo2-marathon-energy-efficient-quadruped.md
@@ -17,9 +17,16 @@ sources:
   - ../../sources/papers/privileged_training.md
 original: ../../sources/papers/concurrent_policy_estimator_locomotion_arxiv_2202_05481.md
 summary: "Ji et al. arXiv:2202.05481：策略与状态估计网络并发训练；估计基座速度/足高/接触等并迁移真机多样地形。"
+authors:
+  - "Gwanghyeon Ji"
+  - "Juhyeok Mun"
+  - "Hyeongjun Kim"
+  - "Jemin Hwangbo"
 ---
 
 # Concurrent Training of Control Policy and State Estimator
+
+> 署名核对（2027-01-02）：[arXiv:2202.05481v2 作者元数据](https://arxiv.org/abs/2202.05481v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

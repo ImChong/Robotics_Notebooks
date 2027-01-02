@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, manipulation, cross-embodiment, umd, snu, iros-2026, open-source]
 status: complete
-updated: 2026-11-24
+updated: 2027-01-02
 project_id: mu0-wm
 project: https://mu0-wm.github.io/
 original:
@@ -21,11 +21,23 @@ sources:
   - ../../sources/sites/mu0-wm.md
   - ../../sources/blogs/wechat_iros_2026_awards_9_papers_2026-10-02.md
 summary: "μ₀（arXiv:2606.13769，RoboWoMo WS 最佳）：3D 交互轨迹世界模型 + TraceExtract；冻结 WM + 动作专家跨具身；GitHub Yoonkyo/mu0 已开源。"
+authors:
+  - "Seungjae Lee"
+  - "Yoonkyo Jung"
+  - "Jusuk Lee"
+  - "Jonghun Shin"
+  - "Amir Hossein Shahidzadeh"
+  - "Yao-Chih Lee"
+  - "H. Jin Kim"
+  - "Jia-Bin Huang"
+  - "Furong Huang"
 ---
 
 # μ₀: A Scalable 3D Interaction-Trace World Model（可扩展的三维交互轨迹世界模型）
 
 **μ₀: A Scalable 3D Interaction-Trace World Model**（[arXiv:2606.13769](https://arxiv.org/abs/2606.13769)，[项目页](https://mu0-wm.github.io/)，[代码](https://github.com/Yoonkyo/mu0)，**IROS 2026 RoboWoMo Workshop 最佳论文**）由 **马里兰大学、首尔大学** 等提出：世界模型 **不预测稠密像素、也不直接回归具身动作**，而是预测 **关键交互点的 3D 轨迹**（物体/工具/手/接触区），用 **B 样条控制点 + 流匹配** 表示未来运动；**TraceExtract** 从人类/机器人视频自动构建 3D 监督。
+
+> 署名核对（2027-01-02）：[arXiv:2606.13769v3 作者元数据](https://arxiv.org/abs/2606.13769v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: horizon-robotransfer
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog, repo, open-source, china-embodied-opensource, project]
 status: complete
-updated: 2026-11-16
+updated: 2027-01-02
 arxiv: "2505.23171"
 code: https://github.com/HorizonRobotics/RoboTransfer
 venue: "arXiv preprint"
@@ -30,11 +30,24 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
 original:
   - ../../sources/papers/next500-20261212-rank-334.md
+authors:
+  - "Liu Liu"
+  - "Xiaofeng Wang"
+  - "Guosheng Zhao"
+  - "Keyu Li"
+  - "Wenkang Qin"
+  - "Jiagang Zhu"
+  - "Jiaxiong Qiu"
+  - "Zheng Zhu"
+  - "Guan Huang"
+  - "Zhizhong Su"
 ---
 
 # RoboTransfer
 
 **RoboTransfer: Controllable Geometry-Consistent Video Diffusion for Manipulation Policy Transfer**（[arXiv:2505.23171](https://arxiv.org/abs/2505.23171)，[GitHub](https://github.com/HorizonRobotics/RoboTransfer)）由**地平线（Horizon Robotics）**公开，既收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 119/564** 篇（分组 **Datasets**），也作为 [国内具身智能开源全景（76 家 · 424 项）](../overview/china-domestic-embodied-opensource-76-companies-technology-map.md) 第四层「世界模型」代表开源项目归档。本页合并论文机制拆解与官方源码时序。
+
+> 署名核对（2027-01-02）：[arXiv:2505.23171v2 作者元数据](https://arxiv.org/abs/2505.23171v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

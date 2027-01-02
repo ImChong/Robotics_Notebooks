@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, open-hardware, morphology-control, cmu, hust]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.03497"
 related:
   - ../tasks/humanoid-locomotion.md
@@ -18,11 +18,21 @@ sources:
   - ../../sources/sites/bridgerobot.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-09-04.md
 summary: "BRIDGE（arXiv:2609.03497，CMU/HUST/JoyIn）：形态–控制共设计的 80 cm / 12.5 kg / 21 DoF / 约 $1500 人形；对照 Bumi/K1/ToddlerBot 跟踪 SR 94.83%；项目页已放 CAD，控制/BOM 待录用后发。"
+authors:
+  - "Jianren Wang"
+  - "Letian Qian"
+  - "Zikai Wang"
+  - "Weiwei Wu"
+  - "Junjie Zong"
+  - "Abhinav Gupta"
+  - "Deepak Pathak"
 ---
 
 # BRIDGE：形态–控制共设计的开源人形平台
 
 **BRIDGE**（*An Open-Source Humanoid Platform via Morphology-Control Co-Design for Physical AI*，[arXiv:2609.03497](https://arxiv.org/abs/2609.03497)，[项目页](https://sites.google.com/view/bridgerobot)）由 **卡内基梅隆大学（CMU）** Jianren Wang、Abhinav Gupta、Deepak Pathak 与 **华中科技大学**、**JoyIn AI** 等提出：能吃人类运动数据的人形是 Physical AI 的载体，但传统开发把 **硬件形态** 与 **全身控制** 串行切开，再好的策略也补不回骨架限制。作者把形态与控制写成同一优化问题：先压腰部自由度，再按执行器实例化机器人，用运动跟踪评形态，失败再改硬件。落地平台 **Bridge**：规格表与项目页为 **80 cm、12.5 kg、21 主动自由度、约 1500 美元**（图注另写 88 cm / 13 kg，以表为准）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.03497v1 作者元数据](https://arxiv.org/abs/2609.03497v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

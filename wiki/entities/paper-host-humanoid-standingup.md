@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, standing-up, fall-recovery, unitree-g1, ppo, sim2real, whole-body-control, isaac-gym, multi-critic, shanghai-ai-lab, sjtu, hku, zju, cuhk]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2502.08378"
 project: https://taohuang13.github.io/humanoid-standingup.github.io/
 code: https://github.com/InternRobotics/HoST
@@ -24,11 +24,23 @@ sources:
   - ../../sources/repos/host_internrobotics.md
   - ../../sources/papers/reloco_arxiv_2611_23916.md
 summary: "HoST（arXiv:2502.08378，RSS 2025 系统论文 finalist）用多 critic PPO、四地形课程与竖直拉力探索，从零学习 Unitree G1 跨地面/平台/墙/坡等多姿态起身，并以 L2C2 与动作 rescaler 约束实现真机直接部署。"
+authors:
+  - "Tao Huang"
+  - "Junli Ren"
+  - "Huayi Wang"
+  - "Zirui Wang"
+  - "Qingwei Ben"
+  - "Muning Wen"
+  - "Xiao Chen"
+  - "Jianan Li"
+  - "Jiangmiao Pang"
 ---
 
 # HoST：跨多样姿态的人形起身控制
 
 **HoST（Humanoid Standing-up Control）** 是上海人工智能实验室等团队提出的强化学习框架（arXiv:2502.08378，**RSS 2025 Best Systems Paper Finalist**）：在 **Unitree G1** 上**不依赖预定义起身轨迹或 MoCap 参考**，从 Isaac Gym 仿真**端到端学习**起身策略，并**直接部署**到实验室与户外真机（沙发、斜坡、俯仰卧等）。官方实现：[InternRobotics/HoST](https://github.com/InternRobotics/HoST)。
+
+> 署名核对（2027-01-02）：[arXiv:2502.08378v2 作者元数据](https://arxiv.org/abs/2502.08378v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

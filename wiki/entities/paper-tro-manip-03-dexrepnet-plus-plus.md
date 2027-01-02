@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, tro-manip-survey, dexterous-manipulation, reinforcement-learning, zju, nus]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2602.21811"
 summary: "DexRep 手物几何与空间交互表征 + DRL；40 物体训练在 5000+ 未见物体抓取达 87.9% 成功率。"
 related:
@@ -16,11 +16,22 @@ sources:
   - ../../sources/papers/tro_manip_survey_03_dexrepnet_plus_plus.md
   - ../../sources/blogs/wechat_shenlan_tro_manip_5_papers_survey.md
   - ../../sources/papers/tro_manip_5_papers_catalog.md
+authors:
+  - "Qingtao Liu"
+  - "Zhengnan Sun"
+  - "Yu Cui"
+  - "Haoming Li"
+  - "Gaofeng Li"
+  - "Lin Shao"
+  - "Jiming Chen"
+  - "Qi Ye"
 ---
 
 # DexRepNet++
 
 **DexRepNet++** 收录于 [深蓝具身智能 · T-RO 2026 操作学习精选](https://mp.weixin.qq.com/s/nswA-jCGC3kr9iQjhRRuXQ) **第 03/5** 篇，归类为 **02 三维与手物表征**。
+
+> 署名核对（2027-01-02）：[arXiv:2602.21811v1 作者元数据](https://arxiv.org/abs/2602.21811v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

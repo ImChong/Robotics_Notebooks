@@ -3,7 +3,7 @@ type: entity
 project_id: know-your-camera-2510-02268
 tags: [paper, imitation-learning, camera-calibration, robot-vision, sim2real, icra-2026, ttic]
 status: complete
-updated: 2026-11-17
+updated: 2027-01-02
 arxiv: "2510.02268"
 venue: "ICRA 2026"
 project: https://ripl.github.io/know_your_camera/
@@ -20,11 +20,21 @@ related:
   - ../methods/vla.md
   - ../methods/imitation-learning.md
   - ../../roadmap/depth-embodied-data.md
+authors:
+  - "Tianchong Jiang"
+  - "Jingtian Ji"
+  - "Xiangshan Tan"
+  - "Jiading Fang"
+  - "Anand Bhattad"
+  - "Vitor Guizilini"
+  - "Matthew R. Walter"
 ---
 
 # Do You Know Where Your Camera Is?：用相机几何条件实现视角鲁棒策略学习
 
 **英文：** Do You Know Where Your Camera Is? View-Invariant Policy Learning with Camera Conditioning · [原论文](https://arxiv.org/abs/2510.02268) · [官方项目](https://ripl.github.io/know_your_camera/) · [官方代码](https://github.com/ripl/CamPoseOpensource)
+
+> 署名核对（2027-01-02）：[arXiv:2510.02268v1 作者元数据](https://arxiv.org/abs/2510.02268v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

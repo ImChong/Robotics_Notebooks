@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, assembly, reinforcement-learning, sparse-reward, isaac-lab, franka, nvidia, uw]
 status: complete
-updated: 2026-12-29
+updated: 2027-01-02
 arxiv: "2610.13354"
 project_id: alphanist
 project: https://alpha-nist.github.io/
@@ -21,11 +21,29 @@ sources:
   - ../../sources/repos/alphanist-isaaclab-v31.md
 summary: "AlphaNIST（arXiv:2610.13354，NVIDIA/UW）：仅二元成功奖励，Isaac Lab 中单一 Franka 策略（64K 环境、410 GPU 小时）训练成功率 98.2% 覆盖 NIST 20 类装配，10 对连续装配 84%；纯仿真，Isaac Lab 3.1 已提供可训练任务实现。"
 original: ../../sources/papers/last500-20261212-0111-paper-alphanist.md
+authors:
+  - "Octi Zhang"
+  - "Iretiayo Akinola"
+  - "Rosario Scalise"
+  - "Mateo Guaman Castro"
+  - "Patrick Yin"
+  - "Tobias Widmer"
+  - "Miles Macklin"
+  - "Chris Amevor"
+  - "Dylan Turpin"
+  - "Dirk Van Gelder"
+  - "Jan Carius"
+  - "Ankur Handa"
+  - "Gavriel State"
+  - "Yunrong Guo"
+  - "Yashraj Narang"
 ---
 
 # AlphaNIST：只用二元奖励学会 NIST 装配
 
 **AlphaNIST**（*Emergent Assembly Skills from Binary Task Rewards*，[arXiv:2610.13354](https://arxiv.org/abs/2610.13354)，[项目页](https://alpha-nist.github.io/)）来自 **NVIDIA 与华盛顿大学**：不用示范、稠密进度奖励或脚本化原语，在仿真里从零训练一个策略完成 NIST Assembly Task Board #1 的 20 类装配，并观察到装配准备与恢复等涌现行为。
+
+> 署名核对（2027-01-02）：[arXiv:2610.13354v1 作者元数据](https://arxiv.org/abs/2610.13354v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

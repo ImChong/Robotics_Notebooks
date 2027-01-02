@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, agentic, manipulation, frozen-policy, in-context-learning, robotwin, robodojo, tsinghua, tencent]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 original: ../../sources/papers/robodawn_arxiv_2609_22966.md
 arxiv: "2609.22966"
 code: https://github.com/Hugo-AGI/RoboDawn
@@ -20,11 +20,23 @@ sources:
   - ../../sources/sites/robodawn-top.md
   - ../../sources/repos/robodawn.md
 summary: "RoboDawn（arXiv:2609.22966，清华/腾讯混元）：冻结 agentic VLM + GIP 语义离散命令 + ICL；零机器人训练；C2R 73.6%（1-shot）> π₀.₅ 46%；RoboDojo 47.17%；710 轨迹可回放；GitHub 已开源。"
+authors:
+  - "Meng-Hao Guo"
+  - "Zhe-Han Mo"
+  - "Jia-Jun Wang"
+  - "Yi Zhang"
+  - "Kejin Wang"
+  - "Yi-Xuan Deng"
+  - "Jia-Peng Zhang"
+  - "Yongming Rao"
+  - "Shi-Min Hu"
 ---
 
 # RoboDawn（arXiv:2609.22966）
 
 **RoboDawn**（*Transferring the Intelligence of VLMs to Robotic Control*，[arXiv:2609.22966](https://arxiv.org/abs/2609.22966)，[项目页](https://robodawn.top)，[评测回放](https://robodawn.top/results)，[GitHub](https://github.com/Hugo-AGI/RoboDawn)）由 **清华大学** 与 **腾讯混元** 提出：通过 **人类直觉语义动作接口** 与 **in-context 演示**，让 **冻结的 agentic VLM** 在闭环中完成双臂操纵——**无需任务特定的机器人参数更新**。
+
+> 署名核对（2027-01-02）：[arXiv:2609.22966v1 作者元数据](https://arxiv.org/abs/2609.22966v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

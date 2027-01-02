@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2503.22886"
 venue: "2025 · arXiv"
 summary: "轻量 task token 适配，把重训身体转为换任务条件。"
@@ -15,11 +15,18 @@ sources:
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
 original: ../../sources/papers/bfm_awesome_task_tokens_arxiv_2503_22886.md
+authors:
+  - "Ron Vainshtein"
+  - "Zohar Rimon"
+  - "Shie Mannor"
+  - "Chen Tessler"
 ---
 
 # Task Tokens
 
 **Task Tokens** 收录于 [awesome-bfm-papers](https://github.com/friedrichyuan/awesome-bfm-papers) **第 31/41** 篇，归类为 **04 Adaptation**（2025 · arXiv）。
+
+> 署名核对（2027-01-02）：[arXiv:2503.22886v2 作者元数据](https://arxiv.org/abs/2503.22886v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

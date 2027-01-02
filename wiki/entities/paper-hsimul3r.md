@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, human-scene-interaction, reconstruction, physics-in-the-loop, sim2real, humanoid, ntu, shanghai-ai-lab, ace-robotics]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2603.15612"
 venue: arXiv
 code: https://github.com/yukangcao/HSImul3R
@@ -20,11 +20,21 @@ sources:
   - ../../sources/repos/hsimul3r.md
 original:
   - ../../sources/papers/last500-20261212-rank-341.md
+authors:
+  - "Yukang Cao"
+  - "Haozhe Xie"
+  - "Fangzhou Hong"
+  - "Long Zhuo"
+  - "Zhaoxi Chen"
+  - "Liang Pan"
+  - "Ziwei Liu"
 ---
 
 # HSImul3R：物理在环的 simulation-ready 人–场景交互重建
 
 **HSImul3R**（*Physics-in-the-Loop Reconstruction of Simulation-Ready Human–Scene Interactions*，arXiv:[2603.15612](https://arxiv.org/abs/2603.15612)，[项目页](https://yukangcao.github.io/HSImul3R/)）由 **NTU S-Lab、上海 AI Lab、ACE Robotics** 等提出：从 **稀疏视角图像或单目视频** 重建 **可直接进物理引擎** 的人–场景交互（HSI），用 **仿真器作 active supervisor** 的 **双向优化** 同时 refine **人体动力学** 与 **场景几何**，并发布 **HSIBench** 基准；项目页展示优化后人体运动 **可迁移部署到人形机器人**。
+
+> 署名核对（2027-01-02）：[arXiv:2603.15612v1 作者元数据](https://arxiv.org/abs/2603.15612v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, human-motion, motion-generation, diffusion, in-betweening, keyframe-control, siggraph, humanoid-paper-notebooks, ubc, sfu, nvidia]
 status: complete
-updated: 2026-11-20
+updated: 2027-01-02
 arxiv: "2405.11126"
 code: https://github.com/setarehc/diffusion-motion-inbetweening
 related:
@@ -22,11 +22,19 @@ original:
   - ../../sources/sites/condmdi-project.md
   - ../../sources/repos/condmdi.md
 summary: "CondMDI（SIGGRAPH 2024，arXiv:2405.11126）用随机帧×随机关节掩码训练统一条件扩散模型，支持文本与任意稀疏/密集/部分关键帧的动作补全；官方 MIT 代码、权重与评测已发布。"
+authors:
+  - "Setareh Cohan"
+  - "Guy Tevet"
+  - "Daniele Reda"
+  - "Xue Bin Peng"
+  - "Michiel van de Panne"
 ---
 
 # Flexible Motion In-betweening with Diffusion Models（CondMDI）
 
 **CondMDI**（*Flexible Motion In-betweening with Diffusion Models*，SIGGRAPH 2024，[arXiv:2405.11126](https://arxiv.org/abs/2405.11126)）由英属哥伦比亚大学、特拉维夫大学、西蒙菲莎大学与英伟达提出：把关键帧位置和值直接写入带噪动作，并显式拼接观测 mask，以一个模型完成文本条件下的稀疏、密集和部分关节动作补全。
+
+> 署名核对（2027-01-02）：[arXiv:2405.11126v2 作者元数据](https://arxiv.org/abs/2405.11126v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

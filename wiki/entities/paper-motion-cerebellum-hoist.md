@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, motion-cerebellum-survey, loco-manip-contact-survey, humanoid, loco-manipulation, suspended-load, underactuated-object, vla, reinforcement-learning, construction-robotics, uf]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2606.00252"
 venue: "arXiv 2026"
 related:
@@ -16,11 +16,18 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 original: ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
 summary: "HOIST（arXiv:2606.00252）定义 humanoid hoisting：人形机器人通过全身接触间接定位悬挂摆动物体；方法以 50 条 VR 示范微调 GR00T N1.6 高层 VLA，再用最多 30 条自主 rollout 做 batched RL refinement，真实平台位置误差从 9.28 cm 降到 6.38 cm。"
+authors:
+  - "Songyang Liu"
+  - "Shunyu Yao"
+  - "Dingyuan Huang"
+  - "Shuai Li"
 ---
 
 # HOIST
 
 **HOIST**（*Humanoid Optimization with Imitation and Sample-efficient Tuning for Manipulating Suspended Loads*）把工地/物流中「人扶悬挂重物定位」抽象为人形机器人任务：机器人不能直接驱动吊装机构，只能靠身体移动、双手接触和停止时机影响一个欠驱动摆动物体。
+
+> 署名核对（2027-01-02）：[arXiv:2606.00252v1 作者元数据](https://arxiv.org/abs/2606.00252v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

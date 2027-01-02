@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, safe-rl, residual-policy, unitree, berkeley]
 status: complete
-updated: 2026-12-15
+updated: 2027-01-02
 arxiv: "2609.15988"
 related:
   - ../methods/residual-policy-learning.md
@@ -17,11 +17,21 @@ sources:
   - ../../sources/sites/ressafe-sciautonomy.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md
 summary: "ResSafe（arXiv:2609.15988，UC Berkeley）：名义策略管性能、残差策略学安全修正，作 G1 隐式安全过滤器；极端平衡与随机载荷仿真+真机；当前项目页未提供公开实现链接。"
+authors:
+  - "Gechen Qu"
+  - "Tong Zhang"
+  - "Bike Zhang"
+  - "Yen-Jen Wang"
+  - "Koushil Sreenath"
+  - "Claire Tomlin"
+  - "Jason Jangho Choi"
 ---
 
 # ResSafe：G1 残差安全过滤 | ResSafe: Learning Safety Filtering with Residual Reinforcement Learning for Humanoids
 
 **ResSafe**（*Learning Safety Filtering with Residual Reinforcement Learning for Humanoids*，[arXiv:2609.15988](https://arxiv.org/abs/2609.15988)，[项目页](https://sciautonomy.github.io/ResSafe_Web/)）由 **加州大学伯克利分校（UC Berkeley）** 等提出：在 **Unitree G1** 上用 **残差强化学习** 实现 **隐式安全过滤** — 名义策略只追任务性能，残差策略学安全修正，改善 performance–safety–robustness 帕累托前沿。
+
+> 署名核对（2027-01-02）：[arXiv:2609.15988v1 作者元数据](https://arxiv.org/abs/2609.15988v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

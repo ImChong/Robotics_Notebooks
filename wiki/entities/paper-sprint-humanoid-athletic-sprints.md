@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, locomotion, sprint, spectral-prior, sim2real, unitree-g1, isaac-gym, ppo, lafan1, gmr]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 original: ../../sources/papers/sprint_arxiv_2605_28549.md
 arxiv: "2605.28549"
 related:
@@ -19,9 +19,21 @@ related:
 sources:
   - ../../sources/papers/sprint_arxiv_2605_28549.md
 summary: "SPRINT（arXiv:2605.28549）用 5 条 LAFAN1 重定向步态训练频率自适应频谱先验，再以冻结先验 + PPO 残差在 Unitree G1 上实现 0–6 m/s 连续变速与零样本真机冲刺 6 m/s。"
+authors:
+  - "Yantong Wei"
+  - "Kaihong Huang"
+  - "Hainan Pan"
+  - "Jiawei Luo"
+  - "Jiawei Zhou"
+  - "Ziyan Mai"
+  - "Zhiwen Zeng"
+  - "Yaonan Wang"
+  - "Huimin Lu"
 ---
 
 # SPRINT：人形竞技冲刺的高效频谱先验
+
+> 署名核对（2027-01-02）：[arXiv:2605.28549v1 作者元数据](https://arxiv.org/abs/2605.28549v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

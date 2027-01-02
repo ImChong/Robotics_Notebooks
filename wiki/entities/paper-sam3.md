@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, foundation-model, segmentation, sam, sam3, sam31, open-vocabulary, computer-vision, meta, promptable-segmentation, video-tracking]
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2511.16719"
 code: https://github.com/facebookresearch/sam3
 original:
@@ -25,11 +25,52 @@ sources:
   - ../../sources/repos/sam3.md
   - ../../sources/sites/meta-sam3.md
 summary: "SAM 3（arXiv:2511.16719）及 SAM 3.1：Meta 统一图像/视频 PCS；3.1 以 Object Multiplex 加速视频多目标跟踪并发布 facebook/sam3.1 checkpoint。"
+authors:
+  - "Nicolas Carion"
+  - "Laura Gustafson"
+  - "Yuan-Ting Hu"
+  - "Shoubhik Debnath"
+  - "Ronghang Hu"
+  - "Didac Suris"
+  - "Chaitanya Ryali"
+  - "Kalyan Vasudev Alwala"
+  - "Haitham Khedr"
+  - "Andrew Huang"
+  - "Jie Lei"
+  - "Tengyu Ma"
+  - "Baishan Guo"
+  - "Arpit Kalla"
+  - "Markus Marks"
+  - "Joseph Greer"
+  - "Meng Wang"
+  - "Peize Sun"
+  - "Roman Rädle"
+  - "Triantafyllos Afouras"
+  - "Effrosyni Mavroudi"
+  - "Katherine Xu"
+  - "Tsung-Han Wu"
+  - "Yu Zhou"
+  - "Liliane Momeni"
+  - "Rishi Hazra"
+  - "Shuangrui Ding"
+  - "Sagar Vaze"
+  - "Francois Porcher"
+  - "Feng Li"
+  - "Siyuan Li"
+  - "Aishwarya Kamath"
+  - "Ho Kei Cheng"
+  - "Piotr Dollár"
+  - "Nikhila Ravi"
+  - "Kate Saenko"
+  - "Pengchuan Zhang"
+  - "Christoph Feichtenhofer"
 ---
 
 # SAM 3：Segment Anything with Concepts
 
 **SAM 3**（*Segment Anything Model 3*；论文 *SAM 3: Segment Anything with Concepts*，[arXiv:2511.16719](https://arxiv.org/abs/2511.16719)，[代码](https://github.com/facebookresearch/sam3)）由 **Meta** 提出：在 [SAM](./paper-segment-anything.md) / [SAM 2](./paper-sam2.md) 可提示分割之上，增加 **Promptable Concept Segmentation（PCS）**——用短名词短语或图像 exemplar 找出概念的 **全部** 实例。
+
+> 署名核对（2027-01-02）：[arXiv:2511.16719v2 作者元数据](https://arxiv.org/abs/2511.16719v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

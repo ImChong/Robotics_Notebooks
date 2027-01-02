@@ -19,7 +19,7 @@ tags:
 status: complete
 arxiv: "2607.06988"
 venue: arxiv
-updated: 2026-12-07
+updated: 2027-01-02
 original: ../../sources/papers/wam_ttt_arxiv_2607_06988.md
 related:
   - ../concepts/world-action-models.md
@@ -50,11 +50,30 @@ sources:
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
 summary: "WAM-TTT（PKU/Galbot 等，arXiv:2607.06988）：在 LDA-1B WAM 的 video expert 上外挂 fast-weight TTT 残差分支；meta-training 用 2286 对人–机相位同步 episode 加逐层 KV 记忆重建，部署时仅用无标注第一视角人视频做内环 SGD 更新快权重（WAM 与 action expert 冻结）；9 项真机任务 New 家庭场景平均 progress 46.2%，高于 LDA 32.5% 与 WAM-ICL 7.1%，但逐任务并非全胜。"
+authors:
+  - "Yusen Feng"
+  - "Bingchen Han"
+  - "Jiangran Lyu"
+  - "Kai Liu"
+  - "Yixin Zheng"
+  - "Yuxuan Wan"
+  - "Weiheng Liu"
+  - "Sun Han"
+  - "Ruiqin Li"
+  - "Yulong Zhang"
+  - "Fangfu Liu"
+  - "Xuesong Shi"
+  - "Libin Liu"
+  - "Yizhou Wang"
+  - "Zhizheng Zhang"
+  - "He Wang"
 ---
 
 # WAM-TTT（人视频 · 测试时训练 · WAM Steering）
 
 **WAM-TTT**（*Steering World-Action Models by Watching Human Play at Test Time*，[arXiv:2607.06988](https://arxiv.org/abs/2607.06988)，北京大学 · Galbot · 中科院自动化所 · 清华大学）把人类第一视角玩耍视频当作部署时的技能记忆：不把人视频当可模仿轨迹，也不做 in-context 长上下文堆叠，而是在 LDA-1B World Action Model 的 video expert 上外挂快权重分支，用自监督视频预测加逐层 Key–Value 记忆重建更新快权重，经 WAM 共享的视频–动作表示影响机器人动作生成（论文 §1、§3）。
+
+> 署名核对（2027-01-02）：[arXiv:2607.06988v3 作者元数据](https://arxiv.org/abs/2607.06988v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

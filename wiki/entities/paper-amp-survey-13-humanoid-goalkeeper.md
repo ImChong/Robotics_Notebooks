@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, amp, motion-prior, adversarial-imitation, dynamic-interaction, goalkeeper, sim2real, unitree-g1, hku, shanghai-ai-lab]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2510.18002"
 venue: arXiv
 code: https://github.com/InternRobotics/Humanoid-Goalkeeper
@@ -22,11 +22,24 @@ sources:
   - ../../sources/papers/humanoid_amp_survey_19_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md
 original: ../../sources/papers/humanoid_goalkeeper_arxiv_2510_18002.md
+authors:
+  - "Junli Ren"
+  - "Junfeng Long"
+  - "Tao Huang"
+  - "Huayi Wang"
+  - "Zirui Wang"
+  - "Feiyu Jia"
+  - "Wentao Zhang"
+  - "Jingbo Wang"
+  - "Ping Luo"
+  - "Jiangmiao Pang"
 ---
 
 # Humanoid Goalkeeper：位置条件化任务–运动约束守门
 
 **Humanoid Goalkeeper**（*Learning from Position Conditioned Task-Motion Constraints*，arXiv:2510.18002）收录于 [具身智能研究室 · AMP 运动先验专题](https://mp.weixin.qq.com/s/YZsm3855iP3TNTTt1aou7w) **第 13/19** 篇（**04 交互与长时程**）。核心命题：人形守门不是「跟踪一段扑救动画」，而是在 **极短反应窗** 内对 **高速飞球** 做 **区域语义一致** 的全身拦截——任务成功率与 **人形运动先验** 必须在 **同一端到端策略** 里按 **落点区域** 联合条件化。
+
+> 署名核对（2027-01-02）：[arXiv:2510.18002v2 作者元数据](https://arxiv.org/abs/2510.18002v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

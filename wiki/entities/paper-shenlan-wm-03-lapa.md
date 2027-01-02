@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-models, shenlan-survey, open-source, ai2, kaist, microsoft, nvidia, uw]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2410.11758"
 venue: "ICLR 2025"
 summary: "无动作标签互联网视频学离散潜在动作，少量机器人微调超越完整标签 SOTA VLA。"
@@ -17,11 +17,30 @@ related:
   - ../overview/robot-world-models-training-loop-taxonomy.md
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
+authors:
+  - "Seonghyeon Ye"
+  - "Joel Jang"
+  - "Byeongguk Jeon"
+  - "Sejune Joo"
+  - "Jianwei Yang"
+  - "Baolin Peng"
+  - "Ajay Mandlekar"
+  - "Reuben Tan"
+  - "Yu-Wei Chao"
+  - "Bill Yuchen Lin"
+  - "Lars Liden"
+  - "Kimin Lee"
+  - "Jianfeng Gao"
+  - "Luke Zettlemoyer"
+  - "Dieter Fox"
+  - "Minjoon Seo"
 ---
 
 # LaPA
 
 **LaPA: Latent Action Pretraining from Videos** 收录于 [深蓝具身智能 · 世界模型 15 开源项目专题](https://mp.weixin.qq.com/s/KZT8sI4n7GvHWyM20wN3gg) **第 03/15** 篇，归类为 **01 级联架构**。
+
+> 署名核对（2027-01-02）：[arXiv:2410.11758v2 作者元数据](https://arxiv.org/abs/2410.11758v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

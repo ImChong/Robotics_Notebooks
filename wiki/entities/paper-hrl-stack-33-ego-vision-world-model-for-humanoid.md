@@ -16,7 +16,7 @@ tags:
   - cuhk
   - icra2026
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2510.11682"
 venue: "ICRA 2026"
 code: https://github.com/HybridRobotics/Ego-VCP
@@ -45,6 +45,15 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md
   - ../../sources/blogs/wechat_embodied_ai_lab_ego_9_papers_survey.md
 summary: "Ego-VCP（ICRA 2026, arXiv:2510.11682）：离线学潜空间世界模型 + 采样式 MPC（CEM + 学习价值）做人形接触规划；本体+第一视角深度，约 25 Hz / 1024 候选 / 4 步时域；MIT 开源 Isaac Lab 全流程与 HF 数据。"
+authors:
+  - "Hang Liu"
+  - "Yuman Gao"
+  - "Sangli Teng"
+  - "Yufeng Chi"
+  - "Yakun Sophia Shao"
+  - "Zhongyu Li"
+  - "Maani Ghaffari"
+  - "Koushil Sreenath"
 ---
 
 # Ego-VCP（Ego-Vision World Model for Humanoid Contact Planning）
@@ -52,6 +61,8 @@ summary: "Ego-VCP（ICRA 2026, arXiv:2510.11682）：离线学潜空间世界模
 **Ego-VCP**（论文全称 *Ego-Vision World Model for Humanoid Contact Planning*，ICRA 2026，[arXiv:2510.11682](https://arxiv.org/abs/2510.11682)）由 UC Berkeley、UMich、CUHK 提出：用 demonstration-free 离线数据学习压缩潜空间世界模型，再以采样式 MPC 在潜空间展开候选高层动作，完成扶墙、挡飞来物、钻矮拱等接触感知任务。
 
 > 本页同时是 [42 篇 RL 栈 #33](../overview/humanoid-rl-motion-control-body-system-stack.md) 与 [Ego 9 篇 #06](../overview/ego-category-03-world-models.md) 的实体锚点；**不另建重复节点**。
+
+> 署名核对（2027-01-02）：[arXiv:2510.11682v2 作者元数据](https://arxiv.org/abs/2510.11682v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

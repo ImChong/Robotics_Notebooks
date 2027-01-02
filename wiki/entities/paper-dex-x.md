@@ -1,7 +1,7 @@
 ---
 type: entity
 status: complete
-updated: 2026-11-25
+updated: 2027-01-02
 project_id: dex-x
 arxiv: "2609.07747"
 venue: "CoRL 2026（项目页标注 Accepted；arXiv 摘要页未注明）"
@@ -37,11 +37,26 @@ sources:
   - ../../sources/blogs/wechat_sharpa_dexterous_manipulation_2026-10-16.md
   - ../../sources/datasets/dexx-force.md
 summary: "Dex-X（arXiv:2609.07747，清华 IIIS / Sharpa 等）从单目 RGB 人类视频重建手-物轨迹，在 Isaac Lab 中用 RL 教师借物理接触补全触觉，再 DAgger 蒸馏为点云 + 本体 + 指尖触觉学生，零样本部署 Franka FR3 + Sharpa Wave：六类仿真教师平均 65.9%、真机方块拾取 93%（均为论文自报）；教程版代码已开源。"
+authors:
+  - "Ruoqu Chen"
+  - "Feixiang Ruan"
+  - "Liu Cao"
+  - "Zihao Wang"
+  - "Botian Xu"
+  - "Shiqin Tong"
+  - "Jiajun Liu"
+  - "Mingzhi Pei"
+  - "Chenyu Zhang"
+  - "Wanli Xing"
+  - "Kaifeng Zhang"
+  - "Mengdi Xu"
 ---
 
 # Dex-X：从单目人类视频经仿真补全触觉，学习视触觉灵巧操作
 
 **Dex-X**（*Dex-X: Learning Visual-Tactile Dexterous Manipulation From Human Videos with Simulated Interaction*，[arXiv:2609.07747](https://arxiv.org/abs/2609.07747)，[项目页](https://dexx-code.github.io/dexx-code/)，[代码](https://github.com/gcfy63821/dexx_lab)）由清华大学交叉信息研究院徐梦迪团队与 Sharpa Robotics 等合作完成：人类视频能告诉机器人手怎么动，却没有记录用了多大力；Dex-X 把视频只当作**运动参考**，让物理仿真里的接触动力学去**补全视频里看不见的触觉**，再把仿真教师蒸馏成能上真机的点云 + 触觉策略。
+
+> 署名核对（2027-01-02）：[arXiv:2609.07747v3 作者元数据](https://arxiv.org/abs/2609.07747v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

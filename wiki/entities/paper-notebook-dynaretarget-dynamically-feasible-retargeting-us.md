@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, motion-retargeting, loco-manipulation, trajectory-optimization, humanoid-paper-notebooks]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2602.06827"
 related:
   - ../methods/dynaretarget-sbto-motion-retargeting.md
@@ -22,6 +22,15 @@ sources:
   - ../../sources/papers/diplo-self-distilled-diffusion-planning_arxiv_2610_24847.md
 original: ../../sources/papers/dynaretarget_arxiv_2602_06827.md
 summary: "DynaRetarget：IK + 增量 SBTO 把运动学参考精炼为动力学可行的人形–物体轨迹，PPO 跟踪 + DR 零样本实机 loco-manipulation；OmniRetarget 285 motions 上 refinement 成功率约 77%，下游 RL 约 97%。"
+authors:
+  - "Victor Dhédin"
+  - "Ilyass Taouil"
+  - "Shafeef Omar"
+  - "Dian Yu"
+  - "Kun Tao"
+  - "Angela Dai"
+  - "Majid Khadiv"
+institutions: [tum]
 ---
 
 # DynaRetarget
@@ -29,6 +38,8 @@ summary: "DynaRetarget：IK + 增量 SBTO 把运动学参考精炼为动力学�
 **DynaRetarget**（*Dynamically-Feasible Retargeting using Sampling-Based Trajectory Optimization*，arXiv:[2602.06827](https://arxiv.org/abs/2602.06827)，[项目页](https://atarilab.github.io/dynaretarget.io/)）是 Atari Lab 等人提出的 **人形 loco-manipulation 重定向与部署** 管线：IK 运动学参考 → **SBTO** 动态精炼 → **PPO** 跟踪策略 + **domain randomization** → 真机零样本。算法细节见方法页 [DynaRetarget / SBTO](../methods/dynaretarget-sbto-motion-retargeting.md)；SBTO 实现见 [sbto](./sbto.md)（[GitHub](https://github.com/Atarilab/sbto)）。
 
 本页同时索引 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html) **14_Human_Motion** 分类条目（深读笔记待姊妹仓库撰写）。
+
+> 署名核对（2027-01-02）：[arXiv:2602.06827v4 原文首页](https://arxiv.org/html/2602.06827v4)（[作者元数据](https://arxiv.org/abs/2602.06827v4)）。署名机构：Munich Institute of Robotics and Machine Intelligence, Technical University of Munich；Huawei-TUM joint laboratory 是支持单位，不计署名机构。按论文署名保留机构名称；不把资助、机器人平台或独立研究者作机构。
 
 ## 一句话定义
 

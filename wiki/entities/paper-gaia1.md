@@ -8,7 +8,7 @@ tags:
   - video
   - wayve
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 venue: "Technical Report"
 arxiv: "2309.17080"
 related:
@@ -24,6 +24,15 @@ sources:
   - ../../sources/sites/wayve-gaia1.md
 summary: "GAIA-1（arXiv:2309.17080，Technical Report）：约 90 亿参数的驾驶世界模型：把历史视频、文本指令与自车动作编成离散 token，像语言模型一样预测未来视频帧。 开源：未开源。"
 original: ../../sources/papers/e2e_ad_gaia1.md
+authors:
+  - "Anthony Hu"
+  - "Lloyd Russell"
+  - "Hudson Yeo"
+  - "Zak Murez"
+  - "George Fedoseev"
+  - "Alex Kendall"
+  - "Jamie Shotton"
+  - "Gianluca Corrado"
 ---
 
 # GAIA-1（GAIA-1: A Generative World Model for Autonomous Driving · arXiv:2309.17080）
@@ -31,6 +40,8 @@ original: ../../sources/papers/e2e_ad_gaia1.md
 **GAIA-1**（*GAIA-1: A Generative World Model for Autonomous Driving*，[2309.17080](https://arxiv.org/abs/2309.17080)，Technical Report）由 **韦弗（Wayve）** 提出，收录于深蓝AI《端到端自动驾驶：十大前沿算法盘点》**生成式世界模型** 线索代表作。
 
 
+
+> 署名核对（2027-01-02）：[arXiv:2309.17080v1 作者元数据](https://arxiv.org/abs/2309.17080v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

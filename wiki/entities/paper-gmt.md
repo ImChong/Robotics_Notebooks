@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, motion-tracking, whole-body, reinforcement-learning, moe, adaptive-sampling, ppo, dagger, sim2real, unitree-g1, ucsd, sfu, gmt, loco-manip-161-survey, humanoid-paper-notebooks]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2506.14770"
 code: https://github.com/zixuan417/humanoid-general-motion-tracking
 related:
@@ -43,11 +43,20 @@ sources:
   - ../../sources/papers/humanoid_pnb_gmt-general-motion-tracking-for-humanoid-whole-b.md
 original: ../../sources/papers/gmt_arxiv_2506_14770.md
 summary: "GMT（UCSD×SFU，arXiv:2506.14770）：Adaptive Sampling + Motion MoE 训练单一统一全身跟踪策略，AMASS+LAFAN1 策展 8925 clips；IsaacGym 教师–学生后部署 Unitree G1；官方仓部分开源（MuJoCo sim2sim + pretrained）。"
+authors:
+  - "Zixuan Chen"
+  - "Mazeyu Ji"
+  - "Xuxin Cheng"
+  - "Xuanbin Peng"
+  - "Xue Bin Peng"
+  - "Xiaolong Wang"
 ---
 
 # GMT（General Motion Tracking for Humanoid Whole-Body Control）
 
 **GMT**（*GMT: General Motion Tracking for Humanoid Whole-Body Control*，UC San Diego × Simon Fraser University，arXiv:[2506.14770](https://arxiv.org/abs/2506.14770)，[项目页](https://gmt-humanoid.github.io/)）提出面向真机人形的 **通用、可扩展全身运动跟踪框架**：在 filtered **AMASS + LAFAN1**（**8925 clips / 33.12 h**）上训练 **一个统一策略**，核心是 **Adaptive Sampling**（缓解 MoCap 类别不平衡与长序列难片段欠采样）与 **Motion Mixture-of-Experts（MoE）**（提升流形不同区域的表达力）。经 **特权教师 PPO → 学生 DAgger** 后部署到 **Unitree G1**，覆盖风格化行走、高踢、功夫、舞蹈、射门等广谱技能。
+
+> 署名核对（2027-01-02）：[arXiv:2506.14770v2 作者元数据](https://arxiv.org/abs/2506.14770v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

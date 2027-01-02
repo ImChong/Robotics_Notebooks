@@ -8,7 +8,7 @@ tags:
   - dreamerv3
   - uni-luxembourg
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.23452"
 code: https://github.com/AndrejOrsula/space_robotics_bench
 related:
@@ -27,11 +27,17 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_7_papers_vla_intent_space_2026-08-26.md
 summary: "无奖励持续适应（arXiv:2608.23452，卢森堡大学）：冻结 DreamerV3 编码器与奖励头，只更新 RSSM 转移动态，用想象轨迹适应轮/推进器/工具严重退化；仿真 60 分钟窗有初期恢复但后期衰减；代码在 Space Robotics Bench。"
 original: ../../sources/papers/next200-health-20261212-046-reward-free-space.md
+authors:
+  - "Andrej Orsula"
+  - "Miguel Olivares-Mendez"
+  - "Carol Martinez"
 ---
 
 # 无奖励持续适应：太空机器人的潜奖励景观
 
 **Reward-Free Continual Adaptation for Resilient Space Robots**（[arXiv:2608.23452](https://arxiv.org/abs/2608.23452)，[代码](https://github.com/AndrejOrsula/space_robotics_bench)）由 **卢森堡大学（University of Luxembourg）** 提出：面对无法在轨计算奖励的硬件退化，先在多样仿真预训练潜状态世界模型，部署后冻结观察编码器与奖励预测器，只通过无监督 rollout 更新转移动态，再在想象中重训策略。
+
+> 署名核对（2027-01-02）：[arXiv:2608.23452v1 作者元数据](https://arxiv.org/abs/2608.23452v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

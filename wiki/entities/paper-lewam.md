@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, jepa, flow-matching, planning, behavior-cloning, manipulation, sigreg, ucsd, eth, ubc, brown]
 status: complete
-updated: 2026-10-12
+updated: 2027-01-02
 arxiv: "2610.12818"
 project_id: lewam
 project: https://le-wam.github.io/
@@ -23,11 +23,18 @@ sources:
   - ../../sources/sites/le-wam-github-io.md
   - ../../sources/repos/lewam.md
 summary: "LeWAM（arXiv:2610.12818，UCSD/ETH/UBC/Brown）：约 17M 参数的端到端 JEPA 世界-动作模型，MoT 预测器联合学下一潜变量与动作流匹配并加 SIGReg；既可直接执行，也可采样候选后经潜在动力学梯度精修，十环境视觉规划均值 93.5% 对 LeWM 50.9%、规划快 32.3 倍；代码与检查点已开源。"
+authors:
+  - "Minghao Fu"
+  - "Tavis Siebert"
+  - "Eryk Halicki"
+  - "Randall Balestriero"
 ---
 
 # LeWAM：用同一个潜在模型执行与规划
 
 **LeWAM**（*End-to-End World and Action Modeling with JEPAs*，[arXiv:2610.12818](https://arxiv.org/abs/2610.12818)，[项目页](https://le-wam.github.io/)，[代码](https://github.com/MinghaoFu/lewam)）由 **UC San Diego / ETH Zurich / University of British Columbia / Brown University**（Minghao Fu、Tavis Siebert、Eryk Halicki、Randall Balestriero）提出：编码器与预测器端到端联合训练，同一个模型既预测下一潜状态，又以流匹配输出动作块。
+
+> 署名核对（2027-01-02）：[arXiv:2610.12818v1 作者元数据](https://arxiv.org/abs/2610.12818v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

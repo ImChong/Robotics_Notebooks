@@ -4,7 +4,7 @@ type: entity
 tags: [manipulation, reinforcement-learning, impedance, contact, sim2real, max-planck, nyu]
 status: complete
 summary: "RA-L：关节空间同时学习期望轨迹与可变阻抗参数，并加正则以改善接触敏感任务中的样本效率与真机迁移；为可变刚度腿足提供思想前史。"
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "1907.07500"
 related:
   - ../entities/paper-variable-stiffness-locomotion-rl.md
@@ -16,9 +16,15 @@ sources:
   - ../../sources/papers/rl_pd_action_interface_locomotion.md
   - ../../sources/papers/learning_quiet_walking_aibo_arxiv_2502_10983.md
 original: ../../sources/papers/rl_pd_action_interface_locomotion.md
+authors:
+  - "Miroslav Bogdanovic"
+  - "Majid Khadiv"
+  - "Ludovic Righetti"
 ---
 
 # Learning Variable Impedance Control for Contact Sensitive Tasks
+
+> 署名核对（2027-01-02）：[arXiv:1907.07500v2 作者元数据](https://arxiv.org/abs/1907.07500v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -8,7 +8,7 @@ tags:
   - physical-intelligence
   - berkeley
 status: complete
-updated: 2026-11-19
+updated: 2027-01-02
 arxiv: "2512.05964"
 related:
   - ../methods/action-chunking.md
@@ -27,11 +27,18 @@ sources:
 original:
   - ../../sources/papers/training_time_rtc_arxiv_2512_05964.md
 summary: "Training-Time RTC（arXiv:2512.05964，PI/Berkeley）：训练时随机 delay 并对 action prefix 条件化，推理零 inpainting/VJP 开销；高 delay 仿真优于 inference-time RTC；π₀.₆ 盒装/咖啡真机与 infer 版速度/成功率持平或更好。"
+authors:
+  - "Kevin Black"
+  - "Allen Z. Ren"
+  - "Michael Equi"
+  - "Sergey Levine"
 ---
 
 # Training-Time RTC（训练期动作前缀条件化 · arXiv:2512.05964）
 
 **Training-Time Action Conditioning for Efficient Real-Time Chunking**（[arXiv:2512.05964](https://arxiv.org/abs/2512.05964)，[PI 博客更新](https://www.pi.website/research/real_time_chunking)）由 **物理智能（Physical Intelligence）** 与 **加州大学伯克利分校（UC Berkeley）** 提出：在 [Real-Time Chunking](./paper-real-time-chunking.md) 的异步 chunk 框架上，把 **推理期伪逆 inpainting** 换成 **训练期 prefix 条件化**，接口与 runtime 不变，但去掉每步去噪的额外计算。
+
+> 署名核对（2027-01-02）：[arXiv:2512.05964v2 作者元数据](https://arxiv.org/abs/2512.05964v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

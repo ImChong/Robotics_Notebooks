@@ -15,7 +15,7 @@ tags:
   - tum
   - eth
 status: complete
-updated: 2026-11-25
+updated: 2027-01-02
 arxiv: "2608.12063"
 original: ../../sources/papers/smpc2rl_arxiv_2608_12063.md
 related:
@@ -40,11 +40,22 @@ sources:
   - ../../sources/repos/judo.md
   - ../../sources/blogs/wechat_embodied_station_world_model_exec_10_papers_2026-08-19.md
 summary: "SMPC-to-RL（RAI/TUM/ETH，arXiv:2608.12063，CoRL 2026）：仿真 SMPC 当可交互专家数据机，稀疏奖励 offline-to-online FastTD3 接冻结 ReLIC 低层。Spot 推箱/扶胎/滚胎与 G1 推箱真机可部署（Spot 真机 10/10、9/10、10/10、8/10），策略仿真任务时长短于教师。项目页无代码；judo 只是对照工具箱。"
+authors:
+  - "Martin Schuck"
+  - "Maks Sorokin"
+  - "Simone Manni"
+  - "Duy Ta"
+  - "Angela P. Schoellig"
+  - "Marco Hutter"
+  - "Simon Le Cleac'H"
+  - "Jan Brüdigam"
 ---
 
 # SMPC-to-RL：稀疏奖励全身 Loco-Manipulation
 
 **SMPC-to-RL**（*Learning Loco-Manipulation From SMPC Demonstrations With Sparse Offline-to-Online RL*，[arXiv:2608.12063](https://arxiv.org/abs/2608.12063)，CoRL 2026，[项目页](https://pages.rai-inst.com/smpc2rl/)）由 **RAI Institute / 慕尼黑工业大学 / 苏黎世联邦理工**（Schuck / Sorokin / Manni / Ta / Schoellig / Hutter / Le Cleac'h / Brüdigam）提出：把 **采样 MPC 只放在仿真里当专家数据机**，再用 **纯稀疏任务奖励** 做 offline-to-online 离策略 RL。高层策略接冻结的 **ReLIC** 低层全身稳定，在带臂 **Spot** 与 **Unitree G1** 上部署推、扶、滚等接触任务。本页依据 v2 全文通读（见 [来源归档](../../sources/papers/smpc2rl_arxiv_2608_12063.md) 的核对范围）。
+
+> 署名核对（2027-01-02）：[arXiv:2608.12063v2 作者元数据](https://arxiv.org/abs/2608.12063v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

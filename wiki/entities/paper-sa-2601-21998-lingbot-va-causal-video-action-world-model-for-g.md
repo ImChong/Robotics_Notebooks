@@ -6,7 +6,7 @@ tags:
 - world-action-model
 - vla
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 original:
 - ../../sources/papers/lingbot_va_arxiv_2601_21998.md
 - ../../sources/repos/lingbot-va.md
@@ -29,9 +29,24 @@ sources:
 - ../../sources/repos/awesome-world-models.md
 - ../../sources/repos/lingbot-va.md
 - ../../sources/repos/lerobot.md
+authors:
+  - "Lin Li"
+  - "Qihang Zhang"
+  - "Yiming Luo"
+  - "Shuai Yang"
+  - "Ruilin Wang"
+  - "Fei Han"
+  - "Mingrui Yu"
+  - "Zelin Gao"
+  - "Nan Xue"
+  - "Xing Zhu"
+  - "Yujun Shen"
+  - "Yinghao Xu"
 ---
 
 # LingBot-VA：因果视频–动作世界模型
+
+> 署名核对（2027-01-02）：[arXiv:2601.21998v2 作者元数据](https://arxiv.org/abs/2601.21998v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

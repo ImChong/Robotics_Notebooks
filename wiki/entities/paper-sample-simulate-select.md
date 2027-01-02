@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, text-to-motion, physics-in-the-loop, bonn]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.26420"
 related:
   - ./nvidia-sonic.md
@@ -17,11 +17,16 @@ sources:
   - ../../sources/sites/sample-simulate-select-memmesheimer.md
 summary: "S³（arXiv:2609.26420）：零训练 text-to-motion→G1 IK→SONIC 物理 rollout 选优；HumanML3D 直立 89.5%@N=8；177/177 真机 gate 站立；代码未开源。"
 original: ../../sources/papers/inbound200-20261212-270-paper-sample-simulate-select.md
+authors:
+  - "Raphael Memmesheimer"
+  - "Sven Behnke"
 ---
 
 # Sample, Simulate, Select（S³，arXiv:2609.26420）
 
 **Sample, Simulate, Select（S³）**（*Physics-in-the-Loop Text-to-Motion for Humanoids Without Training*，[arXiv:2609.26420](https://arxiv.org/abs/2609.26420)，[项目页](https://raphaelmemmesheimer.github.io/sample-simulate-select/)，波恩大学 AIS）在 **不训练** 的前提下，把 **部署控制器本身** 放进 text-to-motion 闭环：**Sample** 冻结 MoMask 采 N 条 motion → **Simulate** direction-matching IK 重定向 G1 + **SONIC** 全动力学 rollout → **Select** tracking 最优者。
+
+> 署名核对（2027-01-02）：[arXiv:2609.26420v1 作者元数据](https://arxiv.org/abs/2609.26420v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

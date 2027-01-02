@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, motion-generation, speech, unitree-g1]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.39575"
 related:
   - ../methods/humanoid-voice-interaction.md
@@ -14,9 +14,18 @@ sources:
   - ../../sources/blogs/humanoid_motion_intelligence_day1_data_retargeting_2026_10_02.md
   - ../../sources/sites/echo-g-project.md
 summary: "ECHO-G 将音频韵律与带时间戳文本映射为人形全身共语动作，再由固定 SONIC 跟踪；生成质量和真机可执行性需分开评估。"
+authors:
+  - "Yizhao Li"
+  - "Pusen Gao"
+  - "Ming Wang"
+  - "Shaojie Shen"
+  - "Shuo Yang"
+  - "Hao Xu"
 ---
 
 # ECHO-G：Embodied Co-speech Humanoid mOtion Generation
+
+> 署名核对（2027-01-02）：[arXiv:2609.39575v1 作者元数据](https://arxiv.org/abs/2609.39575v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

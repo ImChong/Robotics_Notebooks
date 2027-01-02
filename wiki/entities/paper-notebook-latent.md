@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, unitree, iros-2026, open-source, galbot, tsinghua, pku, shanghai-pil]
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2603.12686"
 code: https://github.com/GalaxyGeneralRobotics/LATENT
 related:
@@ -21,11 +21,29 @@ original:
   - ../../sources/papers/humanoid_pnb_latent.md
   - ../../sources/repos/latent.md
 summary: "LATENT 只用 5 小时、3 × 5 米小场地采集的\"业余网球动作碎片\"，就把 Unitree G1 训练成会在真人对打下完成连续多拍回合的\"人形网球手\"——核心办法是先用动作跟踪器学出一个可修正的 latent 动作空间，再让高层策略在该空间里做 \"修正 + 组合\"，并用 Latent Action Barrier (LAB) 约束策略别跑出先验分布。"
+authors:
+  - "Zhikai Zhang"
+  - "Haofei Lu"
+  - "Yunrui Lian"
+  - "Ziqing Chen"
+  - "Yun Liu"
+  - "Chenghuai Lin"
+  - "Han Xue"
+  - "Zicheng Zeng"
+  - "Zekun Qi"
+  - "Shaolin Zheng"
+  - "Qing Luan"
+  - "Jingbo Wang"
+  - "Junliang Xing"
+  - "He Wang"
+  - "Li Yi"
 ---
 
 # LATENT
 
 **LATENT: Learning Athletic Humanoid Tennis Skills from Imperfect Human Motion Data**（[arXiv:2603.12686](https://arxiv.org/abs/2603.12686)，[项目页](https://zzk273.github.io/LATENT/)，[代码](https://github.com/GalaxyGeneralRobotics/LATENT)，**IROS 2026 最佳娱乐与游乐论文**）收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：04_Loco-Manipulation_and_WBC）。
+
+> 署名核对（2027-01-02）：[arXiv:2603.12686v1 作者元数据](https://arxiv.org/abs/2603.12686v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

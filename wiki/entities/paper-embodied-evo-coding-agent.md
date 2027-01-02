@@ -3,7 +3,7 @@ type: entity
 project_id: embodied-evo-coding-agent
 tags: [paper, robotics, coding-agent, agentic, memory, self-improvement, physical-ai, simulation, tsinghua, arxiv]
 status: complete
-updated: 2026-11-10
+updated: 2027-01-02
 arxiv: "2610.18867"
 project: https://lab.einsia.ai/embodiedevo/
 code: https://github.com/Einsia/EmbodiedEvo
@@ -18,11 +18,25 @@ sources:
   - ../../sources/sites/embodied-evo.md
   - ../../sources/repos/embodied-evo.md
 summary: "EmbodiedEvo 把 RoboDojo-Sim 交互反馈沉淀为代码 Skills 与诊断 Lessons，冻结给新 agent 跨场景复用；不更新模型权重，精细接触控制仍是主要短板。"
+authors:
+  - "Wenyi Li"
+  - "Yizhe Chi"
+  - "Youjie Zheng"
+  - "Chunyu Liu"
+  - "Xiaoqiu Wang"
+  - "Mingju Gao"
+  - "Zheng Jiang"
+  - "Deyao Hong"
+  - "Calvin Xiao"
+  - "Kaisen Yang"
+  - "Qinhuai Na"
 ---
 
 # EmbodiedEvo：让 coding agent 把具身交互经验变成可复用程序
 
 **EmbodiedEvo**（*Self-Evolving Coding Agent For Physical Intelligence*，[arXiv:2610.18867](https://arxiv.org/abs/2610.18867)，[项目页](https://lab.einsia.ai/embodiedevo/)，[源码](https://github.com/Einsia/EmbodiedEvo)；Navers Lab、Einsia AI、清华大学）研究一种具身 agent harness 演进方式：模型权重、任务目标和机器人接口固定，agent 将 Playground 交互经验保存为 Skills / Lessons，再冻结并交给新 agent 在未见场景复用。
+
+> 署名核对（2027-01-02）：[arXiv:2610.18867v2 作者元数据](https://arxiv.org/abs/2610.18867v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

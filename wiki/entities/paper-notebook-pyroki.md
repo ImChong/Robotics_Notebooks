@@ -11,7 +11,7 @@ tags:
   - berkeley
   - humanoid-paper-notebooks
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2505.03728"
 venue: "IROS 2025"
 code: https://github.com/chungmin99/pyroki
@@ -32,11 +32,20 @@ sources:
   - ../../sources/sites/pyroki-toolkit-github-io.md
   - ../../sources/repos/pyroki.md
 summary: "PyRoki（arXiv:2505.03728，IROS 2025，UC Berkeley）：JAX 模块化运动学优化工具箱——可组合变量与代价统一 IK、轨迹优化与手/人形 retarget；jaxls 流形 LM + 硬约束；CPU/GPU/TPU；官方 MIT 仓 examples 01–14；论文报告部分 IK benchmark 相对 cuRobo 1.4–1.7× 加速。"
+authors:
+  - "Chung Min Kim"
+  - "Brent Yi"
+  - "Hongsuk Choi"
+  - "Yi Ma"
+  - "Ken Goldberg"
+  - "Angjoo Kanazawa"
 ---
 
 # PyRoki
 
 **PyRoki**（*PyRoki: A Modular Toolkit for Robot Kinematic Optimization*，[arXiv:2505.03728](https://arxiv.org/abs/2505.03728)，IROS 2025，Chung Min Kim* / Brent Yi* / Hongsuk Choi / Yi Ma / Ken Goldberg / Angjoo Kanazawa · **加州大学伯克利分校（UC Berkeley）**；[项目页](https://pyroki-toolkit.github.io/)，[代码](https://github.com/chungmin99/pyroki)）是一套 **纯 Python + JAX** 的 **模块化运动学优化** 工具箱：用 **可组合运动学变量与代价** 统一描述 **逆运动学、轨迹优化、动捕重定向** 等任务，接 **非线性最小二乘**（Levenberg–Marquardt，流形与增广拉格朗日硬约束），并在 **CPU / GPU / TPU** 上原生运行。
+
+> 署名核对（2027-01-02）：[arXiv:2505.03728v1 作者元数据](https://arxiv.org/abs/2505.03728v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

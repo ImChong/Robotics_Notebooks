@@ -13,7 +13,7 @@ tags:
   - buaa
   - shanghai-ai-lab
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2607.18709"
 related:
   - ../methods/vla.md
@@ -33,11 +33,22 @@ sources:
   - ../../sources/repos/robointer.md
   - ../../sources/sites/lihaohn-robointer-github-io.md
 summary: "RoboInter1.5（arXiv:2607.18709，北航×中科大×上海AI Lab）：230k+ episode 稠密中间表示套件；VQA/VLM/VLA（plan-then-execute）+ 新增 IR 条件世界模型 RoboInter-World 与 RoboInter-CV；数据与 VLM 已开源，VLA 权重与 World 代码待齐。"
+authors:
+  - "Ziqin Wang"
+  - "Hao Li"
+  - "Weijun Wang"
+  - "Junhao Cai"
+  - "Jia Zeng"
+  - "Yilun Chen"
+  - "Jiangmiao Pang"
+  - "Si Liu"
 ---
 
 # RoboInter1.5（中间表示操作与世界建模套件）
 
 **RoboInter1.5**（*A Holistic Intermediate Representation Suite for Embodied World Modeling and Robotic Manipulation*，[arXiv:2607.18709](https://arxiv.org/abs/2607.18709)，2026；团队单位含 **北京航空航天大学（BUAA）** / **中国科学技术大学（USTC）** / **上海人工智能实验室（Shanghai AI Lab）**；[项目页](https://lihaohn.github.io/RoboInter.github.io/)，[代码](https://github.com/InternRobotics/RoboInter)）在 RoboInter1.0（[arXiv:2602.09973](https://arxiv.org/abs/2602.09973)，ICLR 2026）的 **Data / Tool / VQA / VLM / VLA** 之上，补齐以中间表示为条件的 **RoboInter-World** 与长程控制视频基准 **RoboInter-CV**，把中间表示写成连接规划、执行与像素推演的 **双向接口**。
+
+> 署名核对（2027-01-02）：[arXiv:2607.18709v2 作者元数据](https://arxiv.org/abs/2607.18709v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

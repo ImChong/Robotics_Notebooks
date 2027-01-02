@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-action-models, vlm, semantic-guidance, libero, hkust-gz]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.08839"
 related:
   - ../methods/vla.md
@@ -22,6 +22,19 @@ sources:
   - ../../sources/sites/livfour-sg-wam.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_2026-08-17.md
 summary: "SG-WAM（语义引导，arXiv:2608.08839，港科广 / Ola Dimensions）：VLM 预测 text-grounded 与 spatial-aware foresight 注入 WAM。LIBERO 98.7%、LIBERO-Plus 81.3%。项目页 404，代码未开源。勿与 Self-Guided SG-WAM（2608.01397）合并。"
+authors:
+  - "Junjie He"
+  - "Junfeng Li"
+  - "Zhide Zhong"
+  - "Haodong Yan"
+  - "Ruixin Li"
+  - "Yangyang Zheng"
+  - "Jiaguan Zhu"
+  - "Tianran Zhang"
+  - "Yuqiao Du"
+  - "Wen Chen"
+  - "Shunbo Zhou"
+  - "Haoang Li"
 ---
 
 # SG-WAM（语义引导）：让 WAM 的未来视频听懂指令
@@ -29,6 +42,8 @@ summary: "SG-WAM（语义引导，arXiv:2608.08839，港科广 / Ola Dimensions�
 **SG-WAM**（*Text-Grounded and Spatial-aware Semantic Guidance for World-Action Models*；[arXiv:2608.08839](https://arxiv.org/abs/2608.08839)）由 **香港科技大学广州校区 / Ola Dimensions** 提出：多数 WAM 主要靠视觉线索生成未来，现成 CLIP/T5 文本编码与当前画面解耦，于是预测视频和语言对不齐，动作跟着偏。
 
 > **命名消歧：** 本页是 **语义引导** SG-WAM。另一篇 *Self-Guided World Modeling in Geometry-Aware Policy Space*（[arXiv:2608.01397](https://arxiv.org/abs/2608.01397)，[sg-wam.github.io](https://sg-wam.github.io/)）同缩写、不同问题（几何感知策略空间里的自监督世界建模）。**禁止合并节点。**
+
+> 署名核对（2027-01-02）：[arXiv:2608.08839v1 作者元数据](https://arxiv.org/abs/2608.08839v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

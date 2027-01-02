@@ -3,7 +3,7 @@ type: entity
 project_id: maniladder-2611-16374
 tags: [paper, benchmark, manipulation, evaluation, difficulty, sim2real, nus, ntu, nju, sjtu, pku, hkust]
 status: complete
-updated: 2026-11-30
+updated: 2027-01-02
 arxiv: "2611.16374"
 project: https://maniladder-benchmark.github.io/
 code: https://github.com/HeegerGao/ManiLadder-Benchmark
@@ -18,9 +18,29 @@ related:
   - ./libero-benchmark.md
   - ./paper-justrua-robot-use-agents.md
 summary: "ManiLadder 用参考策略与一致训练预算校准 112 个操作任务的四级难度，提出按等级和覆盖率判断能力的 AL@50；官方实现、数据与基线模型已公开。"
+authors:
+  - "Chongkai Gao"
+  - "Jieao Shi"
+  - "Zhaoyu Mu"
+  - "Yudi Lin"
+  - "Xuanwei Liu"
+  - "Wei Ken Ng"
+  - "Baiye Cheng"
+  - "Anqi Chen"
+  - "Kerun Liu"
+  - "Zhuoran Li"
+  - "Xuchuan Huang"
+  - "Haoyang Li"
+  - "Shengjia Zhu"
+  - "Nga Teng Chan"
+  - "Yuxuan Zhang"
+  - "Xingyu Chen"
+  - "Lin Shao"
 ---
 
 # ManiLadder: Benchmarking Robot Manipulation Through a Categorized and Multi-Difficulty Level Task Ladder｜ManiLadder：操作难度阶梯基准
+
+> 署名核对（2027-01-02）：[arXiv:2611.16374v1 作者元数据](https://arxiv.org/abs/2611.16374v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

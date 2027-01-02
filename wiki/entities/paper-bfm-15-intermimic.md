@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, sjtu]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2502.20390"
 venue: "2025 · CVPR"
 code: https://github.com/Sirui-Xu/InterMimic
@@ -19,11 +19,18 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
   - ../../sources/papers/lucid_arxiv_2608_07746.md
 original: ../../sources/papers/bfm_awesome_intermimic_arxiv_2502_20390.md
+authors:
+  - "Sirui Xu"
+  - "Hung Yu Ling"
+  - "Yu-Xiong Wang"
+  - "Liang-Yan Gui"
 ---
 
 # InterMimic
 
 **InterMimic** 收录于 [awesome-bfm-papers](https://github.com/friedrichyuan/awesome-bfm-papers) **第 15/41** 篇，归类为 **02 Goal-conditioned 学习**（2025 · CVPR）。
+
+> 署名核对（2027-01-02）：[arXiv:2502.20390v2 作者元数据](https://arxiv.org/abs/2502.20390v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

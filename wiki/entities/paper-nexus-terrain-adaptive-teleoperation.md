@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, whole-body-control, teleoperation, terrain-adaptation, perception, unitree-g1, teleai, sjtu, hku, zju, gamma-robotics]
 status: complete
-updated: 2026-11-06
+updated: 2027-01-02
 arxiv: "2609.39000"
 code: https://github.com/Gamma-Robot/NEXUS
 related:
@@ -21,11 +21,23 @@ sources:
 original:
   - ../../sources/papers/nexus_terrain_adaptive_teleop_arxiv_2609_39000.md
 summary: "NEXUS（arXiv:2609.39000，TeleAI / 上交等）：离线把平地动作适配到地形，生成近 1,000 小时逐帧对齐的配对参考；特权教师 PPO 跟踪适配参考，再蒸馏为只看平地命令、本体历史和单帧深度的学生，在 G1 上零样本做地形适配全身遥操作。官方仓库已开源适配与训练管线及 G1 ONNX 权重，部署代码未发布。"
+authors:
+  - "Xiangyu Miao"
+  - "Junsong Wu"
+  - "Jiyuan Shi"
+  - "Weiji Xie"
+  - "Jinrui Han"
+  - "Xingyi Wang"
+  - "Weinan Zhang"
+  - "Chenjia Bai"
+  - "Xuelong Li"
 ---
 
 # NEXUS：面向地形适配遥操作的感知式全身控制
 
 **NEXUS**（*Perceptive Whole-Body Control for Terrain-Adaptive Teleoperation*，[arXiv:2609.39000](https://arxiv.org/abs/2609.39000)，[项目页](https://nexus-humanoid.github.io/)，[官方代码](https://github.com/Gamma-Robot/NEXUS)）研究操作者在平地、机器人在楼梯或斜坡上时，人体动作命令如何适配机器人所处地形，并由全身策略执行。作者来自中国电信人工智能研究院（TeleAI）、上海交通大学、香港大学、浙江大学和 [伽马智能（γ-Robotics）](./gamma-robotics.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.39000v2 作者元数据](https://arxiv.org/abs/2609.39000v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

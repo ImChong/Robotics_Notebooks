@@ -12,7 +12,7 @@ tags:
   - stanford
   - humanoid-paper-notebooks
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2604.00416"
 related:
   - ../overview/paper-notebook-category-08-navigation.md
@@ -29,11 +29,18 @@ sources:
 original:
   - ../../sources/papers/humanoid_pnb_egonav.md
 summary: "EgoNav（arXiv:2604.00416）用 5 小时人类行走数据训练 46M 参数扩散导航先验；360° RGB-D-语义记忆 + DINOv3 生成 5 秒多模态 6-DoF 轨迹，零机器人数据迁移 Unitree G1，累计 1137 m、96%+ 自主时间；代码与数据截至 2026-07-28 待发布。"
+authors:
+  - "Weizhuo Wang"
+  - "Yanjie Ze"
+  - "C. Karen Liu"
+  - "Monroe Kennedy"
 ---
 
 # EgoNav：从人类行走数据学习人形导航先验
 
 **EgoNav**（*Learning Humanoid Navigation from Human Data*，[arXiv:2604.00416](https://arxiv.org/abs/2604.00416)）由斯坦福大学提出：只用 **5 小时人类第一视角行走数据**，学习与机器人本体解耦的多模态未来轨迹分布，再零样本部署到 Unitree G1。
+
+> 署名核对（2027-01-02）：[arXiv:2604.00416v1 作者元数据](https://arxiv.org/abs/2604.00416v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

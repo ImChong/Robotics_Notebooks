@@ -10,7 +10,7 @@ tags:
 - alibaba
 - damo-academy
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: '2610.36791'
 venue: arXiv 2026
 project: https://alibaba-damo-academy.github.io/RynnWorld-Latent.github.io
@@ -33,11 +33,28 @@ sources:
 - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 original: ../../sources/papers/rynnworld_latent_arxiv_2610_36791.md
 summary: 'RynnWorld-Latent（arXiv:2610.36791v1，CUHK/阿里达摩院/湖畔实验室）以冻结 RynnLAM 提取的 608 维 3D 连续潜在动作（512 运动+64 全局动作+32 相机）作统一跨本体条件接口，在无文本前提下基于 Cosmos3-Edge（3.37B）预训练跨 23 个数据源（6,190 h / 5.535 亿帧），凭借双塔分离与逐潜帧零初始化 FiLM/Gate 局部注入实现可控动态生成与数字遥操作/RynnEdit 首帧替换合成（84.8M 帧 RynnWorld-Latent-80M），全面推高 LIBERO-Plus 及 Marvin-WUJI/Astribot-S1 双平台真机 π0.5 成功率。'
+authors:
+  - "Haoyu Zhao"
+  - "Yinzhou Tang"
+  - "Zixuan Wang"
+  - "Minghao Zhu"
+  - "Dongchi Huang"
+  - "Xingyue Zhao"
+  - "Qin Zhao"
+  - "Kehan Li"
+  - "Siteng Huang"
+  - "Xin Li"
+  - "Zhenyu Zeng"
+  - "Mingxiu Chen"
+  - "Deli Zhao"
+  - "Zhongyu Li"
 ---
 
 # RynnWorld-Latent: A Cross-Embodiment World Model Conditioned on Universal Latent Actions
 
 **RynnWorld-Latent** 是香港中文大学、阿里巴巴达摩院与湖畔实验室联合推出的**通用潜在动作条件跨本体世界模型**（arXiv:2610.36791v1，Apache-2.0 代码与微调权重开源），将姊妹工作 [RynnVLA-Latent](./paper-rynnvla-latent.md) 中的 3D 潜动作（RynnLAM）作为世界模型的统一可控输入，把人类视频、仿真视频与异构机器人视频统一进同一个无文本物理预测与数据合成引擎。
+
+> 署名核对（2027-01-02）：[arXiv:2610.36791v1 作者元数据](https://arxiv.org/abs/2610.36791v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, locomotion, residual-learning, motion-prior, ppo, unitree-g1, zju, sim2real, motion-tracking]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2509.20696"
 summary: "RuN（arXiv:2509.20696，浙江大学）：解耦残差学习框架——冻结 Conditional Motion Generator 提供自然运动先验，轻量残差策略（PPO + 非对称 actor-critic）只学动力学修正，q_target=q_ref+a_res；G1 真机 0–2.5 m/s 平滑走跑切换，FID/E_qpos/E_qvel 全面优于 Humanoid-Gym/AMP/GMP，训练更快；未见官方代码。"
 original: ../../sources/papers/humanoid_pnb_run-residual-policy-for-natural-humanoid-locomot.md
@@ -18,6 +18,14 @@ related:
   - ./unitree-g1.md
   - ../tasks/locomotion.md
   - ../methods/reinforcement-learning.md
+authors:
+  - "Qingpeng Li"
+  - "Chengrui Zhu"
+  - "Yanming Wu"
+  - "Xin Yuan"
+  - "Zhen Zhang"
+  - "Jian Yang"
+  - "Yong Liu"
 ---
 
 # RuN（Residual Policy for Natural Humanoid Locomotion，2025）
@@ -25,6 +33,8 @@ related:
 **RuN: Residual Policy for Natural Humanoid Locomotion**（Qingpeng Li, Chengrui Zhu, Yanming Wu, Xin Yuan, Zhen Zhang, Jian Yang, Yong Liu；浙江大学 / 中国机械装备研发院，2025，[arXiv:2509.20696](https://arxiv.org/abs/2509.20696)）提出**解耦残差学习框架**：预训练 **Conditional Motion Generator（CMG）** 自回归生成运动学自然的动作先验并**冻结**，轻量残差策略只学习叠加在 CMG 输出上的动力学修正量 $q_{\text{target}}=q_{\text{ref}}+a_{\text{res}}$，把「模仿自然性、动态稳定性、速度跟踪」三目标解耦。Unitree G1 真机实现 **0–2.5 m/s** 连续走跑与平滑步态切换。
 
 > 本页原为 Paper Notebooks **planned 索引实体**；2026-07-28 随 Residual Policy 谱系 ingest 升格为完整实体页（原地升级，未新建重复节点）。姊妹仓库深读笔记完成后应互链。
+
+> 署名核对（2027-01-02）：[arXiv:2509.20696v1 作者元数据](https://arxiv.org/abs/2509.20696v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

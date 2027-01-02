@@ -8,7 +8,7 @@ tags:
   - open-source
   - nyu
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2406.16860"
 code: https://github.com/cambrian-mllm/cambrian
 original:
@@ -23,11 +23,28 @@ sources:
   - ../../sources/sites/cambrian-mllm.md
   - ../../sources/repos/cambrian-mllm-cambrian.md
 summary: "Cambrian-1（arXiv:2406.16860，NYU VisionX）：视觉中心 MLLM 全开源探索；Cambrian-10M 数据 + CV-Bench 空间推理评测。"
+authors:
+  - "Shengbang Tong"
+  - "Ellis Brown"
+  - "Penghao Wu"
+  - "Sanghyun Woo"
+  - "Manoj Middepogu"
+  - "Sai Charitha Akula"
+  - "Jihan Yang"
+  - "Shusheng Yang"
+  - "Adithya Iyer"
+  - "Xichen Pan"
+  - "Ziteng Wang"
+  - "Rob Fergus"
+  - "Yann LeCun"
+  - "Saining Xie"
 ---
 
 # Cambrian-1：视觉中心 MLLM 开源探索
 
 **Cambrian-1**（*A Fully Open, Vision-Centric Exploration of Multimodal LLMs*，[arXiv:2406.16860](https://arxiv.org/abs/2406.16860)，[项目页](https://cambrian-mllm.github.io/)，[代码](https://github.com/cambrian-mllm/cambrian)）以 **vision-centric** 设计系统消融 MLLM：视觉塔、连接器、数据混合，并发布 **Cambrian-10M** 与 **CV-Bench** 空间推理基准。
+
+> 署名核对（2027-01-02）：[arXiv:2406.16860v2 作者元数据](https://arxiv.org/abs/2406.16860v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

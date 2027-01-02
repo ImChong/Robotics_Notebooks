@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vision-backbone, self-supervised, representation, meta]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2304.07193"
 code: "https://github.com/facebookresearch/dinov2"
 summary: "DINOv2（arXiv:2304.07193，Meta）：自蒸馏视觉特征（DINO+iBOT）；LVD-142M；OpenVLA 几何塔常用骨干。facebookresearch/dinov2 已开源。"
@@ -16,11 +16,40 @@ related:
   - ./paper-openvla.md
   - ../concepts/visual-representation-for-policy.md
   - ../overview/vla-wm-reading-roadmap-14-papers-technology-map.md
+authors:
+  - "Maxime Oquab"
+  - "Timothée Darcet"
+  - "Théo Moutakanni"
+  - "Huy Vo"
+  - "Marc Szafraniec"
+  - "Vasil Khalidov"
+  - "Pierre Fernandez"
+  - "Daniel Haziza"
+  - "Francisco Massa"
+  - "Alaaeldin El-Nouby"
+  - "Mahmoud Assran"
+  - "Nicolas Ballas"
+  - "Wojciech Galuba"
+  - "Russell Howes"
+  - "Po-Yao Huang"
+  - "Shang-Wen Li"
+  - "Ishan Misra"
+  - "Michael Rabbat"
+  - "Vasu Sharma"
+  - "Gabriel Synnaeve"
+  - "Hu Xu"
+  - "Hervé Jegou"
+  - "Julien Mairal"
+  - "Patrick Labatut"
+  - "Armand Joulin"
+  - "Piotr Bojanowski"
 ---
 
 # DINOv2：无监督的稳健视觉特征
 
 **DINOv2**（*Learning Robust Visual Features without Supervision*，[arXiv:2304.07193](https://arxiv.org/abs/2304.07193)，[代码](https://github.com/facebookresearch/dinov2)）由 **Meta AI** 提出：在约 **1.42 亿** 去重图像上做自蒸馏（DINO + iBOT 掩码预测），得到可迁移的密集视觉特征。[OpenVLA](./paper-openvla.md) 用它当几何塔。
+
+> 署名核对（2027-01-02）：[arXiv:2304.07193v2 作者元数据](https://arxiv.org/abs/2304.07193v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

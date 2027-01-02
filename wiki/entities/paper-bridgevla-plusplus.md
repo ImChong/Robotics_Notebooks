@@ -12,7 +12,7 @@ tags:
   - fiveages
   - bytedance
 status: complete
-updated: 2026-11-14
+updated: 2027-01-02
 project_id: bridgevla-plusplus
 arxiv: "2608.05042"
 code: "https://github.com/BridgeVLA/BridgeVLA"
@@ -35,11 +35,27 @@ sources:
   - ../../sources/repos/bridgevla.md
   - ../../sources/sites/bridgevla-plus-github-io.md
 summary: "BridgeVLA++（arXiv:2608.05042，CASIA/UCAS/FiveAges/ByteDance Seed）：在 PaliGemma 2D heatmap 对齐的 3D VLA 底座上于 patch-token 空间注入粗阶段时间记忆与细阶段空间重渲染记忆（+269.77M/+9.2% 参数），实现 RMBench 96.0%、MemoryBench 99.7%、RLBench 93.7%、Dobot 记忆任务 93.3%；代码与仿真权重已开源。"
+authors:
+  - "Peiyan Li"
+  - "Yuze Zhu"
+  - "Yixiang Chen"
+  - "Qisen Ma"
+  - "Yuan Xu"
+  - "Jiabing Yang"
+  - "He Guan"
+  - "Yan Huang"
+  - "Hongtao Wu"
+  - "Xiao Ma"
+  - "Tao Kong"
+  - "Liang Wang"
+  - "Tieniu Tan"
 ---
 
 # BridgeVLA++（Memory-Augmented 3D VLA · arXiv:2608.05042）
 
 **BridgeVLA++**（*BridgeVLA++: A Data-Efficient, Generalizable, and Memory-Augmented Vision-Language-Action Framework for 3D Manipulation*，[arXiv:2608.05042](https://arxiv.org/abs/2608.05042)，IEEE TPAMI 稿）由 **中科院自动化研究所 NLPR / 中国科学院大学 / 五纪元仿真（FiveAges）** 等提出（Peiyan Li\*、Yuze Zhu\*、…、Yan Huang†、Liang Wang、Tieniu Tan；Hongtao Wu、Xiao Ma、Tao Kong 贡献时隶属 **字节跳动 Seed**）：在 NeurIPS 2025 **BridgeVLA**（[arXiv:2506.07961](https://arxiv.org/abs/2506.07961)）的「点云正交投影 ↔ 2D heatmap」输入输出对齐底座上，新增仅占基座 **+9.2% 参数** 的 **统一时空记忆（Unified Spatio-Temporal Memory）**，并自然扩展到双臂操纵与未见真机本体。[项目页](https://bridgevla-plus.github.io/) · [代码](https://github.com/BridgeVLA/BridgeVLA) · [HF 权重](https://huggingface.co/datasets/LPY/BridgeVLA)。
+
+> 署名核对（2027-01-02）：[arXiv:2608.05042v1 作者元数据](https://arxiv.org/abs/2608.05042v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

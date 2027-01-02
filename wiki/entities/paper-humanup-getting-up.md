@@ -7,7 +7,7 @@ tags:
   - getting-up
   - unitree-g1
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2502.12152"
 related:
   - ./light-origins.md
@@ -20,11 +20,18 @@ sources:
   - ../../sources/blogs/lightorigins_light_react_2026-09-09.md
 summary: "HUMANUP：两阶段 RL：先发现起身轨迹再 refine 为可部署策略；G1 六地形俯卧/仰卧起身 78.3% 成功率。"
 original: ../../sources/blogs/lightorigins_light_react_2026-09-09.md
+authors:
+  - "Xialin He"
+  - "Runpei Dong"
+  - "Zixuan Chen"
+  - "Saurabh Gupta"
 ---
 
 # HUMANUP
 
 **HUMANUP**（Learning Getting-Up Policies for Real-World Humanoid Robots）在 [Light Origins · Light REACT：面向规模化部署的全身韧性智能](https://www.lightorigins.com/blog/light-react) 中被引用。
+
+> 署名核对（2027-01-02）：[arXiv:2502.12152v2 作者元数据](https://arxiv.org/abs/2502.12152v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

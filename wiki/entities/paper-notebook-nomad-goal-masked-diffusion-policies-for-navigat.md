@@ -11,7 +11,7 @@ tags:
   - berkeley
   - humanoid-paper-notebooks
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2310.07896"
 code: https://github.com/robodhruv/visualnav-transformer
 related:
@@ -29,11 +29,18 @@ sources:
 original:
   - ../../sources/papers/humanoid_pnb_nomad-goal-masked-diffusion-policies-for-navigat.md
 summary: "NoMaD（ICRA 2024 Best Paper，arXiv:2310.07896）用 attention goal mask 在同一 Transformer+action diffusion 中切换 ImageGoal 与无目标探索；100+ h 多机器人 RGB 数据，10-step 1D UNet，与 topological memory 配合完成长程导航。相对 subgoal diffusion 探索提升 25% 且参数少 15×；MIT 代码与权重已发布。"
+authors:
+  - "Ajay Sridhar"
+  - "Dhruv Shah"
+  - "Catherine Glossop"
+  - "Sergey Levine"
 ---
 
 # NoMaD：目标掩码扩散导航与探索
 
 **NoMaD**（*Goal Masked Diffusion Policies for Navigation and Exploration*，[arXiv:2310.07896](https://arxiv.org/abs/2310.07896)，ICRA 2024 Best Paper）由 UC Berkeley 提出：同一视觉 Transformer 通过 goal mask 在图像目标导航与无目标探索间切换，扩散 decoder 直接生成多峰动作序列，并以拓扑记忆支撑长程任务。
+
+> 署名核对（2027-01-02）：[arXiv:2310.07896v1 作者元数据](https://arxiv.org/abs/2310.07896v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

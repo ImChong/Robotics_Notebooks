@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, amp, motion-prior, adversarial-imitation, skateboarding, hybrid-contact, sim2real, unitree-g1, teleai, shanghaitech, sjtu, hku, ustc]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2602.03205"
 venue: "RSS 2026"
 code: https://github.com/TeleHuman/humanoid_skateboarding
@@ -25,11 +25,21 @@ sources:
 original:
   - ../../sources/papers/husky_humanoid_skateboarding_arxiv_2602_03205.md
   - ../../sources/repos/humanoid_skateboarding.md
+authors:
+  - "Jinrui Han"
+  - "Dewei Wang"
+  - "Chenyun Zhang"
+  - "Xinzhe Liu"
+  - "Ping Luo"
+  - "Chenjia Bai"
+  - "Xuelong Li"
 ---
 
 # HUSKY：物理感知人形滑板全身控制
 
 **HUSKY**（*Humanoid Skateboarding System via Physics-Aware Whole-Body Control*，arXiv:2602.03205，**RSS 2026**）收录于 [AMP 运动先验专题](https://mp.weixin.qq.com/s/YZsm3855iP3TNTTt1aou7w) **第 14/19** 篇。核心命题：滑板把支持面变成 **与人形强耦合的欠驱动动力学系统**——AMP 在这里 **只塑造推地相的人形蹬地风格**，转向与相位切换则交给 **显式物理耦合与轨迹引导**。
+
+> 署名核对（2027-01-02）：[arXiv:2602.03205v2 作者元数据](https://arxiv.org/abs/2602.03205v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

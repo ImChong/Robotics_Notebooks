@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, mobile-robot, smartphone, open-source, imitation-learning, intel]
 status: complete
-updated: 2026-10-27
+updated: 2027-01-02
 project_id: openbot-smartphone-mobile-robot
 arxiv: "2008.10631"
 project: https://www.openbot.org/
@@ -22,11 +22,16 @@ sources:
   - ../../sources/repos/openbot.md
   - ../../sources/blogs/wechat_githubstore_18_open_source_robot_projects.md
 original: ../../sources/papers/openbot_arxiv_2008_10631.md
+authors:
+  - "Matthias Müller"
+  - "Vladlen Koltun"
 ---
 
 # OpenBot：把智能手机变成低成本移动机器人
 
 **OpenBot**（*OpenBot: Turning Smartphones into Robots*，[arXiv:2008.10631](https://arxiv.org/abs/2008.10631)，ICRA 2021，Intel Labs）把普通 Android 手机作为轮式机器人的感知、计算与通信核心，并设计约 **$50**（不含手机）的四轮车体，验证手机端视觉跟人和室内自主导航。论文、车体资料、固件、手机应用与训练代码均可从[官方仓库](https://github.com/ob-f/OpenBot)获取，仓库采用 MIT License。
+
+> 署名核对（2027-01-02）：[arXiv:2008.10631v2 作者元数据](https://arxiv.org/abs/2008.10631v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

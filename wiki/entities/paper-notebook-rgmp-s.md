@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, manipulation, vlm, spiking-neural-network, skill-selection, data-efficiency, whu]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2601.09031"
 code: https://github.com/xtli12/RGMP-S
 related:
@@ -18,11 +18,21 @@ sources:
   - ../../sources/papers/humanoid_pnb_rgmp-s.md
 summary: "RGMP-S 把\"人形机器人做长程操作\"拆成两段：上层让 VLM 在轻量级 2D 几何先验的帮助下\"看懂场景 → 选对技能 → 拆分任务\"；下层让一种递归自适应脉冲网络（RASNet）在稀疏示范下学到时间一致的动作，避免过拟合。ManiSkill2 + 3 个真机平台上验证有效。"
 original: ../../sources/papers/health-next500-439-notebook-rgmp-s.md
+authors:
+  - "Xuetao Li"
+  - "Wenke Huang"
+  - "Mang Ye"
+  - "Jifeng Xuan"
+  - "Bo Du"
+  - "Sheng Liu"
+  - "Miao Li"
 ---
 
 # Generalizable Geometric Prior and Recurrent Spiking Feature Learning for Humanoid Robot Manipulation
 
 **Generalizable Geometric Prior and Recurrent Spiking Feature Learning for Humanoid Robot Manipulation** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：06_Manipulation）。本页编译自深读笔记与 arXiv 论文正文（实验数字、开源状态于 2026-09-28 核对），细节以论文 PDF 为准。
+
+> 署名核对（2027-01-02）：[arXiv:2601.09031v1 作者元数据](https://arxiv.org/abs/2601.09031v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

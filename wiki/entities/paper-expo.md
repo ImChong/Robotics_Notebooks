@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, reinforcement-learning, offline-to-online-rl, diffusion-policy, value-based-rl, stanford, iclr2026]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2507.07986"
 venue: "ICLR 2026"
 code: "https://github.com/pd-perry/EXPO"
@@ -22,11 +22,18 @@ related:
   - ./paper-real-time-expo-ft.md
   - ./paper-qwm.md
   - ../tasks/manipulation.md
+authors:
+  - "Perry Dong"
+  - "Qiyang Li"
+  - "Dorsa Sadigh"
+  - "Chelsea Finn"
 ---
 
 # EXPO：expressive 策略上的稳定 value RL
 
 **EXPO**（*Expressive Policy Optimization*，[arXiv:2507.07986](https://arxiv.org/abs/2507.07986)，[代码](https://github.com/pd-perry/EXPO)）由 **Perry Dong、Qiyang Li、Dorsa Sadigh、Chelsea Finn**（**斯坦福大学**）提出：在 **offline 数据 + online RL** 设定下，用 **大 expressive base policy（模仿）** 与 **轻量 Gaussian edit policy** 组成 **即时 RL 策略**，通过 **Q 函数在 base/edit 动作间选优** 完成采样与 TD backup，避免 **Q 梯度穿过长去噪链** 的不稳定。
+
+> 署名核对（2027-01-02）：[arXiv:2507.07986v3 作者元数据](https://arxiv.org/abs/2507.07986v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

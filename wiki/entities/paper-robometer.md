@@ -12,7 +12,7 @@ tags:
   - lerobot
   - open-source
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 original: ../../sources/papers/robometer_arxiv_2603_02115.md
 arxiv: "2603.02115"
 code: https://github.com/robometer/robometer
@@ -31,6 +31,25 @@ sources:
   - ../../sources/papers/robometer_arxiv_2603_02115.md
   - ../../sources/repos/lerobot.md
 summary: "Robometer（arXiv:2603.02115，USC/UW/Ai2/NVIDIA 等）：在 Qwen3-VL-4B 上同时学逐帧进度、逐帧成功和轨迹对偏好，用含大量失败/次优数据的 RBM-1M（21 种本体、100 万+轨迹）训练，得到跨本体通用奖励模型；LeRobot 提供推理限定的 Robometer-4B 端口与离线进度标注脚本。"
+authors:
+  - "Anthony Liang"
+  - "Yigit Korkmaz"
+  - "Jiahui Zhang"
+  - "Minyoung Hwang"
+  - "Abrar Anwar"
+  - "Sidhant Kaushik"
+  - "Aditya Shah"
+  - "Alex S. Huang"
+  - "Luke Zettlemoyer"
+  - "Dieter Fox"
+  - "Yu Xiang"
+  - "Anqi Li"
+  - "Andreea Bobu"
+  - "Abhishek Gupta"
+  - "Stephen Tu"
+  - "Erdem Biyik"
+  - "Jesse Zhang"
+institutions: [usc, ut-dallas, mit, uw, ai2, nvidia]
 ---
 
 # Robometer：靠轨迹对比较扩展通用机器人奖励模型
@@ -38,6 +57,8 @@ summary: "Robometer（arXiv:2603.02115，USC/UW/Ai2/NVIDIA 等）：在 Qwen3-VL
 **Robometer**（*Robometer: Scaling General-Purpose Robotic Reward Models via Trajectory Comparisons*，[arXiv:2603.02115](https://arxiv.org/abs/2603.02115)，[项目页](https://robometer.github.io/)，[代码](https://github.com/robometer/robometer)）由 Anthony Liang、Yigit Korkmaz 等（USC、UT Dallas、MIT、UW、Ai2、NVIDIA 等，前两位共同一作）提出；LeRobot 文档标注发表于 RSS 2026。本页同时是 LeRobot README 模型清单里「Robometer」的独立详情节点（固定提交 `9e5ee98`，见 [lerobot 仓库归档](../../sources/repos/lerobot.md)）。
 
 > 去重说明：库内此前 `grep -i robometer` 命中的页面（如 [PRM-as-a-Judge](./paper-prm-as-a-judge.md)、[Event2Reward](./paper-event2reward.md)、[HF-WM](./paper-hf-wm-failure-dynamics-world-model.md)）都只把它当基线或打分器引用，各页拼写也不一（RoboMeter / ROBOMETER / Robometer）；全库没有 arXiv:2603.02115 的独立节点，本页是其 canonical 节点。
+
+> 署名核对（2027-01-02）：[arXiv:2603.02115v2 原文首页](https://arxiv.org/html/2603.02115v2)（[作者元数据](https://arxiv.org/abs/2603.02115v2)）。署名机构：Univ. of Southern California；UT Dallas；MIT；Univ. of Washington；Ai2；NVIDIA；Independent Researcher 不计为机构。按论文署名保留机构名称；不把资助、机器人平台或独立研究者作机构。
 
 ## 一句话定义
 

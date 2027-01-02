@@ -3,7 +3,7 @@ type: entity
 tags: [humanoid, reinforcement-learning, sim2real, legged, digit, pd-control, berkeley]
 status: complete
 summary: "UC Berkeley：全尺寸 Digit 人形上大规模并行 RL + 因果 Transformer 策略，零样本户外行走与 sim2real 流水线（含关节 PD 部署链）。"
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2303.03381"
 related:
   - ../queries/legged-humanoid-rl-pd-gain-setting.md
@@ -17,9 +17,18 @@ sources:
   - ../../sources/papers/rl_pd_action_interface_locomotion.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 original: ../../sources/papers/rl_pd_action_interface_locomotion.md
+authors:
+  - "Ilija Radosavovic"
+  - "Tete Xiao"
+  - "Bike Zhang"
+  - "Trevor Darrell"
+  - "Jitendra Malik"
+  - "Koushil Sreenath"
 ---
 
 # Real-World Humanoid Locomotion with Reinforcement Learning（Digit）
+
+> 署名核对（2027-01-02）：[arXiv:2303.03381v2 作者元数据](https://arxiv.org/abs/2303.03381v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -15,7 +15,7 @@ tags:
   - baai
   - unitree-g1
 status: complete
-updated: 2026-12-22
+updated: 2027-01-02
 arxiv: "2606.27239"
 venue: "arXiv v1 (2026-06-25), withdrawn in v2 (2026-07-07)"
 summary: "HumanoidUMI 已撤回。此页保留 v1 的五点 / 七点全身重定向、Unitree G1 真机消融与示范采集记录，作者指定后续更新见 BifrostUMI。"
@@ -33,11 +33,20 @@ related:
   - ../concepts/whole-body-control.md
   - ./paper-loco-manip-07-wt-umi.md
   - ./paper-bifrost-umi.md
+authors:
+  - "Hongwu Wang"
+  - "Chenhao Yu"
+  - "Youhao Hu"
+  - "Jiachen Zhang"
+  - "Yuanyuan Li"
+  - "Shaqi Luo"
 ---
 
 # HumanoidUMI
 
 > **版本提示**　作者在 [2026-07-07 的撤回说明](https://arxiv.org/abs/2606.27239v2)中指定后续更新归入 [BifrostUMI](./paper-bifrost-umi.md)。本页保留 [2026-06-25 的 v1](https://arxiv.org/pdf/2606.27239v1) 便于追溯，不将两条记录重复计入独立实验。
+
+> 署名核对（2027-01-02）：[arXiv:2606.27239v2 作者元数据](https://arxiv.org/abs/2606.27239v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: harnesspai
 tags: [paper, agent, physical-ai, long-horizon, tsinghua, nju, sjtu]
 status: complete
-updated: 2026-10-22
+updated: 2027-01-02
 arxiv: "2609.29166"
 code: https://github.com/Darwin-Agent/HarnessPAI
 related:
@@ -18,11 +18,37 @@ sources:
   - ../../sources/sites/harnesspai.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md
 summary: "HarnessPAI（arXiv:2609.29166）以代码组织 Physical AI：rollout 内执行固定任务程序，rollout 间依据反馈演化程序与技能；论文和项目站点公开，研究代码尚未发布。"
+authors:
+  - "Xin Wang"
+  - "Wenhao Wu"
+  - "Menghao Zhang"
+  - "Zhi Wang"
+  - "Kun Shao"
+  - "Jian Luan"
+  - "Yang Li"
+  - "Qing Li"
+  - "Shangding Gu"
+  - "Huichi Zhou"
+  - "Shuqing Shi"
+  - "Fei Ni"
+  - "Shuo Lu"
+  - "Weicheng Meng"
+  - "Kang Li"
+  - "Jin Wu"
+  - "Kang Zhao"
+  - "Shangmin Guo"
+  - "Gen Li"
+  - "Yongqiang Tang"
+  - "Zhizhong Zhang"
+  - "Yuan Xie"
+  - "Heng Qu"
 ---
 
 # HarnessPAI: An Evolving Harness for Physical AI（面向 Physical AI 的演化式 Harness）
 
 **HarnessPAI**（[arXiv:2609.29166](https://arxiv.org/abs/2609.29166)，[项目页](https://darwin-agent.github.io/HarnessPAI/)，[GitHub 项目仓库](https://github.com/Darwin-Agent/HarnessPAI)）由 Darwin Agent Team 发布，论文日期为 2026-09-24。论文作者单位包括小米、清华大学、南京大学、上海交通大学等；本页按机构注册表标注已注册机构。
+
+> 署名核对（2027-01-02）：[arXiv:2609.29166v2 作者元数据](https://arxiv.org/abs/2609.29166v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

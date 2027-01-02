@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, adelaide, georgia-tech]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "1904.10151"
 summary: "高层指令（目标物体 + 大致位置）下的远程导航与目标定位；结合路径标注与物体边界框。"
 related:
@@ -17,11 +17,21 @@ sources:
   - ../../sources/papers/vln_10_papers_catalog.md
   - ../../sources/papers/realm_last_3_meter_vln_arxiv_2607_03792.md
 original: ../../sources/papers/vln_survey_03_reverie.md
+authors:
+  - "Yuankai Qi"
+  - "Qi Wu"
+  - "Peter Anderson"
+  - "Xin Wang"
+  - "William Yang Wang"
+  - "Chunhua Shen"
+  - "Anton van den Hengel"
 ---
 
 # REVERIE
 
 **REVERIE** 收录于 [深蓝具身智能 · VLN 10 项代表性研究](https://mp.weixin.qq.com/s/2_dYaN6IeWn_vvS_jmGqRQ) **第 03/10** 篇，归类为 **01 数据集与仿真平台**。
+
+> 署名核对（2027-01-02）：[arXiv:1904.10151v2 作者元数据](https://arxiv.org/abs/1904.10151v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

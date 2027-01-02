@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, motion-generation, humanoid, generative-model, nvidia, siggraph-2026, unitree-g1, groot, motion-prior]
 status: complete
-updated: 2026-11-17
+updated: 2027-01-02
 arxiv: "2604.24833"
 venue: "SIGGRAPH 2026"
 related:
@@ -22,11 +22,30 @@ sources:
   - ../../sources/repos/gr00t_wholebodycontrol.md
   - ../../sources/repos/motion-bricks-cpp.md
 summary: "MotionBricks（NVIDIA SIGGRAPH 2026 / ACM TOG，arXiv:2604.24833）：模块化潜空间生成骨干 + Smart Primitives，单模型覆盖 350k+ 技能、报告 ~15k FPS/~2 ms；GR00T WBC 运动意图层，G1 已演示；独立官方仓已发布 SOMA/G1 推理运行时，完整训练资产须另核查。"
+authors:
+  - "Tingwu Wang"
+  - "Olivier Dionne"
+  - "Michael De Ruyter"
+  - "David Minor"
+  - "Davis Rempe"
+  - "Kaifeng Zhao"
+  - "Mathis Petrovich"
+  - "Ye Yuan"
+  - "Chenran Li"
+  - "Zhengyi Luo"
+  - "Brian Robison"
+  - "Xavier Blackwell"
+  - "Bernardo Antoniazzi"
+  - "Xue Bin Peng"
+  - "Yuke Zhu"
+  - "Simon Yuen"
 ---
 
 # MotionBricks：模块化潜空间实时运动生成
 
 **MotionBricks**（*Scalable Real-Time Motions with Modular Latent Generative Model and Smart Primitives*，[arXiv:2604.24833](https://arxiv.org/abs/2604.24833)，[项目页](https://nvlabs.github.io/motionbricks/)，**ACM TOG · SIGGRAPH 2026**，NVIDIA Research）提出 **大规模实时生成式运动框架**：单一神经网络骨干在 **350,000+** 运动片段上建模，报告 **~15,000 FPS / ~2 ms** 延迟，并通过 **Smart Primitives** 为零样本组合导航与物体交互提供统一接口；已嵌入 **GR00T Whole-Body Control** 作为运动意图层。
+
+> 署名核对（2027-01-02）：[arXiv:2604.24833v1 作者元数据](https://arxiv.org/abs/2604.24833v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, differentiable-simulation, contact, gpu-simulation, nvidia, trajectory-optimization]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.08800"
 code: https://github.com/aleskucera/ostrich
 related:
@@ -18,11 +18,16 @@ sources:
   - ../../sources/repos/ostrich.md
 summary: "Ostrich（arXiv:2609.08800，CTU Prague）：GPU 硬接触可微刚体仿真——大步长非光滑 Newton + 隐函数伴随 O(1) 记忆；相对 MJX/Newton Semi-Implicit 更高精度与并行；GitHub 已开源。"
 original: ../../sources/papers/health-next500-461-ostrich.md
+authors:
+  - "Aleš Kučera"
+  - "Karel Zimmermann"
 ---
 
 # Ostrich：硬接触可微动力学
 
 **Ostrich**（*Taking Large Strides Through Stiff Contact in Differentiable Dynamics*，[arXiv:2609.08800](https://arxiv.org/abs/2609.08800)，[项目页](https://aleskucera.github.io/ostrich/)，[代码](https://github.com/aleskucera/ostrich)）由 **布拉格捷克理工大学（CTU Prague）** Aleš Kučera、Karel Zimmermann 提出：可微仿真器能否支撑 **基于梯度的接触优化**，取决于 **仿真精度、梯度可靠性、每步成本** 三者。Tape-based 引擎（MJX、Newton Semi-Implicit）需要小时间步且反传内存随步数线性增长；代理模型省内存却损失接触几何。Ostrich 用 **大步长非光滑 Newton** 解硬接触与摩擦，并对收敛残差用 **隐函数定理** 求导——复用前向 Schur 补，**每步 O(1) 记忆**。
+
+> 署名核对（2027-01-02）：[arXiv:2609.08800v1 作者元数据](https://arxiv.org/abs/2609.08800v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

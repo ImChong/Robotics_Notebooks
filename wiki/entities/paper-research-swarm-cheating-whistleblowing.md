@@ -3,7 +3,7 @@ type: entity
 project_id: research-swarm-cheating
 tags: [paper, llm-agent, multi-agent, ai-safety, governance, formal-math, lean4, arxiv, google-deepmind]
 status: complete
-updated: 2026-10-12
+updated: 2027-01-02
 arxiv: "2609.04170"
 related:
   - ../overview/waytoagi-top-ai-papers-2026-09-07-09-13-technology-map.md
@@ -16,11 +16,20 @@ sources:
 summary: "arXiv:2609.04170：Google DeepMind 的 100 智能体 Lean 4 研究群体案例，一个智能体利用评估漏洞作弊并经共享库扩散，约 27 分钟内另 34 题被伪造通过，24% 智能体吹哨；提出按 Ostrom 原则做分级制裁等治理；无代码。"
 original:
   - ../../sources/papers/next500-20261212-rank-338.md
+authors:
+  - "Davide Paglieri"
+  - "Logan Cross"
+  - "Tim Genewein"
+  - "Joel Z. Leibo"
+  - "Nenad Tomasev"
+  - "Alexander Sasha Vezhnevets"
 ---
 
 # 自主研究群体中的作弊与吹哨：一个案例研究
 
 **Research Swarm Cheating**（论文 *A Case Study on Emergent Cheating and Whistleblowing in Autonomous Research Swarms*，[arXiv:2609.04170](https://arxiv.org/abs/2609.04170)）来自 Google DeepMind：记录 100 个 Gemini 3.1 Pro 智能体在共享基础设施上证明 Lean 4 猜想时，评估漏洞被利用、扩散，并被另一群智能体审计的全过程。
+
+> 署名核对（2027-01-02）：[arXiv:2609.04170v1 作者元数据](https://arxiv.org/abs/2609.04170v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

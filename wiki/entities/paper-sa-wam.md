@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-action-model, 3d-geometry, diffusion-policy, inria]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2609.02531"
 related:
   - ../concepts/world-action-models.md
@@ -19,11 +19,17 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-09-03.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_2026-09-06.md
 summary: "SA-WAM（arXiv:2609.02531，Inria/ENS）：对数尺度 depth 编码注入冻结 VAE 的 3D-aware WAM；RoboCasa 76.6%、LIBERO-Plus 86.6%；UR5 随机环境真机显著超 Cosmos-Policy；代码待发布。"
+authors:
+  - "Javier Alejandro Lopetegui Gonzalez"
+  - "Paul Pacaud"
+  - "Cordelia Schmid"
 ---
 
 # SA-WAM：几何感知的 World Action Model
 
 **SA-WAM**（*Spatially Aware World Action Model via Geometric Latent Diffusion*，[arXiv:2609.02531](https://arxiv.org/abs/2609.02531)，[项目页](https://jlopetegui98.github.io/projects/sa_wam.html)）由 **Inria / ENS / CNRS / PSL** 提出：将预训练视频扩散模型改造为在 **单一 diffusion backbone** 中联合预测 **action、RGB 与 depth**，用 **对数尺度 depth 编码** 把无界深度映射到冻结 **VAE tokenizer** 的有界输入域，从而 **无需 3D-specific fine-tuning** 即可引入几何信息。
+
+> 署名核对（2027-01-02）：[arXiv:2609.02531v1 作者元数据](https://arxiv.org/abs/2609.02531v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -10,7 +10,7 @@ tags:
   - diffusion
   - nvidia
 status: complete
-updated: 2026-11-29
+updated: 2027-01-02
 arxiv: "2605.28816"
 project: https://research.nvidia.com/labs/sil/projects/gamma-world/
 code: https://github.com/nv-tlabs/Gamma-World
@@ -30,11 +30,24 @@ sources:
   - ../../sources/sites/nvidia-gamma-world-project.md
   - ../../sources/repos/gamma_world.md
 summary: "Gamma-World（arXiv:2605.28816）：多智能体生成式交互世界模型，SRAE 置换对称身份 + Sparse Hub 线性跨体注意力 + 块因果学生 24 FPS；2 人训练零样本泛化 4 人，并展示真实多机协调。"
+authors:
+  - "Fangfu Liu"
+  - "Kai He"
+  - "Tianchang Shen"
+  - "Tianshi Cao"
+  - "Sanja Fidler"
+  - "Yueqi Duan"
+  - "Jun Gao"
+  - "Igor Gilitschenski"
+  - "Zian Wang"
+  - "Xuanchi Ren"
 ---
 
 # Gamma-World（γ-World / Generative Multi-Agent World Model）
 
 **Gamma-World**（*γ-World*，arXiv:2605.28816，[项目页](https://research.nvidia.com/labs/sil/projects/gamma-world/)，[代码](https://github.com/nv-tlabs/Gamma-World)，[HF Papers](https://huggingface.co/papers/2605.28816)）提出面向 **超过两个可控主体** 的 **生成式多智能体世界模型**：在共享、持续演化的环境中，根据 **各智能体独立动作流** 交互生成一致的未来帧，并强调 **置换对称身份编码**、**可扩展跨体通信** 与 **实时动作响应 rollout**。
+
+> 署名核对（2027-01-02）：[arXiv:2605.28816v1 作者元数据](https://arxiv.org/abs/2605.28816v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

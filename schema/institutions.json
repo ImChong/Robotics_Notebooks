@@ -4804,6 +4804,42 @@
     "sutd": {
       "label": "新加坡科技设计大学（Singapore University of Technology and Design）",
       "aliases": ["sutd", "singapore-university-of-technology-and-design"]
+    },
+    "shandong-university": {
+      "label": "山东大学（Shandong University）",
+      "aliases": ["shandong-university"]
+    },
+    "manifold-ai": {
+      "label": "人工智能研究团队（Manifold AI）",
+      "aliases": ["manifold-ai"]
+    },
+    "nii-japan": {
+      "label": "日本国立信息学研究所（National Institute of Informatics）",
+      "aliases": ["nii-japan"]
+    },
+    "atr": {
+      "label": "国际电气通信基础技术研究所（ATR）",
+      "aliases": ["atr"]
+    },
+    "ut-dallas": {
+      "label": "德克萨斯大学达拉斯分校（University of Texas at Dallas）",
+      "aliases": ["ut-dallas"]
+    },
+    "darpa": {
+      "label": "美国国防高级研究计划局（DARPA）",
+      "aliases": ["darpa"]
+    },
+    "deepgrounding": {
+      "label": "研究团队（DeepGrounding）",
+      "aliases": ["deepgrounding"]
+    },
+    "alphaavatar": {
+      "label": "研究团队（AlphaAvatar）",
+      "aliases": ["alphaavatar"]
+    },
+    "illinois-tech": {
+      "label": "伊利诺伊理工学院（Illinois Institute of Technology）",
+      "aliases": ["illinois-tech"]
     }
   }
 }

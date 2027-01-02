@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, text-to-motion, motion-generation, safety, safety-filter, cbf, cbf-qp, caltech, nyu, unitree-g1]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.12467"
 project_id: csf-contextual-safety-filtering
 project: https://lzyang2000.github.io/csf/
@@ -20,11 +20,21 @@ sources:
   - ../../sources/sites/csf-project-page.md
   - ../../sources/repos/lzyang2000_csf.md
 summary: "CSF 在冻结的文本动作生成器采样过程中，用自然语言规则、场景语义门控和参考动作 CBF-QP 调整动作估计；在 G1 上展示同一出拳指令对箱子放行、检测到人则改写动作。"
+authors:
+  - "Lizhi Yang"
+  - "Yiling Hou"
+  - "Yao Tang"
+  - "Junheng Li"
+  - "Daniel Weng"
+  - "Blake Werner"
+  - "Aaron D. Ames"
 ---
 
 # CSF：让同一动作指令随场景改变的人形机器人语义安全过滤
 
 **CSF（Contextual Safety Filtering）**：在文本动作生成器推理时，以“危险动作—安全替代动作”参考构造语义安全边界，由语言与场景门控选择是否启用 CBF-QP 过滤。
+
+> 署名核对（2027-01-02）：[arXiv:2610.12467v1 作者元数据](https://arxiv.org/abs/2610.12467v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

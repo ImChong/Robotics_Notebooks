@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, inference-acceleration, world-models, diffusion-cache, autonomous-driving, xpeng]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2604.20289"
 related:
   - ./paper-x-world.md
@@ -15,11 +15,27 @@ sources:
   - ../../sources/papers/x_cache_arxiv_2604_20289.md
   - ../../sources/sites/x-cache-1-github-io.md
 summary: "X-Cache（arXiv:2604.20289，小鹏）：面向少步自回归驾驶世界模型的免训练跨 chunk DiT block 缓存；在 X-World 上约 71% skip / 2.6–2.7× 加速且近无损；项目页截至入库日未开源。"
+authors:
+  - "Yixiao Zeng"
+  - "Jianlei Zheng"
+  - "Chaoda Zheng"
+  - "Shijia Chen"
+  - "Mingdian Liu"
+  - "Tongping Liu"
+  - "Tengwei Luo"
+  - "Yu Zhang"
+  - "Boyang Wang"
+  - "Linkun Xu"
+  - "Siyuan Lu"
+  - "Bo Tian"
+  - "Xianming Liu"
 ---
 
 # X-Cache（Cross-Chunk Block Caching）
 
 **X-Cache**（arXiv:2604.20289）由[小鹏（XPeng）](https://www.xiaopeng.com/) AI Infra 团队提出：专为 **少步蒸馏 + 闭环交互** 的自回归驾驶世界模型设计的 **免训练** 推理加速，在 [X-World](./paper-x-world.md) 上验证。
+
+> 署名核对（2027-01-02）：[arXiv:2604.20289v2 作者元数据](https://arxiv.org/abs/2604.20289v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

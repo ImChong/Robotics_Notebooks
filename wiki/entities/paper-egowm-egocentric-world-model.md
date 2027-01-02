@@ -11,7 +11,7 @@ tags:
   - cmu
   - uiuc
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 original: ../../sources/papers/egowm_arxiv_2601_15284.md
 arxiv: "2601.15284"
 venue: "ECCV 2026"
@@ -31,11 +31,20 @@ sources:
   - ../../sources/repos/miccooper9_egowm.md
   - ../../sources/blogs/wechat_embodied_ai_lab_wam_motion_control_five_paths.md
 summary: "EgoWM（ECCV 2026, arXiv:2601.15284）：给预训练视频扩散加轻量动作条件，得到 egocentric 世界模型；覆盖 3-DoF 移动到 25-DoF 人形，提出 SCS；相对 NWM 等 SCS 最高约 +80%、延迟可低约 6×。部分开源：SVD 导航推理已发布，训练/操作/SCS 脚本仍在陆续放出。"
+authors:
+  - "Anurag Bagchi"
+  - "Zhipeng Bao"
+  - "Homanga Bharadhwaj"
+  - "Yu-Xiong Wang"
+  - "Pavel Tokmakov"
+  - "Martial Hebert"
 ---
 
 # EgoWM（Egocentric World Model from Internet Priors）
 
 **EgoWM**（*Walk through Paintings: Egocentric World Models from Internet Priors*，ECCV 2026，[arXiv:2601.15284](https://arxiv.org/abs/2601.15284)）提出：不必从零训练机器人世界模型，而是给 **任意预训练视频扩散模型** 注入轻量动作条件层，把它变成可跟随电机命令的 egocentric 未来预测器。
+
+> 署名核对（2027-01-02）：[arXiv:2601.15284v2 作者元数据](https://arxiv.org/abs/2601.15284v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

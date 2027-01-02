@@ -8,7 +8,7 @@ tags:
   - 3d-point-tracking
   - cuhk
 status: complete
-updated: 2026-11-11
+updated: 2027-01-02
 arxiv: "2611.11697"
 original:
   - ../../sources/papers/surgtap-3d_arxiv_2611_11697.md
@@ -26,11 +26,26 @@ related:
 sources:
   - ../../sources/papers/surgtap-3d_arxiv_2611_11697.md
 summary: "SurgTAP-3D（arXiv:2611.11697）：用首帧接触区域提示 + Endo3R / TAPNext / SAM2 + 动态 BA + 全局 4D 优化，把 4,549 段公开手术视频自动标成 137.7 万条伪尺度 2D/3D 轨迹，并给出 3D 跟踪基准；属伪标签，数据与代码截至 2026-11-11 项目页未放出。"
+authors:
+  - "Jiaxin Guo"
+  - "Wenzhen Dong"
+  - "Taoyu Wu"
+  - "Haomin Kuang"
+  - "Mengya Xu"
+  - "Kejian Shi"
+  - "Ziyi Wang"
+  - "Tongfan Guan"
+  - "Mingkai Jia"
+  - "Yue Wang"
+  - "Qi Dou"
+  - "Yun-Hui Liu"
 ---
 
 # SurgTAP-3D（arXiv:2611.11697）
 
 **SurgTAP-3D**（*SurgTAP-3D: A Large-Scale Cross-Surgery Video Dataset with Contact-Aware 3D Motion Tracking*，[arXiv:2611.11697](https://arxiv.org/abs/2611.11697)，香港中文大学团队，项目页称已被 IEEE T-RO 接收）是一篇**数据集 + 标注流水线 + 基准**论文，不是新的策略或控制方法。本页依据论文 v1 全文整理，归档见 [sources/papers/surgtap-3d_arxiv_2611_11697.md](../../sources/papers/surgtap-3d_arxiv_2611_11697.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2611.11697v1 作者元数据](https://arxiv.org/abs/2611.11697v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

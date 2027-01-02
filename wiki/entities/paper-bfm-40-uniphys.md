@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, cmu, eth]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2504.12540"
 venue: "2024 · arXiv"
 summary: "planner 与 controller 在扩散框架内协同；BFM 成熟后的分层边界问题。"
@@ -16,11 +16,18 @@ sources:
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
 original: ../../sources/papers/bfm_awesome_uniphys_arxiv_2504_12540.md
+authors:
+  - "Yan Wu"
+  - "Korrawe Karunratanakul"
+  - "Zhengyi Luo"
+  - "Siyu Tang"
 ---
 
 # UniPhys
 
 **UniPhys** 收录于 [awesome-bfm-papers](https://github.com/friedrichyuan/awesome-bfm-papers) **第 40/41** 篇，归类为 **05 Hierarchical control**（2024 · arXiv）。
+
+> 署名核对（2027-01-02）：[arXiv:2504.12540v1 作者元数据](https://arxiv.org/abs/2504.12540v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

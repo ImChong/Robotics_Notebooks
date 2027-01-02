@@ -3,7 +3,7 @@ type: entity
 tags: [cassie, reinforcement-learning, biped, sim2real, pd-control, oregon-state, ubc]
 status: complete
 summary: "高保真 Cassie 模型上的 DRL 反馈控制：跟踪参考运动、扰动与延迟鲁棒性，为「PD 目标空间」提供早期清晰 MDP 表述。"
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "1803.05580"
 related:
   - ../queries/legged-humanoid-rl-pd-gain-setting.md
@@ -15,11 +15,19 @@ sources:
   - ../../sources/papers/rl_pd_action_interface_locomotion.md
   - ../../sources/papers/deeprl_locomotion_action_space_sca2017.md
 original: ../../sources/papers/rl_pd_action_interface_locomotion.md
+authors:
+  - "Zhaoming Xie"
+  - "Glen Berseth"
+  - "Patrick Clary"
+  - "Jonathan Hurst"
+  - "Michiel van de Panne"
 ---
 
 # Feedback Control For Cassie With Deep Reinforcement Learning
 
 **一句话定义**：在 **贴近硬件的 Cassie 仿真** 中，把 **反馈跟踪参考步态** 表述为 MDP，用深度 RL 学得 **关节级目标 + 底层跟踪（PD 语义）** 的策略，并系统测试 **延迟、盲不规则地形、骨盆扰动** 等鲁棒性。
+
+> 署名核对（2027-01-02）：[arXiv:1803.05580v2 作者元数据](https://arxiv.org/abs/1803.05580v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

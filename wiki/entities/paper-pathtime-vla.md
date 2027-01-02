@@ -3,7 +3,7 @@ type: entity
 project_id: pathtime-vla
 tags: [paper, vla, rl, post-training, manipulation, dagger, franka, zju]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.11771"
 summary: "PathTime-VLA：把 VLA 动作拆成“按进度索引的路径”与“正的时间剖面”，再分阶段后训练（示范+DAgger 先验 → Speed-DQN 选速度乘数 → Path-AWR 精修扩散路径头）；Franka 三任务 BC+DAgger 下 57/60→58/60 成功，成功试验用时缩短约 39–52%；无公开代码。"
 related:
@@ -20,11 +20,22 @@ sources:
   - ../../sources/papers/pathtime_vla_arxiv_2610_11771.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
 original: ../../sources/papers/health-next500-476-pathtime-vla.md
+authors:
+  - "Qing Huang"
+  - "Yifei Yang"
+  - "Ziqing Zou"
+  - "Anzhe Chen"
+  - "Zhenjie Zhu"
+  - "Yufei Wei"
+  - "Rong Xiong"
+  - "Yue Wang"
 ---
 
 # PathTime-VLA
 
 **PathTime-VLA**（*Path-Time Decoupling for Factorized Post-Training of Vision-Language-Action Policies*，arXiv:2610.11771，2026-10-08，浙江大学）把经典运动规划里的 **路径-时间参数化** 引进 VLA：动作块不再是固定间隔的时间序列，而是“进度索引的几何路径 + 为正的区间时间剖面”，使同一条路径可只改时间剖面以不同速度执行，并据此把后训练拆成路径学习与速度学习两条通道。
+
+> 署名核对（2027-01-02）：[arXiv:2610.11771v1 作者元数据](https://arxiv.org/abs/2610.11771v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

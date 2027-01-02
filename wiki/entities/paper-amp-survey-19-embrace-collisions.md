@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, whole-body-control, contact-rich, shadowing, sim2real, unitree-g1, tsinghua, shanghai-pil]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2502.01465"
 venue: "CoRL 2025"
 summary: "Embrace Collisions（arXiv:2502.01465，CoRL 2025）：关键帧基座系运动命令 + Transformer 编码 + 多 critic advantage mixing，G1 零样本部署坐、爬、地面翻滚与起身等全身多接触 shadowing。"
@@ -21,11 +21,16 @@ sources:
   - ../../sources/papers/humanoid_amp_survey_19_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md
 original: ../../sources/papers/embrace_collisions_arxiv_2502_01465.md
+authors:
+  - "Ziwen Zhuang"
+  - "Hang Zhao"
 ---
 
 # Embrace Collisions：可部署的接触无关人形 Shadowing
 
 **Embrace Collisions**（*Humanoid Shadowing for Deployable Contact-Agnostics Motions*，arXiv:2502.01465，**CoRL 2025**）收录于 [AMP 运动先验专题](https://mp.weixin.qq.com/s/YZsm3855iP3TNTTt1aou7w) **第 19/19** 篇——专题 **收束篇**。核心命题：人形不应被简化为 **双足移动操作台**；膝、髋、肘、躯干触地时，传统 **倾倒终止** 与 **速度命令** 全部失效——本文用 **基座系关键帧命令 + 稀疏目标奖励 + 多 critic mixing** 在简化碰撞体上学会 **拥抱随机接触** 的 shadowing。
+
+> 署名核对（2027-01-02）：[arXiv:2502.01465v1 作者元数据](https://arxiv.org/abs/2502.01465v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

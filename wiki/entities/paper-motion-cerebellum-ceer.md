@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, motion-cerebellum-survey, loco-manip-contact-survey, humanoid, loco-manipulation, whole-body-control, compliance, end-effector-root-interface, hierarchical-control, duke]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2605.19981"
 venue: "arXiv 2026"
 related:
@@ -16,11 +16,23 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 summary: "CEER（arXiv:2605.19981）提出 compliant end-effector-root 控制抽象：高层/中层只产生根部运动与末端位姿命令，低层统一 CEER policy 输出关节动作；仿真/真机报告 3.3 cm EE 跟踪精度、更低 jerk，以及房间级单物体任务最高 70% 成功率。"
 original: ../../sources/papers/motion_cerebellum_survey_47_ceer.md
+authors:
+  - "Xinyuan Luo"
+  - "Xingrui Chen"
+  - "Xunjian Yin"
+  - "Hongxuan Wu"
+  - "Boxi Xia"
+  - "Zhuoqun Chen"
+  - "Jinzhou Li"
+  - "Boyuan Chen"
+  - "Xianyi Cheng"
 ---
 
 # CEER
 
 **CEER**（*Compliant End-Effector and Root Control as a Unified Interface for Hierarchical Humanoid Loco-Manipulation*）把人形移动操作接口压缩为 **root motion commands + end-effector pose targets + compliance-aware low-level policy**，让 LLM skill manager、导航模块、操控模块和遥操作模块都能调用同一身体接口。
+
+> 署名核对（2027-01-02）：[arXiv:2605.19981v1 作者元数据](https://arxiv.org/abs/2605.19981v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

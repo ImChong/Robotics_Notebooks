@@ -9,7 +9,7 @@ tags:
   - rl
   - amazon
 status: complete
-updated: 2026-11-10
+updated: 2027-01-02
 arxiv: "2611.10410"
 related:
   - ../entities/simtoolreal.md
@@ -27,11 +27,20 @@ sources:
 original:
   - ../../sources/papers/simduoreal_arxiv_2611_10410.md
 summary: "SimDuoReal（arXiv:2611.10410）：用统一物体位姿目标奖励训练左/右单臂专家与交接专家，经转移态精修与 DAgger+RL 蒸馏为单一双手策略，真机四项任务 61/80 成功。"
+authors:
+  - "Qiyang Yan"
+  - "Yulin Liu"
+  - "Akash Sharma"
+  - "Haozhi Qi"
+  - "Guanya Shi"
+  - "C. Karen Liu"
 ---
 
 # SimDuoReal（arXiv:2611.10410）
 
 **SimDuoReal**（*SimDuoReal: Object-Centric Bimanual Policy for Emergent Dexterity*，[arXiv:2611.10410](https://arxiv.org/abs/2611.10410)，v1 2026-11-07）来自 Amazon FAR（合作机构 UCSD、University of Chicago、CMU、Stanford，见论文首页）。本页依据论文全文写成，核对范围见 [来源归档](../../sources/papers/simduoreal_arxiv_2611_10410.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2611.10410v1 作者元数据](https://arxiv.org/abs/2611.10410v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

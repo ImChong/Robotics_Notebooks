@@ -10,7 +10,7 @@ tags:
   - eth
   - unitree-g1
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.34674"
 related:
   - ../methods/motion-retargeting-gmr.md
@@ -29,11 +29,19 @@ sources:
   - ../../sources/papers/flashdexretarget_arxiv_2610_01849.md
 summary: "HOI-Retarget（arXiv:2609.34674，ETH RSL）：物体系接触目标 + 窗口 NLP 把人形 HOI 转为 G1/H2 参考；contact gap 0.5 cm vs OmniRetarget 18.3 cm、4.6× 更快；HF 发布 6,952 clips；GitHub BSD-3 已开源。"
 original: ../../sources/papers/hoi_retarget_arxiv_2609_34674.md
+authors:
+  - "Jihwan Shin"
+  - "Adrià López Escoriza"
+  - "Junzhe He"
+  - "Matthias Heyrman"
+  - "Marco Hutter"
 ---
 
 # HOI-Retarget（arXiv:2609.34674）
 
 **HOI-Retarget**（*Contact-Centric Retargeting for Human-Object Interaction*，苏黎世联邦理工学院机器人系统实验室 ETH RSL，[arXiv:2609.34674](https://arxiv.org/abs/2609.34674)，[项目页](https://shinben0327.github.io/hoi-retarget/)）把 **人类–物体交互（HOI）** 转成 **人形机器人可模仿的 kinematic 参考**，核心不是全局 pose 对齐，而是 **在物体坐标系里复现每一次标注接触的时空位置**。
+
+> 署名核对（2027-01-02）：[arXiv:2609.34674v1 作者元数据](https://arxiv.org/abs/2609.34674v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

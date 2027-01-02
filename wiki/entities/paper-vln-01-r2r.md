@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, anu, adelaide]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "1711.07280"
 summary: "提出 R2R 数据集、Matterport3D 导航图仿真与 VLN 评测基准，将任务形式化为「全景序列 + 语言指令 → 逐步动作」。"
 related:
@@ -15,11 +15,23 @@ sources:
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
   - ../../sources/papers/vln_10_papers_catalog.md
 original: ../../sources/papers/vln_survey_01_r2r.md
+authors:
+  - "Peter Anderson"
+  - "Qi Wu"
+  - "Damien Teney"
+  - "Jake Bruce"
+  - "Mark Johnson"
+  - "Niko Sünderhauf"
+  - "Ian Reid"
+  - "Stephen Gould"
+  - "Anton van den Hengel"
 ---
 
 # R2R
 
 **R2R** 收录于 [深蓝具身智能 · VLN 10 项代表性研究](https://mp.weixin.qq.com/s/2_dYaN6IeWn_vvS_jmGqRQ) **第 01/10** 篇，归类为 **01 数据集与仿真平台**。
+
+> 署名核对（2027-01-02）：[arXiv:1711.07280v3 作者元数据](https://arxiv.org/abs/1711.07280v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

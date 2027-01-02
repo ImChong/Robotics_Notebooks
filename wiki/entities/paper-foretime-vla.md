@@ -13,7 +13,7 @@ tags:
   - hit
   - deep-robotics
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2608.20735"
 related:
   - ./paper-pi05-open-world-vla.md
@@ -28,11 +28,21 @@ sources:
 summary: "ForeTime-VLA（arXiv:2608.20735，清华/上海 AI Lab/哈工大/云深处）：从冻结 Fast-WAM 教师蒸馏 64-D 未来感知码到因果 π₀.₅；4 future token + phase token 条件 VLM；传送带真机 44/90 vs π₀.₅ 23/90；截至入库日未列官方代码。"
 original:
   - ../../sources/papers/foretime_vla_arxiv_2608_20735.md
+authors:
+  - "Siyuan Ma"
+  - "Yutian Zhang"
+  - "Boshi Zhang"
+  - "Qinglian Wu"
+  - "Jiaqi Zhai"
+  - "Dong Wei"
+  - "Xiaojin Huang"
 ---
 
 # ForeTime-VLA：世界模型未来 Token 蒸馏
 
 **ForeTime-VLA**（*Causal Future-Token Distillation from a World Action Model for Conveyor-Belt Manipulation*，[arXiv:2608.20735](https://arxiv.org/abs/2608.20735)）由 **清华大学**、**上海人工智能实验室**、**哈尔滨工业大学** 与 **云深处科技（DEEP Robotics）** 提出：在 **π₀.₅** 上蒸馏 **Fast-WAM 系教师** 的 **64-D action-equivalent 未来表征**，推理时仅用 **八帧因果历史** 预测未来/阶段/过渡时间，**无需 WAM 或未来帧前向**。
+
+> 署名核对（2027-01-02）：[arXiv:2608.20735v2 作者元数据](https://arxiv.org/abs/2608.20735v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

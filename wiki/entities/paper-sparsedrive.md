@@ -8,7 +8,7 @@ tags:
   - bev
   - horizon-robotics
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 venue: "arXiv 2024"
 arxiv: "2405.19620"
 code: https://github.com/swc-17/SparseDrive
@@ -27,6 +27,13 @@ sources:
   - ../../sources/papers/e2e_ad_sparsedrive.md
   - ../../sources/repos/sparsedrive.md
 summary: "SparseDrive（arXiv:2405.19620，arXiv 2024）：把动态参与者与静态车道全部表示为稀疏实例，前向过程不再构建稠密 BEV 特征图，降低延迟并聚焦关键交互。 开源：已开源。"
+authors:
+  - "Wenchao Sun"
+  - "Xuewu Lin"
+  - "Yining Shi"
+  - "Chuang Zhang"
+  - "Haoran Wu"
+  - "Sifa Zheng"
 ---
 
 # SparseDrive（SparseDrive: End-to-End Autonomous Driving via Sparse Scene Representation · arXiv:2405.19620）
@@ -34,6 +41,8 @@ summary: "SparseDrive（arXiv:2405.19620，arXiv 2024）：把动态参与者与
 **SparseDrive**（*SparseDrive: End-to-End Autonomous Driving via Sparse Scene Representation*，[2405.19620](https://arxiv.org/abs/2405.19620)，arXiv 2024）由 **地平线（Horizon Robotics）等** 提出，收录于深蓝AI《端到端自动驾驶：十大前沿算法盘点》**稀疏中心** 线索代表作。
 
 
+
+> 署名核对（2027-01-02）：[arXiv:2405.19620v2 作者元数据](https://arxiv.org/abs/2405.19620v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -11,7 +11,7 @@ tags:
   - columbia
   - nvidia
 status: complete
-updated: 2026-10-20
+updated: 2027-01-02
 arxiv: "2609.19142"
 venue: "NeurIPS 2026"
 code: https://github.com/Duisterhof/pointzero
@@ -31,11 +31,22 @@ sources:
   - ../../sources/sites/pointzero.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md
 summary: "PointZero（arXiv:2609.19142，CMU/Columbia/NVIDIA）：以 RGB-D + 稀疏 3D 点轨迹补全预训练可迁移 3D 动力学；290 万合成帧 + 真机评测集；后训练在 PGND 与 7 任务 IL 上全面优于 DP3 等同架构 Scratch 基线。"
+authors:
+  - "Bardienus P. Duisterhof"
+  - "Kaifeng Zhang"
+  - "Adam Hung"
+  - "Bowen Wen"
+  - "Stan Birchfield"
+  - "Yunzhu Li"
+  - "Deva Ramanan"
+  - "Jeffrey Ichnowski"
 ---
 
 # PointZero（arXiv:2609.19142）
 
 **PointZero**（*PointZero: 3D Point Track Completion for Learning Transferable 3D Dynamics*，[arXiv:2609.19142](https://arxiv.org/abs/2609.19142)，[项目页](https://pointzero-wm.github.io/)，[GitHub](https://github.com/Duisterhof/pointzero)）由 **CMU / Columbia / NVIDIA** 联合提出：把 **3D 点轨迹补全** 当作 **无需机器人动作标签** 的预训练目标，从 RGB-D 与稀疏轨迹预测全场景未来 3D tracks，再微调到 **动作条件动力学** 与 **模仿学习**。本页基于 [项目页直 ingest](../../sources/sites/pointzero.md)（2026-09-21）补全；初稿来自 [具身智能小站 11 篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.19142v3 作者元数据](https://arxiv.org/abs/2609.19142v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

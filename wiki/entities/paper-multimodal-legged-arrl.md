@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, residual-learning, quadruped, bipedal, locomotion, td3, sac, cma-es, bayesian-optimization, shanghaitech, sim2real]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2202.12033"
 code: https://github.com/Chenaah/Cheetah-Trainer
 related:
@@ -19,9 +19,14 @@ sources:
   - ../../sources/sites/multimodal-chenaah-github-io.md
   - ../../sources/repos/cheetah-trainer.md
 summary: "Multi-Modal Legged Locomotion Framework with Automated Residual RL（ARRL，Yu & Rosendo，ShanghaiTech，RA-L/IROS 2022）：Mini Cheetah 加 3D 打印支撑结构实现四足↔双足切换；ARRL 用黑箱优化器（CMAES/TBPSA/BO）与 RL（TD3/SAC）同步训练基础 PD+步态控制器与残差策略，仿真最优 TD3+CMAES+Rose 步态约 4000 回报（纯 TD3 2580）；三仓开源。"
+authors:
+  - "Chen Yu"
+  - "Andre Rosendo"
 ---
 
 # Multi-Modal Legged Locomotion Framework with Automated Residual RL（ARRL，RA-L/IROS 2022）
+
+> 署名核对（2027-01-02）：[arXiv:2202.12033v1 作者元数据](https://arxiv.org/abs/2202.12033v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

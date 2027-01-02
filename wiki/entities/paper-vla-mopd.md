@@ -9,7 +9,7 @@ tags:
   - ustc
   - ace-robotics
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 project_id: vla-mopd
 arxiv: "2611.12286"
 code: https://github.com/yxuan1234/VLA-MOPD
@@ -32,11 +32,27 @@ related:
 sources:
   - ../../sources/papers/vla-mopd_arxiv_2611_12286.md
 summary: "VLA-MOPD（arXiv:2611.12286）：先冻结任务专家，再让共享的 flow-matching VLA 学生自己 rollout，由路由到的专家在每个 ODE 中间状态给出步均值目标做回归；LIBERO 75.4%→98.9%，RoboTwin 73.0%→89.3%，Piper 真机 70.0%→90.0%，需要先有专家。"
+authors:
+  - "Yongxuan Lv"
+  - "Zhen Fang"
+  - "Lichen Man"
+  - "Hao Li"
+  - "Pu Li"
+  - "Hengyi Wang"
+  - "Langfeng Cao"
+  - "Lin Chen"
+  - "Jie Huang"
+  - "Xiu Su"
+  - "Shan You"
+  - "Fei Wang"
+  - "Feng Zhao"
 ---
 
 # VLA-MOPD（arXiv:2611.12286）
 
 **VLA-MOPD**（*VLA-MOPD: On-Policy Distillation for Multi-Task VLA Policy Consolidation*，[arXiv:2611.12286](https://arxiv.org/abs/2611.12286)，v1 于 2026-11-09 发布）来自中国科学技术大学、ACE Robotics、中南大学。本页依据 v1 全文（含附录）撰写，逐条标注论文章节；作者自述与本页判断分开写。
+
+> 署名核对（2027-01-02）：[arXiv:2611.12286v1 作者元数据](https://arxiv.org/abs/2611.12286v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

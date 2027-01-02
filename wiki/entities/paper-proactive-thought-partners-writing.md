@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, human-ai-interaction, llm-agents, proactive-assistant, user-study, google-deepmind, cornell]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 original: ../../sources/papers/proactive_thought_partners_arxiv_2609_01588.md
 arxiv: "2609.01588"
 project_id: proactive-thought-partners-writing
@@ -14,11 +14,18 @@ sources:
   - ../../sources/blogs/waytoagi_feishu_top_ai_papers_2026-09-07-09-13.md
   - ../../sources/papers/proactive_thought_partners_arxiv_2609_01588.md
 summary: "Proactive Thought Partners（arXiv:2609.01588，Cornell/Google DeepMind）：Markdown 编辑器 + 可配置角色与触发器的 AI 伙伴，16 人一周日记研究；54 个伙伴中 79.63% 面向高层认知，1,100 次干预中 41.73% 被打开，Execute 接受率 84.43%。"
+authors:
+  - "Chao Zhang"
+  - "Abe Davis"
+  - "Chih-Wei Chen"
+  - "Chin-Chia Hsu"
 ---
 
 # Proactive Thought Partners：写作中的主动思考伙伴
 
 **Proactive Thought Partners**（*Designing Proactive Thought Partners for Writing*，[arXiv:2609.01588](https://arxiv.org/abs/2609.01588)）由 Cornell 与 Google DeepMind 作者完成：搭一个技术探针，让写作者预先配置 AI 伙伴的角色与主动程度，AI 自行选择发言时机，并用一周的日记研究看人怎么用。
+
+> 署名核对（2027-01-02）：[arXiv:2609.01588v2 作者元数据](https://arxiv.org/abs/2609.01588v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

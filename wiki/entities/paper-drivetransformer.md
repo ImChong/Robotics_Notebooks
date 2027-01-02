@@ -8,7 +8,7 @@ tags:
   - parallel
   - sjtu
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 venue: "ICLR 2025"
 arxiv: "2503.07656"
 code: https://github.com/Thinklab-SJTU/DriveTransformer
@@ -26,6 +26,11 @@ sources:
   - ../../sources/repos/drivetransformer.md
 summary: "DriveTransformer（arXiv:2503.07656，ICLR 2025）：检测/预测/建图/规划 Query 在同一 Transformer 块内并行交互，打破感知→预测→规划级联，提升扩展性与训练稳定性。 开源：已开源。"
 original: ../../sources/papers/inbound-next200-092-paper-drivetransformer.md
+authors:
+  - "Xiaosong Jia"
+  - "Junqi You"
+  - "Zhiyuan Zhang"
+  - "Junchi Yan"
 ---
 
 # DriveTransformer（DriveTransformer: Unified Transformer for Scalable End-to-End Autonomous Driving · arXiv:2503.07656）
@@ -33,6 +38,8 @@ original: ../../sources/papers/inbound-next200-092-paper-drivetransformer.md
 **DriveTransformer**（*DriveTransformer: Unified Transformer for Scalable End-to-End Autonomous Driving*，[2503.07656](https://arxiv.org/abs/2503.07656)，ICLR 2025）由 **上海交通大学（SJTU）Thinklab** 提出，收录于深蓝AI《端到端自动驾驶：十大前沿算法盘点》**任务并行 Transformer** 线索代表作。
 
 
+
+> 署名核对（2027-01-02）：[arXiv:2503.07656v2 作者元数据](https://arxiv.org/abs/2503.07656v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

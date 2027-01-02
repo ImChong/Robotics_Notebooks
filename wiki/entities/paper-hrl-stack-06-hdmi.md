@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, rl, motion-control, body-system-stack, loco-manipulation, loco-manip-161-survey, loco-manip-contact-survey, human-video, contact-data, robot-object-co-tracking, sim2real, unitree-g1, cmu]
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2509.16757"
 venue: "arXiv 2025"
 code: https://github.com/LeCAR-Lab/HDMI
@@ -37,11 +37,22 @@ original:
   - ../../sources/papers/humanoid_rl_stack_06_hdmi_learning_interactive_humanoid_whole_body_co.md
   - ../../sources/repos/hdmi.md
   - ../../sources/sites/hdmi-project.md
+authors:
+  - "Haoyang Weng"
+  - "Yitang Li"
+  - "Nikhil Sobanbabu"
+  - "Zihan Wang"
+  - "Zhengyi Luo"
+  - "Tairan He"
+  - "Deva Ramanan"
+  - "Guanya Shi"
 ---
 
 # HDMI
 
 **HDMI**（*HDMI: Learning Interactive Humanoid Whole-Body Control from Human Videos*，arXiv:[2509.16757](https://arxiv.org/abs/2509.16757)，[项目页](https://hdmi-humanoid.github.io)，[代码](https://github.com/LeCAR-Lab/HDMI)）是 CMU / LeCAR 团队提出的 **单目人类视频到人形 HOI 控制** 框架：把 unconstrained RGB 视频恢复为 **机器人 + 物体 + 接触点** 的结构化参考，再用 **robot-object co-tracking** 强化学习训练 Unitree G1 全身交互策略。
+
+> 署名核对（2027-01-02）：[arXiv:2509.16757v3 作者元数据](https://arxiv.org/abs/2509.16757v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

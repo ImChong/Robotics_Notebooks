@@ -9,7 +9,7 @@ tags:
   - evaluation
   - shanghai-ai-lab
 status: complete
-updated: 2026-10-17
+updated: 2027-01-02
 arxiv: "2610.22131"
 project: https://github.com/InternLM/Intern-Decision
 code: https://github.com/InternLM/Intern-Decision
@@ -23,11 +23,24 @@ sources:
   - ../../sources/repos/intern-decision.md
 original: ../../sources/papers/intern_decision_arxiv_2610_22131.md
 summary: "Intern-Decision 将有限候选决策编码进 JSON 字段，用 Qwen3.5 的掩码式自回归目标在一次前向中输出 choice、score、是非答案及概率；代码和评测工具开放，权重单独发布。"
+authors:
+  - "Tong Zhu"
+  - "Zhe Xu"
+  - "Zefeng He"
+  - "Yunkai Chai"
+  - "Xuyang Hu"
+  - "Dehong Zheng"
+  - "Yun Luo"
+  - "Yafu Li"
+  - "Qi Zhang"
+  - "Yu Cheng"
 ---
 
 # Intern-Decision：用一次前向计算输出结构化决策
 
 **Intern-Decision**（*Intern-Decision: Efficient Multimodal Decision Making with Autoregressive Masked Language Modeling*，[arXiv:2610.22131](https://arxiv.org/abs/2610.22131)，[官方代码与项目页](https://github.com/InternLM/Intern-Decision)）是上海人工智能实验室发布的一组多模态结构化决策模型。它将状态、可选图片和多个问题转成带候选概率的选择、评分或是非结果，而不是生成自由格式答案。
+
+> 署名核对（2027-01-02）：[arXiv:2610.22131v1 作者元数据](https://arxiv.org/abs/2610.22131v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

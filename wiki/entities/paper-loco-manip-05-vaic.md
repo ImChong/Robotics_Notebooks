@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-survey, humanoid, hkust-gz, xiaomi-robotics, hkust, tsinghua]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2606.09286"
 summary: "解耦命令（速度目标 [vx, vy, vyaw] + 0/1 交互阶段指示；物体状态不是命令，由 student 从深度图推断）+ 视觉，敏捷搬推拉滑板交互（依据 arXiv:2606.09286v1 §3.1、§3.3）。"
 original: ../../sources/papers/loco_manip_survey_05_vaic.md
@@ -17,11 +17,26 @@ related:
   - ../overview/motion-cerebellum-category-07-loco-manip-interface.md
   - ../overview/loco-manip-8-papers-technology-map.md
   - ../overview/loco-manip-category-03-command-controller.md
+authors:
+  - "Dongting Li"
+  - "Qianyang Wu"
+  - "Xingyu Chen"
+  - "Liang Li"
+  - "Yuhang Lin"
+  - "Sikai Wu"
+  - "Guoyao Zhang"
+  - "Mingliang Zhou"
+  - "Diyun Xiang"
+  - "Qiang Zhang"
+  - "Renjing Xu"
+  - "Jianzhu Ma"
 ---
 
 # VAIC
 
 **VAIC** 收录于 [具身智能研究室 · Loco-Manip 8 篇周报](https://mp.weixin.qq.com/s/Ez87ljBYmCyIpLKjMjEyaQ) **第 05/8** 篇，归类为 **03 命令空间与控制器**。
+
+> 署名核对（2027-01-02）：[arXiv:2606.09286v1 作者元数据](https://arxiv.org/abs/2606.09286v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

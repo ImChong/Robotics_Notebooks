@@ -14,7 +14,7 @@ tags:
   - baai
   - ruc
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.39754"
 code: https://github.com/hf618/ChunkTrust
 related:
@@ -35,11 +35,30 @@ sources:
   - ../../sources/sites/chunktrust-project.md
   - ../../sources/repos/chunktrust.md
 summary: "ChunkTrust（arXiv:2609.39754，清华等）：用 action-expert 去噪速度谱 + 执行历史边界连续性作证据，训练-free AHS 在线选 execution horizon；可选 QHA 学习 horizon 先验，冻结 base VLA；RoboTwin2.0 / RoboCasa / 真机 π0.5 一致增益，MIT 代码 + HF QHA 权重已开源。"
+authors:
+  - "Fanding Huang"
+  - "Jingyan Jiang"
+  - "Shifeng Bao"
+  - "Mingkang Pu"
+  - "Shiwei Li"
+  - "Jing Xu"
+  - "Shijia Xu"
+  - "Guanbo Huang"
+  - "Chenghao Gu"
+  - "Yuzhi Huang"
+  - "Chenxin Li"
+  - "Faisal Nadeem Khan"
+  - "Huan Yang"
+  - "Yan Wang"
+  - "Cheng Chi"
+  - "Zhi Wang"
 ---
 
 # ChunkTrust（arXiv:2609.39754）
 
 **ChunkTrust: Adapting Execution Horizons for Robot Policies with Action-Expert Evidence**（[arXiv:2609.39754](https://arxiv.org/abs/2609.39754)，[项目页](https://hf618.github.io/ChunkTrust.github.io/)）由 **清华大学**、**北京智源人工智能研究院（BAAI）**、**中国人民大学** 等联合提出：把 **execution horizon** 从固定超参变为 **由 action-expert 内部证据推断的隐变量**，在 **不改 base policy 权重** 的前提下自适应「何时再观测」。
+
+> 署名核对（2027-01-02）：[arXiv:2609.39754v2 作者元数据](https://arxiv.org/abs/2609.39754v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

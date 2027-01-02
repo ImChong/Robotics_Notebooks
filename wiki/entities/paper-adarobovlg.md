@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, grasp, vision-language-grasp, cross-hand, hust, keenon, bigai, pku, bytedance]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.04096"
 related:
   - ../tasks/manipulation.md
@@ -18,11 +18,28 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-09-04.md
 summary: "AdaRoboVLG（arXiv:2609.04096，HUST/KEENON/BIGAI/PKU）：物理抓取生成与任务语义解耦；基策略用运动学映射 + force-closure 做跨手型候选，基础模型先验按需组合；代码待发布。"
 original: ../../sources/papers/inbound-next200-087-paper-adarobovlg.md
+authors:
+  - "Sixu Yan"
+  - "Shikang Wang"
+  - "Binhua Huang"
+  - "Xuanlai Tang"
+  - "Guohua Fan"
+  - "Fan Huang"
+  - "Haoxuan Li"
+  - "Yongkang Li"
+  - "Yuhan Li"
+  - "Bencheng Liao"
+  - "Zeyu Zhang"
+  - "Wenyu Liu"
+  - "Hangxin Liu"
+  - "Xinggang Wang"
 ---
 
 # AdaRoboVLG：可组合先验的自适应视觉语言抓取
 
 **AdaRoboVLG**（*Adaptive Vision-Language Grasping via Composable Foundation Priors and Generalizable Grasp Synthesis*，[arXiv:2609.04096](https://arxiv.org/abs/2609.04096)，[项目页](https://adarobovlg.github.io/)）由 **华中科技大学（HUST）**、**擎朗智能（KEENON）**、**北京通用人工智能研究院（BIGAI）**、**北京大学**、**字节跳动** 等提出：面向视觉语言抓取（VLG），在不同机器人手之间生成可泛化抓取。它不把基础模型与端到端抓取策略紧耦合，而是先学一个高效基策略——用 **显式运动学映射** 与 **force-closure 稳定性估计** 生成并评估物理可行候选——再把空间、认知、时间等任务理解交给可组合的基础模型模块。
+
+> 署名核对（2027-01-02）：[arXiv:2609.04096v2 作者元数据](https://arxiv.org/abs/2609.04096v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, berkeley, cmu]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2506.13751"
 venue: "2025 · arXiv"
 summary: "视觉-语言指令压成适合全身的 latent；语义到身体接口。"
@@ -17,6 +17,18 @@ sources:
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
 original: ../../sources/papers/bfm_awesome_leverb_arxiv_2506_13751.md
+authors:
+  - "Haoru Xue"
+  - "Xiaoyu Huang"
+  - "Dantong Niu"
+  - "Qiayuan Liao"
+  - "Thomas Kragerud"
+  - "Jan Tommy Gravdahl"
+  - "Xue Bin Peng"
+  - "Guanya Shi"
+  - "Trevor Darrell"
+  - "Koushil Sreenath"
+  - "Shankar Sastry"
 ---
 
 # LeVerb
@@ -24,6 +36,8 @@ original: ../../sources/papers/bfm_awesome_leverb_arxiv_2506_13751.md
 **LeVerb** 收录于 [awesome-bfm-papers](https://github.com/friedrichyuan/awesome-bfm-papers) **第 36/41** 篇，归类为 **05 Hierarchical control**（2025 · arXiv）。
 
 > **方法背景：** [vla](../methods/vla.md) — 通用方法页（非本文专属深读）；本文机制与实验以原文为准，本页保留 survey 坐标与交叉引用。
+
+> 署名核对（2027-01-02）：[arXiv:2506.13751v3 作者元数据](https://arxiv.org/abs/2506.13751v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

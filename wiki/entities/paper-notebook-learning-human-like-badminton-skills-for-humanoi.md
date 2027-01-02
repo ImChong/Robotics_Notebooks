@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, humanoid-paper-notebooks, amp, motion-prior, badminton, sim2real, dagger, goal-conditioned-rl, hku]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2602.08370"
 summary: "LHBS（arXiv:2602.08370）：Imitation-to-Interaction 四阶段渐进 RL——MoCap 教师 → DAgger 目标蒸馏 → AMP 稳定 → 羽毛球物理交互与流形扩展；EngineAI PM01 零样本真机正/反手挑球。"
 original: ../../sources/papers/lhbs_learning_human_like_badminton_skills_arxiv_2602_08370.md
@@ -20,11 +20,29 @@ related:
   - ./paper-notebook-humanoid-whole-body-badminton-via-multi-stage-re.md
   - ./paper-humanoid-badminton-dynamic-racket-skills.md
   - ./paper-coordinated-badminton-skills-anymal.md
+authors:
+  - "Yeke Chen"
+  - "Shihao Dong"
+  - "Xiaoyu Ji"
+  - "Jingkai Sun"
+  - "Zeren Luo"
+  - "Liu Zhao"
+  - "Jiahui Zhang"
+  - "Wanyue Li"
+  - "Ji Ma"
+  - "Bowen Xu"
+  - "Yimin Han"
+  - "Xuanyi Li"
+  - "Yudong Zhao"
+  - "Liyun Li"
+  - "Peng Lu"
 ---
 
 # LHBS：人形拟人羽毛球技能学习
 
 **LHBS**（*Learning Human-Like Badminton Skills for Humanoid Robots*，arXiv:2602.08370）由香港大学与 EngineAI 提出，收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：04_Loco-Manipulation_and_WBC）。核心命题：把人形从 **运动模仿者（mimic）** 渐进培养成 **能击球的 striker**，在保持拟人风格的同时完成 **时序关键、物理一致的羽毛球拦截**。
+
+> 署名核对（2027-01-02）：[arXiv:2602.08370v2 作者元数据](https://arxiv.org/abs/2602.08370v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -15,7 +15,7 @@ tags:
   - pku
   - sensetime
 status: complete
-updated: 2026-11-19
+updated: 2027-01-02
 project_id: dita
 project: https://robodita.github.io/
 arxiv: "2503.19757"
@@ -41,11 +41,25 @@ original:
   - ../../sources/papers/dita_arxiv_2410_15959.md
   - ../../sources/repos/robodita_dita.md
 summary: "Dita（arXiv:2503.19757v2，前序 arXiv:2410.15959v6）：334M/221M 可训参数的 LLaMA2 风格 in-context 扩散 Transformer VLA；以单第三视角 DINOv2 + FiLM Q-Former + CLIP 直接对连续动作块去噪，在 SimplerEnv/LIBERO/CALVIN/ManiSkill2 及 Franka 10-shot 表现优异；RoboDita/Dita 已开源。"
+authors:
+  - "Zhi Hou"
+  - "Tianyi Zhang"
+  - "Yuwen Xiong"
+  - "Haonan Duan"
+  - "Hengjun Pu"
+  - "Ronglei Tong"
+  - "Chengyang Zhao"
+  - "Xizhou Zhu"
+  - "Yu Qiao"
+  - "Jifeng Dai"
+  - "Yuntao Chen"
 ---
 
 # Dita：可扩展的扩散 Transformer 通才 VLA
 
 **Dita**（*Dita: Scaling Diffusion Transformer for Generalist Vision-Language-Action Policy*，[arXiv:2503.19757](https://arxiv.org/abs/2503.19757)，[项目页](https://robodita.github.io/)，[代码](https://github.com/RoboDita/Dita)）由 **侯智、张天怡、熊雨文、蒲恒俊、赵成阳** 等提出（上海人工智能实验室、浙江大学、清华大学、香港中文大学 MMLab、北京大学、商汤科技、中科院 HKISI 等；Yuntao Chen 通讯）。该工作由早期预印本 [*Diffusion Transformer Policy*](https://arxiv.org/abs/2410.15959)（`arXiv:2410.15959v6`）演进而来，核心思路是将 VLA 的动作生成从“离散动作词元”或“单特征向量 + 小 MLP 扩散头”升级为**整座因果 Transformer 在动作块空间上的 in-context 扩散去噪**。
+
+> 署名核对（2027-01-02）：[arXiv:2503.19757v2 作者元数据](https://arxiv.org/abs/2503.19757v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

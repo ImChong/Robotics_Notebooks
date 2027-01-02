@@ -11,7 +11,7 @@ tags:
   - baai
   - casia
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2608.14284"
 code: https://github.com/YuyangLiu2003/PRM-as-a-Judge
 original:
@@ -31,11 +31,39 @@ sources:
   - ../../sources/sites/prm-as-a-judge-github-io.md
   - ../../sources/repos/prm-as-a-judge.md
 summary: "PRM-as-a-Judge 1.5（arXiv:2608.14284，BAAI / CASIA）：用 PRM 把 rollout 视频打成进度曲线，再以 OPD（含 FNS/DRR/SQS）做过程评测；RoboDojo 上打乱 SR 排名；RoboPulse++ 测评测器；工具仓已开源。"
+authors:
+  - "Yuyang Liu"
+  - "Yanqing Shen"
+  - "Ruike Chen"
+  - "Jifan Zhao"
+  - "Yuxuan Tian"
+  - "Yichi Zhang"
+  - "Tianfeng Long"
+  - "Zixuan Yin"
+  - "Yipu Wang"
+  - "Ziheng Qin"
+  - "Wenxing Tan"
+  - "Yang Shi"
+  - "Mingyu Cao"
+  - "Runze Xiao"
+  - "Ziqi Wang"
+  - "Zhixin Yin"
+  - "Shiwei Chu"
+  - "Yi-Fan Zhang"
+  - "Yao Mu"
+  - "Yuheng Ji"
+  - "Yihao Wang"
+  - "Jun Yan"
+  - "Zhongyuan Wang"
+  - "Pengwei Wang"
+  - "Xiaolong Zheng"
 ---
 
 # PRM-as-a-Judge：机器人执行过程评测
 
 **PRM-as-a-Judge 1.5**（*A Toolkit for Robot Process Assessment*，[arXiv:2608.14284](https://arxiv.org/abs/2608.14284)，[项目页](https://prm-as-a-judge.github.io/)，[代码](https://github.com/YuyangLiu2003/PRM-as-a-Judge)）由 **北京智源人工智能研究院（BAAI）** / **中国科学院自动化研究所（CASIA）** 提出：不改被评策略，只消费其 rollout 视频，经过程奖励模型（PRM）得到进度曲线，再输出 Outcome–Process–Diagnosis（OPD）指标与交互报告。1.0 见 [arXiv:2603.21669](https://arxiv.org/abs/2603.21669)。
+
+> 署名核对（2027-01-02）：[arXiv:2608.14284v1 作者元数据](https://arxiv.org/abs/2608.14284v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

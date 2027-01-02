@@ -12,7 +12,7 @@ tags:
   - mit-acl
   - mit
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2511.10822"
 venue: IEEE RA-L 2026
 code: https://github.com/mit-acl/mighty
@@ -31,11 +31,18 @@ sources:
 original:
   - ../../sources/papers/mighty_arxiv_2511_10822.md
 summary: "MIGHTY（arXiv:2511.10822 · RA-L 2026）：MIT ACL 的五次 Hermite 样条软约束 UAV 规划器——单次 NLP 联合优化 knot 位姿/速度/加速度与段时长；相对 EGO-Planner/MINCO 仿真计算 −9.3%、飞行 −13.1%；真机 clutter 最高 6.7 m/s；ROS 2 Humble 开源。"
+authors:
+  - "Kota Kondo"
+  - "Yuwei Wu"
+  - "Vijay Kumar"
+  - "Jonathan P. How"
 ---
 
 # MIGHTY（Hermite 样条高效 UAV 轨迹规划）
 
 **MIGHTY**（*Hermite Spline-based Efficient Trajectory Planning*，arXiv:2511.10822，[IEEE RA-L 2026](https://arxiv.org/abs/2511.10822)，[代码](https://github.com/mit-acl/mighty)，[视频](https://youtu.be/Pvb-VPUdLvg)）是 MIT ACL 提出的 **软约束四旋翼轨迹规划器**：用 **五次 Hermite 样条** 显式参数化各 knot 的 **位置、速度、加速度** 与 **段时长**，在 **一次非线性优化** 中完成 **联合时空** 搜索，并借 Bézier 基实现高效代价评估与闭式梯度。
+
+> 署名核对（2027-01-02）：[arXiv:2511.10822v4 作者元数据](https://arxiv.org/abs/2511.10822v4)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

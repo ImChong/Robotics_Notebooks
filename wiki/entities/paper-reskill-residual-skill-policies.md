@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, residual-learning, skill-learning, hierarchical-rl, vae, normalizing-flows, manipulation, mujoco, qut, csiro]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2211.02231"
 code: https://github.com/krishanrana/reskill
 related:
@@ -18,11 +18,19 @@ sources:
   - ../../sources/sites/reskill-github-io.md
   - ../../sources/repos/reskill.md
 summary: "Residual Skill Policies（ReSkill，Rana et al.，QUT/CSIRO Data61，CoRL 2022）：高层 RL 在 normalizing-flows 状态条件技能空间中采样技能，低层残差策略在原子动作空间细修技能输出；四个带未见变体的 Fetch 操作任务上样本效率与最终性能超 SPiRL/PaRRot/BC+FT/SAC/PPO/HAC 全部基线；官方 PyTorch 实现 MIT 开源。"
+authors:
+  - "Krishan Rana"
+  - "Ming Xu"
+  - "Brendan Tidd"
+  - "Michael Milford"
+  - "Niko Sünderhauf"
 ---
 
 # Residual Skill Policies（ReSkill，CoRL 2022）
 
 **Residual Skill Policies: Learning an Adaptable Skill-based Action Space for Reinforcement Learning for Robotics**（Krishan Rana, Ming Xu, Brendan Tidd, Michael Milford, Niko Sünderhauf；QUT Centre for Robotics / CSIRO Data61，CoRL 2022，[arXiv:2211.02231](https://arxiv.org/abs/2211.02231)，[项目页](https://krishanrana.github.io/reskill/)，[代码](https://github.com/krishanrana/reskill)）把 Residual 思想搬进**技能空间**：高层策略在状态条件技能先验引导下采样技能 latent，技能解码器产生基础动作，**低层残差策略**在原子动作层做细粒度修正，使从普通脚本控制器提取的技能能适配**训练中没见过**的任务变体（障碍、物体变化、摩擦变化）。
+
+> 署名核对（2027-01-02）：[arXiv:2211.02231v1 作者元数据](https://arxiv.org/abs/2211.02231v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

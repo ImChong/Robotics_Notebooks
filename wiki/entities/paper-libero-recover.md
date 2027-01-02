@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, benchmark, failure-recovery, libero, vla, dut]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.05178"
 code: "https://github.com/liulin815/LIBERO-Recovery"
 summary: "LIBERO-Recover（arXiv:2609.05178，DUT）：2178 真实执行失败恢复场景（L1–L4），3184 人类恢复 demo；六 SOTA 模型 RSR 普遍跌 50%+，标准 LIBERO 排名不能预测恢复力；GitHub 评测栈 + ModelScope 数据已开源。"
@@ -19,11 +19,24 @@ related:
   - ./paper-minerva-libero.md
   - ./paper-failbench.md
   - ./paper-sa-2510-00406-vla-rft-vision-language-action-reinforcement-fin.md
+authors:
+  - "Lin Liu"
+  - "Zhicheng Bao"
+  - "Lu Zhang"
+  - "Ziying Song"
+  - "Wu Yang"
+  - "Yuzheng Zhuang"
+  - "Shuai Tao"
+  - "Wulong Liu"
+  - "Caiyan Jia"
+  - "Huchuan Lu"
 ---
 
 # LIBERO-Recover：机器人失败恢复基准
 
 **LIBERO-Recover**（*Beyond Task Success Towards Failure Recovery in Robotic Manipulation Models*，[arXiv:2609.05178](https://arxiv.org/abs/2609.05178)，[项目页](https://liulin815.github.io/LIBERO-Recovery/)）由 **大连理工大学（DUT）** 等提出：VLA/WAM 在标准 LIBERO 上接近 **100%**，但理想初态下的成功 **不能** 代表真机鲁棒性——抓取失败、碰撞、物体意外位移等 **执行期失败** 普遍未测。LIBERO-Recover 从 **SOTA 具身模型真实执行** 收集失败，经 VLM 定位与表征，构造 **2178** 恢复场景（**L1–L4** 四级难度），并提供 **3184** 条人类恢复 demo（**625731** 帧 @20Hz）。评测问 **「失败后能否恢复并完成原任务？」** 而非 **「能否一次成功？」**
+
+> 署名核对（2027-01-02）：[arXiv:2609.05178v4 作者元数据](https://arxiv.org/abs/2609.05178v4)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

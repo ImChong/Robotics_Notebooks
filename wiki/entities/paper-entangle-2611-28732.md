@@ -3,7 +3,7 @@ type: entity
 project_id: entangle-2611-28732
 tags: [paper, wam, flow-matching, tsinghua, shengshu]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.28732"
 project: "https://entangle-robotics.github.io/"
 summary: "Entangle 从时间对齐的人类视频和机器人轨迹学习示范跟随，在不进行任务专属微调下联合预测未来视觉与动作；Astribot S1 六项未见任务均分 83.5/100。"
@@ -15,9 +15,22 @@ related:
   - ../methods/action-chunking.md
   - ../methods/diffusion-policy.md
   - ../tasks/manipulation.md
+authors:
+  - "Chendong Xiang"
+  - "Chengwen Zhang"
+  - "Ruowen Zhao"
+  - "Zeyuan Wang"
+  - "Shuhe Huang"
+  - "Rongxu Cui"
+  - "Min Zhao"
+  - "Fan Bao"
+  - "Hengkai Tan"
+  - "Jun Zhu"
 ---
 
 # Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts / 面向未见任务和情境的人类视频提示世界动作模型
+
+> 署名核对（2027-01-02）：[arXiv:2611.28732v3 作者元数据](https://arxiv.org/abs/2611.28732v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

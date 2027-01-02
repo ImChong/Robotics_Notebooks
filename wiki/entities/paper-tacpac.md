@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-action-model, tactile, contact-rich-manipulation, online-correction, fudan, shanghai-innovation-institute]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.05266"
 code: https://github.com/LogosRoboticsGroup/TacPAC
 related:
@@ -19,11 +19,19 @@ sources:
   - ../../sources/papers/tacpac_arxiv_2609_05266.md
   - ../../sources/repos/logos-robotics-tacpac.md
 summary: "TacPAC（arXiv:2609.05266，复旦/SII）：WAM 规划后缓存预期触觉+动作 KV，执行期触觉专家对照缓存修正未执行后缀；五任务真机 22%→64%，修正 30.4 ms（20.7× 快于重生成）；代码 MIT 已开源，权重/数据待发布。"
+authors:
+  - "Zipei Ma"
+  - "Xiaofei Wei"
+  - "Junzhe Jiang"
+  - "Shunlin Lu"
+  - "Li Zhang"
 ---
 
 # TacPAC：触觉预测驱动的 WAM 实时动作修正
 
 **TacPAC**（*Tactile Prediction and Real-Time Action Correction in World-Action Models for Contact-Rich Manipulation*，[arXiv:2609.05266](https://arxiv.org/abs/2609.05266)，[代码](https://github.com/LogosRoboticsGroup/TacPAC)）由 **复旦大学数据科学学院**、**上海创智学院（SII）** 与 **NeoteAI** 提出：世界–动作模型能预测 action chunk 预期的接触，但预测在执行前固定、触觉在执行中到达——单纯把未来触觉当额外视角只能拿到约 **1/3** 可达增益。TacPAC 把 **预期接触 + 计划表征** 缓存为可复用 layer-wise KV，触觉专家逐帧对照缓存，只改 **尚未执行** 的后缀；单次修正 **30.4 ms（32.9 Hz）**，比整 chunk 重生成 **20.7×** 更快。Flexiv Rizon 4 上五类接触丰富任务平均成功率 **22% → 64%**。
+
+> 署名核对（2027-01-02）：[arXiv:2609.05266v1 作者元数据](https://arxiv.org/abs/2609.05266v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

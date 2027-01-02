@@ -16,7 +16,7 @@ tags:
   - roblox
   - clemson
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2509.22442"
 venue: "ACM TOG / SIGGRAPH Asia 2025"
 code: "https://github.com/xupei0610/basketball"
@@ -36,11 +36,22 @@ related:
   - ./paper-notebook-skillmimic-learning-basketball-interaction-skill.md
   - ./paper-notebook-composite-motion-learning-with-task-control.md
   - ./paper-notebook-adaptnet-policy-adaptation-for-physics-based-cha.md
+authors:
+  - "Pei Xu"
+  - "Zhen Wu"
+  - "Ruocheng Wang"
+  - "Vishnu Sarukkai"
+  - "Kayvon Fatahalian"
+  - "Ioannis Karamouzas"
+  - "Victor Zordan"
+  - "C. Karen Liu"
 ---
 
 # Learning to Ball（Composing Policies for Long-Horizon Basketball Moves）
 
 **Learning to Ball**（arXiv:[2509.22442](https://arxiv.org/abs/2509.22442)，**ACM TOG / SIGGRAPH Asia 2025**；[项目页](https://pei-xu.github.io/basketball)，[代码](https://github.com/xupei0610/basketball)）提出面向多阶段长程任务的 **策略组合框架**：先独立训好目标明确的子技能，再为状态不相容的阶段训练 **中间策略**，并用 **高层 soft router** 按实时指令软性加权切换。本页编译自 arXiv、项目页与官方仓；姊妹仓库深读笔记见 [参考来源](#参考来源)。
+
+> 署名核对（2027-01-02）：[arXiv:2509.22442v1 作者元数据](https://arxiv.org/abs/2509.22442v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

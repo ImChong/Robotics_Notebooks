@@ -9,7 +9,7 @@ tags:
   - contact-rich
   - unc
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2607.03529"
 related:
   - ../overview/wm-action-consequence-category-02-contact-modeling.md
@@ -24,11 +24,20 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md
 summary: "Current as Touch（arXiv:2607.03529）：从电机电流与关节状态预测柔顺参考位置 CRP，标准 PD 位置控制间接产生合适抓取力；Dex3/LEAP 多手体验，覆盖纸杯、擦拭、薄片、动态负载，无需外置触觉/力传感器。"
 original: ../../sources/papers/current_as_touch_arxiv_2607_03529.md
+authors:
+  - "Chenyang Ma"
+  - "Yunchao Yao"
+  - "Zhenyu Wei"
+  - "Ruogu Li"
+  - "Daniel Szafir"
+  - "Mingyu Ding"
 ---
 
 # Current as Touch（Proprioceptive Contact Feedback · arXiv:2607.03529）
 
 **Current as Touch**（*Current as Touch: Proprioceptive Contact Feedback for Compliant Dexterous Manipulation*，[arXiv:2607.03529](https://arxiv.org/abs/2607.03529)，UNC Chapel Hill，[cat.chenyangma.com](https://cat.chenyangma.com/)）提出 **本体驱动柔顺操纵**：从 **电机电流 + 关节状态** 学习接触感知 cue，预测 **柔顺参考关节位置（CRP）** 作为 PD 控制器目标——通过 **位置误差间接产生合适交互力**，无需外置触觉/力传感器或力矩控制接口。
+
+> 署名核对（2027-01-02）：[arXiv:2607.03529v1 作者元数据](https://arxiv.org/abs/2607.03529v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

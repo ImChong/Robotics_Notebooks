@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, berkeley]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2102.09430"
 venue: "2021 · ICML"
 code: https://github.com/younggyoseo/RE3
@@ -17,6 +17,13 @@ sources:
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
 original: ../../sources/papers/bfm_awesome_re3_icml_2020.md
+authors:
+  - "Younggyo Seo"
+  - "Lili Chen"
+  - "Jinwoo Shin"
+  - "Honglak Lee"
+  - "Pieter Abbeel"
+  - "Kimin Lee"
 ---
 
 # State Entropy Maximization with Random Encoders for Efficient Exploration
@@ -24,6 +31,8 @@ original: ../../sources/papers/bfm_awesome_re3_icml_2020.md
 **State Entropy Maximization with Random Encoders for Efficient Exploration** 收录于 [awesome-bfm-papers](https://github.com/friedrichyuan/awesome-bfm-papers) **第 28/41** 篇，归类为 **03 Intrinsic reward 预训练**（论文 ICML 2021；awesome-bfm 清单标注 2020）。
 
 > **方法背景：** [reinforcement-learning](../methods/reinforcement-learning.md) — 通用方法页（非本文专属深读）；本文机制与实验以原文为准，本页保留 survey 坐标与交叉引用。
+
+> 署名核对（2027-01-02）：[arXiv:2102.09430v4 作者元数据](https://arxiv.org/abs/2102.09430v4)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

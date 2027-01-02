@@ -5,7 +5,7 @@ arxiv: "2606.29059"
 code: https://github.com/facebookresearch/Flow-World-Models
 tags: [paper, world-models, dinov3, flow-matching, meta]
 status: complete
-updated: 2026-11-08
+updated: 2027-01-02
 summary: "FlowWM：直接在冻结 DINOv3 的视觉特征空间用条件流匹配建模多模态随机未来；与机器人动作策略须区分。"
 original:
   - ../../sources/papers/flowwm-feature-space-stochastic-wm_arxiv_2606_29059.md
@@ -16,9 +16,16 @@ related:
   - paper-rcl-2508-10104-dinov3.md
   - ../methods/generative-world-models.md
   - paper-jepa-wms-physical-planning.md
+authors:
+  - "Francois Porcher"
+  - "Nicolas Carion"
+  - "Karteek Alahari"
+  - "Shizhe Chen"
 ---
 
 # FlowWM — Flow Matching in Feature Space for Stochastic World Modeling / 特征空间流匹配随机世界模型
+
+> 署名核对（2027-01-02）：[arXiv:2606.29059v2 作者元数据](https://arxiv.org/abs/2606.29059v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

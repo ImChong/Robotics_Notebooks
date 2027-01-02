@@ -9,7 +9,7 @@ tags:
   - unitree-g1
   - eth
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.00677"
 related:
   - ./unitree-g1.md
@@ -25,6 +25,13 @@ sources:
   - ../../sources/sites/adapt-project.md
 summary: "ADAPT（arXiv:2609.00677，ETH）：端到端文本条件扩散技能先验 + 下肢残差 RL + 噪声转向；G1 50 Hz 在线换 prompt，仿真成功率 0.984；项目页未列代码。勿与网球 AdaPT（2608.20087）混淆。"
 original: ../../sources/papers/adapt_arxiv_2609_00677.md
+authors:
+  - "Yan Wu"
+  - "Chenhao Li"
+  - "Kaifeng Zhao"
+  - "Gen Li"
+  - "Marco Hutter"
+  - "Siyu Tang"
 ---
 
 # ADAPT：端到端文本驱动人形控制
@@ -32,6 +39,8 @@ original: ../../sources/papers/adapt_arxiv_2609_00677.md
 **ADAPT**（*Agile Diffusion Action Priors for Robust and Steerable Online Text-Driven Humanoid Control*，[arXiv:2609.00677](https://arxiv.org/abs/2609.00677)，[项目页](https://wuyan01.github.io/ADAPT-project/)）由 **苏黎世联邦理工（ETH Zürich）**（Yan Wu / Chenhao Li / Kaifeng Zhao / Gen Li / Marco Hutter / Siyu Tang）提出：用文本条件扩散策略直接出 G1 关节动作，再叠约束残差 RL 做在线换 prompt，并把同一冻结先验用噪声转向接到目标到达。
 
 > **同名警告：** 本页不是 [AdaPT：人形网球自适应规划与跟踪](./paper-adapt.md)（arXiv:2608.20087，Noitom / 上海 AI Lab）。那篇是规划–跟踪网球；本篇是 **语言→全身动作** 的端到端扩散先验。
+
+> 署名核对（2027-01-02）：[arXiv:2609.00677v1 作者元数据](https://arxiv.org/abs/2609.00677v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

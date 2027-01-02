@@ -6,7 +6,7 @@ status: complete
 original:
   - ../../sources/papers/uranus_arxiv_2609_24815.md
   - ../../sources/repos/uranus-oss.md
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2609.24815"
 code: "https://github.com/D-Robotics-AI-Lab/Uranus-OSS"
 related:
@@ -22,9 +22,20 @@ sources:
   - ../../sources/repos/uranus-oss.md
   - ../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md
 summary: "Uranus（arXiv:2609.24815，地瓜机器人）：面向具身策略闭环评估的动作条件多视角视频模拟器；外部策略提供 qpos，Uranus 自回归预测视觉后果，公开推理代码、demo 数据与模型权重。"
+authors:
+  - "Wenkang Qin"
+  - "Yukun Zhou"
+  - "Noah Shen"
+  - "Jisong Cai"
+  - "Dongxiao Mao"
+  - "Baicheng Li"
+  - "Yue Zhang"
+  - "Wei Sui"
 ---
 
 # Uranus：面向具身 AI 的下一代模拟基础设施
+
+> 署名核对（2027-01-02）：[arXiv:2609.24815v3 作者元数据](https://arxiv.org/abs/2609.24815v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

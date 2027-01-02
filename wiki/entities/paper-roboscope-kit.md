@@ -7,7 +7,7 @@ tags:
   - evaluation
   - sjtu
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2611.03850"
 project: https://mint-sjtu.github.io/RoboScope-Kit/
 code: https://github.com/MINT-SJTU/RoboScope-Kit
@@ -27,9 +27,23 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "RoboScope Kit（arXiv:2611.03850）：把仿真工作进程与策略副本分池调度，并减少动作块之间无用的渲染；重点是保持原基准评分规则，比较加速时需同时注明硬件与并发配置。"
+authors:
+  - "Deng-Ke Wu"
+  - "Yifan Jin"
+  - "Yida Yang"
+  - "Lei Qian"
+  - "Zhaoye Zhou"
+  - "Hongru Zhang"
+  - "Kai Ye"
+  - "Shuyuan Hu"
+  - "Yiran Mao"
+  - "Zewei Ye"
+  - "Bo Zhao"
 ---
 
 # RoboScope Kit: Unified Interfaces for Fast and Scalable Embodied-AI Evaluation / 快速可扩展具身评测的统一接口
+
+> 署名核对（2027-01-02）：[arXiv:2611.03850v2 作者元数据](https://arxiv.org/abs/2611.03850v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

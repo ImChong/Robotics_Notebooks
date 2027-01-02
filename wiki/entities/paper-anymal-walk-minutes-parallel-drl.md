@@ -3,7 +3,7 @@ type: entity
 tags: [quadruped, anymal, reinforcement-learning, isaac-gym, legged-gym, sim2real, eth]
 status: complete
 summary: "ANYmal：单机 GPU 上千并行环境与课程式地形，在分钟级训练出行走策略；开源 legged_gym，成为 RL+PD 配置与消融的教科书入口。"
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2109.11978"
 related:
   - ../entities/legged-gym.md
@@ -16,11 +16,18 @@ sources:
   - ../../sources/papers/rl_pd_action_interface_locomotion.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 original: ../../sources/papers/rl_pd_action_interface_locomotion.md
+authors:
+  - "Nikita Rudin"
+  - "David Hoeller"
+  - "Philipp Reist"
+  - "Marco Hutter"
 ---
 
 # Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning
 
 **一句话定义**：用 **Isaac Gym 大规模并行** 与 **游戏式课程地形**，在 **数分钟（平地）/ 约二十分钟（粗糙地形）** 内为 ANYmal 训出可迁移策略，并开源 **legged_gym** 作为可复现工程栈。
+
+> 署名核对（2027-01-02）：[arXiv:2109.11978v3 作者元数据](https://arxiv.org/abs/2109.11978v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

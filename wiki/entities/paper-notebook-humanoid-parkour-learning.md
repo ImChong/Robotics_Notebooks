@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, parkour, perceptive-locomotion, reinforcement-learning, dagger, sim2real, unitree, shanghai-pil, shanghaitech, tsinghua, humanoid-paper-notebooks]
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "2406.10759"
 venue: "CoRL 2024"
 related:
@@ -22,11 +22,17 @@ sources:
 original:
   - ../../sources/papers/humanoid_pnb_humanoid-parkour-learning.md
 summary: "Humanoid Parkour Learning（CoRL 2024）先在十类地形上训练 scandots oracle，再用多进程 DAgger 蒸馏 48×64 深度学生，使 Unitree H1 无动作先验完成 0.42 m 跳台、0.8 m 跨沟和 1.8 m/s 野外跑；对应代码未公开。"
+authors:
+  - "Ziwen Zhuang"
+  - "Shenzhe Yao"
+  - "Hang Zhao"
 ---
 
 # Humanoid Parkour Learning：无动作先验的视觉全身跑酷
 
 **Humanoid Parkour Learning**（[arXiv:2406.10759](https://arxiv.org/abs/2406.10759)，CoRL 2024）由上海创智学院、上海科技大学与清华大学提出，在 Unitree H1 上验证。
+
+> 署名核对（2027-01-02）：[arXiv:2406.10759v2 作者元数据](https://arxiv.org/abs/2406.10759v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

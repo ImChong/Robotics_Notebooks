@@ -8,7 +8,7 @@ tags:
   - foundation-models
   - hku
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.01172"
 code: https://github.com/CVMI-Lab/Depth_Survey
 related:
@@ -25,11 +25,21 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_7_papers_contact_manipulation_2026-09-02.md
   - ../../sources/repos/cvmi-lab-depth-survey.md
 summary: "Monocular Depth Survey（arXiv:2609.01172，HKU CVMI Lab）：单目深度从经典学习到基础模型时代的判别式/生成式范式、数据集与机器人感知应用综述；CVMI-Lab/Depth_Survey 已开源。"
+authors:
+  - "Muxin Liu"
+  - "Xiaoyang Lyu"
+  - "Yang-Tian Sun"
+  - "Yi-Hua Huang"
+  - "Ziyi Yang"
+  - "Peng Dai"
+  - "Xiaojuan Qi"
 ---
 
 # 单目深度估计综述：进展与机遇
 
 **Monocular Depth Estimation from a Single Image: Progress and Opportunities**（[arXiv:2609.01172](https://arxiv.org/abs/2609.01172)，[资源仓库](https://github.com/CVMI-Lab/Depth_Survey)）由 **香港大学（HKU）CVMI Lab** 撰写：系统梳理单目深度从早期学习方法到 **基础模型时代** 的演进、关键挑战、代表性数据集与下游应用。
+
+> 署名核对（2027-01-02）：[arXiv:2609.01172v1 作者元数据](https://arxiv.org/abs/2609.01172v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

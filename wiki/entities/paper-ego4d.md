@@ -24,7 +24,7 @@ tags:
 status: complete
 venue: CVPR 2022
 arxiv: '2110.07058'
-updated: 2026-12-11
+updated: 2027-01-02
 code: https://github.com/facebookresearch/Ego4D
 related:
 - ./dataset-ego-exo4d.md
@@ -58,11 +58,99 @@ summary: Ego4D（FAIR 等联盟，CVPR 2022 / arXiv:2110.07058）：约 3,670 �
 project_id: ego4d
 original:
   - ../../sources/papers/ego4d_arxiv_2110_07058.md
+authors:
+  - "Kristen Grauman"
+  - "Andrew Westbury"
+  - "Eugene Byrne"
+  - "Zachary Chavis"
+  - "Antonino Furnari"
+  - "Rohit Girdhar"
+  - "Jackson Hamburger"
+  - "Hao Jiang"
+  - "Miao Liu"
+  - "Xingyu Liu"
+  - "Miguel Martin"
+  - "Tushar Nagarajan"
+  - "Ilija Radosavovic"
+  - "Santhosh Kumar Ramakrishnan"
+  - "Fiona Ryan"
+  - "Jayant Sharma"
+  - "Michael Wray"
+  - "Mengmeng Xu"
+  - "Eric Zhongcong Xu"
+  - "Chen Zhao"
+  - "Siddhant Bansal"
+  - "Dhruv Batra"
+  - "Vincent Cartillier"
+  - "Sean Crane"
+  - "Tien Do"
+  - "Morrie Doulaty"
+  - "Akshay Erapalli"
+  - "Christoph Feichtenhofer"
+  - "Adriano Fragomeni"
+  - "Qichen Fu"
+  - "Abrham Gebreselasie"
+  - "Cristina Gonzalez"
+  - "James Hillis"
+  - "Xuhua Huang"
+  - "Yifei Huang"
+  - "Wenqi Jia"
+  - "Weslie Khoo"
+  - "Jachym Kolar"
+  - "Satwik Kottur"
+  - "Anurag Kumar"
+  - "Federico Landini"
+  - "Chao Li"
+  - "Yanghao Li"
+  - "Zhenqiang Li"
+  - "Karttikeya Mangalam"
+  - "Raghava Modhugu"
+  - "Jonathan Munro"
+  - "Tullie Murrell"
+  - "Takumi Nishiyasu"
+  - "Will Price"
+  - "Paola Ruiz Puentes"
+  - "Merey Ramazanova"
+  - "Leda Sari"
+  - "Kiran Somasundaram"
+  - "Audrey Southerland"
+  - "Yusuke Sugano"
+  - "Ruijie Tao"
+  - "Minh Vo"
+  - "Yuchen Wang"
+  - "Xindi Wu"
+  - "Takuma Yagi"
+  - "Ziwei Zhao"
+  - "Yunyi Zhu"
+  - "Pablo Arbelaez"
+  - "David Crandall"
+  - "Dima Damen"
+  - "Giovanni Maria Farinella"
+  - "Christian Fuegen"
+  - "Bernard Ghanem"
+  - "Vamsi Krishna Ithapu"
+  - "C. V. Jawahar"
+  - "Hanbyul Joo"
+  - "Kris Kitani"
+  - "Haizhou Li"
+  - "Richard Newcombe"
+  - "Aude Oliva"
+  - "Hyun Soo Park"
+  - "James M. Rehg"
+  - "Yoichi Sato"
+  - "Jianbo Shi"
+  - "Mike Zheng Shou"
+  - "Antonio Torralba"
+  - "Lorenzo Torresani"
+  - "Mingfei Yan"
+  - "Jitendra Malik"
 ---
 
 # Ego4D（全球第一人称日常视频 · 数据集与基准套件）
 
 **Ego4D**（*Around the World in 3,000 Hours of Egocentric Video*，[项目页](https://ego4d-data.org/)，[arXiv:2110.07058](https://arxiv.org/abs/2110.07058)，CVPR 2022）由 **元宇宙人工智能（Meta AI / FAIR）** 与多国大学联盟共建：把公开 egocentric 视频规模提升约一个数量级，并定义覆盖 **过去–现在–未来** 的五条第一人称感知基准。
+
+> 署名核对（2027-01-02）：[arXiv:2110.07058v3 作者元数据](https://arxiv.org/abs/2110.07058v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

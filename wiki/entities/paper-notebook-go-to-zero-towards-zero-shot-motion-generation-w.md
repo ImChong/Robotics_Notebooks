@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, human-motion, text-to-motion, zero-shot, motion-dataset, autoregressive, fsq, iccv, humanoid-paper-notebooks, sjtu, cuhk, fudan, hkust, zju, hku, shanghai-ai-lab]
 status: complete
-updated: 2026-11-20
+updated: 2027-01-02
 arxiv: "2507.07095"
 code: https://github.com/VankouF/MotionMillion-Codes
 related:
@@ -21,11 +21,23 @@ original:
   - ../../sources/sites/motionmillion-project.md
   - ../../sources/repos/motionmillion-codes.md
 summary: "Go to Zero（ICCV 2025 Highlight，arXiv:2507.07095）用网络视频运动学回归、VLM caption 与多阶段过滤构建 2000+ 小时/200 万序列 MotionMillion，并以 FSQ + LLaMA 式 7B 自回归模型和 126-prompt MotionMillion-Eval 研究零样本文本到动作 scaling。"
+authors:
+  - "Ke Fan"
+  - "Shunlin Lu"
+  - "Minyue Dai"
+  - "Runyi Yu"
+  - "Lixing Xiao"
+  - "Zhiyang Dou"
+  - "Junting Dong"
+  - "Lizhuang Ma"
+  - "Jingbo Wang"
 ---
 
 # Go to Zero：MotionMillion 与零样本动作生成
 
 **Go to Zero**（*Towards Zero-shot Motion Generation with Million-scale Data*，ICCV 2025 Highlight，[arXiv:2507.07095](https://arxiv.org/abs/2507.07095)）把文本到动作的瓶颈从“小数据集上换模型”转向“网络视频自动标注 + 百万级语料 + 十亿级自回归模型 + 独立零样本评测”。
+
+> 署名核对（2027-01-02）：[arXiv:2507.07095v1 作者元数据](https://arxiv.org/abs/2507.07095v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

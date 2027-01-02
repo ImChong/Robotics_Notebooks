@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manip-contact-survey, humanoid, loco-manipulation, vla, vlk, 3dgs, synthetic-data, scene-reconstruction, whole-body-tracking, scenebot, unitree-g1, uc-berkeley, stanford, cmu, amazon-far]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2606.30645"
 venue: "2026 · arXiv"
 related:
@@ -20,11 +20,26 @@ sources:
 original:
   - ../../sources/papers/vlk_arxiv_2606_30645.md
 summary: "VLK（arXiv:2606.30645）在 iPhone/Polycam 重建的 metric-scale 3DGS 室内场景中，用语义 3D boxes、walkable regions 和特权几何合成 Unitree G1 导航/搬箱运动，再 hindsight 渲染 ego RGB 与语言指令，形成每环境 48k vision-language-kinematics 三元组；π0.5 初始化的 VLK policy 预测 1 秒 30 Hz 全身运动学与腕接触标签，SceneBot tracker 50 Hz 转成关节命令，实现零真实微调的 G1 真机导航与单物体搬运。"
+authors:
+  - "Yen-Jen Wang"
+  - "Jiaman Li"
+  - "Sirui Chen"
+  - "Takara E. Truong"
+  - "Pei Xu"
+  - "Pieter Abbeel"
+  - "Rocky Duan"
+  - "Koushil Sreenath"
+  - "Angjoo Kanazawa"
+  - "Carmelo Sferrazza"
+  - "Guanya Shi"
+  - "Karen Liu"
 ---
 
 # VLK（Vision-Language-Kinematics）
 
 **VLK: Learning Humanoid Loco-Manipulation from Synthetic Interactions in Reconstructed Scenes**（arXiv:2606.30645）是 Amazon FAR、UC Berkeley、Stanford、CMU 等团队的 2026 工作，收录于 [具身智能研究室 Loco-Manip 接触专题](../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md) **01 接触数据** 组，同时也连接 **03 生成式补数**：它用 3DGS 重建真实室内场景，在其中自动合成 **egocentric image + language command + G1 whole-body kinematics** 三元组，训练可感知的 humanoid loco-manipulation policy。
+
+> 署名核对（2027-01-02）：[arXiv:2606.30645v1 作者元数据](https://arxiv.org/abs/2606.30645v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

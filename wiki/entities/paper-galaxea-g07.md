@@ -5,7 +5,7 @@ arxiv: "2611.31822"
 project: https://www.galaxea-ai.com/en/model-g07.html
 tags: [paper, wam, robot-learning, galaxea, long-context, real-time-control]
 status: complete
-updated: 2026-11-26
+updated: 2027-01-02
 summary: "星海图 G0.7 从预训练开始建模长历史，单一检查点支持 Fast 直接动作去噪与先生成未来 latent 的 IDM；重点区分 FP8 部署延迟、ICL 中训收益和真机进度指标。"
 related:
   - ../concepts/world-action-models.md
@@ -18,9 +18,39 @@ original:
 sources:
   - ../../sources/papers/arxiv-2611-31822-galaxea-g07.md
   - ../../sources/sites/galaxea-g07.md
+authors:
+  - "Tianyuan Yuan"
+  - "Baijun Ye"
+  - "Shicheng Cao"
+  - "Xing Nie"
+  - "Xiaopeng Yu"
+  - "Ke Dong"
+  - "Zijie Zhao"
+  - "Shenling Qiu"
+  - "Yizhao Xu"
+  - "Feiyang Xue"
+  - "Haonan Liu"
+  - "Haoyu Zhang"
+  - "Haobo Jia"
+  - "Zheng Liu"
+  - "Bowen Zhang"
+  - "Haodong Yang"
+  - "Anqi Yang"
+  - "Jiahui Niu"
+  - "Yue Sun"
+  - "Tailai Cheng"
+  - "Jianpeng Yu"
+  - "Yang Wen"
+  - "Longhao Wei"
+  - "Zibin Dong"
+  - "Shiduo Zhang"
+  - "Yicheng Liu"
+  - "Hang Zhao"
 ---
 
 # 星海图 G0.7：规模化长上下文快速世界动作模型 | Scaling Up a Fast World Action Model with Long Context
+
+> 署名核对（2027-01-02）：[arXiv:2611.31822v2 作者元数据](https://arxiv.org/abs/2611.31822v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

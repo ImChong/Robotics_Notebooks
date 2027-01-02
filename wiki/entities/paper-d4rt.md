@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, computer-vision, 4d-reconstruction, point-tracking, depth-estimation, camera-pose, feedforward, foundation-model, deepmind, oxford, cvpr-2026, dynamic-scene]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2512.08924"
 venue: "CVPR 2026"
 related:
@@ -20,6 +20,21 @@ sources:
   - ../../sources/blogs/wechat_shenlan_cv_best_papers_2023_2026_labs.md
 summary: "D4RT（Google DeepMind×牛津 VGG 等，CVPR 2026，arXiv:2512.08924）：ViT-g 编码 Global Scene Representation + 独立时空查询解码器，统一深度/相机/动态 3D 跟踪与全像素 4D 重建；相对 VGGT/MegaSaM/SpatialTrackerV2 18–300× 跟踪吞吐、TAPVid-3D 与多深度基准 SOTA 级；截至入库日确认未开源。"
 original: ../../sources/papers/d4rt_arxiv_2512_08924.md
+authors:
+  - "Chuhan Zhang"
+  - "Guillaume Le Moing"
+  - "Skanda Koppula"
+  - "Ignacio Rocco"
+  - "Liliane Momeni"
+  - "Junyu Xie"
+  - "Shuyang Sun"
+  - "Rahul Sukthankar"
+  - "Joëlle K. Barral"
+  - "Raia Hadsell"
+  - "Zoubin Ghahramani"
+  - "Andrew Zisserman"
+  - "Junlin Zhang"
+  - "Mehdi S. M. Sajjadi"
 ---
 
 # D4RT：按需查询的统一 4D 动态场景重建
@@ -27,6 +42,8 @@ original: ../../sources/papers/d4rt_arxiv_2512_08924.md
 **D4RT**（*Efficiently Reconstructing Dynamic Scenes One D4RT at a Time*，arXiv:[2512.08924](https://arxiv.org/abs/2512.08924)，[CVPR 2026](https://d4rt-paper.github.io/)，[项目页](https://d4rt-paper.github.io/)，[DeepMind 通稿](https://deepmind.google/blog/d4rt-teaching-ai-to-see-the-world-in-four-dimensions/)）由 **Google DeepMind** 与 **牛津大学 VGG**（Andrew Zisserman 等）等提出：用 **一次前馈编码 + 轻量并行查询解码**，把动态视频里的 **深度、相机参数、稀疏/稠密 3D 跟踪、全像素 4D 重建** 收进 **同一接口**，避免 VGGT 式多解码头或 MegaSaM 式多模型 + 测试时优化。
 
 > **开源状态：** 截至 **2026-09-10**，项目页 **未列 GitHub / 权重** → **确认未开源**（步骤 2.5 核查）。
+
+> 署名核对（2027-01-02）：[arXiv:2512.08924v2 作者元数据](https://arxiv.org/abs/2512.08924v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, video-generation, digital-twin, zero-shot, constrained-optimization, franka, virginia-tech, jhu]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.12567"
 project_id: caster
 project: https://collab.me.vt.edu/CASTER
@@ -23,11 +23,17 @@ sources:
   - ../../sources/sites/caster-vt-collab-project.md
   - ../../sources/repos/vt-collab-caster.md
 summary: "CASTER（arXiv:2610.12567，Virginia Tech / JHU）：把合成视频当轨迹搜索初值，在 Isaac Sim 数字孪生里用 CEM 满足物理与语义约束；Franka 12 任务总成功率 76.6% 对 Mimic 42.5%；代码 MIT 已开源。"
+authors:
+  - "Yinlong Dai"
+  - "Homanga Bharadhwaj"
+  - "Dylan P. Losey"
 ---
 
 # CASTER：把生成视频当作约束优化的初值
 
 **CASTER**（*Formalizing Zero-Shot Manipulation from Synthetic Videos as Constrained Optimization*，[arXiv:2610.12567](https://arxiv.org/abs/2610.12567)，[项目页](https://collab.me.vt.edu/CASTER)，[代码](https://github.com/VT-Collab/CASTER)）由 **Virginia Tech（Collab 实验室）与 Johns Hopkins University** 提出：用视频生成器在机器人自己的场景里合成任务视频，提取物体轨迹特征当作初值，再在数字孪生中施加物理可行与语义一致约束做优化，得到零样本可执行的机器人轨迹。
+
+> 署名核对（2027-01-02）：[arXiv:2610.12567v1 作者元数据](https://arxiv.org/abs/2610.12567v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -9,7 +9,7 @@ tags:
   - scu
   - uestc
 status: complete
-updated: 2026-10-03
+updated: 2027-01-02
 arxiv: "2607.24008"
 related:
   - ../methods/action-chunking.md
@@ -24,11 +24,20 @@ sources:
   - ../../sources/sites/futurertc-proj.md
 original: ../../sources/papers/futurertc_arxiv_2607_24008.md
 summary: "FutureRTC（arXiv:2607.24008，川大/UESTC/Alberta）：冻结 VLA 前挂 anticipatory adapter，预测执行时刻视觉 latent 与本体状态，缓解 prediction–execution misalignment；LIBERO d=20 上 π₀.₅ 88.5% vs naive async 68.3%；截至入库日代码待发布。"
+authors:
+  - "Hai Jiang"
+  - "Yixian Zou"
+  - "Binbin Liang"
+  - "Boqian Liu"
+  - "Fanman Meng"
+  - "Shuaicheng Liu"
 ---
 
 # FutureRTC（Anticipatory-Conditioned Chunking · arXiv:2607.24008）
 
 **FutureRTC**（*Real-Time Robot Execution with Anticipatory-Conditioned Action Chunking*，[arXiv:2607.24008](https://arxiv.org/abs/2607.24008)，[项目页](https://jianghaiscu.github.io/FutureRTC_proj/)）由 **四川大学**、**电子科技大学（UESTC）**、**阿尔伯塔大学** 等提出：在 **不修改冻结 VLA 权重** 的前提下，用轻量 adapter 预测 **执行时刻** 的 \((\hat z,\hat s)\)，再调用原策略生成 chunk，针对异步部署的 **prediction–execution misalignment**（比单纯修边界或只 forward 状态更根本）。
+
+> 署名核对（2027-01-02）：[arXiv:2607.24008v1 作者元数据](https://arxiv.org/abs/2607.24008v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

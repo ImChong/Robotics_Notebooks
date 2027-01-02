@@ -9,7 +9,7 @@ tags:
   - action-chunking
   - sjtu
 status: complete
-updated: 2026-11-14
+updated: 2027-01-02
 arxiv: "2608.14379"
 project: https://reflexvla.github.io/
 code: https://github.com/LxRoboticsLab/ReflexBench
@@ -39,6 +39,10 @@ sources:
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part4.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_vla_predict_grasp_2026-08-24.md
 summary: "ReflexVLA（arXiv:2608.14379，交大）：ReflexBench（六动态任务与延迟注入评测基准，连同 LeRobot 数据集已开源）+ 1B 预测式 VLA（冻结 DINOv3 未来预测、视觉中间层时序融合、CUDA Graph，均值 50.4% / LIBERO 97.2% / 65.0 ms；策略源码尚待录用后发布）。"
+authors:
+  - "Yuxuan Chen"
+  - "Wanruo Zhang"
+  - "Xiao Li"
 ---
 
 # ReflexVLA：动态任务低延迟 VLA 与 ReflexBench 基准
@@ -46,6 +50,8 @@ summary: "ReflexVLA（arXiv:2608.14379，交大）：ReflexBench（六动态任�
 **ReflexVLA / ReflexBench**（*Reflex: Enabling Fast and Predictive Vision-Language-Action Models for Reaction-Critical Manipulation*，[arXiv:2608.14379](https://arxiv.org/abs/2608.14379)，[项目页](https://reflexvla.github.io/)）由**上海交通大学**陈宇轩、张婉若、李晓提出：一方面发布解耦仿真步进与控制周期的延迟感知动态[操作（Manipulation）](../tasks/manipulation.md)基准 **ReflexBench**（连同示范数据集已开源）；另一方面在 1B VLA-Adapter 骨干上结合未来隐特征预测、视觉中间层时序融合与系统级优化提出 **ReflexVLA** 策略。
 
 > **同名分流与开源边界提醒：** 不要和 ICML 2026 同名工作 *Reflex: Real-Time VLA Control through Streaming Inference*（[arXiv:2607.14695](https://arxiv.org/abs/2607.14695)，流匹配 VLA 的 KV cache 流式推理）混淆。此外，**目前开源仅覆盖基准与数据**——[`LxRoboticsLab/ReflexBench`](https://github.com/LxRoboticsLab/ReflexBench)（BSD 3-Clause）与 [`ReflexBench_dataset`](https://huggingface.co/datasets/cyx337/ReflexBench_dataset) 已开放，但 **ReflexVLA 策略训练/推理代码在项目页仍标注 `Code After acceptance`**（经源码逐文件检索确认基准仓内不含任何 ReflexVLA 模型源码）。
+
+> 署名核对（2027-01-02）：[arXiv:2608.14379v1 作者元数据](https://arxiv.org/abs/2608.14379v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 
