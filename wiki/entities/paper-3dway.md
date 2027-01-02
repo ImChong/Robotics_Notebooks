@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'vla', 'waypoint', 'manipulation']
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.08224"
 venue: "ECCV 2026"
 code: https://github.com/ziqin-h/3DWay
@@ -20,11 +20,24 @@ sources:
   - ../../sources/papers/3dway_arxiv_2609_08224.md
   - ../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
 summary: "3DWay（arXiv:2609.08224，ECCV 2026）：多视角 2D 路标几何三角化为 3D waypoint，为 VLA 提供一致空间中间表示；官方 GitHub 已开源。"
+authors:
+  - "Ziqin Huang"
+  - "Yingyue Li"
+  - "Chenyangguang Zhang"
+  - "Ruida Zhang"
+  - "Yuxin Chen"
+  - "Gu Wang"
+  - "Xingyu Liu"
+  - "Masayoshi Tomizuka"
+  - "Xiangyang Ji"
+institutions: [tsinghua, eth, berkeley]
 ---
 
 # 3DWay
 
 **3DWay**（*Generalizing Robot Manipulation via 3D Consistent Waypoints*，[arXiv:2609.08224](https://arxiv.org/abs/2609.08224)，[项目/代码](https://github.com/ziqin-h/3DWay)）— 详见 [具身智能小站 10 篇盘点（2026-09-09）](../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.08224v1 作者元数据](https://arxiv.org/abs/2609.08224v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.08224v1) 中明确匹配的已注册机构：Tsinghua University、ETH Zürich、University of California, Berkeley。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

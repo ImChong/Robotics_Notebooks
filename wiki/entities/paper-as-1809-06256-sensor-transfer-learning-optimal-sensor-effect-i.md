@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "1809.06256"
 venue: "IEEE Robotics and Automation Letters"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Observation / Domain Adaptation。 本页是清单索引，细节以原文为准。"
@@ -17,11 +17,19 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
 original: ../../sources/papers/lc_awesome_sim2real_1809_06256_sensor-transfer-learning-optimal-sensor.md
+authors:
+  - "Alexandra Carlson"
+  - "Katherine A. Skinner"
+  - "Ram Vasudevan"
+  - "Matthew Johnson-Roberson"
+institutions: [umich]
 ---
 
 # Sensor transfer
 
 **Sensor transfer: Learning optimal sensor effect image augmentation for sim-to-real domain adaptation** 收录于 [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real) **第 037/139** 篇，分组 **Observation / Domain Adaptation**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:1809.06256v2 作者元数据](https://arxiv.org/abs/1809.06256v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/1809.06256v2) 中明确匹配的已注册机构：University of Michigan。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

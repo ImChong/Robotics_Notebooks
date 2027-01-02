@@ -7,7 +7,7 @@ tags:
   - deployment
   - vla
 status: complete
-updated: 2026-09-18
+updated: 2027-01-02
 arxiv: "2609.19441"
 code: https://github.com/jiuyixu25/PreDE
 related:
@@ -23,11 +23,19 @@ sources:
 summary: "Predict Before You Deploy（arXiv:2609.19441）：PreDE 用少量闭环开发数据校准离线动作偏差阈值，提前接受/拒绝 WAM 量化配置；28 配置覆盖 75%。"
 original:
   - ../../sources/papers/next500-20261212-rank-323.md
+authors:
+  - "Jiuyi Xu"
+  - "Jinjia Guo"
+  - "Meida Chen"
+  - "Jing Du"
+  - "Yangming Shi"
 ---
 
 # Predict Before You Deploy（arXiv:2609.19441）
 
 **Predict Before You Deploy**（*Offline Prediction of Quantization-Induced Task Degradation for World Action Models*，[arXiv:2609.19441](https://arxiv.org/abs/2609.19441)，[代码](https://github.com/jiuyixu25/PreDE)）来自 [具身智能小站 10 篇盘点](../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md)（策展档位：**扫读**）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.19441v1 作者元数据](https://arxiv.org/abs/2609.19441v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

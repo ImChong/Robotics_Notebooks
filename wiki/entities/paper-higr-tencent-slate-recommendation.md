@@ -4,7 +4,7 @@ project_id: higr-tencent-slate-recommendation
 arxiv: "2512.24787"
 tags: [paper, recommendation, generative-recommendation, slate-recommendation, transformer, tencent, sysu]
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 summary: "HiGR（CIKM 2026，arXiv:2512.24787v5）：PCRQ-VAE 构建前缀结构化 SID，HSD 先规划整张列表再按位置生成物品，ORPO 以反馈构造三目标列表偏好；论文报告 5 倍推理加速与线上观看时长 +1.22%。与机器人动作生成只有架构层面的借鉴关系。"
 original:
   - ../../sources/papers/higr_arxiv_2512_24787_v5.md
@@ -18,9 +18,25 @@ related:
   - ../concepts/transformer.md
   - ../methods/unified-multimodal-tokens.md
   - ../methods/policy-optimization.md
+authors:
+  - "Yunsheng Pang"
+  - "Zijian Liu"
+  - "Yudong Li"
+  - "Shaojie Zhu"
+  - "Zijian Luo"
+  - "Chenyun Yu"
+  - "Sikai Wu"
+  - "Shichen Shen"
+  - "Cong Xu"
+  - "Bin Wang"
+  - "Kai Jiang"
+  - "Chengxiang Zhuo"
+  - "Zang Li"
 ---
 
 # HiGR：工业级分层生成式列表推荐（CIKM 2026）
+
+> 署名核对（2027-01-02）：[arXiv:2512.24787v5 作者元数据](https://arxiv.org/abs/2512.24787v5)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

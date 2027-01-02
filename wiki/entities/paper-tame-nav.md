@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, navigation, quadruped, teacher-student, mixture-of-experts, distillation, go2, rl, sjtu, ningbo-eastern, polyu, ustc]
 status: complete
-updated: 2026-10-12
+updated: 2027-01-02
 arxiv: "2610.12877"
 project_id: tame-nav
 project: https://tame-nav.github.io/
@@ -20,11 +20,21 @@ sources:
 summary: "TAME-Nav（arXiv:2610.12877，SJTU/宁波东方理工等）：特权教师→带噪历史学生的潜在蒸馏，8 专家时序软 MoE；Go2+MID-360 真机 20 次脱困/窄通道试验全成功，仿真组合场景 SR 81.64%；代码待发布。"
 original:
   - ../../sources/papers/last500-20261212-rank-636.md
+authors:
+  - "Lingjie Zhang"
+  - "Jun Xue"
+  - "Shanze Wang"
+  - "Haoyu Xi"
+  - "Xinming Zhang"
+  - "Xiaoyu Shen"
+  - "Wei Zhang"
 ---
 
 # TAME-Nav：时序非对称 MoE 蒸馏的敏捷导航
 
 **TAME-Nav**（*Temporal Asymmetric Mixture-of-Experts Distillation for Agile and Versatile Robot Navigation*，[arXiv:2610.12877](https://arxiv.org/abs/2610.12877)，[项目页](https://tame-nav.github.io/)）来自 **上海交通大学、宁波东方理工大学、香港理工大学、中国科学技术大学**：教师在干净观测与动态障碍轨迹上学特权表征，学生只看带噪 LiDAR 历史，用时序编码 + 软专家路由 + 潜在蒸馏对齐，部署在带 LiDAR 的 Unitree Go2 上。
+
+> 署名核对（2027-01-02）：[arXiv:2610.12877v1 作者元数据](https://arxiv.org/abs/2610.12877v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

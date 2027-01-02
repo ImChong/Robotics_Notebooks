@@ -11,7 +11,7 @@ status: complete
 original:
   - ../../sources/papers/packlab_arxiv_2609_23784.md
   - ../../sources/repos/packlab.md
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2609.23784"
 code: https://github.com/Correr-Zhou/PackLab
 related:
@@ -23,11 +23,24 @@ sources:
   - ../../sources/repos/packlab.md
   - ../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md
 summary: "PackLab（arXiv:2609.23784）：把仿真平台、专用多模态模型和分难度评测连在一起，让模型随箱内状态更新选择物体与落点。"
+authors:
+  - "Donghao Zhou"
+  - "Jia-Hui Pan"
+  - "Fan Zhang"
+  - "Xingyuan Bu"
+  - "Shilong Li"
+  - "Xiaojie Gao"
+  - "Yun-Hui Liu"
+  - "Chi-Wing Fu"
+  - "Pheng-Ann Heng"
+institutions: [cuhk]
 ---
 
 # PackLab（arXiv:2609.23784）
 
 **PackLab**（*PackLab: A Comprehensive Framework for Developing, Training, and Evaluating MLLMs in Robotic Bin Packing*，[arXiv:2609.23784](https://arxiv.org/abs/2609.23784)，[代码](https://github.com/Correr-Zhou/PackLab)）来自 [具身智能小站 2026-10-18 盘点](../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md)，属「策略与规划」组。
+
+> 署名核对（2027-01-02）：[arXiv:2609.23784v1 作者元数据](https://arxiv.org/abs/2609.23784v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.23784v1) 中明确匹配的已注册机构：Chinese University of Hong Kong。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

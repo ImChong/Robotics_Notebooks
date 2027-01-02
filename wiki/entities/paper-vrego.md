@@ -10,7 +10,7 @@ tags:
   - vr
   - pico
 status: complete
-updated: 2026-11-09
+updated: 2027-01-02
 arxiv: "2611.07272"
 code: https://vrego.chuange.org/
 related:
@@ -31,11 +31,15 @@ sources:
 original:
   - ../../sources/papers/vrego_arxiv_2611_07272.md
 summary: "VREgo（arXiv:2611.07272，单作者 Liuchuan Yu）：用 PICO 4 Ultra 头显的设备端头手追踪加双目立体定位物体，沿用 HumanEgo 表示训练操作策略；仅在 MuJoCo 仿真中评测，方块放托盘 40 条示范成功 60~74/100，两步堆叠经轨迹改写与执行规则从 2 升到 93.8/100（规则在评测同一批布局上开发）。"
+authors:
+  - "Liuchuan Yu"
 ---
 
 # VREgo（arXiv:2611.07272）
 
 **VREgo**（*VREgo: Consumer VR Headsets for Learning Robot Manipulation from Egocentric Demonstrations*，[arXiv:2611.07272](https://arxiv.org/abs/2611.07272)，v1，2026-11-05，cs.RO）：用消费级 VR 头显 PICO 4 Ultra 录制第一视角示范，沿用 [HumanEgo](./paper-sa-2605-24934-humanego-zero-shot-robot-learning-from-minutes-o.md) 的示范表示与策略，把采集换成头显设备端追踪加双目立体定位，并在 MuJoCo 仿真里评测。作者：Liuchuan Yu（单作者，首页仅给邮箱 liuchuany@acm.org，**论文首页未写机构**）。
+
+> 署名核对（2027-01-02）：[arXiv:2611.07272v1 作者元数据](https://arxiv.org/abs/2611.07272v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

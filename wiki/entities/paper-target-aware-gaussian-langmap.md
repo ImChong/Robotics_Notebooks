@@ -3,7 +3,7 @@ type: entity
 project_id: target-aware-gaussian-langmap
 tags: [paper, robotics, perception, 3dgs, open-vocabulary, semantic-mapping, ingest-2026-11]
 status: complete
-updated: 2026-11-15
+updated: 2027-01-02
 arxiv: "2610.21619"
 project: https://lab-of-ai-and-robotics.github.io/target-aware-langmap/
 code: https://github.com/Lab-of-AI-and-Robotics/target-aware-langmap
@@ -25,9 +25,24 @@ sources:
   - ../../sources/sites/target-aware-gaussian-langmap.md
   - ../../sources/repos/target-aware-gaussian-langmap.md
 summary: "对指定目标的语言地图进行免训练特征修正"
+authors:
+  - "Sibaek Lee"
+  - "Kyeongsu Kang"
+  - "Seongbo Ha"
+  - "Yewon Jeon"
+  - "Joonyeol Choi"
+  - "Daegeol Ko"
+  - "Jaehyuk Hur"
+  - "Taemin Choi"
+  - "Minsu Kim"
+  - "Hyungjoo Ahn"
+  - "Wonsok Yoo"
+  - "Hyeonwoo Yu"
 ---
 
 # 目标感知的 3D Gaussian 语言地图免训练细化
+
+> 署名核对（2027-01-02）：[arXiv:2610.21619v1 作者元数据](https://arxiv.org/abs/2610.21619v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

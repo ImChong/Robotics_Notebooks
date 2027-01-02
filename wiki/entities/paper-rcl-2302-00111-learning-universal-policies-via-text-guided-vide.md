@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "2302.00111"
 venue: "NeurIPS 2023"
 summary: "UniPi turns a language instruction and current image into a video plan, refines its timing, then uses a separately trained inverse model to produce robot controls. Simulated manipulation results support compositional and"
@@ -21,11 +21,23 @@ sources:
   - ../../sources/sites/rcl-2302-00111-learning-universal-policies-via-text-guided-vide-project.md
 original:
   - ../../sources/papers/rcl-2302-00111-learning-universal-policies-via-text-guided-vide_arxiv_2302_00111.md
+authors:
+  - "Yilun Du"
+  - "Mengjiao Yang"
+  - "Bo Dai"
+  - "Hanjun Dai"
+  - "Ofir Nachum"
+  - "Joshua B. Tenenbaum"
+  - "Dale Schuurmans"
+  - "Pieter Abbeel"
+institutions: [mit]
 ---
 
 # Learning Universal Policies via Text-Guided Video Generation
 
 **Learning Universal Policies via Text-Guided Video Generation** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 413/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2302.00111v3 作者元数据](https://arxiv.org/abs/2302.00111v3)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2302.00111v3) 中明确匹配的已注册机构：MIT。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

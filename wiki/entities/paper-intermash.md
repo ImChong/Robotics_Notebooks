@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'grasp', 'cross-embodiment', 'manipulation', 'ustc', 'szu']
 status: complete
-updated: 2026-09-17
+updated: 2027-01-02
 arxiv: "2609.18504"
 related:
   - ../tasks/manipulation.md
@@ -16,11 +16,22 @@ sources:
 summary: "InterMASH（arXiv:2609.18504）：球谐 anchor 统一人手/机械手局部几何；条件 DiT 联合生成手形与接触；Barrett 混合训练 90.30%；代码待发布。"
 original:
   - ../../sources/papers/last500-20261212-rank-360.md
+authors:
+  - "Xuanze Yang"
+  - "Yumeng Liu"
+  - "Haiyang Xin"
+  - "Changhao Li"
+  - "Haowei Shen"
+  - "Kai Xu"
+  - "Ligang Liu"
+  - "Ruizhen Hu"
 ---
 
 # InterMASH（arXiv:2609.18504）
 
 **InterMASH**（*A Unified Geometric Representation for Grasp Synthesis*，[arXiv:2609.18504](https://arxiv.org/abs/2609.18504)，[项目页](https://inter-mash.github.io/)）来自 [具身智能小站 9 篇盘点](../../sources/blogs/wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.18504v1 作者元数据](https://arxiv.org/abs/2609.18504v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

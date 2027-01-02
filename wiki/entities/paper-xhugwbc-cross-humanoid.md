@@ -2,7 +2,7 @@
 type: entity
 tags: ["paper", "humanoid", "whole-body-control", "cross-embodiment", "hmi-papers"]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 original:
   - ../../sources/papers/hmi_p037_xhugwbc-cross-humanoid.md
 arxiv: "2602.05791"
@@ -17,11 +17,24 @@ related:
 sources:
   - ../../sources/papers/hmi_p037_xhugwbc-cross-humanoid.md
   - ../../sources/repos/humanoid-motion-intelligence.md
+authors:
+  - "Yufei Xue"
+  - "YunFeng Lin"
+  - "Wentao Dong"
+  - "Yang Tang"
+  - "Jingbo Wang"
+  - "Jiangmiao Pang"
+  - "Ming Zhou"
+  - "Minghuan Liu"
+  - "Weinan Zhang"
+institutions: [sjtu, shanghai-ai-lab]
 ---
 
 # XHugWBC（HMI P037）
 
 **XHugWBC**（*Scalable and General Whole-Body Control for Cross-Humanoid Locomotion*，2026，[arXiv:2602.05791](https://arxiv.org/abs/2602.05791)）收录于具身智能研究室 [论文与项目总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md) **P037**，主分类为 **动作跟踪与全身控制**。本页为本库独立详情节点（编译自策展解读与公开元数据，非原文镜像）。
+
+> 署名核对（2027-01-02）：[arXiv:2602.05791v3 作者元数据](https://arxiv.org/abs/2602.05791v3)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2602.05791v3) 中明确匹配的已注册机构：Shanghai Jiao Tong University、Shanghai AI Laboratory。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

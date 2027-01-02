@@ -6,7 +6,7 @@ project: https://github.com/HKUST-Aerial-Robotics/VINS-Mono
 code: https://github.com/HKUST-Aerial-Robotics/VINS-Mono
 tags: [slam, vio, imu, factor-graph, visual-inertial, camera-calibration]
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 related:
   - ./vins-fusion.md
   - ./paper-lvi-sam.md
@@ -18,9 +18,15 @@ original:
   - ../../sources/papers/vision3d_vins_mono_primary_paper_20261108.md
   - ../../sources/repos/vision3d_vins_mono_20261108.md
 summary: "VINS-Mono 是港科大基于单目相机+IMU 的完整优化式VIO系统，涵盖自初始化、尺度恢复、IMU偏置/外参标定、滑窗优化、DBoW2回环和4DoF全局姿态图。"
+authors:
+  - "Tong Qin"
+  - "Peiliang Li"
+  - "Shaojie Shen"
 ---
 
 # VINS-Mono：鲁棒单目视觉惯性状态估计 / A Robust and Versatile Monocular Visual-Inertial State Estimator
+
+> 署名核对（2027-01-02）：[arXiv:1708.03852v1 作者元数据](https://arxiv.org/abs/1708.03852v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

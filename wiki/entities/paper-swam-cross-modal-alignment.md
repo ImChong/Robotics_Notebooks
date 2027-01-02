@@ -6,7 +6,7 @@ project: "https://char-lotte-xia.github.io/swam-official/"
 code: "https://github.com/shaaaaron/SWAM"
 tags: [robotics, world-action-model, cross-modal-alignment, flow-matching, imitation-learning]
 status: complete
-updated: 2026-11-11
+updated: 2027-01-02
 summary: "SWAM 通过语言-视频-动作对齐利用论文约4.7万小时混合经验；RoboTwin Easy/Hard 88.10%/61.56%、三项真机 40.00%；已开放代码与部分数据。"
 original:
   - ../../sources/papers/swam-2611-12870.md
@@ -17,9 +17,23 @@ sources:
 related:
   - ./paper-world-in-context-learning-roboscript.md
   - ./paper-compass-1-navigation.md
+authors:
+  - "Yu Zhou"
+  - "Xinyuan Xia"
+  - "Xuankun Yang"
+  - "Yinghao Yang"
+  - "Wendi Chen"
+  - "Bowen Liu"
+  - "Jianhan Ma"
+  - "Weicheng Duan"
+  - "Jun Lv"
+  - "Cewu Lu"
+  - "Yanwei Li"
 ---
 
 # SWAM: Scaling World Action Models with Cross-Modal Alignment（用跨模态对齐规模化世界动作模型）
+
+> 署名核对（2027-01-02）：[arXiv:2611.12870v3 作者元数据](https://arxiv.org/abs/2611.12870v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

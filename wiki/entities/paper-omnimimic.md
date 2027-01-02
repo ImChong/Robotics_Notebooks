@@ -7,7 +7,7 @@ tags:
   - rl
   - sim2real
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.20566"
 
 related:
@@ -24,11 +24,25 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md
 summary: "OmniMimic（arXiv:2609.20566）：时间反转 + 动力学补全 + 矢状面反射扩展四足步态监督；共享 actor + 软门控残差专家；仿真 RMSE −63.1%，真机无微调部署。"
 original: ../../sources/papers/inbound200-20261212-253-paper-omnimimic.md
+authors:
+  - "Sheng Wu"
+  - "Guoqiang Zhao"
+  - "Zhe Yang"
+  - "Fei Teng"
+  - "Zhikun Zhou"
+  - "Yanlin Yang"
+  - "Zheng Fang"
+  - "Hong Zheng"
+  - "Yaonan Wang"
+  - "Kailun Yang"
+institutions: [hunan]
 ---
 
 # OmniMimic（arXiv:2609.20566）
 
 **OmniMimic**（*Dynamics-completed Motion Augmentation for Multi-style Omnidirectional Quadruped Locomotion*，[arXiv:2609.20566](https://arxiv.org/abs/2609.20566)，[项目页](https://omnimimic.github.io/)）来自 [具身智能小站 10 篇盘点](../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md)（策展档位：**扫读**）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.20566v1 作者元数据](https://arxiv.org/abs/2609.20566v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.20566v1) 中明确匹配的已注册机构：Hunan University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

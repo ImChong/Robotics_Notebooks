@@ -5,7 +5,7 @@ arxiv: "2611.21258"
 project: https://thinkwam-project.github.io/
 tags: [paper, wam, world-model, action-refinement, latent-planning, manipulation]
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 summary: "ThinkWAM 先生成候选动作与未来潜状态，依据动作残差修正多时域未来后再生成动作；LIBERO 98.70%、LIBERO-Plus 84.76%；101.2 ms 为真机平台两遍推理而非 LIBERO 延迟。"
 original:
   - ../../sources/papers/thinkwam-2611-21258.md
@@ -18,8 +18,22 @@ related:
   - ../tasks/manipulation.md
   - ./paper-reswam-2611-19559.md
   - ./paper-scalevla-2611-21607.md
+authors:
+  - "Haoyun Tang"
+  - "Baqiao Deng"
+  - "Enjin Zhou"
+  - "Songwen Tian"
+  - "Keyao Xu"
+  - "Bowen Jing"
+  - "Kun Wang"
+  - "Ke Ma"
+  - "Zhandong Mei"
+  - "Huibin Li"
+institutions: [nankai, university-of-manchester, ntu]
 ---
 # ThinkWAM: Rethinking Latent Futures for Action Refinement / 用提议—再思考—精炼在执行前修正动作
+
+> 署名核对（2027-01-02）：[arXiv:2611.21258v5 作者元数据](https://arxiv.org/abs/2611.21258v5)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2611.21258v5) 中明确匹配的已注册机构：Nankai University、University of Manchester、Nanyang Technological University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

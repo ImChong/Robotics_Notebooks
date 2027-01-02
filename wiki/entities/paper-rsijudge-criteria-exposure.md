@@ -3,7 +3,7 @@ type: entity
 project_id: rsijudge-criteria-exposure
 tags: [paper, benchmark, evaluation, self-improvement, coding-agent, peking-university]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.08318"
 project: "https://dagroup-pku.github.io/PyRUA-Lean/RSIJudge/"
 code: "https://github.com/DAGroup-PKU/PyRUA-Lean/tree/RSIJudge"
@@ -23,11 +23,27 @@ related:
   - ../concepts/ai-agent-evaluation.md
   - ../concepts/reward-design.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+authors:
+  - "Wenbo Huang"
+  - "Jianxin Bi"
+  - "Shunyu Yang"
+  - "Ruiyang Si"
+  - "Rui Ni"
+  - "Qiang Wang"
+  - "Shulong Jiang"
+  - "Yintianrun Zhang"
+  - "Feixiang Ruan"
+  - "Kewei Zhang"
+  - "Ye Huang"
+  - "Shukai Gong"
+  - "Daquan Zhou"
 ---
 
 # RSIJudge：学到的是任务还是判据（arXiv:2611.08318）
 
 **RSIJudge**（*Learning the Task or Learning the Verifier? Rethinking Criteria Exposure in Embodied Self-Improvement*，[arXiv:2611.08318](https://arxiv.org/abs/2611.08318)，北京大学，Daquan Zhou 通讯）是一篇**评测方法论**论文，不提出新的机器人策略。它回答一个问题：自我改进的具身编码智能体读到基准的成功判据后，得分变高，是更会做指令要求的任务，还是只是更会过这个验证器。本页依据对论文全文（含附录）的通读，归档见 [sources/papers/rsijudge_arxiv_2611_08318.md](../../sources/papers/rsijudge_arxiv_2611_08318.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2611.08318v1 作者元数据](https://arxiv.org/abs/2611.08318v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

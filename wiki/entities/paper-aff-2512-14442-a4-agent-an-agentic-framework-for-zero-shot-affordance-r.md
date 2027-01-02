@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 project_id: aff-a4-agent-an-agentic-framework-for-zero-shot-affordance-r
 arxiv: "2512.14442"
 venue: "ECCV 2026"
@@ -22,11 +22,23 @@ sources:
   - ../../sources/repos/awesome-affordance-learning.md
   - ../../sources/papers/aff-2512-14442-a4-agent_arxiv_2512_14442.md
   - ../../sources/repos/envision-research-a4-agent.md
+authors:
+  - "Zixin Zhang"
+  - "Kanghao Chen"
+  - "Hanqing Wang"
+  - "Hongfei Zhang"
+  - "Harold Haodong Chen"
+  - "Chenfei Liao"
+  - "Litao Guo"
+  - "Ying-Cong Chen"
+institutions: [hkust-gz, hkust, sjtu]
 ---
 
 # A4-Agent
 
 **A4-Agent: An Agentic Framework for Zero-Shot Affordance Reasoning**（ECCV 2026）收录于 [Awesome-Affordance-Learning](https://github.com/hq-King/Awesome-Affordance-Learning)，属于具身 AI affordance 学习综述的配套论文清单。本页是 **清单索引**：给出它在综述分类里的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2512.14442v1 作者元数据](https://arxiv.org/abs/2512.14442v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2512.14442v1) 中明确匹配的已注册机构：HKUST(GZ)、HKUST、SJTU。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

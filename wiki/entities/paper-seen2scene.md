@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, scene-generation, scene-completion, tsdf, flow-matching, 3d-reconstruction, tum]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2603.28548"
 venue: "ECCV 2026"
 code: https://github.com/quan-meng/seen2scene
@@ -20,11 +20,19 @@ sources:
   - ../../sources/papers/seen2scene_arxiv_2603_28548.md
   - ../../sources/sites/seen2scene-project.md
   - ../../sources/repos/seen2scene.md
+authors:
+  - "Quan Meng"
+  - "Yujin Chen"
+  - "Lei Li"
+  - "Matthias Nießner"
+  - "Angela Dai"
 ---
 
 # Seen2Scene：Visibility-Guided Flow 真实 3D 场景补全
 
 **Seen2Scene**（*Completing Realistic 3D Scenes with Visibility-Guided Flow*；[arXiv:2603.28548](https://arxiv.org/abs/2603.28548)，[ECCV 2026](https://quan-meng.github.io/projects/seen2scene/)，[代码](https://github.com/quan-meng/seen2scene)）由 **慕尼黑工业大学（TU Munich）** 与 **弗吉尼亚大学（University of Virginia）** 等提出。
+
+> 署名核对（2027-01-02）：[arXiv:2603.28548v1 作者元数据](https://arxiv.org/abs/2603.28548v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

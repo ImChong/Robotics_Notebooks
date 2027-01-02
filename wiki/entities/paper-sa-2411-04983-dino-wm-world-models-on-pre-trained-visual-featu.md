@@ -3,7 +3,7 @@ type: entity
 project_id: dino-wm-dinov2
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-11-14
+updated: 2027-01-02
 arxiv: "2411.04983"
 code: https://github.com/gaoyuezhou/dino_wm
 venue: "arXiv 2024"
@@ -21,11 +21,19 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2411_04983_dino-wm-world-models-on-pre-trained-visu.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+authors:
+  - "Gaoyue Zhou"
+  - "Hengkai Pan"
+  - "Yann LeCun"
+  - "Lerrel Pinto"
+institutions: [nyu, meta]
 ---
 
 # DINO-WM
 
 **DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 110/571** 篇，分组 **44 Latent Space World Models**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2411.04983v2 作者元数据](https://arxiv.org/abs/2411.04983v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2411.04983v2) 中明确匹配的已注册机构：New York University、Meta AI。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

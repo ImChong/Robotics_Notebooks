@@ -6,7 +6,7 @@ tags:
   - sim2real
   - adversarial-training
 status: complete
-updated: 2026-12-23
+updated: 2027-01-02
 arxiv: "1703.02702"
 related:
   - ../comparisons/sim2real-four-routes-identifiability.md
@@ -19,11 +19,19 @@ sources:
 summary: "训练对手网络施加扰动力，与策略对抗以提升鲁棒性。"
 original:
   - ../../sources/papers/next500-20261212-rank-332.md
+authors:
+  - "Lerrel Pinto"
+  - "James Davidson"
+  - "Rahul Sukthankar"
+  - "Abhinav Gupta"
+institutions: [cmu, google]
 ---
 
 # Robust adversarial reinforcement learning
 
 **Robust adversarial reinforcement learning (RARL)**（[arXiv:1703.02702](https://arxiv.org/abs/1703.02702)）收录于 [自由度FreeDof · Sim2Real 四条路线梳理](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md) 参考文献 **[18/44]**，归类 **域随机化**。
+
+> 署名核对（2027-01-02）：[arXiv:1703.02702v1 作者元数据](https://arxiv.org/abs/1703.02702v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/1703.02702v1) 中明确匹配的已注册机构：Carnegie Mellon University、Google Brain。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

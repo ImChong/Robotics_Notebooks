@@ -3,7 +3,7 @@ type: entity
 project_id: wam-cache
 tags: [paper, wam, world-model, vla, inference-efficiency, kv-cache, manipulation]
 status: complete
-updated: 2026-10-12
+updated: 2027-01-02
 arxiv: "2610.11401"
 code: https://github.com/DingKai0302/wam-cache
 project: https://dingkai0302.github.io/wam-cache/
@@ -24,11 +24,19 @@ sources:
   - ../../sources/papers/wam_cache_arxiv_2610_11401.md
   - ../../sources/sites/wam-cache-project.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
+authors:
+  - "Kai Ding"
+  - "Yang He"
+  - "Ruijie Quan"
+  - "Yi Yang"
+institutions: [zju]
 ---
 
 # WAM-Cache
 
 **WAM-Cache**（*Staleness-Bounded KV Reuse for Efficient World Action Models*，arXiv:2610.11401，2026-10-08）是一个 **免训练** 的世界–动作模型推理加速方法：在闭环控制中，跨动作块复用视频 DiT 的逐层 KV，只对一个稀疏的“刷新集”重算 token，并用严格的年龄上界限制陈旧误差累积。
+
+> 署名核对（2027-01-02）：[arXiv:2610.11401v1 作者元数据](https://arxiv.org/abs/2610.11401v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2610.11401v1) 中明确匹配的已注册机构：Zhejiang University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, safety, sim2real, humanoid]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.28984"
 summary: "CrossSafe（arXiv:2609.28984）：形态感知潜空间安全过滤；仿真留一机型测迁移；需同时看碰撞率与任务成功率。"
 original: ../../sources/papers/crosssafe_arxiv_2609_28984.md
@@ -13,11 +13,17 @@ related:
   - ../overview/embodied-research-12-papers-technology-map.md
   - ../methods/vla.md
   - ../tasks/manipulation.md
+authors:
+  - "Ihab Tabbara"
+  - "Yuxuan Yang"
+  - "Hussein Sibai"
 ---
 
 # CrossSafe
 
 **CrossSafe**（*Towards Cross-Embodiment Latent Safety Filters*，[arXiv:2609.28984](https://arxiv.org/abs/2609.28984)，[项目页](https://trustworthyautonomy.github.io/CrossSafe/)）收录自 [具身智能小站 12 篇清单](../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.28984v2 作者元数据](https://arxiv.org/abs/2609.28984v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

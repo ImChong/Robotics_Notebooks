@@ -3,7 +3,7 @@ type: entity
 project_id: symskill-2510-01661
 tags: [paper, planning, imitation-learning, manipulation, long-horizon, symbol-grounding, upenn, icra-2026]
 status: complete
-updated: 2026-11-17
+updated: 2027-01-02
 arxiv: "2510.01661"
 venue: "ICRA 2026"
 project: https://symskill.github.io/
@@ -20,11 +20,20 @@ related:
   - ../methods/imitation-learning.md
   - ../tasks/manipulation.md
   - ../../roadmap/depth-contact-manipulation.md
+authors:
+  - "Yifei Simon Shao"
+  - "Yuchen Zheng"
+  - "Sunan Sun"
+  - "Pratik Chaudhari"
+  - "Vijay Kumar"
+  - "Nadia Figueroa"
 ---
 
 # SymSkill：低数据量下符号与技能共发明的可反应长程操作
 
 **英文：** SymSkill: Symbol and Skill Co-Invention for Data-Efficient and Reactive Long-Horizon Manipulation · [原论文](https://arxiv.org/abs/2510.01661) · [官方项目](https://symskill.github.io/) · [官方代码](https://github.com/shaoyifei96/Symskill)
+
+> 署名核对（2027-01-02）：[arXiv:2510.01661v3 作者元数据](https://arxiv.org/abs/2510.01661v3)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

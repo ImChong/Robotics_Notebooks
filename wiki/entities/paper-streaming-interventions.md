@@ -8,7 +8,7 @@ tags:
   - streaming
   - coaching
 status: complete
-updated: 2026-09-16
+updated: 2027-01-02
 arxiv: "2606.09547"
 code: https://github.com/Qualcomm-AI-research/qualcomm_interactive_cooking_eval
 related:
@@ -23,11 +23,22 @@ sources:
 summary: "Streaming Interventions（2026）：Ego-MC-Bench 真机纠错基准 + Ego-CoMist 反事实合成数据；评测与 HF 数据已开源，合成/微调管线未发布。"
 original:
   - ../../sources/papers/last500-20261212-rank-625.md
+authors:
+  - "Apratim Bhattacharyya"
+  - "Shweta Mahajan"
+  - "Sanjay Haresh"
+  - "Rajeev Yasarla"
+  - "Reza Pourreza"
+  - "Litian Liu"
+  - "Risheek Garrepalli"
+  - "Roland Memisevic"
 ---
 
 # Streaming Interventions：Ego-MC-Bench 与 Ego-CoMist
 
 **Streaming Interventions**（*Can Video Large Language Models Correct Mistakes as They Occur?*，[arXiv:2606.09547](https://arxiv.org/abs/2606.09547)，[项目页](https://apratimbh.github.io/livecookv2/)）在 [LiveCook](./paper-livecook.md) 的流式烹饪指导线上，聚焦 **错误刚出现时的主动干预**，发布 **Ego-MC-Bench** 真机 benchmark 与 **Ego-CoMist** 反事实合成训练集。
+
+> 署名核对（2027-01-02）：[arXiv:2606.09547v3 作者元数据](https://arxiv.org/abs/2606.09547v3)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

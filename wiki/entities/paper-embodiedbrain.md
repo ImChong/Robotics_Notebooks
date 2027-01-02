@@ -8,7 +8,7 @@ tags:
   - zte
   - step-grpo
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 original: ../../sources/papers/embodiedbrain_arxiv_2510_20578.md
 arxiv: "2510.20578"
 code: https://github.com/ZTERobot/EmbodiedBrain1.0
@@ -22,11 +22,34 @@ sources:
   - ../../sources/repos/embodiedbrain.md
   - ../../sources/blogs/wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md
 summary: "EmbodiedBrain（arXiv:2510.20578）：7B/32B 具身规划 VLM：agent-aligned 数据结构 + 大规模 SFT + Step-GRPO（Guided Precursors）+ GRM 奖励；开源 VLM-PlanSim-99 仿真基准。"
+authors:
+  - "Ding Zou"
+  - "Feifan Wang"
+  - "Mengyu Ge"
+  - "Siyuan Fan"
+  - "Zongbing Zhang"
+  - "Wei Chen"
+  - "Lingfeng Wang"
+  - "Zhongyou Hu"
+  - "Wenrui Yan"
+  - "Zhengwei Gao"
+  - "Hao Wang"
+  - "Weizhao Jin"
+  - "Yu Zhang"
+  - "Hainan Zhao"
+  - "Mingliang Zhang"
+  - "Xianxian Xi"
+  - "Yaru Zhang"
+  - "Wenyuan Li"
+  - "Zhengguang Gao"
+  - "Yurui Zhu"
 ---
 
 # EmbodiedBrain（arXiv:2510.20578）
 
 **EmbodiedBrain**（*EmbodiedBrain: Expanding Performance Boundaries of Task Planning for Embodied Intelligence*，[arXiv:2510.20578](https://arxiv.org/abs/2510.20578)，[项目页](https://zterobot.github.io/EmbodiedBrain.github.io/)，[代码](https://github.com/ZTERobot/EmbodiedBrain1.0)）来自 [机器人研发工程师 · 前沿算法盘点](../../sources/blogs/wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2510.20578v1 作者元数据](https://arxiv.org/abs/2510.20578v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

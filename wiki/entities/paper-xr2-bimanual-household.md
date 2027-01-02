@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, bimanual, household, dataset, pku]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.03591"
 related:
   - ../methods/vla.md
@@ -17,11 +17,24 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-09-04.md
 summary: "XR-2 / 1500 小时双臂家务（arXiv:2609.03591，PrimeBot × 北大）：开放多样化双臂示范并训练 XR-2 VLA；示范规模与实时 DAgger 修正均呈稳定成功率提升；HF 数据集已开源，策略代码未见。"
 original: ../../sources/papers/inbound200-20261212-295-paper-xr2-bimanual-household.md
+authors:
+  - "Jiafeng Xu"
+  - "Qi Li"
+  - "Yan Shen"
+  - "Yiyu Ren"
+  - "Travis Davies"
+  - "Shaowen He"
+  - "Ze Wang"
+  - "Yifan Yang"
+  - "Ran Cheng"
+  - "Hao Dong"
 ---
 
 # XR-2：1500 小时双臂家务到在线修正
 
 **Scaling Bimanual Household Manipulation from 1,500 hours of Demonstrations to On-Policy Corrections**（[arXiv:2609.03591](https://arxiv.org/abs/2609.03591)，[数据集](https://huggingface.co/datasets/challenge-2026/challenge_data)）由 **PrimeBot Research Institute / 上纬新材** 与 **北京大学** 等提出：通用双臂操作的主要瓶颈是高质量大规模人类示范不足。作者释放 **1500 小时** 多样化双臂家务示范，并用该语料训练 **XR-2** 视觉语言动作模型；同时探测两条 scaling 轴——专家示范量，以及来自实时人类干预的 **DAgger correction**。
+
+> 署名核对（2027-01-02）：[arXiv:2609.03591v1 作者元数据](https://arxiv.org/abs/2609.03591v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

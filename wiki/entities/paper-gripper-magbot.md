@@ -6,7 +6,7 @@ tags:
   - manipulation
   - hardware
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2609.12883"
 code: https://ubi-coro.github.io/MagBotSim/magbots.html
 related:
@@ -19,11 +19,19 @@ sources:
 summary: "三 MagLev mover 耦合成低成本并联 6-DoF 操作器并集成 1-DoF 夹爪；仿真与真机展示 pick-and-place。"
 original:
   - ../../sources/papers/next500-20261212-rank-245.md
+authors:
+  - "Lara Bergmann"
+  - "Noah Greis"
+  - "Cedric Grothues"
+  - "Lisa-Marie Weigelt"
+  - "Klaus Neumann"
 ---
 
 # Gripper MagBot（arXiv:2609.12883）
 
 **Gripper MagBot**（[From Transportation to Manipulation: Enabling Grasping in Magnetic Robotics](https://arxiv.org/abs/2609.12883)）来自 [具身智能小站 11 篇 VLA/TAMP 盘点](../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md)。磁悬浮平台擅长搬运却常需额外机械臂抓取；Gripper MagBot 把搬运单元本身变成可抓取操作器。
+
+> 署名核对（2027-01-02）：[arXiv:2609.12883v1 作者元数据](https://arxiv.org/abs/2609.12883v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

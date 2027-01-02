@@ -3,7 +3,7 @@ type: entity
 project_id: egoxperience
 tags: [paper, spatial-intelligence, perception]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.26625"
 project: "https://ropedia.github.io/EgoXperience/"
 code: "https://github.com/Ropedia/EgoXperience"
@@ -21,6 +21,22 @@ sources:
   - ../../sources/sites/egoxperience.md
   - ../../sources/repos/egoxperience.md
 summary: "以统一世界坐标系联合重建第一视角视频中的相机、场景、手和物体。"
+authors:
+  - "Xinhao Ji"
+  - "Hui En Pang"
+  - "Hao Li"
+  - "Kairui Hu"
+  - "Jiner Wang"
+  - "Mingze Sun"
+  - "Ziang Cao"
+  - "Yalun Dai"
+  - "Thang Luu"
+  - "Qin Ma"
+  - "Hongyi Chen"
+  - "Yukang Cao"
+  - "Fangzhou Hong"
+  - "Zhaoxi Chen"
+  - "Ziwei Liu"
 ---
 
 # EgoXperience：世界坐标系中的第一视角重建
@@ -54,6 +70,8 @@ flowchart TD
 ```
 
 图依据：论文 §3.1 / §3.2 / §3.3、Fig.3 / Fig.4
+
+> 署名核对（2027-01-02）：[arXiv:2610.26625v1 作者元数据](https://arxiv.org/abs/2610.26625v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

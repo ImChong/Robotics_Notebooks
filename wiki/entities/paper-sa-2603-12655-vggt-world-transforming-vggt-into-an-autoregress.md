@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2603.12655"
 venue: "arXiv 2026"
 summary: "Bypasses video generation to predict temporal evolution of frozen geometry foundation model features."
@@ -19,11 +19,22 @@ sources:
   - ../../sources/repos/awesome-world-models.md
 original:
   - ../../sources/papers/sun_awesome_wm_2603_12655_vggt-world-transforming-vggt-into-an-aut.md
+authors:
+  - "Xiangyu Sun"
+  - "Shijie Wang"
+  - "Fengyi Zhang"
+  - "Lin Liu"
+  - "Caiyan Jia"
+  - "Ziying Song"
+  - "Zi Huang"
+  - "Yadan Luo"
 ---
 
 # VGGT-World
 
 **VGGT-World: Transforming VGGT into an Autoregressive Geometry World Model** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 105/571** 篇，分组 **43 3D & 4D World Models General Purpose**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2603.12655v1 作者元数据](https://arxiv.org/abs/2603.12655v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

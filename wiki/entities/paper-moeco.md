@@ -8,7 +8,7 @@ tags:
   - cuhk
   - polyu
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.22972"
 code: https://github.com/YIYIZH/MoeCo
 related:
@@ -23,11 +23,21 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_7_papers_vla_intent_space_2026-08-26.md
 summary: "MoeCo（arXiv:2608.22972，CUHK/PolyU）：CTA 拆开器械/动作/目标特征冲突，CGL 重平衡长尾梯度，KD-MoE 注入 MLLM 器械结构先验；CholecT45 集成 AP_IVT 42.6%；仓内部分代码，完整训练入口待录用后发布。"
 original: ../../sources/papers/health-next500-412-moeco.md
+authors:
+  - "Yiyi Zhang"
+  - "Yuchen Yuan"
+  - "Ying Zheng"
+  - "Jialun Pei"
+  - "Jinpeng Li"
+  - "Zheng Li"
+  - "Pheng-Ann Heng"
 ---
 
 # MoeCo：知识驱动 MoE 协同识别手术三元组
 
 **MoeCo**（*Mixture-of-Experts-guided Co-Optimization*，[arXiv:2608.22972](https://arxiv.org/abs/2608.22972)，[代码](https://github.com/YIYIZH/MoeCo)）由 **香港中文大学（CUHK）** 与 **香港理工大学（PolyU）** 提出：针对手术视频 \(\langle\)instrument, verb, target\(\rangle\) 识别中的组件冲突、长尾梯度与领域先验缺失，把适配器、梯度重平衡和知识专家放进同一协同优化管线。
+
+> 署名核对（2027-01-02）：[arXiv:2608.22972v1 作者元数据](https://arxiv.org/abs/2608.22972v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

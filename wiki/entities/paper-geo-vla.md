@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, autonomous-driving, geometry, map-semantics]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2608.21440"
 summary: "Geo-VLA（arXiv:2608.21440，北科大）：训练期内化道路几何与地图语义，推理无需 HD map；提升多种动作头 VLA 规划，单相机 NAVSIM 最佳档。"
 original: ../../sources/papers/geo_vla_arxiv_2608_21440.md
@@ -13,11 +13,20 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../overview/vla-weekly-trends-2026-08-17-part1-technology-map.md
+authors:
+  - "Ran Chen"
+  - "Jiaxing Ren"
+  - "Zhikun Zhang"
+  - "Yunhao Hou"
+  - "Junbao Zhuo"
+  - "Bochao Zou"
 ---
 
 # Geo-VLA
 
 **Geo-VLA: Geometry-Aware Vision-Language-Action Planning via Internalization of Map Semantics**（arXiv:[2608.21440](https://arxiv.org/abs/2608.21440)）— **北京科技大学（USTB）**。多模空间 [2026.08.17–08.23 周报](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-17_part1.md) 策展条目；细节以 arXiv 为准。
+
+> 署名核对（2027-01-02）：[arXiv:2608.21440v1 作者元数据](https://arxiv.org/abs/2608.21440v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

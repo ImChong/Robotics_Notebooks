@@ -7,7 +7,7 @@ tags:
   - manipulation
   - video
 status: complete
-updated: 2026-09-20
+updated: 2027-01-02
 arxiv: "2609.17843"
 related:
   - ../tasks/manipulation.md
@@ -23,11 +23,17 @@ sources:
   - ../../sources/sites/robovad.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md
 summary: "RoboVAD（arXiv:2609.17843）：1,078 episode、5 类任务、5 类异常、2 视角；跨域未见任务为测试重点；最难设置下所有方法帧级 micro-AUC 均低于 70%。"
+authors:
+  - "Alexandru-Bogdan Dura"
+  - "Sebastian Balmus"
+  - "Radu Tudor Ionescu"
 ---
 
 # RoboVAD：跨任务与异常类型的机械臂视频评测
 
 **RoboVAD**（*RoboVAD: A Large Cross-Domain Evaluation Benchmark for Anomaly Detection in Robotic Arm Manipulation Videos*，[arXiv:2609.17843](https://arxiv.org/abs/2609.17843)，[项目页](https://zenodo.org/records/22754659)）由 ICI Bucharest 和布加勒斯特大学作者提出，最初收录线索来自 [具身智能小站 11 篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md)（2026-09-20）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.17843v1 作者元数据](https://arxiv.org/abs/2609.17843v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

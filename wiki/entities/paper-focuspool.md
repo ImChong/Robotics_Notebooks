@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'visuomotor', 'imitation-learning', 'manipulation']
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2609.08408"
 venue: "CoRL 2026（预印本）"
 code: https://github.com/RuiyuWANG/FocusPool
@@ -21,11 +21,19 @@ sources:
 summary: "FocusPool（arXiv:2609.08408）：状态条件查询 + 迭代交叉注意力从 ResNet-18 中间层读出局部视觉；MimicGen 100 demo 仿真 +52.7% SR、真机 +41.2%；GitHub 已公开。"
 original:
   - ../../sources/papers/last500-20261212-rank-292.md
+authors:
+  - "Ruiyu Wang"
+  - "Zheyu Zhuang"
+  - "Danica Kragic"
+  - "Florian T. Pokorny"
+institutions: [kth]
 ---
 
 # FocusPool
 
 **FocusPool**（*Localized Visual Feature Aggregation via Focus Pooling for Visuomotor Policies*，[arXiv:2609.08408](https://arxiv.org/abs/2609.08408)，[项目/代码](https://github.com/RuiyuWANG/FocusPool)）— 详见 [具身智能小站 10 篇盘点（2026-09-09）](../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.08408v1 作者元数据](https://arxiv.org/abs/2609.08408v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.08408v1) 中明确匹配的已注册机构：KTH Royal Institute of Technology。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

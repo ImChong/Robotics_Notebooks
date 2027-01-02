@@ -3,7 +3,7 @@ type: entity
 project_id: legged-vln-barrier-caging
 tags: [paper, vln, navigation, safety, cbf, mppi, legged, humanoid, quadruped]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.04972"
 summary: "Legged-VLN caging（arXiv:2611.04972，Humanoids 2026 录用）：把 VLM/VLA 的离散导航动作当作提议，经增量 SDF 与贝塞尔参数化 MPPI + 离散指数屏障函数（dEBF）硬滤波和一步备用策略，在平面模型等假设下证明前向不变；Unitree G1 上 120 次执行有笼 0 碰撞、无笼 60/60 碰撞，Vision 60 另有类别级结果。"
 original: ../../sources/papers/legged-vln-barrier-caging_arxiv_2611_04972.md
@@ -18,11 +18,19 @@ related:
   - ./unitree-g1.md
   - ./paper-barrier-state-safe-navigation.md
   - ./paper-notebook-lovon-legged-open-vocabulary-object-navigator.md
+authors:
+  - "Abhijeet M. Kulkarni"
+  - "Saimouli Katragadda"
+  - "Yuze Du"
+  - "Zijun Sha"
+  - "Guoquan Huang"
 ---
 
 # Caging Vision-Language Navigation for Legged Robots via Barrier-Certified Safety Architecture（arXiv:2611.04972）
 
 论文 [arXiv:2611.04972](https://arxiv.org/abs/2611.04972)，特拉华大学 RPNG（Kulkarni、Katragadda、Du、Huang）与丰田汽车公司 Frontier Research Center（Sha），首页标注 Accepted to IEEE-RAS Humanoids 2026。逐段核对记录见 [来源归档](../../sources/papers/legged-vln-barrier-caging_arxiv_2611_04972.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2611.04972v1 作者元数据](https://arxiv.org/abs/2611.04972v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

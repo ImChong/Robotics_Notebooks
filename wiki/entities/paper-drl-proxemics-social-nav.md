@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, social-navigation, deep-rl, proxemics, reward-shaping]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2608.12917"
 summary: "DRL Proxemics（arXiv:2608.12917）：Hall 近体学径向高斯混合场作 DRL 社会导航密集奖励；多密度下社会指标升且效率仍 competitive。截至入库日项目页无代码。"
 original: ../../sources/papers/drl_proxemics_arxiv_2608_12917.md
@@ -16,11 +16,17 @@ related:
   - ./paper-icrowdnav.md
   - ../methods/ppo.md
   - ../overview/navigation-slam-autonomy-stack.md
+authors:
+  - "Takieddine Soualhi"
+  - "Jacques Saraydaryan"
+  - "Laetitia Matignon"
 ---
 
 # DRL Proxemics：把「别贴太近」写进可学习奖励
 
 **DRL Proxemics**（*Towards Socially Compliant Navigation in Deep Reinforcement Learning via Proxemics-Based Reward Modeling*；[arXiv:2608.12917](https://arxiv.org/abs/2608.12917)，[项目页](https://drl-proxemics.github.io/)）用 **Hall proxemics** 把每个人的个人空间建模为径向高斯混合场，在机器人视野内算 **局部社会代价**，接入已有 DRL 导航方法。
+
+> 署名核对（2027-01-02）：[arXiv:2608.12917v1 作者元数据](https://arxiv.org/abs/2608.12917v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -6,7 +6,7 @@ tags:
   - offline-rl
   - deployment
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.12749"
 related:
   - ../methods/reinforcement-learning.md
@@ -18,11 +18,18 @@ sources:
   - ../../sources/papers/scq-rl_arxiv_2609_12749.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
 summary: "用严格为正的 sigmoid-bounded 熵项稳定保守 Q 学习与 offline-to-online 策略更新；覆盖 D4RL、视觉任务与四类真机。"
+authors:
+  - "Xiefeng Wu"
+  - "Shu Zhang"
+  - "Zhaojie Chu"
+  - "Mingyu Hu"
 ---
 
 # SCQ（arXiv:2609.12749）
 
 **SCQ**（[SCQ: Stabilizing Conservative Q-Learning with Sigmoid-Bounded Entropy](https://arxiv.org/abs/2609.12749)）来自 [具身智能小站 11 篇 VLA/TAMP 盘点](../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md)。标准 log-entropy 可为负并扰动策略更新；SCQ 保留保守 Q 正则同时约束熵贡献。
+
+> 署名核对（2027-01-02）：[arXiv:2609.12749v1 作者元数据](https://arxiv.org/abs/2609.12749v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

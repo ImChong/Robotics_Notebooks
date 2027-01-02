@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-action-models, manipulation, egocentric-video, ace-robotics]
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 project_id: kairos-32
 arxiv: "2612.00978"
 project: https://kairos-agi.github.io/kairos32_website/
@@ -17,9 +17,38 @@ sources:
   - ../../sources/repos/kairos-32.md
 original:
   - ../../sources/papers/kairos-32-arxiv-2612-00978.md
+authors:
+  - "Shan You"
+  - "Fei Wang"
+  - "Wenhao Li"
+  - "Ruixuan Zhang"
+  - "Feng Lv"
+  - "Qiming Zhang"
+  - "Pu Li"
+  - "Zheng Zhang"
+  - "Zeyu Liu"
+  - "Yuwei Zhang"
+  - "Kangkang Zhu"
+  - "Zhi Tao"
+  - "Cong Wan"
+  - "Zhisheng Zheng"
+  - "Qiao Tang"
+  - "Ziyi Zhang"
+  - "Qiang Wu"
+  - "Xiaoming Wu"
+  - "Xuzeng Fan"
+  - "Shaopeng Yin"
+  - "Bixuan Jin"
+  - "Xiu Su"
+  - "Tao Huang"
+  - "Chen Change Loy"
+  - "Dacheng Tao"
+  - "Xiaogang Wang"
 ---
 
 # Kairos 3.2：以指令可转向性扩展世界–动作预训练 / Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents
+
+> 署名核对（2027-01-02）：[arXiv:2612.00978v1 作者元数据](https://arxiv.org/abs/2612.00978v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

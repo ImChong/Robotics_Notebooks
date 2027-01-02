@@ -6,7 +6,7 @@ tags:
   - data-collection
   - evaluation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.39385"
 project: https://umi-live.github.io/
 code: https://github.com/AfterQuery-Research/umi-live
@@ -27,11 +27,21 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 summary: "UMI-Live（arXiv:2610.39385）：UMI-Live 集成相机、激光惯性定位和异步重建，连接手持采集、数据处理与策略训练。"
 original: ../../sources/papers/inbound200-20261212-287-paper-umi-live.md
+authors:
+  - "Govind Velamoor"
+  - "Adrian Lin"
+  - "Sam Jung"
+  - "Spencer Mateega"
+  - "Brandon Y. Yang"
+  - "Amish Sethi"
+institutions: [cmu, yale, upenn, harvard]
 ---
 
 # UMI-Live（arXiv:2610.39385）
 
 **UMI-Live**（*UMI-Live for In-The-Wild Bimanual Robotics Data Collection*，[arXiv:2610.39385](https://arxiv.org/abs/2610.39385)，[项目页](https://umi-live.github.io/)，[代码](https://github.com/AfterQuery-Research/umi-live)）来自 [具身智能小站 2026-10-30 盘点](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)，属「示范数据与评测」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.39385v1 作者元数据](https://arxiv.org/abs/2610.39385v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2610.39385v1) 中明确匹配的已注册机构：Carnegie Mellon University、Yale University、University of Pennsylvania、Harvard University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

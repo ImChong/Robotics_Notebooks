@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2303.00001"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Reward / Reward Shaping。 本页是清单索引，细节以原文为准。"
 related:
@@ -17,11 +17,19 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
 original: ../../sources/papers/lc_awesome_sim2real_2303_00001_reward-design-with-language-models.md
+authors:
+  - "Minae Kwon"
+  - "Sang Michael Xie"
+  - "Kalesha Bullard"
+  - "Dorsa Sadigh"
+institutions: [stanford, google-deepmind]
 ---
 
 # Reward design with language models
 
 **Reward design with language models** 收录于 [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real) **第 083/139** 篇，分组 **Reward / Reward Shaping**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2303.00001v1 作者元数据](https://arxiv.org/abs/2303.00001v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2303.00001v1) 中明确匹配的已注册机构：Stanford University、DeepMind。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

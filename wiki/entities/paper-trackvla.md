@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, navigation, visual-tracking, vla, evt-bench]
 status: complete
-updated: 2026-12-24
+updated: 2027-01-02
 arxiv: "2505.23189"
 summary: "TrackVLA：提出 EVT-Bench 野外具身视觉跟踪基准；LightNav-0 第三阶段 GRPO 在线 RL 在该基准干扰跟踪上继续提升。"
 original: ../../sources/papers/trackvla_arxiv_2505_23189.md
@@ -16,11 +16,24 @@ related:
   - ./paper-lightnav-0.md
   - ./light-react.md
   - ./paper-light-loco-parkour.md
+authors:
+  - "Shaoan Wang"
+  - "Jiazhao Zhang"
+  - "Minghan Li"
+  - "Jiahang Liu"
+  - "Anqi Li"
+  - "Kui Wu"
+  - "Fangwei Zhong"
+  - "Junzhi Yu"
+  - "Zhizheng Zhang"
+  - "He Wang"
 ---
 
 # TrackVLA
 
 **TrackVLA**（TrackVLA: Embodied Visual Tracking in the Wild）在 [Light Origins · LightNav-0：以规模化 Real2Sim2Real 实现零样本通用导航](https://www.lightorigins.com/blog/lightnav-0) 中被引用。
+
+> 署名核对（2027-01-02）：[arXiv:2505.23189v1 作者元数据](https://arxiv.org/abs/2505.23189v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'egocentric', 'forecasting', 'assistive-robotics']
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2609.08636"
 venue: "arXiv 2026"
 related:
@@ -19,11 +19,20 @@ sources:
 summary: "Coherent4D + HIGFlow（arXiv:2609.08636）：233K 样本连续 4D 交互预测数据集；先预测未来 3D 手部位点再条件化 residual flow matching 生成全身姿态。"
 original:
   - ../../sources/papers/last500-20261212-rank-305.md
+authors:
+  - "Qiaohui Chu"
+  - "Haoyu Zhang"
+  - "Meng Liu"
+  - "Haoxiang Shi"
+  - "Dongmei Jiang"
+  - "Liqiang Nie"
 ---
 
 # Coherent4D / HIGFlow
 
 **Coherent4D / HIGFlow**（*Continuous 4D Interaction Forecasting from Egocentric Video*，[arXiv:2609.08636](https://arxiv.org/abs/2609.08636)，[项目/代码](https://corrineqiu.github.io/from-where-to-how/)）— 详见 [具身智能小站 10 篇盘点（2026-09-09）](../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.08636v1 作者元数据](https://arxiv.org/abs/2609.08636v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

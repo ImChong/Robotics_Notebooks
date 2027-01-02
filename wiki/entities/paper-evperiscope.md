@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, perception, aerial, event-camera]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.11920"
 code: https://github.com/grasp-lyrl/evperiscope
 related:
@@ -19,11 +19,17 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
 summary: "地面机器人事件相机追踪旋翼实现空地无标记相对定位；田野测试含 15 mph 风与夜间。"
+authors:
+  - "Dexter Ong"
+  - "Vijay Kumar"
+  - "Pratik Chaudhari"
 ---
 
 # EVPeriscope（arXiv:2609.11920）
 
 **EVPeriscope**（[EVPeriscope: Extended Perception across Aerial and Ground Vehicles with Event-based Propeller Tracking](https://arxiv.org/abs/2609.11920)）来自 [具身智能小站 14 篇盘点](../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md) 与 [11 篇 VLA/TAMP 盘点](../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md)。地面机器人事件相机追踪旋翼实现空地无标记相对定位；田野测试含 15 mph 风与夜间。
+
+> 署名核对（2027-01-02）：[arXiv:2609.11920v1 作者元数据](https://arxiv.org/abs/2609.11920v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

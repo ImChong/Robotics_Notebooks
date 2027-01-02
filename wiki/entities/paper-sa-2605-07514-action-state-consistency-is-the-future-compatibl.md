@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2605.07514"
 venue: "arXiv 2025"
 summary: "Diagnoses dynamic consistency in world action models."
@@ -20,11 +20,18 @@ sources:
   - ../../sources/papers/sa-2605-07514-action-state-consistency-is-the-future-compatibl_arxiv_2605_07514.md
 original:
   - ../../sources/papers/sa-2605-07514-action-state-consistency-is-the-future-compatibl_arxiv_2605_07514.md
+authors:
+  - "Bo-Kai Ruan"
+  - "Teng-Fang Hsiao"
+  - "Ling Lo"
+  - "Hong-Han Shuai"
 ---
 
 # Action-State Consistency
 
 **Action-State Consistency: Is the Future Compatible? Diagnosing Dynamic Consistency in World Action Models** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 276/571** 篇，分组 **812 Manipulation**。
+
+> 署名核对（2027-01-02）：[arXiv:2605.07514v1 作者元数据](https://arxiv.org/abs/2605.07514v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

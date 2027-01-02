@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dataset, industrial-hri, dialogue, aalborg]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2609.04030"
 related:
   - ../concepts/llm-robotics-control-interfaces.md
@@ -16,11 +16,16 @@ sources:
 summary: "IRWOZ 2.0（arXiv:2609.04030，奥尔堡大学）：LLM 增强 + 人工修正的工业机器人任务型对话数据，4 域 390 段；GPT-2 BLEU-4 0.1651→0.5604；数据在 IEEE Dataport，旧 ToD4IR 仓仍停留在 2022。"
 original:
   - ../../sources/papers/next500-20261212-rank-265.md
+authors:
+  - "Chen Li"
+  - "Dimitrios Chrysostomou"
 ---
 
 # IRWOZ 2.0：工业机器人对话数据集
 
 **IRWOZ 2.0**（*A Large Language Model-driven Dialogue Dataset for Industrial Robot Conversations*，[arXiv:2609.04030](https://arxiv.org/abs/2609.04030)）由 **奥尔堡大学（Aalborg University）** Chen Li、Dimitrios Chrysostomou 提出：初版 IRWOZ 推动了工业人机交互（HRI）对话研究，但 dialogue states 与 utterances 噪声大，限制状态跟踪精度。2.0 用 **Mistral / Claude-3.5** 增强生成，再叠加质量优化、人工修正和自动错别字移除，扩展到 **4 个工业域、390 段对话**。
+
+> 署名核对（2027-01-02）：[arXiv:2609.04030v1 作者元数据](https://arxiv.org/abs/2609.04030v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

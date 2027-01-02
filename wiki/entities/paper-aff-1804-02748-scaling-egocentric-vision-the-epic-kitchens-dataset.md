@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 project_id: aff-scaling-egocentric-vision-the-epic-kitchens-dataset
 arxiv: "1804.02748"
 venue: "ECCV 2018"
@@ -23,11 +23,25 @@ sources:
   - ../../sources/repos/awesome-affordance-learning.md
   - ../../sources/papers/aff-1804-02748-epic-kitchens_arxiv_1804_02748.md
   - ../../sources/repos/epic-kitchens-download-scripts.md
+authors:
+  - "Dima Damen"
+  - "Hazel Doughty"
+  - "Giovanni Maria Farinella"
+  - "Sanja Fidler"
+  - "Antonino Furnari"
+  - "Evangelos Kazakos"
+  - "Davide Moltisanti"
+  - "Jonathan Munro"
+  - "Toby Perrett"
+  - "Will Price"
+  - "Michael Wray"
 ---
 
 # EPIC-KITCHENS
 
 **Scaling egocentric vision: The epic-kitchens dataset**（ECCV 2018）收录于 [Awesome-Affordance-Learning](https://github.com/hq-King/Awesome-Affordance-Learning)，属于具身 AI affordance 学习综述的配套论文清单。本页是 **清单索引**：给出它在综述分类里的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:1804.02748v2 作者元数据](https://arxiv.org/abs/1804.02748v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

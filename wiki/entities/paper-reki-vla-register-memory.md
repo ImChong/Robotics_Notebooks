@@ -3,7 +3,7 @@ type: entity
 project_id: reki-register-memory-vla
 tags: [paper, vla, memory, flow-matching, efficient-inference]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.22178"
 project: https://kyutai.org/reki/
 code: https://github.com/kyutai-labs/reki
@@ -18,9 +18,17 @@ sources:
   - ../../sources/sites/reki.md
   - ../../sources/repos/reki.md
 summary: "REKI 是 2.4B VLA，在动作专家中放置 32 个寄存器 token 缓存近期 VLM 输出，以很低开销向策略提供短期记忆。"
+authors:
+  - "Juliette Marrie"
+  - "Paul Pacaud"
+  - "Adrien Ramanana Rahary"
+  - "Shizhe Chen"
+  - "Moritz Böhle"
 ---
 
 # REKI：在 VLA 中注册近期知识
+
+> 署名核对（2027-01-02）：[arXiv:2610.22178v1 作者元数据](https://arxiv.org/abs/2610.22178v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

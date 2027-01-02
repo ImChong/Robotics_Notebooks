@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, humanoid, fall-protection, deep-rl]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2512.01336"
 summary: "受形态、动力学与控制策略限制，人形比四足/轮式更容易摔；而其体重大、质心高、自由度高，不受控跌倒会对自身与周围造成严重硬件损伤。已有研究多用基于控制的方法，难以覆盖多样跌倒场景，且可能引入不合适的人类先验。本文转而用大规模深度强化学习 + 课程学习，激励人形自行探索贴合自身形态与属性的护身跌倒策略。通过精心设计的奖励与域多样化课程，成功训练智能体探索跌落保护行为，并发现：通过形成「三角（triangle）」结构，刚性机体的跌落损伤可被显著降低。论文用全面指标与实验量化其表现、可视化跌倒行为，并成功迁移到真实平台。"
 original: ../../sources/papers/humanoid_pnb_discovering-self-protective-falling-policy-for-h.md
@@ -11,11 +11,18 @@ sources:
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
+authors:
+  - "Diyuan Shi"
+  - "Shangke Lyu"
+  - "Donglin Wang"
+institutions: [zju, westlake, nju]
 ---
 
 # Discovering Self-Protective Falling Policy for Humanoid Robot via Deep Reinforcement Learning
 
 **Discovering Self-Protective Falling Policy for Humanoid Robot via Deep Reinforcement Learning** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：04_Loco-Manipulation_and_WBC）。本页依据 **论文 PDF 全文**（arXiv:2512.01336v1，正文 7 页，无独立附录）编译；深读笔记与 arXiv 摘要页只作线索。图表中的具体数值未从 PDF 文本中提取，以下只写文字可确认的结论。
+
+> 署名核对（2027-01-02）：[arXiv:2512.01336v1 作者元数据](https://arxiv.org/abs/2512.01336v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2512.01336v1) 中明确匹配的已注册机构：Zhejiang University、Westlake University、Nanjing University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

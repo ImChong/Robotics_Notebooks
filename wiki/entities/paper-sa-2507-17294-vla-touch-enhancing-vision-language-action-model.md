@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2507.17294"
 venue: "arXiv 2025"
 summary: "Enhances VLA with tactile sensing without fine-tuning the base VLA; leverages pretrained tactile-language model for semantic feedback and diffusion-based controller for action refinement."
@@ -21,11 +21,20 @@ sources:
   - ../../sources/repos/jxbi1010-vla-touch.md
 original:
   - ../../sources/papers/sa-2507-17294-vla-touch-enhancing-vision-language-action-model_arxiv_2507_17294.md
+authors:
+  - "Jianxin Bi"
+  - "Kevin Yuchen Ma"
+  - "Ce Hao"
+  - "Mike Zheng Shou"
+  - "Harold Soh"
+institutions: [nus]
 ---
 
 # VLA-Touch
 
 **VLA-Touch: Enhancing Vision-Language-Action Models with Dual-Level Tactile Feedback** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 014/065** 篇，分组 **21 Unified Vision-Tactile-Language-Action Frameworks**。
+
+> 署名核对（2027-01-02）：[arXiv:2507.17294v2 作者元数据](https://arxiv.org/abs/2507.17294v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2507.17294v2) 中明确匹配的已注册机构：National University of Singapore。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

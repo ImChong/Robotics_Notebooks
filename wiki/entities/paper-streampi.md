@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, streaming, temporal-modeling, libero, hku, ace-robotics]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.26067"
 related:
   - ../methods/vla.md
@@ -17,11 +17,24 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md
 summary: "StreamPI（arXiv:2608.26067）：不增加参数，为单帧 VLA 注入流式时间记忆；LIBERO T=5 达 98.3%；官方仓计划 2026-08-30 公开。"
 original: ../../sources/papers/health-rank500-371-streampi.md
+authors:
+  - "Zhe Liu"
+  - "Jinghua Hou"
+  - "Yuxiang Lu"
+  - "Zhenya Yang"
+  - "Xianzhe Fan"
+  - "Junwei Luo"
+  - "Junyi Li"
+  - "Ruihua Han"
+  - "Zhi Hou"
+  - "Hengshuang Zhao"
 ---
 
 # StreamPI
 
 **StreamPI: Streaming Multimodal Temporal Modeling for Vision-Language-Action Models**（[arXiv:2608.26067](https://arxiv.org/abs/2608.26067)，[项目页](https://happinesslz.github.io/projects/StreamPI)）——香港大学（HKU）；ACE Robotics。
+
+> 署名核对（2027-01-02）：[arXiv:2608.26067v1 作者元数据](https://arxiv.org/abs/2608.26067v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

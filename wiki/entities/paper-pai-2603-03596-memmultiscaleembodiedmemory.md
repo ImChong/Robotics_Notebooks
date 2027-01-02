@@ -6,7 +6,7 @@ tags:
 - vla
 - memory
 status: complete
-updated: '2026-11-21'
+updated: 2027-01-02
 arxiv: '2603.03596'
 original:
 - ../../sources/papers/mem_arxiv_2603_03596.md
@@ -25,9 +25,29 @@ sources:
 - ../../sources/repos/awesome-physical-ai-natnew.md
 - ../../sources/repos/awesome-physical-ai-aichr.md
 - ../../sources/sites/pi-memory-rlt-fast.md
+authors:
+  - "Marcel Torne"
+  - "Karl Pertsch"
+  - "Homer Walke"
+  - "Kyle Vedder"
+  - "Suraj Nair"
+  - "Brian Ichter"
+  - "Allen Z. Ren"
+  - "Haohuan Wang"
+  - "Jiaming Tang"
+  - "Kyle Stachowicz"
+  - "Karan Dhabalia"
+  - "Michael Equi"
+  - "Quan Vuong"
+  - "Jost Tobias Springenberg"
+  - "Sergey Levine"
+  - "Chelsea Finn"
+  - "Danny Driess"
 ---
 
 # MEM：多尺度具身记忆
+
+> 署名核对（2027-01-02）：[arXiv:2603.03596v2 作者元数据](https://arxiv.org/abs/2603.03596v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

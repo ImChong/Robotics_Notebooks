@@ -6,7 +6,7 @@ tags:
   - locomotion
   - control
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.38388"
 project: https://agentic-quad-elevate.github.io/public/
 related:
@@ -25,11 +25,17 @@ sources:
   - ../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md
 summary: "ELEVATE（arXiv:2610.38388）：ELEVATE 将持续任务失败作为寻找缺失全身控制能力的信号，再获取新控制器并更新任务程序。"
 original: ../../sources/papers/inbound-next200-095-paper-elevate.md
+authors:
+  - "Shiqi Liu"
+  - "Radu Corcodel"
+  - "Ding Zhao"
 ---
 
 # ELEVATE（arXiv:2610.38388）
 
 **ELEVATE**（*ELEVATE: Agentic Controller Acquisition from Task Failure for Quadrupedal Manipulation*，[arXiv:2610.38388](https://arxiv.org/abs/2610.38388)，[项目页](https://agentic-quad-elevate.github.io/public/)）来自 [具身智能小站 2026-10-30 盘点](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)，属「运动控制与落脚」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.38388v1 作者元数据](https://arxiv.org/abs/2610.38388v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "2507.05240"
 venue: "2025"
 code: https://github.com/InternRobotics/StreamVLN
@@ -23,11 +23,27 @@ sources:
   - ../../sources/sites/streamvln-project.md
 original:
   - ../../sources/papers/rcl-2507-05240-streamvln-streaming-vision-and-language-navigati_arxiv_2507_05240.md
+authors:
+  - "Meng Wei"
+  - "Chenyang Wan"
+  - "Xiqian Yu"
+  - "Tai Wang"
+  - "Yuqiang Yang"
+  - "Xiaohan Mao"
+  - "Chenming Zhu"
+  - "Wenzhe Cai"
+  - "Hanqing Wang"
+  - "Yilun Chen"
+  - "Xihui Liu"
+  - "Jiangmiao Pang"
+institutions: [hku, zju, shanghai-ai-lab, sjtu]
 ---
 
 # StreamVLN
 
 **StreamVLN: Streaming Vision-and-Language Navigation via SlowFast Context Modeling** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 255/564** 篇，分组 **VLA**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2507.05240v2 作者元数据](https://arxiv.org/abs/2507.05240v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2507.05240v2) 中明确匹配的已注册机构：University of Hong Kong、Zhejiang University、Shanghai AI Lab、Shanghai Jiao Tong University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

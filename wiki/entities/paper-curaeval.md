@@ -6,7 +6,7 @@ tags:
   - data-collection
   - evaluation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.38221"
 code: https://github.com/jiuyixu25/CuraEval
 related:
@@ -24,11 +24,19 @@ sources:
   - ../../sources/repos/curaeval.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 summary: "CuraEval（arXiv:2610.38221）：CuraEval 在混合技能数据上控制子集大小与训练预算，比较筛选、随机抽样和全量训练。"
+authors:
+  - "Jiuyi Xu"
+  - "Meida Chen"
+  - "Yang Ye"
+  - "Yangming Shi"
+institutions: [northeastern-us]
 ---
 
 # CuraEval（arXiv:2610.38221）
 
 **CuraEval**（*CuraEval: Evaluating Demonstration Curation on Mixed-Skill Robot Data*，[arXiv:2610.38221](https://arxiv.org/abs/2610.38221)，[代码](https://github.com/jiuyixu25/CuraEval)）来自 [具身智能小站 2026-10-30 盘点](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)，属「示范数据与评测」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.38221v1 作者元数据](https://arxiv.org/abs/2610.38221v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2610.38221v1) 中明确匹配的已注册机构：Northeastern University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

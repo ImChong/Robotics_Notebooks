@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'cybersecurity', 'ros2', 'resilience', 'humanoid']
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.17349"
 code: https://github.com/mahyamkashani/RobResilience
 related:
@@ -18,11 +18,19 @@ sources:
   - ../../sources/repos/robresilience.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md
 summary: "RobResilience（arXiv:2609.17349）：Webots PR2/ROS2 上运行时检查可容忍扰动、可容忍退化与缓解可行性，支撑具身系统安全状态机。"
+authors:
+  - "Gysella Imrell"
+  - "Emanuele Miotto"
+  - "Mahya Mohammadi Kashani"
+  - "Mauro Conti"
+  - "Alberto Giaretta"
 ---
 
 # RobResilience（arXiv:2609.17349）
 
 **RobResilience**（*RobResilience: Implementing and Evaluating a Resilience Framework for Cyber-Physical Embodied Systems*，[arXiv:2609.17349](https://arxiv.org/abs/2609.17349)，[代码](https://github.com/mahyamkashani/RobResilience)）来自 [具身智能小站 12 篇盘点](../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.17349v1 作者元数据](https://arxiv.org/abs/2609.17349v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

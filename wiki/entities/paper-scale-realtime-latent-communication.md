@@ -5,7 +5,7 @@ project_id: scale-realtime-latent-communication
 arxiv: "2611.08390"
 tags: [paper, communication, multi-agent, latent-communication, cooperative-perception, real-time, wustl]
 status: complete
-updated: 2026-11-09
+updated: 2027-01-02
 code: https://anonymous.4open.science/r/SCALE-4E80/
 related:
   - ./paper-goal-oriented-comms-physical-ai.md
@@ -20,9 +20,20 @@ sources:
 original:
   - ../../sources/papers/scale-realtime-latent-communication_arxiv_2611_08390.md
 summary: "SCALE（arXiv:2611.08390，WashU）：把当前隐 token 与接收端已确认隐状态匹配以复用冗余，再用贪心 + EDF 可行性调度按语义收益/带宽代价和截止时间决定发哪些消息、每条发多少 token；在协同感知、LIBERO 与蜘蛛机器人上评测。"
+authors:
+  - "Shanghao Shi"
+  - "Jian Xiao"
+  - "Ching-Hsiang Chan"
+  - "Sanjoy Baruah"
+  - "Sastry Kompella"
+  - "Yevgeniy Vorobeychik"
+  - "William Yeoh"
+  - "Ning Zhang"
 ---
 
 # SCALE: Real-Time Latent Communication for Cyber-Physical Agents
+
+> 署名核对（2027-01-02）：[arXiv:2611.08390v1 作者元数据](https://arxiv.org/abs/2611.08390v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

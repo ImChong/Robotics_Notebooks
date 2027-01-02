@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2510.13626"
 venue: "2025"
 summary: "RCL Awesome WAM 清单收录（Benchmarks & simulators）；细节以原文 PDF / 项目页为准。"
@@ -20,11 +20,28 @@ sources:
   - ../../sources/repos/awesome-world-action-models-rcl.md
 original:
   - ../../sources/papers/rcl_awesome_wam_2510_13626_libero-plus-in-depth-robustness-analysis.md
+authors:
+  - "Senyu Fei"
+  - "Siyin Wang"
+  - "Junhao Shi"
+  - "Zihao Dai"
+  - "Jikun Cai"
+  - "Pengfang Qian"
+  - "Li Ji"
+  - "Xinzhe He"
+  - "Shiduo Zhang"
+  - "Zhaoye Fei"
+  - "Jinlan Fu"
+  - "Jingjing Gong"
+  - "Xipeng Qiu"
+institutions: [nus]
 ---
 
 # LIBERO-Plus
 
 **LIBERO-Plus: In-depth Robustness Analysis of Vision-Language-Action Models** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 030/564** 篇，分组 **Benchmarks & simulators**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2510.13626v3 作者元数据](https://arxiv.org/abs/2510.13626v3)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2510.13626v3) 中明确匹配的已注册机构：National University of Singapore。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

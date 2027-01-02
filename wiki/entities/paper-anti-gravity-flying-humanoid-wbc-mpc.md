@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, mpc, flying, utokyo]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.07544"
 related:
   - ../concepts/whole-body-control.md
@@ -13,11 +13,16 @@ sources:
   - ../../sources/papers/anti_gravity_flying_humanoid_arxiv_2609_07544.md
 summary: "Anti-Gravity Flying Humanoid（arXiv:2609.07544）：thrust-rate as WBC-MPC input for continuous thrust at contact switch; smooth normal force lower bound; sim+real anti-gra；截至入库日未见官方代码。"
 original: ../../sources/papers/last500-20261212-0113-paper-anti-gravity-flying-humanoid-wbc-mpc.md
+authors:
+  - "Kazuki Sugihara"
+  - "Kei Okada"
 ---
 
 # Anti-Gravity Flying Humanoid（arXiv:2609.07544）
 
 **Anti-Gravity Flying Humanoid**（*Anti-Gravity Walking by a Flying Humanoid Robot via Thrust-Rate Input Whole-Body Model Predictive Control*，[arXiv:2609.07544](https://arxiv.org/abs/2609.07544)）由 **东京大学（The University of Tokyo）** 提出（公众号周更 ingest 见 [策展索引](../../sources/blogs/wechat_shenlan_weekly_humanoid_quadruped_2026-09-14.md)）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.07544v1 作者元数据](https://arxiv.org/abs/2609.07544v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

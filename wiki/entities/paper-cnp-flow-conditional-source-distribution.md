@@ -9,7 +9,7 @@ tags:
   - planning
   - ntu
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.05349"
 project: https://embodiedai-ntu.github.io/cnpflow/index.html
 related:
@@ -24,11 +24,20 @@ sources:
   - ../../sources/sites/cnp-flow-conditional-source-distribution.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
 summary: "CNP-Flow（arXiv:2610.05349）：通过流反演监督条件噪声预测器再微调原流模型；视频生成与七自由度机械臂规划表明改进噪声起点可降采样开销。"
+authors:
+  - "Kuan-Hsun Tu"
+  - "Hsuan-Chi Liu"
+  - "Jia-Wei Liao"
+  - "Chien-Sheng Chiang"
+  - "Cheng-Fu Chou"
+  - "Tsung-Wei Ke"
 ---
 
 # CNP-Flow（arXiv:2610.05349）
 
 **CNP-Flow**（*Learning Conditional Source Distribution via Flow Reversal for Temporal Flow Matching*，[arXiv:2610.05349](https://arxiv.org/abs/2610.05349)，[项目页](https://embodiedai-ntu.github.io/cnpflow/index.html)）来自 [具身智能小站 2026-10-13 盘点](../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md)，属「VLA 与动作生成」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.05349v2 作者元数据](https://arxiv.org/abs/2610.05349v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

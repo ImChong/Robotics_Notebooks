@@ -4,7 +4,7 @@ project_id: darwin-godel-machine
 title: "Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents / 达尔文哥德尔机：自我改进智能体的开放式进化"
 tags: [paper, self-improvement, recursive-self-improvement, coding-agent, open-endedness, evolutionary-search, llm-agents]
 status: complete
-updated: 2026-12-03
+updated: 2027-01-02
 arxiv: "2505.22954"
 venue: "ICLR 2026 Poster"
 project: https://sakana.ai/dgm/
@@ -22,11 +22,20 @@ related:
   - ./darwin-skill.md
   - ../comparisons/self-improving-agents-embodied-lifelong-learning.md
 summary: "DGM（arXiv:2505.22954v3）以冻结基础模型和可改写的编码 Agent 为对象，经性能/子代数加权选亲本、代码自修改、分阶段编程基准评测和开放式 archive 保留 stepping stones；SWE-bench Verified 20.0%→50.0%，全量 Polyglot 14.2%→30.7%。"
+authors:
+  - "Jenny Zhang"
+  - "Shengran Hu"
+  - "Cong Lu"
+  - "Robert Lange"
+  - "Jeff Clune"
+institutions: [ubc, vector-institute]
 ---
 
 # Darwin Gödel Machine（DGM）：达尔文哥德尔机——自我改进智能体的开放式进化
 
 **论文：** *Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents*（[arXiv:2505.22954v3](https://arxiv.org/abs/2505.22954v3)）；**作者：** Jenny Zhang、Shengran Hu、Cong Lu、Robert Lange、Jeff Clune；**源码：** [jennyzzt/dgm](https://github.com/jennyzzt/dgm)（Apache-2.0）；[Sakana AI 原作者介绍](https://sakana.ai/dgm/)。
+
+> 署名核对（2027-01-02）：[arXiv:2505.22954v3 作者元数据](https://arxiv.org/abs/2505.22954v3)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2505.22954v3) 中明确匹配的已注册机构：University of British Columbia、Vector Institute。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

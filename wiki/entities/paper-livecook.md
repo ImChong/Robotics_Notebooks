@@ -8,7 +8,7 @@ tags:
   - streaming
   - coaching
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2511.21998"
 venue: NeurIPS 2025
 code: https://github.com/Qualcomm-AI-research/qualcomm_interactive_cooking_eval
@@ -25,11 +25,23 @@ sources:
   - ../../sources/repos/ai-coach-cooking-2026.md
 summary: "LiveCook（NeurIPS 2025）：Qualcomm Interactive Cooking 流式烹饪指导基准 + LiveMamba 基线；评测与 HF 数据集已开源，模型训练栈未发布。"
 original: ../../sources/papers/health-next500-389-livecook.md
+authors:
+  - "Apratim Bhattacharyya"
+  - "Bicheng Xu"
+  - "Sanjay Haresh"
+  - "Reza Pourreza"
+  - "Litian Liu"
+  - "Sunny Panchal"
+  - "Pulkit Madan"
+  - "Leonid Sigal"
+  - "Roland Memisevic"
 ---
 
 # LiveCook：流式多模态烹饪指导与 LiveMamba
 
 **LiveCook**（*Can Multi-Modal LLMs Provide Live Step-by-Step Task Guidance?*，[arXiv:2511.21998](https://arxiv.org/abs/2511.21998)，[NeurIPS 2025](https://neurips.cc/virtual/2025/poster/118991)，[项目页](https://apratimbh.github.io/livecook/)）提出 **Qualcomm Interactive Cooking** 流式指导基准与数据集，并给出 **LiveMamba** 流式多模态 LLM 基线。续作见 [Streaming Interventions](./paper-streaming-interventions.md)（Ego-MC-Bench / Ego-CoMist）。
+
+> 署名核对（2027-01-02）：[arXiv:2511.21998v2 作者元数据](https://arxiv.org/abs/2511.21998v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

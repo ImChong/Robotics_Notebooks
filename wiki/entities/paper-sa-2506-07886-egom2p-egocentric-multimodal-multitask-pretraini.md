@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2506.07886"
 venue: "ICCV 2025"
 summary: "A unified design supporting multitasking across diverse egocentric perception and synthesis tasks, including gaze prediction, egocentric camera tracking, and monocular depth estimation, and also serves as a generative mo"
@@ -19,11 +19,21 @@ sources:
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
 original: ../../sources/papers/sun_awesome_ego_2506_07886_egom2p-egocentric-multimodal-multitask-p.md
+authors:
+  - "Gen Li"
+  - "Yutong Chen"
+  - "Yiqian Wu"
+  - "Kaifeng Zhao"
+  - "Marc Pollefeys"
+  - "Siyu Tang"
+institutions: [eth, zju, microsoft]
 ---
 
 # EgoM2P
 
 **EgoM2P: Egocentric Multimodal Multitask Pretraining** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 234/249** 篇，分组 **Pre-trained Foundation Models**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2506.07886v4 作者元数据](https://arxiv.org/abs/2506.07886v4)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2506.07886v4) 中明确匹配的已注册机构：ETH Zürich、Zhejiang University、Microsoft。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'communications', '5g', 'edge-computing', 'physical-ai']
 status: complete
-updated: 2026-09-27
+updated: 2027-01-02
 arxiv: "2609.15895"
 related:
   - ../overview/embodied-infra-2026-panorama.md
@@ -17,11 +17,19 @@ sources:
   - ../../sources/sites/goal-oriented-comms-physical-ai.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md
 summary: "Goal-Oriented Comms for Physical AI（arXiv:2609.15895）：用 3D 框、2D/3D 场景图替代原始视频流，在 5G—边缘—机器人链路上做目标导向通信实测。"
+authors:
+  - "Shutong Chen"
+  - "Wenkai Zhang"
+  - "Adnan Aijaz"
+  - "Miao Guo"
+  - "Yansha Deng"
 ---
 
 # Goal-Oriented Comms for Physical AI（arXiv:2609.15895）
 
 **Goal-Oriented Comms for Physical AI**（*Goal-Oriented Communications for Physical AI: Design and Testbed*，[arXiv:2609.15895](https://arxiv.org/abs/2609.15895)，[项目页](https://sites.google.com/view/goc-physical-ai-testbed)）来自 [具身智能小站 12 篇盘点](../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.15895v1 作者元数据](https://arxiv.org/abs/2609.15895v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

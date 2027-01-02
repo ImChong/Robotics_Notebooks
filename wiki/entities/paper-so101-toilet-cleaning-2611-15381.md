@@ -3,7 +3,7 @@ type: entity
 project_id: so101-toilet-cleaning-2611-15381
 tags: [paper, mobile-manipulation, vla, sim2real]
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2611.15381"
 project: https://so101-turtlebot4.github.io/mobile-bimanual-cleaning/
 original:
@@ -15,9 +15,19 @@ related:
   - ../overview/embodied-frontier-29-papers-2026-11-16.md
   - ./paper-maniladder-manipulation-benchmark.md
 summary: "在 TurtleBot 4 与双 SO-101 平台，用统一演示数据对比多种 VLA 完整清洁长程任务。"
+authors:
+  - "Sven Schreiber"
+  - "Bernard Burdiek"
+  - "Lasse Huber-Saffer"
+  - "Yung-Hui Li"
+  - "Donglin Chen"
+  - "Shang-Ching Liu"
+  - "Jianwei Zhang"
 ---
 
 # Low-Cost Mobile Bimanual Manipulation for Long-Horizon Toilet Cleaning｜低成本移动双臂马桶清洁长程操作
+
+> 署名核对（2027-01-02）：[arXiv:2611.15381v1 作者元数据](https://arxiv.org/abs/2611.15381v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

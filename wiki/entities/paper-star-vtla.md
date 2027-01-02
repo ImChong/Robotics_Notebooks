@@ -7,7 +7,7 @@ tags:
   - vla
   - manipulation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.12549"
 related:
   - ../tasks/manipulation.md
@@ -20,11 +20,24 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
 summary: "200 小时双臂灵巧数据集 + VTLA 三部分配方：视触联合预训练、稀疏全局触觉 token、稀疏未来触觉预测；四任务平均 61% 成功率。"
 original: ../../sources/papers/inbound-next200-052-paper-star-vtla.md
+authors:
+  - "Xiangcheng Liu"
+  - "Tianhao Wu"
+  - "Le Zheng"
+  - "Yidong Wang"
+  - "Bowen Jiang"
+  - "Mingjie Pan"
+  - "Xinlin Ren"
+  - "Yi Liu"
+  - "Jianlan Luo"
+institutions: [shanghai-innovation-institute, agibot]
 ---
 
 # STAR（arXiv:2609.12549）
 
 **STAR**（[STAR: Sparse Tactile Representation Learning in Vision-Tactile-Language-Action Models for Dexterous Manipulation](https://arxiv.org/abs/2609.12549)）来自 [具身智能小站 11 篇 VLA/TAMP 盘点](../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md)。灵巧手触觉空间稀疏、时间断续；STAR 把稀疏触觉变成可用的未来接触信号。
+
+> 署名核对（2027-01-02）：[arXiv:2609.12549v2 作者元数据](https://arxiv.org/abs/2609.12549v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.12549v2) 中明确匹配的已注册机构：Shanghai Innovation Institute、Agibot。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

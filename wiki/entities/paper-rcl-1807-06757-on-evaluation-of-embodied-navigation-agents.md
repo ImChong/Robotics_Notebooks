@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "1807.06757"
 venue: "2018"
 summary: "RCL Awesome WAM 清单收录（Evaluation metrics）；细节以原文 PDF / 项目页为准。"
@@ -20,11 +20,25 @@ sources:
   - ../../sources/papers/rcl-1807-06757-on-evaluation-of-embodied-navigation-agents_arxiv_1807_06757.md
 original:
   - ../../sources/papers/rcl-1807-06757-on-evaluation-of-embodied-navigation-agents_arxiv_1807_06757.md
+authors:
+  - "Peter Anderson"
+  - "Angel Chang"
+  - "Devendra Singh Chaplot"
+  - "Alexey Dosovitskiy"
+  - "Saurabh Gupta"
+  - "Vladlen Koltun"
+  - "Jana Kosecka"
+  - "Jitendra Malik"
+  - "Roozbeh Mottaghi"
+  - "Manolis Savva"
+  - "Amir R. Zamir"
 ---
 
 # On Evaluation of Embodied Navigation Agents
 
 **On Evaluation of Embodied Navigation Agents** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 142/564** 篇，分组 **Evaluation metrics**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:1807.06757v1 作者元数据](https://arxiv.org/abs/1807.06757v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

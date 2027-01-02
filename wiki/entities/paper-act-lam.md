@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, latent-action, visual-planning, planning]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.15189"
 code: https://github.com/DingjieFu/ACT-LAM
 related:
@@ -18,11 +18,19 @@ sources:
   - ../../sources/papers/act_lam_arxiv_2609_15189.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md
 summary: "ACT-LAM（arXiv:2609.15189）：AQ-IDM 门控聚合动作线索 + AT-FDM action token 持续调制状态演化；VP² 聚合成功率 49.04%（+7.6%）；DingjieFu/ACT-LAM 已开源。"
+authors:
+  - "Dingjie Fu"
+  - "Dianxing Shi"
+  - "Yangyang Xu"
+  - "Jun Yu"
+institutions: [hit]
 ---
 
 # ACT-LAM：重建得更像不等于动作学得更好
 
 **ACT-LAM**（*Reconstructing Is Not Acting: Action-Centric Latent Dynamics Modeling*，[arXiv:2609.15189](https://arxiv.org/abs/2609.15189)，[代码](https://github.com/DingjieFu/ACT-LAM)）指出视频世界模型常用的未来帧重建指标与 **潜动作质量 / 下游规划** 存在 **重建—动作错配**：画面更像不必然带来更好的潜变量或规划成功率。
+
+> 署名核对（2027-01-02）：[arXiv:2609.15189v1 作者元数据](https://arxiv.org/abs/2609.15189v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.15189v1) 中明确匹配的已注册机构：Harbin Institute of Technology。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

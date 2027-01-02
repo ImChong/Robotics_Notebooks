@@ -12,7 +12,7 @@ code: https://github.com/huiqiongli/LIBERO-VPro-Dataset
 original:
   - ../../sources/papers/libero_vpro_arxiv_2609_24350.md
   - ../../sources/sites/libero-vpro.md
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2609.24350"
 project: https://huiqiongli.github.io/LIBERO-VPro/
 related:
@@ -25,11 +25,21 @@ sources:
   - ../../sources/sites/libero-vpro.md
   - ../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md
 summary: "LIBERO-VPro（arXiv:2609.24350）：在执行时扰动视觉证据（缺失、延迟、多视角矛盾、场景变化），做 LIBERO 上的闭环视觉鲁棒性基准。"
+authors:
+  - "Huiqiong Li"
+  - "Zhiting Mei"
+  - "Anirudha Majumdar"
+  - "Jingjing Chen"
+  - "Yu-Gang Jiang"
+  - "Bin Zhu"
+institutions: [singapore-management-university, princeton, fudan]
 ---
 
 # LIBERO-VPro（arXiv:2609.24350）
 
 **LIBERO-VPro**（*LIBERO-VPro: Benchmarking Closed-Loop Visual Robustness of Robotic Foundation Models*，[arXiv:2609.24350](https://arxiv.org/abs/2609.24350)，[项目页](https://huiqiongli.github.io/LIBERO-VPro/)）来自 [具身智能小站 2026-10-18 盘点](../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md)，属「VLA 评测与部署」组。
+
+> 署名核对（2027-01-02）：[arXiv:2609.24350v1 作者元数据](https://arxiv.org/abs/2609.24350v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.24350v1) 中明确匹配的已注册机构：Singapore Management University、Princeton University、Fudan University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

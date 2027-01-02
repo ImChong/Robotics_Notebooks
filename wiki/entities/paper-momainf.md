@@ -6,7 +6,7 @@ arxiv: "2612.35350"
 project: https://acondaway.github.io/momainf-homepage/
 tags: [paper, simulation, benchmark, robot-use-agent, dexterous-manipulation]
 status: complete
-updated: 2026-12-28
+updated: 2027-01-02
 summary: "统一资产、场景、本体、任务、事件和回合规范，支持隔离沙箱中的学习、评测和拟议的能力驱动课程进化。"
 sources:
   - ../../sources/papers/momainf-arxiv-2612-35350.md
@@ -21,11 +21,52 @@ related:
   - ../methods/reinforcement-learning.md
   - ../tasks/manipulation.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+authors:
+  - "Congsheng Xu"
+  - "Mingzhe Ye"
+  - "Xiaoqian Wu"
+  - "Zhihong Liu"
+  - "Xiangcheng Liu"
+  - "Chengrui Wu"
+  - "Jianbo Zhou"
+  - "Yaping Li"
+  - "Yiqing Wang"
+  - "Haotian He"
+  - "Yi Yang"
+  - "Yiyang Chen"
+  - "Shuai Chen"
+  - "Ziheng Xi"
+  - "Jiacheng Li"
+  - "Wei Xiao"
+  - "Yiming Chen"
+  - "Jiachun Jin"
+  - "Zetong Zhou"
+  - "Yifan Han"
+  - "Zhe Shuai"
+  - "Yitian Liu"
+  - "Zhaohui Yang"
+  - "Xinyan Le"
+  - "Yanming Shao"
+  - "Junting Chen"
+  - "Zhongxi Chen"
+  - "Zhixuan Liang"
+  - "Qixuan Zhang"
+  - "Jiawei Wang"
+  - "Yihong Dong"
+  - "Haonan Wang"
+  - "Qi Zhang"
+  - "Zhisheng Zheng"
+  - "Wenchao Yue"
+  - "Yao Mu"
+  - "Zhijie Deng"
+  - "Xiaokang Yang"
 ---
 
 # Project MoMaInf：面向具身智能体的标准化仿真沙箱
 
 [论文](https://arxiv.org/abs/2612.35350) · [全文及规范例子](https://arxiv.org/html/2612.35350v1) · [官方项目页](https://acondaway.github.io/momainf-homepage/)
+
+> 署名核对（2027-01-02）：[arXiv:2612.35350v1 作者元数据](https://arxiv.org/abs/2612.35350v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

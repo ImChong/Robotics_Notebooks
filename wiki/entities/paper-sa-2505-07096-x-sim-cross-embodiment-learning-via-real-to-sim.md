@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-real2sim2real, sun254667-r2s2r]
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "2505.07096"
 venue: "arXiv 2025"
 summary: "Cross-embodiment learning via real-to-sim-to-real"
@@ -22,11 +22,21 @@ sources:
   - ../../sources/sites/sa-2505-07096-x-sim-cross-embodiment-learning-via-real-to-sim-project.md
 original:
   - ../../sources/papers/sa-2505-07096-x-sim-cross-embodiment-learning-via-real-to-sim_arxiv_2505_07096.md
+authors:
+  - "Prithwish Dan"
+  - "Kushal Kedia"
+  - "Angela Chao"
+  - "Edward Weiyi Duan"
+  - "Maximus Adrian Pace"
+  - "Wei-Chiu Ma"
+  - "Sanjiban Choudhury"
 ---
 
 # X-Sim
 
 **X-Sim: Cross-Embodiment Learning via Real-to-Sim-to-Real** 收录于 [Awesome-Real2Sim2Real](https://github.com/sun254667/Awesome-Real2Sim2Real) **第 053/063** 篇，分组 **42 Simulation Frameworks & Pipelines**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2505.07096v5 作者元数据](https://arxiv.org/abs/2505.07096v5)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

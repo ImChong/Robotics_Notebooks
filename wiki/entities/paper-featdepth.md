@@ -6,7 +6,7 @@ project: https://github.com/sconlyshootery/FeatDepth
 code: https://github.com/sconlyshootery/FeatDepth
 tags: [depth-estimation, self-supervised, visual-odometry, vision, feature-learning]
 status: complete
-updated: 2026-11-08
+updated: 2027-01-02
 related:
   - ../entities/paper-lvi-sam.md
   - ../entities/vins-fusion.md
@@ -17,9 +17,16 @@ sources:
 original:
   - ../../sources/papers/vision3d_featdepth_20261108.md
 summary: "FeatDepth（ECCV 2020）训练 FeatureNet 并引入特征度量重投影损失，结合 DepthNet/PoseNet 改善低纹理区域的自监督单目深度与自运动学习；0.925 的 KITTI δ1 成绩属于双目训练与在线细化设置。"
+authors:
+  - "Chang Shu"
+  - "Kun Yu"
+  - "Zhixiang Duan"
+  - "Kuiyuan Yang"
 ---
 
 # FeatDepth：特征度量损失的自监督深度与自运动估计 / Feature-metric Loss for Self-supervised Learning of Depth and Egomotion
+
+> 署名核对（2027-01-02）：[arXiv:2007.10603v1 作者元数据](https://arxiv.org/abs/2007.10603v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

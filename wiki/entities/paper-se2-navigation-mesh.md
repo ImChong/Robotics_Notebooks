@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, navigation, navmesh, quadruped, legged-robot, path-planning, eth]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2607.01454"
 related:
   - ../tasks/locomotion.md
@@ -14,11 +14,20 @@ sources:
   - ../../sources/sites/se2-navmesh.md
   - ../../sources/blogs/wechat_pinkrobot_se2_navmesh_2026_2026-09-15.md
 summary: "SE(2) NavMesh：用 yaw channel 与 continuous-yaw footprint mask 表达朝向相关可通行性；ASA（A*→String Pulling→A*）联合优化位置与航向；Voxblox 点云在线 slab 更新，ANYmal onboard 4 Hz，HM3D 可通行面积 +50%。"
+authors:
+  - "Shuyang Shi"
+  - "Kaixian Qu"
+  - "Changan Chen"
+  - "Ines Kast"
+  - "Yuntao Ma"
+  - "Marco Hutter"
 ---
 
 # SE(2) Navigation Mesh
 
 **SE(2) Navigation Mesh**（arXiv:2607.01454，Robotic Systems Lab, ETH Zürich）重新定义全局导航地图：经典 NavMesh 用圆柱近似使 **可通行性与 yaw 无关**，对长方形四足/移动机械臂在窄门、楼梯、悬垂结构下 **过度保守**。本文用 **离散 yaw channel + continuous-yaw footprint mask + 分层连通图** 编码 $f(p,\psi)$，并给出 **ASA** 三阶段规划与 **Voxblox 在线 slab 更新**。
+
+> 署名核对（2027-01-02）：[arXiv:2607.01454v1 作者元数据](https://arxiv.org/abs/2607.01454v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-real2sim2real, sun254667-r2s2r]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2602.11575"
 venue: "arXiv 2026"
 summary: "Real-to-sim dynamic 3D Gaussian splatting simulation for environment-specific visual navigation with moving obstacles"
@@ -18,11 +18,21 @@ sources:
   - ../../sources/papers/sun_awesome_r2s2r_catalog.md
   - ../../sources/repos/awesome-real2sim2real.md
 original: ../../sources/papers/sun_awesome_r2s2r_2602_11575_ready-go-real-to-sim-dynamic-3d-gaussian.md
+authors:
+  - "Seungyeon Yoo"
+  - "Youngseok Jang"
+  - "Dabin Kim"
+  - "Youngsoo Han"
+  - "Seungwoo Jung"
+  - "H. Jin Kim"
+institutions: [snu, kaist]
 ---
 
 # ReaDy-Go
 
 **ReaDy-Go: Real-to-Sim Dynamic 3D Gaussian Splatting Simulation for Environment-Specific Visual Navigation With Moving Obstacles** 收录于 [Awesome-Real2Sim2Real](https://github.com/sun254667/Awesome-Real2Sim2Real) **第 038/063** 篇，分组 **41 Gaussian Splatting-based Frameworks**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2602.11575v3 作者元数据](https://arxiv.org/abs/2602.11575v3)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2602.11575v3) 中明确匹配的已注册机构：Seoul National University、KAIST。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

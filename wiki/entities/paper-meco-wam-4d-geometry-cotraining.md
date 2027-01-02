@@ -9,7 +9,7 @@ tags:
   - inference-efficient
   - midea
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2607.05468"
 related:
   - ../overview/wm-action-consequence-category-03-geometry-4d.md
@@ -31,11 +31,21 @@ sources:
   - ../../sources/papers/flex_pi_arxiv_2608_10860.md
   - ../../sources/papers/4d_wam_arxiv_2608_08023.md
 summary: "MECo-WAM（arXiv:2607.05468）：训练期 video/action/4D 三专家 + 冻结 VGGT 监督、衰减 4D read-mask 与动作感知时序几何蒸馏；推理移除全部 4D 组件；LIBERO 98.2%、RoboTwin 2.0 92.6%。"
+authors:
+  - "Jianjun Zhang"
+  - "Jian Zhu"
+  - "Taiyi Su"
+  - "Chong Ma"
+  - "Zitai Huang"
+  - "Yi Xu"
+  - "Hanli Wang"
 ---
 
 # MECo-WAM（Multi-Expert Co-Training World Action Model · arXiv:2607.05468）
 
 **MECo-WAM**（*Learning 4D Geometric Priors for Inference-Efficient World Action Models*，[arXiv:2607.05468](https://arxiv.org/abs/2607.05468)，Midea AI Research / 同济大学等，[meco-wam.github.io](https://meco-wam.github.io/)）在 **不改变部署推理图** 的前提下，用 **训练期轻量 4D 专家** 把 **动作相关时序几何** 注入 video-action WAM：冻结 **VGGT** 提供关系监督，**衰减 4D read-mask** 早期允许读当前帧几何、后期撤依赖，**动作感知时序几何蒸馏** 对齐关键 token 对；**推理时移除全部 4D 辅助模块**。
+
+> 署名核对（2027-01-02）：[arXiv:2607.05468v1 作者元数据](https://arxiv.org/abs/2607.05468v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, inria]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2202.11742"
 summary: "在线拓扑建图 + 粗粒度全局规划与细粒度局部动作编码动态融合，双尺度图 Transformer 输出决策。"
 related:
@@ -16,11 +16,19 @@ sources:
   - ../../sources/papers/vln_survey_07_duet.md
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
   - ../../sources/papers/vln_10_papers_catalog.md
+authors:
+  - "Shizhe Chen"
+  - "Pierre-Louis Guhur"
+  - "Makarand Tapaswi"
+  - "Cordelia Schmid"
+  - "Ivan Laptev"
 ---
 
 # DUET
 
 **DUET** 收录于 [深蓝具身智能 · VLN 10 项代表性研究](https://mp.weixin.qq.com/s/2_dYaN6IeWn_vvS_jmGqRQ) **第 07/10** 篇，归类为 **02 算法框架**。
+
+> 署名核对（2027-01-02）：[arXiv:2202.11742v1 作者元数据](https://arxiv.org/abs/2202.11742v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

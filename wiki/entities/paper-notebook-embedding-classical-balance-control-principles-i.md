@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2603.08619"
 summary: "这篇论文的核心不是“再堆一个更大的网络”，而是把经典平衡控制里可解释的物理量（Capture Point、CoM 状态、质心动量）嵌入到 RL 训练中：训练时作为特权 critic 输入和奖励塑形信号；部署时 actor 仍只依赖本体感觉。在 Unitree H1-2 上用单一策略覆盖从小扰动到大跌倒后的起身恢复，仿真恢复率 93.4%。"
 original: ../../sources/papers/humanoid_pnb_embedding-classical-balance-control-principles-i.md
@@ -14,6 +14,13 @@ related:
   - ../concepts/capture-point-dcm.md
   - ../concepts/privileged-training.md
   - ../methods/ppo.md
+authors:
+  - "Nehar Poddar"
+  - "Stephen McCrory"
+  - "Luigi Penco"
+  - "Geoffrey Clark"
+  - "Hakki Erhan Svil"
+  - "Robert Griffin"
 ---
 
 # Embedding Classical Balance Control Principles in Reinforcement Learning for Humanoid Recovery
@@ -21,6 +28,8 @@ related:
 **Embedding Classical Balance Control Principles in Reinforcement Learning for Humanoid Recovery**（arXiv:2603.08619，Poddar 等，IHMC / University of West Florida，2026 年 3 月）用 PPO 训练一个统一的人形跌倒恢复策略：把 Capture Point、CoM 状态和质心动量作为训练期 **特权 critic 输入** 与 **奖励塑形信号**，而部署时 actor 只用本体感觉，从而在 Unitree H1-2 上零样本上机。
 
 本页原为 Paper Notebooks 策展清单的索引实体，本次 ingest 已通读 arXiv 原文全文（8 页，正文 + 参考文献，无附录）并据此补全。深读笔记见 [参考来源](#参考来源)。
+
+> 署名核对（2027-01-02）：[arXiv:2603.08619v1 作者元数据](https://arxiv.org/abs/2603.08619v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

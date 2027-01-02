@@ -3,7 +3,7 @@ type: entity
 project_id: polymorphwbc-quadruped
 tags: [paper, quadruped, loco-manipulation, cross-embodiment, ik]
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 arxiv: "2611.15117"
 related:
   - ../concepts/whole-body-control.md
@@ -15,12 +15,24 @@ sources:
 original:
   - ../../sources/papers/polymorphwbc-quadruped_arxiv_2611_15117.md
 summary: "四足跨机械臂形态末端轨迹全身控制 PolyMorphWBC：末端轨迹本身不告诉四足底座何时移动；不同臂长会改变可达范围与底座调整需求。"
+authors:
+  - "Heng Li"
+  - "Yang Li"
+  - "Yifan Duan"
+  - "Ren Fang"
+  - "Matao Duan"
+  - "Wenhao Yu"
+  - "Lu Zhang"
+  - "Jianmin Ji"
+  - "Yanyong Zhang"
 ---
 
 # 四足跨机械臂形态末端轨迹全身控制 PolyMorphWBC（PolyMorphWBC: Whole-Body Control from End-Effector Trajectories for Quadrupedal Mobile Manipulation across Arm Morphologies with Extended Reach）
 
 **机构：** 中国科学技术大学  
 **论文：** [arXiv:2611.15117](https://arxiv.org/abs/2611.15117)
+
+> 署名核对（2027-01-02）：[arXiv:2611.15117v1 作者元数据](https://arxiv.org/abs/2611.15117v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

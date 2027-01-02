@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2606.05254"
 venue: "arXiv 2026"
 summary: "Compresses WAM inference to a single step per modality, 348× speedup on RoboTwin 2.0."
@@ -22,11 +22,24 @@ sources:
   - ../../sources/sites/sa-2606-05254-flash-wam-modality-aware-distillation-for-world-project.md
 original:
   - ../../sources/papers/sa-2606-05254-flash-wam-modality-aware-distillation-for-world_arxiv_2606_05254.md
+authors:
+  - "Arman Akbari"
+  - "Ci Zhang"
+  - "Arash Akbari"
+  - "Lin Zhao"
+  - "Yixiao Chen"
+  - "Weiwei Chen"
+  - "Xuan Zhang"
+  - "Geng Yuan"
+  - "Yanzhi Wang"
+institutions: [northeastern-us]
 ---
 
 # Flash-WAM
 
 **Flash-WAM: Modality-Aware Distillation for World Action Models** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 186/571** 篇，分组 **61 Cascaded WAM**。
+
+> 署名核对（2027-01-02）：[arXiv:2606.05254v2 作者元数据](https://arxiv.org/abs/2606.05254v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2606.05254v2) 中明确匹配的已注册机构：Northeastern University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

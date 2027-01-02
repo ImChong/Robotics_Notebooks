@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2605.00080"
 venue: "arXiv 2025"
 summary: "Comprehensive survey of world models for robot learning, with a focus on policy learning."
@@ -21,11 +21,33 @@ sources:
   - ../../sources/sites/wm-robot-survey-ntumars.md
 original:
   - ../../sources/papers/sa-2605-00080-world-model-for-robot-learning-a-comprehensive-s_arxiv_2605_00080.md
+authors:
+  - "Bohan Hou"
+  - "Gen Li"
+  - "Jindou Jia"
+  - "Tuo An"
+  - "Xinying Guo"
+  - "Sicong Leng"
+  - "Haoran Geng"
+  - "Yanjie Ze"
+  - "Tatsuya Harada"
+  - "Philip Torr"
+  - "Oier Mees"
+  - "Marc Pollefeys"
+  - "Zhuang Liu"
+  - "Jiajun Wu"
+  - "Pieter Abbeel"
+  - "Jitendra Malik"
+  - "Yilun Du"
+  - "Jianfei Yang"
+institutions: [ntu, berkeley, stanford, u-tokyo, oxford, microsoft, eth, princeton, harvard]
 ---
 
 # World Model for Robot Learning
 
 **World Model for Robot Learning: A Comprehensive Survey** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 543/571** 篇，分组 **Surveys & Overviews**。
+
+> 署名核对（2027-01-02）：[arXiv:2605.00080v1 作者元数据](https://arxiv.org/abs/2605.00080v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2605.00080v1) 中明确匹配的已注册机构：Nanyang Technological University、University of California, Berkeley、Stanford University、The University of Tokyo、University of Oxford、Microsoft、ETH Zurich、Princeton University、Harvard University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

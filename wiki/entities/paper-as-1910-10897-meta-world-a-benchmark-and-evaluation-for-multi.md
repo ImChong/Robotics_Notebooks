@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real, awesome-world-action-models-rcl]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "1910.10897"
 venue: "CoRL"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Robotics Environments。 本页是清单索引，细节以原文为准。"
@@ -27,11 +27,24 @@ sources:
   - ../../sources/repos/farama-foundation-metaworld.md
 original:
   - ../../sources/papers/lc_awesome_sim2real_1910_10897_meta-world-a-benchmark-and-evaluation-fo.md
+authors:
+  - "Tianhe Yu"
+  - "Deirdre Quillen"
+  - "Zhanpeng He"
+  - "Ryan Julian"
+  - "Avnish Narayan"
+  - "Hayden Shively"
+  - "Adithya Bellathur"
+  - "Karol Hausman"
+  - "Chelsea Finn"
+  - "Sergey Levine"
 ---
 
 # Meta-World
 
 **Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning** 收录于 [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real) **第 096/139** 篇，分组 **Robotics Environments**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:1910.10897v2 作者元数据](https://arxiv.org/abs/1910.10897v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

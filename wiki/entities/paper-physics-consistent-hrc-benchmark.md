@@ -5,7 +5,7 @@ status: complete
 original:
   - ../../sources/papers/physics_consistent_hrc_benchmark_arxiv_2609_02402.md
   - ../../sources/sites/physics-consistent-hrc-benchmark.md
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2609.02402"
 related:
   - ../tasks/manipulation.md
@@ -20,11 +20,18 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-09-03.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_2026-09-06.md
 summary: "Physics-Consistent HRC Benchmark（arXiv:2609.02402）：辅助洗浴接触丰富 HRC 基准；可变形被动人体 + 泄漏自由方法接口 + 物理一致评分；LLM-SM 名义 72.9% 经安全筛查降至 56.4%；benchmark/ 快照已公开（不含 SMPL-X 资产与权重）。"
+authors:
+  - "Chengxiao He"
+  - "Shenghai Yuan"
+  - "Liuqun Fan"
+  - "Shenzhe Zhu"
 ---
 
 # Physics-Consistent HRC Benchmark：接触丰富辅助护理评测
 
 **Physics-Consistent Benchmark for Contact-Rich Human-Robot Interaction in Assistive Care**（[arXiv:2609.02402](https://arxiv.org/abs/2609.02402)，[预览仓](https://anonymous.4open.science/r/Physics-Consistent-Benchmark_4_HRC-8DBF/)）提出面向 **辅助洗浴** 等 **接触丰富人机协作** 的物理一致基准：结合 **可变形、被动响应人体**、任务成功之外的 **physics-aware scores**，以及 **冻结 vision-only / scorer-only** 评估协议。
+
+> 署名核对（2027-01-02）：[arXiv:2609.02402v2 作者元数据](https://arxiv.org/abs/2609.02402v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

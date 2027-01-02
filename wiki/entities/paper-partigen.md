@@ -3,7 +3,7 @@ type: entity
 project_id: partigen
 tags: [paper, humanoid, motion-generation, diffusion, language-conditioning, sjtu, zju, tongji, fudan, buaa, cuhk, shanghai-innovation-institute]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2610.13373"
 summary: "PartiGen 将解剖部位感知注意力、共享全身运动潜变量、正向运动学监督与逐帧终止帧预测结合，用语言和运动历史生成 Unitree G1 可跟踪的全身动作参考；官方代码未提供。"
 original: ../../sources/papers/partigen_arxiv_2610_13373.md
@@ -14,11 +14,31 @@ related:
   - ../methods/motion-retargeting-gmr.md
   - ./nvidia-sonic.md
   - ../concepts/whole-body-tracking-pipeline.md
+authors:
+  - "Chuxuan Huang"
+  - "Zhanxiang Cao"
+  - "Tianyue Zhan"
+  - "Haoyang Li"
+  - "Yang Zhang"
+  - "Liyun Yan"
+  - "Chenlin Ming"
+  - "Keqi Zhu"
+  - "Yizhi Chen"
+  - "Shengcheng Fu"
+  - "Zihao Zhou"
+  - "Xinyi Peng"
+  - "Kaixuan Zhang"
+  - "Boyang Xing"
+  - "Jiawei Bao"
+  - "Yang Yang"
+  - "Yue Gao"
 ---
 
 # PartiGen：部位感知的语言条件人形运动生成
 
 **PartiGen**（*Part-Aware Representations for Language-Conditioned Humanoid Motion Generation*，[arXiv:2610.13373](https://arxiv.org/abs/2610.13373)）把语言条件动作生成、全身解剖结构和动作时长建模放进同一条人形运动参考生成管线，并用冻结的 GRIT 跟踪器验证参考能否被 Unitree G1 执行。
+
+> 署名核对（2027-01-02）：[arXiv:2610.13373v3 作者元数据](https://arxiv.org/abs/2610.13373v3)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

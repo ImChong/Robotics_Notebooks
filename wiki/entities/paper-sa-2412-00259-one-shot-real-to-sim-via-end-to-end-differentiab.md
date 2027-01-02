@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-real2sim2real, sun254667-r2s2r]
 status: complete
-updated: 2026-10-26
+updated: 2027-01-02
 arxiv: "2412.00259"
 venue: "IEEE Robotics and Automation Letters 2025"
 summary: "One-shot real-to-sim via end-to-end differentiable simulation and rendering"
@@ -19,11 +19,19 @@ sources:
   - ../../sources/papers/sun_awesome_r2s2r_catalog.md
   - ../../sources/repos/awesome-real2sim2real.md
 original: ../../sources/papers/sun_awesome_r2s2r_2412_00259_one-shot-real-to-sim-via-end-to-end-diff.md
+authors:
+  - "Yifan Zhu"
+  - "Tianyi Xiang"
+  - "Aaron Dollar"
+  - "Zherong Pan"
+institutions: [yale]
 ---
 
 # One-Shot Real-to-Sim via End-to-End Differentiable Simulation and Rendering
 
 **One-Shot Real-to-Sim via End-to-End Differentiable Simulation and Rendering** 收录于 [Awesome-Real2Sim2Real](https://github.com/sun254667/Awesome-Real2Sim2Real) **第 026/063** 篇，分组 **31 Real2Sim from Video**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2412.00259v4 作者元数据](https://arxiv.org/abs/2412.00259v4)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2412.00259v4) 中明确匹配的已注册机构：Yale University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -11,7 +11,7 @@ tags:
   - buaa
   - pku
 status: complete
-updated: 2026-11-12
+updated: 2027-01-02
 project_id: roboaug
 project: https://x-roboaug.github.io/
 code: https://github.com/Open-X-Humanoid/RoboAug
@@ -29,11 +29,27 @@ sources:
   - ../../sources/papers/roboaug_arxiv_2602_14032.md
   - ../../sources/sites/x-roboaug-project.md
 summary: "RoboAug（CoRL 2026，arXiv:2602.14032）：单帧 bbox + one-shot 区域匹配与 SAM2 传播 → 生成式背景合成增广 + 区域对比 IL 损失；35k+ 真机 rollout 验证三机身 OOD 泛化。官方已开源 HDF5 数据增广阶段与数据集；策略区域对比训练代码仍未发布。"
+authors:
+  - "Xinhua Wang"
+  - "Kun Wu"
+  - "Zhen Zhao"
+  - "Hu Cao"
+  - "Yinuo Zhao"
+  - "Zhiyuan Xu"
+  - "Meng Li"
+  - "Shichao Fan"
+  - "Di Wu"
+  - "Yixue Zhang"
+  - "Ning Liu"
+  - "Zhengping Che"
+  - "Jian Tang"
 ---
 
 # RoboAug：一标注扩百场景的区域对比操纵增广
 
 **RoboAug**（*One Annotation to Hundreds of Scenes via Region-Contrastive Data Augmentation for Robotic Manipulation*，[arXiv:2602.14032](https://arxiv.org/abs/2602.14032)，[项目页](https://x-roboaug.github.io/)）由 **北京人形机器人创新中心（X-Humanoid）** 等提出：在 **单任务模仿学习** 下，用 **一张参考图的 bbox** 驱动全数据集任务相关区域分割，再以 **生成式全背景 + 前景合成** 扩语义多样性，并用 **plug-and-play 区域对比损失** 让策略关注操纵相关区域、对背景变化不变。
+
+> 署名核对（2027-01-02）：[arXiv:2602.14032v2 作者元数据](https://arxiv.org/abs/2602.14032v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

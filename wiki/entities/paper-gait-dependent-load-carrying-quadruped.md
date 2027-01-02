@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, quadruped, load-carrying, iit]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.11059"
 related:
   - ../tasks/locomotion.md
@@ -13,11 +13,17 @@ original:
 sources:
   - ../../sources/papers/gait_dependent_load_carrying_quadruped_arxiv_2609_11059.md
 summary: "Gait-Dependent Load Carrying（arXiv:2609.11059）：gait-load-stiffness-damping design map; crawl ZMP margin vs trot dynamic excitation；截至入库日未见官方代码。"
+authors:
+  - "Giovanni B. Dessy"
+  - "Claudio Semini"
+  - "Victor Barasuol"
 ---
 
 # Gait-Dependent Load Carrying（arXiv:2609.11059）
 
 **Gait-Dependent Load Carrying**（*Gait-Dependent Effects on Quadruped Locomotion for Load-Carrying using Passive Mechanisms*，[arXiv:2609.11059](https://arxiv.org/abs/2609.11059)）由 **印度理工学院（IIT）** 提出（公众号周更 ingest 见 [策展索引](../../sources/blogs/wechat_shenlan_weekly_humanoid_quadruped_2026-09-14.md)）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.11059v2 作者元数据](https://arxiv.org/abs/2609.11059v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

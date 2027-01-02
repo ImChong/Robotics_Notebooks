@@ -9,7 +9,7 @@ dataset: https://huggingface.co/datasets/Sofilyzia/PanoEnhance-10K
 tags: [vision, panoramic-vision, self-supervised-learning, jepa, whu, zgca, hust, hit, nju, deepcybo, scut, buaa, zju]
 topic: [perception]
 status: complete
-updated: 2026-12-22
+updated: 2027-01-02
 summary: "在完整球面上用同一物理射线的跨朝向特征预测，适配预训练视觉骨干并提高倾斜全景的感知鲁棒性。"
 sources:
   - ../../sources/papers/360-jepa.md
@@ -23,9 +23,28 @@ related:
   - ../methods/visual-representation-learning.md
   - ../methods/robot-visual-perception.md
   - paper-rcl-2508-10104-dinov3.md
+authors:
+  - "Yao Zhang"
+  - "Shijie Lian"
+  - "Bin Yu"
+  - "Haishan Liu"
+  - "Changti Wu"
+  - "Hang Phung"
+  - "Zheng Hu"
+  - "Ruoqi Yang"
+  - "Tao Luo"
+  - "Kai Hu"
+  - "Yichao Du"
+  - "Zhirui Zhang"
+  - "Zhaoyang Zeng"
+  - "Jingdong Wang"
+  - "Yu Wu"
+  - "Kai Chen"
 ---
 
 # 360°-JEPA：用跨朝向特征预测适配全景视觉骨干
+
+> 署名核对（2027-01-02）：[arXiv:2612.22573v4 作者元数据](https://arxiv.org/abs/2612.22573v4)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

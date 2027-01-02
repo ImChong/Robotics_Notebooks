@@ -8,7 +8,7 @@ tags:
   - physics
   - simulation
 status: complete
-updated: 2026-10-14
+updated: 2027-01-02
 arxiv: "2610.15722"
 project: https://sourajakundu.github.io/PhySimCode/
 code: https://github.com/SourajaKundu/PhySimCode
@@ -25,11 +25,21 @@ sources:
 summary: "PhySimCode（arXiv:2610.15722）：要求模型从原始视频恢复物理规律、参数并生成可运行仿真代码；分别评规律、仿真等价性、可执行性与参数恢复。"
 original:
   - ../../sources/papers/next500-20261212-rank-313.md
+authors:
+  - "Souraja Kundu"
+  - "Aditya Gupta"
+  - "Joel Julin"
+  - "Yizhou Zhao"
+  - "Liuyue Xie"
+  - "Laszlo A. Jeni"
+institutions: [cmu, amazon]
 ---
 
 # PhySimCode（arXiv:2610.15722）
 
 **PhySimCode**（*PhySimCode: A Benchmark and Evaluation Method for Physics Video to Code Generation*，[arXiv:2610.15722](https://arxiv.org/abs/2610.15722)，[项目页](https://sourajakundu.github.io/PhySimCode/)，[代码](https://github.com/SourajaKundu/PhySimCode)）来自 [具身智能小站 2026-10-14 盘点](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)，属「世界模型与记忆」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.15722v1 作者元数据](https://arxiv.org/abs/2610.15722v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2610.15722v1) 中明确匹配的已注册机构：Carnegie Mellon University、Amazon。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

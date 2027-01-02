@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2607.23969"
 summary: "In this paper, we propose LeapBot-WA, which establishes a novel Predictive-Latent paradigm for WAMs by operationalizing the Joint-Embedding Predictive Architecture (JEPA) as a World-Anchor. To bridge the modality gap bet"
 related:
@@ -17,11 +17,25 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 original: ../../sources/papers/rcl_awesome_wam_2607_23969_leapbot-wa-world-anchor-action-models-vi.md
+authors:
+  - "Pei Liu"
+  - "Nan Zheng"
+  - "Lang Zhang"
+  - "Daojie Peng"
+  - "Yanan Zhang"
+  - "Feilong Kong"
+  - "Mingyue Feng"
+  - "Jiachao Liu"
+  - "Yaonong Wang"
+  - "Qifeng Chen"
+  - "Jun Ma"
 ---
 
 # LeapBot-WA
 
 **LeapBot-WA: World-Anchor Action Models via Predictive Latent Alignments** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 405/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2607.23969v2 作者元数据](https://arxiv.org/abs/2607.23969v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

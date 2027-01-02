@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2510.14930"
 venue: "CoRL 2025"
 summary: "Combines real-world demonstrations, high-fidelity tactile simulation, and RL for precise bimanual assembly; diffusion policy trained on small demonstrations then refined via large-scale RL in simulated digital twin."
@@ -20,11 +20,26 @@ sources:
   - ../../sources/repos/nvlabs-vt-refine-dppo.md
 original:
   - ../../sources/papers/sun_awesome_touch_2510_14930_vt-refine-learning-bimanual-assembly-wit.md
+authors:
+  - "Binghao Huang"
+  - "Jie Xu"
+  - "Iretiayo Akinola"
+  - "Wei Yang"
+  - "Balakumar Sundaralingam"
+  - "Rowland O'Flaherty"
+  - "Dieter Fox"
+  - "Xiaolong Wang"
+  - "Arsalan Mousavian"
+  - "Yu-Wei Chao"
+  - "Yunzhu Li"
+institutions: [columbia, nvidia, ucsd]
 ---
 
 # VT-Refine
 
 **VT-Refine: Learning Bimanual Assembly with Visuo-Tactile Feedback via Simulation Fine-Tuning** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 035/065** 篇，分组 **53 Diffusion Policies for Tactile Manipulation**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2510.14930v2 作者元数据](https://arxiv.org/abs/2510.14930v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2510.14930v2) 中明确匹配的已注册机构：Columbia University、NVIDIA、University of California, San Diego。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

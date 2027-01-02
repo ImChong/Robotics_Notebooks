@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-manipulation, tactile, sim2real, real2sim, reinforcement-learning, diffusion-policy, shanghaitech, bigai]
 status: complete
-updated: 2026-11-23
+updated: 2027-01-02
 project_id: blind-dexterous-grasping-r2s2r
 arxiv: "2606.11767"
 venue: "CoRL 2026 / arXiv:2606.11767v2"
@@ -23,11 +23,20 @@ sources:
   - ../../sources/papers/sun_awesome_r2s2r_catalog.md
   - ../../sources/repos/awesome-real2sim2real.md
 summary: "Blind Dexterous Grasping（arXiv:2606.11767v2）：真实触觉事件标定→仿真 PPO 专家数据→带手指空间位置的特权触觉编码器→Diffusion Policy；xArm6+LEAP Hand 使用 44 路二值触觉、无视觉，20 个实机物体 27/100 抓取成功，代码尚待发布。"
+authors:
+  - "Shengcheng Luo"
+  - "Xiyan Huang"
+  - "Zhe Xu"
+  - "Wanlin Li"
+  - "Ziyuan Jiao"
+  - "Chenxi Xiao"
 ---
 
 # Blind Dexterous Grasping：Real2Sim2Real 触觉盲抓取
 
 **论文：** [Blind Dexterous Grasping via Real2Sim2Real Tactile Policy Learning](https://arxiv.org/html/2606.11767)（arXiv:2606.11767v2，2026-06-11，项目页标注 CoRL 2026）。作者 Shengcheng Luo 等，机构为**上海科技大学（ShanghaiTech University）**与**北京通用人工智能研究院（BIGAI）**。此前收录在 Awesome-Real2Sim2Real 的第 041/063 条，现按论文全文升级为独立的研究节点。
+
+> 署名核对（2027-01-02）：[arXiv:2606.11767v2 作者元数据](https://arxiv.org/abs/2606.11767v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

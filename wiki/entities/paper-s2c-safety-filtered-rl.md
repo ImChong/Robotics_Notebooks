@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, safe-rl, reinforcement-learning, game]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.27312"
 summary: "S2C（2609.27312）：先学鲁棒安全过滤器，再在过滤环境中训练竞争策略；达阵游戏测胜率与可利用性。"
 original: ../../sources/papers/s2c_safety_filtered_rl_arxiv_2609_27312.md
@@ -12,11 +12,19 @@ sources:
 related:
   - ../overview/embodied-research-12-papers-recover-wam-technology-map.md
   - ../tasks/manipulation.md
+authors:
+  - "Ruihan Wu"
+  - "Rui Yang"
+  - "Donggeon David Oh"
+  - "Duy Nguyen"
+  - "Haimin Hu"
 ---
 
 # S2C
 
 **Turning Safety into Competence: Minimally Exploitable Robot Policies via Safety-Filtered Reinforcement Learning**（[arXiv:2609.27312](https://arxiv.org/abs/2609.27312)，[项目页](https://alliance-ai.cs.jhu.edu/s2c/)）收录自 [具身智能小站 12 篇盘点（恢复/WAM 专题）](../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.27312v1 作者元数据](https://arxiv.org/abs/2609.27312v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

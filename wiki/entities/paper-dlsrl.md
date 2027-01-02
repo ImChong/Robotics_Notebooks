@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, reinforcement-learning, diffusion-policy, manipulation]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.11270"
 code: https://github.com/xianchaoxiu/DLSRL
 related:
@@ -15,11 +15,17 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
 summary: "冻结生成器下同时学习噪声与动作表示双 latent；RoboMimic 与 LIBERO 在线适配。"
 original: ../../sources/papers/dlsrl_arxiv_2609_11270.md
+authors:
+  - "Pengfei Zhang"
+  - "Teng Sun"
+  - "Xianchao Xiu"
 ---
 
 # DLSRL（arXiv:2609.11270）
 
 **DLSRL**（[Beyond Noise Steering: Dual-Latent Space Reinforcement Learning for Generative Robot Policy](https://arxiv.org/abs/2609.11270)）来自 [具身智能小站 14 篇盘点](../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md)。冻结生成器下同时学习噪声与动作表示双 latent；RoboMimic 与 LIBERO 在线适配。
+
+> 署名核对（2027-01-02）：[arXiv:2609.11270v1 作者元数据](https://arxiv.org/abs/2609.11270v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

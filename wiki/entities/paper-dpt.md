@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dense-prediction, depth-estimation, vision-transformer, monocular-depth]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2103.13413"
 code: https://github.com/isl-org/DPT
 original:
@@ -20,11 +20,17 @@ sources:
   - ../../sources/papers/dpt_arxiv_2103_13413.md
   - ../../sources/repos/dpt.md
 summary: "DPT（arXiv:2103.13413）：ViT 多尺度特征融合密集预测头，用于深度/分割；NBS 立体匹配用作视差解码；isl-org/DPT 已开源。"
+authors:
+  - "René Ranftl"
+  - "Alexey Bochkovskiy"
+  - "Vladlen Koltun"
 ---
 
 # DPT：Vision Transformers for Dense Prediction
 
 **DPT**（*Vision Transformers for Dense Prediction*，[arXiv:2103.13413](https://arxiv.org/abs/2103.13413)，[代码](https://github.com/isl-org/DPT)）将 **Vision Transformer** 各层特征通过 **多尺度融合模块** 解码为 **像素级密集预测**（深度、表面法线、语义分割等）。[NBS](./paper-nbs-no-bias-stereo.md) 在 **无相关体 ViT 立体匹配** 中采用 **DPT 风格视差头** 输出 sub-pixel disparity。
+
+> 署名核对（2027-01-02）：[arXiv:2103.13413v1 作者元数据](https://arxiv.org/abs/2103.13413v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

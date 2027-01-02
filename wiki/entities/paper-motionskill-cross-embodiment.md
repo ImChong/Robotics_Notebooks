@@ -3,7 +3,7 @@ type: entity
 project_id: motionskill-cross-embodiment
 tags: [paper, bipedal, motion-retargeting, cross-embodiment, motion-tracking]
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 arxiv: "2611.16346"
 related:
   - ../concepts/motion-retargeting.md
@@ -15,12 +15,19 @@ sources:
 original:
   - ../../sources/papers/motionskill-cross-embodiment_arxiv_2611_16346.md
 summary: "从双足视频到跨形态运动控制 MotionSkill：同一段双足步态视频有时间节奏但无法直接匹配不同机器人腿长、关节限制与驱动特性。"
+authors:
+  - "Philip Niu"
+  - "Xiaofeng Han"
+  - "Sylvie Pan"
+  - "Yang Wang"
 ---
 
 # 从双足视频到跨形态运动控制 MotionSkill（MotionSkill: From Bipedal Motion Video to Control across Embodiments）
 
 **机构：** Fortune AI  
 **论文：** [arXiv:2611.16346](https://arxiv.org/abs/2611.16346)
+
+> 署名核对（2027-01-02）：[arXiv:2611.16346v1 作者元数据](https://arxiv.org/abs/2611.16346v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

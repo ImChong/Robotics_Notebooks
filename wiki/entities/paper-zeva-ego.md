@@ -9,7 +9,7 @@ tags:
   - manipulation
   - tsinghua
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.24411"
 code: https://github.com/air-embodied-brain/Zeva/tree/feature/zeva_ego
 related:
@@ -25,11 +25,22 @@ sources:
   - ../../sources/repos/air-embodied-brain-zeva.md
 summary: "Zeva-Ego（arXiv:2609.24411，清华 AIR 等）：π0.5 上 ACE 将 10K+ 小时 egocentric 视频 mid-training 为物理先验，再冻结 VLM、ICCL 条件化 Action Expert；RoboTwin 上 Ego:Robot 数据约 4–5:1，部署四次尝试 58%→89%；代码在 air-embodied-brain/Zeva 的 feature/zeva_ego 分支。"
 original: ../../sources/papers/health-rank500-401-zeva-ego.md
+authors:
+  - "Bingjia Huang"
+  - "Xin Ding"
+  - "Fu Chen"
+  - "Kun Li"
+  - "Wei Sun"
+  - "Hao Wu"
+  - "Yunxin Liu"
+  - "Ting Cao"
 ---
 
 # Zeva-Ego：第一人称 mid-training 与 ICCL 机器人操作
 
 **Zeva-Ego**（*Egocentric Mid-Training with In-Context Causal Learning for Robot Manipulation*，[arXiv:2609.24411](https://arxiv.org/abs/2609.24411)，[项目页](https://air-embodied-brain.github.io/Zeva-Ego/)，[代码 `feature/zeva_ego`](https://github.com/air-embodied-brain/Zeva/tree/feature/zeva_ego)）由 **清华大学 AIR** 与 **Z-Trans AI** 等提出：离线从 **egocentric 人类交互** 学习可迁移的物理先验，在线靠机器人 **动作—效果反馈** 无梯度进化——两阶段统一在 **π0.5** 式 **冻结 VLM + Action Expert** 分层上。
+
+> 署名核对（2027-01-02）：[arXiv:2609.24411v2 作者元数据](https://arxiv.org/abs/2609.24411v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

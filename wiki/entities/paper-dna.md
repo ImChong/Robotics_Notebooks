@@ -7,7 +7,7 @@ tags:
   - reward-model
   - policy-learning
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2611.03622"
 project: https://weirdlabuw.github.io/dna
 code: https://github.com/memmelma/dna
@@ -24,11 +24,27 @@ sources:
   - ../../sources/sites/dna.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "D&A（arXiv:2611.03622）：机器人奖励模型容易把动作不断发生误当成任务持续推进。"
+authors:
+  - "Marius Memmel"
+  - "Shawn Yin"
+  - "Urvi Rutia"
+  - "Angad Wadhwa"
+  - "Eldon Li"
+  - "Gavin Angeloff"
+  - "Ankit Goyal"
+  - "Jesse Zhang"
+  - "Dieter Fox"
+  - "Fabio Ramos"
+  - "Anqi Li"
+  - "Abhishek Gupta"
+institutions: [uw, nvidia]
 ---
 
 # D&A（arXiv:2611.03622）
 
 **D&A**（*D&A: Decoupling Description and Assessment Enables VLMs as Zero-Shot Robotic Reward Models*，[arXiv:2611.03622](https://arxiv.org/abs/2611.03622)，[项目页](https://weirdlabuw.github.io/dna)，[代码](https://github.com/memmelma/dna)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「奖励学习与策略后训练」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.03622v1 作者元数据](https://arxiv.org/abs/2611.03622v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2611.03622v1) 中明确匹配的已注册机构：University of Washington、NVIDIA。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

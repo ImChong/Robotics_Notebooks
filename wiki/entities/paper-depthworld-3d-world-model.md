@@ -8,7 +8,7 @@ tags:
   - 3d
   - manipulation
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2610.08780"
 project: https://www.jaibardhan.com/depthworld
 code: https://github.com/Jai2500/depthworld
@@ -25,11 +25,18 @@ sources:
 summary: "DepthWorld（arXiv:2610.08780）：先联合校准机器人运动学与多视角外参，再以潜变量空间拼接预测颜色和深度；同预算下优于仅颜色基线。"
 original:
   - ../../sources/papers/depthworld_3d_world_model_arxiv_2610_08780.md
+authors:
+  - "Jai Bardhan"
+  - "Josef Sivic"
+  - "Vladimir Petrik"
+institutions: [cvut]
 ---
 
 # DepthWorld（arXiv:2610.08780）
 
 **DepthWorld**（*DepthWorld: 3D World Model for Robot Manipulation*，[arXiv:2610.08780](https://arxiv.org/abs/2610.08780)，[项目页](https://www.jaibardhan.com/depthworld)，[代码](https://github.com/Jai2500/depthworld)）来自 [具身智能小站 2026-10-13 盘点](../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md)，属「世界模型与仿真」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.08780v1 作者元数据](https://arxiv.org/abs/2610.08780v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2610.08780v1) 中明确匹配的已注册机构：Czech Technical University in Prague。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

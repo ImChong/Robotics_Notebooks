@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, wam, imitation-learning, self-distillation, flow-matching]
 status: complete
-updated: 2026-11-20
+updated: 2027-01-02
 project_id: hint-wam
 arxiv: "2611.24789"
 project: https://tuandattt.github.io/hintwam/
@@ -21,9 +21,16 @@ related:
   - ../methods/imitation-learning.md
   - ../methods/diffusion-policy.md
   - ../tasks/manipulation.md
+authors:
+  - "Phuong Tuan Dat"
+  - "Qi Li"
+  - "Xinchao Wang"
+institutions: [nus]
 ---
 
 # HINT-WAM：利用示范未来视频后训练世界动作模型（HINT-WAM: Hindsight-Informed Training for World Action Models）
+
+> 署名核对（2027-01-02）：[arXiv:2611.24789v1 作者元数据](https://arxiv.org/abs/2611.24789v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2611.24789v1) 中明确匹配的已注册机构：National University of Singapore。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

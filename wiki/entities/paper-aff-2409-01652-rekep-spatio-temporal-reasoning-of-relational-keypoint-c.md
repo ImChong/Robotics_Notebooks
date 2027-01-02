@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-affordance-learning, affordance-learning, embodied-ai]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 project_id: aff-rekep-spatio-temporal-reasoning-of-relational-keypoint-c
 arxiv: "2409.01652"
 venue: "CoRL 2024"
@@ -19,11 +19,20 @@ sources:
   - ../../sources/repos/rekep-robot.md
 original:
   - ../../sources/papers/affordance_awesome_rekep-spatio-temporal-reasoning-of-relational-keypoint-c.md
+authors:
+  - "Wenlong Huang"
+  - "Chen Wang"
+  - "Yunzhu Li"
+  - "Ruohan Zhang"
+  - "Li Fei-Fei"
+institutions: [stanford, columbia]
 ---
 
 # ReKep
 
 **ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation**（CoRL 2024）收录于 [Awesome-Affordance-Learning](https://github.com/hq-King/Awesome-Affordance-Learning)，属于具身 AI affordance 学习综述的配套论文清单。本页是 **清单索引**：给出它在综述分类里的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2409.01652v2 作者元数据](https://arxiv.org/abs/2409.01652v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2409.01652v2) 中明确匹配的已注册机构：Stanford University、Columbia University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

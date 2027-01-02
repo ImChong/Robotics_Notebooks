@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2608.09516"
 summary: "HarnessWAM：面向 WAM 的 agentic 框架（VLM Task Manager + 可执行空间投影 + 进度估计器），弥合预测与深思之间的差距；RoboMemArena 全任务/子任务成功率 v1 为 59.6%/69.9%，v2 为 64.4%/76.8%。"
 related:
@@ -17,11 +17,27 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 original: ../../sources/papers/rcl_awesome_wam_2608_09516_harnesswam-bridging-prediction-and-delib.md
+authors:
+  - "Zhaopeng Gu"
+  - "Bingke Zhu"
+  - "Tianxi Lin"
+  - "Guibo Zhu"
+  - "Yingying Chen"
+  - "Kai Wang"
+  - "Tingyu Yuan"
+  - "Fan Yang"
+  - "Chaoyang Zhao"
+  - "Zhaowen Li"
+  - "Peng Su"
+  - "Jinqiao Wang"
+institutions: [casia, ucas, yinwang, bit, wuhan-ai-research]
 ---
 
 # HarnessWAM
 
 **HarnessWAM: Bridging Prediction and Deliberation in World Action Models** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 382/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2608.09516v2 作者元数据](https://arxiv.org/abs/2608.09516v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2608.09516v2) 中明确匹配的已注册机构：Institute of Automation, Chinese Academy of Sciences、University of Chinese Academy of Sciences、Yinwang Intelligent Technology、Beijing Institute of Technology、Wuhan AI Research。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

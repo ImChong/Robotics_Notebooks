@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "2505.15659"
 venue: "arXiv 2025"
 summary: "Robot learning with implicit world modeling."
@@ -21,11 +21,36 @@ sources:
   - ../../sources/sites/sa-2505-15659-flare-robot-learning-with-implicit-world-modelin-project.md
 original:
   - ../../sources/papers/sa-2505-15659-flare-robot-learning-with-implicit-world-modelin_arxiv_2505_15659.md
+authors:
+  - "Ruijie Zheng"
+  - "Jing Wang"
+  - "Scott Reed"
+  - "Johan Bjorck"
+  - "Yu Fang"
+  - "Fengyuan Hu"
+  - "Joel Jang"
+  - "Kaushil Kundalia"
+  - "Zongyu Lin"
+  - "Loic Magne"
+  - "Avnish Narayan"
+  - "You Liang Tan"
+  - "Guanzhi Wang"
+  - "Qi Wang"
+  - "Jiannan Xiang"
+  - "Yinzhen Xu"
+  - "Seonghyeon Ye"
+  - "Jan Kautz"
+  - "Furong Huang"
+  - "Yuke Zhu"
+  - "Linxi Fan"
+institutions: [nvidia, umd, ntu]
 ---
 
 # FLARE
 
 **FLARE: Robot Learning with Implicit World Modeling** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 293/571** 篇，分组 **812 Manipulation**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2505.15659v1 作者元数据](https://arxiv.org/abs/2505.15659v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2505.15659v1) 中明确匹配的已注册机构：NVIDIA、University of Maryland、Nanyang Technological University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

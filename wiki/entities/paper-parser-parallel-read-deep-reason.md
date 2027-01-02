@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, llm-agents, long-context, multi-agent, rl, cuhk]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.06702"
 project_id: parser-long-context-agents
 project: https://cuhk-parser.github.io/
@@ -20,11 +20,19 @@ sources:
   - ../../sources/repos/parser-long-context-agents.md
 summary: "PARSER（arXiv:2609.06702，CUHK）：并行冻结子智能体读 chunk + GRPO 训练的主导智能体多轮 scatter-gather；7K–896K token 多跳 QA 上 4B 平均 84.57，比最强顺序记忆基线高 5.7 点，896K 处延迟约为 MemAgent 的 1/11；4B 检查点、数据与训练/评测代码已开源。"
 original: ../../sources/papers/health-next500-472-parser-parallel-read-deep-reason.md
+authors:
+  - "Kun Li"
+  - "Zexuan Qiu"
+  - "Tianhua Zhang"
+  - "Irwin King"
+  - "Helen Meng"
 ---
 
 # PARSER：并行阅读、深度推理的长上下文智能体
 
 **PARSER**（*PARSER: Read in Parallel, Reason in Depth for Long-Context LLM Agents*，[arXiv:2609.06702](https://arxiv.org/abs/2609.06702)，[项目页](https://cuhk-parser.github.io/)，[代码](https://github.com/cuhk-parser/PARSER)）来自香港中文大学：把“读文档”和“推理”拆给两类智能体，用并行阅读去除顺序记忆智能体的位置敏感与线性延迟。
+
+> 署名核对（2027-01-02）：[arXiv:2609.06702v2 作者元数据](https://arxiv.org/abs/2609.06702v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

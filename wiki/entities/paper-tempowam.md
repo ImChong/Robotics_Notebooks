@@ -7,7 +7,7 @@ tags:
   - replanning
   - execution
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.09492"
 related:
   - ../concepts/world-action-models.md
@@ -21,11 +21,22 @@ sources:
   - ../../sources/papers/tempowam_arxiv_2608_09492.md
   - ../../sources/blogs/wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md
 summary: "TempoWAM（arXiv:2608.09492）：RPM 监测任务进度 + AEP 按需重规划，替换 WAM 固定 action-chunk 执行步数；真机易任务 WAM 推理 −26.9%，难任务成功率 +13.3 pp。"
+authors:
+  - "Feng Ye"
+  - "Yiming Zhao"
+  - "Yong Yu"
+  - "Hongxu Zhou"
+  - "Yong Pan"
+  - "Yuan Xue"
+  - "Peng Jia"
+  - "Chuanmin Jia"
 ---
 
 # TempoWAM（arXiv:2608.09492）
 
 **TempoWAM**（*Rethink Before You Execute: Adaptive Execution for World Action Models*，[arXiv:2608.09492](https://arxiv.org/abs/2608.09492)）来自 [机器人研发工程师 · 前沿算法盘点](../../sources/blogs/wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2608.09492v1 作者元数据](https://arxiv.org/abs/2608.09492v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

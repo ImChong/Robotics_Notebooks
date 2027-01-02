@@ -8,7 +8,7 @@ tags:
   - iros-2026
   - open-source
 status: complete
-updated: 2026-09-26
+updated: 2027-01-02
 arxiv: "2508.09071"
 code: https://github.com/linsun449/geovla.code
 related:
@@ -25,11 +25,21 @@ sources:
 summary: "GeoVLA（arXiv:2508.09071，IROS 2026）：深度点云 PEN + 3D-enhanced Action Expert 补 VLA 几何；LIBERO/ManiSkill2 强仿真 + 真机视角/尺度鲁棒；已开源 geovla.code。"
 original:
   - ../../sources/papers/next500-20261212-rank-236.md
+authors:
+  - "Lin Sun"
+  - "Bin Xie"
+  - "Yingfei Liu"
+  - "Hao Shi"
+  - "Tiancai Wang"
+  - "Jiale Cao"
+institutions: [tsinghua]
 ---
 
 # GeoVLA：为 VLA 补全 3D 几何表示
 
 **GeoVLA**（*Empowering 3D Representations in Vision-Language-Action Models*，[arXiv:2508.09071](https://arxiv.org/abs/2508.09071)，[项目页](https://linsun449.github.io/GeoVLA)，[代码](https://github.com/linsun449/geovla.code)）由 **天津大学、原力灵机、清华大学** 等提出（**IROS 2026**，Cognitive Robotics 最佳论文候选）：在 VLM 处理 RGB–语言的同时，用 **Point Embedding Network（PEN）** 编码深度点云，再经 **3D-enhanced Action Expert** 融合多模态生成动作序列。
+
+> 署名核对（2027-01-02）：[arXiv:2508.09071v2 作者元数据](https://arxiv.org/abs/2508.09071v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2508.09071v2) 中明确匹配的已注册机构：Tsinghua University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

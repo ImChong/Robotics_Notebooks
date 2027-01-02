@@ -7,7 +7,7 @@ tags:
   - imitation-learning
   - manipulation
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2609.12316"
 related:
   - ../methods/vla.md
@@ -21,11 +21,18 @@ sources:
   - ../../sources/papers/datafarm_arxiv_2609_12316.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
 summary: "对齐配置密度与轨迹潜变量分布的 TAMP 数据生成，使规划轨迹更像 VLA 预训练分布；平均成功率 56.7% vs raw TAMP 8.3%。"
+authors:
+  - "Samrat Sahoo"
+  - "Yixuan Huang"
+  - "Tom Silver"
+institutions: [stanford, princeton]
 ---
 
 # DATAFARM（arXiv:2609.12316）
 
 **DATAFARM**（[DATAFARM: Distribution-Aligned Task and Motion Planning for Fine-Tuning Vision-Language-Action Models](https://arxiv.org/abs/2609.12316)）来自 [具身智能小站 11 篇 VLA/TAMP 盘点](../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md)。规划轨迹能解题不代表适合微调 VLA；DATAFARM 从参考演示学习分布并对齐终点选择、路径优化与重定时。
+
+> 署名核对（2027-01-02）：[arXiv:2609.12316v1 作者元数据](https://arxiv.org/abs/2609.12316v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.12316v1) 中明确匹配的已注册机构：Stanford University、Princeton University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: wildos-open-vocabulary-object-search
 tags: [paper, wildos, outdoor-navigation, objectnav, open-vocabulary, semantic-navigation, frontier-exploration, vision-foundation-model, eth, nasa-jpl, spot]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2602.19308"
 venue: "IEEE Transactions on Field Robotics (T-FR), accepted"
 project: "https://leggedrobotics.github.io/wildos/"
@@ -19,11 +19,23 @@ related:
   - ../tasks/zero-shot-object-navigation.md
   - ./paper-travexplorer.md
   - ./robot-lab.md
+authors:
+  - "Hardik Shah"
+  - "Manthan Patel"
+  - "Erica Tevere"
+  - "Deegan Atha"
+  - "Marcel Kaufmann"
+  - "Shehryar Khattak"
+  - "Marco Hutter"
+  - "Jonas Frey"
+  - "Patrick Spieler"
 ---
 
 # WildOS：在野外用开放词汇目标搜索
 
 **WildOS**（*Open-Vocabulary Object Search in the Wild*，[arXiv:2602.19308](https://arxiv.org/abs/2602.19308)，[项目页](https://leggedrobotics.github.io/wildos/)，[官方代码](https://github.com/nasa-jpl/nebula2-wildos)）由 NASA JPL 与 ETH Zurich RSL 等团队提出；它把视觉语义对远处“往哪走、哪里可通行”的判断接入几何导航图，让四足机器人根据开放词汇目标进行长距离搜索。
+
+> 署名核对（2027-01-02）：[arXiv:2602.19308v2 作者元数据](https://arxiv.org/abs/2602.19308v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

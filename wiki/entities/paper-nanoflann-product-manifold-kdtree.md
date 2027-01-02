@@ -10,7 +10,7 @@ tags:
   - cpp
   - almeria
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.15215"
 code: https://github.com/jlblancoc/nanoflann
 related:
@@ -25,11 +25,15 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "nanoflann（arXiv:2610.15215）：把旋转、位姿等乘积流形的距离与剪枝规则编译期纳入精确 KD-tree 近邻搜索，避免对原始坐标直接用欧氏距离。"
 original: ../../sources/papers/health-next500-427-nanoflann-product-manifold-kdtree.md
+authors:
+  - "José Luis Blanco-Claraco"
 ---
 
 # nanoflann（arXiv:2610.15215）
 
 **nanoflann**（*nanoflann: A Header-Only KD-Tree Library for Exact Nearest-Neighbor Search on Compile-Time Product Manifolds*，[arXiv:2610.15215](https://arxiv.org/abs/2610.15215)，[代码](https://github.com/jlblancoc/nanoflann)）来自 [具身智能小站 2026-10-14 盘点](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)，属「导航、足式与规划」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.15215v1 作者元数据](https://arxiv.org/abs/2610.15215v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: ["paper", "humanoid", "whole-body-control", "keypoint", "hmi-papers"]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2606.29209"
 code: https://github.com/hazel-hammer/Anybody
 venue: "arXiv · 2026"
@@ -22,9 +22,17 @@ sources:
   - ../../sources/papers/anybody-2606-29209v1.md
   - ../../sources/papers/hmi_p039_anybody-keypoint-humanoid-control.md
   - ../../sources/repos/humanoid-motion-intelligence.md
+authors:
+  - "Shuning Li"
+  - "Sikai Li"
+  - "Jiachen Li"
+  - "Mingyu Ding"
+institutions: [georgia-tech]
 ---
 
 # 任意关键点引导的人形全身控制 / AnyBody: Free-Form Whole-Body Humanoid Control from Arbitrary Keypoint Guidance
+
+> 署名核对（2027-01-02）：[arXiv:2606.29209v1 作者元数据](https://arxiv.org/abs/2606.29209v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2606.29209v1) 中明确匹配的已注册机构：Georgia Institute of Technology。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

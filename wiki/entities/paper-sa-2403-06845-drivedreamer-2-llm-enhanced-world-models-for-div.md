@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm, awesome-world-action-models-rcl]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2403.06845"
 venue: "arXiv 2024"
 code: https://drivedreamer2.github.io/
@@ -25,11 +25,22 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 original: ../../sources/papers/sun_awesome_wm_2403_06845_drivedreamer-2-llm-enhanced-world-models.md
+authors:
+  - "Guosheng Zhao"
+  - "Xiaofeng Wang"
+  - "Zheng Zhu"
+  - "Xinze Chen"
+  - "Guan Huang"
+  - "Xiaoyi Bao"
+  - "Xingang Wang"
+institutions: [casia]
 ---
 
 # DriveDreamer-2
 
 **DriveDreamer-2: LLM-Enhanced World Models for Diverse Driving Video Generation** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 417/571** 篇，分组 **82 Autonomous Driving**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2403.06845v2 作者元数据](https://arxiv.org/abs/2403.06845v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2403.06845v2) 中明确匹配的已注册机构：Institute of Automation, Chinese Academy of Sciences。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

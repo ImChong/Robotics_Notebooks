@@ -3,7 +3,7 @@ type: entity
 project_id: rubik-skills
 tags: [paper, ethz, nvidia, quadruped, manipulation, loco-manipulation, reinforcement-learning, sim2real]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2610.24610"
 project: "https://leggedrobotics.github.io/rubik-skills/"
 summary: "四足机器人以 ANYmal-D 足端执行大型魔方的长时程自主操作：机载 RGB-D 扫描与状态重建、符号求解规划、感知型 RL 技能蒸馏；项目页报告三次完整实机求解，代码未在项目页公开链接。"
@@ -18,11 +18,21 @@ related:
   - ../tasks/locomotion.md
   - ../concepts/contact-rich-manipulation.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
+authors:
+  - "Lukas Amiet"
+  - "Gabriel Sánchez-Blanco Repgen"
+  - "Mayank Mittal"
+  - "Victor Klemm"
+  - "Andrei Cramariuc"
+  - "Marco Hutter"
+  - "Cesar Cadena"
 ---
 
 # Rubik Skills：四足机器人足端解大型魔方
 
 **一句话定义：** Rubik Skills 把机载 RGB-D 感知、魔方求解规划和足端操作策略组合起来，让四足机器人在实机上自主扫描并完成多步魔方旋转。
+
+> 署名核对（2027-01-02）：[arXiv:2610.24610v1 作者元数据](https://arxiv.org/abs/2610.24610v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -4,7 +4,7 @@ project_id: robogene
 tags: [paper, vla, manipulation, data-generation, dataset, x-humanoid]
 topic: [vla, manipulation]
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2602.16444"
 project: https://robogene-boost-vla.github.io/
 original:
@@ -18,9 +18,27 @@ sources:
   - ../../sources/papers/robogene_arxiv_2602_16444.md
   - ../../sources/sites/robogene-project.md
 summary: "RoboGene（arXiv:2602.16444v3）：LFU 多样性抽样 + 多维 LLM 自反思 + 真人执行反馈长期记忆生成可信任务规格；对照四组各 300 任务、每任务 15 示教，共采集 18k 真机轨迹；五个 OOD 双臂任务成功率 40.2%，只公开数据未核实完整算法代码。"
+authors:
+  - "Yixue Zhang"
+  - "Kun Wu"
+  - "Zhi Gao"
+  - "Zhen Zhao"
+  - "Pei Ren"
+  - "Zhiyuan Xu"
+  - "Fei Liao"
+  - "Xinhua Wang"
+  - "Shichao Fan"
+  - "Di Wu"
+  - "Qiuxuan Feng"
+  - "Meng Li"
+  - "Zhengping Che"
+  - "Chang Liu"
+  - "Jian Tang"
 ---
 
 # RoboGene：多样性驱动的机器人任务智能体生成
+
+> 署名核对（2027-01-02）：[arXiv:2602.16444v3 作者元数据](https://arxiv.org/abs/2602.16444v3)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

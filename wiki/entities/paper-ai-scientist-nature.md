@@ -1,7 +1,7 @@
 ---
 type: entity
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 tags: [ai-for-science, scientific-discovery, recursive-self-improvement, sakana-ai, oxford]
 project_id: ai-scientist-nature
 doi: "10.1038/s41586-026-10265-5"
@@ -16,9 +16,20 @@ sources:
 related:
   - ../methods/agent-planning-feedback.md
   - ../methods/coding-agent-verification-loops.md
+authors:
+  - "Yutaro Yamada"
+  - "Robert Tjarko Lange"
+  - "Cong Lu"
+  - "Chris Lu"
+  - "Shengran Hu"
+  - "Jakob Foerster"
+  - "David Ha"
+  - "Jeff Clune"
 ---
 
 # The AI Scientist：迈向 AI 研究的端到端自动化 | Towards End-to-End Automation of AI Research
+
+> 署名核对（2027-01-02）：[arXiv:2606.15497v1 作者元数据](https://arxiv.org/abs/2606.15497v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

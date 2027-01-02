@@ -8,7 +8,7 @@ tags:
   - autonomous-systems
   - casia
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.21358"
 code: https://github.com/OpenSpace-Lab/Space-Mining-with-Robotics-List
 related:
@@ -25,11 +25,28 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-08-25.md
 summary: "太空采矿机器人综述（arXiv:2608.21358，CASIA/OpenSpace Lab）：六阶段勘探–采样–提取架构 + 开放研究清单；强调跨阶段自主与验证基础设施。"
 original: ../../sources/papers/inbound200-20261212-276-paper-space-mining-with-robotics.md
+authors:
+  - "Dong Li"
+  - "Dujun Nie"
+  - "Xiaotong Zhang"
+  - "Ruilin Wang"
+  - "Yuchen Li"
+  - "Chang Ge"
+  - "Chao Xiong"
+  - "Kaichang Di"
+  - "Andreas Nüchter"
+  - "Levente Kovács"
+  - "Qingquan Li"
+  - "Shirong Ge"
+  - "Fei-Yue Wang"
+  - "Long Chen"
 ---
 
 # Space Mining with Robotics：太空采矿机器人综述
 
 **Mining beyond Earth with Space Robots: Exploration, Sampling, and Extraction**（[arXiv:2608.21358](https://arxiv.org/abs/2608.21358)，[开放清单](https://github.com/OpenSpace-Lab/Space-Mining-with-Robotics-List)）由 **中国科学院自动化研究所（CASIA）/ OpenSpace Lab** 等联合撰写：系统梳理太空资源利用（ISRU）背景、政策与商业生态，提出 **六阶段自主采矿架构**，并维护持续更新的研究资源库。
+
+> 署名核对（2027-01-02）：[arXiv:2608.21358v1 作者元数据](https://arxiv.org/abs/2608.21358v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

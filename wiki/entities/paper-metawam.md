@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-action-models, wam, diffusion, cosmos, robot-manipulation, open-source]
 status: complete
-updated: 2026-11-12
+updated: 2027-01-02
 project_id: metawam
 arxiv: "2611.14365"
 code: https://github.com/showlab/MetaWAM
@@ -17,9 +17,18 @@ original:
 sources:
   - ../../sources/papers/metawam_arxiv_2611_14365.md
   - ../../sources/repos/metawam.md
+authors:
+  - "Guoqiang Liang"
+  - "Yiqi Lin"
+  - "Yanzhe Chen"
+  - "Kevin Yuchen Ma"
+  - "Mike Zheng Shou"
+institutions: [nus]
 ---
 
 # MetaWAM： 从视频帧到机器人元帧：世界–动作模型的统一潜空间接口
+
+> 署名核对（2027-01-02）：[arXiv:2611.14365v1 作者元数据](https://arxiv.org/abs/2611.14365v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2611.14365v1) 中明确匹配的已注册机构：National University of Singapore。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

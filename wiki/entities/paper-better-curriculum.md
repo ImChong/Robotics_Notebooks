@@ -8,7 +8,7 @@ tags:
   - demonstration
   - act
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.25887"
 related:
   - ../methods/imitation-learning.md
@@ -22,11 +22,24 @@ sources:
   - ../../sources/sites/better-curriculum.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md
 summary: "Better Curriculum（arXiv:2609.25887）：采集期 25 Hz 触觉反射教师塑形示范，学生 ACT/π0.5 推理无触觉；名义塑料杯稳定抓取（reflex 示范 vs 目视筛选人工示范）：ACT 95% vs 15%，π0.5 95% vs 5%（依据 arXiv:2609.25887 表 1、表 3）。"
+authors:
+  - "Ziyan Feng"
+  - "Zizhao Yuan"
+  - "Yulong Fu"
+  - "Yuxin He"
+  - "Zhiyuan Zhang"
+  - "Zhengjie Zhang"
+  - "Jinni Zhou"
+  - "Renjing Xu"
+  - "Qiang Nie"
+institutions: [hkust-gz]
 ---
 
 # Better Curriculum（arXiv:2609.25887）
 
 **Better Curriculum**（*What is the Better Curriculum? Controller-Shaped Grasping Behavior for Contact Force-Sensitive Manipulation*，[arXiv:2609.25887](https://arxiv.org/abs/2609.25887)，[项目页](https://shayfeng.github.io/better-curriculum/)）来自 [具身智能小站 12 篇盘点](../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.25887v2 作者元数据](https://arxiv.org/abs/2609.25887v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.25887v2) 中明确匹配的已注册机构：Hong Kong University of Science and Technology (Guangzhou)。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

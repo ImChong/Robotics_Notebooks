@@ -7,7 +7,7 @@ tags:
   - data-collection
   - cross-embodiment
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2611.03815"
 project: https://a-0.airoa.io/
 code: https://github.com/airoa-org/AIRoA-0
@@ -24,11 +24,34 @@ sources:
   - ../../sources/sites/airoa-0.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "AIRoA-0 使用手持 YUBI 双夹爪数据训练长程双臂操作策略，以夹爪坐标和腕部视觉适配不同机器人。"
+authors:
+  - "Yueh-Hua Wu"
+  - "Kei Ota"
+  - "Hanlong Li"
+  - "Hayata Yuasa"
+  - "Jason Wang"
+  - "Kengo Ikeuchi"
+  - "Kensuke Chiyoma"
+  - "Makoto Sugiura"
+  - "Masafumi Takahashi"
+  - "Masatoshi Tateno"
+  - "Naoaki Kanazawa"
+  - "Nicola Scianca"
+  - "Petr Khrapchenkov"
+  - "Satoshi Otsubo"
+  - "Takehiko Ohkawa"
+  - "Takuya Okubo"
+  - "Tatsuya Matsushima"
+  - "Yuki Noguchi"
+  - "Yuma Shin"
+  - "Zixuan Zhong"
 ---
 
 # AIRoA-0：从手持数据学习长程精细跨本体操作
 
 **AIRoA-0** 以手持 YUBI 夹爪数据进行预训练和任务后训练，并在配备相同夹爪与腕部相机的机器人上执行双臂任务。本文依据 [arXiv v1](https://arxiv.org/html/2611.03815v1) 整理，全文（正文、实验、相关工作与附录 A）已于 2026-11-06 通读。
+
+> 署名核对（2027-01-02）：[arXiv:2611.03815v1 作者元数据](https://arxiv.org/abs/2611.03815v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

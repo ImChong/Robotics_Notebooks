@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-survey, humanoid, stanford, meta]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2606.08107"
 summary: "人类 ego 与机器人数据共微调 Pi0.5：语义与动作分工，避免硬拷贝人类轨迹。"
 original: ../../sources/papers/loco_manip_survey_01_ego_pi.md
@@ -13,11 +13,21 @@ sources:
 related:
   - ../overview/loco-manip-8-papers-technology-map.md
   - ../overview/loco-manip-category-01-egocentric-data.md
+authors:
+  - "Ji Woong Kim"
+  - "Ke Wang"
+  - "Zipeng Fu"
+  - "Sirui Chen"
+  - "Cong Zhao"
+  - "Jeff Lai"
+  - "Chelsea Finn"
 ---
 
 # Ego-Pi
 
 **Ego-Pi** 收录于 [具身智能研究室 · Loco-Manip 8 篇周报](https://mp.weixin.qq.com/s/Ez87ljBYmCyIpLKjMjEyaQ) **第 01/8** 篇，归类为 **01 第一视角数据**。
+
+> 署名核对（2027-01-02）：[arXiv:2606.08107v1 作者元数据](https://arxiv.org/abs/2606.08107v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

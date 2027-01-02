@@ -7,7 +7,7 @@ tags:
   - imitation-learning
   - osaka
 status: complete
-updated: 2026-09-18
+updated: 2027-01-02
 arxiv: "2609.19200"
 
 related:
@@ -23,11 +23,16 @@ sources:
 summary: "ULOHA（arXiv:2609.19200）：水下双臂 dry leader + 三相机 + LeRobot；评测 ACT / Diffusion / SmolVLA 在 9 任务；观察气泡与浮力对 IL 影响。"
 original:
   - ../../sources/papers/last500-20261212-rank-664.md
+authors:
+  - "Masato Kobayashi"
+  - "Takeru Tsunoori"
 ---
 
 # ULOHA（arXiv:2609.19200）
 
 **ULOHA**（*An Underwater Bimanual Robot System for Robot Learning*，[arXiv:2609.19200](https://arxiv.org/abs/2609.19200)，[项目页](https://mertcookimg.github.io/uloha/)）来自 [具身智能小站 10 篇盘点](../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md)（策展档位：**扫读**）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.19200v1 作者元数据](https://arxiv.org/abs/2609.19200v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

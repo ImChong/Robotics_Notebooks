@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, wam, world-action-models, inference, token-pruning, nju, hkust, hit, epfl]
 status: complete
-updated: 2026-11-25
+updated: 2027-01-02
 project_id: sparse-wam
 project: https://rockylix.github.io/Sparse-WAM.github.io/
 code: https://github.com/Rockylix/Sparse-WAM
@@ -18,9 +18,23 @@ sources:
   - ../../sources/sites/sparse-wam.md
   - ../../sources/repos/sparse-wam.md
 summary: "Sparse-WAM：无需额外训练的动作引导未来 token 稀疏化，Pilot 复用筛选与打包；LIBERO 1.98×，Cosmos 3 Edge 同后端 1.56×，首发公开 Cosmos3 Edge 推理与配对验证。"
+authors:
+  - "Xinling Xie"
+  - "Haodong Wang"
+  - "Jiazhi Mi"
+  - "Zhiming Liu"
+  - "Zicong Hong"
+  - "Xiaoyi Pang"
+  - "Qianli Liu"
+  - "Yangjia Hu"
+  - "Zhengyang Yan"
+  - "Ying Chen"
+  - "Song Guo"
 ---
 
 # Sparse-WAM：动作引导的稀疏想象加速 | Sparse-WAM: Accelerating World Action Models via Action-Guided Sparse Imagination
+
+> 署名核对（2027-01-02）：[arXiv:2609.38984v2 作者元数据](https://arxiv.org/abs/2609.38984v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

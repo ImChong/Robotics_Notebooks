@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2607.04265"
 code: https://github.com/YeanRoot/HALO-WA
 summary: "We propose HALO-WA, a hybrid-attention latent-guided online reinforcement learning (RL) framework for WA models, which leverages latent features and action priors from the WA generation process through a lightweight acto"
@@ -18,11 +18,25 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 original: ../../sources/papers/rcl_awesome_wam_2607_04265_halo-wa-hybrid-attention-latent-guided-o.md
+authors:
+  - "Angen Ye"
+  - "Weijie Ke"
+  - "Xiaofeng Wang"
+  - "Xinze Chen"
+  - "Chaojun Ni"
+  - "Guosheng Zhao"
+  - "Boyuan Wang"
+  - "Zheng Zhu"
+  - "Junjie Xie"
+  - "Dapeng Zhang"
+institutions: [casia, ucas, tsinghua]
 ---
 
 # HALO-WA
 
 **HALO-WA: Hybrid-Attention Latent-Guided Online Reinforcement Learning for World-Action Models** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 379/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2607.04265v2 作者元数据](https://arxiv.org/abs/2607.04265v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2607.04265v2) 中明确匹配的已注册机构：Institute of Automation, Chinese Academy of Sciences、University of Chinese Academy of Sciences、Tsinghua University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

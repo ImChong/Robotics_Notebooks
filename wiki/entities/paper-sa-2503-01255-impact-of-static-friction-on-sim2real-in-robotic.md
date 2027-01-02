@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-real2sim2real, sun254667-r2s2r]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2503.01255"
 venue: "arXiv 2025"
 summary: "Investigates the underexplored impact of Static friction on the Sim2Real gap, proposing a Static friction-aware domain randomization method to bridge the simulation-to-reality transfer"
@@ -21,11 +21,21 @@ sources:
   - ../../sources/repos/awesome-real2sim2real.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 original: ../../sources/papers/sun_awesome_r2s2r_2503_01255_impact-of-static-friction-on-sim2real-in.md
+authors:
+  - "Xiaoyi Hu"
+  - "Qiao Sun"
+  - "Bailin He"
+  - "Haojie Liu"
+  - "Xueyi Zhang"
+  - "Chunpeng lu"
+  - "Jiangwei Zhong"
 ---
 
 # Impact of Static Friction on Sim2Real in Robotic Reinforcement Learning
 
 **Impact of Static Friction on Sim2Real in Robotic Reinforcement Learning** 收录于 [Awesome-Real2Sim2Real](https://github.com/sun254667/Awesome-Real2Sim2Real) **第 016/063** 篇，分组 **23 Domain Randomization & Adaptation**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2503.01255v1 作者元数据](https://arxiv.org/abs/2503.01255v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

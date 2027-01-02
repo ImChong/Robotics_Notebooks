@@ -10,7 +10,7 @@ tags:
   - semantic-mapping
   - planning
 status: complete
-updated: 2026-11-15
+updated: 2027-01-02
 arxiv: "2610.29374"
 code: https://github.com/OptimusFaber/AOV-GS
 related:
@@ -27,11 +27,17 @@ sources:
   - ../../sources/repos/aov_gs.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "AOV-GS（arXiv:2610.29374）：AOV-GS以冻结的SAM与CLIP为候选视角排序，再拟合开放词汇语言场；室内仿真显示语义地图收益，但实验使用真实相机位姿，尚未覆盖SLAM定位噪声。"
+authors:
+  - "Rodion Shkokov"
+  - "Tatiana Zemskova"
+  - "Dmitry Yudin"
 ---
 
 # AOV-GS（arXiv:2610.29374）
 
 **AOV-GS**（*AOV-GS: Active Open-Vocabulary Semantic Mapping with 3D Gaussian Splatting*，[arXiv:2610.29374](https://arxiv.org/abs/2610.29374)，[代码](https://github.com/OptimusFaber/AOV-GS)）的技术机制与下列评测已根据 [arXiv:2610.29374v1](https://arxiv.org/html/2610.29374) 正文核对；先前 [中文盘点](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md) 仅保留作发现线索。
+
+> 署名核对（2027-01-02）：[arXiv:2610.29374v1 作者元数据](https://arxiv.org/abs/2610.29374v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

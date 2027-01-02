@@ -7,7 +7,7 @@ tags:
   - diffusion
   - manipulation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.13053"
 code: https://github.com/AIDASLab/Dynin-Robotics
 related:
@@ -23,11 +23,22 @@ sources:
   - ../../sources/repos/dynin-robotics.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
 summary: "统一掩码扩散 VLA：策略、世界建模、目标预测与轨迹理解同骨干；LIBERO 98.1%、LIBERO-Plus 73.0%、真机 FR3 78.4%。"
+authors:
+  - "Hoeun Lee"
+  - "Jaeik Kim"
+  - "Jusang Oh"
+  - "Jinhyeok Kim"
+  - "Geon Choi"
+  - "Hyeonggeun Kim"
+  - "Jaeyoung Do"
+institutions: [snu]
 ---
 
 # Dynin-Robotics（arXiv:2609.13053）
 
 **Dynin-Robotics**（[Dynin-Robotics: Omnimodal Unified Diffusion Vision-Language-Action Model](https://arxiv.org/abs/2609.13053)）来自 [具身智能小站 11 篇 VLA/TAMP 盘点](../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md)。把动作生成、未来状态预测与任务理解放进同一离散轨迹与掩码扩散接口，推理时可组合目标引导、联合去噪与候选重排。
+
+> 署名核对（2027-01-02）：[arXiv:2609.13053v1 作者元数据](https://arxiv.org/abs/2609.13053v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.13053v1) 中明确匹配的已注册机构：Seoul National University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

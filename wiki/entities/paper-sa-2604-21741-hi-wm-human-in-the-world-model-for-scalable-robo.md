@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2604.21741"
 venue: "arXiv 2026"
 summary: "Post-training framework using learned world model as corrective substrate."
@@ -19,11 +19,22 @@ sources:
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
 original: ../../sources/papers/sun_awesome_wm_2604_21741_hi-wm-human-in-the-world-model-for-scala.md
+authors:
+  - "Yaxuan Li"
+  - "Zhongyi Zhou"
+  - "Yefei Chen"
+  - "Yanjiang Guo"
+  - "Jiaming Liu"
+  - "Shanghang Zhang"
+  - "Jianyu Chen"
+  - "Yichen Zhu"
 ---
 
 # Hi-WM
 
 **Hi-WM: Human-in-the-World-Model for Scalable Robot Post-Training** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 222/571** 篇，分组 **63 World Models for VLA Training & Evaluation Combining Paradigms**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2604.21741v2 作者元数据](https://arxiv.org/abs/2604.21741v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

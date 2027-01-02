@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'locomotion', 'lidar', 'jepa', 'sim2real', 'unitree']
 status: complete
-updated: 2026-09-20
+updated: 2027-01-02
 arxiv: "2609.15770"
 code: https://github.com/ASIG-X/JEPLO
 related:
@@ -19,11 +19,19 @@ sources:
 summary: "JEPLO（arXiv:2609.15770）：PE-JEPA 学局部地形 latent，CJTS 教师—学生接到四足运动策略；强调遮挡/稀疏/噪声感知退化下的鲁棒 sim-to-real。"
 original:
   - ../../sources/papers/next500-20261212-rank-266.md
+authors:
+  - "Qihao Yuan"
+  - "Yixuan Qiu"
+  - "Ziyu Cao"
+  - "Ming Cao"
+  - "Kailai Li"
 ---
 
 # JEPLO（arXiv:2609.15770）
 
 **JEPLO**（*JEPLO: Joint-Embedding Predictive Learning for LiDAR-Based Legged Locomotion*，[arXiv:2609.15770](https://arxiv.org/abs/2609.15770)，[代码](https://github.com/ASIG-X/JEPLO)）来自 [具身智能小站 12 篇盘点](../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.15770v1 作者元数据](https://arxiv.org/abs/2609.15770v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

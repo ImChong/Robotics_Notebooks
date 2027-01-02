@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-action-models, wam, vla, video-prediction, robot-manipulation]
 status: complete
-updated: 2026-11-12
+updated: 2027-01-02
 project_id: last05
 arxiv: "2611.14048"
 summary: "LaST0.5 将世界专家的视频预测与动作专家通过交互中心潜变量连接；在机器人数据上预训练并用进度感知未来动作触发提升闭环操作，LIBERO 官方自报 99.5%。"
@@ -15,9 +15,29 @@ original:
   - ../../sources/papers/last05_arxiv_2611_14048.md
 sources:
   - ../../sources/papers/last05_arxiv_2611_14048.md
+authors:
+  - "Xuheng Zhang"
+  - "Yiming Zhang"
+  - "Jialin Gao"
+  - "Hao Chen"
+  - "Jiaming Liu"
+  - "Ji Li"
+  - "Runzhong Huang"
+  - "Yinxi Wang"
+  - "Chenyang Gu"
+  - "Zihan Yang"
+  - "Yaowei Liu"
+  - "Zhonghao Yan"
+  - "Ziyu Guo"
+  - "Renrui Zhang"
+  - "Peng Jia"
+  - "Pheng-Ann Heng"
+  - "Shanghang Zhang"
 ---
 
 # LaST0.5： 以交互为中心的潜空间推理通才世界–动作模型
+
+> 署名核对（2027-01-02）：[arXiv:2611.14048v1 作者元数据](https://arxiv.org/abs/2611.14048v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

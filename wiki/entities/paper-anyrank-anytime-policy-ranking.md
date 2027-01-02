@@ -8,7 +8,7 @@ tags:
   - policy-ranking
   - princeton
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.14603"
 project: https://abadithela.github.io/anyrank-page/
 code: https://github.com/irom-princeton/multi_hypothesis_test
@@ -25,11 +25,23 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "AnyRank（arXiv:2610.14603）：用序贯检验把真机试验优先分配给难区分的策略，任意停止时刻都控制错误排名概率；可利用仿真/世界模型先验。"
 original: ../../sources/papers/last500-20261212-0115-paper-anyrank-anytime-policy-ranking.md
+authors:
+  - "Apurva Badithela"
+  - "David Snyder"
+  - "Tenny Yin"
+  - "Jade Sceats"
+  - "George Pappas"
+  - "Nikolai Matni"
+  - "Masha Itkina"
+  - "Haruki Nishimura"
+  - "Anirudha Majumdar"
 ---
 
 # AnyRank（arXiv:2610.14603）
 
 **AnyRank**（*AnyRank: Reliable Anytime Policy Ranking via Sequential Testing*，[arXiv:2610.14603](https://arxiv.org/abs/2610.14603)，[项目页](https://abadithela.github.io/anyrank-page/)，[代码](https://github.com/irom-princeton/multi_hypothesis_test)）来自 [具身智能小站 2026-10-14 盘点](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)，属「多机器人协作与评测」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.14603v2 作者元数据](https://arxiv.org/abs/2610.14603v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

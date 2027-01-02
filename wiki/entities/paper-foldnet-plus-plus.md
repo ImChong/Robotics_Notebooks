@@ -7,7 +7,7 @@ tags:
   - manipulation
   - sim2real
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.12433"
 related:
   - ../concepts/sim2real.md
@@ -21,11 +21,20 @@ sources:
   - ../../sources/papers/foldnet-plus-plus_arxiv_2609_12433.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
 summary: "6 种机器人、1K T 恤、1K 环境资产、120K episode 合成数据；测试纯合成训练的视觉运动策略跨机器人与未见衣物部署。"
+authors:
+  - "Yuxing Chen"
+  - "Zhiyuan Wei"
+  - "Bowen Xiao"
+  - "Zhizheng Zhang"
+  - "He Wang"
+institutions: [pku]
 ---
 
 # FoldNet++（arXiv:2609.12433）
 
 **FoldNet++**（[FoldNet++: a Large-Scale Synthetic Dataset for Robotic T-Shirt Folding and Unfolding](https://arxiv.org/abs/2609.12433)）来自 [具身智能小站 11 篇 VLA/TAMP 盘点](../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md)。衣物大变形使真实采集昂贵、Sim2Real 难；FoldNet++ 提供带关键点与子任务标注的大规模合成集。
+
+> 署名核对（2027-01-02）：[arXiv:2609.12433v1 作者元数据](https://arxiv.org/abs/2609.12433v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.12433v1) 中明确匹配的已注册机构：Peking University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

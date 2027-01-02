@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'vla', 'reinforcement-learning', 'distillation', 'manipulation']
 status: complete
-updated: 2026-09-17
+updated: 2027-01-02
 arxiv: "2609.18651"
 code: https://github.com/ar-mine/FIERCE
 related:
@@ -18,11 +18,21 @@ sources:
   - ../../sources/repos/fierce.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md
 summary: "FIERCE（arXiv:2609.18651）：progress + failure-risk 双信号 RL，把通用策略压成低延迟专才；GitHub 仓已建、实现准备中。"
+authors:
+  - "Runjia Tan"
+  - "Yuang Tu"
+  - "Yujie Yan"
+  - "Lan Yu"
+  - "Xuesong Tian"
+  - "Chen Lv"
+institutions: [ntu]
 ---
 
 # FIERCE：基于进展与失败反馈的轻量专才策略
 
 **FIERCE**（*From Generalist Robot Policies to Fast Specialists via Progress–Failure Feedback*，[arXiv:2609.18651](https://arxiv.org/abs/2609.18651)，[GitHub](https://github.com/ar-mine/FIERCE)）由南洋理工大学与 Guangzhou Cloudbutterfly Technology 作者提出，最初收录线索来自 [具身智能小站 9 篇盘点](../../sources/blogs/wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.18651v1 作者元数据](https://arxiv.org/abs/2609.18651v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.18651v1) 中明确匹配的已注册机构：Nanyang Technological University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

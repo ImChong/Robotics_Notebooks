@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2608.04404"
 code: https://github.com/hustvl/FasterWAM
 summary: "Specifically, we propose SparseMoT to replace ubiquitous layer-wise fusion with selective video-action interaction at a compact subset of network stages, and Interval KV-Fusion to aggregate multi-depth future representat"
@@ -18,11 +18,22 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 original: ../../sources/papers/rcl_awesome_wam_2608_04404_faster-wam-efficient-inference-time-futu.md
+authors:
+  - "Weiheng Zhao"
+  - "Haoyi Jiang"
+  - "Xin Shi"
+  - "Liu Liu"
+  - "Fan Huang"
+  - "Zhizhong Su"
+  - "Wei Sui"
+  - "Xinggang Wang"
 ---
 
 # Faster-WAM
 
 **Faster-WAM: Efficient Inference-Time Future Conditioning for Robust World Action Models** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 352/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2608.04404v1 作者元数据](https://arxiv.org/abs/2608.04404v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

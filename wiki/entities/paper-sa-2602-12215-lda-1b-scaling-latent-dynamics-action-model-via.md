@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2602.12215"
 venue: "arXiv 2026"
 code: https://github.com/jiangranlv/latent-dynamics-action
@@ -23,11 +23,38 @@ sources:
   - ../../sources/sites/sa-2602-12215-lda-1b-scaling-latent-dynamics-action-model-via-project.md
 original:
   - ../../sources/papers/sa-2602-12215-lda-1b-scaling-latent-dynamics-action-model-via_arxiv_2602_12215.md
+authors:
+  - "Jiangran Lyu"
+  - "Kai Liu"
+  - "Xuheng Zhang"
+  - "Haoran Liao"
+  - "Yusen Feng"
+  - "Wenxuan Zhu"
+  - "Tingrui Shen"
+  - "Jiayi Chen"
+  - "Jiazhao Zhang"
+  - "Yifei Dong"
+  - "Wenbo Cui"
+  - "Senmao Qi"
+  - "Shuo Wang"
+  - "Yixin Zheng"
+  - "Mi Yan"
+  - "Xuesong Shi"
+  - "Haoran Li"
+  - "Dongbin Zhao"
+  - "Ming-Yu Liu"
+  - "Zhizheng Zhang"
+  - "Li Yi"
+  - "Yizhou Wang"
+  - "He Wang"
+institutions: [casia, baai, sysu, pku, nvidia, tsinghua]
 ---
 
 # LDA-1B
 
 **LDA-1B: Scaling Latent Dynamics Action Model via Universal Embodied Data Ingestion** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 199/571** 篇，分组 **62 Joint WAM & Unified VLA-World Models**。
+
+> 署名核对（2027-01-02）：[arXiv:2602.12215v2 作者元数据](https://arxiv.org/abs/2602.12215v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2602.12215v2) 中明确匹配的已注册机构：CASIA、BAAI、Sun Yat-sen University、Peking University、NVIDIA、Tsinghua University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -8,7 +8,7 @@ tags:
   - residual-policy
   - human-demonstration
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 arxiv: "2609.24093"
 code: https://github.com/DexGEM-Lab/real2sim2real
 related:
@@ -22,11 +22,24 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md
 original: ../../sources/papers/contact_anchored_retargeting_residual_dexterous_arxiv_2609_24093.md
 summary: "Contact-Anchored Retargeting（arXiv:2609.24093）：先用物理残差学习补全人类示范接触，再按接触位置和顺序重定向到机器人手，最后修复动力学可行性。"
+authors:
+  - "Zihao Yang"
+  - "Chengyuan Liu"
+  - "Yu Zhou"
+  - "Runze Lv"
+  - "Tianyu Cui"
+  - "Sheng Yi"
+  - "Haohua Zhu"
+  - "Irvine Lu"
+  - "JieQ Sun"
+institutions: [dexgem-lab, sjtu, tongji]
 ---
 
 # Contact-Anchored Retargeting（arXiv:2609.24093）
 
 **Contact-Anchored Retargeting**（*Dexterous Robot Manipulation from Human Demonstrations via Contact-Anchored Retargeting and Residual Policy Learning*，[arXiv:2609.24093](https://arxiv.org/abs/2609.24093)，[代码](https://github.com/DexGEM-Lab/real2sim2real)）来自 [具身智能小站 2026-10-18 盘点](../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md)，属「灵巧与触觉」组。
+
+> 署名核对（2027-01-02）：[arXiv:2609.24093v2 作者元数据](https://arxiv.org/abs/2609.24093v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.24093v2) 中明确匹配的已注册机构：DexGEM Lab、Shanghai Jiao Tong University、Tongji University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

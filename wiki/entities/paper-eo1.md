@@ -11,7 +11,7 @@ tags:
   - lerobot
   - open-source
 status: complete
-updated: 2026-11-05
+updated: 2027-01-02
 arxiv: "2508.21112"
 code: https://github.com/EO-Robotics/EO1
 related:
@@ -29,6 +29,23 @@ sources:
 summary: "EO-1（arXiv:2508.21112）：Qwen2.5-VL 初始化的 3B 单一 decoder-only Transformer，文本走 next-token、动作走 flow matching，在 EO-Data1.5M 交错视觉-文本-动作数据上预训练；LeRobot 以 policy.type=eo1 集成，权重 lerobot/eo1-base。"
 original:
   - ../../sources/papers/last500-20261212-rank-257.md
+authors:
+  - "Delin Qu"
+  - "Haoming Song"
+  - "Qizhi Chen"
+  - "Zhaoqing Chen"
+  - "Xianqiang Gao"
+  - "Dong Wang"
+  - "Xinyi Ye"
+  - "Qi Lv"
+  - "Modi Shi"
+  - "Guanghui Ren"
+  - "Cheng Ruan"
+  - "Maoqing Yao"
+  - "Haoran Yang"
+  - "Jiacheng Bao"
+  - "Bin Zhao"
+  - "Xuelong Li"
 ---
 
 # EO-1（EO-Robotics）
@@ -36,6 +53,8 @@ original:
 **EO-1**（[arXiv:2508.21112](https://arxiv.org/abs/2508.21112)，[GitHub](https://github.com/EO-Robotics/EO1)）是上海人工智能实验室、复旦大学、智元（AgiBot）等团队的开源具身基础模型。LeRobot 固定提交 `9e5ee98` 的 README 把它列在 VLA 模型里（`docs/source/eo1.mdx`，`policy.type=eo1`）。本页依据论文 v5 正文（已通读 §1–§4、消融与结论）和 LeRobot 源码。
 
 > 标题注意：arXiv 当前标题是 *EO-1: An Open Unified Embodied Foundation Model for General Robot Control*；LeRobot 文档 BibTeX 里还是早期标题 *Interleaved Vision-Text-Action Pretraining for General Robot Control*，同一篇论文。
+
+> 署名核对（2027-01-02）：[arXiv:2508.21112v5 作者元数据](https://arxiv.org/abs/2508.21112v5)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

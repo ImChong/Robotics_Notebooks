@@ -7,7 +7,7 @@ tags:
   - manipulation
   - vla
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.12898"
 code: https://github.com/xinqiangyu/UniPart
 related:
@@ -23,11 +23,23 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
 summary: "CLIP 文本条件化前馈 3D Transformer + LangPart-1M（8M 文本—部件对），面向开放词汇 3D 部件分割与语言条件抓取。"
 original: ../../sources/papers/health-rank500-387-unipart.md
+authors:
+  - "Xinqiang Yu"
+  - "Zekun qi"
+  - "Jiawei He"
+  - "Wenyao Zhang"
+  - "Xuchuan Chen"
+  - "Guaocai Yao"
+  - "Li Yi"
+  - "Zhaoxiang Zhang"
+  - "He Wang"
 ---
 
 # UniPart（arXiv:2609.12898）
 
 **UniPart**（[UniPart: Towards Zero-shot Language-Grounded 3D Part Segmentation for Embodied Interaction](https://arxiv.org/abs/2609.12898)）来自 [具身智能小站 11 篇 VLA/TAMP 盘点](../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md)。精细操作需要定位可操作部件而非整物体；UniPart 用语言指向抽屉把手、杯盖边缘等部件。
+
+> 署名核对（2027-01-02）：[arXiv:2609.12898v1 作者元数据](https://arxiv.org/abs/2609.12898v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

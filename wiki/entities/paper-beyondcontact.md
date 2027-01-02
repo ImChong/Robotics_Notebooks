@@ -6,7 +6,7 @@ tags:
   - tactile
   - dexterous
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.03059"
 code: https://github.com/iit-DLSLab/BeyondContact
 related:
@@ -20,11 +20,20 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "BeyondContact（arXiv:2611.03059）：为Isaac Lab加入实验辨识的气流力模型，结合机械臂夹爪旁的风机训练推吹协作；通过真机零样本部署探索超出直接接触范围的物体操作。"
 original: ../../sources/papers/beyondcontact_arxiv_2611_03059.md
+authors:
+  - "Peiyu Yang"
+  - "Mohamad S. Moudallal"
+  - "Antonio Langella"
+  - "Giulio Turrisi"
+  - "Victor Barasuol"
+  - "Claudio Semini"
 ---
 
 # BeyondContact（arXiv:2611.03059）
 
 **BeyondContact**（*BeyondContact: A Reinforcement Learning Framework for Airflow-Based Non-Contact Manipulation*，[arXiv:2611.03059](https://arxiv.org/abs/2611.03059)，[代码](https://github.com/iit-DLSLab/BeyondContact)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「触觉与灵巧操作」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.03059v1 作者元数据](https://arxiv.org/abs/2611.03059v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

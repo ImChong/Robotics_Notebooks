@@ -15,7 +15,7 @@ tags:
 - sim2real
 - deployment
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: '2310.00887'
 code: https://github.com/GenRobo/GRID-playground
 related:
@@ -44,11 +44,19 @@ sources:
   - 1sites/generalrobotics-company.md
 summary: arXiv:2310.00887（Scaled Foundations / General Robotics）：GRID 以 Foundation Mosaic（多域 FM + LLM 编排）与 AirGen 仿真缓解机器人数据稀缺，演示 aerial 零样本着陆、RGB 安全导航与巡检数据生成；Open GRID + GRID-playground 提供可审计入门，Enterprise 闭源。
 project_id: grid-general-robot-intelligence-development
+authors:
+  - "Sai Vemprala"
+  - "Shuhang Chen"
+  - "Abhinav Shukla"
+  - "Dinesh Narayanan"
+  - "Ashish Kapoor"
 ---
 
 # GRID（General Robot Intelligence Development）
 
 **GRID**（*GRID: A Platform for General Robot Intelligence Development*，Vemprala / Chen / Shukla / Narayanan / Kapoor，**arXiv:2310.00887**，Scaled Foundations）提出 **General Robot Intelligence**：机器人应能 **学习、组合并适配** 技能以匹配本体、环境与目标。平台以 **Foundation Mosaic**（视觉/语言/深度等 **现成 Foundation Model** + **控制原语**）为核心，用 **LLM** 做模块选择、融合与 **可部署代码生成**，并以 **AirGen**（AirSim 系）等高保真仿真补充 **多模态数据稀缺** 问题。
+
+> 署名核对（2027-01-02）：[arXiv:2310.00887v2 作者元数据](https://arxiv.org/abs/2310.00887v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

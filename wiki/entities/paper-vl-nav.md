@@ -3,7 +3,7 @@ type: entity
 project_id: vl-nav-2502-00931
 tags: [paper, navigation, vlm, scene-graph, neuro-symbolic, iros-2026, cmu]
 status: complete
-updated: 2026-11-17
+updated: 2027-01-02
 arxiv: "2502.00931"
 venue: "IROS 2026"
 project: https://sairlab.org/vlnav/
@@ -19,11 +19,23 @@ related:
   - ../tasks/vision-language-navigation.md
   - ../tasks/autonomous-exploration.md
   - ../../roadmap/depth-navigation.md
+authors:
+  - "Yi Du"
+  - "Taimeng Fu"
+  - "Zhipeng Zhao"
+  - "Shaoshu Su"
+  - "Zitong Zhan"
+  - "Qiwei Du"
+  - "Zhuoqun Chen"
+  - "Bowen Li"
+  - "Chen Wang"
 ---
 
 # VL-Nav：神经符号推理驱动的视觉语言导航
 
 **英文：** VL-Nav: Neuro-Symbolic Reasoning-based Vision-Language Navigation · [原论文](https://arxiv.org/abs/2502.00931) · [官方项目](https://sairlab.org/vlnav/)
+
+> 署名核对（2027-01-02）：[arXiv:2502.00931v7 作者元数据](https://arxiv.org/abs/2502.00931v7)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

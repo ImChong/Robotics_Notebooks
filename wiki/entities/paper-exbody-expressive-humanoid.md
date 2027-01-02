@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, whole-body-tracking, expressive, hmi-papers]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2402.16796"
 venue: "HMI curated · 2024"
 code: "https://github.com/chengxuxin/expressive-humanoid"
@@ -21,11 +21,21 @@ related:
   - ../tasks/humanoid-locomotion.md
   - ../overview/awesome-physical-ai-technology-map.md
   - ./awesome-physical-ai-natnew.md
+authors:
+  - "Xuxin Cheng"
+  - "Yandong Ji"
+  - "Junming Chen"
+  - "Ruihan Yang"
+  - "Ge Yang"
+  - "Xiaolong Wang"
+institutions: [ucsd]
 ---
 
 # ExBody（HMI P028）
 
 **ExBody**（*Expressive Whole-Body Control for Humanoid Robots*，2024，[arXiv:2402.16796](https://arxiv.org/abs/2402.16796)）收录于具身智能研究室 [论文与项目总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md) **P028**，主分类为 **动作跟踪与全身控制**。本页为本库独立详情节点（编译自策展解读与公开元数据，非原文镜像）。
+
+> 署名核对（2027-01-02）：[arXiv:2402.16796v2 作者元数据](https://arxiv.org/abs/2402.16796v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2402.16796v2) 中明确匹配的已注册机构：UC San Diego。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: paper-budget-vln-2611-17442
 tags: [paper,vision-language-navigation,exploration,planning]
 status: complete
-updated: 2026-11-17
+updated: 2027-01-02
 arxiv: "2611.17442"
 original:
   - ../../sources/papers/budget-vln-2611-17442.md
@@ -14,9 +14,19 @@ related:
   - ./paper-pear-robot-use-rl.md
   - ./paper-agentic-teacher-2611-17394.md
 summary: "用剩余步数预算指导视觉语言导航中的多目标搜索，采用部分可观测房间级 Bellman 教师监督，而不只模仿全知 TSP 路线。"
+authors:
+  - "Maitree Meher"
+  - "Siming He"
+  - "S. Shankar Sastry"
+  - "Jitendra Malik"
+  - "Claire Tomlin"
+  - "Jonas Frey"
+institutions: [berkeley, stanford]
 ---
 
 # Racing the Clock: Teaching VLNs Budget-Conditioned Object Search｜Racing the Clock：按预算进行视觉语言目标搜索
+
+> 署名核对（2027-01-02）：[arXiv:2611.17442v2 作者元数据](https://arxiv.org/abs/2611.17442v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2611.17442v2) 中明确匹配的已注册机构：University of California, Berkeley、Stanford University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

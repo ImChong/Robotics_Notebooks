@@ -9,7 +9,7 @@ tags:
   - mobile-robot
   - classical-planning
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2611.09210"
 code: https://github.com/MRPT/mrpt_path_planning
 related:
@@ -26,11 +26,19 @@ sources:
 original:
   - ../../sources/papers/tps-astar_arxiv_2611_09210.md
 summary: "TPS-A*（arXiv:2611.09210）：用 PTG 轨迹作边的 SE(2) 加权 A*，在轨迹参数空间离线预计算经证明保守的碰撞网格，一次遍历局部障碍即得所有候选轨迹的可行距离；BARN 上 277 个可解查询全部通过独立检验，中位 2.9 ms。"
+authors:
+  - "Jose Luis Blanco-Claraco"
+  - "Shravan S. Rai"
+  - "Fernando Cañadas-Aránega"
+  - "José Luis Torres-Moreno"
+  - "José Carlos Moreno-Úbeda"
 ---
 
 # TPS-A*：任意形状车辆的认证碰撞检查规划（arXiv:2611.09210）
 
 **TPS-A***（*TPS-A\*: Path Planning for Any-Shape Vehicles with Certified Collision Checking in Trajectory Parameter Space*，[arXiv:2611.09210](https://arxiv.org/abs/2611.09210)，v1 2026-11-06）来自阿尔梅里亚大学 Blanco-Claraco 等。收录于「具身智能小站」2026-11-10 更新。注意：这是**经典搜索式规划**论文，不含强化学习或学习组件。
+
+> 署名核对（2027-01-02）：[arXiv:2611.09210v1 作者元数据](https://arxiv.org/abs/2611.09210v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -4,7 +4,7 @@ project_id: robo-valuerl
 tags: [paper, vla, reinforcement-learning, offline-rl, residual-learning, manipulation, x-humanoid]
 topic: [reinforcement-learning, vla]
 status: complete
-updated: 2026-11-12
+updated: 2027-01-02
 arxiv: "2607.09866"
 project: https://gewu-lab.github.io/Robo-ValueRL/
 code: https://github.com/Open-X-Humanoid/Robo-ValueRL
@@ -20,9 +20,25 @@ sources:
   - ../../sources/sites/robo-valuerl-project.md
   - ../../sources/repos/robo-valuerl.md
 summary: "Robo-ValueRL（arXiv:2607.09866）：历史条件剩余时间价值估计→动作质量标注→质量条件 consistency VLA 离线预训练→RTC 真机采样与门控残差在线适配；芯片插入 46%→86%，积木拆解 84%；官方完整训练与部署脚本已公开。"
+authors:
+  - "Wenke Xia"
+  - "Pei Ren"
+  - "Wenbo Yu"
+  - "Yizhuo Zhang"
+  - "Jifan Li"
+  - "Yixue Zhang"
+  - "Yinuo Zhao"
+  - "Qingyang Gao"
+  - "Jianlong Fu"
+  - "Jian Tang"
+  - "Ji-Rong Wen"
+  - "Zhengping Che"
+  - "Di Hu"
 ---
 
 # Robo-ValueRL：可靠价值引导的离线到在线机器人强化学习
+
+> 署名核对（2027-01-02）：[arXiv:2607.09866v1 作者元数据](https://arxiv.org/abs/2607.09866v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, quadruped, locomotion, proprioception, implicit-terrain, reinforcement-learning, kaist]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2301.10602"
 summary: "DreamWaQ（ICRA 2023）：由本体历史估计机身速度和隐式地形上下文，与策略联合训练，部署时不依赖外部地形感知。"
 original: ../../sources/papers/dreamwaq_arxiv_2301_10602.md
@@ -14,11 +14,17 @@ related:
   - ../concepts/privileged-training.md
   - ./dreamwaq-plus.md
   - ./paper-robust-perceptive-locomotion-wild.md
+authors:
+  - "I Made Aswin Nahrendra"
+  - "Byeongho Yu"
+  - "Hyun Myung"
 ---
 
 # DreamWaQ：从本体历史学习鲁棒四足行走
 
 **DreamWaQ**（*Learning Robust Quadrupedal Locomotion With Implicit Terrain Imagination via Deep Reinforcement Learning*，[arXiv:2301.10602](https://arxiv.org/abs/2301.10602)，ICRA 2023）研究四足机器人如何只靠身体反馈适应地形和动力学变化。它从短时本体观测历史估计机身速度与隐式环境表示，并将估计结果用于行走策略。
+
+> 署名核对（2027-01-02）：[arXiv:2301.10602v2 作者元数据](https://arxiv.org/abs/2301.10602v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

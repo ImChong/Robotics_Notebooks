@@ -8,7 +8,7 @@ tags:
 - survey-curated
 - embodied-wm-six-routes
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: '2604.19092'
 venue: '2026'
 summary: RoboWM-Bench evaluates whether generated manipulation videos can be converted into robot actions that complete tasks in simulation. Separate human-hand retargeting and robot inverse-dynamics interfaces expose failures hi
@@ -33,11 +33,26 @@ sources:
 project_id: rcl-2604-19092-robowm-bench-a-benchmark-for-evaluating-world-mo
 original:
   - ../../sources/papers/rcl-2604-19092-robowm-bench-a-benchmark-for-evaluating-world-mo_arxiv_2604_19092.md
+authors:
+  - "Feng Jiang"
+  - "Yang Chen"
+  - "Kyle Xu"
+  - "Yuchen Liu"
+  - "Haifeng Wang"
+  - "Zhenhao Shen"
+  - "Jasper Lu"
+  - "Shengze Huang"
+  - "Yuanfei Wang"
+  - "Chen Xie"
+  - "Ruihai Wu"
+institutions: [pku, tsinghua]
 ---
 
 # RoboWM-Bench
 
 **RoboWM-Bench: A Benchmark for Evaluating World Models in Robotic Manipulation** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 052/564** 篇，分组 **Benchmarks & simulators**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2604.19092v2 作者元数据](https://arxiv.org/abs/2604.19092v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2604.19092v2) 中明确匹配的已注册机构：Peking University、Tsinghua University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

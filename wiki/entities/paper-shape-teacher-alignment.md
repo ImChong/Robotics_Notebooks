@@ -8,7 +8,7 @@ tags:
   - representation
   - 3d
 status: complete
-updated: 2026-11-09
+updated: 2027-01-02
 project_id: shape-teacher-alignment
 arxiv: "2611.08275"
 related:
@@ -25,11 +25,19 @@ original:
 sources:
   - ../../sources/papers/shape-teacher-alignment_arxiv_2611_08275.md
 summary: "Shape-teacher alignment（arXiv:2611.08275）：训练时用冻结 Point-MAE 的物体三维形状特征，经反投影对应关系对齐扩散策略图像编码器的 patch 特征，部署仍只吃图像；LIBERO 上收敛加快 2.3 至 5.6 倍，鲁棒性提升因扰动类型而异。"
+authors:
+  - "Madelon Bernardy"
+  - "Mohammad Mahdi Derakhshani"
+  - "David M Knigge"
+  - "Riccardo Valperga"
+  - "Artem Moskalev"
 ---
 
 # Shape-teacher alignment（arXiv:2611.08275）
 
 **Aligning Policy Encoders with a Shape Teacher**（[arXiv:2611.08275](https://arxiv.org/abs/2611.08275)，NeurIPS 2026 Embodied Spatial Reasoning Workshop）。
+
+> 署名核对（2027-01-02）：[arXiv:2611.08275v1 作者元数据](https://arxiv.org/abs/2611.08275v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

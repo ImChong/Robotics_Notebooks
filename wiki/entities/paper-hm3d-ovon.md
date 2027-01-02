@@ -7,7 +7,7 @@ tags:
   - open-vocabulary
   - benchmark
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2409.14296"
 related:
   - ../tasks/zero-shot-object-navigation.md
@@ -24,11 +24,20 @@ sources:
   - ../../sources/papers/hm3d_ovon_2024.md
   - ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
 summary: "HM3D-OVON：HM3D 上开放词汇目标导航设定；LightNav-0 十项单目评测之一。"
+authors:
+  - "Naoki Yokoyama"
+  - "Ram Ramrakhya"
+  - "Abhishek Das"
+  - "Dhruv Batra"
+  - "Sehoon Ha"
+institutions: [meta]
 ---
 
 # HM3D-OVON
 
 **HM3D-OVON**（A Dataset and Benchmark for Open-Vocabulary Object Goal Navigation）在 [Light Origins · LightNav-0：以规模化 Real2Sim2Real 实现零样本通用导航](https://www.lightorigins.com/blog/lightnav-0) 中被引用。
+
+> 署名核对（2027-01-02）：[arXiv:2409.14296v1 作者元数据](https://arxiv.org/abs/2409.14296v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2409.14296v1) 中明确匹配的已注册机构：Meta。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-manipulation, imitation-learning, motion-retargeting, ucsd]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2108.05877"
 code: https://github.com/yzqin/dexmv-sim
 related:
@@ -16,9 +16,19 @@ sources:
   - ../../sources/repos/dexmv-sim.md
   - ../../sources/sites/dexmv-project.md
 summary: "DexMV 从视频估计人手与物体姿态，把示范转成机器人灵巧手轨迹，再以模仿学习辅助仿真操作；不是端到端真机视觉控制。"
+authors:
+  - "Yuzhe Qin"
+  - "Yueh-Hua Wu"
+  - "Shaowei Liu"
+  - "Hanwen Jiang"
+  - "Ruihan Yang"
+  - "Yang Fu"
+  - "Xiaolong Wang"
 ---
 
 # DexMV：Imitation Learning for Dexterous Manipulation from Human Videos
+
+> 署名核对（2027-01-02）：[arXiv:2108.05877v5 作者元数据](https://arxiv.org/abs/2108.05877v5)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

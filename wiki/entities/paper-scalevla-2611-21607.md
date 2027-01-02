@@ -5,7 +5,7 @@ arxiv: "2611.21607"
 project: https://galaxygeneralrobotics.github.io/scalevla/
 tags: [paper, vla, scaling, action-dit, imitation-learning, robot-manipulation]
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 summary: "ScaleVLA 在 DeepSeek-V4.1-Flash 的 552B 总参数骨干上接 Action DiT，研究超大骨干如何在少样本机器人操作中迁移；10 份示范数据的 LIBERO-Goal 87.8%，LIBERO-PRO 45.1%，216 ms 为单动作块推理中位延迟。"
 original:
   - ../../sources/papers/scalevla-2611-21607.md
@@ -18,8 +18,23 @@ related:
   - ../tasks/manipulation.md
   - ./paper-thinkwam-2611-21258.md
   - ./paper-reswam-2611-19559.md
+authors:
+  - "Ruixi Yu"
+  - "Dairu Liu"
+  - "Xuchuan Chen"
+  - "Zekun Qi"
+  - "Zekai Li"
+  - "Zhuo Cao"
+  - "Luyang Niu"
+  - "Yingsheng Zhang"
+  - "Sikai Liang"
+  - "Ke Fan"
+  - "He Wang"
+  - "Li Yi"
 ---
 # ScaleVLA: Scaling Vision-Language-Action Models to 552 Billion Parameters / 把视觉–语言–动作模型扩展到 5520 亿参数
+
+> 署名核对（2027-01-02）：[arXiv:2611.21607v1 作者元数据](https://arxiv.org/abs/2611.21607v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

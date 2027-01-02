@@ -6,7 +6,7 @@ tags:
   - world-model
   - perception
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2611.03932"
 code: https://github.com/edge-cv/CoReMatch
 related:
@@ -23,11 +23,18 @@ sources:
   - ../../sources/repos/corematch.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "CoReMatch（arXiv:2611.03932）：不再只在固定网格上预测匹配置信度，而是循环细化连续坐标；面向定位、建图与导航，在室内外基准和边缘硬件上比较精度与运行效率。"
+authors:
+  - "Robert J. Wang"
+  - "Charles Ling"
+  - "Boyu Wang"
+institutions: [vector-institute]
 ---
 
 # CoReMatch（arXiv:2611.03932）
 
 **CoReMatch**（*CoReMatch: Recurrent Continuous Coordinate Refinement for Real-Time Robotic Feature Matching*，[arXiv:2611.03932](https://arxiv.org/abs/2611.03932)，[代码](https://github.com/edge-cv/CoReMatch)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「世界模型与感知」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.03932v2 作者元数据](https://arxiv.org/abs/2611.03932v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2611.03932v2) 中明确匹配的已注册机构：Vector Institute。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

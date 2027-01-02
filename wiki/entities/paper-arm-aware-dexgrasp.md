@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-grasping, diffusion, inference-time-guidance]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.16351"
 related:
   - ../tasks/manipulation.md
@@ -15,11 +15,20 @@ sources:
   - ../../sources/sites/arm-aware-dexgrasp-github-io.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_vla_predict_grasp_2026-08-24.md
 summary: "Arm-Aware DexGrasp（arXiv:2608.16351）：推理时将臂运动学与环境 SDF 约束注入预训练手中心扩散抓取模型；1 万物体×6 场景；代码待发布。"
+authors:
+  - "Yongyi Jia"
+  - "Yongpeng Jiang"
+  - "Kangchen Lv"
+  - "Yi Ren"
+  - "Mingrui Yu"
+  - "Xiang Li"
 ---
 
 # Arm-Aware DexGrasp：推理时臂约束的灵巧抓取生成
 
 **Arm-Aware Guided Dexterous Grasp Generation**（[arXiv:2608.16351](https://arxiv.org/abs/2608.16351)，[项目页](https://arm-aware-dexgrasp.github.io/)）将 **机械臂无关** 的灵巧手扩散抓取模型，在 **推理时** 接入臂运动学与环境 **SDF** 约束，把近可行样本引导进可行域，避免拒绝采样在强约束下的低效。
+
+> 署名核对（2027-01-02）：[arXiv:2608.16351v1 作者元数据](https://arxiv.org/abs/2608.16351v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

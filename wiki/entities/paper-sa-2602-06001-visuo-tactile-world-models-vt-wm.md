@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2602.06001"
 venue: "arXiv 2026"
 summary: "First multi-task visuo-tactile world model capturing physics of contact through touch reasoning; 33% better object permanence, 29% better compliance with laws of motion; zero-shot real-robot experiments achieve up to 35%"
@@ -19,11 +19,21 @@ sources:
   - ../../sources/repos/awesome-touch.md
 original:
   - ../../sources/papers/sun_awesome_touch_2602_06001_visuo-tactile-world-models-vt-wm.md
+authors:
+  - "Carolina Higuera"
+  - "Sergio Arnaud"
+  - "Byron Boots"
+  - "Mustafa Mukadam"
+  - "Francois Robert Hogan"
+  - "Franziska Meier"
+institutions: [uw, meta]
 ---
 
 # Visuo-Tactile World Models (VT-WM)
 
 **Visuo-Tactile World Models (VT-WM)** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 065/065** 篇，分组 **Visuo-Tactile World Models**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2602.06001v1 作者元数据](https://arxiv.org/abs/2602.06001v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2602.06001v1) 中明确匹配的已注册机构：University of Washington、Meta。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

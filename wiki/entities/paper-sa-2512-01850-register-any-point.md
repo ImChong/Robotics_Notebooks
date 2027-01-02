@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, slam, 3d-reconstruction, stanford]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2512.01850"
 venue: "ECCV 2026"
 code: https://github.com/PRBonn/RAP
@@ -16,11 +16,21 @@ sources:
   - ../../sources/papers/register_any_point_rap_arxiv_2512_01850.md
   - ../../sources/sites/register-any-point.md
   - ../../sources/repos/prbonn-rap.md
+authors:
+  - "Yue Pan"
+  - "Tao Sun"
+  - "Liyuan Zhu"
+  - "Lucas Nunes"
+  - "Iro Armeni"
+  - "Jens Behley"
+  - "Cyrill Stachniss"
 ---
 
 # RAP：Scaling 3D Point Cloud Registration by Flow Matching
 
 **RAP**（*Register Any Point: Scaling 3D Point Cloud Registration by Flow Matching*；[arXiv:2512.01850](https://arxiv.org/abs/2512.01850)，[项目页](https://register-any-point.github.io/)，[代码](https://github.com/PRBonn/RAP)）由 **波恩大学（University of Bonn）；斯坦福大学（Stanford University）** 提出（ECCV 2026）。
+
+> 署名核对（2027-01-02）：[arXiv:2512.01850v2 作者元数据](https://arxiv.org/abs/2512.01850v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

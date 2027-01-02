@@ -3,7 +3,7 @@ type: entity
 project_id: lagsplat-mpov-dataset
 tags: [paper, dataset, deformable-object, gaussian-splatting, multi-view]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.09959"
 project: "https://louenpottier.github.io/xrdays.html"
 code: "https://github.com/LouenPottier/lagsplat-mpov"
@@ -18,11 +18,15 @@ related:
   - ../concepts/video-as-simulation.md
   - ../concepts/system-identification.md
   - ../concepts/state-estimation.md
+authors:
+  - "Louen Pottier"
 ---
 
 # 机械臂夹持柔性条带的四视角手机视频数据集（arXiv:2611.09959）
 
 **论文：** *A four-view smartphone video dataset of a robot-held flexible strip, with camera poses and a 3D LaGSplat baseline*（Louen Pottier，Université Paris-Saclay, CEA, List；[arXiv:2611.09959](https://arxiv.org/abs/2611.09959)，v1，2026-10-26）。原文归档见 [sources 归档](../../sources/papers/lagsplat-mpov-dataset_arxiv_2611_09959.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2611.09959v1 作者元数据](https://arxiv.org/abs/2611.09959v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

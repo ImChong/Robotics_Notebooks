@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2606.17046"
 venue: "ECCV 2026 Workshop: 3D in the Era of World Models (non-archival)"
 code: https://github.com/cvlab-kaist/Geometric-Action-Model
@@ -19,11 +19,25 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 original: ../../sources/papers/rcl_awesome_wam_2606_17046_geometric-action-model-for-robot-policy.md
+authors:
+  - "Jisang Han"
+  - "Seonghu Jeon"
+  - "Jaewoo Jung"
+  - "René Zurbrügg"
+  - "Honggyu An"
+  - "Tifanny Portela"
+  - "Marco Hutter"
+  - "Marc Pollefeys"
+  - "Seungryong Kim"
+  - "Sunghwan Hong"
+institutions: [kaist, eth]
 ---
 
 # Geometric Action Model for Robot Policy Learning
 
 **Geometric Action Model for Robot Policy Learning** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 373/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2606.17046v2 作者元数据](https://arxiv.org/abs/2606.17046v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2606.17046v2) 中明确匹配的已注册机构：KAIST、ETH Zurich。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

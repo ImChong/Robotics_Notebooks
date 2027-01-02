@@ -1,7 +1,7 @@
 ---
 type: entity
 status: complete
-updated: 2026-11-04
+updated: 2027-01-02
 project_id: visualforce
 arxiv: "2610.04741"
 project: https://visual-force.github.io/
@@ -18,9 +18,26 @@ sources:
 summary: "VisualForce 利用柔性夹爪视觉形变估计法向力，标注示范并通过动作与力联合采样选择动作。"
 original:
   - ../../sources/papers/last500-20261212-rank-684.md
+authors:
+  - "Haonan Chen"
+  - "Feiyang Wu"
+  - "Yuxiang Ma"
+  - "Mustafa Mete"
+  - "Pengfei Ye"
+  - "Junxuan Shen"
+  - "Cheng Zhu"
+  - "Aurora Ruggeri"
+  - "Kelvin Cheung"
+  - "Jiayuan Mao"
+  - "Edward Adelson"
+  - "Jiajun Wu"
+  - "Robert D. Howe"
+  - "Yilun Du"
 ---
 
 # VisualForce：基于视觉预测力的机器人学习
+
+> 署名核对（2027-01-02）：[arXiv:2610.04741v2 作者元数据](https://arxiv.org/abs/2610.04741v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, benchmark, safety, libero]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2608.17600"
 summary: "LIBERO-VIFO（arXiv:2608.17600）：八类视觉提示评测授权/未授权跟随与安全风险。"
 original: ../../sources/papers/libero_vifo_arxiv_2608_17600.md
@@ -13,11 +13,18 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../overview/vla-weekly-trends-2026-08-17-part1-technology-map.md
+authors:
+  - "Zhengyan Qian"
+  - "Rui Yan"
+  - "Alex Jinpeng Wang"
+  - "Jinhui Tang"
 ---
 
 # LIBERO-VIFO
 
 **LIBERO-VIFO: Benchmarking the Capability and Safety of Visual Cue Following in Vision-Language-Action Models**（arXiv:[2608.17600](https://arxiv.org/abs/2608.17600)）— **（见论文署名）**。多模空间 [2026.08.17–08.23 周报](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-17_part1.md) 策展条目；细节以 arXiv 为准。
+
+> 署名核对（2027-01-02）：[arXiv:2608.17600v1 作者元数据](https://arxiv.org/abs/2608.17600v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

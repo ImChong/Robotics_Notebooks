@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, bimanual, vla, hunan]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2609.14310"
 code: https://github.com/hnuzhy/BiRoMan
 related:
@@ -14,11 +14,19 @@ sources:
   - ../../sources/papers/vlbiman_plus_arxiv_2609_14310.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md
 summary: "VLBiMan++（arXiv:2609.14310）：单次人类双臂示范拆技能 + VLA 锚定 + 轻量轨迹优化；铰接/可变形/异构双臂与扰动。"
+authors:
+  - "Huayi Zhou"
+  - "Wei Gao"
+  - "Yiyang Han"
+  - "Kui Jia"
+  - "Hui Huang"
 ---
 
 # VLBiMan++：VLA 锚定 one-shot 双臂操作
 
 **VLBiMan++**（[arXiv:2609.14310](https://arxiv.org/abs/2609.14310)，[代码](https://github.com/hnuzhy/BiRoMan)）——单次人类双臂示范拆技能 + VLA 锚定 + 轻量轨迹优化；铰接/可变形/异构双臂与扰动。
+
+> 署名核对（2027-01-02）：[arXiv:2609.14310v1 作者元数据](https://arxiv.org/abs/2609.14310v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

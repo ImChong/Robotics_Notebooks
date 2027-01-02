@@ -8,7 +8,7 @@ tags:
   - multimodal
   - cmu
 status: complete
-updated: 2026-10-14
+updated: 2027-01-02
 arxiv: "2610.14513"
 project: https://tartanmatch.github.io/
 code: https://github.com/castacks/tartanmatch
@@ -24,11 +24,24 @@ sources:
 summary: "TartanMatch（arXiv:2610.14513）：单一网络适配 RGB、事件、热成像、深度与投影 LiDAR 之间的稠密匹配，混合真实与合成数据训练零样本跨模态对应。"
 original:
   - ../../sources/papers/last500-20261212-rank-641.md
+authors:
+  - "Hyeokjoon Kwon"
+  - "Jiting Cai"
+  - "Ruogu Li"
+  - "Kritan Bhandari"
+  - "Geethika Hemkumar"
+  - "Parv Maheshwari"
+  - "Yuheng Qiu"
+  - "Yuchen Zhang"
+  - "Sebastian Scherer"
+  - "Wenshan Wang"
 ---
 
 # TartanMatch（arXiv:2610.14513）
 
 **TartanMatch**（*TartanMatch: Towards Universal Dense Correspondence Across Modalities*，[arXiv:2610.14513](https://arxiv.org/abs/2610.14513)，[项目页](https://tartanmatch.github.io/)，[代码](https://github.com/castacks/tartanmatch)）来自 [具身智能小站 2026-10-14 盘点](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)，属「感知与 4D 世界」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.14513v1 作者元数据](https://arxiv.org/abs/2610.14513v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

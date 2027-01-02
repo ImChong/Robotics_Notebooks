@@ -3,7 +3,7 @@ type: entity
 project_id: dexdice-dual-expert-offline-il
 tags: [paper, safety, imitation-learning, offline-rl, mobile-robot, kaist, kist]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.09433"
 code: https://github.com/tzs930/dexdice
 related:
@@ -17,11 +17,21 @@ sources:
   - ../../sources/papers/dexdice_arxiv_2611_09433.md
 original: ../../sources/papers/dexdice_arxiv_2611_09433.md
 summary: "DexDICE（arXiv:2611.09433）：用安全示范估计允许的状态-动作支撑集，用高收益示范经 DICE 学表现，不需手写奖励或代价；理想解有高概率零不安全访问保证，真机移动导航 10/10 无违规（10 次试验）。"
+authors:
+  - "Seokin Seo"
+  - "Sung Kuk Shyn"
+  - "Minji Seo"
+  - "Yisoo Lee"
+  - "Jongmin Lee"
+  - "Hongseok Yang"
+  - "Kee-Eung Kim"
 ---
 
 # DexDICE：双专家离线模仿学习（arXiv:2611.09433）
 
 **DexDICE**（*Reconciling Safety and Performance via Dual-Expert Offline Imitation Learning*，[arXiv:2611.09433](https://arxiv.org/abs/2611.09433)，NeurIPS 2026，KIST / KAIST / 现代汽车 / 延世大学 / KIAS）是一篇离线模仿学习论文，不是专门的灵巧手工作，名字里的 Dex 是 Dual-expert 的缩写。
+
+> 署名核对（2027-01-02）：[arXiv:2611.09433v1 作者元数据](https://arxiv.org/abs/2611.09433v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

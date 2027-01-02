@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, efficiency, token-pruning, tsinghua]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2605.29662"
 summary: "SAFE-Pruner（arXiv:2605.29662 v3，清华/GigaAI）：future-aware token 剪枝，近 2× 加速。"
 original: ../../sources/papers/safe_pruner_arxiv_2605_29662.md
@@ -13,11 +13,23 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../overview/vla-weekly-trends-2026-08-17-part1-technology-map.md
+authors:
+  - "Shilin Ma"
+  - "Chubin Zhang"
+  - "Changyuan Wang"
+  - "Yuji Wang"
+  - "Yue Wu"
+  - "Zixuan Wang"
+  - "Jingqi Tian"
+  - "Zheng Zhu"
+  - "Yansong Tang"
 ---
 
 # SAFE-Pruner
 
 **SAFE-Pruner: Semantic Attention-Guided Future-Aware Token Pruning for Efficient Vision-Language-Action Manipulation**（arXiv:[2605.29662](https://arxiv.org/abs/2605.29662)）— **清华大学、极佳视界（GigaAI）**。多模空间 [2026.08.17–08.23 周报](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-17_part1.md) 策展条目；细节以 arXiv 为准。
+
+> 署名核对（2027-01-02）：[arXiv:2605.29662v3 作者元数据](https://arxiv.org/abs/2605.29662v3)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

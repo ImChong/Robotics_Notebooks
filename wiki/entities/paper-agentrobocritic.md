@@ -6,7 +6,7 @@ project: https://adu2021.github.io/blog/AgentRoboCritic/
 code: https://github.com/cxcscmu/AgentRoboCritic
 tags: [paper, robot-evaluation, manipulation, failure-diagnosis, cmu, uiuc, bosch]
 status: complete
-updated: 2026-11-24
+updated: 2027-01-02
 related:
   - ./robocasa.md
   - ../overview/hub-embodied-eval-benchmark.md
@@ -20,9 +20,22 @@ sources:
 original:
   - ../../sources/papers/agentrobocritic_arxiv_2611_26613.md
 summary: "在直接数值动作控制中加入局部意图，用动作执行前后证据诊断失败机制，补足回合级成功率盲区。"
+authors:
+  - "Yiyang Du"
+  - "Yuxuan Kuang"
+  - "Qitao Zhao"
+  - "Yixuan Wang"
+  - "Zhanqiu Guo"
+  - "Yi Xu"
+  - "Xin Li"
+  - "Wenbin He"
+  - "Liu Ren"
+  - "Chenyan Xiong"
 ---
 
 # AgentRoboCritic：面向机器人直接控制的动作级批评器（Understanding the Capability of Frontier Agents on Direct Robot Control）
+
+> 署名核对（2027-01-02）：[arXiv:2611.26613v1 作者元数据](https://arxiv.org/abs/2611.26613v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

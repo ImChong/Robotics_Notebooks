@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, manipulation, memory]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.11875"
 code: https://github.com/JiuTian-VL/UniMPA
 related:
@@ -16,11 +16,20 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
 summary: "进度流 + 转移关键像素 + 视觉—动作记忆库统一记忆-预测-动作；LIBERO/RoboTwin 2.0/VLABench/双臂真机评测。"
 original: ../../sources/papers/inbound200-20261212-289-paper-unimpa.md
+authors:
+  - "Wei Li"
+  - "Rui Shao"
+  - "Jie He"
+  - "Lingsen Zhang"
+  - "Ziwei Liu"
+  - "Liqiang Nie"
 ---
 
 # UniMPA（arXiv:2609.11875）
 
 **UniMPA**（[UniMPA: A Unified Memory-Prediction-Action Model via Action-Grounded Transition Modeling](https://arxiv.org/abs/2609.11875)）来自 [具身智能小站 14 篇盘点](../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md)。进度流 + 转移关键像素 + 视觉—动作记忆库统一记忆-预测-动作；LIBERO/RoboTwin 2.0/VLABench/双臂真机评测。
+
+> 署名核对（2027-01-02）：[arXiv:2609.11875v1 作者元数据](https://arxiv.org/abs/2609.11875v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

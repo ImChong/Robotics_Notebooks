@@ -3,7 +3,7 @@ type: entity
 project_id: h-vla-key-action-unified-space
 tags: [paper, vla, hierarchical-policy, motion-planning, bimanual, manipulation]
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2609.22895"
 summary: "H-VLA 用视觉语言骨干预测关键动作，再由运动规划专家在统一相机中心双臂动作空间生成轨迹块，缓解语义规划与连续机械臂执行的接口断裂。"
 original:
@@ -17,11 +17,27 @@ related:
   - ./paper-co-vla.md
   - ./paper-roboicl.md
   - ../../roadmap/depth-vla.md
+authors:
+  - "Xiongfeng Peng"
+  - "Lu Xu"
+  - "Yandong Wang"
+  - "Jiaqian Yu"
+  - "Zirui Zheng"
+  - "Yamin Mao"
+  - "Weiming Li"
+  - "Inseop Chung"
+  - "Hyun-woong Cho"
+  - "Jaewook Yoo"
+  - "Dongwook Lee"
+  - "Daehyun Ji"
+  - "Chao Zhang"
 ---
 
 # H-VLA：关键动作推理与运动规划统一动作空间
 
 **H-VLA: Hierarchical Vision-Language-Action Model with Key-Action Reasoning and Motion Planning in a Unified Action Space**（[arXiv:2609.22895](https://arxiv.org/abs/2609.22895)）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.22895v1 作者元数据](https://arxiv.org/abs/2609.22895v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

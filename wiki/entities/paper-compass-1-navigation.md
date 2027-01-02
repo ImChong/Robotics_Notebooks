@@ -6,7 +6,7 @@ project: "https://www.archon.tech/research/compass1"
 code: "https://github.com/OpenDriveLab/Compass"
 tags: [robotics, visual-navigation, video-generation, memory, embodied-ai]
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 summary: "Compass 1 以单目 RGB、稀疏关键帧和历史表示地图实现持久导航；Cosmos3-Edge-4B 统一语言推理与视频-动作生成，Go2 真机 320 次任务成功率 79.4%，官方部署代码和权重仍待发布。"
 original:
   - ../../sources/papers/compass-1-2611-12087.md
@@ -17,9 +17,32 @@ sources:
 related:
   - ./paper-swam-cross-modal-alignment.md
   - ./paper-world-in-context-learning-roboscript.md
+authors:
+  - "Hai Zhang"
+  - "Siqi Liang"
+  - "Yanjun Guo"
+  - "Shoufeng Zhang"
+  - "Yunhao Wang"
+  - "Hangyu Du"
+  - "Haoguang Mai"
+  - "Hongchen Li"
+  - "Jiazhi Yang"
+  - "Jialong Zeng"
+  - "Yu Hu"
+  - "Chen Chen"
+  - "Gangcheng Jiang"
+  - "Zishun Zhuo"
+  - "Lirui Zhao"
+  - "Zhigang Li"
+  - "Yu Qiao"
+  - "Zhenjie Yang"
+  - "Fu Zhang"
+  - "Hongyang Li"
 ---
 
 # Compass 1: Towards Open-World and Persistent Embodied Navigation from Monocular RGB Videos（开放世界持久单目导航）
+
+> 署名核对（2027-01-02）：[arXiv:2611.12087v1 作者元数据](https://arxiv.org/abs/2611.12087v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

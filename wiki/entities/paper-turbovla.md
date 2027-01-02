@@ -6,7 +6,7 @@ project: https://h-embodvis.github.io/TurboVLA/
 code: https://github.com/H-EmbodVis/TurboVLA
 tags: [paper, vla, real-time-inference, action-chunking, lightweight-model, manipulation, hust]
 status: complete
-updated: 2026-11-14
+updated: 2027-01-02
 related:
   - ../methods/vla.md
   - ../methods/action-chunking.md
@@ -18,9 +18,19 @@ sources:
   - ../../sources/papers/turbovla_arxiv_2607_27205_full_reading.md
   - ../../sources/repos/turbovla.md
 summary: "TurboVLA（arXiv:2607.27205v3）绕开大语言模型主干，独立视觉/指令编码后用双向跨模态注意力生成动作块；RTX 4090 推理 31.2ms、0.9GiB、LIBERO 97.6%，高层长程规划与端到端控制频率不属该指标。"
+authors:
+  - "Hengyi Xie"
+  - "Chenfei Yao"
+  - "Xianjin Wu"
+  - "Yingying Zhu"
+  - "Dingkang Liang"
+  - "Xiang Bai"
+  - "Han Ding"
 ---
 
 # TurboVLA：轻量双向视觉语言融合的实时动作策略 / Real-Time Vision-Language-Action Model at 32 Hz
+
+> 署名核对（2027-01-02）：[arXiv:2607.27205v3 作者元数据](https://arxiv.org/abs/2607.27205v3)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

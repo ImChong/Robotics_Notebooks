@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, keypoints, diffusion-policy, generalization]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.28818"
 related:
   - ../overview/embodied-research-12-papers-recover-wam-technology-map.md
@@ -14,11 +14,20 @@ sources:
   - ../../sources/papers/keygen_arxiv_2609_28818.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md
 summary: "KeyGen（2609.28818）：点云无监督 3D 关键点 + 物体中心几何条件化扩散策略，测类别内新实例泛化。"
+authors:
+  - "Shuxin Cao"
+  - "Liquan Wang"
+  - "Masoud Moghani"
+  - "Benjamin Joffe"
+  - "Animesh Garg"
+institutions: [georgia-tech, utoronto]
 ---
 
 # KeyGen
 
 **KeyGen: Unsupervised Keypoint based Object-Centric Representations for Category-Level Policy Generalization**（[arXiv:2609.28818](https://arxiv.org/abs/2609.28818)，[项目页](https://robo-keygen.github.io/)）收录自 [具身智能小站 12 篇盘点（恢复/WAM 专题）](../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.28818v1 作者元数据](https://arxiv.org/abs/2609.28818v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.28818v1) 中明确匹配的已注册机构：Georgia Institute of Technology、University of Toronto。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

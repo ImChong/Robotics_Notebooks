@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, vla, agent, simulation]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.30249"
 related:
   - ../overview/embodied-research-12-papers-technology-map.md
@@ -13,11 +13,20 @@ sources:
   - ../../sources/papers/rapid-agentic-programming_arxiv_2609_30249.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md
 summary: "RAPID（arXiv:2609.30249）：从示范推断目标/原语/可交互环境并迭代验证程序；对象关系表征利于迁移；项目页未列代码（入库日）。"
+authors:
+  - "Yuyao Liu"
+  - "Jiayuan Mao"
+  - "David Hsu"
+  - "Leslie Pack Kaelbling"
+  - "Tomás Lozano-Pérez"
+institutions: [mit, nus, upenn, nvidia]
 ---
 
 # RAPID
 
 **RAPID**（*Robot Agentic Programming from Demonstrations*，[arXiv:2609.30249](https://arxiv.org/abs/2609.30249)，[项目页](https://yuyaoliu.me/projects/rapid)）收录自 [具身智能小站 12 篇清单](../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.30249v1 作者元数据](https://arxiv.org/abs/2609.30249v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.30249v1) 中明确匹配的已注册机构：Massachusetts Institute of Technology、National University of Singapore、University of Pennsylvania、NVIDIA。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

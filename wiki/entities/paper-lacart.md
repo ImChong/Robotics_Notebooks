@@ -3,7 +3,7 @@ type: entity
 project_id: lacart-lookahead-cbf-racing
 tags: [paper, safety, cbf, mobile-robot, autonomous-racing]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.09640"
 code: "https://github.com/Kanestrene/autonomous-racing-cbf"
 summary: "LACART（arXiv:2611.09640）：在名义跟踪器后加一层前视点 CBF + 松弛 CLF 的小型 QP 安全滤波，统一处理圆形障碍、赛道边界与参考跟踪；仿真中位总耗时 0.31 对 0.33 ms，1:43 微型车硬件靠头顶相机，状态延迟均值 62.44 ms，论文自认安全依赖几何、感知与执行条件。"
@@ -20,11 +20,17 @@ related:
   - ../methods/model-predictive-control.md
   - ./paper-route-guided-cbf-qp-repair.md
   - ./paper-barrier-state-safe-navigation.md
+authors:
+  - "Pedro Lopes"
+  - "Amit Shivam"
+  - "Luis Tiago Paiva"
 ---
 
 # LACART：前视点 CBF 避障与参考跟踪（arXiv:2611.09640）
 
 **LACART**（*Lookahead-Augmented Collision Avoidance and Reference Tracking Strategies for Safety-Critical Robots*，[arXiv:2611.09640](https://arxiv.org/abs/2611.09640)，Lopes、Shivam、Paiva，INESC TEC 与波尔图大学 FEUP / ISR-Porto，cs.RO，2026-11-06）是一篇约 4 页的短文：作者自述它综合了一篇会议论文与一篇硕士论文（UP2Speed）。原文通读记录见 [来源归档](../../sources/papers/lacart_arxiv_2611_09640.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2611.09640v1 作者元数据](https://arxiv.org/abs/2611.09640v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -7,7 +7,7 @@ code_scope: gui_agents/s3
 project_distinction: "Agent-S 单仓包含不同代际框架；本节点专指 arXiv:2510.02250 的 Agent S3，不包括独立的 Agent S4。"
 tags: [paper, llm-agents, coding-agents, evaluation, computer-use, gui-agents, open-source]
 status: complete
-updated: 2026-11-08
+updated: 2027-01-02
 venue: "TMLR 2026"
 related:
   - ../concepts/ai-agent-evaluation.md
@@ -22,11 +22,20 @@ sources:
   - ../../sources/repos/simular_agent_s3.md
   - ../../sources/sites/simular_agent_s3.md
 summary: "Agent S3（Simular，arXiv:2510.02250）以扁平 Worker 执行桌面 GUI 任务；Behavior Judge 汇总多次独立运行的前后截图与行为事实，比较并选择最佳完整轨迹。论文报告 OSWorld 100-step 单轨 GPT-5 均值 62.6%，10 轨混合模型择优 72.6%（人类约 72.36%）。官方单轨 CLI 不包含多轨择优，启用本地代码执行有高权限风险。"
+authors:
+  - "Gonzalo Gonzalez-Pumariega"
+  - "Vincent Tu"
+  - "Chih-Lun Lee"
+  - "Jiachen Yang"
+  - "Ang Li"
+  - "Xin Eric Wang"
 ---
 
 # Agent S3：Scaling Agents for Computer Use｜可扩展电脑操作智能体
 
 **Agent S3**（Simular Research，[论文 arXiv:2510.02250](https://arxiv.org/abs/2510.02250)，[官方源码](https://github.com/simular-ai/Agent-S/tree/main/gui_agents/s3)）是一种用视觉截图决定键鼠操作的桌面 GUI 智能体；**Behavior Judge（BJudge）通过多次独立运行后的行为事实证据择优，而不是让单次 Agent S3 具有 72.6% 成功率。**
+
+> 署名核对（2027-01-02）：[arXiv:2510.02250v2 作者元数据](https://arxiv.org/abs/2510.02250v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

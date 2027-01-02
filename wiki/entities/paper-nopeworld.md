@@ -6,7 +6,7 @@ project: https://nopeworld.github.io/
 code: https://github.com/yuhangdai427/NoPeWorld
 tags: [paper, world-models, video-generation, physical-consistency, polyu]
 status: complete
-updated: 2026-11-24
+updated: 2027-01-02
 related:
   - ../methods/generative-world-models.md
   - ../concepts/world-action-models.md
@@ -19,9 +19,17 @@ sources:
 original:
   - ../../sources/papers/nopeworld_arxiv_2611_27963.md
 summary: "冻结视频世界模型，从 DiT 隐状态预测候选相机动作是否违反几何约束，在线替换动作以减少障碍穿透。"
+authors:
+  - "Yuhang Dai"
+  - "Yinwei Wu"
+  - "Ziyue Lin"
+  - "Han Ji"
+  - "Xingyi Yang"
 ---
 
 # NoPeWorld：非穿透世界模型（Non-penetrating World Models）
+
+> 署名核对（2027-01-02）：[arXiv:2611.27963v1 作者元数据](https://arxiv.org/abs/2611.27963v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

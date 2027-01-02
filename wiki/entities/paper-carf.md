@@ -7,7 +7,7 @@ tags:
   - manipulation
   - failure-data
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.21982"
 related:
   - ../overview/contact-rich-sim-10-papers-technology-map.md
@@ -22,11 +22,20 @@ sources:
   - ../../sources/sites/carf.md
   - ../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md
 summary: "CARF（arXiv:2609.21982）：progress scorer 区分推进片段与失败关键段，flow matching 对前者吸引、对后者排斥；仿真与真机均优于 success-only/all-data IL。"
+authors:
+  - "Shuqi Zhao"
+  - "Bang Du"
+  - "Cheng-En Wu"
+  - "Yichen Xie"
+  - "Yixiao Wang"
+  - "Masayoshi Tomizuka"
 ---
 
 # CARF（arXiv:2609.21982）
 
 **CARF**（*CARF: Contrastive Attraction-Repulsion of Failure-Guided Flow Matching*，[arXiv:2609.21982](https://arxiv.org/abs/2609.21982)）来自 [具身智能小站 10 篇盘点](../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md)（策展档位：**扫读**）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.21982v1 作者元数据](https://arxiv.org/abs/2609.21982v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

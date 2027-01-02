@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bimanual, stereo, synthetic-data, video-diffusion, data-scaling, vla, usc]
 status: complete
-updated: 2026-10-12
+updated: 2027-01-02
 arxiv: "2610.12734"
 project_id: stereoengine
 project: https://stereoengine.github.io/
@@ -18,11 +18,18 @@ sources:
   - ../../sources/papers/stereoengine_arxiv_2610_12734.md
   - ../../sources/sites/stereoengine-project.md
 summary: "StereoEngine（arXiv:2610.12734，USC）：单目视频估深+warp+Wan2.2-VACE 补全（L），或仿真双目 Canny 联合生成（S），合成双目示范；3 任务 60 次真机中期训练后 83.3% vs 无中期训练 60.0%；代码待发布。"
+authors:
+  - "Jason Chen"
+  - "I-Chun Arthur Liu"
+  - "Gaurav Sukhatme"
+  - "Daniel Seita"
 ---
 
 # StereoEngine：没有双目相机也能扩充双目示范
 
 **StereoEngine**（*Scaling Stereo Bimanual Robot Data without Stereo Cameras*，[arXiv:2610.12734](https://arxiv.org/abs/2610.12734)，[项目页](https://stereoengine.github.io/)）来自 **南加州大学（USC）**：针对「操作演示中真实双目数据稀缺」的问题，给出两条合成双目数据的路线，用来给双目条件策略做中期训练或直接训练。
+
+> 署名核对（2027-01-02）：[arXiv:2610.12734v1 作者元数据](https://arxiv.org/abs/2610.12734v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

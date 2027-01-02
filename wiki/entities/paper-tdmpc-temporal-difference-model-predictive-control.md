@@ -10,7 +10,7 @@ tags:
   - lerobot
   - open-source
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2203.04955"
 code: https://github.com/nicklashansen/tdmpc
 related:
@@ -26,11 +26,18 @@ sources:
   - ../../sources/repos/lerobot.md
 summary: "TD-MPC（arXiv:2203.04955，ICML 2022）：用 TD 学习联合训练任务导向潜空间动力学、奖励与终端价值，推理时在潜空间做 MPPI 短视距规划。LeRobot 的 policies/tdmpc 实际按 FOWM（arXiv:2310.16029）变体实现训练损失，需与原版区分。"
 original: ../../sources/papers/health-rank500-375-tdmpc-temporal-difference-model-predictive-control.md
+authors:
+  - "Nicklas Hansen"
+  - "Xiaolong Wang"
+  - "Hao Su"
+institutions: [ucsd]
 ---
 
 # TD-MPC：用时序差分学习训练模型预测控制
 
 **TD-MPC**（*Temporal Difference Learning for Model Predictive Control*，[arXiv:2203.04955](https://arxiv.org/abs/2203.04955)，[项目页](https://nicklashansen.github.io/td-mpc)）由 Nicklas Hansen、Xiaolong Wang、Hao Su 提出（ICML 2022），是 LeRobot README「强化学习」类里的 **TDMPC**。本页依据 arXiv PDF 与 LeRobot 固定提交 `9e5ee98` 的 `policies/tdmpc/` 源码。**同名区分：** 后继工作 [TD-MPC2](./paper-td-mpc2.md)（arXiv:2310.16828）是另一篇论文，LeRobot 实现的不是它。
+
+> 署名核对（2027-01-02）：[arXiv:2203.04955v2 作者元数据](https://arxiv.org/abs/2203.04955v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2203.04955v2) 中明确匹配的已注册机构：UC San Diego。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

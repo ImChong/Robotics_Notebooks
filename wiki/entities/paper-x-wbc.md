@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, whole-body-control, cross-embodiment]
 status: complete
-updated: 2026-10-28
+updated: 2027-01-02
 original:
   - ../../sources/papers/x_wbc_arxiv_2609_15213.md
 arxiv: "2609.15213"
@@ -15,11 +15,18 @@ sources:
   - ../../sources/papers/x_wbc_arxiv_2609_15213.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md
 summary: "X-WBC（arXiv:2609.15213）：九种仿真人形联合训练；VR 稀疏观测；四台真机同一接口；形态差异需专属模块。"
+authors:
+  - "Juntong Zhang"
+  - "Chun Gu"
+  - "Li Zhang"
+institutions: [shanghai-innovation-institute, tongji, fudan]
 ---
 
 # X-WBC：跨具身人形全身控制基础模型
 
 **X-WBC**（[arXiv:2609.15213](https://arxiv.org/abs/2609.15213)，[代码](https://github.com/LogosRoboticsGroup/x-wbc)）——九种仿真人形联合训练；VR 稀疏观测；四台真机同一接口；形态差异需专属模块。
+
+> 署名核对（2027-01-02）：[arXiv:2609.15213v2 作者元数据](https://arxiv.org/abs/2609.15213v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.15213v2) 中明确匹配的已注册机构：Shanghai Innovation Institute、Tongji University、Fudan University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

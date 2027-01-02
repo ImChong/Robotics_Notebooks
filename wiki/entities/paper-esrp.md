@@ -8,7 +8,7 @@ tags:
   - manipulation
   - bit
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2608.27371"
 related:
   - ../tasks/manipulation.md
@@ -21,11 +21,20 @@ sources:
 summary: "ESRP（arXiv:2608.27371，BIT）：仅 egocentric 观察 + 俯视目标布局的三维家具重排；ESRP-Bench 5400+ 场景对；现有 TAMP/VLM/IL/RL 基线仍难高效完成。"
 original:
   - ../../sources/papers/last500-20261212-rank-262.md
+authors:
+  - "Canzhi Chen"
+  - "Zan Wang"
+  - "Siqi Zhu"
+  - "Qi Wu"
+  - "Yixuan Li"
+  - "Wei Liang"
 ---
 
 # ESRP：具身场景家具重排规划
 
 **ESRP**（*Embodied Scene Rearrangement Planning*，[arXiv:2608.27371](https://arxiv.org/abs/2608.27371)，IEEE RA-L，[项目页](https://pie-lab.cn/ESRP/)）由 **北京理工大学（BIT）** 提出：agent 在 **无全局状态** 条件下，仅凭 **第一视角观察** 与 **俯视目标布局图**，将三维室内家具重排至目标构型。
+
+> 署名核对（2027-01-02）：[arXiv:2608.27371v1 作者元数据](https://arxiv.org/abs/2608.27371v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

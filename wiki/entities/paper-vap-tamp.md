@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, tamp, active-perception, vlm, iros-2026]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2604.26988"
 summary: "VAP-TAMP（arXiv:2604.26988，IROS 2026 Full-Shift Co-Workers WS 最佳）：场景图 + PDDL TAMP，VLM 验证动作前后谓词并主动选视点；执行期意外检测与重规划；代码待发布。"
 original: ../../sources/papers/vap_tamp_arxiv_2604_26988.md
@@ -13,11 +13,27 @@ related:
   - ../methods/trajectory-optimization.md
   - ../methods/vla.md
   - ../overview/iros-2026-awards-9-papers-technology-map.md
+authors:
+  - "Austine Oloo"
+  - "Zainab Altaweel"
+  - "Yohei Hayamizu"
+  - "Peiqi Liu"
+  - "Yan Ding"
+  - "Saeid Amiri"
+  - "Hao Yang"
+  - "Andy Kaminski"
+  - "Chad Esselink"
+  - "Chris Paxton"
+  - "Xiaohan Zhang"
+  - "Shiqi Zhang"
+institutions: [cmu, agility-robotics]
 ---
 
 # VAP-TAMP（VLM-based Active Perception TAMP）
 
 **Robot Planning and Situation Handling with Active Perception**（[arXiv:2604.26988](https://arxiv.org/abs/2604.26988)，[项目页](https://vap-tamp.github.io/vap-tamp/)，**IROS 2026** · **Full-Shift Robot Co-Workers Workshop 最佳论文**）提出 **VAP-TAMP**：在 **RGB-D + 自然语言目标** 下维护 **3D 地图、实例记忆与场景图**，转 **PDDL** 做集成任务–运动规划；执行中利用 **VLM** 在 **动作前后验证前置条件/效果**，视角不足时 **主动选视点**，失败则 **更新场景图并重规划**。
+
+> 署名核对（2027-01-02）：[arXiv:2604.26988v1 作者元数据](https://arxiv.org/abs/2604.26988v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2604.26988v1) 中明确匹配的已注册机构：CMU、Agility Robotics。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

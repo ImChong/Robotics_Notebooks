@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2604.08995"
 venue: "arXiv 2026"
 code: https://github.com/SkyworkAI/Matrix-Game/tree/main/Matrix-Game-3
@@ -21,11 +21,37 @@ sources:
   - ../../sources/repos/awesome-world-models.md
 original:
   - ../../sources/papers/sun_awesome_wm_2604_08995_matrix-game-3-0-real-time-and-streaming.md
+authors:
+  - "Zile Wang"
+  - "Zexiang Liu"
+  - "Jiaxing Li"
+  - "Kaichen Huang"
+  - "Baixin Xu"
+  - "Fei Kang"
+  - "Mengyin An"
+  - "Peiyu Wang"
+  - "Biao Jiang"
+  - "Yichen Wei"
+  - "Yidan Xietian"
+  - "Jiangbo Pei"
+  - "Liang Hu"
+  - "Boyi Jiang"
+  - "Hua Xue"
+  - "Zidong Wang"
+  - "Haofeng Sun"
+  - "Wei Li"
+  - "Wanli Ouyang"
+  - "Xianglong He"
+  - "Yang Liu"
+  - "Yangguang Li"
+  - "Yahui Zhou"
 ---
 
 # Matrix-Game 3.0
 
 **Matrix-Game 3.0: Real-Time and Streaming Interactive World Model with Long-Horizon Memory** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 178/571** 篇，分组 **52 Game & Open-World Exploration Application**。下文补充作者原文的机制、实验和复现边界。
+
+> 署名核对（2027-01-02）：[arXiv:2604.08995v3 作者元数据](https://arxiv.org/abs/2604.08995v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

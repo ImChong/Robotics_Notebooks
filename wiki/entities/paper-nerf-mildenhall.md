@@ -6,7 +6,7 @@ project: https://www.matthewtancik.com/nerf
 code: https://github.com/bmild/nerf
 tags: [nerf, radiance-field, view-synthesis, volume-rendering, 3d-reconstruction]
 status: complete
-updated: 2026-11-08
+updated: 2027-01-02
 sources:
   - ../../sources/papers/vision3d_nerf_primary_paper_20261108.md
   - ../../sources/repos/vision3d_nerf_20261108.md
@@ -14,9 +14,19 @@ original:
   - ../../sources/papers/vision3d_nerf_primary_paper_20261108.md
   - ../../sources/repos/vision3d_nerf_20261108.md
 summary: "原始 NeRF（ECCV 2020）以已知相机位姿的多视图 RGB 图像优化5D空间-视向MLP，借位置编码、分层采样与可微体渲染实现新视角合成；不包含在线 SLAM 定位。"
+authors:
+  - "Ben Mildenhall"
+  - "Pratul P. Srinivasan"
+  - "Matthew Tancik"
+  - "Jonathan T. Barron"
+  - "Ravi Ramamoorthi"
+  - "Ren Ng"
+institutions: [berkeley, google, ucsd]
 ---
 
 # NeRF：神经辐射场新视角合成 / Representing Scenes as Neural Radiance Fields
+
+> 署名核对（2027-01-02）：[arXiv:2003.08934v2 作者元数据](https://arxiv.org/abs/2003.08934v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2003.08934v2) 中明确匹配的已注册机构：UC Berkeley、Google Research、UC San Diego。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: alloy-multimaterial-2611-16312
 tags: [paper, simulation, physics-engine, multimaterial]
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2611.16312"
 project: https://alloy.argonrobotics.ai/docs/
 code: https://github.com/argonrobotics-ai/alloy
@@ -17,9 +17,14 @@ related:
   - ../overview/embodied-frontier-29-papers-2026-11-16.md
   - ./paper-actioncodec2-streaming-action-tokenizer.md
 summary: "依据材料卡将刚体、软体、颗粒和液体交给不同求解器，并在单一场景中耦合仿真。"
+authors:
+  - "Pranay Gupta"
+  - "Deepanshu Rohilla"
 ---
 
 # Alloy: A Multi-Material Physics Engine for Robot Learning｜Alloy：多材料机器人物理引擎
+
+> 署名核对（2027-01-02）：[arXiv:2611.16312v1 作者元数据](https://arxiv.org/abs/2611.16312v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

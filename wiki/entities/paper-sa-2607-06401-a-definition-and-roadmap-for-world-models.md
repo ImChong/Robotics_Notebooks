@@ -19,7 +19,7 @@ tags:
     sun254667-wm,
   ]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 original:
   - ../../sources/papers/world_model_definition_roadmap_arxiv_2607_06401.md
 arxiv: "2607.06401"
@@ -46,11 +46,27 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2607_06401_a-definition-and-roadmap-for-world-model.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+authors:
+  - "Xinyuan Chen"
+  - "Haoyu Guo"
+  - "Shi Guo"
+  - "Bingqi Jiang"
+  - "Chunhua Shen"
+  - "Xing Shen"
+  - "Tianfan Xue"
+  - "Yufei Xue"
+  - "Mulin Yu"
+  - "Weinan Zhang"
+  - "Bin Zhao"
+  - "Bowen Zhou"
+  - "Ming Zhou"
 ---
 
 # A Definition and Roadmap for World Models
 
 上海 AI Lab Physical Intelligence Team 的 **perspective**：世界模型不是「能出像素的视频生成器」，而是 **有限算力下对物理状态转移的压缩**；在 Fei-Fei **渲染 / 模拟 / 规划** 功能三分之上，补 **观测级 / 潜空间 / 3D 结构化** 架构轴，并主张 **理解优先于预测**。本页由 Awesome World Models 索引卡升格为深读实体。
+
+> 署名核对（2027-01-02）：[arXiv:2607.06401v1 作者元数据](https://arxiv.org/abs/2607.06401v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

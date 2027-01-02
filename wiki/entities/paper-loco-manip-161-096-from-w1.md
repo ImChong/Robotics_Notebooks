@@ -6,7 +6,7 @@ project: https://openmoss.github.io/FRoM-W1/
 code: https://github.com/OpenMOSS/FRoM-W1
 tags: [paper, humanoid, whole-body-control, language-conditioned-control, motion-generation, sim2real, deployment]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 venue: curated
 original:
   - ../../sources/papers/loco_manip_161_survey_096_from-w1.md
@@ -24,11 +24,34 @@ sources:
   - ../../sources/papers/humanoid_loco_manip_161_catalog.md
   - ../../sources/sites/from-w1.md
   - ../../sources/repos/robojudo.md
+authors:
+  - "Peng Li"
+  - "Zihan Zhuang"
+  - "Yangfan Gao"
+  - "Yi Dong"
+  - "Sixian Li"
+  - "Changhao Jiang"
+  - "Shihan Dou"
+  - "Zhiheng Xi"
+  - "Enyu Zhou"
+  - "Jixuan Huang"
+  - "Hui Li"
+  - "Jingjing Gong"
+  - "Xingjun Ma"
+  - "Tao Gui"
+  - "Zuxuan Wu"
+  - "Qi Zhang"
+  - "Xuanjing Huang"
+  - "Yu-Gang Jiang"
+  - "Xipeng Qiu"
+institutions: [fudan, shanghai-innovation-institute]
 ---
 
 # FRoM-W1
 
 **FRoM-W1: Towards General Humanoid Whole-Body Control with Language Instructions**（arXiv:2601.12799）提出语言条件的人形全身动作控制框架：H-GPT 根据文本指令生成动作，H-ACT 将人体动作重定向到机器人并训练跟踪策略，再通过 RoboJuDo 部署到仿真和真机。官方评估覆盖 Unitree H1 与 G1。
+
+> 署名核对（2027-01-02）：[arXiv:2601.12799v1 作者元数据](https://arxiv.org/abs/2601.12799v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2601.12799v1) 中明确匹配的已注册机构：Fudan University、Shanghai Innovation Institute。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

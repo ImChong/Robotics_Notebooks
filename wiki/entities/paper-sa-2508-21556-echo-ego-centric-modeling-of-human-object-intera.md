@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2508.21556"
 venue: "arXiv 2025"
 summary: "The first unified framework to jointly recover human pose, object motion, and contact dynamics solely from head and wrist tracking, using a novel tri-variate diffusion process with independent noise schedules"
@@ -18,11 +18,23 @@ sources:
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
 original: ../../sources/papers/sun_awesome_ego_2508_21556_echo-ego-centric-modeling-of-human-objec.md
+authors:
+  - "Ilya A. Petrov"
+  - "Vladimir Guzov"
+  - "Riccardo Marin"
+  - "Emre Aksan"
+  - "Xu Chen"
+  - "Daniel Cremers"
+  - "Thabo Beeler"
+  - "Gerard Pons-Moll"
+institutions: [university-of-tubingen, tum, google, max-planck]
 ---
 
 # ECHO
 
 **ECHO: Ego-Centric modeling of Human-Object interactions** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 011/249** 篇，分组 **22 Hand-Object Interaction & Fine-grained Activity**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2508.21556v3 作者元数据](https://arxiv.org/abs/2508.21556v3)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2508.21556v3) 中明确匹配的已注册机构：University of Tübingen、Technical University of Munich、Google、Max Planck。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

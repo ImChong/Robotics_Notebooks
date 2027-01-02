@@ -6,7 +6,7 @@ tags:
   - vla
   - policy-deployment
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2611.01112"
 project: https://auriga.stelledge.com/
 code: https://github.com/lose4578/Auriga
@@ -24,11 +24,35 @@ sources:
   - ../../sources/sites/auriga-technical-report.md
   - ../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md
 summary: "Auriga Technical Report（arXiv:2611.01112）：Auriga 将三维测量、动作预览与执行检查组织成统一控制接口，使模型在偏差发生后原地恢复。"
+authors:
+  - "Chengcheng Wang"
+  - "Yuheng Shi"
+  - "Siyu Xu"
+  - "Yutong Wang"
+  - "Jinjing Zhao"
+  - "Chenghao Xia"
+  - "Jinqi Liao"
+  - "Jiankun Peng"
+  - "Ligong Bi"
+  - "Yuechuan Ma"
+  - "Jiaqi Liu"
+  - "Wenbo Wang"
+  - "Zijian Wang"
+  - "Yuemin Wu"
+  - "Minjing Dong"
+  - "Xiu Su"
+  - "Tao Huang"
+  - "Jianyuan Guo"
+  - "Chengbin Du"
+  - "Yunke Wang"
+  - "Chang Xu"
 ---
 
 # Auriga Technical Report（arXiv:2611.01112）
 
 **Auriga Technical Report**（*Auriga Technical Report: A Task-Agnostic Agent Harness for Zero-Shot Embodied Manipulation*，[arXiv:2611.01112](https://arxiv.org/abs/2611.01112)，[项目页](https://auriga.stelledge.com/)，[代码](https://github.com/lose4578/Auriga)）来自 [具身智能小站 2026-11-03 盘点](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)，属「策略学习与部署」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.01112v1 作者元数据](https://arxiv.org/abs/2611.01112v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

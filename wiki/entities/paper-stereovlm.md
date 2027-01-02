@@ -5,7 +5,7 @@ arxiv: "2611.27915"
 project: https://xpeng-robotics.github.io/stereovlm/
 tags: [paper, vlm, stereo, spatial-reasoning, vla, hkust, xpeng]
 status: complete
-updated: 2026-11-24
+updated: 2027-01-02
 related:
   - ../methods/vla.md
   - ./robocasa.md
@@ -17,9 +17,18 @@ sources:
 original:
   - ../../sources/papers/stereovlm_arxiv_2611_27915.md
 summary: "利用标定双目和层次几何监督，把跨视图匹配、视差、度量深度与语义空间问答接入视觉语言模型。"
+authors:
+  - "Chi Yan"
+  - "Guoyang Zhao"
+  - "Wentao Yuan"
+  - "Yixiao Ge"
+  - "Yanning Zhou"
+  - "Dan Xu"
 ---
 
 # StereoVLM：度量三维空间推理的双目视觉语言模型（Binocular Vision-Language Models for Metric 3D Spatial Reasoning）
+
+> 署名核对（2027-01-02）：[arXiv:2611.27915v2 作者元数据](https://arxiv.org/abs/2611.27915v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

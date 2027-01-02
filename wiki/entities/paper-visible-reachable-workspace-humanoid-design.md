@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, hardware, perception, duke]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2609.08905"
 related:
   - ../tasks/manipulation.md
@@ -14,11 +14,22 @@ sources:
 summary: "Visible-Reachable Workspace（arXiv:2609.08905）：visible-reachable workspace metric; Duke Humanoid V2 31-DoF dual RGB-D; coverage 38%→97%; less task time and energy；截至入库日未见官方代码。"
 original:
   - ../../sources/papers/last500-20261212-rank-680.md
+authors:
+  - "Boxi Xia"
+  - "Zijiang Yang"
+  - "Ryan Shin"
+  - "Bokuan Li"
+  - "Eric Wun-Hao Lu"
+  - "Jacob Lee"
+  - "Jiaxun Liu"
+  - "Boyuan Chen"
 ---
 
 # Visible-Reachable Workspace（arXiv:2609.08905）
 
 **Visible-Reachable Workspace**（*Visible-Reachable Workspace for Perception-Aware Humanoid Design*，[arXiv:2609.08905](https://arxiv.org/abs/2609.08905)）由 **杜克大学（Duke University）** 提出（公众号周更 ingest 见 [策展索引](../../sources/blogs/wechat_shenlan_weekly_humanoid_quadruped_2026-09-14.md)）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.08905v1 作者元数据](https://arxiv.org/abs/2609.08905v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

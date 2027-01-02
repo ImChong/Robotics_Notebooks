@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "2405.15223"
 venue: "arXiv 2024"
 code: https://github.com/thuml/iVideoGPT
@@ -22,11 +22,22 @@ sources:
   - ../../sources/papers/sa-2405-15223-ivideogpt-interactive-videogpts-are-scalable-wor_arxiv_2405_15223.md
 original:
   - ../../sources/papers/sa-2405-15223-ivideogpt-interactive-videogpts-are-scalable-wor_arxiv_2405_15223.md
+authors:
+  - "Jialong Wu"
+  - "Shaofeng Yin"
+  - "Ningya Feng"
+  - "Xu He"
+  - "Dong Li"
+  - "Jianye Hao"
+  - "Mingsheng Long"
+institutions: [tsinghua, huawei]
 ---
 
 # iVideoGPT
 
 **iVideoGPT: Interactive VideoGPTs are Scalable World Models** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 274/571** 篇，分组 **811 Foundation Embodied World Models**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2405.15223v3 作者元数据](https://arxiv.org/abs/2405.15223v3)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2405.15223v3) 中明确匹配的已注册机构：Tsinghua University、Huawei。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

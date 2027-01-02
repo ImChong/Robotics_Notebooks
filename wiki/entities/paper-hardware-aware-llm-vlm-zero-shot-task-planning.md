@@ -8,7 +8,7 @@ tags:
   - task-planning
   - isaac-sim
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2610.14106"
 code: https://github.com/Ltankersley15/SK-Zero-Shot-Research
 related:
@@ -22,11 +22,17 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "硬件感知 LLM-VLM 零样本规划（arXiv:2610.14106）：LLM 输出符号任务，VLM 确认语义，确定性模块处理坐标、抓取、碰撞与可达性；在 Isaac Sim FR3 数字孪生验证。"
 original: ../../sources/papers/hardware_aware_llm_vlm_zero_shot_task_planning_arxiv_2610_14106.md
+authors:
+  - "Lonnie Tankersley"
+  - "Noorbakhsh Amiri Golilarz"
+  - "Soroush Korivand"
 ---
 
 # 硬件感知 LLM-VLM 零样本规划（arXiv:2610.14106）
 
 **硬件感知 LLM-VLM 零样本规划**（*Embodied Zero-Shot Task Planning via Hardware-Aware LLM-VLM Integration for Grounded Robotic Manipulation*，[arXiv:2610.14106](https://arxiv.org/abs/2610.14106)，[代码](https://github.com/Ltankersley15/SK-Zero-Shot-Research)）来自 [具身智能小站 2026-10-14 盘点](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)，属「操作与柔顺控制」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.14106v1 作者元数据](https://arxiv.org/abs/2610.14106v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

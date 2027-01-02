@@ -3,7 +3,7 @@ type: entity
 project_id: embodiedintentbench
 tags: [paper, benchmark, evaluation, uav, edge-computing]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.10498"
 code: "https://github.com/rajatbh21/EmbodiedIntentBench-artifact"
 summary: "EmbodiedIntentBench（arXiv:2611.10498）：把覆盖、时限、证据与电量写成任务合同，在固定 UAV 轨迹回放中让计算延迟真实挤掉后续观测，按任务整体完成度评测运行时策略；Depot 上召回最高的配置只完成 1/16，较低召回配置完成 14/16。"
@@ -18,11 +18,24 @@ related:
   - ./paper-libero-dynamic.md
   - ./gazebo-sim.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+authors:
+  - "Rajat Bhattacharjya"
+  - "Changwoon Lee"
+  - "Hyeonjong Ju"
+  - "Sing-Yao Wu"
+  - "Hamidreza Alikhani"
+  - "Zhuoyi Yang"
+  - "Ian Harris"
+  - "Nalini Venkatasubramanian"
+  - "Nikil Dutt"
+institutions: [uci, yonsei]
 ---
 
 # EmbodiedIntentBench（arXiv:2611.10498）
 
 **EmbodiedIntentBench**（*EmbodiedIntentBench: Benchmarking Intent-Driven Runtime Adaptation for Mobile Robotic Missions*，[arXiv:2611.10498](https://arxiv.org/abs/2611.10498)，加州大学尔湾分校与延世大学，v1 自注「正在审稿」）是一个**基准 / 评测方法论论文**，不是新的机器人策略或强化学习算法。
+
+> 署名核对（2027-01-02）：[arXiv:2611.10498v1 作者元数据](https://arxiv.org/abs/2611.10498v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2611.10498v1) 中明确匹配的已注册机构：University of California, Irvine、Yonsei University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

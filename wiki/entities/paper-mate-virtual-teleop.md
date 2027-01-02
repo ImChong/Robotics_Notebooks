@@ -7,7 +7,7 @@ tags:
   - multi-agent
   - data-collection
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.26520"
 related:
   - ../tasks/loco-manipulation.md
@@ -23,11 +23,23 @@ sources:
   - ../../sources/sites/mate-virtual-teleop.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md
 summary: "MATE（arXiv:2609.26520）：多操作者在共享物理仿真中同时全身遥操作 humanoid；EAIS 优先采样任务推进与交互关键片段。"
+authors:
+  - "Yichuan Yu"
+  - "Youzhuo Wang"
+  - "Yiming Ren"
+  - "Di Feng"
+  - "Yexuan Yang"
+  - "Bingxi Yang"
+  - "Shengxiao Gong"
+  - "Yujing Sun"
+  - "Yuexin Ma"
 ---
 
 # MATE（arXiv:2609.26520）
 
 **MATE**（*MATE: Multi-Agent Virtual Teleoperation Platform for Humanoid Collaboration Data Collection*，[arXiv:2609.26520](https://arxiv.org/abs/2609.26520)，[项目页](https://yerik-yu.github.io/MATE/)）来自 [具身智能小站 12 篇盘点](../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.26520v2 作者元数据](https://arxiv.org/abs/2609.26520v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

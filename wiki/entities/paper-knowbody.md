@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, vlm, manipulation, body-model]
 status: complete
-updated: 2026-09-27
+updated: 2027-01-02
 arxiv: "2609.28530"
 code: https://github.com/Loule0-0/KnowBody
 related:
@@ -15,11 +15,18 @@ sources:
 summary: "KnowBody（2609.28530）：为冻结 VLM 提供可查询/可修订身体关系模型，用交互证据连接语言指令与实际控制效果。"
 original:
   - ../../sources/papers/next500-20261212-rank-268.md
+authors:
+  - "Zeyu Lou"
+  - "Yanhong Zeng"
+  - "Yong Wang"
+  - "Chenyang Si"
 ---
 
 # KnowBody
 
 **Know Your Body: A Harness for Direct and Self-Improving Robot Control with VLMs**（[arXiv:2609.28530](https://arxiv.org/abs/2609.28530)，[项目页](https://loule0-0.github.io/KnowBody/)）收录自 [具身智能小站 12 篇盘点（恢复/WAM 专题）](../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.28530v1 作者元数据](https://arxiv.org/abs/2609.28530v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

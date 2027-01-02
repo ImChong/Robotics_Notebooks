@@ -10,7 +10,7 @@ tags:
   - sim2real
 project_id: simplevla-rl
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2509.09674"
 code: https://github.com/PRIME-RL/SimpleVLA-RL
 original:
@@ -30,11 +30,36 @@ related:
 sources:
   - ../../sources/papers/simplevla-rl_arxiv_2509_09674.md
 summary: "SimpleVLA-RL（arXiv:2509.09674，2025-09）：在 veRL 上做 VLA 在线 RL，二值结果奖励 + 去 KL 的 GRPO 类组相对优势，辅以动态采样 / clip-higher / 高温采样；OpenVLA-OFT 上 LIBERO 91.0→99.1、RoboTwin 2.0 38.3→68.8，并报告真机 17.5%→38.5%。"
+authors:
+  - "Haozhan Li"
+  - "Yuxin Zuo"
+  - "Jiale Yu"
+  - "Yuhao Zhang"
+  - "Zhaohui Yang"
+  - "Kaiyan Zhang"
+  - "Xuekai Zhu"
+  - "Yuchen Zhang"
+  - "Tianxing Chen"
+  - "Ganqu Cui"
+  - "Dehui Wang"
+  - "Dingxiang Luo"
+  - "Yuchen Fan"
+  - "Youbang Sun"
+  - "Jia Zeng"
+  - "Jiangmiao Pang"
+  - "Shanghang Zhang"
+  - "Yu Wang"
+  - "Yao Mu"
+  - "Bowen Zhou"
+  - "Ning Ding"
+institutions: [sjtu, pku, hku, shanghai-ai-lab]
 ---
 
 # SimpleVLA-RL（arXiv:2509.09674）
 
 **SimpleVLA-RL**（*SimpleVLA-RL: Scaling VLA Training via Reinforcement Learning*，[arXiv:2509.09674](https://arxiv.org/abs/2509.09674)，v1 提交于 **2025-09-11**，技术报告版首日期 2025-09-12）：清华大学、上海 AI Lab 等团队。论文脚注称代码 **2025 年 5 月**已公开。归档见 [sources/papers/simplevla-rl_arxiv_2509_09674.md](../../sources/papers/simplevla-rl_arxiv_2509_09674.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2509.09674v1 作者元数据](https://arxiv.org/abs/2509.09674v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2509.09674v1) 中明确匹配的已注册机构：Shanghai Jiao Tong University、Peking University、University of Hong Kong、Shanghai AI Lab。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

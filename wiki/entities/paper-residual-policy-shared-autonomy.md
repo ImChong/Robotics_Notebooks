@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, residual-learning, shared-autonomy, human-robot-interaction, ppo, constrained-mdp, ttic]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2004.05097"
 code: https://github.com/cbschaff/rsa
 related:
@@ -18,11 +18,16 @@ sources:
   - ../../sources/repos/rsa-shared-autonomy.md
 summary: "Residual Policy Learning for Shared Autonomy（Schaff & Walter，TTIC，ICRA 2020）：把人当作 base policy，a=a_h+a_r，copilot 用约束 PPO 学习最小干预修正，只需目标无关约束（不坠毁/不出界）而无需目标空间/动力学/人的模型；Lunar Lander 人测平均成功率约 90%，16 人实验定性定量均显著优于安慰剂；官方代码开源。"
 original: ../../sources/papers/inbound200-20261212-264-paper-residual-policy-shared-autonomy.md
+authors:
+  - "Charles Schaff"
+  - "Matthew R. Walter"
 ---
 
 # Residual Policy Learning for Shared Autonomy（RSA，ICRA 2020）
 
 **Residual Policy Learning for Shared Autonomy**（Charles Schaff、Matthew R. Walter，Toyota Technological Institute at Chicago，ICRA 2020，[arXiv:2004.05097](https://arxiv.org/abs/2004.05097)，[项目页](https://ttic.uchicago.edu/~cbschaff/rsa/)，[代码](https://github.com/cbschaff/rsa)）把 Residual Policy 的 base 从控制器换成**人**：$a=a_h+a_r$，智能体（copilot）学习对人的动作做**最小干预**的加性修正，仅在需要满足「不坠毁、不出界」等**目标无关约束**时介入。无需知道环境动力学、目标空间或人的意图，即可在连续控制任务中显著提升新手操作成功率。
+
+> 署名核对（2027-01-02）：[arXiv:2004.05097v2 作者元数据](https://arxiv.org/abs/2004.05097v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

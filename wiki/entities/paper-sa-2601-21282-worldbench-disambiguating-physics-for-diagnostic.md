@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2601.21282"
 venue: "arXiv 2026"
 summary: "Provides a more fine‑grained and scalable framework through concept‑specific evaluation, rigorously assessing the physical reasoning capabilities of video generation and world models."
@@ -22,11 +22,23 @@ sources:
   - ../../sources/repos/worldbench_eval_code.md
 original:
   - ../../sources/papers/sa-2601-21282-worldbench-disambiguating-physics-for-diagnostic_arxiv_2601_21282.md
+authors:
+  - "Rishi Upadhyay"
+  - "Howard Zhang"
+  - "Jim Solomon"
+  - "Ayush Agrawal"
+  - "Yunhao Ba"
+  - "Alex Wong"
+  - "Celso M de Melo"
+  - "Achuta Kadambi"
+institutions: [ucla, yale, arl]
 ---
 
 # WorldBench
 
 **WorldBench: Benchmarking Physical Understanding of World Models by Isolating Physics Concepts** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 050/571** 篇，分组 **115 Benchmarks for World Model Simulation**。
+
+> 署名核对（2027-01-02）：[arXiv:2601.21282v2 作者元数据](https://arxiv.org/abs/2601.21282v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2601.21282v2) 中明确匹配的已注册机构：UCLA、Yale University、DEVCOM Army Research Laboratory。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

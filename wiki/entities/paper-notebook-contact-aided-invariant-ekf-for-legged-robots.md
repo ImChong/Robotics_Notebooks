@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, state-estimation, inekf, legged, lie-group, hmi-papers, humanoid-paper-notebooks]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "1805.10410"
 summary: "Contact-Aided InEKF：在李群上融合 IMU 与接触辅助运动学，为腿式浮基状态估计提供比普通 EKF 更稳定的误差传播（HMI P074；预印本 arXiv:1805.10410）。"
 original: ../../sources/papers/humanoid_pnb_contact-aided-invariant-ekf-for-legged-robots.md
@@ -15,11 +15,19 @@ related:
   - ../concepts/sensor-fusion.md
   - ../overview/paper-notebook-category-09-state-estimation.md
   - ../queries/hmi-papers-coverage.md
+authors:
+  - "Ross Hartley"
+  - "Maani Ghaffari Jadidi"
+  - "Jessy W. Grizzle"
+  - "Ryan M. Eustice"
+institutions: [umich]
 ---
 
 # Contact-Aided InEKF（接触辅助不变 EKF）
 
 **Contact-Aided Invariant Extended Kalman Filtering for Legged Robot State Estimation**（[arXiv:1805.10410](https://arxiv.org/abs/1805.10410)；相关扩展/期刊版本常见引用 [arXiv:1904.09251](https://arxiv.org/abs/1904.09251)）把接触点近似静止的事实写进 Lie 群不变滤波，用 IMU 传播 + 足端运动学更新估计浮基状态。HMI 编号 **P074**。
+
+> 署名核对（2027-01-02）：[arXiv:1805.10410v1 作者元数据](https://arxiv.org/abs/1805.10410v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/1805.10410v1) 中明确匹配的已注册机构：University of Michigan。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

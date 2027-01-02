@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, contact-rich, representation-learning, rl, tactile, tu-darmstadt, iros-2026]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2511.14427"
 related:
   - ../methods/reinforcement-learning.md
@@ -15,11 +15,18 @@ sources:
   - ../../sources/blogs/wechat_iros_2026_awards_9_papers_2026-10-02.md
 summary: "MSDP（arXiv:2511.14427，IROS 2026 IARL WS 最佳学生论文）：视觉+力+本体 masked 预训练，冻结表示 + 非对称 Actor–Critic；真机接触任务 ~6000 步在线 RL；代码待发布。"
 original: ../../sources/papers/health-next500-422-msdp.md
+authors:
+  - "Rickmer Krohn"
+  - "Vignesh Prasad"
+  - "Gabriele Tiboni"
+  - "Georgia Chalvatzaki"
 ---
 
 # MSDP（MultiSensory Dynamic Pretraining）
 
 **Self-Supervised Multisensory Pretraining for Contact-Rich Robot Reinforcement Learning**（[arXiv:2511.14427](https://arxiv.org/abs/2511.14427)，[项目页](https://msdp-pearl.github.io/)，**IROS 2026 IARL Workshop 最佳学生论文**）由 **达姆施塔特工业大学 PEARL** 等提出：**MSDP** 用 **masked autoencoding + 跨传感器预测** 预训练统一多模态表示，再在 **冻结嵌入** 上接 **非对称 RL**（Critic cross-attention、Actor 池化输入），加速接触丰富真机策略学习。
+
+> 署名核对（2027-01-02）：[arXiv:2511.14427v4 作者元数据](https://arxiv.org/abs/2511.14427v4)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

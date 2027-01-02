@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, tro-manip-survey, imitation-learning, data-scaling, hku, agibot, buaa]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2507.06219"
 summary: "实证任务/本体/演示者三维数据多样性对操作 scaling 的影响；分布去偏得 GO-1-Pro（+15%，等效 2.5× 预训练数据）。"
 related:
@@ -16,11 +16,24 @@ sources:
   - ../../sources/papers/tro_manip_survey_01_diversity_scaling.md
   - ../../sources/blogs/wechat_shenlan_tro_manip_5_papers_survey.md
   - ../../sources/papers/tro_manip_5_papers_catalog.md
+authors:
+  - "Modi Shi"
+  - "Li Chen"
+  - "Jin Chen"
+  - "Yuxiang Lu"
+  - "Chiming Liu"
+  - "Guanghui Ren"
+  - "Ping Luo"
+  - "Di Huang"
+  - "Maoqing Yao"
+  - "Hongyang Li"
 ---
 
 # Is Diversity All You Need for Scalable Robotic Manipulation?
 
 **Is Diversity All You Need** 收录于 [深蓝具身智能 · T-RO 2026 操作学习精选](https://mp.weixin.qq.com/s/nswA-jCGC3kr9iQjhRRuXQ) **第 01/5** 篇，归类为 **01 数据规模化**。
+
+> 署名核对（2027-01-02）：[arXiv:2507.06219v2 作者元数据](https://arxiv.org/abs/2507.06219v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

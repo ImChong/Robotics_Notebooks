@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "2006.09001"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Observation / Domain Adaptation。 本页是清单索引，细节以原文为准。"
 related:
@@ -19,11 +19,21 @@ sources:
   - ../../sources/papers/as-2011-03148-rl-cyclegan-reinforcement-learning-aware-simulat_arxiv_2006_09001.md
 original:
   - ../../sources/papers/as-2011-03148-rl-cyclegan-reinforcement-learning-aware-simulat_arxiv_2006_09001.md
+authors:
+  - "Kanishka Rao"
+  - "Chris Harris"
+  - "Alex Irpan"
+  - "Sergey Levine"
+  - "Julian Ibarz"
+  - "Mohi Khansari"
+institutions: [google, berkeley]
 ---
 
 # Rl-cyclegan
 
 **Rl-cyclegan: Reinforcement learning aware simulation-to-real** 收录于 [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real) **第 035/139** 篇，分组 **Observation / Domain Adaptation**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2006.09001v1 作者元数据](https://arxiv.org/abs/2006.09001v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2006.09001v1) 中明确匹配的已注册机构：Google Brain、University of California Berkeley。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

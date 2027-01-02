@@ -8,7 +8,7 @@ tags:
   - referring-expression
   - open-source
 status: complete
-updated: 2026-09-23
+updated: 2027-01-02
 arxiv: "2506.04308"
 venue: NeurIPS 2025
 code: https://github.com/Zhoues/RoboRefer
@@ -26,11 +26,25 @@ sources:
   - ../../sources/sites/roborefer.md
   - ../../sources/repos/zhoues-roborefer.md
 summary: "RoboRefer（NeurIPS 2025，arXiv:2506.04308）：空间指代+推理 VLM；RefSpatial 训练集与 RefSpatial-Bench；被 Qwen3-VL、Gemini Robotics 1.5 采用评测。"
+authors:
+  - "Enshen Zhou"
+  - "Jingkun An"
+  - "Cheng Chi"
+  - "Yi Han"
+  - "Shanyu Rong"
+  - "Chi Zhang"
+  - "Pengwei Wang"
+  - "Zhongyuan Wang"
+  - "Tiejun Huang"
+  - "Lu Sheng"
+  - "Shanghang Zhang"
 ---
 
 # RoboRefer：机器人空间指代与推理
 
 **RoboRefer**（*Towards Spatial Referring with Reasoning in Vision-Language Models for Robotics*，[arXiv:2506.04308](https://arxiv.org/abs/2506.04308)，[项目页](https://zhoues.github.io/RoboRefer/)，[代码](https://github.com/Zhoues/RoboRefer)）提出 **带推理的空间指代 VLM**，并发布 **RefSpatial** 训练数据与 **RefSpatial-Bench** 评测；后续扩展 **RefSpatial-Expand-Bench**（含室外场景）。
+
+> 署名核对（2027-01-02）：[arXiv:2506.04308v4 作者元数据](https://arxiv.org/abs/2506.04308v4)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

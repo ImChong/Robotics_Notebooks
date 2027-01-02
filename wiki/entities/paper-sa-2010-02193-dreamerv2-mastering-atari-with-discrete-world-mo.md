@@ -3,7 +3,7 @@ type: entity
 project_id: dreamer-v2-2010-02193
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-25
+updated: 2027-01-02
 arxiv: "2010.02193"
 venue: "ICLR 2021"
 code: https://github.com/danijar/dreamerv2
@@ -25,11 +25,19 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2010_02193_dreamerv2-mastering-atari-with-discrete.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+authors:
+  - "Danijar Hafner"
+  - "Timothy Lillicrap"
+  - "Mohammad Norouzi"
+  - "Jimmy Ba"
+institutions: [google, google-deepmind, utoronto]
 ---
 
 # DreamerV2: Mastering Atari with Discrete World Models / 用离散世界模型掌握 Atari
 
 **DreamerV2: Mastering Atari with Discrete World Models** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 234/571** 篇，分组 **71 Classic Series**。本页为同一论文的统一详情节点，并保留 RCL Awesome WAM Foundational work 第 164 项入口。
+
+> 署名核对（2027-01-02）：[arXiv:2010.02193v4 作者元数据](https://arxiv.org/abs/2010.02193v4)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2010.02193v4) 中明确匹配的已注册机构：Google Research、DeepMind、University of Toronto。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

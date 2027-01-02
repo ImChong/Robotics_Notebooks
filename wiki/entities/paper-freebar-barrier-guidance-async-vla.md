@@ -9,7 +9,7 @@ tags:
   - action-chunking
   - guidance
 status: complete
-updated: 2026-11-12
+updated: 2027-01-02
 arxiv: "2610.14997"
 code: https://github.com/NamelessCrew/FreeBar
 related:
@@ -25,11 +25,23 @@ sources:
   - ../../sources/repos/freebar_barrier_guidance_async_vla.md
   - ../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md
 summary: "FreeBar（arXiv:2610.14997）：推理期用障碍约束引导对齐异步 VLA 的动作块边界：已承诺前缀严格约束、近未来柔性衔接、远未来保留自由度。"
+authors:
+  - "Wenbo Yu"
+  - "Jifan Li"
+  - "Wenke Xia"
+  - "Yuchen Li"
+  - "Yizhuo Zhang"
+  - "Pei Ren"
+  - "Zhengping Che"
+  - "Di hu"
+institutions: [ruc]
 ---
 
 # FreeBar（arXiv:2610.14997）
 
 **FreeBar**（*Barrier-Constrained Guidance For Real-time Asynchronous VLA Execution*，[arXiv:2610.14997](https://arxiv.org/abs/2610.14997)，[代码](https://github.com/NamelessCrew/FreeBar)）来自 [具身智能小站 2026-10-14 盘点](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)，属「VLA 与动作生成」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.14997v1 作者元数据](https://arxiv.org/abs/2610.14997v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2610.14997v1) 中明确匹配的已注册机构：Renmin University of China。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

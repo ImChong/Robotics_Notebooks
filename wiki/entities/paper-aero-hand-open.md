@@ -10,7 +10,7 @@ tags:
   - mujoco
   - humanoid-paper-notebooks
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.28578"
 code: https://github.com/TetherIA/aero-hand-open
 related:
@@ -30,11 +30,22 @@ sources:
   - ../../sources/papers/humanoid_pnb_aero-hand-open.md
 summary: "Aero Hand Open（arXiv:2608.28578，TetherIA/Chestnut）：$314 腱驱 7×16 手；MuJoCo 缆绳级模型 + 辨识作动映射 + mujoco_playground RL，in-hand 立方体旋转零样本 sim2real；CAD/SDK/ROS2 全开源。"
 original: ../../sources/papers/last500-20261212-0098-paper-aero-hand-open.md
+authors:
+  - "Nan Wang"
+  - "Mohit Yadav"
+  - "Jonathan Wulff"
+  - "Aidan Rosenbaum"
+  - "Kezhou Chen"
+  - "Yuvan Sharma"
+  - "Xu Dong"
+  - "Yiwei Tao"
 ---
 
 # Aero Hand Open：仿真就绪的腱驱灵巧手
 
 **Aero Hand Open**（*A Simulation-Ready Tendon-Driven Hand for Dexterous Manipulation Learning*，[arXiv:2608.28578](https://arxiv.org/abs/2608.28578)，[项目页](https://tetheria.github.io/aero-hand-open/)，[代码](https://github.com/TetherIA/aero-hand-open)，TetherIA / Chestnut Robotics）发布 **7 电机驱动 16 关节** 的腱驱拟人手（**374 g，BOM ~$314**），并配套 **MuJoCo 缆绳传动模型**、**双向辨识作动映射** 与 **RL 训练栈**，使策略可 **零样本** 从仿真迁移真机（演示 in-hand 立方体旋转）。
+
+> 署名核对（2027-01-02）：[arXiv:2608.28578v2 作者元数据](https://arxiv.org/abs/2608.28578v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

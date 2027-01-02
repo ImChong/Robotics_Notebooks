@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2605.12090"
 code: https://github.com/OpenMOSS/Awesome-WAM
 summary: "Vision-Language-Action (VLA) models have achieved strong semantic generalization for embodied policy learning, yet they learn reactive observation-to-action mappings without explicitly modeling how the physical world evo"
@@ -18,11 +18,28 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 original: ../../sources/papers/rcl_awesome_wam_2605_12090_world-action-models-the-next-frontier-in.md
+authors:
+  - "Siyin Wang"
+  - "Junhao Shi"
+  - "Zhaoyang Fu"
+  - "Xinzhe He"
+  - "Feihong Liu"
+  - "Chenchen Yang"
+  - "Yikang Zhou"
+  - "Zhaoye Fei"
+  - "Jingjing Gong"
+  - "Jinlan Fu"
+  - "Mike Zheng Shou"
+  - "Xuanjing Huang"
+  - "Xipeng Qiu"
+  - "Yu-Gang Jiang"
 ---
 
 # World Action Models: The Next Frontier in Embodied AI（arXiv:2605.12090）
 
 **World Action Models: The Next Frontier in Embodied AI** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 221/564** 篇，分组 **Related resources**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2605.12090v1 作者元数据](https://arxiv.org/abs/2605.12090v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

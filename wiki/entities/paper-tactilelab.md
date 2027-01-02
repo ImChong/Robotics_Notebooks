@@ -8,7 +8,7 @@ tags:
   - rl
   - isaac-lab
 status: complete
-updated: 2026-11-09
+updated: 2027-01-02
 project_id: tactilelab
 arxiv: "2611.07881"
 code: https://yijionglin.github.io/tactilelab/
@@ -33,11 +33,20 @@ related:
 sources:
   - ../../sources/papers/tactilelab_arxiv_2611_07881.md
 summary: "TactileLab（arXiv:2611.07881）：Isaac Lab 上的刚体触觉仿真框架，用接触运动学算出稠密模拟触觉光流并与接触深度互补，配 PETS-Net 师生自适应与 TacFlowNet 真实到仿真翻译，在双臂跟随与 LEAP 手内旋转上完成 sim-to-real。"
+authors:
+  - "Yijiong Lin"
+  - "Wenhao He"
+  - "Toby Jack"
+  - "Max Yang"
+  - "Haoran Li"
+  - "Nathan F. Lepora"
 ---
 
 # TactileLab（arXiv:2611.07881）
 
 **TactileLab**（*TactileLab: Sim-to-Real Dexterous Robot Manipulation with Efficient Shear-Sensitive Tactile Simulation*，[arXiv:2611.07881](https://arxiv.org/abs/2611.07881)）作者为 Yijiong Lin、Wenhao He、Toby Jack、Max Yang、Haoran Li、Nathan F. Lepora。机构以论文首页为准：北京理工大学航空航天工程学院 OpenDIM Lab、布里斯托大学工程数学系与 Bristol Robotics Laboratory、西交利物浦大学。本页依据 [论文归档](../../sources/papers/tactilelab_arxiv_2611_07881.md)（v1，正文通读，无附录），论文自述与本页判断分开标注。
+
+> 署名核对（2027-01-02）：[arXiv:2611.07881v1 作者元数据](https://arxiv.org/abs/2611.07881v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

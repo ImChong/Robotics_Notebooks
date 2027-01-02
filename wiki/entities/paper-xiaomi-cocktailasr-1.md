@@ -11,7 +11,7 @@ tags:
   - open-source
   - xiaomi
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.11274"
 code: https://github.com/xiaomi-research/xiaomi-cocktailasr-1
 related:
@@ -26,11 +26,27 @@ sources:
   - ../../sources/sites/xiaomi-cocktailasr-1-hf.md
 summary: "Xiaomi-CocktailASR-1（arXiv:2609.11274，小米）：LLM 端到端 TS-ASR，参考语音作声纹提示、无分离前端；单人/多人统一、负样本拒识与 CoT；GitHub+HF 已开源。"
 original: ../../sources/papers/inbound200-20261212-294-paper-xiaomi-cocktailasr-1.md
+authors:
+  - "Yiru Zhang"
+  - "Hang Su"
+  - "Lichun Fan"
+  - "Ying Zeng"
+  - "Chang Liu"
+  - "Yifeng Wang"
+  - "Yuquan Liang"
+  - "Tao Li"
+  - "Lian Li"
+  - "Wenhao Yang"
+  - "Jian Luan"
+  - "Cong Zou"
+  - "Heng Qu"
 ---
 
 # Xiaomi-CocktailASR-1（目标说话人 LLM-ASR）
 
 **Xiaomi-CocktailASR-1**（*Xiaomi-CocktailASR-1 Technical Report*，[arXiv:2609.11274](https://arxiv.org/abs/2609.11274)，小米 Xiaomi Research；[代码](https://github.com/xiaomi-research/xiaomi-cocktailasr-1) · [权重](https://huggingface.co/Ease3/Xiaomi-CocktailASR-1)）是面向 **鸡尾酒会场景** 的 **目标说话人自动语音识别（TS-ASR）** 大模型：用 **参考语音** 作 voiceprint prompt，在 **多人混合音频** 中直接转写目标说话人，**不需要** 经典 speech separation 前端；同一套权重在 **单说话人** 场景仍可与主流 ASR 可比，并具备 **目标缺席时的空输出拒识** 与可选 **Chain-of-Thought** 推理。
+
+> 署名核对（2027-01-02）：[arXiv:2609.11274v1 作者元数据](https://arxiv.org/abs/2609.11274v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

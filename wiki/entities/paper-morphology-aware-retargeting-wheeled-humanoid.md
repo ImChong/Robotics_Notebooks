@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, wheeled, retargeting, hit]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 project_id: morphology-aware-retargeting-wheeled-humanoid
 arxiv: "2609.11357"
 related:
@@ -13,11 +13,20 @@ original: ../../sources/papers/morphology_aware_retargeting_wheeled_humanoid_arx
 sources:
   - ../../sources/papers/morphology_aware_retargeting_wheeled_humanoid_arxiv_2609_11357.md
 summary: "Morphology-Aware Retargeting（arXiv:2609.11357）：lower body to 3-wheel base + planar torso; morphology-aware differential IK; 21-dim BaseDecode policy；截至入库日未见官方代码。"
+authors:
+  - "Chenbo Xia"
+  - "Xiang Li"
+  - "Hao Zhang"
+  - "Bohan Wu"
+  - "Yue Hao"
+  - "Chao Ye"
 ---
 
 # Morphology-Aware Retargeting（arXiv:2609.11357）
 
 **Morphology-Aware Retargeting**（*Morphology-Aware Human Motion Retargeting for Wheeled-Humanoid Loco-Manipulation*，[arXiv:2609.11357](https://arxiv.org/abs/2609.11357)）由 **哈尔滨工业大学（HIT）** 提出（公众号周更 ingest 见 [策展索引](../../sources/blogs/wechat_shenlan_weekly_humanoid_quadruped_2026-09-14.md)）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.11357v2 作者元数据](https://arxiv.org/abs/2609.11357v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

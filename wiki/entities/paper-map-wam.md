@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, memory, long-horizon]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2609.11561"
 code: https://github.com/aipixel/MaP-WAM
 related:
@@ -15,11 +15,22 @@ sources:
   - ../../sources/papers/map-wam_arxiv_2609_11561.md
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
 summary: "多模态情景记忆转分段语言—视觉计划；RMBench 83.3%、真机 78.0%。"
+authors:
+  - "Sizhe Zhao"
+  - "Haozhe Xie"
+  - "Weiyu Zhao"
+  - "Chenchu Zhang"
+  - "Huan Wang"
+  - "Chenyang Wang"
+  - "Qinglin Liu"
+  - "Shengping Zhang"
 ---
 
 # MaP-WAM（arXiv:2609.11561）
 
 **MaP-WAM**（[Memory as Plans: World-Action Modeling with Memory-Grounded Planning](https://arxiv.org/abs/2609.11561)）来自 [具身智能小站 14 篇盘点](../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md)。多模态情景记忆转分段语言—视觉计划；RMBench 83.3%、真机 78.0%。
+
+> 署名核对（2027-01-02）：[arXiv:2609.11561v1 作者元数据](https://arxiv.org/abs/2609.11561v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

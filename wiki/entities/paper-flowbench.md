@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-05
+updated: 2027-01-02
 arxiv: "2611.03937"
 code: https://github.com/liuyifan22/FlowBench
 related:
@@ -24,11 +24,20 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "FlowBench（arXiv:2611.03937）：围绕假设动作后的场景变化构建反事实空间推理评测，连接室内场景与桌面操作；同时训练视觉语言模型和光流预测模型，考察仿真到真实迁移。"
+authors:
+  - "Yifan Liu"
+  - "Baihan Zhang"
+  - "Khai Loong Aw"
+  - "Klemen Kotar"
+  - "Daniel L. K. Yamins"
+institutions: [stanford]
 ---
 
 # FlowBench（arXiv:2611.03937）
 
 **FlowBench**（*FlowBench: Counterfactual Imagination Training for Spatial Intelligence*，[arXiv:2611.03937](https://arxiv.org/abs/2611.03937)，[代码](https://github.com/liuyifan22/FlowBench)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「评测、数据与基准」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.03937v1 作者元数据](https://arxiv.org/abs/2611.03937v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2611.03937v1) 中明确匹配的已注册机构：Stanford University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

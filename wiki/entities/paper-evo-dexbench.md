@@ -9,7 +9,7 @@ tags:
   - tactile
   - sjtu
 status: complete
-updated: 2026-10-19
+updated: 2027-01-02
 project_id: evo-dexbench
 arxiv: "2610.21180"
 project: https://mint-sjtu.github.io/Evo-DexBench.io/
@@ -29,11 +29,27 @@ sources:
 summary: "Evo-DexBench（arXiv:2610.21180）：用 Core–Gen 设定评估灵巧操作策略能否把相关任务中的功能性交互迁移到同家族新任务；30 项任务、6 个功能家族，代码与数据已发布。"
 original:
   - ../../sources/papers/last500-20261212-rank-265.md
+authors:
+  - "Bing Cheng"
+  - "Yiran Mao"
+  - "Zewei Ye"
+  - "Yifan Jin"
+  - "Xinyi Chen"
+  - "Ruifeng Tu"
+  - "Shuhuai Wang"
+  - "Tao Lin"
+  - "Zhimu Zhou"
+  - "Yuxin Du"
+  - "Fangwei Zhong"
+  - "Junchi Yan"
+  - "Bo Zhao"
 ---
 
 # Evo-DexBench（arXiv:2610.21180）
 
 **Evo-DexBench**（*Evo-DexBench: Benchmarking Generalization across Related Tasks for Dexterous Manipulation*，[arXiv:2610.21180](https://arxiv.org/abs/2610.21180)，[官方代码](https://github.com/MINT-SJTU/Evo-DexBench)，[数据与资产](https://huggingface.co/collections/MINT-SJTU/evo-dexbench)）是一个灵巧操作基准，重点衡量策略能否把相关任务中学到的功能性交互迁移到同一功能家族的新任务。
+
+> 署名核对（2027-01-02）：[arXiv:2610.21180v4 作者元数据](https://arxiv.org/abs/2610.21180v4)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

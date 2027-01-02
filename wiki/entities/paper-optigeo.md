@@ -8,7 +8,7 @@ tags:
   - navigation
   - hku
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.29881"
 code: https://github.com/mx-liu6/OptiGeo
 related:
@@ -25,11 +25,24 @@ sources:
   - ../../sources/repos/mx-liu6-optigeo.md
 summary: "OptiGeo（arXiv:2608.29881，HKU 等）：bias-aware 训练修复透明/反光/镜面场景的 sensor-induced supervision bias；30M 参数超 300M 单目与十亿级多视角基线；mx-liu6/OptiGeo 与 HF 权重已开源。"
 original: ../../sources/papers/health-next500-457-optigeo.md
+authors:
+  - "Muxin Liu"
+  - "Tianbo Liu"
+  - "Jing Xia"
+  - "Xiaoyang Lyu"
+  - "Xiaoshan Wu"
+  - "Bo Wang"
+  - "Peng Dai"
+  - "Zhongrui Wang"
+  - "Shaoshuai Shi"
+  - "Xiaojuan Qi"
 ---
 
 # OptiGeo：光学挑战场景的高效单目几何感知
 
 **OptiGeo**（*Efficient Monocular Geometry for Embodied Perception in Optically Challenging Scenes*，[arXiv:2608.29881](https://arxiv.org/abs/2608.29881)，[项目页](https://mx-liu6.github.io/OptiGeo-web/)，[代码](https://github.com/mx-liu6/OptiGeo)）将透明、反光、镜面场景中的深度失真重定义为 **sensor-induced supervision bias**，用 **bias-aware training**（clean-geometry teacher + residual-trimmed alignment）修复有偏监督，并以 **透明目标渲染** 作紧凑干净几何来源。
+
+> 署名核对（2027-01-02）：[arXiv:2608.29881v2 作者元数据](https://arxiv.org/abs/2608.29881v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

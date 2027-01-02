@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2609.09941"
 venue: "2026"
 summary: "HaWMPO post-trains OpenVLA-OFT inside a frozen video world model. A separate hallucination detector discounts rewards assigned to unreliable imagined action chunks before GRPO updates the policy. Table 1 reports 63.7% av"
@@ -18,11 +18,19 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 original: ../../sources/papers/rcl_awesome_wam_2609_09941_hawmpo-hallucination-aware-world-model-b.md
+authors:
+  - "Zengjue Chen"
+  - "Peidong Liu"
+  - "Jiawei Li"
+  - "Qi Wang"
+institutions: [jilin-university]
 ---
 
 # HaWMPO
 
 **HaWMPO: Hallucination-Aware World Model-based Policy Optimization for Generalist Robot Policy** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 380/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2609.09941v1 作者元数据](https://arxiv.org/abs/2609.09941v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.09941v1) 中明确匹配的已注册机构：Jilin University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

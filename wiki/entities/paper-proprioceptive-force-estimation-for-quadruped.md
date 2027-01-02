@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, locomotion, tsinghua]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2609.34222"
 related:
   - ../tasks/locomotion.md
@@ -13,11 +13,18 @@ original:
 sources:
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "从本体历史联合估计三轴外力、速度和latent环境信息，同一估计结果用于负载补偿和牵引导 航"
+authors:
+  - "Run Wang"
+  - "Xu Yang"
+  - "Alapati Tuerxun"
+  - "Yilin Mo"
 ---
 
 # 面向四足运动与人机交互的本体力估计
 
 **Proprioceptive Force Estimation for Quadruped Locomotion and Human-Robot Interaction**（[arXiv:2609.34222](https://arxiv.org/abs/2609.34222)）聚焦一个机器人学习/控制缺口：负载力需要被策略补偿，而牵引力又可作为人类给机器人的运动指令。文章列出的机构：清华大学。
+
+> 署名核对（2027-01-02）：[arXiv:2609.34222v1 作者元数据](https://arxiv.org/abs/2609.34222v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

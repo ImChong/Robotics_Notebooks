@@ -3,7 +3,7 @@ type: entity
 project_id: strata-self-maintaining-experience-graphs
 tags: [paper, llm-agents, agent-memory, self-evolving, experience-graph]
 status: complete
-updated: 2026-11-20
+updated: 2027-01-02
 arxiv: "2610.19386"
 original:
   - ../../sources/papers/strata-experience-graphs-2610-19386.md
@@ -14,11 +14,19 @@ related:
 sources:
   - ../../sources/papers/strata-experience-graphs-2610-19386.md
 summary: "STRATA 将代理经验组织为原子技能、任务工作流和跨任务元框架三层，通过对比边避免相反操作间的负迁移，并用反思、社区归纳及保护桥节点的遗忘机制维护长期记忆。"
+authors:
+  - "Guanhua Zhu"
+  - "Hanwen Li"
+  - "Zhi Wei"
+  - "Mengnan Du"
+  - "Chenxi Yuan"
 ---
 
 # STRATA：面向自进化 Agent 的自维护结构化经验图
 
 [论文原文](https://arxiv.org/html/2610.19386v1)（arXiv:2610.19386v1，2026-10-14；Guanhua Zhu、Hanwen Li、Zhi Wei、Mengnan Du、Chenxi Yuan）提出 STRATA，研究的是**测试时外部经验记忆**，不是模型权重训练，也不是其他同名 Strata 工具。
+
+> 署名核对（2027-01-02）：[arXiv:2610.19386v1 作者元数据](https://arxiv.org/abs/2610.19386v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

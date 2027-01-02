@@ -4,7 +4,7 @@ tags: [paper, humanoid-paper-notebooks, paper-notebook, motion-imitation, evalua
 status: complete
 original:
   - ../../sources/papers/humanoid_pnb_benchmarking-humanoid-imitation-learning-with-mo.md
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2512.07248"
 related:
   - ../overview/paper-notebook-category-11-simulation-benchmark.md
@@ -17,11 +17,22 @@ related:
 sources:
   - ../../sources/papers/humanoid_pnb_benchmarking-humanoid-imitation-learning-with-mo.md
 summary: "现有人形模仿学习的指标（如关节位置误差 MPJPE）只衡量「策略学得多像」，却没法告诉你「这段动作本身有多难」——本文用刚体动力学给出一个与策略无关的 Motion Difficulty Score (MDS)：对参考姿态做小扰动后看产生的力矩变化空间，从体积 / 方差 / 时间变化率三个维度算难度；再用 MDS 把 AMASS 重新切成难度分层的 MD-AMASS，并配套两个新指标 MID（最大可模仿难度） 与 DSJE（按难度分层的关节误差）——首次把「比 SOTA」变成「在每个难度档分别比 SOTA」。"
+authors:
+  - "Zhaorui Meng"
+  - "Lu Yin"
+  - "Xinrui Chen"
+  - "Chengxu Zuo"
+  - "Anjun Chen"
+  - "Shihui Guo"
+  - "Yipeng Qin"
+institutions: [xmu]
 ---
 
 # Benchmarking Humanoid Imitation Learning with Motion Difficulty
 
 **Benchmarking Humanoid Imitation Learning with Motion Difficulty** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：11_Simulation_Benchmark）。本页依据论文 **arXiv v2 全文**（PDF 页眉为 2026-06-08 版，题为 *Distinguishing Imitation Error from Intrinsic Motion Learning Difficulty*，ICML 2026 PMLR 306）撰写。v1 与深读笔记使用的名字是 **MDS**（Motion Difficulty Score），v2 改称 **TVS**（Torque Variation Score）；两者在本页指同一个与策略无关的难度分数，正文以 TVS 为主、必要处括注 MDS。
+
+> 署名核对（2027-01-02）：[arXiv:2512.07248v2 作者元数据](https://arxiv.org/abs/2512.07248v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2512.07248v2) 中明确匹配的已注册机构：Xiamen University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2508.14441"
 venue: "arXiv 2025"
 summary: "Flow Before Imitation (FBI) framework dynamically fuses tactile interactions with visual observations through motion dynamics; transformer-based interaction module with one-step diffusion policy for real-time execution."
@@ -21,11 +21,22 @@ sources:
   - ../../sources/sites/sa-2508-14441-fbi-learning-dexterous-in-hand-manipulation-with-project.md
 original:
   - ../../sources/papers/sa-2508-14441-fbi-learning-dexterous-in-hand-manipulation-with_arxiv_2508_14441.md
+authors:
+  - "Yijin Chen"
+  - "Wenqiang Xu"
+  - "Zhenjun Yu"
+  - "Tutian Tang"
+  - "Yutong Li"
+  - "Siqiong Yao"
+  - "Cewu Lu"
+institutions: [sjtu]
 ---
 
 # FBI
 
 **FBI: Learning Dexterous In-hand Manipulation with Dynamic Visuotactile Shortcut Policy** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 021/065** 篇，分组 **51 Imitation Learning with Tactile Feedback**。
+
+> 署名核对（2027-01-02）：[arXiv:2508.14441v1 作者元数据](https://arxiv.org/abs/2508.14441v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2508.14441v1) 中明确匹配的已注册机构：Shanghai Jiao Tong University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

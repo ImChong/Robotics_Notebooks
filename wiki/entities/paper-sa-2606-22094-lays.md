@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, localization, seoul-national-university]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2606.22094"
 venue: "ECCV 2026 Oral"
 summary: "在约 20 m 位置不确定下，用地面列与卫星径向线对齐的 3D 投票实现亚度级跨视角航向估计。"
@@ -15,11 +15,19 @@ original: ../../sources/papers/lays_cross_view_yaw_arxiv_2606_22094.md
 sources:
   - ../../sources/papers/lays_cross_view_yaw_arxiv_2606_22094.md
   - ../../sources/sites/lays-project.md
+authors:
+  - "Taeho Kang"
+  - "Nairan Zhang"
+  - "Yelin Kim"
+  - "Yujiao Shi"
+  - "Youngki Lee"
 ---
 
 # LAYS：Cross-View Yaw Estimation in Location Uncertainty with Line-Aligning Yaw Scoring
 
 **LAYS**（*Cross-View Yaw Estimation in Location Uncertainty with Line-Aligning Yaw Scoring*；[arXiv:2606.22094](https://arxiv.org/abs/2606.22094)，[项目页](https://tho-kn.github.io/projects/LAYS/)）由 **首尔大学（Seoul National University）等** 提出（ECCV 2026 Oral）。
+
+> 署名核对（2027-01-02）：[arXiv:2606.22094v2 作者元数据](https://arxiv.org/abs/2606.22094v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

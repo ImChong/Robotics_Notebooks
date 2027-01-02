@@ -6,7 +6,7 @@ project: https://guanjunwu.github.io/4dgs/
 code: https://github.com/hustvl/4DGaussians
 tags: [3dgs, dynamic-reconstruction, nerf, neural-rendering, world-model, scene-reconstruction]
 status: complete
-updated: 2026-11-08
+updated: 2027-01-02
 related:
   - ./paper-featdepth.md
   - ./paper-lvi-sam.md
@@ -17,9 +17,22 @@ original:
   - ../../sources/papers/vision3d_4d_gaussians_20261108.md
   - ../../sources/repos/vision3d_4d_gaussians_20261108.md
 summary: "Wu 等 CVPR 2024 4D Gaussian Splatting 由 canonical 3D Gaussians、HexPlane 时空特征编码和多头变形 MLP 实现动态场景新视角渲染；单张 RTX 3090 的合成场景 800×800 实验为 82 FPS、PSNR 34.05。"
+authors:
+  - "Guanjun Wu"
+  - "Taoran Yi"
+  - "Jiemin Fang"
+  - "Lingxi Xie"
+  - "Xiaopeng Zhang"
+  - "Wei Wei"
+  - "Wenyu Liu"
+  - "Qi Tian"
+  - "Xinggang Wang"
+institutions: [hust, huawei]
 ---
 
 # 4D Gaussian Splatting：面向动态场景实时渲染的时空高斯变形
+
+> 署名核对（2027-01-02）：[arXiv:2310.08528v3 作者元数据](https://arxiv.org/abs/2310.08528v3)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2310.08528v3) 中明确匹配的已注册机构：Huazhong University of Science and Technology、Huawei。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

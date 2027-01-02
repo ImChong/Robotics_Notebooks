@@ -3,7 +3,7 @@ type: entity
 project_id: roboimagine
 tags: [paper, world-model, rl, manipulation]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.07850"
 code: "https://github.com/Alexander-wu/RoboImagine"
 summary: "RoboImagine（arXiv:2611.07850）：对自回归机器人世界模型做后训练，用分组多样化束搜索生成候选未来，以冻结多模态评判器的成对语义偏好加像素 / 感知一致性构造组相对优势；RT-1 上相对继续 SFT 提高 1.26 dB PSNR，但训练开销约 27 倍，且仅验证离线视频预测。"
@@ -20,11 +20,24 @@ related:
   - ./paper-rt-1.md
   - ./robocasa.md
 title: RoboImagine
+authors:
+  - "Hao Wu"
+  - "Yuqi Li"
+  - "Yizhou Zhao"
+  - "Kun Wang"
+  - "Xiao Luo"
+  - "Yu Cheng"
+  - "Bo An"
+  - "Yingli Tian"
+  - "Laszlo A. Jeni"
+  - "Ming-Hsuan Yang"
 ---
 
 # RoboImagine（arXiv:2611.07850）
 
 **RoboImagine**（*Learning Robotic World Models with Semantic and Visual Feedback*，[arXiv:2611.07850](https://arxiv.org/abs/2611.07850)，v1，2026-11-05）来自 CMU、纽约城市学院、NTU、UW-Madison、UC Merced（首页脚注）。通讯作者 Ming-Hsuan Yang。
+
+> 署名核对（2027-01-02）：[arXiv:2611.07850v2 作者元数据](https://arxiv.org/abs/2611.07850v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 
