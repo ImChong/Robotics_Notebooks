@@ -29,6 +29,7 @@ authors:
   - "Jiafei Duan"
   - "Ali Farhadi"
   - "Ranjay Krishna"
+institutions: [uw, ai2, nus]
 ---
 
 # MolmoSpaces-CommonSense（arXiv:2610.41377）
@@ -36,6 +37,8 @@ authors:
 **MolmoSpaces-CommonSense**（*MolmoSpaces-CommonSense: Evaluating Commonsense in Robotic Manipulation Policies*，[arXiv:2610.41377](https://arxiv.org/abs/2610.41377)，[代码](https://github.com/allenai/molmospaces)）来自 [具身智能小站 2026-11-03 盘点](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)，属「评测、数据与基准」组。
 
 > 署名核对（2027-01-02）：[arXiv:2610.41377v1 作者元数据](https://arxiv.org/abs/2610.41377v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
+
+> 机构署名复核（2027-01-02）：[arXiv:2610.41377v1 同版本原文署名区](https://arxiv.org/html/2610.41377v1)，核对论文标题；明确匹配的已注册机构：University of Washington、Allen Institute for AI、National University of Singapore。仅归一正式署名，不从邮箱、经费、产品名推断；未核定其他机构与逐作者关系。
 
 ## 一句话定义
 

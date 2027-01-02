@@ -6,8 +6,9 @@ project: https://xwzhang221.github.io/RUHL/
 code: https://github.com/xwzhang221/RUHL
 repository_owner: xwzhang221
 tags: [heuristic-learning, code-as-policy, coding-agent, manipulation, bimanual, robodojo, open-source, hunan]
+authors: ["Xingwu Zhang"]
 status: complete
-updated: 2026-12-31
+updated: 2027-01-02
 original:
   - ../../sources/sites/ruhl-project.md
   - ../../sources/repos/ruhl.md
@@ -28,6 +29,8 @@ summary: "RUHL（湖南大学 Xingwu Zhang，2026-12-30）受 Heuristic Learning
 
 # RUHL
 **机器人操作启发式学习（Robot-Use Heuristic Learning）**
+
+> 署名复核（2027-01-02）：[项目原始发布页](https://xwzhang221.github.io/RUHL/)及[既有原文归档](../../sources/sites/ruhl-project.md)署名 Xingwu Zhang；独立项目不因多个原文归档缺少论文编号而遗漏公开具名作者。
 
 ## 一句话定义
 

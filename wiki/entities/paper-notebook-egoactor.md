@@ -20,6 +20,7 @@ authors:
   - "Ziyi Bai"
   - "Xinlong Wang"
   - "Börje F. Karlsson"
+institutions: [baai]
 ---
 
 # EgoActor
@@ -27,6 +28,8 @@ authors:
 **EgoActor: Grounding Task Planning into Spatial-aware Egocentric Actions for Humanoid Robots via Visual-Language Models**（arXiv:2602.04515，北京智源人工智能研究院 BAAI）收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：08_Navigation）。论文提出 **EgoActing** 任务与 **EgoActor** 模型：以 Qwen3-VL 为底座，用 LoRA 微调成一个能直接输出人形机器人低层动作文本的 VLM。
 
 > 署名核对（2027-01-02）：[arXiv:2602.04515v1 作者元数据](https://arxiv.org/abs/2602.04515v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
+
+> 机构署名复核（2027-01-02）：[arXiv:2602.04515v1 同版本原文署名区](https://arxiv.org/html/2602.04515v1)，核对论文标题；明确匹配的已注册机构：Beijing Academy of Artificial Intelligence。仅归一正式署名，不从邮箱、经费、产品名推断；未核定其他机构与逐作者关系。
 
 ## 一句话定义
 

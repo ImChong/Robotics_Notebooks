@@ -19,6 +19,7 @@ authors:
   - "Yaochu Jin"
   - "Hanze Hu"
   - "Wei Chen"
+institutions: [zju, westlake]
 ---
 
 # Biomechanical Comparisons Reveal Divergence of Human and Humanoid Gaits
@@ -26,6 +27,8 @@ authors:
 **Biomechanical Comparisons Reveal Divergence of Human and Humanoid Gaits** 是 Luying Feng、Yaochu Jin、Hanze Hu、Wei Chen 的 arXiv 论文（2602.21666v1，2026-02-25），收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：05_Locomotion）。本页基于 arXiv PDF 全文（正文 §I–V、参考文献与附录 A–B）整理；深读笔记页未作为依据核对。
 
 > 署名核对（2027-01-02）：[arXiv:2602.21666v1 作者元数据](https://arxiv.org/abs/2602.21666v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
+
+> 机构署名复核（2027-01-02）：[arXiv:2602.21666v1 同版本原文署名区](https://arxiv.org/html/2602.21666v1)，核对论文标题；明确匹配的已注册机构：Zhejiang University、Westlake University。仅归一正式署名，不从邮箱、经费、产品名推断；未核定其他机构与逐作者关系。
 
 ## 一句话定义
 

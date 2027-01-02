@@ -33,6 +33,7 @@ authors:
   - "Lingyun Xu"
   - "Yifeng Pan"
   - "Dongbin Zhao"
+institutions: [casia, ucas]
 ---
 
 # DreamerAD
@@ -40,6 +41,8 @@ authors:
 **DreamerAD: Efficient Reinforcement Learning via Latent World Model for Autonomous Driving** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 316/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
 
 > 署名核对（2027-01-02）：[arXiv:2603.24587v2 作者元数据](https://arxiv.org/abs/2603.24587v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
+
+> 机构署名复核（2027-01-02）：[arXiv:2603.24587v2 同版本原文署名区](https://arxiv.org/html/2603.24587v2)，核对论文标题；明确匹配的已注册机构：Institute of Automation, CAS、UCAS。仅归一正式署名，不从邮箱、经费、产品名推断；未核定其他机构与逐作者关系。
 
 ## 一句话定义
 

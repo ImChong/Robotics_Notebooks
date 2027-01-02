@@ -21,11 +21,14 @@ authors:
   - "Mehrdad Momeni Zadeh"
   - "Mohammed Elmahgiubi"
   - "Amir Rasouli"
+institutions: [huawei, utoronto, sfu]
 ---
 
 # MOSAIC: Modular Obstacle and Spatial-Aware Framework for Manipulation In Cluttered Scenes｜MOSAIC：杂乱场景目标、落点与避障空间建模
 
 > 署名核对（2027-01-02）：[arXiv:2611.15937v1 作者元数据](https://arxiv.org/abs/2611.15937v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
+
+> 机构署名复核（2027-01-02）：[arXiv:2611.15937v1 同版本原文署名区](https://arxiv.org/html/2611.15937v1)，核对论文标题；明确匹配的已注册机构：Huawei、University of Toronto、Simon Fraser University。仅归一正式署名，不从邮箱、经费、产品名推断；未核定其他机构与逐作者关系。
 
 ## 一句话定义
 

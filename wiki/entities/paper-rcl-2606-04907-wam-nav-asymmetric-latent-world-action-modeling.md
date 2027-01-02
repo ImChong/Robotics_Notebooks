@@ -30,6 +30,7 @@ authors:
   - "Zheng Zhu"
   - "Jing Liu"
   - "Nianfeng Liu"
+institutions: [nju, casia, ucas, fiveages, nudt, gigaai, tsinghua]
 ---
 
 # WAM-Nav
@@ -37,6 +38,8 @@ authors:
 **WAM-Nav: Asymmetric Latent World-Action Modeling for Unified Visual Navigation** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 532/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
 
 > 署名核对（2027-01-02）：[arXiv:2606.04907v2 作者元数据](https://arxiv.org/abs/2606.04907v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
+
+> 机构署名复核（2027-01-02）：[arXiv:2606.04907v2 同版本原文署名区](https://arxiv.org/html/2606.04907v2)，核对论文标题；明确匹配的已注册机构：Nanjing University、Institute of Automation, Chinese Academy of Sciences、University of Chinese Academy of Sciences、FiveAges、National University of Defense Technology、GigaAI、Tsinghua University。仅归一正式署名，不从邮箱、经费、产品名推断；未核定其他机构与逐作者关系。
 
 ## 一句话定义
 
