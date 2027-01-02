@@ -4840,6 +4840,10 @@
     "illinois-tech": {
       "label": "伊利诺伊理工学院（Illinois Institute of Technology）",
       "aliases": ["illinois-tech"]
+    },
+    "cityu-dongguan": {
+      "label": "香港城市大学（东莞）（City University of Hong Kong (Dongguan)）",
+      "aliases": ["cityu-dongguan", "cityudg"]
     }
   }
 }
