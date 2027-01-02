@@ -9,6 +9,7 @@ sources:
 original:
   - ../../sources/papers/robocasa_scene_generation_reading_arxiv_2406_02523.md
 related:
+  - ../entities/splatgen.md
   - ../entities/paper-sceneanything.md
   - ../entities/project-nobody-webgpu.md
   - ../entities/mora-world.md
@@ -131,3 +132,5 @@ flowchart LR
 ## 用执行筛查生成的仿真任务
 
 [PhysHow](../entities/paper-physhow.md) 要求机器人静止时不能判成功、闭环专家能完成任务，再用通过筛查的环境评测机器人智能体。应分开报告 500 个生成环境、正式留出评测设置和小样本实机迁移，避免把可解性当通用能力。
+
+- [SplatGen](../entities/splatgen.md)：把已有 Blender 场景转成可编辑高斯外观；重光照及查看器碰撞不替代机器人接触物性验证。
