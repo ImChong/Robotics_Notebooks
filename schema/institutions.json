@@ -4840,6 +4840,14 @@
     "illinois-tech": {
       "label": "伊利诺伊理工学院（Illinois Institute of Technology）",
       "aliases": ["illinois-tech"]
+    },
+    "yanshan-university": {
+      "label": "燕山大学（Yanshan University）",
+      "aliases": ["yanshan-university", "ysu"]
+    },
+    "university-of-queensland": {
+      "label": "昆士兰大学（University of Queensland）",
+      "aliases": ["university-of-queensland", "uq"]
     }
   }
 }
