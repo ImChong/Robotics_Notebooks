@@ -15,6 +15,7 @@ venue: "CVPR 2025"
 arxiv: "2411.15139"
 code: https://github.com/hustvl/DiffusionDrive
 related:
+  - ./paper-diver.md
   - ../overview/e2e-autonomous-driving-top10-algorithms.md
   - ../overview/autonomous-driving-core-algorithms-series.md
   - ../methods/generative-world-models.md
@@ -230,3 +231,5 @@ sequenceDiagram
 ```
 
 本次核验是静态分析，不声称在GPU上执行。详见[论文核对](../../sources/papers/ad_top10_2026_diffusiondrive.md)和[代码入口](../../sources/repos/ad_top10_2026_diffusiondrive.md)。
+
+- [DIVER](./paper-diver.md)：条件扩散、多参考轨迹与强化优化，比较多样性和选择结果；公开代码与论文 GRPO 存在差异。

@@ -5,8 +5,9 @@ status: complete
 original:
   - ../../sources/papers/diffusion_policy_reading_arxiv_2303_04137.md
 summary: "Diffusion Policy 用多步去噪生成动作序列，擅长处理多模态和长时序的机器人操作行为。"
-updated: 2026-12-26
+updated: 2027-01-02
 related:
+  - ../entities/paper-diver.md
   - ../entities/paper-score-smoothing-diffusion-generalization.md
   - ../entities/paper-flow-grpo.md
   - ../overview/ai-architecture-map.md
@@ -249,3 +250,5 @@ Diffusion Policy 通常预测一段动作序列（Action Chunk），而不是单
 ## 一句话记忆
 
 > Diffusion Policy 把扩散生成模型引入模仿学习，天然解决了 BC 无法表达多模态动作分布的问题，是当前操作类任务中最强的 IL 方法之一。
+
+- [DIVER](../entities/paper-diver.md)：条件扩散、多参考轨迹与强化优化，比较多样性和选择结果；公开代码与论文 GRPO 存在差异。
