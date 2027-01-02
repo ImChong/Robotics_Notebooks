@@ -21,3 +21,5 @@
 | Vittorio Pastore | Foundation 技术人员，负责全身控制。[作者主页](https://www.vittoriopastore.com/) |
 | Alessandro Roncone | 科罗拉多大学博尔德分校副教授。[校方主页](https://www.colorado.edu/cs/alessandro-roncone) |
 | Mac Schwager | 斯坦福大学副教授。[校方主页](https://aa.stanford.edu/people/mac-schwager-0) |
+
+- **2027-01-02 原文复核：** v1 15页、式(1–10)、正文I–VI与附录A–D。附录D的179维九段动作辨识按512留出分为256温度拟合与256检验，80%后验区间覆盖71–76%（跨动作温度5.97）。无信息时σ上限1/√12≈0.289并非误差上限；85难辨识参数组关节摩擦/armature/连杆质量仍差于中点，5→20s窗不能解决模型偏差，模型只捕捉20–30%这些参数响应幅值。NumPy示例 H=[[100,90],[90,100]], κ=1 时完整Laplace边际σ=.158753，diag=.094491；H交叉100时秩亏且完整σ=.209822，说明对角近似低估。示例为独立数学演算并非论文实测。
