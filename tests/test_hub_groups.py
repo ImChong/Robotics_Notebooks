@@ -128,3 +128,38 @@ def test_only_ten_groups_on_home_and_ties_are_stable() -> None:
     assert len(by_nodes) == 10
     assert by_nodes[0] == {"id": "other name", "label": "Other Name", "degree": 2, "size": 2}
     assert by_nodes[1:] == graph._top_groups(groups)[:9]
+
+
+def test_ai_surname_is_not_organization(tmp_path: Path) -> None:
+    page = tmp_path / "wiki/entities/paper-roz.md"
+    root = tmp_path / "sources"
+    (root / "papers").mkdir(parents=True)
+    (root / "papers/roz.md").write_text(
+        "- **作者：** Hongfeng Ai（独立研究者）、Bo Ai、Ai Wei、"
+        "Physical AI、Generalist AI、Open Ai、Squirrel Ai Learning、AI Team\n",
+        encoding="utf-8",
+    )
+    meta = {"original": "../../sources/papers/roz.md"}
+    expected = ["Hongfeng Ai", "Bo Ai", "Ai Wei"]
+    assert node_authors(page, "", meta, root) == expected
+    assert node_authors(
+        page,
+        "",
+        {
+            **meta,
+            "authors": [
+                *expected,
+                "Physical AI",
+                "Generalist AI",
+                "Open Ai",
+                "Squirrel Ai Learning",
+                "AI Team",
+                "ai research",
+                "Ai",
+            ],
+        },
+        root,
+    ) == expected
+    # Use real production grouping and assert the sourced name reaches the leaderboard.
+    nodes = [{"id": "roz", "_authors": [expected[0]]}]
+    assert graph._group_hubs(nodes, {"roz": 3}, "_authors")[0]["label"] == "Hongfeng Ai"
