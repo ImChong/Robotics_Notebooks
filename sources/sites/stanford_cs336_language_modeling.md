@@ -25,3 +25,13 @@
 - [Stanford CS336 官方站](https://cs336.stanford.edu/)
 - [stanford-cs336/lectures](https://github.com/stanford-cs336/lectures)
 - [CS336 讲义仓库归档](../repos/stanford_cs336_lectures.md)
+
+## 2027-01-02 官方入口更新
+
+- [2026 官方课程视频合集](https://www.youtube.com/watch?v=JuoVZkPBiKk&list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV)
+- [Stanford CS336 GitHub 组织](https://github.com/stanford-cs336)
+- [课程逐讲与五项作业索引](../courses/stanford_cs336_language_modeling.md)
+- **核对范围：** 完整主页、日程、作业及其直接链接；未逐集观看视频或逐讲研读课件。
+- **通读：** 已完成
+
+课表编号 1–19，17 个正式课件入口；两场客座讲座未在课表单独列课件。官网 A5 可选补充手册旧链接失效，仓库 README 指向 2026 版。

@@ -28,3 +28,7 @@
 - 实体页：[`wiki/entities/painode-069-cs336robotlearningstanford.md`](../../wiki/entities/painode-069-cs336robotlearningstanford.md)
 - 列表实体：[natnew](../../wiki/entities/awesome-physical-ai-natnew.md) · [aichr](../../wiki/entities/awesome-physical-ai-aichr.md)
 - 技术地图：[`wiki/overview/awesome-physical-ai-technology-map.md`](../../wiki/overview/awesome-physical-ai-technology-map.md)
+
+## 2027-01-02 官方身份订正
+
+以上为历史策展摘录，非官方课程定义。官方 CS336 实为 Language Modeling from Scratch，详见 [课程归档](../courses/stanford_cs336_language_modeling.md)。
