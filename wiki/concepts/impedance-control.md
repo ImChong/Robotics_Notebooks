@@ -2,7 +2,7 @@
 type: concept
 tags: [control, manipulation, impedance-control, force-control, contact-rich, whole-body-control]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 summary: "Impedance Control 通过把末端行为写成质量-弹簧-阻尼关系，让机器人在接触任务中既能跟踪目标又能保持柔顺。"
 original:
   - ../../sources/papers/mayr_cartesian_impedance_reading_arxiv_2212_11215_imp1.md
@@ -12,6 +12,7 @@ sources:
   - ../../sources/papers/contact_planning.md
   - ../../sources/papers/rigid_soft_hybrid_link_humanoid_arxiv_2610_15073.md
 related:
+  - ../entities/paper-bioinspired-leg-electrical-impedance.md
   - ../comparisons/robot-control-eight-paradigms-taxonomy.md
   - ../overview/robot-control-paradigm-hybrid-position-force.md
   - ../methods/admittance-control.md
@@ -158,6 +159,8 @@ $$ \tau_c = J^T(-K\Delta\xi - D J\dot q) + (I - J^T (J^T)^\dagger)\tau_0 + J^T F
 - [GentleHumanoid（方法页）](../entities/paper-gentlehumanoid.md) — RL motion tracking 中嵌入虚拟弹簧–阻尼参考动力学与力阈值
 
 ## 关联页面
+
+- [电调机械阻抗仿生腿](../entities/paper-bioinspired-leg-electrical-impedance.md) — 物理机电耦合调制与电磁伺服软件虚拟阻抗的对照。
 - [MIT 模式模拟 CSP 的前馈优先整定](../methods/mit-mode-csp-emulation-tuning.md)
 
 - [八大机器人控制体系分类](../comparisons/robot-control-eight-paradigms-taxonomy.md)

@@ -98,6 +98,7 @@ flowchart LR
 - [动力学仿真驱动的人形下肢衍生式设计](../wiki/entities/paper-humanoid-leg-generative-design-dynamics.md) — 电液混合 5-DoF + EHA/电机分工的布置实例
 - [刚-软混合链路人形](../wiki/entities/paper-rigid-soft-hybrid-link-humanoid.md) — 东京大学的刚-软混合人形研究：以 PCS 描述柔性腿部构件，结合逆运动学与主动柔顺优化；跳跃/行走为仿真验证，实验验证限于单、双支撑站立平衡。
 - [Agility Robotics（ATRIAS→Cassie→Digit 5 机械布局演化）](../wiki/entities/agility-robotics.md) — 从叶簧被动动力学（Digit 3）到刚性连杆（Digit 4）再到摆线传动 + `Heel→Ankle→Knee` 分级冲击柔顺与协作安全质量代价（Digit 5 `129 kg` / `23 kg` 负载）的一线商业整机取舍
+- [电调机械阻抗仿生腿](../wiki/entities/paper-bioinspired-leg-electrical-impedance.md) — 软静电执行器的快速局部阻抗调制，导轨落地台架而非完整整机；结果与电磁伺服软件阻抗区分。
 - [Actuator 102 · 02：旋转-直线分离架构](../wiki/overview/humanoid-actuator-102-split-architecture.md)
 - [Qmini（Unitree 11-DoF 3D 打印双足研究平台）](../wiki/entities/qmini.md) — 基于 11 个 Unitree 8010 电机的模块化 3D 打印开源双足平台（`unitreerobotics/Qmini` 硬件资料 + `vsislab/RoboTamer4Qmini` Isaac Gym RL 训练与真机控制链）
 - [人形膝/腿主承力链为何通常避开谐波减速器](../wiki/concepts/humanoid-knee-harmonic-drive-limits.md) — 膝/踝主承力关节优先解决冲击载荷谱、柔轮疲劳寿命、动态刚度与远端惯量，PRS 直线 / 摆线 RV / 低减速比 QDD 三条常见替代路线对照
