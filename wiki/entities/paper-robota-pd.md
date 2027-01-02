@@ -5,7 +5,9 @@ arxiv: "2612.46308"
 project: https://robota-ai.github.io/robota-pd/
 tags: [paper, robot-use-agent, agentic-robotics, reinforcement-learning, privileged-distillation, nvidia]
 status: complete
-updated: 2026-12-31
+updated: 2027-01-02
+authors: [Peiran Wu, Yunze Liu, Jing Wang, Haonan Ge, Yuchao Gu, Jin Cao, Yunong Liu, Zhuoyang Zhang, Wenkun He, Yecheng Wu, Dantong Niu, Zhen Dong, Yuke Zhu, Linxi Fan, Song Han, Han Cai]
+institutions: [nvidia]
 summary: "Robota-PD 以同初态的冻结特权教师与学生双分支纯 RL rollout，通过对象轨迹奖励与超教师优势提升实现 Fast 短推理和 Lite 高效训练。"
 original: ../../sources/papers/robota_pd_arxiv_2612_46308.md
 sources:
@@ -89,13 +91,15 @@ flowchart TD
 
 | 作者报告 | 基线 → Robota-PD |
 |---|---|
-| Fast LIBERO 4-suite（2000 episodes） | 低 effort PEAR 13.3% → 46.3%，每轮 923 → 367 思考 token |
-| Fast zero-shot RoboDojo（328 episodes） | 17.7% → 29.3%，每轮 1120 → 420 tokens；双臂仿真 |
+| Fast LIBERO 4-suite（2000 episodes） | 低 effort PEAR 13.3% → 46.3%，每轮 923 → 367 思考 token（剩余39.76%，**减少60.24%**，2.51×） |
+| Fast zero-shot RoboDojo（328 episodes） | 17.7% → 29.3%，每轮 1120 → 420 tokens（减少62.5%）；双臂仿真 |
 | Lite 三套 LIBERO（1500 episodes） | PEAR 同数据官方 checkpoint 73.6% / 13k+，Lite 72.7% / 4.7k；同算力复现的 PEAR 33.9% |
 | Lite 四套 LIBERO（2000 episodes） | PEAR 74.4% / 20k+，Lite 71.3% / 6k+ |
 | Lite Plus / Pro | 62.2 / 62.1% → 61.3 / 61.7%（扰动 10029 / 7999 episodes） |
 | BOP YCB-Video 真实 500 图像对 | parsed-only 3D MAE 3.30→2.85 cm，MaskBoth 85.8→86.1%；非真实操作成功率 |
-| 文本 / 多模态基准 | Base 87.2 / 77.2%，Lite 89.0 / 77.0% |
+| 文本 / 多模态基准 | Base 87.2 / 77.2%，PEAR 87.3 / 76.8%，Lite 89.0 / 77.0%（较 PEAR +1.7/+0.2pp，较 Base +1.8/−0.2pp） |
+
+**2027-01-02 复核：** arXiv 仍为 v1（19页），官网与官方仓库主分支 `ad2f097f` 一致，官方 PD 训练脚本仍待发布。16位署名已填入元数据，两位共同一作 Peiran Wu / Yunze Liu，通讯 Han Cai。独立重算三/四套与通用能力的6项表格均值；不把约数 GPU-hours 当精确倍率、也不把 Fast 已有模型的增量推理压缩成本当从零训练费用。四套 Lite 较 PEAR 低3.1pp，三套低0.9pp。
 
 Lite 的 PEAR 比较同时改变 harness、奖励、教师及训练策略，不能把成本收益全归因于一项技术；直接给 black-box PEAR 套新 harness，三套成功率由 81.4% 降至 21.3%。Plus 噪声 46.0% 低于 PEAR 60.0%，而初始位姿扰动 61.7% 高于 37.9%。
 
