@@ -112,6 +112,8 @@ flowchart LR
 提交恢复成功率和误恢复率，分母均为全部注入回合。另报成功回合 `t1 − t0` 的中位数和 P95，无成功样本时留空。T3 再报全部注入回合的任务到达率。若两种方法放行一样快，检查[相似地图误匹配](../wiki/entities/lidar-localization-ros2.md)是否让其中一组更常走错走廊。
 
 ### 推荐读什么
+- [DMap](../wiki/entities/paper-dmap.md) — 在离线照片/视频上优化相机轨迹与深度，比对标定和 ATE 协议，不把离线耗时当控制环频率。
+
 
 - [AdaFF-SLAM](../wiki/entities/paper-adaff-slam.md)：稀疏定位、低频稠密映射与在线 LoRA 适配异步预算。
 
