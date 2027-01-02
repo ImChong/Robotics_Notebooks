@@ -15,6 +15,7 @@ updated: 2027-01-02
 arxiv: "2605.15964"
 code: https://github.com/EmbodiedCity/WorldVLN.code
 related:
+  - ./paper-aerialwam.md
   - ../tasks/vision-language-navigation.md
   - ../concepts/world-action-models.md
   - ../methods/vla.md
@@ -174,6 +175,8 @@ OpenVLA与WorldVLN采用不同原生学习率和训练预算；训练步数对�
 - **局限：** 航点/低层飞控接口、风扰与感知失效恢复、法规与安全层未在单篇论文中穷尽；当前代码仓已包含模型服务和训练入口，本次完成相关静态源码核对；尚未复现。
 
 ## 关联页面
+
+- [AerialWAM](./paper-aerialwam.md) — 语义对象搜索而非详细路线指令，单独核对主动终止。
 
 - [视觉–语言导航（VLN）](../tasks/vision-language-navigation.md) — 任务定义；本页补足 **空中/UAV** 子域
 - [World Action Models（WAM）](../concepts/world-action-models.md) — 联合预测–动作范式与 Cascaded/Joint 族谱
