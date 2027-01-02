@@ -186,6 +186,7 @@ flowchart LR
 - [AGenCode](../wiki/entities/paper-agencode.md) — 编程发生在开发阶段而非部署时，冻结低层程序后再做留出评估。
 - [Beating Neural Nets with Code](../wiki/entities/beating-neural-nets-with-code.md) — 独立 HL 实验：固定程序运行与开发期搜索/调参分离；Dex5-S 自由落笔复跑对照但无真机证明。
 - [CBWBT](../wiki/entities/cbwbt-heuristic-whole-body-tracking.md) — 代理在开发期生成并迭代经典模型控制，冻结后在线以 C 内核求解，不把 LLM 当实时电机控制器。
+- [What Heuristic Learning Leaves Behind](../wiki/entities/paper-heuristic-learning-leaves-behind.md) — 区分编程期沉淀、任务内探测与在线更新；计入试错预算并验证末帧交接。
 - [CaP-X：机器人编码智能体统一评测与改进框架](../wiki/entities/paper-agentic-2603-22435.md) — 继承 Code as Policies 思路，提供 CaP-Gym、三轴 CaP-Bench、CaP-Agent0 及可验证环境奖励强化学习 CaP-RL。
 - [Act-Observe-Rewrite（AOR）](../wiki/entities/paper-agentic-2603-04466.md) — 双时间尺度上下文学习：回合间利用关键帧图像与轨迹证据直接重写低层 Python 视觉与控制器代码。
 - [RHO：Repositories-as-Policies 编程智能体优化](../wiki/entities/paper-agentic-2606-16458.md) — 训练期围绕多文件策略仓库做演化搜索，部署期收敛为低开销或单轮零代码生成运行。
