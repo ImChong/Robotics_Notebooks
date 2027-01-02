@@ -109,6 +109,8 @@ flowchart LR
 
 ### 推荐读什么
 
+- [ReMeDi](../wiki/entities/paper-remedi.md) — 单图金属度条件融合两套 PBR 材质假设，适用于光学材质候选与新光照验证；不是几何、摩擦或质量辨识。
+
 - [R²](../wiki/entities/paper-r2-registration.md) — 共享坐标空间回归与 SVD 配准，为多视图点云几何对齐提供候选方法；独立核对相对位姿与重叠率。
 - [LatentSurflo](../wiki/entities/paper-latentsurflo.md) — 单/少视图生成式场景补全；以共享latent采样薄表面，遮挡补全不能当真实碰撞几何。
 - [Alchemy3D](../wiki/entities/paper-alchemy3d.md) — 编辑现有资产几何与 PBR 外观形成候选变体；不能用可视网格替代后续物性及碰撞检查。
