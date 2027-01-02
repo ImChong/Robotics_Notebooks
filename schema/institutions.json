@@ -1,6 +1,44 @@
 {
   "_doc": "研究机构注册表（单一事实源）。generate_link_graph.py 据此从每个 wiki 节点的 frontmatter tags 派生「所属机构」，页面也可用 frontmatter `institutions: [..]` 显式覆盖。aliases 为精确匹配的 tag token（小写），不做子串匹配以避免误命中。展示 label 统一为「中文（English）」格式（见 schema/naming.md § 研究机构命名）。新增机构在此追加即可，无需改前端。",
   "registry": {
+    "novaxbot": {
+      "label": "机器人研究机构（NovaXBot）",
+      "aliases": [
+        "novaxbot"
+      ]
+    },
+    "panasonic": {
+      "label": "松下（Panasonic）",
+      "aliases": [
+        "panasonic"
+      ]
+    },
+    "italai": {
+      "label": "人工智能研究机构（ItalAI）",
+      "aliases": [
+        "italai"
+      ]
+    },
+    "sorbonne": {
+      "label": "索邦大学（Sorbonne University）",
+      "aliases": [
+        "sorbonne",
+        "sorbonne-university"
+      ]
+    },
+    "valeo-ai": {
+      "label": "法雷奥人工智能研究团队（valeo.ai）",
+      "aliases": [
+        "valeo-ai",
+        "valeo.ai"
+      ]
+    },
+    "ens-paris-saclay": {
+      "label": "巴黎萨克雷高等师范学校（École Normale Supérieure Paris-Saclay）",
+      "aliases": [
+        "ens-paris-saclay"
+      ]
+    },
     "gamref": {
       "label": "游戏界面参考服务（GamRef）",
       "aliases": ["gamref"]

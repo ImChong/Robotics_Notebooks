@@ -1,9 +1,17 @@
 ---
+authors:
+  - "Qingzhou Lu"
+  - "Yao Feng"
+  - "Baiyu Shi"
+  - "Michael Piseno"
+  - "Zhenan Bao"
+  - "C. Karen Liu"
+institutions: [stanford]
 type: entity
 project_id: gentlehumanoid
 tags: [paper, humanoid, motion-tracking, loco-manip-contact-survey, compliance, impedance-control, contact-rich, ppo, teacher-student, sim2real, unitree-g1, mjlab, human-robot-interaction, rl, motion-control, body-system-stack, stanford]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2511.04679"
 venue: "arXiv 2025"
 code: https://github.com/Axellwppr/gentle-humanoid
@@ -46,6 +54,8 @@ original: ../../sources/papers/gentlehumanoid_upper_body_compliance.md
 # GentleHumanoid（上半身柔顺全身运动跟踪）
 
 **GentleHumanoid**（*Learning Upper-body Compliance for Contact-rich Human and Object Interaction*，Stanford 等，[arXiv:2511.04679](https://arxiv.org/abs/2511.04679)，[项目页](https://gentle-humanoid.axell.top/)）是在全身 motion tracking 中显式集成**上半身阻抗式柔顺**的代表工作：机器人仍跟踪全身参考动作，但肩-肘-腕链条会根据虚拟阻抗参考动力学和安全力阈值产生**可调、可部署**的力响应，而不是把外力一律当作扰动压掉。与 [SONIC](./nvidia-sonic.md) 等强调规模化刚性跟踪的路线对照，GentleHumanoid 把「跟踪成功率 vs 交互安全」写成同一套参考动力学里的驱动力 + 交互力 + 力阈值。
+
+> 署名核对：[arXiv:2511.04679v1 原文](https://arxiv.org/html/2511.04679v1)（2027-01-02）。机构：斯坦福大学（Stanford University）。原文首页署名 Stanford University；Unitree 是机器人平台，非论文机构。
 
 ## 一句话定义
 

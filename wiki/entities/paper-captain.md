@@ -1,4 +1,12 @@
 ---
+authors:
+  - "Yijia Fan"
+  - "Xilin He"
+  - "Yilei Jiang"
+  - "Dongming Wu"
+  - "Jiaxu Wang"
+  - "Xiangyu Yue"
+institutions: [cuhk, novaxbot]
 type: entity
 project_id: captain
 tags:
@@ -6,7 +14,7 @@ tags:
   - vla
   - policy-deployment
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.40799"
 project: https://waltstephen.github.io/captain/
 code: https://github.com/waltstephen/CaPtain
@@ -30,6 +38,8 @@ summary: "CaPtain（arXiv:2610.40799）：CaPtain 将监督微调与多轮强化
 # CaPtain（arXiv:2610.40799）
 
 **CaPtain**（*CaPtain: A Pipeline for Post-Training Code-as-Policy Robot Agents*，[arXiv:2610.40799](https://arxiv.org/abs/2610.40799)，[项目页](https://waltstephen.github.io/captain/)，[代码](https://github.com/waltstephen/CaPtain)）来自 [具身智能小站 2026-11-03 盘点](../../sources/blogs/wechat_embodied_station_49_papers_sacq_action_aware_quantization_2026-11-03.md)，属「策略学习与部署」组。
+
+> 署名核对：[arXiv:2610.40799v1 原文](https://arxiv.org/html/2610.40799v1)（2027-01-02）。机构：香港中文大学 MMLab、NovaXBot。原文首页两家单位共同署名；NovaXBot 按论文名登记，中文为描述性标签，未核定公司法定名称。
 
 ## 一句话定义
 

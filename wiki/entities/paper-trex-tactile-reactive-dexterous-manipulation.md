@@ -1,10 +1,46 @@
 ---
 
 
+authors:
+  - "Dantong Niu"
+  - "Zhuoyang Liu"
+  - "Zekai Wang"
+  - "Boning Shao"
+  - "Zhao-Heng Yin"
+  - "Anirudh Pai"
+  - "Yuvan Sharma"
+  - "Stefano Saravalle"
+  - "Ruijie Zheng"
+  - "Jing Wang"
+  - "Ryan Punamiya"
+  - "Mengda Xu"
+  - "Yuqi Xie"
+  - "Yunfan Jiang"
+  - "Letian Fu"
+  - "Konstantinos Kallidromitis"
+  - "Matteo Gioia"
+  - "Junyi Zhang"
+  - "Jiaxin Ge"
+  - "Haiwen Feng"
+  - "Fabio Galasso"
+  - "Wei Zhan"
+  - "David M. Chan"
+  - "Yutong Bai"
+  - "Roei Herzig"
+  - "Jiahui Lei"
+  - "Li Fei-Fei"
+  - "Ken Goldberg"
+  - "Jitendra Malik"
+  - "Pieter Abbeel"
+  - "Yuke Zhu"
+  - "Danfei Xu"
+  - "Jim(Linxi) Fan"
+  - "Trevor Darrell"
+institutions: [berkeley, nvidia, stanford, panasonic, sapienza, italai]
 type: entity
 tags: [paper, vla, tactile-sensing, dexterous-manipulation, flow-matching, bimanual, contact-rich, imitation-learning, egocentric-video, dataset, berkeley, nvidia, stanford, nvidia-gear]
 status: complete
-updated: 2026-12-30
+updated: 2027-01-02
 original:
   - ../../sources/papers/trex_arxiv_2606_17055.md
   - ../../sources/sites/tactile-reactive-dexterous-github-io.md
@@ -34,6 +70,8 @@ summary: "T-Rex（arXiv:2606.17055，Berkeley / NVIDIA / Stanford 等）用 100 
 # T-Rex：触觉反应式灵巧操作
 
 **T-Rex**（Tactile-Reactive Dexterous Manipulation，arXiv:[2606.17055](https://arxiv.org/abs/2606.17055)，[项目页](https://tactile-reactive-dexterous.github.io/)，[代码](https://github.com/ZhuoyangLiu2005/T-Rex)）研究如何把 **高频触觉闭环** 接入 **大规模预训练 VLA**，而不牺牲视觉–语言规划能力。论文同时开源 **T-Rex Dataset**（触觉同步双手遥操作 play）、提出 **变频率 Mixture-of-Transformer（MoT）** 与 **时序触觉 VQ-VAE**，并建立 **12 项接触丰富真机基准**。
+
+> 署名核对：[arXiv:2606.17055v2 原文](https://arxiv.org/html/2606.17055v2)（2027-01-02）。机构：加州大学伯克利分校、英伟达、斯坦福大学、松下、罗马第一大学、ItalAI。v2 原文首页六家机构联合署名；保留 Jim(Linxi) Fan 原文拼写，不人工合并身份。ItalAI 中文标签为描述性译名，不作工商主体认定。
 
 ## 一句话定义
 

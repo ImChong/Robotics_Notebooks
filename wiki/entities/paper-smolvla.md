@@ -1,4 +1,20 @@
 ---
+authors:
+  - "Mustafa Shukor"
+  - "Dana Aubakirova"
+  - "Francesco Capuano"
+  - "Pepijn Kooijmans"
+  - "Steven Palma"
+  - "Adil Zouitine"
+  - "Michel Aractingi"
+  - "Caroline Pascal"
+  - "Martino Russi"
+  - "Andres Marafioti"
+  - "Simon Alibert"
+  - "Matthieu Cord"
+  - "Thomas Wolf"
+  - "Remi Cadene"
+institutions: [huggingface, sorbonne, valeo-ai, ens-paris-saclay]
 type: entity
 project_id: smolvla
 tags:
@@ -9,7 +25,7 @@ tags:
   - lerobot
   - open-source
 status: complete
-updated: 2026-12-26
+updated: 2027-01-02
 arxiv: "2506.01844"
 code: https://github.com/huggingface/lerobot
 weights: https://huggingface.co/lerobot/smolvla_base
@@ -41,6 +57,8 @@ original: ../../sources/papers/smolvla_arxiv_2506_01844.md
 # SmolVLA
 
 **SmolVLA**（[arXiv:2506.01844](https://arxiv.org/abs/2506.01844)，[GitHub](https://github.com/huggingface/lerobot)）是 [Khushi 的 VLA 演进长文](https://x.com/starlitmatcha/status/2116918927913804223) 中单独成节介绍的模型之一。现以 24 页 v1 全文、官方模型卡与固定提交源码为准；长文仅为发现线索。原始作者为 Mustafa Shukor 等 14 人（Hugging Face、Sorbonne University、valeo.ai、ENS Paris-Saclay），非 Black 等。
+
+> 署名核对：[arXiv:2506.01844v1 原文](https://arxiv.org/html/2506.01844v1)（2027-01-02）。机构：Hugging Face、索邦大学、valeo.ai、巴黎萨克雷高等师范学校。原文首页的 14 位作者和四家机构；使用原拼写。
 
 ## 一句话定义
 

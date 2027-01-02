@@ -1,10 +1,17 @@
 ---
 
 
+authors:
+  - "Zhengyi Luo"
+  - "Jinkun Cao"
+  - "Alexander Winkler"
+  - "Kris Kitani"
+  - "Weipeng Xu"
+institutions: [meta, cmu]
 type: entity
 tags: [repo, motion-retargeting, humanoid, physics-based-control, smpl, nvidia, paper, bfm, behavior-foundation-model, awesome-bfm-papers, berkeley]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 code: https://github.com/ZhengyiLuo/PHC
 venue: "2023 · ICCV"
 arxiv: "2305.06456"
@@ -35,6 +42,8 @@ original:
 # PHC（Perpetual Humanoid Control）
 
 **PHC**（<https://github.com/ZhengyiLuo/PHC>，ICCV 2023，[arXiv:2305.06456v3](https://arxiv.org/abs/2305.06456)）是 [Zhengyi Luo](./zhengyi-luo.md) 团队提出的 **永续物理人形控制器**：在不借助任何外部残差力（RFC）的条件下，于 Isaac Gym 中学得可长期跟踪 11,313 条清理后 AMASS 动作、并在跌倒或遭遇噪声视频姿态估计（如 HybrIK / MeTRAbs）后自动恢复的模拟人体策略；仓库同时提供 **SMPL/AMASS → 自定义人形（如 Unitree G1 / H1）** 的 shape/motion fitting 工具链（`docs/retargeting.md`）与 Isaac Lab 推理入口（`scripts/eval_in_isaaclab.py`）。
+
+> 署名核对：[arXiv:2305.06456v3 原文](https://arxiv.org/html/2305.06456v3)（2027-01-02）。机构：Meta Reality Labs Research、卡内基梅隆大学（CMU）。原文首页明确为 Meta 与 CMU；原标签中 NVIDIA 与 Berkeley 并非此论文署名，保留原主题标签但显式归属覆盖。
 
 ## 一句话定义
 

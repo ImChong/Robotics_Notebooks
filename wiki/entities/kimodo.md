@@ -1,8 +1,34 @@
 ---
+authors:
+  - "Davis Rempe"
+  - "Mathis Petrovich"
+  - "Ye Yuan"
+  - "Haotian Zhang"
+  - "Xue Bin Peng"
+  - "Yifeng Jiang"
+  - "Tingwu Wang"
+  - "Umar Iqbal"
+  - "David Minor"
+  - "Michael de Ruyter"
+  - "Jiefeng Li"
+  - "Chen Tessler"
+  - "Edy Lim"
+  - "Eugene Jeong"
+  - "Sam Wu"
+  - "Ehsan Hassani"
+  - "Michael Huang"
+  - "Jin-Bey Yu"
+  - "Chaeyeon Chung"
+  - "Lina Song"
+  - "Olivier Dionne"
+  - "Jan Kautz"
+  - "Simon Yuen"
+  - "Sanja Fidler"
+institutions: [nvidia]
 type: entity
 tags: [repo, paper, diffusion, motion-generation, humanoid, nvidia, unitree-g1, soma, smpl-x, text-to-motion, amp, motion-prior]
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "2603.15546"
 related:
   - ../overview/humanoid-amp-motion-prior-survey.md
@@ -37,6 +63,8 @@ summary: "Kimodo 是 NVIDIA 开源的运动学扩散模型：在约 700 小时 R
 # Kimodo（可控人体与人形运动扩散）
 
 **Kimodo**（**Ki**nematic **Mo**tion **D**iffusi**o**n）在 **运动学空间** 对骨架姿态序列做 **显式扩散去噪**：在约 **700 小时** [Bones Rigplay 1](https://bones.studio/datasets#rp01) 光学动捕上训练，输出可落在 **SOMA（somaskel77）、Unitree G1、SMPL-X** 等骨架；除自然语言外，支持全身关键帧、稀疏关节位姿、末端手/脚约束、2D 路点与稠密地面路径。
+
+> 署名核对：[arXiv:2603.15546v1 原文](https://arxiv.org/html/2603.15546v1)（2027-01-02）。机构：英伟达（NVIDIA）。原文首页仅署 NVIDIA；Unitree 是应用机器人本体，不在论文归属中。
 
 ## 一句话定义
 
