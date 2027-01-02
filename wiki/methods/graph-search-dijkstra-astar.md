@@ -2,13 +2,14 @@
 type: method
 tags: [robotics, curriculum, manipulation]
 status: complete
-updated: 2026-12-18
+updated: 2027-01-01
 summary: "Dijkstra 按已付代价 g 排队；A* 按 g+h 排队，约束启发式低估剩余代价，并在需要时重新打开节点；一致启发式下可避免已扩展节点重开。"
 original:
   - ../../sources/notes/shenlan-course-graph-search-dijkstra-astar-original.md
 sources:
   - ../../sources/notes/shenlan-course-graph-search-dijkstra-astar-original.md
 related:
+  - ../entities/paper-ems-energy-minimization-search.md
   - rrt.md
   - trajectory-optimization.md
   - ../overview/shenlan-robot-grasping-manipulation-curriculum.md
@@ -63,6 +64,8 @@ flowchart LR
 连通图上的最优路径不代表连续机器人空间中的最优控制；不能把任意启发式写成最优保证。
 
 ## 关联页面
+
+- [EMS 学习能量搜索](../entities/paper-ems-energy-minimization-search.md)：在有向图首动作预测上使用可学习能量与连续候选梯度；指标不是完整最短路径成功率，也没有 Dijkstra / A* 的搜索最优性保证。
 
 - [碰撞距离](../concepts/collision-distance-optimization.md)
 - [rrt](rrt.md)
