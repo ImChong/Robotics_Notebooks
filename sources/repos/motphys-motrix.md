@@ -3,12 +3,16 @@
 - **标题**: MotrixSim / MotrixLab
 - **链接**: 
   - https://github.com/Motphys/MotrixLab
-  - https://github.com/Motphys/motrixsim-docs
+  - https://github.com/Motphys/motrixsim
   - https://motrix.motphys.com/（MotrixSim Web Viewer）
   - https://motrixsim.readthedocs.io/en/latest/user_guide/getting_started/motrixsim_web.html
 - **类型**: repo / simulation-engine / rl-platform
-- **作者**: Motphys
+- **作者**: Motphys Team
+- **技术报告：** https://motrixsim.motphys.com/
+- **SDK：** https://pypi.org/project/motrixsim/1.1.1/
+- **更新：** 2027-01-02；固定提交 `5ff21e99d03d29e27d70d9fa1a0224157dae7226`（2026-12-24）
 - **核对范围：** 已通读 `Motphys/motrixsim-docs@3f1dca5` `README.md` 与 `Motphys/MotrixLab@7701fca` `motrixlab/src/motrixlab/cli.py`、`motrix_rl/README.md`、`motrix_rl/src/motrix_rl/{runner.py,commands/train.py,commands/play.py}`；说明文档与源码入口核对，未独立执行编译/仿真或下载 LFS 模型资产
+- **2027-01-02 增量核对：** 通读上述固定提交 README、安装指南、parallel/Strandbeest 示例、接触随机化测试及完整技术报告；公开仓库示例文档并非原生求解器源码。PyPI CPU wheel METADATA 与 LICENSE 为 Apache-2.0；4 环境落球/局部 reset 独立 CPU 验证通过，详细结果见[技术报告归档](../sites/motrixsim-technical-report.md)。
 - **通读：** 已完成
 - **核心关注点**: 高性能多体动力学仿真、Rust 后端、MJCF 兼容性、强化学习集成
 
