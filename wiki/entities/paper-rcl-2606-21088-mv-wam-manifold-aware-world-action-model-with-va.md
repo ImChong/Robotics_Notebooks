@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2606.21088"
 venue: "2026"
 summary: "Recent world action models achieve strong in-domain performance, yet their gains do not extend proportionally to out-of-distribution scenarios. To address this, we propose MV-WAM, a novel end-to-end framework that jointl"
@@ -18,11 +18,30 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Jintao Chen"
+  - "Peidong Jia"
+  - "Qingpo Wuwu"
+  - "Jiaming Liu"
+  - "Mengfei Du"
+  - "Chun-Kai Fan"
+  - "Xiaowei Chi"
+  - "Hao Chen"
+  - "Chengyu Bai"
+  - "Zezhong Qian"
+  - "Hao Wang"
+  - "Jiajun Cao"
+  - "Weishi Mi"
+  - "Xiaozhu Ju"
+  - "Jian Tang"
+  - "Shanghang Zhang"
 ---
 
 # MV-WAM
 
 **MV-WAM: Manifold-Aware World Action Model with Value Augmentation** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 420/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2606.21088v1 作者元数据](https://arxiv.org/abs/2606.21088v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

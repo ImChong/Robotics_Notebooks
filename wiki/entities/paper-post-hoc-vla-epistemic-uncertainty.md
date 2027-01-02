@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.29730"
 code: https://github.com/post-hoc-vla-uncertainty/post-hoc-vla-uncertainty
 related:
@@ -23,11 +23,19 @@ sources:
   - ../../sources/repos/post_hoc_vla_epistemic_uncertainty.md
   - ../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md
 summary: "Post-hoc VLA Epistemic Uncertainty（arXiv:2610.29730）：事后核方差头从单策略嵌入估计知识缺口，无需梯度更新；SmolVLA与LIBERO-10支持筛选示范和转交监督，但任务间覆盖差异不能替代任务内风险排序。"
+authors:
+  - "Johannes Keller"
+  - "Albrecht M. Bloße"
+  - "Adrian Lindenmeyer"
+  - "Thomas Neumuth"
+  - "Daniel Schneider"
 ---
 
 # Post-hoc VLA Epistemic Uncertainty（arXiv:2610.29730）
 
 **Post-hoc VLA Epistemic Uncertainty**（*Post-hoc Epistemic Uncertainty for Vision–Language–Action Policies*，[arXiv:2610.29730](https://arxiv.org/abs/2610.29730)，[代码](https://github.com/post-hoc-vla-uncertainty/post-hoc-vla-uncertainty)）来自 [具身智能小站 2026-10-29 盘点](../../sources/blogs/wechat_embodied_station_58_papers_diverse_demonstrations_2026-10-29.md)，属「评测、安全与不确定性」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.29730v1 作者元数据](https://arxiv.org/abs/2610.29730v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

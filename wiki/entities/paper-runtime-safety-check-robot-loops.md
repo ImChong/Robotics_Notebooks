@@ -3,7 +3,7 @@ type: entity
 project_id: runtime-safety-check-robot-loops
 tags: [paper, benchmark, evaluation]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2610.27350"
 code: "https://github.com/Arnav-Gr0ver/Refuses-When-Asked-Complies-When-Acting"
 summary: "Runtime Safety Check Robot Loops（arXiv:2610.27350）：研究对比机器人动作循环与启动前安全询问，发现同一模型判断不同；小规模真机记录支持增设检查，但检查基于起始帧离线评估，未验证全程防护。"
@@ -19,11 +19,15 @@ related:
   - ../concepts/llm-robotics-control-interfaces.md
   - ../overview/embodied-station-2026-10-31-50-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+authors:
+  - "Arnav Grover"
 ---
 
 # Runtime Safety Check Robot Loops（arXiv:2610.27350）
 
 **Runtime Safety Check Robot Loops**（*Refuses When Asked, Complies When Acting: A Runtime Safety Check for Robot Control Loops*，[arXiv:2610.27350](https://arxiv.org/abs/2610.27350)，[代码](https://github.com/Arnav-Gr0ver/Refuses-When-Asked-Complies-When-Acting)）来自 [具身智能小站 2026-10-31 盘点](../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md)，属「评测、基准与可靠性」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.27350v1 作者元数据](https://arxiv.org/abs/2610.27350v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

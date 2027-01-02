@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, autonomous-driving, test-time, attention]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2608.17095"
 summary: "推理时注意力引导（arXiv:2608.17095，FAU）：无训练修改，对安全关键车辆区域 steering，轨迹更避让；CoT 文本不变。"
 original: ../../sources/papers/inference_time_attention_steering_vla_driving_arxiv_2608_17095.md
@@ -13,11 +13,17 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../overview/vla-weekly-trends-2026-08-17-part1-technology-map.md
+authors:
+  - "Darshan Nagendra Prasad"
+  - "Lars Ullrich"
+  - "Knut Graichen"
 ---
 
 # Inference-Time Attention Steering
 
 **Inference-Time Attention Steering for Vision-Language-Action Driving Models**（arXiv:[2608.17095](https://arxiv.org/abs/2608.17095)）— **埃朗根-纽伦堡大学（FAU，德）**。多模空间 [2026.08.17–08.23 周报](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-17_part1.md) 策展条目；细节以 arXiv 为准。
+
+> 署名核对（2027-01-02）：[arXiv:2608.17095v1 作者元数据](https://arxiv.org/abs/2608.17095v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

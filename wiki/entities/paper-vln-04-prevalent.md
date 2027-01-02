@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, duke]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2002.10638"
 summary: "首次在 VLN 引入预训练-微调：图像-文本-动作三元组上 Masked LM + 动作预测自监督，再下游微调。"
 related:
@@ -16,11 +16,19 @@ sources:
   - ../../sources/papers/vln_survey_04_prevalent.md
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
   - ../../sources/papers/vln_10_papers_catalog.md
+authors:
+  - "Weituo Hao"
+  - "Chunyuan Li"
+  - "Xiujun Li"
+  - "Lawrence Carin"
+  - "Jianfeng Gao"
 ---
 
 # PREVALENT
 
 **PREVALENT** 收录于 [深蓝具身智能 · VLN 10 项代表性研究](https://mp.weixin.qq.com/s/2_dYaN6IeWn_vvS_jmGqRQ) **第 04/10** 篇，归类为 **02 算法框架**。
+
+> 署名核对（2027-01-02）：[arXiv:2002.10638v2 作者元数据](https://arxiv.org/abs/2002.10638v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

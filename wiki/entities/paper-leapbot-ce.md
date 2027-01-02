@@ -3,7 +3,7 @@ type: entity
 project_id: leapbot-ce
 tags: [paper, robot-learning, hkust-gz, hkust, seu]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2612.13438"
 code: https://github.com/LeapWM/leapbot-ce
 original:
@@ -15,9 +15,20 @@ related:
   - ../methods/action-chunking.md
   - ../methods/vla.md
 summary: "§3 将 K/V 上下文压成规划 token；边缘 1.02B 动作专家用当前观测接地，对同一当前动作目标用新鲜和延迟上下文训练，既看缓存年龄也保留机器人独立上下文。"
+authors:
+  - "Daojie Peng"
+  - "Pei Liu"
+  - "Nan Zheng"
+  - "Zheng Li"
+  - "Lang Zhang"
+  - "Mingyue Feng"
+  - "Yaonong Wang"
+  - "Jun Ma"
 ---
 
 # 异步世界动作模型的云边接口学习 / LeapBot-CE: Learning Cloud-Edge Interfaces for Asynchronous World Action Models
+
+> 署名核对（2027-01-02）：[arXiv:2612.13438v2 作者元数据](https://arxiv.org/abs/2612.13438v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

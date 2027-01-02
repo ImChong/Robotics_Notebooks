@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2502.03132"
 venue: "2025.02"
 summary: "SPARK（安全自主与遥操作工具箱）：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。勿与 arXiv:2603.11480 骨架对齐重定向 SPARK 混淆。"
@@ -13,6 +13,16 @@ related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ./paper-spark-skeleton-aligned-retargeting.md
+authors:
+  - "Yifan Sun"
+  - "Rui Chen"
+  - "Kai S. Yun"
+  - "Yikuan Fang"
+  - "Sebin Jung"
+  - "Feihan Li"
+  - "Bowei Li"
+  - "Weiye Zhao"
+  - "Changliu Liu"
 ---
 
 # SPARK（安全自主工具箱 · Paper Notebooks 待读）
@@ -20,6 +30,8 @@ related:
 **SPARK: A Toolbox for Safe Humanoid Autonomy and Teleoperation** 已列入 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html) 的 **progress 待深读** 清单（分类：04_Loco-Manipulation_and_WBC）。本页 **还没有深读笔记**：只给出这篇论文的分类位置与原文入口，方法细节与数据请直接看原文。
 
 > **同名消歧：** 动力学重定向论文 [SPARK: Skeleton-Parameter Aligned Retargeting](./paper-spark-skeleton-aligned-retargeting.md)（arXiv:2603.11480）是另一工作，见该实体页。
+
+> 署名核对（2027-01-02）：[arXiv:2502.03132v3 作者元数据](https://arxiv.org/abs/2502.03132v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

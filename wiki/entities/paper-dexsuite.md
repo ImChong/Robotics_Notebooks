@@ -6,7 +6,7 @@ tags:
   - manipulation
   - dexterous
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.37799"
 project: https://dexsuiteorg.github.io/
 related:
@@ -23,11 +23,36 @@ sources:
   - ../../sources/sites/dexsuite.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 summary: "DexSuite（arXiv:2610.37799）：DexSuite 基于 Genesis 整合任务、机器人组合、遥操作与模拟触觉，并提供示范和基准。"
+authors:
+  - "Anas Houssaini"
+  - "Hugo He"
+  - "Junming Shi"
+  - "Amin Abyaneh"
+  - "Ricardo Chahine"
+  - "Shuo Wen"
+  - "Mohamad H. Danesh"
+  - "Charles-Étienne Fréchette"
+  - "Mariana Sosa Guzman"
+  - "Mathias Desrochers"
+  - "Rayan Houssaini"
+  - "Adam Landa"
+  - "Theophile Soulie"
+  - "Charlotte Morissette"
+  - "Annie Tims"
+  - "Martino Russi"
+  - "Jonathan Lussier"
+  - "Gregory Dudek"
+  - "Doina Precup"
+  - "Julen Urain"
+  - "Hsiu-Chin Lin"
+  - "David Meger"
 ---
 
 # DexSuite（arXiv:2610.37799）
 
 **DexSuite**（*DexSuite: An All-in-One Framework for Dexterous Manipulation Across Arms, Hands, and Tasks*，[arXiv:2610.37799](https://arxiv.org/abs/2610.37799)，[项目页](https://dexsuiteorg.github.io/)）来自 [具身智能小站 2026-10-30 盘点](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)，属「灵巧操作与抓取」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.37799v1 作者元数据](https://arxiv.org/abs/2610.37799v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

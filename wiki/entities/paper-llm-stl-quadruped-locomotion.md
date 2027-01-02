@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, quadruped, llm, stl, ppo, usc, uf]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2609.07111"
 related:
   - ../tasks/locomotion.md
@@ -13,11 +13,22 @@ original:
 sources:
   - ../../sources/papers/llm_stl_quadruped_locomotion_arxiv_2609_07111.md
 summary: "LLM-STL Quadruped（arXiv:2609.07111）：LLM generates parametric STL specs; expert trajectories set params; STL robustness as smooth reward for PPO；截至入库日未见官方代码。"
+authors:
+  - "Merve Atasever"
+  - "Keyan Azbijari"
+  - "Cagan Bakirci"
+  - "Alfredo Reina Corona"
+  - "Tolga Izdas"
+  - "Richard Yang"
+  - "Erdem Biyik"
+  - "Jyotirmoy V. Deshmukh"
 ---
 
 # LLM-STL Quadruped（arXiv:2609.07111）
 
 **LLM-STL Quadruped**（*From LLM-Generated Specifications to Learned Quadruped Locomotion*，[arXiv:2609.07111](https://arxiv.org/abs/2609.07111)）由 **南加州大学（USC）；佛罗里达大学（University of Florida）** 提出（公众号周更 ingest 见 [策展索引](../../sources/blogs/wechat_shenlan_weekly_humanoid_quadruped_2026-09-14.md)）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.07111v1 作者元数据](https://arxiv.org/abs/2609.07111v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

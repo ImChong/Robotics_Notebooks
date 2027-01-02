@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, vla, tsinghua]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.39685"
 related:
   - ../tasks/manipulation.md
@@ -13,11 +13,24 @@ sources:
   - ../../sources/papers/last500-20261212-537.md
   - ../../sources/blogs/frontier_manipulation_2026_09_28_10_02.md
 summary: "RoboCoach 让 World Model 不只是预测未来，而是承担 Active Coach （主动教练）。提出 RIDI： Route → Imagine → Diagnose → Improve。先在共享 Action-Conditioned World Model CoachWorld 中 运行各个 Skill Expert，想象整个任务执行过程"
+authors:
+  - "Jiajun Liu"
+  - "Yifan Chen"
+  - "Yichao Liu"
+  - "Jiayi Zhang"
+  - "Ruoqu Chen"
+  - "Shaoxuan Xie"
+  - "Guocai Yao"
+  - "Mengdi Xu"
+  - "Sen Cui"
+  - "Changshui Zhang"
 ---
 
 # RoboCoach：将世界模型作为组合式机器人技能的主动教练
 
 **RoboCoach: World Models as Active Coaches for Compositional Robot Skills**（[arXiv:2609.39685](https://arxiv.org/abs/2609.39685)）聚焦一个机器人学习/控制缺口：长程操作策略失败以后，通常继续收集整条任务的 End-to-End Demonstration，但真正的 问题往往只发生在其中某一个子技能。例如“开抽屉→拿物体→放入容器”失败，可能只需要补“抓取”阶段的 数据，重新收集整条轨迹会浪费大量真机数据。文章列出的机构：Tsinghua University 等。
+
+> 署名核对（2027-01-02）：[arXiv:2609.39685v1 作者元数据](https://arxiv.org/abs/2609.39685v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

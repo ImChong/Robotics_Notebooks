@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.03681"
 venue: "2026"
 summary: "WISE post-trains a VLA action head by selectively imagining alternative behaviors at visually identified interaction states. A separate frozen world model predicts bounded futures; a frozen evaluator ranks them; updates"
@@ -18,11 +18,20 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Chenhao Zhang"
+  - "Hanyu Zhao"
+  - "Zihan Que"
+  - "Hang Cheng"
+  - "Tengfei Pan"
+  - "Long Zeng"
 ---
 
 # WISE
 
 **WISE: World-model-guided Imagination Scheduling for Efficient Post-training of Vision-Language-Action Models** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 537/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2609.03681v2 作者元数据](https://arxiv.org/abs/2609.03681v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

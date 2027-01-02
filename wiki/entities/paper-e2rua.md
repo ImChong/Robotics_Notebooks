@@ -3,7 +3,7 @@ type: entity
 project_id: paper-e2rua
 arxiv: "2612.10501"
 status: complete
-updated: 2026-12-19
+updated: 2027-01-02
 tags: [paper, robotics, benchmark]
 summary: "在同一回合配对能力问答与在线执行，再以冻结执行模型对照接口修订前后的进展。"
 original: ../../sources/papers/paper-e2rua.md
@@ -13,10 +13,32 @@ related:
   - ../methods/embodied-agent-benchmarking.md
   - ../methods/ai-benchmark-evaluation.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+authors:
+  - "Bohua Zhang"
+  - "Weimin Ouyang"
+  - "Yi Zhang"
+  - "Xiaobao Wei"
+  - "Jiajun Cao"
+  - "Kai Tang"
+  - "Jixian Wu"
+  - "Jing Xie"
+  - "Ziyi Wang"
+  - "Zhimo Song"
+  - "Tinghao Wang"
+  - "Zhiyuan Qin"
+  - "Yong Dai"
+  - "Jingming Zhang"
+  - "Shiji Zhou"
+  - "Fangyuan Zhao"
+  - "Xiaozhu Ju"
+  - "Jian Tang"
+  - "Shanghang Zhang"
 ---
 
 # e2RUA：评测和改进视觉语言机器人智能体 | Evaluating and Evolving Vision-Language Robot-Use Agents
 
+
+> 署名核对（2027-01-02）：[arXiv:2612.10501v1 作者元数据](https://arxiv.org/abs/2612.10501v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-12-15
+updated: 2027-01-02
 arxiv: "2611.03091"
 code: https://github.com/IDSCETHZurich/klasktron-il
 related:
@@ -23,11 +23,17 @@ summary: "KlaskTron-IL（arXiv:2611.03091）：以真人、增强与合成数据
 original:
   - ../../sources/papers/klasktron_il_adversarial_benchmark_arxiv_2611_03091.md
   - ../../sources/repos/klasktron_il_adversarial_benchmark.md
+authors:
+  - "Nicklas Sohm"
+  - "Aswin Ramachandran"
+  - "Raffaello D'Andrea"
 ---
 
 # KlaskTron-IL（arXiv:2611.03091）
 
 **KlaskTron-IL**（*KlaskTron-IL: A Contact-Rich Adversarial Imitation Learning Benchmark with a Validated Sim-to-Real Bridge*，[arXiv:2611.03091](https://arxiv.org/abs/2611.03091)，[代码](https://github.com/IDSCETHZurich/klasktron-il)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「评测、数据与基准」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.03091v1 作者元数据](https://arxiv.org/abs/2611.03091v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper, paper]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "1810.05687"
 summary: "用相同策略在真实和模拟系统上运行，以可比较的轨迹统计量计算模拟偏差，再用带 KL 约束的分布优化更新仿真参数，交替重训策略。得到的是对任务有用的参数分布，不是唯一的物理辨识解。"
 related:
@@ -22,9 +22,19 @@ sources:
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 original:
   - ../../sources/papers/primary_pai_1810_05687.md
+authors:
+  - "Yevgen Chebotar"
+  - "Ankur Handa"
+  - "Viktor Makoviychuk"
+  - "Miles Macklin"
+  - "Jan Issac"
+  - "Nathan Ratliff"
+  - "Dieter Fox"
 ---
 
 # SimOpt · SimOpt：用真实轨迹更新仿真参数分布
+
+> 署名核对（2027-01-02）：[arXiv:1810.05687v4 作者元数据](https://arxiv.org/abs/1810.05687v4)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -6,7 +6,7 @@ tags:
   - sim2real
   - bayesian-optimization
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2003.02471"
 related:
   - ../methods/reinforcement-learning.md
@@ -20,11 +20,18 @@ sources:
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 summary: "用贝叶斯优化调 DR 分布，只需成功率等稀疏表现信号，无需逐时刻轨迹对齐。"
 original: ../../sources/papers/freedof_sim2real_15_muratore-bayesian-optimization-domain-randomization.md
+authors:
+  - "Fabio Muratore"
+  - "Christian Eilers"
+  - "Michael Gienger"
+  - "Jan Peters"
 ---
 
 # Data-efficient domain randomization with Bayesian optimization
 
 **Data-efficient domain randomization with Bayesian optimization**（[arXiv:2003.02471](https://arxiv.org/abs/2003.02471)）收录于 [自由度FreeDof · Sim2Real 四条路线梳理](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md) 参考文献 **[15/44]**，归类 **域随机化**。
+
+> 署名核对（2027-01-02）：[arXiv:2003.02471v4 作者元数据](https://arxiv.org/abs/2003.02471v4)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

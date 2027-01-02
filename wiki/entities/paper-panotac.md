@@ -6,7 +6,7 @@ tags:
   - tactile
   - dexterous
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2611.03520"
 project: https://panotac.github.io/
 related:
@@ -22,11 +22,22 @@ sources:
   - ../../sources/sites/panotac.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "PanoTac（arXiv:2611.03520）：每个触觉单元同时提供法向与两轴剪切响应，形成稠密三轴触觉；通过试管准备、舀取和倾倒任务检验接触几何与力线索，区别于只做压力检测。"
+authors:
+  - "Binglin Andre Wang"
+  - "Xiaole Alex Jiang"
+  - "Zicheng Teng"
+  - "Xinqi Liu"
+  - "Yunzhu Li"
+  - "Lerrel Pinto"
+  - "Zichen Jeff Cui"
+  - "Binghao Huang"
 ---
 
 # PanoTac（arXiv:2611.03520）
 
 **PanoTac**（*PanoTac: A Dense Three-Axis Tactile Sensor for Robust Touch-Centric Manipulation*，[arXiv:2611.03520](https://arxiv.org/abs/2611.03520)，[项目页](https://panotac.github.io/)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「触觉与灵巧操作」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.03520v2 作者元数据](https://arxiv.org/abs/2611.03520v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

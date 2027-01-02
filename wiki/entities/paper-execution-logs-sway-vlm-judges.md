@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-10-28
+updated: 2027-01-02
 arxiv: "2610.34151"
 code: https://github.com/sunnyadn/exec-logs-robot-judges
 related:
@@ -23,11 +23,16 @@ sources:
 summary: "Execution Logs Sway VLM Judges（arXiv:2610.34151）：在相同机器人视频旁加入相反进展声明，检验视觉语言裁判对文字的依赖。"
 original:
   - ../../sources/papers/last500-20261212-rank-269.md
+authors:
+  - "Weiyan Zhao"
+  - "Sunny Yang"
 ---
 
 # Execution Logs Sway VLM Judges（arXiv:2610.34151）
 
 **Execution Logs Sway VLM Judges**（*Execution Logs Sway VLM Judges of Robot Progress*，[arXiv:2610.34151](https://arxiv.org/abs/2610.34151)，[代码](https://github.com/sunnyadn/exec-logs-robot-judges)）来自 [具身智能小站 2026-10-28 盘点](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)，属「评测与基准」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.34151v1 作者元数据](https://arxiv.org/abs/2610.34151v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

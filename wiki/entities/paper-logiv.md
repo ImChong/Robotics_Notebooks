@@ -6,7 +6,7 @@ tags:
   - planning
   - perception
 status: complete
-updated: 2026-10-30
+updated: 2027-01-02
 arxiv: "2610.40016"
 project: https://enqiao-lu.github.io/logiv-project/
 code: https://github.com/Enqiao-Lu/LOGIV
@@ -26,11 +26,27 @@ sources:
 summary: "LOGIV（arXiv:2610.40016）：把动作完成与条件仍然有效分开记录，沿任务图定位需要恢复的支持条件。"
 original:
   - ../../sources/papers/next500-20261212-rank-275.md
+authors:
+  - "Enqiao Lu"
+  - "Yuxiang Xie"
+  - "Xingrui Yu"
+  - "Yuyang Wang"
+  - "Yipeng Gu"
+  - "Zhirui Fang"
+  - "Xinrun Xu"
+  - "Zhenglin Wan"
+  - "Pengfei Zhou"
+  - "Wangbo Zhao"
+  - "Yang You"
+  - "Yuxiang Gao"
+  - "Ivor Tsang"
 ---
 
 # LOGIV（arXiv:2610.40016）
 
 **LOGIV**（*LOGIV: Graph-Verified Execution with Causal Local Repair for Long-Horizon Robot Tasks*，[arXiv:2610.40016](https://arxiv.org/abs/2610.40016)，[项目页](https://enqiao-lu.github.io/logiv-project/)，[代码](https://github.com/Enqiao-Lu/LOGIV)）来自 [具身智能小站 2026-10-30 盘点](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)，属「规划、感知与建图」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.40016v3 作者元数据](https://arxiv.org/abs/2610.40016v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, automation, materials-science]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2609.14928"
 code: https://github.com/YusukeHashimotoLab/saigen
 related:
@@ -14,11 +14,20 @@ sources:
   - ../../sources/papers/saigen_arxiv_2609_14928.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md
 summary: "SAIGEN（arXiv:2609.14928）：商用移液/天平/摄像头 + 3D 打印夹具；记录加液速度等过程变量；示范 ZIF-8 合成。"
+authors:
+  - "Yusuke Hashimoto"
+  - "Takaya Muramoto"
+  - "Hikari Terada"
+  - "Harim Song"
+  - "Yuan Wang"
+  - "Takaaki Tomai"
 ---
 
 # SAIGEN：材料合成自动化平台
 
 **SAIGEN**（[arXiv:2609.14928](https://arxiv.org/abs/2609.14928)，[代码](https://github.com/YusukeHashimotoLab/saigen)）——商用移液/天平/摄像头 + 3D 打印夹具；记录加液速度等过程变量；示范 ZIF-8 合成。
+
+> 署名核对（2027-01-02）：[arXiv:2609.14928v1 作者元数据](https://arxiv.org/abs/2609.14928v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

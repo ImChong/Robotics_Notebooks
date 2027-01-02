@@ -3,7 +3,7 @@ type: entity
 project_id: wax
 arxiv: "2612.06185"
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 tags: [paper, wam, world-model, cross-embodiment, manipulation, fudan, sjtu, hust, horizon]
 project: https://sunzhihao18.github.io/WAX/
 summary: "WAX 让人手与不同机器人先学相机系下可比较的末端运动，再为各机器人补上关节、夹爪或手指控制。"
@@ -15,9 +15,23 @@ sources:
 related:
   - ../methods/vla.md
   - ../methods/generative-world-models.md
+authors:
+  - "Zhihao Sun"
+  - "Xinjiang Wang"
+  - "Yujian Hu"
+  - "Liu Liu"
+  - "Yuhan Guo"
+  - "Haoyi Jiang"
+  - "Xia Chen"
+  - "Taojun Ding"
+  - "Zhizhong Su"
+  - "Yu-Gang Jiang"
+  - "Zuxuan Wu"
 ---
 
 # WAX：跨本体机器人学习的世界–动作表征 | WAX: Grounding World-Action Representation for Cross-Embodiment Robot Learning
+
+> 署名核对（2027-01-02）：[arXiv:2612.06185v1 作者元数据](https://arxiv.org/abs/2612.06185v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 WAX 让人手与不同机器人先学相机系下可比较的末端运动，再为各机器人补上关节、夹爪或手指控制。

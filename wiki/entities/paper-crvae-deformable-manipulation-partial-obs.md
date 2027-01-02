@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, deformable, world-model, mpc, quadruped]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.10308"
 related:
   - ../tasks/manipulation.md
@@ -12,11 +12,17 @@ sources:
   - ../../sources/papers/crvae_deformable_manipulation_arxiv_2609_10308.md
 summary: "cRVAE Deformable Manipulation（arXiv:2609.10308）：cRVAE full-shape from corner nodes; 350x faster than XPBD rope; Go2 collaborative rope avoidance；截至入库日未见官方代码。"
 original: ../../sources/papers/crvae_deformable_manipulation_arxiv_2609_10308.md
+authors:
+  - "Kosar Behnia"
+  - "Ville Kyrki"
+  - "Gokhan Alcan"
 ---
 
 # cRVAE Deformable Manipulation（arXiv:2609.10308）
 
 **cRVAE Deformable Manipulation**（*Deformable Object Manipulation under Partial Observability via Real-Time Full-Shape Estimation*，[arXiv:2609.10308](https://arxiv.org/abs/2609.10308)）由 **坦佩雷大学（Tampere University）；阿尔托大学（Aalto University）** 提出（公众号周更 ingest 见 [策展索引](../../sources/blogs/wechat_shenlan_weekly_manipulation_2026-09-14.md)）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.10308v1 作者元数据](https://arxiv.org/abs/2609.10308v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

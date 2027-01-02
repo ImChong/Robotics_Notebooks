@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2606.20521"
 venue: "arXiv 2026"
 summary: "Systematic study comparing egocentric human video and teleoperated real-robot trajectories as pretraining data sources. Models pretrained on egocentric data achieve 24% lower validation loss, and 52.5% and 90% higher suc"
@@ -18,11 +18,36 @@ sources:
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
 original: ../../sources/papers/sun_awesome_ego_2606_20521_humanscale-egocentric-human-video-can-ou.md
+authors:
+  - "Juncheng Ma"
+  - "Jianxin Bi"
+  - "Yufan Deng"
+  - "Xuanran Zhai"
+  - "Kewei Zhang"
+  - "Ye Huang"
+  - "Bo Liang"
+  - "Shukai Gong"
+  - "Jiankai Tu"
+  - "Xiaotian Tang"
+  - "Jiaxin Li"
+  - "Kaiqi Chen"
+  - "Duomin Wang"
+  - "Yuqi Wang"
+  - "Bingyi Kang"
+  - "Eric Huang"
+  - "Zhiyang Dou"
+  - "Zhen Dong"
+  - "Enze Xie"
+  - "Wojciech Matusik"
+  - "Tat-Seng Chua"
+  - "Daquan Zhou"
 ---
 
 # HumanScale
 
 **HumanScale: Egocentric Human Video Can Outperform Real-Robot Data for Embodied Pretraining** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 089/249** 篇，分组 **27 Embodied AI & Vision-Language-Action Ego-VLA**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2606.20521v1 作者元数据](https://arxiv.org/abs/2606.20521v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

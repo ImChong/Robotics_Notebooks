@@ -3,7 +3,7 @@ type: entity
 project_id: hrl-energy-efficient-gait-adaptation-quadruped
 tags: [paper, quadruped, hierarchical-rl, gait, energy-efficiency, sim2real, unitree-aliengo, isaac-gym]
 status: complete
-updated: 2026-10-12
+updated: 2027-01-02
 arxiv: "2610.10297"
 related:
   - ../overview/frontier-humanoid-quadruped-2026-10-05-10-09.md
@@ -18,11 +18,18 @@ sources:
 summary: "arXiv:2610.10297：50 Hz 低层关节策略（Walk These Ways 框架）+ 2 Hz 高层策略输出 11 维步态参数以最小化运输成本（CoT），三阶段训练后零样本迁移到 Unitree AlienGo；Go1 平地 CoT 比 AER/WTW/F&E 平均低 27.7%/33.5%/70.5%，无公开代码。"
 original:
   - ../../sources/papers/last500-20261212-rank-339.md
+authors:
+  - "Ammar Issa"
+  - "Anubhav Singh"
+  - "Anton Tsaritsin"
+  - "Sergey Kolyubin"
 ---
 
 # 分层强化学习节能步态适配（四足多地形）
 
 **论文：** *Energy-Efficient Gait Adaptation via Hierarchical Reinforcement Learning for Quadrupedal Locomotion Across Diverse Terrains*（[arXiv:2610.10297](https://arxiv.org/abs/2610.10297)，cs.RO/cs.LG，2026-10-07，投稿 ICRA 2027）。作者 Issa、Singh、Tsaritsin、Kolyubin；周报标注为 ITMO 大学、BE2R 实验室（arXiv 页面未列机构）。
+
+> 署名核对（2027-01-02）：[arXiv:2610.10297v1 作者元数据](https://arxiv.org/abs/2610.10297v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

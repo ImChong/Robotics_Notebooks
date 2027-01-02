@@ -6,7 +6,7 @@ tags:
   - world-model
   - control
 status: complete
-updated: 2026-11-05
+updated: 2027-01-02
 arxiv: "2611.04334"
 code: https://github.com/donghyuk1/RAIPAL_SOEM
 related:
@@ -22,11 +22,21 @@ sources:
 summary: "RAIPAL（arXiv:2611.04334）：RAIPAL 依据人臂执行任务时的力量、速度和耐久需求设计关节。"
 original:
   - ../../sources/papers/next500-20261212-rank-331.md
+authors:
+  - "Donggeon Kim"
+  - "Hyungho Chris Choi"
+  - "Donghyuk Choi"
+  - "Jeongsoo Park"
+  - "Choongin Lee"
+  - "Chan Park"
+  - "Jemin Hwangbo"
 ---
 
 # RAIPAL（arXiv:2611.04334）
 
 **RAIPAL**（*RAIPAL: A Powerful and Agile Humanoid Arm for Human Tasks*，[arXiv:2611.04334](https://arxiv.org/abs/2611.04334)，[代码](https://github.com/donghyuk1/RAIPAL_SOEM)）来自 [具身智能小站 2026-11-05 盘点](../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md)，属「世界模型与控制」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.04334v1 作者元数据](https://arxiv.org/abs/2611.04334v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: aerial-manipulator-nonlinear-control
 tags: [paper, control, planning]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2610.34454"
 code: "https://github.com/sandeshthapa/Cartesian_Impedance_Control_Aerial_Manipulator"
 summary: "Aerial Manipulator Nonlinear Control（arXiv:2610.34454）：为带双自由度机械臂的四旋翼建立完整动力学，比较笛卡尔阻抗与自适应滑模控制。"
@@ -17,11 +17,15 @@ related:
   - ../concepts/impedance-control.md
   - ../concepts/llm-robotics-control-interfaces.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
+authors:
+  - "Sandesh Thapa"
 ---
 
 # Aerial Manipulator Nonlinear Control（arXiv:2610.34454）
 
 **Aerial Manipulator Nonlinear Control**（*Nonlinear Control of Aerial Manipulator*，[arXiv:2610.34454](https://arxiv.org/abs/2610.34454)，[代码](https://github.com/sandeshthapa/Cartesian_Impedance_Control_Aerial_Manipulator)）来自 [具身智能小站 2026-10-28 盘点](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)，属「控制、规划与系统」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.34454v1 作者元数据](https://arxiv.org/abs/2610.34454v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2605.06481"
 summary: "We propose OA-WAM, an Object-Addressable World Action Model for robust robot manipulation. OA-WAM matches strong VLA and WAM baselines on LIBERO (97.8%) and SimplerEnv (79.3%), reaches state-of-the-art performance on the"
 original: ../../sources/papers/rcl_awesome_wam_2605_06481_oa-wam-object-addressable-world-action-m.md
@@ -17,11 +17,24 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Yushan Liu"
+  - "Peibo Sun"
+  - "Shoujie Li"
+  - "Yifan Xie"
+  - "Lingfeng Zhang"
+  - "Xintao Chao"
+  - "Shiyuan Dong"
+  - "Fang Chen"
+  - "Xiao-Ping Zhang"
+  - "Wenbo Ding"
 ---
 
 # OA-WAM
 
 **OA-WAM: Object-Addressable World Action Model for Robust Robot Manipulation** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 442/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2605.06481v2 作者元数据](https://arxiv.org/abs/2605.06481v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

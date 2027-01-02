@@ -6,7 +6,7 @@ tags:
   - system-identification
   - planning
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2610.23881"
 project: https://doi.org/10.18419/DARUS-5015
 original:
@@ -21,11 +21,20 @@ sources:
   - ../../sources/sites/gearbox-lubricant-temperature-observer.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "Gearbox Lubricant Temperature Observer（arXiv:2610.23881）：用两状态热模型结合壳体温度观测器，估计工业机器人齿轮箱润滑温度；台架测量验证方法，为热误差补偿提供输入，静置时的润滑脂行为仍难建模。"
+authors:
+  - "Christian J. E. Bauer"
+  - "Markus Neher"
+  - "Valentin Kamm"
+  - "Lukas Steinle"
+  - "Armin Lechler"
+  - "Alexander Verl"
 ---
 
 # Gearbox Lubricant Temperature Observer（arXiv:2610.23881）
 
 **Gearbox Lubricant Temperature Observer**（*Lubricant Temperature Observer for Gearboxes in Industrial Robots*，[arXiv:2610.23881](https://arxiv.org/abs/2610.23881)，[项目页](https://doi.org/10.18419/DARUS-5015)）来自 [具身智能小站 2026-11-01 盘点](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)，属「感知、规划与系统」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.23881v1 作者元数据](https://arxiv.org/abs/2610.23881v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

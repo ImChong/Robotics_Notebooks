@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2502.17219"
 summary: "Humanoid Whole-Body Locomotion on Narrow Terrain via Dynamic Balance and Reinforcement Learning：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
 original: ../../sources/papers/humanoid_pnb_humanoid-whole-body-locomotion-on-narrow-terrain.md
@@ -12,11 +12,21 @@ sources:
 related:
   - ../overview/paper-notebook-category-05-locomotion.md
   - ../overview/humanoid-paper-notebooks-index.md
+authors:
+  - "Weiji Xie"
+  - "Chenjia Bai"
+  - "Jiyuan Shi"
+  - "Junkai Yang"
+  - "Yunfei Ge"
+  - "Weinan Zhang"
+  - "Xuelong Li"
 ---
 
 # Humanoid Whole-Body Locomotion on Narrow Terrain via Dynamic Balance and Reinforcement Learning
 
 **Humanoid Whole-Body Locomotion on Narrow Terrain via Dynamic Balance and Reinforcement Learning** 已列入 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html) 的 **PROGRESS.md 待深读** 清单（分类：05_Locomotion）。本页 **还没有深读笔记**：只给出这篇论文的分类位置与原文入口，方法细节与数据请直接看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2502.17219v2 作者元数据](https://arxiv.org/abs/2502.17219v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

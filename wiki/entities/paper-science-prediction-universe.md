@@ -4,7 +4,7 @@ title: "Science Prediction Universe（SPU）：隐藏湿实验结果预测"
 project_id: science-prediction-universe-spu
 tags: [paper, benchmark, ai-agent-evaluation, ai-for-science, scientific-reasoning, wet-lab, agent-harness]
 status: complete
-updated: 2026-11-14
+updated: 2027-01-02
 arxiv: "2611.15049"
 project: https://spu.unipat.ai/
 code: https://github.com/UniPat-AI/SPU
@@ -20,9 +20,48 @@ sources:
   - ../../sources/papers/science_prediction_universe_arxiv_2611_15049.md
   - ../../sources/sites/science-prediction-universe.md
   - ../../sources/repos/unipat-ai-spu.md
+authors:
+  - "Zengji Tu"
+  - "Xiang Liu"
+  - "Jiarui Sun"
+  - "Ruoyu Wu"
+  - "Zhihui Qi"
+  - "Chengda Wu"
+  - "Yutao Zhou"
+  - "Bo Yang"
+  - "Ziyan Zhang"
+  - "Jialong Wu"
+  - "Liang Chen"
+  - "Kuan Li"
+  - "Steven Dillmann"
+  - "Yuanqi Du"
+  - "Soojung Yang"
+  - "Shizhe Diao"
+  - "Jianjun Wu"
+  - "Junlang Liu"
+  - "Xuming Hu"
+  - "Lin Chang"
+  - "Baobao Chang"
+  - "Xiaowen Chu"
+  - "Philip S. Yu"
+  - "Tong-Yi Zhang"
+  - "Hao Cheng"
+  - "Qin Han"
+  - "Yanye Feng"
+  - "Chenru Duan"
+  - "Chuncheng Liu"
+  - "Yan Liu"
+  - "Yuchen Gao"
+  - "Zhao Li"
+  - "Ronghua Zhang"
+  - "Tory Xu"
+  - "Renjian Song"
+  - "Yaokai Fu"
 ---
 
 # Science Prediction Universe（SPU）：科学预测宇宙 / 隐藏湿实验结果预测
+
+> 署名核对（2027-01-02）：[arXiv:2611.15049v1 作者元数据](https://arxiv.org/abs/2611.15049v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

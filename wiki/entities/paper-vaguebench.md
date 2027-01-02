@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-11-05
+updated: 2027-01-02
 arxiv: "2611.03765"
 code: https://github.com/stardreaming/VagueBench
 related:
@@ -24,11 +24,24 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "VagueBench（arXiv:2611.03765）：删除指令中非必要的背景提示，同时保持任务语义不变，测试上下文依赖；以成对指令检查规划与执行退化，提醒评测不要只覆盖冗长明确的表达。"
+authors:
+  - "Yang Qu"
+  - "Qiang Fu"
+  - "Zonghao Ying"
+  - "Jiayi Zhao"
+  - "Yaoyuan Zhang"
+  - "Jinyang Guo"
+  - "Jian Yang"
+  - "Aishan Liu"
+  - "Yingxun Wang"
+  - "Xianglong Liu"
 ---
 
 # VagueBench（arXiv:2611.03765）
 
 **VagueBench**（*VagueBench: Benchmarking the Robustness of Embodied Agents on Ambient Context Illusions*，[arXiv:2611.03765](https://arxiv.org/abs/2611.03765)，[代码](https://github.com/stardreaming/VagueBench)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「评测、数据与基准」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.03765v1 作者元数据](https://arxiv.org/abs/2611.03765v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

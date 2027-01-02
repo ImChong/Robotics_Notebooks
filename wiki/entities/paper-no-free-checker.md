@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, survey, verification, robot-policies, benchmark]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.09250"
 code: https://github.com/ZJUSCL/Awesome-Robot-Verifier
 related:
@@ -18,11 +18,24 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_11_papers_vlm_manipulation_2026-09-10.md
 summary: "综述约 150 个 robot policy verifier；人类/规则/学习型/模型内生四类与九项可比指标；ZJUSCL/Awesome-Robot-Verifier 资源索引。"
 original: ../../sources/papers/health-next500-434-no-free-checker.md
+authors:
+  - "Yang Wan"
+  - "Xihang Yue"
+  - "Zhirui Liu"
+  - "Ziyuan Chu"
+  - "Shuxun Wang"
+  - "Yuhan Chen"
+  - "Xiaonan Jiang"
+  - "Xukun Zhu"
+  - "Yubo Dong"
+  - "Linchao Zhu"
 ---
 
 # No Free Checker（arXiv:2609.09250）
 
 **No Free Checker**（[No Free Checker: A Survey of Verifiers for Robot Policies](https://arxiv.org/abs/2609.09250)）来自 [具身智能小站 11 篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_vlm_manipulation_2026-09-10.md)。综述约 150 个 robot policy verifier；人类/规则/学习型/模型内生四类与九项可比指标；ZJUSCL/Awesome-Robot-Verifier 资源索引。
+
+> 署名核对（2027-01-02）：[arXiv:2609.09250v2 作者元数据](https://arxiv.org/abs/2609.09250v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

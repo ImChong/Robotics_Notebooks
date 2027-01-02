@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, cross-embodiment, intent-representation, imitation-learning, vla, robot-manipulation]
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 project_id: ciallo
 arxiv: "2611.13732"
 summary: "CIALLO 通过动作、视觉变化与语言对比学习共享短程意图，再用本体特定解码器恢复动作；新本体可用最多 10 秒演示校准，真机 20 示范/任务平均自报 76.7%。"
@@ -15,9 +15,25 @@ original:
   - ../../sources/papers/ciallo_arxiv_2611_13732.md
 sources:
   - ../../sources/papers/ciallo_arxiv_2611_13732.md
+authors:
+  - "Choo Sin Wai"
+  - "Dake Zhong"
+  - "Jingye Zhang"
+  - "Zhifang Liu"
+  - "Siyao Xiao"
+  - "Zirong Ding"
+  - "Yuhong Zhang"
+  - "Kangjie Chen"
+  - "Dongbin Zhang"
+  - "Guorui Song"
+  - "Guocun Wang"
+  - "Peng Jiao"
+  - "Haoqian Wang"
 ---
 
 # CIALLO： 学习跨本体操作的共享意图表示
+
+> 署名核对（2027-01-02）：[arXiv:2611.13732v1 作者元数据](https://arxiv.org/abs/2611.13732v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

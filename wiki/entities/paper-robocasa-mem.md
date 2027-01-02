@@ -6,7 +6,7 @@ tags:
   - navigation
   - evaluation
 status: complete
-updated: 2026-11-06
+updated: 2027-01-02
 arxiv: "2611.06475"
 project: https://sihhangchen.github.io/RoboCasa-Mem/
 code: https://github.com/SiHhangChen/RoboCasa-Mem
@@ -23,11 +23,25 @@ sources:
   - ../../sources/sites/robocasa-mem.md
   - ../../sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md
 summary: "Robocasa-Mem（arXiv:2611.06475）：后半程的正确目标由机器人先前的选择决定。"
+authors:
+  - "Sihang Chen"
+  - "Chen Ye"
+  - "Wei Chen"
+  - "Xiaohan Lei"
+  - "Zhipeng Tang"
+  - "Sha Zhang"
+  - "Yuan Zhang"
+  - "Zixuan Chen"
+  - "Jiajun Deng"
+  - "Houqiang Li"
+  - "Yanyong Zhang"
 ---
 
 # Robocasa-Mem（arXiv:2611.06475）
 
 **Robocasa-Mem**（*Robocasa-Mem: Benchmarking Environment and Process Memory in Long-Horizon Mobile Manipulation*，[arXiv:2611.06475](https://arxiv.org/abs/2611.06475)，[项目页](https://sihhangchen.github.io/RoboCasa-Mem/)，[代码](https://github.com/SiHhangChen/RoboCasa-Mem)）来自 [具身智能小站 2026-11-06 盘点](../../sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md)，属「导航与闭环评测」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.06475v1 作者元数据](https://arxiv.org/abs/2611.06475v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

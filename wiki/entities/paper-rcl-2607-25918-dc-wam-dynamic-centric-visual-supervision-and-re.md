@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2607.25918"
 summary: "We propose DC-WAM, a dynamic-centric WAM framework that redistributes supervision and computation in the RGB video branch."
 original: ../../sources/papers/rcl_awesome_wam_2607_25918_dc-wam-dynamic-centric-visual-supervisio.md
@@ -17,11 +17,21 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Haoyuan Ji"
+  - "Lingxiang Fan"
+  - "Shang Su"
+  - "Yinqiao Lu"
+  - "Mengkai Shi"
+  - "Jun Gao"
+  - "Shuo Feng"
 ---
 
 # DC-WAM
 
 **DC-WAM: Dynamic-Centric Visual Supervision and Reasoning for World-Action Models** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 298/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2607.25918v1 作者元数据](https://arxiv.org/abs/2607.25918v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

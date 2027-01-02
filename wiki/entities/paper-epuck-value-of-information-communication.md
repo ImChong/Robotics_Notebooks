@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, swarm, evolutionary-robotics, communication, multi-robot, recurrent-network, e-puck, simulation]
 status: complete
-updated: 2026-10-12
+updated: 2027-01-02
 arxiv: "2610.13118"
 project_id: easagru
 code: https://github.com/ferdiex/easagru
@@ -19,11 +19,15 @@ sources:
 summary: "arXiv:2610.13118：两台 PyBullet e-puck 用 1 比特信号找食物，Res-GRU 与 EASA 基底神经节架构演化对比；有指向食物的罗盘时信号消失（0.928），无罗盘时三次运行分化为指示信号/信标/不发信号，GRU 0.588 对 EASA 0.362；代码 MIT 已开源（easagru）。"
 original:
   - ../../sources/papers/last500-20261212-rank-259.md
+authors:
+  - "Fernando Montes-Gonzalez"
 ---
 
 # e-puck 通信价值演化：信号只在带来新信息时出现
 
 **论文：** *The value of information and the emergence of communication in evolved e-puck robots*（[arXiv:2610.13118](https://arxiv.org/abs/2610.13118)，Fernando Montes-Gonzalez，单作者，机构 arXiv 页未列）。两台仿真 e-puck 靠 1 比特信号协作找食物，用遗传算法演化 Res-GRU 控制器，并与带先天反射的 EASA 架构对比。
+
+> 署名核对（2027-01-02）：[arXiv:2610.13118v1 作者元数据](https://arxiv.org/abs/2610.13118v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

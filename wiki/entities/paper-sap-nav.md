@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, open-vocabulary-navigation, active-perception, spatial-semantics, zero-shot]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2608.12707"
 related:
   - ../tasks/vision-language-navigation.md
@@ -16,11 +16,21 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_world_model_exec_10_papers_2026-08-19.md
 original: ../../sources/papers/sap_nav_arxiv_2608_12707.md
 summary: "SAP-Nav（arXiv:2608.12707）：在线 zero-shot 层级 OVON；Queryable Spatial-Semantic Representation + Active Viewpoint Verification；LangMap/HM3D-OVON SOTA。实现待发布。"
+authors:
+  - "Xuetong Pei"
+  - "Jian Liu"
+  - "Vidura Munasinghe"
+  - "Bo Miao"
+  - "U-Xuan Tan"
+  - "Wenrui Ding"
+  - "Na Zhao"
 ---
 
 # SAP-Nav：开词汇导航要主动补空间证据
 
 **SAP-Nav**（*Spatial Semantic Representation Meets Active Perception for Hierarchical Open-Vocabulary Object Navigation*；[arXiv:2608.12707](https://arxiv.org/abs/2608.12707)，[项目页](https://xuetongpei.github.io/SAP-Nav/)，[仓库](https://github.com/XuetongPei/SAP-Nav)）是完全 **在线、zero-shot** 的层级 **开词汇物体导航** 框架：不靠离线地图，边走边建 **Queryable Spatial-Semantic Representation**。
+
+> 署名核对（2027-01-02）：[arXiv:2608.12707v1 作者元数据](https://arxiv.org/abs/2608.12707v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

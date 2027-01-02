@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, locomotion, nvidia]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.03395"
 related:
   - ../tasks/locomotion.md
@@ -14,11 +14,19 @@ sources:
   - ../../sources/papers/last500-inbound-health-20261212-161.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_09_28_10_02.md
 summary: "分别从目标向外扩展起始状态、从初始分布向外扩展目标，两端同时生长并训练同一目标条 件策略"
+authors:
+  - "Juri Pfammatter"
+  - "Kaixian Qu"
+  - "Clemens Schwarke"
+  - "Victor Klemm"
+  - "Marco Hutter"
 ---
 
 # 面向强化学习的双向Voronoi偏置探索课程
 
 **Bidirectional Voronoi-Biased Exploration Curriculum for Reinforcement Learning**（[arXiv:2610.03395](https://arxiv.org/abs/2610.03395)）聚焦一个机器人学习/控制缺口：四足爬箱等长时稀疏奖励任务很难从初始状态探索到目标。文章列出的机构：苏黎世联邦理工学院、NVIDIA。
+
+> 署名核对（2027-01-02）：[arXiv:2610.03395v1 作者元数据](https://arxiv.org/abs/2610.03395v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

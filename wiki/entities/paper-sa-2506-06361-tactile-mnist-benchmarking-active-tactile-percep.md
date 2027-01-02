@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2506.06361"
 venue: "arXiv 2025"
 summary: "Open-source, Gymnasium-compatible benchmark for active tactile perception tasks including localization, classification, and volume."
@@ -18,11 +18,20 @@ sources:
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
 original: ../../sources/papers/sun_awesome_touch_2506_06361_tactile-mnist-benchmarking-active-tactil.md
+authors:
+  - "Tim Schneider"
+  - "Guillaume Duret"
+  - "Cristiana de Farias"
+  - "Roberto Calandra"
+  - "Liming Chen"
+  - "Jan Peters"
 ---
 
 # Tactile MNIST
 
 **Tactile MNIST: Benchmarking Active Tactile Perception** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 053/065** 篇，分组 **Tactile Simulation & Sim2Real**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2506.06361v6 作者元数据](https://arxiv.org/abs/2506.06361v6)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

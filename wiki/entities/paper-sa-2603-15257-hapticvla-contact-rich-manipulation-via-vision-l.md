@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2603.15257"
 venue: "arXiv 2025"
 summary: "Safety-Aware Reward-Weighted Flow Matching (SA-RWFM) and Tactile Distillation (TD) framework incorporating distilled tactile token rather than raw sensor feedback."
@@ -18,11 +18,24 @@ sources:
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
 original: ../../sources/papers/sun_awesome_touch_2603_15257_hapticvla-contact-rich-manipulation-via.md
+authors:
+  - "Konstantin Gubernatorov"
+  - "Mikhail Sannikov"
+  - "Ilya Mikhalchuk"
+  - "Egor Kuznetsov"
+  - "Makar Artemov"
+  - "Ogunwoye Faith Oluwatobi"
+  - "Marcelino Fernando"
+  - "Artem Asanov"
+  - "Ziang Guo"
+  - "Dzmitry Tsetserukou"
 ---
 
 # HapticVLA
 
 **HapticVLA: Contact-Rich Manipulation via Vision-Language-Action Model without Inference-Time Tactile Sensing** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 004/065** 篇，分组 **21 Unified Vision-Tactile-Language-Action Frameworks**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2603.15257v2 作者元数据](https://arxiv.org/abs/2603.15257v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

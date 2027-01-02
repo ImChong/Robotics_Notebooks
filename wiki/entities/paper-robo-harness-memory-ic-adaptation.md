@@ -7,7 +7,7 @@ tags:
   - in-context
   - sjtu
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2603.24060"
 code: https://github.com/LZY-1021/RoboHarness
 related:
@@ -20,11 +20,18 @@ sources:
   - ../../sources/repos/robo-harness-memory-ic-adaptation.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md
 summary: "RoboHarness（SJTU）（arXiv:2603.24060）：不微调原 VLA：双记忆检索、多模态 LLM 分析失败并协调工具干预，离线整理轨迹为经验，提升长流程任务成功率。"
+authors:
+  - "Zhuoran Li"
+  - "Zhiyang Li"
+  - "Kaijun Zhou"
+  - "Jinyu Gu"
 ---
 
 # RoboHarness（SJTU）（arXiv:2603.24060）
 
 **RoboHarness（SJTU）**（*RoboHarness: A Memory-Augmented Policy Harness for Vision-Language-Action Model Robustness via In-Context Adaptation*，[arXiv:2603.24060](https://arxiv.org/abs/2603.24060)）收录于 [多模空间 · 一周 VLA 研究趋势简析（2026.08.10–08.16）第二篇](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md) **长程记忆/类 Agent** 段。
+
+> 署名核对（2027-01-02）：[arXiv:2603.24060v3 作者元数据](https://arxiv.org/abs/2603.24060v3)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

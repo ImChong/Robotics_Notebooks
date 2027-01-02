@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2601.20239"
 venue: "RSS 2026"
 summary: "Cross-policy visuo-tactile fusion paradigm fusing modalities within low-dimensional action space."
@@ -18,11 +18,30 @@ sources:
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
 original: ../../sources/papers/sun_awesome_touch_2601_20239_touchguide-inference-time-steering-of-vi.md
+authors:
+  - "Zhemeng Zhang"
+  - "Jiahua Ma"
+  - "Xincheng Yang"
+  - "Xin Wen"
+  - "Yuzhi Zhang"
+  - "Boyan Li"
+  - "Yiran Qin"
+  - "Jin Liu"
+  - "Can Zhao"
+  - "Li Kang"
+  - "Haoqin Hong"
+  - "Zhenfei Yin"
+  - "Philip Torr"
+  - "Hao Su"
+  - "Ruimao Zhang"
+  - "Daolin Ma"
 ---
 
 # TouchGuide
 
 **TouchGuide: Inference-Time Steering of Visuomotor Policies via Touch Guidance** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 029/065** 篇，分组 **51 Imitation Learning with Tactile Feedback**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2601.20239v6 作者元数据](https://arxiv.org/abs/2601.20239v6)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

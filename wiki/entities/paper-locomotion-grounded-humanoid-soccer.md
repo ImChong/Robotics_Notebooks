@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, soccer, locomotion, multi-skill, reinforcement-learning]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.38852"
 summary: "Locomotion-Grounded Humanoid Soccer（arXiv:2609.38852）：以通用行走策略为基础，逐步加入多方向踢球技能并训练技能切换。"
 original: ../../sources/blogs/humanoid_motion_intelligence_day2_locomotion_motion_priors_2026_10_03.md
@@ -13,11 +13,20 @@ related:
   - ../tasks/humanoid-locomotion.md
   - ./paper-skillx-humanoid-soccer.md
   - ./paper-banana-kick-humanoid-soccer.md
+authors:
+  - "Abu Hanif Muhammad Syarubany"
+  - "Jaehyun Jang"
+  - "Hwanhee Kim"
+  - "Kyuwon Kim"
+  - "Seungyeon Ryu"
+  - "Chang D. Yoo"
 ---
 
 # Locomotion-Grounded Humanoid Soccer：以行走为基础的多方向踢球
 
 **Locomotion-Grounded Humanoid Soccer**（*Task-Gated Reinforcement Learning of a Multi-Directional Kicking Library*，[arXiv:2609.38852](https://arxiv.org/abs/2609.38852)）研究如何让人形在行走与踢球间切换，并保留不同方向的踢球能力。
+
+> 署名核对（2027-01-02）：[arXiv:2609.38852v1 作者元数据](https://arxiv.org/abs/2609.38852v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

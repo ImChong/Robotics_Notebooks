@@ -3,7 +3,7 @@ type: entity
 project_id: dexwam
 tags: [paper, robot-learning, tsinghua]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2612.09718"
 project: https://zhaorw02.github.io/DexWAM/
 code: https://github.com/zhaorw02/DexWAM
@@ -17,9 +17,24 @@ related:
   - ../methods/macrodata-egocentric-hand-action.md
   - ../methods/uhas-unified-hand-action-space.md
 summary: "§3–4 将手腕相对运动与手指动作分开建模，并把相机外参作为条件，避免把相机运动和操作者运动混作同一目标。"
+authors:
+  - "Ruowen Zhao"
+  - "Rongxu Cui"
+  - "Jingrui Pang"
+  - "Zuyan Liu"
+  - "Jiangfeng Liu"
+  - "Jiahui Tian"
+  - "Shuhe Huang"
+  - "Chengwen Zhang"
+  - "Chendong Xiang"
+  - "Kai Ma"
+  - "Hengkai Tan"
+  - "Jun Zhu"
 ---
 
 # 从第一视角人类数据学习通用灵巧世界动作模型 / DexWAM: Learning General Dexterous World Action Model from Egocentric Human Data
+
+> 署名核对（2027-01-02）：[arXiv:2612.09718v1 作者元数据](https://arxiv.org/abs/2612.09718v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

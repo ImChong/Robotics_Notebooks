@@ -8,7 +8,7 @@ tags:
   - foundation-model
   - unitree-go2
 status: complete
-updated: 2026-10-14
+updated: 2027-01-02
 arxiv: "2610.14541"
 project: https://duangzhu.github.io/GG-Nav-Project-Page/
 code: https://github.com/DuangZhu/GG_Nav
@@ -24,11 +24,23 @@ sources:
 summary: "GG-Nav（arXiv:2610.14541）：结构化推理先把中间帧转为目标证据，再结合当前观察决定行动或追问；覆盖目标导航基准与 Go2 真机。"
 original:
   - ../../sources/papers/last500-20261212-rank-317.md
+authors:
+  - "Shaohao Zhu"
+  - "Wensi Huang"
+  - "Siqi Zhang"
+  - "Yuqiang Yang"
+  - "Meng Wei"
+  - "Chenyang Wan"
+  - "Tianle Liu"
+  - "Tai Wang"
+  - "Jinming Xu"
 ---
 
 # GG-Nav（arXiv:2610.14541）
 
 **GG-Nav**（*GG-Nav: Goal-oriented Grounding Chain-of-Thought Elicits Reasoning in Navigation Foundation Models*，[arXiv:2610.14541](https://arxiv.org/abs/2610.14541)，[项目页](https://duangzhu.github.io/GG-Nav-Project-Page/)，[代码](https://github.com/DuangZhu/GG_Nav)）来自 [具身智能小站 2026-10-14 盘点](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)，属「导航、足式与规划」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.14541v1 作者元数据](https://arxiv.org/abs/2610.14541v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

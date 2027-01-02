@@ -3,7 +3,7 @@ type: entity
 project_id: nemotron-cascade
 tags: [paper, nvidia, reinforcement-learning, llm, reasoning, post-training]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2512.13607"
 project: "https://huggingface.co/collections/nvidia/nemotron-cascade"
 summary: "Nemotron-Cascade 从 Qwen3 Base 起，以多阶段 SFT 和按领域接续的 on-policy GRPO 做后训练；8B 支持逐轮切换思考与直接答复。"
@@ -14,9 +14,24 @@ sources:
 related:
   - ../methods/reinforcement-learning.md
   - ../methods/ai-benchmark-evaluation.md
+authors:
+  - "Boxin Wang"
+  - "Chankyu Lee"
+  - "Nayeon Lee"
+  - "Sheng-Chieh Lin"
+  - "Wenliang Dai"
+  - "Yang Chen"
+  - "Yangyi Chen"
+  - "Zhuolin Yang"
+  - "Zihan Liu"
+  - "Mohammad Shoeybi"
+  - "Bryan Catanzaro"
+  - "Wei Ping"
 ---
 
 # Nemotron-Cascade：将级联强化学习扩展到通用推理模型 / Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models
+
+> 署名核对（2027-01-02）：[arXiv:2512.13607v2 作者元数据](https://arxiv.org/abs/2512.13607v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

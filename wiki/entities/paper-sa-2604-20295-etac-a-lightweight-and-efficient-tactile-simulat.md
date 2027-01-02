@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2604.20295"
 venue: "ICRA 2026 (Best Student Paper Award)"
 summary: "Lightweight and efficient tactile simulation framework for learning dexterous manipulation."
@@ -18,11 +18,18 @@ sources:
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
 original: ../../sources/papers/sun_awesome_touch_2604_20295_etac-a-lightweight-and-efficient-tactile.md
+authors:
+  - "Zhe Xu"
+  - "Feiyu Zhao"
+  - "Xiyan Huang"
+  - "Chenxi Xiao"
 ---
 
 # ETac
 
 **ETac: A Lightweight and Efficient Tactile Simulation Framework for Learning Dexterous Manipulation** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 047/065** 篇，分组 **Tactile Simulation & Sim2Real**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2604.20295v1 作者元数据](https://arxiv.org/abs/2604.20295v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

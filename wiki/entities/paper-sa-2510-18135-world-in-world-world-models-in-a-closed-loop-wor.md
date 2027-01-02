@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2510.18135"
 venue: "arXiv 2025"
 summary: "The first open platform for benchmarking world models in a closed‑loop world, mirroring real agent‑environment interactions, with unified online planning strategies and standardised action APIs."
@@ -18,11 +18,31 @@ sources:
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
 original: ../../sources/papers/sun_awesome_wm_2510_18135_world-in-world-world-models-in-a-closed.md
+authors:
+  - "Jiahan Zhang"
+  - "Muqing Jiang"
+  - "Nanru Dai"
+  - "Taiming Lu"
+  - "Arda Uzunoglu"
+  - "Shunchi Zhang"
+  - "Yana Wei"
+  - "Jiahao Wang"
+  - "Vishal M. Patel"
+  - "Paul Pu Liang"
+  - "Daniel Khashabi"
+  - "Cheng Peng"
+  - "Rama Chellappa"
+  - "Tianmin Shu"
+  - "Alan Yuille"
+  - "Yilun Du"
+  - "Jieneng Chen"
 ---
 
 # World-in-World
 
 **World-in-World: World Models in a Closed-Loop World** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 048/571** 篇，分组 **115 Benchmarks for World Model Simulation**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2510.18135v2 作者元数据](https://arxiv.org/abs/2510.18135v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

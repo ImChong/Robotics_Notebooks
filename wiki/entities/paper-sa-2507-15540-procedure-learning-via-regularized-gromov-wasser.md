@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2507.15540"
 venue: "arXiv 2025"
 summary: "Procedural learning method based on regularized Gromov-Wasserstein optimal transport"
@@ -18,11 +18,20 @@ sources:
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
 original: ../../sources/papers/sun_awesome_ego_2507_15540_procedure-learning-via-regularized-gromo.md
+authors:
+  - "Syed Ahmed Mahmood"
+  - "Ali Shah Ali"
+  - "Umer Ahmed"
+  - "Fawad Javed Fateh"
+  - "M. Zeeshan Zia"
+  - "Quoc-Huy Tran"
 ---
 
 # Procedure Learning via Regularized Gromov-Wasserstein Optimal Transport
 
 **Procedure Learning via Regularized Gromov-Wasserstein Optimal Transport** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 131/249** 篇，分组 **292 Procedural Learning**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2507.15540v2 作者元数据](https://arxiv.org/abs/2507.15540v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

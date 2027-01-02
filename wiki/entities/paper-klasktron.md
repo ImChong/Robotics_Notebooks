@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-12-15
+updated: 2027-01-02
 arxiv: "2611.03138"
 project: https://idscethzurich.github.io/klask_hardware/
 code: https://github.com/IDSCETHZurich/klask_hardware
@@ -25,11 +25,20 @@ summary: "KlaskTron（arXiv:2611.03138）：用双CoreXY驱动的桌面对抗平
 original:
   - ../../sources/papers/klasktron_arxiv_2611_03138.md
   - ../../sources/repos/klasktron.md
+authors:
+  - "Aswin Ramachandran"
+  - "Jona Schulz"
+  - "Maurus Derungs"
+  - "Carlo Angelini"
+  - "Tobias Meier"
+  - "Raffaello D'Andrea"
 ---
 
 # KlaskTron（arXiv:2611.03138）
 
 **KlaskTron**（*KlaskTron: An Open-Source Platform for Physical Adversarial Multi-Agent RL*，[arXiv:2611.03138](https://arxiv.org/abs/2611.03138)，[项目页](https://idscethzurich.github.io/klask_hardware/)，[代码](https://github.com/IDSCETHZurich/klask_hardware)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「评测、数据与基准」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.03138v1 作者元数据](https://arxiv.org/abs/2611.03138v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

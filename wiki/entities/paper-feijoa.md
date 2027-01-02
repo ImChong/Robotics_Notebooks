@@ -6,7 +6,7 @@ tags:
   - mobile-manipulation
   - navigation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2611.04080"
 project: https://williamshen-nz.github.io/feijoa/
 related:
@@ -24,11 +24,23 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "Feijoa（arXiv:2611.04080）：根据当前指令反复查询RGB-D场景，而非依赖固定语义表示；结合可达性检查与执行验证，在Spot真机上展示开放指令下的移动操作与失败恢复。"
+authors:
+  - "Aditya Agarwal"
+  - "William Shen"
+  - "Sahit Chintalapudi"
+  - "Lucy Cai"
+  - "Nishanth Kumar"
+  - "Aidan Curtis"
+  - "Travis Manderson"
+  - "Tomás Lozano-Pérez"
+  - "Leslie Pack Kaelbling"
 ---
 
 # Feijoa（arXiv:2611.04080）
 
 **Feijoa**（*Feijoa: Task-Driven Grounding and Execution for Mobile Manipulation*，[arXiv:2611.04080](https://arxiv.org/abs/2611.04080)，[项目页](https://williamshen-nz.github.io/feijoa/)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「移动操作与导航」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.04080v1 作者元数据](https://arxiv.org/abs/2611.04080v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: luban-quadruped
 tags: [paper, quadruped, locomotion, world-model, differentiable-control, amp]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2612.08572"
 summary: "LuBan 在 PPO 初始化后，用已学残差动力学、可微接触回报与步态风格先验细化四足 Qua 的多步态控制。"
 original: ../../sources/papers/luban_quadruped_arxiv_2612_08572.md
@@ -14,9 +14,16 @@ related:
   - ../methods/amp-reward.md
   - ../tasks/locomotion.md
   - ./paper-supermimic.md
+authors:
+  - "Leihong Xu"
+  - "Kun Zhang"
+  - "Zhaoyang Cai"
+  - "Lei Zhang"
 ---
 
 # LuBan：用已学动力学与对抗步态先验优化四足运动 | LuBan: Learned-Dynamics Unrolled Backpropagation with Adversarial Natural-Gait Priors for Quadruped Locomotion
+
+> 署名核对（2027-01-02）：[arXiv:2612.08572v1 作者元数据](https://arxiv.org/abs/2612.08572v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

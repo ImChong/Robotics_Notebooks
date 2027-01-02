@@ -3,7 +3,7 @@ type: entity
 project_id: hifor-hierarchical-foresight-vla
 tags: [paper, vla, manipulation]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2610.40373"
 summary: "HiFOR：面向视觉语言动作模型的分层未来预测与动作引导世界信息关联（arXiv:2610.40373）：提出分层未来预测框架，同时预测短期状态、语义里程碑和最终目标。通过结构化潜在世界表示组织不同时间尺度的信息，再由动作生成过程动态检索相关未来特征，减少无关预测信息对动作决策的干扰。"
 original: ../../sources/papers/hifor-hierarchical-foresight-vla_arxiv_2610_40373.md
@@ -16,11 +16,21 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ../overview/embodied-algorithm-stack-2026-vla-diffusion-rl-world-model.md
+authors:
+  - "Rongxing Ding"
+  - "Hongyu Qu"
+  - "Kehong Wu"
+  - "Xudong Wang"
+  - "Fan Zhang"
+  - "Xinguang Xiang"
+  - "Xiangbo Shu"
 ---
 
 # HiFOR：面向视觉语言动作模型的分层未来预测与动作引导世界信息关联
 
 **HiFOR**（*HiFOR: Hierarchical Foresight with Action-Guided World Grounding for Vision-Language-Action Model*，[arXiv:2610.40373](https://arxiv.org/abs/2610.40373)）收录于 senlanke「具身运控lab」10-26–10-30 前沿论文动态（Manipulation）。本页依据**周报条目 + arXiv 摘要页**整理，流程图依据论文方法部分（见参考来源），未逐页核对实验数字；指标与结论以论文为准。
+
+> 署名核对（2027-01-02）：[arXiv:2610.40373v1 作者元数据](https://arxiv.org/abs/2610.40373v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

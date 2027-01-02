@@ -6,7 +6,7 @@ tags:
   - manipulation
   - imitation-learning
 status: complete
-updated: 2026-12-31
+updated: 2027-01-02
 arxiv: "2611.06184"
 project: https://bingaochen.github.io/Astra-on-RoboMME/
 code: https://github.com/bingaochen/Astra-on-RoboMME
@@ -24,11 +24,17 @@ sources:
   - ../../sources/sites/astra-on-robomme.md
   - ../../sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md
 summary: "Astra on RoboMME（arXiv:2611.06184）：小模型检查子任务进度，必要时才请 Astra 看历史、派发下一步。"
+authors:
+  - "Bingao Chen"
+  - "Haoquan Fang"
+  - "C. Karen Liu"
 ---
 
 # Astra on RoboMME（arXiv:2611.06184）
 
 **Astra on RoboMME**（*Can Astra Solve RoboMME without Breaking the Bank?*，[arXiv:2611.06184](https://arxiv.org/abs/2611.06184)，[项目页](https://bingaochen.github.io/Astra-on-RoboMME/)，[代码](https://github.com/bingaochen/Astra-on-RoboMME)）来自 [具身智能小站 2026-11-06 盘点](../../sources/blogs/wechat_embodied_station_20_papers_curobov2_fast_halo_humanwam_2026-11-06.md)，属「操作策略与数据」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.06184v1 作者元数据](https://arxiv.org/abs/2611.06184v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

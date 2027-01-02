@@ -3,7 +3,7 @@ type: entity
 project_id: pera-plugin-experts
 tags: [paper, humanoid, whole-body-control, mixture-of-experts, continual-learning, policy-distillation]
 status: complete
-updated: 2026-11-16
+updated: 2027-01-02
 arxiv: "2611.16188"
 related:
   - ../tasks/humanoid-locomotion.md
@@ -14,12 +14,19 @@ sources:
 original:
   - ../../sources/papers/pera_plugin_experts_arxiv_2611_16188.md
 summary: "PERA 冻结预训练 MoE 全身动作策略，仅训练附加 FFN 专家及路由分数；G1 仿真中每插件约为 actor 参数 1.03%，关闭可恢复 126 项旧动作的原始计算路径，并在 10 项新任务上验证。"
+authors:
+  - "Shangchao Hu"
+  - "Yadan Sun"
+  - "Jacky Yu"
+  - "David Huang"
 ---
 
 # PERA：面向持续全身控制的可插拔动作专家（PERA: Plug-in Experts for Robotic Actions in Continual Whole-Body Control）
 
 **机构：** 原文 v1 未列出作者机构  
 **论文：** [arXiv:2611.16188](https://arxiv.org/abs/2611.16188)
+
+> 署名核对（2027-01-02）：[arXiv:2611.16188v3 作者元数据](https://arxiv.org/abs/2611.16188v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

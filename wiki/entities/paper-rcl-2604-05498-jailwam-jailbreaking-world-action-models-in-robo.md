@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2604.05498"
 venue: "2026"
 summary: "JailWAM evaluates instruction-induced robot risk by rendering predicted actions as trajectory charts, screening them with a trained vision-language discriminator, and verifying selected candidates in closed-loop simulati"
@@ -18,11 +18,26 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Hanqing Liu"
+  - "Songping Wang"
+  - "Jiahuan Long"
+  - "Jiacheng Hou"
+  - "Jialiang Sun"
+  - "Chao Li"
+  - "Yang Yang"
+  - "Wei Peng"
+  - "Xu Liu"
+  - "Tingsong Jiang"
+  - "Yao Mu"
+  - "Wen Yao"
 ---
 
 # JailWAM
 
 **JailWAM: Jailbreaking World Action Models in Robot Control** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 029/564** 篇，分组 **Benchmarks & simulators**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2604.05498v2 作者元数据](https://arxiv.org/abs/2604.05498v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

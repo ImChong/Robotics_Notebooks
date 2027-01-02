@@ -7,7 +7,7 @@ tags:
   - deployment
   - manipulation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.21817"
 code: https://gitlab.isir.upmc.fr/kappel/sim2real_public_chunk_control
 related:
@@ -22,11 +22,22 @@ sources:
   - ../../sources/repos/sim2real-public-chunk-control.md
   - ../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md
 summary: "Sim2Real Chunk VLA Pipeline（arXiv:2609.21817）：仿真生成 expert trajectories，真机 Franka FR3 open-loop replay 记录视觉/本体感知，同一部署栈闭环评估 chunk VLA；配对数据直接量化 sim-to-real gap。"
+authors:
+  - "Mathilde Kappel"
+  - "Clémence Grislain"
+  - "Mohamed Chetouani"
+  - "Olivier Sigaud"
+  - "Louis Annabi"
+  - "Faïz Ben Amar"
+  - "Stéphane Doncieux"
+  - "Mahdi Khoramshahi"
 ---
 
 # Sim2Real Chunk VLA Pipeline（arXiv:2609.21817）
 
 **Sim2Real Chunk VLA Pipeline**（*A Sim-to-Real Integration Pipeline for Training and Deployment of Chunk-Based VLA Manipulation Policies*，[arXiv:2609.21817](https://arxiv.org/abs/2609.21817)）来自 [具身智能小站 10 篇盘点](../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md)（策展档位：**扫读**）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.21817v1 作者元数据](https://arxiv.org/abs/2609.21817v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

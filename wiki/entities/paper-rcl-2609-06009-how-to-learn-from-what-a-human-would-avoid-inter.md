@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.06009"
 venue: "2026"
 summary: "WHIRL learns when a human would take over a dexterous robot and uses that prediction to steer residual-policy training. A frozen imitation prior supplies nominal behavior; an action-conditioned, one-step latent world mod"
@@ -18,11 +18,22 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Jiaju Yin"
+  - "Zhenhui Zhang"
+  - "Lixin Xu"
+  - "Heng Zhang"
+  - "Jun Shao"
+  - "Yating Feng"
+  - "Arash Ajoudani"
+  - "Renjing Xu"
 ---
 
 # How to Learn from What a Human Would Avoid? Intervention-Aware World Models w...
 
 **How to Learn from What a Human Would Avoid? Intervention-Aware World Models with Real-World RL for Dexterous Manipulation** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 384/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2609.06009v1 作者元数据](https://arxiv.org/abs/2609.06009v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.33778"
 project: https://sagnikanupam.com/papers/roboreason/
 related:
@@ -23,11 +23,22 @@ sources:
   - ../../sources/sites/roboreason.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "RoboReason（arXiv:2610.33778）：构建帧时序、物体深度与左右排序任务，并自动生成训练数据，支持监督微调和强化学习。"
+authors:
+  - "Sagnik Anupam"
+  - "Utkarsh Lal"
+  - "Aneesh Edara"
+  - "Botong Zhang"
+  - "Yao Tang"
+  - "Jiatao Gu"
+  - "Dinesh Jayaraman"
+  - "Osbert Bastani"
 ---
 
 # RoboReason（arXiv:2610.33778）
 
 **RoboReason**（*RoboReason: Boosting Robotics-Relevant VLM Reasoning Through Scalable Data Generation*，[arXiv:2610.33778](https://arxiv.org/abs/2610.33778)，[项目页](https://sagnikanupam.com/papers/roboreason/)）来自 [具身智能小站 2026-10-28 盘点](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)，属「评测与基准」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.33778v1 作者元数据](https://arxiv.org/abs/2610.33778v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

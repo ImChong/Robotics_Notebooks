@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-manipulation, motion-retargeting, imitation-learning, vla, simulation]
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 project_id: dexseed
 arxiv: "2611.14092"
 project: https://robbyant-research.github.io/DexSeed/
@@ -19,9 +19,23 @@ sources:
   - ../../sources/papers/dexseed_arxiv_2611_14092.md
   - ../../sources/sites/dexseed.md
   - ../../sources/repos/dexseed.md
+authors:
+  - "Huaijin Pi"
+  - "Zehong Shen"
+  - "Yong Wang"
+  - "Kechun Xu"
+  - "Changpeng Wang"
+  - "Dingkun Wei"
+  - "Xueyang Wang"
+  - "Wenjia Wang"
+  - "Xing Zhu"
+  - "Yujun Shen"
+  - "Taku Komura"
 ---
 
 # DexSeed： 将人手–物体交互扩展为灵巧操作示范
+
+> 署名核对（2027-01-02）：[arXiv:2611.14092v1 作者元数据](https://arxiv.org/abs/2611.14092v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

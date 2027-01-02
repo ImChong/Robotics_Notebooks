@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, spatial-reasoning, vla, nus]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 project_id: geosr
 arxiv: "2603.26639"
 venue: "ECCV 2026 Oral"
@@ -17,11 +17,19 @@ sources:
   - ../../sources/papers/geosr_spatial_reasoning_arxiv_2603_26639.md
   - ../../sources/sites/geosr-project.md
   - ../../sources/repos/suhzhang-geosr.md
+authors:
+  - "Shihua Zhang"
+  - "Qiuhong Shen"
+  - "Shizun Wang"
+  - "Tianbo Pan"
+  - "Xinchao Wang"
 ---
 
 # GeoSR：Make Geometry Matter for Spatial Reasoning
 
 **GeoSR**（*Make Geometry Matter for Spatial Reasoning*；[arXiv:2603.26639](https://arxiv.org/abs/2603.26639)，[项目页](https://suhzhang.github.io/GeoSR/)，[代码](https://github.com/SuhZhang/GeoSR)）由 **新加坡国立大学（NUS）** 提出（ECCV 2026 Oral）。
+
+> 署名核对（2027-01-02）：[arXiv:2603.26639v1 作者元数据](https://arxiv.org/abs/2603.26639v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

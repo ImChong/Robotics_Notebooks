@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2608.26200"
 summary: "We introduce GameWAM, to our knowledge the first WAM for native closed-loop gameplay and GUI control."
 original: ../../sources/papers/rcl_awesome_wam_2608_26200_gamewam-a-world-action-model-for-video-g.md
@@ -17,11 +17,18 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Yuncheng Guo"
+  - "Zhanqiu Zhang"
+  - "Yiwen Guo"
+  - "Weijia Li"
 ---
 
 # GameWAM
 
 **GameWAM: A World Action Model for Video Games** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 365/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2608.26200v2 作者元数据](https://arxiv.org/abs/2608.26200v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

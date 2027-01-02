@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'multi-robot', 'communication', 'steganography']
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.08920"
 venue: "arXiv 2026"
 related:
@@ -18,11 +18,18 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
 summary: "Motion-based messaging（arXiv:2609.08920）：在预训练策略动作噪声中编码短消息，远程传感（视频/mocap）可解码；真机 50 Hz、四机联合恢复 8-bit 消息：v1 0.67 bits/s、v2 0.8 bits/s。"
 original: ../../sources/papers/health-next500-415-motion-based-messaging.md
+authors:
+  - "Benjamin Chang"
+  - "Michael Amir"
+  - "Manon Flageat"
+  - "Amanda Prorok"
 ---
 
 # Motion-based messaging
 
 **Motion-based messaging**（*Remotely Detectable Keyed Communication through Motion*（v1 标题；v2 改名 *Robot Motion as a Keyed Communication Channel*），[arXiv:2609.08920](https://arxiv.org/abs/2609.08920)，[项目/代码](https://sites.google.com/view/motionbasedmessaging/home)）— 详见 [具身智能小站 10 篇盘点（2026-09-09）](../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.08920v2 作者元数据](https://arxiv.org/abs/2609.08920v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

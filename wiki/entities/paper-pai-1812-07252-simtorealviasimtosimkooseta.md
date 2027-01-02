@@ -2,7 +2,7 @@
 type: entity
 tags: [curated-index, physical-ai, awesome-physical-ai, paper, paper]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "1812.07252"
 summary: "RCAN 从随机外观学习重建同一模拟场景的标准外观，并预测深度和分割等辅助目标；部署时真实 RGB 先经过标准化，再进入抓取策略。方向与 SimGAN 精炼合成图像不同。"
 related:
@@ -19,9 +19,21 @@ sources:
   - ../../sources/repos/awesome-physical-ai-aichr.md
 original:
   - ../../sources/papers/primary_pai_1812_07252.md
+authors:
+  - "Stephen James"
+  - "Paul Wohlhart"
+  - "Mrinal Kalakrishnan"
+  - "Dmitry Kalashnikov"
+  - "Alex Irpan"
+  - "Julian Ibarz"
+  - "Sergey Levine"
+  - "Raia Hadsell"
+  - "Konstantinos Bousmalis"
 ---
 
 # Sim-to-Real via Sim-to-Sim: Data-efficient Robotic Grasping via Randomized-to-Canonical Adaptation Networks · RCAN：把随机化图像映射到标准仿真外观
+
+> 署名核对（2027-01-02）：[arXiv:1812.07252v3 作者元数据](https://arxiv.org/abs/1812.07252v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

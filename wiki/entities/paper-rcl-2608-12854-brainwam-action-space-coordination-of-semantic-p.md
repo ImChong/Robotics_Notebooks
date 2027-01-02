@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2608.12854"
 summary: "Inspired by neuroscience evidence that complex behavior arises from coordination among functionally specialized systems, we propose BrainWAM, a structured action-space coordination framework that converts semantic reason"
 original: ../../sources/papers/rcl_awesome_wam_2608_12854_brainwam-action-space-coordination-of-se.md
@@ -17,11 +17,23 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Bing Zhan"
+  - "Shuyao Shang"
+  - "Shuo Lu"
+  - "Yuan Xu"
+  - "Zhao Wang"
+  - "Yida Wang"
+  - "Xueyang Zhang"
+  - "Kun Zhan"
+  - "Jiahao Gu"
 ---
 
 # BrainWAM
 
 **BrainWAM: Action-Space Coordination of Semantic Priors and Predictive Dynamics for Autonomous Driving** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 285/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2608.12854v3 作者元数据](https://arxiv.org/abs/2608.12854v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

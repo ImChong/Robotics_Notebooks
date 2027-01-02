@@ -7,7 +7,7 @@ tags:
   - domain-randomization
   - polysim
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2510.01708"
 related:
   - ../comparisons/sim2real-four-routes-identifiability.md
@@ -20,11 +20,24 @@ sources:
   - ../../sources/papers/freedof_sim2real_44_catalog.md
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 summary: "并行 IsaacSim/IsaacGym/Genesis 等多引擎训练，把随机化从参数层扩到动力学结构层。"
+authors:
+  - "Zixing Lei"
+  - "Zibo Zhou"
+  - "Sheng Yin"
+  - "Yueru Chen"
+  - "Qingyao Xu"
+  - "Weixin Li"
+  - "Yunhong Wang"
+  - "Bowei Tang"
+  - "Wei Jing"
+  - "Siheng Chen"
 ---
 
 # PolySim: bridging the sim-to-real gap for humanoid control via multi-simulator dynamics randomization
 
 **PolySim: bridging the sim-to-real gap for humanoid control via multi-simulator dynamics randomization**（[arXiv:2510.01708](https://arxiv.org/abs/2510.01708)）收录于 [自由度FreeDof · Sim2Real 四条路线梳理](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md) 参考文献 **[19/44]**，归类 **域随机化**。
+
+> 署名核对（2027-01-02）：[arXiv:2510.01708v3 作者元数据](https://arxiv.org/abs/2510.01708v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

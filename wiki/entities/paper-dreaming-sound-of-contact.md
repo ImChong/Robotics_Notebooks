@@ -8,7 +8,7 @@ tags:
   - video-generation
   - zero-shot
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.19137"
 related:
   - ../tasks/manipulation.md
@@ -23,11 +23,20 @@ sources:
   - ../../sources/sites/dreaming-sound-of-contact.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md
 summary: "Dreaming the Sound of Contact（arXiv:2609.19137）：Seedance 2.0 联合生成视频与音频；视频得运动轨迹，音频响度构造期望力曲线，1 kHz 阻抗+力调节闭环执行；四类任务 40 次试验力感知 90% vs 运动学 20%。"
+authors:
+  - "Guanhua Ji"
+  - "Tianyu Li"
+  - "Dayoon Suh"
+  - "Yuqian Zhang"
+  - "Boyan Zhang"
+  - "Nadia Figueroa"
 ---
 
 # Dreaming the Sound of Contact（梦见接触的声音）：用音视频生成进行零样本力感知操作与数据生成（arXiv:2609.19137）
 
 **Dreaming the Sound of Contact**（*Dreaming the Sound of Contact: Leveraging Video and Audio Generation for Zero-Shot Force-Aware Manipulation and Data Generation*，[arXiv:2609.19137](https://arxiv.org/abs/2609.19137)，[项目页](https://dreamingcontactsound.github.io/)）来自 [具身智能小站 11 篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md)（2026-09-20）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.19137v2 作者元数据](https://arxiv.org/abs/2609.19137v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

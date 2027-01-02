@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2606.12217"
 summary: "In this paper, we propose AGRA, an Action-Grounded Representation Alignment objective that regularizes the world-action interface by aligning intermediate video diffusion features with spatially coherent semantic represe"
 original: ../../sources/papers/rcl_awesome_wam_2606_12217_making-foresight-actionable-repurposing.md
@@ -17,11 +17,20 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Lu Qiu"
+  - "Yizhuo Li"
+  - "Yi Chen"
+  - "Yuying Ge"
+  - "Yixiao Ge"
+  - "Xihui Liu"
 ---
 
 # Making Foresight Actionable
 
 **Making Foresight Actionable: Repurposing Representation Alignment in World Action Models** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 421/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2606.12217v1 作者元数据](https://arxiv.org/abs/2606.12217v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

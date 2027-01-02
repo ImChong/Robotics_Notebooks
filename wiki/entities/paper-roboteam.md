@@ -3,7 +3,7 @@ type: entity
 project_id: roboteam
 tags: [paper, robot-learning, hkust, microsoft]
 status: complete
-updated: 2026-12-15
+updated: 2027-01-02
 arxiv: "2611.22138"
 project: https://changxuanfan.github.io/RoboTeam/
 code: https://github.com/changxuanfan/RoboTeam
@@ -17,9 +17,33 @@ related:
   - ../methods/robot-simulation-integration.md
   - ../methods/ai-benchmark-evaluation.md
 summary: "§3–4 固定相机与机器人工具，比较单体、层级、去中心化和自适应分工；36 项任务跨搬运、拼图、接力、旋钮四类，工位有 4–16 条机械臂。"
+authors:
+  - "Changxuan Fan"
+  - "Zhongwei Xie"
+  - "Boyi Zhang"
+  - "Shaoli Hu"
+  - "Chang Xu"
+  - "Xiyu Ren"
+  - "Yufei Li"
+  - "Qiao Xiao"
+  - "Huihao Jing"
+  - "Kawai Chung"
+  - "Wenbin Hu"
+  - "Hongyu Luo"
+  - "Lingyun Xie"
+  - "Yisen Gao"
+  - "Chunyang Li"
+  - "Haoyu Huang"
+  - "Wuganjing Song"
+  - "Yuxuan Liu"
+  - "Chiu Yeung Tang"
+  - "Fangneng Zhan"
+  - "Xi Yang"
 ---
 
 # 实时多机械臂视觉多智能体控制基准 / RoboTeam: Benchmarking Vision-Based Multi-Agent Control of Many Robot Arms in Real Time
+
+> 署名核对（2027-01-02）：[arXiv:2611.22138v2 作者元数据](https://arxiv.org/abs/2611.22138v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: libero-dynamic
 tags: [paper, benchmark, evaluation]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2610.24579"
 project: "https://renshaojie233.github.io/LIBERO-Dynamic/"
 code: "https://github.com/renshaojie233/LIBERO-Dynamic"
@@ -20,11 +20,21 @@ related:
   - ../tasks/manipulation.md
   - ../overview/embodied-station-2026-11-01-56-papers-technology-map.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+authors:
+  - "Shaojie Ren"
+  - "Jingwen Sun"
+  - "Zezhi Liu"
+  - "Hongjin Chen"
+  - "Xin Jin"
+  - "Wei Zou"
+  - "Zhibo Chen"
 ---
 
 # LIBERO-Dynamic（arXiv:2610.24579）
 
 **LIBERO-Dynamic**（*LIBERO-Dynamic: Benchmarking Robotic Manipulation in Dynamic Environments*，[arXiv:2610.24579](https://arxiv.org/abs/2610.24579)，[项目页](https://renshaojie233.github.io/LIBERO-Dynamic/)，[代码](https://github.com/renshaojie233/LIBERO-Dynamic)）来自 [具身智能小站 2026-11-01 盘点](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)，属「评测与基准」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.24579v1 作者元数据](https://arxiv.org/abs/2610.24579v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

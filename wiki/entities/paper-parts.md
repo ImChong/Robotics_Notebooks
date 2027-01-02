@@ -7,7 +7,7 @@ tags:
   - manipulation
   - residual-policy
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.21788"
 related:
   - ../overview/contact-rich-sim-10-papers-technology-map.md
@@ -21,11 +21,21 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md
 summary: "PARTS（arXiv:2609.21788）：冻结预训练策略，仅在抓取/插入等瓶颈子任务学 residual correction；YAM 32%→61%，Franka 50%→95%。"
 original: ../../sources/papers/health-next500-474-parts.md
+authors:
+  - "Sichang Su"
+  - "Benjamin Yang"
+  - "Zhiyun Deng"
+  - "Boyuan Liang"
+  - "Yip Fun Yeung"
+  - "Zelin Wang"
+  - "Lingfeng Sun"
 ---
 
 # PARTS（arXiv:2609.21788）
 
 **PARTS**（*From Pretraining to Proficiency: Real-World Subtask RL for Long-Horizon Manipulation with Minimal Human Intervention*，[arXiv:2609.21788](https://arxiv.org/abs/2609.21788)）来自 [具身智能小站 10 篇盘点](../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md)（策展档位：**扫读**）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.21788v2 作者元数据](https://arxiv.org/abs/2609.21788v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

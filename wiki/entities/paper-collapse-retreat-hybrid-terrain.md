@@ -3,7 +3,7 @@ type: entity
 project_id: collapse-retreat-hybrid-terrain
 tags: [paper, quadruped, wheeled-legged, terrain, reinforcement-learning, sim2real]
 status: complete
-updated: 2026-11-16
+updated: 2027-01-02
 arxiv: "2611.16337"
 related:
   - ../concepts/sim2real.md
@@ -15,12 +15,20 @@ sources:
 original:
   - ../../sources/papers/collapse-retreat-hybrid-terrain_arxiv_2611_16337.md
 summary: "混合地形建模的内存高效坍塌反应式撤退策略学习：真实坍塌区域会随轮足接触改变支撑，若仿真为每个并行环境都复制坍塌刚体则内存高昂。"
+authors:
+  - "Yuki Kadokawa"
+  - "Ritsuki Matsunaga"
+  - "Yuqi Yang"
+  - "Edgar Anarossi"
+  - "Takamitsu Matsubara"
 ---
 
 # 混合地形建模的内存高效坍塌反应式撤退策略学习（Memory-Efficient Parallel Policy Learning for Collapse-Reactive Retreat via Hybrid Terrain Modeling）
 
 **机构：** 福岛国际研究教育机构（F-REI）、奈良先端科学技术大学院大学  
 **论文：** [arXiv:2611.16337](https://arxiv.org/abs/2611.16337)
+
+> 署名核对（2027-01-02）：[arXiv:2611.16337v1 作者元数据](https://arxiv.org/abs/2611.16337v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

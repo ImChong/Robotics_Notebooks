@@ -7,7 +7,7 @@ tags:
   - language-alignment
   - cmu
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.10484"
 related:
   - ../methods/vla.md
@@ -18,11 +18,20 @@ sources:
   - ../../sources/papers/salt-vla-action-language-alignment_arxiv_2608_10484.md
   - ../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md
 summary: "SALT（arXiv:2608.10484）：动作编码需同时可重建轨迹且让 VLM 猜回语言指令，避免 L1/L2 把语义不同但数值相近的动作混为一谈。"
+authors:
+  - "Li Wenjie"
+  - "Yash Jangir"
+  - "Ignacy Stepka"
+  - "Yash Agarwal"
+  - "Marion Kipsang"
+  - "Yonatan Bisk"
 ---
 
 # SALT（arXiv:2608.10484）
 
 **SALT**（*Lost in Reconstruction: Aligning Action Representations with Language in Vision-Language-Action Models*，[arXiv:2608.10484](https://arxiv.org/abs/2608.10484)）收录于 [多模空间 · 一周 VLA 研究趋势简析（2026.08.10–08.16）第二篇](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md) **架构模块** 段。
+
+> 署名核对（2027-01-02）：[arXiv:2608.10484v1 作者元数据](https://arxiv.org/abs/2608.10484v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

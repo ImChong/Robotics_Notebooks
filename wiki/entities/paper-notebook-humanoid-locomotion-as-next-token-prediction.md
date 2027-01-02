@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2402.19469"
 summary: "把真实人形 locomotion 写成「下一词预测」：用 因果 Transformer 对 传感–动作 token 序列 做自回归拟合，模态对齐 地预测下一 token；对缺动作的轨迹用 可学习 mask token 统一格式，从而吃进 RL 策略轨迹、MPC 观测、动捕与 YouTube 人体视频。仅用约 27 小时量级行走数据 训练即可 零样本 在旧金山多路面部署，并能泛化到如 后退行走 等训练外指令。"
 original: ../../sources/papers/humanoid_pnb_humanoid-locomotion-as-next-token-prediction.md
@@ -11,11 +11,22 @@ sources:
 related:
   - ../overview/paper-notebook-category-03-high-impact-selection.md
   - ../overview/humanoid-paper-notebooks-index.md
+authors:
+  - "Ilija Radosavovic"
+  - "Bike Zhang"
+  - "Baifeng Shi"
+  - "Jathushan Rajasegaran"
+  - "Sarthak Kamat"
+  - "Trevor Darrell"
+  - "Koushil Sreenath"
+  - "Jitendra Malik"
 ---
 
 # Humanoid Locomotion as Next Token Prediction
 
 **Humanoid Locomotion as Next Token Prediction** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：03_High_Impact_Selection）。本页为 **清单索引实体**，链向深读笔记与原始论文；详细机制待从笔记消化后补充。
+
+> 署名核对（2027-01-02）：[arXiv:2402.19469v1 作者元数据](https://arxiv.org/abs/2402.19469v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

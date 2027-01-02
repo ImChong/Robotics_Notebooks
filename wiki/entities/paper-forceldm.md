@@ -6,7 +6,7 @@ tags:
   - tactile
   - dexterous
 status: complete
-updated: 2026-11-04
+updated: 2027-01-02
 arxiv: "2611.03294"
 project: https://tpy001.github.io/ForceLDM/
 code: https://github.com/tpy001/ForceLDM-code
@@ -23,11 +23,21 @@ sources:
 summary: "ForceLDM（arXiv:2611.03294）：训练时利用未来力矩和光流构建教师，再将接触动力学表征蒸馏给当前观测策略；在五类真机接触任务中检查新物体、扰动及噪声课程的作用。"
 original:
   - ../../sources/papers/last500-20261212-rank-298.md
+authors:
+  - "Peiyuan Tang"
+  - "Yao Li"
+  - "Xiaodong Zhang"
+  - "Wuyang Zhang"
+  - "Qin Xia"
+  - "Yanyong Zhang"
+  - "Zijiang Yang"
 ---
 
 # ForceLDM（arXiv:2611.03294）
 
 **ForceLDM**（*ForceLDM: A Force-aware Latent Dynamics Model for Contact-Rich Manipulation*，[arXiv:2611.03294](https://arxiv.org/abs/2611.03294)，[项目页](https://tpy001.github.io/ForceLDM/)，[代码](https://github.com/tpy001/ForceLDM-code)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「触觉与灵巧操作」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.03294v1 作者元数据](https://arxiv.org/abs/2611.03294v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

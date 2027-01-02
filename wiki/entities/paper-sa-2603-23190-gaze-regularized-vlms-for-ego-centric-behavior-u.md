@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2603.23190"
 venue: "arXiv 2026"
 summary: "Embeds eye-tracking signals into the VLM training pipeline, gaze regularization forces models to prioritize fixated regions, improving semantic metrics by nearly 13%"
@@ -18,11 +18,16 @@ sources:
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
 original: ../../sources/papers/sun_awesome_ego_2603_23190_gaze-regularized-vlms-for-ego-centric-be.md
+authors:
+  - "Anupam Pani"
+  - "Yanchao Yang"
 ---
 
 # Gaze-Regularized VLMs for Ego-Centric Behavior Understanding
 
 **Gaze-Regularized VLMs for Ego-Centric Behavior Understanding** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 060/249** 篇，分组 **25 Gaze Attention & Intention Prediction**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2603.23190v1 作者元数据](https://arxiv.org/abs/2603.23190v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

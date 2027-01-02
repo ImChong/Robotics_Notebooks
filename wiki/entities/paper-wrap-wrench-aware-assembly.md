@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, multi-robot, planning, assembly]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.29407"
 related:
   - ../overview/embodied-research-12-papers-technology-map.md
@@ -14,11 +14,18 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md
 summary: "Wrap（arXiv:2609.29407）：无夹具多机装配；联动 wrench、抓取、交接与运动规划；需零件几何与装配依赖。"
 original: ../../sources/papers/health-rank500-400-wrap-wrench-aware-assembly.md
+authors:
+  - "Valentin N. Hartmann"
+  - "Huang Su"
+  - "Yijiang Huang"
+  - "Stelian Coros"
 ---
 
 # Wrap
 
 **Wrap**（*Fixtureless Wrench-aware Multi-Robot Assembly Planning*，[arXiv:2609.29407](https://arxiv.org/abs/2609.29407)，[项目页](https://www.vhartmann.com/wrap)）收录自 [具身智能小站 12 篇清单](../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.29407v1 作者元数据](https://arxiv.org/abs/2609.29407v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

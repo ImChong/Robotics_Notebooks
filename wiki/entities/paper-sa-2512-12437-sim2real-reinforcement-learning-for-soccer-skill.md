@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-real2sim2real, sun254667-r2s2r]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2512.12437"
 venue: "arXiv 2025"
 summary: "Presents a more efficient and effective approach to training control-related tasks for humanoid robots using Reinforcement Learning"
@@ -18,11 +18,15 @@ sources:
   - ../../sources/papers/sun_awesome_r2s2r_catalog.md
   - ../../sources/repos/awesome-real2sim2real.md
 original: ../../sources/papers/sun_awesome_r2s2r_2512_12437_sim2real-reinforcement-learning-for-socc.md
+authors:
+  - "Jonathan Spraggett"
 ---
 
 # Sim2Real Reinforcement Learning for Soccer Skills
 
 **Sim2Real Reinforcement Learning for Soccer Skills** 收录于 [Awesome-Real2Sim2Real](https://github.com/sun254667/Awesome-Real2Sim2Real) **第 006/063** 篇，分组 **21 Reinforcement Learning-based Sim2Real**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2512.12437v1 作者元数据](https://arxiv.org/abs/2512.12437v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

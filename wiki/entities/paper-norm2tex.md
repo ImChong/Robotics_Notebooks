@@ -8,7 +8,7 @@ tags:
   - texture
   - sim2real
 status: complete
-updated: 2026-10-18
+updated: 2027-01-02
 original:
   - ../../sources/papers/norm2tex_arxiv_2609_25398.md
 arxiv: "2609.25398"
@@ -24,11 +24,19 @@ sources:
   - ../../sources/sites/norm2tex.md
   - ../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md
 summary: "Norm2Tex（arXiv:2609.25398）：把法线纹理转成高度信息，在触觉渲染前修改深度图，为现有模拟器增加高频表面细节。"
+authors:
+  - "Seongjin Bien"
+  - "Débora Oliveira Makowski"
+  - "Roberto Calandra"
+  - "Florian Walter"
+  - "Wolfram Burgard"
 ---
 
 # Norm2Tex（arXiv:2609.25398）
 
 **Norm2Tex**（*Norm2Tex: Augmenting Visuo-Tactile Simulations with Texture*，[arXiv:2609.25398](https://arxiv.org/abs/2609.25398)，[项目页](https://utn-air.github.io/norm2tex)，[代码](https://github.com/utn-air/norm2tex)）来自 [具身智能小站 2026-10-18 盘点](../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md)，属「灵巧与触觉」组。
+
+> 署名核对（2027-01-02）：[arXiv:2609.25398v1 作者元数据](https://arxiv.org/abs/2609.25398v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

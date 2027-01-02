@@ -6,7 +6,7 @@ tags:
   - dexterous
   - imitation-learning
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2611.05320"
 project: https://dagroup-pku.github.io/PyRUA-Lean/DataFarm/
 code: https://github.com/DAGroup-PKU/PyRUA-Lean/tree/DataFarm
@@ -25,11 +25,28 @@ sources:
   - ../../sources/sites/pyrua-datafarm.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "PyRUA-DataFarm（arXiv:2611.05320）：每项任务录一条校准示范，再由智能体搭仿真、渲染多视角视频。"
+authors:
+  - "Kewei Zhang"
+  - "Juncheng Ma"
+  - "Guodong Lv"
+  - "Duomin Wang"
+  - "Feixiang Ruan"
+  - "Ruiyang Si"
+  - "Chuanrui Zhang"
+  - "Yuxuan Chen"
+  - "Hao Chen"
+  - "Yichen Liu"
+  - "Yintianrun Zhang"
+  - "Yufan Deng"
+  - "Enze Xie"
+  - "Daquan Zhou"
 ---
 
 # PyRUA-DataFarm（arXiv:2611.05320）
 
 **PyRUA-DataFarm**（*PyRUA-DataFarm: LLM Agent as a Cost-Efficient Teleoperator for Real-Ready Robot Data*，[arXiv:2611.05320](https://arxiv.org/abs/2611.05320)，[项目页](https://dagroup-pku.github.io/PyRUA-Lean/DataFarm/)，[代码](https://github.com/DAGroup-PKU/PyRUA-Lean/tree/DataFarm)）来自 [具身智能小站 2026-11-05 盘点](../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md)，属「灵巧操作与示范学习」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.05320v1 作者元数据](https://arxiv.org/abs/2611.05320v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

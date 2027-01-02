@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, robotics, robot-learning]
 status: complete
-updated: 2026-10-18
+updated: 2027-01-02
 project_id: h2rbench
 arxiv: "2609.24778"
 related:
@@ -15,11 +15,21 @@ sources:
 summary: "H2RBench把人类视频到机器人操作的迁移放进统一real-to-sim评测协议。"
 original:
   - ../../sources/papers/next500-20261212-rank-251.md
+authors:
+  - "Chuyang Xiao"
+  - "Haotian Zhan"
+  - "Sriram Krishna"
+  - "Peilin Meng"
+  - "Muhammad Zubair Irshad"
+  - "Sergey Zakharov"
+  - "David Held"
 ---
 
 # H2RBench: A Real-to-Sim Benchmark for Evaluating Human-to-Robot Transfer
 
 H2RBench把人类视频到机器人操作的迁移放进统一real-to-sim评测协议。
+
+> 署名核对（2027-01-02）：[arXiv:2609.24778v3 作者元数据](https://arxiv.org/abs/2609.24778v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

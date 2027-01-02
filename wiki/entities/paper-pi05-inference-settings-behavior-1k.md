@@ -6,7 +6,7 @@ tags:
   - policy-learning
   - vla
 status: complete
-updated: 2026-10-30
+updated: 2027-01-02
 arxiv: "2610.37917"
 project: https://rubenhammele.github.io/behavior2026
 related:
@@ -22,11 +22,24 @@ sources:
   - ../../sources/sites/pi05-inference-settings-behavior-1k.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 summary: "pi0.5 Inference Settings on BEHAVIOR-1K（arXiv:2610.37917）：在 BEHAVIOR-1K 全部百项任务上配对比较动作执行长度、播放速度和去噪步数。"
+authors:
+  - "Ruben Hammele"
+  - "Samira Huber"
+  - "Mohammad Nazeri"
+  - "Amirreza Payandeh"
+  - "Alexandyr T. Card"
+  - "Aaron Nguyen"
+  - "Anuj Pokhrel"
+  - "Daeun Song"
+  - "Xuesu Xiao"
+  - "Sören Pirk"
 ---
 
 # pi0.5 Inference Settings on BEHAVIOR-1K（arXiv:2610.37917）
 
 **pi0.5 Inference Settings on BEHAVIOR-1K**（*What Actually Matters? A Paired Evaluation of Inference Settings for π₀.₅ on BEHAVIOR-1K*，[arXiv:2610.37917](https://arxiv.org/abs/2610.37917)，[项目页](https://rubenhammele.github.io/behavior2026)）来自 [具身智能小站 2026-10-30 盘点](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)，属「奖励学习与 VLA 策略」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.37917v1 作者元数据](https://arxiv.org/abs/2610.37917v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

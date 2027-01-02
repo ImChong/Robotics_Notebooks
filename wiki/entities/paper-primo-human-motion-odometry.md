@@ -5,7 +5,7 @@ tags:
   - humanoid
   - state-estimation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.23610"
 related:
   - ../tasks/humanoid-locomotion.md
@@ -18,11 +18,22 @@ sources:
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md
   - ../../sources/blogs/wechat_embodied_station_26_papers_embodiedswe_2026-10-18.md
 summary: "PRIMO（arXiv:2609.23610）：跟踪大量重定向人体动作扩分布；物理与对称先验约束速度/旋转预测。"
+authors:
+  - "Xu Han"
+  - "Angsong Li"
+  - "Shaopeng Zhang"
+  - "Enyu Li"
+  - "Peiwen Lin"
+  - "Chuang Wang"
+  - "Yuan Zhuang"
+  - "Haiyu Lan"
 ---
 
 # PRIMO（arXiv:2609.23610）
 
 **PRIMO**（*PRIMO: Prior-Informed Odometry from Human-Motion Tracking for Humanoid Robots*，[arXiv:2609.23610](https://arxiv.org/abs/2609.23610)）来自 [senlanke 具身运控lab 周更盘点](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-21_25.md)（2026-09-21–25）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.23610v1 作者元数据](https://arxiv.org/abs/2609.23610v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2606.08737"
 venue: "arXiv 2026"
 summary: "Unified Tactile-World Action Model jointly modeling actions, future visual observations, and tactile dynamics; contact-gated visuotactile fusion and contact-aware attention bias; improves action accuracy by 31.7%."
@@ -18,11 +18,24 @@ sources:
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
 original: ../../sources/papers/sun_awesome_touch_2606_08737_dream-tac-a-unified-tactile-world-action.md
+authors:
+  - "Yunfan Lou"
+  - "Yifan Ye"
+  - "Yankai Fu"
+  - "Jun Cen"
+  - "Xiaowei Chi"
+  - "Yaoxu Lyu"
+  - "Peidong Jia"
+  - "Sirui Han"
+  - "Zhihe Lu"
+  - "Shanghang Zhang"
 ---
 
 # Dream-Tac
 
 **Dream-Tac: A Unified Tactile World Action Model for Contact-Rich Robot Manipulation** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 055/065** 篇，分组 **Tactile World Action Models WAM**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2606.08737v1 作者元数据](https://arxiv.org/abs/2606.08737v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -8,7 +8,7 @@ tags:
   - diffusion
   - sim2real
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.18119"
 related:
   - ../tasks/manipulation.md
@@ -23,11 +23,20 @@ sources:
   - ../../sources/sites/fetch-my-beer.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md
 summary: "Fetch My Beer（arXiv:2609.18119）：流体仿真筛选稳定轨迹 + VLM 过滤不稳定姿态；高层语言视觉给 SE(3) 目标，潜扩散控制器生成平滑动作块；仅合成示范零样本 sim-to-real 液体运输。"
+authors:
+  - "Yingyue Li"
+  - "Chenyangguang Zhang"
+  - "Ruida Zhang"
+  - "Bowen Fu"
+  - "Guangyao Zhai"
+  - "Xiangyang Ji"
 ---
 
 # Fetch My Beer：面向平滑抓放的合成到真实分层策略（arXiv:2609.18119）
 
 **Fetch My Beer**（*Fetch My Beer: Synthetic-to-real Hierarchical Policy for Smooth Pick-and-place*，[arXiv:2609.18119](https://arxiv.org/abs/2609.18119)，[项目页](https://fetch-my-beer.github.io/)）来自 [具身智能小站 11 篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md)（2026-09-20）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.18119v1 作者元数据](https://arxiv.org/abs/2609.18119v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

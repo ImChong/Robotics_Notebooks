@@ -6,7 +6,7 @@ tags:
   - data-collection
   - cross-embodiment
 status: complete
-updated: 2026-11-05
+updated: 2027-01-02
 arxiv: "2611.04391"
 project: https://junhyeong-park.me/h2rb/
 related:
@@ -23,11 +23,19 @@ sources:
 summary: "Human-to-Robot Transfer via VLA Bridging（arXiv:2611.04391）：同时对齐几何表征与动作潜空间，让未配对的人类和机器人演示共同适配VLA；分离动作解码器，减少跨形态监督对原有控制先验的干扰。"
 original:
   - ../../sources/papers/next500-20261212-rank-259.md
+authors:
+  - "Junhyeong Park"
+  - "Wook Jung"
+  - "Taeyoung Kim"
+  - "Huiwon Jang"
+  - "Jinwoo Shin"
 ---
 
 # Human-to-Robot Transfer via VLA Bridging（arXiv:2611.04391）
 
 **Human-to-Robot Transfer via VLA Bridging**（*Human-to-Robot Transfer via Bridging Representation and Action Space in VLAs*，[arXiv:2611.04391](https://arxiv.org/abs/2611.04391)，[项目页](https://junhyeong-park.me/h2rb/)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「数据采集与跨形态迁移」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.04391v1 作者元数据](https://arxiv.org/abs/2611.04391v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

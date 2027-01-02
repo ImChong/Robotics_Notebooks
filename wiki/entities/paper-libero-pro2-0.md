@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 original: ../../sources/papers/libero_pro2_0_arxiv_2610_24587.md
 arxiv: "2610.24587"
 project: https://racingemperor.github.io/LIBERO-Pro2.0/
@@ -23,11 +23,27 @@ sources:
   - ../../sources/sites/libero-pro2-0.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "LIBERO-Pro2.0（arXiv:2610.24587）：LIBERO-Pro2.0把静态变化和运行中干预纳入统一评测，覆盖环境、观测、动作及语言等维度；多类策略普遍退化，提示训练和验收都应检查扰动恢复。"
+authors:
+  - "Xueyang Zhou"
+  - "Yangming Xu"
+  - "Qianjiang Li"
+  - "Guiyao Tie"
+  - "Junhao Wu"
+  - "Ziheng Huang"
+  - "Guowen Zhang"
+  - "Zhijie Yuan"
+  - "Di Wu"
+  - "Duanfeng Chu"
+  - "Pan Zhou"
+  - "Lichao Sun"
+  - "Yongchao Chen"
 ---
 
 # LIBERO-Pro2.0（arXiv:2610.24587）
 
 **LIBERO-Pro2.0**（*LIBERO-Pro2.0: A Benchmark for Evaluating the Robustness of Embodied Foundation Models*，[arXiv:2610.24587](https://arxiv.org/abs/2610.24587)，[项目页](https://racingemperor.github.io/LIBERO-Pro2.0/)，[代码](https://github.com/LIBERO-Pro-Team/LIBERO-Pro2.0)）来自 [具身智能小站 2026-11-01 盘点](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)，属「评测与基准」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.24587v1 作者元数据](https://arxiv.org/abs/2610.24587v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

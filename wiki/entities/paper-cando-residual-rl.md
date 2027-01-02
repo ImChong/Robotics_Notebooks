@@ -6,7 +6,7 @@ tags:
   - reward-model
   - policy-learning
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2611.04543"
 project: https://cando-rl.github.io/
 related:
@@ -24,11 +24,23 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "CANDO（arXiv:2611.04543）：把噪声方向调整与动作残差结合，保留生成式策略先验并进行在线改进；以保守价值估计和门控执行约束探索，适合残差强化学习研究。"
+authors:
+  - "Zeyu Gao"
+  - "Chengkai Hou"
+  - "Chaoyue Li"
+  - "Zhuangzhe Wu"
+  - "Jiaming Liu"
+  - "Yao Mu"
+  - "Peng Jia"
+  - "Li Zhang"
+  - "Shanghang Zhang"
 ---
 
 # CANDO（arXiv:2611.04543）
 
 **CANDO**（*CANDO: Conservative Action-Noise Directional Optimization for Residual Reinforcement Learning*，[arXiv:2611.04543](https://arxiv.org/abs/2611.04543)，[项目页](https://cando-rl.github.io/)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「奖励学习与策略后训练」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.04543v1 作者元数据](https://arxiv.org/abs/2611.04543v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: wm4vla
 tags: [paper, vla, world-model, real-time, metaworld, kinetix]
 status: complete
-updated: 2026-12-14
+updated: 2027-01-02
 arxiv: "2612.17132"
 project: https://wm4vla.github.io/
 code: https://github.com/ky-ji/WM4VLA
@@ -15,9 +15,22 @@ sources:
 related:
   - ../methods/vla.md
   - ../methods/generative-world-models.md
+authors:
+  - "Kangye Ji"
+  - "Lei Bai"
+  - "Huanan Liu"
+  - "Ye Li"
+  - "Hanyun Cui"
+  - "Liuyang Song"
+  - "Chenglei Wu"
+  - "Hongbo Zhang"
+  - "Yuan Meng"
+  - "Zhi Wang"
 ---
 
 # WM4VLA：用世界模型前视补偿执行时延 | Real-Time VLAs with World Model Foresight
+
+> 署名核对（2027-01-02）：[arXiv:2612.17132v2 作者元数据](https://arxiv.org/abs/2612.17132v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

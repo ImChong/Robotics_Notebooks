@@ -3,7 +3,7 @@ type: entity
 project_id: fully-on-board
 tags: [paper, robot-learning, csiro]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2612.12066"
 original:
   - ../../sources/papers/fully-on-board.md
@@ -13,9 +13,18 @@ related:
   - ../tasks/vision-language-navigation.md
   - ../tasks/locomotion.md
 summary: "把 GemNav 的多模态路点和停止决策改为单次前向读出，经分组件强类型 TensorRT 导出部署到 Jetson，并用闭环测试排除视觉失效。"
+authors:
+  - "Peter Böhm"
+  - "Saimunur Rahman"
+  - "Abdelwahed Khamis"
+  - "Sagun Man Singh Shrestha"
+  - "Chris McCool"
+  - "Peyman Moghadam"
 ---
 
 # 嵌入式硬件上的全板载实时多模态 VLA 导航 / Fully On-Board: Real-Time Multimodal VLA Navigation on Embedded Hardware
+
+> 署名核对（2027-01-02）：[arXiv:2612.12066v1 作者元数据](https://arxiv.org/abs/2612.12066v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

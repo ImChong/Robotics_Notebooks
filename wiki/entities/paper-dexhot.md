@@ -6,7 +6,7 @@ tags:
   - dexterous
   - imitation-learning
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2611.05119"
 project: https://dex-hot.github.io/
 related:
@@ -22,11 +22,21 @@ sources:
   - ../../sources/sites/dexhot.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "DexHOT（arXiv:2611.05119）：下一步能否接着转动物体，取决于手指落在哪里。"
+authors:
+  - "Zhewei Gui"
+  - "Anthony Bolton"
+  - "Jiyao Zhang"
+  - "Zeyuan Chen"
+  - "Qiyang Yan"
+  - "Tianyu Wang"
+  - "Hao Dong"
 ---
 
 # DexHOT（arXiv:2611.05119）
 
 **DexHOT**（*DexHOT: Learning Hand-Object Configuration Transfer for Dexterous Manipulation*，[arXiv:2611.05119](https://arxiv.org/abs/2611.05119)，[项目页](https://dex-hot.github.io/)）来自 [具身智能小站 2026-11-05 盘点](../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md)，属「灵巧操作与示范学习」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.05119v2 作者元数据](https://arxiv.org/abs/2611.05119v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

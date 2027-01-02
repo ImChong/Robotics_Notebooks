@@ -3,7 +3,7 @@ type: entity
 project_id: htrip-distance-index
 tags: [paper, multi-robot, exploration, navigation, shortest-path]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.08139"
 code: "https://github.com/ozaslan/htrip"
 summary: "H-TRIP（arXiv:2611.08139）：面向单调增长二维占据栅格的精确多对多测地距离索引，固定边界端口分层瓦片加 min-plus 秩一更新，一次批量查询填满机器人与前沿视点的 k×k 距离矩阵；仅仿真，非学习方法。"
@@ -18,9 +18,14 @@ related:
   - ./paper-situation-aware-frontier-quadruped-sar.md
   - ./robot-explorer.md
 title: H-TRIP
+authors:
+  - "Elif A. Özaslan"
+  - "Tolga Özaslan"
 ---
 
 # H-TRIP: Exact Many-to-Many Distance Index for Multi-Robot Exploration
+
+> 署名核对（2027-01-02）：[arXiv:2611.08139v1 作者元数据](https://arxiv.org/abs/2611.08139v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

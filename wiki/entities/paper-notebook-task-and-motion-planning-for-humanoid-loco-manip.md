@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2508.14099"
 venue: "2025.08"
 summary: "Task and Motion Planning for Humanoid Loco-manipulation：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。"
@@ -12,11 +12,17 @@ sources:
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
+authors:
+  - "Michal Ciebielski"
+  - "Victor Dhédin"
+  - "Majid Khadiv"
 ---
 
 # Task and Motion Planning for Humanoid Loco-manipulation
 
 **Task and Motion Planning for Humanoid Loco-manipulation** 已列入 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html) 的 **progress 待深读** 清单（分类：04_Loco-Manipulation_and_WBC）。本页 **还没有深读笔记**：只给出这篇论文的分类位置与原文入口，方法细节与数据请直接看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2508.14099v1 作者元数据](https://arxiv.org/abs/2508.14099v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

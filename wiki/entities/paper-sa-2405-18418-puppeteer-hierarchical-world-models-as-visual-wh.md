@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2405.18418"
 venue: "arXiv 2024"
 code: https://nicklashansen.com/rlpuppeteer
@@ -19,11 +19,20 @@ sources:
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
 original: ../../sources/papers/sun_awesome_wm_2405_18418_puppeteer-hierarchical-world-models-as-v.md
+authors:
+  - "Nicklas Hansen"
+  - "Jyothir S"
+  - "Vlad Sobal"
+  - "Yann LeCun"
+  - "Xiaolong Wang"
+  - "Hao Su"
 ---
 
 # Puppeteer
 
 **Puppeteer: Hierarchical World Models as Visual Whole-Body Humanoid Controllers** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 370/571** 篇，分组 **814 Locomotion & Loco-Manipulation**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2405.18418v3 作者元数据](https://arxiv.org/abs/2405.18418v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

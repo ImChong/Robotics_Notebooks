@@ -1,7 +1,7 @@
 ---
 type: entity
 status: complete
-updated: 2026-12-19
+updated: 2027-01-02
 project_id: paper-hybrid-analytic-differentiability
 arxiv: "2612.29429"
 tags: [paper, simulation, differentiable-physics, system-identification, trajectory-optimization]
@@ -15,9 +15,15 @@ related:
   - ./mujoco-warp.md
   - ./paper-supermimic.md
 summary: "在不改变 MuJoCo Warp 正向仿真模型的条件下，把接触求解器的隐式微分、GPU 核自动微分和刚体树自定义解析梯度组合为可选反传。"
+authors:
+  - "Eliot Xing"
+  - "Eric Heiden"
+  - "Miles Macklin"
 ---
 
 # 混合解析可微物理仿真 / Hybrid Analytic Differentiability for Physics Simulation
+
+> 署名核对（2027-01-02）：[arXiv:2612.29429v1 作者元数据](https://arxiv.org/abs/2612.29429v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

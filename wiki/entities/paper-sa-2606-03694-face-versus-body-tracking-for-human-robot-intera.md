@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2606.03694"
 venue: "arXiv 2026"
 summary: "A novel egocentric dataset and optimized tracking pipeline reduce identity switches in social robotics by addressing challenges like occlusions and complex social dynamics"
@@ -18,11 +18,16 @@ sources:
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
 original: ../../sources/papers/sun_awesome_ego_2606_03694_face-versus-body-tracking-for-human-robo.md
+authors:
+  - "Jessica Wenninger"
+  - "Gabriel Skantze"
 ---
 
 # Face versus Body Tracking for Human-Robot Interaction
 
 **Face versus Body Tracking for Human-Robot Interaction: An Egocentric Dataset** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 227/249** 篇，分组 **Natural Wearable Human-Computer Interaction**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2606.03694v2 作者元数据](https://arxiv.org/abs/2606.03694v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

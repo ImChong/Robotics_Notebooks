@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2502.07869"
 venue: "arXiv 2025"
 summary: "End-to-end pipeline for fisheye event-based full-body motion capture on head-worn devices"
@@ -18,11 +18,22 @@ sources:
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
 original: ../../sources/papers/sun_awesome_ego_2502_07869_eventego3d-3d-human-motion-capture-from.md
+authors:
+  - "Christen Millerdurai"
+  - "Hiroyasu Akada"
+  - "Jian Wang"
+  - "Diogo Luvizon"
+  - "Alain Pagani"
+  - "Didier Stricker"
+  - "Christian Theobalt"
+  - "Vladislav Golyanik"
 ---
 
 # EventEgo3D++
 
 **EventEgo3D++: 3D Human Motion Capture from a Head-Mounted Event Camera** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 204/249** 篇，分组 **Event Camera-based Perception**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2502.07869v1 作者元数据](https://arxiv.org/abs/2502.07869v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

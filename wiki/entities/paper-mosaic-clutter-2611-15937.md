@@ -3,7 +3,7 @@ type: entity
 project_id: mosaic-clutter-2611-15937
 tags: [paper, vla, spatial-reasoning, manipulation]
 status: complete
-updated: 2026-11-24
+updated: 2027-01-02
 arxiv: "2611.15937"
 project: https://mmahdavian.github.io/MOSAIC/
 original:
@@ -15,9 +15,17 @@ related:
   - ../overview/embodied-frontier-29-papers-2026-11-16.md
   - ./paper-maniladder-manipulation-benchmark.md
 summary: "将目标、放置位置和周围障碍物区分建模，用几何 token 与障碍感知注意力改进操作动作。"
+authors:
+  - "Richard Shi"
+  - "Mohammad Mahdavian"
+  - "Mehrdad Momeni Zadeh"
+  - "Mohammed Elmahgiubi"
+  - "Amir Rasouli"
 ---
 
 # MOSAIC: Modular Obstacle and Spatial-Aware Framework for Manipulation In Cluttered Scenes｜MOSAIC：杂乱场景目标、落点与避障空间建模
+
+> 署名核对（2027-01-02）：[arXiv:2611.15937v1 作者元数据](https://arxiv.org/abs/2611.15937v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

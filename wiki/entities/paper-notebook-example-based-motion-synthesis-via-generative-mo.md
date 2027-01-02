@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, motion-synthesis, motion-matching, siggraph]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2306.00378"
 summary: "GenMM 是一个生成模型，从单段或少量范例序列中\"挖（mine）\"出尽可能多样的动作。与现有数据驱动方法（通常需长时离线训练、易出视觉伪影、在大型复杂骨架上易失败）形成鲜明对比，GenMM 继承了知名 Motion Matching 方法的免训练特性与卓越质量。框架还可扩展到动作补全、关键帧引导生成、无限循环、动作重组等场景。核心是一个生成式动作匹配模块，用双向视觉相似度作代价函数，配多阶段框架从随机初始化逐步细化。它能在几分之一秒内合成高质量动作、处理复杂大型骨架、从极少范例生成多样动作。"
 original: ../../sources/papers/humanoid_pnb_example-based-motion-synthesis-via-generative-mo.md
@@ -11,11 +11,19 @@ sources:
 related:
   - ../overview/paper-notebook-category-14-human-motion.md
   - ../overview/humanoid-paper-notebooks-index.md
+authors:
+  - "Weiyu Li"
+  - "Xuelin Chen"
+  - "Peizhuo Li"
+  - "Olga Sorkine-Hornung"
+  - "Baoquan Chen"
 ---
 
 # Example-based Motion Synthesis via Generative Motion Matching
 
 **Example-based Motion Synthesis via Generative Motion Matching** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：14_Human_Motion），深读笔记已完成。本页依据 **原文 arXiv PDF 正文**（SIGGRAPH 2023 / ACM TOG 版本的同一论文，arXiv:2306.00378v1）整理，并以深读笔记作为交叉参照。
+
+> 署名核对（2027-01-02）：[arXiv:2306.00378v1 作者元数据](https://arxiv.org/abs/2306.00378v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

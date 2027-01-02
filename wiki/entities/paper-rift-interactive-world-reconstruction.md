@@ -5,7 +5,7 @@ arxiv: "2611.41314"
 code: https://github.com/JunhaoWu7/RIFT
 project: https://rift-team.github.io/
 status: complete
-updated: 2026-12-02
+updated: 2027-01-02
 tags: [paper, real2sim, benchmark, simulation]
 summary: "用单张室内照片检验重建场景能否重建、渲染、按正确的关节运动，并支持接触操作。"
 original:
@@ -17,9 +17,17 @@ related:
   - ../methods/ai-benchmark-evaluation.md
   - ../tasks/manipulation.md
   - ./paper-neoworld-pro.md
+authors:
+  - "Junhao Wu"
+  - "Haoyun Yang"
+  - "Yixiao Huo"
+  - "Alex Zhou"
+  - "Yongchao Chen"
 ---
 
 # RIFT：单图重建可交互世界的保真度评测 | RIFT: How Faithfully Can Agents Reconstruct Interactive Worlds?
+
+> 署名核对（2027-01-02）：[arXiv:2611.41314v2 作者元数据](https://arxiv.org/abs/2611.41314v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

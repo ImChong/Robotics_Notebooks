@@ -6,7 +6,7 @@ tags:
   - mobile-manipulation
   - navigation
 status: complete
-updated: 2026-11-05
+updated: 2027-01-02
 arxiv: "2611.04027"
 project: https://lcastri.github.io/causal-sim2real/
 code: https://github.com/lcastri/causal-sim2real
@@ -25,11 +25,17 @@ sources:
 summary: "Practical Causal Framework for Mobile Robots（arXiv:2611.04027）：将仿真中学到的因果结构迁移到人类共享环境，仅用少量真机观测更新参数；在移动机器人上验证，适合研究社会导航的适配与可解释决策。"
 original:
   - ../../sources/papers/next500-20261212-rank-322.md
+authors:
+  - "Luca Castri"
+  - "Gloria Beraldo"
+  - "Nicola Bellotto"
 ---
 
 # Practical Causal Framework for Mobile Robots（arXiv:2611.04027）
 
 **Practical Causal Framework for Mobile Robots**（*A Practical Causal Framework for Autonomous Mobile Robots: From Simulation to Real-World Human Environments*，[arXiv:2611.04027](https://arxiv.org/abs/2611.04027)，[项目页](https://lcastri.github.io/causal-sim2real/)，[代码](https://github.com/lcastri/causal-sim2real)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「移动操作与导航」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.04027v1 作者元数据](https://arxiv.org/abs/2611.04027v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

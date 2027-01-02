@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2605.06222"
 summary: "In this work, we formulate adaptive WAM execution as a future-reality verification problem: the robot should execute longer when the WAM-predicted future remains reliable, and replan earlier when reality deviates from im"
 original: ../../sources/papers/rcl_awesome_wam_2605_06222_when-to-trust-imagination-adaptive-actio.md
@@ -17,11 +17,20 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Rui Wang"
+  - "Yue Zhang"
+  - "Canyang Chen"
+  - "Jiehong Lin"
+  - "Zhongrui Wang"
+  - "Xiaojuan Qi"
 ---
 
 # When to Trust Imagination
 
 **When to Trust Imagination: Adaptive Action Execution for World Action Models** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 541/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2605.06222v3 作者元数据](https://arxiv.org/abs/2605.06222v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

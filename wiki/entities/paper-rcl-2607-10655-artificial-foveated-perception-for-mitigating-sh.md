@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2607.10655"
 summary: "We propose Artificial Foveated Perception (AFP), a lightweight, policy-agnostic module that takes the same vision and language inputs as Vision-Language-Action and World Action Model pipelines and predicts task-condition"
 original: ../../sources/papers/rcl_awesome_wam_2607_10655_artificial-foveated-perception-for-mitig.md
@@ -17,11 +17,26 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Xiatao Sun"
+  - "Yuan Zhuang"
+  - "Mateo Sanchez Lopez Negrete"
+  - "Matei-Victor Coldea"
+  - "Chen Liang"
+  - "Haoyang Zhang"
+  - "Che Liu"
+  - "Ziyao Zeng"
+  - "Shawn Li"
+  - "Qian Wang"
+  - "Fei Miao"
+  - "Daniel Rakita"
 ---
 
 # Artificial Foveated Perception for Mitigating Shortcut Learning in Robotic Fo...
 
 **Artificial Foveated Perception for Mitigating Shortcut Learning in Robotic Foundation Models** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 225/564** 篇，分组 **VLA**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2607.10655v3 作者元数据](https://arxiv.org/abs/2607.10655v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

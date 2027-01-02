@@ -6,7 +6,7 @@ tags:
   - locomotion
   - zmp
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.20570"
 related:
   - ../formalizations/zmp-lip.md
@@ -20,11 +20,15 @@ sources:
   - ../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md
   - ../../sources/papers/genetic_algorithms_foundations.md
 summary: "GA 坡面双足（arXiv:2609.20570）：8-DoF 运动学 + Newton–Euler 动力学；GA 优化三项轨迹参数 + ZMP 惩罚；最快 0.5 s 步周期、最高 22.5° 坡面仿真稳定。"
+authors:
+  - "Madhav Rijal"
 ---
 
 # GA 坡面双足（arXiv:2609.20570）
 
 **GA 坡面双足**（*Walking on the Slope: Stable Bipedal Gaits with Genetic-Algorithm-Optimized Trajectories*，[arXiv:2609.20570](https://arxiv.org/abs/2609.20570)）来自 [senlanke 具身运控lab 周更盘点](../../sources/blogs/wechat_senlanke_weekly_humanoid_quadruped_2026-09-14_18.md)（2026-09-14–18）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.20570v1 作者元数据](https://arxiv.org/abs/2609.20570v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

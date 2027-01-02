@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous, multi-agent, transformer, cmu]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2609.06930"
 related:
   - ../tasks/bimanual-manipulation.md
@@ -13,11 +13,15 @@ sources:
 summary: "Spatially Conditioned Multi-Agent Dexterous（arXiv:2609.06930）：8x8 Soft Delta Robot array; spatial contrastive embedding; action selection ~65% fewer robots; ~1.5cm error；截至入库日未见官方代码。"
 original:
   - ../../sources/papers/last500-20261212-rank-611.md
+authors:
+  - "Sarvesh Patil"
 ---
 
 # Spatially Conditioned Multi-Agent Dexterous（arXiv:2609.06930）
 
 **Spatially Conditioned Multi-Agent Dexterous**（*Distributed Dexterous Manipulation with Spatially Conditioned Multi-Agent Transformers*，[arXiv:2609.06930](https://arxiv.org/abs/2609.06930)）由 **卡内基梅隆大学（CMU）** 提出（公众号周更 ingest 见 [策展索引](../../sources/blogs/wechat_shenlan_weekly_manipulation_2026-09-14.md)）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.06930v1 作者元数据](https://arxiv.org/abs/2609.06930v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

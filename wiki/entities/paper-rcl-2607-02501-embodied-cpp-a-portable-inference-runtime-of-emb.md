@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2607.02501"
 code: "https://github.com/SEU-PAISys/Embodied.cpp"
 summary: "We present Embodied..cpp, a portable C++ inference runtime for embodied models. Overall, Embodied..cpp achieves 1.05x-2.70x inference speedups and 7\\%-77\\% lower VRAM relative to Python baselines, while maintaining near"
@@ -18,11 +18,25 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../tasks/locomotion.md
+authors:
+  - "Ling Xu"
+  - "Borui Li"
+  - "Hao Wu"
+  - "Chuyu Han"
+  - "Xiangyu Li"
+  - "Mohan Hua"
+  - "Shiqi Jiang"
+  - "Ting Cao"
+  - "Chuanyou Li"
+  - "Sheng Zhong"
+  - "Shuai Wang"
 ---
 
 # Embodied.cpp
 
 **Embodied.cpp: A Portable Inference Runtime of Embodied AI Models on Heterogeneous Robots** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 204/564** 篇，分组 **Related resources**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2607.02501v3 作者元数据](https://arxiv.org/abs/2607.02501v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

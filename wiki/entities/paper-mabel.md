@@ -6,7 +6,7 @@ tags:
   - data-collection
   - cross-embodiment
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2611.04083"
 project: https://robotmabel.github.io/website/
 code: https://github.com/robotmabel/open_mabel
@@ -26,11 +26,22 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "MABEL（arXiv:2611.04083）：将移动底盘、升降躯干、双臂和灵巧手接入统一控制接口，贯通遥操作采集与模仿学习；适合评估工作空间、集成成本与整机协同的团队。"
+authors:
+  - "Qilong Cheng"
+  - "Rooholla Khorrambakht"
+  - "Mohamed Yassine Kabouri"
+  - "Quang Nam Nguyen"
+  - "Luca Macesanu"
+  - "Haoran Zhou"
+  - "Yipeng Wang"
+  - "Ludovic Righetti"
 ---
 
 # MABEL（arXiv:2611.04083）
 
 **MABEL**（*MABEL: An Open Anthropomorphic Mobile Bimanual Platform for Teleoperation and Learning*，[arXiv:2611.04083](https://arxiv.org/abs/2611.04083)，[项目页](https://robotmabel.github.io/website/)，[代码](https://github.com/robotmabel/open_mabel)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「数据采集与跨形态迁移」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.04083v1 作者元数据](https://arxiv.org/abs/2611.04083v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

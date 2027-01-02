@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'social-navigation', 'vlm', 'human-robot-interaction', 'navigation']
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.28467"
 related:
   - ../tasks/vision-language-navigation.md
@@ -17,11 +17,18 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md
 summary: "Robot Group Joining（arXiv:2609.28467）：语言引导预测「社会上合适的加入站位」，而非仅几何路径到固定目标点。"
 original: ../../sources/papers/health-rank500-347-robot-group-joining.md
+authors:
+  - "Zilin Fang"
+  - "Zishuo Wang"
+  - "Gim Hee Lee"
+  - "David Hsu"
 ---
 
 # Robot Group Joining（arXiv:2609.28467）
 
 **Where Should I Join? Robot Group Joining via Language-Guided Goal Prediction**（[项目页](https://robot-join.github.io/)，[arXiv:2609.28467](https://arxiv.org/abs/2609.28467)）来自 [具身智能小站 · 13 篇盘点](../../sources/blogs/wechat_embodied_13_papers_forgetmimic_2026-09-24.md)（2026-09-24）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.28467v1 作者元数据](https://arxiv.org/abs/2609.28467v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

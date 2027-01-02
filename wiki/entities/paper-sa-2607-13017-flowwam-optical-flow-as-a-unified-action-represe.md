@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2607.13017"
 venue: "arXiv 2026"
 code: https://github.com/YixiangChen515/FlowWAM
@@ -19,11 +19,30 @@ sources:
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
 original: ../../sources/papers/sun_awesome_wm_2607_13017_flowwam-optical-flow-as-a-unified-action.md
+authors:
+  - "Yixiang Chen"
+  - "Peiyan Li"
+  - "Yuan Xu"
+  - "Qisen Ma"
+  - "Jiabing Yang"
+  - "Kai Wang"
+  - "Jianhua Yang"
+  - "Dong An"
+  - "He Guan"
+  - "Gaoteng Liu"
+  - "Jianlou Si"
+  - "Jun Huang"
+  - "Jing Liu"
+  - "Nianfeng Liu"
+  - "Yan Huang"
+  - "Liang Wang"
 ---
 
 # FlowWAM
 
 **FlowWAM: Optical Flow as a Unified Action Representation for World Action Models** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 194/571** 篇，分组 **62 Joint WAM & Unified VLA-World Models**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2607.13017v1 作者元数据](https://arxiv.org/abs/2607.13017v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 
