@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, tactile, dexterous-manipulation, world-model, mot, pku, baai, corl-2026]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2609.09119"
 venue: "CoRL 2026"
 code: https://github.com/AureleoPKU/DeCAL
@@ -20,11 +20,22 @@ sources:
   - ../../sources/repos/decal.md
 original: ../../sources/papers/decal_arxiv_2609_09119.md
 summary: "DeCAL（arXiv:2609.09119，CoRL 2026，北大/BAAI）：MoT 统一理解/视触想象/动作；接触感知门控 + latent co-imagination；六项真机 mean SR 71%、PSR 83.4%；GitHub + ModelScope 已开源。"
+authors:
+  - "Yankai Fu"
+  - "Ning Chen"
+  - "Junkai Zhao"
+  - "Heng Zhang"
+  - "Guocai Yao"
+  - "Pengwei Wang"
+  - "Zhongyuan Wang"
+  - "Shanghang Zhang"
 ---
 
 # DeCAL：接触感知灵巧 VLA
 
 **DeCAL**（*Towards Physically-Grounded Dexterous Vision-Language-Action Models via Contact-Aware Latent Co-Imagination*，[arXiv:2609.09119](https://arxiv.org/abs/2609.09119)，[项目页](https://aureleopku.github.io/DeCAL/)，[代码](https://github.com/AureleoPKU/DeCAL)，CoRL 2026）由 **北京大学** 与 **北京智源人工智能研究院（BAAI）** 的 Yankai Fu、Ning Chen、Shanghang Zhang 等提出：灵巧操作 **接触丰富、遮挡严重**，同质多模态拼接的 VLA 难以 **自适应触觉注入** 与 **显式物理动力学**。DeCAL 用 **Mixture-of-Transformers（MoT）** 统一理解、想象与动作，并引入 **接触感知门控** 与 **视触 Latent Co-Imagination**。
+
+> 署名核对（2027-01-02）：[arXiv:2609.09119v1 作者元数据](https://arxiv.org/abs/2609.09119v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

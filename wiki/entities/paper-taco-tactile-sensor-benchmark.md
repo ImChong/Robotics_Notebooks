@@ -14,7 +14,7 @@ tags:
   - cmu
   - snu
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2605.21976"
 code: https://github.com/TacObench/TacO
 related:
@@ -40,6 +40,21 @@ sources:
   - ../../sources/sites/tacobench-github-io.md
   - ../../sources/repos/taco-bench.md
 summary: "TacO（arXiv:2605.21976，UCSD/CMU/SNU）：六触觉传感器×四模态在三项真机操作上用统一 ACT 管线对比；无通用最佳传感器；代码与硬件已开源，数据下载截至入库日未列。"
+authors:
+  - "Anya Zorin"
+  - "Zilin Si"
+  - "Sachin Bhadang"
+  - "Myungsun Park"
+  - "Junsung Park"
+  - "Alexiy Buynitsky"
+  - "Taejun Park"
+  - "Sohee John Yoon"
+  - "Yong-Lae Park"
+  - "Oliver Kroemer"
+  - "Zeynep Temel"
+  - "Michael T. Tolley"
+  - "Sha Yi"
+  - "Xiaolong Wang"
 ---
 
 # TacO（触觉传感器操作基准 · arXiv:2605.21976）
@@ -47,6 +62,8 @@ summary: "TacO（arXiv:2605.21976，UCSD/CMU/SNU）：六触觉传感器×四模
 > **名称消歧：** 本页 **TacO** = *Benchmarking Tactile Sensors for Object Manipulation*（[tacobench.github.io](https://tacobench.github.io/)）。库内另有 [TACO（触觉 WM 作自我纠正器）](./paper-taco-tactile-wm-vla-posttrain.md)（arXiv:2607.02840，[taco-wm.github.io](https://taco-wm.github.io/)）——二者缩写相同、主题不同。
 
 **TacO**（*TacO: Benchmarking Tactile Sensors for Object Manipulation*，[arXiv:2605.21976](https://arxiv.org/abs/2605.21976)，[项目页](https://tacobench.github.io/)，[代码](https://github.com/TacObench/TacO)）由 **加州大学圣地亚哥分校（UCSD）**、**卡内基梅隆大学（CMU）**、**首尔大学（SNU）** 提出：在统一 **ACT** 模仿学习管线上，对 **6 种触觉传感器 / 四模态** 做 **任务驱动** 真机评测，回答「哪种触觉对哪种操作真正有用」。
+
+> 署名核对（2027-01-02）：[arXiv:2605.21976v2 作者元数据](https://arxiv.org/abs/2605.21976v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

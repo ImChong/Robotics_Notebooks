@@ -3,7 +3,7 @@ type: entity
 tags: [biped, cassie, reinforcement-learning, sim2real, pd-control, domain-randomization, berkeley]
 status: complete
 summary: "Cassie 双足：双历史 I/O 架构 + 任务随机化，统一多种动态技能；文中给出策略/PD 分频与 PD 增益缩放随机化等工程细节。"
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2401.16889"
 related:
   - ../queries/legged-humanoid-rl-pd-gain-setting.md
@@ -13,11 +13,20 @@ related:
 sources:
   - ../../sources/papers/rl_pd_action_interface_locomotion.md
 original: ../../sources/papers/rl_pd_action_interface_locomotion.md
+authors:
+  - "Zhongyu Li"
+  - "Xue Bin Peng"
+  - "Pieter Abbeel"
+  - "Sergey Levine"
+  - "Glen Berseth"
+  - "Koushil Sreenath"
 ---
 
 # Reinforcement Learning for Versatile, Dynamic, and Robust Bipedal Locomotion Control（Cassie）
 
 **一句话定义**：在 Cassie 上，用 **长/短双历史** 的观测–动作序列输入统一表达周期与非周期运动，再配合 **任务层随机化**，在仿真中学会多技能并 **直接 sim2real** 到硬件。
+
+> 署名核对（2027-01-02）：[arXiv:2401.16889v2 作者元数据](https://arxiv.org/abs/2401.16889v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

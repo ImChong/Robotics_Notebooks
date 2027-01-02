@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'humanoid', 'hardware', 'actuator', 'iit', 'parallel-elastic-actuator']
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.30832"
 summary: "IIT HHCM（arXiv:2608.30832）：2-DoF 踝 PEA 用双凸轮+单气弹簧同时补偿 pitch/roll；耦合模型+凸轮优化；FEA 验证；无软件发布。"
 related:
@@ -16,11 +16,17 @@ original:
 sources:
   - ../../sources/papers/next-inbound-health-20261212-202.md
   - ../../sources/papers/dual_cam_parallel_elastic_ankle_arxiv_2608_30832.md
+authors:
+  - "Jingcheng Jiang"
+  - "Yifang Zhang"
+  - "Nikos G. Tsagarakis"
 ---
 
 # 双凸轮共享气弹簧人形并联弹性踝
 
 **Dual-Cam PEA Ankle**（[arXiv:2608.30832](https://arxiv.org/abs/2608.30832)）由 **意大利技术研究院（IIT）HHCM** 提出（公众号周更 ingest 见 [策展索引](../../sources/blogs/wechat_shenlan_weekly_papers_2026-09-04.md)）。
+
+> 署名核对（2027-01-02）：[arXiv:2608.30832v1 作者元数据](https://arxiv.org/abs/2608.30832v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

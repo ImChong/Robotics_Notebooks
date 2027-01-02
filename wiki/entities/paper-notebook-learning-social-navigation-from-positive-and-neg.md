@@ -15,7 +15,7 @@ tags:
   - queens-university
   - humanoid-paper-notebooks
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 project_id: pioneer-social-navigation
 arxiv: "2510.12215"
 related:
@@ -32,11 +32,26 @@ sources:
   - ../../sources/sites/pioneer-social-navigation.md
 original: ../../sources/papers/humanoid_pnb_learning-social-navigation-from-positive-and-neg.md
 summary: "PioneeR（arXiv:2510.12215，ICRA 2026）从正/负示范学习密度奖励，再叠加避障与目标规则；3 s sampling lookahead teacher 蒸馏为 10 Hz MDN 学生并输出不确定性。电梯仿真 teacher SR>99%、MDN SR 98–100%；有项目页演示但截至 2026-07-28 无代码。"
+authors:
+  - "Chanwoo Kim"
+  - "Jihwan Yoon"
+  - "Hyeonseong Kim"
+  - "Taemoon Jeong"
+  - "Changwoo Yoo"
+  - "Seungbeen Lee"
+  - "Soohwan Byeon"
+  - "Hoon Chung"
+  - "Matthew Pan"
+  - "Jean Oh"
+  - "Kyungjae Lee"
+  - "Sungjoon Choi"
 ---
 
 # PioneeR：从正负示范与规则学习社交导航
 
 **PioneeR**（*Learning Social Navigation from Positive and Negative Demonstrations and Rule-Based Specifications*，[arXiv:2510.12215](https://arxiv.org/abs/2510.12215)，ICRA 2026）把“人希望机器人怎么走”与“机器人绝不能撞人”分开建模：正负示范形成密度奖励，避障 / 到达形成规则项，前瞻 teacher 选动作后再蒸馏到实时学生。
+
+> 署名核对（2027-01-02）：[arXiv:2510.12215v1 作者元数据](https://arxiv.org/abs/2510.12215v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

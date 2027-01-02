@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, motion-tracking, diffusion, flow-matching, recovery, middleware, x-humanoid, body-system-stack]
 status: complete
-updated: 2026-11-20
+updated: 2027-01-02
 arxiv: "2603.27756"
 related:
   - ../overview/humanoid-rl-motion-control-body-system-stack.md
@@ -28,11 +28,30 @@ original:
   - ../../sources/papers/heracles_humanoid_diffusion_arxiv_2603_27756.md
   - ../../sources/sites/heracles-humanoid-control.md
 summary: "Heracles（arXiv:2603.27756）在高层参考与底层物理 tracker 之间插入状态条件 flow-matching 中间件：近参考时近似恒等映射保跟踪精度，大偏差时生成类人恢复关键帧并闭环重规划，真机展现多样恢复行为。"
+authors:
+  - "Zelin Tao"
+  - "Zeran Su"
+  - "Peiran Liu"
+  - "Jingkai Sun"
+  - "Wenqiang Que"
+  - "Jiahao Ma"
+  - "Jialin Yu"
+  - "Jiahang Cao"
+  - "Pihai Sun"
+  - "Hao Liang"
+  - "Gang Han"
+  - "Wen Zhao"
+  - "Zhiyuan Xu"
+  - "Jian Tang"
+  - "Qiang Zhang"
+  - "Yijie Guo"
 ---
 
 # Heracles：跟踪精度与生成式恢复的扩散中间件
 
 **Heracles**（*Bridging Precise Tracking and Generative Synthesis for General Humanoid Control*，[arXiv:2603.27756](https://arxiv.org/abs/2603.27756)，[项目页](https://heracles-humanoid-control.github.io/)）由 **X-Humanoid Heracles Project Team** 提出：不把通用控制压成单一 rigid tracker，也不依赖显式 **tracking ↔ recovery** 状态机，而在两者之间加入 **状态条件生成中间件**，把控制从「刚性跟踪范式」推向 **开环生成 + 闭环物理执行** 的统一架构。
+
+> 署名核对（2027-01-02）：[arXiv:2603.27756v2 作者元数据](https://arxiv.org/abs/2603.27756v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

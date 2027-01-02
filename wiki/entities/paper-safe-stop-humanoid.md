@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, safe-stop, reach-avoid, berkeley, cmu, stanford]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2609.02358"
 related:
   - ../tasks/humanoid-locomotion.md
@@ -20,11 +20,20 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-09-03.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_2026-09-06.md
 summary: "Safe-Stop（arXiv:2609.02358，Berkeley/CMU/Stanford）：急停建模为 reach-avoid；双 stoppability 估计器 + learned stop policy；仅双估计一致才提交停止，否则 damping fallback；G1 OOD 停止成功 96.4%；代码待发布。2026-09-04 再核项目页仍无 GitHub，不另造详情节点。"
+authors:
+  - "Junfeng Long"
+  - "Pieter Abbeel"
+  - "Koushil Sreenath"
+  - "Roberto Horowitz"
+  - "Guanya Shi"
+  - "C. Karen Liu"
 ---
 
 # Safe-Stop：人形机器人可学习安全停止
 
 **Safe-Stop**（*Humanoid Safe Stop via Learned Stoppability Value*，[arXiv:2609.02358](https://arxiv.org/abs/2609.02358)，[项目页](https://junfeng-long.github.io/safestop/)）由 **加州大学伯克利（UC Berkeley）**、**卡内基梅隆大学（CMU）**、**斯坦福大学（Stanford）** 等提出：将 **紧急停止** 建模为 **reach-avoid** 问题，用 **learned stop policy** 配合两个互补 **stoppability estimators**——仅当两者均认为停止可行时才提交停止，否则切换到 **damping fallback** 防摔策略。
+
+> 署名核对（2027-01-02）：[arXiv:2609.02358v1 作者元数据](https://arxiv.org/abs/2609.02358v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

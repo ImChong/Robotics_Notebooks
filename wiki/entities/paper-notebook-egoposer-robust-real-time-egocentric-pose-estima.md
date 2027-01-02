@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, human-motion, motion-capture, eth]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2308.06493"
 code: https://github.com/eth-siplab/EgoPoser
 related:
@@ -19,11 +19,18 @@ original:
   - ../../sources/papers/egoposer_reading.md
   - ../../sources/repos/eth_siplab_egoposer.md
 summary: "仅用头与手位姿做全身第一视角姿态估计是头显平台驱动化身的活跃方向，但现有方法过度依赖室内动捕空间且假设关节连续跟踪与统一体型。EgoPoser 在真实头显 FoV 间歇手部遮挡、跨大场景全局位移及跨用户体型变化下保持鲁棒：通过全局运动分解（时间归一化 + 仅水平空间归一化）、SlowFast 双路特征融合和基于可微 SMPL-H 前向运动学的隐式体型估计，实现 600+ FPS 实时全身姿态估计（ECCV 2024）。"
+authors:
+  - "Jiaxi Jiang"
+  - "Paul Streli"
+  - "Manuel Meier"
+  - "Christian Holz"
 ---
 
 # EgoPoser
 
 **EgoPoser: Robust Real-Time Egocentric Pose Estimation from Sparse and Intermittent Observations Everywhere** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：14_Human_Motion）。本页已对照 arXiv PDF（v3，18 页，ECCV 2024）与官方代码仓库 `eth-siplab/EgoPoser` 通读核对。
+
+> 署名核对（2027-01-02）：[arXiv:2308.06493v3 作者元数据](https://arxiv.org/abs/2308.06493v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

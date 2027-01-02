@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, survey, sim2real, reinforcement-learning, domain-randomization, foundation-models, awesome-sim2real, curated-index, sun254667-r2s2r, awesome-real2sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2502.13187"
 venue: "arXiv 2025 (v3 2025-03-08)"
 related:
@@ -35,11 +35,21 @@ sources:
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 summary: "Longchao Da 等 2025 综述：按 MDP 四要素（State/Action/Transition/Reward）taxonomy Sim2Real RL，覆盖机器人/交通/推荐等多域，并讨论基础模型增强迁移、形式化评测与 AwesomeSim2Real 资源库。"
 original: ../../sources/papers/lc_awesome_sim2real_survey_2502_13187.md
+authors:
+  - "Longchao Da"
+  - "Justin Turnau"
+  - "Thirulogasankar Pranav Kutralingam"
+  - "Alvaro Velasquez"
+  - "Paulo Shakarian"
+  - "Hua Wei"
+institutions: [arizona-state, darpa]
 ---
 
 # Sim2Real RL 综述（2502.13187）
 
 **A Survey of Sim-to-Real Methods in RL: Progress, Prospects and Challenges with Foundation Models**（arXiv [2502.13187v3](https://arxiv.org/abs/2502.13187v3)，2025-03-08）由 Longchao Da 等撰写，是 RL 视角 Sim2Real 的 **MDP 四要素 taxonomy** 综述，并维护配套策展库 [LongchaoDa/AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real)。
+
+> 署名核对（2027-01-02）：[arXiv:2502.13187v3 原文首页](https://arxiv.org/html/2502.13187v3)（[作者元数据](https://arxiv.org/abs/2502.13187v3)）。署名机构：Arizona State University；DARPA。按论文署名保留机构名称；不把资助、机器人平台或独立研究者作机构。
 
 ## 一句话定义
 

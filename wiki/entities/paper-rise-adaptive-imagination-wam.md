@@ -11,7 +11,7 @@ tags:
   - sjtu
   - hohai
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2608.20430"
 code: https://github.com/COOWAI/RISE
 related:
@@ -33,6 +33,15 @@ sources:
 summary: "RISE（arXiv:2608.20430，酷哇/上交/河海）：驾驶 WAM 的可插拔自适应想象调度——Latent Evaluator + Rollout Gate 逐步 Roll/Stop；CounterDrive 反事实数据已上 HF；COOWAI/RISE 代码 MIT 开源，权重未发。勿与 OpenDriveLab RISE（2602.11075）混淆。"
 original:
   - ../../sources/papers/rise_adaptive_imagination_arxiv_2608_20430.md
+authors:
+  - "Hongbo Lu"
+  - "Liang Yao"
+  - "Chenghao He"
+  - "Hao Han"
+  - "Fan Liu"
+  - "Wenlong Liao"
+  - "Tao He"
+  - "Pai Peng"
 ---
 
 # RISE：驾驶 WAM 的自适应想象调度
@@ -40,6 +49,8 @@ original:
 **RISE**（*Refining Imagination through SElective Rollout*；论文 *RISE: Adaptive Imagination for World Action Models*，[arXiv:2608.20430](https://arxiv.org/abs/2608.20430)，[项目页](https://cowarobot-ai.github.io/RISE/)，[代码](https://github.com/COOWAI/RISE)）由 **酷哇科技（COWARobot）/ 上海交通大学 / 河海大学** 提出：把 World Action Model 的测试时想象从「全局固定深度」改成逐步 **Roll/Stop**。配套反事实集 [CounterDrive](https://huggingface.co/datasets/COWARobot/CounterDrive)。
 
 > **同名警告：** 本页不是 OpenDriveLab 的 [RISE：组合式世界模型里的自提升策略](./paper-sa-2602-11075-rise-self-improving-robot-policy-with-compositio.md)（arXiv:2602.11075，RSS 2026，操作想象 RL）。两篇缩写相同、问题不同。
+
+> 署名核对（2027-01-02）：[arXiv:2608.20430v1 作者元数据](https://arxiv.org/abs/2608.20430v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

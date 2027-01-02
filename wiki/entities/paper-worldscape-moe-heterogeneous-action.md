@@ -9,7 +9,7 @@ tags:
   - tsinghua
   - manifold
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2607.03964"
 related:
   - ../overview/wm-action-consequence-category-01-wam-action-prediction.md
@@ -24,11 +24,30 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md
 summary: "Worldscape-MoE（arXiv:2607.03964）：DiT 共享专家学通用场景动力学 + 控制专属专家处理相机/关节/手部异构动作；WorldArena EWM 62.84、locomotion 0.7556；渐进 MoE 微调可扩展新模态。"
 original: ../../sources/papers/worldscape_moe_arxiv_2607_03964.md
+authors:
+  - "Jianjie Fang"
+  - "Yongyan Xu"
+  - "Ziyou Wang"
+  - "Chen Gao"
+  - "Yuchao Huang"
+  - "Zhaolu Wang"
+  - "Rongze Tang"
+  - "Mingyuan Jia"
+  - "Baining Zhao"
+  - "Weichen Zhang"
+  - "Xin Zhang"
+  - "Haisheng Su"
+  - "Yu Shang"
+  - "Wei Wu"
+  - "Xinlei Chen"
+  - "Yong Li"
 ---
 
 # Worldscape-MoE（Unified Mixture-of-Experts World Model · arXiv:2607.03964）
 
 **Worldscape-MoE**（*Worldscape-MoE: A Unified Mixture-of-Experts World Model for Scalable Heterogeneous Action Control*，[arXiv:2607.03964](https://arxiv.org/abs/2607.03964)，清华大学 + Manifold AI，[worldscape-moe.com](https://worldscape-moe.com)）把 **相机轨迹、双臂关节动作、第一视角 hand-joint 控制** 统一进 **同一 DiT 世界模型**：**共享专家** 积累跨模态物理规律，**控制专属专家** 保留各动作接口精度，**渐进 MoE 微调** 可持续接入新模态而不重建全模型。
+
+> 署名核对（2027-01-02）：[arXiv:2607.03964v2 作者元数据](https://arxiv.org/abs/2607.03964v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

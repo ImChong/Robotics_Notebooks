@@ -3,7 +3,7 @@ type: entity
 project_id: from-agi-to-asi-2606-12683
 tags: [paper, agi, asi, scaling-laws, foundation-models, world-models, multi-agent, google-deepmind, survey, ai-safety]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2606.12683"
 venue: "arXiv preprint (DeepMind technical report)"
 summary: "DeepMind 技术报告 From AGI to ASI（arXiv:2606.12683）：刻画后 AGI 时代四条并行能力路径（scaling、范式演进、递归自改进、多智能体集体）与七类瓶颈；对机器人读者，价值在于把 VLA/世界模型/仿真数据飞轮与宏观算力、数据墙、抽象壁垒和具身概念发现放进同一预测框架。"
@@ -24,11 +24,28 @@ related:
   - ../methods/generative-world-models.md
   - ../methods/marl.md
   - ../queries/robot-learning-three-eras-narrative.md
+authors:
+  - "Tim Genewein"
+  - "Matija Franklin"
+  - "Alexander Lerchner"
+  - "Laurent Orseau"
+  - "Samuel Albanie"
+  - "Adam Bales"
+  - "Cole Wyeth"
+  - "Stephanie Chan"
+  - "Iason Gabriel"
+  - "Joel Z. Leibo"
+  - "Allan Dafoe"
+  - "Marcus Hutter"
+  - "Thore Graepel"
+  - "Shane Legg"
 ---
 
 # From AGI to ASI（DeepMind 技术报告）
 
 **From AGI to ASI** 是 Google DeepMind 发布的长篇技术报告（arXiv:2606.12683，2026-06）：在 **不预设 AGI 到达时间** 的前提下，讨论 **人类级 AGI 之后** 机器智能如何沿连续谱继续增长，直至 **人工通用超级智能（ASI）** 与理论极限 **Universal AI（AIXI）**。报告主体是 **技术路径与瓶颈地图**，不是机器人系统论文；但对 **具身基础模型、数据工厂与多机协作** 研究者，它把当前社区正在做的 scaling、世界模型、仿真 RL 与 agent 集体，嵌入更宏观的 **可检验研究议程**。
+
+> 署名核对（2027-01-02）：[arXiv:2606.12683v3 作者元数据](https://arxiv.org/abs/2606.12683v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

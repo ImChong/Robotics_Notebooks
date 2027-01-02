@@ -3,7 +3,7 @@ type: entity
 project_id: vggt-visual-geometry-grounded-transformer
 tags: [paper, computer-vision, 3d-reconstruction]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2503.11651"
 project: "https://vgg-t.github.io/"
 code: "https://github.com/facebookresearch/vggt"
@@ -21,11 +21,21 @@ related:
   - ../concepts/state-estimation.md
   - ../concepts/3d-spatial-vqa.md
   - ../overview/cv-best-papers-2023-2026-technology-map.md
+authors:
+  - "Jianyuan Wang"
+  - "Minghao Chen"
+  - "Nikita Karaev"
+  - "Andrea Vedaldi"
+  - "Christian Rupprecht"
+  - "David Novotny"
+institutions: [oxford, meta]
 ---
 
 # VGGT（arXiv:2503.11651）
 
 **VGGT**（*VGGT: Visual Geometry Grounded Transformer*，[arXiv:2503.11651](https://arxiv.org/abs/2503.11651)，[项目页](https://vgg-t.github.io/)，[代码](https://github.com/facebookresearch/vggt)）来自 [深蓝具身智能 2026-11-01 盘点](../../sources/blogs/wechat_shenlan_cv_best_papers_2023_2026_labs.md)，属「3D / 4D 几何重建」组。
+
+> 署名核对（2027-01-02）：[arXiv:2503.11651v1 原文首页](https://arxiv.org/html/2503.11651v1)（[作者元数据](https://arxiv.org/abs/2503.11651v1)）。署名机构：Visual Geometry Group, University of Oxford；Meta AI。按论文署名保留机构名称；不把资助、机器人平台或独立研究者作机构。
 
 ## 一句话定义
 

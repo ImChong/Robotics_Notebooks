@@ -9,7 +9,7 @@ tags:
   - manipulation
   - kaist
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.34911"
 related:
   - ../methods/action-chunking.md
@@ -26,11 +26,22 @@ sources:
   - ../../sources/repos/action-upcycling.md
 summary: "Action Upcycling（arXiv:2609.34911，SKKU/KAIST）：训练-free 复用 chunk tail，用动作速度波动门控拉长 execution horizon；四 VLA/WAM × 三基准 policy call 减 1.2–1.7× 且 11/11 格 SR≥baseline；Apache-2.0 已开源。"
 original: ../../sources/papers/inbound-next200-085-paper-action-upcycling.md
+authors:
+  - "Taesung Kwon"
+  - "Jangho Park"
+  - "Sunwoo Park"
+  - "Youngmin Kim"
+  - "Seonghyun Jin"
+  - "Youngjun Jun"
+  - "Kyumin Choi"
+  - "Jong Chul Ye"
 ---
 
 # Action Upcycling（arXiv:2609.34911）
 
 **Action Upcycling**（*Don't Throw Away the Tail: Action Upcycling for Policy Acceleration*，成均馆大学 / KAIST，[arXiv:2609.34911](https://arxiv.org/abs/2609.34911)，[项目页](https://acupcycling.github.io/)）是 **训练-free、模型无关** 的 chunk 部署规则：在标准「只执行前缀 \(h\)、丢弃 tail」协议上，**继续执行 tail 中速度仍平滑的部分**，从而减少 **policy call** 而不改权重、不读 attention、不额外采样。
+
+> 署名核对（2027-01-02）：[arXiv:2609.34911v2 作者元数据](https://arxiv.org/abs/2609.34911v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

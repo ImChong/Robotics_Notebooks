@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, actuator, benchmark, biomechanics, torque-control, thermal, qdd, sea, teragon-research, humanoid-paper-notebooks]
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2511.06796"
 original:
   - ../../sources/papers/humanoid_pnb_human-level-actuation-for-humanoids.md
@@ -18,11 +18,15 @@ related:
 sources:
   - ../../sources/papers/humanoid_pnb_human-level-actuation-for-humanoids.md
 summary: "Human-Level Actuation for Humanoids（arXiv:2511.06796）用 ISB 对齐的 DoF Atlas、同姿态同转速的 HEE 与六因子 HLAS，把“人级驱动”从峰值宣传改成任务加权、热稳态、可台架复测的评分协议；论文无代码或项目页。"
+authors:
+  - "MD-Nazmus Sunbeam"
 ---
 
 # Human-Level Actuation for Humanoids：可复测的人级驱动标尺
 
 **Human-Level Actuation for Humanoids**（[arXiv:2511.06796](https://arxiv.org/abs/2511.06796)）由 Teragon Research 的 Sunbeam 提出，是评测框架与测量协议，不是新执行器。
+
+> 署名核对（2027-01-02）：[arXiv:2511.06796v1 作者元数据](https://arxiv.org/abs/2511.06796v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

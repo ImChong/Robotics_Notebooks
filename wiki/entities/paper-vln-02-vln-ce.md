@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, meta, georgia-tech, oregon-state]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2004.02857"
 summary: "基于 Habitat 将 VLN 从离散导航图迁移到连续 3D 环境，智能体以底层前进/转向在物理空间移动。"
 related:
@@ -18,11 +18,19 @@ sources:
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
   - ../../sources/papers/vln_10_papers_catalog.md
   - ../../sources/papers/humanoidvln_arxiv_2608_12860.md
+authors:
+  - "Jacob Krantz"
+  - "Erik Wijmans"
+  - "Arjun Majumdar"
+  - "Dhruv Batra"
+  - "Stefan Lee"
 ---
 
 # VLN-CE
 
 **VLN-CE** 收录于 [深蓝具身智能 · VLN 10 项代表性研究](https://mp.weixin.qq.com/s/2_dYaN6IeWn_vvS_jmGqRQ) **第 02/10** 篇，归类为 **01 数据集与仿真平台**。
+
+> 署名核对（2027-01-02）：[arXiv:2004.02857v2 作者元数据](https://arxiv.org/abs/2004.02857v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

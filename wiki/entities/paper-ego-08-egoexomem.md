@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, egocentric, ego-survey, embodied-ai, eth]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2605.18734"
 code: "https://github.com/RuipingL/EgoExoMem"
 summary: "同步 ego-exo 视频上的跨视角记忆推理；提醒 Ego 需 Exo 补全空间结构。"
@@ -14,11 +14,24 @@ sources:
 related:
   - ../overview/ego-9-papers-technology-map.md
   - ../overview/ego-category-04-ego-exo-fusion.md
+authors:
+  - "Ruiping Liu"
+  - "Junwei Zheng"
+  - "Yufan Chen"
+  - "Di Wen"
+  - "Shaofang Quan"
+  - "Chengzhi Wu"
+  - "Jiaming Zhang"
+  - "Kailun Yang"
+  - "Kunyu Peng"
+  - "Rainer Stiefelhagen"
 ---
 
 # EgoExoMem
 
 **EgoExoMem** 收录于 [具身智能研究室 · Ego 9 篇专题](https://mp.weixin.qq.com/s/4JQ1xa-cJ7J1ep_e4txNnA) **第 08/9** 篇，归类为 **04 Ego+Exo**。
+
+> 署名核对（2027-01-02）：[arXiv:2605.18734v2 作者元数据](https://arxiv.org/abs/2605.18734v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

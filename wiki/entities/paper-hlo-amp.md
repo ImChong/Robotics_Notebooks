@@ -3,7 +3,7 @@ type: entity
 project_id: hlo-amp
 tags: [paper, humanoid, loco-manipulation, motion-tracking, reinforcement-learning, unitree-g1]
 status: complete
-updated: 2026-11-06
+updated: 2027-01-02
 arxiv: "2611.05113"
 related:
   - ./paper-reflexarc.md
@@ -15,9 +15,19 @@ sources:
 summary: "HLO-AMP：在物体参与的场景中训练低层运动先验，再用高层策略完成 G1 双手箱体搬运。"
 original:
   - ../../sources/papers/next500-20261212-rank-255.md
+authors:
+  - "Jean-Pierre Sleiman"
+  - "Bilal Hammoud"
+  - "He Li"
+  - "Jonathan Foster"
+  - "Sylvain Bertrand"
+  - "Jessica K. Hodgins"
+  - "Farbod Farshidian"
 ---
 
 # HLO-AMP: Hierarchical Loco-Manipulation from Object-Aware Motion Priors（基于物体感知运动先验的分层移动操作）
+
+> 署名核对（2027-01-02）：[arXiv:2611.05113v1 作者元数据](https://arxiv.org/abs/2611.05113v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

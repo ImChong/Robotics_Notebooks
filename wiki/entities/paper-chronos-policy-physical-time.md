@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, imitation-learning, diffusion-policy, rope, asynchronous-inference, latency, multisensory, stanford]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.13929"
 project_id: chronos-policy-physical-time
 project: https://changhaowang.github.io/chronospolicy/
@@ -22,11 +22,17 @@ sources:
   - ../../sources/papers/chronos_policy_arxiv_2610_13929.md
   - ../../sources/sites/chronospolicy-github-io.md
 summary: "Chronos Policy（arXiv:2610.13929，Stanford）：把观测采集时刻与动作执行时刻作为条件，用时间感知 RoPE 让注意力读取物理时间差，再配时序随机化训练；Conveyor 0–200 ms 推理延迟下成功率 76.4%（Diffusion Policy 1.8%），三项真机任务各扰动条件下得分最高；代码截至 2026-10-14 未发布。"
+authors:
+  - "Changhao Wang"
+  - "Jaden Clark"
+  - "Shuran Song"
 ---
 
 # Chronos Policy：在物理时间上学习机器人策略
 
 **Chronos Policy**（*Chronos Policy: Learning Robot Policies on Physical Time*，[arXiv:2610.13929](https://arxiv.org/abs/2610.13929)，[项目页](https://changhaowang.github.io/chronospolicy/)）由 **Stanford University**（Changhao Wang、Jaden Clark、Shuran Song）提出：不再把“序列位置”当作时间，而是把每个观测的采集时刻与每个动作的执行时刻直接写进策略，使其在相机降帧、传感器异步或推理变慢时仍能读对时间关系。注意：它与站内 [Chronos（Mamba 长时程记忆）](./paper-chronos.md) 是不同论文。
+
+> 署名核对（2027-01-02）：[arXiv:2610.13929v1 作者元数据](https://arxiv.org/abs/2610.13929v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

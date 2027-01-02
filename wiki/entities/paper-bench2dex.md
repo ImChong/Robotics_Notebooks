@@ -10,7 +10,7 @@ tags:
   - fudan
   - hku
 status: complete
-updated: 2026-10-19
+updated: 2027-01-02
 arxiv: "2609.15726"
 code: https://github.com/Bench2Dex/Bench2Dex
 related:
@@ -26,11 +26,38 @@ sources:
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-09-14_18.md
 summary: "Bench2Dex（arXiv:2609.15726）：Isaac Lab 跨 12 灵巧手的 visuotactile 双臂基准；26 任务、~1.3K demo、四通道七扰动；训练/遥操作/评测已开源。"
 original: ../../sources/papers/bench2dex_arxiv_2609_15726.md
+authors:
+  - "Zhenjie Yang"
+  - "Yideng Zhang"
+  - "Dongjie Zhang"
+  - "Chenyu Jiang"
+  - "Xianshuai Liu"
+  - "Yufeng Li"
+  - "Zuhao Ge"
+  - "Xingyu Jiao"
+  - "Zheng Zhang"
+  - "Kaiyu He"
+  - "He Wang"
+  - "Yuwen Zhong"
+  - "Yi Deng"
+  - "Muyun Jiang"
+  - "Xianliang Huang"
+  - "Haisheng Su"
+  - "Donghang Zhang"
+  - "Jian Zhang"
+  - "Xue Yang"
+  - "Hongyang Li"
+  - "Zuxuan Wu"
+  - "Yu-Gang Jiang"
+  - "Xiaosong Jia"
+  - "Junchi Yan"
 ---
 
 # Bench2Dex（arXiv:2609.15726）
 
 **Bench2Dex**（*Bench2Dex: Benchmarking Visuo-Tactile Bimanual Dexterous Manipulation Across Dexterous Hands*，[arXiv:2609.15726](https://arxiv.org/abs/2609.15726)，[项目页](https://bench2dex.github.io/)，[代码](https://github.com/Bench2Dex/Bench2Dex)）由 **上海交通大学 / 复旦大学 / 香港大学** 等联合提出：在 **Isaac Lab** 上为 **12 种双臂灵巧手** 提供统一 visuotactile 观测格式与可执行长程任务评测。
+
+> 署名核对（2027-01-02）：[arXiv:2609.15726v1 作者元数据](https://arxiv.org/abs/2609.15726v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

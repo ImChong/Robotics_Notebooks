@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, egocentric, ego-survey, embodied-ai, georgia-tech, stanford]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2410.24221"
 code: "https://egomimic.github.io/"
 summary: "Aria 第一视角 + 3D 手部轨迹与机器人遥操数据共训 IL；人类数据缩放效率高于等量机器人数据。"
@@ -16,11 +16,22 @@ related:
   - ../overview/ego-category-02-human-to-robot.md
   - ../methods/imitation-learning.md
   - ../methods/vla.md
+authors:
+  - "Simar Kareer"
+  - "Dhruv Patel"
+  - "Ryan Punamiya"
+  - "Pranay Mathur"
+  - "Shuo Cheng"
+  - "Chen Wang"
+  - "Judy Hoffman"
+  - "Danfei Xu"
 ---
 
 # EgoMimic
 
 **EgoMimic** 收录于 [具身智能研究室 · Ego 9 篇专题](https://mp.weixin.qq.com/s/4JQ1xa-cJ7J1ep_e4txNnA) **第 03/9** 篇，归类为 **02 人→机器人**。
+
+> 署名核对（2027-01-02）：[arXiv:2410.24221v1 作者元数据](https://arxiv.org/abs/2410.24221v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

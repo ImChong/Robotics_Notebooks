@@ -3,7 +3,7 @@ type: entity
 project_id: codebook-agent
 tags: [paper, llm-agent, multi-agent, topology-design, vq-vae, amortized-inference, arxiv, ucla]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.02264"
 code: https://github.com/jinxiy1104/CodebookAgent
 related:
@@ -19,11 +19,23 @@ sources:
   - ../../sources/repos/codebook-agent.md
   - ../../sources/blogs/waytoagi_feishu_top_ai_papers_2026-09-07-09-13.md
 summary: "Codebook Agent（arXiv:2609.02264）：把 LLM 多智能体通信拓扑设计从逐查询图生成改为查表，VQ 码本 16 项 + 查询到码的 MLP + MLP 代理重排；gpt-4o-mini 六基准平均 84.62（GTD 83.02），2.4 ms 出拓扑，token 减 21.9%-33.2%；代码已开源。"
+authors:
+  - "Jinxi Yu"
+  - "Yubei Li"
+  - "Eric Hanchen Jiang"
+  - "Zhi Zhang"
+  - "Dong Liu"
+  - "Wenxiao Zhao"
+  - "Levina Li"
+  - "Kai-Wei Chang"
+  - "Ying Nian Wu"
 ---
 
 # Codebook Agent：多智能体拓扑的摊销式设计
 
 **Codebook Agent**（论文 *Codebook Agent: Amortized Topology Design for LLM Multi-Agent Systems*，[arXiv:2609.02264](https://arxiv.org/abs/2609.02264)，[代码](https://github.com/jinxiy1104/CodebookAgent)）观察到：能通过奖励过滤的 LLM 多智能体通信图只有约六种，于是不再对每个查询生成邻接矩阵，而是把成功拓扑压成一个与查询无关的 16 项码本，推理时“查表 + 一次批量重排”。
+
+> 署名核对（2027-01-02）：[arXiv:2609.02264v1 作者元数据](https://arxiv.org/abs/2609.02264v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

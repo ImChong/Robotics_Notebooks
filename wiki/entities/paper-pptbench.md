@@ -8,7 +8,7 @@ tags:
   - tsinghua
   - open-source
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.29718"
 code: https://github.com/Einsia/PPTBench
 related:
@@ -25,11 +25,24 @@ sources:
   - ../../sources/sites/pptbench-lab-einsia.md
   - ../../sources/repos/pptbench.md
 summary: "PPTBench（Einsia/清华，arXiv:2609.29718）：500 项 arXiv 科学流程图→单页可编辑 PPTX 重建 + 四阶段 Agentic Judge；最佳 Kimi K3 67.80/100，语义门控是主瓶颈；GitHub 已开源。"
+authors:
+  - "Xiaoqiu Wang"
+  - "Yizhe Chi"
+  - "Wenyi Li"
+  - "Deyao Hong"
+  - "Zhihan Shan"
+  - "Mingju Gao"
+  - "Kaisen Yang"
+  - "Youjie Zheng"
+  - "Calvin Xiao"
+  - "Qinhuai Na"
 ---
 
 # PPTBench（可编辑幻灯片视觉重建 · arXiv:2609.29718）
 
 **PPTBench**（*Can Coding Agents Reconstruct the Visual World through Structured, Editable Slides*，[arXiv:2609.29718](https://arxiv.org/abs/2609.29718)，[项目页](https://lab.einsia.ai/pptbench)，[GitHub](https://github.com/Einsia/PPTBench)）由 **Einsia.AI / Navers Lab** 与 **清华大学** 等发布：评测 **coding agent** 能否从 **固定参考图** 端到端重建 **原生可编辑** 幻灯片对象图（非贴图、非不可编辑源码）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.29718v2 作者元数据](https://arxiv.org/abs/2609.29718v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

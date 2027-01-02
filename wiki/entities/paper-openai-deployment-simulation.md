@@ -3,7 +3,7 @@ type: entity
 project_id: openai-deployment-simulation
 tags: [paper, openai, evaluation, alignment]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2607.07184"
 project: "https://openai.com/index/deployment-simulation/"
 summary: "固定脱敏的历史会话前缀，用候选模型重新采样下一条回复，再与上线后的汇总结果比较。"
@@ -17,9 +17,23 @@ related:
   - ./paper-openai-eval-production-behavior-gap.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
 title: 用部署模拟在发布前评估模型安全行为 | Predicting LLM Safety Before Release by Simulating Deployment
+authors:
+  - "Marcus Williams"
+  - "Hannah Sheahan"
+  - "Cameron Raymond"
+  - "Tomek Korbak"
+  - "Deng Pan"
+  - "Peilin Yang"
+  - "Leon Maksin"
+  - "Ningyi Xie"
+  - "Phillip Guo"
+  - "Ian Kivlichan"
+  - "Micah Carroll"
 ---
 
 # 用部署模拟在发布前评估模型安全行为 | Predicting LLM Safety Before Release by Simulating Deployment
+
+> 署名核对（2027-01-02）：[arXiv:2607.07184v1 作者元数据](https://arxiv.org/abs/2607.07184v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

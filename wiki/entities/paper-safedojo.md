@@ -9,7 +9,7 @@ tags:
   - world-model
   - pku
 status: complete
-updated: 2026-11-12
+updated: 2027-01-02
 arxiv: "2606.20698"
 original:
   - ../../sources/papers/safedojo_arxiv_2606_20698.md
@@ -28,11 +28,33 @@ related:
 sources:
   - ../../sources/papers/safedojo_arxiv_2606_20698.md
 summary: "SafeDojo（arXiv:2606.20698）：在 Wan 2.2 微调的交互式视频世界模型中对 VLA 做在线 RL，想象帧上的 ResNet 分类器给任务奖励、潜变量安全头给接触代价，用拉格朗日约束 GRPO 平衡，SafeLIBERO Level I 平均 SSR 53.25，真机 Franka 5 任务平均 SSR 70.00。"
+authors:
+  - "Kai Tang"
+  - "Peidong Jia"
+  - "Zhong Chu"
+  - "Jiajun Cao"
+  - "Jixian Wu"
+  - "Bohua Zhang"
+  - "Rui Ma"
+  - "Fangyuan Zhao"
+  - "Sixiang Chen"
+  - "Yichen Guo"
+  - "Xiaowei Chi"
+  - "Chun-Kai Fan"
+  - "Kevin Zhang"
+  - "Jinchang Xu"
+  - "Fubing Yang"
+  - "Weishi Mi"
+  - "Xiaozhu Ju"
+  - "Jian Tang"
+  - "Shanghang Zhang"
 ---
 
 # SafeDojo（arXiv:2606.20698）
 
 **SafeDojo**（*SafeDojo: Safe Reinforcement Learning for VLA via Interactive World Model*，[arXiv:2606.20698](https://arxiv.org/abs/2606.20698)，北京大学等，2026-06）。本页依据 [来源归档](../../sources/papers/safedojo_arxiv_2606_20698.md) 通读 arXiv v1 全文（含附录）写成；「作者自述」与「本页判断」分开标注。
+
+> 署名核对（2027-01-02）：[arXiv:2606.20698v2 作者元数据](https://arxiv.org/abs/2606.20698v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

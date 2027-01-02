@@ -12,7 +12,7 @@ tags:
   - ur10e
   - augsburg
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.23320"
 code: https://github.com/una-auxme/ros2smolvla_docker
 related:
@@ -34,11 +34,18 @@ sources:
 summary: "ROS2SmolVLA（arXiv:2608.23320，奥格斯堡大学）：把 450M SmolVLA 接到 ROS 2 + UR10e，Docker 本地推理；349 episode 笛卡尔速度微调，九场景 pick-and-place 总体 77.72%；代码/数据/权重已开源。"
 original:
   - ../../sources/papers/ros2smolvla_arxiv_2608_23320_fulltext_audit_20261212.md
+authors:
+  - "Nils Mandischer"
+  - "Noah Böckmann"
+  - "Ludwig Holl"
+  - "Lars Mikelsons"
 ---
 
 # ROS2SmolVLA：工业轻量臂上的本地小型 VLA
 
 **ROS2SmolVLA**（*Enabling Small Vision-Language-Action Models for Integration into Industrial-Grade Lightweight Robots*，[arXiv:2608.23320](https://arxiv.org/abs/2608.23320)，[项目页](https://una-auxme.github.io/en/projects/ros2smolvla/)，[Docker 入口](https://github.com/una-auxme/ros2smolvla_docker)）由 **奥格斯堡大学机电一体化教席（University of Augsburg, Chair of Mechatronics）** 提出：把 Hugging Face **SmolVLA（450M）** 接到 **ROS 2 + Universal Robots UR10e**，在消费级工作站上做 **本地推理**，用工业轻量臂而不是 SO-101 桌面臂验证拾放。
+
+> 署名核对（2027-01-02）：[arXiv:2608.23320v1 作者元数据](https://arxiv.org/abs/2608.23320v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -9,7 +9,7 @@ tags:
   - manipulation
   - tsinghua
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.30880"
 code: https://github.com/air-embodied-brain/Zeva
 related:
@@ -28,11 +28,26 @@ sources:
   - ../../sources/repos/air-embodied-brain-zeva.md
 summary: "Zeva（arXiv:2608.30880，清华 AIR 等）：冻结策略 + 因果交互提取与双时间尺度记忆实现部署期 in-context 学习；RoboCasa365-Atomic5 平均 76.8%；ChemLab-Evo 真机 Level-1 83.3%；air-embodied-brain/Zeva 已开源。"
 original: ../../sources/papers/inbound-next200-057-paper-zeva.md
+authors:
+  - "Fu Chen"
+  - "Xin Ding"
+  - "Bingjia Huang"
+  - "Xiangyu Li"
+  - "Mingju Wang"
+  - "Jiawei He"
+  - "Kun Li"
+  - "Wei Sun"
+  - "Hao Wu"
+  - "Yunxin Liu"
+  - "Zhibo Chen"
+  - "Ting Cao"
 ---
 
 # Zeva：上下文因果学习用于可泛化具身操作
 
 **Zeva**（*In-Context Causal Learning for Generalizable Embodied Manipulation*，[arXiv:2608.30880](https://arxiv.org/abs/2608.30880)，[项目页](https://air-embodied-brain.github.io/Zeva)，[代码](https://github.com/air-embodied-brain/Zeva)）由 **清华大学 AIR** 与 **Z-Trans AI** 等提出：在 **冻结策略模型** 前提下，从机器人 **自身物理交互** 中做 **in-context learning**——**Causal Interaction Extractor** 编码动作—状态变化因果信号，存入 **双时间尺度因果记忆**，后续检索注入为 **Causal Prompt**。
+
+> 署名核对（2027-01-02）：[arXiv:2608.30880v3 作者元数据](https://arxiv.org/abs/2608.30880v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

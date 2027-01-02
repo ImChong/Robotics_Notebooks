@@ -13,7 +13,7 @@ tags:
   - unitree-go2
 topic: [navigation]
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2608.30396"
 related:
   - ../tasks/vision-language-navigation.md
@@ -25,9 +25,22 @@ original:
 sources:
   - ../../sources/papers/navmcp_arxiv_2608_30396.md
 summary: "NavMCP 将视觉语言推理 agent、导航基础模型执行器与跨调用证据记忆组合起来，支持长时程具身探索与问答。"
+authors:
+  - "Zixing Lei"
+  - "Gengze Zhou"
+  - "Xiong-Hui Chen"
+  - "Jiazhao Zhang"
+  - "Yiyang Huang"
+  - "Hang Yin"
+  - "Haoqi Yuan"
+  - "Qi Wu"
+  - "Weixin Li"
+  - "Siheng Chen"
 ---
 
 # NavMCP：长时程具身导航的基础模型脚手架
+
+> 署名核对（2027-01-02）：[arXiv:2608.30396v1 作者元数据](https://arxiv.org/abs/2608.30396v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

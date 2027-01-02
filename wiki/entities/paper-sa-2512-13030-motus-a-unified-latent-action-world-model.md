@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2512.13030"
 code: https://github.com/thu-ml/Motus
 venue: "arXiv 2025"
@@ -24,11 +24,31 @@ sources:
   - ../../sources/repos/awesome-world-models.md
 original:
   - ../../sources/papers/motus_arxiv_2512_13030.md
+authors:
+  - "Hongzhe Bi"
+  - "Hengkai Tan"
+  - "Shenghao Xie"
+  - "Zeyuan Wang"
+  - "Shuhe Huang"
+  - "Haitian Liu"
+  - "Ruowen Zhao"
+  - "Yao Feng"
+  - "Chendong Xiang"
+  - "Yinze Rong"
+  - "Hongyan Zhao"
+  - "Hanyu Liu"
+  - "Zhizhong Su"
+  - "Lei Ma"
+  - "Hang Su"
+  - "Jun Zhu"
+institutions: [pku, tsinghua, horizon-robotics]
 ---
 
 # Motus
 
 **Motus: A Unified Latent Action World Model** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 203/571** 篇，分组 **62 Joint WAM & Unified VLA-World Models**。以下以 arXiv v2 为准，保留该策展清单的索引位置。
+
+> 署名核对（2027-01-02）：[arXiv:2512.13030v2 原文首页](https://arxiv.org/html/2512.13030v2)（[作者元数据](https://arxiv.org/abs/2512.13030v2)）。署名机构：Peking University；Tsinghua University（含联合实验室署名）；Horizon Robotics。按论文署名保留机构名称；不把资助、机器人平台或独立研究者作机构。
 
 ## 一句话定义
 

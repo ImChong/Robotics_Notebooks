@@ -12,7 +12,7 @@ tags:
   - isaac-lab
   - sim2real
 status: complete
-updated: 2026-11-25
+updated: 2027-01-02
 arxiv: "2605.09944"
 related:
   - ../queries/robot-perception-stack-selection-loop.md
@@ -33,11 +33,22 @@ sources:
 original:
   - ../../sources/papers/explicit_stair_geometry_arxiv_2605_09944.md
 summary: "显式楼梯几何条件化（arXiv:2605.09944）：BEV 点云预测踢面高度/踏面深度/航向与楼梯状态，直接条件化 PPO 人形策略；Isaac Lab 训练、G1 零样本实机，户外连续 33 级上楼，OOD 踢面高度泛化优于视觉 MoRE。"
+authors:
+  - "Jianguo Zhang"
+  - "Wentai Xu"
+  - "Shusheng Ye"
+  - "Yuxiang He"
+  - "Weimin Qi"
+  - "Qinbo Sun"
+  - "Ning Ding"
+  - "Liguang Zhou"
 ---
 
 # 显式楼梯几何条件化人形运动（Explicit Stair Geometry Conditioning）
 
 **显式楼梯几何条件化**（arXiv:2605.09944，AIRS / CUHK-Shenzhen / MBZUAI）针对 **人形楼梯爬升** 提出：不把地形压进 **高维隐式 embedding**，而从点云 BEV 估计 **少量可解释几何量**（踢面高度、踏面深度、相对航向、上/下/平地形类别），并 **直接拼入 PPO 策略观测**，使摆腿净空与步幅可 **按物理结构前瞻调制**；在 **Unitree G1** 上零样本实机验证，含 **户外 33 级连续上楼**。
+
+> 署名核对（2027-01-02）：[arXiv:2605.09944v1 作者元数据](https://arxiv.org/abs/2605.09944v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -8,7 +8,7 @@ tags:
   - teleai
   - china-telecom-ai
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2608.12898"
 related:
   - ../methods/auto-labeling-pipelines.md
@@ -20,11 +20,24 @@ sources:
   - ../../sources/sites/teleai-docparse.md
 summary: "TeleOCR（arXiv:2608.12898，TeleAI）：~1.2B 文档专用 VLM，统一数字与拍摄畸变文档解析；OmniDocBench v1.6 Overall 96.87；GitHub + HF 已开源，TeleAI 提供在线 demo。"
 original: ../../sources/papers/teleocr_arxiv_2608_12898.md
+authors:
+  - "Peng Cai"
+  - "Zhaofan Zou"
+  - "Shifa Liu"
+  - "Yikun Wang"
+  - "Jiawei Tang"
+  - "Kaicheng Yang"
+  - "Meng Tong"
+  - "MingKun Jiang"
+  - "Zhongjiang He"
+  - "Hao Sun"
 ---
 
 # TeleOCR（arXiv:2608.12898）
 
 **TeleOCR**（*Navigating Document Parsing Across Digital and Camera-Captured Documents*，[arXiv:2608.12898](https://arxiv.org/abs/2608.12898)）是 **中国电信人工智能（TeleAI）** 团队发布的 **~1.2B** 开源 **文档视觉–语言模型**：在 **同一框架** 内处理 **数字 PDF** 与 **手机拍摄几何畸变文档**，输出结构化文本、公式（LaTeX）、表格（OTSL→HTML）与阅读顺序。2026-09-10 起由 **NaviDC-OCR** 更名为 **TeleOCR**。
+
+> 署名核对（2027-01-02）：[arXiv:2608.12898v3 作者元数据](https://arxiv.org/abs/2608.12898v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

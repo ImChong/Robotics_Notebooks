@@ -12,7 +12,7 @@ tags:
 - world-model
 - alibaba
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: '2511.17502'
 venue: arXiv preprint
 code: https://github.com/alibaba-damo-academy/RynnVLA-002
@@ -40,11 +40,28 @@ original: ../../sources/papers/rcl_awesome_wam_2511_17502_rynnvla-002-a-unified-
 institutions:
 - alibaba
 project_id: rcl-2511-17502-rynnvla-002-a-unified-vision-language-action-and
+authors:
+  - "Jun Cen"
+  - "Siteng Huang"
+  - "Yuqian Yuan"
+  - "Kehan Li"
+  - "Hangjie Yuan"
+  - "Chaohui Yu"
+  - "Bohan Hou"
+  - "Yuming Jiang"
+  - "Jiayan Guo"
+  - "Xin Li"
+  - "Hao Luo"
+  - "Fan Wang"
+  - "Deli Zhao"
+  - "Hao Chen"
 ---
 
 # RynnVLA-002: A Unified Vision-Language-Action and World Model
 
 **RynnVLA-002** 是阿里巴巴达摩院（DAMO Academy）、湖畔实验室（Hupan Lab）与浙江大学联合发布的统一自回归视觉—语言—动作（VLA）与动作世界模型（arXiv:2511.17502v3，代码仓与 Hugging Face 检查点以 Apache-2.0 口径声明开源，作为前代 [WorldVLA](./paper-shenlan-wm-07-worldvla.md) 的架构与工程升级版）。
+
+> 署名核对（2027-01-02）：[arXiv:2511.17502v3 作者元数据](https://arxiv.org/abs/2511.17502v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

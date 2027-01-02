@@ -9,7 +9,7 @@ tags:
   - legged-robot
   - deepmind
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2305.14654"
 venue: "arXiv 2023 (Google DeepMind)"
 original:
@@ -35,11 +35,58 @@ sources:
   - ../../sources/repos/mujoco_menagerie_google_barkour_models.md
   - ../../sources/blogs/wechat_guyueju_quadruped_opensource_deep_dive_2026-11-01.md
 summary: "Barkour：受犬敏捷赛启发的四足障碍课与 0–1 敏捷分；专长 PPO + 导航状态机与 Locomotion-Transformer 蒸馏两基线；配套开源机体/固件与 MuJoCo Menagerie（v0/vB）。"
+authors:
+  - "Ken Caluwaerts"
+  - "Atil Iscen"
+  - "J. Chase Kew"
+  - "Wenhao Yu"
+  - "Tingnan Zhang"
+  - "Daniel Freeman"
+  - "Kuang-Huei Lee"
+  - "Lisa Lee"
+  - "Stefano Saliceti"
+  - "Vincent Zhuang"
+  - "Nathan Batchelor"
+  - "Steven Bohez"
+  - "Federico Casarini"
+  - "Jose Enrique Chen"
+  - "Omar Cortes"
+  - "Erwin Coumans"
+  - "Adil Dostmohamed"
+  - "Gabriel Dulac-Arnold"
+  - "Alejandro Escontrela"
+  - "Erik Frey"
+  - "Roland Hafner"
+  - "Deepali Jain"
+  - "Bauyrjan Jyenis"
+  - "Yuheng Kuang"
+  - "Edward Lee"
+  - "Linda Luu"
+  - "Ofir Nachum"
+  - "Ken Oslund"
+  - "Jason Powell"
+  - "Diego Reyes"
+  - "Francesco Romano"
+  - "Feresteh Sadeghi"
+  - "Ron Sloat"
+  - "Baruch Tabanpour"
+  - "Daniel Zheng"
+  - "Michael Neunert"
+  - "Raia Hadsell"
+  - "Nicolas Heess"
+  - "Francesco Nori"
+  - "Jeff Seto"
+  - "Carolina Parada"
+  - "Vikas Sindhwani"
+  - "Vincent Vanhoucke"
+  - "Jie Tan"
 ---
 
 # Barkour（四足敏捷评测基准与开源生态）
 
 **Barkour** 是 Google DeepMind 提出的 **四足敏捷 locomotion 基准**：把 **犬敏捷赛** 中的障碍序列与 **时间型评分** 压缩进 **约 5 m × 5 m** 的实验场地，用 **单一标量敏捷分** 同时压 **速度、可控性与多技能组合**（arXiv:2305.14654）。同一研究脉络下，团队后续开源了 **整机 CAD / 电子 / 固件与装配文档**（`barkour_robot`），并在 **MuJoCo Menagerie** 中维护 **MJCF** 资产。
+
+> 署名核对（2027-01-02）：[arXiv:2305.14654v1 作者元数据](https://arxiv.org/abs/2305.14654v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

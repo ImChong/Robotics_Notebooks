@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, motion-generation, diffusion, dit, omni-modal, text-to-motion, audio-conditioned, motion-tracking, foundation-model, unitree-g1, tsinghua, mars-lab]
 status: complete
-updated: 2026-11-20
+updated: 2027-01-02
 arxiv: "2606.10340"
 code: https://github.com/tsinghua-mars-lab/OMG
 related:
@@ -29,6 +29,15 @@ original:
   - ../../sources/sites/omg-tsinghua-mars-lab-github-io.md
   - ../../sources/repos/omg-tsinghua-mars-lab.md
 summary: "OMG（arXiv:2606.10340，清华 MARS Lab）提出 generator–tracker 分层全模态人形运动生成：OMG-DiT 将文本（T5-Base cross-attn）、音频 35D / 人体参考 66D / Pico VR 18D（FiLM）实时转为 125D G1 可跟踪轨迹（TensorRT+DiT Cache 25.1x / 51.7ms），配套 1174.66h OMG-Data 与 HoloMotion tracker；论文、代码、THU-MARS/OMG 权重与数据集均已发布。"
+authors:
+  - "Siqiao Huang"
+  - "Kun-Ying Lee"
+  - "Dongming Qiao"
+  - "Guanqi He"
+  - "Zhenyu Wang"
+  - "Yitang Li"
+  - "Shaoting Zhu"
+  - "Hang Zhao"
 ---
 
 # OMG：Omni-Modal Motion Generation for Generalist Humanoid Control
@@ -36,6 +45,8 @@ summary: "OMG（arXiv:2606.10340，清华 MARS Lab）提出 generator–tracker 
 **OMG**（*Omni-Modal Motion Generation for Generalist Humanoid Control*，[arXiv:2606.10340](https://arxiv.org/abs/2606.10340)，[项目页](https://tsinghua-mars-lab.github.io/OMG/)，[GitHub](https://github.com/tsinghua-mars-lab/OMG)，Tsinghua University MARS Lab）把人形全身控制补上一层 **通用运动生成器**：在推理期不再强依赖外部参考文件，而是把 **语言、音频、人体参考轨迹、运动历史及其零样本组合** 实时映射为 **Unitree G1** 上 `125D` root-centric 可跟踪全身未来轨迹（`L=10 -> H=60` @ `30 Hz`），再由 **预训练 HoloMotion tracker** 物理执行。
 
 > 2026-11-20 更新：正式论文 `arXiv:2606.10340v1`、Hugging Face 数据集 `THU-MARS/OMG-Data` 及 `50m/100m/300m/500m` 预训练模型与评测器 `step_007000.pt`（`THU-MARS/OMG`）均已发布。
+
+> 署名核对（2027-01-02）：[arXiv:2606.10340v1 作者元数据](https://arxiv.org/abs/2606.10340v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

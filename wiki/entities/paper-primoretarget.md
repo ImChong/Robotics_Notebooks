@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, humanoid, motion-retargeting, prioritized-optimization, unitree-g1, interaction, sfu, nvidia, fieldai]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 original:
   - ../../sources/papers/primoretarget_arxiv_2610_12642.md
 arxiv: "2610.12642"
@@ -21,11 +21,22 @@ sources:
   - ../../sources/papers/primoretarget_arxiv_2610_12642.md
   - ../../sources/sites/primoretarget-project.md
 summary: "PriMoRetarget（arXiv:2610.12642，FieldAI/SFU）：用词典序优先级+阻尼零空间投影替代加权和（脚>接触>其余）；G1 逐动作 PPO 跟踪成功率 LAFAN1 100%、OMOMO 100%、Inter-X 93.6%、自有协作数据 62.6%；代码待发布。"
+authors:
+  - "Nicholas Ioannidis"
+  - "Dun Yang"
+  - "Max Smith"
+  - "Tue Vu"
+  - "Ziyu Zhang"
+  - "Ali Agha"
+  - "Shayegan Omidshafiei"
+  - "Xue Bin Peng"
 ---
 
 # PriMoRetarget：用优先级层级保住关键接触的人形动作重定向
 
 **PriMoRetarget**（*Humanoid Motion Transfer Through Prioritized Motion Retargeting*，[arXiv:2610.12642v1](https://arxiv.org/abs/2610.12642v1)，[项目页](https://nickioan.github.io/primoretarget-page/)）作者来自 **Simon Fraser University、FieldAI、NVIDIA 与 Alberta Machine Intelligence Institute（Amii）**；Nicholas Ioannidis 与 Dun Yang 为共同第一作者，均属 Simon Fraser University。方法将重定向目标按「脚位置 → 接触保持 → 其余姿态/交互」分级，低优先级更新必须落在高优先级目标的零空间内。
+
+> 署名核对（2027-01-02）：[arXiv:2610.12642v2 作者元数据](https://arxiv.org/abs/2610.12642v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

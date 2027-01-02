@@ -12,7 +12,7 @@ tags:
   - unitree
   - ucl
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2512.16446"
 related:
   - ../queries/robot-perception-stack-selection-loop.md
@@ -30,6 +30,12 @@ sources:
 original:
   - ../../sources/papers/e_sds_arxiv_2512_16446.md
 summary: "E-SDS（arXiv:2512.16446，UCL）在 SDS 式 VLM 视频分析之上，把仿真采样的地形统计并入奖励生成，使 PPO 策略显式使用高度图与 LiDAR；Isaac Lab 中 Unitree G1 四类地形实验显示相对手工感知基线显著降速跟误差，且论文称仅该方法完成楼梯下降。"
+authors:
+  - "Enis Yalcin"
+  - "Joshua O'Hara"
+  - "Maria Stamatopoulou"
+  - "Chengxu Zhou"
+  - "Dimitrios Kanoulas"
 ---
 
 # E-SDS（Environment-aware See it, Do it, Sorted）
@@ -37,6 +43,8 @@ summary: "E-SDS（arXiv:2512.16446，UCL）在 SDS 式 VLM 视频分析之上，
 > **机构：** 伦敦大学学院（UCL） ｜ **论文：** [arXiv:2512.16446v1](https://arxiv.org/abs/2512.16446)（HTML：[v1 全文](https://arxiv.org/html/2512.16446v1)）
 
 **E-SDS** 面向 **人形感知行走** 的 **奖励函数仍难自动且感知型 RL 仍难手调** 这一交叉痛点：在 **VLM 从单段示范视频合成 Python 奖励** 的 **SDS** 路线基础上，把 **环境统计** 直接写进 **代码生成条件**，让合成奖励倾向使用 **机载外感受**（高度栅格 + LiDAR），再用 **小规模候选并行训练 + VLM 基于 rollout 的反馈** 做 **少轮闭环精炼**（arXiv:2512.16446v1）。
+
+> 署名核对（2027-01-02）：[arXiv:2512.16446v1 作者元数据](https://arxiv.org/abs/2512.16446v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

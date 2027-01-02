@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, dexterous-manipulation, egocentric-video, scaling-laws, human-to-robot, sharpa-robotics, nvidia, berkeley, umd]
 status: complete
-updated: 2026-12-30
+updated: 2027-01-02
 arxiv: "2602.16710"
 venue: "arXiv 2026"
 summary: "EgoScale（NVIDIA / UC Berkeley / UMD，arXiv:2602.16710）：在 20,854 小时带动作标签的第一人称人视频上预训练流匹配 VLA，自报验证损失随数据量近似 log-linear 下降且与真机表现相关，再经小规模人–机对齐 mid-training 迁移到 22-DoF Sharpa Wave 灵巧手；官方代码未核实到公开。"
@@ -23,11 +23,29 @@ sources:
   - ../../sources/blogs/wechat_sharpa_dexterous_manipulation_2026-10-16.md
   - ../../sources/papers/egoscale_arxiv_2602_16710.md
   - ../../sources/sites/nvidia-research-egoscale.md
+authors:
+  - "Ruijie Zheng"
+  - "Dantong Niu"
+  - "Yuqi Xie"
+  - "Jing Wang"
+  - "Mengda Xu"
+  - "Yunfan Jiang"
+  - "Fernando Castañeda"
+  - "Fengyuan Hu"
+  - "You Liang Tan"
+  - "Letian Fu"
+  - "Trevor Darrell"
+  - "Furong Huang"
+  - "Yuke Zhu"
+  - "Danfei Xu"
+  - "Linxi Fan"
 ---
 
 # EgoScale：用两万小时第一人称人视频缩放灵巧操作
 
 **EgoScale**（*EgoScale: Scaling Dexterous Manipulation with Diverse Egocentric Human Data*，[arXiv:2602.16710](https://arxiv.org/abs/2602.16710)，[项目页](https://research.nvidia.com/labs/gear/egoscale/)）由 **英伟达（NVIDIA）**、**加州大学伯克利分校（UC Berkeley）**、**马里兰大学学院公园分校（University of Maryland）** 的作者合作完成（机构以 arXiv HTML 页首为准）。它回答的问题是：能否把 **大规模第一人称人操作视频** 当作 **高自由度灵巧手** 的主监督来源，并且在数据继续变大时 **可预测地** 提升真机表现。方法层面的更多站内对照见 [EgoScale 方法页](../methods/egoscale.md)；本页以论文层面的内容、数字口径与复现边界为主。
+
+> 署名核对（2027-01-02）：[arXiv:2602.16710v1 作者元数据](https://arxiv.org/abs/2602.16710v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

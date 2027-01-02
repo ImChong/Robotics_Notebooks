@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, residual-learning, reinforcement-learning, td3, manipulation, assembly, real-world-rl, siemens, berkeley]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "1812.03201"
 summary: "Residual Reinforcement Learning for Robot Control（ICRA 2019，Siemens/UC Berkeley/Hamburg TU）：u=π_H(s_m)+π_θ(s_m,s_o)，传统反馈控制器打底、TD3 残差处理接触与摩擦；Sawyer 真机积木插入约 3 小时学会，初姿扰动下 15/20 vs 手工控制器 2/20；官方代码未开源。"
 original: ../../sources/papers/freedof_sim2real_32_residual-rl-robot-control.md
@@ -20,11 +20,23 @@ related:
   - ../concepts/contact-rich-manipulation.md
   - ./paper-reskill-residual-skill-policies.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
+authors:
+  - "Tobias Johannink"
+  - "Shikhar Bahl"
+  - "Ashvin Nair"
+  - "Jianlan Luo"
+  - "Avinash Kumar"
+  - "Matthias Loskyll"
+  - "Juan Aparicio Ojea"
+  - "Eugen Solowjow"
+  - "Sergey Levine"
 ---
 
 # Residual Reinforcement Learning for Robot Control（Residual RL，ICRA 2019）
 
 **Residual Reinforcement Learning for Robot Control**（Tobias Johannink, Shikhar Bahl, Ashvin Nair 共同一作；Siemens Corporation / UC Berkeley / Hamburg University of Technology，ICRA 2019，[arXiv:1812.03201](https://arxiv.org/abs/1812.03201)，[项目页](https://residualrl.github.io/)）把控制问题分解为**传统反馈控制器可解的部分**与**RL 学习的残差部分**，最终控制量为两者叠加。在 Sawyer 真机积木装配任务上，Residual RL 用约 **3 小时（约 8k 样本）** 学会在积木朝向随机扰动下完成插入，而手工控制器在同样扰动下仅 **2/20** 成功。
+
+> 署名核对（2027-01-02）：[arXiv:1812.03201v2 作者元数据](https://arxiv.org/abs/1812.03201v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -9,7 +9,7 @@ tags:
   - qwen
   - cuhk
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2608.27550"
 code: https://github.com/starVLA/VLAct
 related:
@@ -27,11 +27,30 @@ sources:
   - ../../sources/sites/vlact.md
   - ../../sources/repos/vlact.md
 summary: "VLAct（arXiv:2608.27550，StarVLA）：表征中心 VLA 持续预训练——冻结浅层 VLM + caption 混训、OFT/PI/GR00T 多头共监督、部分统一跨本体动作布局；16 GPU 开源数据达 LIBERO-Plus 82.6%、RoboTwin 92.5%，GR-1 仅 20% 轨迹超全数据 GR00T-N1.6。"
+authors:
+  - "Senqiao Yang"
+  - "Chengyao Wang"
+  - "Yuxin Chen"
+  - "Zixuan Wang"
+  - "Longxiang Tang"
+  - "Haokun Gui"
+  - "Jinhui Ye"
+  - "Changsheng Lu"
+  - "Xiaoyang Wu"
+  - "Mingkang Zhu"
+  - "Pengguang Chen"
+  - "Shu Liu"
+  - "Zhuotao Tian"
+  - "Hengshuang Zhao"
+  - "Bei Yu"
+  - "Jiaya Jia"
 ---
 
 # VLAct：数据缩放之外的 VLA 表征轴
 
 **VLAct**（*Beyond Data Scaling: Representation-Centric Continued Pre-training for Vision-Language-Action Models*，[arXiv:2608.27550](https://arxiv.org/abs/2608.27550)，[项目页](https://starvla.github.io/VLAct/)，[代码](https://github.com/starVLA/VLAct)）由 StarVLA 团队提出：在 **Qwen3-VL-4B** 上，用全开源机器人数据做 **VLA 持续预训练**，把有限轨迹蒸馏为可迁移的 **视觉–动作表征**，而非仅拟合单一动作头。
+
+> 署名核对（2027-01-02）：[arXiv:2608.27550v2 作者元数据](https://arxiv.org/abs/2608.27550v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

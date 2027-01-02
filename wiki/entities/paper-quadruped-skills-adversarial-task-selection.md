@@ -3,7 +3,7 @@ type: entity
 project_id: quadruped-skills-adversarial-task-selection
 tags: [paper, quadruped, reinforcement-learning, imitation-learning, multi-task, distillation, unitree-b1, isaac-lab, ucsc]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.10601"
 related:
   - ../overview/frontier-humanoid-quadruped-2026-10-05-10-09.md
@@ -19,11 +19,20 @@ sources:
   - ../../sources/papers/quadruped_skills_ats_arxiv_2610_10601.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "arXiv:2610.10601：8 个 PPO 单任务教师 + 学生策略以 PPO 损失减 λ·DAgger 行为克隆损失联合蒸馏，并用按误差通道计算任务亏损的对抗任务选择器（κ=0.85, β=1.5）优先训练最弱任务；单一 MLP 覆盖 22 项四足技能，Unitree B1 真机展示挖掘、疾驰、开门等，暂无公开代码。"
+authors:
+  - "Lemon Foxmere"
+  - "Anthony Furman"
+  - "Yizheng Du"
+  - "Oliver Chang"
+  - "Leilani Gilpin"
+  - "Steve McGuire"
 ---
 
 # 四足多技能：RL+模仿联合蒸馏与对抗任务选择
 
 **论文：** *Teaching a Robot Dog New Tricks: Diverse Quadruped Skills via Combined Reinforcement and Imitation Learning with Adversarial Task Selection*（[arXiv:2610.10601](https://arxiv.org/abs/2610.10601)，cs.RO，2026-10-06）。作者 Foxmere、Furman、Du、Chang、Gilpin、McGuire；周报标注为加州大学圣克鲁兹分校（UCSC）团队（arXiv 页面未列机构）。
+
+> 署名核对（2027-01-02）：[arXiv:2610.10601v2 作者元数据](https://arxiv.org/abs/2610.10601v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

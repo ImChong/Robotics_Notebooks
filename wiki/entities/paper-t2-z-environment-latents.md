@@ -3,7 +3,7 @@ type: entity
 project_id: t2-z-environment-latents
 tags: [paper, world-model, latent-variable, test-time-training, stanford, cmu, usc, toyota-research]
 status: complete
-updated: 2026-11-26
+updated: 2027-01-02
 arxiv: "2610.22364"
 project: https://t2-z-latent-optimization.github.io/
 code: https://github.com/T2-z-latent-optimization/T2-z
@@ -23,9 +23,24 @@ sources:
   - ../../sources/repos/t2-z-latent-optimization.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "T2-z（arXiv:2610.22364）：用测试时交互优化 32 维环境潜变量，让冻结的机器人世界模型适应未观测的物理属性与交互规则。"
+authors:
+  - "Chenyuan Zhou"
+  - "Yining Hong"
+  - "Huang Huang"
+  - "Yunfan Jiang"
+  - "Wenlong Huang"
+  - "David Held"
+  - "Vitor Campagnolo Guizilini"
+  - "Yue Wang"
+  - "Li Fei-Fei"
+  - "Jiajun Wu"
+  - "Leonidas Guibas"
+  - "Yejin Choi"
 ---
 
 # T2-z：测试时优化环境潜变量 / Test-Time Optimization of Environment Latents for Robotic World Models
+
+> 署名核对（2027-01-02）：[arXiv:2610.22364v2 作者元数据](https://arxiv.org/abs/2610.22364v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, agentic-robots, robot-learning, princeton, stanford, google, columbia]
 status: complete
-updated: 2026-11-16
+updated: 2027-01-02
 project_id: tidybot-2305-05658
 arxiv: "2305.05658"
 project: "https://tidybot.cs.princeton.edu"
@@ -13,9 +13,21 @@ sources:
   - "../../sources/papers/agentic_2305_05658.md"
   - "../../sources/sites/agentic-tidybot-2305-05658.md"
 summary: "TidyBot 用语言模型把少量用户摆放示例归纳为类别级规则，再用开放词汇感知和预定义操作原语完成个性化收纳。"
+authors:
+  - "Jimmy Wu"
+  - "Rika Antonova"
+  - "Adam Kan"
+  - "Marion Lepert"
+  - "Andy Zeng"
+  - "Shuran Song"
+  - "Jeannette Bohg"
+  - "Szymon Rusinkiewicz"
+  - "Thomas Funkhouser"
 ---
 
 # TidyBot：从少量示例归纳个性化收纳规则
+
+> 署名核对（2027-01-02）：[arXiv:2305.05658v2 作者元数据](https://arxiv.org/abs/2305.05658v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

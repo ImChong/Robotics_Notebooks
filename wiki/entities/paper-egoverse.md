@@ -21,7 +21,7 @@ tags:
 status: complete
 arxiv: "2604.07607"
 venue: arxiv
-updated: 2026-12-08
+updated: 2027-01-02
 code: https://github.com/GaTech-RL2/EgoVerse
 original:
   - ../../sources/papers/egoverse_arxiv_2604_07607.md
@@ -54,11 +54,54 @@ sources:
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
 summary: "EgoVerse（Georgia Tech 等联盟，arXiv:2604.07607）：活的 egocentric 人示教生态（A 标准化学术 + I 产业野外）与 EgoDB；1,362 h / 80k episodes；跨实验室三具身研究证明人–机共训有效，但缩放需域对齐锚定，场景多样性主导有限预算泛化；代码 MIT 已开源。"
+authors:
+  - "Ryan Punamiya"
+  - "Simar Kareer"
+  - "Zeyi Liu"
+  - "Josh Citron"
+  - "Ri-Zhao Qiu"
+  - "Xiongyi Cai"
+  - "Alexey Gavryushin"
+  - "Jiaqi Chen"
+  - "Davide Liconti"
+  - "Lawrence Y. Zhu"
+  - "Patcharapong Aphiwetsa"
+  - "Baoyu Li"
+  - "Aniketh Cheluva"
+  - "Pranav Kuppili"
+  - "Yangcen Liu"
+  - "Dhruv Patel"
+  - "Aidan Gao"
+  - "Hye-Young Chung"
+  - "Ryan Co"
+  - "Renee Zbizika"
+  - "Jeff Liu"
+  - "Xiaomeng Xu"
+  - "Haoyu Xiong"
+  - "Geng Chen"
+  - "Sebastiano Oliani"
+  - "Wenkai Xuan"
+  - "Chenyu Yang"
+  - "Xi Wang"
+  - "James Fort"
+  - "Richard Newcombe"
+  - "Josh Gao"
+  - "Jason Chong"
+  - "Garrett Matsuda"
+  - "Aseem Doriwala"
+  - "Marc Pollefeys"
+  - "Robert Katzschmann"
+  - "Xiaolong Wang"
+  - "Shuran Song"
+  - "Judy Hoffman"
+  - "Danfei Xu"
 ---
 
 # EgoVerse（Egocentric 人类数据集 · 联盟级人→机迁移）
 
 **EgoVerse**（*An Egocentric Human Dataset for Robot Learning from Around the World*，[项目页](https://egoverse.ai/)，[arXiv:2604.07607](https://arxiv.org/abs/2604.07607)）由 **佐治亚理工学院（Georgia Tech）** RL² 等学术实验室与 Meta / Mecka / Scale 等产业伙伴共建：把 egocentric 人类示教做成 **可持续摄入的活数据集**，并用 **跨实验室、跨具身** 协议回答「人数据何时真正帮到机器人」。
+
+> 署名核对（2027-01-02）：[arXiv:2604.07607v2 作者元数据](https://arxiv.org/abs/2604.07607v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

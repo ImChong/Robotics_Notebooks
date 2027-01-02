@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, efficient-policy, libero, u-tokyo]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2609.03715"
 code: https://github.com/k1000dai/MINERVA
 related:
@@ -18,11 +18,17 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-09-04.md
 summary: "MINERVA（arXiv:2609.03715，东大松尾–岩泽实验室）：0.54M task-ID 策略在标准 LIBERO 2000 rollouts 上 95.75%；CPU 5.1 ms/chunk、0.03 GB VRAM；~1M 饱和、<0.25M 崩塌；k1000dai/MINERVA + HF 已开源。"
 original: ../../sources/papers/minerva_libero_arxiv_2609_03715.md
+authors:
+  - "Kohei Sendai"
+  - "Tatsuya Matsushima"
+  - "Yusuke Iwasawa"
 ---
 
 # MINERVA：LIBERO 需要多小的操作策略
 
 **MINERVA**（*MINimal Efficient Robotic Vision-Action policy*，[arXiv:2609.03715](https://arxiv.org/abs/2609.03715)，[代码](https://github.com/k1000dai/MINERVA)）由 **东京大学** 松尾–岩泽研究室 Kohei Sendai、Tatsuya Matsushima、Yusuke Iwasawa 提出：十亿参数级 VLA 占据 LIBERO 榜，但基准真正需要的容量并不清楚。MINERVA 是一组刻意压小的 **task-ID 条件** 视觉运动策略，用来量这条 **闭集 40 任务** 的容量下限。官方 0.54M 模型用 **从头训练的 depthwise CNN + L1 action-chunk 头**，推理不使用语言编码器、预训练视觉骨干、VLM 或迭代生成采样；README 在同一台 RTX 5080 笔记本上给出 **CPU 5.1 ms/chunk**。
+
+> 署名核对（2027-01-02）：[arXiv:2609.03715v1 作者元数据](https://arxiv.org/abs/2609.03715v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

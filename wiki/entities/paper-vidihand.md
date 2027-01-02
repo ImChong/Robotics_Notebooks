@@ -3,7 +3,7 @@ type: entity
 tags: [paper, hand-pose, egocentric, video-diffusion, perception, manipulation, embodied-ai, ntu, sjtu]
 status: complete
 summary: "ViDiHand（arXiv:2606.30308，NTU/SJTU）：hand-overlay 微调 Wan2.1-VACE，双分支解码 egocentric 双手 4D MANO——无 detector/infiller/TTO；ARCTIC/HOT3D/HOI4D SOTA；共享仓已有 v1 推理入口。"
-updated: 2026-12-31
+updated: 2027-01-02
 arxiv: "2606.30308"
 code: "https://github.com/NTUYWANG103/ViDiHand"
 venue: "arXiv 2026"
@@ -25,9 +25,21 @@ sources:
   - ../../sources/repos/vidihand.md
   - ../../sources/blogs/macrodata_egocentric_video_3d_hand_actions.md
 original: ../../sources/papers/vidihand_arxiv_2606_30308.md
+authors:
+  - "Yuxi Wang"
+  - "Chengkai Jin"
+  - "Yufei Liu"
+  - "Wenqi Ouyang"
+  - "Tianyi Wei"
+  - "Zhiwei Zeng"
+  - "Siyuan Huang"
+  - "Zhiqi Shen"
+  - "Xingang Pan"
 ---
 
 # ViDiHand — Video Diffusion for 4D Hand Motion Reconstruction
+
+> 署名核对（2027-01-02）：[arXiv:2606.30308v2 作者元数据](https://arxiv.org/abs/2606.30308v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

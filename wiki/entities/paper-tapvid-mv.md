@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, benchmark, multi-view-tracking, 3d-point-tracking, google-deepmind]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.01899"
 related:
   - ../tasks/manipulation.md
@@ -18,11 +18,26 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_2026-09-06.md
 summary: "TAPVid-MV（arXiv:2609.01899，Google DeepMind 等）：首个多同步移动相机长时 3D 任意点跟踪基准；284 序列、109,769 轨迹；30+ baseline 均未接近解决；基准/Perpetua 生成器经项目页部分发布。"
 original: ../../sources/papers/inbound-next200-053-paper-tapvid-mv.md
+authors:
+  - "Skanda Koppula"
+  - "Frano Rajic"
+  - "Abdullah Faiz Ur Rahman"
+  - "Yi Yang"
+  - "Ignacio Rocco"
+  - "Jeet Thakwani"
+  - "Rishabh Kabra"
+  - "Andrew Zisserman"
+  - "Joao Carreira"
+  - "Siyu Tang"
+  - "Carl Doersch"
+  - "Gabriel Brostow"
 ---
 
 # TAPVid-MV：多视角 3D 任意点跟踪基准
 
 **TAPVid-MV**（*A Benchmark for Tracking Any Point in 3D Across Multiple Views*，[arXiv:2609.01899](https://arxiv.org/abs/2609.01899)，[项目页](https://tapvidmv.github.io/)，[数据查看器](https://tapvidmv.github.io/dataviewer)）由 **Google DeepMind** 等多机构提出：首个在 **多同步、相机运动** 条件下评测 **长时 3D 任意点跟踪** 的基准，含 **284** 序列、**1,142** 条标定相机流、**109,769** 条点轨迹，覆盖机器人、人类活动、驾驶与合成场景七子集。
+
+> 署名核对（2027-01-02）：[arXiv:2609.01899v3 作者元数据](https://arxiv.org/abs/2609.01899v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -11,7 +11,7 @@ tags:
   - mobile-robot
   - goal-conditioned
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2606.13494"
 related:
   - ../concepts/world-action-models.md
@@ -33,11 +33,24 @@ sources:
   - ../../sources/sites/navwam.md
   - ../../sources/papers/navwam_arxiv_2606_13494.md
 summary: "NavWAM（arXiv:2606.13494）：目标条件视觉导航的 Navigation World Action Model——在 Cosmos Predict 2（2B）九帧共享 latent 序列上联合去噪未来 egocentric 观测、goal-progress value 与 action chunk；policy 模式单条扩散去噪链直接闭环控制，无需 CEM；go stanford 与 Diablo 真机 24 episode 上优于 NWM+CEM 与 OmniVLA。"
+authors:
+  - "Daichi Azuma"
+  - "Taiki Miyanishi"
+  - "Koya Sakamoto"
+  - "Shuhei Kurita"
+  - "Yaonan Zhu"
+  - "Petr Khrapchenkov"
+  - "Motoaki Kawanabe"
+  - "Yusuke Iwasawa"
+  - "Yutaka Matsuo"
+institutions: [u-tokyo, nii-japan, airoa, atr]
 ---
 
 # NavWAM（目标条件视觉导航 · Navigation World Action Model）
 
 **NavWAM**（*A Navigation World Action Model for Goal-Conditioned Visual Navigation*，arXiv:2606.13494，[项目页](https://dachii-azm.github.io/navwam/)）提出：把 **导航世界模型的视觉前瞻** 从「预测模块 + 外部 planner」改成 **可直接执行的 diffusion-transformer 策略**——在 **共享 latent 序列** 里同时表示 **未来 egocentric 观测、目标进度 value 与 action chunk**，一次 **policy 模式** 扩散前向即可闭环导航，**无需 CEM 式测试时轨迹优化**。
+
+> 署名核对（2027-01-02）：[arXiv:2606.13494v1 原文首页](https://arxiv.org/html/2606.13494v1)（[作者元数据](https://arxiv.org/abs/2606.13494v1)）。署名机构：The University of Tokyo；National Institute of Informatics；AIRoA；ATR。按论文署名保留机构名称；不把资助、机器人平台或独立研究者作机构。
 
 ## 一句话定义
 

@@ -8,7 +8,7 @@ dataset: https://huggingface.co/datasets/zhouzhoujy/EgoTouch
 venue: "arXiv 2026"
 tags: [paper, hitsz, meituan, tsinghua, awesome-egocentric-vision, sun254667-ego, egocentric, tactile, manipulation, visuo-tactile]
 status: complete
-updated: '2026-10-24'
+updated: 2027-01-02
 summary: "TouchAnything 使用第一人称与腕部视频预测双手触觉；EgoTouch 提供 208 项任务、1,891 段带压力监督的人手操作数据。"
 related:
   - ../entities/awesome-egocentric-vision.md
@@ -29,9 +29,26 @@ sources:
   - ../../sources/papers/sun_awesome_ego_2605_13083_touchanything-a-dataset-and-framework-fo.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
+authors:
+  - "Jianyi Zhou"
+  - "Ziteng Gao"
+  - "Feiyang Hong"
+  - "Zirui Liu"
+  - "Guannan Zhang"
+  - "Weisheng Dai"
+  - "Ruichen Zhen"
+  - "Chuqiao Lyu"
+  - "Haotian Wu"
+  - "Yinian Mao"
+  - "Xushi Wang"
+  - "Yuxiang Jiang"
+  - "Wenbo Ding"
+  - "Shuo Yang"
 ---
 
 # TouchAnything 与 EgoTouch
+
+> 署名核对（2027-01-02）：[arXiv:2605.13083v1 作者元数据](https://arxiv.org/abs/2605.13083v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

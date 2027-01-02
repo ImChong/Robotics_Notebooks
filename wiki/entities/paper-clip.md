@@ -10,7 +10,7 @@ tags:
 - deep-learning
 - foundation-model
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: '2103.00020'
 code: https://github.com/openai/CLIP
 original:
@@ -39,11 +39,26 @@ sources:
 - ../../sources/repos/awesome-world-action-models-rcl.md
 summary: CLIP（arXiv:2103.00020，OpenAI）：图文对比预训练对齐双编码器；VLA 视觉–语言对齐基石。openai/CLIP 已开源。模型实体见 clip.md。
 project_id: clip
+authors:
+  - "Alec Radford"
+  - "Jong Wook Kim"
+  - "Chris Hallacy"
+  - "Aditya Ramesh"
+  - "Gabriel Goh"
+  - "Sandhini Agarwal"
+  - "Girish Sastry"
+  - "Amanda Askell"
+  - "Pamela Mishkin"
+  - "Jack Clark"
+  - "Gretchen Krueger"
+  - "Ilya Sutskever"
 ---
 
 # CLIP：自然语言监督下的可迁移视觉模型
 
 **CLIP**（*Learning Transferable Visual Models From Natural Language Supervision*，[arXiv:2103.00020](https://arxiv.org/abs/2103.00020)，[代码](https://github.com/openai/CLIP)）由 **OpenAI** 提出：用超大规模图文对做 **对比学习**，让匹配图像与文本在嵌入空间靠近。模型/工程实体见 [clip](#项目资源与工程补充)；**本页是论文 canonical 节点**。
+
+> 署名核对（2027-01-02）：[arXiv:2103.00020v1 作者元数据](https://arxiv.org/abs/2103.00020v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

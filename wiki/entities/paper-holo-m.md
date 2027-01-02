@@ -9,7 +9,7 @@ tags:
   - horizon-robotics
   - unitree-g1
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.35709"
 related:
   - ../methods/vla.md
@@ -25,11 +25,21 @@ sources:
   - ../../sources/papers/holo_m_arxiv_2609_35709.md
   - ../../sources/sites/holo-m-horizon-github-io.md
 summary: "Holo-M（arXiv:2609.35709，地平线）：首个离散 token 人形 loco-manipulation VLA；四部件 tokenizer + VLM 词表扩展 + 分组离散 diffusion；SIMPLE specialist 163/180、generalist 143/180；代码与权重待发布。"
+authors:
+  - "Wenxin Shao"
+  - "Siqi Chai"
+  - "Kun Li"
+  - "Kerou Zhang"
+  - "Xinzhou Jiang"
+  - "Wei Xu"
+  - "Qiang Liu"
 ---
 
 # Holo-M（arXiv:2609.35709）
 
 **Holo-M**（*Humanoid Loco-Manipulation With Discrete VLA Model*，地平线机器人，[arXiv:2609.35709](https://arxiv.org/abs/2609.35709)，[项目页](https://horizonrobotics.github.io/gail/Holo-M/)）将 **离散 action token** 路线从机械臂扩展到 **人形全身 loco-manipulation**：**四部件 tokenizer**（EEF / body / hand / kinematics，合计 **208 token**）写入 **VLM 同一词表**，用 **分组离散 diffusion**（部件内并行 demask、部件间自回归）满足 **实时 1 s chunk** 控制，在 [SIMPLE](./paper-loco-manip-161-075-simple.md) 上 **specialist 163/180、generalist 143/180**，领先 [Ψ0](./paper-loco-manip-161-156-psi0.md) 等连续 action expert 基线。
+
+> 署名核对（2027-01-02）：[arXiv:2609.35709v1 作者元数据](https://arxiv.org/abs/2609.35709v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

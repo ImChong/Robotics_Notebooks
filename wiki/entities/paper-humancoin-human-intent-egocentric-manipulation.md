@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dataset, egocentric, multimodal, gaze, emg, eeg, human-intent, imitation-learning, baai]
 status: complete
-updated: 2026-11-23
+updated: 2027-01-02
 project_id: humancoin-intent-egocentric-manipulation
 arxiv: "2611.26434"
 venue: "arXiv v1, 2026-11-19（预印本）"
@@ -24,9 +24,63 @@ sources:
   - ../../sources/sites/humancoin-official-project.md
   - ../../sources/repos/humancoin-dataset-sdk.md
 summary: "HumanCOIN（智源牵头，arXiv:2611.26434v1）是 12,500 h 第一视角操作意图代理语料：L1 10,000 h 视频估计注视、L2 2,000 h 实测肌电、L3 500 h 实测脑电；仅约 350 h 受控 L3 直接测量注视与手部运动，提供多频同步数据但尚未证明策略性能增益。"
+authors:
+  - "Shihan Wu"
+  - "You Liu"
+  - "Chunyu He"
+  - "Minghui Qin"
+  - "Longhan Jiao"
+  - "Jinbang Guo"
+  - "Shaoxuan Xie"
+  - "Kaixi Tian"
+  - "Wenjie Chen"
+  - "Jingrui Pang"
+  - "Yuanhang Zhang"
+  - "Yichi Zhang"
+  - "Miao Liu"
+  - "Tengfei Pan"
+  - "Yance Jiao"
+  - "Yunyan Zhang"
+  - "Yihang Li"
+  - "Yongjian Shen"
+  - "Li Liu"
+  - "Kai Zhu"
+  - "Chen Fang"
+  - "Jianxing Chen"
+  - "Sihan Liu"
+  - "Xiaofeng Wang"
+  - "Jie Zhao"
+  - "Jing Li"
+  - "Yueqi Wang"
+  - "Yichen Tang"
+  - "Wei Li"
+  - "Zhexuan Yang"
+  - "Yue Cao"
+  - "Ji Zhao"
+  - "Kai Wang"
+  - "Dongsheng Jiang"
+  - "Yongwei Wang"
+  - "Wei Mu"
+  - "Jiangmiao Pang"
+  - "Maoqing Yao"
+  - "Wenchao Ding"
+  - "Zheng Zhu"
+  - "Zhongpu Xia"
+  - "Dalong Du"
+  - "Jianwei Niu"
+  - "Dahui Gao"
+  - "Zhiwei Yu"
+  - "Bo Lei"
+  - "Huan Yang"
+  - "Yonghua Lin"
+  - "Tiejun Huang"
+  - "Zhongyuan Wang"
+  - "Guocai Yao"
 ---
 
 # HumanCOIN：12,500 小时第一视角操作意图代理 / Human Intent in Egocentric Manipulation
+
+> 署名核对（2027-01-02）：[arXiv:2611.26434v1 作者元数据](https://arxiv.org/abs/2611.26434v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

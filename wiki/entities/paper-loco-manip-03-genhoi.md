@@ -15,7 +15,7 @@ tags:
   - nus
   - hku
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2606.12995"
 venue: "arXiv 2026"
 summary: "GenHOI（arXiv:2606.12995）用生成视频作为零样本 HOI 动作先验：从机器人观测重建 real-to-sim 首帧，用 Seedance 2.0 生成 5 s 交互视频，抽取接触关键帧/手物接触区域并做几何优化；四类物体平均成功率 76.7%，平均手-接触点误差 0.22 m。"
@@ -30,11 +30,25 @@ related:
   - ../overview/loco-manip-contact-category-03-generative-data.md
   - ../tasks/loco-manipulation.md
   - ./paper-synthetic-video-humanoid-tasks.md
+authors:
+  - "Zhihai Bi"
+  - "Qiang Zhang"
+  - "Guoyang Zhao"
+  - "Jiahang Cao"
+  - "Xueyin Luo"
+  - "Yushan Zhang"
+  - "Jinglan Xu"
+  - "Ruoyu Geng"
+  - "Yulin Li"
+  - "Andrew F. Luo"
+  - "Jun Ma"
 ---
 
 # GenHOI
 
 **GenHOI**（*Contact-Aware Humanoid-Object Interaction by Imitating Generated Videos without Task-Specific Training*）探索一条极轻量的生成式路线：不为每个任务训练新策略，也不收集真实示范，而是让机器人基于自身观测生成一段任务视频，再从视频中提取接触几何约束，优化成可跟踪的全身轨迹。
+
+> 署名核对（2027-01-02）：[arXiv:2606.12995v2 作者元数据](https://arxiv.org/abs/2606.12995v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

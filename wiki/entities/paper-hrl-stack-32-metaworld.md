@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, rl, motion-control, body-system-stack, bjut, fudan, tsinghua]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2601.17507"
 venue: "arXiv"
 summary: "MetaWorld 是一个 hierarchical world model。它把系统分成三层：semantic layer、skill transfer layer、physical layer。"
@@ -14,11 +14,19 @@ sources:
 related:
   - ../overview/humanoid-rl-motion-control-body-system-stack.md
   - ../overview/humanoid-amp-motion-prior-survey.md
+authors:
+  - "Yutong Shen"
+  - "Hangxu Liu"
+  - "Kailin Pei"
+  - "Ruizhe Xia"
+  - "Tongtong Feng"
 ---
 
 # MetaWorld
 
 **MetaWorld** 收录于 [具身智能研究室 · 42 篇 humanoid RL 运动控制长文](https://mp.weixin.qq.com/s/hz9JXtJeUPRfUGzfD-pZuA) **第 32/42** 篇，归类为 **04 视觉闭环 · 任务接口 · 世界模型**。
+
+> 署名核对（2027-01-02）：[arXiv:2601.17507v1 作者元数据](https://arxiv.org/abs/2601.17507v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

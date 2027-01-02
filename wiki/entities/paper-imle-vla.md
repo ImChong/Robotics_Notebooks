@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, imitation-learning, real-time, diffusion-policy, sfu, penn]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.10915"
 code: https://kianhk6.github.io/IMLE-VLA/
 related:
@@ -21,11 +21,23 @@ sources:
   - ../../sources/sites/imle-vla-github-io.md
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
 summary: "IROS 2026：cIMLE 单步动作头替换 π₀.₅ 的 10 步 flow matching；55 Hz / LIBERO 均值 98.0%；Franka 真机四任务全胜且 jerk 降 2.2–3.0×；代码仍待发布。"
+authors:
+  - "Kian Hosseinkhani"
+  - "Qinhe Peng"
+  - "George Shramko"
+  - "Mehran Aghabozorgi"
+  - "Jianing Qian"
+  - "Tristan Engst"
+  - "Alireza Moazeni"
+  - "Dinesh Jayaraman"
+  - "Ke Li"
 ---
 
 # IMLE-VLA（arXiv:2609.10915）
 
 **IMLE-VLA**（[IMLE-VLA: Fast Single-Step Action Generation for Vision-Language-Action Policies](https://arxiv.org/abs/2609.10915)，[项目页](https://kianhk6.github.io/IMLE-VLA/)，**IROS 2026**）由 SFU APEX Lab、UPenn 等提出：保留预训练 VLM 骨干，把 **迭代 flow-matching 动作头** 换成 **单步条件 IMLE（cIMLE）生成器**，在 **不牺牲多模态动作覆盖** 的前提下把控制频率拉回实时区间。
+
+> 署名核对（2027-01-02）：[arXiv:2609.10915v1 作者元数据](https://arxiv.org/abs/2609.10915v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

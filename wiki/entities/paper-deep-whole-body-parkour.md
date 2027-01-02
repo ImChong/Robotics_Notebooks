@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, rl, motion-control, whole-body-tracking, perceptive-locomotion, parkour, sim2real, unitree-g1, tsinghua, shanghai-pil]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2601.07701"
 venue: arXiv
 summary: "Deep Whole-body Parkour（arXiv:2601.07701）：深度感知 + 全身运动跟踪统一框架，单策略在多障碍几何上完成 vault、dive-roll 等多接触跑酷；Isaac Lab + 自定义分组 Warp 射线投射。"
@@ -26,11 +26,18 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md
   - ../../sources/papers/motion_cerebellum_64_catalog.md
 original: ../../sources/papers/deep_whole_body_parkour_arxiv_2601_07701.md
+authors:
+  - "Ziwen Zhuang"
+  - "Shaoting Zhu"
+  - "Mengjie Zhao"
+  - "Hang Zhao"
 ---
 
 # Deep Whole-body Parkour：感知式全身跑酷
 
 **Deep Whole-body Parkour**（arXiv:2601.07701）隶属 [Project Instinct](./project-instinct.md)，在 [42 篇 RL 身体系统栈](https://mp.weixin.qq.com/s/hz9JXtJeUPRfUGzfD-pZuA) 为 **#23/42**（03 感知式高动态运动），在 [AMP 专题](https://mp.weixin.qq.com/s/YZsm3855iP3TNTTt1aou7w) 为 **#18/19**（04 交互与长时程）。核心命题：**感知 locomotion** 只会用脚，**盲运动跟踪** 不会看障碍——本文把 **深度外感知** 接入 **全身参考跟踪**，让 vault、俯冲翻滚等 **多接触技能** 能按局部几何 **闭环改步态**。
+
+> 署名核对（2027-01-02）：[arXiv:2601.07701v1 作者元数据](https://arxiv.org/abs/2601.07701v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

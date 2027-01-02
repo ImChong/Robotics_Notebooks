@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, amp, motion-prior, adversarial-imitation, hsi, sim2real, unitree-g1, shanghai-ai-lab, hkust]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2510.11072"
 venue: arXiv
 summary: "PhysHSI（arXiv:2510.11072）：AMP+混合 RSI 学搬箱/坐/躺/站起，判别器含物体位姿；真机 LiDAR+相机粗细分层定位，G1 室内外自然 HSI。"
@@ -23,11 +23,27 @@ sources:
   - ../../sources/papers/humanoid_amp_survey_19_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md
 original: ../../sources/papers/physhsi_arxiv_2510_11072.md
+authors:
+  - "Huayi Wang"
+  - "Wentao Zhang"
+  - "Runyi Yu"
+  - "Tao Huang"
+  - "Junli Ren"
+  - "Feiyu Jia"
+  - "Zirui Wang"
+  - "Xiaojie Niu"
+  - "Xiao Chen"
+  - "Jiahe Chen"
+  - "Qifeng Chen"
+  - "Jingbo Wang"
+  - "Jiangmiao Pang"
 ---
 
 # PhysHSI：可部署的真实世界人形–场景交互
 
 **PhysHSI**（*Towards a Real-World Generalizable and Natural Humanoid-Scene Interaction System*，arXiv:2510.11072）收录于 [AMP 运动先验专题](https://mp.weixin.qq.com/s/YZsm3855iP3TNTTt1aou7w) **第 15/19** 篇。核心命题：把 AMP 从 **「走路更好看」** 推到 **「在真实场景里搬、坐、躺、起」**——仿真里用 **物体感知的对抗先验 + 混合 RSI** 学泛化，真机里用 **粗–细 onboard 定位** 闭环。
+
+> 署名核对（2027-01-02）：[arXiv:2510.11072v1 作者元数据](https://arxiv.org/abs/2510.11072v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, locomotion, nju]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.14432"
 summary: "EMoG（arXiv:2609.14432）：连续情绪风格码与物理步态指令解耦；统一 RL tracker；G1 真机情绪步态演示。"
 original: ../../sources/papers/emog_arxiv_2609_14432.md
@@ -13,11 +13,23 @@ sources:
 related:
   - ../overview/embodied-resources-10-papers-technology-map.md
   - ../tasks/manipulation.md
+authors:
+  - "Yi Lu"
+  - "Tianhao Jiang"
+  - "Honglong Tian"
+  - "Yumeng Zhang"
+  - "Qingrui Zhao"
+  - "Zhengtao Wang"
+  - "Xiao-Xiao Long"
+  - "Qiu Shen"
+  - "Xun Cao"
 ---
 
 # EMoG：情绪调制人形步态生成
 
 **EMoG**（[arXiv:2609.14432](https://arxiv.org/abs/2609.14432)）——连续情绪风格码与物理步态指令解耦；统一 RL tracker；G1 真机情绪步态演示。
+
+> 署名核对（2027-01-02）：[arXiv:2609.14432v2 作者元数据](https://arxiv.org/abs/2609.14432v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

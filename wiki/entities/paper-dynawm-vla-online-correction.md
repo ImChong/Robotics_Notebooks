@@ -10,7 +10,7 @@ tags:
   - moving-object
   - tsinghua
 status: complete
-updated: 2026-11-14
+updated: 2027-01-02
 arxiv: "2607.02604"
 related:
   - ../overview/wm-action-consequence-category-01-wam-action-prediction.md
@@ -28,11 +28,16 @@ sources:
   - ../../sources/papers/dynawm_arxiv_2607_02604.md
   - ../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md
 summary: "DynaWM（arXiv:2607.02604）：冻结基础 VLA，以 base action chunk + 多视角历史 + 本体为条件，Mamba-3 动作编码 + V-JEPA 2.1 + 流匹配 DiT 重生成动作；DynaGrasp-32 上八组 checkpoint 平均 +25.79pp。"
+authors:
+  - "Chongkei Chang"
+  - "Zhidong Deng"
 ---
 
 # DynaWM（Dynamic World Model for VLA Action Correction · arXiv:2607.02604）
 
 **DynaWM**（*DynaWM: A Base-VLA-Guided World Foundation Model for Moving-Object Manipulation*，[arXiv:2607.02604](https://arxiv.org/abs/2607.02604)，清华大学 THUAI）提出 **冻结基础 VLA、外挂世界基础模型** 的移动目标操纵范式：基础 VLA 从 **当前帧** 输出 action chunk，DynaWM 读取 **base chunk + 多视角观测历史 + 臂本体状态**，用流匹配 DiT **重生成运动感知轨迹**，补偿观测–执行延迟中的目标位移。
+
+> 署名核对（2027-01-02）：[arXiv:2607.02604v1 作者元数据](https://arxiv.org/abs/2607.02604v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

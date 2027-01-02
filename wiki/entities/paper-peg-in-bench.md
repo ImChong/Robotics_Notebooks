@@ -8,7 +8,7 @@ tags:
   - high-precision
   - aist
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.00906"
 related:
   - ../tasks/manipulation.md
@@ -21,11 +21,21 @@ sources:
   - ../../sources/papers/peg_in_bench_arxiv_2609_00906.md
   - ../../sources/blogs/wechat_embodied_station_7_papers_contact_manipulation_2026-09-02.md
 summary: "Peg-in-Bench（arXiv:2609.00906，AIST）：可 3D 打印模块化高精度插孔基准，支持空间/几何/任务组合泛化评测；论文声明 aistairc/peg-in-bench，截至入库日仓库 404。"
+authors:
+  - "Yosel Delgado"
+  - "José G. Buenaventura-Carreón"
+  - "Floris Erich"
+  - "Roman Mykhailyshyn"
+  - "Tomohiro Motoda"
+  - "Koshi Makihara"
+  - "Yukiyasu Domae"
 ---
 
 # Peg-in-Bench：高精度插入模块化基准
 
 **Peg-in-Bench**（*A Modular Benchmark for High-Precision Robotic Insertion*，[arXiv:2609.00906](https://arxiv.org/abs/2609.00906)）由 **日本产业技术综合研究所（AIST）** 提出：一套 **完全可 3D 打印** 的模块化组件，可组合多种 peg 几何、公差等级与底座结构，系统化评测 **高精度插入** 的泛化能力。
+
+> 署名核对（2027-01-02）：[arXiv:2609.00906v1 作者元数据](https://arxiv.org/abs/2609.00906v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

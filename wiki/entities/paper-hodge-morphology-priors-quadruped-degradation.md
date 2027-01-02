@@ -3,7 +3,7 @@ type: entity
 project_id: hodge-morphology-priors-quadruped-degradation
 tags: [paper, quadruped, reinforcement-learning, graph-neural-network, fault-tolerance, hodge, unitree-go1, mujoco-playground, princeton]
 status: complete
-updated: 2026-10-12
+updated: 2027-01-02
 original:
   - ../../sources/papers/hodge_morphology_arxiv_2610_10934.md
 arxiv: "2610.10934"
@@ -17,11 +17,18 @@ sources:
   - ../../sources/papers/hodge_morphology_arxiv_2610_10934.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "arXiv:2610.10934：把 Go1 建成 12 点/16 边/5 面的胞腔复形并用 Hodge 消息传递做 PPO actor；双执行器退化训练下 Hodge-F 的留出退化回报 22.40、生存率 0.94、速度 RMSE 0.252 全面优于 MLP/GCN，但零样本 H→D 仍输给集中式 MLP，仅 Go1 仿真，无公开代码。"
+authors:
+  - "Derek You"
+  - "Zafir Shamsi"
+  - "Keqin Wang"
+  - "Christine Allen-Blanchette"
 ---
 
 # 高阶形态先验：Go1 执行器退化下的 Hodge 消息传递策略
 
 **论文：** *Higher-Order Morphology Priors for Quadruped Reinforcement Learning Under Actuator Degradation*（[arXiv:2610.10934](https://arxiv.org/abs/2610.10934)，cs.RO/cs.LG，2026-10-07，IROS 2026 Workshop BLPC）。作者 You、Shamsi、Wang、Allen-Blanchette；周报标注为普林斯顿大学及两所中学（arXiv 页面未列机构）。
+
+> 署名核对（2027-01-02）：[arXiv:2610.10934v1 作者元数据](https://arxiv.org/abs/2610.10934v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

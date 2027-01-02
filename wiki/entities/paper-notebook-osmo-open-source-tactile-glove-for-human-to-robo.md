@@ -12,7 +12,7 @@ tags:
   - umich
   - upenn
 status: complete
-updated: 2026-11-15
+updated: 2027-01-02
 arxiv: "2512.08920"
 original: ../../sources/papers/humanoid_pnb_osmo-open-source-tactile-glove-for-human-to-robo.md
 code: https://github.com/jessicayin/osmo_tactile_glove
@@ -29,11 +29,24 @@ sources:
   - ../../sources/repos/osmo-tactile-glove.md
   - ../../sources/sites/humantouch-xsparkai.md
 summary: "OSMO（arXiv:2512.08920）：人手与机器人共用的 12-taxel 三轴磁触觉手套；140 条纯人类示范训练擦拭策略达 71.69%，硬件/固件/ROS 2/策略代码公开但仓库许可未声明。"
+authors:
+  - "Jessica Yin"
+  - "Haozhi Qi"
+  - "Youngsun Wi"
+  - "Sayantan Kundu"
+  - "Mike Lambeta"
+  - "William Yang"
+  - "Changhao Wang"
+  - "Tingfan Wu"
+  - "Jitendra Malik"
+  - "Tess Hellebrekers"
 ---
 
 # OSMO：人机共用的开源触觉手套
 
 **OSMO: Open-Source Tactile Glove for Human-to-Robot Skill Transfer**（[arXiv:2512.08920](https://arxiv.org/abs/2512.08920)，[项目页](https://www.jessicayin.com/osmo_tactile_glove/)）由 Meta FAIR、密歇根大学与宾夕法尼亚大学团队提出：让人类示范者和仿生机器人手穿戴同一传感外观与布局，直接迁移连续触觉信号。
+
+> 署名核对（2027-01-02）：[arXiv:2512.08920v1 作者元数据](https://arxiv.org/abs/2512.08920v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

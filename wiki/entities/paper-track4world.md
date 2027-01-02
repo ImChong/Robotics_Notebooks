@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, computer-vision, 3d-tracking, scene-flow, dense-tracking, feedforward, vggt, eccv-2026, hkust, tencent, dynamic-scene]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2603.02573"
 venue: "ECCV 2026"
 summary: "Track4World（HKUST×腾讯 ARC，ECCV 2026，arXiv:2603.02573）：VGGT 风格 ViT 全局场景表示 + 2D-to-3D correlation 前馈估计全像素世界系稠密 3D 轨迹；Kubric/KITTI 流与 TAPVid-3D 跟踪 SOTA 级；代码与 HF 权重已开源。"
@@ -18,11 +18,22 @@ related:
   - ../overview/hub-state-estimation.md
   - ../concepts/visual-representation-for-policy.md
   - ./paper-tapvid-mv.md
+authors:
+  - "Jiahao Lu"
+  - "Jiayi Xu"
+  - "Wenbo Hu"
+  - "Ruijie Zhu"
+  - "Chengfeng Zhao"
+  - "Sai-Kit Yeung"
+  - "Ying Shan"
+  - "Yuan Liu"
 ---
 
 # Track4World：前馈世界系全像素稠密 3D 跟踪
 
 **Track4World**（*Feedforward World-centric Dense 3D Tracking of All Pixels*，[arXiv:2603.02573](https://arxiv.org/abs/2603.02573)，[项目页](https://jiah-cloud.github.io/Track4World.github.io/)，**ECCV 2026**，**香港科技大学（HKUST）** × **腾讯 ARC Lab**）从单目视频 **一次前馈** 估计 **世界坐标系下每个像素的稠密 3D 轨迹**：在 VGGT 风格全局 3D 场景表示上，用 **2D-to-3D correlation** 同时预测任意帧对的 2D/3D 稠密流，再融合为 holistic tracking。
+
+> 署名核对（2027-01-02）：[arXiv:2603.02573v2 作者元数据](https://arxiv.org/abs/2603.02573v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

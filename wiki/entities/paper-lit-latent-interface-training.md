@@ -10,7 +10,7 @@ tags:
   - scut
   - ntu
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.12641"
 code: https://github.com/MAGICLAB-NUS/LIT
 related:
@@ -27,11 +27,18 @@ sources:
   - ../../sources/sites/lit-magiclab-nus.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
 summary: "两阶段潜接口训练：先学无图像动作先验，再以终点 SE(3) 监督的潜 token 接入视觉；LIBERO-Plus +3.87–10.70 pt；官方仓 MAGICLAB-NUS/LIT + HF 权重/数据。"
+authors:
+  - "Jianman Lin"
+  - "Shailesh Shailesh"
+  - "Zhongyi Luo"
+  - "Jiafei Duan"
 ---
 
 # LIT（arXiv:2609.12641）
 
 **LIT**（[Breaking the Vision-Action Shortcut: Latent Interface Training for Generalizable Robotics Foundation Models](https://arxiv.org/abs/2609.12641)）由 **华南理工大学 / 新加坡国立大学（MAGIC Lab）/ 南洋理工大学** Jianman Lin、Shailesh Shailesh 等提出。视觉分布偏移时策略易走捷径；LIT **不改骨干与动作专家**，只在二者之间插入 **终点 SE(3) 监督的潜接口**：Stage 1 无图像学动作先验，Stage 2 让视觉 **只能** 经潜 token 到达动作头。在 π0.5、MolmoAct2、FAST-WAM、ImageWAM 上提升 OOD 成功率。
+
+> 署名核对（2027-01-02）：[arXiv:2609.12641v2 作者元数据](https://arxiv.org/abs/2609.12641v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

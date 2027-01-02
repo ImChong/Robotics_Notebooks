@@ -3,7 +3,7 @@ type: entity
 project_id: eigendexplore
 tags: [paper, dexterous-manipulation, rl, exploration, human-prior, ppo, sim2real, stanford]
 status: complete
-updated: 2026-10-14
+updated: 2027-01-02
 arxiv: "2610.07681"
 code: https://github.com/hgupt3/eigendexplore
 project: https://eigendexplore.github.io/
@@ -28,9 +28,19 @@ sources:
   - ../../sources/repos/eigendexplore.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
+authors:
+  - "Harsh Gupta"
+  - "Tyler Ga Wei Lum"
+  - "Changhao Wang"
+  - "Chuer Pan"
+  - "C. Karen Liu"
+  - "Jeannette Bohg"
+  - "Shuran Song"
 ---
 
 # EigenDEXplore
+
+> 署名核对（2027-01-02）：[arXiv:2610.07681v3 作者元数据](https://arxiv.org/abs/2610.07681v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

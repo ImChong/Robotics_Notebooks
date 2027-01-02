@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, imitation-learning, motion-prior, unitree, tsinghua, iscas]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.15631"
 related:
   - ../methods/amp-reward.md
@@ -16,11 +16,18 @@ sources:
   - ../../sources/papers/next500-inbound-health-20261212-224.md
   - ../../sources/papers/fmp_motion_priors_arxiv_2609_15631.md
 summary: "FMP（arXiv:2609.15631，清华/中科院软所）：熵正则 OT 耦合 rollout 与专家库，在线 flow matching 学标量运动先验奖励；G1 示范重置 0.727 m/s、固定姿态 0.338 m/s；截至入库日代码未开源。"
+authors:
+  - "Yilin Zou"
+  - "Chenghua Liu"
+  - "Chenglong Wu"
+  - "Fanghua Jiang"
 ---
 
 # Flow-Matched Motion Priors：在线 OT 模仿奖励
 
 **FMP**（*Flow-Matched Motion Priors: Online Optimal-Transport Rewards for Imitation Learning*，[arXiv:2609.15631](https://arxiv.org/abs/2609.15631)）由 **清华大学** 航天工程学院蒋方华组与 **中国科学院软件研究所** 合作提出：在 **Unitree G1** 上，用 **最优传输（OT）+ flow matching** 在线学习 **标量运动先验奖励**，替代或改进 **AMP** 判别器与朴素 barycentric OT 奖励。
+
+> 署名核对（2027-01-02）：[arXiv:2609.15631v1 作者元数据](https://arxiv.org/abs/2609.15631v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

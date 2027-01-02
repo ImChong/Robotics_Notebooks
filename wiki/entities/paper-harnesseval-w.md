@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, benchmark, world-models, evaluation, agentic, harness, video-generation, open-source, mirros]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2608.16859"
 code: https://github.com/mirros-lab/harnesseval-w
 related:
@@ -25,11 +25,57 @@ sources:
   - ../../sources/repos/harnesseval-w.md
   - ../../sources/blogs/mirros_harnesseval.md
 summary: "HarnessEval-W（arXiv:2608.16859，MirroS）：把 LLM harness 接到交互式世界模型评测——按案例路由技能、子代理取证、父代理校验，产出可审计证据树；330 例 × 18 模型，Intentional 与人类 BT 排序 ρ=0.93；评测代码已开源，HF已发100例公共子集，全量330不应默认可下载。"
+authors:
+  - "Weiliang Chen"
+  - "Haowen Sun"
+  - "Jun Gao"
+  - "Jiawei Chi"
+  - "Hanyang Wang"
+  - "Qiyu Dai"
+  - "Yihao Li"
+  - "Hao Li"
+  - "Jingnan Gao"
+  - "Yi-Hsin Hung"
+  - "Xingzhuo Guo"
+  - "Shangchen Miao"
+  - "Zhiyuan Shi"
+  - "Xiang Li"
+  - "Fengrui Tian"
+  - "Weihua Du"
+  - "Ziqi Huang"
+  - "Shenyuan Gao"
+  - "Siqiao Huang"
+  - "Mingyu Liu"
+  - "Yifei Li"
+  - "Shizun Wang"
+  - "Xi Wang"
+  - "Tianqi Zhang"
+  - "Xue Luo"
+  - "Xiyin Ren"
+  - "Jinshan Ren"
+  - "Xiaoyang Shen"
+  - "Xiaobo Hu"
+  - "Zhiyang Dou"
+  - "Mingyu Ding"
+  - "Yichao Yan"
+  - "Xinchao Wang"
+  - "Yizhou Wang"
+  - "Shilong Liu"
+  - "Wenzhao Zheng"
+  - "Yueqi Duan"
+  - "Yuan Gong"
+  - "Ziwei Liu"
+  - "Ming-Yu Liu"
+  - "Jialong Wu"
+  - "Jiangran Lyu"
+  - "Fangfu Liu"
 ---
 
 # HarnessEval-W（Agentifying the Evaluation of Visual Worlds）
 
 **HarnessEval-W**（*Agentifying the Evaluation of Visual Worlds*，[arXiv:2608.16859](https://arxiv.org/abs/2608.16859)，[项目页](https://mirros-lab.github.io/HarnessEval-W)，[代码](https://github.com/mirros-lab/harnesseval-w)，[Blog](https://mirros.ai/blog/harnesseval)，2026-08）由 **镜界（MirroS）Team** 提出：把 LLM 生态的 **evaluation harness** 接到 **交互式视觉世界模型**——不套固定 rubric，而是按案例上下文路由可复用技能、把问题拆成可测子问题、让带诊断工具的子代理取证，再由父代理校验并汇总成 **可审计证据树**。发布 **330** 例、评 **18** 个代表模型；人对齐与相对 WBench 的可判别性/稳定性是其主卖点，而不是又一张美学榜。
+
+> 署名核对（2027-01-02）：[arXiv:2608.16859v2 作者元数据](https://arxiv.org/abs/2608.16859v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

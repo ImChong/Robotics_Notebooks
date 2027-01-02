@@ -10,7 +10,7 @@ tags:
   - humanoid-paper-notebooks
   - apple
 status: complete
-updated: 2026-11-15
+updated: 2027-01-02
 arxiv: "2505.11709"
 original: ../../sources/papers/humanoid_pnb_egodex.md
 code: https://github.com/apple/ml-egodex
@@ -26,11 +26,19 @@ sources:
   - ../../sources/repos/ml-egodex.md
   - ../../sources/sites/apple-ml-research-egodex.md
 summary: "EgoDex（arXiv:2505.11709）：829 小时、33.8 万段、194 类桌面操作的 Vision Pro 第一视角数据集与手轨迹预测基准；数据和样例工具公开，完整训练实现未发布。"
+authors:
+  - "Ryan Hoque"
+  - "Peide Huang"
+  - "David J. Yoon"
+  - "Mouli Sivapurapu"
+  - "Jian Zhang"
 ---
 
 # EgoDex：从大规模第一视角视频学习灵巧操作
 
 **EgoDex: Learning Dexterous Manipulation from Large-Scale Egocentric Video**（[arXiv:2505.11709](https://arxiv.org/abs/2505.11709)）由 Apple 提出，以 Apple Vision Pro 在采集时同步记录第一视角视频、头/上肢/双手三维骨架和语言标注，并建立手部轨迹预测基准。
+
+> 署名核对（2027-01-02）：[arXiv:2505.11709v3 作者元数据](https://arxiv.org/abs/2505.11709v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, character-animation, video-diffusion, in-context-learning, generative-animation, tsinghua]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 venue: arXiv 2025
 arxiv: "2606.10804"
 code: https://github.com/zai-org/SCAIL-2
@@ -20,11 +20,18 @@ sources:
   - ../../sources/sites/scail-2-project.md
   - ../../sources/repos/scail-2.md
 summary: "SCAIL-2（arXiv:2606.10804）在 latent 视频扩散上用 In-Context Mask Conditioning 与 Mode-Specific RoPE 端到端统一单/多角色动画与替换，以 MotionPair-60K 合成对与 Bias-Aware DPO 提升细粒度保真；官方已开源推理、训练与 HF 权重。"
+authors:
+  - "Wenhao Yan"
+  - "Fengjia Guo"
+  - "Zhuoyi Yang"
+  - "Jie Tang"
 ---
 
 # SCAIL-2：端到端 In-Context 受控角色动画
 
 **SCAIL-2**（*Unifying Controlled Character Animation with End-to-end In-Context Conditioning*，arXiv:2606.10804；[项目页](https://teal024.github.io/SCAIL-2/)，[代码](https://github.com/zai-org/SCAIL-2)，[权重](https://huggingface.co/zai-org/SCAIL-2)）由 **清华大学 / Z.ai（智谱）** 提出：在 **latent 视频扩散** 上构建统一 **motion transfer** 接口，用 **直接视觉 latent 拼接** 替代 skeleton / inpainting 等中间表示，并以 **In-Context Mask Conditioning**、**Mode-Specific RoPE** 与 **Bias-Aware DPO** 统一单角色动画、多角色交互与跨身份替换。
+
+> 署名核对（2027-01-02）：[arXiv:2606.10804v3 作者元数据](https://arxiv.org/abs/2606.10804v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

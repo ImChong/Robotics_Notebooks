@@ -7,7 +7,7 @@ tags:
   - manipulation
   - bit
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.15816"
 related:
   - ../methods/vla.md
@@ -21,11 +21,18 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_clap_9_papers_open_source_2026-08-31.md
   - ../../sources/sites/icr-lab-vitar.md
 summary: "ViTaR（arXiv:2608.15816，BIT）：冻结基础 VLA，视触觉有界残差调制执行；UniVTAC 61.3%（+30.6 pt）；项目页 Code Coming soon。"
+authors:
+  - "Yi Wang"
+  - "Renjun Wu"
+  - "Jinyan Liu"
+  - "Xuesong Li"
 ---
 
 # ViTaR：基础 VLA 的视触觉残差适配
 
 **ViTaR**（*ViTaR: Visuo-Tactile Residual Adaptation for Foundation VLA Manipulation*，[arXiv:2608.15816](https://arxiv.org/abs/2608.15816)，[项目页](https://icr-lab.github.io/ViTaR)）由 **北京理工大学（BIT）** 提出：冻结 **OpenVLA-OFT** 等基础 VLA，用 **Effect-Guided Modeling** 与 **Residual Action Modulation** 注入 **有界视触觉残差**，校准接触密集操作。
+
+> 署名核对（2027-01-02）：[arXiv:2608.15816v1 作者元数据](https://arxiv.org/abs/2608.15816v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

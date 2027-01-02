@@ -3,7 +3,7 @@ type: entity
 project_id: racer-residual-adaptive-wheeled-quadruped-racing
 tags: [paper, quadruped, wheel-legged, mppi, residual-dynamics, lora, sim2real, unitree-go2-w, racing, berkeley, caltech]
 status: complete
-updated: 2026-11-30
+updated: 2027-01-02
 arxiv: "2610.07409"
 related:
   - ../tasks/autonomous-car-racing.md
@@ -22,11 +22,19 @@ sources:
 original:
   - ../../sources/papers/racer_arxiv_2610_07409.md
 summary: "RACER（arXiv:2610.07409，UC Berkeley/Caltech）：Go2-W 轮足竞速的分层框架，MPPI 在独轮车名义模型上叠加学习式闭环残差预测 RL 速度跟踪器行为，LoRRA 用约 1000 万仿真转移预训练、约 400 条实机转移低秩适配；3.2 m/s 上限下 3 圈全无碰撞而 Naive 独轮车为 0；无代码。"
+authors:
+  - "Yuxiang Liu"
+  - "Marla Eisman"
+  - "Lizhi Yang"
+  - "Aaron Ames"
+  - "Francesco Borrelli"
 ---
 
 # RACER：用残差闭环模型让 MPPI 驾驭轮足高速过弯
 
 **RACER**（*Residual-Adaptive Closed-Loop Estimation for Sampling-Based Planning in Wheeled-Quadruped Racing*，[arXiv:2610.07409](https://arxiv.org/abs/2610.07409)，Yuxiang Liu、Marla Eisman、Lizhi Yang、Aaron Ames、Francesco Borrelli）由加州大学伯克利分校与加州理工学院提出：在 **Unitree Go2-W** 轮足四足上，把 MPPI 规划器、一个对“RL 速度跟踪器闭环行为”的学习式残差模型，以及低秩的少样本实机适配（**LoRRA**）串成分层竞速系统。
+
+> 署名核对（2027-01-02）：[arXiv:2610.07409v1 作者元数据](https://arxiv.org/abs/2610.07409v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

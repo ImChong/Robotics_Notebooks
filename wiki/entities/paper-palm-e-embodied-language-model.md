@@ -2,7 +2,7 @@
 type: entity
 tags: ["paper", "vla", "multimodal", "foundation-model", "google", "hmi-papers"]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2303.03378"
 venue: "HMI curated · 2023"
 summary: "PaLM-E（HMI P053）：把连续相机与机器人状态投影成与文本相同的嵌入序列，使视觉、状态与语言共享自回归推理上下文（输出仍主要在语言层）。"
@@ -16,11 +16,36 @@ sources:
   - ../../sources/papers/hmi_p053_palm-e-embodied-language-model.md
   - ../../sources/repos/humanoid-motion-intelligence.md
 original: ../../sources/papers/hmi_p053_palm-e-embodied-language-model.md
+authors:
+  - "Danny Driess"
+  - "Fei Xia"
+  - "Mehdi S. M. Sajjadi"
+  - "Corey Lynch"
+  - "Aakanksha Chowdhery"
+  - "Brian Ichter"
+  - "Ayzaan Wahid"
+  - "Jonathan Tompson"
+  - "Quan Vuong"
+  - "Tianhe Yu"
+  - "Wenlong Huang"
+  - "Yevgen Chebotar"
+  - "Pierre Sermanet"
+  - "Daniel Duckworth"
+  - "Sergey Levine"
+  - "Vincent Vanhoucke"
+  - "Karol Hausman"
+  - "Marc Toussaint"
+  - "Klaus Greff"
+  - "Andy Zeng"
+  - "Igor Mordatch"
+  - "Pete Florence"
 ---
 
 # PaLM-E（HMI P053）
 
 **PaLM-E**（*PaLM-E: An Embodied Multimodal Language Model*，2023，[arXiv:2303.03378](https://arxiv.org/abs/2303.03378)）收录于具身智能研究室 [论文与项目总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md) **P053**，主分类为 **世界模型、VLA与Agent**。本页为本库独立详情节点（编译自策展解读与公开元数据，非原文镜像）。
+
+> 署名核对（2027-01-02）：[arXiv:2303.03378v1 作者元数据](https://arxiv.org/abs/2303.03378v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

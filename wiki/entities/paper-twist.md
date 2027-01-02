@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, humanoid, rl, motion-control, body-system-stack, bfm, behavior-foundation-model, teleoperation, sfu, stanford]
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2505.02833"
 venue: "2025 · CoRL"
 code: https://github.com/YanjieZe/TWIST
@@ -30,11 +30,21 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
   - ../../sources/papers/motion_cerebellum_64_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
+authors:
+  - "Yanjie Ze"
+  - "Zixuan Chen"
+  - "João Pedro Araújo"
+  - "Zi-ang Cao"
+  - "Xue Bin Peng"
+  - "Jiajun Wu"
+  - "C. Karen Liu"
 ---
 
 # TWIST
 
 **TWIST**（*Teleoperated Whole-Body Imitation System*，arXiv:2505.02833，CoRL 2025）是全身人形遥操作与模仿学习系统。
+
+> 署名核对（2027-01-02）：[arXiv:2505.02833v1 作者元数据](https://arxiv.org/abs/2505.02833v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

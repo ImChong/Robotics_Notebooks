@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-survey, humanoid, zgca, buaa, deepcybo, tju]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2606.08495"
 summary: "ego 观察 + 文本 → SMPL 全身动作 → 人形控制器。"
 original: ../../sources/papers/loco_manip_survey_02_egoprimo.md
@@ -13,11 +13,20 @@ sources:
 related:
   - ../overview/loco-manip-8-papers-technology-map.md
   - ../overview/loco-manip-category-01-egocentric-data.md
+authors:
+  - "Haoyang Ge"
+  - "Peng Ren"
+  - "Yukun Shi"
+  - "Cong Huang"
+  - "Kun Li"
+  - "Kai Chen"
 ---
 
 # EgoPriMo
 
 **EgoPriMo** 收录于 [具身智能研究室 · Loco-Manip 8 篇周报](https://mp.weixin.qq.com/s/Ez87ljBYmCyIpLKjMjEyaQ) **第 02/8** 篇，归类为 **01 第一视角数据**。
+
+> 署名核对（2027-01-02）：[arXiv:2606.08495v2 作者元数据](https://arxiv.org/abs/2606.08495v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

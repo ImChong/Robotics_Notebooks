@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vla, world-action-model, video-generation, flow-matching, libero, robotwin, bimanual, fudan, shanghai-innovation-institute, imperial-college, surrey]
 status: complete
-updated: 2026-10-12
+updated: 2027-01-02
 arxiv: "2610.13117"
 project_id: fdm-forward-dynamics-models
 project: https://logosroboticsgroup.github.io/FDM/
@@ -26,11 +26,23 @@ sources:
 summary: "FDM（arXiv:2610.13117，复旦/上海创智/帝国理工/萨里）：让生成专家读取动作专家的隐状态预测未来、动作支路读不到未来，训练时用真实未来监督策略、部署时跳过未来生成；VLM(π0.5)与VGM(Wan2.2-5B)两版，LIBERO 99.4% / 98.1%，ARX-X5 真机 5 任务 96% / 83%；代码已开源，无权重。"
 original:
   - ../../sources/papers/last500-20261212-rank-276.md
+authors:
+  - "Zipei Ma"
+  - "Junzhe Jiang"
+  - "Jiahui Zhang"
+  - "Juntong Zhang"
+  - "Chun Gu"
+  - "Bozhou Zhang"
+  - "Jiankang Deng"
+  - "Xiatian Zhu"
+  - "Li Zhang"
 ---
 
 # FDM：动作到未来的前向动力学策略
 
 **FDM**（*Forward Dynamics Models*；[arXiv:2610.13117](https://arxiv.org/abs/2610.13117)，[项目页](https://logosroboticsgroup.github.io/FDM/)，[代码](https://github.com/LogosRoboticsGroup/FDM)）由复旦大学、上海创智学院、帝国理工学院与萨里大学（通讯 Li Zhang）提出：把“未来预测”接在动作特征之后，用未来真值监督动作表征，但让动作预测读不到未来 token，因而**部署时不必生成未来**。
+
+> 署名核对（2027-01-02）：[arXiv:2610.13117v1 作者元数据](https://arxiv.org/abs/2610.13117v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

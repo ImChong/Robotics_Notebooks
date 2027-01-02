@@ -10,7 +10,7 @@ tags:
   - dexterous-manipulation
   - beingbeyond
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2601.12993"
 project: https://research.beingbeyond.com/being-h05
 code: https://github.com/BeingBeyond/Being-H
@@ -35,11 +35,26 @@ sources:
   - ../../sources/papers/being-h05_arxiv_2601_12993.md
   - ../../sources/sites/research-beingbeyond-com.md
 summary: "Being-H0.5（arXiv:2601.12993，BeingBeyond）：把人类第一视角手部动作与 30 种机器人本体映射到统一状态-动作空间，用约 35K 小时（16K 人类视频 + 14K 机器人 + 5K 等效小时视觉语言）预训练 MoT 结构 VLA，配 MoF、MPG、UAC；LIBERO 98.9%、RoboCasa 53.9%，五个真机本体上优于 π0.5（作者自报，真机样本量小）。"
+authors:
+  - "Hao Luo"
+  - "Ye Wang"
+  - "Wanpeng Zhang"
+  - "Sipeng Zheng"
+  - "Ziheng Xi"
+  - "Chaoyi Xu"
+  - "Haiweng Xu"
+  - "Haoqi Yuan"
+  - "Chi Zhang"
+  - "Yiqing Wang"
+  - "Yicheng Feng"
+  - "Zongqing Lu"
 ---
 
 # Being-H0.5（arXiv:2601.12993）
 
 **Being-H0.5**（*Being-H0.5: Scaling Human-Centric Robot Learning for Cross-Embodiment Generalization*，BeingBeyond Team，[arXiv:2601.12993](https://arxiv.org/abs/2601.12993)，[项目页](https://research.beingbeyond.com/being-h05)）是 [Being-H0](./paper-notebook-being-h0-vision-language-action-pretraining-from.md) 的扩展版。本页依据 arXiv v1 全文，章节号指论文章节；「作者自述」与「本页判断」分开标注。
+
+> 署名核对（2027-01-02）：[arXiv:2601.12993v1 作者元数据](https://arxiv.org/abs/2601.12993v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

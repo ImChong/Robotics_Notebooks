@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2410.03441"
 venue: "2024 · ICLR"
 code: https://github.com/GuyTevet/CLoSD
@@ -16,11 +16,22 @@ sources:
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
 original: ../../sources/papers/bfm_awesome_closd_arxiv_2410_03441.md
+authors:
+  - "Guy Tevet"
+  - "Sigal Raab"
+  - "Setareh Cohan"
+  - "Daniele Reda"
+  - "Zhengyi Luo"
+  - "Xue Bin Peng"
+  - "Amit H. Bermano"
+  - "Michiel van de Panne"
 ---
 
 # CloSD
 
 **CloSD** 收录于 [awesome-bfm-papers](https://github.com/friedrichyuan/awesome-bfm-papers) **第 39/41** 篇，归类为 **05 Hierarchical control**（2024 · ICLR）。
+
+> 署名核对（2027-01-02）：[arXiv:2410.03441v1 作者元数据](https://arxiv.org/abs/2410.03441v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

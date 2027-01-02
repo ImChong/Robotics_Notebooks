@@ -12,7 +12,7 @@ tags:
   - microsoft
   - tudelft
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 original: ../../sources/papers/reviv4d_arxiv_2607_17790.md
 arxiv: "2607.17790"
 venue: "ECCV 2026"
@@ -29,11 +29,20 @@ sources:
   - ../../sources/sites/reviv4d.md
   - ../../sources/repos/reviv4d.md
 summary: "ReViV（ECCV 2026，arXiv:2607.17790，ETH/TU Delft/Microsoft）：单目 egocentric RGB 统一 feed-forward 重建全身/双手/注视/深度/相机；MGET 在 7B unique tokens 上学习联合分布，ADT 全身 PA-MPJPE 88.6、0.7 s/clip；代码 Apache 2.0 已开源，权重限非商用。"
+authors:
+  - "Xiaozhong Lyu"
+  - "Gen Li"
+  - "Zhiyin Qian"
+  - "Xucong Zhang"
+  - "Marc Pollefeys"
+  - "Siyu Tang"
 ---
 
 # ReViV
 
 **ReViV**（*Reconstructing the Viewer and the View in 4D from Monocular Egocentric Video*，[ECCV 2026](https://arxiv.org/abs/2607.17790)）提出首个 **单目 egocentric RGB → 统一 4D 重建** 框架：同时估计 wearer 的 **全身、双手、注视** 与场景的 **深度、相机轨迹**，并在共享 metric 坐标系中对齐 viewer 与 view。
+
+> 署名核对（2027-01-02）：[arXiv:2607.17790v3 作者元数据](https://arxiv.org/abs/2607.17790v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

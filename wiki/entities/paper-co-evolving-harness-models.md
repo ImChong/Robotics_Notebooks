@@ -3,7 +3,7 @@ type: entity
 project_id: co-evolving-harness-models
 tags: [paper, llm-agent, harness, fine-tuning, on-policy, imitation-learning, enterprise-agent, arxiv, salesforce]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.09134"
 related:
   - ../overview/waytoagi-top-ai-papers-2026-09-07-09-13-technology-map.md
@@ -18,11 +18,25 @@ sources:
   - ../../sources/papers/co_evolving_harness_models_arxiv_2609_09134.md
   - ../../sources/blogs/waytoagi_feishu_top_ai_papers_2026-09-07-09-13.md
 summary: "arXiv:2609.09134（Salesforce AI）：演化后 harness 下用专家完整轨迹模仿微调弱模型，七项企业任务全部下降（平均 78.0 到 63.1）；改为专家只重写弱模型自身失败的那一轮，平均升到 79.7；无代码。"
+authors:
+  - "Zhou Yu"
+  - "Bin Bi"
+  - "Shiva Kumar Pentyala"
+  - "Shubham Mehrotra"
+  - "Sougata Chaudhuri"
+  - "Shilpa Bhagavath"
+  - "Zeyuan Chen"
+  - "Ran Xu"
+  - "Phil Mui"
+  - "James Zhu"
+  - "Sitaram Asur"
 ---
 
 # Co-Evolving Harnesses and Models：在策略纠正
 
 **Co-Evolving Harnesses and Models**（论文 *Co-Evolving Harnesses and Models: On-Policy Correction Helps Weaker Models Catch Up Where Imitation Fails*，[arXiv:2609.09134](https://arxiv.org/abs/2609.09134)）来自 Salesforce AI：先自动演化模型外围的 harness，再微调较弱模型；发现模仿专家完整轨迹反而有害，改用“只纠正自己失败的那一轮”。
+
+> 署名核对（2027-01-02）：[arXiv:2609.09134v2 作者元数据](https://arxiv.org/abs/2609.09134v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, motion-tracking, reinforcement-learning, unitree-g1, sim2real, teleai, sjtu, omoe, icra-2026]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2509.16638"
 venue: "ICRA 2026"
 related:
@@ -25,11 +25,21 @@ summary: "KungfuBot2 / VMS（TeleAI/SJTU，ICRA 2026）以混合局部-全局跟
 original:
   - ../../sources/papers/kungfubot2_vms_icra2026.md
   - ../../sources/repos/pbhc.md
+authors:
+  - "Jinrui Han"
+  - "Weiji Xie"
+  - "Jiakun Zheng"
+  - "Jiyuan Shi"
+  - "Weinan Zhang"
+  - "Ting Xiao"
+  - "Chenjia Bai"
 ---
 
 # KungfuBot 2（VMS — Versatile Motion Skills）
 
 **KungfuBot 2**（*Learning Versatile Motion Skills for Humanoid Whole-Body Control*，ICRA 2026，arXiv:[2509.16638](https://arxiv.org/abs/2509.16638)，[项目页](https://kungfubot2-humanoid.github.io/)，实现见 [PBHC](https://github.com/TeleHuman/PBHC) general motion tracking）由 **TeleAI**、**SJTU**、**ECUST** 提出 **VMS** 统一全身控制器：在 **单一策略** 内学习多样动态行为，并在 **分钟级长序列** 上保持准确模仿与稳定。
+
+> 署名核对（2027-01-02）：[arXiv:2509.16638v1 作者元数据](https://arxiv.org/abs/2509.16638v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

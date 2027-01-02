@@ -9,7 +9,7 @@ tags:
   - tsinghua
   - li-auto
 status: complete
-updated: 2026-09-20
+updated: 2027-01-02
 venue: "CoRL 2025"
 arxiv: "2402.12289"
 related:
@@ -26,6 +26,17 @@ sources:
   - ../../sources/sites/drivevlm-mars-lab.md
 summary: "DriveVLM（arXiv:2402.12289，CoRL 2025）：用 VLM 做场景描述→分析→层次化规划的类人 Chain-of-Thought，并以 Dual 架构把低频深度思考与高频控制结合。 开源：部分开放（项目页）。"
 original: ../../sources/papers/e2e_ad_drivevlm.md
+authors:
+  - "Xiaoyu Tian"
+  - "Junru Gu"
+  - "Bailin Li"
+  - "Yicheng Liu"
+  - "Yang Wang"
+  - "Zhiyong Zhao"
+  - "Kun Zhan"
+  - "Peng Jia"
+  - "Xianpeng Lang"
+  - "Hang Zhao"
 ---
 
 # DriveVLM（DriveVLM: The Convergence of Autonomous Driving and Large Vision-Language Models · arXiv:2402.12289）
@@ -33,6 +44,8 @@ original: ../../sources/papers/e2e_ad_drivevlm.md
 **DriveVLM**（*DriveVLM: The Convergence of Autonomous Driving and Large Vision-Language Models*，[2402.12289](https://arxiv.org/abs/2402.12289)，CoRL 2025）由 **清华大学 MARS Lab（Tsinghua）；理想汽车（Li Auto）** 提出，收录于深蓝AI《端到端自动驾驶：十大前沿算法盘点》**VLM 链式思考** 线索代表作。
 
 
+
+> 署名核对（2027-01-02）：[arXiv:2402.12289v5 作者元数据](https://arxiv.org/abs/2402.12289v5)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

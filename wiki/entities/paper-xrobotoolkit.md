@@ -16,7 +16,7 @@ tags:
 status: complete
 original:
   - ../../sources/papers/xrobotoolkit_arxiv_2508_00097.md
-updated: 2026-11-22
+updated: 2027-01-02
 project_id: xrobotoolkit
 arxiv: "2508.00097"
 venue: "SII 2026 (Best Paper)"
@@ -37,9 +37,16 @@ sources:
   - ../../sources/papers/xrobotoolkit_arxiv_2508_00097.md
   - ../../sources/sites/xr-robotics-github-io.md
   - ../../sources/repos/xrobotoolkit.md
+authors:
+  - "Zhigen Zhao"
+  - "Liuchuan Yu"
+  - "Ke Jing"
+  - "Ning Yang"
 ---
 
 # XRoboToolkit
+
+> 署名核对（2027-01-02）：[arXiv:2508.00097v2 作者元数据](https://arxiv.org/abs/2508.00097v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

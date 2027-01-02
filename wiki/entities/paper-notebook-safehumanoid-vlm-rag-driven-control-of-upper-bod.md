@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, manipulation, safety, impedance-control, vlm, rag, hri, unitree]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2511.23300"
 summary: "SafeHumanoid 把「怎么调阻抗」这个低层控制问题，交给一个第一视角 VLM + RAG 检索库来回答：头部相机画面 → VLM 抽成结构化场景语义（任务、物体易碎性、是否有人、障碍等）→ 在 16 条经安全标准验证的模板库里做最近邻检索 → 取回每关节的刚度 Kp / 阻尼 Kd / 速度，下发给 50 Hz 的板载阻抗控制器。一旦画面里出现人手，机器人自动降刚度、升阻尼、减速，在不丢任务的前提下提升人机协作安全性。"
 original: ../../sources/papers/humanoid_pnb_safehumanoid.md
@@ -16,11 +16,23 @@ related:
   - ../concepts/retrieval-augmented-generation.md
   - ./paper-notebook-humanoidvlm-vision-language-guided-impedance-con.md
   - ../concepts/llm-robotics-control-interfaces.md
+authors:
+  - "Yara Mahmoud"
+  - "Jeffrin Sam"
+  - "Nguyen Khang"
+  - "Marcelino Fernando"
+  - "Issatay Tokmurziyev"
+  - "Miguel Altamirano Cabrera"
+  - "Muhammad Haris Khan"
+  - "Artem Lykov"
+  - "Dzmitry Tsetserukou"
 ---
 
 # SafeHumanoid
 
 **SafeHumanoid: VLM-RAG-driven Control of Upper Body Impedance for Humanoid Robot** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：06_Manipulation），深读笔记已完成。本页编译自深读笔记与 arXiv 论文正文（实验数字、开源状态于 2026-09-28 核对），细节以论文 PDF 为准。
+
+> 署名核对（2027-01-02）：[arXiv:2511.23300v1 作者元数据](https://arxiv.org/abs/2511.23300v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

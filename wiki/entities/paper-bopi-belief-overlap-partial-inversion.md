@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, flow-matching, online-estimation, replanning, cart-pushing, mjlab, northwestern, multiply-labs]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.13087"
 project_id: bopi
 project: https://bopi-loco.github.io/
@@ -22,11 +22,19 @@ sources:
   - ../../sources/papers/bopi_arxiv_2610_13087.md
   - ../../sources/sites/bopi.md
 summary: "BOPI（arXiv:2610.13087，Northwestern/Multiply Labs）：人形推未知推车时，用新旧高斯信念的重叠度 ρ 决定对流匹配计划做多深的部分反演（d=1-ρ）；18 个仿真目标位置误差 0.179 m 对固定深度 RDM 的 0.267 m，真机推车位置误差 5.78 cm 对 8.59 cm；代码待发布。"
+authors:
+  - "Chen Yu"
+  - "Sudarshan S Harithas"
+  - "Juan Borbon"
+  - "Dingqi Zhang"
+  - "Jiuguang Wang"
 ---
 
 # BOPI：按新旧信念的一致程度修订人形推车计划
 
 **BOPI**（*Belief-Overlap Partial Inversion*；论文 *Belief-Overlap Partial Inversion: Object-Centric Flow Replanning for Humanoid Loco-Manipulation*，[arXiv:2610.13087](https://arxiv.org/abs/2610.13087)，[项目页](https://bopi-loco.github.io/)）由 **西北大学（Northwestern）与 Multiply Labs** 提出：人形机器人推一辆质量与后轮脚轮刚度未知的推车，一边在线估计物性、一边用流匹配规划物体轨迹、一边用全身控制器执行；信念更新时不整体重规划，而是按新旧信念重叠度决定把旧计划沿流反演多深再重建。
+
+> 署名核对（2027-01-02）：[arXiv:2610.13087v1 作者元数据](https://arxiv.org/abs/2610.13087v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

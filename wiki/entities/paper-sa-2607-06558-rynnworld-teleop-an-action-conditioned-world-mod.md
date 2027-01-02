@@ -9,7 +9,7 @@ tags:
 - alibaba
 - damo-academy
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: '2607.06558'
 venue: arXiv 2026
 project: https://alibaba-damo-academy.github.io/RynnWorld-Teleop.github.io/
@@ -34,11 +34,23 @@ original: ../../sources/papers/sun_awesome_wm_2607_06558_rynnworld-teleop-an-act
 institutions:
 - alibaba
 project_id: rynnworld-teleop
+authors:
+  - "Haoyu Zhao"
+  - "Xingyue Zhao"
+  - "Hangyu Li"
+  - "Biao Gong"
+  - "Kehan Li"
+  - "Siteng Huang"
+  - "Xin Li"
+  - "Deli Zhao"
+  - "Zhongyu Li"
 ---
 
 # RynnWorld-Teleop: An Action-Conditioned World Model for Digital Teleoperation
 
 **RynnWorld-Teleop** 是香港中文大学、阿里巴巴达摩院与湖畔实验室联合推出的面向**数字遥操作（Digital Teleoperation）**的动作条件视频世界模型（arXiv:2607.06558v3，Apache-2.0 完整开源），将操作者实时手部姿态信号转化为虚拟机器人视角交互视频与配对动作轨迹，替代昂贵的真机遥操作硬件占用。
+
+> 署名核对（2027-01-02）：[arXiv:2607.06558v3 作者元数据](https://arxiv.org/abs/2607.06558v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

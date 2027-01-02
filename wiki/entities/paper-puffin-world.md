@@ -11,7 +11,7 @@ tags:
   - bjtu
   - ace-robotics
 status: complete
-updated: 2026-09-29
+updated: 2027-01-02
 arxiv: "2609.04196"
 code: https://github.com/KangLiao929/Puffin/tree/main/Puffin-World
 related:
@@ -30,11 +30,24 @@ sources:
 summary: "Puffin-World（arXiv:2609.04196，NTU×Michigan×BJTU 等）：用 physics/geometry/appearance 三类原生 3D 世界状态统一 LLM 理解与扩散生成；Omni-Camera 9 通道条件 + 物理传播；Puffin-16M 规模化；代码/权重/数据已开源。"
 original:
   - ../../sources/papers/next500-20261212-rank-326.md
+authors:
+  - "Kang Liao"
+  - "Yihang Luo"
+  - "Xiao-Ming Wu"
+  - "Linyi Jin"
+  - "Size Wu"
+  - "Chunyu Lin"
+  - "Yao Zhao"
+  - "Fei Wang"
+  - "Wei Li"
+  - "Chen Change Loy"
 ---
 
 # Puffin-World（原生 3D 世界状态统一多模态世界模型 · arXiv:2609.04196）
 
 **Puffin-World**（*Scaling a Unified Multimodal Model with Native 3D World States*，[arXiv:2609.04196](https://arxiv.org/abs/2609.04196)，Kang Liao 等 · **南洋理工大学 S-Lab** / **密歇根大学** / **北京交通大学** / **ACE Robotics**；[项目页](https://kangliao929.github.io/projects/puffin-world/)，[GitHub `Puffin-World/`](https://github.com/KangLiao929/Puffin/tree/main/Puffin-World)，[HF 权重](https://huggingface.co/ACERobotics/Puffin-World)，[Puffin-16M](https://huggingface.co/datasets/KangLiao/Puffin-16M)）把世界表示从「RGB 帧序列」扩展为三类 **原生 3D 世界状态**，在 **同一框架** 内完成相机到世界理解、自由视点仿真、图文到 3D 世界生成与重建，**不依赖** 任务专用外部感知/重建模块。
+
+> 署名核对（2027-01-02）：[arXiv:2609.04196v1 作者元数据](https://arxiv.org/abs/2609.04196v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

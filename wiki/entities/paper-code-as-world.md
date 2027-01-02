@@ -10,7 +10,7 @@ tags:
   - mirros
   - open-source
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2608.27549"
 venue: "Preprint, 2026"
 code: https://github.com/MirroS-Lab/Code-as-World
@@ -29,11 +29,31 @@ sources:
 original:
   - ../../sources/papers/code_as_world_arxiv_2608_27549.md
 summary: "Code-as-World（arXiv:2608.27549，MirroS）：可执行代码表示物理世界 + agentic propose–execute–render–verify 发现环；Code-as-World-VL 4B/9B 文内报告 QuantiPhy 最高分；GitHub 推理/eval 已开源。"
+authors:
+  - "Hanyang Wang"
+  - "Yimo Cai"
+  - "Weiliang Chen"
+  - "Jiawei Chi"
+  - "Haowen Sun"
+  - "Qiyu Dai"
+  - "Yi-Hsin Hung"
+  - "Xingzhuo Guo"
+  - "Jinshan Ren"
+  - "Runmao Yao"
+  - "Ziwei Liu"
+  - "Mingsheng Long"
+  - "Yueqi Duan"
+  - "Jun Gao"
+  - "Jiangran Lyu"
+  - "Fangfu Liu"
+  - "Jialong Wu"
 ---
 
 # Code-as-World（Executable World Representations for Physical Reasoning）
 
 **Code-as-World**（*Code as Worlds: Agentic Discovery of Executable World Representations for Physical Reasoning*，[arXiv:2608.27549](https://arxiv.org/abs/2608.27549)，[项目页](https://mirros-lab.github.io/code-as-world/)，[GitHub](https://github.com/MirroS-Lab/Code-as-World)）由 **MirroS Lab** 提出：用 **可执行代码** 作为物理世界的 compact 本体——实体、状态、动力学、相机与渲染均可 **组合、执行、干预**；并通过 **agentic abductive discovery loop** 从自然语言或视频 **提出–执行–渲染–验证–迭代** 可执行世界假设。verified executable worlds 提供 **scalable 定量物理监督**，训练 **Code-as-World-VL**，文内报告其在 **QuantiPhy** 上取得发表时最高分并超越 leading proprietary models。
+
+> 署名核对（2027-01-02）：[arXiv:2608.27549v2 作者元数据](https://arxiv.org/abs/2608.27549v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

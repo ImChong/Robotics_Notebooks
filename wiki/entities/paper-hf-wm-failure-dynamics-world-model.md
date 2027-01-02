@@ -16,7 +16,7 @@ tags:
   - zhongguancun-academy
   - ningbo-eastern
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2610.13522"
 project: "https://peiyantu.github.io/HF-WM/"
 summary: "HF-WM（arXiv:2610.13522，浙大/中科院自动化所等）：微调 Cosmos 3 Nano 的动作条件世界模型，用 5 万级机器人 + 8 万级人类视频数据、相机运动补偿的稳定点流辅助分支，再以扰动动作 + GRPO 学失败动力学；FVD 14.449，RoboArena 6 策略成功率相关 r≈0.983；无公开代码。"
@@ -33,11 +33,19 @@ related:
   - ./cosmos-3.md
   - ../methods/grpo.md
   - ./paper-pi05-open-world-vla.md
+authors:
+  - "Peiyan Tu"
+  - "Cong Wang"
+  - "Hanxin Zhu"
+  - "Xin Jin"
+  - "Zhibo Chen"
 ---
 
 # HF-WM：向人类交互学习并建模失败动力学的世界模型
 
 **HF-WM**（论文 *Beyond Successful Robot Demonstrations: Learning from Human Interactions and Modeling Failure Dynamics*，[arXiv:2610.13522](https://arxiv.org/abs/2610.13522)，[项目页](https://peiyantu.github.io/HF-WM/)）由 Zhejiang University、Beijing Zhongguancun Academy、USTC、Eastern Institute of Technology 与中科院自动化所的 Tu、Wang、Zhu、Jin、Chen 提出。它是一个动作条件视频世界模型，目标是两件事：吸收人类第一视角视频，以及学会“动作做错会怎样”。
+
+> 署名核对（2027-01-02）：[arXiv:2610.13522v1 作者元数据](https://arxiv.org/abs/2610.13522v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

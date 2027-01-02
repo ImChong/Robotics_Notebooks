@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, world-action-model, distillation, edge-deployment, libero, cosmos-policy, flow-matching, manipulation, ml-collective]
 status: complete
-updated: 2026-10-12
+updated: 2027-01-02
 arxiv: "2610.13740"
 project_id: smolwam
 project: https://smolwam.vercel.app/
@@ -26,11 +26,18 @@ sources:
 summary: "SmolWAM（arXiv:2610.13740，ML Collective）：保留 Cosmos Policy 预训练主干，单帧编码、缓存文本、保边界剪到 12/28 块并一步流读出，0.88B 参数、57 ms、LIBERO 95.5%（教师 98.2%）；仅仿真无真机，长时域受剪枝影响更大；代码与权重已开源。"
 original:
   - ../../sources/papers/last500-20261212-rank-606.md
+authors:
+  - "Timi Owolabi"
+  - "Hikmah Olawore"
+  - "Frances Adelakun"
+  - "Ayotomiwa Oyewumi"
 ---
 
 # SmolWAM：把世界-动作模型压到边缘设备
 
 **SmolWAM**（*A Latent World-Action Model for Robotic Manipulation on Edge Devices*，[arXiv:2610.13740](https://arxiv.org/abs/2610.13740)，[项目页](https://smolwam.vercel.app/)，[代码](https://github.com/iitimii/SmolWAM)）由 **ML Collective**（Timi Owolabi 等）提出：以 NVIDIA 的 Cosmos Policy（1.96B）为教师，保留其预训练主干并重建推理接口，得到 0.88B 的学生模型，一次前向同时给出 16 步动作块与未来潜变量。
+
+> 署名核对（2027-01-02）：[arXiv:2610.13740v2 作者元数据](https://arxiv.org/abs/2610.13740v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

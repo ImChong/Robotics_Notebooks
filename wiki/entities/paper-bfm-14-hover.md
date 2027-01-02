@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, nvidia]
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2410.21229"
 venue: "2025 · ICRA"
 code: https://github.com/NVlabs/HOVER/
@@ -19,11 +19,26 @@ sources:
   - ../../sources/papers/bfm_awesome_hover_arxiv_2410_21229.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+authors:
+  - "Tairan He"
+  - "Wenli Xiao"
+  - "Toru Lin"
+  - "Zhengyi Luo"
+  - "Zhenjia Xu"
+  - "Zhenyu Jiang"
+  - "Jan Kautz"
+  - "Changliu Liu"
+  - "Guanya Shi"
+  - "Xiaolong Wang"
+  - "Linxi Fan"
+  - "Yuke Zhu"
 ---
 
 # HOVER
 
 **HOVER** 收录于 [awesome-bfm-papers](https://github.com/friedrichyuan/awesome-bfm-papers) **第 14/41** 篇，归类为 **02 Goal-conditioned 学习**（2025 · ICRA）。
+
+> 署名核对（2027-01-02）：[arXiv:2410.21229v2 作者元数据](https://arxiv.org/abs/2410.21229v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

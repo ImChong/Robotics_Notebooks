@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, whole-body, reinforcement-learning, elevation-map, mixture-of-experts, perception, unitree-g1, isaac-lab, teleoperation]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2601.17440"
 summary: "PILOT（arXiv:2601.17440，上海交大）用单阶段 PPO 统一 LiDAR 高程图感知行走与大工作空间全身操作：跨模态编码器 + 4 专家 MoE + 上肢残差；G1 真机非结构化楼梯/高台 loco-manipulation 遥操作与分层 RL。"
 original: ../../sources/papers/pilot_arxiv_2601_17440.md
@@ -20,11 +20,20 @@ related:
   - ./paper-explicit-stair-geometry-humanoid-locomotion.md
   - ./paper-viral-humanoid-visual-sim2real.md
   - ./paper-behavior-foundation-model-humanoid.md
+authors:
+  - "Xinru Cui"
+  - "Linxi Feng"
+  - "Yixuan Zhou"
+  - "Haoqi Han"
+  - "Zhe Liu"
+  - "Hesheng Wang"
 ---
 
 # PILOT：非结构化场景感知统一 loco-manipulation 低层控制器
 
 **PILOT**（*A Perceptive Integrated Low-level Controller for Loco-manipulation over Unstructured Scenes*，上海交通大学等，arXiv:2601.17440）提出 **单阶段强化学习** 低层控制器：在 **同一策略** 内同时完成 **带地形前瞻的行走** 与 **29 DoF 全身操作跟踪**，面向楼梯、坡面、高台与崎岖地面上的 **边走边动手**；在 **Unitree G1** 上通过 **LiDAR 机器人系高程图**、**VR 遥操作** 与 **分层 RL 自主任务** 验证。
+
+> 署名核对（2027-01-02）：[arXiv:2601.17440v1 作者元数据](https://arxiv.org/abs/2601.17440v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

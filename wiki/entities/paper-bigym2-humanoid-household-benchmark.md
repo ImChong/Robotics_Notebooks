@@ -3,7 +3,7 @@ type: entity
 project_id: bigym2-humanoid-household-benchmark
 tags: [paper, benchmark, humanoid, manipulation, bimanual-manipulation, imitation-learning, vla, demo-driven-rl, coding-agent, unitree-g1, mujoco, imperial-college, open-source]
 status: complete
-updated: 2026-11-11
+updated: 2027-01-02
 arxiv: "2610.07594"
 code: https://github.com/swirl-uk/BiGym2
 project: https://bigym2.github.io/
@@ -28,9 +28,17 @@ sources:
   - ../../sources/repos/bigym2.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
+authors:
+  - "Zexi Zhang"
+  - "Zecheng Zhu"
+  - "Zidong Chen"
+  - "Zulkhuu Tuya"
+  - "Stephen James"
 ---
 
 # BiGym 2.0：学习策略与编程智能体的人形家庭操作基准（Benchmarking Learned and Agent-Developed Policies for Humanoid Household Manipulation）
+
+> 署名核对（2027-01-02）：[arXiv:2610.07594v3 作者元数据](https://arxiv.org/abs/2610.07594v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

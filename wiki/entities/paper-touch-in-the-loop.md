@@ -3,7 +3,7 @@ type: entity
 project_id: touch-in-the-loop
 tags: [paper, robot-learning, buaa, nus, fudan]
 status: complete
-updated: 2026-12-30
+updated: 2027-01-02
 arxiv: "2612.13532"
 project: https://bl9cksheep.github.io/touch-in-the-loop/
 code: https://github.com/bl9cksheep/touch-in-the-loop-code
@@ -18,9 +18,23 @@ related:
   - ../methods/tactile-impedance-control.md
   - ../methods/robot-sensor-integration.md
 summary: "TouchCompass 用实时触觉分别修正正在执行的动作和下一动作块的去噪；TouchAtlas 提供含恢复与失败的视触觉示范。"
+authors:
+  - "Moyang Liu"
+  - "Chen Gao"
+  - "Yuhang Zheng"
+  - "Yujie Zang"
+  - "Qingda Hu"
+  - "Yupeng Zheng"
+  - "Yizhou Hong"
+  - "Zhiwei Yang"
+  - "Shuicheng Yan"
+  - "Si Liu"
+  - "Wenchao Ding"
 ---
 
 # 面向富接触操作的分层视触觉世界动作模型 / Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation
+
+> 署名核对（2027-01-02）：[arXiv:2612.13532v1 作者元数据](https://arxiv.org/abs/2612.13532v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

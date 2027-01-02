@@ -13,7 +13,7 @@ tags:
 - deep-learning
 - foundation-model
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: '2304.08485'
 code: https://github.com/haotian-liu/LLaVA
 related:
@@ -34,11 +34,18 @@ sources:
 - ../../sources/courses/transformer_cv_applications_syllabus.md
 summary: LLaVA（arXiv:2304.08485，UW–Madison / Microsoft / Columbia）：GPT-4 生成视觉指令数据 + CLIP–Vicuna 两阶段微调；开源 VLM 指令跟随基座，VLA 常见上游模板。haotian-liu/LLaVA 已开源。
 project_id: llava
+authors:
+  - "Haotian Liu"
+  - "Chunyuan Li"
+  - "Qingyang Wu"
+  - "Yong Jae Lee"
 ---
 
 # LLaVA：Visual Instruction Tuning
 
 **LLaVA**（*Visual Instruction Tuning*，[arXiv:2304.08485](https://arxiv.org/abs/2304.08485)，[项目页](https://llava-vl.github.io/)，[代码](https://github.com/haotian-liu/LLaVA)）由 **威斯康星大学麦迪逊分校 / 微软研究院 / 哥伦比亚大学** 提出：用 **language-only GPT-4** 从图文对生成多模态指令数据，将 **CLIP ViT-L/14** 经投影层接到 **Vicuna** LLM 并两阶段微调。模型实体见 [llava](#项目资源与工程补充)；**本页是论文 canonical 节点**。
+
+> 署名核对（2027-01-02）：[arXiv:2304.08485v2 作者元数据](https://arxiv.org/abs/2304.08485v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

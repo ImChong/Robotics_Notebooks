@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, benchmark, dexterous-manipulation, manipulation, imitation-learning, simulation, sim2real, isaac-sim, tsinghua, bupt, pku]
 status: complete
-updated: 2026-10-31
+updated: 2027-01-02
 original:
   - ../../sources/papers/handson_arxiv_2610_26765.md
 project_id: handson
@@ -24,9 +24,29 @@ sources:
   - ../../sources/datasets/handson_datasets.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "HandsOn（arXiv:2610.26765，清华大学等）是跨具身灵巧操作仿真平台与 benchmark：66 项任务、18,000 条示范，区分有示范的 Core-50 与无目标示范的 Transfer-16；当前公开 PhysX 数据与评测代码，论文 checkpoint 未发布。"
+authors:
+  - "Tianwei Luo"
+  - "Yiming He"
+  - "Hongjin Wu"
+  - "Ting Pan"
+  - "Debin Ren"
+  - "Haorui Guo"
+  - "Junlin Yang"
+  - "Yuxin Zuo"
+  - "Zhehao Kou"
+  - "Kaisen Yang"
+  - "Zhuoqun Lai"
+  - "Yi Ding"
+  - "Jiale Yu"
+  - "Yuchen Zhang"
+  - "Zijie Qiu"
+  - "Haozhan Li"
+  - "Ning Ding"
 ---
 
 # HandsOn：面向泛化灵巧操作的大规模仿真基准
+
+> 署名核对（2027-01-02）：[arXiv:2610.26765v1 作者元数据](https://arxiv.org/abs/2610.26765v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

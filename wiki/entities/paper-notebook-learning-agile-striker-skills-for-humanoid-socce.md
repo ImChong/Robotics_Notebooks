@@ -14,7 +14,7 @@ tags:
   - sony
   - booster
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2512.06571"
 code: https://github.com/Daffan/humanoid-soccer
 related:
@@ -35,11 +35,25 @@ summary: "Agile Striker（arXiv:2512.06571，ICRA 2026）：四阶段教师–�
 original:
   - ../../sources/papers/humanoid_pnb_learning-agile-striker-skills-for-humanoid-socce.md
   - ../../sources/repos/humanoid-soccer-agile-striker.md
+authors:
+  - "Zifan Xu"
+  - "Myoungkyu Seo"
+  - "Dongmyeong Lee"
+  - "Hao Fu"
+  - "Jiaheng Hu"
+  - "Jiaxun Cui"
+  - "Yuqian Jiang"
+  - "Zhihan Wang"
+  - "Anastasiia Brund"
+  - "Joydeep Biswas"
+  - "Peter Stone"
 ---
 
 # Learning Agile Striker Skills for Humanoid Soccer Robots
 
 **Learning Agile Striker Skills for Humanoid Soccer Robots from Noisy Sensory Input**（[arXiv:2512.06571](https://arxiv.org/abs/2512.06571)，ICRA 2026，[代码](https://github.com/Daffan/humanoid-soccer)）由 **UT Austin LARG / AMRL · Sony AI** 提出：面向 **连续踢球循环**（长距追球 → 定向摆腿 → 再定向找球），用四阶段教师–学生管线在 **含噪球/门估计** 下部署到 **Booster T1**。收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：04_Loco-Manipulation_and_WBC）。
+
+> 署名核对（2027-01-02）：[arXiv:2512.06571v3 作者元数据](https://arxiv.org/abs/2512.06571v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

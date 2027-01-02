@@ -7,7 +7,7 @@ tags:
   - legged-robot
   - caltech
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2010.09259"
 venue: "arXiv 2020"
 related:
@@ -21,11 +21,25 @@ sources:
   - ../../sources/papers/autonomous_spot_arxiv_2010_09259.md
 summary: "JPL/Caltech NeBula 自主栈与 Boston Dynamics Spot 集成长距离地下探索；信念感知感知—规划—腿足机动闭环，面向 DARPA SubT 等极端环境。"
 original: ../../sources/papers/autonomous_spot_arxiv_2010_09259.md
+authors:
+  - "Amanda Bouman"
+  - "Muhammad Fadhil Ginting"
+  - "Nikhilesh Alatur"
+  - "Matteo Palieri"
+  - "David D. Fan"
+  - "Thomas Touma"
+  - "Torkom Pailevanian"
+  - "Sung-Kyun Kim"
+  - "Kyohei Otsu"
+  - "Joel Burdick"
+  - "Ali-akbar Agha-mohammadi"
 ---
 
 # Autonomous Spot（NeBula 长程探索）
 
 **Autonomous Spot**（arXiv:2010.09259）系统论文描述如何将 **NeBula（Networked Belief-aware Perceptual Autonomy）** 与 **Boston Dynamics Spot** 集成，在 **DARPA Subterranean Challenge** 等 **极端、非结构化地下环境** 中实现 **长距离、长时程自主探索**——把 **足式机动性** 作为感知与决策栈的物理载体，而非仅讨论低层步态。
+
+> 署名核对（2027-01-02）：[arXiv:2010.09259v3 作者元数据](https://arxiv.org/abs/2010.09259v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

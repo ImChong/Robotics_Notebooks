@@ -15,7 +15,7 @@ tags:
   - soochow
   - hit
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2609.02542"
 summary: "WM-LOCO（arXiv:2609.02542，D-Robotics 等）：RSSM 与 PPO 联合训练，单头戴深度+本体产出预测性循环特征，无显式落脚标签；仿真沟/踏石上匹配 PPO 为 0%，G1 机载三类地形平均成功 93.3%；代码待发布。"
 original: ../../sources/papers/wm_loco_arxiv_2609_02542.md
@@ -34,11 +34,20 @@ related:
   - ./paper-safe-stop-humanoid.md
   - ./paper-focus-foot-observation-confidence.md
   - ../overview/g1-foothold-safe-stop-focus-technology-map.md
+authors:
+  - "Yuxi Liu"
+  - "Lijun Han"
+  - "Ziming Wang"
+  - "Ao Zhang"
+  - "Cong Yang"
+  - "Wei Sui"
 ---
 
 # WM-LOCO：落脚约束地形上的世界模型视觉行走
 
 **WM-LOCO**（*World-Model-Augmented Visual Locomotion for Humanoids on Foothold-Constrained Terrain*，[arXiv:2609.02542](https://arxiv.org/abs/2609.02542)，[项目页](https://m0puppet.github.io/wm-loco/)）由 **地瓜机器人（D-Robotics）** 牵头，联合 **北京邮电大学（BUPT）**、**苏州大学（Soochow）**、**哈尔滨工业大学（HIT）**：把 **RSSM 世界模型** 与 **PPO** 端到端共训，用本体 + **单路上深度** 得到预测性循环特征 \(f_t^{\mathrm{WM}}\)，**不标落脚点、不建地形图**。同一策略 ONNX 部署到 **Unitree G1** 机载 Jetson Orin。
+
+> 署名核对（2027-01-02）：[arXiv:2609.02542v2 作者元数据](https://arxiv.org/abs/2609.02542v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, soccer, robocup, team-coordination, perception, model-based, humanoid-paper-notebooks, ucla]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2512.09431"
 summary: "ARTEMIS（arXiv:2512.09431）：UCLA RoboCup 2024 Adult-Size 人形足球冠军系统——立体视觉+CLAP 定位、DAVG+cf-MPC 避障导航、集中式 behavior planner 协调角色与射门，与 swarm 去中心化群控形成对照。"
 original: ../../sources/papers/artemis_humanoid_soccer_team_coordination_arxiv_2512_09431.md
@@ -19,11 +19,33 @@ related:
   - ../overview/paper-notebook-category-05-locomotion.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ../../roadmap/depth-humanoid-soccer.md
+authors:
+  - "Quanyou Wang"
+  - "Mingzhang Zhu"
+  - "Ruochen Hou"
+  - "Kay Gillespie"
+  - "Alvin Zhu"
+  - "Shiqi Wang"
+  - "Yicheng Wang"
+  - "Gaberiel I. Fernandez"
+  - "Yeting Liu"
+  - "Colin Togashi"
+  - "Hyunwoo Nam"
+  - "Aditya Navghare"
+  - "Alex Xu"
+  - "Taoyuanmin Zhu"
+  - "Min Sung Ahn"
+  - "Arturo Flores Alvarez"
+  - "Justin Quan"
+  - "Ethan Hong"
+  - "Dennis W. Hong"
 ---
 
 # ARTEMIS：A Hierarchical, Model-Based System for High-Performance Humanoid Soccer
 
 **ARTEMIS**（*Advanced Robotic Technology for Enhanced Mobility and Improved Stability*，arXiv:2512.09431，UCLA RoMeLa 等）是 **RoboCup 2024 Adult-Size Humanoid Soccer 冠军** 的软硬件一体方案：成人尺寸 QDD 人形、in-gait 大力踢球、立体视觉感知，以及 **集中式 behavior planner** 驱动的 **多机战术协调**（角色、射门、避障导航）。
+
+> 署名核对（2027-01-02）：[arXiv:2512.09431v1 作者元数据](https://arxiv.org/abs/2512.09431v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

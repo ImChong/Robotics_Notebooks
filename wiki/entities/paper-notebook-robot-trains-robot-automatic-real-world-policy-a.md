@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, sim2real, reinforcement-learning, real-world-rl, benchmark, stanford]
 status: complete
-updated: 2026-11-14
+updated: 2027-01-02
 arxiv: "2508.12252"
 code: https://github.com/hukz18/Robot-Trains-Robot
 related:
@@ -24,11 +24,20 @@ original:
   - ../../sources/papers/robot_trains_robot_reading.md
   - ../../sources/repos/hukz18_robot_trains_robot.md
 summary: "人形机器人直接真机 RL 面临摔机损伤硬件、奖励稀疏难测以及人工扶正复位瓶颈。Robot Trains Robot（RTR）以一台 6-DoF 工业臂 UR5（配 ATI Mini45 力矩传感器、四根弹性吊绳、可编程跑步机与 Mini PC）担任自动化「教师」，统一接管保护、XY 柔顺导纳跟随、Z 向物理课程降高放手、主动扰动与失败自动复位；配合仿真动力学隐变量 FiLM 预训练与真机轻量微调，在 ToddlerBot 上完成 20 分钟行走速度跟踪适配与 15 分钟荡秋千从零真机学习（CoRL 2025）。"
+authors:
+  - "Kaizhe Hu"
+  - "Haochen Shi"
+  - "Yao He"
+  - "Weizhuo Wang"
+  - "C. Karen Liu"
+  - "Shuran Song"
 ---
 
 # Robot Trains Robot
 
 **Robot Trains Robot: Automatic Real-World Policy Adaptation and Learning for Humanoids** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：10_Sim-to-Real）。本页已对照 CoRL 2025 原文（arXiv:2508.12252）与官方代码仓库 `hukz18/Robot-Trains-Robot` 通读核对。
+
+> 署名核对（2027-01-02）：[arXiv:2508.12252v2 作者元数据](https://arxiv.org/abs/2508.12252v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: tactile-curiosity-drives-robot-interaction
 tags: [paper, manipulation, rl, tactile, exploration, vla, eth, berkeley, ut-austin]
 status: complete
-updated: 2026-11-12
+updated: 2027-01-02
 arxiv: "2609.40134"
 original: ../../sources/papers/tactile-curiosity-drives-robot-interaction_arxiv_2609_40134.md
 related:
@@ -21,11 +21,21 @@ sources:
   - ../../sources/papers/tactile-curiosity-drives-robot-interaction_arxiv_2609_40134.md
   - ../../sources/blogs/frontier_manipulation_2026_09_28_10_02.md
 summary: "TacEx（arXiv:2609.40134）：把集成动力学模型的认知不确定性按视觉/触觉/潜在状态分解并加权，把好奇心锚定在触觉通道。仿真中无任务奖励的探索学到抓取，回放可离线训练抓取抬升策略，并用于冻结 π0 的扩散转向后训练（LIBERO-90 八个任务）。仅仿真，作者自述未验证真机。"
+authors:
+  - "Klemens Iten"
+  - "Alexander Proshkin"
+  - "Bhavya Sukhija"
+  - "Stelian Coros"
+  - "Andreas Krause"
+  - "Pieter Abbeel"
+  - "Carmelo Sferrazza"
 ---
 
 # 触觉好奇心驱动机器人交互（TacEx）
 
 **Tactile Curiosity Drives Robot Interaction**（[arXiv:2609.40134](https://arxiv.org/abs/2609.40134)，ETH Zürich、UC Berkeley、UT Austin，Iten、Proshkin、Sukhija 共同一作，Coros、Krause、Abbeel、Sferrazza）提出 **TacEx**：在 MaxInfoRL 式的信息增益探索里，把模型的认知不确定性按感知模态拆开并加权，让好奇心指向触觉通道。全文只有仿真实验。
+
+> 署名核对（2027-01-02）：[arXiv:2609.40134v3 作者元数据](https://arxiv.org/abs/2609.40134v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

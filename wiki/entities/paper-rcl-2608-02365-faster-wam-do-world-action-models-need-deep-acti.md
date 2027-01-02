@@ -3,7 +3,7 @@ type: entity
 project_id: faster-wam-deep-action-modules
 tags: [paper, wam, world-model, manipulation, huawei, mcgill, utoronto]
 status: complete
-updated: 2026-11-14
+updated: 2027-01-02
 arxiv: "2608.02365"
 project: https://teamfasterwam.github.io/Faster-WAM/
 code: https://github.com/TeamFasterwam/FasterWAM
@@ -19,11 +19,25 @@ related:
   - ./paper-rcl-2608-04404-faster-wam-efficient-inference-time-future-condi.md
   - ../concepts/world-action-models.md
 summary: "Faster-WAM（arXiv:2608.02365 v2）：以预训练视频世界模型为中心，Lite KV-Fusion 让单层动作 expert 读取各层 KV，结合 world-model-only conditioning 与 retracted 1D RoPE，LIBERO-Plus 78.3%，真机 129ms/chunk；代码已开放。"
+authors:
+  - "Liheng Ma"
+  - "Rui Heng Yang"
+  - "Amin Abyaneh"
+  - "George Z. Xue"
+  - "Behnam Rahmati"
+  - "Mateo Clemente"
+  - "Ziwen Hu"
+  - "Anlin Chen"
+  - "Tongtong Cao"
+  - "Zhanguang Zhang"
+  - "Yingxue Zhang"
 ---
 
 # Faster-WAM｜世界模型为中心的轻量动作模块
 
 [English: Faster-WAM: Do World Action Models Need Deep Action Modules?](https://arxiv.org/abs/2608.02365) · [项目页](https://teamfasterwam.github.io/Faster-WAM/) · [官方源码](https://github.com/TeamFasterwam/FasterWAM)
+
+> 署名核对（2027-01-02）：[arXiv:2608.02365v3 作者元数据](https://arxiv.org/abs/2608.02365v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

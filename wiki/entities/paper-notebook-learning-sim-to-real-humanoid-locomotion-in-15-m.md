@@ -3,7 +3,7 @@ type: entity
 project_id: fastsac-humanoid-15m
 tags: [paper, humanoid, rl, sim2real, off-policy, fastsac, unitree-g1, booster-t1, amazon-far]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2512.01996"
 project: https://younggyo.me/fastsac-humanoid/
 code: https://github.com/amazon-far/holosoma
@@ -29,11 +29,20 @@ original:
   - ../../sources/sites/fastsac-humanoid-amazon-far.md
   - ../../sources/repos/holosoma.md
 summary: "Amazon FAR：单张 RTX 4090 + 数千并行仿真下，用为大规模并行调参的 FastSAC/FastTD3、极简奖励与强域随机化，约 15 分钟训出 G1/T1 全关节 sim-to-real 行走；同一配方加速 WBT；官方实现已开源于 Holosoma。"
+authors:
+  - "Younggyo Seo"
+  - "Carmelo Sferrazza"
+  - "Juyue Chen"
+  - "Guanya Shi"
+  - "Rocky Duan"
+  - "Pieter Abbeel"
 ---
 
 # Learning Sim-to-Real Humanoid Locomotion in 15 Minutes
 
 **Learning Sim-to-Real Humanoid Locomotion in 15 Minutes**（[arXiv:2512.01996](https://arxiv.org/abs/2512.01996)，Amazon FAR）提出面向 **Unitree G1 / Booster T1** 的 **FastSAC / FastTD3** 人形 sim-to-real 配方：在 **单张 RTX 4090**、**数千并行环境** 下，用 **极简奖励 + 强域随机化**（动力学、粗糙地形、推扰、action-rate 课程）把 **全关节速度跟踪** 训练墙钟压到 **约 15 分钟**，并完成真机迁移；项目页演示 **WBT**（box lifting、dancing 等）。**官方实现已开源**于 [Holosoma](./holosoma.md)（[amazon-far/holosoma](https://github.com/amazon-far/holosoma)）。
+
+> 署名核对（2027-01-02）：[arXiv:2512.01996v1 作者元数据](https://arxiv.org/abs/2512.01996v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

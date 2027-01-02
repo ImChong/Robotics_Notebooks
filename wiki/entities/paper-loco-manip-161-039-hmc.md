@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, loco-manip-contact-survey, heterogeneous-control, impedance-control, force-position-control, teleoperation, imitation-learning, humanoid, ucsd]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 project_id: hmc-heterogeneous-meta-control
 arxiv: "2511.14756"
 venue: "ICRA 2026 / RSS 2025 WCBM Spotlight"
@@ -18,11 +18,20 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 summary: "HMC（Learning Heterogeneous Meta-Control for Contact-Rich Loco-Manipulation）把 position、impedance、hybrid force-position 三类控制 profile 在 torque space 连续混合；HMC-Policy 用 MoE routing 从大量位置数据和少量力感知示范中学习，G1 真机三项量化任务中，作者报告 93%、93%、87% 成功率，每个策略设置 15 次。"
+authors:
+  - "Lai Wei"
+  - "Xuanbin Peng"
+  - "Ri-Zhao Qiu"
+  - "Tianshu Huang"
+  - "Xuxin Cheng"
+  - "Xiaolong Wang"
 ---
 
 # HMC: Learning Heterogeneous Meta-Control for Contact-Rich Loco-Manipulation（接触丰富移动操作的异构元控制）
 
 **HMC**（*Learning Heterogeneous Meta-Control for Contact-Rich Loco-Manipulation*）关注一个工程上很真实的问题：同一个人形任务里，free-space 需要精准位置控制，擦拭/插入需要柔顺，抽屉/门又需要力位混合。HMC 用 torque-space blending 和 mixture-of-experts policy 学习何时切换/混合这些控制模式。
+
+> 署名核对（2027-01-02）：[arXiv:2511.14756v1 作者元数据](https://arxiv.org/abs/2511.14756v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

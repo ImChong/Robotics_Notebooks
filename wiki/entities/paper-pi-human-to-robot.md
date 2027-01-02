@@ -3,7 +3,7 @@ type: entity
 tags: [paper, vla, human-to-robot, egocentric, manipulation, physical-intelligence, georgia-tech]
 title: 人视频到机器人迁移 / Emergence of Human to Robot Transfer in Vision-Language-Action Models
 status: complete
-updated: 2026-11-23
+updated: 2027-01-02
 project_id: pi-human-to-robot-2512-22414
 project: https://www.pi.website/research/human_to_robot
 arxiv: "2512.22414"
@@ -18,11 +18,22 @@ sources:
   - ../../sources/papers/human_to_robot_arxiv_2512_22414.md
   - ../../sources/sites/pi-website-technical-articles.md
 summary: "arXiv:2512.22414（RSS 2026）：π₀.₅ 预训练多样性够了之后，用人视频 3D 手部轨迹一起微调即可迁移，无需外观对齐。小规模预训练几乎没有这份收益。确认未开源。"
+authors:
+  - "Simar Kareer"
+  - "Karl Pertsch"
+  - "James Darpinian"
+  - "Judy Hoffman"
+  - "Danfei Xu"
+  - "Sergey Levine"
+  - "Chelsea Finn"
+  - "Suraj Nair"
 ---
 
 # 人视频到机器人：随预训练多样性出现的迁移
 
 **Emergence of Human to Robot Transfer in Vision-Language-Action Models**（[PI 官方 PDF](https://www.pi.website/download/human_to_robot.pdf)，[arXiv:2512.22414](https://arxiv.org/abs/2512.22414)，RSS 2026，[官方研究页](https://www.pi.website/research/human_to_robot)）由 **物理智能（Physical Intelligence）** 与 **佐治亚理工学院（Georgia Tech）** 提出。问题不是再设计一种人手到夹爪的翻译，而是：π₀.₅ 这类通才在预训练变多样之后，能否把第一人称人视频当成又一种本体直接吃进去。
+
+> 署名核对（2027-01-02）：[arXiv:2512.22414v1 作者元数据](https://arxiv.org/abs/2512.22414v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

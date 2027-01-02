@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, google-deepmind]
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2105.12196"
 venue: "2021 · Science Robotics"
 summary: "底层 motor control 成熟后上层协作/战术才有空间。"
@@ -16,11 +16,36 @@ sources:
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
 original: ../../sources/papers/bfm_awesome_teamplay_arxiv_2105_12196.md
+authors:
+  - "Siqi Liu"
+  - "Guy Lever"
+  - "Zhe Wang"
+  - "Josh Merel"
+  - "S. M. Ali Eslami"
+  - "Daniel Hennes"
+  - "Wojciech M. Czarnecki"
+  - "Yuval Tassa"
+  - "Shayegan Omidshafiei"
+  - "Abbas Abdolmaleki"
+  - "Noah Y. Siegel"
+  - "Leonard Hasenclever"
+  - "Luke Marris"
+  - "Saran Tunyasuvunakool"
+  - "H. Francis Song"
+  - "Markus Wulfmeier"
+  - "Paul Muller"
+  - "Tuomas Haarnoja"
+  - "Brendan D. Tracey"
+  - "Karl Tuyls"
+  - "Thore Graepel"
+  - "Nicolas Heess"
 ---
 
 # TeamPlay
 
 **TeamPlay** 收录于 [awesome-bfm-papers](https://github.com/friedrichyuan/awesome-bfm-papers) **第 23/41** 篇，归类为 **02 Goal-conditioned 学习**（2021 · Science Robotics）。
+
+> 署名核对（2027-01-02）：[arXiv:2105.12196v1 作者元数据](https://arxiv.org/abs/2105.12196v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

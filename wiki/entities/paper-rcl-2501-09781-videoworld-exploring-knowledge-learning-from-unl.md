@@ -9,7 +9,7 @@ tags:
 - open-source
 - project
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: '2501.09781'
 venue: '2025'
 summary: VideoWorld predicts compact multi-step dynamics codes alongside video frames, then converts predictions into task operations. On rendered 9×9 Go and simulated robot tasks, this representation substantially improves over
@@ -33,11 +33,21 @@ original: ../../sources/papers/rcl_awesome_wam_2501_09781_videoworld-exploring-k
 institutions:
 - bytedance
 project_id: rcl-2501-09781-videoworld-exploring-knowledge-learning-from-unl
+authors:
+  - "Zhongwei Ren"
+  - "Yunchao Wei"
+  - "Xun Guo"
+  - "Yao Zhao"
+  - "Bingyi Kang"
+  - "Jiashi Feng"
+  - "Xiaojie Jin"
 ---
 
 # VideoWorld
 
 **VideoWorld: Exploring Knowledge Learning from Unlabeled Videos** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 528/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2501.09781v2 作者元数据](https://arxiv.org/abs/2501.09781v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

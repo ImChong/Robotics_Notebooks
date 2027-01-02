@@ -3,7 +3,7 @@ type: entity
 project_id: pointworld-3d-world-model
 tags: [paper, world-models, 3d, point-cloud, cross-embodiment, nvidia, stanford, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-11-08
+updated: 2027-01-02
 arxiv: "2601.03782"
 venue: "CVPR 2026 Highlight"
 code: https://github.com/NVlabs/PointWorld
@@ -22,11 +22,21 @@ sources:
   - ../../sources/repos/nvlabs-pointworld.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
 summary: "PointWorld（arXiv:2601.03782，NVIDIA/Stanford，CVPR 2026 Highlight）：用 3D 点流统一状态与动作，做野外跨本体世界模型与约 0.1 s MPC。NVlabs/PointWorld 已开源。"
+authors:
+  - "Wenlong Huang"
+  - "Yu-Wei Chao"
+  - "Arsalan Mousavian"
+  - "Ming-Yu Liu"
+  - "Dieter Fox"
+  - "Kaichun Mo"
+  - "Li Fei-Fei"
 ---
 
 # PointWorld：用 3D 点流做野外操作世界模型
 
 **PointWorld**（*Scaling 3D World Models for In-The-Wild Robotic Manipulation*，[arXiv:2601.03782](https://arxiv.org/abs/2601.03782)，[项目页](https://point-world.github.io/)，[代码](https://github.com/NVlabs/PointWorld)）由 **NVIDIA / Stanford** 提出（CVPR 2026 Highlight）：把关节动作变成机器人点流，与 RGB-D 场景点云统一建模，预测全场景 3D 点流。Awesome **第 324/571**（812 Manipulation）在此升格。
+
+> 署名核对（2027-01-02）：[arXiv:2601.03782v1 作者元数据](https://arxiv.org/abs/2601.03782v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

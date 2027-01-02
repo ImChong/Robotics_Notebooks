@@ -15,7 +15,7 @@ tags:
   - nvidia
   - humanoid-paper-notebooks
 status: complete
-updated: 2026-11-15
+updated: 2027-01-02
 arxiv: "2505.21864"
 original: ../../sources/papers/humanoid_pnb_dexumi-using-human-hand-as-the-universal-manipul.md
 code: https://github.com/real-stanford/DexUMI
@@ -37,11 +37,21 @@ sources:
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
 summary: "DexUMI（CoRL 2025）：为 Inspire/XHand 优化可穿戴外骨骼，使人直接操作物体并采动作/触觉；再用 SAM2、ProPainter 与机器人手渲染缩小视觉差，Diffusion Policy 平均成功率 86%，MIT 全链开源。"
+authors:
+  - "Mengda Xu"
+  - "Han Zhang"
+  - "Yifan Hou"
+  - "Zhenjia Xu"
+  - "Linxi Fan"
+  - "Manuela Veloso"
+  - "Shuran Song"
 ---
 
 # DexUMI：把人手作为通用灵巧操作采集接口
 
 **DexUMI**（*Using Human Hand as the Universal Manipulation Interface for Dexterous Manipulation*，[arXiv:2505.21864](https://arxiv.org/abs/2505.21864)）由 Stanford、Columbia、J.P. Morgan AI Research、CMU 与 NVIDIA 提出，是 CoRL 2025 Best Paper Finalist。
+
+> 署名核对（2027-01-02）：[arXiv:2505.21864v3 作者元数据](https://arxiv.org/abs/2505.21864v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

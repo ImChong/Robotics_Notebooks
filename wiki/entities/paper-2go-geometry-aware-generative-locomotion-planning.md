@@ -3,7 +3,7 @@ type: entity
 project_id: 2go-geometry-aware-generative-locomotion-planning
 tags: [paper, quadruped, humanoid, locomotion, diffusion, trajectory-optimization, constrained-planning, unitree-g1, cmu, umich]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.07772"
 code: https://github.com/hhhhzl/genedynamics
 related:
@@ -22,11 +22,17 @@ sources:
   - ../../sources/repos/genedynamics.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "2GO（arXiv:2610.07772，CMU/UMich）：把活跃约束的法向几何变成 Model-Based Diffusion 的去噪算子（度量塑形、切空间噪声滤波、CFS 回缩）并自适应混合扩散/流式传输；四足踏脚石 S1 pSSR 0.98，人形走廊 Zone A/C/D 达 0.96/1.00/0.98，Zone B 弱于 MDOC；代码在 genedynamics（MIT）。"
+authors:
+  - "Zhilin He"
+  - "Xinyuan Wang"
+  - "Changliu Liu"
 ---
 
 # 2GO：几何感知的模型式生成优化做受约束腿式规划
 
 **2GO**（*Model-Based Geometry-Aware Generative Optimization for Constrained Locomotion Planning*，[arXiv:2610.07772](https://arxiv.org/abs/2610.07772)，Zhilin He、Xinyuan Wang、Changliu Liu，卡内基梅隆大学与密歇根大学）在 **Model-Based Diffusion（MBD）** 之上，用任务相关的活跃约束几何去塑形去噪方向和噪声，并以自适应传输调度混合 DDPM/DDIM/流式更新，使四足踏脚石落脚点选择与人形走廊姿态规划同时更可行。
+
+> 署名核对（2027-01-02）：[arXiv:2610.07772v1 作者元数据](https://arxiv.org/abs/2610.07772v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

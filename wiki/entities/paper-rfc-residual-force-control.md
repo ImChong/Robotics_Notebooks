@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, residual-learning, motion-imitation, deepmimic, character-animation, ppo, mujoco, cmu]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2006.07364"
 code: https://github.com/Khrylx/RFC
 related:
@@ -19,11 +19,16 @@ sources:
   - ../../sources/repos/rfc-residual-force-control.md
 summary: "Residual Force Control（RFC，Yuan & Kitani，CMU，NeurIPS 2020）：把外部残差力注入动作空间补偿人体 MoCap 与仿真角色的动力学失配，显式（力+作用点）与隐式（根部残差力矩 +6 维）两变体；芭蕾三动作等 8 组高难动作收敛快于 DeepMimic 且质量更高；dual-policy 实现 Human3.6M 无限时动作合成；官方代码开源（非商用许可）。"
 original: ../../sources/papers/inbound200-20261212-265-paper-rfc-residual-force-control.md
+authors:
+  - "Ye Yuan"
+  - "Kris Kitani"
 ---
 
 # Residual Force Control（RFC，NeurIPS 2020）
 
 **Residual Force Control for Agile Human Behavior Imitation and Extended Motion Synthesis**（Ye Yuan、Kris Kitani，CMU，NeurIPS 2020，[arXiv:2006.07364](https://arxiv.org/abs/2006.07364)，[项目页](https://www.ye-yuan.com/rfc)，[代码](https://github.com/Khrylx/RFC)）把 Residual 思想从「关节动作修正」扩展到「**动力学修正**」：在动作空间中加入作用于人形角色的**外部残差力**，作为可学习的时变动力学补偿，解决人体 MoCap 数据对仿真角色**物理不可行**的根本问题。芭蕾 pirouette/arabesque/jeté 等 DeepMimic 无法复现的动作被首次攻下；配合 CVAE 运动策略的 dual-policy 框架实现 Human3.6M 无限时动作合成。
+
+> 署名核对（2027-01-02）：[arXiv:2006.07364v2 作者元数据](https://arxiv.org/abs/2006.07364v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

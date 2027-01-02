@@ -13,7 +13,7 @@ tags:
   - shanghai-innovation-institute
   - humanoid-paper-notebooks
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2601.12790"
 related:
   - ../overview/paper-notebook-category-08-navigation.md
@@ -27,11 +27,21 @@ sources:
 original:
   - ../../sources/papers/humanoid_pnb_focusnav.md
 summary: "FocusNav（arXiv:2601.12790）在 Unitree G1 上以 LiDAR+深度构建 BEV，反向预测无碰撞 waypoint；WGSCA 沿路径聚焦，SASG 在失稳时截断远端信息并优先脚下地形。最难动态非结构化仿真 SR 87.02%；截至 2026-07-28 未开源。"
+authors:
+  - "Yang Zhang"
+  - "Jianming Ma"
+  - "Liyun Yan"
+  - "Zhanxiang Cao"
+  - "Yazhou Zhang"
+  - "Haoyang Li"
+  - "Yue Gao"
 ---
 
 # FocusNav：路径意图与稳定性感知的人形局部导航
 
 **FocusNav**（*Spatial Selective Attention with Waypoint Guidance for Humanoid Local Navigation*，[arXiv:2601.12790](https://arxiv.org/abs/2601.12790)）由上海交通大学与上海创智学院提出：在 Unitree G1 上把多模态几何感知、无碰撞路径点和关节策略端到端连接，并根据实时稳定性切换“看远路”或“看脚下”。
+
+> 署名核对（2027-01-02）：[arXiv:2601.12790v1 作者元数据](https://arxiv.org/abs/2601.12790v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

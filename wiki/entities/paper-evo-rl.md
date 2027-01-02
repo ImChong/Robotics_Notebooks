@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, reinforcement-learning, real-world-rl, human-in-the-loop, vla, value-function, dataset, sjtu, csu, scnu, boden-ai]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.13345"
 project_id: evo-rl
 code: https://github.com/MINT-SJTU/Evo-RL
@@ -25,11 +25,24 @@ sources:
   - ../../sources/repos/evo-rl.md
 summary: "Evo-RL（arXiv:2610.13345，SJTU 等）：以 π0.5 为底座，把人类接管的成功片段与价值模型筛出的正优势片段迭代并入训练；PiperX 螺钉插入成功率 88.24%（RECAP 57.78%），配套 RW-RL-Dataset 多本体真机数据已在 HF 发布，代码为 LeRobot 分支但论文的片段选择入口未核实。"
 original: ../../sources/papers/evo_rl_arxiv_2610_13345.md
+authors:
+  - "Kai Ye"
+  - "Yifan Jin"
+  - "Qianhang Luo"
+  - "Hongru Zhang"
+  - "Jiedong Zhang"
+  - "Shuyuan Hu"
+  - "Song-Yuan Wu"
+  - "Jihai Xu"
+  - "Jie Zhao"
+  - "Bo Zhao"
 ---
 
 # Evo-RL：从有选择的经验中迭代改进真机策略
 
 **Evo-RL**（*Iterative Robot Reinforcement Learning from Selective Experience*，[arXiv:2610.13345](https://arxiv.org/abs/2610.13345)，[代码](https://github.com/MINT-SJTU/Evo-RL)，[数据集](https://huggingface.co/datasets/MINT-SJTU/RW-RL-Dataset)）由 **上海交通大学人工智能学院**（Bo Zhao 通讯）联合 Central South University、South China Normal University、Boden AI 提出：在真机强化学习里不是“全收”经验，而是保留人类接管的成功片段，并用价值模型挑出正优势片段，迭代微调 π0.5 类策略。
+
+> 署名核对（2027-01-02）：[arXiv:2610.13345v4 作者元数据](https://arxiv.org/abs/2610.13345v4)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

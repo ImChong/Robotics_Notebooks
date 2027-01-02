@@ -7,7 +7,7 @@ tags:
   - social-robot
   - buffalo
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2608.15549"
 code: https://github.com/WangXiaoShawn/MistyPilot
 related:
@@ -20,11 +20,19 @@ sources:
   - ../../sources/repos/wangxiaoshawn-mistypilot.md
 summary: "MistyPilot（arXiv:2608.15549，SUNY Buffalo）：多智能体 LLM 编排 Misty 物理交互与社交对话技能；五组件套件 + 12 人用户研究；WangXiaoShawn/MistyPilot 已开源。"
 original: ../../sources/papers/mistypilot_arxiv_2608_15549.md
+authors:
+  - "Xiao Wang"
+  - "Lu Dong"
+  - "Ifeoma Nwogu"
+  - "Srirangaraj Setlur"
+  - "Venu Govindaraju"
 ---
 
 # MistyPilot：社交机器人的多智能体 LLM 技能编排
 
 **MistyPilot**（*MistyPilot: Enabling Social-Robot Control through Multi-Agent LLM Skill Orchestration*，[arXiv:2608.15549](https://arxiv.org/abs/2608.15549)，[项目页](https://wangxiaoshawn.github.io/MistyPilot.html)，[代码](https://github.com/WangXiaoShawn/MistyPilot)）由 **纽约州立大学布法罗分校（SUNY Buffalo）** 提出：**Task Router** 将自然语言分派给 **PIA**（物理交互）或 **SIA**（社交对话），在 Misty 社交机器人上编排至多 **100 项技能**。
+
+> 署名核对（2027-01-02）：[arXiv:2608.15549v1 作者元数据](https://arxiv.org/abs/2608.15549v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, imitation-learning, egocentric-vision, cross-embodiment, manipulation, jd]
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 project_id: joyai-ra-0-1
 arxiv: "2604.20100"
 venue: "arXiv 2026"
@@ -23,11 +23,76 @@ sources:
   - ../../sources/papers/sun_awesome_ego_2604_13863_joyai-ra-0-1-a-foundation-model-for-robo.md
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
+authors:
+  - "Tianle Zhang"
+  - "Zhihao Yuan"
+  - "Dafeng Chi"
+  - "Peidong Liu"
+  - "Dongwei Li"
+  - "Kejun Hu"
+  - "Likui Zhang"
+  - "Junnan Nie"
+  - "Ziming Wei"
+  - "Zengjue Chen"
+  - "Yili Tang"
+  - "Jiayi Li"
+  - "Zhiyuan Xiang"
+  - "Mingyang Li"
+  - "Tianci Luo"
+  - "Hanwen Wan"
+  - "Ao Li"
+  - "Linbo Zhai"
+  - "Zhihao Zhan"
+  - "Xiaodong Bai"
+  - "Jiakun Cai"
+  - "Peng Cao"
+  - "Kangliang Chen"
+  - "Siang Chen"
+  - "Yixiang Dai"
+  - "Shuai Di"
+  - "Yicheng Gong"
+  - "Chenguang Gui"
+  - "Yucheng Guo"
+  - "Peng Hao"
+  - "Qingrong He"
+  - "Haoyang Huang"
+  - "Kunrui Huang"
+  - "Zhixuan Huang"
+  - "Shibo Jin"
+  - "Yixiang Jin"
+  - "Anson Li"
+  - "Dongjiang Li"
+  - "Jiawei Li"
+  - "Ruodai Li"
+  - "Yihang Li"
+  - "Yuzhen Li"
+  - "Jiaming Liang"
+  - "Fangsheng Liu"
+  - "Jing Long"
+  - "Mingxi Luo"
+  - "Xing Pan"
+  - "Hui Shen"
+  - "Xiaomeng Tian"
+  - "Daming Wang"
+  - "Song Wang"
+  - "Junwu Xiong"
+  - "Hang Xu"
+  - "Wanting Xu"
+  - "Zhengcheng Yu"
+  - "He Zhang"
+  - "Jiyao Zhang"
+  - "Lin Zhao"
+  - "Chen Zhou"
+  - "Nan Duan"
+  - "Yuzheng Zhuang"
+  - "Liang Lin"
 ---
 
 # JoyAI-RA 0.1｜面向机器人自主操作的基础模型
 
 **JoyAI-RA 0.1: A Foundation Model for Robotic Autonomy** 是京东 Joy Future Academy 的视觉语言动作模型。以 [arXiv:2604.20100v2](https://arxiv.org/abs/2604.20100v2) 为准；旧页面路径里的 `2604.13863` 为策展索引误填，保留路径以兼容入链，不代表论文编号。
+
+> 署名核对（2027-01-02）：[arXiv:2604.20100v2 作者元数据](https://arxiv.org/abs/2604.20100v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

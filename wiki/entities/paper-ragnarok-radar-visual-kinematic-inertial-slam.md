@@ -3,7 +3,7 @@ type: entity
 project_id: ragnarok-radar-visual-kinematic-inertial-slam
 tags: [paper, quadruped, slam, state-estimation, radar, legged-robot, visual-inertial, spot, snu, tum, eth]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.11531"
 code: https://github.com/hanjun815/RAGNAROK
 project: https://ragnarok-rvki-slam.github.io/RAGNAROK/
@@ -22,11 +22,22 @@ sources:
   - ../../sources/repos/ragnarok.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "RAGNAROK（arXiv:2610.11531，RA-L 2026）：首尔大学/慕尼黑工大/苏黎世联邦理工在 Boston Dynamics Spot 上做的首个雷达–视觉–运动学–惯性 SLAM；滑移/滚动接触腿速 + 双雷达多普勒因子 + B 样条本体骨干 + 图像增强 + 自适应加权，室外平均 APEt 0.387 m；代码（BSD-3，基于 OKVIS2-X）与数据已上线。"
+authors:
+  - "Hanjun Kim"
+  - "Chiyun Noh"
+  - "Sangwoo Jung"
+  - "Jaehyung Jung"
+  - "Simon Boche"
+  - "Cedric Le Gentil"
+  - "Stefan Leutenegger"
+  - "Ayoung Kim"
 ---
 
 # RAGNAROK：四足的雷达–视觉–运动学–惯性 SLAM
 
 **RAGNAROK**（*Radar-Aided Gravity-Normalized Alignment for Robust Open Keyframe-based Radar-Visual-Kinematic-Inertial SLAM*，[arXiv:2610.11531](https://arxiv.org/abs/2610.11531)，[项目页](https://ragnarok-rvki-slam.github.io/RAGNAROK/)，[代码](https://github.com/hanjun815/RAGNAROK)）由首尔大学（Ayoung Kim 组）、慕尼黑工业大学与苏黎世联邦理工合作提出，在 Boston Dynamics Spot 上把 **腿运动学、双毫米波雷达、相机和 IMU** 融合成一套能在打滑、陡楼梯、暗光、眩光下工作的 SLAM。
+
+> 署名核对（2027-01-02）：[arXiv:2610.11531v1 作者元数据](https://arxiv.org/abs/2610.11531v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

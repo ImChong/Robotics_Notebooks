@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-models, generative-world-models, autonomous-driving, multi-camera, video-diffusion, vla, xpeng]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2603.19979"
 related:
   - ../methods/generative-world-models.md
@@ -21,11 +21,26 @@ sources:
 summary: "X-World（arXiv:2603.19979，小鹏）：动作条件的 7 摄自车中心生成式世界模型，支持长视界可控视频仿真与外观/交通控制；项目页截至入库日未开源；配套 X-Cache 推理加速。"
 original:
   - ../../sources/papers/x_world_arxiv_2603_19979_fulltext_audit_20261212.md
+authors:
+  - "Chaoda Zheng"
+  - "Sean Li"
+  - "Jinhao Deng"
+  - "Zhennan Wang"
+  - "Shijia Chen"
+  - "Liqiang Xiao"
+  - "Ziheng Chi"
+  - "Hongbin Lin"
+  - "Kangjie Chen"
+  - "Boyang Wang"
+  - "Yu Zhang"
+  - "Xianming Liu"
 ---
 
 # X-World（Controllable Ego-Centric Multi-Camera World Models）
 
 **X-World**（arXiv:2603.19979）由[小鹏（XPeng）](https://www.xiaopeng.com/) GWM 团队提出：面向端到端智驾评测与数据扩增的 **动作条件多摄生成式世界模型**，在视频空间直接模拟「执行指定动作后」的未来环视观测。
+
+> 署名核对（2027-01-02）：[arXiv:2603.19979v2 作者元数据](https://arxiv.org/abs/2603.19979v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

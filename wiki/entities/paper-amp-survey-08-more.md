@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, humanoid, amp, motion-prior, adversarial-imitation, locomotion, mixture-of-experts, terrain-adaptation, unitree-g1, sim2real, teleai, heu, shanghaitech, ustc]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2506.08840"
 venue: arXiv
 code: https://github.com/TeleHuman/MoRE
@@ -31,11 +31,21 @@ sources:
 original:
   - ../../sources/papers/more_mixture_residual_experts_arxiv_2506_08840.md
   - ../../sources/repos/more.md
+authors:
+  - "Dewei Wang"
+  - "Xinmiao Wang"
+  - "Xinzhe Liu"
+  - "Jiyuan Shi"
+  - "Yingnan Zhao"
+  - "Chenjia Bai"
+  - "Xuelong Li"
 ---
 
 # MoRE：复杂地形上的人形多步态残差专家混合
 
 **MoRE（Mixture of latent Residual Experts）** 收录于 [具身智能研究室 · AMP 运动先验专题](https://mp.weixin.qq.com/s/YZsm3855iP3TNTTt1aou7w) **第 08/19** 篇（**02 人形走跑**），对应 arXiv:2506.08840。核心命题：人形 [AMP](../methods/amp-reward.md) 不能只服务「平地上一种好看步态」——在台阶、沟壑与高台上，**自然性本身应是可切换、可命令的多模式运动**；本文用 **深度外感知 + 两阶段训练 + latent residual MoE + 多判别器先验** 在 **Unitree G1** 上实现。
+
+> 署名核对（2027-01-02）：[arXiv:2506.08840v2 作者元数据](https://arxiv.org/abs/2506.08840v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

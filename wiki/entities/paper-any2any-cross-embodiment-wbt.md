@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, whole-body-tracking, cross-embodiment, lora, peft, sonic, limx, unitree-g1, isaac-lab]
 status: complete
-updated: 2026-12-13
+updated: 2027-01-02
 project: https://any2any.top/
 code: https://github.com/Ming827/any2any_sonic2Oli
 arxiv: "2605.23733"
@@ -27,9 +27,16 @@ sources:
   - ../../sources/papers/sonic_transfer_frozen_wbc_codec_lora.md
 original: ../../sources/papers/any2any_arxiv_2605_23733.md
 summary: "Any2Any（arXiv:2605.23733）把单源人形 WBT 专家经运动学对齐与动力学敏感模块上的 LoRA 后训练迁到新机体，约 1% 全量训练成本将 Gear-SONIC 等骨干迁到 LimX Oli/Luna 等平台，另在 Oli 真机演示。"
+authors:
+  - "Ming Yang"
+  - "Tao Yu"
+  - "Feng Li"
+  - "Hua Chen"
 ---
 
 # Any2Any：跨具身高效全身跟踪迁移 | Any2Any: Efficient Cross-Embodiment Transfer for Humanoid Whole-Body Tracking
+
+> 署名核对（2027-01-02）：[arXiv:2605.23733v3 作者元数据](https://arxiv.org/abs/2605.23733v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

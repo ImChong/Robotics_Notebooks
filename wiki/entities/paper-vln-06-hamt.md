@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, inria]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2110.13309"
 summary: "层次化 ViT 编码完整历史全景序列，与历史动作、当前观测一同输入跨模态 Transformer。"
 related:
@@ -15,11 +15,18 @@ sources:
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
   - ../../sources/papers/vln_10_papers_catalog.md
 original: ../../sources/papers/vln_survey_06_hamt.md
+authors:
+  - "Shizhe Chen"
+  - "Pierre-Louis Guhur"
+  - "Cordelia Schmid"
+  - "Ivan Laptev"
 ---
 
 # HAMT
 
 **HAMT** 收录于 [深蓝具身智能 · VLN 10 项代表性研究](https://mp.weixin.qq.com/s/2_dYaN6IeWn_vvS_jmGqRQ) **第 06/10** 篇，归类为 **02 算法框架**。
+
+> 署名核对（2027-01-02）：[arXiv:2110.13309v2 作者元数据](https://arxiv.org/abs/2110.13309v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

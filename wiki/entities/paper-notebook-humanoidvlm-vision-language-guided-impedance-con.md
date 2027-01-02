@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, humanoid, manipulation, impedance-control, vlm, rag, contact-rich, unitree]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2601.14874"
 venue: "HRI 2026 (Late-Breaking Report)"
 summary: "HumanoidVLM 把\"挑阻抗参数 + 选抓取角\"这件老靠手调的事，外包给一个轻量管线：VLM 看一眼第一视角图把任务和物体说出来 → FAISS-RAG 从两个小数据库（9 个任务 + 9 个物体）里查出实验验证过的 stiffness/damping 与手指角→ 直接喂给 G1 的任务空间阻抗控制器，让接触富集的人形操作\"软硬合适\"。14 个测试场景命中率 93%。"
@@ -17,11 +17,18 @@ related:
   - ../concepts/llm-robotics-control-interfaces.md
   - ./paper-notebook-safehumanoid-vlm-rag-driven-control-of-upper-bod.md
   - ../methods/tactile-impedance-control.md
+authors:
+  - "Yara Mahmoud"
+  - "Yasheerah Yaqoot"
+  - "Miguel Altamirano Cabrera"
+  - "Dzmitry Tsetserukou"
 ---
 
 # HumanoidVLM
 
 **HumanoidVLM: Vision-Language-Guided Impedance Control for Contact-Rich Humanoid Manipulation** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：06_Manipulation）。本页编译自深读笔记与 arXiv 论文正文（实验数字、开源状态于 2026-09-28 核对），细节以论文 PDF 为准。
+
+> 署名核对（2027-01-02）：[arXiv:2601.14874v1 作者元数据](https://arxiv.org/abs/2601.14874v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, project, humanoid, whole-body-manipulation, contact-rich-manipulation, loco-manipulation, reinforcement-learning, sim2real, proprioception, unitree-g1, amazon, ucsd, umich]
 status: complete
-updated: 2026-11-13
+updated: 2027-01-02
 project_id: whole-body-dexterity
 arxiv: "2610.22184"
 project: https://www.wholebodydex.com/
@@ -18,11 +18,22 @@ sources:
 original:
   - ../../sources/papers/whole_body_dexterity_arxiv_2610_22184.md
 summary: "Whole-Body Dexterity（arXiv:2610.22184v1）用全身接触抓取生成、L/B/R 模式约束的 PPO 专家及扩散+逆动力学蒸馏，训练 G1 在手臂/躯干区域重定位物体；274k 轨迹、873M 帧，真机 45/50 遥操作任务完成，官方尚无可运行源码入口。"
+authors:
+  - "Conor Mc Gartoll"
+  - "An Dang"
+  - "Pranay Thangeda"
+  - "Arjun Gupta"
+  - "Carolina Higuera"
+  - "Nima Fazeli"
+  - "Mustafa Mukadam"
+  - "Manikantan Nambi"
 ---
 
 # Whole-Body Dexterity：让人形机器人用身体重定位物体
 
 **Whole-Body Dexterity（WBD）**（[arXiv:2610.22184](https://arxiv.org/abs/2610.22184)，[项目页](https://www.wholebodydex.com/)）把手臂、躯干等身体部位视为可用接触面，让人形机器人通过不断改变支撑位置来搬运大件物体。作者来自 Amazon、加州大学圣地亚哥分校与密歇根大学。
+
+> 署名核对（2027-01-02）：[arXiv:2610.22184v1 作者元数据](https://arxiv.org/abs/2610.22184v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

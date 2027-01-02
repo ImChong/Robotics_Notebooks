@@ -8,7 +8,7 @@ tags:
   - inverse-dynamics
   - huawei
 status: complete
-updated: 2026-11-09
+updated: 2027-01-02
 project_id: wise-wam-test-time-scaling
 arxiv: "2611.03585"
 related:
@@ -29,11 +29,18 @@ sources:
 original:
   - ../../sources/papers/wise-wam-test-time-scaling_arxiv_2611_03585.md
 summary: "WISE（arXiv:2611.03585，Huawei Canada / UBC）：对冻结 WAM 采样的 B 个动作+想象未来候选，按动作有效性、IDM 一致性、任务进度三项求和打分，执行得分最高者；B=4 时 RoboLab 6.0%→24.0%，LIBERO 平均 75.1%→78.3%。"
+authors:
+  - "Cheikh Ahmed"
+  - "Mahdi Mostajabdaveh"
+  - "Milad Yazdani"
+  - "Zirui Zhou"
 ---
 
 # Seeing Through the Illusion：WAM 的测试时扩展 WISE（arXiv:2611.03585）
 
 **WISE**（World Action Inference Scaling through Evaluation；*Seeing Through the Illusion: Test-Time Scaling for World Action Models*，[arXiv:2611.03585](https://arxiv.org/abs/2611.03585)，v1 2026-11-02）。作者 Cheikh Ahmed、Mahdi Mostajabdaveh、Zirui Zhou（Huawei Technologies Canada）、Milad Yazdani（University of British Columbia）。归档见 [来源归档](../../sources/papers/wise-wam-test-time-scaling_arxiv_2611_03585.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2611.03585v1 作者元数据](https://arxiv.org/abs/2611.03585v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

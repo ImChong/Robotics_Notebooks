@@ -3,7 +3,7 @@ type: entity
 project_id: cmp-irrt-star-height-adaptive-planner
 tags: [paper, quadruped, path-planning, perception, mamba, sampling-based-planning, unitree-go2, sysu]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.10470"
 code: https://github.com/MingfanZhao/height-adaptive-planner
 related:
@@ -20,11 +20,17 @@ sources:
   - ../../sources/repos/height-adaptive-planner.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "arXiv:2610.10470（ACML 2026）：俯视 RGB 经 Depth Anything V2+YOLOv11 得地面相对高度，高障碍绕行、低障碍可跨越；Channel Mamba PointNet 引导 IRRT* 采样并保留自由空间/信息椭圆回退，2D 基准节点 99.49 对 NIRRT* 102.92，可穿越场景路径缩短 7.7%-16.3%，Go2 演示 18/20 完成；仓库为最小发布且缺核心包。"
+authors:
+  - "Mingfan Zhao"
+  - "Wendong Mao"
+  - "Zhongfeng Wang"
 ---
 
 # CMP-IRRT*：感知辅助的四足高度自适应规划器
 
 **论文：** *CMP-IRRT\*: A Perception-Assisted Height-Adaptive Planner for Quadruped Robots*（[arXiv:2610.10470](https://arxiv.org/abs/2610.10470)，cs.RO，2026-10-07，ACML 2026）。作者 Mingfan Zhao、Wendong Mao、Zhongfeng Wang；周报标注为中山大学深圳校区（arXiv 页面未列机构）。[代码](https://github.com/MingfanZhao/height-adaptive-planner)。
+
+> 署名核对（2027-01-02）：[arXiv:2610.10470v1 作者元数据](https://arxiv.org/abs/2610.10470v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

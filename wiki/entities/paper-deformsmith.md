@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'simulation', 'deformable', 'manipulation', 'nankai']
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.18620"
 related:
   - ../tasks/manipulation.md
@@ -16,11 +16,19 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md
 summary: "DeformSmith（arXiv:2609.18620）：physics harness 引导的分层 agent 生成可变形交互资产；文本/单图输入；代码待发布。"
 original: ../../sources/papers/deformsmith_arxiv_2609_18620.md
+authors:
+  - "Can Li"
+  - "Jie Gu"
+  - "Zishun Deng"
+  - "Jingmin Chen"
+  - "Lei Sun"
 ---
 
 # DeformSmith（arXiv:2609.18620）
 
 **DeformSmith**（*Physics Harness-Guided Hierarchical Generation of Deformable Assets for Robot Manipulation*，[arXiv:2609.18620](https://arxiv.org/abs/2609.18620)，[项目页](https://can-lee.github.io/deformsmith-web/)）来自 [具身智能小站 9 篇盘点](../../sources/blogs/wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.18620v2 作者元数据](https://arxiv.org/abs/2609.18620v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

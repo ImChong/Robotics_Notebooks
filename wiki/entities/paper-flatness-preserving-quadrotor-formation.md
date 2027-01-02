@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, aerial, multi-robot, control, system-identification, iros-2026, upenn]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2607.12275"
 summary: "Flatness-Preserving Residual Learning（arXiv:2607.12275，IROS 2026 最佳学生论文）：保平坦性的编队残差动力学 + 反馈线性化，~28s 数据、5ms 环、跟踪误差 −31%，算力远低于 NMPC。"
 original: ../../sources/papers/flatness_preserving_quadrotor_formation_arxiv_2607_12275.md
@@ -13,11 +13,18 @@ related:
   - ../methods/reinforcement-learning.md
   - ../methods/trajectory-optimization.md
   - ../overview/iros-2026-awards-9-papers-technology-map.md
+authors:
+  - "Pei-An Hsieh"
+  - "Fengjun Yang"
+  - "Nikolai Matni"
+  - "M. Ani Hsieh"
 ---
 
 # Flatness-Preserving Residual Learning（紧密四旋翼编队）
 
 **Flatness-Preserving Residual Learning for Real-Time Tight Quadrotor Formation Flight**（[arXiv:2607.12275](https://arxiv.org/abs/2607.12275)，[视频](https://www.youtube.com/watch?v=uF26IkRFQMk)，**IROS 2026 最佳学生论文**）由 **宾夕法尼亚大学 GRASP Laboratory** 提出：在标称刚体模型上学习 **physics-informed 残差** 补偿下洗等气动干扰，并 **约束残差只依赖编队位姿/速度**，使多机系统仍 **微分平坦**，从而用 **反馈线性化 + 前馈** 实现 **5 ms** 级实时紧密编队。
+
+> 署名核对（2027-01-02）：[arXiv:2607.12275v4 作者元数据](https://arxiv.org/abs/2607.12275v4)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

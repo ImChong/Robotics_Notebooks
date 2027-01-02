@@ -4,7 +4,7 @@ type: entity
 tags: [paper, humanoid, sim2real, visual-rl, loco-manipulation, teacher-student, dagger, ppo, unitree-g1, isaac-lab, cvpr2026, nvidia, cmu, berkeley, cuhk, body-system-stack]
 status: complete
 original: ../../sources/papers/viral-humanoid-visual-sim2real.md
-updated: 2026-12-01
+updated: 2027-01-02
 arxiv: "2511.15200"
 venue: "CVPR 2026"
 code: https://github.com/NVlabs/GR00T-VisualSim2Real
@@ -29,11 +29,28 @@ sources:
   - ../../sources/papers/humanoid_rl_stack_42_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md
 summary: "VIRAL（arXiv:2511.15200，CVPR 2026）给出人形 loco-manipulation 的视觉 Sim2Real 全栈配方：PPO 特权教师以 delta 命令驱动预训练 WBC，大规模分块渲染仿真中用 DAgger+BC 蒸馏 RGB 学生，并结合 SysID、相机对齐与强视觉域随机化在 Unitree G1 上零样本部署。"
+authors:
+  - "Tairan He"
+  - "Zi Wang"
+  - "Haoru Xue"
+  - "Qingwei Ben"
+  - "Zhengyi Luo"
+  - "Wenli Xiao"
+  - "Ye Yuan"
+  - "Xingye Da"
+  - "Fernando Castañeda"
+  - "Shankar Sastry"
+  - "Changliu Liu"
+  - "Guanya Shi"
+  - "Linxi Fan"
+  - "Yuke Zhu"
 ---
 
 # VIRAL（Visual Sim-to-Real at Scale for Humanoid Loco-Manipulation）
 
 **VIRAL** 是一篇面向 **人形机器人 loco-manipulation** 的 **视觉 Sim2Real** 系统论文（arXiv:2511.15200，CVPR 2026）：策略 **完全在仿真中训练**，以 **机载 RGB + 本体感知** 在 **Unitree G1** 上 **零样本真机** 执行多步行走–放置–抓取–转向循环。作者强调贡献是 **「全栈技术配方 + 规模化」**——何种设计有效、何处失效、如何相互作用——而非单一新 RL 公式。
+
+> 署名核对（2027-01-02）：[arXiv:2511.15200v2 作者元数据](https://arxiv.org/abs/2511.15200v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

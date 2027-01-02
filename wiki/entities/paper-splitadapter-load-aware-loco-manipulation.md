@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, sim2real, online-adaptation, world-model, film, grl, amp, physhsi, unitree-g1, isaac-gym, mujoco, box-manipulation, samsung]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 original:
   - ../../sources/papers/splitadapter_arxiv_2606_03297.md
 arxiv: "2606.03297"
@@ -27,9 +27,16 @@ sources:
   - ../../sources/papers/motion_cerebellum_64_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_motion_cerebellum_survey.md
 summary: "SplitAdapter（arXiv:2606.03297）冻结 PhysHSI 类 AMP 人形搬箱策略，用物体/负载与动力学双分支历史编码、分裂世界模型、GRL 交叉对抗解耦与分层 FiLM 做负载感知在线适配；MuJoCo sim-to-sim 与 Unitree G1 零样本真机在 2–6 kg 与多搬放高度下显著提升 Full-task 成功率，6 kg 重载增益最大。"
+authors:
+  - "Jeonguk Kang"
+  - "Hanbyel Cho"
+  - "Sanghyun Kang"
+  - "Donghan Koo"
 ---
 
 # SplitAdapter（Load-Aware Humanoid Loco-Manipulation via Factorized Adaptation）
+
+> 署名核对（2027-01-02）：[arXiv:2606.03297v1 作者元数据](https://arxiv.org/abs/2606.03297v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

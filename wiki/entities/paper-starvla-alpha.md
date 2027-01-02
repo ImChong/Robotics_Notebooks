@@ -7,7 +7,7 @@ code_scope: "QwenOFT 连续回归基线与 alpha 受控实验配置"
 project_distinction: "alpha 独立论文 2604.11757；与 framework 论文 2604.05014 共用基础设施但研究问题不同"
 tags: [paper, vla, foundation-policy, benchmark, qwen, hkust, xjtu, cuhk, tsinghua, alibaba]
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 original:
   - ../../sources/papers/star_vla_alpha_arxiv_2604_11757_full_reading_2026_11_15.md
 sources:
@@ -21,9 +21,22 @@ related:
   - ../methods/vla.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
 summary: "StarVLA-α（2604.11757）以Qwen3-VL+MLP动作头控制骨干、数据和训练混杂变量，审计动作头/预训练/接口工程；specialist与generalist、仿真与真机协议分开报告。"
+authors:
+  - "Jinhui Ye"
+  - "Ning Gao"
+  - "Senqiao Yang"
+  - "Jinliang Zheng"
+  - "Zixuan Wang"
+  - "Yuxin Chen"
+  - "Pengguang Chen"
+  - "Yilun Chen"
+  - "Shu Liu"
+  - "Jiaya Jia"
 ---
 
 # StarVLA-α：简化 VLA 系统的受控基线
+
+> 署名核对（2027-01-02）：[arXiv:2604.11757v3 作者元数据](https://arxiv.org/abs/2604.11757v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

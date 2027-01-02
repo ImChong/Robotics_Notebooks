@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-models, model-based-rl, vla, opendrivelab, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2602.11075"
 venue: "RSS 2026"
 code: https://github.com/OpenDriveLab/RISE
@@ -24,6 +24,20 @@ sources:
   - ../../sources/repos/opendrivelab-rise.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
 summary: "RISE（arXiv:2602.11075，OpenDriveLab，RSS 2026）：组合式世界模型（动力学+进度/价值）里做想象 RL，再部署真机。OpenDriveLab/RISE 已开源；项目页是 opendrivelab.com/RISE/。"
+authors:
+  - "Jiazhi Yang"
+  - "Kunyang Lin"
+  - "Jinwei Li"
+  - "Wencong Zhang"
+  - "Tianwei Lin"
+  - "Longyan Wu"
+  - "Zhizhong Su"
+  - "Hao Zhao"
+  - "Ya-Qin Zhang"
+  - "Li Chen"
+  - "Ping Luo"
+  - "Xiangyu Yue"
+  - "Hongyang Li"
 ---
 
 # RISE：组合式世界模型里的自提升策略
@@ -31,6 +45,8 @@ summary: "RISE（arXiv:2602.11075，OpenDriveLab，RSS 2026）：组合式世界
 **RISE**（*Self-Improving Robot Policy with Compositional World Model*，[arXiv:2602.11075](https://arxiv.org/abs/2602.11075)，[项目页](https://opendrivelab.com/RISE/)，[代码](https://github.com/OpenDriveLab/RISE)）由 **OpenDriveLab** 提出（RSS 2026）：把真实世界 RL 换成在 **组合式世界模型** 中的想象强化学习，再经 PiPER 一类路径落到真机。Awesome **第 224/571**（63 World Models for VLA Training & Evaluation）在此升格。
 
 > **同名警告：** 不是酷哇 / 上交 / 河海的驾驶论文 [RISE：自适应想象调度](./paper-rise-adaptive-imagination-wam.md)（arXiv:2608.20430，`COOWAI/RISE`）。本页是操作域想象 RL。
+
+> 署名核对（2027-01-02）：[arXiv:2602.11075v2 作者元数据](https://arxiv.org/abs/2602.11075v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

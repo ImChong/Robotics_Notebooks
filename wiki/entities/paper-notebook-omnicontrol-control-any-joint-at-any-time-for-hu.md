@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, human-motion, motion-generation, diffusion, spatial-control, joint-control, iclr, humanoid-paper-notebooks, google]
 status: complete
-updated: 2026-11-20
+updated: 2027-01-02
 arxiv: "2310.08580"
 code: https://github.com/neu-3dvi/OmniControl
 related:
@@ -21,11 +21,19 @@ original:
   - ../../sources/papers/humanoid_pnb_omnicontrol-control-any-joint-at-any-time-for-hu.md
   - ../../sources/repos/omnicontrol.md
 summary: "OmniControl（ICLR 2024，arXiv:2310.08580）以 analytic spatial guidance 精确满足任意关节/任意时刻的三维位置约束，再以 realism guidance 联动修正全身；官方 MIT 代码、HumanML3D 权重与评测已发布。"
+authors:
+  - "Yiming Xie"
+  - "Varun Jampani"
+  - "Lei Zhong"
+  - "Deqing Sun"
+  - "Huaizu Jiang"
 ---
 
 # OmniControl：Control Any Joint at Any Time
 
 **OmniControl**（ICLR 2024，[arXiv:2310.08580](https://arxiv.org/abs/2310.08580)）由东北大学、Stability AI 与 Google Research 提出：在 MDM 式文本条件扩散上组合解析空间引导与可学习真实感引导，让一个模型接收任意关节、任意帧的稀疏或密集三维位置约束。
+
+> 署名核对（2027-01-02）：[arXiv:2310.08580v2 作者元数据](https://arxiv.org/abs/2310.08580v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

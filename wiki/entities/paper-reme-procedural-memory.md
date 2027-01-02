@@ -3,7 +3,7 @@ type: entity
 project_id: reme-procedural-memory-2512-10696
 tags: [paper, llm-agents, agent-memory, procedural-memory, experience-learning, self-improvement, tool-use, sjtu, alibaba]
 status: complete
-updated: 2026-11-23
+updated: 2027-01-02
 arxiv: "2512.10696"
 project: https://reme.agentscope.io/
 code: https://github.com/agentscope-ai/ReMe
@@ -18,9 +18,19 @@ sources:
   - ../../sources/papers/reme_procedural_memory_arxiv_2512_10696.md
   - ../../sources/repos/agentscope-ai-reme.md
 summary: "ReMe（arXiv:2512.10696，Findings ACL 2026）把成功关键点、失败触发点和成败差异蒸馏为场景索引的程序性经验；新任务检索、重排与改写，成功选择性写入，按 u/f 效用删旧。BFCL-V3/AppWorld 的 Qwen3-8B 动态记忆平均 Pass@4 为 55.03%，高于无记忆 Qwen3-14B 的 54.65%；未有机器人真机实验。"
+authors:
+  - "Zouying Cao"
+  - "Jiaji Deng"
+  - "Li Yu"
+  - "Weikang Zhou"
+  - "Zhaoyang Liu"
+  - "Bolin Ding"
+  - "Hai Zhao"
 ---
 
 # ReMe：动态程序性记忆让 Agent 从经验中演化 / Remember Me, Refine Me
+
+> 署名核对（2027-01-02）：[arXiv:2512.10696v2 作者元数据](https://arxiv.org/abs/2512.10696v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

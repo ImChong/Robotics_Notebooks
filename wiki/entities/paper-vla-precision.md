@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, online-rl, precision-manipulation, real-robot, chemistry, ustc]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2609.04355"
 code: https://github.com/scy-v/VLA-Precision
 related:
@@ -20,6 +20,19 @@ sources:
   - ../../sources/sites/vla-precision-github-io.md
   - ../../sources/repos/scy-v-vla-precision.md
 summary: "VLA-Precision（arXiv:2609.04355，USTC）：ACoB 非对称共自举 + ACoB-Stream 真机在线 RL；九项精密化学任务 98.3% 成功率、45.8 min/task；吞吐最高 10.9×；Apache-2.0 全栈已开源。"
+authors:
+  - "Chenyu Su"
+  - "Zhaolong Shen"
+  - "Yuan Qian"
+  - "Chen Qian"
+  - "Rui Zhang"
+  - "Feng Yan"
+  - "Weixing Chen"
+  - "Fei Zhang"
+  - "Jiamin Wang"
+  - "Zhen Kan"
+  - "Shuang Cong"
+  - "Weiwei Shang"
 ---
 
 # VLA-Precision：精密实机 VLA 在线强化学习
@@ -35,6 +48,8 @@ summary: "VLA-Precision（arXiv:2609.04355，USTC）：ACoB 非对称共自举 +
 | **平台** | UR5e/UR7e、Franka 等四 embodiment；九项精密化学操纵 |
 | **开源** | **已开源** Apache-2.0（2026-09-06）；[scy-v/VLA-Precision](https://github.com/scy-v/VLA-Precision) + LeRobot 遥操作分支 |
 | **arXiv** | [2609.04355](https://arxiv.org/abs/2609.04355) v2（2026-09-09 修订） |
+
+> 署名核对（2027-01-02）：[arXiv:2609.04355v4 作者元数据](https://arxiv.org/abs/2609.04355v4)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

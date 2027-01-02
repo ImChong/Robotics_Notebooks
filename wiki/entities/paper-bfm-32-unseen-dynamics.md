@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2505.13150"
 venue: "2025 · arXiv"
 summary: "负载/地面/硬件参数变化下的零样本动力学适配。"
@@ -17,6 +17,12 @@ sources:
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
 original: ../../sources/papers/bfm_awesome_unseen_dynamics_arxiv_2505_13150.md
+authors:
+  - "Maksim Bobrin"
+  - "Ilya Zisman"
+  - "Alexander Nikulin"
+  - "Vladislav Kurenkov"
+  - "Dmitry Dylov"
 ---
 
 # Zero-Shot Adaptation of Behavioral Foundation Models to Unseen Dynamics
@@ -24,6 +30,8 @@ original: ../../sources/papers/bfm_awesome_unseen_dynamics_arxiv_2505_13150.md
 **Zero-Shot Adaptation of Behavioral Foundation Models to Unseen Dynamics** 收录于 [awesome-bfm-papers](https://github.com/friedrichyuan/awesome-bfm-papers) **第 32/41** 篇，归类为 **04 Adaptation**（2025 · arXiv）。
 
 > **同主题深读：** [paper-any2any-cross-embodiment-wbt](../entities/paper-any2any-cross-embodiment-wbt.md) — 同题材（跨动力学/跨具身适配）的另一篇论文深读页，两者并非同一工作；本页保留本文的 survey 坐标与交叉引用。
+
+> 署名核对（2027-01-02）：[arXiv:2505.13150v2 作者元数据](https://arxiv.org/abs/2505.13150v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

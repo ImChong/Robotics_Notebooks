@@ -13,7 +13,7 @@ tags:
   - limx
   - sdu
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2605.14417"
 code: https://github.com/Hxxxz0/DAJI
 related:
@@ -31,11 +31,26 @@ sources:
 summary: "DAJI（arXiv:2605.14417）：用预期关节意图作语言条件人形的可部署中间接口——DAJI-Flow 自回归生成低频意图片段，DAJI-Act 结合本体感知解码高频动作；相对参考轨迹追踪，强调动作出现前的支撑切换与平衡准备，长程流式消融显示未来信息对闭环成功率至关重要。"
 original:
   - ../../sources/papers/daji_arxiv_2605_14417.md
+authors:
+  - "Haozhe Jia"
+  - "Honglei Jin"
+  - "Yuan Zhang"
+  - "Youcheng Fan"
+  - "Shaofeng Liang"
+  - "Lei Wang"
+  - "Shuxu Jin"
+  - "Kuimou Yu"
+  - "Zinuo Zhang"
+  - "Jianfei Song"
+  - "Wenshuo Chen"
+  - "Yutao Yue"
 ---
 
 # DAJI（预期关节意图 · 语言条件人形控制）
 
 **DAJI**（*Before the Body Moves: Learning Anticipatory Joint Intent for Language-Conditioned Humanoid Control*，arXiv:2605.14417，[项目页](https://hxxxz0.github.io/DAJI_PAGE/)）提出：流式语言全身控制需要的不是更「像人」的运动片段，而是 **语言生成与闭环控制之间** 一层 **可执行、且对未来物理过渡有预期** 的表示——**预期关节意图（anticipatory joint intent）**。
+
+> 署名核对（2027-01-02）：[arXiv:2605.14417v2 作者元数据](https://arxiv.org/abs/2605.14417v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

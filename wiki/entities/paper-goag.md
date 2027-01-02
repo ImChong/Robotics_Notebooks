@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-grasping, object-agnostic, generative-model, cea-list]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.19759"
 related:
   - ../concepts/dexterous-kinematics.md
@@ -17,11 +17,18 @@ sources:
   - ../../sources/sites/goag-cea-list.md
   - ../../sources/blogs/wechat_embodied_station_video_contact_control_10_papers_2026-08-22.md
 summary: "GOAG（arXiv:2608.19759，IROS 2026）：只学夹爪接触流形，推理接入物体特征；MultiDex 86.93%；截至入库日项目页未开源。"
+authors:
+  - "Julien Merand"
+  - "Boris Meden"
+  - "Mathieu Grossard"
+  - "Liming Chen"
 ---
 
 # GOAG
 
 **GOAG: Generative and Object-Agnostic Grasp Planner for Dexterous Robotic Manipulation**（[arXiv:2608.19759](https://arxiv.org/abs/2608.19759)，[项目页](../../sources/sites/goag-cea-list.md)）——巴黎-萨克雷大学 CEA-List；里昂中央理工 LIRIS。
+
+> 署名核对（2027-01-02）：[arXiv:2608.19759v1 作者元数据](https://arxiv.org/abs/2608.19759v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

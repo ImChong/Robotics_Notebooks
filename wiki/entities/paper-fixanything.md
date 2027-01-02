@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, cmu, novel-view-synthesis, 3dgs, nerf, video-diffusion, eccv-2026]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.23549"
 code: https://github.com/kvuong2711/fix-anything
 related:
@@ -19,11 +19,17 @@ sources:
   - ../../sources/sites/fix-anything-github-io.md
   - ../../sources/repos/fix-anything.md
 summary: "FixAnything（ECCV 2026，arXiv:2608.23549，CMU）：Wan2.1-I2V-14B + rank-64 LoRA 统一修复 3DGS/NeRF/mesh/稀疏点云渲染；mask 锚定训练视角；Flow-DPO 以 COLMAP 位姿 AUC@5° 作奖励；推理代码与 HF 权重已开源。"
+authors:
+  - "Khiem Vuong"
+  - "Deva Ramanan"
+  - "Srinivasa Narasimhan"
 ---
 
 # FixAnything
 
 **FixAnything: 3D-Consistent Rendering Refinement via Video Generative Priors**（[arXiv:2608.23549](https://arxiv.org/abs/2608.23549)，**ECCV 2026**，[项目页](../../sources/sites/fix-anything-github-io.md)）——卡内基梅隆大学（CMU）**Khiem Vuong**、**Deva Ramanan***、**Srinivasa Narasimhan***。
+
+> 署名核对（2027-01-02）：[arXiv:2608.23549v1 作者元数据](https://arxiv.org/abs/2608.23549v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

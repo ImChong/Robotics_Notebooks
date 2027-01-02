@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, wheeled-legged, world-model, residual-rl, payload-transport, ppo, isaac-lab, unitree-go2, unitree-g1, casia, ucas, bupt, bjtu]
 status: complete
-updated: 2026-10-02
+updated: 2027-01-02
 arxiv: "2609.39179"
 code: "https://github.com/zhaozijie2022/LocoWM"
 related:
@@ -20,11 +20,20 @@ sources:
   - ../../sources/repos/locowm.md
 summary: "LocoWM（arXiv:2609.39179，CASIA 等）：action-conditioned 世界模型一次前向预测 task substate 序列，残差适配器做 preactive 修正；两阶段 PPO 解耦行走与精度；Go2-W 真机三类任务零样本；G1 托盘仿真 94.1%；代码已开源。"
 original: ../../sources/papers/locowm_arxiv_2609_39179.md
+authors:
+  - "Zijie Zhao"
+  - "Shengqian Chen"
+  - "Xiaoxu Wang"
+  - "Han Jiang"
+  - "Yuanheng Zhu"
+  - "Dongbin Zhao"
 ---
 
 # LocoWM：世界模型引导的预动残差高精度行走
 
 **LocoWM**（*High-Precision Locomotion through World-Model-Guided Residual Adaptation*，[arXiv:2609.39179](https://arxiv.org/abs/2609.39179)，[项目页](https://zhaozijie2022.github.io/LocoWM)）由 **中国科学院自动化研究所（CASIA）**、**中国科学院大学（UCAS）**、**北京邮电大学（BUPT）**、**北京交通大学（BJTU）** 提出：用 **action-conditioned 世界模型** 在 **一次前向** 中预测未来 **task substate** 序列，**残差适配器** 据此在偏差可观测之前做 **preactive** 修正 \(a_t=a_t^b+a_t^r\)。**两阶段训练** 先学行走与子状态动力学，再冻结 base 与 WM 专训精度适配器。主实验在 **Unitree Go2-W** 背载非固定载荷上覆盖 **地形调平、加减速倾角补偿、推扰恢复**；附录在 **Unitree G1** 双手托盘仿真达 **94.1%** 载荷保留成功率。[代码](https://github.com/zhaozijie2022/LocoWM)
+
+> 署名核对（2027-01-02）：[arXiv:2609.39179v1 作者元数据](https://arxiv.org/abs/2609.39179v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

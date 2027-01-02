@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, survey, manipulation, foundation-models, vla, planning, imitation-learning, hkust-gz, westlake, pku, baai, xjtu, sydney, zju, casia]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2512.22983"
 venue: "arXiv 2025"
 related:
@@ -19,11 +19,31 @@ sources:
   - ../../sources/repos/awesome-robotics-manipulation.md
   - ../../sources/sites/awesome-robotics-manipulation.md
 summary: "Bai et al.（arXiv:2512.22983）以高层规划与低层学习式动作建模双轴，梳理基础模型时代机器人操作的 taxonomy、基准族谱与四大开放挑战，并配套 Awesome-Robotics-Manipulation 策展列表。"
+authors:
+  - "Shuanghao Bai"
+  - "Wenxuan Song"
+  - "Jiayi Chen"
+  - "Yuheng Ji"
+  - "Zhide Zhong"
+  - "Jin Yang"
+  - "Han Zhao"
+  - "Wanqi Zhou"
+  - "Zhe Li"
+  - "Pengxiang Ding"
+  - "Cheng Chi"
+  - "Chang Xu"
+  - "Xiaolong Zheng"
+  - "Donglin Wang"
+  - "Haoang Li"
+  - "Shanghang Zhang"
+  - "Badong Chen"
 ---
 
 # 基础模型时代具身操作综述（Planning & Learning）
 
 **Embodied Robot Manipulation in the Era of Foundation Models: Planning and Learning Perspectives**（Bai et al., arXiv:2512.22983）从 **算法功能角色** 而非模型家族出发，把现代操作栈分解为 **高层规划**（产出结构化规划产物）与 **低层学习式动作建模**（产出可执行动作/轨迹），并配套维护 [Awesome-Robotics-Manipulation](https://github.com/BaiShuanghao/Awesome-Robotics-Manipulation) 论文库。
+
+> 署名核对（2027-01-02）：[arXiv:2512.22983v2 作者元数据](https://arxiv.org/abs/2512.22983v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

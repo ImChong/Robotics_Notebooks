@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-survey, humanoid, berkeley, amazon]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2606.07934"
 summary: "MPC 重定向跨本体全身遥操作，使 teleop 数据可跨平台复用。"
 original: ../../sources/papers/loco_manip_survey_08_x_op.md
@@ -17,11 +17,18 @@ related:
   - ../overview/motion-cerebellum-category-06-cross-embodiment-teleop.md
   - ../overview/loco-manip-8-papers-technology-map.md
   - ../overview/loco-manip-category-04-contact-teleop.md
+authors:
+  - "Jen-Wei Wang"
+  - "Sarthak Kaingade"
+  - "Andrea Tagliabue"
+  - "Nicholas Morozovsky"
 ---
 
 # X-OP
 
 **X-OP** 收录于 [具身智能研究室 · Loco-Manip 8 篇周报](https://mp.weixin.qq.com/s/Ez87ljBYmCyIpLKjMjEyaQ) **第 08/8** 篇，归类为 **04 触觉与跨本体遥操作**。
+
+> 署名核对（2027-01-02）：[arXiv:2606.07934v1 作者元数据](https://arxiv.org/abs/2606.07934v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

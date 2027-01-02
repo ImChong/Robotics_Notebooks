@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, dataset, benchmark, human-motion, motion-capture, ut-austin, adobe]
 status: complete
-updated: 2026-11-14
+updated: 2027-01-02
 arxiv: "2504.10414"
 code: https://github.com/Jiaxin-Lu/humoto
 related:
@@ -20,11 +20,19 @@ original:
   - ../../sources/papers/humoto_reading.md
   - ../../sources/repos/jiaxin_lu_humoto.md
 summary: "人-物交互（HOI）数据长期面临手物严重遮挡、动作缺乏任务逻辑以及脚滑穿模等问题。HUMOTO 结合 LLM 场景编剧、Rokoko 惯性动捕服与 EMF 手套（30 fps）、双 Kinect + FoundationPose + SAM2 抗遮挡跟踪以及两阶段专业美术清洗，构建了 735 段（Fig. 11 统计 736 段）、约 7,875 秒、包含 63 件精确几何物体（72 个可动部件）与 Mixamo 65 骨骼人体网格的高保真 4D HOI 数据集（ICCV 2025）。"
+authors:
+  - "Jiaxin Lu"
+  - "Chun-Hao Paul Huang"
+  - "Uttaran Bhattacharya"
+  - "Qixing Huang"
+  - "Yi Zhou"
 ---
 
 # HUMOTO
 
 **HUMOTO: A 4D Dataset of Mocap Human Object Interactions** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：14_Human_Motion）。本页已对照 arXiv 原文（arXiv:2504.10414 v2，ICCV 2025）与官方代码仓库 `Jiaxin-Lu/humoto` 通读核对并编译。
+
+> 署名核对（2027-01-02）：[arXiv:2504.10414v2 作者元数据](https://arxiv.org/abs/2504.10414v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

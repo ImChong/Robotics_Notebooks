@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, reinforcement-learning, gpu-training, motion-tracking, humanoid, snu, deepmimic]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.09821"
 code: https://github.com/Scripter36/InstantMimic
 related:
@@ -18,11 +18,17 @@ sources:
   - ../../sources/repos/instantmimic.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vlm_manipulation_2026-09-10.md
 summary: "InstantMimic（arXiv:2609.09821，SIGGRAPH Asia 2026）：SNU 将仿真/环境/策略推理/更新整合为 GPU-native 单执行流；标准动作跟踪秒级收敛，37.4 h AMASS 预训练压到约 30 min；GitHub 待发布。"
+authors:
+  - "Ikjun Choi"
+  - "Geonho Leem"
+  - "Jungdam Won"
 ---
 
 # InstantMimic：秒级物理技能模仿训练系统
 
 **InstantMimic**（*A High Performance System for Learning Physics-based Skills in Seconds*，[arXiv:2609.09821](https://arxiv.org/abs/2609.09821)，[项目页](https://scripter36.github.io/projects/instantmimic/)）由 **首尔大学（SNU）Intelligent Motion Lab** 提出（SIGGRAPH Asia 2026，Conditionally accepted）。本文 **不动模仿学习算法**，而是把 **训练系统** 做成 GPU-native：在 GPU 物理后端上整合仿真、环境计算、策略推理与策略更新，消除传统管线中 **碎片化 kernel launch** 与 **CPU 内存访问** 带来的硬件空转。
+
+> 署名核对（2027-01-02）：[arXiv:2609.09821v1 作者元数据](https://arxiv.org/abs/2609.09821v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

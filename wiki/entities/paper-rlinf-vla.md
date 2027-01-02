@@ -7,7 +7,7 @@ tags:
   - framework
   - tsinghua
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2510.06710"
 code: https://github.com/RLinf/RLinf
 related:
@@ -20,11 +20,32 @@ sources:
 summary: "RLinf-VLA（arXiv:2510.06710）：统一 VLA+RL 训练平台：多模型、算法与仿真环境共用接口，并协同调度仿真、推理与训练算力；算法侧技术报告。"
 original:
   - ../../sources/papers/rlinf-vla_arxiv_2510_06710.md
+authors:
+  - "Hongzhi Zang"
+  - "Mingjie Wei"
+  - "Si Xu"
+  - "Yongji Wu"
+  - "Zhen Guo"
+  - "Yuanqing Wang"
+  - "Hao Lin"
+  - "Peihong Wang"
+  - "Liangzhi Shi"
+  - "Yuqing Xie"
+  - "Zhexuan Xu"
+  - "Zhihao Liu"
+  - "Kang Chen"
+  - "Wenhao Tang"
+  - "Quanlu Zhang"
+  - "Weinan Zhang"
+  - "Chao Yu"
+  - "Yu Wang"
 ---
 
 # RLinf-VLA（arXiv:2510.06710）
 
 **RLinf-VLA**（*RLinf-VLA: A Unified and Efficient Framework for Reinforcement Learning of Vision-Language-Action Models*，[arXiv:2510.06710](https://arxiv.org/abs/2510.06710)）收录于 [多模空间 · 一周 VLA 研究趋势简析（2026.08.10–08.16）第二篇](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-10_part2.md) **架构模块** 段。
+
+> 署名核对（2027-01-02）：[arXiv:2510.06710v3 作者元数据](https://arxiv.org/abs/2510.06710v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

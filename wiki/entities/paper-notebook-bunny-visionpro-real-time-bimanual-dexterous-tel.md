@@ -12,7 +12,7 @@ tags:
   - ucsd
   - humanoid-paper-notebooks
 status: complete
-updated: 2026-11-15
+updated: 2027-01-02
 arxiv: "2407.03162"
 code: https://github.com/Dingry/BunnyVisionPro
 related:
@@ -30,11 +30,22 @@ sources:
   - ../../sources/sites/bunny-visionpro.md
   - ../../sources/repos/bunny-visionpro.md
 summary: "Bunny-VisionPro（arXiv:2407.03162）：用 Apple Vision Pro 驱动 24-DoF 双 xArm7+Ability Hand，联合高速手重定向、机械臂碰撞/奇异规避与振动触觉；基础遥操作已 MIT 开源，论文安全模块仍未完整发布。"
+authors:
+  - "Runyu Ding"
+  - "Yuzhe Qin"
+  - "Jiyue Zhu"
+  - "Chengzhe Jia"
+  - "Shiqi Yang"
+  - "Ruihan Yang"
+  - "Xiaojuan Qi"
+  - "Xiaolong Wang"
 ---
 
 # Bunny-VisionPro：Vision Pro 双手灵巧遥操作与触觉反馈
 
 **Bunny-VisionPro**（*Real-Time Bimanual Dexterous Teleoperation for Imitation Learning*，[arXiv:2407.03162](https://arxiv.org/abs/2407.03162)）由香港大学与加州大学圣地亚哥分校提出。
+
+> 署名核对（2027-01-02）：[arXiv:2407.03162v1 作者元数据](https://arxiv.org/abs/2407.03162v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

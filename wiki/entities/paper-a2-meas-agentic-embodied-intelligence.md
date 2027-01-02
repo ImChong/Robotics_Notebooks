@@ -11,7 +11,7 @@ tags:
   - whole-body-manipulation
   - sjtu
 status: complete
-updated: 2026-11-11
+updated: 2027-01-02
 arxiv: "2611.09124"
 code: https://github.com/AutoLab-SAI-SJTU/A2MEAS
 original:
@@ -36,11 +36,24 @@ sources:
   - ../../sources/sites/a2-meas.md
   - ../../sources/repos/a2meas.md
 summary: "A²-MEAS（arXiv:2611.09124，上海交通大学 AutoLab 与 Anyverse Dynamics）：用学习的纠错码把 MetaBrain 的恢复指令、空间证据、执行历史和基础动作提案送进动作专家的残差 Adapter，底座冻结、部署权重固定；BEHAVIOR 2026 公开集 100 任务完整系统 Q 0.6411、成功率 45.40%。"
+authors:
+  - "Chao Liang"
+  - "Ke Chen"
+  - "Fengxiaoxiao Li"
+  - "Shibo Huang"
+  - "Yufeng Sun"
+  - "Zhaokai Yin"
+  - "Jianhuan Lai"
+  - "Haozhe Feng"
+  - "Chenghuan Jia"
+  - "Zhipeng Zhang"
 ---
 
 # A²-MEAS：用「纠错码」把诊断接入连续控制
 
 **A²-MEAS**（*Toward the Era of Agentic Embodied Intelligence*，[arXiv:2611.09124](https://arxiv.org/abs/2611.09124)，[项目页](https://a2-meas.github.io/)，[代码](https://github.com/AutoLab-SAI-SJTU/A2MEAS)）由上海交通大学人工智能学院 AutoLab 与 Anyverse Dynamics 研究实验室（论文首页署名）提出。它是一个具身多智能体框架：VLM 协调器 MetaBrain 维护任务目标并给出恢复指令，诊断智能体提供定位、跟踪、接触等证据，动作模型 A²-WLA 生成连续控制；中间用一个学习出来的「纠错码」接口，让诊断真正改变下一段动作。本期收录于「具身智能小站」2026-11-10 更新（深读篇）。
+
+> 署名核对（2027-01-02）：[arXiv:2611.09124v1 作者元数据](https://arxiv.org/abs/2611.09124v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

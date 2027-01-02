@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, locomotion, reinforcement-learning, physics-informed, ground-reaction-force, unitree-g1, isaac-sim, ucas]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2604.23702"
 summary: "QuietWalk（arXiv:2604.23702，NIMTE·UCAS·Westlake）：逆动力学约束 PINN 从本体感知估计双足竖直 GRF，冻结后作 RL 冲击惩罚；G1 真机 1.2 m/s 下平均降噪 7.17 dB（MNL），跨赤脚/滑板鞋/运动鞋/高跟鞋与多地面材质鲁棒行走，部署无需力传感器。"
 original: ../../sources/papers/quietwalk_arxiv_2604_23702.md
@@ -20,6 +20,16 @@ related:
   - ./isaac-gym-isaac-lab.md
   - ./paper-learning-quiet-walking-aibo.md
   - ./paper-tactilestep.md
+authors:
+  - "Hanze Hu"
+  - "Luying Feng"
+  - "Silu Chen"
+  - "Tianjiang Zheng"
+  - "Dexin Jiang"
+  - "Wei Chen"
+  - "Chi Zhang"
+  - "Guilin Yang"
+  - "Yaochu Jin"
 ---
 
 # QuietWalk：面向多样鞋型的物理感知低噪人形行走
@@ -27,6 +37,8 @@ related:
 > **同名辨析：** 本页为 **人形 G1 + PINN-GRF**（arXiv:2604.23702）。Sony aibo 上的 **足端接触速度** 低噪 RL 见 [Learning Quiet Walking（arXiv:2502.10983）](./paper-learning-quiet-walking-aibo.md)（项目页亦称 QuietWalk）。
 
 **QuietWalk**（*Physics-Informed Reinforcement Learning for Ground Reaction Force-Aware Humanoid Locomotion Under Diverse Footwear*，NIMTE / UCAS / Westlake 等，arXiv:[2604.23702](https://arxiv.org/abs/2604.23702)）提出 **「物理感知 GRF 估计 + 强化学习」** 耦合框架：先用 **逆动力学约束 PINN** 从 **6 帧本体感知历史** 估计双足 **竖直地面反力（GRF）**，再将 **冻结预测器** 嵌入 PPO 训练环作为 **冲击惩罚奖励**，使策略在 **无部署期力传感器** 时仍能 **显式抑制足地冲击**；配套 **足+鞋统一几何建模管线** 与 **分阶段课程**，在 **Unitree G1** 上实现跨 **赤脚 / 滑板鞋 / 运动鞋 / 高跟鞋** 与多地面材质的 **低噪鲁棒行走**。
+
+> 署名核对（2027-01-02）：[arXiv:2604.23702v1 作者元数据](https://arxiv.org/abs/2604.23702v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

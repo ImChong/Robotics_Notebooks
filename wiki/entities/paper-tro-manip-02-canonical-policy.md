@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, tro-manip-survey, se3-equivariant, point-cloud, zju, purdue]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2505.18474"
 summary: "点云观测映射到规范化 3D 坐标系，使策略学习满足 SE(3) 等变；仿真 +18.0%、真机 +39.7%。"
 related:
@@ -16,11 +16,18 @@ sources:
   - ../../sources/papers/tro_manip_survey_02_canonical_policy.md
   - ../../sources/blogs/wechat_shenlan_tro_manip_5_papers_survey.md
   - ../../sources/papers/tro_manip_5_papers_catalog.md
+authors:
+  - "Zhiyuan Zhang"
+  - "Zhengtong Xu"
+  - "Jai Nanda Lakamsani"
+  - "Yu She"
 ---
 
 # Canonical Policy
 
 **Canonical Policy** 收录于 [深蓝具身智能 · T-RO 2026 操作学习精选](https://mp.weixin.qq.com/s/nswA-jCGC3kr9iQjhRRuXQ) **第 02/5** 篇，归类为 **02 三维与手物表征**。
+
+> 署名核对（2027-01-02）：[arXiv:2505.18474v2 作者元数据](https://arxiv.org/abs/2505.18474v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

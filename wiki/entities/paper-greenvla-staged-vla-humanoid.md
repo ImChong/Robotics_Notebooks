@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vla, humanoid, multi-embodiment, flow-matching, behavior-cloning, reinforcement-learning, manipulation, bimanual, data-curation, sber-robotics, google]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2602.00919"
 code: "https://github.com/greenvla/GreenVLA"
 original:
@@ -27,11 +27,42 @@ sources:
   - ../../sources/repos/greenvla.md
   - ../../sources/sites/greenvla-github-io.md
 summary: "Green-VLA（arXiv:2602.00919，Sber Robotics Center）五阶段 VLA：L0 底座 VLM→L1 网页接地→R0 多本体预训练→R1 本体 SFT→R2 保守 RL；DataQA+64 维语义统一动作+flow-matching 专家；Green 人形 32 DoF 上身零样本跨本体部署，R0 即超 π₀ 等基线，R2 在 WidowX 上较 R1 +24% 绝对成功率。"
+authors:
+  - "I. Apanasevich"
+  - "M. Artemyev"
+  - "R. Babakyan"
+  - "P. Fedotova"
+  - "D. Grankin"
+  - "E. Kupryashin"
+  - "A. Misailidi"
+  - "D. Nerus"
+  - "A. Nutalapati"
+  - "G. Sidorov"
+  - "I. Efremov"
+  - "M. Gerasyov"
+  - "D. Pikurov"
+  - "Y. Senchenko"
+  - "S. Davidenko"
+  - "D. Kulikov"
+  - "M. Sultankin"
+  - "K. Askarbek"
+  - "O. Shamanin"
+  - "D. Statovoy"
+  - "E. Zalyaev"
+  - "I. Zorin"
+  - "A. Letkin"
+  - "E. Rusakov"
+  - "A. Silchenko"
+  - "V. Vorobyov"
+  - "S. Sobolnikov"
+  - "A. Postnikov"
 ---
 
 # Green-VLA：分阶段通才 VLA 与人形部署
 
 **Green-VLA** 是 Sber Robotics Center 提出的 **分阶段 Vision–Language–Action 框架**（arXiv:[2602.00919](https://arxiv.org/abs/2602.00919)，[项目页](https://greenvla.github.io/)，[代码](https://github.com/greenvla/GreenVLA)）：在 **约 3000 小时** 跨本体机器人演示（少于 π₀ 的 >10k h）与 **24M** 网页多模态样本上，用 **DataQA 质量过滤**、**语义统一动作空间**、**五阶段课程** 与 **保守 R2 RL 对齐**，把单一 flow-matching 策略部署到 **Green 人形上身 32 DoF**、双臂 Cobot、WidowX 与 Google Robot，并在 Simpler / CALVIN / 电商货架等基准上报告 **R0 即超多项 foundation policy、R2 进一步拉开长程差距**。
+
+> 署名核对（2027-01-02）：[arXiv:2602.00919v2 作者元数据](https://arxiv.org/abs/2602.00919v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

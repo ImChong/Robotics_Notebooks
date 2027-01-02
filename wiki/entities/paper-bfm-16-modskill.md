@@ -3,7 +3,7 @@ type: entity
 project_id: modskill
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, hku, upenn]
 status: complete
-updated: 2026-12-30
+updated: 2027-01-02
 arxiv: "2502.14140"
 venue: "ICCV 2025"
 project: https://yh2371.github.io/modskill/
@@ -24,9 +24,15 @@ sources:
   - ../../sources/repos/modskill.md
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+authors:
+  - "Yiming Huang"
+  - "Zhiyang Dou"
+  - "Lingjie Liu"
 ---
 
 # ModSkill：Physical Character Skill Modularization
+
+> 署名核对（2027-01-02）：[arXiv:2502.14140v1 作者元数据](https://arxiv.org/abs/2502.14140v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

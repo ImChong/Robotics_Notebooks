@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, embodied-agent, memory, benchmark, scene-graph, llm-agent, mobile-manipulation, dexmate, cmu, purdue]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.12561"
 project_id: memoreval
 project: https://MeMoREval.github.io/
@@ -20,11 +20,23 @@ sources:
   - ../../sources/sites/memoreval.md
 summary: "MeMoREval（arXiv:2610.12561，Dexmate/CMU/Purdue）：在 Genesis 的四个室内场景 53 任务上隔离比较文字、描述、原始帧、帧+场景图四类记忆模态；Gemini 3.7 Flash 上帧+场景图任务成功 75%、文字仅 39%，存帧写入成本不高于存描述；代码仓库截至 2026-10-12 为空。"
 original: ../../sources/papers/health-next500-400-memoreval-embodied-memory-modality.md
+authors:
+  - "Junxiang Wang"
+  - "Yuchen Liu"
+  - "Yi Wu"
+  - "Guofei Chen"
+  - "Nir Pechuk"
+  - "Tao Chen"
+  - "Zackory Erickson"
+  - "Yuzhe Qin"
+  - "Tianyu Li"
 ---
 
 # MeMoREval：具身智能体该记文字、图像还是场景图？
 
 **MeMoREval**（论文 *What Should Embodied Agents Remember? Benchmarking and Evaluating Memory Modality for Embodied Agents*，[arXiv:2610.12561](https://arxiv.org/abs/2610.12561)，[项目页](https://MeMoREval.github.io/)）由 **Dexmate / 卡内基梅隆大学（CMU）/ 普渡大学（Purdue）** 提出：一个把「记忆存什么模态」单独隔离出来的基准协议，在四个仿真室内场景的 53 个任务上同时衡量任务成功率与写入/读取的推理成本，并用两段真机演示说明协议可迁移。
+
+> 署名核对（2027-01-02）：[arXiv:2610.12561v1 作者元数据](https://arxiv.org/abs/2610.12561v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

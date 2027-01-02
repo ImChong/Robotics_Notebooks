@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, odometry, ekf, proprioception, contact-reliability, transformer, sim2real, agibot, whu]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2609.02222"
 related:
   - ../formalizations/ekf.md
@@ -18,11 +18,22 @@ original:
 sources:
   - ../../sources/papers/focus_foot_observation_confidence_arxiv_2609_02222.md
 summary: "FOCUS（arXiv:2609.02222，WHU/AgiBot）：连续足部 FK 可靠度替代二值接触门控；因果 Transformer 只吃 IMU+下肢关节，在 EKF 里混合 FK/IMU 速度并放大观测噪声；A3 Ultra 真机走路 ATE −70.8%；确认未开源。勿与物体中心 FOCUS 世界模型混淆。"
+authors:
+  - "Kaixin Feng"
+  - "Angsong Li"
+  - "Shaopeng Zhang"
+  - "Enyu Li"
+  - "Peiwen Lin"
+  - "Chuang Wang"
+  - "You Li"
+  - "Haiyu Lan"
 ---
 
 # FOCUS：连续足部置信度的人形本体里程计
 
 **FOCUS**（*Foot Observation Confidence for Robust Humanoid Proprioceptive Odometry*；方法全称 **Foot Observation Confidence from Unannotated Simulation**，[arXiv:2609.02222](https://arxiv.org/abs/2609.02222)）由 **武汉大学（WHU）** 与 **智元机器人（AgiBot）** 提出：在接触辅助 EKF 里，用 **每只脚的连续 FK 可靠度** \(w_L,w_R\in[0,1]\) 代替「整脚接触 / 不接触」硬开关。网络只在仿真里用自动信号训练，部署只吃 **IMU + 下肢关节**，面向力矩估计不可靠的硬件。真机平台是 **A3 Ultra**（174 cm / 60 kg），**不是** Unitree G1。
+
+> 署名核对（2027-01-02）：[arXiv:2609.02222v1 作者元数据](https://arxiv.org/abs/2609.02222v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

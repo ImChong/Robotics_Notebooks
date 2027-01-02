@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, 3d-reconstruction, streaming, monocular, slam, computer-vision, alibaba, amap-cvlab, open-source, china-embodied-opensource]
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2608.27529"
 code: https://github.com/amap-cvlab/ABot-Recon
 related:
@@ -23,11 +23,23 @@ sources:
 summary: "ABot-Recon（arXiv:2608.27529）：固定 12 帧局部上下文的单目 RGB 长视频流式 3D 重建；每步预测点图与相邻相对位姿并序贯组合；Oxford Spires ATE 4.35 m（约 −40%）。"
 institutions:
   - alibaba
+authors:
+  - "Jiarong Han"
+  - "Jincheng Xiong"
+  - "Yuzhou Liu"
+  - "Linzhe Shi"
+  - "Changjie Wu"
+  - "Ning Guo"
+  - "Mu Xu"
+  - "Hang Zhang"
+  - "Ming Qian"
 ---
 
 # ABot-Recon：局部上下文长视频流式 3D 重建
 
 **ABot-Recon**（*Revisiting Local Context for Long-Horizon Streaming 3D Reconstruction*，[arXiv:2608.27529](https://arxiv.org/abs/2608.27529)，[代码](https://github.com/amap-cvlab/ABot-Recon)）由 **阿里巴巴 AMap CV Lab** 等提出：在 **单目 RGB** 长视频上 **在线** 估计相机运动与局部几何，**不** 用随序列增长的学习型长程记忆，而固定 **12 帧**（前 11 帧 KV + 当前帧）局部窗口。
+
+> 署名核对（2027-01-02）：[arXiv:2608.27529v1 作者元数据](https://arxiv.org/abs/2608.27529v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

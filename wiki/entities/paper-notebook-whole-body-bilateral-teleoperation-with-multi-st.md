@@ -11,7 +11,7 @@ tags:
   - humanoid-paper-notebooks
   - uiuc
 status: complete
-updated: 2026-11-15
+updated: 2027-01-02
 arxiv: "2508.09846"
 related:
   - ../overview/paper-notebook-category-07-teleoperation.md
@@ -24,11 +24,18 @@ sources:
   - ../../sources/papers/whole_body_bilateral_teleop_arxiv_2508_09846.md
   - ../../sources/papers/humanoid_pnb_whole-body-bilateral-teleoperation-with-multi-st.md
 summary: "Whole-Body Bilateral Teleoperation（arXiv:2508.09846）：视觉尺寸 + VLM 先验 + DH-CEM 并行仿真在线估计负载惯性，驱动 SATYRR 平衡点和操作补偿；3.3 kg 重载验证，未见官方代码。"
+authors:
+  - "Donghoon Baek"
+  - "Amartya Purushottam"
+  - "Jason J. Choi"
+  - "Joao Ramos"
 ---
 
 # Whole-Body Bilateral Teleoperation：带多阶段物体参数估计的轮式人形遥操作
 
 **Whole-Body Bilateral Teleoperation with Multi-Stage Object Parameter Estimation for Wheeled Humanoid Locomanipulation**（[arXiv:2508.09846](https://arxiv.org/abs/2508.09846)）由 UIUC 团队提出，把未知负载惯性在线估计接入 SATYRR 轮式人形的全身双边遥操作、平衡点更新和柔顺操作控制。
+
+> 署名核对（2027-01-02）：[arXiv:2508.09846v2 作者元数据](https://arxiv.org/abs/2508.09846v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

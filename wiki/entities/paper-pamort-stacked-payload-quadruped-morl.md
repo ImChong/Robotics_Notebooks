@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, quadruped, reinforcement-learning, multi-objective-rl, payload-transport, locomotion, teacher-student, sim2real, unitree-go2, fujitsu]
 status: complete
-updated: 2026-10-12
+updated: 2027-01-02
 arxiv: "2610.05819"
 project_id: pamort-stacked-payload-quadruped-morl
 related:
@@ -19,11 +19,19 @@ sources:
   - ../../sources/papers/pamort_arxiv_2610_05819.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "PAMORT（arXiv:2610.05819）：富士通在 Unitree Go2 上用偏好向量条件化的多目标 PPO 策略加冻结策略上的在线权重调节器，在无载荷传感器下运输未固定堆叠箱体；真机 8 任务平均成功率 0.850 对 0.675，代码截至入库日未发布。"
+authors:
+  - "Nobuo Namura"
+  - "Masayuki Hiromoto"
+  - "Kento Uemura"
+  - "Hironobu Sasaki"
+  - "Kanata Suzuki"
 ---
 
 # PAMORT：用多目标强化学习运输未固定的堆叠载荷
 
 **PAMORT**（论文 *Transporting Unsecured Stacked Payloads with a Quadrupedal Robot via Multi-Objective Reinforcement Learning*，[arXiv:2610.05819](https://arxiv.org/abs/2610.05819)）来自 **富士通（Fujitsu Limited）**：在 Unitree Go2 躯干板上堆放不固定的箱子，用“运动 vs 载荷稳定”两组奖励训练一个以偏好向量为条件的策略，再训练一个只看本体感知的权重调节器在线改变偏好。
+
+> 署名核对（2027-01-02）：[arXiv:2610.05819v1 作者元数据](https://arxiv.org/abs/2610.05819v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

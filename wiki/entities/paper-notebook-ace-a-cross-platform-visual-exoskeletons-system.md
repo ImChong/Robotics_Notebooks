@@ -11,7 +11,7 @@ tags:
   - ucsd
   - humanoid-paper-notebooks
 status: complete
-updated: 2026-11-15
+updated: 2027-01-02
 arxiv: "2408.11805"
 code: https://github.com/ACETeleop/ACETeleop
 related:
@@ -28,11 +28,23 @@ sources:
   - ../../sources/sites/ace-teleop.md
   - ../../sources/repos/ace-teleop.md
 summary: "ACE（CoRL 2024）：约 600 美元的双臂视觉—外骨骼接口，以 FK 捕获腕部、相机捕获手指，再经 IK/重定向跨 xArm、H1、GR-1、B1 与 Franka 部署；源码和硬件文件已公开但软件许可未明确。"
+authors:
+  - "Shiqi Yang"
+  - "Minghuan Liu"
+  - "Yuzhe Qin"
+  - "Runyu Ding"
+  - "Jialong Li"
+  - "Xuxin Cheng"
+  - "Ruihan Yang"
+  - "Sha Yi"
+  - "Xiaolong Wang"
 ---
 
 # ACE：跨平台低成本视觉—外骨骼灵巧遥操作
 
 **ACE**（*A Cross-Platform Visual-Exoskeletons System for Low-Cost Dexterous Teleoperation*，[arXiv:2408.11805](https://arxiv.org/abs/2408.11805)）由加州大学圣地亚哥分校提出，发表于 CoRL 2024。
+
+> 署名核对（2027-01-02）：[arXiv:2408.11805v1 作者元数据](https://arxiv.org/abs/2408.11805v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

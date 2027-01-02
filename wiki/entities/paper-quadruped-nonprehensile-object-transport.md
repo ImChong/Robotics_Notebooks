@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, quadruped, nonprehensile-manipulation, trajectory-optimization, mpc, whole-body-control, payload-transport, tum, mbzuai, tampere, naples-federico-ii]
 status: complete
-updated: 2026-10-12
+updated: 2027-01-02
 arxiv: "2610.07245"
 project_id: quadruped-nonprehensile-object-transport
 project: https://quadtransport.github.io/icra/
@@ -22,11 +22,19 @@ sources:
   - ../../sources/sites/quadtransport_icra.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "arXiv:2610.07245：TUM 等先用闭环敏感度最小化规划对惯性/摩擦不确定性不敏感的物体运动，再用同时预测机器人与载荷的 24 维凸 MPC 加全身 QP 跟踪；相对固定姿态和直线轨迹基线滑动约减少 50% 与 30%，代码未发布。"
+authors:
+  - "Ainoor Teimoorzadeh"
+  - "Riccardo Pretto"
+  - "Mario Selvaggio"
+  - "Gokhan Alcan"
+  - "Sami Haddadin"
 ---
 
 # 四足机器人鲁棒非抓取式物体运输
 
 论文 *Robust Nonprehensile Object Transport with Quadruped Robots*（[arXiv:2610.07245](https://arxiv.org/abs/2610.07245)）由 **慕尼黑工业大学（TUM）**、坦佩雷大学、那不勒斯费德里科二世大学与 **穆罕默德·本·扎耶德人工智能大学（MBZUAI）** 的作者完成，研究四足机器人背上托盘上不被固定的物体在行走中如何不滑落。
+
+> 署名核对（2027-01-02）：[arXiv:2610.07245v1 作者元数据](https://arxiv.org/abs/2610.07245v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

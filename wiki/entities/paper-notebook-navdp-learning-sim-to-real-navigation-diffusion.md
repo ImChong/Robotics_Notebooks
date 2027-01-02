@@ -13,7 +13,7 @@ tags:
   - hku
   - humanoid-paper-notebooks
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2505.08712"
 code: https://github.com/InternRobotics/NavDP
 related:
@@ -31,11 +31,23 @@ sources:
 original:
   - ../../sources/papers/humanoid_pnb_navdp.md
 summary: "NavDP（arXiv:2505.08712，ICRA 2026）用仿真 ESDF/A* 生成 363.2 km、1244 场景 RGB-D 数据；共享 Transformer 的扩散头生成多条轨迹、critic 用特权 ESDF 监督筛安全样本，零样本迁移轮式/四足/人形。代码和 benchmark 已开源，checkpoint 需表单获取。"
+authors:
+  - "Wenzhe Cai"
+  - "Jiaqi Peng"
+  - "Yuqiang Yang"
+  - "Yujian Zhang"
+  - "Meng Wei"
+  - "Hanqing Wang"
+  - "Yilun Chen"
+  - "Tai Wang"
+  - "Jiangmiao Pang"
 ---
 
 # NavDP：特权信息引导的 Sim2Real 导航扩散策略
 
 **NavDP**（*Learning Sim-to-Real Navigation Diffusion Policy with Privileged Information Guidance*，[arXiv:2505.08712](https://arxiv.org/abs/2505.08712)，ICRA 2026）由上海人工智能实验室、清华大学、浙江大学与香港大学提出：纯仿真训练一个 RGB-D 轨迹生成器，并让 critic 用全局 ESDF 学会筛掉危险候选，部署时只需局部观测。
+
+> 署名核对（2027-01-02）：[arXiv:2505.08712v3 作者元数据](https://arxiv.org/abs/2505.08712v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -8,7 +8,7 @@ tags:
   - flow-matching
   - manipulation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2607.02503"
 related:
   - ../overview/wm-action-consequence-category-02-contact-modeling.md
@@ -31,11 +31,25 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md
   - ../../sources/blogs/wechat_embodied_ai_lab_world_model_physics_fidelity.md
 summary: "VT-WAM（arXiv:2607.02503）：统一流匹配联合预测未来视觉、触觉形变与动作；非对称 MoT + 接触门控 AVTAG；六类真机接触任务平均 71.67%（+26.67pp vs Fast-WAM、+35.84pp vs OmniVTLA）。"
+authors:
+  - "Shuai Tian"
+  - "Yupeng Zheng"
+  - "Yuhang Zheng"
+  - "Songen Gu"
+  - "Yujie Zang"
+  - "Yuxing Qin"
+  - "Weize Li"
+  - "Haoran Li"
+  - "Wenchao Ding"
+  - "Dongbin Zhao"
+institutions: [casia, ucas, nus, fudan, tars-robotics]
 ---
 
 # VT-WAM（Visual-Tactile World Action Model · arXiv:2607.02503）
 
 **VT-WAM**（*VT-WAM: Visual-Tactile World Action Model for Contact-Rich Manipulation*，[arXiv:2607.02503](https://arxiv.org/abs/2607.02503)，中科院自动化所 / TARS Robotics 等，[vt-wam.github.io](https://vt-wam.github.io/)）在 **统一流匹配框架** 内 **联合学习未来视觉、触觉形变与动作**；通过 **非对称 MoT 注意力** 用首帧视觉锚定场景、完整触觉序列建模接触演化，并以 **接触门控 AVTAG** 在接触阶段提高动作对触觉证据的依赖。
+
+> 署名核对（2027-01-02）：[arXiv:2607.02503v1 原文首页](https://arxiv.org/html/2607.02503v1)（[作者元数据](https://arxiv.org/abs/2607.02503v1)）。署名机构：Institute of Automation, Chinese Academy of Sciences；University of Chinese Academy of Sciences；National University of Singapore；Fudan University；TARS Robotics。按论文署名保留机构名称；不把资助、机器人平台或独立研究者作机构。
 
 ## 一句话定义
 

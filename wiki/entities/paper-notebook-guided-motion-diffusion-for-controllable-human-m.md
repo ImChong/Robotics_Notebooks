@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, human-motion, motion-generation, diffusion, spatial-control, trajectory-control, obstacle-avoidance, iccv, humanoid-paper-notebooks, eth]
 status: complete
-updated: 2026-11-20
+updated: 2027-01-02
 arxiv: "2305.12577"
 code: https://github.com/korrawe/guided-motion-diffusion
 related:
@@ -22,11 +22,18 @@ original:
   - ../../sources/sites/gmd-project.md
   - ../../sources/repos/guided-motion-diffusion.md
 summary: "GMD（ICCV 2023，arXiv:2305.12577）以 emphasis projection、投影空间插补和 dense signal propagation，把文本、root 轨迹、稀疏关键点与障碍目标函数接入两阶段动作扩散；官方 MIT 训推代码与权重已发布。"
+authors:
+  - "Korrawe Karunratanakul"
+  - "Konpat Preechakul"
+  - "Supasorn Suwajanakorn"
+  - "Siyu Tang"
 ---
 
 # GMD：Guided Motion Diffusion
 
 **GMD**（*Guided Motion Diffusion for Controllable Human Motion Synthesis*，ICCV 2023，[arXiv:2305.12577](https://arxiv.org/abs/2305.12577)）由苏黎世联邦理工与 VISTEC 提出：先把稀疏空间目标变成根轨迹，再用强调全局信息的动作扩散模型合成局部姿态，从而同时接入文本、轨迹、关键位置与避障目标。
+
+> 署名核对（2027-01-02）：[arXiv:2305.12577v3 作者元数据](https://arxiv.org/abs/2305.12577v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

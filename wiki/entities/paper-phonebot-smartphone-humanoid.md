@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, hardware, low-cost, open-source, smartphone, locomotion, rl, ucla]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 project_id: phonebot-smartphone-humanoid
 arxiv: "2610.08737"
 project: https://phonebot.dev
@@ -22,11 +22,18 @@ sources:
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 original:
   - ../../sources/papers/phonebot_arxiv_2610_08737.md
+authors:
+  - "Ruochen Hou"
+  - "Quanyou Wang"
+  - "Daniel Koh"
+  - "Dennis W. Hong"
 ---
 
 # PhoneBot：复用智能手机的低成本开源人形平台
 
 **PhoneBot**（*A Low-Cost Open Humanoid Robot Platform Reusing Smartphones*，arXiv:2610.08737，UCLA RoMeLa 实验室，Dennis W. Hong 等）是一个 **483 mm 高、1.8 kg、13 DoF 的小型人形**：躯干上放一部普通 Android 手机，用它的 IMU、相机、Wi-Fi 和处理器完成感知、策略推理与人机交互，下肢由 13 个 DYNAMIXEL XL430 舵机驱动，面向教学与快速原型，整机约 $400（不含手机）。
+
+> 署名核对（2027-01-02）：[arXiv:2610.08737v1 作者元数据](https://arxiv.org/abs/2610.08737v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

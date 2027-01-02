@@ -11,7 +11,7 @@ tags:
   - minco
   - zju
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 project_id: flap-active-perception-3d-navigation
 arxiv: "2606.17630"
 venue: arXiv 2026
@@ -26,11 +26,23 @@ sources:
   - ../../sources/papers/flap_arxiv_2606_17630.md
 original: ../../sources/papers/flap_arxiv_2606_17630.md
 summary: "FLAP（arXiv:2606.17630）：ZJU 无先验地图 3D UAV 规划——传感器系 FOV 主动感知惩罚 + 可优化 AP 子段 + MINCO 联合时空优化；窄垂直 FOV 与竖向机动仿真/真机验证。"
+authors:
+  - "Mengke Zhang"
+  - "Sitong Li"
+  - "Tiancheng Lai"
+  - "Ruitian Pang"
+  - "Mingxuan Zhang"
+  - "Qingcheng Chen"
+  - "Fei Gao"
+  - "Chao Xu"
+  - "Yanjun Cao"
 ---
 
 # FLAP（FOV 约束主动感知 · 无先验地图 3D 导航）
 
 **FLAP**（*FOV-Constrained Active Perception Planning for Prior-Map-Free 3D Navigation*，arXiv:2606.17630，[论文](https://arxiv.org/abs/2606.17630)）是浙江大学提出的 **无先验地图四旋翼轨迹优化** 框架：把 **主动感知** 写成轨迹优化中的 **可微惩罚项**，在 **传感器坐标系** 从 UAV 动力学推导 **FOV 可见性约束**，并用 **速度触发** 机制与 **可优化主动感知（AP）子段** 在安全性与航时效率之间自适应折中。
+
+> 署名核对（2027-01-02）：[arXiv:2606.17630v1 作者元数据](https://arxiv.org/abs/2606.17630v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

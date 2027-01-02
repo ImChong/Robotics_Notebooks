@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, booster, state-estimation, odometry]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2511.18857"
 summary: "AutoOdom 把\"足式机器人本体感知里程计（只用 IMU + 关节传感器）\"这件事纯学习化：第一阶段在大规模仿真里学到非线性动力学和频繁变化的接触状态，第二阶段在少量真机数据上做自回归微调——让模型学着\"喂自己的预测当输入\"，由此自然抑制传感器噪声和累计漂移，在 Booster T1 上把 ATE / RPE 相比 Legolas 砍掉了 36%–59%。"
 original: ../../sources/papers/humanoid_pnb_autoodom.md
@@ -16,11 +16,18 @@ related:
   - ../concepts/contact-estimation.md
   - ./paper-notebook-learning-contact-representation-for-leg-odometry.md
   - ./paper-notebook-booster-gym-an-end-to-end-rl-framework-for-human.md
+authors:
+  - "Changsheng Luo"
+  - "Yushi Wang"
+  - "Wenhan Cai"
+  - "Mingguo Zhao"
 ---
 
 # AutoOdom
 
 **AutoOdom: Learning Auto-regressive Proprioceptive Odometry for Legged Locomotion**（Changsheng Luo、Yushi Wang、Mingguo Zhao，清华大学自动化系；Wenhan Cai，Booster Robotics；arXiv 2025-11-24 提交）收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：09_State_Estimation）。本页基于论文原文通读（见 [参考来源](#参考来源)）。
+
+> 署名核对（2027-01-02）：[arXiv:2511.18857v1 作者元数据](https://arxiv.org/abs/2511.18857v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

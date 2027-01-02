@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, ucas]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2304.03047"
 summary: "连续环境 VLN-CE 下拓扑建图、跨模态规划与底层控制（含避障）三模块串联的端到端框架。"
 related:
@@ -18,11 +18,21 @@ sources:
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
   - ../../sources/papers/vln_10_papers_catalog.md
   - ../../sources/papers/realm_last_3_meter_vln_arxiv_2607_03792.md
+authors:
+  - "Dong An"
+  - "Hanqing Wang"
+  - "Wenguan Wang"
+  - "Zun Wang"
+  - "Yan Huang"
+  - "Keji He"
+  - "Liang Wang"
 ---
 
 # ETPNav
 
 **ETPNav** 收录于 [深蓝具身智能 · VLN 10 项代表性研究](https://mp.weixin.qq.com/s/2_dYaN6IeWn_vvS_jmGqRQ) **第 09/10** 篇，归类为 **02 算法框架**。
+
+> 署名核对（2027-01-02）：[arXiv:2304.03047v3 作者元数据](https://arxiv.org/abs/2304.03047v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, active-learning, confidence, tsinghua]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.25572"
 code: https://github.com/ConfAL-WM/ConfAL-WM
 related:
@@ -20,11 +20,19 @@ sources:
   - ../../sources/repos/confal-wm.md
   - ../../sources/blogs/wechat_embodied_station_wam_vla_cross_embodiment_9_papers_2026-08-28.md
 summary: "ConfAL-WM（arXiv:2608.25572）：稠密置信度风险图驱动动作条件世界模型后训练；RoboTwin 2.0；GitHub + HF 权重/数据已开源。"
+authors:
+  - "Xiang Liu"
+  - "Kunwei Wu"
+  - "Miao Liu"
+  - "Sen Cui"
+  - "Changshui Zhang"
 ---
 
 # ConfAL-WM
 
 **ConfAL-WM: Confidence-Guided Active Learning for Action-Conditioned World Models**（[arXiv:2608.25572](https://arxiv.org/abs/2608.25572)，[项目页](https://ConfAL-WM.github.io)，[代码](https://github.com/ConfAL-WM/ConfAL-WM)）——清华大学（Tsinghua）。
+
+> 署名核对（2027-01-02）：[arXiv:2608.25572v3 作者元数据](https://arxiv.org/abs/2608.25572v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

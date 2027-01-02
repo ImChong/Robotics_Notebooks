@@ -3,7 +3,7 @@ type: entity
 project_id: dreamer-v1-1912-01603
 tags: ["paper", "world-model", "model-based-rl", "dreamer", "hmi-papers"]
 status: complete
-updated: 2026-12-25
+updated: 2027-01-02
 arxiv: "1912.01603"
 code: https://github.com/danijar/dreamer
 venue: "ICLR 2020"
@@ -23,11 +23,19 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_ref_23813a5cbed0b2b6d37e_dream-to-control-learning-behaviors-by-l.md
   - ../../sources/papers/hmi_p064_dreamer-latent-imagination.md
   - ../../sources/repos/humanoid-motion-intelligence.md
+authors:
+  - "Danijar Hafner"
+  - "Timothy Lillicrap"
+  - "Jimmy Ba"
+  - "Mohammad Norouzi"
+institutions: [utoronto, google, google-deepmind]
 ---
 
 # Dreamer: Dream to Control / 潜在想象学习控制
 
 **Dreamer**（*Dream to Control: Learning Behaviors by Latent Imagination*，2019，[arXiv:1912.01603](https://arxiv.org/abs/1912.01603)）收录于具身智能研究室 [论文与项目总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md) **P064**，主分类为 **世界模型、VLA与Agent**。本文为同一论文的统一详情节点，兼容 HMI P064 与 RCL Foundational work 第 157 项两条策展入口；机制和量化结果以作者原文为准。
+
+> 署名核对（2027-01-02）：[arXiv:1912.01603v3 原文首页](https://arxiv.org/html/1912.01603v3)（[作者元数据](https://arxiv.org/abs/1912.01603v3)）。署名机构：University of Toronto；Google Brain；DeepMind（原文历史名称）。按论文署名保留机构名称；不把资助、机器人平台或独立研究者作机构。
 
 ## 一句话定义
 

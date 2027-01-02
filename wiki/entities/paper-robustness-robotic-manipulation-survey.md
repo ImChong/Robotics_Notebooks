@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, robustness, survey, perception, planning, control, policy-learning, hardware, duke, stanford, mit]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2606.31494"
 venue: "arXiv 2026"
 summary: "Dong et al.（arXiv:2606.31494）系统综述机器人操作鲁棒性：任务中心定义、POMDP/鲁棒控制双形式化、不确定性与失败管理双原则，并按感知–规划–控制–策略学习–硬件梳理机制与评测协议。"
@@ -19,11 +19,22 @@ related:
   - ../queries/tactile-feedback-in-rl.md
   - ../queries/contact-rich-manipulation-guide.md
   - ../queries/grasp-policy-selection.md
+authors:
+  - "Yifei Dong"
+  - "Zhanyi Sun"
+  - "Lujie Yang"
+  - "Manuel Baum"
+  - "Kei Ikemura"
+  - "Shuran Song"
+  - "Florian T. Pokorny"
+  - "Xianyi Cheng"
 ---
 
 # Robustness of Robotic Manipulation
 
 **Robustness of Robotic Manipulation: Foundations and Frontiers**（Dong et al., arXiv:2606.31494）是面向 **操作鲁棒性** 本身的系统综述，而非把 robustness 当作附带话题。论文给出共享概念语言、统一数学表述，并按 **感知–规划–控制–策略学习–硬件** 五模块归纳已有机制与评测方法，指出向人类级鲁棒性仍缺的 benchmark 与跨范式融合问题。
+
+> 署名核对（2027-01-02）：[arXiv:2606.31494v1 作者元数据](https://arxiv.org/abs/2606.31494v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

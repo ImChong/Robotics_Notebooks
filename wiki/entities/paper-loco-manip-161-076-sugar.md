@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, loco-manip-contact-survey, contact-data, human-video, imitation-learning, reinforcement-learning, isaaclab, humanoid, unitree-g1, pku, beihang]
 status: complete
-updated: 2026-11-14
+updated: 2027-01-02
 arxiv: "2605.20373"
 venue: "arXiv 2026"
 code: https://github.com/tianshuwu/SUGAR
@@ -24,11 +24,22 @@ sources:
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_loco_manip_161_survey.md
   - ../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md
 summary: "SUGAR（arXiv:2605.20373）由北大与北航提出，通过「视频抽取粗略交互先验（SAMBody/FoundationPose/VLM）→ 特权 RL Refiner 物理清洗（含 Progressive State Pool）→ BC+RL Tracker 蒸馏与 12 层 DiT Command Generator 分层闭环策略」将第三人称人类视频转化为参考轨迹无关的 Unitree G1 真机交互策略（六任务实机 6/10–9/10）；MIT 代码已开源训练与演示权重。"
+authors:
+  - "Tianshu Wu"
+  - "Xiangqi Kong"
+  - "Yue Chen"
+  - "Qize Yu"
+  - "Hang Ye"
+  - "Jia Li"
+  - "Yizhou Wang"
+  - "Hao Dong"
 ---
 
 # SUGAR
 
 **SUGAR**（*A Scalable Human-Video-Driven Generalizable Humanoid Loco-Manipulation Learning Framework*，`arXiv:2605.20373v1`）由北京大学 CFCS 与北京航空航天大学提出，解决「人类交互视频丰富但物理不可行，遥操作精确却昂贵难扩展」的核心矛盾：先把无标注人类 HOI 视频抽取为粗略运动与接触先验，再通过特权强化学习将噪声轨迹清洗成物理可行的示范，最终蒸馏出无需在线参考轨迹的「Diffusion 命令生成器 + 底层全身跟踪器」分层闭环策略。
+
+> 署名核对（2027-01-02）：[arXiv:2605.20373v1 作者元数据](https://arxiv.org/abs/2605.20373v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

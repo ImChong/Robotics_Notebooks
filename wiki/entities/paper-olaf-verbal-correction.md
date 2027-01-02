@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, agentic-robots, robot-learning, microsoft, ut-austin]
 status: complete
-updated: 2026-11-16
+updated: 2027-01-02
 project_id: olaf-verbal-correction
 arxiv: "2310.17555"
 project: "https://ut-austin-rpl.github.io/olaf/"
@@ -12,9 +12,18 @@ sources:
   - "../../sources/papers/agentic_2310_17555.md"
   - "../../sources/sites/agentic-olaf-verbal-correction.md"
 summary: "OLAF 将用户停止机器人时给出的语言纠错转为介入前短窗口的动作标签，并用行为克隆更新视觉运动策略。"
+authors:
+  - "Huihan Liu"
+  - "Alice Chen"
+  - "Yuke Zhu"
+  - "Adith Swaminathan"
+  - "Andrey Kolobov"
+  - "Ching-An Cheng"
 ---
 
 # OLAF：从语言纠错重标注动作并更新策略
+
+> 署名核对（2027-01-02）：[arXiv:2310.17555v1 作者元数据](https://arxiv.org/abs/2310.17555v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

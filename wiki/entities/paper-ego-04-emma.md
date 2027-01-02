@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, egocentric, ego-survey, embodied-ai, georgia-tech]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2509.04443"
 code: "https://ego-moma.github.io/"
 summary: "人类移动操作 Ego 数据 + 静态机器人数据共训，绕开大规模移动机器人遥操作成本。"
@@ -14,6 +14,15 @@ sources:
 related:
   - ../overview/ego-9-papers-technology-map.md
   - ../overview/ego-category-02-human-to-robot.md
+authors:
+  - "Lawrence Y. Zhu"
+  - "Pranav Kuppili"
+  - "Ryan Punamiya"
+  - "Patcharapong Aphiwetsa"
+  - "Dhruv Patel"
+  - "Simar Kareer"
+  - "Sehoon Ha"
+  - "Danfei Xu"
 ---
 
 # EMMA（跨本体人机迁移 · arXiv:2509.04443）
@@ -21,6 +30,8 @@ related:
 **EMMA** 收录于 [具身智能研究室 · Ego 9 篇专题](https://mp.weixin.qq.com/s/4JQ1xa-cJ7J1ep_e4txNnA) **第 04/9** 篇，归类为 **02 人→机器人**。
 
 > **命名注意：** 勿与 Waymo 驾驶端到端模型 [EMMA（End-to-End Multimodal Model for Autonomous Driving）](./paper-emma-waymo-e2e.md)（arXiv:2410.23262）混淆。
+
+> 署名核对（2027-01-02）：[arXiv:2509.04443v3 作者元数据](https://arxiv.org/abs/2509.04443v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

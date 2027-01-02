@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, human-motion, egocentric, exocentric, ego-exo, hmd, mocap, meta, eth, embodied-ai]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 original:
   - ../../sources/papers/egoexomocap_arxiv_2607_15868.md
   - ../../sources/repos/egoexomocap.md
@@ -22,11 +22,23 @@ sources:
   - ../../sources/sites/egoexomocap-siplab.md
   - ../../sources/repos/egoexomocap.md
 summary: "EgoExoMoCap（ECCV 2026 Spotlight，Meta RLA + ETH SIPLAB）用分布式 HMD 将连续 ego 头/腕轨迹与间歇 exo 图像在 wearer 坐标系下融合：EgoNet 粗定位、ViTPose 射线规范化、DINOv3 置信门控与时空 Transformer，在 Nymeria / EgoHumans 野外场景优于纯 ego、纯 exo 与朴素融合；官方 GitHub 已建仓但代码待发布。"
+authors:
+  - "Jiaxi Jiang"
+  - "Bharat Lal Bhatnagar"
+  - "Nan Yang"
+  - "Lingni Ma"
+  - "Sebastian Starke"
+  - "Robin Kips"
+  - "Nadine Bertsch"
+  - "Christian Holz"
+  - "Federica Bogo"
 ---
 
 # EgoExoMoCap
 
 **EgoExoMoCap: Distributed Ego-Exo Human Motion Capture**（Jiang et al., ECCV 2026 Spotlight）提出一种**分布式、可穿戴**的野外人体动捕框架：两名及以上佩戴 HMD（论文以 Project Aria 为主）的受试者互为观测者，将 **egocentric 连续头/腕轨迹** 与 **exocentric 间歇 RGB 观测** 在 wearer 头局部坐标系下统一融合，输出全局 SMPL 全身运动，面向具身 AI、VR/AR 与可扩展人类交互数据采集。
+
+> 署名核对（2027-01-02）：[arXiv:2607.15868v1 作者元数据](https://arxiv.org/abs/2607.15868v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -10,7 +10,7 @@ tags:
   - li-auto
   - open-source
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2609.21449"
 code: https://github.com/MachEmbodied/ME-Dex-1.0
 original:
@@ -35,11 +35,25 @@ sources:
   - ../../sources/repos/machembodied-me-dex-1-0.md
   - ../../sources/blogs/wechat_li_auto_me_brain_vlm_u0_dex_2026-09-25.md
 summary: "ME-Dex 1.0（arXiv:2609.21449，理想汽车 Foundation Model）：三专家 MoT WAM 联合预测未来视频/触觉/动作；H-Bridge 共享注意力 + Canonical Hand + Unified Tactile AE；RoboTwin avg 78.9% Clean→Random；推理 runtime 已开源。"
+authors:
+  - "Xuancheng Zhang"
+  - "Xuetao Liu"
+  - "Qianying Tang"
+  - "Jizhe Wang"
+  - "Runsheng Wang"
+  - "Zhijing Cheng"
+  - "Bochen Lin"
+  - "Haoran Wen"
+  - "Ming Li"
+  - "Kun Zhan"
+  - "Yu Liu"
 ---
 
 # ME-Dex 1.0：异构触觉进入 World Action Modeling
 
 **ME-Dex 1.0**（*Bringing Heterogeneous Tactile Sensing into World Action Modeling*，[arXiv:2609.21449](https://arxiv.org/abs/2609.21449)，[项目页](https://machembodied.com/ME-Dex/ME-Dex1.0.html)，[代码](https://github.com/MachEmbodied/ME-Dex-1.0)）由 **理想汽车（Li Auto）Foundation Model** 提出：**MachEmbodied-Dex-1.0** 把触觉与视频并列建模为 **未来观测**，在 Mixture-of-Transformers 内用 flow matching 联合预测 future video、future tactile latents 与 action chunks。[2026-09-25 理想四篇盘点](../../sources/blogs/wechat_li_auto_me_brain_vlm_u0_dex_2026-09-25.md) 强调 **插接/夹持** 类任务需触觉未来，与 ME-Brain 真机插充电器低成功率形成互补读法（**复用本页**）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.21449v2 作者元数据](https://arxiv.org/abs/2609.21449v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

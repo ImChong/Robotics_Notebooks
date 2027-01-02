@@ -8,7 +8,7 @@ tags:
   - georgia-tech
   - umd
 status: complete
-updated: 2026-11-12
+updated: 2027-01-02
 arxiv: "2610.36823"
 project: https://tapestry-wam.github.io/
 original: ../../sources/papers/tapestry_arxiv_2610_36823.md
@@ -31,11 +31,21 @@ sources:
   - ../../sources/blogs/wechat_senlanke_weekly_manipulation_2026-10-26_30.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "TAPESTRY（arXiv:2610.36823，CoRL 2026）：把每个动作时间步当作视频 VAE 的单个补丁标记，让 CogVideoX-2B 骨干经三种扩散目标联合训练，部署时只做一步动作去噪、不生成视频。"
+authors:
+  - "Jeremy A. Collins"
+  - "Seungjae Lee"
+  - "Rachanon Wachakorn"
+  - "Krishnan Srinivasan"
+  - "Animesh Garg"
+  - "Vitor Campagnolo Guizilini"
+  - "Paarth Shah"
 ---
 
 # Tapestry（arXiv:2610.36823）
 
 **TAPESTRY**（*TAPESTRY: A Single Backbone for Video Generation and Robot Control*，缩写展开 Tokenizing Actions as Video Patches in a Shared Transformer Policy，[arXiv:2610.36823](https://arxiv.org/abs/2610.36823)，[项目页](https://tapestry-wam.github.io/)）作者来自 Georgia Tech、马里兰大学与 Toyota Research Institute，发表于 CoRL 2026。线索来自 [具身智能小站 2026-10-28 盘点](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)，并出现在 Glen Berseth 的 CoRL 2026 阅读清单。本页依据原文通读写成，归档见 [tapestry_arxiv_2610_36823.md](../../sources/papers/tapestry_arxiv_2610_36823.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2610.36823v1 作者元数据](https://arxiv.org/abs/2610.36823v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

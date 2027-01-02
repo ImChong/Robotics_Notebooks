@@ -3,7 +3,7 @@ type: entity
 project_id: athlete-tennis
 tags: [paper, humanoid, rl, sports, tennis, motion-matching, teacher-student, dagger, sim2real, unitree-g1, hkust-gz]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2610.13572"
 project: "https://hazintihoa.github.io/athlete.github.io/"
 code: "https://anonymous.4open.science/r/athlete-humanoid-tennis"
@@ -25,11 +25,21 @@ related:
   - ../methods/beyondmimic.md
   - ./mjlab.md
   - ./unitree-g1.md
+authors:
+  - "Zhihao Tian"
+  - "Zifan Wang"
+  - "Enzheng Zhu"
+  - "Xun Yang"
+  - "Jialong Qin"
+  - "Mengbo Wang"
+  - "Junwei Liang"
 ---
 
 # ATHLETE：用通用行走数据加普通视频学人形反应式网球
 
 **ATHLETE**（论文 *ATHLETE: Learning Reactive Humanoid Tennis via Trajectory-Guided Motion Matching*，[arXiv:2610.13572](https://arxiv.org/abs/2610.13572)，[项目页](https://hazintihoa.github.io/athlete.github.io/)，[代码匿名镜像](https://anonymous.4open.science/r/athlete-humanoid-tennis)）由 **香港科技大学（广州）（HKUST-GZ）** 提出：不采集任务专用的网球动捕，而是把 LAFAN1 通用行走/跑步与从网球练习视频重建的击球动作，用轨迹引导的运动匹配拼成接近-击球参考，再蒸馏为不需要参考动作的反应策略。
+
+> 署名核对（2027-01-02）：[arXiv:2610.13572v1 作者元数据](https://arxiv.org/abs/2610.13572v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

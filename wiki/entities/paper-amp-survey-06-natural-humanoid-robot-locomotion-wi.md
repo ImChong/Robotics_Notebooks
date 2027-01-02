@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, amp, motion-prior, generative-prior, cvae, locomotion, zju, sim2real]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2503.09015"
 venue: arXiv
 summary: "GMP（arXiv:2503.09015）用冻结 CVAE 在线合成全身参考轨迹，以关节/关键点稠密 guidance reward 指导 PPO，相对 AMP 标量风格分提供更细粒度自然走跑监督。"
@@ -20,11 +20,20 @@ sources:
   - ../../sources/papers/humanoid_amp_survey_19_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_amp_motion_prior_survey.md
 original: ../../sources/papers/gmp_generative_motion_prior_arxiv_2503_09015.md
+authors:
+  - "Haodong Zhang"
+  - "Liang Zhang"
+  - "Zhenghan Chen"
+  - "Lu Chen"
+  - "Yue Wang"
+  - "Rong Xiong"
 ---
 
 # GMP：生成式运动先验与自然人形走跑
 
 **GMP**（*Natural Humanoid Robot Locomotion with Generative Motion Prior*，arXiv:2503.09015）收录于 [AMP 运动先验专题](https://mp.weixin.qq.com/s/YZsm3855iP3TNTTt1aou7w) **第 06/19** 篇（**02 人形走跑**）。策展导读：**严格来说不是传统 AMP**，但是极佳对照——它用 **冻结 CVAE** 生成参考轨迹 + **稠密 motion guidance**，回答「若不用对抗判别器，先验如何仍服务自然 locomotion」。
+
+> 署名核对（2027-01-02）：[arXiv:2503.09015v1 作者元数据](https://arxiv.org/abs/2503.09015v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

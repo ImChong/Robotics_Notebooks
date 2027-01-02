@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, rl, motion-control, body-system-stack, cmu]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2403.04436"
 venue: curated
 summary: "H2O 的完整名字是 Human-to-Humanoid。它要解决的问题很直接：能不能让一个人通过自己的身体动作，实时驱动一个人形机器人做全身动作，而不是只控制手臂或轮式底盘。"
@@ -21,11 +21,21 @@ sources:
   - ../../sources/repos/awesome-physical-ai-natnew.md
 original:
   - ../../sources/papers/humanoid_rl_stack_07_learning_human_to_humanoid_real_time_whole_body.md
+authors:
+  - "Tairan He"
+  - "Zhengyi Luo"
+  - "Wenli Xiao"
+  - "Chong Zhang"
+  - "Kris Kitani"
+  - "Changliu Liu"
+  - "Guanya Shi"
 ---
 
 # Learning Human-to-Humanoid Real-Time Whole-Body Teleoperation
 
 **Learning Human-to-Humanoid Real-Time Whole-Body Teleoperation** 收录于 [具身智能研究室 · 42 篇 humanoid RL 运动控制长文](https://mp.weixin.qq.com/s/hz9JXtJeUPRfUGzfD-pZuA) **第 07/42** 篇，归类为 **01 数据 · 重定向 · 遥操作**。
+
+> 署名核对（2027-01-02）：[arXiv:2403.04436v1 作者元数据](https://arxiv.org/abs/2403.04436v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -10,7 +10,7 @@ tags:
   - navsim
   - hust
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 venue: "CVPR 2025"
 arxiv: "2411.15139"
 code: https://github.com/hustvl/DiffusionDrive
@@ -33,6 +33,18 @@ sources:
   - ../../sources/papers/e2e_ad_diffusiondrive.md
   - ../../sources/repos/hustvl_diffusiondrive.md
 summary: "DiffusionDrive（arXiv:2411.15139，CVPR 2025 Highlight）：先预测多模态锚点轨迹再截断扩散去噪，把去噪步数压到约 2 步，在 NAVSIM 上冲高 PDMS 并达约 45 FPS。 开源：已开源。"
+authors:
+  - "Bencheng Liao"
+  - "Shaoyu Chen"
+  - "Haoran Yin"
+  - "Bo Jiang"
+  - "Cheng Wang"
+  - "Sixu Yan"
+  - "Xinbang Zhang"
+  - "Xiangyu Li"
+  - "Ying Zhang"
+  - "Qian Zhang"
+  - "Xinggang Wang"
 ---
 
 # DiffusionDrive（DiffusionDrive: Truncated Diffusion Model for End-to-End Autonomous Driving · arXiv:2411.15139）
@@ -40,6 +52,8 @@ summary: "DiffusionDrive（arXiv:2411.15139，CVPR 2025 Highlight）：先预测
 **DiffusionDrive**（*DiffusionDrive: Truncated Diffusion Model for End-to-End Autonomous Driving*，[2411.15139](https://arxiv.org/abs/2411.15139)，CVPR 2025 Highlight）由 **华中科技大学 hustvl（HUST）等** 提出，收录于深蓝AI《端到端自动驾驶：十大前沿算法盘点》**截断扩散实时规划** 线索代表作。
 
 
+
+> 署名核对（2027-01-02）：[arXiv:2411.15139v3 作者元数据](https://arxiv.org/abs/2411.15139v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

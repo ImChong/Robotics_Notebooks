@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, residual-learning, reinforcement-learning, ddpg, her, mpc, manipulation, mujoco, mit]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "1812.06298"
 code: "https://github.com/k-r-allen/residual-policy-learning"
 summary: "Residual Policy Learning（RPL，Silver/Allen/Tenenbaum/Kaelbling，MIT CSAIL 2018）：π_θ(s)=π(s)+f_θ(s)，用 model-free 深度 RL 改进不可微的已有策略（人工控制器或 MPC）；6 个 MuJoCo 任务覆盖部分可观测、传感器噪声、模型失配与控制器失准；官方环境+训练代码开源。"
@@ -19,11 +19,18 @@ related:
   - ./paper-residual-policy-shared-autonomy.md
   - ../methods/reinforcement-learning.md
   - ../tasks/manipulation.md
+authors:
+  - "Tom Silver"
+  - "Kelsey Allen"
+  - "Josh Tenenbaum"
+  - "Leslie Kaelbling"
 ---
 
 # Residual Policy Learning（RPL，Silver et al. 2018）
 
 **Residual Policy Learning**（Tom Silver、Kelsey Allen 共同一作，Josh Tenenbaum、Leslie Kaelbling；MIT CSAIL，2018，[arXiv:1812.06298](https://arxiv.org/abs/1812.06298)，[项目页](https://k-r-allen.github.io/residual-policy-learning/)，[代码](https://github.com/k-r-allen/residual-policy-learning)）正式命名了残差策略学习：给定一个**不可微**的初始策略 $\pi$，学习残差 $f_\theta$ 使 $\pi_\theta(s)=\pi(s)+f_\theta(s)$。在 6 个 MuJoCo 操作任务上，RPL 一致且大幅改进初始策略，并完成纯 RL 无法解决的长视野稀疏奖励任务（NoisyHook 收敛约 0.8 成功率，DDPG+HER 从零完全失败）。
+
+> 署名核对（2027-01-02）：[arXiv:1812.06298v2 作者元数据](https://arxiv.org/abs/1812.06298v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

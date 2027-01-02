@@ -3,7 +3,7 @@ type: entity
 project_id: unitas-3d-native-wam
 tags: [paper, wam, world-model, manipulation, vla, 3d, scene-flow, cuhk-sz, dexforce, sysu, scut]
 status: complete
-updated: 2026-10-20
+updated: 2027-01-02
 arxiv: "2610.12099"
 code: https://github.com/DexForce/UNITAS
 project: https://unitas-wam.github.io
@@ -25,11 +25,31 @@ sources:
   - ../../sources/blogs/frontier_manipulation_2026_10_05_10_09.md
 original:
   - ../../sources/papers/last500-20261212-rank-666.md
+authors:
+  - "Ruixiang Wang"
+  - "Yongyi Su"
+  - "Wenlve Zhou"
+  - "Bo Yue"
+  - "Hengyan Liu"
+  - "Dekun Lu"
+  - "Yuxin Tian"
+  - "Yihan Fang"
+  - "Zerui Wu"
+  - "Xing Hu"
+  - "Jietao Chen"
+  - "Yong Guo"
+  - "Ziyan He"
+  - "Junbin Yuan"
+  - "Guiliang Liu"
+  - "Xiaofen Xing"
+  - "Kui Jia"
 ---
 
 # UNITAS
 
 **UNITAS**（*A 3D-Native World Action Model for Embodied Manipulation*，arXiv:2610.12099，2026-10-08，Under review）是一个 **3D 原生的世界–动作模型（WAM）**：不再用视频/图像潜变量表示世界，而是把观测、机器人动作与场景动力学放进同一个度量 3D 坐标系，用 **点轨迹** 同时表示夹爪/人手运动（action flow）和场景点的响应运动（scene flow），1.7B 参数，既能直接输出动作，也能做动作条件的场景预测。
+
+> 署名核对（2027-01-02）：[arXiv:2610.12099v1 作者元数据](https://arxiv.org/abs/2610.12099v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

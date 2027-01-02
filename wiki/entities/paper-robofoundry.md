@@ -13,7 +13,7 @@ tags:
   - nus
   - sjtu
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 project_id: robofoundry
 arxiv: "2609.32862"
 code: https://github.com/robofoundry2026/RoboFoundry
@@ -33,11 +33,32 @@ sources:
   - ../../sources/sites/robofoundry-project.md
   - ../../sources/repos/robofoundry.md
 summary: "RoboFoundry（arXiv:2609.32862，NTU/北航/NUS 等）：Self-Evolving System-as-Policy — 冻结 FM，演化 context+skill 支撑系统；EmbodiedBench Avg 78.0（GPT-6 Astra）、RoboMemArena 53.5/72.8、LIBERO-PRO SOTA 级；官方仓库已有占位页，评测代码待发布。"
+authors:
+  - "Jingsong Liang"
+  - "Shuhao Liao"
+  - "Shizhe Zhang"
+  - "Diyuan Hou"
+  - "Yuxin Cai"
+  - "Xinjian Deng"
+  - "Chengyang He"
+  - "Wenhui Huang"
+  - "Runjia Tan"
+  - "Zhidong Wang"
+  - "Lan Yu"
+  - "Xuesong Tian"
+  - "Guillaume Sartoretti"
+  - "Jie Luo"
+  - "Yao Mu"
+  - "Wenjun Wu"
+  - "Wanhua Li"
+  - "Chen Lv"
 ---
 
 # RoboFoundry（System-as-Policy · arXiv:2609.32862）
 
 **RoboFoundry**（*RoboFoundry: System-as-Policy Evolution for Self-Learning Embodied Agents*，[arXiv:2609.32862](https://arxiv.org/abs/2609.32862)，[PDF](https://arxiv.org/pdf/2609.32862)，[项目页](https://jingsongliang.com/robofoundry/)，[HF Papers](https://huggingface.co/papers/2609.32862)；南洋理工大学 / 北京航空航天大学 / 新加坡国立大学 / 云蝶科技 / 上海交通大学）提出 **Self-Evolving System-as-Policy**：不单独把 foundation model 当作完整具身策略，而是把 **支撑 FM 的整个 agent 系统**（context 管理、分层 skill、语义–执行绑定）视为 **可诊断、可修订、可晋升（promote）的统一 policy**；执行轨迹经 **Act–Reflect–Repair–Promote** 转为 **经 held-in / held-out 校验** 的持久系统变更，并支持 **跨 backbone、跨具身** 复用演化结果。
+
+> 署名核对（2027-01-02）：[arXiv:2609.32862v1 作者元数据](https://arxiv.org/abs/2609.32862v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

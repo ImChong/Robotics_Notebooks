@@ -3,7 +3,7 @@ type: entity
 project_id: joyai-sim
 tags: [paper, jd, manipulation, robotic-data, real2sim, digital-twin, evaluation]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2606.16776"
 project: "https://joyai-sim.github.io/"
 summary: "京东 JoyAI-Sim（v1 名为 DataLadder）在数字孪生上对齐真机评测、筛查合成轨迹，并用仿真把人类视频转成机器人视角与动作数据。"
@@ -20,9 +20,49 @@ related:
   - ./paper-sa-2604-13863-joyai-ra-0-1-a-foundation-model-for-robotic-auto.md
   - ./paper-real2worlds2real.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+authors:
+  - "Peidong Liu"
+  - "Yongce Liu"
+  - "Songyan Guo"
+  - "Fuyuan Ma"
+  - "Zhihao Yuan"
+  - "Ao Li"
+  - "Zengjue Chen"
+  - "Wenhao Li"
+  - "Tianle Zhang"
+  - "Mingyang Li"
+  - "Jiale Zhang"
+  - "Junzhe Xiong"
+  - "Zhiyuan Xiang"
+  - "Dafeng Chi"
+  - "Yuzheng Zhuang"
+  - "Liyi Luo"
+  - "Wei Tan"
+  - "Dongjiang Li"
+  - "Nan Jiang"
+  - "Yihang Li"
+  - "Qingrong He"
+  - "Jiaming Liang"
+  - "Chen Cai"
+  - "Mingxi Luo"
+  - "Hui Zhang"
+  - "Peng Hao"
+  - "Song Wang"
+  - "Ning Qiao"
+  - "Yince Gao"
+  - "Lei Kang"
+  - "Junwu Xiong"
+  - "Ruodai Li"
+  - "Jiawei Li"
+  - "Hui Shen"
+  - "Yicheng Gong"
+  - "Nan Duan"
+  - "Liang Lin"
 ---
 
 # JoyAI-Sim: A Simulation-Enabled Interconversion Toolchain for the Embodied Data Pyramid · 具身数据金字塔的仿真双向转换工具链
+
+> 署名核对（2027-01-02）：[arXiv:2606.16776v3 作者元数据](https://arxiv.org/abs/2606.16776v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

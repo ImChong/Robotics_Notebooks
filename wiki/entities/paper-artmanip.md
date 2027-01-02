@@ -10,7 +10,7 @@ tags:
   - tsinghua
   - pku
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 original: ../../sources/papers/artmanip_arxiv_2609_12498.md
 arxiv: "2609.12498"
 related:
@@ -28,11 +28,23 @@ sources:
   - ../../sources/repos/artgym.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_vla_tamp_planning_2026-09-14.md
 summary: "类别级铰接物体手内操作：程序化资产与功能抓取扩分布，Teacher（特权状态+关节物理随机化+奖励课程）蒸馏 Student（历史潜表示）；四类仿真泛化、12 真机零样本；官方代码 ArtGym 已开源。"
+authors:
+  - "Yang Yang"
+  - "Tengyu Liu"
+  - "Puhao Li"
+  - "Zeyuan Chen"
+  - "Yuyang Li"
+  - "Xingwan Wang"
+  - "Yingying Wu"
+  - "Zhaopeng Cui"
+  - "Siyuan Huang"
 ---
 
 # ArtManip：类别级铰接物体手内操作
 
 **ArtManip**（*ArtManip: Category-Level Articulated In-Hand Manipulation*，[arXiv:2609.12498](https://arxiv.org/abs/2609.12498)，[项目页](https://artmanip.github.io/)）由 **浙江大学**、**北京通用人工智能研究院（BIGAI）**、**清华大学**、**北京大学** 联合提出：在灵巧手上对 **铰接物体** 做 **类别级 in-hand 操作**——物体没有桌面或夹具固定，整件 **自由漂浮在掌内**，策略必须 **一边抓稳、一边推动/驱动内部关节**（开合、滑动等），并泛化到 **同类未见实例** 与 **多样初始抓取**，最终实现 **零样本 sim2real**。
+
+> 署名核对（2027-01-02）：[arXiv:2609.12498v1 作者元数据](https://arxiv.org/abs/2609.12498v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

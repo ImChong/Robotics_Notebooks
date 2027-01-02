@@ -2,7 +2,7 @@
 type: entity
 tags: ["paper", "quadruped", "locomotion", "perception", "privileged-learning", "eth", "hmi-papers"]
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2201.08117"
 venue: "Science Robotics 2022"
 doi: "https://doi.org/10.1126/scirobotics.abk2822"
@@ -22,11 +22,20 @@ sources:
   - ../../sources/repos/humanoid-motion-intelligence.md
   - ../../sources/repos/awesome-physical-ai-union-catalog.md
   - ../../sources/repos/awesome-physical-ai-natnew.md
+authors:
+  - "Takahiro Miki"
+  - "Joonho Lee"
+  - "Jemin Hwangbo"
+  - "Lorenz Wellhausen"
+  - "Vladlen Koltun"
+  - "Marco Hutter"
 ---
 
 # Robust Perceptive Locomotion（HMI P012）
 
 **Robust Perceptive Locomotion**（*Learning Robust Perceptive Locomotion for Quadrupedal Robots in the Wild*，2022，[arXiv:2201.08117](https://arxiv.org/abs/2201.08117)）收录于具身智能研究室 [论文与项目总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md) **P012**，主分类为 **Locomotion与运动先验**。本页为本库独立详情节点（编译自策展解读与公开元数据，非原文镜像）。
+
+> 署名核对（2027-01-02）：[arXiv:2201.08117v1 作者元数据](https://arxiv.org/abs/2201.08117v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

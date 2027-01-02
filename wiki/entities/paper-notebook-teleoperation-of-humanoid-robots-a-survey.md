@@ -10,7 +10,7 @@ tags:
   - humanoid-paper-notebooks
   - iit
 status: complete
-updated: 2026-11-15
+updated: 2027-01-02
 arxiv: "2301.04317"
 original: ../../sources/papers/humanoid_pnb_teleoperation-of-humanoid-robots-a-survey.md
 related:
@@ -23,11 +23,22 @@ sources:
   - ../../sources/papers/humanoid_pnb_teleoperation-of-humanoid-robots-a-survey.md
   - ../../sources/sites/humanoid-teleoperation-survey.md
 summary: "Teleoperation of Humanoid Robots（T-RO 2023）：以设备—重定向/规划—稳定器—WBC—关节控制为主链，系统整理反馈、共享自治、通信稳定、人因评价和应用；综述无配套实现代码。"
+authors:
+  - "Kourosh Darvish"
+  - "Luigi Penco"
+  - "Joao Ramos"
+  - "Rafael Cisneros"
+  - "Jerry Pratt"
+  - "Eiichi Yoshida"
+  - "Serena Ivaldi"
+  - "Daniele Pucci"
 ---
 
 # Teleoperation of Humanoid Robots：人形遥操作综述
 
 **Teleoperation of Humanoid Robots: A Survey**（[arXiv:2301.04317](https://arxiv.org/abs/2301.04317)，IEEE T-RO 2023，[网页版](https://humanoid-teleoperation.github.io/)）系统整理人形遥操作的输入/反馈设备、重定向、稳定与全身控制、共享自治、通信、人因评价和应用。
+
+> 署名核对（2027-01-02）：[arXiv:2301.04317v1 作者元数据](https://arxiv.org/abs/2301.04317v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

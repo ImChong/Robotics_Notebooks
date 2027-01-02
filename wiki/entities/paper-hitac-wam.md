@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-action-models, tactile, contact-rich, manipulation, cas-ia]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2608.19574"
 venue: "arXiv 2026"
 summary: "HiTac-WAM（arXiv:2608.19574，中科院自动化所 / ImprintX）：分层触觉 WAM——对每个候选 chunk 预报 contact→deformation→slip 层次未来，排序选优 + 执行期预报验证重规划；三任务真机 31.1%→72.2%。"
@@ -17,11 +17,20 @@ related:
   - ./paper-taco-tactile-wm-vla-posttrain.md
   - ../methods/humanoid-transformer-touch-dreaming.md
   - ../tasks/bimanual-manipulation.md
+authors:
+  - "Chao Xue"
+  - "Chaofan Zhang"
+  - "Wenxuan Ma"
+  - "Guocai Yao"
+  - "Shaowei Cui"
+  - "Shuo Wang"
 ---
 
 # HiTac-WAM（分层触觉世界–动作模型）
 
 **HiTac-WAM**（*A Hierarchical Tactile World Action Model for Contact-Rich Robot Manipulation*，[arXiv:2608.19574](https://arxiv.org/abs/2608.19574)）在预训练 WAM 上增加 **触觉分支**，对每个候选 action chunk 预测 **有向层次触觉轨迹**（接触 → 3D 形变 → 滑移风险），用于 **预报引导的候选排序** 与 **在线预报验证重规划**。
+
+> 署名核对（2027-01-02）：[arXiv:2608.19574v1 作者元数据](https://arxiv.org/abs/2608.19574v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

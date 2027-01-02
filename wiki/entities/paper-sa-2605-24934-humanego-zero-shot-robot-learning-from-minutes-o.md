@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, ego-vla, human-video, zero-shot, flow-matching, manipulation, umd, awesome-egocentric-vision, iros-2026]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 original:
   - ../../sources/papers/humanego_arxiv_2605_24934.md
   - ../../sources/repos/humanego.md
@@ -26,11 +26,21 @@ sources:
   - ../../sources/sites/humanego-ai-github-io.md
   - ../../sources/papers/sun_awesome_ego_2605_24934_humanego-zero-shot-robot-learning-from-m.md
   - ../../sources/blogs/wechat_iros_2026_awards_9_papers_2026-10-02.md
+authors:
+  - "Zhi Wang"
+  - "Botao He"
+  - "Kelin Yu"
+  - "Seungjae Lee"
+  - "Ruohan Gao"
+  - "Furong Huang"
+  - "Yiannis Aloimonos"
 ---
 
 # HumanEgo
 
 **HumanEgo**（[arXiv:2605.24934](https://arxiv.org/abs/2605.24934)，[项目页](https://humanego-ai.github.io/)，[代码](https://github.com/TX-Leo/HumanEgo)，**IROS 2026 WORLDS Workshop 最佳论文**）提出 **仅用少量人类第一人称视频、无需机器人演示** 的 **零样本 human→robot** 学习：把每条人类演示 **提升（lift）** 为 **实体级 hand–object interaction 表征**，训练 **flow-matching** 策略；部署时用 **Interaction-Centric Tokens（ICT）** + **embodiment-agnostic 干净相机图**（真臂 inpaint、虚拟夹爪）闭环输出末端轨迹。
+
+> 署名核对（2027-01-02）：[arXiv:2605.24934v3 作者元数据](https://arxiv.org/abs/2605.24934v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

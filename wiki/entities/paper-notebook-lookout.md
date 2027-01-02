@@ -11,7 +11,7 @@ tags:
   - stanford
   - humanoid-paper-notebooks
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2508.14466"
 related:
   - ../queries/robot-perception-stack-selection-loop.md
@@ -26,11 +26,18 @@ sources:
 original:
   - ../../sources/papers/humanoid_pnb_lookout.md
 summary: "LookOut（ICCV 2025，arXiv:2508.14466）从 posed egocentric video 回归未来 6-DoF 头部轨迹；DINO 2D 特征无参数反投影并时序聚合 3D latent，同时学习避障平移与主动转头。AND 数据集含 4 h / 274k frames / 18 地点；项目页开放 Data 申请，未发布代码。"
+authors:
+  - "Boxiao Pan"
+  - "Adam W. Harley"
+  - "C. Karen Liu"
+  - "Leonidas J. Guibas"
 ---
 
 # LookOut：真实世界第一视角 6-DoF 导航预测
 
 **LookOut**（*Real-World Humanoid Egocentric Navigation*，[arXiv:2508.14466](https://arxiv.org/abs/2508.14466)，ICCV 2025）由斯坦福大学提出：从一段带位姿的头戴相机视频预测未来头部平移与旋转，以同一监督同时学习“往哪走”和“为看清而往哪转头”。
+
+> 署名核对（2027-01-02）：[arXiv:2508.14466v1 作者元数据](https://arxiv.org/abs/2508.14466v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

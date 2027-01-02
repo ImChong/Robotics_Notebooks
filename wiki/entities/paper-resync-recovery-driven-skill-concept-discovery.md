@@ -3,7 +3,7 @@ type: entity
 project_id: resync-recovery-driven-skill-concept-discovery
 tags: [paper, planning, recovery, rl, cmu, princeton]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2606.18328"
 code: "https://github.com/Jaraxxus-Me/ReSYNC"
 summary: "ReSYNC（arXiv:2606.18328）：在失败驱动的课程里用 PPO 学恢复技能，再用做梦数据发现关系谓词并更新 PDDL 算子，把局部反应式恢复变成测试时的抽象规划；4 个仿真域加 2 个 UR7e 真机域。"
@@ -19,11 +19,24 @@ related:
   - ../entities/paper-roborecover.md
   - ../entities/paper-sa-2410-23156-visualpredicator-learning-abstract-world-models.md
   - ../entities/maniskill2.md
+authors:
+  - "Bowen Li"
+  - "Mayank Mishra"
+  - "Y. Isabel Liu"
+  - "Stone Tao"
+  - "Nishanth Kumar"
+  - "Alexander G. Gray"
+  - "Ruwan Wickramarachchi"
+  - "Jonathan Francis"
+  - "Sebastian Scherer"
+  - "Tom Silver"
 ---
 
 # ReSYNC：从机器人失败中学习技能与概念（arXiv:2606.18328）
 
 **ReSYNC**（*Recover, Discover, Plan: Learning Skills and Concepts from Robot Failures*，[arXiv:2606.18328](https://arxiv.org/abs/2606.18328)，CMU / Princeton 等，v1 2026-06-16）。本页依据论文全文（含大部分附录）撰写，细节见 [来源归档](../../sources/papers/resync-recovery-driven-skill-concepts_arxiv_2606_18328.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2606.18328v2 作者元数据](https://arxiv.org/abs/2606.18328v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

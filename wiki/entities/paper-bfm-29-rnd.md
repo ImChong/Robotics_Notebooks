@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, openai]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "1810.12894"
 venue: "2019 · ICLR"
 code: https://github.com/openai/random-network-distillation
@@ -17,6 +17,11 @@ sources:
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
 original: ../../sources/papers/bfm_awesome_rnd_iclr_2019.md
+authors:
+  - "Yuri Burda"
+  - "Harrison Edwards"
+  - "Amos Storkey"
+  - "Oleg Klimov"
 ---
 
 # Exploration by Random Network Distillation
@@ -24,6 +29,8 @@ original: ../../sources/papers/bfm_awesome_rnd_iclr_2019.md
 **Exploration by Random Network Distillation** 收录于 [awesome-bfm-papers](https://github.com/friedrichyuan/awesome-bfm-papers) **第 29/41** 篇，归类为 **03 Intrinsic reward 预训练**（2019 · ICLR）。
 
 > **方法背景：** [reinforcement-learning](../methods/reinforcement-learning.md) — 通用方法页（非本文专属深读）；本文机制与实验以原文为准，本页保留 survey 坐标与交叉引用。
+
+> 署名核对（2027-01-02）：[arXiv:1810.12894v1 作者元数据](https://arxiv.org/abs/1810.12894v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

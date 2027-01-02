@@ -13,7 +13,7 @@ tags:
   - whu
   - shanghai-pil
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 original:
   - ../../sources/papers/sata_arxiv_2510_14647.md
 project_id: sata-spatially-anchored-tactile-awareness
@@ -35,11 +35,20 @@ sources:
   - ../../sources/papers/sata_arxiv_2510_14647.md
   - ../../sources/blogs/wechat_sharpa_dexterous_manipulation_2026-10-16.md
 summary: "SaTA（arXiv:2510.14647，Sharpa/清华/武汉大学/上海期智研究院）用正运动学把每个指尖触觉特征锚定到手的运动学坐标系，经 Fourier 位姿编码与 FiLM 调制融入 ACT 策略；在 Sharpa Wave 双臂平台的 USB-C 对插、卡牌扇开、灯泡安装上三任务平均成功率 76.7%（自报，最强基线 46.7%）；截至 2026-10-16 未找到项目页与代码。"
+authors:
+  - "Jialei Huang"
+  - "Yang Ye"
+  - "Yuanqing Gong"
+  - "Xuezhou Zhu"
+  - "Yang Gao"
+  - "Kaifeng Zhang"
 ---
 
 # SaTA：空间锚定的触觉感知
 
 **SaTA**（*Spatially-anchored Tactile Awareness for Robust Dexterous Manipulation*，[arXiv:2510.14647](https://arxiv.org/abs/2510.14647)）由 Sharpa、清华大学、武汉大学与上海期智研究院的作者提出：每个指尖触觉传感器在手上「处于什么位置与朝向」，通过正运动学算出 6D 位姿并作为空间上下文，再与触觉图像特征融合；这样端到端策略不必依赖物体模型或显式位姿估计，也能在手坐标系里推断物体几何，用于接触瞬间视觉被遮挡的亚毫米精度任务。
+
+> 署名核对（2027-01-02）：[arXiv:2510.14647v2 作者元数据](https://arxiv.org/abs/2510.14647v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

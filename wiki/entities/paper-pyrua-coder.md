@@ -3,7 +3,7 @@ type: entity
 project_id: pyrua-coder-1-0
 tags: [paper, robot-use-agent, manipulation, reinforcement-learning, sim2real, pku, nvidia]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2612.17172"
 project: https://dagroup-pku.github.io/PyRUA-Lean/coder/
 code: https://github.com/DAGroup-PKU/PyRUA-Lean/tree/Coder
@@ -17,9 +17,32 @@ related:
   - ../methods/robot-agent-harness.md
   - ../methods/sim2real-transfer-workflow.md
   - ./paper-pyrua-dex.md
+authors:
+  - "Ruiyang Si"
+  - "Guodong Lv"
+  - "Jiayu Huang"
+  - "Haoqing Wang"
+  - "Xiaoyi Zhang"
+  - "Kewei Zhang"
+  - "Feixiang Ruan"
+  - "Yintianrun Zhang"
+  - "Yufan Deng"
+  - "Yichen Liu"
+  - "Xu Huang"
+  - "Ye Huang"
+  - "Yihao Zhang"
+  - "Hao Chen"
+  - "Shukai Gong"
+  - "Duomin Wang"
+  - "Haiwen Feng"
+  - "Xiuyu Li"
+  - "Zhen Dong"
+  - "Daquan Zhou"
 ---
 
 # PyRUA-Coder 1.0：面向实时开放世界操作的机器人使用智能体 | PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent
+
+> 署名核对（2027-01-02）：[arXiv:2612.17172v1 作者元数据](https://arxiv.org/abs/2612.17172v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

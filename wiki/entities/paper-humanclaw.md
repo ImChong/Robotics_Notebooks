@@ -14,7 +14,7 @@ tags:
   - northwestern
   - brown
 status: complete
-updated: 2026-09-18
+updated: 2027-01-02
 arxiv: "2607.27180"
 code: https://github.com/Human-CLAW/HumanCLAW
 related:
@@ -33,11 +33,32 @@ sources:
 summary: "HumanCLAW（arXiv:2607.27180，Meta 等）：解耦 VLM 原子全身技能决策与 DiT 运动 + Half-Physics 执行，在 1,218 条 HSSD egocentric find–navigate–interact 回合评测 action intelligence；九 VLM 最高 InteractSR 16.8%，瓶颈在 embodied self-awareness。"
 original:
   - ../../sources/papers/last500-20261212-rank-344.md
+authors:
+  - "Li Siyao"
+  - "Jiawei Gu"
+  - "Shuai Liu"
+  - "Kairui Hu"
+  - "Zekun Li"
+  - "Linjie Li"
+  - "Chengcheng Tang"
+  - "Po-Chen Wu"
+  - "Ivan Shugurov"
+  - "Lingni Ma"
+  - "Michael Zollhoefer"
+  - "Sizhe An"
+  - "Abhay Mittal"
+  - "Amy Zhao"
+  - "Ranjay Krishna"
+  - "Manling Li"
+  - "Ziwei Liu"
+  - "Chuan Guo"
 ---
 
 # HumanCLAW：VLM 能否通过身体行动？
 
 **HumanCLAW**（*Can Vision-Language Models Act Through a Body?*，[arXiv:2607.27180](https://arxiv.org/abs/2607.27180)，[项目页](https://human-claw.github.io/)，[代码](https://github.com/Human-CLAW/HumanCLAW)）由 Meta、NTU、UW 等提出：在 **Half-Physics** 仿真闭环中，每 **0.5 s** 让 **冻结 off-the-shelf VLM** 输出原子全身技能，经 verifier 与 DiT 运动层落地，从而隔离 **action intelligence**（决定做什么）与 motor control（怎么执行）。
+
+> 署名核对（2027-01-02）：[arXiv:2607.27180v2 作者元数据](https://arxiv.org/abs/2607.27180v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

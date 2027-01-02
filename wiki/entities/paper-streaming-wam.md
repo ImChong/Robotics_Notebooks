@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, wam, manipulation, asynchronous-inference, sjtu]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.28927"
 code: https://github.com/SJTU-DENG-Lab/Streaming-WAM
 related:
@@ -15,11 +15,21 @@ sources:
   - ../../sources/repos/streaming-wam.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md
 summary: "Streaming-WAM（2609.28927）：已排定动作前缀条件化世界预测，异步推理与运动重叠；真机盖章任务回合耗时约 90s→38s（论文口径）。"
+authors:
+  - "Xuyao Huang"
+  - "Yixuan Wang"
+  - "Zengyao Ye"
+  - "Boyuan Zhao"
+  - "Chenyang Yu"
+  - "Haoran Wen"
+  - "Zhijie Deng"
 ---
 
 # Streaming-WAM
 
 **Streaming-WAM: Action-Conditioned World–Action Model for Asynchronous Robot Manipulation**（[arXiv:2609.28927](https://arxiv.org/abs/2609.28927)）收录自 [具身智能小站 12 篇盘点（恢复/WAM 专题）](../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.28927v1 作者元数据](https://arxiv.org/abs/2609.28927v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

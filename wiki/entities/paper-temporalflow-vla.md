@@ -13,7 +13,7 @@ tags:
   - sfu
   - agibot
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.26821"
 related:
   - ./paper-pi05-open-world-vla.md
@@ -30,11 +30,26 @@ sources:
   - ../../sources/papers/temporalflow_vla_arxiv_2608_26821.md
 summary: "TemporalFlow-VLA（arXiv:2608.26821，港科大广州/浙大/SFU/智元）：π₀.₅ 上两 chunk 对齐时序 query 以机器人表面流作训练期物理监督；LIBERO 97.63%、RoboTwin 85.5/84.2%；长程 H=3 优势最大；截至入库日未列官方代码。"
 original: ../../sources/papers/health-rank500-376-temporalflow-vla.md
+authors:
+  - "Jiarui Yang"
+  - "Yehao Lu"
+  - "Yuning Su"
+  - "Yu Zhong"
+  - "Yufeng Xie"
+  - "Yazhou Zhang"
+  - "Haiyu Lan"
+  - "Kaixiang Lu"
+  - "Peiwen Lin"
+  - "Chuang Wang"
+  - "Junwei Liang"
+  - "Enyu Li"
 ---
 
 # TemporalFlow-VLA：物理接地执行历史
 
 **TemporalFlow-VLA**（*Learning Physically Grounded Execution History for Long-Horizon Robot Manipulation*，[arXiv:2608.26821](https://arxiv.org/abs/2608.26821)）由 **香港科技大学（广州）**、**浙江大学**、**西蒙菲莎大学（SFU）** 与 **智元机器人（AgiBot）** 提出：在 **π₀.₅** 上并行学习 **两个 chunk 对齐的时序 query**（**Q₈**、**Q₁₅**），用离线 **机器人表面时序流**（关节状态 + URDF + 标定相机）作 **训练期物理监督**；部署时 **无几何渲染、无流估计器**，仅保留紧凑 query 与异步历史特征缓存。
+
+> 署名核对（2027-01-02）：[arXiv:2608.26821v1 作者元数据](https://arxiv.org/abs/2608.26821v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

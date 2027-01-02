@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-grasping, contact-topology, generative-model, cea-list]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2608.19776"
 related:
   - ../concepts/dexterous-kinematics.md
@@ -15,11 +15,18 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_video_contact_control_10_papers_2026-08-22.md
 original: ../../sources/papers/cotograsp_arxiv_2608_19776.md
 summary: "CoToGrasp（arXiv:2608.19776，ECCV 2026）：接触拓扑条件 + canonical workspace 物体无关训练；DexGraspNet SOTA；截至入库日项目页未开源。"
+authors:
+  - "Julien Merand"
+  - "Boris Meden"
+  - "Liming Chen"
+  - "Mathieu Grossard"
 ---
 
 # CoToGrasp
 
 **CoToGrasp: Contact-Topology-Conditioned Dexterous Grasp Synthesis via Canonical Workspace Learning**（[arXiv:2608.19776](https://arxiv.org/abs/2608.19776)，[项目页](../../sources/sites/cotograsp-cea-list.md)）——巴黎-萨克雷大学 CEA-List；里昂中央理工 LIRIS。
+
+> 署名核对（2027-01-02）：[arXiv:2608.19776v3 作者元数据](https://arxiv.org/abs/2608.19776v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

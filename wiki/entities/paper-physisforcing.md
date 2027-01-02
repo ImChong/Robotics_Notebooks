@@ -10,7 +10,7 @@ tags:
   - pku
   - nvidia
 status: complete
-updated: 2026-11-13
+updated: 2027-01-02
 arxiv: "2606.28128"
 related:
   - ../methods/generative-world-models.md
@@ -29,11 +29,28 @@ sources:
   - ../../sources/repos/physisforcing.md
   - ../../sources/papers/physisforcing_arxiv_2606_28128.md
 summary: "PhysisForcing（arXiv:2606.28128）：训练期区域聚焦分层物理对齐——像素级 CoTracker3 轨迹 + 语义级 token 关系，叠加 DiT flow matching；PF-Cosmos R-Bench 63.8 SOTA，WorldArena IDM 16%→24%，Fast-WAM RoboTwin +4.6%；推理零额外开销。"
+authors:
+  - "Peiwen Zhang"
+  - "Yufan Deng"
+  - "Shangkun Sun"
+  - "Juncheng Ma"
+  - "Duomin Wang"
+  - "Jonas Du"
+  - "Zilin Pan"
+  - "Ye Huang"
+  - "Hao Liang"
+  - "Songyan Huang"
+  - "Ruihua Zhang"
+  - "Enze Xie"
+  - "Ming-Yu Liu"
+  - "Daquan Zhou"
 ---
 
 # PhysisForcing（Physics Reinforced World Simulator）
 
 **PhysisForcing**（*PhysisForcing: Physics Reinforced World Simulator for Robotic Manipulation*，arXiv:2606.28128，[项目页](https://dagroup-pku.github.io/PhysisForcing.github.io/)）由 **北京大学** 与 **NVIDIA** 提出：在 **DiT 视频生成骨干微调阶段** 注入 **分层、区域聚焦的物理监督**，缓解操纵视频中 **轨迹断裂、穿透、抓取漂移** 等违例，使生成结果更适合作 **具身世界模拟器** 与 **下游 WAM / 策略学习** 表征。
+
+> 署名核对（2027-01-02）：[arXiv:2606.28128v1 作者元数据](https://arxiv.org/abs/2606.28128v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -1,7 +1,7 @@
 ---
 type: entity
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 original:
   - ../../sources/papers/tacbpm_arxiv_2609_18174.md
 project_id: tacbpm
@@ -34,11 +34,20 @@ sources:
   - ../../sources/papers/tacbpm_arxiv_2609_18174.md
   - ../../sources/blogs/wechat_sharpa_dexterous_manipulation_2026-10-16.md
 summary: "TacBPM（arXiv:2609.18174，Sharpa）把 8 个球体手内重定向专家蒸馏为触觉与本体历史条件的隐空间控制器，下游冻结先验、只学隐空间残差并微调解码器：复杂物体多任务 70.00% 对原始动作 PPO 的 1.00%，臂-手仿真抓取平均 96.73%（均为论文自报）；截至 2026-10-16 项目页 Code 仍标 Soon。"
+authors:
+  - "Jie Yin"
+  - "Wanli Xing"
+  - "Zeyuan Zhao"
+  - "Xuezhou Zhu"
+  - "Zhijie Deng"
+  - "Kaifeng Zhang"
 ---
 
 # TacBPM：触觉条件的行为先验，用于灵巧手内重定向
 
 **TacBPM**（*TacBPM: A Tactile-conditioned Behavior Prior Model for Dexterous Reorientation*，[arXiv:2609.18174](https://arxiv.org/abs/2609.18174)，[项目页](https://tacbpm.github.io/)）由 Sharpa Robotics 的研究者完成（文章转述“作者全部来自 Sharpa”）：22 自由度灵巧手的原始动作空间太大，下游任务从零用 PPO 探索几乎学不会；TacBPM 先在仿真里为 8 个不同尺寸的球体各训一个手内重定向专家，再把它们蒸馏进一个**以触觉与本体历史为条件的隐空间控制器**，下游任务**冻结先验、只在隐空间里学残差动作**。
+
+> 署名核对（2027-01-02）：[arXiv:2609.18174v1 作者元数据](https://arxiv.org/abs/2609.18174v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

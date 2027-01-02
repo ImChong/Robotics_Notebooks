@@ -4,7 +4,7 @@ type: entity
 tags: [paper, human-scene-interaction, generative-model, smpl-x, transformer, vae, synthetic-data, prox, eccv2022, computer-graphics, stanford, eth]
 status: complete
 original: ../../sources/papers/coins_arxiv_2207_12824.md
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2207.12824"
 venue: "2022 · ECCV"
 code: https://github.com/zkf1997/COINS
@@ -18,11 +18,19 @@ sources:
   - ../../sources/sites/coins-zkf1997-github-io.md
   - ../../sources/repos/coins.md
 summary: "COINS（ECCV 2022）用 Transformer cVAE 按 action–物体实例语义在 3D 场景中合成 SMPL-X 人体交互；仅用原子交互训练即可组合出未见复合交互，并发布 PROX-S 数据集。"
+authors:
+  - "Kaifeng Zhao"
+  - "Shaofei Wang"
+  - "Yan Zhang"
+  - "Thabo Beeler"
+  - "Siyu Tang"
 ---
 
 # COINS（Compositional Human-Scene Interaction Synthesis with Semantic Control）
 
 **COINS**（*Compositional Human-Scene Interaction Synthesis with Semantic Control*，Zhao et al.，ECCV 2022，arXiv:[2207.12824](https://arxiv.org/abs/2207.12824)，[项目页](https://zkf1997.github.io/COINS/index.html)）研究如何在给定 **3D 室内场景** 与 **高层语义规格**（动作类别 + **具体物体实例**，如「sit on **the chair**」）下，生成 **自然、物理合理** 的 **SMPL-X 虚拟人体** 与场景交互。核心是把交互语义建模为 **可组合的原子 (action, object) 对**，用 **Transformer 条件 VAE** 分阶段生成骨盆与身体，并能在 **仅原子交互训练数据** 上合成 **复合交互**（如「坐沙发 + 摸桌子」）。
+
+> 署名核对（2027-01-02）：[arXiv:2207.12824v1 作者元数据](https://arxiv.org/abs/2207.12824v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

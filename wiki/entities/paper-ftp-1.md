@@ -3,7 +3,7 @@ type: entity
 project_id: ftp-1
 tags: [paper, tactile-sensing, foundation-policy, vla, vtla, cross-embodiment, tactile-pretraining, contact-rich, dexterous-manipulation, sharpa-robotics, tsinghua, sjtu, berkeley, eth, fudan, shanghai-innovation-institute]
 status: complete
-updated: 2026-11-12
+updated: 2027-01-02
 arxiv: "2606.13102"
 venue: "CoRL 2026（据 arXiv v3 PDF 页脚，未另行核对录用公告；v1 2026-06-11）"
 project: https://ftp1-policy.github.io/
@@ -31,11 +31,31 @@ sources:
   - ../../sources/papers/ftp-1_arxiv_2606_13102.md
   - ../../sources/blogs/wechat_sharpa_dexterous_manipulation_2026-10-16.md
 summary: "FTP-1（arXiv:2606.13102，清华 / Sharpa / SJTU / Berkeley / ETH / 复旦等）在 π0.5 上加独立触觉专家，经 MTTS 把图像、阵列、状态三类触觉统一，在约 3000 小时、26 来源、21 传感器数据上预训练；自报已见传感器 +17.2、未见传感器 +31.6 个百分点；代码、权重已开源，数据部分开源。"
+authors:
+  - "Chengbo Yuan"
+  - "Zicheng Zhang"
+  - "Mingjie Zhou"
+  - "Wendi Chen"
+  - "Yi Wang"
+  - "Zhuoyang Liu"
+  - "Dantong Niu"
+  - "Shuo Wang"
+  - "Hui Zhang"
+  - "Wenkang Zhang"
+  - "Yingdong Hu"
+  - "Yuanqing Gong"
+  - "Wanli Xing"
+  - "Chuan Wen"
+  - "Cewu Lu"
+  - "Kaifeng Zhang"
+  - "Yang Gao"
 ---
 
 # FTP-1：跨触觉传感器的通用基础触觉策略
 
 **FTP-1**（*FTP-1: A Generalist Foundation Tactile Policy Across Tactile Sensors for Contact-Rich Manipulation*，[arXiv:2606.13102](https://arxiv.org/abs/2606.13102)，[项目页](https://ftp1-policy.github.io/)）由清华大学、Sharpa、上海交通大学、加州大学伯克利分校、苏黎世联邦理工学院（ETH Zurich）、复旦大学、上海期智研究院、上海创智学院等机构的 17 位作者完成（机构取自论文 PDF 与项目页）。它要回答的问题是：视觉有 π0.5 这样可直接微调的基础策略，触觉能不能也有一个，让换传感器、换机器人时不必从头训练？
+
+> 署名核对（2027-01-02）：[arXiv:2606.13102v4 作者元数据](https://arxiv.org/abs/2606.13102v4)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, humanoid, rl, motion-control, body-system-stack, bfm, behavior-foundation-model, vla, beingbeyond, pku]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2511.19236"
 venue: "2025 · arXiv"
 summary: "SENTINEL：语言–全身动作端到端映射；在 RL 身体系统栈属视觉闭环/任务接口层，在 BFM 谱系属 hierarchical control。"
@@ -23,11 +23,19 @@ sources:
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_humanoid_rl_motion_survey.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
+authors:
+  - "Yuxuan Wang"
+  - "Haobin Jiang"
+  - "Shiqing Yao"
+  - "Ziluo Ding"
+  - "Zongqing Lu"
 ---
 
 # SENTINEL
 
 **SENTINEL**（*A Fully End-to-End Language-Action Model for Humanoid Robots*，arXiv:2511.19236）将自然语言与本体感知直接映射到全身低层动作。
+
+> 署名核对（2027-01-02）：[arXiv:2511.19236v1 作者元数据](https://arxiv.org/abs/2511.19236v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

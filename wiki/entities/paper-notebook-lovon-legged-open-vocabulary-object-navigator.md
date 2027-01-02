@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, navigation, vlm, open-vocabulary, benchmark, perception, hkust-gz, hkust, x-humanoid]
 status: complete
-updated: 2026-11-14
+updated: 2027-01-02
 arxiv: "2507.06747"
 code: https://github.com/DaojiePENG/LOVON
 related:
@@ -22,11 +22,18 @@ original:
   - ../../sources/papers/lovon_reading.md
   - ../../sources/repos/daojiepeng_lovon.md
 summary: "面向足式机器人开放世界长时程目标导航，LOVON 将 LLM 分层任务规划（DeepSeek-R1）、指令目标提取（IOE）、开放词汇视觉检测（YOLO-11/YOLO-World）、拉普拉斯方差运动模糊滤波与滑动平均框平滑、3.30M 参数 L2MM 语言到运动预测模型以及四状态鲁棒执行恢复逻辑组合在一起，借助 15 分钟生成的百万级合成轨迹训练并在 Unitree Go2 / B2 / H1-2 上实现跨本体即插即用部署。"
+authors:
+  - "Daojie Peng"
+  - "Jiahang Cao"
+  - "Qiang Zhang"
+  - "Jun Ma"
 ---
 
 # LOVON
 
 **LOVON: Legged Open-Vocabulary Object Navigator** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：08_Navigation）。本页已对照 arXiv 原文全文（arXiv:2507.06747）与官方代码仓库 `DaojiePENG/LOVON` 通读核对并编译。
+
+> 署名核对（2027-01-02）：[arXiv:2507.06747v1 作者元数据](https://arxiv.org/abs/2507.06747v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

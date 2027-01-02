@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, anu]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2307.15644"
 summary: "从 HM3D/Gibson 1200+ 场景自动构建导航图、用 Co-Mod GAN 修复渲染图像、采样轨迹并用 EnvDrop Speaker 生成指令（依据 arXiv:2307.15644 §3.2，无风格迁移步骤），构建 490 万指令-轨迹对预训练数据。"
 related:
@@ -15,11 +15,23 @@ sources:
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
   - ../../sources/papers/vln_10_papers_catalog.md
 original: ../../sources/papers/vln_survey_08_scalevln.md
+authors:
+  - "Zun Wang"
+  - "Jialu Li"
+  - "Yicong Hong"
+  - "Yi Wang"
+  - "Qi Wu"
+  - "Mohit Bansal"
+  - "Stephen Gould"
+  - "Hao Tan"
+  - "Yu Qiao"
 ---
 
 # ScaleVLN
 
 **ScaleVLN** 收录于 [深蓝具身智能 · VLN 10 项代表性研究](https://mp.weixin.qq.com/s/2_dYaN6IeWn_vvS_jmGqRQ) **第 08/10** 篇，归类为 **02 算法框架**。
+
+> 署名核对（2027-01-02）：[arXiv:2307.15644v2 作者元数据](https://arxiv.org/abs/2307.15644v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -13,7 +13,7 @@ tags:
   - nvidia
   - humanoid-paper-notebooks
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 project_id: navila-legged-vla
 arxiv: "2412.04453"
 code: https://github.com/AnjieCheng/NaVILA
@@ -35,11 +35,24 @@ sources:
   - ../../sources/papers/arcadia_arxiv_2512_00076.md
 original: ../../sources/papers/humanoid_pnb_navila-legged-robot-vision-language-action-model.md
 summary: "NaVILA（RSS 2025，arXiv:2412.04453）把腿式 VLN 分成高层 VLA 语言动作与实时视觉 locomotion：VLA 输出“前进 75 cm”等中层命令，RL 策略执行关节控制。R2R-CE SR 54%、VLN-CE-Isaac Go2/H1 SR 50.2/45.3%，真机 Go2/T1；训练、评测、权重与标注已开源。"
+authors:
+  - "An-Chieh Cheng"
+  - "Yandong Ji"
+  - "Zhaojing Yang"
+  - "Zaitian Gongye"
+  - "Xueyan Zou"
+  - "Jan Kautz"
+  - "Erdem Bıyık"
+  - "Hongxu Yin"
+  - "Sifei Liu"
+  - "Xiaolong Wang"
 ---
 
 # NaVILA：腿式机器人视觉–语言–动作导航
 
 **NaVILA**（*Legged Robot Vision-Language-Action Model for Navigation*，[arXiv:2412.04453](https://arxiv.org/abs/2412.04453)，RSS 2025）由 UC San Diego、USC 与 NVIDIA 提出：VLA 先把视觉与长语言指令翻译成“前进 75 cm / 右转 30°”等中层语言动作，再由视觉 RL locomotion policy 执行到关节。
+
+> 署名核对（2027-01-02）：[arXiv:2412.04453v2 作者元数据](https://arxiv.org/abs/2412.04453v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

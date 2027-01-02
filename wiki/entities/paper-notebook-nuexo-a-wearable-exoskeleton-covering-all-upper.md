@@ -9,7 +9,7 @@ tags:
   - humanoid-paper-notebooks
   - nudt
 status: complete
-updated: 2026-11-15
+updated: 2027-01-02
 arxiv: "2503.10554"
 original: ../../sources/papers/humanoid_pnb_nuexo.md
 related:
@@ -21,11 +21,22 @@ sources:
   - ../../sources/papers/humanoid_pnb_nuexo.md
   - ../../sources/sites/nuexo-project.md
 summary: "NuExo（arXiv:2503.10554）：5.2 kg 背包式主动上肢外骨骼，以联动肩机构覆盖自然 ROM，并同步采集运动、力、视觉、手指和里程计；项目页未公开代码/CAD/数据。"
+authors:
+  - "Rui Zhong"
+  - "Chuang Cheng"
+  - "Junpeng Xu"
+  - "Yantong Wei"
+  - "Ce Guo"
+  - "Daoxun Zhang"
+  - "Wei Dai"
+  - "Huimin Lu"
 ---
 
 # NuExo：覆盖自然上肢活动范围的便携外骨骼
 
 **NuExo: A Wearable Exoskeleton Covering all Upper Limb ROM for Outdoor Data Collection and Teleoperation of Humanoid Robots**（[arXiv:2503.10554](https://arxiv.org/abs/2503.10554)，IROS 2025）由国防科技大学团队提出，目标是在同一套设备中兼顾精度、舒适、跨机器人通用性与户外便携性。
+
+> 署名核对（2027-01-02）：[arXiv:2503.10554v1 作者元数据](https://arxiv.org/abs/2503.10554v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

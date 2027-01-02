@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, world-action-model, representation, libero, casia, ucas, nus, tsinghua, fudan]
 status: complete
-updated: 2026-11-13
+updated: 2027-01-02
 arxiv: "2609.04193"
 related:
   - ../methods/vla.md
@@ -17,11 +17,28 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_9_papers_open_source_2026-09-04.md
 summary: "GIFT（arXiv:2609.04193，CASIA/UCAS/NUS 等）：用几何、可供性与目标区域监督中间特征，补上视觉丰富性与控制可用性之间的 action-sufficiency gap；LIBERO-Plus 上 GIFT-VLA/Fast/IDM 达 79.6%/72.6%/87.8%；代码待发布。"
 original: ../../sources/papers/gift_arxiv_2609_04193.md
+authors:
+  - "Yupeng Zheng"
+  - "Xiang Li"
+  - "Songen Gu"
+  - "Yuhang Zheng"
+  - "Shuai Tian"
+  - "Weize Li"
+  - "Linbo Wang"
+  - "Chaoyue Li"
+  - "Qichao Zhang"
+  - "Haoran Li"
+  - "Zhongpu Xia"
+  - "Ya-Qin Zhang"
+  - "Shuicheng Yan"
+  - "Dongbin Zhao"
 ---
 
 # GIFT：面向动作足够用的中间特征训练
 
 **GIFT**（*Guided Intermediate Feature Training via Action-Oriented Structural Supervision for Robotic Manipulation*，[arXiv:2609.04193](https://arxiv.org/abs/2609.04193)，[项目页](https://openphoenix-team.github.io/GIFT-pages)）由 **中国科学院自动化研究所（CASIA）**、**中国科学院大学（UCAS）**、**新加坡国立大学（NUS）**、**清华大学**、**复旦大学** 等提出：视觉语言预训练与预测式世界模型能提供丰富视觉特征，但其原生目标可能保留控制无关冗余、遗漏关键物理与任务结构——作者称之为 **action-sufficiency gap**。GIFT 把 **几何对齐、可供性预测、目标区域重建** 写成训练约束，并分别接入 **VLA**、**直接动作 WAM** 与 **逆动力学 WAM**。
+
+> 署名核对（2027-01-02）：[arXiv:2609.04193v1 作者元数据](https://arxiv.org/abs/2609.04193v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

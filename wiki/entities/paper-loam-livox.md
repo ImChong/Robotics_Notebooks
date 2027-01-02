@@ -3,7 +3,7 @@ type: entity
 project_id: loam-livox
 tags: [paper, slam, lidar, loam, solid-state-lidar, livox, hku]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "1909.06700"
 code: "https://github.com/hku-mars/loam_livox"
 summary: "Loam_livox（Lin & Zhang，港大，arXiv:1909.06700）：面向小视场、非重复扫描的 Livox 类固态激光雷达的纯 LiDAR LOAM，靠点级筛选、反射率边缘特征、分段运动补偿、迭代优化与并行实现达到 20 Hz；回环另见 arXiv:1909.11811。"
@@ -20,9 +20,14 @@ related:
   - ../concepts/lidar-sensing.md
   - ../concepts/state-estimation.md
   - ../comparisons/lidar-slam-lio-vio-selection.md
+authors:
+  - "Jiarong Lin"
+  - "Fu Zhang"
 ---
 
 # Loam_livox：面向小视场激光雷达的快速鲁棒高精度里程计与建图（arXiv:1909.06700）
+
+> 署名核对（2027-01-02）：[arXiv:1909.06700v1 作者元数据](https://arxiv.org/abs/1909.06700v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2102.11271"
 venue: "2021 · ICML"
 code: https://github.com/denisyarats/proto
@@ -16,11 +16,18 @@ sources:
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
 original: ../../sources/papers/bfm_awesome_proto_rl_icml_2021.md
+authors:
+  - "Denis Yarats"
+  - "Rob Fergus"
+  - "Alessandro Lazaric"
+  - "Lerrel Pinto"
 ---
 
 # Reinforcement Learning with Prototypical Representations
 
 **Reinforcement Learning with Prototypical Representations** 收录于 [awesome-bfm-papers](https://github.com/friedrichyuan/awesome-bfm-papers) **第 27/41** 篇，归类为 **03 Intrinsic reward 预训练**（2021 · ICML）。
+
+> 署名核对（2027-01-02）：[arXiv:2102.11271v2 作者元数据](https://arxiv.org/abs/2102.11271v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

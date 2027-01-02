@@ -2,7 +2,7 @@
 type: entity
 tags: [quadruped, anymal, reinforcement-learning, perceptive-locomotion, minimal-sensing, sim2real, eth, isaac-gym]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2606.31912"
 venue: "arXiv 2026"
 summary: "ETH RSL：ANYmal-D 足底 4×4 ToF 接近传感器 + LSTM-PPO，无相机/LiDAR 即可在踏石、沟与平衡木等离散地形自主搜索落脚并稳定穿越。"
@@ -22,11 +22,21 @@ related:
   - ../concepts/domain-randomization.md
   - ../tasks/locomotion.md
   - ../tasks/stair-obstacle-perceptive-locomotion.md
+authors:
+  - "Jiale Fan"
+  - "Connor Flynn"
+  - "Tianao Xu"
+  - "Junzhe He"
+  - "Andrei Cramariuc"
+  - "Marco Hutter"
+  - "Robert Baines"
 ---
 
 # Learning Locomotion on Discrete Terrain via Minimal Proximity Sensing
 
 **一句话定义**：在四足 **足底** 嵌入 **低成本红外 ToF 接近传感器**，把 **接触前（pre-contact）** 的局部几何读数直接作为 RL 观测，使机器人在 **踏石、碎石、沟与平衡木** 等离散地形上 **自主搜索与安全落脚**，**无需相机、LiDAR 或高程图重建栈**。
+
+> 署名核对（2027-01-02）：[arXiv:2606.31912v2 作者元数据](https://arxiv.org/abs/2606.31912v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -11,7 +11,7 @@ tags:
 - motion-control
 - upenn
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: '2403.17346'
 code: https://github.com/yufu-wang/tram
 related:
@@ -30,9 +30,16 @@ original: ../../sources/blogs/humanoid_motion_intelligence_day1_data_retargeting
 summary: TRAM 先在动态人体视频中恢复公制尺度相机轨迹，再用 VIMO 重建人体局部运动，组合得到世界坐标人体轨迹。
 project_id: tram-global-human-motion
 venue: curated
+authors:
+  - "Yufu Wang"
+  - "Ziyun Wang"
+  - "Lingjie Liu"
+  - "Kostas Daniilidis"
 ---
 
 # TRAM：Global Trajectory and Motion of 3D Humans from in-the-wild Videos
+
+> 署名核对（2027-01-02）：[arXiv:2403.17346v2 作者元数据](https://arxiv.org/abs/2403.17346v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

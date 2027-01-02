@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, visual-rl, sim2real, hierarchical-control, teacher-student, dagger, ppo, keypoint-tracking, depth, humanoid-paper-notebooks, stanford]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 original:
   - ../../sources/papers/humanoid_pnb_visualmimic.md
   - ../../sources/papers/visualmimic_arxiv_2509_20322.md
@@ -31,11 +31,19 @@ sources:
   - ../../sources/repos/visualmimic.md
   - ../../sources/sites/visualmimic-github-io.md
 summary: "VisualMimic（arXiv:2509.20322，Stanford）用分层 teacher–student 把 egocentric 深度 visuomotor 与全身关键点跟踪结合，真机零样本完成 push/lift/kick/dribble 等 loco-manipulation 并泛化户外。"
+authors:
+  - "Shaofeng Yin"
+  - "Yanjie Ze"
+  - "Hong-Xing Yu"
+  - "C. Karen Liu"
+  - "Jiajun Wu"
 ---
 
 # VisualMimic（Visual Humanoid Loco-Manipulation via Motion Tracking and Generation）
 
 **VisualMimic**（arXiv:[2509.20322](https://arxiv.org/abs/2509.20322)，Stanford，[项目页](https://visualmimic.github.io/)，[代码](https://github.com/visualmimic/VisualMimic)）提出 **视觉 sim-to-real 分层框架**：**任务无关低层关键点跟踪器**（从人类动作蒸馏）+ **任务专用高层 visuomotor 关键点生成器**（从特权状态教师蒸馏），在真机 **零样本** 完成 **push / lift / kick / dribble** 等全身 loco-manipulation，并展示 **户外** 时空泛化。本页为知识库 **策展摘要**；姊妹仓库 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html) 深读笔记仍待撰写。
+
+> 署名核对（2027-01-02）：[arXiv:2509.20322v2 作者元数据](https://arxiv.org/abs/2509.20322v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

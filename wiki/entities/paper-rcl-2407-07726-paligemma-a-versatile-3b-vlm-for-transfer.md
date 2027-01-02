@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vlm, vla-backbone, siglip, gemma, google-deepmind, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "2407.07726"
 venue: "2024"
 summary: "PaliGemma（arXiv:2407.07726，Google DeepMind）：SigLIP-So400m 图像编码器 + Gemma-2B 解码器 + 线性连接层的 3B 开放基座 VLM；Stage1 约 10 亿样本不冻结任何部分、224/448/896 三个分辨率检查点，近 40 个任务迁移验证；是 π₀ 等 VLA 常用的 VLM 骨干。"
@@ -22,11 +22,49 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
   - ../../sources/repos/google-research-big-vision.md
+authors:
+  - "Lucas Beyer"
+  - "Andreas Steiner"
+  - "André Susano Pinto"
+  - "Alexander Kolesnikov"
+  - "Xiao Wang"
+  - "Daniel Salz"
+  - "Maxim Neumann"
+  - "Ibrahim Alabdulmohsin"
+  - "Michael Tschannen"
+  - "Emanuele Bugliarello"
+  - "Thomas Unterthiner"
+  - "Daniel Keysers"
+  - "Skanda Koppula"
+  - "Fangyu Liu"
+  - "Adam Grycner"
+  - "Alexey Gritsenko"
+  - "Neil Houlsby"
+  - "Manoj Kumar"
+  - "Keran Rong"
+  - "Julian Eisenschlos"
+  - "Rishabh Kabra"
+  - "Matthias Bauer"
+  - "Matko Bošnjak"
+  - "Xi Chen"
+  - "Matthias Minderer"
+  - "Paul Voigtlaender"
+  - "Ioana Bica"
+  - "Ivana Balazevic"
+  - "Joan Puigcerver"
+  - "Pinelopi Papalampidi"
+  - "Olivier Henaff"
+  - "Xi Xiong"
+  - "Radu Soricut"
+  - "Jeremiah Harmsen"
+  - "Xiaohua Zhai"
 ---
 
 # PaliGemma
 
 **PaliGemma: A versatile 3B VLM for transfer**（[arXiv:2407.07726](https://arxiv.org/abs/2407.07726)，Google DeepMind，2024-07）是一个开放的基座视觉-语言模型。本页按论文全文改写（2026-11-07 通读）；它同时收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) 第 **082/564** 篇、分组 **Components of WAMs**（语言与 VLM 骨干）。
+
+> 署名核对（2027-01-02）：[arXiv:2407.07726v2 作者元数据](https://arxiv.org/abs/2407.07726v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

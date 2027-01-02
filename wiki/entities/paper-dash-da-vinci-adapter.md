@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, surgical-robotics, hardware, adapter, teleoperation, da-vinci, unitree-g1, franka, ucsd]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 project_id: dash-da-vinci-adapter
 arxiv: "2610.05792"
 venue: "arXiv 2026"
@@ -21,9 +21,18 @@ sources:
   - ../../sources/papers/next500-inbound-health-20261212-199.md
   - ../../sources/papers/dash_arxiv_2610_05792.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
+authors:
+  - "Sara Wickenhiser"
+  - "Junrong Zhou"
+  - "Zekai Liang"
+  - "Lizzie Peiros"
+  - "Liu Shanglei"
+  - "Michael C. Yip"
 ---
 
 # DASH：面向串联机械臂与人形机器人的达芬奇器械适配器
+
+> 署名核对（2027-01-02）：[arXiv:2610.05792v3 作者元数据](https://arxiv.org/abs/2610.05792v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

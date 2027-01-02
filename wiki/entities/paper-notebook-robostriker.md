@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, boxing, marl, self-play, motion-tracking, sim2real, unitree, sjtu, shanghai-ai-lab, shanghai-innovation-institute, pku, hkust-gz, humanoid-paper-notebooks]
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2601.22517"
 original: ../../sources/papers/humanoid_pnb_robostriker.md
 related:
@@ -19,11 +19,24 @@ sources:
   - ../../sources/papers/humanoid_pnb_robostriker.md
   - ../../sources/sites/robostriker-project.md
 summary: "RoboStriker（arXiv:2601.22517）用拳击动作跟踪、单位超球面技能蒸馏与 LS-NFSP，把 29-DoF 人形双智能体对抗拆成物理可行的低层执行和稳定的高层策略演化；Unitree G1 零样本真机展示，源码未公开。"
+authors:
+  - "Kangning Yin"
+  - "Zhe Cao"
+  - "Wentao Dong"
+  - "Weishuai Zeng"
+  - "Tianyi Zhang"
+  - "Qiang Zhang"
+  - "Jingbo Wang"
+  - "Jiangmiao Pang"
+  - "Ming Zhou"
+  - "Weinan Zhang"
 ---
 
 # RoboStriker：潜空间自博弈的人形拳击
 
 **RoboStriker: Hierarchical Decision-Making for Autonomous Humanoid Boxing**（[arXiv:2601.22517](https://arxiv.org/abs/2601.22517)）由上海交通大学、上海人工智能实验室、上海创智学院、北京大学与香港科技大学（广州）联合提出。
+
+> 署名核对（2027-01-02）：[arXiv:2601.22517v1 作者元数据](https://arxiv.org/abs/2601.22517v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

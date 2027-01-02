@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, quadruped, reinforcement-learning, mixture-of-experts, sim2real, locomotion, unitree-go2, xjtu, humanoid-paper-notebooks]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2602.00678"
 venue: "RSS 2026"
 code: https://github.com/wty-yy/go2_rl_gym
@@ -21,11 +21,23 @@ sources:
   - ../../sources/blogs/wechat_pinkrobot_robogauge_rss2026_2026-09-15.md
   - ../../sources/papers/humanoid_pnb_toward-reliable-sim-to-real-predictability-for-m.md
 summary: "RSS 2026：student latent encoder 上放 MoE 分解隐式地形/指令表示，配合 RoboGauge 跨 Isaac Gym→MuJoCo 8 维指标分层压力测试，在真机前筛选 checkpoint；Go2 未见地形与 4 m/s 窄步态涌现。"
+authors:
+  - "Tianyang Wu"
+  - "Hanwei Guo"
+  - "Yuhang Wang"
+  - "Junshu Yang"
+  - "Xinyang Sui"
+  - "Jiayi Xie"
+  - "Xingyu Chen"
+  - "Zeyang Liu"
+  - "Xuguang Lan"
 ---
 
 # RoboGauge：MoE 四足运动与 Sim-to-Real 可预测性
 
 **Toward Reliable Sim-to-Real Predictability for MoE-based Robust Quadrupedal Locomotion**（RSS 2026，arXiv:2602.00678，西安交通大学）同时回答两件事：① 仅本体感受的四足策略如何在多地形/多命令下获得 **更专化、更稳的隐空间表示**；② 如何在 **上真机之前** 用比训练 reward 更可信的指标判断策略能否迁移。答案是 **latent MoE student** + **RoboGauge** 跨引擎评估闭环。
+
+> 署名核对（2027-01-02）：[arXiv:2602.00678v4 作者元数据](https://arxiv.org/abs/2602.00678v4)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

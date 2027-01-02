@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, test-time, retrieval, kaist]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2608.17484"
 summary: "Reuse Before You Retrieve（arXiv:2608.17484，KAIST）：诊断 headroom vs complementarity；TTA 重采样 vs 检索示范。"
 original: ../../sources/papers/reuse_before_you_retrieve_tta_vla_arxiv_2608_17484.md
@@ -13,11 +13,16 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../overview/vla-weekly-trends-2026-08-17-part1-technology-map.md
+authors:
+  - "Yuhwan Jeong"
+  - "Kuk-Jin Yoon"
 ---
 
 # Reuse Before You Retrieve
 
 **Reuse Before You Retrieve: Diagnosing Headroom and Complementarity for Test-Time Augmentation of Embodied Multimodal Policies**（arXiv:[2608.17484](https://arxiv.org/abs/2608.17484)）— **韩国科学技术院（KAIST）**。多模空间 [2026.08.17–08.23 周报](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-17_part1.md) 策展条目；细节以 arXiv 为准。
+
+> 署名核对（2027-01-02）：[arXiv:2608.17484v1 作者元数据](https://arxiv.org/abs/2608.17484v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

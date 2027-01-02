@@ -12,7 +12,7 @@ tags:
   - cuhk
   - hkust-gz
 status: complete
-updated: 2026-11-15
+updated: 2027-01-02
 arxiv: "2505.12748"
 original: ../../sources/papers/humanoid_pnb_teleopbench.md
 code: https://github.com/cyjdlhy/TeleOpBench
@@ -27,11 +27,27 @@ sources:
   - ../../sources/sites/teleopbench-project.md
   - ../../sources/repos/teleopbench.md
 summary: "TeleOpBench（arXiv:2505.12748）：Isaac Sim 中 30 个双臂任务、三种人形和四类接口的统一遥操作基准；仓库公开资产与可运行 teleop 模块，但完整 30 任务评测链仍不闭合。"
+authors:
+  - "Hangyu Li"
+  - "Qin Zhao"
+  - "Haoran Xu"
+  - "Xinyu Jiang"
+  - "Qingwei Ben"
+  - "Feiyu Jia"
+  - "Haoyu Zhao"
+  - "Liang Xu"
+  - "Jia Zeng"
+  - "Hanqing Wang"
+  - "Bo Dai"
+  - "Junting Dong"
+  - "Jiangmiao Pang"
 ---
 
 # TeleOpBench：仿真中心的双臂灵巧遥操作基准
 
 **TeleOpBench: A Simulator-Centric Benchmark for Dual-Arm Dexterous Teleoperation**（[arXiv:2505.12748](https://arxiv.org/abs/2505.12748)，[代码](https://github.com/cyjdlhy/TeleOpBench)）由上海人工智能实验室等机构提出，用同一仿真、机器人和指标比较视觉、VR、外骨骼与惯性动捕接口，并在真机镜像任务上验证排序。
+
+> 署名核对（2027-01-02）：[arXiv:2505.12748v2 作者元数据](https://arxiv.org/abs/2505.12748v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

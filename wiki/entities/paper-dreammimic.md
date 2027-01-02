@@ -12,7 +12,7 @@ tags:
   - intermimic
   - tsinghua
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2608.22278"
 related:
   - ../tasks/loco-manipulation.md
@@ -32,11 +32,16 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_10_papers_glancewam_vla_crew_2026-08-30.md
 summary: "DreamMimic（arXiv:2608.22278，Independent / 清华）：RSSM 潜动力学 + PCG 把 InterMimic 特权教师蒸馏成深度+分割学生；OMOMO Succ. 92.2%；代码 Coming soon，无真机。"
 original: ../../sources/papers/dreammimic_arxiv_2608_22278.md
+authors:
+  - "Jie Yin"
+  - "Xingyu Lai"
 ---
 
 # DreamMimic：世界模型辅助的视觉全身 Mimic
 
 **DreamMimic**（*Learning Visuomotor Whole-Body Loco-Manipulation via World Model*，[arXiv:2608.22278](https://arxiv.org/abs/2608.22278)，[项目页](https://dreammimic.github.io/)）由 **Jie Yin（Independent）** 与 **Xingyu Lai（清华大学）** 提出：把特权 HOI 教师蒸馏成只看 **深度、分割与本体** 的人形全身 loco-manipulation 学生。Dreamer 风格 **RSSM 不作规划**，只当预测表征与多步监督；**Performance-Conditioned Guidance（PCG）** 按师生奖励比调节教师 rollout 比例。
+
+> 署名核对（2027-01-02）：[arXiv:2608.22278v1 作者元数据](https://arxiv.org/abs/2608.22278v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

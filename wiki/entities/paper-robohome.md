@@ -5,7 +5,7 @@ arxiv: "2611.37700"
 project: https://roboparty.github.io/RoboHome/
 code: https://github.com/Roboparty/RoboHome
 status: complete
-updated: 2026-12-03
+updated: 2027-01-02
 tags: [paper, roboparty, scene-generation, simulation, loco-manipulation, datasets]
 summary: "RoboHome 用可通行、可交互约束由真实户型生成全屋，并用视频参考、仿真真值和可回滚专家程序生成长程移动操作数据。"
 original:
@@ -17,8 +17,27 @@ related:
   - ../methods/robot-simulation-scene-generation.md
   - ../tasks/loco-manipulation.md
   - ./party-os.md
+authors:
+  - "Haifeng Zhang"
+  - "Yuchen Wang"
+  - "Yuchen Bian"
+  - "Ningze Qi"
+  - "Shengze Xu"
+  - "Qizhao Geng"
+  - "Haoyang Luo"
+  - "Hanbing Zhang"
+  - "Qimai Yan"
+  - "Zhexiong Wang"
+  - "Zengxiang Huang"
+  - "Rui Song"
+  - "Jianjie Chen"
+  - "Guangxin Yang"
+  - "Junhan Sun"
+  - "Qiaozhi Wang"
 ---
 # RoboHome：面向长程移动操作的全屋仿真与数据生成 / Whole-Home Simulation Scene and Data Generation for Embodied Long-Horizon Loco-Manipulation
+
+> 署名核对（2027-01-02）：[arXiv:2611.37700v1 作者元数据](https://arxiv.org/abs/2611.37700v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

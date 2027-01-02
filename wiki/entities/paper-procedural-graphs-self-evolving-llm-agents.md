@@ -3,7 +3,7 @@ type: entity
 project_id: procedural-graphs-self-evolving-llm-agents
 tags: [paper, llm-agents, agent-memory, self-improvement, long-horizon, tool-use, google]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.09153"
 related:
   - ../methods/agent-tool-use-interface.md
@@ -17,11 +17,18 @@ sources:
   - ../../sources/papers/procedural_graphs_arxiv_2609_09153.md
   - ../../sources/blogs/waytoagi_feishu_top_ai_papers_2026-09-07-09-13.md
 summary: "Procedural Graphs（arXiv:2609.09153，Google）：把 LLM 智能体的程序性知识显式化为 (过程, 关系, 过程) 有向属性图，按活动节点局部取子图生成步骤级引导，并由精炼器对比成败轨迹、仅在验证分不降时提交图编辑；7 个基准、4 个 LLM 上 21/24 设置第一或并列第一，EnterpriseArena 自演化后测试生存 85% 对基线 0%；无官方代码。"
+authors:
+  - "Yuxing Lu"
+  - "Yicheng Chen"
+  - "Shanchan Wu"
+  - "Sercan Ö. Arık"
 ---
 
 # Procedural Graphs：自演化的智能体程序图
 
 **Procedural Graphs（PG）**（[arXiv:2609.09153](https://arxiv.org/abs/2609.09153)，Google 的 Yuxing Lu、Yicheng Chen、Shanchan Wu、Sercan Ö. Arık；2026-09-08）把长时程工具型 LLM 智能体“下一步该做什么、按什么顺序、在什么条件下”的程序性知识，存成可查询、可自我编辑的图，在每一步给求解器提供偏置性的引导。
+
+> 署名核对（2027-01-02）：[arXiv:2609.09153v1 作者元数据](https://arxiv.org/abs/2609.09153v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

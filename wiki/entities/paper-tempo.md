@@ -13,7 +13,7 @@ tags:
   - zjgsu
   - kth
 status: complete
-updated: 2026-11-14
+updated: 2027-01-02
 arxiv: "2608.07314"
 venue: arXiv 2026
 original:
@@ -34,9 +34,14 @@ related:
   - ../comparisons/online-vs-offline-rl.md
   - ./paper-temporal-grpo.md
 summary: "TEMPO（arXiv:2608.07314 v2，浙江工商大学/KTH/Qualia Robotics）：冻结 VLM，对语义映射层与动作专家分别构造独立 TD3 环并以双时间尺度（推荐动作:语义=5:1）异步更新；CALVIN ABC→D 达 SR5 81.70% / Avg.Len. 4.58，Synria Alicia-D 三项真机任务持续高于 FLOWER-RL；匿名项目页返回 HTTP 404，确认未开源。"
+authors:
+  - "Ziheng Liu"
+  - "Quantao Yang"
 ---
 
 # TEMPO: Semantic-Action Decoupled RL Post-Training for VLAs
+
+> 署名核对（2027-01-02）：[arXiv:2608.07314v2 作者元数据](https://arxiv.org/abs/2608.07314v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

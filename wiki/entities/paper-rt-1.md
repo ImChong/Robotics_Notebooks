@@ -10,7 +10,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-11-14
+updated: 2027-01-02
 arxiv: '2212.06817'
 code: https://github.com/google-research/robotics_transformer
 related:
@@ -37,11 +37,65 @@ original:
 summary: RT-1（arXiv:2212.06817，Google DeepMind）：大规模真机演示上的 Robotics Transformer；FiLM 语言条件 + TokenLearner + 256-bin 离散动作；google-research/robotics_transformer 已开源。
 project_id: rt-1
 venue: RSS 2023
+authors:
+  - "Anthony Brohan"
+  - "Noah Brown"
+  - "Justice Carbajal"
+  - "Yevgen Chebotar"
+  - "Joseph Dabis"
+  - "Chelsea Finn"
+  - "Keerthana Gopalakrishnan"
+  - "Karol Hausman"
+  - "Alex Herzog"
+  - "Jasmine Hsu"
+  - "Julian Ibarz"
+  - "Brian Ichter"
+  - "Alex Irpan"
+  - "Tomas Jackson"
+  - "Sally Jesmonth"
+  - "Nikhil J Joshi"
+  - "Ryan Julian"
+  - "Dmitry Kalashnikov"
+  - "Yuheng Kuang"
+  - "Isabel Leal"
+  - "Kuang-Huei Lee"
+  - "Sergey Levine"
+  - "Yao Lu"
+  - "Utsav Malla"
+  - "Deeksha Manjunath"
+  - "Igor Mordatch"
+  - "Ofir Nachum"
+  - "Carolina Parada"
+  - "Jodilyn Peralta"
+  - "Emily Perez"
+  - "Karl Pertsch"
+  - "Jornell Quiambao"
+  - "Kanishka Rao"
+  - "Michael Ryoo"
+  - "Grecia Salazar"
+  - "Pannag Sanketi"
+  - "Kevin Sayed"
+  - "Jaspiar Singh"
+  - "Sumedh Sontakke"
+  - "Austin Stone"
+  - "Clayton Tan"
+  - "Huong Tran"
+  - "Vincent Vanhoucke"
+  - "Steve Vega"
+  - "Quan Vuong"
+  - "Fei Xia"
+  - "Ted Xiao"
+  - "Peng Xu"
+  - "Sichun Xu"
+  - "Tianhe Yu"
+  - "Brianna Zitkovich"
 ---
 
 # RT-1：规模化真机控制的 Robotics Transformer
 
 **RT-1**（*RT-1: Robotics Transformer for Real-World Control at Scale*，[arXiv:2212.06817](https://arxiv.org/abs/2212.06817)，[代码](https://github.com/google-research/robotics_transformer)）由 **谷歌 DeepMind** 提出：在约 **130k** 真实演示、**700+** 任务上训练单一 Transformer，把语言指令与历史图像映射为离散动作 token。
+
+> 署名核对（2027-01-02）：[arXiv:2212.06817v2 作者元数据](https://arxiv.org/abs/2212.06817v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 tags: [paper, quadruped, biped, reinforcement-learning, perceptive-locomotion, neural-mapping, teacher-student, attention, sim2real, eth, anymal, limx]
 status: complete
 summary: "AME-2：全局+局部 AME 编码器 + 不确定性神经高程映射 + Teacher–Student RL，在 ANYmal-D 与 TRON1 上同时实现 parkour 级敏捷与稀疏/未见地形泛化。"
-updated: 2026-11-25
+updated: 2027-01-02
 arxiv: "2601.08485"
 venue: "arXiv 2026"
 related:
@@ -29,9 +29,16 @@ sources:
 original:
   - ../../sources/papers/humanoid_pnb_ame-2-agile-and-generalized-legged-locomotion-vi.md
   - ../../sources/papers/ame_arxiv_2506_09588.md
+authors:
+  - "Chong Zhang"
+  - "Victor Klemm"
+  - "Fan Yang"
+  - "Marco Hutter"
 ---
 
 # AME-2 — Agile and Generalized Legged Locomotion
+
+> 署名核对（2027-01-02）：[arXiv:2601.08485v3 作者元数据](https://arxiv.org/abs/2601.08485v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

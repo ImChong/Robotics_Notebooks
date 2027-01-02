@@ -3,7 +3,7 @@ type: entity
 project_id: fractal-impedance-control-framework
 tags: [paper, impedance-control, admittance-control, contact-rich, manipulation, kinova]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.08009"
 code: "https://github.com/TRL-Sussex/FIC_Interface"
 summary: "把分形阻抗控制（FIC）整理为统一软件套件，并首次在机器人上实现 H-PMP（嵌套任务空间与关节空间导纳）；Kinova Gen3 真机上与三种 FIC 架构比较轨迹跟踪、墙面突然脱离与拖动示教，结论仅限所测场景。"
@@ -20,11 +20,20 @@ related:
   - ../entities/mujoco.md
   - ../entities/pinocchio.md
   - ../entities/ros2-control.md
+authors:
+  - "Adnan Takriti"
+  - "Mahmoud Sadeq"
+  - "Quentin Rouxel"
+  - "Daniele Cafolla"
+  - "Michael Mistry"
+  - "Carlo Tiseo"
 ---
 
 # A Unified Fractal Impedance Control Framework（arXiv:2611.08009）
 
 *A Unified Fractal Impedance Control Framework*（[arXiv:2611.08009](https://arxiv.org/abs/2611.08009)，Sussex / CUHK / Swansea / Edinburgh，2026-11-05 v1）。本页依据论文全文（无附录）整理，数字均来自论文表格或正文。
+
+> 署名核对（2027-01-02）：[arXiv:2611.08009v1 作者元数据](https://arxiv.org/abs/2611.08009v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, humanoid, locomotion, rl, amp, adversarial-motion-prior, sim2real, blind-locomotion, privileged-training, recurrent-policy, sdu]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 project_id: damp-humanoid-denoised-belief-amp
 arxiv: "2610.11505"
 venue: "arXiv 2026"
@@ -24,11 +24,21 @@ original:
 sources:
   - ../../sources/papers/damp_arxiv_2610_11505.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
+authors:
+  - "Puying Shen"
+  - "Wenhao Cui"
+  - "Huaxing Huang"
+  - "Bangyu Qin"
+  - "Shengtao Li"
+  - "Ziyang Dong"
+  - "Guoteng Zhang"
 ---
 
 # DAMP：去噪信念学习 + 对抗动作先验的人形运动控制
 
 **DAMP**（*Humanoid Locomotion via Denoised Belief Learning and Adversarial Motion Priors*，arXiv:2610.11505，山东大学控制科学与工程学院 / 山东省人形机器人重点实验室）是一个**单阶段端到端 RL 框架**：策略只看本体感知（无相机、无高度图），用 LSTM 编码器把历史压成隐信念 z_t 并要求其能重构特权状态，再用 AMP 判别器约束步态自然度，使松延动力 N2 人形在台阶、斜坡、路沿、鹅卵石等地形上稳定行走。
+
+> 署名核对（2027-01-02）：[arXiv:2610.11505v2 作者元数据](https://arxiv.org/abs/2610.11505v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

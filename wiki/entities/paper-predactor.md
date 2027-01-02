@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, locomotion, diffusion-policy, onboard-control, hit, roboparty, tsinghua, sjtu, shanghai-innovation-institute]
 status: complete
-updated: 2026-11-19
+updated: 2027-01-02
 project_id: predactor
 project: https://masteryip.github.io/predactor.github.io/
 code: https://github.com/MasterYip/PredActor
@@ -28,11 +28,27 @@ original:
   - ../../sources/papers/predactor_arxiv_2609_24840.md
   - ../../sources/repos/predactor.md
 summary: "PredActor（arXiv:2609.24840v3）：基于 proprio-only 联合状态–动作扩散的人形机载 50 Hz 全身控制（CFG 文本/语义 + 免重训 WBG CG 物理引导）；MasterYip/PredActor 已开放 MuJoCo 评测、数据采集染色、BC 训练与 Unitree G1 LibTorch C++ 部署代码，仅 DAgger 模块尚未公开。"
+authors:
+  - "Lei Ye"
+  - "Haibo Gao"
+  - "Yitang Li"
+  - "Peng Xu"
+  - "Zetong Jing"
+  - "Junhan Sun"
+  - "Fanrong Dong"
+  - "Ziqi Han"
+  - "Xue Wang"
+  - "Jianhua Sun"
+  - "Cewu Lu"
+  - "Hao Zhao"
+  - "Liang Ding"
 ---
 
 # PredActor（arXiv:2609.24840）
 
 **PredActor**（*Predictive Action Diffusion for Steerable Onboard Humanoid Control*，[arXiv:2609.24840](https://arxiv.org/abs/2609.24840)，[项目页](https://masteryip.github.io/predactor.github.io/)，[代码](https://github.com/MasterYip/PredActor)）由哈尔滨工业大学、上海创新研究院、RoboParty Lab、清华大学、上海交通大学等机构联合提出。工作在 **联合状态–动作扩散（joint state–action diffusion）** 框架内，仅依靠本地本体感知（proprioception）历史与可选任务条件，同时去噪未来全身状态与动作序列，但**仅向底层电机下发选中动作、将未来状态留在扩散内部供测试时物理与语义引导**，并在 Unitree G1 机载 Jetson Orin NX 上实现了 **50 Hz** 完整闭环控制。
+
+> 署名核对（2027-01-02）：[arXiv:2609.24840v3 作者元数据](https://arxiv.org/abs/2609.24840v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -11,7 +11,7 @@ tags:
   - ppo
   - mujoco
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.20852"
 code: https://github.com/andireposit/Stand-Up-Motion-on-Compliant-Surface-for-Humanoid
 related:
@@ -29,11 +29,17 @@ sources:
   - ../../sources/papers/g1_compliant_surface_standup_arxiv_2608_20852.md
   - ../../sources/repos/stand_up_compliant_surface_humanoid.md
 summary: "IIT Kanpur：硬地人形起身演示 + PPO 残差跟踪与显式恢复奖励，两阶段 MuJoCo 软接触（solref/solimp）适配使 29-DoF G1 在仿真软地起身；评测脚本与软地权重已开源，完整训练管线未发布。"
+authors:
+  - "Aniruddh Kushwah"
+  - "Vyankatesh Ashtekar"
+  - "Ashish Dutta"
 ---
 
 # G1 Compliant-Surface Stand-Up：软地面参考引导起身
 
 **Demonstration-Guided Humanoid Stand-Up on an Emulated Deformable Surface**（[arXiv:2608.20852](https://arxiv.org/abs/2608.20852)，[代码/权重](https://github.com/andireposit/Stand-Up-Motion-on-Compliant-Surface-for-Humanoid)）由 **印度理工学院坎普尔分校（IIT Kanpur）** 机械工程系提出：在 **Unitree G1（29-DoF）** 上，用 **硬地采集并重定向的人形起身演示** 作参考，通过 **PPO 残差关节控制** 与 **显式恢复奖励**，经 **硬地→软地两阶段训练**，在 MuJoCo **刚性体软接触模型** 下完成 fallen-to-standing。
+
+> 署名核对（2027-01-02）：[arXiv:2608.20852v1 作者元数据](https://arxiv.org/abs/2608.20852v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

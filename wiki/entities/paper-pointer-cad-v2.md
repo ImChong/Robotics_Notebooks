@@ -13,7 +13,7 @@ tags:
   - monash
   - berkeley
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2606.29301"
 code: https://github.com/Snitro/Pointer-CAD-v2
 summary: "Pointer-CAD v2（arXiv:2606.29301，ECCV 2026）：Plan-Then-Construct 范式——先产出带公制单位的结构化设计计划，再用指针从参数字典检索连续数值构造命令序列，消除量化误差；OmniCAD-Plan 数据集 + 顶点/边/面精度指标显著优于 Pointer-CAD 与 CADmium。官方仓待发布代码。"
@@ -29,11 +29,19 @@ sources:
   - ../../sources/repos/snitro-pointer-cad-v2.md
 original:
   - ../../sources/papers/pointer_cad_v2_arxiv_2606_29301.md
+authors:
+  - "Dacheng Qi"
+  - "Chenyu Wang"
+  - "Jingwei Xu"
+  - "Yi Ma"
+  - "Shenghua Gao"
 ---
 
 # Pointer-CAD v2（Plan-Then-Construct 参数精度 CAD 生成）
 
 **Pointer-CAD v2**（*Plan-Then-Construct CAD Generation with Dimension-Aware Parametric Precision*，[arXiv:2606.29301](https://arxiv.org/abs/2606.29301)，ECCV 2026）由 **齐大成、王晨宇、徐经纬、马毅、高盛华** 等提出（香港大学 / 深圳河套研究院 / TranscEngram / 莫纳什大学 / UC Berkeley）。它在 [Pointer-CAD v1](https://arxiv.org/abs/2603.04337) 的 **逐步构造 + 指针引用 B-rep 实体** 范式上，引入 **Plan-Then-Construct**：每步先生成 **带公制单位** 的结构化设计计划，再通过 **指针机制** 从参数字典检索 **连续数值** 写入命令序列，从而 **消除命令序列表示中的量化误差**。论文还发布 **OmniCAD-Plan / OmniCAD-Plan+** 计划级标注数据，并提出 **顶点 / 边 / 面** 三级几何精度指标。官方仓库 [Snitro/Pointer-CAD-v2](https://github.com/Snitro/Pointer-CAD-v2) 截至入库日为 **待发布**（README：Code coming soon）。
+
+> 署名核对（2027-01-02）：[arXiv:2606.29301v1 作者元数据](https://arxiv.org/abs/2606.29301v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

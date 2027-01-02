@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, rl, motion-control, perceptive-locomotion, depth, parkour, tsinghua, amp]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2601.07718"
 venue: "arXiv"
 summary: "Hiking in the Wild（arXiv:2601.07718）单阶段 E2E 深度+本体 RL，用地形边缘与足端体积点软约束实现野外 2.5 m/s 感知跑酷，含 AMP-style 自然性项与开源栈。"
@@ -26,11 +26,19 @@ related:
   - ./paper-cref.md
   - ./paper-wm-loco.md
   - ./paper-tactilestep.md
+authors:
+  - "Shaoting Zhu"
+  - "Ziwen Zhuang"
+  - "Mengjie Zhao"
+  - "Kun-Ying Lee"
+  - "Hang Zhao"
 ---
 
 # Hiking in the Wild：可扩展感知跑酷框架
 
 **Hiking in the Wild**（arXiv:2601.07718）由清华大学交叉信息研究院等提出，在 [42 篇 RL 身体系统栈](https://mp.weixin.qq.com/s/hz9JXtJeUPRfUGzfD-pZuA) 为 **24/42**（03 感知式高动态运动），在 [AMP 运动先验专题](https://mp.weixin.qq.com/s/YZsm3855iP3TNTTt1aou7w) 为 **09/19**（**02 人形走跑**）。策展强调：**不是典型 AMP 论文**，但应放在走跑线——它把 **深度感知 E2E locomotion** 与 **AMP-style 自然性奖励** 放在同一单阶段策略里。
+
+> 署名核对（2027-01-02）：[arXiv:2601.07718v2 作者元数据](https://arxiv.org/abs/2601.07718v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, egocentric, exocentric, view-translation, diffusion, latent-diffusion, hand-pose, point-cloud, hoi, image-generation, iclr, lg-electronics, kaist, oxford]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 date: 2026-07-24
 arxiv: "2506.17896"
 venue: "ICLR 2026"
@@ -23,6 +23,10 @@ sources:
   - ../../sources/papers/vbot_exo2ego_arxiv_2611_16417.md
 summary: "EgoWorld（ICLR 2026，arXiv:2506.17896，LG/KAIST/Oxford）：单张第三人称图经点云重投影稀疏 egocentric RGB、3D 第一人称手姿与 VLM 文本，条件化潜扩散生成稠密第一人称视图；H2O/TACO/Assembly101/Ego-Exo4D SOTA；代码与权重已开源（MIT）。与 StellarNex EgoWorld-100W 数据集同名异物。"
 original: ../../sources/papers/vbot_exo2ego_arxiv_2611_16417.md
+authors:
+  - "Junho Park"
+  - "Andrew Sangwoo Ye"
+  - "Taein Kwon"
 ---
 
 # EgoWorld（exo→ego 视图翻译）
@@ -30,6 +34,8 @@ original: ../../sources/papers/vbot_exo2ego_arxiv_2611_16417.md
 **EgoWorld**（*Translating Exocentric View to Egocentric View using Rich Exocentric Observations*，[arXiv:2506.17896](https://arxiv.org/abs/2506.17896)，[项目页](https://redorangeyellowy.github.io/EgoWorld/)，[代码](https://github.com/redorangeyellowy/EgoWorld)）由 **LG Electronics AI Lab**、**KAIST** 与 **牛津大学 VGG** 提出，ICLR 2026：从**单张**第三人称图重建第一人称手物交互视图。
 
 > **同名消歧：** 本文是 **exo→ego 生成方法**；[EgoWorld-100W](./egoworld-100w.md) 是 StellarNex 的 **百万级自中心操作数据集**，二者无关。
+
+> 署名核对（2027-01-02）：[arXiv:2506.17896v2 作者元数据](https://arxiv.org/abs/2506.17896v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

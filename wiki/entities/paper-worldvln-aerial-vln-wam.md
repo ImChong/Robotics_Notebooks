@@ -11,7 +11,7 @@ tags:
   - vision-language-action
   - reinforcement-learning
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2605.15964"
 code: https://github.com/EmbodiedCity/WorldVLN.code
 related:
@@ -30,11 +30,31 @@ sources:
   - ../../sources/sites/worldvln-embodiedcity.md
   - ../../sources/repos/worldvln_embodiedcity.md
 summary: "WorldVLN（arXiv:2605.15964）：首个面向空中 VLN 的自回归 World Action Model——潜视频骨干预测短视界世界转移并解码为航点，执行后观测回写闭环；SFT 接地 + Action-aware GRPO；室内外 UAV 基准相对 VLA 成功率提高超过12个百分点，报告真机零样本部署。"
+authors:
+  - "Baining Zhao"
+  - "Jiacheng Xu"
+  - "Weicheng Feng"
+  - "Xin Zhang"
+  - "Zhaolu Wang"
+  - "Haoyang Wang"
+  - "Shilong Ji"
+  - "Ziyou Wang"
+  - "Jianjie Fang"
+  - "Zhiheng Zheng"
+  - "Weichen Zhang"
+  - "Yu Shang"
+  - "Wei Wu"
+  - "Chen Gao"
+  - "Xinlei Chen"
+  - "Yong Li"
+institutions: [tsinghua, shandong-university, manifold-ai, zhongguancun-academy]
 ---
 
 # WorldVLN（空中 VLN · 自回归 World Action Model）
 
 **WorldVLN**（*Autoregressive World Action Model for Aerial Vision-Language Navigation*，arXiv:2605.15964，[项目页](https://embodiedcity.github.io/WorldVLN/)，[代码](https://github.com/EmbodiedCity/WorldVLN.code)）把 **无人机视觉–语言导航** 写成 **预测驱动的 world–action 问题**：策略在 **指令与 egocentric 历史** 条件下，先 **自回归预测短视界潜世界状态转移**，再 **直接解码为可执行 waypoint**；每执行一段动作，将 **新观测编码回上下文**，形成与 embodied 导航一致的 **observe–act–update** 闭环。
+
+> 署名核对（2027-01-02）：[arXiv:2605.15964v2 原文首页](https://arxiv.org/html/2605.15964v2)（[作者元数据](https://arxiv.org/abs/2605.15964v2)）。署名机构：Tsinghua University；Shandong University；Manifold AI；Zhongguancun Academy。按论文署名保留机构名称；不把资助、机器人平台或独立研究者作机构。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, autonomous-driving, end-to-end, multimodal, gemini, waymo, google]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2410.23262"
 venue: "TMLR"
 summary: "EMMA（Waymo）（arXiv:2410.23262，TMLR）：在 Gemini 多模态大模型上，把导航/状态等非传感器输入与轨迹/检测/路网输出统一成自然语言，实现真正的多任务统一空间。 开源：未开源。"
@@ -18,6 +18,21 @@ related:
   - ./paper-s-squared-vla.md
   - ./paper-m4world.md
   - ../methods/vla.md
+authors:
+  - "Jyh-Jing Hwang"
+  - "Runsheng Xu"
+  - "Hubert Lin"
+  - "Wei-Chih Hung"
+  - "Jingwei Ji"
+  - "Kristy Choi"
+  - "Di Huang"
+  - "Tong He"
+  - "Paul Covington"
+  - "Benjamin Sapp"
+  - "Yin Zhou"
+  - "James Guo"
+  - "Dragomir Anguelov"
+  - "Mingxing Tan"
 ---
 
 # EMMA（Waymo）（EMMA: End-to-End Multimodal Model for Autonomous Driving · arXiv:2410.23262）
@@ -25,6 +40,8 @@ related:
 **EMMA（Waymo）**（*EMMA: End-to-End Multimodal Model for Autonomous Driving*，[2410.23262](https://arxiv.org/abs/2410.23262)，TMLR）由 **韦莫（Waymo）** 提出，收录于深蓝AI《端到端自动驾驶：十大前沿算法盘点》**一切皆语言** 线索代表作。
 
 > **命名注意：** 勿与具身 Ego 专题的 [EMMA（ego-moma）](./paper-ego-04-emma.md)（arXiv:2509.04443）混淆。
+
+> 署名核对（2027-01-02）：[arXiv:2410.23262v3 作者元数据](https://arxiv.org/abs/2410.23262v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

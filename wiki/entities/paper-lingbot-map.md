@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, robbyant, 3d-reconstruction, foundation-model, slam, streaming-perception, pose-estimation, depth-estimation, open-source, china-embodied-opensource]
 status: complete
-updated: 2026-11-27
+updated: 2027-01-02
 original:
   - ../../sources/papers/lingbot_map_arxiv_2604_14141.md
   - ../../sources/repos/lingbot-map.md
@@ -31,11 +31,26 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_domestic_opensource_panorama_2026-09-06.md
   - ../../sources/repos/cn_os_lingbot_map.md
 summary: "LingBot-Map（Robbyant，arXiv:2604.14141，ECCV 2026 oral）：GCT 流式前馈 3D 基础模型，GCA 统一锚点/局部稠密窗/轨迹记忆，Paged KV（FlashInfer）支撑 ~20 FPS、>10k 帧；代码+HF 权重+评测脚本已开源（Apache-2.0）。"
+authors:
+  - "Lin-Zhuo Chen"
+  - "Jian Gao"
+  - "Shangzhan Zhang"
+  - "Yihang Chen"
+  - "Ka Leong Cheng"
+  - "Yipengjing Sun"
+  - "Liangxiao Hu"
+  - "Nan Xue"
+  - "Xing Zhu"
+  - "Yujun Shen"
+  - "Yao Yao"
+  - "Yinghao Xu"
 ---
 
 # LingBot-Map：流式 3D 重建几何上下文 Transformer
 
 **LingBot-Map**（*LingBot-Map: Geometric Context Transformer for Streaming 3D Reconstruction*，arXiv:[2604.14141](https://arxiv.org/abs/2604.14141)，[项目页](https://technology.robbyant.com/lingbot-map)，[代码](https://github.com/Robbyant/lingbot-map)，[HF 权重](https://huggingface.co/robbyant/lingbot-map)）由 **蚂蚁灵波（Robbyant）** 提出：面向**连续视频流**的前馈 **3D 基础模型**，用 **Geometric Context Attention（GCA）** 在单一流式框架内同时维护坐标接地、稠密几何线索与长程漂移校正，配合 **Paged KV Cache** 实现万帧级近似常数每帧推理。
+
+> 署名核对（2027-01-02）：[arXiv:2604.14141v3 作者元数据](https://arxiv.org/abs/2604.14141v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

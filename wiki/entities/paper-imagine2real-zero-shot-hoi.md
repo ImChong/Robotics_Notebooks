@@ -17,7 +17,7 @@ tags:
   - shanghai-ai-lab
   - cuhk
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2605.22272"
 venue: "2026 · arXiv"
 summary: "Imagine2Real（arXiv:2605.22272，ZJU / Shanghai AI Lab / CUHK）将 zero-shot humanoid-object interaction 写成 video-to-4D-points-to-real：给定初始图像与文本，用 Seedance 2.0 Fast 生成交互视频，SAM3 + SpaTrackerV2 提取机器人基座/双手/物体统一 4D 点轨迹，再用 BFM latent-space Keypoints Tracker 和 Interaction Adaptor 执行；训练用 68.5h 全身运动、8.86h loco-manip、0.43h HOI 数据，mocap 系统内实现真实 G1 零样本搬箱、推箱和语义交互。"
@@ -35,11 +35,24 @@ related:
   - ./paper-loco-manip-03-genhoi.md
   - ./paper-behavior-foundation-model-humanoid.md
   - ./paper-humanoid-dart.md
+authors:
+  - "Jiahe Chen"
+  - "ZiRui Wang"
+  - "Feiyu Jia"
+  - "Xiao Chen"
+  - "Xiaojie Niu"
+  - "Weishuai Zeng"
+  - "Tianfan Xue"
+  - "Xiaowei Zhou"
+  - "Jiangmiao Pang"
+  - "Jingbo Wang"
 ---
 
 # Imagine2Real
 
 **Imagine2Real: Towards Zero-shot Humanoid-Object Interaction via Video Generative Priors**（arXiv:2605.22272，Zhejiang University / Shanghai AI Laboratory / CUHK）收录于 [具身智能研究室 Loco-Manip 接触专题](../../sources/blogs/wechat_embodied_ai_lab_loco_manip_contact_survey.md) **03 生成式补数** 组。它把“图像 + 文本 → 生成交互视频”接到 **4D point trajectories** 和 **BFM latent-space tracking**，尝试在无目标任务示范的情况下执行人形-物体交互。
+
+> 署名核对（2027-01-02）：[arXiv:2605.22272v2 作者元数据](https://arxiv.org/abs/2605.22272v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

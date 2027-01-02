@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, quadruped, mpc, whole-body-control, disturbance-estimation, magnetic-field, mujoco, unitree-go2, tum, cern]
 status: complete
-updated: 2026-11-30
+updated: 2027-01-02
 arxiv: "2610.08653"
 project_id: magnet-aware-legged-control
 related:
@@ -20,11 +20,18 @@ sources:
   - ../../sources/papers/magnet_aware_control_arxiv_2610_08653.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "arXiv:2610.08653：TUM 与 CERN 为 Unitree Go2 建立 MuJoCo 感应磁力插件、逆向磁场估计器及显式含磁旋量的质心 MPC 与 WBC；相对不补偿控制，可抵抗扰动力约 2.5 倍、力矩 1.6–2 倍，阈值与面积不能当作真实磁环境的额定值，HIL 仅做虚拟载荷注入。"
+authors:
+  - "J. Playan Garai"
+  - "S. B. Djuve"
+  - "C. McGreavy"
+  - "M. Khadiv"
 ---
 
 # 腿式机器人的磁场感知控制 | Magnet-Aware Control of Legged Robots
 
 论文 *Magnet-Aware Control of Legged Robots*（[arXiv:2610.08653](https://arxiv.org/abs/2610.08653)）由 **慕尼黑工业大学（TUM）** 与 **欧洲核子研究中心（CERN）** 的作者完成：面向加速器、聚变装置等强磁场环境，让四足机器人把磁力当作可预测的位姿相关扰动，而不是盲目抑制的外力。
+
+> 署名核对（2027-01-02）：[arXiv:2610.08653v2 作者元数据](https://arxiv.org/abs/2610.08653v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

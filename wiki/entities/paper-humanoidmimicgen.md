@@ -15,7 +15,7 @@ tags:
   - ut-austin
   - unitree-g1
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2605.27724"
 venue: "arXiv preprint v1 (2026-05-26, cs.RO)；ICRA 2026 workshop / Best Paper Finalist 一说未在论文或项目页核实"
 code: "https://github.com/NVlabs/humanoidmimicgen"
@@ -37,9 +37,22 @@ related:
   - ./gr00t-visual-sim2real.md
   - ./paper-softmimicgen.md
 openreview: ekzk7TSLKr
+authors:
+  - "Kevin Lin"
+  - "Ajay Mandlekar"
+  - "Caelan Reed Garrett"
+  - "Nikita Chernyadev"
+  - "Yu Fang"
+  - "Runyu Ding"
+  - "Yuqi Xie"
+  - "Justin Tran"
+  - "Linxi Fan"
+  - "Yuke Zhu"
 ---
 
 # HumanoidMimicGen
+
+> 署名核对（2027-01-02）：[arXiv:2605.27724v1 作者元数据](https://arxiv.org/abs/2605.27724v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

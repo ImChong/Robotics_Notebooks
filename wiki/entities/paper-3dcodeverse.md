@@ -6,7 +6,7 @@ project: https://3dcodeverse.com/
 code: https://github.com/gaoypeng/3dcodeverse
 tags: [3d-generation, simulation, agent, usc, yale, google-deepmind]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 summary: "3DCodeVerse 将可执行三维代码数据集与多智能体生成和几何验证闭环结合，用于生成可编辑场景和资产。"
 related:
   - ./paper-spatial-coding-first-exam.md
@@ -20,9 +20,31 @@ sources:
   - ../../sources/papers/3dcodeverse.md
   - ../../sources/sites/3dcodeverse.md
   - ../../sources/repos/3dcodeverse.md
+authors:
+  - "Yipeng Gao"
+  - "Ziyao Zeng"
+  - "Jinfa Huang"
+  - "Yijiang Li"
+  - "Haolin Xiong"
+  - "Wang Qin"
+  - "Xinlei Yu"
+  - "Youheng Yao"
+  - "Jie Zhang"
+  - "Kun-Yu Lin"
+  - "Rong Liu"
+  - "Yinyuan Zhao"
+  - "Yajie Zhao"
+  - "Meiqi Guo"
+  - "Jiebo Luo"
+  - "Lei Shu"
+  - "Yunhao Ge"
+  - "Xinyu Hu"
+  - "Laurent Itti"
 ---
 
 # 3DCodeVerse：以代码构建三维世界
+
+> 署名核对（2027-01-02）：[arXiv:2610.22341v1 作者元数据](https://arxiv.org/abs/2610.22341v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

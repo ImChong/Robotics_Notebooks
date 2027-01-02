@@ -7,7 +7,7 @@ tags:
   - manipulation
   - google-deepmind
 status: complete
-updated: 2026-11-14
+updated: 2027-01-02
 arxiv: "2307.15818"
 related:
   - ./paper-rt-1.md
@@ -24,11 +24,68 @@ sources:
 original:
   - ../../sources/papers/rt2_vla_reading_arxiv_2307_15818.md
 summary: "RT-2（arXiv:2307.15818，Google DeepMind）：把预训练 VLM 微调为输出动作文本 token 的 VLA；co-training 保留语义推理。官方完整训练代码未开源。"
+authors:
+  - "Anthony Brohan"
+  - "Noah Brown"
+  - "Justice Carbajal"
+  - "Yevgen Chebotar"
+  - "Xi Chen"
+  - "Krzysztof Choromanski"
+  - "Tianli Ding"
+  - "Danny Driess"
+  - "Avinava Dubey"
+  - "Chelsea Finn"
+  - "Pete Florence"
+  - "Chuyuan Fu"
+  - "Montse Gonzalez Arenas"
+  - "Keerthana Gopalakrishnan"
+  - "Kehang Han"
+  - "Karol Hausman"
+  - "Alexander Herzog"
+  - "Jasmine Hsu"
+  - "Brian Ichter"
+  - "Alex Irpan"
+  - "Nikhil Joshi"
+  - "Ryan Julian"
+  - "Dmitry Kalashnikov"
+  - "Yuheng Kuang"
+  - "Isabel Leal"
+  - "Lisa Lee"
+  - "Tsang-Wei Edward Lee"
+  - "Sergey Levine"
+  - "Yao Lu"
+  - "Henryk Michalewski"
+  - "Igor Mordatch"
+  - "Karl Pertsch"
+  - "Kanishka Rao"
+  - "Krista Reymann"
+  - "Michael Ryoo"
+  - "Grecia Salazar"
+  - "Pannag Sanketi"
+  - "Pierre Sermanet"
+  - "Jaspiar Singh"
+  - "Anikait Singh"
+  - "Radu Soricut"
+  - "Huong Tran"
+  - "Vincent Vanhoucke"
+  - "Quan Vuong"
+  - "Ayzaan Wahid"
+  - "Stefan Welker"
+  - "Paul Wohlhart"
+  - "Jialin Wu"
+  - "Fei Xia"
+  - "Ted Xiao"
+  - "Peng Xu"
+  - "Sichun Xu"
+  - "Tianhe Yu"
+  - "Brianna Zitkovich"
 ---
 
 # RT-2：用 VLM 把网页知识迁到机器人控制
 
 **RT-2**（*RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control*，[arXiv:2307.15818](https://arxiv.org/abs/2307.15818)）由 **谷歌 DeepMind** 提出：把机器人动作写成 **文本 token**，直接微调 PaLI-X / PaLM-E 等预训练 VLM，使互联网视觉–语言知识进入物理控制。这是 **VLA 这一命名** 的来源工作。
+
+> 署名核对（2027-01-02）：[arXiv:2307.15818v1 作者元数据](https://arxiv.org/abs/2307.15818v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, wam, manipulation, async-inference, galbot, casia, pku, sjtu]
 status: complete
-updated: 2026-09-24
+updated: 2027-01-02
 arxiv: "2609.24868"
 related:
   - ../concepts/world-action-models.md
@@ -15,11 +15,23 @@ sources:
   - ../../sources/papers/dualwam_arxiv_2609_24868.md
   - ../../sources/sites/dualwam-steveouo-github-io.md
 summary: "DualWAM（arXiv:2609.24868）：双系统 WAM 异步全局规划+腕部局部 refinement；零样本 Franka/Galbot SR +4.5 pp、16.6× latency；代码待发布。"
+authors:
+  - "Yixin Zheng"
+  - "Jiangran Lyu"
+  - "Yuntian Deng"
+  - "Kai Liu"
+  - "Yizhou Zhou"
+  - "Yizhou Wang"
+  - "Xiaoguang Zhao"
+  - "He Wang"
+  - "Zhizheng Zhang"
 ---
 
 # DualWAM（arXiv:2609.24868）
 
 **DualWAM**（*Dual-System World Action Models for Asynchronous Global Planning and Local Refinement*，[arXiv:2609.24868](https://arxiv.org/abs/2609.24868)，[项目页](https://steveouo.github.io/DualWAM-Web/)）把 **world–action 生成** 拆成 **低频 System 2 全局规划** 与 **高频 System 1 腕部局部 refinement**，沿 **共享去噪轨迹** 异步运行：S2 在高噪声段建立长 horizon 计划，S1 从中截取对齐窗口、用最新腕部观测完成低噪声段。
+
+> 署名核对（2027-01-02）：[arXiv:2609.24868v1 作者元数据](https://arxiv.org/abs/2609.24868v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 
