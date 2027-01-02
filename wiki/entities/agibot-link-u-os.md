@@ -2,12 +2,13 @@
 type: entity
 tags: [repo, open-source, humanoid, runtime, ros2, locomotion, sim2real]
 status: complete
-updated: 2026-12-21
+updated: 2027-01-02
 project_id: agibot-link-u-os
-code: https://github.com/Link-U-OS/Link-U-OS
+code: https://atomgit.com/linku/linku-manifests
+project_page: https://link-u-os.agibot.com/
 institutions:
   - agibot
-summary: "智元灵渠 OS Alpha 公开了远征 A2 的软件集成框架和双足 PPO 训练、MuJoCo 验证与部署代码；不等于量产 1.0 全栈源码。"
+summary: "智元灵渠 OS 已公开 Alpha A2 运控链路及 1.0 的 AtomGit 社区源码入口；54 个清单仓库可匿名查询 main 引用，厂商固件及机型 backend 等仍不随社区清单发布。"
 original:
   - ../../sources/repos/agibot-link-u-os.md
   - ../../sources/sites/agibot-link-u-os.md
@@ -24,7 +25,10 @@ related:
 
 ## 一句话定义
 
-**灵渠 OS（Link-U OS）** 是智元的具身机器人软件栈。**Alpha 已公开远征 A2 的双足运控链路；截至 2026-12-21，未核实到 1.0 全栈源码的公开入口。** 开发者现在能读到如何训练站走策略、导出 ONNX、接到 MuJoCo 和机器人的控制接口。
+**灵渠 OS（Link-U OS）** 是智元的具身机器人软件栈。**截至 2027-01-02，灵渠 OS 1.0 的 AtomGit 社区源码清单已可获取。** 此前 GitHub Alpha 公开的是远征 A2 双足运控链路，两者不能混作同一套量产软件。
+
+- [1.0 官网](https://link-u-os.agibot.com/) · [源码清单](https://atomgit.com/linku/linku-manifests) · [统一构建 CLI](https://atomgit.com/linku/linku-cli) · [QEMU 快速上手](https://link-u-os.agibot.com/docs/01-getting-started/quickstart.html)
+- [Alpha A2 GitHub 代码](https://github.com/Link-U-OS/Link-U-OS)
 
 ## 英文缩写速查
 
@@ -46,11 +50,19 @@ related:
 | [Link-U-OS 主仓库](https://github.com/Link-U-OS/Link-U-OS) | README 当前介绍 **Alpha**。主仓是 Dev Container、说明和 Git 子模块集成入口，不是把所有组件源码都放在同一仓。 |
 | [rl_training](https://github.com/Link-U-OS/rl_training) | A2 的 Isaac Gym Preview 4 + PPO 训练；有 `a2_dh_stand` 示例和 ONNX 导出代码。这里是 Isaac Gym，不是 Isaac Lab。 |
 | [rl_deploy](https://github.com/Link-U-OS/rl_deploy) | 有 MuJoCo 模型/启动项、`ros2_control` C++ 控制器、ONNX 示例文件，以及独立的 AimRL Python 观测与指令接口。 |
-| **灵渠 OS 1.0** | 智元在创新日发布 1.0 并称计划在 2026 年底全面开源。开放原子基金会公告记录了捐赠与社区共建，不等同于全栈仓库上线；未找到可验证的 1.0 全栈下载入口。 |
+| **灵渠 OS 1.0 社区版** | 2027-01-02 实际匿名浅克隆清单和 CLI，清单内 54/54 个仓库均返回 main 的 40 位 Git SHA；另浅克隆 hal_ethercat、hal_imu 和 skill-service 验证源码与 LICENSE。 |
+| 量产机型资产 | 清单 README 明确部分厂商驱动、固件及 RK3588 用户态组件需另取；hal_ethercat README 明确真实机型适配 backend 和配置不在公开框架内。不能据此宣称整机全部开源。 |
 
-Alpha 主仓、训练和部署仓的根许可证均为 **Mulan PSL v2**；第三方组件与量产 1.0 的许可不能据此类推。版本与证据见[技术源归档](../../sources/repos/agibot-link-u-os.md)和[官方发布归档](../../sources/sites/agibot-link-u-os.md)。
+Alpha 三仓根许可证均为 **Mulan PSL v2**；1.0 清单为 MIT，CLI、抽查的两个 HAL 和 skill-service 为 Mulan PSL v2。其余组件、依赖与量产资产须逐项核对。版本与证据见[技术源归档](../../sources/repos/agibot-link-u-os.md)和[官方发布归档](../../sources/sites/agibot-link-u-os.md)。
 
-## 流程总览
+## 1.0 社区版与 A3 的边界
+
+- 最新清单提交 `b6eede7a`（2026-12-30）将 54 个项目的 revision 从固定提交改回 `main`。官方[版本固定指南](https://link-u-os.agibot.com/docs/02-core-capabilities/build-system/manifest-revision.html)描述固定 SHA 的流程，但本次实际清单并未固定。复现时须另外记录完整提交号，不能把分支名当成不可变版本。
+- [A3 官方双域案例](https://link-u-os.agibot.com/docs/03-boards-and-cases/a3-robot.html)：HDU（RK3588S）负责感知与交互，MDU（RK3588）负责运动与执行；文档描述 Yocto Scarthgap、Linux 6.6.162 LTS + PREEMPT_RT、AimRT/ROS 2 Jazzy 与统一 HAL。公开清单有两个 A3 板卡配置，但仅凭板卡配置不代表整机量产镜像。
+- [hal_ethercat](https://atomgit.com/linku/hal_ethercat)：公开的是主站框架、厂商插件 SDK 和脱敏配置，而非真实机型 backend；[hal_imu](https://atomgit.com/linku/hal_imu) 同样采用设备插件接口。[skill-service](https://atomgit.com/linku/skill-service) 是 MCP 服务，技能由结构化定义及预注册动作组成，不等于任意代码实时控制器。
+- 无需购买板卡即可按官方 QEMU 指南尝试最小 ARM64 镜像；要求 Ubuntu 24.04 x86_64、至少 100 GB 磁盘，本次仅验证源码访问与静态边界，未同步全部源码、构建、启动 QEMU 或部署 A3。
+
+## Alpha A2 流程总览
 
 ```mermaid
 flowchart LR
@@ -116,9 +128,9 @@ sequenceDiagram
 
 ## 局限与风险
 
-- 本页是官方文档和代码的静态核对，**未构建容器、没有运行策略或验证真机**。
+- 本页包含 Alpha 静态源码核对和 1.0 社区仓库公开入口验证，**未构建容器/镜像、没有运行策略或验证真机**。
 - 主仓 pin 的子模块提交与本次核对的各组件默认分支提交不同。不能把新 Python SDK 或某个 baseline 配置直接当作最初 Alpha 快照的能力；迁移时应固定版本。
-- 1.0 产品架构、捐赠声明与 Alpha 的公开代码是三类不同证据。不将 1.0 的 BSP、底层固件、全系列硬件适配或性能宣传写成已公开实现。
+- 1.0 社区源码、量产 A3 专有部件以及 Alpha A2 行走样例是不同范围。清单引用可读不等于全部仓库已克隆、依赖可获取或可复现构建；不把文档实时性宣称当作独立实测。
 
 ## 关联页面
 
