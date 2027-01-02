@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, humanoid, locomotion, reinforcement-learning, distillation, lidar, unitree-g1]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2602.11143"
 summary: "把\"高平台穿越\"从起跳式改成攀爬式：用 6 个 *(climb-up · climb-down · walk · crawl · stand-up · lie-down)* 子技能 + 一个把\"局部 LiDAR 几何\"映射到全身动作的单一策略，配上棘轮式进度奖励（ratchet progress reward）只允许\"已最佳进度\"被记账、抑制反复试探的伪进步——结果是在 G1 上零样本翻越 0.8 m 高 ≈ 腿长 114% 的台子，全程不靠跳跃。"
 original: ../../sources/papers/humanoid_pnb_apex-learning-adaptive-high-platform-traversal-f.md
@@ -13,11 +13,22 @@ related:
   - ../overview/humanoid-paper-notebooks-index.md
   - ../concepts/reward-design.md
   - ../methods/multi-expert-distillation.md
+authors:
+  - "Yikai Wang"
+  - "Tingxuan Leng"
+  - "Changyi Lin"
+  - "Shiqi Liu"
+  - "Shir Simon"
+  - "Bingqing Chen"
+  - "Jonathan Francis"
+  - "Ding Zhao"
 ---
 
 # APEX
 
 **APEX: Learning Adaptive High-Platform Traversal for Humanoid Robots**（arXiv:2602.11143，Carnegie Mellon University 与 Bosch Center for AI）收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：05_Locomotion）。本页依据论文原文（arXiv v3 PDF 正文与主要附录）整理；深读笔记页未作为事实来源使用。
+
+> 署名核对（2027-01-02）：[arXiv:2602.11143v3 作者元数据](https://arxiv.org/abs/2602.11143v3)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -8,7 +8,7 @@ tags:
   - manipulation
   - open-source
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "2406.10721"
 code: https://github.com/wentaoyuan/RoboPoint
 related:
@@ -25,11 +25,22 @@ sources:
   - ../../sources/sites/robopoint.md
   - ../../sources/repos/wentaoyuan-robopoint.md
 summary: "RoboPoint（arXiv:2406.10721）：语言条件 keypoint affordance VLM；合成数据无需真机采集；开源权重/训练/评测。"
+authors:
+  - "Wentao Yuan"
+  - "Jiafei Duan"
+  - "Valts Blukis"
+  - "Wilbert Pumacay"
+  - "Ranjay Krishna"
+  - "Adithyavairavan Murali"
+  - "Arsalan Mousavian"
+  - "Dieter Fox"
 ---
 
 # RoboPoint：空间 affordance 的 keypoint VLM
 
 **RoboPoint**（*A Vision-Language Model for Spatial Affordance Prediction for Robotics*，[arXiv:2406.10721](https://arxiv.org/abs/2406.10721)，[项目页](https://robo-point.github.io/)，[代码](https://github.com/wentaoyuan/RoboPoint)）预测 **语言指令条件下的图像 keypoint affordance**，用 **全自动合成数据 pipeline** instruction-tune VLM，无需真机示范采集。
+
+> 署名核对（2027-01-02）：[arXiv:2406.10721v1 作者元数据](https://arxiv.org/abs/2406.10721v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

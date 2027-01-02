@@ -3,7 +3,7 @@ type: entity
 project_id: hugging-robot-finger-movements
 tags: [paper, humanoid, human-robot-interaction, hugging, hri-user-study]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.02517"
 summary: "关西大学（Suhara、Yonezawa）：自制三自由度手臂 + 五指独立驱动的半人形拥抱机器人，两组被试内问卷实验（N=20）比较手指运动有无、同步性、次数与拥抱力度对用户心理印象的影响；4 页研讨会短文，非强化学习工作。"
 original: ../../sources/papers/hugging-robot-finger-movements_arxiv_2611_02517.md
@@ -17,11 +17,16 @@ related:
   - ../concepts/tactile-sensing.md
   - ../concepts/humanoid-arm-configuration.md
 title: A Study on the Effects of Finger Movements on a Humanoid Hugging Robot / 人形拥抱机器人手指运动效果研究
+authors:
+  - "Daigo Suhara"
+  - "Tomoko Yonezawa"
 ---
 
 # 人形拥抱机器人手指运动效果研究（arXiv:2611.02517）
 
 **论文：** *A Study on the Effects of Finger Movements on a Humanoid Hugging Robot*，Daigo Suhara、Tomoko Yonezawa（日本关西大学），[arXiv:2611.02517v1](https://arxiv.org/abs/2611.02517v1)，2026-11-02，cs.RO。TBSA 第二届研讨会（与 HAI 2026 同期）4 页短文。归档见 [sources/papers](../../sources/papers/hugging-robot-finger-movements_arxiv_2611_02517.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2611.02517v1 作者元数据](https://arxiv.org/abs/2611.02517v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

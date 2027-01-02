@@ -7,7 +7,7 @@ tags:
   - manipulation
   - rl
 status: complete
-updated: 2026-09-18
+updated: 2027-01-02
 arxiv: "2609.20477"
 
 related:
@@ -23,11 +23,23 @@ sources:
 summary: "Visual Sim-to-Real Learning for Robotic Insertion under Geometric Variations（arXiv:2609.20477）：RebarSim：特权 RL teacher → 视觉 student 蒸馏 + DAgger；1.4 mm 间隙；真机零样本插入 SR 91.3%。"
 original:
   - ../../sources/papers/next500-20261212-rank-335.md
+authors:
+  - "Tao Sun"
+  - "Beining Han"
+  - "Patrick Yin"
+  - "Rui Xu"
+  - "Harry He"
+  - "Abhishek Gupta"
+  - "Szymon Rusinkiewicz"
+  - "Yi Shao"
+institutions: [uw, mcgill, princeton]
 ---
 
 # Visual Sim-to-Real Learning for Robotic Insertion under Geometric Variations（arXiv:2609.20477）
 
 **Visual Sim-to-Real Learning for Robotic Insertion under Geometric Variations**（*Application to Rebar Installation*，[arXiv:2609.20477](https://arxiv.org/abs/2609.20477)，[项目页](https://rebarsim.github.io/)）来自 [具身智能小站 10 篇盘点](../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md)（策展档位：**扫读**）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.20477v1 作者元数据](https://arxiv.org/abs/2609.20477v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.20477v1) 中明确匹配的已注册机构：University of Washington、McGill University、Princeton University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

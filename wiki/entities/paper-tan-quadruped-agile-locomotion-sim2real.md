@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, sim2real, quadruped, domain-randomization]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "1804.10332"
 summary: "腿足 Sim2Real 经典流水线：电机辨识、时延补偿、动力学随机化与推力扰动。"
 original: ../../sources/papers/freedof_sim2real_11_tan-quadruped-agile-locomotion-sim2real.md
@@ -19,11 +19,23 @@ related:
   - ../queries/legged-humanoid-rl-pd-gain-setting.md
   - ../entities/paper-quadruped-torque-control-rl.md
   - ../tasks/locomotion.md
+authors:
+  - "Jie Tan"
+  - "Tingnan Zhang"
+  - "Erwin Coumans"
+  - "Atil Iscen"
+  - "Yunfei Bai"
+  - "Danijar Hafner"
+  - "Steven Bohez"
+  - "Vincent Vanhoucke"
+institutions: [google, google-deepmind]
 ---
 
 # Sim-to-real: learning agile locomotion for quadruped robots
 
 **Sim-to-real: learning agile locomotion for quadruped robots**（[arXiv:1804.10332](https://arxiv.org/abs/1804.10332)）收录于 [自由度FreeDof · Sim2Real 四条路线梳理](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md) 参考文献 **[11/44]**，归类 **域随机化**。
+
+> 署名核对（2027-01-02）：[arXiv:1804.10332v2 作者元数据](https://arxiv.org/abs/1804.10332v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/1804.10332v2) 中明确匹配的已注册机构：Google Brain、Google DeepMind。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

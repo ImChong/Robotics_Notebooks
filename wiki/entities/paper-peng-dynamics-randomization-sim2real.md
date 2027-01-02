@@ -6,7 +6,7 @@ tags:
   - sim2real
   - dynamics-randomization
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "1710.06537"
 related:
   - ../comparisons/sim2real-four-routes-identifiability.md
@@ -18,11 +18,19 @@ sources:
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 original: ../../sources/papers/freedof_sim2real_10_peng-dynamics-randomization-sim2real.md
 summary: "将域随机化从视觉扩展到质量、摩擦、时延等动力学参数，训练对参数分布鲁棒的策略。"
+authors:
+  - "Xue Bin Peng"
+  - "Marcin Andrychowicz"
+  - "Wojciech Zaremba"
+  - "Pieter Abbeel"
+institutions: [openai, berkeley]
 ---
 
 # Sim-to-real transfer of robotic control with dynamics randomization
 
 **Sim-to-real transfer of robotic control with dynamics randomization**（[arXiv:1710.06537](https://arxiv.org/abs/1710.06537)）收录于 [自由度FreeDof · Sim2Real 四条路线梳理](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md) 参考文献 **[10/44]**，归类 **域随机化**。
+
+> 署名核对（2027-01-02）：[arXiv:1710.06537v3 作者元数据](https://arxiv.org/abs/1710.06537v3)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/1710.06537v3) 中明确匹配的已注册机构：OpenAI、UC Berkeley。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

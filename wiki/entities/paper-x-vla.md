@@ -10,7 +10,7 @@ tags:
   - lerobot
   - open-source
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2510.10274"
 code: https://github.com/huggingface/lerobot
 related:
@@ -29,11 +29,30 @@ sources:
 summary: "X-VLA（arXiv:2510.10274）：为每个数据源学一组软提示吸收跨本体异质性，骨干是只含 Transformer 编码器的 flow-matching VLA；0.9B 版本在 290K 条 episode 上预训练，LeRobot 以 policy.type=xvla 提供微调与推理。"
 original:
   - ../../sources/papers/x_vla_arxiv_2510_10274.md
+authors:
+  - "Jinliang Zheng"
+  - "Jianxiong Li"
+  - "Zhihao Wang"
+  - "Dongxiu Liu"
+  - "Xirui Kang"
+  - "Yuchun Feng"
+  - "Yinan Zheng"
+  - "Jiayin Zou"
+  - "Yilun Chen"
+  - "Jia Zeng"
+  - "Ya-Qin Zhang"
+  - "Jiangmiao Pang"
+  - "Jingjing Liu"
+  - "Tai Wang"
+  - "Xianyuan Zhan"
+institutions: [tsinghua, pku, shanghai-ai-lab]
 ---
 
 # X-VLA：软提示 Transformer 的跨本体 VLA
 
 **X-VLA**（*X-VLA: Soft-Prompted Transformer as Scalable Cross-Embodiment Vision-Language-Action Model*，[arXiv:2510.10274](https://arxiv.org/abs/2510.10274)，2025-10-11，Zheng、Li、Wang 等，[项目页](https://thu-air-dream.github.io/X-VLA/)）。LeRobot 清单里的 **XVLA** 就是这篇论文，实现在 `src/lerobot/policies/xvla/`。本页依据 arXiv 论文正文（已读 §1、§3–§5、附录 N）与 LeRobot 固定提交 `9e5ee9859480e425a97a6836bb3fee479539beb5` 的源码和文档。
+
+> 署名核对（2027-01-02）：[arXiv:2510.10274v1 作者元数据](https://arxiv.org/abs/2510.10274v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2510.10274v1) 中明确匹配的已注册机构：Tsinghua University、Peking University、Shanghai AI Lab。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

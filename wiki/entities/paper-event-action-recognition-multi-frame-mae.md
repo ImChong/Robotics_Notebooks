@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, event-camera, action-recognition, masked-autoencoder, vision-transformer, self-supervised, perception, foi]
 status: complete
-updated: 2026-10-12
+updated: 2027-01-02
 arxiv: "2610.13856"
 project_id: event-action-mae
 code: https://github.com/nrthby/event-action-mae
@@ -20,11 +20,18 @@ sources:
 summary: "arXiv:2610.13856（FOI 瑞典国防研究局）：把事件流切成多帧表示，用稀疏感知掩码、token 选择与多掩码词元的 MAE 预训练 ViT-Tiny，THU-EACT-50 CHL 微调 78.7%（需 DailyDVS-200 预训练）、DailyDVS-200 达 66.9%；识别而非控制，仓库仅空 README。"
 original:
   - ../../sources/papers/last500-20261212-rank-263.md
+authors:
+  - "Emma Norrby"
+  - "Tomas Wilkinson"
+  - "Per Nyblom"
+  - "David Gustafsson"
 ---
 
 # 事件相机动作识别：多帧表示上的 MAE 预训练
 
 **论文：** *Event-based Action Recognition by Pre-Training on Multi-Frame Representations*（[arXiv:2610.13856](https://arxiv.org/abs/2610.13856)，Norrby 等，Swedish Defence Research Agency FOI）。针对事件相机上长而复杂的动作序列，把事件序列切成多帧，用掩码自编码预训练视觉 Transformer。研究对象是动作识别，不涉及机器人控制。
+
+> 署名核对（2027-01-02）：[arXiv:2610.13856v1 作者元数据](https://arxiv.org/abs/2610.13856v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

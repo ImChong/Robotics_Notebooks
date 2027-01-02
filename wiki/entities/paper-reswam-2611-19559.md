@@ -6,7 +6,7 @@ project: https://chongyu-fan.netlify.app/posts/reswam/
 code: https://github.com/OPTML-Group/ResWAM
 tags: [paper, wam, dino, residual-learning, flow-matching, open-source]
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 summary: "ResWAM 在冻结 DINOv3 表征中学习未来特征增量，并用 0.5B 双分支 DiT 联合生成残差与动作；总计约 2.3B，LIBERO-Plus 81.1%、RoboTwin 2.0 93.8%、真机平均 80.0%，真机延迟 92.7 ms。"
 original:
   - ../../sources/papers/reswam-2611-19559.md
@@ -20,8 +20,17 @@ related:
   - ../tasks/manipulation.md
   - ./paper-thinkwam-2611-21258.md
   - ./paper-jepa4r-2611-19771.md
+authors:
+  - "Chongyu Fan"
+  - "Gaowen Liu"
+  - "Ramana Rao Kompella"
+  - "Jason Corso"
+  - "Sijia Liu"
+institutions: [michigan-state, umich]
 ---
 # ResWAM: Learning What Changes, Not What Stays, for World-Action Models / 世界–动作模型只学习未来真正变化的部分
+
+> 署名核对（2027-01-02）：[arXiv:2611.19559v1 作者元数据](https://arxiv.org/abs/2611.19559v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2611.19559v1) 中明确匹配的已注册机构：Michigan State University、University of Michigan。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

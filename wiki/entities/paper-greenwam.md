@@ -2,7 +2,7 @@
 type: entity
 tags: [world-action-models, world-models, robotics, cross-embodiment, cosmos]
 status: complete
-updated: 2026-11-06
+updated: 2027-01-02
 original:
   - ../../sources/papers/greenwam_arxiv_2610_18774.md
 project_id: greenwam
@@ -19,9 +19,17 @@ sources:
   - ../../sources/sites/greenwam-project.md
   - ../../sources/repos/greenwam.md
 summary: GreenWAM 把 20 类机器人映射到 79 个共享解剖关节槽位，联合训练世界预测与策略生成；公开代码和四个基准 checkpoint，报告包含真机人形适配实验。
+authors:
+  - "Gennady Sidorov"
+  - "Valerii Kornilov"
+  - "Denis Grankin"
+  - "Polina Fedotova"
+  - "Aleksey Postnikov"
 ---
 
 # GreenWAM: A World Foundation Model for Robotics
+
+> 署名核对（2027-01-02）：[arXiv:2610.18774v1 作者元数据](https://arxiv.org/abs/2610.18774v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

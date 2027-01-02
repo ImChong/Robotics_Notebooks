@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, objectnav, zero-shot, semantic-navigation, habitat, uts, training-free]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2607.25448"
 code: https://github.com/UTS-RI/RPV-SemNav
 related:
@@ -18,11 +18,17 @@ sources:
   - ../../sources/sites/rpv-semnav-uts-ri.md
   - ../../sources/repos/rpv-semnav.md
 summary: "RPV-SemNav（UTS, IROS 2026）：CLIP 房间概率向量 mediate 物体共现，geodesic flood-fill 注入 frontier 打分；HM3D SR +3%、SPL +1.3%，训练-free 开源。"
+authors:
+  - "Adam Scicluna"
+  - "Gavin Paul"
+  - "Alen Alempijevic"
 ---
 
 # RPV-SemNav（arXiv:2607.25448）
 
 **RPV-SemNav**（*Room-Mediated Co-occurrence for Zero-Shot Object-Centric Semantic Navigation via Frontier Scoring*，UTS Robotics Institute，[arXiv:2607.25448](https://arxiv.org/abs/2607.25448)，**IROS 2026**）提出 **训练-free、object-centric** 零样本 ObjectNav：**Room Probability Vector（RPV）** 用 CLIP 将物体映射到 **房间类型分布**，以分布重叠估计 **空间共现**；再经 **Fast Marching geodesic flood-fill** 写入 semantic value map 并 **frontier scoring**。
+
+> 署名核对（2027-01-02）：[arXiv:2607.25448v1 作者元数据](https://arxiv.org/abs/2607.25448v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, long-tail, counterfactual-learning, imitation-learning, attention, minivla, pi05, libero, hohai]
 status: complete
-updated: 2026-10-12
+updated: 2027-01-02
 arxiv: "2610.12861"
 project_id: ecl-evidence-guided-counterfactual
 project: https://krlozhilderman287-creator.github.io/EVIDENCE-GUIDED-COUNTERFACTUAL-LEARNING-FOR-LONG-TAILED-ROBOTIC-POLICIES/
@@ -21,11 +21,19 @@ sources:
 summary: "ECL（arXiv:2610.12861，河海大学）：用指令×动作注意力定位决策证据 token，遮挡后做反事实对比监督并按任务示范频次加权；LIBERO-Core-LT 上 MiniVLA 40.8→53.0、π0.5 40.3→47.2，真机 PIPER/xArm6 同向提升，部署零额外计算；代码仅匿名镜像。"
 original:
   - ../../sources/papers/last500-20261212-rank-249.md
+authors:
+  - "Weiwei Chen"
+  - "Chenghao Xu"
+  - "Meiling Yu"
+  - "Xu Yang"
+  - "Cheng Deng"
 ---
 
 # ECL：证据引导的反事实学习，缓解 VLA 长尾任务被头部动作压制
 
 **ECL**（*Evidence-Guided Counterfactual Learning*，[arXiv:2610.12861](https://arxiv.org/abs/2610.12861)，[项目页](https://krlozhilderman287-creator.github.io/EVIDENCE-GUIDED-COUNTERFACTUAL-LEARNING-FOR-LONG-TAILED-ROBOTIC-POLICIES/)）来自河海大学：示范数据在任务间不均衡时，尾部任务缺视觉证据，策略会退回头部任务的动作模式。ECL 找出支撑决策的视觉证据，遮挡后构造反事实监督，并按任务示范数加权，训练时多一次前向，部署时不增加计算。
+
+> 署名核对（2027-01-02）：[arXiv:2610.12861v1 作者元数据](https://arxiv.org/abs/2610.12861v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

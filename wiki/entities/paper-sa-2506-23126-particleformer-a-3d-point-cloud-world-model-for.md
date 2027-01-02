@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm, awesome-world-action-models-rcl]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2506.23126"
 venue: "arXiv 2025"
 summary: "3D point cloud world model for multi-object, multi-material robotic manipulation."
@@ -25,11 +25,20 @@ sources:
   - ../../sources/repos/awesome-world-action-models-rcl.md
 original:
   - ../../sources/papers/sun_awesome_wm_2506_23126_particleformer-a-3d-point-cloud-world-mo.md
+authors:
+  - "Suning Huang"
+  - "Qianzhong Chen"
+  - "Xiaohan Zhang"
+  - "Jiankai Sun"
+  - "Mac Schwager"
+institutions: [stanford, rai-institute]
 ---
 
 # ParticleFormer
 
 **ParticleFormer: A 3D Point Cloud World Model for Multi-Object, Multi-Material Robotic Manipulation** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 318/571** 篇，分组 **812 Manipulation**。下文补充作者原文的机制、实验和复现边界。
+
+> 署名核对（2027-01-02）：[arXiv:2506.23126v4 作者元数据](https://arxiv.org/abs/2506.23126v4)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2506.23126v4) 中明确匹配的已注册机构：Stanford University、RAI Institute。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

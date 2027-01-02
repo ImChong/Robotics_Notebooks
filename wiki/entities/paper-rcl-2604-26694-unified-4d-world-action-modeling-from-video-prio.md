@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2604.26694"
 venue: "2026"
 summary: "X-WAM adapts a pretrained video diffusion transformer to predict robot actions, future states and multi-view RGB-D observations together. A one-way depth branch adds geometric supervision, while asynchronous denoising re"
@@ -18,11 +18,25 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 original: ../../sources/papers/rcl_awesome_wam_2604_26694_unified-4d-world-action-modeling-from-vi.md
+authors:
+  - "Jun Guo"
+  - "Qiwei Li"
+  - "Peiyan Li"
+  - "Zilong Chen"
+  - "Nan Sun"
+  - "Yifei Su"
+  - "Heyun Wang"
+  - "Yuan Zhang"
+  - "Xinghang Li"
+  - "Huaping Liu"
+institutions: [tsinghua, xiaomi-robotics, pku, casia]
 ---
 
 # Unified 4D World Action Modeling from Video Priors with Asynchronous Denoising
 
 **Unified 4D World Action Modeling from Video Priors with Asynchronous Denoising** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 506/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2604.26694v2 作者元数据](https://arxiv.org/abs/2604.26694v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2604.26694v2) 中明确匹配的已注册机构：Tsinghua University、Xiaomi Robotics、Peking University、CASIA。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

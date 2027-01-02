@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, residual-learning, quadruped, jumping, locomotion, ars, whole-body-control, unitree-go1, uw, google, sim2real]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2304.08663"
 related:
   - ../methods/residual-policy-learning.md
@@ -16,11 +16,20 @@ sources:
   - ../../sources/sites/learning-to-jump-google-sites.md
 summary: "Continuous Versatile Jumping Using Learned Action Residuals（Yang et al.，UW/Google，L4DC 2022）：分层框架中 stance 控制器 = 手工加速度控制器 + ARS 残差策略，低层 WBC 转电机指令；Go1 真机连续全向跳最高约 50 cm、最远约 60 cm、转向跳约 90°；端到端 RL 需约 10× 样本且回报更低；官方代码未开源。"
 original: ../../sources/papers/health-rank500-390-versatile-jumping-action-residuals.md
+authors:
+  - "Yuxiang Yang"
+  - "Xiangyun Meng"
+  - "Wenhao Yu"
+  - "Tingnan Zhang"
+  - "Jie Tan"
+  - "Byron Boots"
 ---
 
 # Continuous Versatile Jumping Using Learned Action Residuals（L4DC 2022）
 
 **Continuous Versatile Jumping Using Learned Action Residuals**（Yuxiang Yang, Xiangyun Meng, Wenhao Yu, Tingnan Zhang, Jie Tan, Byron Boots；University of Washington / Google，L4DC 2022，PMLR 211，[论文页](https://proceedings.mlr.press/v211/yang23b.html)，[arXiv:2304.08663](https://arxiv.org/abs/2304.08663)，[项目页](https://sites.google.com/view/learning-to-jump)）在分层控制框架中把**手工加速度控制器**与**学习残差策略**叠加为高层 stance 控制器：加速度控制器基于单质点模型保证足够起跳速度（warm start），残差策略微调机身姿态命令以稳定全程。仿真训练后**零微调**部署到 Unitree Go1，实现连续全向跳跃（最高约 **50 cm**、最远约 **60 cm**、单次转向跳约 **90°**）。
+
+> 署名核对（2027-01-02）：[arXiv:2304.08663v1 作者元数据](https://arxiv.org/abs/2304.08663v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

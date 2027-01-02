@@ -9,7 +9,7 @@ tags:
   - nvidia
   - google-deepmind
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.21031"
 related:
   - ../methods/vla.md
@@ -24,11 +24,25 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_8_papers_open_source_2026-08-25.md
 summary: "PhysCaP（arXiv:2608.21031，NTU×NVIDIA×DeepMind）：Code-as-Policy + 本体感觉 PhysX 模块主动估计质量/刚度；双代理 Planner/Prioritizer；真机 SR 8–9/10；未开源。"
 original: ../../sources/papers/health-next500-484-physcap.md
+authors:
+  - "Chen-Yu Lin"
+  - "Jing-Wen Chen"
+  - "Hsueh-En Chang"
+  - "Hung-An Chen"
+  - "Sheng-Hsun Chang"
+  - "Chi-Pin Huang"
+  - "Fu-En Yang"
+  - "Min-Hung Chen"
+  - "Yi-Ting Chen"
+  - "Yu-Chiang Frank Wang"
+  - "Shao-Hua Sun"
 ---
 
 # PhysCaP：物理信息探索的 Code-as-Policy
 
 **PhysCaP: Grounding Code-as-Policy Agent with Physics-Informed Exploration**（[arXiv:2608.21031](https://arxiv.org/abs/2608.21031)，[项目页](https://physcap.github.io/)）由 **台湾大学（NTU Taiwan）**、**英伟达研究院（NVIDIA Research）**、**谷歌 DeepMind**、**阳明交大（NYCU）** 等提出：在 **Code-as-Policy（CaP）** 代理上叠加 **免训练 PhysX 模块**，用 **本体感觉** 主动估计隐藏 **质量与刚度**，并以 **Planner + Prioritizer** 双代理平衡探索成本与信息收益。
+
+> 署名核对（2027-01-02）：[arXiv:2608.21031v2 作者元数据](https://arxiv.org/abs/2608.21031v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

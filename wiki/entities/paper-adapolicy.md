@@ -3,7 +3,7 @@ type: entity
 project_id: adapolicy
 tags: [paper, vla, imitation-learning, action-chunking, flow-matching, predictive-control]
 status: complete
-updated: 2026-11-09
+updated: 2027-01-02
 arxiv: "2610.34280"
 project: https://teee111.github.io/AdaPolicy/
 code: https://github.com/teee000/AdaPolicy
@@ -21,11 +21,19 @@ related:
   - ../concepts/receding-horizon-policy-execution.md
   - ../overview/embodied-station-2026-10-28-59-papers-technology-map.md
 summary: "AdaPolicy（天津大学等，arXiv:2610.34280）：以下一动作块的 flow-matching 监督塑造演化潜状态，训练时 EMA 展开、推理时只用在线动作头；MetaWorld 67.8→81.2%，真机鞋带穿孔 36→50%。"
+authors:
+  - "Fan Yang"
+  - "Yuting Su"
+  - "Chen Zhao"
+  - "Fugui Fan"
+  - "Peiguang Jing"
 ---
 
 # AdaPolicy：动作驱动的前瞻机器人策略 / Action-Driven Anticipatory Robot Policies via Next-Chunk Prediction
 
 **论文：** [arXiv:2610.34280v1](https://arxiv.org/abs/2610.34280)（2026-10-25） · **项目：** [官方主页](https://teee111.github.io/AdaPolicy/) · **代码：** [teee000/AdaPolicy](https://github.com/teee000/AdaPolicy) · **机构：** 天津大学等（按论文作者机构） · **本页复核：** 2026-11-09。
+
+> 署名核对（2027-01-02）：[arXiv:2610.34280v1 作者元数据](https://arxiv.org/abs/2610.34280v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

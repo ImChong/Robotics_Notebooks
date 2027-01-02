@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2507.12440"
 venue: "curated"
 summary: "EgoVLA 的实现路径是先把语言指令、相机图像/多视角观测、本体状态与关节序列编码成多模态表征，再用ACT/行为克隆模仿学习、VLA 多模态动作模型、潜变量/动作 token预测全身轨迹/动作序列、末端执行器/腕手目标。关键点是保留 VLM 的语义理解，同时增加机器人状态和动作头，避免只停留在语言规划。"
@@ -17,11 +17,30 @@ related:
   - ../overview/humanoid-loco-manip-161-papers-technology-map.md
   - ../overview/loco-manip-161-category-10-ego-video.md
   - ../tasks/loco-manipulation.md
+authors:
+  - "Ruihan Yang"
+  - "Qinxi Yu"
+  - "Yecheng Wu"
+  - "Rui Yan"
+  - "Borui Li"
+  - "An-Chieh Cheng"
+  - "Xueyan Zou"
+  - "Yunhao Fang"
+  - "Xuxin Cheng"
+  - "Ri-Zhao Qiu"
+  - "Hongxu Yin"
+  - "Sifei Liu"
+  - "Song Han"
+  - "Yao Lu"
+  - "Xiaolong Wang"
+institutions: [mit, nvidia, ucsd, uiuc]
 ---
 
 # EgoVLA
 
 **EgoVLA** 收录于 [具身智能研究室 · 人形 Loco-Manip 161 篇长文](https://mp.weixin.qq.com/s/pACh9EhsISiyPGdiiR0C3A) **第 161/161** 篇，归类为 **10 从人类第一视角视频学习**。
+
+> 署名核对（2027-01-02）：[arXiv:2507.12440v3 作者元数据](https://arxiv.org/abs/2507.12440v3)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2507.12440v3) 中明确匹配的已注册机构：MIT、NVIDIA、UC San Diego、UIUC。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

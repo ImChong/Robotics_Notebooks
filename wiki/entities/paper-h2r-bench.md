@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, cross-embodiment, manipulation, benchmark, video-generation]
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2608.13049"
 code: https://github.com/Rongdingyi/H2R-Bench
 original:
@@ -21,11 +21,23 @@ sources:
   - ../../sources/repos/h2r-bench.md
   - ../../sources/blogs/wechat_embodied_station_world_model_exec_10_papers_2026-08-19.md
 summary: "H2R-Bench（arXiv:2608.13049）：人类第一视角操作视频→指定机器人本体视频的跨本体诊断基准；五维评分横评 11 个生成模型。仓与项目页已建，评测代码与标注待发布。"
+authors:
+  - "Dingyi Rong"
+  - "Yue Shi"
+  - "Chaofan Ma"
+  - "Jiezhang Cao"
+  - "Zongrui Wang"
+  - "Zeyu Zhang"
+  - "Yao Mu"
+  - "Guangtao Zhai"
+  - "Ning Liu"
 ---
 
 # H2R-Bench：世界模型先要过「人到机器人」这一关
 
 **H2R-Bench**（*Benchmarking Human-to-Robot Manipulation Video Generation in World Models*；[arXiv:2608.13049](https://arxiv.org/abs/2608.13049)，[项目页](https://rongdingyi.github.io/H2R-Bench/)，[仓库](https://github.com/Rongdingyi/H2R-Bench)）把「人类示范视频能否变成机器人训练素材」拆成 **可诊断的五维基准**，而不是只看 FVD。
+
+> 署名核对（2027-01-02）：[arXiv:2608.13049v1 作者元数据](https://arxiv.org/abs/2608.13049v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

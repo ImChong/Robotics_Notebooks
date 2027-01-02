@@ -10,7 +10,7 @@ tags:
   - buaa
   - nus
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2608.22701"
 code: https://github.com/JIAjindou/PhyFilter
 related:
@@ -27,11 +27,25 @@ sources:
 summary: "PhyFilter（arXiv:2608.22701，NTU/北航/NUS）：用可插拔物理低通滤波修正 RL/SL 残差，参数可自动学；四足平地策略泛化到未见地形，无人机风扰 MAE↓30%，空中操作厘米级抓取；代码已开源。"
 original:
   - ../../sources/papers/next500-20261212-rank-312.md
+authors:
+  - "Jindou Jia"
+  - "Shixuan Han"
+  - "Meng Wang"
+  - "Gen Li"
+  - "Zihan Yang"
+  - "Sicheng Zhou"
+  - "Kexin Guo"
+  - "Jianfei Yang"
+  - "Xiang Yu"
+  - "Wei Wang"
+  - "Lei Guo"
 ---
 
 # PhyFilter：用物理滤波换数据规模
 
 **PhyFilter**（*Physics Filtering Favors the Generalization of Robot Learning*，[arXiv:2608.22701](https://arxiv.org/abs/2608.22701)，[项目页](https://scoardyy.github.io/PhyFilter)，[代码](https://github.com/JIAjindou/PhyFilter)）由 **南洋理工大学（NTU）**、**北京航空航天大学（BUAA）** 与 **新加坡国立大学（NUS）** 提出：把学习残差送进与运动学/动力学结构绑定的低通滤波器，用实时状态反馈修正 RL 或监督学习输出，而不是把泛化押在 LLM 级数据规模上。
+
+> 署名核对（2027-01-02）：[arXiv:2608.22701v1 作者元数据](https://arxiv.org/abs/2608.22701v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

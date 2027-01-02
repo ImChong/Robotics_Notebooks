@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2504.16680"
 code: https://github.com/leggedrobotics/robotic_world_model
 venue: "arXiv 2025"
@@ -28,11 +28,18 @@ sources:
   - ../../sources/repos/awesome-world-action-models-rcl.md
 original:
   - ../../sources/papers/sa-2504-16680-rwm-o-offline-robotic-world-model-learning-robot_arxiv_2504_16680.md
+authors:
+  - "Chenhao Li"
+  - "Andreas Krause"
+  - "Marco Hutter"
+institutions: [eth]
 ---
 
 # RWM-U（RWM-O）
 
 **RWM-O: Offline Robotic World Model – Learning Robotic Policies without a Physics Simulator** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 371/571** 篇，分组 **814 Locomotion & Loco-Manipulation**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2504.16680v3 作者元数据](https://arxiv.org/abs/2504.16680v3)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2504.16680v3) 中明确匹配的已注册机构：ETH Zurich。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

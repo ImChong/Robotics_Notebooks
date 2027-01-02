@@ -8,7 +8,7 @@ tags:
   - video-to-simulation
   - world-model
 status: complete
-updated: 2026-10-14
+updated: 2027-01-02
 arxiv: "2610.04432"
 project: https://aetherlabsai.github.io/Video2World
 code: https://github.com/AetherLabsAI/Video2World
@@ -25,11 +25,27 @@ sources:
   - ../../sources/sites/video2world-coding-agents-benchmark.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
 summary: "Video2World（arXiv:2610.04432）：把视频到仿真视为可执行软件任务，同时检查几何、动力学与任务完成；视觉还原更好不保证交互更可靠。"
+authors:
+  - "Jinzhou Tang"
+  - "Zijun Zhang"
+  - "Jing Yang"
+  - "Yuchen Yan"
+  - "Kun Zhou"
+  - "Lingjun Mao"
+  - "Ruobing Han"
+  - "Jinglin Cao"
+  - "Wenpeng Xu"
+  - "Lukun He"
+  - "Minghao Fu"
+  - "Fan Feng"
+  - "Biwei Huang"
 ---
 
 # Video2World（arXiv:2610.04432）
 
 **Video2World**（*Video2World: Benchmarking Coding Agents for Interactive World Modeling from Embodied Videos*，[arXiv:2610.04432](https://arxiv.org/abs/2610.04432)，[项目页](https://aetherlabsai.github.io/Video2World)，[代码](https://github.com/AetherLabsAI/Video2World)）来自 [具身智能小站 2026-10-13 盘点](../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md)，属「世界模型与仿真」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.04432v3 作者元数据](https://arxiv.org/abs/2610.04432v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

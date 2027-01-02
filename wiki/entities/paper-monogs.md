@@ -6,7 +6,7 @@ project: https://github.com/VSLAM-LAB/MonoGS
 code: https://github.com/VSLAM-LAB/MonoGS
 tags: [slam, gaussian-splatting, monocular, rgbd, pose-estimation]
 status: complete
-updated: 2026-11-08
+updated: 2027-01-02
 sources:
   - ../../sources/papers/vision3d_monogs_primary_paper_20261108.md
   - ../../sources/repos/vision3d_monogs_20261108.md
@@ -14,9 +14,17 @@ original:
   - ../../sources/papers/vision3d_monogs_primary_paper_20261108.md
   - ../../sources/repos/vision3d_monogs_20261108.md
 summary: "MonoGS（Gaussian Splatting SLAM）直接以显式高斯进行单目相机跟踪、关键帧管理和地图优化，采用前后端异步工作流及几何正则提升增量重建稳定性。"
+authors:
+  - "Hidenobu Matsuki"
+  - "Riku Murai"
+  - "Paul H. J. Kelly"
+  - "Andrew J. Davison"
+institutions: [imperial-college]
 ---
 
 # MonoGS / Gaussian Splatting SLAM：单目高斯跟踪与稠密建图
+
+> 署名核对（2027-01-02）：[arXiv:2312.06741v2 作者元数据](https://arxiv.org/abs/2312.06741v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2312.06741v2) 中明确匹配的已注册机构：Imperial College London。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

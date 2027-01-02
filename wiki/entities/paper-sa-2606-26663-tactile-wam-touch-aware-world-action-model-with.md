@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2606.26663"
 venue: "arXiv 2026"
 summary: "Introduces Tactile Asymmetric Attention Mechanism (TAAM) with VideoClean mask to prevent tactile pollution; improves mean success rate by 38.9% overall and 86% on contact-rich tasks."
@@ -19,11 +19,26 @@ sources:
   - ../../sources/repos/awesome-touch.md
 original:
   - ../../sources/papers/sun_awesome_touch_2606_26663_tactile-wam-touch-aware-world-action-mod.md
+authors:
+  - "Siyu Wu"
+  - "Linjing You"
+  - "Junjie Zhu"
+  - "Yaozu Liu"
+  - "Huang Kaixiang"
+  - "Chen Yonghang"
+  - "Jituo Li"
+  - "Changhao Zhang"
+  - "Jian Liu"
+  - "Hengshuo Chu"
+  - "Qi Li"
+  - "Hengshuang Zhao"
 ---
 
 # Tactile-WAM
 
 **Tactile-WAM: Touch-Aware World Action Model with Tactile Asymmetric Attention** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 056/065** 篇，分组 **Tactile World Action Models WAM**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2606.26663v3 作者元数据](https://arxiv.org/abs/2606.26663v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

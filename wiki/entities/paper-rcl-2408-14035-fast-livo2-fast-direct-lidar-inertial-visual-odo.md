@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2408.14035"
 venue: "IEEE Transactions on Robotics"
 code: https://github.com/hku-mars/FAST-LIVO2
@@ -21,11 +21,29 @@ sources:
   - ../../sources/repos/awesome-world-action-models-rcl.md
 original:
   - ../../sources/papers/rcl_awesome_wam_2408_14035_fast-livo2-fast-direct-lidar-inertial-vi.md
+authors:
+  - "Chunran Zheng"
+  - "Wei Xu"
+  - "Zuhao Zou"
+  - "Tong Hua"
+  - "Chongjian Yuan"
+  - "Dongjiao He"
+  - "Bingyang Zhou"
+  - "Zheng Liu"
+  - "Jiarong Lin"
+  - "Fangcheng Zhu"
+  - "Yunfan Ren"
+  - "Rong Wang"
+  - "Fanle Meng"
+  - "Fu Zhang"
+institutions: [hku]
 ---
 
 # FAST-LIVO2
 
 **FAST-LIVO2: Fast, Direct LiDAR-Inertial-Visual Odometry** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 205/564** 篇，分组 **Related resources**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2408.14035v2 作者元数据](https://arxiv.org/abs/2408.14035v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2408.14035v2) 中明确匹配的已注册机构：University of Hong Kong。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

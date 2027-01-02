@@ -3,7 +3,7 @@ type: entity
 project_id: prm4rl-progress-reward
 tags: [paper, robotics, rl, reward-shaping, ingest-2026-11]
 status: complete
-updated: 2026-11-15
+updated: 2027-01-02
 topic: reinforcement-learning
 arxiv: "2610.22056"
 code: https://github.com/deng-ai-lab/PRM4RL
@@ -20,9 +20,19 @@ sources:
   - ../../sources/papers/prm4rl-progress-reward_arxiv_2610_22056.md
   - ../../sources/repos/prm4rl-progress-reward.md
 summary: "子任务进度函数驱动的稠密强化学习奖励"
+authors:
+  - "Xiuhui Zhang"
+  - "Ning Gao"
+  - "Xingyu Jiang"
+  - "Yihui Chen"
+  - "Yuheng Pan"
+  - "Mohan Zhang"
+  - "Yue Deng"
 ---
 
 # PRM4RL：大语言模型生成的任务进度奖励
+
+> 署名核对（2027-01-02）：[arXiv:2610.22056v1 作者元数据](https://arxiv.org/abs/2610.22056v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

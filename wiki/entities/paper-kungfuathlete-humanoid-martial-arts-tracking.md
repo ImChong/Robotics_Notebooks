@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, motion-tracking, fall-recovery, motion-dataset, sim2real]
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2610.03388"
 code: https://github.com/NPCLEI/KungFuAthleteBot
 summary: "KungfuAthleteBot 从武术公开视频构建 G1 高动态运动参考，结合物理引导修复、伪低动能采样与统一跟踪-抗扰-恢复策略；新版论文报告真机任意跌倒约 0.7 秒恢复。"
@@ -22,11 +22,20 @@ original:
   - ../../sources/papers/kung_fu_athlete_bot.md
   - ../../sources/papers/kungfuathletebot_arxiv_2610_03388.md
   - ../../sources/repos/kungfuathletebot.md
+authors:
+  - "Zhongxiang Lei"
+  - "Lulu Cao"
+  - "Xuyang Wang"
+  - "Tianyi Qian"
+  - "Jinyan Liu"
+  - "Xuesong Li"
 ---
 
 # KungfuAthleteBot：视频高动态动作学习与统一恢复
 
 **KungfuAthleteBot（KAB）** 将武术公开视频变为人形机器人可学习的高动态运动，并用同一策略处理跟踪、扰动拒绝和跌倒恢复。
+
+> 署名核对（2027-01-02）：[arXiv:2610.03388v2 作者元数据](https://arxiv.org/abs/2610.03388v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

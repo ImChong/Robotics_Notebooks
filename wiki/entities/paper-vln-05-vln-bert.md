@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, vln, vln-survey, navigation, embodied-ai, anu, adelaide]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2011.13922"
 summary: "在 Transformer 中引入循环状态 token，将历史压缩后与当前可导航方向的视图 tokens、指令联合编码以输出下一步动作。"
 related:
@@ -16,11 +16,19 @@ sources:
   - ../../sources/papers/vln_survey_05_vln_bert.md
   - ../../sources/blogs/wechat_shenlan_vln_10_papers_survey.md
   - ../../sources/papers/vln_10_papers_catalog.md
+authors:
+  - "Yicong Hong"
+  - "Qi Wu"
+  - "Yuankai Qi"
+  - "Cristian Rodriguez-Opazo"
+  - "Stephen Gould"
 ---
 
 # VLN↻BERT
 
 **VLN↻BERT** 收录于 [深蓝具身智能 · VLN 10 项代表性研究](https://mp.weixin.qq.com/s/2_dYaN6IeWn_vvS_jmGqRQ) **第 05/10** 篇，归类为 **02 算法框架**。
+
+> 署名核对（2027-01-02）：[arXiv:2011.13922v2 作者元数据](https://arxiv.org/abs/2011.13922v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

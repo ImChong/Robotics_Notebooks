@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, loco-manipulation, whole-body, sjtu, unitree-g1]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 project_id: glori-humanoid-loco-manipulation
 arxiv: "2609.05994"
 related:
@@ -13,11 +13,20 @@ original: ../../sources/papers/glori_humanoid_loco_manip_arxiv_2609_05994.md
 sources:
   - ../../sources/papers/glori_humanoid_loco_manip_arxiv_2609_05994.md
 summary: "GLoRI（arXiv:2609.05994）：local action structure + global goal + pose error; global-local cross attention; VIVE root localization; G1 box carry/ba；截至入库日未见官方代码。"
+authors:
+  - "Qingyao Xu"
+  - "Sheng Yin"
+  - "Zibo Zhou"
+  - "Ya Zhang"
+  - "Siheng Chen"
+  - "Yue Hu"
 ---
 
 # GLoRI（arXiv:2609.05994）
 
 **GLoRI**（*GLoRI: Closed-Loop Whole-Body Tracking with Global-Local Reference Interaction for Humanoid Loco-Manipulation*，[arXiv:2609.05994](https://arxiv.org/abs/2609.05994)）由 **上海交通大学（SJTU）** 提出（公众号周更 ingest 见 [策展索引](../../sources/blogs/wechat_shenlan_weekly_humanoid_quadruped_2026-09-14.md)）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.05994v1 作者元数据](https://arxiv.org/abs/2609.05994v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

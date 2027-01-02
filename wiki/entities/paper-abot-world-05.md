@@ -6,7 +6,7 @@ project_id: abot-world-05
 arxiv: "2612.05986"
 project: "https://amap-cvlab.github.io/ABot-World/"
 code: "https://github.com/amap-cvlab/ABot-World"
-updated: 2026-12-05
+updated: 2027-01-02
 original:
   - ../../sources/papers/abot-world-05_arxiv_2612_05986.md
 sources:
@@ -18,11 +18,43 @@ related:
   - ../methods/generative-world-models.md
   - ../methods/robot-simulation-scene-generation.md
 summary: "从带动作与后果时序的片段学习交互视频世界模型，公开 5B Iris 视频分支，并展示 30B Halo 音视频分支。"
+authors:
+  - "Fan Jiang"
+  - "Zhaoxu Sun"
+  - "Mengchao Wang"
+  - "Ziyu Zhu"
+  - "Chiyu Wang"
+  - "Yunpeng Zhang"
+  - "Xue Zheng"
+  - "Wenlin Liu"
+  - "Yuhong Zhang"
+  - "Yun Wang"
+  - "Junfeng Ni"
+  - "Mingju Gao"
+  - "Hongyu Pan"
+  - "Yilun Chen"
+  - "Zhongxu Sun"
+  - "Yandan Yang"
+  - "Mingchao Sun"
+  - "Yu Liu"
+  - "Yongchang Zhang"
+  - "Zhicheng Liu"
+  - "Tingbing Xu"
+  - "Jiacheng Sui"
+  - "Junnan Lai"
+  - "Nianfei Fan"
+  - "Shufeng Liu"
+  - "Yuan Liu"
+  - "Fei Lu"
+  - "Mu Xu"
+  - "Ning Guo"
 ---
 
 # ABot-World-0.5：通过扩展交互数据改善物理一致性（ABot-World-0.5: Reliable Physical Intelligence via Scaling）
 
 ABot-World Team（阿里巴巴高德 AMAP CV Lab），[arXiv:2612.05986v1](https://arxiv.org/abs/2612.05986v1)，2026-12-03 提交。
+
+> 署名核对（2027-01-02）：[arXiv:2612.05986v2 作者元数据](https://arxiv.org/abs/2612.05986v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

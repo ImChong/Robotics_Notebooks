@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2512.00960"
 code: "https://github.com/wenboran2002/open4dhoi_code"
 summary: "机器人要学操作离不开大规模、多样化的「人-物交互（HOI）」数据，但高精度动捕系统又贵又受限、采不到户外运动 / 工业作业这类真实场景。本文主张直接从普通单目互联网视频里抠出 4D HOI 数据：用稀疏接触标注把昂贵的逐帧密集标注降到「平均约 10 分钟、约 6 个接触点一条」，再用 InterPoint 多模态预测器 + 4DHOISolver 两阶段优化把人、物、接触对齐成时空连贯且物理合理的轨迹，产出 Open4DHOI 数据集，并用 RL 动作模仿证明重建质量足以驱动仿真智能体复现交互动作。"
@@ -12,11 +12,24 @@ sources:
 related:
   - ../overview/paper-notebook-category-14-human-motion.md
   - ../overview/humanoid-paper-notebooks-index.md
+authors:
+  - "Boran Wen"
+  - "Ye Lu"
+  - "Sirui Wang"
+  - "Keyan Wan"
+  - "Jiahong Zhou"
+  - "Junxuan Liang"
+  - "Xinpeng Liu"
+  - "Bang Xiao"
+  - "Ruiyang Liu"
+  - "Yong-Lu Li"
 ---
 
 # Efficient and Scalable Monocular Human-Object Interaction Motion Reconstruction
 
 **Efficient and Scalable Monocular Human-Object Interaction Motion Reconstruction** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：14_Human_Motion），深读笔记已完成。本页依据 **arXiv 原文全文**（正文 + 补充材料）与官方仓库 README 撰写；深读笔记仅作交叉参考。
+
+> 署名核对（2027-01-02）：[arXiv:2512.00960v3 作者元数据](https://arxiv.org/abs/2512.00960v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -4,7 +4,7 @@ project_id: guava-robot-manipulation-harness
 tags: [paper, manipulation, vlm, imitation-learning, model-distillation, sft, reinforcement-learning, sim2real, robot-harness, open-source]
 topic: [manipulation, vla]
 status: complete
-updated: 2026-11-10
+updated: 2027-01-02
 arxiv: "2606.18363"
 project: "https://guava-harness.github.io/"
 code: "https://github.com/hdacnw/guava-release"
@@ -20,10 +20,21 @@ related:
   - ../tasks/manipulation.md
   - ../methods/vla.md
   - ./paper-agentic-roborl.md
+authors:
+  - "Haowen Liu"
+  - "Xirui Li"
+  - "Shaoxiong Yao"
+  - "Peng Shi"
+  - "Tianyi Zhou"
+  - "Jia-Bin Huang"
+  - "Furong Huang"
+  - "Jiayuan Mao"
 ---
 
 # Guava：机器人操作 Harness 中的前沿 VLM 蒸馏
 **Guava: Distilling Frontier VLMs into a Compact Agent through a Robotic Manipulation Harness**
+
+> 署名核对（2027-01-02）：[arXiv:2606.18363v3 作者元数据](https://arxiv.org/abs/2606.18363v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -11,7 +11,7 @@ tags:
   - fudan
   - hku
 status: complete
-updated: 2026-09-20
+updated: 2027-01-02
 arxiv: "2608.12122"
 code: https://github.com/HandEdit/HandEdit
 related:
@@ -27,11 +27,35 @@ sources:
 summary: "HandEdit（arXiv:2608.12122）：200M+ URDF 条件 egocentric 人→灵巧机器人图像编辑；Hand-only/Hand-Arm 双轨；11 编辑器横评；评测工具链与 HF 数据集已开源。"
 original:
   - ../../sources/papers/next500-20261212-rank-252.md
+authors:
+  - "Zhenjie Yang"
+  - "Xingyu Jiao"
+  - "Guopeng Zhong"
+  - "Shuzhe Yang"
+  - "Shi Che"
+  - "Chao Wu"
+  - "Chenyu Jiang"
+  - "Dongjie Zhang"
+  - "Yideng Zhang"
+  - "Zheng Zhang"
+  - "Muyun Jiang"
+  - "Haisheng Su"
+  - "Shuang Jin"
+  - "Donghang Zhang"
+  - "Chao Yang"
+  - "Li Chen"
+  - "Hongyang Li"
+  - "Zuxuan Wu"
+  - "Yu-Gang Jiang"
+  - "Xiaosong Jia"
+  - "Junchi Yan"
 ---
 
 # HandEdit（arXiv:2608.12122）
 
 **HandEdit**（*HandEdit: A Unified Benchmark for Egocentric Human-to-Robot Dexterous Hand Image Editing*，[arXiv:2608.12122](https://arxiv.org/abs/2608.12122)，[项目页](https://handedit.github.io/)，[代码](https://github.com/HandEdit/HandEdit)）由 **复旦大学 / 上海交通大学 / 香港大学** 等提出：把 egocentric 人手的 **embodiment gap** 形式化为 **URDF 条件图像编辑**，并提供 200M+ 实例与统一评测协议。
+
+> 署名核对（2027-01-02）：[arXiv:2608.12122v1 作者元数据](https://arxiv.org/abs/2608.12122v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

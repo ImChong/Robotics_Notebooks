@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, quadruped, imitation-learning, llm-agents, example-guided-rl, sim2real, cmu]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.24145"
 related:
   - ../methods/reinforcement-learning.md
@@ -18,11 +18,18 @@ sources:
   - ../../sources/sites/mimic-agent-github-io.md
   - ../../sources/repos/mimicagent-code.md
 summary: "MimicAgent（CMU, arXiv:2609.24145）：LLM agent 从文本生成粗参考轨迹，再 example-guided RL 学四足动态技能；87% prompt 语义对齐，用户偏好常优于 Eureka。"
+authors:
+  - "Lucky Kant Nayak"
+  - "Narayanan Palghat Parameswaran"
+  - "Neehar Peri"
+  - "Deva Ramanan"
 ---
 
 # MimicAgent（arXiv:2609.24145）
 
 **MimicAgent**（*Quadruped Skills via Prompt-to-Trajectory Generation*，CMU，[arXiv:2609.24145](https://arxiv.org/abs/2609.24145)）提出 **prompt-to-trajectory** agentic 管线：用 LLM coding agent 生成 **运动学参考，可能不满足动力学约束** 的参考轨迹，再交给 **example-guided RL**（DeepMimic 族）在仿真与 **Unitree Go2 / Go2-W** 真机落地；相对 Eureka 等 **LLM reward design**，强调 **轨迹合成比 reward shaping 更易泛化**。
+
+> 署名核对（2027-01-02）：[arXiv:2609.24145v1 作者元数据](https://arxiv.org/abs/2609.24145v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

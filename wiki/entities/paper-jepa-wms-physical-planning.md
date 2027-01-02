@@ -5,7 +5,7 @@ arxiv: "2512.24497"
 code: https://github.com/facebookresearch/jepa-wms
 tags: [paper, world-models, planning, jepa, dinov3, meta]
 status: complete
-updated: 2026-11-08
+updated: 2027-01-02
 summary: "JEPA-WMs：比较冻结视觉编码器、动作条件联合嵌入预测器与采样规划器的物理规划能力；DROID/RoboCasa 使用 DINOv3，部分基准使用 DINOv2。"
 original:
   - ../../sources/papers/jepa-wms-physical-planning_arxiv_2512_24497.md
@@ -16,9 +16,17 @@ related:
   - paper-rcl-2508-10104-dinov3.md
   - paper-duet-dino.md
   - ../methods/generative-world-models.md
+authors:
+  - "Basile Terver"
+  - "Tsung-Yen Yang"
+  - "Jean Ponce"
+  - "Adrien Bardes"
+  - "Yann LeCun"
 ---
 
 # JEPA-WMs — Joint-Embedding Predictive World Models / 联合嵌入预测物理规划世界模型
+
+> 署名核对（2027-01-02）：[arXiv:2512.24497v4 作者元数据](https://arxiv.org/abs/2512.24497v4)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

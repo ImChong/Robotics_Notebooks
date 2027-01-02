@@ -6,7 +6,7 @@ tags:
   - data-generation
   - navigation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2412.08467"
 related:
   - ./light-origins.md
@@ -20,11 +20,26 @@ sources:
   - ../../sources/blogs/lightorigins_lightnav_0_2026-09-01.md
 summary: "SRDF：Self-Refining Data Flywheel 导航数据自举；LightNav SFT 数据池 4.7M 样本来源之一（博客脚注 SRDF）。"
 original: ../../sources/papers/inbound200-20261212-277-paper-srdf-vln-flywheel.md
+authors:
+  - "Zun Wang"
+  - "Jialu Li"
+  - "Yicong Hong"
+  - "Songze Li"
+  - "Kunchang Li"
+  - "Shoubin Yu"
+  - "Yi Wang"
+  - "Yu Qiao"
+  - "Yali Wang"
+  - "Mohit Bansal"
+  - "Limin Wang"
+institutions: [shanghai-ai-lab, adobe, nju]
 ---
 
 # SRDF
 
 **SRDF**（Bootstrapping Language-Guided Navigation Learning with Self-Refining Data Flywheel）在 [Light Origins · LightNav-0：以规模化 Real2Sim2Real 实现零样本通用导航](https://www.lightorigins.com/blog/lightnav-0) 中被引用。
+
+> 署名核对（2027-01-02）：[arXiv:2412.08467v2 作者元数据](https://arxiv.org/abs/2412.08467v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2412.08467v2) 中明确匹配的已注册机构：Shanghai AI Laboratory、Adobe Research、Nanjing University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

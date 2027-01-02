@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, memory, manipulation, vla, long-horizon, recovery, galaxea, cmu, bosch]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.12710"
 project_id: remm
 project: https://revanthsenthil.github.io/remm/
@@ -20,11 +20,18 @@ sources:
   - ../../sources/papers/remm_arxiv_2610_12710.md
   - ../../sources/sites/remm_project_page.md
 summary: "REMM（arXiv:2610.12710，CMU 与 Bosch Center for AI）：给冻结的 G0.5 VLA 外挂只追加证据账本 + 带依赖图的可修订任务状态，证据变化时撤回依赖结论并在静止技能边界安排修复；51 次含操作者协助的真机试验，干预恢复进度 91% 对 57%，序列回忆 70% 对 43%；代码截至 2026-10-12 待发布。"
+authors:
+  - "Revanth Krishna Senthilkumaran"
+  - "Ruwan Wickramarachchi"
+  - "Alessandro Oltramari"
+  - "Jonathan Francis"
 ---
 
 # REMM：给冻结操作策略加“可修订记忆”
 
 **REMM**（*Revisable Embodied Memory for Manipulation*，[arXiv:2610.12710](https://arxiv.org/abs/2610.12710)，[项目页](https://revanthsenthil.github.io/remm/)）由 Carnegie Mellon University 与 Bosch Center for AI 的 Senthilkumaran、Wickramarachchi、Oltramari、Francis 提出。它是包在冻结 VLA 执行器外面的监督式记忆层：保留证据历史，并在证据变化时撤回依赖它的结论。
+
+> 署名核对（2027-01-02）：[arXiv:2610.12710v1 作者元数据](https://arxiv.org/abs/2610.12710v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

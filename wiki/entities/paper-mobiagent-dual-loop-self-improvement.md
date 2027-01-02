@@ -9,7 +9,7 @@ tags:
   - skill-library
   - long-horizon
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.03476"
 project: https://kaiknower.github.io/mobiagent
 code: https://github.com/kaiknower/MobiAgent
@@ -25,11 +25,21 @@ sources:
   - ../../sources/sites/mobiagent-dual-loop-self-improvement.md
   - ../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md
 summary: "MobiAgent（arXiv:2610.03476）：内循环动态组合技能并视觉反思，外循环整理部署轨迹与更新技能库。"
+authors:
+  - "Chenzhi Liu"
+  - "Yue Zhang"
+  - "Jiehong Lin"
+  - "Jianan Wang"
+  - "Bo Wang"
+  - "Zhongrui Wang"
+  - "Xiaojuan Qi"
 ---
 
 # MobiAgent（arXiv:2610.03476）
 
 **MobiAgent**（*MobiAgent: Dual-Loop Recursive Policy Self-Improvement for Long-Horizon Mobile Manipulation*，[arXiv:2610.03476](https://arxiv.org/abs/2610.03476)，[项目页](https://kaiknower.github.io/mobiagent)，[代码](https://github.com/kaiknower/MobiAgent)）来自 [具身智能小站 2026-10-13 盘点](../../sources/blogs/wechat_embodied_station_34_papers_mulligan_2026-10-13.md)，属「人形与移动操作」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.03476v1 作者元数据](https://arxiv.org/abs/2610.03476v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

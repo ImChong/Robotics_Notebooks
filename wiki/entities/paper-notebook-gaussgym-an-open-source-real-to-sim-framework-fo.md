@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2510.15352"
 summary: "GaussGym：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
 original: ../../sources/papers/humanoid_pnb_gaussgym-an-open-source-real-to-sim-framework-fo.md
@@ -16,11 +16,22 @@ related:
   - ./paper-r2s-ego.md
   - ../concepts/sim2real.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
+authors:
+  - "Alejandro Escontrela"
+  - "Justin Kerr"
+  - "Arthur Allshire"
+  - "Jonas Frey"
+  - "Rocky Duan"
+  - "Carmelo Sferrazza"
+  - "Pieter Abbeel"
+institutions: [berkeley, eth, amazon]
 ---
 
 # GaussGym
 
 **GaussGym: An open-source real-to-sim framework for learning locomotion from pixels** 已列入 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html) 的 **PROGRESS.md 待深读** 清单（分类：05_Locomotion）。本页 **还没有深读笔记**：给出这篇论文的分类位置与原文入口，并在「流程总览」补了方法流程图，数据请直接看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2510.15352v1 作者元数据](https://arxiv.org/abs/2510.15352v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2510.15352v1) 中明确匹配的已注册机构：UC Berkeley、ETH Zurich、Amazon。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: coda-coevolving-data-policy
 tags: [paper, robotics, data-flywheel, rl, ingest-2026-11]
 status: complete
-updated: 2026-11-15
+updated: 2027-01-02
 topic: [teleop-data, reinforcement-learning]
 arxiv: "2610.22362"
 project: https://plan-lab.github.io/projects/coda/
@@ -19,9 +19,20 @@ sources:
   - ../../sources/papers/coda-coevolving-data-policy_arxiv_2610_22362.md
   - ../../sources/sites/coda-coevolving-data-policy.md
 summary: "根据失败诊断联合更新仿真数据与策略"
+authors:
+  - "Tianjiao Yu"
+  - "Zhilin Ou"
+  - "Yifan Shen"
+  - "Xinzhuo Li"
+  - "Yuanzhe Liu"
+  - "Onkar Kishor Susladkar"
+  - "Fan Wang"
+  - "Ismini Lourentzou"
 ---
 
 # CoDA：失败驱动的数据引擎与动作策略协同进化
+
+> 署名核对（2027-01-02）：[arXiv:2610.22362v1 作者元数据](https://arxiv.org/abs/2610.22362v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -7,7 +7,7 @@ tags:
   - ood-detection
   - sim2real
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2602.01515"
 related:
   - ../comparisons/sim2real-four-routes-identifiability.md
@@ -19,11 +19,19 @@ sources:
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 original: ../../sources/papers/freedof_sim2real_37_rapt-sim2real-ood-detection.md
 summary: "仿真学习标称执行流形，部署时用预测偏差做 OOD 检测与 sim2real 失配诊断。"
+authors:
+  - "Humphrey Munn"
+  - "Brendan Tidd"
+  - "Peter Bohm"
+  - "Marcus Gallagher"
+  - "David Howard"
 ---
 
 # RAPT: model-predictive out-of-distribution detection and failure diagnosis for sim-to-real humanoid deployment
 
 **RAPT: model-predictive out-of-distribution detection and failure diagnosis for sim-to-real humanoid deployment**（[arXiv:2602.01515](https://arxiv.org/abs/2602.01515)）收录于 [自由度FreeDof · Sim2Real 四条路线梳理](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md) 参考文献 **[37/44]**，归类 **监控与评测**。
+
+> 署名核对（2027-01-02）：[arXiv:2602.01515v2 作者元数据](https://arxiv.org/abs/2602.01515v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -4,7 +4,7 @@ tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
 original:
   - ../../sources/papers/sun_awesome_wm_2606_15032_how-should-world-models-be-evaluated-for.md
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2606.15032"
 venue: "arXiv 2026"
 summary: "Proposes an L0-L7 evaluation ladder spanning from visual plausibility to policy optimization utility, emphasizing intervention action fidelity and closed-loop rollout effectiveness."
@@ -19,11 +19,20 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2606_15032_how-should-world-models-be-evaluated-for.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+authors:
+  - "Yang Yu"
+  - "Shiyuan Zhang"
+  - "Yifei Sheng"
+  - "Haoxiang Ren"
+  - "Haoxin Lin"
+institutions: [nju]
 ---
 
 # How Should World Models Be Evaluated for Embodied Decision-Making? A Decision...
 
 **How Should World Models Be Evaluated for Embodied Decision-Making? A Decision-Making-Centric Position** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 537/571** 篇，分组 **Surveys & Overviews**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2606.15032v2 作者元数据](https://arxiv.org/abs/2606.15032v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2606.15032v2) 中明确匹配的已注册机构：Nanjing University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

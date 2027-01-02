@@ -6,7 +6,7 @@ tags:
   - tactile
   - dexterous
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2611.03779"
 project: https://lute-corp.github.io/soft-yubi-site/
 code: https://github.com/lute-corp/soft-yubi
@@ -26,11 +26,18 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "Robot-Matched Soft Fingers for UMI（arXiv:2611.03779）：让手持采集器使用与机器人匹配的柔软斜置夹指，通过可见形变传达接触线索；用多物体抓放研究相机配置与中间训练对新物体适配的影响。"
+authors:
+  - "Kobi Kelemen"
+  - "Tomasz Niedziałkowski"
+  - "Marcin Paszczak"
+  - "Victoriano Montesinos"
 ---
 
 # Robot-Matched Soft Fingers for UMI（arXiv:2611.03779）
 
 **Robot-Matched Soft Fingers for UMI**（*Robot-Matched Soft Fingers for UMI Data Collection: Lessons from 100 Hours of Pick and Place*，[arXiv:2611.03779](https://arxiv.org/abs/2611.03779)，[项目页](https://lute-corp.github.io/soft-yubi-site/)，[代码](https://github.com/lute-corp/soft-yubi)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「触觉与灵巧操作」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.03779v1 作者元数据](https://arxiv.org/abs/2611.03779v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

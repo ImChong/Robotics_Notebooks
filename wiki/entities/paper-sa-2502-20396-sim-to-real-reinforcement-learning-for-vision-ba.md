@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-real2sim2real, sun254667-r2s2r, humanoid-paper-notebooks]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2502.20396"
 venue: "arXiv 2025"
 summary: "Introduces a practical sim-to-real RL recipe that trains a humanoid robot to perform three challenging dexterous manipulation tasks: grasp-and-reach, box lift and bimanual handover"
@@ -21,11 +21,19 @@ sources:
   - ../../sources/repos/awesome-real2sim2real.md
   - ../../sources/papers/humanoid_pnb_sim-to-real-reinforcement-learning-for-vision-ba.md
 original: ../../sources/papers/sun_awesome_r2s2r_2502_20396_sim-to-real-reinforcement-learning-for-v.md
+authors:
+  - "Toru Lin"
+  - "Kartik Sachdev"
+  - "Linxi Fan"
+  - "Jitendra Malik"
+  - "Yuke Zhu"
 ---
 
 # Sim-to-Real Reinforcement Learning for Vision-Based Dexterous Manipulation on...
 
 **Sim-to-Real Reinforcement Learning for Vision-Based Dexterous Manipulation on Humanoids** 收录于 [Awesome-Real2Sim2Real](https://github.com/sun254667/Awesome-Real2Sim2Real) **第 004/063** 篇，分组 **21 Reinforcement Learning-based Sim2Real**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2502.20396v2 作者元数据](https://arxiv.org/abs/2502.20396v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

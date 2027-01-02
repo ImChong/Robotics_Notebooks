@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, benchmark, humanoid, mllm]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.10895"
 code: https://huggingface.co/datasets/Alan123/reacthuman-benchmark-scaled
 related:
@@ -16,11 +16,22 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
 summary: "17 类事件、1000+ 可复现情景；240 Hz 刚体仿真生成真值；五项诊断指标。"
 original: ../../sources/papers/inbound200-20261212-262-paper-reacthuman.md
+authors:
+  - "Yizhan Li"
+  - "Jianxin You"
+  - "Mengyang Xiong"
+  - "Yinhuan Chen"
+  - "Zicheng Zhao"
+  - "Dekun Wu"
+  - "Dongqing Zhang"
+  - "Bang Liu"
 ---
 
 # ReactHuman（arXiv:2609.10895）
 
 **ReactHuman**（[ReactHuman: A Physics-Grounded Benchmark for Human-Like Reactive Decision-Making in Embodied Multimodal LLMs](https://arxiv.org/abs/2609.10895)）来自 [具身智能小站 14 篇盘点](../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md)。17 类事件、1000+ 可复现情景；240 Hz 刚体仿真生成真值；五项诊断指标。
+
+> 署名核对（2027-01-02）：[arXiv:2609.10895v1 作者元数据](https://arxiv.org/abs/2609.10895v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

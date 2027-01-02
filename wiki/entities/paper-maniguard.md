@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, safety, benchmark, manipulation]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2608.17386"
 summary: "MANIGUARD（arXiv:2608.17386）：规格化安全约束 + 监控 + 安全标签数据；成功≠安全。"
 original: ../../sources/papers/maniguard_arxiv_2608_17386.md
@@ -13,11 +13,28 @@ related:
   - ../methods/vla.md
   - ../tasks/manipulation.md
   - ../overview/vla-weekly-trends-2026-08-17-part1-technology-map.md
+authors:
+  - "Yiyan Peng"
+  - "Philip Wang"
+  - "Simon Sinong Zhan"
+  - "Yiqi Lyu"
+  - "Zhenyang Ni"
+  - "Jixin Yan"
+  - "Fiorelli Wong"
+  - "Ruochen Jiao"
+  - "Hang Yin"
+  - "Xinyu Cao"
+  - "Huajie Shao"
+  - "Manling Li"
+  - "Ruohan Zhang"
+  - "Qi Zhu"
 ---
 
 # MANIGUARD
 
 **MANIGUARD: A Benchmark and Data Suite for Specification-Grounded Safety Evaluation and Improvement of Robotic Manipulation**（arXiv:[2608.17386](https://arxiv.org/abs/2608.17386)）— **西北大学（美）、斯坦福大学、威廉玛丽学院**。多模空间 [2026.08.17–08.23 周报](../../sources/blogs/wechat_duomo_vla_weekly_trends_2026-08-17_part1.md) 策展条目；细节以 arXiv 为准。
+
+> 署名核对（2027-01-02）：[arXiv:2608.17386v2 作者元数据](https://arxiv.org/abs/2608.17386v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

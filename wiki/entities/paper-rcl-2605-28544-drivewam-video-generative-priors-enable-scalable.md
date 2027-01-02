@@ -3,7 +3,7 @@ type: entity
 project_id: driving-drivewam
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-28
+updated: 2027-01-02
 arxiv: "2605.28544"
 code: https://github.com/chenshi3/DriveWAM
 summary: "We present DriveWAM, a driving world-action model that adapts a pretrained video diffusion transformer into an autoregressive video-action policy. To incorporate high-level scene understanding, we introduce scene-evolvin"
@@ -23,11 +23,20 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2605_28544_drivewam-video-generative-priors-enable.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+authors:
+  - "Chen Shi"
+  - "Jinrui Xu"
+  - "Shaoshuai Shi"
+  - "Kehua Sheng"
+  - "Bo Zhang"
+  - "Li Jiang"
 ---
 
 # DriveWAM：视频先验驱动的驾驶世界动作模型（Video-Prior Driving World–Action Model）
 
 **DriveWAM: Video Generative Priors Enable Scalable World-Action Modeling for Autonomous Driving** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 325/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2605.28544v1 作者元数据](https://arxiv.org/abs/2605.28544v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

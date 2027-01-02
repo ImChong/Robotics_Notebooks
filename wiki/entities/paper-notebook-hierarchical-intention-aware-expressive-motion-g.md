@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2506.01563"
 venue: "2025.06"
 summary: "Hierarchical Intention-Aware Expressive Motion Generation for Humanoid Robots：列入 Paper Notebooks progress 待深读清单；深读笔记完成后补成完整摘要。"
@@ -13,11 +13,19 @@ related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
   - ./paper-pamor.md
+authors:
+  - "Lingfan Bao"
+  - "Yan Pan"
+  - "Tianhu Peng"
+  - "Dimitrios Kanoulas"
+  - "Chengxu Zhou"
 ---
 
 # Hierarchical Intention-Aware Expressive Motion Generation for Humanoid Robots
 
 **Hierarchical Intention-Aware Expressive Motion Generation for Humanoid Robots** 已列入 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html) 的 **progress 待深读** 清单（分类：04_Loco-Manipulation_and_WBC）。本页 **还没有深读笔记**：只给出这篇论文的分类位置与原文入口，方法细节与数据请直接看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2506.01563v4 作者元数据](https://arxiv.org/abs/2506.01563v4)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

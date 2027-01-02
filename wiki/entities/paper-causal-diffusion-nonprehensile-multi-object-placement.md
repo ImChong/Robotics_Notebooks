@@ -3,7 +3,7 @@
 type: entity
 tags: [paper, mobile-robot, non-prehensile, pushing, diffusion, trajectory-planning, guidance, turtlebot, waterloo]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.12684"
 project_id: causal-diffusion-planner
 code: https://anonymous.4open.science/r/Causal_Diffusion_Planner-0181
@@ -21,11 +21,19 @@ sources:
   - ../../sources/papers/causal_diffusion_planner_arxiv_2610_12684.md
   - ../../sources/repos/causal_diffusion_planner.md
 summary: "Causal Diffusion Planner（arXiv:2610.12684，滑铁卢大学）：先去噪移动机器人轨迹、再以其估计为条件去噪物体轨迹，配合过冲感知的推物引导代价与 best-of-16，Push-T 成功率 54.7%，多箱环境比无引导 DP 多放 21.5 个百分点，TurtleBot3 真机放置 85.0% 对 DP 的 37.5%；匿名代码仓库可用。"
+authors:
+  - "Lance Pharand"
+  - "Megnath Ramesh"
+  - "Mark Chiu"
+  - "Yash Vardhan Pant"
+  - "Stephen L. Smith"
 ---
 
 # Causal Diffusion Planner：移动机器人精确推放多个物体
 
 **Causal Diffusion Planner**（论文 *Non-Prehensile Multi-Object Placement with Mobile Robots via Diffusion-Based Trajectory Planning*，[arXiv:2610.12684](https://arxiv.org/abs/2610.12684)，[匿名代码](https://anonymous.4open.science/r/Causal_Diffusion_Planner-0181)）来自 University of Waterloo（Pharand、Ramesh、Chiu、Pant、Smith）。它把移动机器人推多个箱子进小容差目标区的问题，分解为“先机器人、后物体”的因果扩散，并用推物专用代价引导采样。
+
+> 署名核对（2027-01-02）：[arXiv:2610.12684v1 作者元数据](https://arxiv.org/abs/2610.12684v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

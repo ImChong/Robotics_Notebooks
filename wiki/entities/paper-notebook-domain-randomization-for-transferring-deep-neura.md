@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, curated-index, awesome-sim2real]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 original:
   - ../../sources/papers/humanoid_pnb_domain-randomization-for-transferring-deep-neura.md
 arxiv: "1703.06907"
@@ -24,11 +24,21 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
 summary: "在视觉参数随机化的仿真环境里训练神经网络，让真实世界看起来只是仿真的\"另一个变体\"，从而无需任何真实数据即可完成 sim-to-real 迁移。"
+authors:
+  - "Josh Tobin"
+  - "Rachel Fong"
+  - "Alex Ray"
+  - "Jonas Schneider"
+  - "Wojciech Zaremba"
+  - "Pieter Abbeel"
+institutions: [berkeley, openai]
 ---
 
 # Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World
 
 **Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：01_Foundational_RL）。原文为 Tobin、Fong、Ray、Schneider、Zaremba、Abbeel（OpenAI / UC Berkeley，arXiv 2017-03）。本页已据原文全文归纳方法与实验；深读笔记作为补充阅读。
+
+> 署名核对（2027-01-02）：[arXiv:1703.06907v1 作者元数据](https://arxiv.org/abs/1703.06907v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/1703.06907v1) 中明确匹配的已注册机构：UC Berkeley、OpenAI。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

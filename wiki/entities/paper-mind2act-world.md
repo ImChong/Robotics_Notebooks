@@ -4,7 +4,7 @@ project_id: mind2act-world-2611-26444
 tags: [paper, benchmark, evaluation, manipulation, embodied-ai, vla, world-action-model, diagnostic]
 topic: [evaluation]
 status: complete
-updated: 2026-11-22
+updated: 2027-01-02
 arxiv: "2611.26444"
 venue: "arXiv 2026"
 project: https://mind2act-world.com/
@@ -24,9 +24,55 @@ related:
   - ../concepts/sim-vs-real-eval-gap.md
   - ../../roadmap/depth-embodied-eval.md
 summary: "Mind2Act World 以 30 项双臂仿真操作任务、180 种配置分别诊断 Mind、Act 及基于物理反馈的 Mind2Act 组合能力；开源评测框架和训练示范，区分 Agent 与 VLA/WAM 榜单，并用阶段事件与诊断卡追踪失败。"
+authors:
+  - "Yuzhi Huang"
+  - "Jie Wu"
+  - "Fanding Huang"
+  - "Junchao Lin"
+  - "Weichen Zhang"
+  - "Ziyi Xiong"
+  - "Yang Li"
+  - "Zhengwei Xie"
+  - "Zhimin Wang"
+  - "Zhen Liu"
+  - "Jiazhen Huang"
+  - "Yuzheng Zhang"
+  - "Yuche Liu"
+  - "Hongyi Yang"
+  - "Chen Tang"
+  - "Shixiang Tang"
+  - "Hakan Aktas"
+  - "Adam Wu"
+  - "Duo Wu"
+  - "Kangye Ji"
+  - "Shuzhao Xie"
+  - "Huanan Liu"
+  - "Weijue Bu"
+  - "Chenxin Li"
+  - "Xinyuan Wang"
+  - "Tianyi Bai"
+  - "Yinan Mao"
+  - "Jiawei Wang"
+  - "Minglei Li"
+  - "Heng Yu"
+  - "Ehsan Adeli"
+  - "Minchen Li"
+  - "Yong-Lu Li"
+  - "Cengiz Öztireli"
+  - "Huazhe Xu"
+  - "Chao Yu"
+  - "Jing Zhang"
+  - "Shanghang Zhang"
+  - "Weitao Zhou"
+  - "Wenwu Zhu"
+  - "Cheng Chi"
+  - "Jingyan Jiang"
+  - "Zhi Wang"
 ---
 
 # Mind2Act World: A Diagnostic Benchmark for Embodied Mind, Physical Action, and Mind-Action Composition in Robotic Manipulation｜Mind2Act World：具身认知、物理动作与认知–动作组合能力诊断基准
+
+> 署名核对（2027-01-02）：[arXiv:2611.26444v1 作者元数据](https://arxiv.org/abs/2611.26444v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

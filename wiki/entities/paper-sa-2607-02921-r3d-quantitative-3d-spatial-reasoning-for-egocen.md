@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2607.02921"
 venue: "arXiv 2026"
 summary: "Introduces R3D-Bench with 3,033 quantitative spatial reasoning questions across 15 types built on Aria Digital Twin. Proposes R3D model-agnostic spatial tool-calling framework achieving 73.5% mean relative accuracy"
@@ -21,11 +21,24 @@ sources:
   - ../../sources/repos/facebookresearch-r3d.md
 original:
   - ../../sources/papers/sa-2607-02921-r3d-quantitative-3d-spatial-reasoning-for-egocen_arxiv_2607_02921.md
+authors:
+  - "Maxwell Horton"
+  - "Wei Lu"
+  - "Quan Tran"
+  - "Yury Astashonok"
+  - "Kirmani Ahmed"
+  - "Babak Damavandi"
+  - "Anuj Kumar"
+  - "Xiao Zhang"
+  - "Seungwhan Moon"
+institutions: [meta]
 ---
 
 # R3D
 
 **R3D: Quantitative 3D Spatial Reasoning for Egocentric Wearables** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 216/249** 篇，分组 **Human Pose & Mesh Recovery**。
+
+> 署名核对（2027-01-02）：[arXiv:2607.02921v2 作者元数据](https://arxiv.org/abs/2607.02921v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2607.02921v2) 中明确匹配的已注册机构：Meta Reality Labs。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

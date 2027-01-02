@@ -5,7 +5,7 @@ arxiv: "2611.20452"
 code: https://github.com/nico-bohlinger/xsoma
 tags: [paper, humanoid, motion-tracking, locomotion, world-model, jax, open-source]
 status: complete
-updated: 2026-12-29
+updated: 2027-01-02
 summary: "联合论文 XMimic 和 XSoma 以可微世界模型、JAX/XLA 编译和多卡流水化加速 G1 动作跟踪与复杂地形速度跟踪；4×H100 下分别 0.86 分钟与 0.77 分钟达规定目标（v1）；2026-12 作者新版 XMimic 用 1/4×H100 分别 58/35 秒覆盖 BONES-SEED 129,514 段，暖编译缓存、Newton 全库评测。"
 original:
   - ../../sources/papers/xmimic-xsoma-2611-20452.md
@@ -20,10 +20,15 @@ related:
   - ./paper-xmimic-jax.md
   - ./paper-supermimic.md
   - ./paper-mimicnow.md
+authors:
+  - "Nico Bohlinger"
+  - "Jan Peters"
 ---
 # XMimic and XSoma: Learning Humanoid Motion Tracking and Locomotion in Under a Minute / 一分钟内训练人形动作跟踪与地形行走
 
 > 一手资料：[arXiv v1](https://arxiv.org/abs/2611.20452) · [作者最新 14 页 PDF](https://nico-bohlinger.github.io/papers/2026_xmimic_xsoma.pdf) · [XMimic 源码](https://github.com/nico-bohlinger/xmimic) · [786 条实验记录](https://github.com/nico-bohlinger/xmimic/blob/main/TRIED.md) · [XSoma](https://github.com/nico-bohlinger/xsoma)
+
+> 署名核对（2027-01-02）：[arXiv:2611.20452v1 作者元数据](https://arxiv.org/abs/2611.20452v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

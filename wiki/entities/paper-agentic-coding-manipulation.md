@@ -7,7 +7,7 @@ tags:
   - manipulation
   - local-llm
 status: complete
-updated: 2026-10-03
+updated: 2027-01-02
 arxiv: "2609.26499"
 related:
   - ../methods/vla.md
@@ -22,11 +22,18 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md
 original: ../../sources/papers/agentic-coding-manipulation_arxiv_2609_26499.md
 summary: "Agentic Coding Agent（arXiv:2609.26499）：本地 Qwen3.8-27B + coding-agent harness 控制 UR3e，自行编写/调试代码；9 玩具任务 45 次试验完成 30 次泛化。"
+authors:
+  - "Raman Talwar"
+  - "Elias Nijs"
+  - "Andreas Verleysen"
+  - "Francis wyffels"
 ---
 
 # Agentic Coding Agent（arXiv:2609.26499）
 
 **Agentic Coding Agent**（*Generalizing Manipulation Skills with a Local Coding Agent*，[arXiv:2609.26499](https://arxiv.org/abs/2609.26499)，[项目页](https://rtalwar2.github.io/agentic-coding-for-robot-manipulation/)）来自 [具身智能小站 12 篇盘点](../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.26499v1 作者元数据](https://arxiv.org/abs/2609.26499v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

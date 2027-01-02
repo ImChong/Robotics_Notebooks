@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, imitation-learning, jepa, transformer, low-latency, manipulation]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2609.09630"
 code: https://github.com/jiejie567/JEPA-Policy
 related:
@@ -19,11 +19,22 @@ sources:
 summary: "JEPA Policy（arXiv:2609.09630）：成对监督动作块与未来视觉表征的扩散-free MIP；共享 Transformer 两次前向 refine；仿真九任务均值 83.0%、真机 630 episode；决策 13.2 ms vs Diffusion Policy 439.5 ms；仿真栈已开源。"
 original:
   - ../../sources/papers/jepa-policy_arxiv_2609_09630.md
+authors:
+  - "Jie Xu"
+  - "Kangjin Yu"
+  - "Ziyi Jin"
+  - "Junjie Gao"
+  - "Liqing Chen"
+  - "Yixian Li"
+  - "Shuai Tian"
+  - "Zhongpu Xia"
 ---
 
 # JEPA Policy：扩散-free 的动作与未来表征联合模仿学习
 
 **JEPA Policy**（*Diffusion-Free Imitation Learning via Paired Action and Future Representation Prediction*，[arXiv:2609.09630](https://arxiv.org/abs/2609.09630)，[项目页](https://jiejie567.github.io/JEPA-Policy/)）提出：在 **同一条共享 Transformer** 里，用 **成对监督** 同时预测专家 **动作块** 与执行该动作后出现的 **未来视觉表征**；训练与部署均 **无扩散采样环**，两次前向即可完成 refine。实现基于 [Minimum Flow Policies (MIP)](https://github.com/simchowitzlabpublic/much-ado-about-noising)，官方仓库 [jiejie567/JEPA-Policy](https://github.com/jiejie567/JEPA-Policy) **已开源**（仿真训练/评测 + ARX5/X5 真机推理栈；checkpoint 未随 Git）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.09630v1 作者元数据](https://arxiv.org/abs/2609.09630v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

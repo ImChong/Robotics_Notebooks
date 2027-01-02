@@ -6,7 +6,7 @@ tags:
   - contact-model
   - sim2real
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2110.00541"
 related:
   - ../tasks/humanoid-locomotion.md
@@ -20,11 +20,17 @@ sources:
   - ../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md
 summary: "用方块抛落与 Cassie 跳跃落地真机冲击数据检验 Drake/MuJoCo/Bullet。"
 original: ../../sources/papers/freedof_sim2real_21_acosta-validating-simulators-real-world-impacts.md
+authors:
+  - "Brian Acosta"
+  - "William Yang"
+  - "Michael Posa"
 ---
 
 # Validating robotics simulators on real-world impacts
 
 **Validating robotics simulators on real-world impacts**（[arXiv:2110.00541](https://arxiv.org/abs/2110.00541)）收录于 [自由度FreeDof · Sim2Real 四条路线梳理](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md) 参考文献 **[21/44]**，归类 **域随机化**。
+
+> 署名核对（2027-01-02）：[arXiv:2110.00541v3 作者元数据](https://arxiv.org/abs/2110.00541v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

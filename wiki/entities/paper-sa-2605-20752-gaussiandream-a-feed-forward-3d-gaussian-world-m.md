@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2605.20752"
 venue: "arXiv 2025"
 summary: "Feed-forward 3D Gaussian world model for robotic manipulation."
@@ -21,11 +21,24 @@ sources:
   - ../../sources/repos/gaussiandream.md
 original:
   - ../../sources/papers/sun_awesome_wm_2605_20752_gaussiandream-a-feed-forward-3d-gaussian.md
+authors:
+  - "Zijian Zhang"
+  - "Yuqing Jiang"
+  - "Qian Cheng"
+  - "Xiaofan Li"
+  - "Si Liu"
+  - "Ding Zhao"
+  - "Ping Luo"
+  - "Weitao Zhou"
+  - "Haibao Yu"
+institutions: [tuojing, ucas, casia, tsinghua, zju, cmu, hku]
 ---
 
 # GaussianDream
 
 **GaussianDream: A Feed-Forward 3D Gaussian World Model for Robotic Manipulation** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 301/571** 篇，分组 **812 Manipulation**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2605.20752v2 作者元数据](https://arxiv.org/abs/2605.20752v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2605.20752v2) 中明确匹配的已注册机构：Tuojing Intelligence、University of Chinese Academy of Sciences、Institute of Automation, Chinese Academy of Sciences、Tsinghua University、Zhejiang University、Carnegie Mellon University、University of Hong Kong。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

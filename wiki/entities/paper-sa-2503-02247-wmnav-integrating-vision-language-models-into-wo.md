@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "2503.02247"
 venue: "arXiv 2025"
 summary: "Integrates VLMs into world models for object goal navigation."
@@ -22,11 +22,20 @@ sources:
   - ../../sources/sites/sa-2503-02247-wmnav-integrating-vision-language-models-into-wo-project.md
 original:
   - ../../sources/papers/sa-2503-02247-wmnav-integrating-vision-language-models-into-wo_arxiv_2503_02247.md
+authors:
+  - "Dujun Nie"
+  - "Xianda Guo"
+  - "Yiqun Duan"
+  - "Ruijun Zhang"
+  - "Long Chen"
+institutions: [casia, uts]
 ---
 
 # WMNav
 
 **WMNav: Integrating Vision-Language Models into World Models for Object Goal Navigation** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 357/571** 篇，分组 **813 Navigation**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2503.02247v5 作者元数据](https://arxiv.org/abs/2503.02247v5)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2503.02247v5) 中明确匹配的已注册机构：Institute of Automation, Chinese Academy of Sciences、University of Technology Sydney。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2504.12908"
 venue: "arXiv 2025"
 summary: "High-performance simulation platform integrating IPC and ABD to model robots, tactile sensors, and objects; achieves 18-fold acceleration over real-time across thousands of parallel environments."
@@ -20,11 +20,23 @@ sources:
   - ../../sources/repos/taccel-simulator.md
 original:
   - ../../sources/papers/sun_awesome_touch_2504_17614_taccel-scaling-up-vision-based-tactile-r.md
+authors:
+  - "Yuyang Li"
+  - "Wenxin Du"
+  - "Chang Yu"
+  - "Puhao Li"
+  - "Zihang Zhao"
+  - "Tengyu Liu"
+  - "Chenfanfu Jiang"
+  - "Yixin Zhu"
+  - "Siyuan Huang"
 ---
 
 # Taccel
 
 **Taccel: Scaling Up Vision-based Tactile Robotics via High-performance GPU Simulation** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 052/065** 篇，分组 **Tactile Simulation & Sim2Real**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2504.12908v2 作者元数据](https://arxiv.org/abs/2504.12908v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

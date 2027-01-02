@@ -3,7 +3,7 @@ type: entity
 project_id: driving-sgdrive
 tags: [paper, autonomous-driving, vla]
 status: complete
-updated: 2026-11-28
+updated: 2027-01-02
 arxiv: "2601.05640"
 code: https://github.com/LogosIntelligenceLab/SGDrive
 summary: "SGDrive：场景、关键交通参与者和短期目标的分层认知。在VLM中引入场景/agent/goal分层世界知识查询，通过block-wise attention避免信息泄漏，世界表征作为条件送入DiT扩散规划器，并可进行强化微调。"
@@ -17,11 +17,24 @@ related:
   - ../overview/autonomous-driving-open-source-top10-2026.md
   - ../methods/vla.md
   - ../methods/generative-world-models.md
+authors:
+  - "Jingyu Li"
+  - "Junjie Wu"
+  - "Dongnan Hu"
+  - "Xiangkai Huang"
+  - "Bin Sun"
+  - "Zhihui Hao"
+  - "Xianpeng Lang"
+  - "Xiatian Zhu"
+  - "Li Zhang"
+institutions: [fudan, shanghai-innovation-institute, tongji, li-auto, surrey]
 ---
 
 # SGDrive：场景、关键交通参与者和短期目标的分层认知
 
 **英文：** SGDrive: Scene-to-Goal Hierarchical World Cognition for Autonomous Driving
+
+> 署名核对（2027-01-02）：[arXiv:2601.05640v2 作者元数据](https://arxiv.org/abs/2601.05640v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2601.05640v2) 中明确匹配的已注册机构：Fudan University、Shanghai Innovation Institute、Tongji University、Li Auto、University of Surrey。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

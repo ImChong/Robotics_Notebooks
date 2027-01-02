@@ -6,7 +6,7 @@ arxiv: '2611.08407'
 project: https://von31.github.io/social-humanoid/
 tags: [paper, humanoid, human-robot-interaction, imitation-learning]
 status: complete
-updated: 2026-11-09
+updated: 2027-01-02
 summary: "感知人类交互 → 共享 VQ 运动表示 → 扩散式协同响应生成 → G1 全身跟踪的双人社交交互系统；约 260 小时数据。"
 related:
   - ../methods/motion-retargeting-gmr.md
@@ -17,8 +17,21 @@ original:
 sources:
   - ../../sources/papers/social_humanoid_arxiv_2611_08407.md
   - ../../sources/sites/social-humanoid.md
+authors:
+  - "Vongani H. Maluleke"
+  - "James Ni"
+  - "Kie Horiuchi"
+  - "Lea Wilken"
+  - "Jiahui Lei"
+  - "Evonne Ng"
+  - "Roei Herzig"
+  - "Jitendra Malik"
+  - "Trevor Darrell"
+  - "Angjoo Kanazawa"
 ---
 # Social Humanoid：可社交响应的人–人形交互
+
+> 署名核对（2027-01-02）：[arXiv:2611.08407v1 作者元数据](https://arxiv.org/abs/2611.08407v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

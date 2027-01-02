@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub, unitree]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2602.02331"
 summary: "TTT-Parkour 把\"对一段陌生地形拍 RGB-D 视频 → 前馈式快速重建出可仿真的网格 → 在仿真里对预训练好的跑酷策略做 ≤10 分钟的微调 → 直接零样本部署回真机\"做成了端到端流水线，让 Unitree G1 能在楔块、桩柱、箱子、梯形台、窄梁等极端地形上稳定通行，摆脱了\"只能在程序化生成的简单地形上训练\"这一根本限制。"
 original: ../../sources/papers/humanoid_pnb_ttt-parkour.md
@@ -11,11 +11,22 @@ sources:
 related:
   - ../overview/paper-notebook-category-04-loco-manipulation-and-wbc.md
   - ../overview/humanoid-paper-notebooks-index.md
+authors:
+  - "Shaoting Zhu"
+  - "Baijun Ye"
+  - "Jiaxuan Wang"
+  - "Jiakang Chen"
+  - "Ziwen Zhuang"
+  - "Linzhan Mou"
+  - "Runhan Huang"
+  - "Hang Zhao"
 ---
 
 # TTT-Parkour
 
 **TTT-Parkour: Rapid Test-Time Training for Perceptive Robot Parkour** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：04_Loco-Manipulation_and_WBC）。本页为 **清单索引实体**，链向深读笔记与原始论文；详细机制待从笔记消化后补充。
+
+> 署名核对（2027-01-02）：[arXiv:2602.02331v2 作者元数据](https://arxiv.org/abs/2602.02331v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

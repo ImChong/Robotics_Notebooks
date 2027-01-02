@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, tactile, visuotactile, material-recognition]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.14783"
 code: "https://github.com/Mashood3624/Language_Tactile"
 summary: "Language-Tactile（arXiv:2609.14783）：语言描述作硬件无关语义监督；~39K 样本；100-shot ~95%；跨传感器 +13.3%。"
@@ -13,11 +13,19 @@ sources:
 related:
   - ../overview/embodied-resources-10-papers-technology-map.md
   - ../tasks/manipulation.md
+authors:
+  - "Mashood M. Mohsan"
+  - "Muhayy Ud Din"
+  - "Binzhao Xu"
+  - "Ahmad Abubakar"
+  - "Irfan Hussain"
 ---
 
 # Language-Tactile：语言引导跨传感器材料识别
 
 **Language-Tactile**（[arXiv:2609.14783](https://arxiv.org/abs/2609.14783)，[代码](https://github.com/Mashood3624/Language_Tactile)）——语言描述作硬件无关语义监督；~39K 样本；100-shot ~95%；跨传感器 +13.3%。
+
+> 署名核对（2027-01-02）：[arXiv:2609.14783v1 作者元数据](https://arxiv.org/abs/2609.14783v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

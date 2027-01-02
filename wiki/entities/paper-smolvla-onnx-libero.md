@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, smolvla, libero, deployment, onnx, lerobot]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.14146"
 code: https://github.com/rafiqul713/smolvla-libero-onnx
 related:
@@ -18,11 +18,15 @@ sources:
   - ../../sources/papers/smolvla_onnx_libero_arxiv_2609_14146.md
   - ../../sources/repos/smolvla-libero-onnx.md
 summary: "SmolVLA ONNX LIBERO 审计（arXiv:2609.14146）：RTX 2060 上 PyTorch 70/88% Spatial/Object vs ONNX width-16 41/89%；图审计揭示 FP16/INT8 同为 FP32 图；width-24 可恢复 Spatial；MIT 脚本已开源。"
+authors:
+  - "Rafiqul Islam"
 ---
 
 # SmolVLA ONNX LIBERO：闭环部署审计
 
 **SmolVLA ONNX LIBERO 部署研究**（*When Faster VLA Deployment Changes Closed-Loop Behavior: Task Success-Latency Analysis of SmolVLA Across PyTorch and ONNX Variants*，[arXiv:2609.14146](https://arxiv.org/abs/2609.14146)，[代码](https://github.com/rafiqul713/smolvla-libero-onnx)）由 Rafiqul Islam 发布：在 **RTX 2060 6 GB** 上对 `HuggingFaceVLA/smolvla_libero` 做 **PyTorch+AMP vs ONNX Runtime CUDA EP** 的 **LIBERO 闭环审计** — 证明 **更快推理会改变任务行为**，部署评估必须同时报告 **延迟、图审计、接口约束与成功率**。
+
+> 署名核对（2027-01-02）：[arXiv:2609.14146v2 作者元数据](https://arxiv.org/abs/2609.14146v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

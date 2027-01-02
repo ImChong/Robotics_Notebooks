@@ -10,7 +10,7 @@ summary: "持续监听音视频，分开决定说话和全身运动，并通过�
 status: complete
 tags: [humanoid, full-duplex, motion-generation, zju, unitree, ant-group, pku, ucas]
 topic: [motion-imitation, systems]
-updated: 2026-12-23
+updated: 2027-01-02
 sources:
   - ../../sources/papers/movens-live-arxiv-2612-33213.md
   - ../../sources/sites/movens-live.md
@@ -18,9 +18,23 @@ sources:
   - ../../sources/datasets/movens-duplex.md
 original:
   - ../../sources/papers/movens-live-arxiv-2612-33213.md
+authors:
+  - "Tinghong Ye"
+  - "Wendong Bu"
+  - "Xinglei Pang"
+  - "Zekai Li"
+  - "Yujin Long"
+  - "Zhiyuan Liu"
+  - "Tao Ma"
+  - "Juncheng Li"
+  - "Jun Xiao"
+  - "Yueting Zhuang"
+  - "Siliang Tang"
 ---
 
 # Movens-Live：人形机器人的全双工语音与全身运动
+
+> 署名核对（2027-01-02）：[arXiv:2612.33213v1 作者元数据](https://arxiv.org/abs/2612.33213v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

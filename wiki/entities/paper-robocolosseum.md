@@ -3,7 +3,7 @@ type: entity
 project_id: robocolosseum
 tags: [paper, benchmark, evaluation, vla, manipulation, lerobot]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2611.02497"
 project: https://robocolosseum.ai/
 related:
@@ -27,11 +27,41 @@ sources:
   - ../../sources/datasets/robocolosseum-25k.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "RoboColosseum（arXiv:2611.02497）：124 站点 / 5,699 组匿名真机 A/B，Open Track 的 DCR 任务难度校准排名与 Fine-tune Track 的 100 示范 / 25 次试验补充评价；公开 Client、Policy Server 与 26,472 条真机评测轨迹。"
+authors:
+  - "Tan Sang Nguyen"
+  - "Yi Ru Wang"
+  - "Shailesh Shailesh"
+  - "Gang Yang"
+  - "Jiamo Hu"
+  - "Jianuo Jiang"
+  - "Haoquan Fang"
+  - "Zhongzheng Ren"
+  - "Zhongyi Luo"
+  - "Ian Chong"
+  - "Aaron Tung"
+  - "Santiago Pravisani"
+  - "Minghui Lin"
+  - "Yao Mo"
+  - "Ishneet Singh"
+  - "Benjamin Tee"
+  - "Harold Soh"
+  - "Siddhartha Srinivasa"
+  - "Dieter Fox"
+  - "David Hsu"
+  - "Haoming Song"
+  - "Maxime Ellerbach"
+  - "Thomas Wolf"
+  - "Pepijn Kooijmans"
+  - "Ruijie He"
+  - "Michael Cho"
+  - "Jiafei Duan"
 ---
 
 # RoboColosseum：在真实环境中规模化评测物理智能
 
 **RoboColosseum**（*RoboColosseum: Evaluating Physical Intelligence at Scale In-The-Wild*，[论文 arXiv:2611.02497](https://arxiv.org/html/2611.02497)，[官网/榜单](https://robocolosseum.ai/)，[开源仓库索引](https://github.com/RoboColosseum/RoboColosseum)）是一个由多地机器人站点执行、统一协议和统计汇总的**真实机器人策略评测平台**。它不是“只在仿真里跑一次成功率”的 benchmark。本文依据论文 v1（2026-11-02）、官网、LeRobot 文档及 Client / Policy Server 一手源码整理。
+
+> 署名核对（2027-01-02）：[arXiv:2611.02497v1 作者元数据](https://arxiv.org/abs/2611.02497v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

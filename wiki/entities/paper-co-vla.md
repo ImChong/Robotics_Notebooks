@@ -3,7 +3,7 @@ type: entity
 project_id: co-vla-dual-arm-coordination
 tags: [paper, vla, bimanual, coordination, action-expert, manipulation]
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2606.20285"
 summary: "Co-VLA 在双臂 VLA 动作专家中引入共享协调变量与各臂残差，以结构监督学习协同，再在执行侧用 LAC 修正动作块；RoboTwin 2.0 的收益依任务难度而变。"
 original:
@@ -18,11 +18,25 @@ related:
   - ./paper-roboicl.md
   - ./paper-psr-vla.md
   - ../../roadmap/depth-contact-manipulation.md
+authors:
+  - "Yandong Wang"
+  - "Jiaqian Yu"
+  - "Xiongfeng Peng"
+  - "Lu Xu"
+  - "Yamin Mao"
+  - "Weiming Li"
+  - "Jaewook Yoo"
+  - "Dongwook Lee"
+  - "Daehyun Ji"
+  - "Mingbo Zhao"
+  - "Chao Zhang"
 ---
 
 # Co-VLA：面向双臂系统的协同感知结构化动作建模
 
 **Co-VLA: Coordination-Aware Structured Action Modeling for Dual-Arm Vision-Language-Action Systems**（[arXiv:2606.20285](https://arxiv.org/abs/2606.20285)）。
+
+> 署名核对（2027-01-02）：[arXiv:2606.20285v1 作者元数据](https://arxiv.org/abs/2606.20285v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

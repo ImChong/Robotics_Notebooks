@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-model, wam, memory, long-horizon]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2606.20562"
 code: "https://github.com/yangsizhe/MemoryWAM"
 summary: "MemoryWAM（arXiv:2606.20562）：混合持久记忆 WAM：滑窗近期帧 + 任务起点 anchor + gist token 压缩长历史；推理复杂度 O(N)→O(N/d)，长时序家务优于 VLA/WAM 基线。"
@@ -18,11 +18,26 @@ related:
   - ./lingbot-vla.md
   - ../overview/embodied-frontier-algorithms-technology-map.md
   - ./paper-compression-is-routing.md
+authors:
+  - "Sizhe Yang"
+  - "Juncheng Mu"
+  - "Tianming Wei"
+  - "Chenhao Lu"
+  - "Xiaofan Li"
+  - "Linning Xu"
+  - "Zhengrong Xue"
+  - "Zhecheng Yuan"
+  - "Dahua Lin"
+  - "Jiangmiao Pang"
+  - "Huazhe Xu"
+institutions: [cuhk, tsinghua, zju]
 ---
 
 # MemoryWAM（arXiv:2606.20562）
 
 **MemoryWAM**（*MemoryWAM: Efficient World Action Modeling with Persistent Memory*，[arXiv:2606.20562](https://arxiv.org/abs/2606.20562)，[项目页](https://yangsizhe.github.io/MemoryWAM/)，[代码](https://github.com/yangsizhe/MemoryWAM)）来自 [机器人研发工程师 · 前沿算法盘点](../../sources/blogs/wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2606.20562v1 作者元数据](https://arxiv.org/abs/2606.20562v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2606.20562v1) 中明确匹配的已注册机构：Chinese University of Hong Kong、Tsinghua University、Zhejiang University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

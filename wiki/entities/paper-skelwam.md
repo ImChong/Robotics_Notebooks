@@ -7,7 +7,7 @@ tags:
   - manipulation
   - zero-shot
 status: complete
-updated: 2026-09-21
+updated: 2027-01-02
 arxiv: "2609.21983"
 related:
   - ../overview/contact-rich-sim-10-papers-technology-map.md
@@ -21,11 +21,20 @@ sources:
   - ../../sources/sites/skelwam.md
   - ../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md
 summary: "SkelWAM（arXiv:2609.21983）：25-D skeleton state（中心线 + TCP + 夹爪）跨形态共享；LIBERO-Cross10 零样本 43.3%，相对最佳 baseline +36.2 pp。"
+authors:
+  - "Pengjun Niu"
+  - "Yujia Xie"
+  - "Rui Peng"
+  - "Hang Zhao"
+  - "Ke Liu"
+institutions: [pku, tsinghua]
 ---
 
 # SkelWAM（arXiv:2609.21983）
 
 **SkelWAM**（*SkelWAM: A Skeleton-Guided World-Action Model for Zero-Shot Cross-Embodiment Manipulation*，[arXiv:2609.21983](https://arxiv.org/abs/2609.21983)）来自 [具身智能小站 10 篇盘点](../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md)（策展档位：**扫读**）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.21983v1 作者元数据](https://arxiv.org/abs/2609.21983v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.21983v1) 中明确匹配的已注册机构：Peking University、Tsinghua University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

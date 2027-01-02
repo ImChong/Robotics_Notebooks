@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, robot-learning, benchmarking, evaluation, libero, calvin]
 status: complete
-updated: 2026-11-28
+updated: 2027-01-02
 project_id: manipulation-benchmark-audit
 arxiv: "2606.04233"
 project: https://ripl.github.io/manipulation_benchmark_audit/
@@ -20,11 +20,21 @@ sources:
   - ../../sources/papers/manipulation_benchmark_audit_arxiv_2606_04233.md
   - ../../sources/sites/manipulation-benchmark-audit.md
   - ../../sources/repos/manipulation-benchmark-audit-official.md
+authors:
+  - "Tianchong Jiang"
+  - "Xiangshan Tan"
+  - "Samuel Wheeler"
+  - "Luzhe Sun"
+  - "Tewodros W. Ayalew"
+  - "Matthew Walter"
+institutions: [uchicago]
 ---
 
 # What Are We Actually Benchmarking in Robot Manipulation?｜机器人操作基准到底测到了什么？
 
 论文：[arXiv:2606.04233](https://arxiv.org/abs/2606.04233)；[项目主页](https://ripl.github.io/manipulation_benchmark_audit/)；[官方开源与证据](https://github.com/ripl/ManipulationBenchmarkAudit)。本文是基准有效性审计，**不是** 新的高成功率操作策略。论文与证据范围见[原文归档](../../sources/papers/manipulation_benchmark_audit_arxiv_2606_04233.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2606.04233v1 作者元数据](https://arxiv.org/abs/2606.04233v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2606.04233v1) 中明确匹配的已注册机构：University of Chicago。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

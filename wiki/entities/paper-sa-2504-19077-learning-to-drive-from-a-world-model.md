@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-23
+updated: 2027-01-02
 arxiv: "2504.19077"
 venue: "CVPR 2025 Workshop (DDADS)"
 summary: "comma.ai 训练未来锚定世界模型，策略在自采闭环模拟轨迹上学习恢复行为。"
@@ -20,6 +20,16 @@ sources:
   - ../../sources/papers/sun_awesome_wm_2504_19077_learning-to-drive-from-a-world-model.md
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
+authors:
+  - "Mitchell Goff"
+  - "Greg Hogan"
+  - "George Hotz"
+  - "Armand du Parc Locmaria"
+  - "Kacper Raczy"
+  - "Harald Schäfer"
+  - "Adeeb Shihadeh"
+  - "Weixing Zhang"
+  - "Yassine Yousfi"
 ---
 
 # Learning to Drive from a World Model
@@ -27,6 +37,8 @@ sources:
 **Learning to Drive from a World Model** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 454/571** 篇，分组 **82 Autonomous Driving**。保留清单坐标，并升级为独立论文深读页。
 
 **一手资料：** [arXiv](https://arxiv.org/abs/2504.19077) · [全文](https://arxiv.org/html/2504.19077v1) · [CVPR Workshop PDF](https://openaccess.thecvf.com/content/CVPR2025W/DDADS/papers/Goff_Learning_to_Drive_from_a_World_Model_CVPRW_2025_paper.pdf) · [作者博客](https://blog.comma.ai/mlsim/) · [下游 openpilot](https://github.com/commaai/openpilot)
+
+> 署名核对（2027-01-02）：[arXiv:2504.19077v1 作者元数据](https://arxiv.org/abs/2504.19077v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

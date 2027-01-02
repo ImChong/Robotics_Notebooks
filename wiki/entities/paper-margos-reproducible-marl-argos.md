@@ -3,7 +3,7 @@ type: entity
 project_id: margos
 tags: [paper, marl, swarm-robotics, reproducibility, research-infrastructure, argos, rllib, open-source, southampton, lubeck, h-brs]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2610.13772"
 code: "https://github.com/tombackert/margos"
 summary: "MARGoS（arXiv:2610.13772，Lübeck/Southampton/Bonn-Rhein-Sieg）：把 ARGoS+RLlib 的 MARL 实验变成配置驱动平台，提供配置哈希、端到端种子传播、环境指纹与可导出实验包；同机 20/20 重跑一致，复现流程耗时 87.0 s→19.0 s，MIT 代码已开源；评估为单人自评、同硬件。"
@@ -18,11 +18,17 @@ related:
   - ./quad-swarm-rl.md
   - ./paper-humanoid-soccer-swarm-intelligence.md
   - ../methods/reinforcement-learning.md
+authors:
+  - "Tom Philipp Backert"
+  - "Mohammad D. Soorati"
+  - "Javad Ghofrani"
 ---
 
 # MARGoS：把群体强化学习的复现变成平台职责
 
 **MARGoS**（论文 *MARGoS: A Configuration-Driven Platform for Reproducible MARL Experiments in ARGoS*，[arXiv:2610.13772](https://arxiv.org/abs/2610.13772)，[代码](https://github.com/tombackert/margos)）由 **Lübeck 大学、Southampton 大学与 Bonn-Rhein-Sieg 应用科学大学** 提出，发表于 VARIABILITY 2026 项目展示赛道（LNCS 17104）。它不是新的 MARL 算法，而是围绕 ARGoS 群体机器人模拟器的**实验管理平台**：配置、种子、环境、日志与交接包由平台托管。
+
+> 署名核对（2027-01-02）：[arXiv:2610.13772v1 作者元数据](https://arxiv.org/abs/2610.13772v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

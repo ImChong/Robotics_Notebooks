@@ -3,7 +3,7 @@ type: entity
 project_id: coevodagger
 tags: [paper, robot-learning, pku, uc-berkeley]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2612.13474"
 original:
   - ../../sources/papers/coevodagger.md
@@ -13,9 +13,23 @@ related:
   - ../methods/dagger.md
   - ../methods/teacher-student-dagger-training.md
 summary: "§III 以可还原探索树试验多个局部修复。"
+authors:
+  - "Hangtian Hu"
+  - "Zhekai Wang"
+  - "Hongcheng Wang"
+  - "Yan Shen"
+  - "Shutian Zheng"
+  - "Jiafeng Xu"
+  - "Xiaoqi Li"
+  - "Nuowei Han"
+  - "Shui Jie"
+  - "Ruihai Wu"
+  - "Hao Dong"
 ---
 
 # 机器人操作的自改进智能体 DAgger 框架 / CoEvoDAgger: A Self-Improving Agentic DAgger Framework for Robot Manipulation
+
+> 署名核对（2027-01-02）：[arXiv:2612.13474v1 作者元数据](https://arxiv.org/abs/2612.13474v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

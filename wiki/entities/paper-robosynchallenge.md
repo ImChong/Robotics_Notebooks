@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-manipulation, synthetic-data, benchmark, challenge, vla, sim2real]
 status: complete
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2608.12416"
 code: https://github.com/EDEM-AI/RoboSynChallenge
 original:
@@ -23,11 +23,33 @@ sources:
   - ../../sources/repos/embodichain.md
   - ../../sources/blogs/wechat_embodied_station_world_model_exec_10_papers_2026-08-19.md
 summary: "RoboSynChallenge（arXiv:2608.12416）：合成 state-action 训练、仅真实世界评测的灵巧操作挑战赛；EmbodiChain 框架 + HF 21 套数据与多策略 checkpoint 已开源。"
+authors:
+  - "Runyi Zhao"
+  - "Ruixin Wu"
+  - "Chengkun Li"
+  - "Hongrui Zhang"
+  - "Ang Li"
+  - "Ruixing Jin"
+  - "Yueci Deng"
+  - "Yingying Guo"
+  - "Lihe Ding"
+  - "Shaocong Dong"
+  - "Tianfan Xue"
+  - "Yanjun Gao"
+  - "Yudong Luo"
+  - "Pascal Poupart"
+  - "Simo Wu"
+  - "Kui Jia"
+  - "Wei-shi Zheng"
+  - "Guiliang Liu"
+institutions: [shenzhen-loop-area, cuhk-sz, cuhk, hkust, vector-institute, waterloo, fudan, sysu]
 ---
 
 # RoboSynChallenge：合成数据能不能算数，真机说了算
 
 **RoboSynChallenge**（*Mastering Real-World Dexterity via Generalizing Synthesized Manipulation Skills*；[arXiv:2608.12416](https://arxiv.org/abs/2608.12416)，[项目页](https://robosyn-bench.net/)，[代码](https://github.com/EDEM-AI/RoboSynChallenge)，[HF](https://huggingface.co/RoboSynChallenge)）鼓励用 **大规模合成 state-action trials** 学通用策略，但 **最终评测只在未见过的真实操作环境**。
+
+> 署名核对（2027-01-02）：[arXiv:2608.12416v1 作者元数据](https://arxiv.org/abs/2608.12416v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2608.12416v1) 中明确匹配的已注册机构：Shenzhen Loop Area Institute、Chinese University of Hong Kong, Shenzhen、Chinese University of Hong Kong、Hong Kong University of Science and Technology、Vector Institute、University of Waterloo、Fudan University、Sun Yat-sen University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

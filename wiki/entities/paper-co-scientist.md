@@ -5,7 +5,7 @@ arxiv: "2502.18864"
 doi: "10.1038/s41586-026-10644-y"
 venue: Nature
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 tags: [paper, ai-auto-research, multi-agent, google, test-time-compute]
 summary: "用异步分工与候选锦标赛改进科研假设，区别内部排序、盲评与独立实验三类证据。"
 original: ../../sources/papers/co_scientist_nature_10644_y.md
@@ -16,9 +16,63 @@ related:
   - ../methods/embodied-agent-benchmarking.md
   - ../concepts/ai-auto-research.md
   - ./paper-robin-scientific-discovery.md
+authors:
+  - "Juraj Gottweis"
+  - "Wei-Hung Weng"
+  - "Alexander Daryin"
+  - "Tao Tu"
+  - "Petar Sirkovic"
+  - "Artiom Myaskovsky"
+  - "Grzegorz Glowaty"
+  - "Felix Weissenberger"
+  - "Alessio Orlandi"
+  - "Dan Popovici"
+  - "Anil Palepu"
+  - "Keran Rong"
+  - "Ryutaro Tanno"
+  - "Khaled Saab"
+  - "Fan Zhang"
+  - "Jacob Blum"
+  - "Andrew Carroll"
+  - "Kavita Kulkarni"
+  - "Nenad Tomasev"
+  - "Dina Zverinski"
+  - "Ivor Rendulic"
+  - "Elahe Vedadi"
+  - "Florian Hasler"
+  - "Luka Rimanic"
+  - "Marina Boia"
+  - "Ivan Budiselic"
+  - "Ben Feinstein"
+  - "Mathias Bellaiche"
+  - "Tom Sheffer"
+  - "Jan Freyberg"
+  - "Jeremy Ratcliff"
+  - "Ottavia Bertolli"
+  - "Katherine Chou"
+  - "Avinatan Hassidim"
+  - "Burak Gokturk"
+  - "Amin Vahdat"
+  - "Yuan Guan"
+  - "Vikram Dhillon"
+  - "Eeshit Dhaval Vaishnav"
+  - "Byron Lee"
+  - "Tiago R D Costa"
+  - "José R Penadés"
+  - "Gary Peltz"
+  - "Yossi Matias"
+  - "James Manyika"
+  - "Demis Hassabis"
+  - "Yunhan Xu"
+  - "Pushmeet Kohli"
+  - "Annalisa Pawlosky"
+  - "Alan Karthikesalingam"
+  - "Vivek Natarajan"
 ---
 
 # Co-Scientist：用多智能体提升科研假设质量 | Accelerating scientific discovery with Co-Scientist
+
+> 署名核对（2027-01-02）：[arXiv:2502.18864v2 作者元数据](https://arxiv.org/abs/2502.18864v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

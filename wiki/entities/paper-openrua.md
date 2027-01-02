@@ -3,7 +3,7 @@ type: entity
 project_id: openrua
 tags: [paper, robot-use-agent]
 status: complete
-updated: 2026-12-15
+updated: 2027-01-02
 summary: "不预先规定一套高层机器人 API，而让编码智能体用文档和原生 ROS 2 接口自己组合测量与动作。"
 arxiv: "2610.02459"
 code: https://github.com/terminalworld/OpenRUA
@@ -15,9 +15,20 @@ related:
   - ../concepts/robot-use-agent.md
   - ../methods/robot-agent-harness.md
   - ../methods/agent-skill-packaging.md
+authors:
+  - "Zhaoyang Chu"
+  - "Earl T. Barr"
+  - "Claire Le Goues"
+  - "Peter O'Hearn"
+  - "Mark Harman"
+  - "Federica Sarro"
+  - "He Ye"
+institutions: [cmu]
 ---
 
 # OpenRUA：把 ROS 2 工作区当作机器人外壳 | OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies
+
+> 署名核对（2027-01-02）：[arXiv:2610.02459v1 作者元数据](https://arxiv.org/abs/2610.02459v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2610.02459v1) 中明确匹配的已注册机构：Carnegie Mellon University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-models, jepa, physics-generalization, mujoco]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.10464"
 code: https://github.com/sg-jepa/sg-jepa
 related:
@@ -16,11 +16,20 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_11_papers_vlm_manipulation_2026-09-10.md
 summary: "重力条件化 latent rollout + SIGReg，测试零样本物理泛化；sg-jepa/sg-jepa 与 HF 权重已开源。"
 original: ../../sources/papers/inbound200-20261212-274-paper-semigroup-jepa.md
+authors:
+  - "Andy Zeyi Liu"
+  - "Haoran Sun"
+  - "Lucas Baker"
+  - "Randall Balestriero"
+  - "John Sous"
+institutions: [yale, brown]
 ---
 
 # Semigroup-JEPA（arXiv:2609.10464）
 
 **Semigroup-JEPA**（[Semigroup-JEPA: Latent Dynamics Consistency for Zero-Shot Physics Generalization](https://arxiv.org/abs/2609.10464)）来自 [具身智能小站 11 篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_vlm_manipulation_2026-09-10.md)。重力条件化 latent rollout + SIGReg，测试零样本物理泛化；sg-jepa/sg-jepa 与 HF 权重已开源。
+
+> 署名核对（2027-01-02）：[arXiv:2609.10464v1 作者元数据](https://arxiv.org/abs/2609.10464v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.10464v1) 中明确匹配的已注册机构：Yale University、Brown University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

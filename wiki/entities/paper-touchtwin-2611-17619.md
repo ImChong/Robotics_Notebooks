@@ -3,7 +3,7 @@ type: entity
 project_id: paper-touchtwin-2611-17619
 tags: [paper,tactile,real2sim,dexterous-manipulation]
 status: complete
-updated: 2026-11-17
+updated: 2027-01-02
 arxiv: "2611.17619"
 project: https://touchtwin.github.io/
 original:
@@ -15,9 +15,21 @@ related:
   - ./paper-agentic-teacher-2611-17394.md
   - ./paper-pear-robot-use-rl.md
 summary: "结合人类 RGB-D 视觉与 880 税素触觉手套记录，在 MuJoCo 中以真实接触力约束手—物体回放，生成可扩增的接触数据。"
+authors:
+  - "Huiwen Han"
+  - "Nuo Chen"
+  - "Ziyao Zeng"
+  - "Dayou Li"
+  - "Hao Wang"
+  - "Amir Hossein Rahmati"
+  - "Xiaoning Qian"
+  - "Bangya Liu"
+  - "Zhiwen Fan"
 ---
 
 # TouchTwin: Scaling Human Touch Data via Real-to-Sim-to-Real｜TouchTwin：触觉约束的 Real-to-Sim-to-Real 数据扩增
+
+> 署名核对（2027-01-02）：[arXiv:2611.17619v1 作者元数据](https://arxiv.org/abs/2611.17619v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

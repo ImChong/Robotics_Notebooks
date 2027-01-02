@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'in-hand-manipulation', 'reconstruction', 'active-perception']
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.08493"
 venue: "arXiv 2026"
 related:
@@ -17,11 +17,18 @@ sources:
   - ../../sources/papers/aurora_hand_reconstruction_arxiv_2609_08493.md
   - ../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
 summary: "AURORA（arXiv:2609.08493）：Ray-GPIS 不确定性驱动 next-best-view + 轴条件手内旋转；30s 预算 mean F@10=0.9671，优于开环基线。"
+authors:
+  - "Feiyu Zhao"
+  - "Yuetong Li"
+  - "Chenxi Xiao"
+institutions: [shanghaitech]
 ---
 
 # AURORA
 
 **AURORA**（*Active Uncertainty-Driven Re-Orientation for In-Hand Reconstruction*，[arXiv:2609.08493](https://arxiv.org/abs/2609.08493)，[项目/代码](https://aurorahand.github.io/)）— 详见 [具身智能小站 10 篇盘点（2026-09-09）](../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.08493v1 作者元数据](https://arxiv.org/abs/2609.08493v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.08493v1) 中明确匹配的已注册机构：ShanghaiTech University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

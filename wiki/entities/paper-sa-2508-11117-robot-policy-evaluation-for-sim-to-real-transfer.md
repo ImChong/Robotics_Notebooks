@@ -4,7 +4,7 @@ tags: [paper, curated-index, awesome-real2sim2real, sun254667-r2s2r]
 status: complete
 original:
   - ../../sources/papers/sun_awesome_r2s2r_2508_11117_robot-policy-evaluation-for-sim-to-real.md
-updated: 2026-11-21
+updated: 2027-01-02
 arxiv: "2508.11117"
 venue: "arXiv 2025"
 summary: "A benchmarking perspective on robot policy evaluation for sim-to-real transfer"
@@ -19,11 +19,21 @@ sources:
   - ../../sources/papers/sun_awesome_r2s2r_2508_11117_robot-policy-evaluation-for-sim-to-real.md
   - ../../sources/papers/sun_awesome_r2s2r_catalog.md
   - ../../sources/repos/awesome-real2sim2real.md
+authors:
+  - "Xuning Yang"
+  - "Clemens Eppner"
+  - "Jonathan Tremblay"
+  - "Dieter Fox"
+  - "Stan Birchfield"
+  - "Fabio Ramos"
+institutions: [nvidia]
 ---
 
 # Robot Policy Evaluation for Sim-to-Real Transfer
 
 **Robot Policy Evaluation for Sim-to-Real Transfer: A Benchmarking Perspective** 收录于 [Awesome-Real2Sim2Real](https://github.com/sun254667/Awesome-Real2Sim2Real) **第 059/063** 篇，分组 **Benchmarks Simulators & Datasets**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2508.11117v1 作者元数据](https://arxiv.org/abs/2508.11117v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2508.11117v1) 中明确匹配的已注册机构：NVIDIA。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

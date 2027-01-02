@@ -7,15 +7,26 @@ code_scope: pcdet/models/detectors/pv_rcnn.py
 project_distinction: "PV-RCNN 是独立论文提出的 3D 目标检测算法；这里复用 OpenPCDet 工具箱的 PVRCNN 实现，不是第二个 OpenPCDet 项目。"
 tags: [3d-vision, point-cloud, depth-estimation, autonomous-perception]
 status: complete
-updated: 2026-11-08
+updated: 2027-01-02
 sources:
   - ../../sources/papers/vision3d_pv_rcnn_primary_paper_20261108.md
 original:
   - ../../sources/papers/vision3d_pv_rcnn_primary_paper_20261108.md
 summary: "PV-RCNN 将稀疏体素 CNN、Voxel Set Abstraction（VSA）关键点聚合和 RoI-grid pooling 结合成高质量二阶段点云3D检测。"
+authors:
+  - "Shaoshuai Shi"
+  - "Chaoxu Guo"
+  - "Li Jiang"
+  - "Zhe Wang"
+  - "Jianping Shi"
+  - "Xiaogang Wang"
+  - "Hongsheng Li"
+institutions: [cuhk, casia]
 ---
 
 # PV-RCNN / Point-Voxel Feature Set Abstraction for 3D Object Detection
+
+> 署名核对（2027-01-02）：[arXiv:1912.13192v2 作者元数据](https://arxiv.org/abs/1912.13192v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/1912.13192v2) 中明确匹配的已注册机构：Chinese University of Hong Kong、CASIA。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

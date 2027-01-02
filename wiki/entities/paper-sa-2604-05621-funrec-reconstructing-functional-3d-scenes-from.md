@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2604.05621"
 venue: "CVPR 2026"
 summary: "Reconstructs functional 3D digital twins of indoor scenes directly from egocentric RGB-D interaction videos, discovering articulated parts and estimating kinematic parameters"
@@ -21,11 +21,26 @@ sources:
   - ../../sources/sites/sa-2604-05621-funrec-reconstructing-functional-3d-scenes-from-project.md
 original:
   - ../../sources/papers/sa-2604-05621-funrec-reconstructing-functional-3d-scenes-from_arxiv_2604_05621.md
+authors:
+  - "Alexandros Delitzas"
+  - "Chenyangguang Zhang"
+  - "Alexey Gavryushin"
+  - "Tommaso Di Mario"
+  - "Boyang Sun"
+  - "Rishabh Dabral"
+  - "Leonidas Guibas"
+  - "Christian Theobalt"
+  - "Marc Pollefeys"
+  - "Francis Engelmann"
+  - "Daniel Barath"
+institutions: [stanford, eth, max-planck, microsoft]
 ---
 
 # FunRec
 
 **FunRec: Reconstructing Functional 3D Scenes from Egocentric Interaction Videos** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 211/249** 篇，分组 **Human Pose & Mesh Recovery**。
+
+> 署名核对（2027-01-02）：[arXiv:2604.05621v3 作者元数据](https://arxiv.org/abs/2604.05621v3)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2604.05621v3) 中明确匹配的已注册机构：Stanford University、ETH Zurich、Max Planck、Microsoft。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bimanual, vla, action-tokenization, robot-manipulation]
 status: complete
-updated: 2026-11-20
+updated: 2027-01-02
 project_id: bicat
 arxiv: "2611.23499"
 project: https://magiclab-nus.github.io/BiCAT/
@@ -22,9 +22,16 @@ related:
   - ../tasks/manipulation.md
   - ../methods/action-chunking.md
   - ../methods/vla.md
+authors:
+  - "Xuanwei Liu"
+  - "Guipu Cao"
+  - "Zhongyi Luo"
+  - "Jiafei Duan"
 ---
 
 # BiCAT：双臂协调动作分词（BiCAT: Bimanual Coordination Action Tokenization）
+
+> 署名核对（2027-01-02）：[arXiv:2611.23499v1 作者元数据](https://arxiv.org/abs/2611.23499v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

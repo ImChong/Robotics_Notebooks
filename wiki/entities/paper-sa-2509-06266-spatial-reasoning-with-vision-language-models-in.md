@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2509.06266"
 venue: "ICLR 2026"
 summary: "Proposes the Ego3D-Bench spatial reasoning benchmark (8,600+ QA pairs), and the Ego3D-VLM post-training framework"
@@ -22,11 +22,22 @@ sources:
   - ../../sources/sites/sa-2509-06266-spatial-reasoning-with-vision-language-models-in-project.md
 original:
   - ../../sources/papers/sa-2509-06266-spatial-reasoning-with-vision-language-models-in_arxiv_2509_06266.md
+authors:
+  - "Mohsen Gholami"
+  - "Ahmad Rezaei"
+  - "Zhou Weimin"
+  - "Sitong Mao"
+  - "Shunbo Zhou"
+  - "Yong Zhang"
+  - "Mohammad Akbari"
+institutions: [huawei]
 ---
 
 # Spatial Reasoning with Vision-Language Models in Ego-Centric Multi-View Scenes
 
 **Spatial Reasoning with Vision-Language Models in Ego-Centric Multi-View Scenes** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 193/249** 篇，分组 **Advanced Reasoning & Cutting-edge Advances**。
+
+> 署名核对（2027-01-02）：[arXiv:2509.06266v2 作者元数据](https://arxiv.org/abs/2509.06266v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2509.06266v2) 中明确匹配的已注册机构：Huawei。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

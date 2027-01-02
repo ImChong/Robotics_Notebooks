@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, gaussian-splatting, representation-learning, manipulation, imitation-learning]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.19463"
 code: "https://github.com/lyuxinghe/ParticleSplat"
 summary: "ParticleSplat（arXiv:2609.19463）：DLP 粒子扩展到 3D Gaussian Splatting；无掩码自监督对象分解；RLBench 73% / MimicGen 56.1% 策略 SR。"
@@ -17,11 +17,21 @@ related:
   - ./paper-strucphysvideo.md
   - ../methods/vla.md
   - ../overview/contact-wm-10-papers-technology-map.md
+authors:
+  - "Lyuxing He"
+  - "Daniel Guo"
+  - "Elizabeth Terveen"
+  - "Deepak Pathak"
+  - "David Held"
+  - "Tal Daniel"
+institutions: [cmu]
 ---
 
 # ParticleSplat（arXiv:2609.19463）
 
 **ParticleSplat**（*Self-supervised Object-centric Latent Particle Splatting*，[arXiv:2609.19463](https://arxiv.org/abs/2609.19463)，[项目页](https://lyuxinghe.github.io/ParticleSplat-website/)，[代码](https://github.com/lyuxinghe/ParticleSplat)）来自 [具身智能小站 10 篇盘点](../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md)（策展档位：**扫读**）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.19463v2 作者元数据](https://arxiv.org/abs/2609.19463v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.19463v2) 中明确匹配的已注册机构：Carnegie Mellon University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

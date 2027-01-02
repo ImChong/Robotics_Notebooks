@@ -3,7 +3,7 @@ type: entity
 project_id: ropedia-w0
 tags: [paper, world-model, loco-manipulation, cross-embodiment]
 status: complete
-updated: 2026-11-13
+updated: 2027-01-02
 arxiv: "2610.26855"
 project: "https://ropedia.github.io/ropedia-w0/"
 code: "https://github.com/Ropedia/ropedia-w0"
@@ -22,9 +22,27 @@ sources:
   - ../../sources/repos/ropedia-w0.md
   - ../../sources/blogs/wechat_embodied_station_50_papers_scenerig_photo_to_sim_2026-10-31.md
 summary: "Ropedia W0 用共享相机位姿与投影骨架表示连接人类和多种机器人运动-操作数据，论文报告以 13,000 小时人类与机器人数据训练跨本体世界基础模型。"
+authors:
+  - "Tianqi Liu"
+  - "Hanfei Zhao"
+  - "Qifeng Liang"
+  - "Hui En Pang"
+  - "Jiarui Xu"
+  - "Sayang Mu"
+  - "Penghao Qiu"
+  - "YingSheng Zhang"
+  - "Jun Wang"
+  - "Ziang Cao"
+  - "Mingze Sun"
+  - "Yukang Cao"
+  - "Fangzhou Hong"
+  - "Zhaoxi Chen"
+  - "Ziwei Liu"
 ---
 
 # Ropedia W0：跨本体运动-操作世界模型
+
+> 署名核对（2027-01-02）：[arXiv:2610.26855v1 作者元数据](https://arxiv.org/abs/2610.26855v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

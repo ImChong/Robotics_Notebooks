@@ -7,7 +7,7 @@ tags:
   - edge-deployment
   - iros-2026
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2601.20262"
 code: https://icsl-jeon.github.io/shallow-pi/
 related:
@@ -22,11 +22,17 @@ sources:
   - ../../sources/blogs/wechat_ai_tech_review_iros_2026_six_trends_2026-09-25.md
 summary: "Shallow-π（arXiv:2601.20262，IROS 2026 最佳论文候选）：flow-based VLA 层蒸馏 18→6；>2× 推理加速、SR 绝对降幅 <1%；Jetson Orin/Thor 真机；代码待发布。"
 original: ../../sources/papers/shallow_pi_arxiv_2601_20262.md
+authors:
+  - "Boseong Jeon"
+  - "Yunho Choi"
+  - "Taehan Kim"
 ---
 
 # Shallow-π：Flow-based VLA 的层蒸馏
 
 **Shallow-π**（*Knowledge Distillation for Flow-based VLAs*，[arXiv:2601.20262](https://arxiv.org/abs/2601.20262)，[项目页](https://icsl-jeon.github.io/shallow-pi/)）由 **42dot、首尔大学、Samsung Research** 提出（**IROS 2026** Best Paper / Best Student Paper 候选）：对 **π 类 flow-based VLA** 的 **VLM 骨干与 flow 动作头** 同时做知识蒸馏，将 transformer 深度 **18 → 6 层**，在标准操作基准上 **>2× 推理加速** 且成功率 **绝对降幅 <1%**。
+
+> 署名核对（2027-01-02）：[arXiv:2601.20262v1 作者元数据](https://arxiv.org/abs/2601.20262v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -6,7 +6,7 @@ project: https://ambihtmlbench.tech/
 code: https://github.com/theseus-labs-rsi/AmbiHTMLBench
 tags: [benchmark, document-understanding, image-to-code, evaluation]
 status: complete
-updated: 2026-11-09
+updated: 2027-01-02
 summary: "评价从页面截图重建可执行 HTML 时文字、表格、公式、空间布局和主观观感的差异。"
 related:
   - ../concepts/ai-agent-evaluation.md
@@ -19,9 +19,24 @@ sources:
   - ../../sources/repos/ambihtmlbench.md
 original:
   - ../../sources/papers/ambihtmlbench_arxiv_2611_06449.md
+authors:
+  - "Boyu Niu"
+  - "Yingjie Xiong"
+  - "Shurui Li"
+  - "Linhan Pang"
+  - "Yuntong Zhang"
+  - "Han Wang"
+  - "Hao Wu"
+  - "Kai Zuo"
+  - "Xu Tang"
+  - "Xuanhe Zhou"
+  - "Fan Wu"
+institutions: [sjtu, huggingface]
 ---
 
 # AmbiHTMLBench: A Benchmark for HTML-based Visually Rich Document parsing｜图像到可执行 HTML 的结构与视觉保真评测
+
+> 署名核对（2027-01-02）：[arXiv:2611.06449v1 作者元数据](https://arxiv.org/abs/2611.06449v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2611.06449v1) 中明确匹配的已注册机构：Shanghai Jiao Tong University、Hugging Face。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

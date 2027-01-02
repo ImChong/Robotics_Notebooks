@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, world-models, generative-world-models, autonomous-driving, multi-camera, video-diffusion, closed-loop, vla]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.21712"
 related:
   - ../methods/generative-world-models.md
@@ -20,11 +20,37 @@ sources:
   - ../../sources/sites/zyt-world-zyt-aim-github-io.md
 summary: "ZYT-World（ZYT AI Team，arXiv:2609.21712）：量产 7 摄鱼眼+针孔原生分辨率的一步因果驾驶 WM，4 FPS/双 GPU 闭环仿真；TF/CD/DMD/RigCritic 蒸馏 + TinyVAE + 隐式 memory；截至入库日项目页未开源代码。"
 original: ../../sources/papers/health-rank500-402-zyt-world.md
+authors:
+  - "Boni Hu"
+  - "Xiong Wei"
+  - "Haoming Huang"
+  - "Yong Huang"
+  - "Chenbo Wang"
+  - "Yi Yang"
+  - "Jiancheng Wang"
+  - "Ruicheng Zhu"
+  - "Zhimin Yang"
+  - "Guanglai Liu"
+  - "Qiaowan Jin"
+  - "Dongzhuo Wang"
+  - "Haiwei Kuang"
+  - "Jiajun Fan"
+  - "Yue Wu"
+  - "Jiaxin Wei"
+  - "Hao Sun"
+  - "Feihong Yan"
+  - "Yuyao Zhou"
+  - "Wei Bi"
+  - "Kaixuan Wang"
+  - "Zichao Guo"
+  - "Xiaozhi Chen"
 ---
 
 # ZYT-World：闭环智驾实时可控世界模型
 
 **ZYT-World**（*ZYT-World: A Real-Time Controllable World Model for Closed-Loop Autonomous-Driving Simulation*，arXiv:[2609.21712](https://arxiv.org/abs/2609.21712)，[项目页](https://zyt-aim.github.io/ZYT-World/)，[PDF](https://arxiv.org/pdf/2609.21712)）由 **ZYT AI Team** 提出：面向 **端到端 / VLA 驾驶策略** 的 **闭环可复现仿真**，在 **不 homogenize 投影与分辨率** 的前提下原生生成 **4 鱼眼（FoV>180°）+ 3 针孔** 共 **7 路 ~720p** 视频，并以 **每 latent 一步** 的因果流式推理达到 **双 GPU 4 FPS 全 rig** 量级。
+
+> 署名核对（2027-01-02）：[arXiv:2609.21712v2 作者元数据](https://arxiv.org/abs/2609.21712v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

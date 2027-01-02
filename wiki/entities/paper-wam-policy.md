@@ -3,7 +3,7 @@ type: entity
 project_id: wam-policy-2611-24011
 tags: [paper, quadruped, loco-manipulation, wam, self-distillation, sim2real]
 status: complete
-updated: 2026-11-23
+updated: 2027-01-02
 arxiv: "2611.24011"
 venue: "arXiv preprint (2026-11)"
 project: https://aigeeksgroup.github.io/WAM-Policy/
@@ -22,9 +22,18 @@ related:
   - ../../roadmap/depth-loco-manipulation.md
   - ../../roadmap/depth-wam.md
 summary: "WAM-Policy 将机械臂世界动作模型适配四足前腿操作，OPSD 加速约 14 倍、M-OPD 融合 RL 专家；10 项 QLM-Bench 仿真成功率 85%，真机另计。"
+authors:
+  - "Junlin Long"
+  - "Xu Deng"
+  - "Yiran Wang"
+  - "Yue Yang"
+  - "Yang Zhao"
+  - "Zeyu Zhang"
 ---
 
 # WAM-Policy：四足前腿操作的世界动作模型迁移与蒸馏 / World Action Models with On-Policy Distillation for Quadrupedal Loco-Manipulation
+
+> 署名核对（2027-01-02）：[arXiv:2611.24011v1 作者元数据](https://arxiv.org/abs/2611.24011v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

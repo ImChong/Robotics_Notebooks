@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "2210.02697"
 venue: "ICRA 2023"
 summary: "RCL Awesome WAM 清单收录（Datasets）；细节以原文 PDF / 项目页为准。"
@@ -22,11 +22,22 @@ sources:
   - ../../sources/sites/rcl-2210-02697-dexgraspnet-a-large-scale-robotic-dexterous-gras-project.md
 original:
   - ../../sources/papers/rcl-2210-02697-dexgraspnet-a-large-scale-robotic-dexterous-gras_arxiv_2210_02697.md
+authors:
+  - "Ruicheng Wang"
+  - "Jialiang Zhang"
+  - "Jiayi Chen"
+  - "Yinzhen Xu"
+  - "Puhao Li"
+  - "Tengyu Liu"
+  - "He Wang"
+institutions: [pku, tsinghua]
 ---
 
 # DexGraspNet
 
 **DexGraspNet: A Large-Scale Robotic Dexterous Grasp Dataset for General Objects Based on Simulation** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 104/564** 篇，分组 **Datasets**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2210.02697v2 作者元数据](https://arxiv.org/abs/2210.02697v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2210.02697v2) 中明确匹配的已注册机构：Peking University、Tsinghua University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

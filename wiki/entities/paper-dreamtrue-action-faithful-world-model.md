@@ -3,7 +3,7 @@ type: entity
 project_id: dreamtrue-action-faithful-robot-world-model
 tags: [paper, world-model, video-prediction, counterfactual-learning, reward-model, manipulation]
 status: complete
-updated: 2026-11-13
+updated: 2027-01-02
 arxiv: "2610.12468"
 project: https://brave-eai.github.io/DreamTrue/
 code: https://github.com/brave-eai/DreamTrue
@@ -20,9 +20,21 @@ sources:
   - ../../sources/sites/dreamtrue-project-page.md
   - ../../sources/repos/brave-eai-dreamtrue.md
 summary: "DreamTrue 以离线几何校准对齐图像空间动作条件，通过反事实后训练扩大交互覆盖，并用具身视频奖励模型进行 RL 后训练；代码与部分数据已开，完整数据待发布。"
+authors:
+  - "Junyan Li"
+  - "Ruizhi Li"
+  - "Yu Liu"
+  - "Xiangshuo Liu"
+  - "Mingchao Sun"
+  - "Hongyu Pan"
+  - "Mu Xu"
+  - "Lue Fan"
+  - "Zhaoxiang Zhang"
 ---
 
 # DreamTrue：动作保真的机器人世界模型
+
+> 署名核对（2027-01-02）：[arXiv:2610.12468v2 作者元数据](https://arxiv.org/abs/2610.12468v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

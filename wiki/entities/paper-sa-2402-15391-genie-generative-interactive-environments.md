@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2402.15391"
 venue: "arXiv 2024"
 summary: "Google DeepMind's generative interactive environments."
@@ -19,11 +19,40 @@ sources:
   - ../../sources/repos/awesome-world-models.md
 original:
   - ../../sources/papers/sun_awesome_wm_2402_15391_genie-generative-interactive-environment.md
+authors:
+  - "Jake Bruce"
+  - "Michael Dennis"
+  - "Ashley Edwards"
+  - "Jack Parker-Holder"
+  - "Yuge Shi"
+  - "Edward Hughes"
+  - "Matthew Lai"
+  - "Aditi Mavalankar"
+  - "Richie Steigerwald"
+  - "Chris Apps"
+  - "Yusuf Aytar"
+  - "Sarah Bechtle"
+  - "Feryal Behbahani"
+  - "Stephanie Chan"
+  - "Nicolas Heess"
+  - "Lucy Gonzalez"
+  - "Simon Osindero"
+  - "Sherjil Ozair"
+  - "Scott Reed"
+  - "Jingwei Zhang"
+  - "Konrad Zolna"
+  - "Jeff Clune"
+  - "Nando de Freitas"
+  - "Satinder Singh"
+  - "Tim Rocktäschel"
+institutions: [google-deepmind, ubc]
 ---
 
 # Genie
 
 **Genie: Generative Interactive Environments** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 148/571** 篇，分组 **47 General Foundation World Models**。下文补充作者原文的机制、实验和复现边界。
+
+> 署名核对（2027-01-02）：[arXiv:2402.15391v1 作者元数据](https://arxiv.org/abs/2402.15391v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2402.15391v1) 中明确匹配的已注册机构：Google DeepMind、University of British Columbia。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

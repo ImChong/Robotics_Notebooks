@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-manipulation, music, imitation-learning]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.10844"
 code: https://github.com/yanhuhuhahei/Preference-ranking-statistics
 related:
@@ -17,11 +17,25 @@ sources:
   - ../../sources/papers/expressive-robotic-pianist_arxiv_2609_10844.md
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
 summary: "图结构模仿约束手指运动 + 声学模型对齐击键力度；UR5 + 灵巧手多曲风评测。"
+authors:
+  - "Yanhong Liang"
+  - "Xianwei Liu"
+  - "Chaojie Fu"
+  - "Shaowen Cheng"
+  - "Yanyan Yuan"
+  - "Chengwei Zhuo"
+  - "Xi Chen"
+  - "Yongbin Jin"
+  - "Wei Yang"
+  - "Hongtao Wang"
+institutions: [zju]
 ---
 
 # Expressive Robotic Pianist（arXiv:2609.10844）
 
 **Expressive Robotic Pianist**（[Expressive Robotic Pianist: Mastering Complex Piano Repertoire with Graph-Mimic and Musical Dynamics](https://arxiv.org/abs/2609.10844)）来自 [具身智能小站 14 篇盘点](../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md)。图结构模仿约束手指运动 + 声学模型对齐击键力度；UR5 + 灵巧手多曲风评测。
+
+> 署名核对（2027-01-02）：[arXiv:2609.10844v1 作者元数据](https://arxiv.org/abs/2609.10844v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.10844v1) 中明确匹配的已注册机构：Zhejiang University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

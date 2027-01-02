@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, 3d-generation, gaussian-splatting, tum]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 project_id: gaussiangpt
 arxiv: "2603.26661"
 venue: "ECCV 2026 Oral"
@@ -18,11 +18,18 @@ sources:
   - ../../sources/papers/gaussiangpt_arxiv_2603_26661.md
   - ../../sources/sites/gaussiangpt-project.md
   - ../../sources/repos/nicolasvonluetzow-gaussiangpt.md
+authors:
+  - "Nicolas von Lützow"
+  - "Barbara Rössle"
+  - "Katharina Schmid"
+  - "Matthias Nießner"
 ---
 
 # GaussianGPT：Towards Autoregressive 3D Gaussian Scene Generation
 
 **GaussianGPT**（[arXiv:2603.26661](https://arxiv.org/abs/2603.26661)，[项目页](https://nicolasvonluetzow.github.io/GaussianGPT/)，[代码](https://github.com/nicolasvonluetzow/GaussianGPT)）由 **慕尼黑工业大学（TU Munich）** 提出（ECCV 2026 Oral）。
+
+> 署名核对（2027-01-02）：[arXiv:2603.26661v2 作者元数据](https://arxiv.org/abs/2603.26661v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

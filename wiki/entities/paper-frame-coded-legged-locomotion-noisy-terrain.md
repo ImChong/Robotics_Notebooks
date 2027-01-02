@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, theory, locomotion, contact, uiuc]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.10273"
 related:
   - ../tasks/locomotion.md
@@ -13,11 +13,15 @@ original:
 sources:
   - ../../sources/papers/frame_coded_legged_locomotion_arxiv_2609_10273.md
 summary: "Frame-Coded Legged Locomotion（arXiv:2609.10273）：multi-foot contact as finite frame code with erasures; recoverability/noise amplification/stiffness limits; theory only ；截至入库日未见官方代码。"
+authors:
+  - "Lav R. Varshney"
 ---
 
 # Frame-Coded Legged Locomotion（arXiv:2609.10273）
 
 **Frame-Coded Legged Locomotion**（*Frame-Coded Legged Locomotion over Noisy Terrain*，[arXiv:2609.10273](https://arxiv.org/abs/2609.10273)）由 **伊利诺伊大学厄巴纳-香槟分校（UIUC）** 提出（公众号周更 ingest 见 [策展索引](../../sources/blogs/wechat_shenlan_weekly_humanoid_quadruped_2026-09-14.md)）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.10273v1 作者元数据](https://arxiv.org/abs/2609.10273v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

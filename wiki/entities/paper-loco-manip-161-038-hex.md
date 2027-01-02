@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, loco-manipulation, loco-manip-161-survey, humanoid]
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 venue: curated
 summary: "HEX 将视觉语言目标和历史观测对齐到跨本体表征，结合形态感知统一本体预测与流匹配动作专家，预测人形机器人的全身动作。"
 related:
@@ -22,11 +22,32 @@ arxiv: "2604.07993"
 project_id: hex-humanoid-aligned-experts
 original:
   - ../../sources/papers/loco-manip-161-038-hex_arxiv_2604_07993.md
+authors:
+  - "Shuanghao Bai"
+  - "Meng Li"
+  - "Xinyuan Lv"
+  - "Jiawei Wang"
+  - "Xinhua Wang"
+  - "Fei Liao"
+  - "Chengkai Hou"
+  - "Langzhe Gu"
+  - "Bowei Zhang"
+  - "Wanqi Zhou"
+  - "Kun Wu"
+  - "Ziluo Ding"
+  - "Zhiyuan Xu"
+  - "Lei Sun"
+  - "Shanghang Zhang"
+  - "Zhengping Che"
+  - "Jian Tang"
+  - "Badong Chen"
 ---
 
 # HEX
 
 **HEX** 收录于 [具身智能研究室 · 人形 Loco-Manip 161 篇长文](https://mp.weixin.qq.com/s/pACh9EhsISiyPGdiiR0C3A) **第 038/161** 篇，归类为 **02 上半身中心控制与移动操作接口**。
+
+> 署名核对（2027-01-02）：[arXiv:2604.07993v3 作者元数据](https://arxiv.org/abs/2604.07993v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

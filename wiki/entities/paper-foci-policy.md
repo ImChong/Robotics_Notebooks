@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'manipulation', 'relational', 'object-centric']
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.08743"
 venue: "ICRA 2026 Beyond Teleoperation Workshop"
 related:
@@ -20,11 +20,18 @@ sources:
   - ../../sources/papers/foci_policy_arxiv_2609_08743.md
   - ../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
 summary: "FOCI Policy（arXiv:2609.08743）：从演示提取紧凑交互片段，用任务相关物体间相对 SE(3) 轨迹表示关系操作；RLBench + 真机 one-shot。"
+authors:
+  - "Ze Fu"
+  - "Pinhao Song"
+  - "Yutong Hu"
+  - "Renaud Detry"
 ---
 
 # FOCI Policy
 
 **FOCI Policy**（*Focus on Object-Centric Interactions for Relational Manipulation Policies*，[arXiv:2609.08743](https://arxiv.org/abs/2609.08743)，[项目/代码](https://fitz0401.github.io/foci-page/)）— 详见 [具身智能小站 10 篇盘点（2026-09-09）](../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.08743v1 作者元数据](https://arxiv.org/abs/2609.08743v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

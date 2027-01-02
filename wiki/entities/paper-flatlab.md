@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, benchmark, flat-objects, sim2real]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.14049"
 related:
   - ../tasks/manipulation.md
@@ -16,11 +16,25 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_9_papers_vla_predict_grasp_2026-08-24.md
 summary: "FlatLab（arXiv:2608.14049）：策略生成器+动作原语执行解耦平面物体操作；Isaac Sim 基准 100+ 刚/可变形平面物体；代码待发布。"
 original: ../../sources/papers/inbound-next200-098-paper-flatlab.md
+authors:
+  - "Xingyu Zhu"
+  - "Wenshuo Han"
+  - "Zhouyu Wang"
+  - "Yuran Wang"
+  - "Ruihai Wu"
+  - "Hao Dong"
+  - "Fan Tang"
+  - "Hechang Chen"
+  - "Hyung Jin Chang"
+  - "Yixing Gao"
+institutions: [jilin-university, pku]
 ---
 
 # FlatLab：平面物体操作的统一框架与仿真基准
 
 **FlatLab**（*A Unified Methodology Framework and Simulation-Based Benchmark for Robotic Manipulation of Flat Objects*；[arXiv:2608.14049](https://arxiv.org/abs/2608.14049)，[项目页](https://flatlab-web.github.io/)）提出 **策略生成器 + 动作执行模块** 解耦框架，并发布 **FlatLab** 仿真平台：100+ 刚性与可变形平面物体、自动多模态采集与统一评测协议。
+
+> 署名核对（2027-01-02）：[arXiv:2608.14049v1 作者元数据](https://arxiv.org/abs/2608.14049v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2608.14049v1) 中明确匹配的已注册机构：Jilin University、Peking University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

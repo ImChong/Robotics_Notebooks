@@ -8,7 +8,7 @@ tags:
 - survey-curated
 - embodied-wm-six-routes
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: '2608.04657'
 summary: MobileWAM surpasses prior state-of-the-art mobile manipulation policies on ManiSkill-HAB and fine-tunes to a real ARX Lift2 mobile manipulator across diverse tasks with strong generalization.
 related:
@@ -30,11 +30,32 @@ project_id: rcl-2608-04657-mobilewam-bridging-world-action-models-to-mobile
 venue: curated
 original:
   - ../../sources/papers/rcl_awesome_wam_2608_04657_mobilewam-bridging-world-action-models-t.md
+authors:
+  - "Zehua Fan"
+  - "Junjie He"
+  - "Wenxuan Song"
+  - "Xi Wang"
+  - "Wenqi Lyu"
+  - "Linge Zhao"
+  - "Fuhao Li"
+  - "Zihan You"
+  - "Yifei Yang"
+  - "Kaiming Xu"
+  - "Qi Jiang"
+  - "Yue Jiang"
+  - "Haoang Li"
+  - "Cheng Chi"
+  - "Feng Gao"
+  - "Bailin Li"
+  - "Yan Wang"
+institutions: [tsinghua, sjtu, hkust-gz, seu, fudan, li-auto, ruc]
 ---
 
 # MobileWAM
 
 **MobileWAM: Bridging World Action Models to Mobile Manipulation with Chain-of-Foresight** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 430/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2608.04657v2 作者元数据](https://arxiv.org/abs/2608.04657v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2608.04657v2) 中明确匹配的已注册机构：Tsinghua University、Shanghai Jiao Tong University、Hong Kong University of Science and Technology (Guangzhou)、Southeast University、Fudan University、Li Auto、Renmin University of China。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

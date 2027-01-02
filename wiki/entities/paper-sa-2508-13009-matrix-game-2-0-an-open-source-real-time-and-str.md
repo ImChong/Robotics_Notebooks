@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2508.13009"
 venue: "arXiv 2025"
 summary: "Generates interactive videos in real time via few‑step autoregressive diffusion, addressing the long inference time of existing models."
@@ -22,11 +22,33 @@ sources:
   - ../../sources/sites/sa-2508-13009-matrix-game-2-0-an-open-source-real-time-and-str-project.md
 original:
   - ../../sources/papers/sa-2508-13009-matrix-game-2-0-an-open-source-real-time-and-str_arxiv_2508_13009.md
+authors:
+  - "Xianglong He"
+  - "Chunli Peng"
+  - "Zexiang Liu"
+  - "Boyang Wang"
+  - "Yifan Zhang"
+  - "Qi Cui"
+  - "Fei Kang"
+  - "Biao Jiang"
+  - "Mengyin An"
+  - "Yangyang Ren"
+  - "Baixin Xu"
+  - "Hao-Xiang Guo"
+  - "Kaixiong Gong"
+  - "Size Wu"
+  - "Wei Li"
+  - "Xuchen Song"
+  - "Yang Liu"
+  - "Yangguang Li"
+  - "Yahui Zhou"
 ---
 
 # Matrix-Game 2.0
 
 **Matrix-Game 2.0: An Open-Source, Real-Time, and Streaming Interactive World Model** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 034/571** 篇，分组 **113 Interactive World Models & Game Engines**。
+
+> 署名核对（2027-01-02）：[arXiv:2508.13009v5 作者元数据](https://arxiv.org/abs/2508.13009v5)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid, locomotion, brachiation, reinforcement-learning]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.10283"
 code: https://github.com/TTBray/SwingBot
 related:
@@ -16,11 +16,24 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_11_papers_vlm_manipulation_2026-09-10.md
 summary: "人形全身荡杠：生物启发关键帧 + privileged transition；单次摆动成功率约 88–94%，连续八次 40–60%。"
 original: ../../sources/papers/inbound200-20261212-281-paper-swingbot.md
+authors:
+  - "Yujie Xiong"
+  - "Peng Zhai"
+  - "Taixian Hou"
+  - "Quancheng Qian"
+  - "Cunwang Liu"
+  - "Kangmai Hu"
+  - "Long Yang"
+  - "Zhiyan Dong"
+  - "Lihua Zhang"
+institutions: [fudan]
 ---
 
 # SwingBot（arXiv:2609.10283）
 
 **SwingBot**（[SwingBot: Learning Whole-Body Brachiation for Humanoid Robots](https://arxiv.org/abs/2609.10283)）来自 [具身智能小站 11 篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_vlm_manipulation_2026-09-10.md)。人形全身荡杠：生物启发关键帧 + privileged transition；单次摆动成功率约 88–94%，连续八次 40–60%。
+
+> 署名核对（2027-01-02）：[arXiv:2609.10283v3 作者元数据](https://arxiv.org/abs/2609.10283v3)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.10283v3) 中明确匹配的已注册机构：Fudan University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

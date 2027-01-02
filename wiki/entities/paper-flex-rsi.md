@@ -3,7 +3,7 @@ type: entity
 project_id: flex-rsi
 tags: [paper, benchmark, agent, recursive-self-improvement, embodied-ai]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.08946"
 code: "https://github.com/flex-rsi/rsi-bench"
 summary: "Flex-RSI（arXiv:2611.08946）：固定预算下评测前沿智能体改进任务解与自身 harness 的基准，24 个视觉/机器人等任务、18 个模型，验证集筛选解、隐藏测试集计分，模型权重不变。"
@@ -23,11 +23,36 @@ related:
   - ./robocasa.md
   - ./awesome-rsi.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+authors:
+  - "Jingdong Zhang"
+  - "Jionghao Wang"
+  - "Zhengming Yu"
+  - "Yancheng Cai"
+  - "Wei Chow"
+  - "Chris Choy"
+  - "Zhiyang Dou"
+  - "Hang Hua"
+  - "Jiachen Li"
+  - "Zhixuan Liu"
+  - "Chen Wang"
+  - "Songlin Wei"
+  - "Siyuan Yang"
+  - "Yu Yuan"
+  - "Xiaohang Zhan"
+  - "Yucheng Zhang"
+  - "Shuhong Zheng"
+  - "Xin Li"
+  - "Lingjie Liu"
+  - "Wojciech Matusik"
+  - "Zhengzhong Tu"
+  - "Wenping Wang"
 ---
 
 # Flex-RSI（arXiv:2611.08946）
 
 **Flex-RSI**（*Flex-RSI: Benchmarking Recursive Self-Improvement of Frontier Agents*，[arXiv:2611.08946](https://arxiv.org/abs/2611.08946)，2026-11-06 v1）由 Texas A&M、剑桥、新加坡国立、NVIDIA、MIT 等机构的社区团队提出（首页署名 Flex-RSI Team，组织者为 Jingdong Zhang、Jionghao Wang、Zhengming Yu，§7）。项目页 <https://flex-rsi.github.io>，代码 <https://github.com/flex-rsi/rsi-bench>。
+
+> 署名核对（2027-01-02）：[arXiv:2611.08946v1 作者元数据](https://arxiv.org/abs/2611.08946v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

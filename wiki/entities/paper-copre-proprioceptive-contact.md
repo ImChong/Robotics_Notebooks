@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, contact, proprioception, low-cost-arms]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.27381"
 related:
   - ../overview/embodied-research-12-papers-recover-wam-technology-map.md
@@ -13,11 +13,24 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md
 summary: "CoPRE（2609.27381）：学习无接触力矩响应 + 噪声加权残差，提升低成本臂本体轻微接触检测灵敏度。"
 original: ../../sources/papers/inbound-next200-089-paper-copre-proprioceptive-contact.md
+authors:
+  - "Yuxiao Zhu"
+  - "Jinzhou Li"
+  - "Yifei Dong"
+  - "Muhammad Suhail"
+  - "Chunyuan Yang"
+  - "Xinyuan Luo"
+  - "Haoyu Li"
+  - "Boyuan Chen"
+  - "Xianyi Cheng"
+institutions: [kth, cmu, duke]
 ---
 
 # CoPRE
 
 **CoPRE: Improving Sensitivity in Proprioceptive Contact Detection for Low-Cost Robot Arms**（[arXiv:2609.27381](https://arxiv.org/abs/2609.27381)，[项目页](https://copre-arm.github.io/)）收录自 [具身智能小站 12 篇盘点（恢复/WAM 专题）](../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.27381v1 作者元数据](https://arxiv.org/abs/2609.27381v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.27381v1) 中明确匹配的已注册机构：KTH Royal Institute of Technology、Carnegie Mellon University、Duke University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

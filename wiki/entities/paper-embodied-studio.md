@@ -7,7 +7,7 @@ project: https://ys-imtech.github.io/projects/EmbodiedStudio/
 code: https://github.com/YS-IMTech/EmbodiedStudio
 tags: [paper, robotics, agentic, simulation, evaluation, adobe, stanford]
 status: complete
-updated: 2026-12-23
+updated: 2027-01-02
 summary: "从任务规范生成可执行仿真、独立审查并版本化，RoboCha-40 评估 10 个原生 Robot-Use Agent 配置。"
 sources:
   - ../../sources/papers/embodied-studio-arxiv-2612-33569.md
@@ -18,11 +18,23 @@ related:
   - ../methods/embodied-agent-benchmarking.md
   - ../tasks/manipulation.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+authors:
+  - "Shuai Yang"
+  - "Tianyu Wang"
+  - "Jiuxiang Gu"
+  - "Shaoteng Liu"
+  - "Hanwen Jiang"
+  - "Haodong Li"
+  - "Xiangyan Liu"
+  - "Tong Wu"
+  - "Chongjian Ge"
 ---
 
 # Embodied Studio：智能体构建机器人任务并闭环测评
 
 [论文](https://arxiv.org/abs/2612.33569) · [项目主页](https://ys-imtech.github.io/projects/EmbodiedStudio/) · [GitHub（MIT）](https://github.com/YS-IMTech/EmbodiedStudio)
+
+> 署名核对（2027-01-02）：[arXiv:2612.33569v1 作者元数据](https://arxiv.org/abs/2612.33569v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

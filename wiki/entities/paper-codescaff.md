@@ -3,7 +3,7 @@ type: entity
 project_id: codescaff
 tags: [paper, reinforcement-learning, dagger, sim2real, bimanual, university-of-sydney]
 status: complete
-updated: 2026-12-11
+updated: 2027-01-02
 arxiv: "2612.16912"
 project: https://123qwedsa123.github.io/CodeScaff/
 code: https://github.com/123qwedsa123/CodeScaff
@@ -16,9 +16,17 @@ related:
   - ../methods/dagger.md
   - ../methods/behavior-cloning.md
   - ../methods/sim2real-transfer-workflow.md
+authors:
+  - "Jinhe Tang"
+  - "Yuhao Wei"
+  - "Ruixiao Dai"
+  - "Yanan Zhou"
+  - "Weiming Zhi"
 ---
 
 # CodeScaff：从智能体编程到零样本移动双臂视觉策略 | CodeScaff: From Agent-Written Programs to Zero-Shot Mobile Bimanual Visuomotor Policies
+
+> 署名核对（2027-01-02）：[arXiv:2612.16912v2 作者元数据](https://arxiv.org/abs/2612.16912v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'sim2real', 'manipulation', 'data-generation']
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.18293"
 related:
   - ../concepts/sim2real.md
@@ -17,11 +17,21 @@ sources:
   - ../../sources/sites/fpsa-r2s2r.md
   - ../../sources/blogs/wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md
 summary: "FPSA R2S2R（arXiv:2609.18293）：功能保持 mesh 变形 + 位姿/碰撞代理迁移；合成数据零样本真机 82% 名义成功率；代码待发布。"
+authors:
+  - "Tianyi Xiang"
+  - "Xupeng Xie"
+  - "Jiahang Cao"
+  - "Andrew F. Luo"
+  - "Haoang Li"
+  - "Jun Ma"
+institutions: [hkust-gz, hku]
 ---
 
 # FPSA R2S2R（arXiv:2609.18293）
 
 **FPSA R2S2R**（*Function-Preserving Data Generation for Zero-Shot Real-to-Sim-to-Real Manipulation*，[arXiv:2609.18293](https://arxiv.org/abs/2609.18293)，[项目页](https://fpsa-r2s2r.github.io/)）来自 [具身智能小站 9 篇盘点](../../sources/blogs/wechat_embodied_station_9_papers_perception_action_transfer_2026-09-17.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.18293v1 作者元数据](https://arxiv.org/abs/2609.18293v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.18293v1) 中明确匹配的已注册机构：Hong Kong University of Science and Technology (Guangzhou)、University of Hong Kong。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

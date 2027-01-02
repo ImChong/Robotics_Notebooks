@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2403.11000"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Observation / Sensor Fusion。 本页是清单索引，细节以原文为准。"
 related:
@@ -17,11 +17,25 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
 original: ../../sources/papers/lc_awesome_sim2real_2403_11000_quantifying-the-sim2real-gap-for-gps-and.md
+authors:
+  - "Ishaan Mahajan"
+  - "Huzaifa Unjhawala"
+  - "Harry Zhang"
+  - "Zhenhao Zhou"
+  - "Aaron Young"
+  - "Alexis Ruiz"
+  - "Stefan Caldararu"
+  - "Nevindu Batagoda"
+  - "Sriram Ashokkumar"
+  - "Dan Negrut"
+institutions: [uw-madison, mit]
 ---
 
 # Quantifying the sim2real gap for GPS and IMU sensors
 
 **Quantifying the sim2real gap for GPS and IMU sensors** 收录于 [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real) **第 062/139** 篇，分组 **Observation / Sensor Fusion**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2403.11000v1 作者元数据](https://arxiv.org/abs/2403.11000v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2403.11000v1) 中明确匹配的已注册机构：University of Wisconsin-Madison、Massachusetts Institute of Technology。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -6,7 +6,7 @@ tags:
   - manipulation
   - contact-rich
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.37582"
 project: https://ego-thumb.github.io/
 code: https://github.com/JayeFu/ego_thumb_firmware
@@ -25,11 +25,21 @@ sources:
   - ../../sources/sites/egothumb.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "EgoThumb（arXiv:2610.37582）：用掌心相机驱动额外机械拇指，把手与物体的视觉线索映射到关节位置。"
+authors:
+  - "Jianyu Hou"
+  - "Jiawei Fu"
+  - "Weikang Wan"
+  - "Minghui Jiang"
+  - "Jiajun Li"
+  - "Hao Su"
+institutions: [ucsd]
 ---
 
 # EgoThumb（arXiv:2610.37582）
 
 **EgoThumb**（*EgoThumb: A Vision-Driven Supernumerary Robotic Thumb for Autonomous Grasp and Holding Assistance*，[arXiv:2610.37582](https://arxiv.org/abs/2610.37582)，[项目页](https://ego-thumb.github.io/)，[代码](https://github.com/JayeFu/ego_thumb_firmware)）来自 [具身智能小站 2026-10-28 盘点](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)，属「灵巧与接触操作」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.37582v1 作者元数据](https://arxiv.org/abs/2610.37582v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2610.37582v1) 中明确匹配的已注册机构：University of California San Diego。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

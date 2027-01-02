@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, llm-agents, coding-agents, performance-modeling, google-deepmind, google, mit, stanford]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.05364"
 project_id: smart-design-docs
 related:
@@ -16,11 +16,23 @@ sources:
   - ../../sources/blogs/waytoagi_feishu_top_ai_papers_2026-09-07-09-13.md
   - ../../sources/papers/smart_design_docs_arxiv_2609_05364.md
 summary: "SMART（arXiv:2609.05364，Google/DeepMind/MIT/Stanford）：ML 性能建模库的主分支只放约 50 篇自然语言设计文档，编码子智能体按文档 DAG 重新生成全部实现；符号 Op IR + 快速分析/模调度两种模式，复现 DeepSeek-V3 TPU 服务建模，重建约 1.5–3 小时、约 100 美元。"
+authors:
+  - "Samuel Kushnir"
+  - "Kimia Noorbakhsh"
+  - "Kavya Sreedhar"
+  - "Liqun Cheng"
+  - "Ming Liu"
+  - "Parthasarathy Ranganathan"
+  - "Mohammad Alizadeh"
+  - "Fred Kjolstad"
+  - "Suvinay Subramanian"
 ---
 
 # SMART：设计文档即源码的 ML 性能建模工具
 
 **SMART**（论文 *Design Docs Are All You Need: An AI-native Machine-Learning Performance Tool*，[arXiv:2609.05364](https://arxiv.org/abs/2609.05364)）由 Google / Google DeepMind / MIT / Stanford 作者提出：把性能建模库的“真源”从代码换成自然语言设计文档图，实现每次由编码智能体重新生成。
+
+> 署名核对（2027-01-02）：[arXiv:2609.05364v1 作者元数据](https://arxiv.org/abs/2609.05364v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

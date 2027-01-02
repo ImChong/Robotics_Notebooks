@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2602.04851"
 summary: "PDF-HR 训练一个神经距离场：输入一个机器人姿态，输出它到\"已知合理姿态语料库\"的最短距离；这个连续可微的\"姿态可信度\"可以直接当作 RL 的奖励整形项、模仿学习的正则项，或作为运动重定向时的姿态打分器，几乎零成本接入到现有 humanoid 任务流水线。"
 original: ../../sources/papers/humanoid_pnb_pdf-hr.md
@@ -14,11 +14,25 @@ related:
   - ../overview/humanoid-paper-notebooks-index.md
   - ./paper-pfm-hr.md
   - ./paper-cmp.md
+authors:
+  - "Yi Gu"
+  - "Yukang Gao"
+  - "Yangchen Zhou"
+  - "Xingyu Chen"
+  - "Yixiao Feng"
+  - "Mingle Zhao"
+  - "Yunyang Mo"
+  - "Zhaorui Wang"
+  - "Lixin Xu"
+  - "Renjing Xu"
+institutions: [hkust-gz, umac]
 ---
 
 # PDF-HR
 
 **PDF-HR: Pose Distance Fields for Humanoid Robots** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：04_Loco-Manipulation_and_WBC）。本页为 **清单索引实体**，链向深读笔记与原始论文；详细机制待从笔记消化后补充。
+
+> 署名核对（2027-01-02）：[arXiv:2602.04851v2 作者元数据](https://arxiv.org/abs/2602.04851v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2602.04851v2) 中明确匹配的已注册机构：Hong Kong University of Science and Technology (Guangzhou)、University of Macau。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

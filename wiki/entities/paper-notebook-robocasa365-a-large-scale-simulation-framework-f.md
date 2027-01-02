@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, simulation, benchmark]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2603.04356"
 summary: "RoboCasa365 是一个面向通才机器人训练与评测的大规模仿真框架，在已有 RoboCasa 基础上大幅扩展资产、环境、任务与数据集。它包含 365 个日常任务、2500 个多样厨房场景、600+ 小时人类演示与额外 1600 小时合成演示，并提供系统化基准用于训练与评测通才机器人模型。框架支持多种形态的移动操作机器人——单臂移动平台、人形机器人、带臂四足——并面向多任务学习、机器人基础模型训练、终身学习等不同问题设定提供系统化评测。"
 original: ../../sources/papers/humanoid_pnb_robocasa365.md
@@ -11,11 +11,19 @@ sources:
 related:
   - ../overview/paper-notebook-category-11-simulation-benchmark.md
   - ../overview/humanoid-paper-notebooks-index.md
+authors:
+  - "Soroush Nasiriany"
+  - "Sepehr Nasiriany"
+  - "Abhiram Maddukuri"
+  - "Yuke Zhu"
+institutions: [ut-austin, nvidia]
 ---
 
 # RoboCasa365
 
 **RoboCasa365: A Large-Scale Simulation Framework for Training and Benchmarking Generalist Robots** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：11_Simulation_Benchmark），深读笔记已完成。本页是 **笔记摘要**：要点编译自深读笔记，细节以笔记原文与论文 PDF 为准。
+
+> 署名核对（2027-01-02）：[arXiv:2603.04356v1 作者元数据](https://arxiv.org/abs/2603.04356v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2603.04356v1) 中明确匹配的已注册机构：University of Texas at Austin、NVIDIA。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

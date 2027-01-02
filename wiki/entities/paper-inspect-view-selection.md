@@ -6,7 +6,7 @@ tags:
   - manipulation
   - vla
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.20615"
 code: https://github.com/Kratos-Wen/INSPECT
 related:
@@ -23,11 +23,25 @@ sources:
 summary: "INSPECT（arXiv:2609.20615）：从智能眼镜助手问答/证据确认蒸馏机器人选视角监督；PI-TwinSwap + claim-indexed supervision；测试时不看候选图像。"
 original:
   - ../../sources/papers/inspect_arxiv_2609_20615_fulltext_audit_20261212.md
+authors:
+  - "Di Wen"
+  - "Kailun Yang"
+  - "Wenhao Guo"
+  - "Yitian Shi"
+  - "Junwei Zheng"
+  - "Yufan Chen"
+  - "Ruiping Liu"
+  - "Jiale Wei"
+  - "Rania Rayyes"
+  - "Kunyu Peng"
+institutions: [kit, hunan]
 ---
 
 # INSPECT（arXiv:2609.20615）
 
 **INSPECT**（*Learning Robot View Selection from Assistant Use*，[arXiv:2609.20615](https://arxiv.org/abs/2609.20615)，[代码](https://github.com/Kratos-Wen/INSPECT)）来自 [具身智能小站 10 篇盘点](../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md)（策展档位：**跟进**）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.20615v1 作者元数据](https://arxiv.org/abs/2609.20615v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.20615v1) 中明确匹配的已注册机构：Karlsruhe Institute of Technology、Hunan University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

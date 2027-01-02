@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-real2sim2real, sun254667-r2s2r, awesome-sim2real]
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2507.21981"
 venue: "IROS 2025"
 summary: "The first unified, modular, open-source 3DGS-based simulation framework for Real2Sim2Real robot learning. Features a holistic Real2Sim pipeline that synthesizes hyper-realistic geometry and appearance of complex real-wor"
@@ -28,11 +28,34 @@ sources:
   - ../../sources/sites/sa-2507-21981-discoverse-efficient-robot-simulation-in-complex-project.md
 original:
   - ../../sources/papers/sa-2507-21981-discoverse-efficient-robot-simulation-in-complex_arxiv_2507_21981.md
+authors:
+  - "Yufei Jia"
+  - "Guangyu Wang"
+  - "Yuhang Dong"
+  - "Junzhe Wu"
+  - "Yupei Zeng"
+  - "Haonan Lin"
+  - "Zifan Wang"
+  - "Haizhou Ge"
+  - "Weibin Gu"
+  - "Kairui Ding"
+  - "Zike Yan"
+  - "Yunjie Cheng"
+  - "Yue Li"
+  - "Ziming Wang"
+  - "Chuxuan Li"
+  - "Wei Sui"
+  - "Lu Shi"
+  - "Guanzhong Tian"
+  - "Ruqi Huang"
+  - "Guyue Zhou"
 ---
 
 # DISCOVERSE
 
 **DISCOVERSE: Efficient Robot Simulation in Complex High-Fidelity Environments** 收录于 [Awesome-Real2Sim2Real](https://github.com/sun254667/Awesome-Real2Sim2Real) **第 035/063** 篇，分组 **41 Gaussian Splatting-based Frameworks**。
+
+> 署名核对（2027-01-02）：[arXiv:2507.21981v1 作者元数据](https://arxiv.org/abs/2507.21981v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

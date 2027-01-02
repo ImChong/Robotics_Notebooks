@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.35832"
 project: https://internrobotics.github.io/EBench-Astra-Tech-Report/
 related:
@@ -22,11 +22,29 @@ sources:
   - ../../sources/sites/ebench-frontier-agent-profiling.md
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "EBench Frontier Agent Profiling（arXiv:2610.35832）：在统一视觉和本体观测协议下，比较直接控制与调用专用策略两种配置。"
+authors:
+  - "Yifei Yao"
+  - "Yude Zou"
+  - "Guanbo Jiao"
+  - "Xing Gao"
+  - "Ning Gao"
+  - "Yukai Wang"
+  - "Jiantong Chen"
+  - "Zihou Zhu"
+  - "Xinyu Li"
+  - "Ningyu Yan"
+  - "Shuai Wang"
+  - "Jianming Ma"
+  - "Haoyu Guo"
+  - "Weinan Zhang"
+  - "Chunhua Shen"
 ---
 
 # EBench Frontier Agent Profiling（arXiv:2610.35832）
 
 **EBench Frontier Agent Profiling**（*Profiling a Frontier Agent with EBench: From Direct Control to Harness with Policy*，[arXiv:2610.35832](https://arxiv.org/abs/2610.35832)，[项目页](https://internrobotics.github.io/EBench-Astra-Tech-Report/)）来自 [具身智能小站 2026-10-28 盘点](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)，属「评测与基准」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.35832v1 作者元数据](https://arxiv.org/abs/2610.35832v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -9,7 +9,7 @@ tags:
   - manipulation
   - sjtu
 status: complete
-updated: 2026-10-14
+updated: 2027-01-02
 arxiv: "2610.15425"
 code: https://github.com/AutoLab-SAI-SJTU/RoboCombine
 related:
@@ -24,11 +24,19 @@ sources:
 summary: "RoboCombine（arXiv:2610.15425）：把长程操作失败定位到子任务交接状态：分别统计有序成功率与交接成功率，区分理想触发与预测触发。"
 original:
   - ../../sources/papers/next500-20261212-rank-345.md
+authors:
+  - "Xupeng Zhang"
+  - "Yantai Yang"
+  - "Chang Guo"
+  - "Zhaokai Yin"
+  - "Zhipeng Zhang"
 ---
 
 # RoboCombine（arXiv:2610.15425）
 
 **RoboCombine**（*Exploring the Limits of Combinatorial Generalization in Embodied Manipulation*，[arXiv:2610.15425](https://arxiv.org/abs/2610.15425)，[代码](https://github.com/AutoLab-SAI-SJTU/RoboCombine)）来自 [具身智能小站 2026-10-14 盘点](../../sources/blogs/wechat_embodied_station_41_papers_streamingwam_2026-10-14.md)，属「多机器人协作与评测」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.15425v1 作者元数据](https://arxiv.org/abs/2610.15425v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

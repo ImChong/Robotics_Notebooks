@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, hri, dialogue, bayesian]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.08678"
 venue: "arXiv 2026"
 summary: "HiBRIDGE（arXiv:2609.08678）：层级贝叶斯神经网络表达群体对话中「对谁说话/说什么」的不确定性；离线+在线+实时群体交互。"
@@ -17,11 +17,19 @@ related:
   - ../concepts/bayesian-belief-analysis.md
   - ../concepts/llm-robotics-control-interfaces.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+authors:
+  - "Massimiliano Nigro"
+  - "Hatice Gunes"
+  - "Micol Spitale"
+  - "Fethiye Irmak Dogan"
+institutions: [polimi, cambridge]
 ---
 
 # HiBRIDGE
 
 **HiBRIDGE**（*A Hierarchical Bayesian Neural Network Framework for Interpretable Dialogue Management in Group-Robot Interaction*，[arXiv:2609.08678](https://arxiv.org/abs/2609.08678)，[项目/代码](https://github.com/Massimilianonigro/HiBridge)）— 详见 [具身智能小站 10 篇盘点（2026-09-09）](../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.08678v1 作者元数据](https://arxiv.org/abs/2609.08678v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.08678v1) 中明确匹配的已注册机构：Politecnico di Milano、University of Cambridge。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

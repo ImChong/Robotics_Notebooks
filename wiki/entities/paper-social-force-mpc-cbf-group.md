@@ -3,7 +3,7 @@ type: entity
 project_id: social-force-mpc-cbf-group
 tags: [paper, humanoid, swarm, social-navigation, mpc, safety]
 status: complete
-updated: 2026-11-16
+updated: 2027-01-02
 arxiv: "2611.14853"
 related:
   - ../concepts/whole-body-control.md
@@ -15,12 +15,20 @@ sources:
 original:
   - ../../sources/papers/social-force-mpc-cbf-group_arxiv_2611_14853.md
 summary: "扩展社会力、MPC 与 CBF 的人形群体重定位：社交机器人在人群加入、离开或穿过时要保持社交队形与障碍安全；纯社会力模型会在狭窄空间震荡碰撞。"
+authors:
+  - "Chuxuan Zhang"
+  - "Niloofar Jahanshahi"
+  - "Yasaman Etesam"
+  - "Mo Chen"
+  - "Angelica Lim"
 ---
 
 # 扩展社会力、MPC 与 CBF 的人形群体重定位（Can I Join You? Extended Social Force Based Model with Predictive Control and Barrier Functions for Humanoid Group Repositioning Amidst Obstacles）
 
 **机构：** 西蒙菲莎大学（Simon Fraser University）  
 **论文：** [arXiv:2611.14853](https://arxiv.org/abs/2611.14853)
+
+> 署名核对（2027-01-02）：[arXiv:2611.14853v1 作者元数据](https://arxiv.org/abs/2611.14853v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

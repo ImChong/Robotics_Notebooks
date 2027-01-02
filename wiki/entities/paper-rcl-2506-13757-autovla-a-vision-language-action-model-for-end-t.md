@@ -3,7 +3,7 @@ type: entity
 project_id: driving-autovla
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-28
+updated: 2027-01-02
 arxiv: "2506.13757"
 venue: "NeurIPS 2025"
 code: https://github.com/ucla-mobility/AutoVLA
@@ -24,11 +24,22 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_2506_13757_autovla-a-vision-language-action-model-f.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+authors:
+  - "Zewei Zhou"
+  - "Tianhui Cai"
+  - "Seth Z. Zhao"
+  - "Yun Zhang"
+  - "Zhiyu Huang"
+  - "Bolei Zhou"
+  - "Jiaqi Ma"
+institutions: [ucla]
 ---
 
 # AutoVLA：自适应推理驾驶模型（Adaptive-Reasoning Driving VLA）
 
 **AutoVLA: A Vision-Language-Action Model for End-to-End Autonomous Driving with Adaptive Reasoning and Reinforcement Fine-Tuning** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 228/564** 篇，分组 **VLA**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2506.13757v3 作者元数据](https://arxiv.org/abs/2506.13757v3)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2506.13757v3) 中明确匹配的已注册机构：University of California, Los Angeles。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

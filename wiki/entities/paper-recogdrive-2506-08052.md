@@ -3,7 +3,7 @@ type: entity
 project_id: driving-recogdrive
 tags: [paper, autonomous-driving, vla]
 status: complete
-updated: 2026-11-28
+updated: 2027-01-02
 arxiv: "2506.08052"
 code: https://github.com/xiaomi-research/recogdrive
 summary: "ReCogDrive：驾驶认知引导扩散规划与DiffGRPO。三阶段驾驶问答知识生成、提炼、质检微调InternVL3；将VLM隐状态送入DiT连续轨迹规划；DiffGRPO用规划奖励对扩散去噪策略进行后训练。"
@@ -17,11 +17,30 @@ related:
   - ../overview/autonomous-driving-open-source-top10-2026.md
   - ../methods/vla.md
   - ../methods/generative-world-models.md
+authors:
+  - "Yongkang Li"
+  - "Kaixin Xiong"
+  - "Xiangyu Guo"
+  - "Fang Li"
+  - "Sixu Yan"
+  - "Gangwei Xu"
+  - "Lijun Zhou"
+  - "Long Chen"
+  - "Haiyang Sun"
+  - "Bing Wang"
+  - "Kun Ma"
+  - "Guang Chen"
+  - "Hangjun Ye"
+  - "Wenyu Liu"
+  - "Xinggang Wang"
+institutions: [hust]
 ---
 
 # ReCogDrive：驾驶认知引导扩散规划与DiffGRPO
 
 **英文：** ReCogDrive: A Reinforced Cognitive Framework for End-to-End Autonomous Driving
+
+> 署名核对（2027-01-02）：[arXiv:2506.08052v2 作者元数据](https://arxiv.org/abs/2506.08052v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2506.08052v2) 中明确匹配的已注册机构：Huazhong University of Science and Technology。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

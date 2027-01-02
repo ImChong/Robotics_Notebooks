@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2408.06506"
 venue: "IEEE TRO 2025"
 summary: "GPU-based visuotactile sensor simulation over 200× faster than prior SOTA within Isaac Simulator; asymmetric actor-critic distillation (AACD) for sim-to-real transfer."
@@ -20,11 +20,19 @@ sources:
   - ../../sources/repos/isaaclab-tacsl.md
 original:
   - ../../sources/papers/sun_awesome_touch_2408_06506_tacsl-a-library-for-visuotactile-sensor.md
+authors:
+  - "Iretiayo Akinola"
+  - "Jie Xu"
+  - "Jan Carius"
+  - "Dieter Fox"
+  - "Yashraj Narang"
 ---
 
 # TacSL
 
 **TacSL: A Library for Visuotactile Sensor Simulation and Learning** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 051/065** 篇，分组 **Tactile Simulation & Sim2Real**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2408.06506v2 作者元数据](https://arxiv.org/abs/2408.06506v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

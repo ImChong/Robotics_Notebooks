@@ -7,7 +7,7 @@ tags:
   - multi-view
   - bimanual
 status: complete
-updated: 2026-09-23
+updated: 2027-01-02
 arxiv: "2609.26314"
 code: https://github.com/TriWorldBench/TriWorldBench
 related:
@@ -26,11 +26,27 @@ sources:
   - ../../sources/sites/triworldbench.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md
 summary: "TriWorldBench（arXiv:2609.26314）：500 episode / 50 双臂任务 / 19 指标检查 head 与双 wrist 预测是否描述同一动作与物体状态。"
+authors:
+  - "Xuanyi Liu"
+  - "Haofeng Wang"
+  - "Ruiqi Li"
+  - "Danni Yu"
+  - "Rui Wan"
+  - "Ruixu Zhang"
+  - "Siyu Tao"
+  - "Xue Yang"
+  - "Shaofeng Zhang"
+  - "Zicheng Zhang"
+  - "Jiaqi Zhang"
+  - "Siwei Ma"
+institutions: [sjtu, tsinghua, pku, shanghai-ai-lab]
 ---
 
 # TriWorldBench（arXiv:2609.26314）
 
 **TriWorldBench**（*TriWorldBench: A Tri-View Consistency Perspective on Embodied World Models*，[arXiv:2609.26314](https://arxiv.org/abs/2609.26314)，[项目页](https://huggingface.co/datasets/TriWorldBench/Dataset)，[代码](https://github.com/TriWorldBench/TriWorldBench)）来自 [具身智能小站 12 篇盘点](../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.26314v1 作者元数据](https://arxiv.org/abs/2609.26314v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.26314v1) 中明确匹配的已注册机构：Shanghai Jiao Tong University、Tsinghua University、Peking University、Shanghai AI Laboratory。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

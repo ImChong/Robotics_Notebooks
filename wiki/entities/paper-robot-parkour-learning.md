@@ -2,7 +2,7 @@
 type: entity
 tags: ["paper", "quadruped", "parkour", "locomotion", "privileged-learning", "hmi-papers"]
 status: complete
-updated: 2026-11-20
+updated: 2027-01-02
 arxiv: "2309.05665"
 code: https://github.com/ZiwenZhuang/parkour
 venue: "HMI curated · 2023"
@@ -20,11 +20,22 @@ original:
 sources:
   - ../../sources/papers/hmi_p130_robot-parkour-learning.md
   - ../../sources/repos/humanoid-motion-intelligence.md
+authors:
+  - "Ziwen Zhuang"
+  - "Zipeng Fu"
+  - "Jianren Wang"
+  - "Christopher Atkeson"
+  - "Soeren Schwertfeger"
+  - "Chelsea Finn"
+  - "Hang Zhao"
+institutions: [shanghaitech, cmu, stanford, shanghai-pil, tsinghua]
 ---
 
 # Robot Parkour Learning（HMI P130）
 
 **Robot Parkour Learning**（*Robot Parkour Learning*，2023，[arXiv:2309.05665](https://arxiv.org/abs/2309.05665)）收录于具身智能研究室 [论文与项目总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md) **P130**，主分类为 **Locomotion与运动先验**。本页为本库独立详情节点（编译自策展解读与公开元数据，非原文镜像）。
+
+> 署名核对（2027-01-02）：[arXiv:2309.05665v2 作者元数据](https://arxiv.org/abs/2309.05665v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2309.05665v2) 中明确匹配的已注册机构：ShanghaiTech、CMU、Stanford、Shanghai Qi Zhi、Tsinghua。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

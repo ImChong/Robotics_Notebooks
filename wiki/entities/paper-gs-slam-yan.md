@@ -6,7 +6,7 @@ project: https://gs-slam.github.io/
 code: https://github.com/yanchi-3dv/diff-gaussian-rasterization-for-gsslam
 tags: [slam, rgbd, 3dgs, localization, mapping, gaussian-splatting]
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 sources:
   - ../../sources/papers/vision3d_gs_slam_20261108.md
   - ../../sources/sites/vision3d_gs_slam_20261108.md
@@ -16,9 +16,20 @@ original:
   - ../../sources/sites/vision3d_gs_slam_20261108.md
   - ../../sources/repos/vision3d_gs_slam_rasterizer_20261108.md
 summary: "Chi Yan 等的 GS-SLAM（CVPR 2024）用自适应高斯增删与 coarse-to-fine RGB-D 追踪实现稠密视觉SLAM；作者仅开放修改版 rasterizer，完整系统源码未开放。"
+authors:
+  - "Chi Yan"
+  - "Delin Qu"
+  - "Dan Xu"
+  - "Bin Zhao"
+  - "Zhigang Wang"
+  - "Dong Wang"
+  - "Xuelong Li"
+institutions: [shanghai-ai-lab, hkust, fudan, npu]
 ---
 
 # GS-SLAM：自适应高斯扩展的稠密 RGB-D SLAM / Dense Visual SLAM with 3D Gaussian Splatting
+
+> 署名核对（2027-01-02）：[arXiv:2311.11700v4 作者元数据](https://arxiv.org/abs/2311.11700v4)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2311.11700v4) 中明确匹配的已注册机构：Shanghai AI Laboratory、Hong Kong University of Science and Technology、Fudan University、Northwestern Polytechnical University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: life-learning-to-live
 tags: [paper, embodied-ai, lifelong-learning, robot-memory, visual-event-detection, streaming-vlm, evaluation]
 status: complete
-updated: 2026-11-11
+updated: 2027-01-02
 arxiv: "2611.00180"
 project: "https://agibotgeneral.github.io/life-site/"
 code: "https://github.com/AgibotTech/LIFE"
@@ -19,10 +19,28 @@ related:
   - ./paper-spatial-memory-agent.md
   - ./paper-mem4act-latent-memory.md
   - ./paper-reki-vla-register-memory.md
+authors:
+  - "Lirong Che"
+  - "Peidong Wang"
+  - "Yimeng Su"
+  - "Jiong Wang"
+  - "Yang Chen"
+  - "Wenbo Fu"
+  - "Zhenyu Huang"
+  - "Tiancheng Xu"
+  - "Xueqian Wang"
+  - "Yuzhe Yang"
+  - "Dongli Xie"
+  - "Xu Cao"
+  - "Chuang Wang"
+  - "Daqi Liu"
+  - "Jian Su"
 ---
 
 # LIFE：Learning to Live——迈向终身具身智能的一步
 **Learning to Live: A Step Toward Lifelong Embodied Intelligence**
+
+> 署名核对（2027-01-02）：[arXiv:2611.00180v3 作者元数据](https://arxiv.org/abs/2611.00180v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

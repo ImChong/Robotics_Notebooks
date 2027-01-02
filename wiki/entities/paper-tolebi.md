@@ -7,7 +7,7 @@ tags:
   - locomotion
   - reinforcement-learning
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2602.05596"
 related:
   - ./light-origins.md
@@ -20,11 +20,19 @@ sources:
   - ../../sources/blogs/lightorigins_light_react_2026-09-09.md
 summary: "TOLEBI：在线关节状态估计 + fallibility rewards 学双足容错行走；仿真注入关节锁定/掉电/扰动，TOCABI 真机验证。"
 original: ../../sources/papers/tolebi_arxiv_2602_05596.md
+authors:
+  - "Hokyun Lee"
+  - "Woo-Jeong Baek"
+  - "Junhyeok Cha"
+  - "Jaeheung Park"
+institutions: [snu]
 ---
 
 # TOLEBI
 
 **TOLEBI**（TOLEBI: Learning Fault-Tolerant Bipedal Locomotion via Online Status Estimation and Fallibility Rewards）在 [Light Origins · Light REACT：面向规模化部署的全身韧性智能](https://www.lightorigins.com/blog/light-react) 中被引用。
+
+> 署名核对（2027-01-02）：[arXiv:2602.05596v2 作者元数据](https://arxiv.org/abs/2602.05596v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2602.05596v2) 中明确匹配的已注册机构：Seoul National University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

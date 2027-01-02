@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, adapter, lightweight, bridge-attention]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2509.09372"
 code: "https://github.com/OpenHelix-Team/VLA-Adapter"
 summary: "VLA-Adapter（arXiv:2509.09372）：~0.5B 轻量 VLA：Bridge Attention 注入 VL 条件，低机器人预训练数据依赖；OpenHelix 开源训练/评测栈。"
@@ -17,11 +17,31 @@ related:
   - ./paper-openvla.md
   - ./paper-reflexvla.md
   - ../overview/embodied-frontier-algorithms-technology-map.md
+authors:
+  - "Yihao Wang"
+  - "Pengxiang Ding"
+  - "Lingxiao Li"
+  - "Can Cui"
+  - "Zirui Ge"
+  - "Xinyang Tong"
+  - "Wenxuan Song"
+  - "Han Zhao"
+  - "Wei Zhao"
+  - "Pengxu Hou"
+  - "Siteng Huang"
+  - "Yifan Tang"
+  - "Wenhui Wang"
+  - "Ru Zhang"
+  - "Jianyi Liu"
+  - "Donglin Wang"
+institutions: [westlake, zju, hkust-gz]
 ---
 
 # VLA-Adapter（arXiv:2509.09372）
 
 **VLA-Adapter**（*VLA-Adapter: An Effective Paradigm for Tiny-Scale Vision-Language-Action Model*，[arXiv:2509.09372](https://arxiv.org/abs/2509.09372)，[代码](https://github.com/OpenHelix-Team/VLA-Adapter)）来自 [机器人研发工程师 · 前沿算法盘点](../../sources/blogs/wechat_robot_engineer_embodied_frontier_algorithms_2026-09-23.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2509.09372v2 作者元数据](https://arxiv.org/abs/2509.09372v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2509.09372v2) 中明确匹配的已注册机构：Westlake University、Zhejiang University、Hong Kong University of Science and Technology (Guangzhou)。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

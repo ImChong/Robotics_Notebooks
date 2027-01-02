@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, sim2real, gaussian-splatting, manipulation]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2409.10161"
 summary: "用 3D Gaussian Splatting 从真实场景重建可渲染仿真，实现 RGB 操控策略零样本迁移。"
 original: ../../sources/papers/freedof_sim2real_39_splatsim-gaussian-splatting-sim2real.md
@@ -14,11 +14,20 @@ related:
   - ../comparisons/sim2real-four-routes-identifiability.md
   - ../overview/freedof-sim2real-44-papers-technology-map.md
   - ../concepts/sim2real.md
+authors:
+  - "Mohammad Nomaan Qureshi"
+  - "Sparsh Garg"
+  - "Francisco Yandun"
+  - "David Held"
+  - "George Kantor"
+  - "Abhisesh Silwal"
 ---
 
 # SplatSim: zero-shot sim2real transfer of RGB manipulation policies using Gaussian splatting
 
 **SplatSim: zero-shot sim2real transfer of RGB manipulation policies using Gaussian splatting**（[arXiv:2409.10161](https://arxiv.org/abs/2409.10161)）收录于 [自由度FreeDof · Sim2Real 四条路线梳理](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md) 参考文献 **[39/44]**，归类 **视觉 Sim2Real**。
+
+> 署名核对（2027-01-02）：[arXiv:2409.10161v3 作者元数据](https://arxiv.org/abs/2409.10161v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

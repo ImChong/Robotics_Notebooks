@@ -9,7 +9,7 @@ tags:
   - dual-system
   - midea
 status: complete
-updated: 2026-11-14
+updated: 2027-01-02
 arxiv: "2607.04927"
 related:
   - ../overview/wm-action-consequence-category-01-wam-action-prediction.md
@@ -27,11 +27,27 @@ sources:
   - ../../sources/papers/dswam_arxiv_2607_04927.md
   - ../../sources/blogs/wechat_embodied_ai_lab_robot_world_models_action_consequence_2026.md
 summary: "DSWAM（arXiv:2607.04927）：双系统 WAM——System 1 执行器视频协同训练、推理直出动作块；可选 System 2 VLM 拆分子任务；DeMaVLA 匹配协议下真机折叠 96.3%、RoboTwin 2.0 92.38%。"
+authors:
+  - "Jian Zhu"
+  - "Jianjun Zhang"
+  - "Taiyi Su"
+  - "Tianbin Liu"
+  - "Zhangyuan Wang"
+  - "Kai Xie"
+  - "Zitai Huang"
+  - "Chong Ma"
+  - "Youzhang He"
+  - "Tianjian Wang"
+  - "Hanyang Wang"
+  - "Weihao Ding"
+  - "Yi Xu"
 ---
 
 # DSWAM（Dual-System World Action Foundation Model · arXiv:2607.04927）
 
 **DSWAM**（*DSWAM: A Dual-System World Action Foundation Model for Fine-Grained Robot Manipulation*，[arXiv:2607.04927](https://arxiv.org/abs/2607.04927)，AIRC / Midea Group + Tongji University，[项目页](https://ds-wam.github.io/)）提出 **语义规划与物理执行解耦** 的双系统 WAM：System 1 为默认 **世界动作执行器**，System 2 仅在粗粒度多步指令需要时才激活 **VLM 子任务规划器**；执行器 **视频协同训练、推理直出动作块**，并配合 TensorRT / RTC / 异步分块实现真机低延迟闭环。
+
+> 署名核对（2027-01-02）：[arXiv:2607.04927v1 作者元数据](https://arxiv.org/abs/2607.04927v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

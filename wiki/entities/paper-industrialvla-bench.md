@@ -7,7 +7,7 @@ tags:
   - evaluation
   - deployment
 status: complete
-updated: 2026-09-23
+updated: 2027-01-02
 arxiv: "2609.25562"
 code: https://github.com/xiaoqi-7/IndustrialVLA-Bench
 related:
@@ -24,11 +24,24 @@ sources:
   - ../../sources/repos/industrialvla_bench.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md
 summary: "IndustrialVLA-Bench（arXiv:2609.25562）：多轴可追溯 VLA 评测：LIBERO / LIBERO-Plus / LIBERO-Para 分测干净能力、视觉鲁棒与指令敏感，并记录延迟、显存与证据等级。"
+authors:
+  - "Yiqi Wang"
+  - "Zhifeng Rao"
+  - "Jiaqi Zhang"
+  - "Xiaoyang Li"
+  - "Zhangkai Wu"
+  - "Yiqun Duan"
+  - "Mingkai Zheng"
+  - "Fei Wang"
+  - "Shan You"
+  - "Taotao Cai"
 ---
 
 # IndustrialVLA-Bench（arXiv:2609.25562）
 
 **IndustrialVLA-Bench**（*IndustrialVLA-Bench: A Traceable Multi-Axis Evaluation of Open Robot Policy Models*，[arXiv:2609.25562](https://arxiv.org/abs/2609.25562)，[代码](https://github.com/xiaoqi-7/IndustrialVLA-Bench)）来自 [具身智能小站 12 篇盘点](../../sources/blogs/wechat_embodied_station_12_papers_collab_wm_2026-09-23.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.25562v2 作者元数据](https://arxiv.org/abs/2609.25562v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

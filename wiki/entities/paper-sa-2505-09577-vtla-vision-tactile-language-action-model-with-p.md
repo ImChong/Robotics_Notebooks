@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "2505.09577"
 venue: "arXiv 2025"
 summary: "Integrates tactile perception into vision-language foundation model for contact-rich manipulation challenges such as peg-in-hole insertion."
@@ -21,11 +21,21 @@ sources:
   - ../../sources/sites/vtla-insertion-project.md
 original:
   - ../../sources/papers/sa-2505-09577-vtla-vision-tactile-language-action-model-with-p_arxiv_2505_09577.md
+authors:
+  - "Chaofan Zhang"
+  - "Peng Hao"
+  - "Xiaoge Cao"
+  - "Xiaoshuai Hao"
+  - "Shaowei Cui"
+  - "Shuo Wang"
+institutions: [baai]
 ---
 
 # VTLA
 
 **VTLA: Vision-Tactile-Language-Action Model with Preference Learning for Insertion Manipulation** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 015/065** 篇，分组 **21 Unified Vision-Tactile-Language-Action Frameworks**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2505.09577v1 作者元数据](https://arxiv.org/abs/2505.09577v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2505.09577v1) 中明确匹配的已注册机构：Beijing Academy of Artificial Intelligence。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

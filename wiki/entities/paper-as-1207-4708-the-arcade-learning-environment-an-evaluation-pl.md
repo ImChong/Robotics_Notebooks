@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "1207.4708"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Other Environments。 本页是清单索引，细节以原文为准。"
 related:
@@ -17,11 +17,18 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
 original: ../../sources/papers/lc_awesome_sim2real_1207_4708_the-arcade-learning-environment-an-evalu.md
+authors:
+  - "Marc G. Bellemare"
+  - "Yavar Naddaf"
+  - "Joel Veness"
+  - "Michael Bowling"
 ---
 
 # The Arcade Learning Environment
 
 **The Arcade Learning Environment: An Evaluation Platform for General Agents** 收录于 [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real) **第 070/139** 篇，分组 **Other Environments**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:1207.4708v2 作者元数据](https://arxiv.org/abs/1207.4708v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

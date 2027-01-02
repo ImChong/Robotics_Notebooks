@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, vla, action-chunking, imitation-learning, ant-group]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.08638"
 related:
   - ../tasks/manipulation.md
@@ -14,11 +14,17 @@ sources:
   - ../../sources/papers/last500-inbound-health-20261212-177.md
   - ../../sources/papers/casd_chunk_semantic_distillation_arxiv_2609_08638.md
 summary: "CASD（arXiv:2609.08638）：offline VLM stage labels; chunk-level weighted semantic targets; no online VLM at inference；截至入库日未见官方代码。"
+authors:
+  - "Tinghe Ding"
+  - "Jiahao Li"
+  - "He Wang"
 ---
 
 # CASD（arXiv:2609.08638）
 
 **CASD**（*CASD: Chunk-Aligned Semantic Distillation for Multi-Stage Robot Manipulation*，[arXiv:2609.08638](https://arxiv.org/abs/2609.08638)）由 **蚂蚁集团（Ant Group）** 提出（公众号周更 ingest 见 [策展索引](../../sources/blogs/wechat_shenlan_weekly_manipulation_2026-09-14.md)）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.08638v1 作者元数据](https://arxiv.org/abs/2609.08638v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

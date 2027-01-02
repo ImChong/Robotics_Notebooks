@@ -7,7 +7,7 @@ tags:
   - benchmark
   - manipulation
 status: complete
-updated: 2026-09-23
+updated: 2027-01-02
 arxiv: "2609.22055"
 related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
@@ -22,11 +22,18 @@ sources:
   - ../../sources/sites/wm-compositional-cl-benchmark.md
   - ../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md
 summary: "Compositional CL WM Benchmark（arXiv:2609.22055）：把 world model 持续学习拆成 action/perception 组合轴，用重组已见 primitives 的任务序列单独测 reuse 与 forgetting；模块化 PWM 更平衡但仍未完全解决。"
+authors:
+  - "Haoyu Zhou"
+  - "Joe Watson"
+  - "Anson Lei"
+  - "Ingmar Posner"
 ---
 
 # Compositional CL WM Benchmark（arXiv:2609.22055）
 
 **Compositional CL WM Benchmark**（*Benchmarking World Models for Continual Learning on Compositional Tasks*，[arXiv:2609.22055](https://arxiv.org/abs/2609.22055)）来自 [具身智能小站 10 篇盘点](../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md)（策展档位：**扫读**）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.22055v1 作者元数据](https://arxiv.org/abs/2609.22055v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

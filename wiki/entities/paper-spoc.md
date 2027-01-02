@@ -8,7 +8,7 @@ tags:
   - manipulation
   - ai2
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2312.02976"
 code: https://github.com/allenai/spoc-robot-training
 related:
@@ -23,11 +23,28 @@ sources:
 summary: "SPOC（arXiv:2312.02976，AI2）：在 ProcTHOR 中模仿最短路径专家，训练可零样本迁移真机的导航与抓取策略。allenai/spoc-robot-training 已开源。"
 original:
   - ../../sources/papers/last500-20261212-rank-615.md
+authors:
+  - "Kiana Ehsani"
+  - "Tanmay Gupta"
+  - "Rose Hendrix"
+  - "Jordi Salvador"
+  - "Luca Weihs"
+  - "Kuo-Hao Zeng"
+  - "Kunal Pratap Singh"
+  - "Yejin Kim"
+  - "Winson Han"
+  - "Alvaro Herrasti"
+  - "Ranjay Krishna"
+  - "Dustin Schwenk"
+  - "Eli VanderBilt"
+  - "Aniruddha Kembhavi"
 ---
 
 # SPOC：模仿仿真最短路径，换真机导航与操作
 
 **SPOC**（*Imitating Shortest Paths in Simulation Enables Effective Navigation and Manipulation in the Real World*，[arXiv:2312.02976](https://arxiv.org/abs/2312.02976)，[项目页](https://spoc-robot.github.io/)，[代码](https://github.com/allenai/spoc-robot-training)）由 **Allen Institute for AI** 提出：在 **ProcTHOR** 程序化住宅里用最短路径规划器当专家，模仿学习出可 **零样本** 上真机的目标条件导航与抓取策略。
+
+> 署名核对（2027-01-02）：[arXiv:2312.02976v2 作者元数据](https://arxiv.org/abs/2312.02976v2)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "2601.04061"
 venue: "2026"
 code: https://github.com/LinShan-Bin/OpenCLAP
@@ -22,11 +22,22 @@ sources:
   - ../../sources/papers/rcl-2601-04061-clap-contrastive-latent-action-pretraining-for-l_arxiv_2601_04061.md
 original:
   - ../../sources/papers/rcl-2601-04061-clap-contrastive-latent-action-pretraining-for-l_arxiv_2601_04061.md
+authors:
+  - "Chubin Zhang"
+  - "Jianan Wang"
+  - "Zifeng Gao"
+  - "Yue Su"
+  - "Tianru Dai"
+  - "Cai Zhou"
+  - "Jiwen Lu"
+  - "Yansong Tang"
 ---
 
 # CLAP
 
 **CLAP: Contrastive Latent Action Pretraining for Learning Vision-Language-Action Models from Human Videos** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 230/564** 篇，分组 **VLA**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2601.04061v2 作者元数据](https://arxiv.org/abs/2601.04061v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

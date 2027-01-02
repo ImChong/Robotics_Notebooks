@@ -6,7 +6,7 @@ project: "https://ArcheOne-AI.github.io/RoboScript/"
 code: "https://github.com/ArcheOne-AI/RoboScript"
 tags: [robotics, agentic-manipulation, in-context-learning, simulation, imitation-learning]
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 summary: "WICL/RoboScript 以单条示范、冻结模型和模拟世界的试演反馈构建 Task Memory；RoboTwin 2.0 五十任务作者报告平均83.4%，可运行框架已开源。"
 original:
   - ../../sources/papers/wicl-roboscript-2611-12885.md
@@ -17,9 +17,18 @@ sources:
 related:
   - ./paper-swam-cross-modal-alignment.md
   - ./paper-flip-anything-agentic-self-learning.md
+authors:
+  - "Heng Fang"
+  - "Zehui Guo"
+  - "Yuehan Zhang"
+  - "Mingyang Du"
+  - "Dingkang Liang"
+  - "Xiang Bai"
 ---
 
 # World In-Context Learning for Agentic Robot Manipulation（WICL：面向智能体式机器人操作的世界上下文学习）
+
+> 署名核对（2027-01-02）：[arXiv:2611.12885v1 作者元数据](https://arxiv.org/abs/2611.12885v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

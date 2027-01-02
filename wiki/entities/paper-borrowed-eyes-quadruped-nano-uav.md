@@ -3,7 +3,7 @@ type: entity
 project_id: borrowed-eyes-quadruped-nano-uav
 tags: [paper, quadruped, uav, perception, mpc, localization, boston-dynamics, spot, crazyflie]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.09967"
 related:
   - ../overview/frontier-humanoid-quadruped-2026-10-05-10-09.md
@@ -18,11 +18,17 @@ sources:
   - ../../sources/papers/borrowed_eyes_arxiv_2610_09967.md
   - ../../sources/blogs/frontier_humanoid_quadruped_2026_10_05_10_09.md
 summary: "arXiv:2610.09967 Borrowed Eyes：Boston Dynamics Spot 的臂载 RGB-D 相机用 YOLO11-seg 加最近深度带无标记定位 Crazyflie 纳米无人机（在线中位 3D 误差 49 mm），感知感知型 NMPC 联合调整机身与机械臂保持视角；视线丢失时无人机靠 IMU 续航，无公开代码。"
+authors:
+  - "Alejandro Lorite Mora"
+  - "Dimitrios Arapis"
+  - "Andrés Faíña"
 ---
 
 # Borrowed Eyes：四足主动观察者支持的无标记纳米无人机飞行
 
 **论文：** *Borrowed Eyes: Markerless Nano-UAV Flight with an Active Quadruped Observer*（[arXiv:2610.09967](https://arxiv.org/abs/2610.09967)，cs.RO，2026-10，投稿 ICRA 2027）。作者 Lorite Mora、Arapis、Faíña；周报标注为哥本哈根信息技术大学（ITU）、Helix Lab、诺和诺德（arXiv 页面未列机构）。
+
+> 署名核对（2027-01-02）：[arXiv:2610.09967v1 作者元数据](https://arxiv.org/abs/2610.09967v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

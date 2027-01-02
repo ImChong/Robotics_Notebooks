@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-touch, sun254667-touch]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2603.19201"
 venue: "arXiv 2026"
 summary: "Large-scale OmniViTac dataset with 21,000+ tasks and 86 objects; world-model-based framework with self-supervised tactile encoder, two-stream visuo-tactile world model, contact-aware fusion policy, and 60Hz reflexive con"
@@ -19,11 +19,29 @@ sources:
   - ../../sources/papers/sun_awesome_touch_catalog.md
   - ../../sources/repos/awesome-touch.md
 original: ../../sources/papers/sun_awesome_touch_2603_19201_omnivta-visuo-tactile-world-modeling-for.md
+authors:
+  - "Yuhang Zheng"
+  - "Yujie Zang"
+  - "Yupeng Zheng"
+  - "Weize Li"
+  - "Songen Gu"
+  - "Shuai Tian"
+  - "Xiang Li"
+  - "Ce Hao"
+  - "Chen Gao"
+  - "Si Liu"
+  - "Haoran Li"
+  - "Yilun Chen"
+  - "Shuicheng Yan"
+  - "Wenchao Ding"
+institutions: [nus, fudan, casia, tars-robotics, tsinghua, zhongguancun-academy]
 ---
 
 # OmniVTA
 
 **OmniVTA: Visuo-Tactile World Modeling for Contact-Rich Robotic Manipulation** 收录于 [Awesome Touch](https://github.com/sun254667/awesome-touch) **第 061/065** 篇，分组 **Visuo-Tactile World Models**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2603.19201v5 作者元数据](https://arxiv.org/abs/2603.19201v5)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2603.19201v5) 中明确匹配的已注册机构：National University of Singapore、Fudan University、CASIA、TARS Robotics、Tsinghua University、Zhongguancun Academy。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

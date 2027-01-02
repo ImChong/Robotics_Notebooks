@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "2412.10373"
 venue: "arXiv 2024"
 code: https://github.com/zuosc19/GaussianWorld
@@ -23,11 +23,19 @@ sources:
   - ../../sources/papers/sa-2412-04380-gaussianworld-gaussian-world-model-for-streaming_arxiv_2412_10373.md
 original:
   - ../../sources/papers/sa-2412-04380-gaussianworld-gaussian-world-model-for-streaming_arxiv_2412_10373.md
+authors:
+  - "Sicheng Zuo"
+  - "Wenzhao Zheng"
+  - "Yuanhui Huang"
+  - "Jie Zhou"
+  - "Jiwen Lu"
 ---
 
 # GaussianWorld
 
 **GaussianWorld: Gaussian World Model for Streaming 3D Occupancy Prediction** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 436/571** 篇，分组 **82 Autonomous Driving**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2412.10373v1 作者元数据](https://arxiv.org/abs/2412.10373v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

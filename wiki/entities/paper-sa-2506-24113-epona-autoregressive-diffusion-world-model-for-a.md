@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2506.24113"
 venue: "arXiv 2025"
 code: https://kevin-thu.github.io/Epona/
@@ -23,11 +23,27 @@ sources:
   - ../../sources/sites/sa-2506-24113-epona-autoregressive-diffusion-world-model-for-a-project.md
 original:
   - ../../sources/papers/sa-2506-24113-epona-autoregressive-diffusion-world-model-for-a_arxiv_2506_24113.md
+authors:
+  - "Kaiwen Zhang"
+  - "Zhenyu Tang"
+  - "Xiaotao Hu"
+  - "Xingang Pan"
+  - "Xiaoyang Guo"
+  - "Yuan Liu"
+  - "Jingwei Huang"
+  - "Li Yuan"
+  - "Qian Zhang"
+  - "Xiao-Xiao Long"
+  - "Xun Cao"
+  - "Wei Yin"
+institutions: [horizon-robotics, ntu, hkust, tencent, pku, nju, tsinghua]
 ---
 
 # Epona
 
 **Epona: Autoregressive Diffusion World Model for Autonomous Driving** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 429/571** 篇，分组 **82 Autonomous Driving**。
+
+> 署名核对（2027-01-02）：[arXiv:2506.24113v1 作者元数据](https://arxiv.org/abs/2506.24113v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2506.24113v1) 中明确匹配的已注册机构：Horizon Robotics、Nanyang Technological University、Hong Kong University of Science and Technology、Tencent、Peking University、Nanjing University、Tsinghua University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

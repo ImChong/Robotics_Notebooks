@@ -6,7 +6,7 @@ tags:
   - world-model
   - control
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.04839"
 project: https://ju6276.github.io/Action-Grounded-Foresight/
 related:
@@ -21,11 +21,30 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md
 summary: "Action-Conditioned Latent Foresight（arXiv:2611.04839）：先比较哪套走路与手部动作更接近示范的下一阶段，再执行开头几步。"
 original: ../../sources/papers/action_conditioned_latent_foresight_arxiv_2611_04839.md
+authors:
+  - "Ju Dong"
+  - "Xinyu Xiao"
+  - "Yiming Zhou"
+  - "Tianshuo Yang"
+  - "Xuerong Liu"
+  - "Lei Zhang"
+  - "Jian Chen"
+  - "Haocheng Zhao"
+  - "Yu Fu"
+  - "Yujie Wei"
+  - "Diwen Zheng"
+  - "Alois Christian Knoll"
+  - "Angela P. Schoellig"
+  - "Ping Luo"
+  - "Jianwei Zhang"
+institutions: [uni-hamburg, hku, tum, kinetix-ai]
 ---
 
 # Action-Conditioned Latent Foresight（arXiv:2611.04839）
 
 **Action-Conditioned Latent Foresight**（*Coordinating Humanoid Loco-Manipulation through Action-Conditioned Latent Foresight*，[arXiv:2611.04839](https://arxiv.org/abs/2611.04839)，[项目页](https://ju6276.github.io/Action-Grounded-Foresight/)，[资源](https://huggingface.co/datasets/ju6276/Action-Conditioned-Latent-Foresight)）来自 [具身智能小站 2026-11-05 盘点](../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md)，属「世界模型与控制」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.04839v1 作者元数据](https://arxiv.org/abs/2611.04839v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2611.04839v1) 中明确匹配的已注册机构：University of Hamburg、University of Hong Kong、Technical University of Munich、Kinetix AI。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

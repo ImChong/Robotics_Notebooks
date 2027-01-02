@@ -7,7 +7,7 @@ tags:
   - spatial-reasoning
   - embodied-ai
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2608.15605"
 code: https://github.com/CKL9001/AlloEgo-VLM
 related:
@@ -20,11 +20,19 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_clap_9_papers_open_source_2026-08-31.md
   - ../../sources/repos/ckl9001-alloego-vlm.md
 summary: "AlloEgo-VLM（arXiv:2608.15605，NYCU）：消歧 allocentric/egocentric 参照系；AlloEgo-View 数据 + SFT；CKL9001/AlloEgo-VLM 已开源 Code 与 Dataset。"
+authors:
+  - "Kuan-Lin Chen"
+  - "Tzu-Ti Wei"
+  - "Chao-Chi Liao"
+  - "Yu-Chee Tseng"
+  - "Jen-Jee Chen"
 ---
 
 # AlloEgo-VLM：消歧自我中心与环境中心参照系
 
 **AlloEgo-VLM**（*AlloEgo-VLM: Disambiguating Allocentric and Egocentric Reference Frames in Vision-Language Models*，[arXiv:2608.15605](https://arxiv.org/abs/2608.15605)，[代码](https://github.com/CKL9001/AlloEgo-VLM)）由 **国立阳明交通大学（NYCU）** 提出：构建 **AlloEgo-View** 数据集，通过监督微调让 VLM 在含糊空间指令下区分 **allocentric** 与 **egocentric** 语义。
+
+> 署名核对（2027-01-02）：[arXiv:2608.15605v1 作者元数据](https://arxiv.org/abs/2608.15605v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

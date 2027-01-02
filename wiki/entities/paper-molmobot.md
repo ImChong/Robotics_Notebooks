@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, sim2real, manipulation, imitation-learning, vla, simulation, domain-randomization, embodied-ai]
 status: complete
-updated: 2026-11-17
+updated: 2027-01-02
 project_id: molmobot
 arxiv: "2603.16861"
 project: https://allenai.github.io/MolmoBot/
@@ -22,9 +22,39 @@ sources:
   - ../../sources/repos/allenai-molmobot.md
   - ../../sources/datasets/allenai-molmobot-data.md
 summary: "MolmoB0T（CoRL 2026，arXiv:2603.16861v3）：MolmoSpaces 程序化生成约 170 万条仿真专家轨迹，Molmo2-4B + DiT flow matching 策略实现零样本真机操作；机器人动作训练不用真机数据，但视觉语言基座接受真实图像与视频预训练。"
+authors:
+  - "Abhay Deshpande"
+  - "Maya Guru"
+  - "Rose Hendrix"
+  - "Snehal Jauhri"
+  - "Ainaz Eftekhar"
+  - "Rohun Tripathi"
+  - "Max Argus"
+  - "Jordi Salvador"
+  - "Haoquan Fang"
+  - "Matthew Wallingford"
+  - "Wilbert Pumacay"
+  - "Yejin Kim"
+  - "Quinn Pfeifer"
+  - "Ying-Chun Lee"
+  - "Piper Wolters"
+  - "Omar Rayyan"
+  - "Mingtong Zhang"
+  - "Jiafei Duan"
+  - "Karen Farley"
+  - "Winson Han"
+  - "Eli Vanderbilt"
+  - "Dieter Fox"
+  - "Ali Farhadi"
+  - "Georgia Chalvatzaki"
+  - "Dhruv Shah"
+  - "Ranjay Krishna"
+institutions: [ai2, uw, ucla, princeton]
 ---
 
 # MolmoB0T：大规模仿真实现零样本操作 / Large-Scale Simulation Enables Zero-Shot Manipulation
+
+> 署名核对（2027-01-02）：[arXiv:2603.16861v3 作者元数据](https://arxiv.org/abs/2603.16861v3)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2603.16861v3) 中明确匹配的已注册机构：Allen Institute for AI、University of Washington、University of California, Los Angeles、Princeton University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

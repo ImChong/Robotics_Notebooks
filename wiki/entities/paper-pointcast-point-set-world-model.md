@@ -10,7 +10,7 @@ tags:
   - mpc
   - icra
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.28393"
 venue: "ICRA 2027 submission"
 related:
@@ -26,11 +26,21 @@ sources:
   - ../../sources/papers/pointcast_arxiv_2609_28393.md
   - ../../sources/sites/pointcast-wm-github-io.md
 summary: "PointCast（ICRA'27 投稿）：19.8M DiT 点集 WM—持久点身份轨迹监督；local/global 注意力 + actor cross-attn；一套权重覆盖 rigid/cloth/rope/cabinet；仿真 4 regime 中 3 第一；PGND 真机 6 类 4 第一；冻结 WM MPC 规划。"
+authors:
+  - "Hantao Ye"
+  - "Ross Worobel"
+  - "Zhuoli Xie"
+  - "Mingen Li"
+  - "Houjian Yu"
+  - "Youngjin Hong"
+  - "Changhyun Choi"
 ---
 
 # PointCast（轻量点集世界模型）
 
 **PointCast: One World Model for Rigid, Articulated, and Deformable Object Manipulation**（[arXiv:2609.28393](https://arxiv.org/abs/2609.28393)，[项目页](https://pointcast-wm.github.io/)，**ICRA 2027 匿名投稿**) 用 **持久 3D 点集** 作状态：每点保 identity、监督 **自身轨迹**；**19.8M** Diffusion Transformer 去噪 **短窗口未来点位置**，条件于点历史与 **commanded end-effector motion**；**同一架构 + 同一训练配方** 覆盖 **刚性 / 铰接 / 可变形** 操纵。
+
+> 署名核对（2027-01-02）：[arXiv:2609.28393v1 作者元数据](https://arxiv.org/abs/2609.28393v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

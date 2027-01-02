@@ -8,7 +8,7 @@ tags:
   - cuhk
   - oxford
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.01260"
 code: https://github.com/verayannn/System-1-and-System-2-in-Motion-Planning
 related:
@@ -23,11 +23,17 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_7_papers_contact_manipulation_2026-09-02.md
   - ../../sources/repos/verayannn-dual-process-motion-planning.md
 summary: "Dual Process Motion Planning（arXiv:2609.01260，CUHK-SZ / Oxford）：System-1 经验神经策略 + System-2 MPC/CBF 符号求解器，元认知控制器动态调度；verayannn 仓库已开源。"
+authors:
+  - "Jiayi Yan"
+  - "Francesco Fabiano"
+  - "Alessandro Abate"
 ---
 
 # Dual Process Motion Planning：快慢系统协同的非线性运动规划
 
 **Dual Process Motion Planning**（*Dual-MP*，[arXiv:2609.01260](https://arxiv.org/abs/2609.01260)，[代码](https://github.com/verayannn/System-1-and-System-2-in-Motion-Planning)）由 **香港中文大学（深圳）** 与 **牛津大学（University of Oxford）** 合作提出：受 *Thinking, Fast and Slow* 启发，将 **经验驱动 System-1** 与 **符号求解器 System-2**（MPC、CBF）通过 **元认知控制器** 动态仲裁。
+
+> 署名核对（2027-01-02）：[arXiv:2609.01260v1 作者元数据](https://arxiv.org/abs/2609.01260v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: holi-world
 tags: [paper, spatial-intelligence, perception]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.26549"
 project: "https://ropedia.github.io/holi-world/"
 code: "https://github.com/Ropedia/holi-world"
@@ -17,6 +17,17 @@ sources:
   - ../../sources/sites/holi-world.md
   - ../../sources/repos/holi-world.md
 summary: "将第一视角记录转换为静态三维对象、动态轨迹与时空推理监督。"
+authors:
+  - "Hao Li"
+  - "Xiyuan Zheng"
+  - "Yuanyuan Gao"
+  - "Yalun Dai"
+  - "Xinhao Ji"
+  - "Xuan-Li Chen"
+  - "Jing Zhao"
+  - "Fangzhou Hong"
+  - "Zhaoxi Chen"
+  - "Ziwei Liu"
 ---
 
 # Holi-World：从第一视角经验构建世界理解
@@ -48,6 +59,8 @@ flowchart TD
 ```
 
 图依据：论文 §3.1–3.4 / Fig. 2–5。
+
+> 署名核对（2027-01-02）：[arXiv:2610.26549v1 作者元数据](https://arxiv.org/abs/2610.26549v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

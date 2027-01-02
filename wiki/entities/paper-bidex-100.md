@@ -6,7 +6,7 @@ tags:
   - benchmark
   - evaluation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.25459"
 project: https://robbyant-research.github.io/BiDex-100/
 code: https://github.com/robbyant-research/BiDex-100
@@ -26,11 +26,21 @@ sources:
   - ../../sources/sites/bidex-100.md
   - ../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md
 summary: "BiDex-100（arXiv:2610.25459）：BiDex-100用双臂多指手任务分别测记忆、长程、指令、少示范和泛化，并配对域内外布局；统一评测多种VLA，结果仍属于刚体仿真范围。"
+authors:
+  - "Yong Wang"
+  - "Kecheng Zheng"
+  - "Xing Zhu"
+  - "Chao Xu"
+  - "Yujun Shen"
+  - "Shengze Cai"
+institutions: [zju, ant-group]
 ---
 
 # BiDex-100（arXiv:2610.25459）
 
 **BiDex-100**（*BiDex-100: A Comprehensive Benchmark for Bimanual Dexterous Manipulation Across 100+ Simulation Tasks*，[arXiv:2610.25459](https://arxiv.org/abs/2610.25459)，[项目页](https://robbyant-research.github.io/BiDex-100/)，[代码](https://github.com/robbyant-research/BiDex-100)）来自 [具身智能小站 2026-11-01 盘点](../../sources/blogs/wechat_embodied_station_56_papers_libero_dynamic_latency_eval_2026-11-01.md)，属「评测与基准」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.25459v2 作者元数据](https://arxiv.org/abs/2610.25459v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2610.25459v2) 中明确匹配的已注册机构：Zhejiang University、Ant Group。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

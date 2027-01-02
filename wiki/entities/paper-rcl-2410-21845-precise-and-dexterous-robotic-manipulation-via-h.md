@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-11-05
+updated: 2027-01-02
 arxiv: "2410.21845"
 venue: "Science Robotics"
 code: https://github.com/rail-berkeley/hil-serl
@@ -24,11 +24,19 @@ sources:
   - ../../sources/repos/lerobot.md
 original:
   - ../../sources/papers/next500-20261212-rank-333.md
+authors:
+  - "Jianlan Luo"
+  - "Charles Xu"
+  - "Jeffrey Wu"
+  - "Sergey Levine"
+institutions: [berkeley]
 ---
 
 # Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcemen...
 
 **Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 173/564** 篇，分组 **Foundational work**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2410.21845v3 作者元数据](https://arxiv.org/abs/2410.21845v3)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2410.21845v3) 中明确匹配的已注册机构：UC Berkeley。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, manipulation, tactile, audio, imitation-learning, data-collection]
 status: complete
-updated: 2026-09-26
+updated: 2027-01-02
 arxiv: "2609.29760"
 code: https://github.com/polyumi/PolyUMI-platform
 related:
@@ -16,11 +16,24 @@ sources:
 summary: "PolyUMI（arXiv:2609.29760）：手持 VisTA 同步视触听+本体采集并迁移感知手指；滑移控制视触听 8/10 vs 纯视觉 2/10（80 条示范）；polyumi/PolyUMI-platform 已开源。"
 original:
   - ../../sources/papers/next500-20261212-rank-321.md
+authors:
+  - "Conor W. Hayes"
+  - "Rickmer Krohn"
+  - "Aravind Ramaswami"
+  - "Anunth Ramaswami"
+  - "Nils Dengler"
+  - "Kevin M. Lynch"
+  - "J. Edward Colgate"
+  - "Georgia Chalvatzaki"
+  - "Matthew L. Elwin"
+institutions: [tu-darmstadt]
 ---
 
 # PolyUMI
 
 **PolyUMI**（*Accessible Visual-Tactile-Audio Data Collection for Object Inference and Manipulation*，[arXiv:2609.29760](https://arxiv.org/abs/2609.29760)，[代码](https://github.com/polyumi/PolyUMI-platform)，[项目页](https://polyumi-vista.github.io/)）收录自 [具身智能小站 12 篇清单](../../sources/blogs/wechat_embodied_station_12_papers_research_checklist_2026-09-26.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.29760v2 作者元数据](https://arxiv.org/abs/2609.29760v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.29760v2) 中明确匹配的已注册机构：TU Darmstadt。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

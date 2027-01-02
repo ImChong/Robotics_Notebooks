@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2602.06445"
 summary: "把电机能耗从「多目标奖励里的一堆加权项」里拆出来，改成 CMDP 下的显式不等式约束（再配合镜像对称 / 参考运动类约束），用 PPO-Lagrangian 在仿真里稳定求解，并在 BRUCE 上实现比 MPC、普通 PPO 显著更低能耗的稳健对称行走。"
 original: ../../sources/papers/humanoid_pnb_eco-energy-constrained-optimization-with-rl-for.md
@@ -11,11 +11,23 @@ sources:
 related:
   - ../overview/paper-notebook-category-03-high-impact-selection.md
   - ../overview/humanoid-paper-notebooks-index.md
+authors:
+  - "Weidong Huang"
+  - "Jingwen Zhang"
+  - "Jiongye Li"
+  - "Shibowen Zhang"
+  - "Jiayang Wu"
+  - "Jiayi Wang"
+  - "Hangxin Liu"
+  - "Yaodong Yang"
+  - "Yao Su"
 ---
 
 # ECO Energy Constrained Optimization with RL for Humanoid Walking
 
 **ECO Energy Constrained Optimization with RL for Humanoid Walking** 收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：03_High_Impact_Selection）。论文题为 *ECO: Energy-Constrained Optimization with Reinforcement Learning for Humanoid Walking*（arXiv:2602.06445，作者来自北京通用人工智能研究院 BIGAI 等）。ECO 把电机能耗与参考运动（镜像对称）从奖励中拿出来，写成约束，用 PPO-Lagrangian 训练，策略在仿真中训练、直接部署到 BRUCE 小型人形机器人上。
+
+> 署名核对（2027-01-02）：[arXiv:2602.06445v1 作者元数据](https://arxiv.org/abs/2602.06445v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

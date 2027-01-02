@@ -6,7 +6,7 @@ project: https://github.com/cvg/nice-slam
 code: https://github.com/cvg/nice-slam
 tags: [slam, rgbd, 3dgs, gaussian-splatting, reconstruction]
 status: complete
-updated: 2026-11-18
+updated: 2027-01-02
 sources:
   - ../../sources/papers/vision3d_nice_slam_primary_paper_20261108.md
   - ../../sources/repos/vision3d_nice_slam_20261108.md
@@ -14,9 +14,21 @@ original:
   - ../../sources/papers/vision3d_nice_slam_primary_paper_20261108.md
   - ../../sources/repos/vision3d_nice_slam_20261108.md
 summary: "NICE-SLAM 采用 coarse/mid/fine 分层局部几何特征网格、颜色网格和预训练几何解码器，实现 RGB-D 稠密 SLAM 的大场景重建与相机跟踪。"
+authors:
+  - "Zihan Zhu"
+  - "Songyou Peng"
+  - "Viktor Larsson"
+  - "Weiwei Xu"
+  - "Hujun Bao"
+  - "Zhaopeng Cui"
+  - "Martin R. Oswald"
+  - "Marc Pollefeys"
+institutions: [zju, eth, lund, microsoft]
 ---
 
 # NICE-SLAM — 论文与作者源码深读
+
+> 署名核对（2027-01-02）：[arXiv:2112.12130v2 作者元数据](https://arxiv.org/abs/2112.12130v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2112.12130v2) 中明确匹配的已注册机构：Zhejiang University、ETH Zurich、Lund University、Microsoft。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

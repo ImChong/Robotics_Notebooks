@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook, humanoid-leg, decoupled-actuation, fast-metric]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2511.10021"
 code: "https://github.com/egordv/the_FAST_metric"
 summary: "人形腿长期卡在「好看 vs 敏捷」的二选一里：要拟人外观（前向膝、串联结构）就牺牲速度，要敏捷（Cassie/Digit 的解耦结构）就长得像鸟腿。DecARt Leg 用 准伸缩（pantograph + 齿轮膝）机构把「腿长」和「腿俯仰」解耦、把所有电机都放到膝盖以上以压低摆动惯量、再用多连杆把 2 自由度踝的力矩从近端远程传过来，做到一条前向膝、拟人外观的腿也能拿到 Cassie 级的摆腿速度。"
@@ -16,11 +16,18 @@ related:
   - ./unitree-g1.md
   - ../concepts/whole-body-control.md
   - ../concepts/humanoid-parallel-joint-kinematics.md
+authors:
+  - "Egor Davydenko"
+  - "Andrei Volchenkov"
+  - "Vladimir Gerasimov"
+  - "Roman Gorbachev"
 ---
 
 # DecARt Leg
 
 **DecARt Leg: Design and Evaluation of a Novel Humanoid Robot Leg with Decoupled Actuation for Agile Locomotion**（Egor Davydenko 等，MIPT；arXiv:2511.10021v1，2025-11-13）收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：12_Hardware_Design）。本页以 **论文原文全文**（8 页，§I–§VII）为依据编译，并保留深读笔记中的要点；笔记与论文细节以原文为准。
+
+> 署名核对（2027-01-02）：[arXiv:2511.10021v1 作者元数据](https://arxiv.org/abs/2511.10021v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'mbrl', 'reinforcement-learning', 'locomotion']
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.08853"
 venue: "arXiv 2026"
 related:
@@ -18,11 +18,18 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md
 summary: "CAST（arXiv:2609.08853）：交替 state-value 目标把规划器行为与策略想象轨迹接起来；DMControl+HumanoidBench 1M 步均值 764±63；Go2 真机倒立迁移。"
 original: ../../sources/papers/cast_mbrl_arxiv_2609_08853.md
+authors:
+  - "Pietro Noah Crestaz"
+  - "Mohamed Yassine Kabouri"
+  - "Nicolas Mansard"
+  - "Andrea Del Prete"
 ---
 
 # CAST
 
 **CAST**（*Alternating State-Value Targets and Expanded Policy Gradients for Model-Based Reinforcement Learning*，[arXiv:2609.08853](https://arxiv.org/abs/2609.08853)，[项目/代码](https://pietronoah.github.io/cast/)）— 详见 [具身智能小站 10 篇盘点（2026-09-09）](../../sources/blogs/wechat_embodied_station_visual_focus_10_papers_2026-09-09.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.08853v2 作者元数据](https://arxiv.org/abs/2609.08853v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

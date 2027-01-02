@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2603.16195"
 venue: "2026"
 code: https://github.com/Haodong-Yan/S-VAM
@@ -19,11 +19,28 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 original: ../../sources/papers/rcl_awesome_wam_2603_16195_s-vam-shortcut-video-action-model-by-sel.md
+authors:
+  - "Haodong Yan"
+  - "Zhide Zhong"
+  - "Jiaguan Zhu"
+  - "Junjie He"
+  - "Weilin Yuan"
+  - "Wenxuan Song"
+  - "Xin Gong"
+  - "Yingjie Cai"
+  - "Guanyi Zhao"
+  - "Xu Yan"
+  - "Bingbing Liu"
+  - "Ying-Cong Chen"
+  - "Haoang Li"
+institutions: [hkust-gz, huawei]
 ---
 
 # S-VAM
 
 **S-VAM: Shortcut Video-Action Model by Self-Distilling Geometric and Semantic Foresight** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 471/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2603.16195v2 作者元数据](https://arxiv.org/abs/2603.16195v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2603.16195v2) 中明确匹配的已注册机构：Hong Kong University of Science and Technology (Guangzhou)、Huawei。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

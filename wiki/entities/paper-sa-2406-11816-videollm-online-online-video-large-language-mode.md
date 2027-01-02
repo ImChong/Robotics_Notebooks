@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-egocentric-vision, sun254667-ego]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2406.11816"
 venue: "CVPR 2024"
 summary: "Online video LLM framework designed for streaming egocentric video input"
@@ -19,11 +19,25 @@ sources:
   - ../../sources/papers/sun_awesome_ego_catalog.md
   - ../../sources/repos/awesome-egocentric-vision.md
 original: ../../sources/papers/sun_awesome_ego_2406_11816_videollm-online-online-video-large-langu.md
+authors:
+  - "Joya Chen"
+  - "Zhaoyang Lv"
+  - "Shiwei Wu"
+  - "Kevin Qinghong Lin"
+  - "Chenan Song"
+  - "Difei Gao"
+  - "Jia-Wei Liu"
+  - "Ziteng Gao"
+  - "Dongxing Mao"
+  - "Mike Zheng Shou"
+institutions: [nus, meta]
 ---
 
 # VideoLLM-online
 
 **VideoLLM-online: Online Video Large Language Model for Streaming Video** 收录于 [Awesome Egocentric Vision](https://github.com/sun254667/awesome-egocentric-vision) **第 151/249** 篇，分组 **294 Real-time Streaming & Proactive Interaction**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2406.11816v1 作者元数据](https://arxiv.org/abs/2406.11816v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2406.11816v1) 中明确匹配的已注册机构：National University of Singapore、Meta。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

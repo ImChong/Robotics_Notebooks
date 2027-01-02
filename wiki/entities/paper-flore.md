@@ -6,7 +6,7 @@ tags:
   - manipulation
   - contact-rich
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.35862"
 project: https://louis-leee.github.io/FLoRe/
 code: https://github.com/amazon-far/FLoRe
@@ -27,11 +27,23 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md
 summary: "FLoRe（arXiv:2610.35862）：用带力传感的手持夹爪与身体追踪器采集示范，策略联合预测动作和双手力命令。"
 original: ../../sources/papers/inbound-next200-099-paper-flore.md
+authors:
+  - "Sihang Li"
+  - "Xiaofeng Guo"
+  - "Jinkun Cao"
+  - "Charlie Cheng"
+  - "Ruihan Yang"
+  - "Chen Feng"
+  - "Guanya Shi"
+  - "Haozhi Qi"
+institutions: [cmu, uchicago, nyu, amazon]
 ---
 
 # FLoRe: Learning Force-Reactive Humanoid Loco-Manipulation（力反馈响应式人形移动操作学习）
 
 **FLoRe**（*Learning Force-Reactive Humanoid Loco-Manipulation*，[arXiv:2610.35862](https://arxiv.org/abs/2610.35862)，[项目页](https://louis-leee.github.io/FLoRe/)）来自 [具身智能小站 2026-10-28 盘点](../../sources/blogs/wechat_embodied_station_59_papers_human_video_to_robot_experience_2026-10-28.md)，属「灵巧与接触操作」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.35862v1 作者元数据](https://arxiv.org/abs/2610.35862v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2610.35862v1) 中明确匹配的已注册机构：Carnegie Mellon University、University of Chicago、New York University、Amazon。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

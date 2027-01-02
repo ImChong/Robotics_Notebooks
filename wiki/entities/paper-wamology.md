@@ -4,7 +4,7 @@ project_id: paper-wamology
 arxiv: "2612.29375"
 project: https://research.nvidia.com/labs/srl/projects/wamology/
 status: complete
-updated: 2026-12-24
+updated: 2027-01-02
 tags: [robotics, generative-world-models, imitation-learning]
 summary: "在统一训练与评测协议下拆分视频预训练、视频监督、未来条件、动作耦合与感知表征的作用。"
 original: ../../sources/papers/paper-wamology.md
@@ -18,11 +18,20 @@ related:
   - ./paper-fast-wam.md
   - ./robolab.md
   - ./paper-rcl-ref-aa9c28fbf4242ea03696-droid-a-large-scale-in-the-wild-robot-manipulati.md
+authors:
+  - "Elie Aljalbout"
+  - "Moritz Reuss"
+  - "Alperen Degirmenci"
+  - "Jenai Xuning Yang"
+  - "Yashraj Narang"
+  - "Fabio Ramos"
 ---
 
 # WAMology：世界动作模型的受控设计对照 / WAMology: What Matters in World Action Modeling
 
 **一手资料：** [论文 v1](https://arxiv.org/abs/2612.29375v1) · [PDF](https://arxiv.org/pdf/2612.29375v1) · [NVIDIA 项目页](https://research.nvidia.com/labs/srl/projects/wamology/index.html) · [六轴对照](https://research.nvidia.com/labs/srl/projects/wamology/design-axes.html) · [实验与计算量](https://research.nvidia.com/labs/srl/projects/wamology/experiments.html)。NVIDIA Seattle Robotics Lab；Elie Aljalbout 与 Moritz Reuss 共同一作，Alperen Degirmenci、Jenai Xuning Yang、Yashraj Narang、Fabio Ramos。2026-12-17 arXiv v1，代码及权重尚待发布（12 月 24 日核对）。
+
+> 署名核对（2027-01-02）：[arXiv:2612.29375v1 作者元数据](https://arxiv.org/abs/2612.29375v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, optimization, llm-training, muon, moonshot, moe]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2502.16982"
 venue: "arXiv preprint"
 code: "https://github.com/MoonshotAI/Moonlight"
@@ -15,11 +15,42 @@ related:
   - ../comparisons/deep-learning-optimizers.md
   - ../methods/adamw.md
   - ../concepts/transformer.md
+authors:
+  - "Jingyuan Liu"
+  - "Jianlin Su"
+  - "Xingcheng Yao"
+  - "Zhejun Jiang"
+  - "Guokun Lai"
+  - "Yulun Du"
+  - "Yidao Qin"
+  - "Weixin Xu"
+  - "Enzhe Lu"
+  - "Junjie Yan"
+  - "Yanru Chen"
+  - "Huabin Zheng"
+  - "Yibo Liu"
+  - "Shaowei Liu"
+  - "Bohong Yin"
+  - "Weiran He"
+  - "Han Zhu"
+  - "Yuzhi Wang"
+  - "Jianzhou Wang"
+  - "Mengnan Dong"
+  - "Zheng Zhang"
+  - "Yongsheng Kang"
+  - "Hao Zhang"
+  - "Xinran Xu"
+  - "Yutao Zhang"
+  - "Yuxin Wu"
+  - "Xinyu Zhou"
+  - "Zhilin Yang"
 ---
 
 # Muon is Scalable for LLM Training（arXiv:2502.16982）
 
 **Muon is Scalable for LLM Training** 是 **月之暗面（Moonshot AI）** 发表的 Muon **第一篇大规模验证论文**（arXiv:2502.16982），也是目前引用最多、影响力最大的 Muon 工作。论文证明：在正确配置 **Weight Decay** 与 **Per-parameter Update Scale** 后，基于矩阵正交化的 Muon 可直接用于 **Billion-scale LLM** 预训练，无需大量额外超参搜索。
+
+> 署名核对（2027-01-02）：[arXiv:2502.16982v1 作者元数据](https://arxiv.org/abs/2502.16982v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

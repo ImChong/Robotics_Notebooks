@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2110.03239"
 summary: "Domain Randomization（DR）是 sim-to-real 领域最常用的方法之一，但这篇论文提供了理论框架来解释为什么 DR 能在不需要任何现实数据的情况下成功迁移，并证明了使用记忆（历史依赖策略）对 DR 的成功至关重要。"
 original: ../../sources/papers/humanoid_pnb_domain-randomization-understanding-sim-to-real-t.md
@@ -13,11 +13,20 @@ related:
   - ../overview/humanoid-paper-notebooks-index.md
   - ../concepts/domain-randomization.md
   - ../concepts/sim2real.md
+authors:
+  - "Xiaoyu Chen"
+  - "Jiachen Hu"
+  - "Chi Jin"
+  - "Lihong Li"
+  - "Liwei Wang"
+institutions: [pku, princeton, amazon]
 ---
 
 # Understanding Domain Randomization for Sim-to-real Transfer
 
 **Understanding Domain Randomization for Sim-to-real Transfer**（Chen, Hu, Jin, Li, Wang；ICLR 2022）收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：01_Foundational_RL）。本页为论文实体页，依据 arXiv 原文（v2）通读正文得出；论文为纯理论工作，没有数值实验。
+
+> 署名核对（2027-01-02）：[arXiv:2110.03239v2 作者元数据](https://arxiv.org/abs/2110.03239v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2110.03239v2) 中明确匹配的已注册机构：Peking University、Princeton University、Amazon。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -8,7 +8,7 @@ tags:
   - flow-matching
   - pku
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.18117"
 related:
   - ../tasks/manipulation.md
@@ -23,11 +23,21 @@ sources:
   - ../../sources/sites/opendexgrasp.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md
 summary: "OpenDexGrasp（arXiv:2609.18117）：自然语言功能意图 + 多视角 RGB + 点云几何 → 高 DoF 任务导向抓取；C2A 数据：1.24M 自动合成 + 27.42k 遥操作对齐；真机平均成功率 72.0%。"
+authors:
+  - "Jiyao Zhang"
+  - "Junhan Wang"
+  - "Tianyu Wang"
+  - "Zeyuan Chen"
+  - "Anthony Bolton"
+  - "Yitong Peng"
+  - "Hao Dong"
 ---
 
 # OpenDexGrasp：开放词汇任务导向的灵巧抓取（arXiv:2609.18117）
 
 **OpenDexGrasp**（*OpenDexGrasp: Open-vocabulary Task-Oriented Dexterous Grasping*，[arXiv:2609.18117](https://arxiv.org/abs/2609.18117)，[项目页](https://opendexgrasp.github.io/)）来自 [具身智能小站 11 篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md)（2026-09-20）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.18117v4 作者元数据](https://arxiv.org/abs/2609.18117v4)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

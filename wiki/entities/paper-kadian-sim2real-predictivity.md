@@ -6,7 +6,7 @@ tags:
   - evaluation
   - benchmark
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 venue: "RA-L 2020"
 related:
   - ../tasks/vision-language-navigation.md
@@ -22,11 +22,23 @@ sources:
 summary: "系统研究仿真评测指标能否预测真机表现，为 benchmark 设计提供依据。"
 original: ../../sources/papers/freedof_sim2real_38_kadian-sim2real-predictivity.md
 arxiv: "1912.06321"
+authors:
+  - "Abhishek Kadian"
+  - "Joanne Truong"
+  - "Aaron Gokaslan"
+  - "Alexander Clegg"
+  - "Erik Wijmans"
+  - "Stefan Lee"
+  - "Manolis Savva"
+  - "Sonia Chernova"
+  - "Dhruv Batra"
 ---
 
 # Sim2Real predictivity: does evaluation in simulation predict real-world performance?
 
 **Sim2Real predictivity: does evaluation in simulation predict real-world performance?**（RA-L 2020）收录于 [自由度FreeDof · Sim2Real 四条路线梳理](../../sources/blogs/wechat_freedof_sim2real_four_routes_dr_to_residual_2026-08-23.md) 参考文献 **[38/44]**，归类 **监控与评测**。
+
+> 署名核对（2027-01-02）：[arXiv:1912.06321v2 作者元数据](https://arxiv.org/abs/1912.06321v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

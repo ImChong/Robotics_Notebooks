@@ -6,15 +6,22 @@ project: https://github.com/sshaoshuai/PointRCNN
 code: https://github.com/sshaoshuai/PointRCNN
 tags: [3d-vision, point-cloud, depth-estimation, autonomous-perception]
 status: complete
-updated: 2026-11-08
+updated: 2027-01-02
 sources:
   - ../../sources/papers/vision3d_point_rcnn_primary_paper_20261108.md
 original:
   - ../../sources/papers/vision3d_point_rcnn_primary_paper_20261108.md
 summary: "PointRCNN 先从原始 LiDAR 点云逐点前景分割生成 bottom-up 3D proposals，再在规范坐标的 RoI 中精修物体框。"
+authors:
+  - "Shaoshuai Shi"
+  - "Xiaogang Wang"
+  - "Hongsheng Li"
+institutions: [cuhk]
 ---
 
 # PointRCNN / 3D Object Proposal Generation and Detection from Point Cloud
+
+> 署名核对（2027-01-02）：[arXiv:1812.04244v2 作者元数据](https://arxiv.org/abs/1812.04244v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/1812.04244v2) 中明确匹配的已注册机构：Chinese University of Hong Kong。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

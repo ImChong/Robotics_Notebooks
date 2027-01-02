@@ -6,7 +6,7 @@ project: https://github.com/spla-tam/SplaTAM
 code: https://github.com/spla-tam/SplaTAM
 tags: [slam, rgbd, 3dgs, gaussian-splatting, reconstruction]
 status: complete
-updated: 2026-11-08
+updated: 2027-01-02
 sources:
   - ../../sources/papers/vision3d_splatam_primary_paper_20261108.md
   - ../../sources/repos/vision3d_splatam_20261108.md
@@ -14,9 +14,19 @@ original:
   - ../../sources/papers/vision3d_splatam_primary_paper_20261108.md
   - ../../sources/repos/vision3d_splatam_20261108.md
 summary: "SplaTAM 从未经位姿标注的 RGB-D 帧在线优化 3D Gaussian 地图与相机轨迹，用 silhouette 掩码处理可见区域、地图增密和建图。"
+authors:
+  - "Nikhil Keetha"
+  - "Jay Karhade"
+  - "Krishna Murthy Jatavallabhula"
+  - "Gengshan Yang"
+  - "Sebastian Scherer"
+  - "Deva Ramanan"
+  - "Jonathon Luiten"
 ---
 
 # SplaTAM — 论文与作者源码深读
+
+> 署名核对（2027-01-02）：[arXiv:2312.02126v3 作者元数据](https://arxiv.org/abs/2312.02126v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

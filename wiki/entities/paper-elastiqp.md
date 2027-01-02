@@ -8,7 +8,7 @@ tags:
   - wbc
   - stanford
 status: complete
-updated: 2026-09-20
+updated: 2027-01-02
 arxiv: "2609.19080"
 code: https://github.com/StanfordASL/elastiqp
 related:
@@ -23,11 +23,18 @@ sources:
   - ../../sources/repos/elastiqp.md
   - ../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md
 summary: "ElastiQP（arXiv:2609.19080）：不等式约束带精确 L1 软化并折进凝聚 QP，等式动力学保持硬约束；不可行时违约集中到冲突不等式，微秒级控制循环仍返回控制量。"
+authors:
+  - "Daniel Morton"
+  - "Jon Arrizabalaga"
+  - "Zachary Manchester"
+  - "Marco Pavone"
 ---
 
 # ElastiQP：面向约束机器人控制的弹性 QP 求解器
 
 **ElastiQP**（*ElastiQP: An Always-Feasible QP Solver for Constrained Robot Control*，[arXiv:2609.19080](https://arxiv.org/abs/2609.19080)，[代码](https://github.com/StanfordASL/elastiqp)）来自 [具身智能小站 11 篇盘点](../../sources/blogs/wechat_embodied_station_11_papers_constraint_control_2026-09-20.md)（2026-09-20）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.19080v1 作者元数据](https://arxiv.org/abs/2609.19080v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

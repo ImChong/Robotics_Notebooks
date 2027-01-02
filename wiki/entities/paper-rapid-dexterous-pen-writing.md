@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, dexterous-manipulation, in-hand, jacobian]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.11775"
 code: https://github.com/srl-ethz/dexterity_from_jacobian
 related:
@@ -15,11 +15,18 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md
 summary: "ORCA 手在线估计任务 Jacobian，约 18 秒激励后手内写字；无仿真/预收集示范。"
 original: ../../sources/papers/rapid-dexterous-pen-writing_arxiv_2609_11775.md
+authors:
+  - "Kai Stewart"
+  - "Yasunori Toshimitsu"
+  - "Robert K. Katzschmann"
+institutions: [eth]
 ---
 
 # Rapid Dexterous Pen Writing（arXiv:2609.11775）
 
 **Rapid Dexterous Pen Writing**（[Rapid Learning of Dexterous In-Hand Pen Writing through Real-Time Jacobian Estimation](https://arxiv.org/abs/2609.11775)）来自 [具身智能小站 14 篇盘点](../../sources/blogs/wechat_embodied_station_14_papers_dexterous_wm_humanoid_2026-09-11.md)。ORCA 手在线估计任务 Jacobian，约 18 秒激励后手内写字；无仿真/预收集示范。
+
+> 署名核对（2027-01-02）：[arXiv:2609.11775v1 作者元数据](https://arxiv.org/abs/2609.11775v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.11775v1) 中明确匹配的已注册机构：ETH Zurich。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

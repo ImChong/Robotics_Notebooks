@@ -7,7 +7,7 @@ tags:
   - manipulation
   - dexterous
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.39044"
 project: https://arth-shukla.github.io/catch-it-all/
 code: https://github.com/arth-shukla/catch-it-all
@@ -26,11 +26,21 @@ sources:
   - ../../sources/sites/catch-it-all.md
   - ../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md
 summary: "Catch It All（arXiv:2610.39044）：Catch It All! 用抓握奖励和安全课程训练动态接物，再零样本部署到 G1。"
+authors:
+  - "Arth Shukla"
+  - "Kehlani Fay"
+  - "Huaze Liu"
+  - "Darin Djapri"
+  - "Alexiy Buynitsky"
+  - "Nicklas Hansen"
+institutions: [ucsd, harvey-mudd]
 ---
 
 # Catch It All（arXiv:2610.39044）
 
 **Catch It All**（*Catch It All!: Generalizable Dynamic Catching with a Dexterous Hand*，[arXiv:2610.39044](https://arxiv.org/abs/2610.39044)，[项目页](https://arth-shukla.github.io/catch-it-all/)，[代码](https://github.com/arth-shukla/catch-it-all)）来自 [具身智能小站 2026-10-30 盘点](../../sources/blogs/wechat_embodied_station_28_papers_event2reward_progress_rewards_2026-10-30.md)，属「灵巧操作与抓取」组。
+
+> 署名核对（2027-01-02）：[arXiv:2610.39044v1 作者元数据](https://arxiv.org/abs/2610.39044v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2610.39044v1) 中明确匹配的已注册机构：UC San Diego、Harvey Mudd College。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

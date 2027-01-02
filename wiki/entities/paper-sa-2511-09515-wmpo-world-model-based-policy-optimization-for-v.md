@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-07
+updated: 2027-01-02
 arxiv: "2511.09515"
 venue: "arXiv 2025"
 summary: "World model-based policy optimization for VLAs."
@@ -22,11 +22,20 @@ sources:
   - ../../sources/blogs/wechat_xinjiqishijue_embodied_algorithm_stack_2026-11-04.md
 original:
   - ../../sources/papers/sun_awesome_wm_2511_09515_wmpo-world-model-based-policy-optimizati.md
+authors:
+  - "Fangqi Zhu"
+  - "Zhengyang Yan"
+  - "Zicong Hong"
+  - "Quanxin Shou"
+  - "Xiao Ma"
+  - "Song Guo"
 ---
 
 # WMPO
 
 **WMPO: World Model-based Policy Optimization for Vision-Language-Action Models** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 231/571** 篇，分组 **63 World Models for VLA Training & Evaluation Combining Paradigms**。下文补充作者原文的机制、实验和复现边界。
+
+> 署名核对（2027-01-02）：[arXiv:2511.09515v1 作者元数据](https://arxiv.org/abs/2511.09515v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

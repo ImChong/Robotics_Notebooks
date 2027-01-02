@@ -9,7 +9,7 @@ tags:
   - medical
   - mobile-manipulation
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.04255"
 original: ../../sources/papers/actor-humanoid-or_arxiv_2611_04255.md
 related:
@@ -28,11 +28,21 @@ related:
 sources:
   - ../../sources/papers/actor-humanoid-or_arxiv_2611_04255.md
 summary: "ActOR（arXiv:2611.04255，约翰斯·霍普金斯大学）：把墙面环境相机与人形头部相机融合为共享的物体级数字孪生，由 LLM 在其上调度预编程技能并凭执行反馈重试 / 重规划；手术室仿真中闭环将成功率由 46.7% 提到 83.3%，Unitree G1 实机 20 次单瓶丢弃成功 14 次。"
+authors:
+  - "Han Zhang"
+  - "Sicheng Lu"
+  - "Aleks Santari"
+  - "Jeffrey K. Jopling"
+  - "Masaru Ishii"
+  - "Mathias Unberath"
+institutions: [jhu]
 ---
 
 # ActOR：手术室人形机器人的环境智能体编排（arXiv:2611.04255）
 
 **ActOR**（*Ambient AI-Based Agentic Orchestration for Humanoid Autonomy in Operating Rooms*，[arXiv:2611.04255](https://arxiv.org/abs/2611.04255)，v1，2026-11-03，cs.RO）来自约翰斯·霍普金斯大学与 Johns Hopkins Medical Institutions（Han Zhang、Sicheng Lu 同等贡献；通讯 Mathias Unberath 组）。代码论文称「发表后公开」，目前未开源。
+
+> 署名核对（2027-01-02）：[arXiv:2611.04255v1 作者元数据](https://arxiv.org/abs/2611.04255v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2611.04255v1) 中明确匹配的已注册机构：Johns Hopkins University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

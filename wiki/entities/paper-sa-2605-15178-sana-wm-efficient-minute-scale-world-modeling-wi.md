@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2605.15178"
 venue: "arXiv 2025"
 summary: "Efficient minute-scale world modeling with hybrid linear diffusion transformer."
@@ -22,11 +22,23 @@ sources:
   - ../../sources/sites/sa-2605-15178-sana-wm-efficient-minute-scale-world-modeling-wi-project.md
 original:
   - ../../sources/papers/sa-2605-15178-sana-wm-efficient-minute-scale-world-modeling-wi_arxiv_2605_15178.md
+authors:
+  - "Haoyi Zhu"
+  - "Haozhe Liu"
+  - "Yuyang Zhao"
+  - "Tian Ye"
+  - "Junsong Chen"
+  - "Jincheng Yu"
+  - "Tong He"
+  - "Song Han"
+  - "Enze Xie"
 ---
 
 # SANA-WM
 
 **SANA-WM: Efficient Minute-Scale World Modeling with Hybrid Linear Diffusion Transformer** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 151/571** 篇，分组 **47 General Foundation World Models**。
+
+> 署名核对（2027-01-02）：[arXiv:2605.15178v1 作者元数据](https://arxiv.org/abs/2605.15178v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

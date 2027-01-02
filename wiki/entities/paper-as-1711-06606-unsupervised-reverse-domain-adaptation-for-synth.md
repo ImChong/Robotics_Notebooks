@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-sim2real, longchao-sim2real]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "1711.06606"
 venue: "IEEE transactions on medical imaging"
 summary: "LongchaoDa AwesomeSim2Real 收录；分组 Observation / Domain Adaptation。 本页是清单索引，细节以原文为准。"
@@ -18,11 +18,17 @@ sources:
   - ../../sources/papers/lc_awesome_sim2real_catalog.md
   - ../../sources/repos/awesome-sim2real.md
 original: ../../sources/papers/lc_awesome_sim2real_1711_06606_unsupervised-reverse-domain-adaptation-f.md
+authors:
+  - "Faisal Mahmood"
+  - "Richard Chen"
+  - "Nicholas J. Durr"
 ---
 
 # Unsupervised reverse domain adaptation for synthetic medical images via adver...
 
 **Unsupervised reverse domain adaptation for synthetic medical images via adversarial training** 收录于 [AwesomeSim2Real](https://github.com/LongchaoDa/AwesomeSim2Real) **第 041/139** 篇，分组 **Observation / Domain Adaptation**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:1711.06606v2 作者元数据](https://arxiv.org/abs/1711.06606v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

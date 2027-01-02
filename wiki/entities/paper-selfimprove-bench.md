@@ -6,7 +6,7 @@ project: https://theseus-labs-rsi.github.io/SelfImprove-Bench/
 code: https://github.com/theseus-labs-rsi/SelfImprove-Bench
 tags: [benchmark, rsi, llm-agents, evaluation]
 status: complete
-updated: 2026-11-09
+updated: 2027-01-02
 summary: "测量智能体利用反馈修改自身后，能力能否迁移到未见任务，而非只记住训练关卡。"
 related:
   - ../queries/embodied-eval-benchmark-selection-loop.md
@@ -19,9 +19,22 @@ sources:
   - ../../sources/repos/selfimprove-bench.md
 original:
   - ../../sources/papers/selfimprove-bench_arxiv_2611_02797.md
+authors:
+  - "Bangrui Xu"
+  - "Jie Yang"
+  - "Sidi Chen"
+  - "Xuanhe Zhou"
+  - "Jiantao Qiu"
+  - "Qianyu Yang"
+  - "Zijie Wang"
+  - "Fan Wu"
+  - "Zhoufutu Wen"
+institutions: [sjtu, shanghai-ai-lab]
 ---
 
 # SelfImprove-Bench: Evaluating Generalization in Self-Improving Agents｜自我改进智能体的泛化评测
+
+> 署名核对（2027-01-02）：[arXiv:2611.02797v1 作者元数据](https://arxiv.org/abs/2611.02797v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2611.02797v1) 中明确匹配的已注册机构：Shanghai Jiao Tong University、Shanghai AI Lab。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -3,7 +3,7 @@ type: entity
 project_id: barrier-state-safe-navigation
 tags: [paper, world-model, control]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2611.05617"
 code: "https://github.com/TRL-NJU/planning-guided-safety-corridor"
 summary: "Barrier-State Safe Navigation（arXiv:2611.05617）：作者沿前方路径拼接多个安全区域，把连续弯道和窄通道纳入同一个约束。"
@@ -17,11 +17,17 @@ related:
   - ../methods/generative-world-models.md
   - ../methods/vla.md
   - ../overview/embodied-station-2026-11-05-43-papers-technology-map.md
+authors:
+  - "Yunlin Wei"
+  - "Fangfei Li"
+  - "Junhui Zhang"
 ---
 
 # Barrier-State Safe Navigation（arXiv:2611.05617）
 
 **Barrier-State Safe Navigation**（*Barrier-State-Based Safe Navigation in Complex Environments Using Look-Ahead Safety Corridors*，[arXiv:2611.05617](https://arxiv.org/abs/2611.05617)，[代码](https://github.com/TRL-NJU/planning-guided-safety-corridor)）来自 [具身智能小站 2026-11-05 盘点](../../sources/blogs/wechat_embodied_station_43_papers_grasp_mesa_airoa_2026-11-05.md)，属「世界模型与控制」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.05617v1 作者元数据](https://arxiv.org/abs/2611.05617v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

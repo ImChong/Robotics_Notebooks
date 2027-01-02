@@ -9,7 +9,7 @@ tags:
   - benchmark
   - graph-neural-network
 status: complete
-updated: 2026-11-09
+updated: 2027-01-02
 arxiv: "2611.08814"
 original:
   - ../../sources/papers/tangrambench-goma_arxiv_2611_08814.md
@@ -29,11 +29,21 @@ related:
 sources:
   - ../../sources/papers/tangrambench-goma_arxiv_2611_08814.md
 summary: "TangramBench + GOMA（arXiv:2611.08814）：把七巧板每块零件当作智能体，用图网络共享策略 + MAPPO 在给定目标位姿下学习平面运动协调；仿真并发执行，真机仅定性顺序演示；紧密装配成功率仍落后于联合 RRT 加重规划。"
+authors:
+  - "Paul Knaußt"
+  - "Kay Pompetzki"
+  - "Nico Bohlinger"
+  - "Niklas Funk"
+  - "Cristiana de Farias"
+  - "Rolf Findeisen"
+  - "Jan Peters"
 ---
 
 # It Takes Two to Tangram：TangramBench 与 GOMA（arXiv:2611.08814）
 
 *It Takes Two to Tangram: Multi-Agent Object Centric Reinforcement Learning for Assembly*（[arXiv:2611.08814](https://arxiv.org/abs/2611.08814)，v1，2026-11-06，[项目页](https://tangrambench.org/)）。作者来自达姆施塔特工业大学（IAS、控制与信息物理系统实验室）、Hessian.AI、DFKI、Robotics Institute Germany；通讯作者 Jan Peters 组（论文首页）。原文归档见 [sources 归档](../../sources/papers/tangrambench-goma_arxiv_2611_08814.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2611.08814v1 作者元数据](https://arxiv.org/abs/2611.08814v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

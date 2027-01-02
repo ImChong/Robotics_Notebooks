@@ -3,7 +3,7 @@ type: entity
 project_id: paper-agentic-teacher-2611-17394
 tags: [paper,vla,robot-data,imitation-learning]
 status: complete
-updated: 2026-12-30
+updated: 2027-01-02
 arxiv: "2611.17394"
 project: https://agentic-teacher-2026.github.io/
 original:
@@ -17,11 +17,28 @@ related:
   - ./paper-touchtwin-2611-17619.md
   - ./xhand-1-pro-u.md
 summary: "从基础 VLA 的失败轨迹出发，使用编码智能体构建纠错控制器，再筛选可供基础策略学习的补救演示以进行后训练。"
+authors:
+  - "Gongyue Teng"
+  - "Yuqing Xie"
+  - "Yixian Zhang"
+  - "Feng Gao"
+  - "Shu'ang Yu"
+  - "Wenhao Tang"
+  - "Jiaji Rao"
+  - "Sukai Wang"
+  - "Guanghui Ren"
+  - "Ya Zhang"
+  - "Maoqing Yao"
+  - "Yu Wang"
+  - "Chao Yu"
+  - "Xinlei Chen"
 ---
 
 # Agentic-Teacher: An Agentic Data Engine for Failure-Driven VLA Post-Training｜Agentic-Teacher：失败驱动的 VLA 后训练数据引擎
 
 [arXiv v3](https://arxiv.org/abs/2611.17394v3) · [PDF](https://arxiv.org/pdf/2611.17394v3) · [项目主页与演示](https://agentic-teacher-2026.github.io/)
+
+> 署名核对（2027-01-02）：[arXiv:2611.17394v3 作者元数据](https://arxiv.org/abs/2611.17394v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

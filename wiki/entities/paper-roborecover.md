@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, benchmark, manipulation, vla, evaluation, recovery]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.28952"
 code: "https://github.com/RUCKBReasoning/RoboRecover"
 summary: "RoboRecover（2609.28952）：从执行偏差后的中间状态评测策略恢复；LIBERO 200 场景下正常起点与恢复排名不一致。"
@@ -15,11 +15,22 @@ related:
   - ../overview/embodied-research-12-papers-recover-wam-technology-map.md
   - ../tasks/manipulation.md
   - ../queries/embodied-eval-benchmark-selection-loop.md
+authors:
+  - "Yang Li"
+  - "Chen Zhao"
+  - "Zhuoran Wang"
+  - "Jiankang Wang"
+  - "Chao Shao"
+  - "Yihan Lin"
+  - "Haitao Shen"
+  - "Jing Zhang"
 ---
 
 # RoboRecover
 
 **RoboRecover: Benchmarking Robot Policy Recovery under Execution Deviations**（[arXiv:2609.28952](https://arxiv.org/abs/2609.28952)）收录自 [具身智能小站 12 篇盘点（恢复/WAM 专题）](../../sources/blogs/wechat_embodied_station_12_papers_recover_wam_2026-09-27.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.28952v1 作者元数据](https://arxiv.org/abs/2609.28952v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

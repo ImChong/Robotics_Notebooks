@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm, awesome-world-action-models-rcl]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2503.18938"
 venue: "arXiv 2025"
 code: https://github.com/Little-Podi/AdaWorld
@@ -25,11 +25,20 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 original: ../../sources/papers/sun_awesome_wm_2503_18938_adaworld-learning-adaptable-world-models.md
+authors:
+  - "Shenyuan Gao"
+  - "Siyuan Zhou"
+  - "Yilun Du"
+  - "Jun Zhang"
+  - "Chuang Gan"
+institutions: [hkust, mit]
 ---
 
 # AdaWorld
 
 **AdaWorld: Learning Adaptable World Models with Latent Actions** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 277/571** 篇，分组 **812 Manipulation**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2503.18938v4 作者元数据](https://arxiv.org/abs/2503.18938v4)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2503.18938v4) 中明确匹配的已注册机构：HKUST、MIT。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

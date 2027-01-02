@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-09
+updated: 2027-01-02
 arxiv: "2601.05230"
 venue: "arXiv 2026"
 summary: "Learns latent action world models in the wild."
@@ -20,11 +20,21 @@ sources:
   - ../../sources/papers/sa-2601-05230-learning-latent-action-world-models-in-the-wild_arxiv_2601_05230.md
 original:
   - ../../sources/papers/sa-2601-05230-learning-latent-action-world-models-in-the-wild_arxiv_2601_05230.md
+authors:
+  - "Quentin Garrido"
+  - "Tushar Nagarajan"
+  - "Basile Terver"
+  - "Nicolas Ballas"
+  - "Yann LeCun"
+  - "Michael Rabbat"
+institutions: [meta, nyu]
 ---
 
 # Learning Latent Action World Models In The Wild
 
 **Learning Latent Action World Models In The Wild** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 200/571** 篇，分组 **62 Joint WAM & Unified VLA-World Models**。
+
+> 署名核对（2027-01-02）：[arXiv:2601.05230v2 作者元数据](https://arxiv.org/abs/2601.05230v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2601.05230v2) 中明确匹配的已注册机构：Meta、NYU。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

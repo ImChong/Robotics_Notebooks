@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-12-08
+updated: 2027-01-02
 arxiv: "2412.03572"
 venue: "arXiv 2024"
 summary: "Navigation world models."
@@ -22,11 +22,20 @@ sources:
   - ../../sources/sites/sa-2412-03572-nwm-navigation-world-models-project.md
 original:
   - ../../sources/papers/sa-2412-03572-nwm-navigation-world-models_arxiv_2412_03572.md
+authors:
+  - "Amir Bar"
+  - "Gaoyue Zhou"
+  - "Danny Tran"
+  - "Trevor Darrell"
+  - "Yann LeCun"
+institutions: [meta, nyu]
 ---
 
 # NWM
 
 **NWM: Navigation World Models** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 351/571** 篇，分组 **813 Navigation**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2412.03572v2 作者元数据](https://arxiv.org/abs/2412.03572v2)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2412.03572v2) 中明确匹配的已注册机构：Meta、New York University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

@@ -6,7 +6,7 @@ project: https://deliverbench.github.io/
 code: https://github.com/theseus-labs-rsi/deliverbench
 tags: [benchmark, llm-agents, agentic-workflow, evaluation]
 status: complete
-updated: 2026-11-09
+updated: 2027-01-02
 summary: "连续多阶段专业项目交付中的状态保持、依赖追踪、文件修订与最终交付质量。"
 related:
   - ../concepts/ai-agent-evaluation.md
@@ -19,9 +19,36 @@ sources:
   - ../../sources/repos/deliverbench.md
 original:
   - ../../sources/papers/deliverbench_arxiv_2611_03412.md
+authors:
+  - "Yumou Liu"
+  - "Mingju Chen"
+  - "Zhoufutu Wen"
+  - "Qianyu Yang"
+  - "Zijie Wang"
+  - "Sihan Chen"
+  - "Yeqian Liu"
+  - "Chenghao Yang"
+  - "Tiliang Duan"
+  - "Qiyu Cai"
+  - "Yanglihong Xiao"
+  - "Jiayun Dong"
+  - "Jianlan Ma"
+  - "Shenhao Miao"
+  - "Yuhan Cao"
+  - "Lu Xu"
+  - "Que Shen"
+  - "Tian Gao"
+  - "Ziyu Liang"
+  - "Eric Yang"
+  - "Ge Zhang"
+  - "Jianpeng Jiao"
+  - "Xuanhe Zhou"
+  - "Fan Wu"
 ---
 
 # DeliverBench: Benchmarking AI Agents on Delivering Realistic Multi-Stage Professional Projects｜面向连续专业项目交付的智能体评测
+
+> 署名核对（2027-01-02）：[arXiv:2611.03412v3 作者元数据](https://arxiv.org/abs/2611.03412v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

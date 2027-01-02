@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-stub]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2505.24068"
 summary: "机器人控制器部署常受建模差异所困——为可计算而简化模型、或仿真器本身不准——通常需要临时手工调参才能在目标域达标。DiffCoTune 提出一个自动、基于梯度的调参框架，借助可微仿真器（differentiable simulators）提升部署域性能。方法迭代地采集 rollout，协同调（co-tune）仿真器参数与控制器参数，使迁移能在目标域少数几次试验内系统完成。具体地，构造多步目标并用交替优化有效把控制器适配到部署域。框架的可扩展性体现在：能对任意复杂度的模型法与学习法控制器协同调参，任务从低维倒立摆到高维四足与双足跟踪，在不同部署域均见性能提升。"
 original: ../../sources/papers/arxiv_2505_24068_diffcotune.md
@@ -12,11 +12,19 @@ sources:
 related:
   - ../overview/paper-notebook-category-10-sim-to-real.md
   - ../overview/humanoid-paper-notebooks-index.md
+authors:
+  - "Lokesh Krishna"
+  - "Sheng Cheng"
+  - "Junheng Li"
+  - "Naira Hovakimyan"
+  - "Quan Nguyen"
 ---
 
 # DiffCoTune
 
 **DiffCoTune: Differentiable Co-Tuning for Cross-domain Robot Control**（arXiv:2505.24068，cs.RO，2025-05-29）收录于 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html)（分类：10_Sim-to-Real）。本页已对照 **原始 arXiv 论文 PDF 全文**（方法、实验、对比与局限）编译；深读笔记仅作导读线索。
+
+> 署名核对（2027-01-02）：[arXiv:2505.24068v1 作者元数据](https://arxiv.org/abs/2505.24068v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

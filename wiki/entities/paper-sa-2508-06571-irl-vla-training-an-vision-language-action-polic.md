@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-models, sun254667-wm]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2508.06571"
 venue: "arXiv 2025"
 code: https://github.com/lidarcrafter/toolkit
@@ -20,11 +20,28 @@ sources:
   - ../../sources/papers/sun_awesome_wm_catalog.md
   - ../../sources/repos/awesome-world-models.md
 original: ../../sources/papers/sun_awesome_wm_2508_06571_irl-vla-training-an-vision-language-acti.md
+authors:
+  - "Anqing Jiang"
+  - "Yu Gao"
+  - "Yiru Wang"
+  - "Zhigang Sun"
+  - "Shuo Wang"
+  - "Yuwen Heng"
+  - "Hao Sun"
+  - "Shichen Tang"
+  - "Lijuan Zhu"
+  - "Jinhao Chai"
+  - "Jijun Wang"
+  - "Zichong Gu"
+  - "Hao Jiang"
+  - "Li Sun"
 ---
 
 # IRL-VLA
 
 **IRL-VLA: Training an Vision-Language-Action Policy via Reward World Model** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 444/571** 篇，分组 **82 Autonomous Driving**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2508.06571v3 作者元数据](https://arxiv.org/abs/2508.06571v3)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

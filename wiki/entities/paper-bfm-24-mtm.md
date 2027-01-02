@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, bfm, behavior-foundation-model, awesome-bfm-papers, meta]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2305.02968"
 venue: "2023 · ICML"
 code: https://github.com/facebookresearch/mtm
@@ -16,11 +16,21 @@ sources:
   - ../../sources/papers/bfm_awesome_41_catalog.md
   - ../../sources/blogs/wechat_embodied_ai_lab_bfm_41_papers_survey.md
 original: ../../sources/papers/bfm_awesome_mtm_arxiv_2305_02968.md
+authors:
+  - "Philipp Wu"
+  - "Arjun Majumdar"
+  - "Kevin Stone"
+  - "Yixin Lin"
+  - "Igor Mordatch"
+  - "Pieter Abbeel"
+  - "Aravind Rajeswaran"
 ---
 
 # MTM
 
 **MTM** 收录于 [awesome-bfm-papers](https://github.com/friedrichyuan/awesome-bfm-papers) **第 24/41** 篇，归类为 **02 Goal-conditioned 学习**（2023 · ICML）。
+
+> 署名核对（2027-01-02）：[arXiv:2305.02968v1 作者元数据](https://arxiv.org/abs/2305.02968v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

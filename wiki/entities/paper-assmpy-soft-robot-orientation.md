@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, soft-robot, mpc, ethz]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2609.14376"
 code: https://github.com/karakaron/aSSMPy
 related:
@@ -13,11 +13,19 @@ sources:
   - ../../sources/blogs/wechat_embodied_station_9_papers_resources_effvla_2026-09-15.md
 summary: "aSSMPy（arXiv:2609.14376）：扩展 aSSM 降阶 + 姿态控制；FEM 相对误差 2.6%/2.4%；100 Hz；文内 GitHub 入库日 404。"
 original: ../../sources/papers/assmpy_arxiv_2609_14376.md
+authors:
+  - "Aron Karakai"
+  - "Roshan S. Kaundinya"
+  - "Mike Yan Michelis"
+  - "Robert Katzschmann"
+  - "George Haller"
 ---
 
 # aSSMPy：软体机器人姿态 aSSM-MPC
 
 **aSSMPy**（[arXiv:2609.14376](https://arxiv.org/abs/2609.14376)，[代码](https://github.com/karakaron/aSSMPy)）——扩展 aSSM 降阶 + 姿态控制；FEM 相对误差 2.6%/2.4%；100 Hz；文内 GitHub 入库日 404。
+
+> 署名核对（2027-01-02）：[arXiv:2609.14376v1 作者元数据](https://arxiv.org/abs/2609.14376v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

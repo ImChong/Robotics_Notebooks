@@ -7,7 +7,7 @@ tags:
   - cross-embodiment
   - manipulation
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2609.21948"
 related:
   - ../overview/contact-rich-sim-10-papers-technology-map.md
@@ -22,11 +22,20 @@ sources:
 summary: "GALA（arXiv:2609.21948）：UEMR 把 3D 末端几何运动纳入 latent action 预训练；RoboCasa-GR1 68.3%、真机四任务平均 75.5%，移除 UEMR 后真机降至 68.5%。"
 original:
   - ../../sources/papers/gala_arxiv_2609_21948_fulltext_audit_20261212.md
+authors:
+  - "Yichen Liu"
+  - "Puzhen Yuan"
+  - "Xiang Zhu"
+  - "Yanjiang Guo"
+  - "Jianyu Chen"
+institutions: [tsinghua, shanghai-pil]
 ---
 
 # GALA（arXiv:2609.21948）
 
 **GALA**（*GALA: Geometry-Aware Latent Action Modeling for Vision-Language-Action Model Pretraining across Embodiments*，[arXiv:2609.21948](https://arxiv.org/abs/2609.21948)）来自 [具身智能小站 10 篇盘点](../../sources/blogs/wechat_embodied_station_contact_rich_sim_10_papers_2026-09-21.md)（策展档位：**跟进**）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.21948v1 作者元数据](https://arxiv.org/abs/2609.21948v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2609.21948v1) 中明确匹配的已注册机构：Tsinghua University、Shanghai Qi Zhi Institute。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

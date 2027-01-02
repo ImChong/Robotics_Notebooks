@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "1709.06158"
 venue: "3DV 2017"
 code: https://github.com/niessner/Matterport
@@ -19,11 +19,24 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 original: ../../sources/papers/rcl_awesome_wam_1709_06158_matterport3d-learning-from-rgb-d-data-in.md
+authors:
+  - "Angel Chang"
+  - "Angela Dai"
+  - "Thomas Funkhouser"
+  - "Maciej Halber"
+  - "Matthias Nießner"
+  - "Manolis Savva"
+  - "Shuran Song"
+  - "Andy Zeng"
+  - "Yinda Zhang"
+institutions: [princeton, stanford, tum]
 ---
 
 # Matterport3D
 
 **Matterport3D: Learning from RGB-D Data in Indoor Environments** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 113/564** 篇，分组 **Datasets**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:1709.06158v1 作者元数据](https://arxiv.org/abs/1709.06158v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/1709.06158v1) 中明确匹配的已注册机构：Princeton University、Stanford University、Technical University of Munich。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

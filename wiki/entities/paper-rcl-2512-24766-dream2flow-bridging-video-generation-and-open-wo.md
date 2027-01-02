@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, curated-index, awesome-world-action-models-rcl, rcl-wam-catalog]
 status: complete
-updated: 2026-10-06
+updated: 2027-01-02
 arxiv: "2512.24766"
 venue: "arXiv preprint"
 summary: "Dream2Flow converts generated human-interaction videos into 3D object trajectories, then uses domain-specific optimization or reinforcement learning to make a robot realize them. Its central benefit is an object-level in"
@@ -18,11 +18,20 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
 original: ../../sources/papers/rcl_awesome_wam_2512_24766_dream2flow-bridging-video-generation-and.md
+authors:
+  - "Karthik Dharmarajan"
+  - "Wenlong Huang"
+  - "Jiajun Wu"
+  - "Li Fei-Fei"
+  - "Ruohan Zhang"
+institutions: [stanford]
 ---
 
 # Dream2Flow
 
 **Dream2Flow: Bridging Video Generation and Open-World Manipulation with 3D Object Flow** 收录于 [Awesome World-Action Models (RCL)](https://github.com/rcl-robotics/Awesome-World-Action-Models) **第 311/564** 篇，分组 **WAMs**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2512.24766v1 作者元数据](https://arxiv.org/abs/2512.24766v1)，论文标题与本节点或对应原文归档一致；[同版本原文署名区](https://arxiv.org/html/2512.24766v1) 中明确匹配的已注册机构：Stanford University。仅计可从明确署名字段归一的机构，未核实全部单位或逐作者关系，不根据邮箱、资助、产品名推断。
 
 ## 一句话定义
 

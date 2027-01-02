@@ -7,7 +7,7 @@ tags:
   - manipulation
   - contact-rich
 status: complete
-updated: 2026-09-18
+updated: 2027-01-02
 arxiv: "2609.20761"
 
 related:
@@ -22,11 +22,21 @@ sources:
   - ../../sources/sites/agile-wam-taro.md
   - ../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md
 summary: "Agile-WAM（arXiv:2609.20761）：轻量触觉 WAM：共享 latent + vision-tactile-to-action flow matching；9 仿真 + 5 真机；11.9 ms 推理、真机 SR 相对 +29.4%。"
+authors:
+  - "Hanchu Zhou"
+  - "Brendan Lynch"
+  - "Raman Goyal"
+  - "Dechen Gao"
+  - "Begum Kasap"
+  - "Boqi Zhao"
+  - "Junshan Zhang"
 ---
 
 # Agile-WAM（arXiv:2609.20761）
 
 **Agile-WAM**（*An Agile Tactile World Action Model for Contact-Rich Robot Control*，[arXiv:2609.20761](https://arxiv.org/abs/2609.20761)，[项目页](https://hanchuzhou.github.io/TARO_project_page/)）来自 [具身智能小站 10 篇盘点](../../sources/blogs/wechat_embodied_station_10_papers_contact_wm_2026-09-18.md)（策展档位：**深读**）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.20761v2 作者元数据](https://arxiv.org/abs/2609.20761v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

@@ -2,7 +2,7 @@
 type: entity
 tags: ['paper', 'world-model', 'wam', 'distillation', 'manipulation']
 status: complete
-updated: 2026-09-16
+updated: 2027-01-02
 arxiv: "2609.15570"
 code: https://github.com/LoveJu1y/DIDO-WAM
 related:
@@ -18,11 +18,28 @@ sources:
   - ../../sources/sites/dido-wam.md
   - ../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md
 summary: "DIDO（arXiv:2609.15570）：把多步 WAM 去噪蒸馏为一步，用交互实体 bbox token + DINOv3 对齐，避免背景保留、接触动态丢失。"
+authors:
+  - "Jing Lyu"
+  - "Shuanghao Bai"
+  - "Runze Xiao"
+  - "Zhenyu Liao"
+  - "Wenxing Tan"
+  - "Zihan Tang"
+  - "Ruochuan Shi"
+  - "Cheng Peng"
+  - "Yuheng Ji"
+  - "Yihao Wang"
+  - "Badong Chen"
+  - "Pengwei Wang"
+  - "Zhongyuan Wang"
+  - "Xiaoguang Zhao"
 ---
 
 # DIDO（arXiv:2609.15570）
 
 **DIDO**（*DIDO: Distilling Interaction-Centric Dynamics into One-Step Denoising for World Action Models*，[arXiv:2609.15570](https://arxiv.org/abs/2609.15570)，[项目页](https://loveju1y.github.io/DIDO/)，[代码](https://github.com/LoveJu1y/DIDO-WAM)）来自 [具身智能小站 12 篇盘点](../../sources/blogs/wechat_embodied_station_12_papers_vla_deploy_2026-09-16.md)。
+
+> 署名核对（2027-01-02）：[arXiv:2609.15570v4 作者元数据](https://arxiv.org/abs/2609.15570v4)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

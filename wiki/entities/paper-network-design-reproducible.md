@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, network-science, reproducible-assembly, hardware, ceu, northeastern-us]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2609.03852"
 code: https://github.com/Barabasi-Lab/NetworkDesign
 related:
@@ -17,11 +17,17 @@ sources:
 summary: "Design Principles for Reproducible Networks（arXiv:2609.03852，CEU/Northeastern）：用 design set + Unigraphical Design Theorem 判断局部约束何时保证唯一装配，否则走 guided assembly；应用于 3618 个系统并用 3D 打印验证；Barabasi-Lab/NetworkDesign 已开源。"
 original:
   - ../../sources/papers/next500-20261212-rank-289.md
+authors:
+  - "Jasper van der Kolk"
+  - "Cory Glover"
+  - "Albert-Lásló Barabási"
 ---
 
 # 可复现网络的设计原则
 
 **Design Principles for Reproducible Networks**（[arXiv:2609.03852](https://arxiv.org/abs/2609.03852)，[代码](https://github.com/Barabasi-Lab/NetworkDesign)）由 **中欧大学（CEU）** 与 **美国东北大学（Northeastern）** Barabási Lab 的 Jasper van der Kolk、Cory Glover、Albert-László Barabási 提出：蛋白复合体、电路与模块化机器人都只在「装配成精确拓扑」时才能工作，但网络科学长期生成的是 **ensemble** 而不是 **可复现的唯一结构**。本文将构件遵守的局部约束编码为 **design set**，并给出 **Unigraphical Design Theorem**：何时这些约束能保证装配成唯一结构（unigraphical assembly）；否则用时间顺序把构造拆成可唯一装配的步骤（**guided assembly**）。
+
+> 署名核对（2027-01-02）：[arXiv:2609.03852v1 作者元数据](https://arxiv.org/abs/2609.03852v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

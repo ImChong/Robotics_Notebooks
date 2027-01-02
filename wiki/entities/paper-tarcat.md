@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, construction-robotics, taxonomy, skill-library, vla, uci]
 status: complete
-updated: 2026-09-15
+updated: 2027-01-02
 arxiv: "2608.25395"
 code: https://github.com/AICPS/TARCAT-Taxonomy
 related:
@@ -18,11 +18,19 @@ sources:
 summary: "TARCAT（arXiv:2608.25395）：41 动作原语 / 12 组 / 3 类连接建筑工种与机器人技能库；GitHub 发布分类 JSON 与视频标注。"
 original:
   - ../../sources/papers/last500-20261212-rank-639.md
+authors:
+  - "Sadman Sakib"
+  - "Zhangyi Peng"
+  - "Yujie Pang"
+  - "Yu Otsuki"
+  - "Mohammad Abdullah Al Faruque"
 ---
 
 # TARCAT
 
 **A Taxonomy of Construction Task Activities for Robot Workers**（[arXiv:2608.25395](https://arxiv.org/abs/2608.25395)，[标注仓](https://github.com/AICPS/TARCAT-Taxonomy)）——加州大学欧文分校（UC Irvine）AICPS。
+
+> 署名核对（2027-01-02）：[arXiv:2608.25395v3 作者元数据](https://arxiv.org/abs/2608.25395v3)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

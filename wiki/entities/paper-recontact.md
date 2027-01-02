@@ -6,7 +6,7 @@ tags:
   - tactile
   - dexterous
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2611.02968"
 project: https://recontact-robot.github.io/
 related:
@@ -23,11 +23,18 @@ sources:
   - ../../sources/sites/recontact.md
   - ../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md
 summary: "ReContact（arXiv:2611.02968）：从视频恢复物体中心的接触计划，再学习锚点、力向和滑移模式；用于遮挡下的换抓与支撑转移，仿真统计和G1真机展示需要分开理解。"
+authors:
+  - "Zhongkai Gu"
+  - "Yang Liu"
+  - "Wei Zhu"
+  - "Mitsuhiro Hayashibe"
 ---
 
 # ReContact（arXiv:2611.02968）
 
 **ReContact**（*ReContact: Reconstruct and Retarget Human Contacts from Video for Contact-Rich Humanoid Manipulation*，[arXiv:2611.02968](https://arxiv.org/abs/2611.02968)，[项目页](https://recontact-robot.github.io/)）来自 [具身智能小站 2026-11-04 盘点](../../sources/blogs/wechat_embodied_station_57_papers_da_reward_model_failure_2026-11-04.md)，属「触觉与灵巧操作」组。
+
+> 署名核对（2027-01-02）：[arXiv:2611.02968v1 作者元数据](https://arxiv.org/abs/2611.02968v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

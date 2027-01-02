@@ -3,7 +3,7 @@ type: entity
 project_id: s-agent-2
 tags: [paper, spatial-intelligence, perception]
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: "2610.28354"
 project: "https://ropedia.github.io/S-Agent-2.0/"
 code: "https://github.com/Ropedia/S-Agent-2.0"
@@ -17,9 +17,24 @@ sources:
   - ../../sources/repos/s-agent-2.md
 summary: "为通用编码智能体接入三维感知命令行工具、持久场景记忆和可解释的空间读数。"
 original: ../../sources/papers/health-rank500-353-s-agent-2.md
+authors:
+  - "Rui Gong"
+  - "Ruoyu Wang"
+  - "Yalun Dai"
+  - "Hao Li"
+  - "Sidi Yang"
+  - "Qihao Zhao"
+  - "Hongyu Li"
+  - "Zeyang Guan"
+  - "Fangzhou Hong"
+  - "Zhaoxi Chen"
+  - "Kim-Hui Yap"
+  - "Ziwei Liu"
 ---
 
 # S-Agent 2.0：通用编码智能体的空间推理
+
+> 署名核对（2027-01-02）：[arXiv:2610.28354v1 作者元数据](https://arxiv.org/abs/2610.28354v1)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 

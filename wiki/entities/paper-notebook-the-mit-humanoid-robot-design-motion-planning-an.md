@@ -2,7 +2,7 @@
 type: entity
 tags: [paper, humanoid-paper-notebooks, paper-notebook-planned, mit]
 status: complete
-updated: 2026-12-10
+updated: 2027-01-02
 arxiv: "2104.09025"
 summary: "The MIT Humanoid Robot：列入 Paper Notebooks PROGRESS.md 待深读清单；深读笔记完成后补成完整摘要。"
 original: ../../sources/papers/humanoid_pnb_the-mit-humanoid-robot-design-motion-planning-an.md
@@ -11,11 +11,18 @@ sources:
 related:
   - ../overview/paper-notebook-category-12-hardware-design.md
   - ../overview/humanoid-paper-notebooks-index.md
+authors:
+  - "Matthew Chignoli"
+  - "Donghyun Kim"
+  - "Elijah Stanger-Jones"
+  - "Sangbae Kim"
 ---
 
 # The MIT Humanoid Robot
 
 **The MIT Humanoid Robot: Design, Motion Planning, and Control For Acrobatic Behaviors** 已列入 [Robot Learning Paper Notebooks](https://imchong.github.io/Robot_Learning_Paper_Notebooks/index.html) 的 **PROGRESS.md 待深读** 清单（分类：12_Hardware_Design）。本页 **还没有深读笔记**：只给出这篇论文的分类位置与原文入口，方法细节与数据请直接看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2104.09025v1 作者元数据](https://arxiv.org/abs/2104.09025v1)；论文标题与本节点或对应原文归档核对一致。机构沿用既有归属，未据作者元数据重新核定。
 
 ## 一句话定义
 

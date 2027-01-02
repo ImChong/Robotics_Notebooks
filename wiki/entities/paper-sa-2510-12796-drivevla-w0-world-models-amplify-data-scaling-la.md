@@ -3,7 +3,7 @@ type: entity
 project_id: driving-drivevla-w0
 tags: [paper, curated-index, awesome-world-models, sun254667-wm, awesome-world-action-models-rcl]
 status: complete
-updated: 2026-11-28
+updated: 2027-01-02
 arxiv: "2510.12796"
 venue: "arXiv 2025"
 code: https://github.com/BraveGroup/DriveVLA-W0
@@ -30,11 +30,27 @@ sources:
   - ../../sources/papers/rcl_awesome_wam_ref_3a25df8af09d3c9d3d7a_drivevla-w0-world-models-amplify-data-sc.md
   - ../../sources/papers/rcl_awesome_wam_catalog.md
   - ../../sources/repos/awesome-world-action-models-rcl.md
+authors:
+  - "Yingyan Li"
+  - "Shuyao Shang"
+  - "Weisong Liu"
+  - "Bing Zhan"
+  - "Haochen Wang"
+  - "Yuqi Wang"
+  - "Yuntao Chen"
+  - "Xiaoman Wang"
+  - "Yasong An"
+  - "Chufeng Tang"
+  - "Lu Hou"
+  - "Lue Fan"
+  - "Zhaoxiang Zhang"
 ---
 
 # DriveVLA-W0：借助世界建模扩展驾驶训练（World Modeling for Driving Data Scaling）
 
 **DriveVLA-W0: World Models Amplify Data Scaling Law in Autonomous Driving** 收录于 [Awesome World Models](https://github.com/sun254667/awesome-world-models) **第 422/571** 篇，分组 **82 Autonomous Driving**。本页是 **清单索引**：给出它在清单中的位置与原文入口，方法细节和量化结果请看原文。
+
+> 署名核对（2027-01-02）：[arXiv:2510.12796v2 作者元数据](https://arxiv.org/abs/2510.12796v2)；论文标题与本节点或对应原文归档核对一致。本次补具名作者名单；机构署名尚待进一步核实，不推断机构。
 
 ## 一句话定义
 
