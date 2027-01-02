@@ -38,6 +38,7 @@ sources:
   - ../../sources/repos/rpent-skim.md
 related:
   - ../methods/robot-agent-harness.md
+  - ../methods/agent-tool-use-interface.md
   - ../concepts/robot-use-agent.md
   - ./paper-lento-1.md
   - ./paper-harness-vla.md
@@ -110,6 +111,10 @@ flowchart LR
 
 论文附录 C 的统计协议：成功以环境/人工判定为准，成功率统计全部有效执行；token 和耗时比较只保留双方成功配对，token 缺失还会额外剔除，输入 token 含已缓存但不含输出 token。真机布局与本体复位后顺序执行，不等于未知布局泛化。论文图 8 的 w/o cache 同时改变闭环请求数；独立的固定请求回放才观察到 98.17–99.80% 缓存命中与单次请求延迟减少 20.3–47.5%。另有 3 次成功回合的单请求 payload 估算缩减约 97.7%，不是完整回合实际网络流量。
 
+## 对比
+
+Full History 保留每次历史调用和视觉观察；SKIM-Zero 使用固定的各模态累计分数覆盖阈值，SKIM-Adapt 则按历史状态选择阈值。表中的 RoboCasa365 组合任务与九个未见任务结果说明，自适应选择不保证始终优于固定高阈值或全历史；应按同任务、同种子分别比较成功率和共同成功样本的成本。
+
 ## 结论
 
 **SKIM 的主要价值是给固定目标的长程 RUA 做可审计的选择与预算管理，而不是让模型本身更聪明。**
@@ -164,6 +169,7 @@ sequenceDiagram
 ## 关联页面
 
 - [机器人智能体执行框架](../methods/robot-agent-harness.md)
+- [智能体工具调用接口](../methods/agent-tool-use-interface.md)：在选择历史时保留完整的工具请求、回执、错误及其身份关联，不把上下文裁剪等同于更改执行器契约。
 - [Robot-Use Agent](../concepts/robot-use-agent.md)
 - [Lento 1.0](./paper-lento-1.md) · [Harness-VLA](./paper-harness-vla.md)（共享 RPent 基础设施，独立方法）
 - [PEAR-Go](./paper-pear-go.md) · [Instant-RUA](./paper-instant-rua.md)
