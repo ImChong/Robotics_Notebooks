@@ -1,8 +1,26 @@
 ---
 type: entity
+authors:
+  - "Chonghan Qin"
+  - "Dongming Wu"
+  - "Kaituo Feng"
+  - "Jiaxu Wang"
+  - "Xinlei Yu"
+  - "Peiwen Sun"
+  - "Yijia Fan"
+  - "Xilin He"
+  - "Bingao Chen"
+  - "Weitong Lian"
+  - "Ryan Ji"
+  - "Wenqi Ren"
+  - "Xiaobin Hu"
+  - "Dahua Lin"
+  - "Yu-Gang Jiang"
+  - "Xiangyu Yue"
+institutions: [cuhk, fudan, tsinghua, zju, sysu]
 tags: [paper, survey, agentic-robots, vla, world-model, world-action-model, data-pipeline, robot-learning]
 status: complete
-updated: 2026-11-16
+updated: 2027-01-02
 project_id: towards-agentic-robots-survey
 arxiv: "2610.20442"
 original:
@@ -22,6 +40,8 @@ summary: "Towards Agentic Robots（arXiv:2610.20442v1）将机器人智能体工
 # Towards Agentic Robots：迈向智能体机器人——模型、数据、环境与编排
 
 **英文论文：** *Towards Agentic Robots: Model, Data, Environment, and Harness*，Chonghan Qin 等，arXiv:2610.20442v1（2026-10-14）。
+
+> 署名核对：[arXiv:2610.20442v1 论文首页](https://arxiv.org/pdf/2610.20442v1)（2027-01-02）。论文首页另列 NovaXBot；注册表暂无该机构、未核实官方中文名，暂不强行归并。
 
 ## 一句话定义
 

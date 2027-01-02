@@ -1,5 +1,42 @@
 ---
 type: entity
+authors:
+  - "Kevin Black"
+  - "Noah Brown"
+  - "James Darpinian"
+  - "Karan Dhabalia"
+  - "Danny Driess"
+  - "Adnan Esmail"
+  - "Michael Equi"
+  - "Chelsea Finn"
+  - "Niccolo Fusai"
+  - "Manuel Y. Galliker"
+  - "Dibya Ghosh"
+  - "Lachy Groom"
+  - "Karol Hausman"
+  - "Brian Ichter"
+  - "Szymon Jakubczak"
+  - "Tim Jones"
+  - "Liyiming Ke"
+  - "Devin LeBlanc"
+  - "Sergey Levine"
+  - "Adrian Li-Bell"
+  - "Mohith Mothukuri"
+  - "Suraj Nair"
+  - "Karl Pertsch"
+  - "Allen Z. Ren"
+  - "Lucy Xiaoyang Shi"
+  - "Laura Smith"
+  - "Jost Tobias Springenberg"
+  - "Kyle Stachowicz"
+  - "James Tanner"
+  - "Quan Vuong"
+  - "Homer Walke"
+  - "Anna Walling"
+  - "Haohuan Wang"
+  - "Lili Yu"
+  - "Ury Zhilinsky"
+institutions: [physical-intelligence]
 tags:
 - paper
 - vla
@@ -9,7 +46,7 @@ tags:
 - awesome-world-action-models-rcl
 - rcl-wam-catalog
 status: complete
-updated: 2026-12-12
+updated: 2027-01-02
 arxiv: '2504.16054'
 project: https://www.pi.website/blog/pi05
 code: https://github.com/Physical-Intelligence/openpi
@@ -63,6 +100,8 @@ project_id: pi05-open-world-vla
 # π0.5（HMI P059）
 
 **π0.5**（*π0.5: A Vision-Language-Action Model with Open-World Generalization*，2025，[arXiv:2504.16054](https://arxiv.org/abs/2504.16054)）收录于具身智能研究室 [论文与项目总索引](https://github.com/RealXiaoze/humanoid-motion-intelligence/blob/main/%E8%AE%BA%E6%96%87%E4%B8%8E%E9%A1%B9%E7%9B%AE/README.md) **P059**，主分类为 **世界模型、VLA与Agent**。官方资料：[项目页](https://www.pi.website/blog/pi05) · [论文 PDF](https://www.pi.website/download/pi05.pdf) · [openpi 代码仓](https://github.com/Physical-Intelligence/openpi)。本页编译自原论文、官方项目页与代码仓，并参考 HMI 策展解读，非原文镜像。
+
+> 署名核对：[arXiv:2504.16054v1 论文首页](https://arxiv.org/pdf/2504.16054v1)（2027-01-02）。保留团体署名 Physical Intelligence 与首页列出的具名名单，不把团体当个人。
 
 ## 一句话定义
 
