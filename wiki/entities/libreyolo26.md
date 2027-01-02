@@ -160,6 +160,7 @@ n 的 1.8 ms 与 xl 的 57.7 AP 来自不同模型，不能合成一个精度速
 
 ## 关联页面
 
+- [机器人视觉感知栈选型闭环](../queries/robot-perception-stack-selection-loop.md) — 对照二维检测、分割和机载延迟的选型指标。
 - [目标检测](../methods/object-detection.md)
 - [机器人视觉感知](../methods/robot-visual-perception.md)
 - [Ultralytics YOLO26](./paper-yolo26-unified-realtime-e2e-vision.md)

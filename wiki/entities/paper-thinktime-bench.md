@@ -86,7 +86,7 @@ sequenceDiagram
 
 官方公开关键路径见源码归档；CLI dry-run实测540任务计划、11个本地CPU断言通过，包括真值函数token费用和滞后界限。未调用模型或完整仿真。代码部分技能用运动学抽象，不可视作完整物理操作。
 
-## 关键数据
+## 实验与评测
 
 26任务（seed3，H20档案）60秒子目标进度，非整任务成功率：
 
@@ -121,6 +121,7 @@ Slow保留39–64%，落后.18–.34。60秒重放交点需约1.8–8倍计算�
 
 ## 关联页面
 
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 在高层技能评测中记录时限与进度口径。
 - [Action Chunking](../methods/action-chunking.md) · [VLA](../methods/vla.md)
 - [Robot-use agent](../concepts/robot-use-agent.md) · [LiveRUA](paper-live-rua.md)
 - [控制环路延迟建模](../formalizations/control-loop-latency-modeling.md)

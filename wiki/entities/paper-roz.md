@@ -152,12 +152,17 @@ Roz 的主要价值是将信息隔离、统一操作执行和独立评估落实�
 
 RTX 4090 的作者单题显存峰值分别 7.1/8.9/10.1/13.5 GiB，建议预留 16/16/16/24 GiB，并非最小门槛。用户 8GB RTX 3070 优先离线测试或报告清单；实际仿真需单独核对 GPU、依赖和显存，不能把 7.1 GiB 的作者测量当保证。默认在线模型不占本地 GPU 显存，但需要访问权限与额度。建议先用官方 CPU 示例验证执行完成与物理任务成功的区别，再到仿真做信息边界对照，保持低层控制与高层请求独立。
 
+## 与其他工作对比
+
+比较 Roz 在不同基准上的结果时，LIBERO-PRO 的固定初态题要求完成完整操纵目标，本文 BEHAVIOR 回合的目标限于夹持并抬升。对照其他机器人使用智能体时应先对齐任务覆盖、终止条件和评分来源，再分别报告环境原判和人工复核。
+
 ## 局限与风险
 
 当前作者仅仿真、小样本和有限初态，无真机、不提供完整原始私有复现包；不可宣称整个系统的绝对非特权属性已得到本次全面证明。作者报告的公开工具与测试验证了若干边界，未审计全部数据通路。本次只核查文档、源码、表格与选定测试；禁止把录像或独立终局评分当成在线执行代理的可见反馈。源码 MIT 不转移基础模型、服务、第三方许可。
 
 ## 关联页面
 
+- [具身大模型评测基准选型闭环](../queries/embodied-eval-benchmark-selection-loop.md) — 按任务范围、观测边界和判分协议阅读代理成绩。
 - [RUA](../concepts/robot-use-agent.md)、[Robot Agent Harness](../methods/robot-agent-harness.md)、[Agent Tool-use Interface](../methods/agent-tool-use-interface.md)：模型决策及工具权限与执行层分工。
 - [Code as Policies](./paper-pai-2209-07753-codeaspolicies.md)、[OpenRUA](./paper-openrua.md)、[WorldRUA](./paper-worldrua.md)：代码策略与工具型代理的相关实现，评测协议需对齐。
 - [LIBERO](./libero-benchmark.md)、[RoboTwin](./robotwin.md)、[RoboDojo](./robodojo.md)、[BEHAVIOR-1K](./behavior-1k.md)：具体任务和判分边界。
