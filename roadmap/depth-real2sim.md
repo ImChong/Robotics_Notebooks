@@ -108,6 +108,8 @@ flowchart LR
 - 复现一条端到端"扫描 → 数字孪生 → 仿真训练"的公开管线，记录重建质量对下游策略的影响
 
 ### 推荐读什么
+- [DMap](../wiki/entities/paper-dmap.md) — 稠密匹配 + BA 的视觉几何上游，公制尺度、接触和碰撞独立验收。
+
 
 - [R²](../wiki/entities/paper-r2-registration.md) — 共享坐标空间回归与 SVD 配准，为多视图点云几何对齐提供候选方法；独立核对相对位姿与重叠率。
 - [LatentSurflo](../wiki/entities/paper-latentsurflo.md) — 单/少视图生成式场景补全；以共享latent采样薄表面，遮挡补全不能当真实碰撞几何。
