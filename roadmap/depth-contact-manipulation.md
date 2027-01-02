@@ -190,6 +190,8 @@ flowchart LR
 **研究对照**　对同一组插装起点与传感延迟，比较仅视觉和视觉加力反馈的成功率及峰值力，保留超限中止的回合。
 
 ### 推荐读什么
+- [XOS9000 NIST 装配板演示（草稿）](../wiki/entities/xos9000-nist-assembly-demo.md) — 单卡半小时作者自述，完整原帖和重复验证缺失；与 AlphaNIST 的任务覆盖及物理验收区分。
+
 
 - [SoftSkill](../wiki/entities/paper-softskill.md)：柔性手离散原语与分阶段真机在线RL，核对环境适配和未见物体的协议。
 
