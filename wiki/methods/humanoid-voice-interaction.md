@@ -4,6 +4,7 @@ tags: [speech, hri, humanoid, asr, tts, llm, vln, interaction]
 status: complete
 updated: 2027-01-01
 related:
+  - ../entities/paper-interaction-models-survey.md
   - ../entities/paper-llada3-live.md
   - ../entities/paper-amphionlive.md
   - ../entities/article-shao-full-duplex-2027.md
@@ -150,6 +151,8 @@ flowchart LR
 - 隐私：云 ASR 上传音频需合规。
 
 ## 关联页面
+
+- [Interaction Models 全双工交互综述](../entities/paper-interaction-models-survey.md) — 前后台任务状态、轮次及结果交付时间边界。
 
 - [Clank Bot](../entities/clank-bot.md)：桌面本地 ASR、文本工具路由及 RP2040 双舵机控制，硬件原型尚在建。
 
